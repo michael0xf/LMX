@@ -4,15 +4,17 @@ Pinned source version: `CMake project 7.2, library VERSION 0.7.2; pinned snapsho
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_fd9b235559a8a400"></a>
 ## `cbor_encode_boolean`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `value` | `bool` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.bool` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool value )
@@ -20,10 +22,10 @@ CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool val
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_boolean`](../document.lm2#L15056):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_boolean(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,11 +40,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `string` | `const uint8_t *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8_t * string , size_t length )
@@ -54,10 +56,10 @@ Appends the byte string `string` of length `length` to the CBOR stream provided 
 
 sa: cbor_encode_text_stringz, cbor_encode_text_string
 
-**Call shape:**
+**Call shape [`cbor_encode_byte_string`](../document.lm2#L15151):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_byte_string(encoder := input_encoder; string := input_string; length := input_length)
+document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +72,10 @@ Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `value` | `double` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `double` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double value )
@@ -81,10 +83,10 @@ CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double va
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_double`](../document.lm2#L15214):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_double(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,10 +101,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `value` | `float` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `float` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float value )
@@ -110,10 +112,10 @@ CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float valu
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_float`](../document.lm2#L15226):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_float(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +130,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `value` | `float` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `float` | — |
 
 ```c
 CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , float value )
@@ -139,10 +141,10 @@ CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , flo
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_float_as_half_float`](../document.lm2#L15232):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_float_as_half_float(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,11 +159,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `fpType` | `CborType` | Parameter of the source C declaration. |
-| `value` | `const void *` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `fpType` | `c.CborType` | — |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_void_e131ab3011` | — |
 
 ```c
 CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType fpType , const void * value )
@@ -176,10 +178,10 @@ values but does not wish to have the actual floating-point code.
 
 sa: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
 
-**Call shape:**
+**Call shape [`cbor_encode_floating_point`](../document.lm2#L15044):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_floating_point(encoder := input_encoder; fpType := input_fpType; value := input_value)
+document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +194,10 @@ Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `value` | `const void *` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_void_e131ab3011` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const void * value )
@@ -203,10 +205,10 @@ CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_half_float`](../document.lm2#L15163):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_half_float(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +223,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `value` | `int64_t` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.int64_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
@@ -236,10 +238,10 @@ Appends the signed 64-bit integer `value` to the CBOR stream provided by encoder
 
 sa: cbor_encode_negative_int, cbor_encode_uint
 
-**Call shape:**
+**Call shape [`cbor_encode_int`](../document.lm2#L15069):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_int(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,10 +254,10 @@ Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `absolute_value` | `uint64_t` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `absolute_value` | `c.uint64_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t absolute_value )
@@ -269,10 +271,10 @@ If the value `absolute_value` is zero, this function encodes -2^64.
 
 sa: cbor_encode_uint, cbor_encode_int
 
-**Call shape:**
+**Call shape [`cbor_encode_negative_int`](../document.lm2#L15177):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_negative_int(encoder := input_encoder; absolute_value := input_absolute_value)
+document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,9 +287,9 @@ Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
@@ -295,10 +297,10 @@ CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_null`](../document.lm2#L15351):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_null(encoder := input_encoder)
+document\binary\tinycbor\cbor_encode_null(input_encoder)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,11 +315,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `raw` | `const uint8_t *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `raw` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw , size_t length )
@@ -329,10 +331,10 @@ Puts the data of length `length` in `raw` into to the encoding buffer of \a enco
 
 sa: CborError cbor_encode_byte_string
 
-**Call shape:**
+**Call shape [`cbor_encode_raw`](../document.lm2#L15136):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_raw(encoder := input_encoder; raw := input_raw; length := input_length)
+document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -345,10 +347,10 @@ Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `value` | `uint8_t` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.uint8_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t value )
@@ -361,10 +363,10 @@ variable contains a number that is not a valid simple type.
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_simple_value`](../document.lm2#L15202):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_simple_value(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +379,10 @@ Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `tag` | `CborTag` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `tag` | `c.CborTag` | — |
 
 ```c
 CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
@@ -392,10 +394,10 @@ Appends the CBOR tag `tag` to the CBOR stream provided by `encoder.`
 
 sa: CborTag
 
-**Call shape:**
+**Call shape [`cbor_encode_tag`](../document.lm2#L15027):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_tag(encoder := input_encoder; tag := input_tag)
+document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,11 +410,11 @@ Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char * string , size_t length )
@@ -424,10 +426,10 @@ Appends the text string `string` of length `length` to the CBOR stream provided 
 
 sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
 
-**Call shape:**
+**Call shape [`cbor_encode_text_string`](../document.lm2#L15118):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_text_string(encoder := input_encoder; string := input_string; length := input_length)
+document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,10 +442,10 @@ Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , const char * string )
@@ -451,10 +453,10 @@ CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , con
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_text_stringz`](../document.lm2#L15102):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_text_stringz(encoder := input_encoder; string := input_string)
+document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +471,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `value` | `uint64_t` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.uint64_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
@@ -484,10 +486,10 @@ Appends the unsigned 64-bit integer `value` to the CBOR stream provided by encod
 
 sa: cbor_encode_negative_int, cbor_encode_int
 
-**Call shape:**
+**Call shape [`cbor_encode_uint`](../document.lm2#L15189):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_uint(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,9 +502,9 @@ Source: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
@@ -510,10 +512,10 @@ CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_encode_undefined`](../document.lm2#L15356):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_undefined(encoder := input_encoder)
+document\binary\tinycbor\cbor_encode_undefined(input_encoder)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,10 +530,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `containerEncoder` | `const CborEncoder *` | Parameter of the source C declaration. |
+| `parentEncoder` | `@c.CborEncoder` | — |
+| `containerEncoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
 
 ```c
 CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
@@ -547,10 +549,10 @@ cbor_encoder_close_container_checked() instead.
 
 sa: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Call shape:**
+**Call shape [`cbor_encoder_close_container`](../document.lm2#L15084):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_close_container(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,10 +565,10 @@ Source: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `containerEncoder` | `const CborEncoder *` | Parameter of the source C declaration. |
+| `parentEncoder` | `@c.CborEncoder` | — |
+| `containerEncoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
 
 ```c
 CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
@@ -587,10 +589,10 @@ cbor_encoder_close_container_checked() is no longer needed.
 
 sa: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Call shape:**
+**Call shape [`cbor_encoder_close_container_checked`](../document.lm2#L15090):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_close_container_checked(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,11 +605,11 @@ Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tiny
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `arrayEncoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `parentEncoder` | `@c.CborEncoder` | — |
+| `arrayEncoder` | `@c.CborEncoder` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , CborEncoder * arrayEncoder , size_t length )
@@ -624,10 +626,10 @@ length instead, and an indefinite length array is created.
 
 sa: cbor_encoder_create_map
 
-**Call shape:**
+**Call shape [`cbor_encoder_create_array`](../document.lm2#L15250):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_create_array(parentEncoder := input_parentEncoder; arrayEncoder := input_arrayEncoder; length := input_length)
+document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,11 +642,11 @@ Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `mapEncoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `parentEncoder` | `@c.CborEncoder` | — |
+| `mapEncoder` | `@c.CborEncoder` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborEncoder * mapEncoder , size_t length )
@@ -666,10 +668,10 @@ CborErrorDataTooLarge.
 
 sa: cbor_encoder_create_array
 
-**Call shape:**
+**Call shape [`cbor_encoder_create_map`](../document.lm2#L15267):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_create_map(parentEncoder := input_parentEncoder; mapEncoder := input_mapEncoder; length := input_length)
+document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +684,10 @@ Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `const CborEncoder *` | Parameter of the source C declaration. |
-| `buffer` | `const uint8_t *` | Parameter of the source C declaration. |
+| `encoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
+| `buffer` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
 
 ```c
 CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encoder , const uint8_t * buffer )
@@ -693,10 +695,10 @@ CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encode
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`cbor_encoder_get_buffer_size`](../document.lm2#L14620):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder := input_encoder; buffer := input_buffer)
+document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,9 +713,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `const CborEncoder *` | Parameter of the source C declaration. |
+| `encoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
 
 ```c
 CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder * encoder )
@@ -721,10 +723,10 @@ CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder *
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L14443):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder := input_encoder)
+document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,12 +741,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `buffer` | `uint8_t *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `buffer` | `@c.uint8_t` | — |
+| `size` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , size_t size , int flags )
@@ -754,10 +756,10 @@ Initializes a CborEncoder structure `encoder` by pointing it to buffer \a buffer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cbor_encoder_init`](../document.lm2#L15284):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_init(encoder := input_encoder; buffer := input_buffer; size := input_size; flags := input_flags)
+document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,11 +772,11 @@ Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Parameter of the source C declaration. |
-| `writer` | `CborEncoderWriteFunction` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `encoder` | `@c.CborEncoder` | — |
+| `writer` | `c.CborEncoderWriteFunction` | — |
+| `arg3` | `@` | — |
 
 ```c
 CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWriteFunction writer , void * )
@@ -782,10 +784,10 @@ CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWrit
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cbor_encoder_init_writer`](../document.lm2#L15014):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_init_writer(encoder := input_encoder; writer := input_writer; arg3 := input_arg3)
+document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,9 +802,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `CborError` | Parameter of the source C declaration. |
+| `error` | `c.CborError` | — |
 
 ```c
 CBOR_API const char * cbor_error_string ( CborError error )
@@ -810,10 +812,10 @@ CBOR_API const char * cbor_error_string ( CborError error )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`cbor_error_string`](../document.lm2#L14433):**
 
 ```lm2
-document\binary\tinycbor\cbor_error_string(error := input_error)
+document\binary\tinycbor\cbor_error_string(input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,13 +830,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const uint8_t *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
-| `parser` | `CborParser *` | Parameter of the source C declaration. |
-| `it` | `CborValue *` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `size` | `size_t` | — |
+| `flags` | `c.uint32_t` | — |
+| `parser` | `@c.CborParser` | — |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uint32_t flags , CborParser * parser , CborValue * it )
@@ -849,10 +851,10 @@ threads can iterate.
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_parser_init`](../document.lm2#L15001):**
 
 ```lm2
-document\binary\tinycbor\cbor_parser_init(buffer := input_buffer; size := input_size; flags := input_flags; parser := input_parser; it := input_it)
+document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,12 +867,12 @@ Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ops` | `const struct CborParserOperations *` | Parameter of the source C declaration. |
-| `parser` | `CborParser *` | Parameter of the source C declaration. |
-| `it` | `CborValue *` | Parameter of the source C declaration. |
-| `token` | `void *` | Parameter of the source C declaration. |
+| `ops` | `c.lmx_storage_extra_tinycbor_readonly_struct_CborParserOperations_3cd04457c2` | — |
+| `parser` | `@c.CborParser` | — |
+| `it` | `@c.CborValue` | — |
+| `token` | `@` | — |
 
 ```c
 CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations * ops , CborParser * parser , CborValue * it , void * token )
@@ -878,10 +880,10 @@ CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations *
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_parser_init_reader`](../document.lm2#L14981):**
 
 ```lm2
-document\binary\tinycbor\cbor_parser_init_reader(ops := input_ops; parser := input_parser; it := input_it; token := input_token)
+document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -896,9 +898,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `CborValue *` | Parameter of the source C declaration. |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_advance ( CborValue * it )
@@ -913,10 +915,10 @@ exhaustion in constrained systems.
 
 sa: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Call shape:**
+**Call shape [`cbor_value_advance`](../document.lm2#L15370):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_advance(it := input_it)
+document\binary\tinycbor\cbor_value_advance(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,9 +931,9 @@ Source: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `CborValue *` | Parameter of the source C declaration. |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
@@ -951,10 +953,10 @@ can use the cbor_value_advance() function instead.
 
 sa: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Call shape:**
+**Call shape [`cbor_value_advance_fixed`](../document.lm2#L15377):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_advance_fixed(it := input_it)
+document\binary\tinycbor\cbor_value_advance_fixed(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,9 +969,9 @@ Source: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `const CborValue *` | Parameter of the source C declaration. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
@@ -977,10 +979,10 @@ CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_at_end`](../document.lm2#L14465):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_at_end(it := input_it)
+document\binary\tinycbor\cbor_value_at_end(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,9 +997,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `CborValue *` | Parameter of the source C declaration. |
+| `value` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value )
@@ -1005,10 +1007,10 @@ CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_begin_string_iteration`](../document.lm2#L15399):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_begin_string_iteration(value := input_value)
+document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1023,10 +1025,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `length` | `size_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `length` | `@size_t` | — |
 
 ```c
 CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value , size_t * length )
@@ -1047,10 +1049,10 @@ fit in 32-bit.
 
 sa: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
 
-**Call shape:**
+**Call shape [`cbor_value_calculate_string_length`](../document.lm2#L14947):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_calculate_string_length(value := input_value; length := input_length)
+document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,12 +1065,12 @@ Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `buffer` | `uint8_t *` | Parameter of the source C declaration. |
-| `buflen` | `size_t *` | Parameter of the source C declaration. |
-| `next` | `CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `buffer` | `@c.uint8_t` | — |
+| `buflen` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value , uint8_t * buffer , size_t * buflen , CborValue * next )
@@ -1076,10 +1078,10 @@ CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_copy_byte_string`](../document.lm2#L14878):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_copy_byte_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,12 +1096,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `buflen` | `size_t *` | Parameter of the source C declaration. |
-| `next` | `CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `buffer` | `@char` | — |
+| `buflen` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value , char * buffer , size_t * buflen , CborValue * next )
@@ -1107,10 +1109,10 @@ CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_copy_text_string`](../document.lm2#L14744):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_copy_text_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,12 +1127,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `buffer` | `uint8_t * *` | Parameter of the source C declaration. |
-| `buflen` | `size_t *` | Parameter of the source C declaration. |
-| `next` | `CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `buffer` | `@@c.uint8_t` | — |
+| `buflen` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value , uint8_t * * buffer , size_t * buflen , CborValue * next )
@@ -1138,10 +1140,10 @@ CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_dup_byte_string`](../document.lm2#L14728):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_dup_byte_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1156,12 +1158,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `buffer` | `char * *` | Parameter of the source C declaration. |
-| `buflen` | `size_t *` | Parameter of the source C declaration. |
-| `next` | `CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `buffer` | `@@char` | — |
+| `buflen` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value , char * * buffer , size_t * buflen , CborValue * next )
@@ -1169,10 +1171,10 @@ CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_dup_text_string`](../document.lm2#L14760):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_dup_text_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,10 +1189,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `const CborValue *` | Parameter of the source C declaration. |
-| `recursed` | `CborValue *` | Parameter of the source C declaration. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `recursed` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue * recursed )
@@ -1204,10 +1206,10 @@ The `it` CborValue iterator must point to a container.
 
 sa: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
 
-**Call shape:**
+**Call shape [`cbor_value_enter_container`](../document.lm2#L14787):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_enter_container(it := input_it; recursed := input_recursed)
+document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,9 +1222,9 @@ Source: [cborparser.c:559](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `CborValue *` | Parameter of the source C declaration. |
+| `value` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value )
@@ -1230,10 +1232,10 @@ CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_finish_string_iteration`](../document.lm2#L15404):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_finish_string_iteration(value := input_value)
+document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,10 +1250,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `length` | `size_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `length` | `@size_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value , size_t * length )
@@ -1259,10 +1261,10 @@ CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_array_length`](../document.lm2#L14953):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_array_length(value := input_value; length := input_length)
+document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1279,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , bool * result )
@@ -1288,10 +1290,10 @@ CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , boo
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_boolean`](../document.lm2#L14799):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_boolean(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,12 +1308,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `bufferptr` | `const uint8_t * *` | Parameter of the source C declaration. |
-| `len` | `size_t *` | Parameter of the source C declaration. |
-| `next` | `CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `bufferptr` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_f768f5b5a3` | — |
+| `len` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * value , const uint8_t * * bufferptr , size_t * len , CborValue * next )
@@ -1319,10 +1321,10 @@ CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_byte_string_chunk`](../document.lm2#L14636):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_byte_string_chunk(value := input_value; bufferptr := input_bufferptr; len := input_len; next := input_next)
+document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1337,10 +1339,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `double *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@double` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , double * result )
@@ -1348,10 +1350,10 @@ CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , doub
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_double`](../document.lm2#L14862):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_double(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_double(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,10 +1368,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `float *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@float` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float * result )
@@ -1377,10 +1379,10 @@ CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_float`](../document.lm2#L14890):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_float(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_float(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,10 +1397,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `void *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , void * result )
@@ -1406,10 +1408,10 @@ CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , 
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_half_float`](../document.lm2#L14712):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_half_float(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,10 +1426,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `float *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@float` | — |
 
 ```c
 CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value , float * result )
@@ -1439,10 +1441,10 @@ Retrieves the CBOR half-precision floating point (16-bit) value that \a value po
 
 sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
 
-**Call shape:**
+**Call shape [`cbor_value_get_half_float_as_float`](../document.lm2#L14900):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_half_float_as_float(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1455,10 +1457,10 @@ Source: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `int *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@int` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * result )
@@ -1466,10 +1468,10 @@ CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * r
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_int`](../document.lm2#L14912):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_int(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1484,10 +1486,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `int64_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.int64_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64_t * result )
@@ -1495,10 +1497,10 @@ CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_int64`](../document.lm2#L14811):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int64(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1513,10 +1515,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `int64_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.int64_t` | — |
 
 ```c
 CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int64_t * result )
@@ -1535,10 +1537,10 @@ cbor_value_get_raw_integer().
 
 sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
 
-**Call shape:**
+**Call shape [`cbor_value_get_int64_checked`](../document.lm2#L14820):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int64_checked(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1551,10 +1553,10 @@ Source: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `int *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@int` | — |
 
 ```c
 CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * result )
@@ -1573,10 +1575,10 @@ functions to obtain the value.
 sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
 cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
 
-**Call shape:**
+**Call shape [`cbor_value_get_int_checked`](../document.lm2#L14921):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int_checked(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,10 +1591,10 @@ Source: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `length` | `size_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `length` | `@size_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , size_t * length )
@@ -1600,10 +1602,10 @@ CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , 
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_map_length`](../document.lm2#L14959):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_map_length(value := input_value; length := input_length)
+document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1618,9 +1620,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `const CborValue *` | Parameter of the source C declaration. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it )
@@ -1628,10 +1630,10 @@ CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it 
 
 **Native result:** `const uint8_t *`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_next_byte`](../document.lm2#L14479):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_next_byte(it := input_it)
+document\binary\tinycbor\cbor_value_get_next_byte(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1646,10 +1648,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `uint64_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.uint64_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value , uint64_t * result )
@@ -1657,10 +1659,10 @@ CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_raw_integer`](../document.lm2#L14832):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_raw_integer(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1675,10 +1677,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `uint8_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.uint8_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value , uint8_t * result )
@@ -1686,10 +1688,10 @@ CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_simple_type`](../document.lm2#L14850):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_simple_type(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1704,10 +1706,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `len` | `size_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `len` | `@size_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * value , size_t * len )
@@ -1715,10 +1717,10 @@ CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_string_chunk_size`](../document.lm2#L14933):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_string_chunk_size(value := input_value; len := input_len)
+document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1733,10 +1735,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `length` | `size_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `length` | `@size_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value , size_t * length )
@@ -1744,10 +1746,10 @@ CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_string_length`](../document.lm2#L14965):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_string_length(value := input_value; length := input_length)
+document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1762,10 +1764,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `CborTag *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.CborTag` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag * result )
@@ -1773,10 +1775,10 @@ CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_tag`](../document.lm2#L14772):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_tag(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1791,12 +1793,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `bufferptr` | `const char * *` | Parameter of the source C declaration. |
-| `len` | `size_t *` | Parameter of the source C declaration. |
-| `next` | `CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `bufferptr` | `c.lmx_storage_extra_tinycbor_readonly_char_ec0cf6ca03` | — |
+| `len` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * value , const char * * bufferptr , size_t * len , CborValue * next )
@@ -1804,10 +1806,10 @@ CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_text_string_chunk`](../document.lm2#L14685):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_text_string_chunk(value := input_value; bufferptr := input_bufferptr; len := input_len; next := input_next)
+document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1822,9 +1824,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
@@ -1832,10 +1834,10 @@ CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
 
 **Native result:** `CborType`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_type`](../document.lm2#L14488):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_type(value := input_value)
+document\binary\tinycbor\cbor_value_get_type(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1850,10 +1852,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `result` | `uint64_t *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.uint64_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint64_t * result )
@@ -1861,10 +1863,10 @@ CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_get_uint64`](../document.lm2#L14838):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_uint64(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1879,9 +1881,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
@@ -1891,10 +1893,10 @@ Maps and arrays
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_array`](../document.lm2#L14498):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_array(value := input_value)
+document\binary\tinycbor\cbor_value_is_array(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1907,9 +1909,9 @@ Source: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
@@ -1919,10 +1921,10 @@ Booleans
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_boolean`](../document.lm2#L14504):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_boolean(value := input_value)
+document\binary\tinycbor\cbor_value_is_boolean(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1935,9 +1937,9 @@ Source: [cbor.h:390](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
@@ -1947,10 +1949,10 @@ Strings
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_byte_string`](../document.lm2#L14510):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_byte_string(value := input_value)
+document\binary\tinycbor\cbor_value_is_byte_string(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1963,9 +1965,9 @@ Source: [cbor.h:467](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `const CborValue *` | Parameter of the source C declaration. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
@@ -1973,10 +1975,10 @@ CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_container`](../document.lm2#L14470):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_container(it := input_it)
+document\binary\tinycbor\cbor_value_is_container(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1991,9 +1993,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
@@ -2001,10 +2003,10 @@ CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_double`](../document.lm2#L14515):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_double(value := input_value)
+document\binary\tinycbor\cbor_value_is_double(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,9 +2021,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
@@ -2029,10 +2031,10 @@ CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_float`](../document.lm2#L14520):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_float(value := input_value)
+document\binary\tinycbor\cbor_value_is_float(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2047,9 +2049,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
@@ -2059,10 +2061,10 @@ Floating point
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_half_float`](../document.lm2#L14526):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_half_float(value := input_value)
+document\binary\tinycbor\cbor_value_is_half_float(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2075,9 +2077,9 @@ Source: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
@@ -2087,10 +2089,10 @@ Integers
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_integer`](../document.lm2#L14532):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_integer(value := input_value)
+document\binary\tinycbor\cbor_value_is_integer(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2103,9 +2105,9 @@ Source: [cbor.h:410](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
@@ -2113,10 +2115,10 @@ CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_length_known`](../document.lm2#L14537):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_length_known(value := input_value)
+document\binary\tinycbor\cbor_value_is_length_known(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2131,9 +2133,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
@@ -2141,10 +2143,10 @@ CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_map`](../document.lm2#L14542):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_map(value := input_value)
+document\binary\tinycbor\cbor_value_is_map(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2159,9 +2161,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
@@ -2169,10 +2171,10 @@ CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_negative_integer`](../document.lm2#L14547):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_negative_integer(value := input_value)
+document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2187,9 +2189,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
@@ -2199,10 +2201,10 @@ Null & undefined type
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_null`](../document.lm2#L14553):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_null(value := input_value)
+document\binary\tinycbor\cbor_value_is_null(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2215,9 +2217,9 @@ Source: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
@@ -2227,10 +2229,10 @@ Simple types
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_simple_type`](../document.lm2#L14559):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_simple_type(value := input_value)
+document\binary\tinycbor\cbor_value_is_simple_type(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2243,9 +2245,9 @@ Source: [cbor.h:400](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
@@ -2255,10 +2257,10 @@ Tags
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_tag`](../document.lm2#L14565):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_tag(value := input_value)
+document\binary\tinycbor\cbor_value_is_tag(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2271,9 +2273,9 @@ Source: [cbor.h:456](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
@@ -2281,10 +2283,10 @@ CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_text_string`](../document.lm2#L14570):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_text_string(value := input_value)
+document\binary\tinycbor\cbor_value_is_text_string(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2299,9 +2301,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
@@ -2309,10 +2311,10 @@ CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_undefined`](../document.lm2#L14575):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_undefined(value := input_value)
+document\binary\tinycbor\cbor_value_is_undefined(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2327,9 +2329,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
@@ -2337,10 +2339,10 @@ CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_unsigned_integer`](../document.lm2#L14580):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_unsigned_integer(value := input_value)
+document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2355,9 +2357,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
@@ -2365,10 +2367,10 @@ CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_is_valid`](../document.lm2#L14585):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_valid(value := input_value)
+document\binary\tinycbor\cbor_value_is_valid(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2383,10 +2385,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `CborValue *` | Parameter of the source C declaration. |
-| `recursed` | `const CborValue *` | Parameter of the source C declaration. |
+| `it` | `@c.CborValue` | — |
+| `recursed` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue * recursed )
@@ -2401,10 +2403,10 @@ cbor_value_enter_container().
 
 sa: cbor_value_enter_container(), cbor_value_at_end()
 
-**Call shape:**
+**Call shape [`cbor_value_leave_container`](../document.lm2#L15300):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_leave_container(it := input_it; recursed := input_recursed)
+document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2417,11 +2419,11 @@ Source: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `const CborValue *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `element` | `CborValue *` | Parameter of the source C declaration. |
+| `map` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `element` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const char * string , CborValue * element )
@@ -2443,10 +2445,10 @@ found as elements of this map.
 
 sa: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
 
-**Call shape:**
+**Call shape [`cbor_value_map_find_value`](../document.lm2#L14669):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_map_find_value(map := input_map; string := input_string; element := input_element)
+document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2459,9 +2461,9 @@ Source: [cborparser.c:1384](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `CborValue *` | Parameter of the source C declaration. |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_reparse ( CborValue * it )
@@ -2492,10 +2494,10 @@ to find out more details about the presence of more data.
 
 sa: cbor_value_at_end()
 
-**Call shape:**
+**Call shape [`cbor_value_reparse`](../document.lm2#L15383):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_reparse(it := input_it)
+document\binary\tinycbor\cbor_value_reparse(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2508,9 +2510,9 @@ Source: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `CborValue *` | Parameter of the source C declaration. |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
@@ -2525,10 +2527,10 @@ the number of tags. It does use constant memory (O(1) memory requirements).
 
 sa: cbor_value_advance_fixed(), cbor_value_advance()
 
-**Call shape:**
+**Call shape [`cbor_value_skip_tag`](../document.lm2#L15390):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_skip_tag(it := input_it)
+document\binary\tinycbor\cbor_value_skip_tag(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2541,9 +2543,9 @@ Source: [cborparser.c:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * value )
@@ -2551,10 +2553,10 @@ CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * valu
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cbor_value_string_iteration_at_end`](../document.lm2#L14590):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_string_iteration_at_end(value := input_value)
+document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2569,11 +2571,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , const char * string , bool * result )
@@ -2596,10 +2598,10 @@ number of chunks). It requires constant memory (O(1)).
 
 sa: cbor_value_skip_tag(), cbor_value_copy_text_string()
 
-**Call shape:**
+**Call shape [`cbor_value_text_string_equals`](../document.lm2#L14652):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_text_string_equals(value := input_value; string := input_string; result := input_result)
+document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2612,10 +2614,10 @@ Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `FILE *` | Parameter of the source C declaration. |
-| `value` | `const CborValue *` | Parameter of the source C declaration. |
+| `out` | `@c.FILE` | — |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * value )
@@ -2623,10 +2625,10 @@ CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * 
 
 **Native result:** `CborError`.
 
-**Call shape:**
+**Call shape [`cbor_value_to_pretty`](../document.lm2#L15312):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty(out := input_out; value := input_value)
+document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2641,10 +2643,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `FILE *` | Parameter of the source C declaration. |
-| `value` | `CborValue *` | Parameter of the source C declaration. |
+| `out` | `@c.FILE` | — |
+| `value` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value )
@@ -2661,10 +2663,10 @@ function.
 
 sa: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
 
-**Call shape:**
+**Call shape [`cbor_value_to_pretty_advance`](../document.lm2#L15326):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_advance(out := input_out; value := input_value)
+document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2677,11 +2679,11 @@ Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `FILE *` | Parameter of the source C declaration. |
-| `value` | `CborValue *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `out` | `@c.FILE` | — |
+| `value` | `@c.CborValue` | — |
+| `flags` | `int` | — |
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue * value , int flags )
@@ -2705,10 +2707,10 @@ function.
 
 sa: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Call shape:**
+**Call shape [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15341):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_advance_flags(out := input_out; value := input_value; flags := input_flags)
+document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2721,12 +2723,12 @@ Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamFunction` | `CborStreamFunction` | Parameter of the source C declaration. |
-| `token` | `void *` | Parameter of the source C declaration. |
-| `value` | `CborValue *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `streamFunction` | `c.CborStreamFunction` | — |
+| `token` | `@` | — |
+| `value` | `@c.CborValue` | — |
+| `flags` | `int` | — |
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFunction , void * token , CborValue * value , int flags )
@@ -2750,10 +2752,10 @@ number of further parameters.
 
 sa: cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Call shape:**
+**Call shape [`cbor_value_to_pretty_stream`](../document.lm2#L14608):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_stream(streamFunction := input_streamFunction; token := input_token; value := input_value; flags := input_flags)
+document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2766,10 +2768,10 @@ Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `const CborValue *` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `flags` | `c.uint32_t` | — |
 
 ```c
 CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
@@ -2787,10 +2789,10 @@ cbor_value_advance() and cbor_value_validate_basic().
 
 sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
 
-**Call shape:**
+**Call shape [`cbor_value_validate`](../document.lm2#L14700):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_validate(it := input_it; flags := input_flags)
+document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2803,9 +2805,9 @@ Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `const CborValue *` | Parameter of the source C declaration. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
@@ -2828,10 +2830,10 @@ cbor_value_advance().
 
 sa: cbor_value_validate(), cbor_value_advance()
 
-**Call shape:**
+**Call shape [`cbor_value_validate_basic`](../document.lm2#L14456):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_validate_basic(it := input_it)
+document\binary\tinycbor\cbor_value_validate_basic(input_it)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

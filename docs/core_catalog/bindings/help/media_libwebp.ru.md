@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_17429466862cc877"></a>
 ## `SharpYuvComputeConversionMatrix`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `yuv_color_space` | `const SharpYuvColorSpace *` | Параметр исходного C-объявления. |
-| `matrix` | `SharpYuvConversionMatrix *` | Параметр исходного C-объявления. |
+| `yuv_color_space` | `c.lmx_media_libwebp_readonly_SharpYuvColorSpace_75b0de7683` | — |
+| `matrix` | `@c.SharpYuvConversionMatrix` | — |
 
 ```c
 SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace * yuv_color_space , SharpYuvConversionMatrix * matrix )
@@ -22,10 +24,10 @@ SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SharpYuvComputeConversionMatrix`](../image.lm2#L61161):**
 
 ```lm2
-image\libwebp\SharpYuvComputeConversionMatrix(yuv_color_space := input_yuv_color_space; matrix := input_matrix)
+image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,24 +40,24 @@ image\libwebp\SharpYuvComputeConversionMatrix(yuv_color_space := input_yuv_color
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r_ptr` | `const void *` | Параметр исходного C-объявления. |
-| `g_ptr` | `const void *` | Параметр исходного C-объявления. |
-| `b_ptr` | `const void *` | Параметр исходного C-объявления. |
+| `r_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | Указатель на исходный канал r. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
+| `g_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | Указатель на исходный канал g. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
+| `b_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | Указатель на исходный канал b. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
 | `rgb_step` | `int` | расстояние в byte между двумя соседними по горизонтали пикселями на |
 | `rgb_stride` | `int` | расстояние в byte между двумя соседними по вертикали пикселями на |
 | `rgb_bit_depth` | `int` | количество bit для каждого значения r/g/b. Один из: 8, 10, 12, 16. |
-| `y_ptr` | `void *` | Параметр исходного C-объявления. |
-| `y_stride` | `int` | Параметр исходного C-объявления. |
-| `u_ptr` | `void *` | Параметр исходного C-объявления. |
-| `u_stride` | `int` | Параметр исходного C-объявления. |
-| `v_ptr` | `void *` | Параметр исходного C-объявления. |
-| `v_stride` | `int` | Параметр исходного C-объявления. |
+| `y_ptr` | `@` | Указатель на выходной канал y. При yuv_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
+| `y_stride` | `int` | Расстояние в байтах между двумя соседними по вертикали пикселями канала y. При yuv_bit_depth > 8 оно должно быть кратно 2. |
+| `u_ptr` | `@` | Указатель на выходной канал u. При yuv_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
+| `u_stride` | `int` | Расстояние в байтах между двумя соседними по вертикали пикселями канала u. При yuv_bit_depth > 8 оно должно быть кратно 2. |
+| `v_ptr` | `@` | Указатель на выходной канал v. При yuv_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
+| `v_stride` | `int` | Расстояние в байтах между двумя соседними по вертикали пикселями канала v. При yuv_bit_depth > 8 оно должно быть кратно 2. |
 | `yuv_bit_depth` | `int` | количество bit для каждого значения y/u/v. Один из: 8, 10, 12. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `yuv_matrix` | `const SharpYuvConversionMatrix *` | Матрица преобразования RGB в YUV. Значения матрицы обычно |
+| `width` | `int` | Ширина изображения в пикселях; 1-й параметр группы `width, height`. |
+| `height` | `int` | Высота изображения в пикселях; 2-й параметр группы `width, height`. |
+| `yuv_matrix` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | Матрица преобразования RGB в YUV. Значения матрицы обычно |
 
 ```c
 SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvConversionMatrix * yuv_matrix )
@@ -65,15 +67,15 @@ SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SharpYuvConvert`](../image.lm2#L62179):**
 
 ```lm2
-image\libwebp\SharpYuvConvert(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; yuv_matrix := input_yuv_matrix)
+image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L113) · [sharpyuv.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L141)
+Источник: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L113) · [sharpyuv.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L141) · [sharpyuv.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L119) · [sharpyuv.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L136) · [sharpyuv.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L130) · [sharpyuv.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L133)
 
 
 <a id="method-capi_a3f16b6895972261"></a>
@@ -81,24 +83,24 @@ image\libwebp\SharpYuvConvert(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r_ptr` | `const void *` | Параметр исходного C-объявления. |
-| `g_ptr` | `const void *` | Параметр исходного C-объявления. |
-| `b_ptr` | `const void *` | Параметр исходного C-объявления. |
-| `rgb_step` | `int` | Параметр исходного C-объявления. |
-| `rgb_stride` | `int` | Параметр исходного C-объявления. |
-| `rgb_bit_depth` | `int` | Параметр исходного C-объявления. |
-| `y_ptr` | `void *` | Параметр исходного C-объявления. |
-| `y_stride` | `int` | Параметр исходного C-объявления. |
-| `u_ptr` | `void *` | Параметр исходного C-объявления. |
-| `u_stride` | `int` | Параметр исходного C-объявления. |
-| `v_ptr` | `void *` | Параметр исходного C-объявления. |
-| `v_stride` | `int` | Параметр исходного C-объявления. |
-| `yuv_bit_depth` | `int` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `options` | `const SharpYuvOptions *` | Параметр исходного C-объявления. |
+| `r_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
+| `g_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
+| `b_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
+| `rgb_step` | `int` | — |
+| `rgb_stride` | `int` | — |
+| `rgb_bit_depth` | `int` | — |
+| `y_ptr` | `@` | — |
+| `y_stride` | `int` | — |
+| `u_ptr` | `@` | — |
+| `u_stride` | `int` | — |
+| `v_ptr` | `@` | — |
+| `v_stride` | `int` | — |
+| `yuv_bit_depth` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `options` | `c.lmx_media_libwebp_readonly_SharpYuvOptions_535903a8fe` | — |
 
 ```c
 SHARPYUV_EXTERN int SharpYuvConvertWithOptions ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvOptions * options )
@@ -106,10 +108,10 @@ SHARPYUV_EXTERN int SharpYuvConvertWithOptions ( const void * r_ptr , const void
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SharpYuvConvertWithOptions`](../image.lm2#L62219):**
 
 ```lm2
-image\libwebp\SharpYuvConvertWithOptions(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; options := input_options)
+image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,9 +126,9 @@ image\libwebp\SharpYuvConvertWithOptions(r_ptr := input_r_ptr; g_ptr := input_g_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matrix_type` | `SharpYuvMatrixType` | Параметр исходного C-объявления. |
+| `matrix_type` | `c.SharpYuvMatrixType` | — |
 
 ```c
 SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( SharpYuvMatrixType matrix_type )
@@ -136,10 +138,10 @@ SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( S
 
 **Native result:** `const SharpYuvConversionMatrix *`.
 
-**Форма вызова:**
+**Форма вызова [`SharpYuvGetConversionMatrix`](../image.lm2#L61022):**
 
 ```lm2
-image\libwebp\SharpYuvGetConversionMatrix(matrix_type := input_matrix_type)
+image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,7 +164,7 @@ SHARPYUV_EXTERN int SharpYuvGetVersion ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SharpYuvGetVersion`](../image.lm2#L62882):**
 
 ```lm2
 image\libwebp\SharpYuvGetVersion()
@@ -178,10 +180,10 @@ image\libwebp\SharpYuvGetVersion()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `yuv_matrix` | `const SharpYuvConversionMatrix *` | Параметр исходного C-объявления. |
-| `options` | `SharpYuvOptions *` | Параметр исходного C-объявления. |
+| `yuv_matrix` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | — |
+| `options` | `@c.SharpYuvOptions` | — |
 
 ```c
 static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix * yuv_matrix , SharpYuvOptions * options )
@@ -191,10 +193,10 @@ static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix 
 
 **Native result:** `SHARPYUV_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`SharpYuvOptionsInit`](../image.lm2#L61190):**
 
 ```lm2
-image\libwebp\SharpYuvOptionsInit(yuv_matrix := input_yuv_matrix; options := input_options)
+image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,11 +209,11 @@ image\libwebp\SharpYuvOptionsInit(yuv_matrix := input_yuv_matrix; options := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const SharpYuvConversionMatrix *` | Параметр исходного C-объявления. |
-| `arg2` | `SharpYuvOptions *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | — |
+| `arg2` | `@c.SharpYuvOptions` | — |
+| `arg3` | `int` | — |
 
 ```c
 SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix * , SharpYuvOptions * , int )
@@ -221,10 +223,10 @@ SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SharpYuvOptionsInitInternal`](../image.lm2#L61176):**
 
 ```lm2
-image\libwebp\SharpYuvOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,9 +239,9 @@ image\libwebp\SharpYuvOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `WebPAnimDecoder *` | Параметр исходного C-объявления. |
+| `dec` | `@c.WebPAnimDecoder` | [in,out] Decoder instance, который требуется удалить. |
 
 ```c
 WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )
@@ -249,15 +251,15 @@ WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderDelete`](../image.lm2#L62928):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderDelete(dec := input_dec)
+image\libwebp\WebPAnimDecoderDelete(input_dec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L360) · [demux.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L363)
+Источник: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L360) · [demux.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L363) · [demux.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L362)
 
 
 <a id="method-capi_18d57f56c95fea96"></a>
@@ -265,9 +267,9 @@ image\libwebp\WebPAnimDecoderDelete(dec := input_dec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `const WebPAnimDecoder *` | Параметр исходного C-объявления. |
+| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | [in] Decoder instance, из которого извлекается demuxer object. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN const WebPDemuxer * WebPAnimDecoderGetDemuxer ( const WebPAnimDecoder * dec )
@@ -280,15 +282,15 @@ dec — instance декодера (in), из которого должен бы�
 
 **Native result:** `WEBP_NODISCARD const WebPDemuxer *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderGetDemuxer`](../image.lm2#L61067):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetDemuxer(dec := input_dec)
+image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L349) · [demux.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L357)
+Источник: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L349) · [demux.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L357) · [demux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L356)
 
 
 <a id="method-capi_02dde58c9e069586"></a>
@@ -296,10 +298,10 @@ image\libwebp\WebPAnimDecoderGetDemuxer(dec := input_dec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `const WebPAnimDecoder *` | Параметр исходного C-объявления. |
-| `info` | `WebPAnimInfo *` | Параметр исходного C-объявления. |
+| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | [in] Decoder instance, сведения о котором запрашиваются. |
+| `info` | `@c.WebPAnimInfo` | [out] Общие сведения об animation. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * dec , WebPAnimInfo * info )
@@ -309,15 +311,15 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * 
 
 **Результат:** Правда об успехе.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderGetInfo`](../image.lm2#L61205):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetInfo(dec := input_dec; info := input_info)
+image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L307) · [demux.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L313)
+Источник: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L307) · [demux.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L313) · [demux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L309) · [demux.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L310)
 
 
 <a id="method-capi_13a135dceeaaa027"></a>
@@ -325,11 +327,11 @@ image\libwebp\WebPAnimDecoderGetInfo(dec := input_dec; info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `WebPAnimDecoder *` | Параметр исходного C-объявления. |
-| `buf` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `timestamp` | `int *` | Параметр исходного C-объявления. |
+| `dec` | `@c.WebPAnimDecoder` | [in,out] Decoder instance, из которого извлекается следующий frame. |
+| `buf` | `@@c.uint8_t` | [out] Decoded frame. |
+| `timestamp` | `@int` | [out] Timestamp frame, в миллисекундах. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetNext ( WebPAnimDecoder * dec , uint8_t * * buf , int * timestamp )
@@ -339,15 +341,15 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetNext ( WebPAnimDecoder * dec , 
 
 **Результат:** Ложь, если какой-либо из argument равен NULL, или если произошла ошибка синтаксического анализа или декодирования, или если frame больше нет. В противном случае возвращает true.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderGetNext`](../image.lm2#L62286):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetNext(dec := input_dec; buf := input_buf; timestamp := input_timestamp)
+image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L316) · [demux.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L328)
+Источник: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L316) · [demux.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L328) · [demux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L323) · [demux.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L322) · [demux.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L324)
 
 
 <a id="method-capi_dfcac8f66bb386c1"></a>
@@ -355,9 +357,9 @@ image\libwebp\WebPAnimDecoderGetNext(dec := input_dec; buf := input_buf; timesta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `const WebPAnimDecoder *` | Параметр исходного C-объявления. |
+| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | [in] Decoder instance для проверки. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderHasMoreFrames ( const WebPAnimDecoder * dec )
@@ -368,15 +370,15 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderHasMoreFrames ( const WebPAnimDeco
 **Результат:** Верно, если 'dec' не является NULL и некоторые frame еще не декодированы.
 В противном случае возвращает ложь.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderHasMoreFrames`](../image.lm2#L61055):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderHasMoreFrames(dec := input_dec)
+image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L332) · [demux.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L338)
+Источник: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L332) · [demux.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L338) · [demux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L334)
 
 
 <a id="method-capi_95db820e57ddacec"></a>
@@ -384,10 +386,10 @@ image\libwebp\WebPAnimDecoderHasMoreFrames(dec := input_dec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `webp_data` | `const WebPData *` | Параметр исходного C-объявления. |
-| `dec_options` | `const WebPAnimDecoderOptions *` | Параметр исходного C-объявления. |
+| `webp_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] WebP bitstream; должен оставаться неизменным всё время жизни созданного WebPAnimDecoder. |
+| `dec_options` | `c.lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234` | [in] Decoding options; NULL выбирает defaults, в частности color mode MODE_RGBA. |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPAnimDecoder * WebPAnimDecoderNew ( const WebPData * webp_data , const WebPAnimDecoderOptions * dec_options )
@@ -397,15 +399,15 @@ WEBP_NODISCARD static WEBP_INLINE WebPAnimDecoder * WebPAnimDecoderNew ( const W
 
 **Результат:** pointer на вновь созданный object WebPAnimDecoder или NULL в случае ошибки синтаксического анализа, недопустимой опции или ошибки memory.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderNew`](../image.lm2#L61270):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderNew(webp_data := input_webp_data; dec_options := input_dec_options)
+image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L281) · [demux.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L291)
+Источник: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L281) · [demux.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L291) · [demux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L285) · [demux.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L283)
 
 
 <a id="method-capi_e22a86c2433a1f0e"></a>
@@ -413,11 +415,11 @@ image\libwebp\WebPAnimDecoderNew(webp_data := input_webp_data; dec_options := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const WebPData *` | Параметр исходного C-объявления. |
-| `arg2` | `const WebPAnimDecoderOptions *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `arg2` | `c.lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234` | — |
+| `arg3` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const WebPData * , const WebPAnimDecoderOptions * , int )
@@ -427,10 +429,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const 
 
 **Native result:** `WEBP_NODISCARD WebPAnimDecoder *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderNewInternal`](../image.lm2#L61253):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderNewInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -443,9 +445,9 @@ image\libwebp\WebPAnimDecoderNewInternal(arg1 := input_arg1; arg2 := input_arg2;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_options` | `WebPAnimDecoderOptions *` | Параметр исходного C-объявления. |
+| `dec_options` | `@c.WebPAnimDecoderOptions` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecoderOptions * dec_options )
@@ -455,10 +457,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecod
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderOptionsInit`](../image.lm2#L62949):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderOptionsInit(dec_options := input_dec_options)
+image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,10 +473,10 @@ image\libwebp\WebPAnimDecoderOptionsInit(dec_options := input_dec_options)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `WebPAnimDecoderOptions *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.WebPAnimDecoderOptions` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDecoderOptions * , int )
@@ -484,10 +486,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDeco
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderOptionsInitInternal`](../image.lm2#L62266):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,9 +502,9 @@ image\libwebp\WebPAnimDecoderOptionsInitInternal(arg1 := input_arg1; arg2 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `WebPAnimDecoder *` | Параметр исходного C-объявления. |
+| `dec` | `@c.WebPAnimDecoder` | [in,out] Decoder instance, state которого требуется сбросить. |
 
 ```c
 WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )
@@ -512,15 +514,15 @@ WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimDecoderReset`](../image.lm2#L62936):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderReset(dec := input_dec)
+image\libwebp\WebPAnimDecoderReset(input_dec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L341) · [demux.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L347)
+Источник: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L341) · [demux.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L347) · [demux.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L346)
 
 
 <a id="method-capi_8ac153563341d092"></a>
@@ -528,12 +530,12 @@ image\libwebp\WebPAnimDecoderReset(dec := input_dec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Параметр исходного C-объявления. |
-| `frame` | `struct WebPPicture *` | Параметр исходного C-объявления. |
-| `timestamp_ms` | `int` | Параметр исходного C-объявления. |
-| `config` | `const struct WebPConfig *` | Параметр исходного C-объявления. |
+| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, к которому добавляется frame. |
+| `frame` | `c.lmx_media_libwebp_struct_WebPPicture_7dd11eaedf` | [in,out] Frame data в ARGB или YUV(A). YUV(A) преобразуется в ARGB с небольшой потерей точности. |
+| `timestamp_ms` | `int` | [in] Timestamp frame, в миллисекундах. Duration равна разности timestamps следующего и текущего frames, поэтому timestamps должны идти по неубыванию. |
+| `config` | `c.lmx_media_libwebp_readonly_struct_WebPConfig_b5ebbfbbf0` | [in] Encoding options; NULL выбирает defaults. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAdd ( WebPAnimEncoder * enc , struct WebPPicture * frame , int timestamp_ms , const struct WebPConfig * config )
@@ -544,15 +546,15 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAdd ( WebPAnimEncoder * enc , stru
 **Результат:** В случае ошибки возвращается false, и frame->error_code устанавливается соответствующим образом.
 В противном случае возвращает true.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderAdd`](../image.lm2#L62356):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderAdd(enc := input_enc; frame := input_frame; timestamp_ms := input_timestamp_ms; config := input_config)
+image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L485) · [mux.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L503)
+Источник: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L485) · [mux.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L503) · [mux.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L498) · [mux.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L491) · [mux.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L492) · [mux.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L494)
 
 
 <a id="method-capi_331ec3ec049d6de6"></a>
@@ -560,10 +562,10 @@ image\libwebp\WebPAnimEncoderAdd(enc := input_enc; frame := input_frame; timesta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Параметр исходного C-объявления. |
-| `webp_data` | `WebPData *` | Параметр исходного C-объявления. |
+| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, из которого собираются frames. |
+| `webp_data` | `@c.WebPData` | [out] Сформированный WebP bitstream. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc , WebPData * webp_data )
@@ -573,15 +575,15 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc ,
 
 **Результат:** Правда об успехе.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderAssemble`](../image.lm2#L62373):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderAssemble(enc := input_enc; webp_data := input_webp_data)
+image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L507) · [mux.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L516)
+Источник: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L507) · [mux.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L516) · [mux.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L512) · [mux.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L513)
 
 
 <a id="method-capi_77e7f4934113d429"></a>
@@ -589,9 +591,9 @@ image\libwebp\WebPAnimEncoderAssemble(enc := input_enc; webp_data := input_webp_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Параметр исходного C-объявления. |
+| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, который требуется удалить. |
 
 ```c
 WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )
@@ -601,15 +603,15 @@ WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderDelete`](../image.lm2#L62973):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderDelete(enc := input_enc)
+image\libwebp\WebPAnimEncoderDelete(input_enc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L529) · [mux.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L532)
+Источник: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L529) · [mux.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L532) · [mux.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L531)
 
 
 <a id="method-capi_dc7c09c5d15e6571"></a>
@@ -617,10 +619,10 @@ image\libwebp\WebPAnimEncoderDelete(enc := input_enc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Параметр исходного C-объявления. |
-| `fourcc` | `const char [ 4 ]` | Параметр исходного C-объявления. |
+| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, из которого удаляется chunk. |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderDeleteChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] )
@@ -632,15 +634,15 @@ WEBP_EXTERN WebPMuxError WebPAnimEncoderDeleteChunk ( WebPAnimEncoder * enc , co
 WEBP_MUX_NOT_FOUND - , если enc не содержит чанка с заданным fourcc.
 WEBP_MUX_OK - об успехе.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderDeleteChunk`](../image.lm2#L62335):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderDeleteChunk(enc := input_enc; fourcc := input_fourcc)
+image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L573) · [mux.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L582)
+Источник: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L573) · [mux.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L582) · [mux.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L575) · [mux.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L576)
 
 
 <a id="method-capi_47df5d34aefabc8f"></a>
@@ -648,11 +650,11 @@ image\libwebp\WebPAnimEncoderDeleteChunk(enc := input_enc; fourcc := input_fourc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `const WebPAnimEncoder *` | Параметр исходного C-объявления. |
-| `fourcc` | `const char [ 4 ]` | Параметр исходного C-объявления. |
-| `chunk_data` | `WebPData *` | Параметр исходного C-объявления. |
+| `enc` | `c.lmx_media_libwebp_readonly_WebPAnimEncoder_4449158e3a` | [in] Object, из которого извлекаются chunk data. |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
+| `chunk_data` | `@c.WebPData` | [out] Возвращаемые chunk data. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderGetChunk ( const WebPAnimEncoder * enc , const char fourcc [ 4 ] , WebPData * chunk_data )
@@ -664,15 +666,15 @@ WEBP_EXTERN WebPMuxError WebPAnimEncoderGetChunk ( const WebPAnimEncoder * enc ,
 WEBP_MUX_NOT_FOUND - , если enc не содержит чанка с заданным идентификатором.
 WEBP_MUX_OK - об успехе.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderGetChunk`](../image.lm2#L61225):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderGetChunk(enc := input_enc; fourcc := input_fourcc; chunk_data := input_chunk_data)
+image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L559) · [mux.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L570)
+Источник: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L559) · [mux.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L570) · [mux.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L565) · [mux.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L562) · [mux.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L563)
 
 
 <a id="method-capi_32e7b163ed690ccb"></a>
@@ -680,9 +682,9 @@ image\libwebp\WebPAnimEncoderGetChunk(enc := input_enc; fourcc := input_fourcc; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Параметр исходного C-объявления. |
+| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, из которого извлекается error string. |
 
 ```c
 WEBP_EXTERN const char * WebPAnimEncoderGetError ( WebPAnimEncoder * enc )
@@ -692,15 +694,15 @@ WEBP_EXTERN const char * WebPAnimEncoderGetError ( WebPAnimEncoder * enc )
 
 **Результат:** NULL, если 'enc' равен NULL. В противном случае возвращается string ошибки, если при последнем вызове 'enc' произошла ошибка, или пустая string, если последний вызов был успешным.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderGetError`](../image.lm2#L62964):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderGetError(enc := input_enc)
+image\libwebp\WebPAnimEncoderGetError(input_enc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L519) · [mux.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L527)
+Источник: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L519) · [mux.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L527) · [mux.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L523)
 
 
 <a id="method-capi_eddeea7843a4610a"></a>
@@ -708,11 +710,11 @@ image\libwebp\WebPAnimEncoderGetError(enc := input_enc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `enc_options` | `const WebPAnimEncoderOptions *` | Параметр исходного C-объявления. |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `enc_options` | `c.lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77` | [in] Encoding options; NULL выбирает defaults. |
 
 ```c
 static WEBP_INLINE WebPAnimEncoder * WebPAnimEncoderNew ( int width , int height , const WebPAnimEncoderOptions * enc_options )
@@ -723,15 +725,15 @@ static WEBP_INLINE WebPAnimEncoder * WebPAnimEncoderNew ( int width , int height
 **Результат:** pointer на вновь созданный object WebPAnimEncoder.
 Или NULL в случае ошибки memory.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderNew`](../image.lm2#L62236):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderNew(width := input_width; height := input_height; enc_options := input_enc_options)
+image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L471) · [mux.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L479)
+Источник: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L471) · [mux.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L479) · [mux.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L474)
 
 
 <a id="method-capi_d730e3cbc79234f2"></a>
@@ -739,12 +741,12 @@ image\libwebp\WebPAnimEncoderNew(width := input_width; height := input_height; e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const WebPAnimEncoderOptions *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77` | — |
+| `arg4` | `int` | — |
 
 ```c
 WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const WebPAnimEncoderOptions * , int )
@@ -754,10 +756,10 @@ WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const Web
 
 **Native result:** `WebPAnimEncoder *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderNewInternal`](../image.lm2#L62253):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderNewInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,9 +772,9 @@ image\libwebp\WebPAnimEncoderNewInternal(arg1 := input_arg1; arg2 := input_arg2;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc_options` | `WebPAnimEncoderOptions *` | Параметр исходного C-объявления. |
+| `enc_options` | `@c.WebPAnimEncoderOptions` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncoderOptions * enc_options )
@@ -782,10 +784,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncod
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderOptionsInit`](../image.lm2#L62986):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderOptionsInit(enc_options := input_enc_options)
+image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -798,10 +800,10 @@ image\libwebp\WebPAnimEncoderOptionsInit(enc_options := input_enc_options)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `WebPAnimEncoderOptions *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.WebPAnimEncoderOptions` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , int )
@@ -811,10 +813,10 @@ WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderOptionsInitInternal`](../image.lm2#L62299):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -827,12 +829,12 @@ image\libwebp\WebPAnimEncoderOptionsInitInternal(arg1 := input_arg1; arg2 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Параметр исходного C-объявления. |
-| `fourcc` | `const char [ 4 ]` | Параметр исходного C-объявления. |
-| `chunk_data` | `const WebPData *` | Параметр исходного C-объявления. |
-| `copy_data` | `int` | Параметр исходного C-объявления. |
+| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, к которому добавляется chunk. |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC указанного chunk, например ICCP, XMP или EXIF. |
+| `chunk_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] Chunk data, которые требуется добавить. |
+| `copy_data` | `int` | [in] Copy flag: 1 копирует данные в enc object, 0 сохраняет reference. Без копирования данные должны существовать до WebPAnimEncoderAssemble(). |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderSetChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )
@@ -854,15 +856,15 @@ chunk_data - (in)  данные фрагмента, которые необхо�
 WEBP_MUX_MEMORY_ERROR - on.
 WEBP_MUX_OK - об успехе.
 
-**Форма вызова:**
+**Форма вызова [`WebPAnimEncoderSetChunk`](../image.lm2#L62318):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderSetChunk(enc := input_enc; fourcc := input_fourcc; chunk_data := input_chunk_data; copy_data := input_copy_data)
+image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L534) · [mux.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L555)
+Источник: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L534) · [mux.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L555) · [mux.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L546) · [mux.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L547) · [mux.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L543) · [mux.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L544)
 
 
 <a id="method-capi_9f8553d3d6c17151"></a>
@@ -870,10 +872,10 @@ image\libwebp\WebPAnimEncoderSetChunk(enc := input_enc; fourcc := input_fourcc; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `background_rgb` | `uint32_t` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `background_rgb` | `c.uint32_t` | — |
 
 ```c
 WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rgb )
@@ -883,10 +885,10 @@ WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rg
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPBlendAlpha`](../image.lm2#L62748):**
 
 ```lm2
-image\libwebp\WebPBlendAlpha(picture := input_picture; background_rgb := input_background_rgb)
+image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,9 +901,9 @@ image\libwebp\WebPBlendAlpha(picture := input_picture; background_rgb := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
@@ -911,10 +913,10 @@ WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPCleanupTransparentArea`](../image.lm2#L63219):**
 
 ```lm2
-image\libwebp\WebPCleanupTransparentArea(picture := input_picture)
+image\libwebp\WebPCleanupTransparentArea(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -927,9 +929,9 @@ image\libwebp\WebPCleanupTransparentArea(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `WebPConfig *` | Параметр исходного C-объявления. |
+| `config` | `@c.WebPConfig` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )
@@ -939,10 +941,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPConfigInit`](../image.lm2#L63026):**
 
 ```lm2
-image\libwebp\WebPConfigInit(config := input_config)
+image\libwebp\WebPConfigInit(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -955,12 +957,12 @@ image\libwebp\WebPConfigInit(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `WebPConfig *` | Параметр исходного C-объявления. |
-| `arg2` | `WebPPreset` | Параметр исходного C-объявления. |
-| `arg3` | `float` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.WebPConfig` | — |
+| `arg2` | `c.WebPPreset` | — |
+| `arg3` | `float` | — |
+| `arg4` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPreset , float , int )
@@ -973,10 +975,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPrese
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPConfigInitInternal`](../image.lm2#L62407):**
 
 ```lm2
-image\libwebp\WebPConfigInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,10 +991,10 @@ image\libwebp\WebPConfigInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `WebPConfig *` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
+| `config` | `@c.WebPConfig` | — |
+| `level` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , int level )
@@ -1002,10 +1004,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , 
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPConfigLosslessPreset`](../image.lm2#L62423):**
 
 ```lm2
-image\libwebp\WebPConfigLosslessPreset(config := input_config; level := input_level)
+image\libwebp\WebPConfigLosslessPreset(input_config input_level)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,11 +1020,11 @@ image\libwebp\WebPConfigLosslessPreset(config := input_config; level := input_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `WebPConfig *` | Параметр исходного C-объявления. |
-| `preset` | `WebPPreset` | Параметр исходного C-объявления. |
-| `quality` | `float` | Параметр исходного C-объявления. |
+| `config` | `@c.WebPConfig` | — |
+| `preset` | `c.WebPPreset` | — |
+| `quality` | `float` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , WebPPreset preset , float quality )
@@ -1032,10 +1034,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , W
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPConfigPreset`](../image.lm2#L62390):**
 
 ```lm2
-image\libwebp\WebPConfigPreset(config := input_config; preset := input_preset; quality := input_quality)
+image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,9 +1050,9 @@ image\libwebp\WebPConfigPreset(config := input_config; preset := input_preset; q
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `webp_data` | `WebPData *` | Параметр исходного C-объявления. |
+| `webp_data` | `@c.WebPData` | — |
 
 ```c
 static WEBP_INLINE void WebPDataClear ( WebPData * webp_data )
@@ -1080,10 +1082,10 @@ int ExUtilInitCommandLineArguments(int argc, const char* argv[],
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`WebPDataClear`](../image.lm2#L63036):**
 
 ```lm2
-image\libwebp\WebPDataClear(webp_data := input_webp_data)
+image\libwebp\WebPDataClear(input_webp_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,10 +1098,10 @@ image\libwebp\WebPDataClear(webp_data := input_webp_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const WebPData *` | Параметр исходного C-объявления. |
-| `dst` | `WebPData *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `dst` | `@c.WebPData` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebPData * dst )
@@ -1109,10 +1111,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebP
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDataCopy`](../image.lm2#L61333):**
 
 ```lm2
-image\libwebp\WebPDataCopy(src := input_src; dst := input_dst)
+image\libwebp\WebPDataCopy(input_src input_dst)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,9 +1127,9 @@ image\libwebp\WebPDataCopy(src := input_src; dst := input_dst)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `webp_data` | `WebPData *` | Параметр исходного C-объявления. |
+| `webp_data` | `@c.WebPData` | — |
 
 ```c
 static WEBP_INLINE void WebPDataInit ( WebPData * webp_data )
@@ -1157,10 +1159,10 @@ void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`WebPDataInit`](../image.lm2#L63042):**
 
 ```lm2
-image\libwebp\WebPDataInit(webp_data := input_webp_data)
+image\libwebp\WebPDataInit(input_webp_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,11 +1175,11 @@ image\libwebp\WebPDataInit(webp_data := input_webp_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `config` | `WebPDecoderConfig *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `config` | `@c.WebPDecoderConfig` | — |
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )
@@ -1187,10 +1189,10 @@ WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size ,
 
 **Native result:** `VP8StatusCode`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecode`](../image.lm2#L61924):**
 
 ```lm2
-image\libwebp\WebPDecode(data := input_data; data_size := input_data_size; config := input_config)
+image\libwebp\WebPDecode(input_data input_data_size input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1203,12 +1205,12 @@ image\libwebp\WebPDecode(data := input_data; data_size := input_data_size; confi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1218,10 +1220,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , siz
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeARGB`](../image.lm2#L62097):**
 
 ```lm2
-image\libwebp\WebPDecodeARGB(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1234,13 +1236,13 @@ image\libwebp\WebPDecodeARGB(data := input_data; data_size := input_data_size; w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_buffer` | `uint8_t *` | Параметр исходного C-объявления. |
-| `output_buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_stride` | `int` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1248,10 +1250,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGBInto ( const uint8_t * data ,
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeARGBInto`](../image.lm2#L61993):**
 
 ```lm2
-image\libwebp\WebPDecodeARGBInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1266,12 +1268,12 @@ image\libwebp\WebPDecodeARGBInto(data := input_data; data_size := input_data_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1281,10 +1283,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeBGR`](../image.lm2#L62106):**
 
 ```lm2
-image\libwebp\WebPDecodeBGR(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1297,12 +1299,12 @@ image\libwebp\WebPDecodeBGR(data := input_data; data_size := input_data_size; wi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1312,10 +1314,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , siz
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeBGRA`](../image.lm2#L62115):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRA(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1328,13 +1330,13 @@ image\libwebp\WebPDecodeBGRA(data := input_data; data_size := input_data_size; w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_buffer` | `uint8_t *` | Параметр исходного C-объявления. |
-| `output_buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_stride` | `int` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1342,10 +1344,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRAInto ( const uint8_t * data ,
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeBGRAInto`](../image.lm2#L62002):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRAInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,13 +1362,13 @@ image\libwebp\WebPDecodeBGRAInto(data := input_data; data_size := input_data_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_buffer` | `uint8_t *` | Параметр исходного C-объявления. |
-| `output_buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_stride` | `int` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1374,10 +1376,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRInto ( const uint8_t * data , 
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeBGRInto`](../image.lm2#L62011):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1392,12 +1394,12 @@ image\libwebp\WebPDecodeBGRInto(data := input_data; data_size := input_data_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1407,10 +1409,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeRGB`](../image.lm2#L62125):**
 
 ```lm2
-image\libwebp\WebPDecodeRGB(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1423,12 +1425,12 @@ image\libwebp\WebPDecodeRGB(data := input_data; data_size := input_data_size; wi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1438,10 +1440,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , siz
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeRGBA`](../image.lm2#L62136):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBA(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1454,13 +1456,13 @@ image\libwebp\WebPDecodeRGBA(data := input_data; data_size := input_data_size; w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_buffer` | `uint8_t *` | Параметр исходного C-объявления. |
-| `output_buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_stride` | `int` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1470,10 +1472,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data ,
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeRGBAInto`](../image.lm2#L62023):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBAInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1486,13 +1488,13 @@ image\libwebp\WebPDecodeRGBAInto(data := input_data; data_size := input_data_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_buffer` | `uint8_t *` | Параметр исходного C-объявления. |
-| `output_buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_stride` | `int` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1502,10 +1504,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , 
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeRGBInto`](../image.lm2#L62033):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1518,16 +1520,16 @@ image\libwebp\WebPDecodeRGBInto(data := input_data; data_size := input_data_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `u` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `v` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `stride` | `int *` | Параметр исходного C-объявления. |
-| `uv_stride` | `int *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `u` | `@@c.uint8_t` | — |
+| `v` | `@@c.uint8_t` | — |
+| `stride` | `@int` | — |
+| `uv_stride` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size_t data_size , int * width , int * height , uint8_t * * u , uint8_t * * v , int * stride , int * uv_stride )
@@ -1537,10 +1539,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeYUV`](../image.lm2#L62061):**
 
 ```lm2
-image\libwebp\WebPDecodeYUV(data := input_data; data_size := input_data_size; width := input_width; height := input_height; u := input_u; v := input_v; stride := input_stride; uv_stride := input_uv_stride)
+image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1553,19 +1555,19 @@ image\libwebp\WebPDecodeYUV(data := input_data; data_size := input_data_size; wi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `luma` | `uint8_t *` | Параметр исходного C-объявления. |
-| `luma_size` | `size_t` | Параметр исходного C-объявления. |
-| `luma_stride` | `int` | Параметр исходного C-объявления. |
-| `u` | `uint8_t *` | Параметр исходного C-объявления. |
-| `u_size` | `size_t` | Параметр исходного C-объявления. |
-| `u_stride` | `int` | Параметр исходного C-объявления. |
-| `v` | `uint8_t *` | Параметр исходного C-объявления. |
-| `v_size` | `size_t` | Параметр исходного C-объявления. |
-| `v_stride` | `int` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `luma` | `@c.uint8_t` | — |
+| `luma_size` | `size_t` | — |
+| `luma_stride` | `int` | — |
+| `u` | `@c.uint8_t` | — |
+| `u_size` | `size_t` | — |
+| `u_stride` | `int` | — |
+| `v` | `@c.uint8_t` | — |
+| `v_size` | `size_t` | — |
+| `v_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUVInto ( const uint8_t * data , size_t data_size , uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )
@@ -1575,10 +1577,10 @@ WebPDecodeYUVInto() — это вариант WebPDecodeYUV(), который р
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDecodeYUVInto`](../image.lm2#L61975):**
 
 ```lm2
-image\libwebp\WebPDecodeYUVInto(data := input_data; data_size := input_data_size; luma := input_luma; luma_size := input_luma_size; luma_stride := input_luma_stride; u := input_u; u_size := input_u_size; u_stride := input_u_stride; v := input_v; v_size := input_v_size; v_stride := input_v_stride)
+image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1591,9 +1593,9 @@ image\libwebp\WebPDecodeYUVInto(data := input_data; data_size := input_data_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const WebPData *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * data )
@@ -1603,10 +1605,10 @@ WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * dat
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemux`](../image.lm2#L61090):**
 
 ```lm2
-image\libwebp\WebPDemux(data := input_data)
+image\libwebp\WebPDemux(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1619,9 +1621,9 @@ image\libwebp\WebPDemux(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `WebPDemuxer *` | Параметр исходного C-объявления. |
+| `dmux` | `@c.WebPDemuxer` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
@@ -1631,10 +1633,10 @@ WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxDelete`](../image.lm2#L63099):**
 
 ```lm2
-image\libwebp\WebPDemuxDelete(dmux := input_dmux)
+image\libwebp\WebPDemuxDelete(input_dmux)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1647,12 +1649,12 @@ image\libwebp\WebPDemuxDelete(dmux := input_dmux)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `const WebPDemuxer *` | Параметр исходного C-объявления. |
-| `fourcc` | `const char [ 4 ]` | Параметр исходного C-объявления. |
-| `chunk_number` | `int` | Параметр исходного C-объявления. |
-| `iter` | `WebPChunkIterator *` | Параметр исходного C-объявления. |
+| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | — |
+| `chunk_number` | `int` | — |
+| `iter` | `@c.WebPChunkIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , const char fourcc [ 4 ] , int chunk_number , WebPChunkIterator * iter )
@@ -1662,10 +1664,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , co
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxGetChunk`](../image.lm2#L61385):**
 
 ```lm2
-image\libwebp\WebPDemuxGetChunk(dmux := input_dmux; fourcc := input_fourcc; chunk_number := input_chunk_number; iter := input_iter)
+image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1678,11 +1680,11 @@ image\libwebp\WebPDemuxGetChunk(dmux := input_dmux; fourcc := input_fourcc; chun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `const WebPDemuxer *` | Параметр исходного C-объявления. |
-| `frame_number` | `int` | Параметр исходного C-объявления. |
-| `iter` | `WebPIterator *` | Параметр исходного C-объявления. |
+| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
+| `frame_number` | `int` | — |
+| `iter` | `@c.WebPIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , int frame_number , WebPIterator * iter )
@@ -1692,10 +1694,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , in
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxGetFrame`](../image.lm2#L61403):**
 
 ```lm2
-image\libwebp\WebPDemuxGetFrame(dmux := input_dmux; frame_number := input_frame_number; iter := input_iter)
+image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1708,10 +1710,10 @@ image\libwebp\WebPDemuxGetFrame(dmux := input_dmux; frame_number := input_frame_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `const WebPDemuxer *` | Параметр исходного C-объявления. |
-| `feature` | `WebPFormatFeature` | Параметр исходного C-объявления. |
+| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
+| `feature` | `c.WebPFormatFeature` | — |
 
 ```c
 WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeature feature )
@@ -1721,10 +1723,10 @@ WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeatur
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxGetI`](../image.lm2#L61365):**
 
 ```lm2
-image\libwebp\WebPDemuxGetI(dmux := input_dmux; feature := input_feature)
+image\libwebp\WebPDemuxGetI(input_dmux input_feature)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1737,12 +1739,12 @@ image\libwebp\WebPDemuxGetI(dmux := input_dmux; feature := input_feature)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const WebPData *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `WebPDemuxState *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `arg2` | `int` | — |
+| `arg3` | `@c.WebPDemuxState` | — |
+| `arg4` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , int , WebPDemuxState * , int )
@@ -1752,10 +1754,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , 
 
 **Native result:** `WEBP_NODISCARD WebPDemuxer *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxInternal`](../image.lm2#L61320):**
 
 ```lm2
-image\libwebp\WebPDemuxInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1768,9 +1770,9 @@ image\libwebp\WebPDemuxInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `WebPChunkIterator *` | Параметр исходного C-объявления. |
+| `iter` | `@c.WebPChunkIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )
@@ -1780,10 +1782,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxNextChunk`](../image.lm2#L62998):**
 
 ```lm2
-image\libwebp\WebPDemuxNextChunk(iter := input_iter)
+image\libwebp\WebPDemuxNextChunk(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1796,9 +1798,9 @@ image\libwebp\WebPDemuxNextChunk(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `WebPIterator *` | Параметр исходного C-объявления. |
+| `iter` | `@c.WebPIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )
@@ -1808,10 +1810,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxNextFrame`](../image.lm2#L63122):**
 
 ```lm2
-image\libwebp\WebPDemuxNextFrame(iter := input_iter)
+image\libwebp\WebPDemuxNextFrame(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1824,10 +1826,10 @@ image\libwebp\WebPDemuxNextFrame(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const WebPData *` | Параметр исходного C-объявления. |
-| `state` | `WebPDemuxState *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `state` | `@c.WebPDemuxState` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPData * data , WebPDemuxState * state )
@@ -1837,10 +1839,10 @@ WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPDat
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxPartial`](../image.lm2#L61349):**
 
 ```lm2
-image\libwebp\WebPDemuxPartial(data := input_data; state := input_state)
+image\libwebp\WebPDemuxPartial(input_data input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1853,9 +1855,9 @@ image\libwebp\WebPDemuxPartial(data := input_data; state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `WebPChunkIterator *` | Параметр исходного C-объявления. |
+| `iter` | `@c.WebPChunkIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevChunk ( WebPChunkIterator * iter )
@@ -1863,10 +1865,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevChunk ( WebPChunkIterator * iter )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxPrevChunk`](../image.lm2#L63003):**
 
 ```lm2
-image\libwebp\WebPDemuxPrevChunk(iter := input_iter)
+image\libwebp\WebPDemuxPrevChunk(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1881,9 +1883,9 @@ image\libwebp\WebPDemuxPrevChunk(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `WebPIterator *` | Параметр исходного C-объявления. |
+| `iter` | `@c.WebPIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevFrame ( WebPIterator * iter )
@@ -1891,10 +1893,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevFrame ( WebPIterator * iter )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxPrevFrame`](../image.lm2#L63127):**
 
 ```lm2
-image\libwebp\WebPDemuxPrevFrame(iter := input_iter)
+image\libwebp\WebPDemuxPrevFrame(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1909,9 +1911,9 @@ image\libwebp\WebPDemuxPrevFrame(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `WebPChunkIterator *` | Параметр исходного C-объявления. |
+| `iter` | `@c.WebPChunkIterator` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
@@ -1921,10 +1923,10 @@ WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxReleaseChunkIterator`](../image.lm2#L63013):**
 
 ```lm2
-image\libwebp\WebPDemuxReleaseChunkIterator(iter := input_iter)
+image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1937,9 +1939,9 @@ image\libwebp\WebPDemuxReleaseChunkIterator(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `WebPIterator *` | Параметр исходного C-объявления. |
+| `iter` | `@c.WebPIterator` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
@@ -1949,10 +1951,10 @@ WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPDemuxReleaseIterator`](../image.lm2#L63137):**
 
 ```lm2
-image\libwebp\WebPDemuxReleaseIterator(iter := input_iter)
+image\libwebp\WebPDemuxReleaseIterator(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,10 +1967,10 @@ image\libwebp\WebPDemuxReleaseIterator(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const WebPConfig *` | Параметр исходного C-объявления. |
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_media_libwebp_readonly_WebPConfig_1341dba2ea` | — |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPicture * picture )
@@ -1984,10 +1986,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPict
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncode`](../image.lm2#L61238):**
 
 ```lm2
-image\libwebp\WebPEncode(config := input_config; picture := input_picture)
+image\libwebp\WebPEncode(input_config input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2000,14 +2002,14 @@ image\libwebp\WebPEncode(config := input_config; picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgr` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `quality_factor` | `float` | Параметр исходного C-объявления. |
-| `output` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `quality_factor` | `float` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeBGR ( const uint8_t * bgr , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2015,10 +2017,10 @@ WEBP_EXTERN size_t WebPEncodeBGR ( const uint8_t * bgr , int width , int height 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncodeBGR`](../image.lm2#L61693):**
 
 ```lm2
-image\libwebp\WebPEncodeBGR(bgr := input_bgr; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2033,14 +2035,14 @@ image\libwebp\WebPEncodeBGR(bgr := input_bgr; width := input_width; height := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgra` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `quality_factor` | `float` | Параметр исходного C-объявления. |
-| `output` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `quality_factor` | `float` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeBGRA ( const uint8_t * bgra , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2048,10 +2050,10 @@ WEBP_EXTERN size_t WebPEncodeBGRA ( const uint8_t * bgra , int width , int heigh
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncodeBGRA`](../image.lm2#L61712):**
 
 ```lm2
-image\libwebp\WebPEncodeBGRA(bgra := input_bgra; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2066,13 +2068,13 @@ image\libwebp\WebPEncodeBGRA(bgra := input_bgra; width := input_width; height :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgr` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `output` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessBGR ( const uint8_t * bgr , int width , int height , int stride , uint8_t * * output )
@@ -2080,10 +2082,10 @@ WEBP_EXTERN size_t WebPEncodeLosslessBGR ( const uint8_t * bgr , int width , int
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncodeLosslessBGR`](../image.lm2#L61770):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessBGR(bgr := input_bgr; width := input_width; height := input_height; stride := input_stride; output := input_output)
+image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2098,13 +2100,13 @@ image\libwebp\WebPEncodeLosslessBGR(bgr := input_bgr; width := input_width; heig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgra` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `output` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessBGRA ( const uint8_t * bgra , int width , int height , int stride , uint8_t * * output )
@@ -2112,10 +2114,10 @@ WEBP_EXTERN size_t WebPEncodeLosslessBGRA ( const uint8_t * bgra , int width , i
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncodeLosslessBGRA`](../image.lm2#L61787):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessBGRA(bgra := input_bgra; width := input_width; height := input_height; stride := input_stride; output := input_output)
+image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2130,13 +2132,13 @@ image\libwebp\WebPEncodeLosslessBGRA(bgra := input_bgra; width := input_width; h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `output` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int height , int stride , uint8_t * * output )
@@ -2146,10 +2148,10 @@ WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncodeLosslessRGB`](../image.lm2#L61807):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessRGB(rgb := input_rgb; width := input_width; height := input_height; stride := input_stride; output := input_output)
+image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2162,13 +2164,13 @@ image\libwebp\WebPEncodeLosslessRGB(rgb := input_rgb; width := input_width; heig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `output` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessRGBA ( const uint8_t * rgba , int width , int height , int stride , uint8_t * * output )
@@ -2176,10 +2178,10 @@ WEBP_EXTERN size_t WebPEncodeLosslessRGBA ( const uint8_t * rgba , int width , i
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncodeLosslessRGBA`](../image.lm2#L61824):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessRGBA(rgba := input_rgba; width := input_width; height := input_height; stride := input_stride; output := input_output)
+image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2194,14 +2196,14 @@ image\libwebp\WebPEncodeLosslessRGBA(rgba := input_rgba; width := input_width; h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `quality_factor` | `float` | Параметр исходного C-объявления. |
-| `output` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `quality_factor` | `float` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2214,10 +2216,10 @@ WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncodeRGB`](../image.lm2#L61733):**
 
 ```lm2
-image\libwebp\WebPEncodeRGB(rgb := input_rgb; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2230,14 +2232,14 @@ image\libwebp\WebPEncodeRGB(rgb := input_rgb; width := input_width; height := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `quality_factor` | `float` | Параметр исходного C-объявления. |
-| `output` | `uint8_t * *` | Параметр исходного C-объявления. |
+| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `quality_factor` | `float` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeRGBA ( const uint8_t * rgba , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2245,10 +2247,10 @@ WEBP_EXTERN size_t WebPEncodeRGBA ( const uint8_t * rgba , int width , int heigh
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`WebPEncodeRGBA`](../image.lm2#L61752):**
 
 ```lm2
-image\libwebp\WebPEncodeRGBA(rgba := input_rgba; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2263,9 +2265,9 @@ image\libwebp\WebPEncodeRGBA(rgba := input_rgba; width := input_width; height :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
 
 ```c
 WEBP_EXTERN void WebPFree ( void * ptr )
@@ -2295,10 +2297,10 @@ void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`WebPFree`](../image.lm2#L62918):**
 
 ```lm2
-image\libwebp\WebPFree(ptr := input_ptr)
+image\libwebp\WebPFree(input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2311,9 +2313,9 @@ image\libwebp\WebPFree(ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `WebPDecBuffer *` | Параметр исходного C-объявления. |
+| `buffer` | `@c.WebPDecBuffer` | — |
 
 ```c
 WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
@@ -2323,10 +2325,10 @@ WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPFreeDecBuffer`](../image.lm2#L63064):**
 
 ```lm2
-image\libwebp\WebPFreeDecBuffer(buffer := input_buffer)
+image\libwebp\WebPFreeDecBuffer(input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2377,7 +2379,7 @@ image\libwebp\WebPGetDecoderVersion()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 67072. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`WebPGetDecoderVersion`](../image.lm2#L62889):**
 
 ```lm2
 image\libwebp\WebPGetDecoderVersion()
@@ -2405,7 +2407,7 @@ WEBP_EXTERN int WebPGetDemuxVersion ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPGetDemuxVersion`](../image.lm2#L62895):**
 
 ```lm2
 image\libwebp\WebPGetDemuxVersion()
@@ -2431,7 +2433,7 @@ WEBP_EXTERN int WebPGetEncoderVersion ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPGetEncoderVersion`](../image.lm2#L62902):**
 
 ```lm2
 image\libwebp\WebPGetEncoderVersion()
@@ -2447,11 +2449,11 @@ image\libwebp\WebPGetEncoderVersion()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `features` | `WebPBitstreamFeatures *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `features` | `@c.WebPBitstreamFeatures` | — |
 
 ```c
 static WEBP_INLINE VP8StatusCode WebPGetFeatures ( const uint8_t * data , size_t data_size , WebPBitstreamFeatures * features )
@@ -2481,10 +2483,10 @@ static WebPInfoStatus ProcessImageChunk(const ChunkData* const chunk_data,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPGetFeatures`](../image.lm2#L61907):**
 
 ```lm2
-image\libwebp\WebPGetFeatures(data := input_data; data_size := input_data_size; features := input_features)
+image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2497,12 +2499,12 @@ image\libwebp\WebPGetFeatures(data := input_data; data_size := input_data_size; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `arg2` | `size_t` | Параметр исходного C-объявления. |
-| `arg3` | `WebPBitstreamFeatures *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `@c.WebPBitstreamFeatures` | — |
+| `arg4` | `int` | — |
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , WebPBitstreamFeatures * , int )
@@ -2512,10 +2514,10 @@ WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , W
 
 **Native result:** `VP8StatusCode`.
 
-**Форма вызова:**
+**Форма вызова [`WebPGetFeaturesInternal`](../image.lm2#L61889):**
 
 ```lm2
-image\libwebp\WebPGetFeaturesInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2528,12 +2530,12 @@ image\libwebp\WebPGetFeaturesInternal(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -2545,10 +2547,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPGetInfo`](../image.lm2#L62081):**
 
 ```lm2
-image\libwebp\WebPGetInfo(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2593,7 +2595,7 @@ WEBP_EXTERN int WebPGetMuxVersion ( void )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPGetMuxVersion`](../image.lm2#L62908):**
 
 ```lm2
 image\libwebp\WebPGetMuxVersion()
@@ -2609,11 +2611,11 @@ image\libwebp\WebPGetMuxVersion()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `WebPIDecoder *` | Параметр исходного C-объявления. |
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
+| `idec` | `@c.WebPIDecoder` | — |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )
@@ -2623,10 +2625,10 @@ WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * da
 
 **Native result:** `VP8StatusCode`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIAppend`](../image.lm2#L62465):**
 
 ```lm2
-image\libwebp\WebPIAppend(idec := input_idec; data := input_data; data_size := input_data_size)
+image\libwebp\WebPIAppend(input_idec input_data input_data_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2639,13 +2641,13 @@ image\libwebp\WebPIAppend(idec := input_idec; data := input_data; data_size := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `const WebPIDecoder *` | Параметр исходного C-объявления. |
-| `last_y` | `int *` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `stride` | `int *` | Параметр исходного C-объявления. |
+| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `last_y` | `@int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `stride` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec , int * last_y , int * width , int * height , int * stride )
@@ -2655,10 +2657,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec 
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIDecGetRGB`](../image.lm2#L61425):**
 
 ```lm2
-image\libwebp\WebPIDecGetRGB(idec := input_idec; last_y := input_last_y; width := input_width; height := input_height; stride := input_stride)
+image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,16 +2673,16 @@ image\libwebp\WebPIDecGetRGB(idec := input_idec; last_y := input_last_y; width :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `const WebPIDecoder *` | Параметр исходного C-объявления. |
-| `last_y` | `int *` | Параметр исходного C-объявления. |
-| `u` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `v` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `stride` | `int *` | Параметр исходного C-объявления. |
-| `uv_stride` | `int *` | Параметр исходного C-объявления. |
+| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `last_y` | `@int` | — |
+| `u` | `@@c.uint8_t` | — |
+| `v` | `@@c.uint8_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `stride` | `@int` | — |
+| `uv_stride` | `@int` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , int * width , int * height , int * stride , int * uv_stride )
@@ -2690,10 +2692,10 @@ WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder 
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIDecGetYUV`](../image.lm2#L61502):**
 
 ```lm2
-image\libwebp\WebPIDecGetYUV(idec := input_idec; last_y := input_last_y; u := input_u; v := input_v; width := input_width; height := input_height; stride := input_stride; uv_stride := input_uv_stride)
+image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2706,18 +2708,18 @@ image\libwebp\WebPIDecGetYUV(idec := input_idec; last_y := input_last_y; u := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `const WebPIDecoder *` | Параметр исходного C-объявления. |
-| `last_y` | `int *` | Параметр исходного C-объявления. |
-| `u` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `v` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `a` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `stride` | `int *` | Параметр исходного C-объявления. |
-| `uv_stride` | `int *` | Параметр исходного C-объявления. |
-| `a_stride` | `int *` | Параметр исходного C-объявления. |
+| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `last_y` | `@int` | — |
+| `u` | `@@c.uint8_t` | — |
+| `v` | `@@c.uint8_t` | — |
+| `a` | `@@c.uint8_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `stride` | `@int` | — |
+| `uv_stride` | `@int` | — |
+| `a_stride` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , uint8_t * * a , int * width , int * height , int * stride , int * uv_stride , int * a_stride )
@@ -2727,10 +2729,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIDecGetYUVA`](../image.lm2#L61476):**
 
 ```lm2
-image\libwebp\WebPIDecGetYUVA(idec := input_idec; last_y := input_last_y; u := input_u; v := input_v; a := input_a; width := input_width; height := input_height; stride := input_stride; uv_stride := input_uv_stride; a_stride := input_a_stride)
+image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2743,11 +2745,11 @@ image\libwebp\WebPIDecGetYUVA(idec := input_idec; last_y := input_last_y; u := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `config` | `WebPDecoderConfig *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `config` | `@c.WebPDecoderConfig` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )
@@ -2757,10 +2759,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , s
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIDecode`](../image.lm2#L61941):**
 
 ```lm2
-image\libwebp\WebPIDecode(data := input_data; data_size := input_data_size; config := input_config)
+image\libwebp\WebPIDecode(input_data input_data_size input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2773,13 +2775,13 @@ image\libwebp\WebPIDecode(data := input_data; data_size := input_data_size; conf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `const WebPIDecoder *` | Параметр исходного C-объявления. |
-| `left` | `int *` | Параметр исходного C-объявления. |
-| `top` | `int *` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
+| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `left` | `@int` | — |
+| `top` | `@int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPIDecoder * idec , int * left , int * top , int * width , int * height )
@@ -2789,10 +2791,10 @@ WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPID
 
 **Native result:** `WEBP_NODISCARD const WebPDecBuffer *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIDecodedArea`](../image.lm2#L61446):**
 
 ```lm2
-image\libwebp\WebPIDecodedArea(idec := input_idec; left := input_left; top := input_top; width := input_width; height := input_height)
+image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2805,9 +2807,9 @@ image\libwebp\WebPIDecodedArea(idec := input_idec; left := input_left; top := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `WebPIDecoder *` | Параметр исходного C-объявления. |
+| `idec` | `@c.WebPIDecoder` | — |
 
 ```c
 WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
@@ -2817,10 +2819,10 @@ WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIDelete`](../image.lm2#L63110):**
 
 ```lm2
-image\libwebp\WebPIDelete(idec := input_idec)
+image\libwebp\WebPIDelete(input_idec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2833,9 +2835,9 @@ image\libwebp\WebPIDelete(idec := input_idec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_buffer` | `WebPDecBuffer *` | Параметр исходного C-объявления. |
+| `output_buffer` | `@c.WebPDecBuffer` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * output_buffer )
@@ -2847,10 +2849,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * outp
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPINewDecoder`](../image.lm2#L63077):**
 
 ```lm2
-image\libwebp\WebPINewDecoder(output_buffer := input_output_buffer)
+image\libwebp\WebPINewDecoder(input_output_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2863,12 +2865,12 @@ image\libwebp\WebPINewDecoder(output_buffer := input_output_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `csp` | `WEBP_CSP_MODE` | Параметр исходного C-объявления. |
-| `output_buffer` | `uint8_t *` | Параметр исходного C-объявления. |
-| `output_buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_stride` | `int` | Параметр исходного C-объявления. |
+| `csp` | `c.WEBP_CSP_MODE` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -2880,10 +2882,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPINewRGB`](../image.lm2#L61149):**
 
 ```lm2
-image\libwebp\WebPINewRGB(csp := input_csp; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2896,17 +2898,17 @@ image\libwebp\WebPINewRGB(csp := input_csp; output_buffer := input_output_buffer
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `luma` | `uint8_t *` | Параметр исходного C-объявления. |
-| `luma_size` | `size_t` | Параметр исходного C-объявления. |
-| `luma_stride` | `int` | Параметр исходного C-объявления. |
-| `u` | `uint8_t *` | Параметр исходного C-объявления. |
-| `u_size` | `size_t` | Параметр исходного C-объявления. |
-| `u_stride` | `int` | Параметр исходного C-объявления. |
-| `v` | `uint8_t *` | Параметр исходного C-объявления. |
-| `v_size` | `size_t` | Параметр исходного C-объявления. |
-| `v_stride` | `int` | Параметр исходного C-объявления. |
+| `luma` | `@c.uint8_t` | — |
+| `luma_size` | `size_t` | — |
+| `luma_stride` | `int` | — |
+| `u` | `@c.uint8_t` | — |
+| `u_size` | `size_t` | — |
+| `u_stride` | `int` | — |
+| `v` | `@c.uint8_t` | — |
+| `v_size` | `size_t` | — |
+| `v_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )
@@ -2916,10 +2918,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t 
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPINewYUV`](../image.lm2#L62862):**
 
 ```lm2
-image\libwebp\WebPINewYUV(luma := input_luma; luma_size := input_luma_size; luma_stride := input_luma_stride; u := input_u; u_size := input_u_size; u_stride := input_u_stride; v := input_v; v_size := input_v_size; v_stride := input_v_stride)
+image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2932,20 +2934,20 @@ image\libwebp\WebPINewYUV(luma := input_luma; luma_size := input_luma_size; luma
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `luma` | `uint8_t *` | Параметр исходного C-объявления. |
-| `luma_size` | `size_t` | Параметр исходного C-объявления. |
-| `luma_stride` | `int` | Параметр исходного C-объявления. |
-| `u` | `uint8_t *` | Параметр исходного C-объявления. |
-| `u_size` | `size_t` | Параметр исходного C-объявления. |
-| `u_stride` | `int` | Параметр исходного C-объявления. |
-| `v` | `uint8_t *` | Параметр исходного C-объявления. |
-| `v_size` | `size_t` | Параметр исходного C-объявления. |
-| `v_stride` | `int` | Параметр исходного C-объявления. |
-| `a` | `uint8_t *` | Параметр исходного C-объявления. |
-| `a_size` | `size_t` | Параметр исходного C-объявления. |
-| `a_stride` | `int` | Параметр исходного C-объявления. |
+| `luma` | `@c.uint8_t` | — |
+| `luma_size` | `size_t` | — |
+| `luma_stride` | `int` | — |
+| `u` | `@c.uint8_t` | — |
+| `u_size` | `size_t` | — |
+| `u_stride` | `int` | — |
+| `v` | `@c.uint8_t` | — |
+| `v_size` | `size_t` | — |
+| `v_stride` | `int` | — |
+| `a` | `@c.uint8_t` | — |
+| `a_size` | `size_t` | — |
+| `a_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride , uint8_t * a , size_t a_size , int a_stride )
@@ -2955,10 +2957,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPINewYUVA`](../image.lm2#L62835):**
 
 ```lm2
-image\libwebp\WebPINewYUVA(luma := input_luma; luma_size := input_luma_size; luma_stride := input_luma_stride; u := input_u; u_size := input_u_size; u_stride := input_u_stride; v := input_v; v_size := input_v_size; v_stride := input_v_stride; a := input_a; a_size := input_a_size; a_stride := input_a_stride)
+image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2971,11 +2973,11 @@ image\libwebp\WebPINewYUVA(luma := input_luma; luma_size := input_luma_size; lum
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `WebPIDecoder *` | Параметр исходного C-объявления. |
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
+| `idec` | `@c.WebPIDecoder` | — |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )
@@ -2985,10 +2987,10 @@ WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * da
 
 **Native result:** `VP8StatusCode`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIUpdate`](../image.lm2#L62475):**
 
 ```lm2
-image\libwebp\WebPIUpdate(idec := input_idec; data := input_data; data_size := input_data_size)
+image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3001,9 +3003,9 @@ image\libwebp\WebPIUpdate(idec := input_idec; data := input_data; data_size := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `WebPDecBuffer *` | Параметр исходного C-объявления. |
+| `buffer` | `@c.WebPDecBuffer` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer )
@@ -3013,10 +3015,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPInitDecBuffer`](../image.lm2#L63054):**
 
 ```lm2
-image\libwebp\WebPInitDecBuffer(buffer := input_buffer)
+image\libwebp\WebPInitDecBuffer(input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3029,10 +3031,10 @@ image\libwebp\WebPInitDecBuffer(buffer := input_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `WebPDecBuffer *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.WebPDecBuffer` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int )
@@ -3044,10 +3046,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPInitDecBufferInternal`](../image.lm2#L62436):**
 
 ```lm2
-image\libwebp\WebPInitDecBufferInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3060,9 +3062,9 @@ image\libwebp\WebPInitDecBufferInternal(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `WebPDecoderConfig *` | Параметр исходного C-объявления. |
+| `config` | `@c.WebPDecoderConfig` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig * config )
@@ -3072,10 +3074,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig 
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPInitDecoderConfig`](../image.lm2#L63089):**
 
 ```lm2
-image\libwebp\WebPInitDecoderConfig(config := input_config)
+image\libwebp\WebPInitDecoderConfig(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3088,10 +3090,10 @@ image\libwebp\WebPInitDecoderConfig(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `WebPDecoderConfig *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.WebPDecoderConfig` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig * , int )
@@ -3103,10 +3105,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPInitDecoderConfigInternal`](../image.lm2#L62449):**
 
 ```lm2
-image\libwebp\WebPInitDecoderConfigInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3119,9 +3121,9 @@ image\libwebp\WebPInitDecoderConfigInternal(arg1 := input_arg1; arg2 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | Параметр исходного C-объявления. |
+| `mode` | `c.WEBP_CSP_MODE` | — |
 
 ```c
 static WEBP_INLINE int WebPIsAlphaMode ( WEBP_CSP_MODE mode )
@@ -3129,10 +3131,10 @@ static WEBP_INLINE int WebPIsAlphaMode ( WEBP_CSP_MODE mode )
 
 **Native result:** `WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIsAlphaMode`](../image.lm2#L61032):**
 
 ```lm2
-image\libwebp\WebPIsAlphaMode(mode := input_mode)
+image\libwebp\WebPIsAlphaMode(input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3147,9 +3149,9 @@ image\libwebp\WebPIsAlphaMode(mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | Параметр исходного C-объявления. |
+| `mode` | `c.WEBP_CSP_MODE` | — |
 
 ```c
 static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )
@@ -3159,10 +3161,10 @@ static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )
 
 **Native result:** `WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIsPremultipliedMode`](../image.lm2#L61038):**
 
 ```lm2
-image\libwebp\WebPIsPremultipliedMode(mode := input_mode)
+image\libwebp\WebPIsPremultipliedMode(input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3175,9 +3177,9 @@ image\libwebp\WebPIsPremultipliedMode(mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | Параметр исходного C-объявления. |
+| `mode` | `c.WEBP_CSP_MODE` | — |
 
 ```c
 static WEBP_INLINE int WebPIsRGBMode ( WEBP_CSP_MODE mode )
@@ -3185,10 +3187,10 @@ static WEBP_INLINE int WebPIsRGBMode ( WEBP_CSP_MODE mode )
 
 **Native result:** `WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPIsRGBMode`](../image.lm2#L61043):**
 
 ```lm2
-image\libwebp\WebPIsRGBMode(mode := input_mode)
+image\libwebp\WebPIsRGBMode(input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3203,9 +3205,9 @@ image\libwebp\WebPIsRGBMode(mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `size` | `size_t` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN void * WebPMalloc ( size_t size )
@@ -3237,10 +3239,10 @@ for (cur = strtok((char*)args->argv_data.bytes, sep);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`WebPMalloc`](../image.lm2#L63239):**
 
 ```lm2
-image\libwebp\WebPMalloc(size := input_size)
+image\libwebp\WebPMalloc(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3253,11 +3255,11 @@ image\libwebp\WebPMalloc(size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `picture` | `const WebPPicture *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t data_size , const WebPPicture * picture )
@@ -3267,10 +3269,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t d
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPMemoryWrite`](../image.lm2#L61872):**
 
 ```lm2
-image\libwebp\WebPMemoryWrite(data := input_data; data_size := input_data_size; picture := input_picture)
+image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3283,9 +3285,9 @@ image\libwebp\WebPMemoryWrite(data := input_data; data_size := input_data_size; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `WebPMemoryWriter *` | Параметр исходного C-объявления. |
+| `writer` | `@c.WebPMemoryWriter` | — |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
@@ -3295,10 +3297,10 @@ WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPMemoryWriterClear`](../image.lm2#L63147):**
 
 ```lm2
-image\libwebp\WebPMemoryWriterClear(writer := input_writer)
+image\libwebp\WebPMemoryWriterClear(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3311,9 +3313,9 @@ image\libwebp\WebPMemoryWriterClear(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `WebPMemoryWriter *` | Параметр исходного C-объявления. |
+| `writer` | `@c.WebPMemoryWriter` | — |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
@@ -3326,10 +3328,10 @@ WebPMemoryWriter: запись в memory.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPMemoryWriterInit`](../image.lm2#L63153):**
 
 ```lm2
-image\libwebp\WebPMemoryWriterInit(writer := input_writer)
+image\libwebp\WebPMemoryWriterInit(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3342,10 +3344,10 @@ image\libwebp\WebPMemoryWriterInit(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
-| `assembled_data` | `WebPData *` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in,out] Object, chunks которого требуется собрать. |
+| `assembled_data` | `@c.WebPData` | [out] Собранные WebP data. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxAssemble ( WebPMux * mux , WebPData * assembled_data )
@@ -3378,15 +3380,15 @@ static int WriteWebP(WebPMux* const mux, const char* filename) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxAssemble`](../image.lm2#L62618):**
 
 ```lm2
-image\libwebp\WebPMuxAssemble(mux := input_mux; assembled_data := input_assembled_data)
+image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401) · [webpmux.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L434)
+Источник: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401) · [webpmux.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L434) · [mux.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L395) · [mux.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L394)
 
 
 <a id="method-capi_4e495e7a65bdb14b"></a>
@@ -3394,10 +3396,10 @@ image\libwebp\WebPMuxAssemble(mux := input_mux; assembled_data := input_assemble
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitstream` | `const WebPData *` | Параметр исходного C-объявления. |
-| `copy_data` | `int` | Параметр исходного C-объявления. |
+| `bitstream` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] Bitstream data в формате WebP RIFF. |
+| `copy_data` | `int` | [in] Copy flag: 1 копирует данные в mux object, 0 сохраняет reference. Без копирования данные должны существовать всё время жизни mux object. |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPMux * WebPMuxCreate ( const WebPData * bitstream , int copy_data )
@@ -3428,15 +3430,15 @@ static int CreateMux(const char* const filename, WebPMux** mux) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxCreate`](../image.lm2#L61287):**
 
 ```lm2
-image\libwebp\WebPMuxCreate(bitstream := input_bitstream; copy_data := input_copy_data)
+image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140) · [webpmux.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L403)
+Источник: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140) · [webpmux.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L403) · [mux.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L132) · [mux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L133)
 
 
 <a id="method-capi_c67f2c99f5ae8dc2"></a>
@@ -3444,11 +3446,11 @@ image\libwebp\WebPMuxCreate(bitstream := input_bitstream; copy_data := input_cop
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const WebPData *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `arg2` | `int` | — |
+| `arg3` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , int , int )
@@ -3458,10 +3460,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , 
 
 **Native result:** `WEBP_NODISCARD WebPMux *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxCreateInternal`](../image.lm2#L61303):**
 
 ```lm2
-image\libwebp\WebPMuxCreateInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3474,9 +3476,9 @@ image\libwebp\WebPMuxCreateInternal(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in,out] Object, который требуется удалить. |
 
 ```c
 WEBP_EXTERN void WebPMuxDelete ( WebPMux * mux )
@@ -3506,15 +3508,15 @@ static int ParseFrameArgs(const char* args, WebPMuxFrameInfo* const info) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxDelete`](../image.lm2#L63163):**
 
 ```lm2
-image\libwebp\WebPMuxDelete(mux := input_mux)
+image\libwebp\WebPMuxDelete(input_mux)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121) · [webpmux.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L478)
+Источник: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121) · [webpmux.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L478) · [mux.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L120)
 
 
 <a id="method-capi_7b617a39a3d0712a"></a>
@@ -3522,10 +3524,10 @@ image\libwebp\WebPMuxDelete(mux := input_mux)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
-| `fourcc` | `const char [ 4 ]` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in,out] Object, из которого удаляется chunk. |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxDeleteChunk ( WebPMux * mux , const char fourcc [ 4 ] )
@@ -3559,15 +3561,15 @@ case ACTION_STRIP: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxDeleteChunk`](../image.lm2#L62548):**
 
 ```lm2
-image\libwebp\WebPMuxDeleteChunk(mux := input_mux; fourcc := input_fourcc)
+image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188) · [mux.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L198) · [webpmux.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1213)
+Источник: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188) · [mux.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L198) · [webpmux.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1213) · [mux.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L191) · [mux.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L190)
 
 
 <a id="method-capi_b1f340c9d7d08b34"></a>
@@ -3575,10 +3577,10 @@ image\libwebp\WebPMuxDeleteChunk(mux := input_mux; fourcc := input_fourcc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
-| `nth` | `uint32_t` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in,out] Object, из которого удаляется frame. |
+| `nth` | `c.uint32_t` | [in] Position удаляемого frame. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxDeleteFrame ( WebPMux * mux , uint32_t nth )
@@ -3590,15 +3592,15 @@ WEBP_EXTERN WebPMuxError WebPMuxDeleteFrame ( WebPMux * mux , uint32_t nth )
 WEBP_MUX_NOT_FOUND - . Если перед удалением в object мультиплексирования меньше n-ных frame.
 WEBP_MUX_OK - об успехе.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxDeleteFrame`](../image.lm2#L62583):**
 
 ```lm2
-image\libwebp\WebPMuxDeleteFrame(mux := input_mux; nth := input_nth)
+image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L275) · [mux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L285)
+Источник: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L275) · [mux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L285) · [mux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L278) · [mux.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L279)
 
 
 <a id="method-capi_0d295b5817b0c8a5"></a>
@@ -3606,10 +3608,10 @@ image\libwebp\WebPMuxDeleteFrame(mux := input_mux; nth := input_nth)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `const WebPMux *` | Параметр исходного C-объявления. |
-| `params` | `WebPMuxAnimParams *` | Параметр исходного C-объявления. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются animation parameters. |
+| `params` | `@c.WebPMuxAnimParams` | [out] Animation parameters, извлечённые из ANIM chunk. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetAnimationParams ( const WebPMux * mux , WebPMuxAnimParams * params )
@@ -3641,15 +3643,15 @@ assert(err == WEBP_MUX_OK);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxGetAnimationParams`](../image.lm2#L61577):**
 
 ```lm2
-image\libwebp\WebPMuxGetAnimationParams(mux := input_mux; params := input_params)
+image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320) · [webpmux.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L223)
+Источник: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320) · [webpmux.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L223) · [mux.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L314) · [mux.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L315)
 
 
 <a id="method-capi_2e8cb8d63b3f2d90"></a>
@@ -3657,11 +3659,11 @@ image\libwebp\WebPMuxGetAnimationParams(mux := input_mux; params := input_params
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `const WebPMux *` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекается canvas size. |
+| `width` | `@int` | [out] Ширина canvas. |
+| `height` | `@int` | [out] Высота canvas. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetCanvasSize ( const WebPMux * mux , int * width , int * height )
@@ -3693,15 +3695,15 @@ static WebPMuxError DisplayInfo(const WebPMux* mux) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxGetCanvasSize`](../image.lm2#L61614):**
 
 ```lm2
-image\libwebp\WebPMuxGetCanvasSize(mux := input_mux; width := input_width; height := input_height)
+image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356) · [webpmux.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L196)
+Источник: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356) · [webpmux.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L196) · [mux.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L351) · [mux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L349) · [mux.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L350)
 
 
 <a id="method-capi_52e3cd93051553c8"></a>
@@ -3709,11 +3711,11 @@ image\libwebp\WebPMuxGetCanvasSize(mux := input_mux; width := input_width; heigh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `const WebPMux *` | Параметр исходного C-объявления. |
-| `fourcc` | `const char [ 4 ]` | Параметр исходного C-объявления. |
-| `chunk_data` | `WebPData *` | Параметр исходного C-объявления. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются chunk data. |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
+| `chunk_data` | `@c.WebPData` | [out] Возвращаемые chunk data. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetChunk ( const WebPMux * mux , const char fourcc [ 4 ] , WebPData * chunk_data )
@@ -3745,15 +3747,15 @@ if (flag & EXIF_FLAG) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxGetChunk`](../image.lm2#L61540):**
 
 ```lm2
-image\libwebp\WebPMuxGetChunk(mux := input_mux; fourcc := input_fourcc; chunk_data := input_chunk_data)
+image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185) · [webpmux.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L270)
+Источник: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185) · [webpmux.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L270) · [mux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L179) · [mux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L177) · [mux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L176)
 
 
 <a id="method-capi_8f8c59b620975263"></a>
@@ -3761,10 +3763,10 @@ image\libwebp\WebPMuxGetChunk(mux := input_mux; fourcc := input_fourcc; chunk_da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `const WebPMux *` | Параметр исходного C-объявления. |
-| `flags` | `uint32_t *` | Параметр исходного C-объявления. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются features. |
+| `flags` | `@c.uint32_t` | [out] Bitwise OR flags присутствующих features mux object; отдельные flags проверяются через enum WebPFeatureFlags. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetFeatures ( const WebPMux * mux , uint32_t * flags )
@@ -3796,15 +3798,15 @@ if (flag == 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxGetFeatures`](../image.lm2#L61595):**
 
 ```lm2
-image\libwebp\WebPMuxGetFeatures(mux := input_mux; flags := input_flags)
+image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372) · [webpmux.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L200)
+Источник: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372) · [webpmux.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L200) · [mux.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L365) · [mux.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L364)
 
 
 <a id="method-capi_546caf516e3a1cb7"></a>
@@ -3812,11 +3814,11 @@ image\libwebp\WebPMuxGetFeatures(mux := input_mux; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `const WebPMux *` | Параметр исходного C-объявления. |
-| `nth` | `uint32_t` | Параметр исходного C-объявления. |
-| `frame` | `WebPMuxFrameInfo *` | Параметр исходного C-объявления. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются сведения. |
+| `nth` | `c.uint32_t` | [in] Index frame в mux object. |
+| `frame` | `@c.WebPMuxFrameInfo` | [out] Данные возвращаемого frame. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetFrame ( const WebPMux * mux , uint32_t nth , WebPMuxFrameInfo * frame )
@@ -3850,15 +3852,15 @@ for (i = 1; i <= nFrames; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxGetFrame`](../image.lm2#L61561):**
 
 ```lm2
-image\libwebp\WebPMuxGetFrame(mux := input_mux; nth := input_nth; frame := input_frame)
+image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272) · [webpmux.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L239)
+Источник: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272) · [webpmux.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L239) · [mux.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L265) · [mux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L263) · [mux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L264)
 
 
 <a id="method-capi_98e2050dd796478f"></a>
@@ -3897,7 +3899,7 @@ static WebPMux* DuplicateMuxHeader(const WebPMux* const mux) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxNew`](../image.lm2#L62873):**
 
 ```lm2
 image\libwebp\WebPMuxNew()
@@ -3913,11 +3915,11 @@ image\libwebp\WebPMuxNew()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `const WebPMux *` | Параметр исходного C-объявления. |
-| `id` | `WebPChunkId` | Параметр исходного C-объявления. |
-| `num_elements` | `int *` | Параметр исходного C-объявления. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются сведения. |
+| `id` | `c.WebPChunkId` | [in] Chunk ID, определяющий тип chunk. |
+| `num_elements` | `@int` | [out] Число chunks с заданным chunk ID. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxNumChunks ( const WebPMux * mux , WebPChunkId id , int * num_elements )
@@ -3948,15 +3950,15 @@ if (nFrames > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxNumChunks`](../image.lm2#L61520):**
 
 ```lm2
-image\libwebp\WebPMuxNumChunks(mux := input_mux; id := input_id; num_elements := input_num_elements)
+image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383) · [webpmux.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L228)
+Источник: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383) · [webpmux.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L228) · [mux.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L378) · [mux.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L377) · [mux.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L379)
 
 
 <a id="method-capi_b86c576fa2d14c62"></a>
@@ -3964,11 +3966,11 @@ image\libwebp\WebPMuxNumChunks(mux := input_mux; id := input_id; num_elements :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
-| `frame` | `const WebPMuxFrameInfo *` | Параметр исходного C-объявления. |
-| `copy_data` | `int` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in,out] Object, к которому добавляется frame. |
+| `frame` | `c.lmx_media_libwebp_readonly_WebPMuxFrameInfo_4b899cb3cd` | [in] Frame data. |
+| `copy_data` | `int` | [in] Copy flag: 1 копирует данные в mux object, 0 сохраняет reference. Без копирования данные должны существовать до WebPMuxAssemble(). |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxPushFrame ( WebPMux * mux , const WebPMuxFrameInfo * frame , int copy_data )
@@ -4000,15 +4002,15 @@ WEBP_MUX_OK - об успехе.
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxPushFrame`](../image.lm2#L62531):**
 
 ```lm2
-image\libwebp\WebPMuxPushFrame(mux := input_mux; frame := input_frame; copy_data := input_copy_data)
+image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254) · [webpmux.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1031)
+Источник: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254) · [webpmux.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1031) · [mux.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L245) · [mux.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L244) · [mux.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L243)
 
 
 <a id="method-capi_e2f8107d9aa69ed5"></a>
@@ -4016,10 +4018,10 @@ image\libwebp\WebPMuxPushFrame(mux := input_mux; frame := input_frame; copy_data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
-| `params` | `const WebPMuxAnimParams *` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in,out] Object, в котором устанавливается или добавляется ANIM chunk. |
+| `params` | `c.lmx_media_libwebp_readonly_WebPMuxAnimParams_f327bb5bae` | [in] Animation parameters. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetAnimationParams ( WebPMux * mux , const WebPMuxAnimParams * params )
@@ -4051,15 +4053,15 @@ if (err == WEBP_MUX_OK) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxSetAnimationParams`](../image.lm2#L62511):**
 
 ```lm2
-image\libwebp\WebPMuxSetAnimationParams(mux := input_mux; params := input_params)
+image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309) · [webpmux.c:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L455)
+Источник: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309) · [webpmux.c:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L455) · [mux.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L303) · [mux.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L304)
 
 
 <a id="method-capi_71108fe4dc023c97"></a>
@@ -4067,11 +4069,11 @@ image\libwebp\WebPMuxSetAnimationParams(mux := input_mux; params := input_params
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in] Object, которому задаётся canvas size. |
+| `width` | `int` | [in] Ширина canvas. |
+| `height` | `int` | [in] Высота canvas. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetCanvasSize ( WebPMux * mux , int width , int height )
@@ -4087,15 +4089,15 @@ Mux - object (in), для которого должен быть установ�
 
 **Результат:** WEBP_MUX_INVALID_ARGUMENT — если мультиплексор NULL; или ширина или высота недействительны или выходят за пределы WEBP_MUX_OK — в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxSetCanvasSize`](../image.lm2#L62600):**
 
 ```lm2
-image\libwebp\WebPMuxSetCanvasSize(mux := input_mux; width := input_width; height := input_height)
+image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341)
+Источник: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341) · [mux.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L336) · [mux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L334) · [mux.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L335)
 
 
 <a id="method-capi_55e09cd02e043d3a"></a>
@@ -4103,12 +4105,12 @@ image\libwebp\WebPMuxSetCanvasSize(mux := input_mux; width := input_width; heigh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
-| `fourcc` | `const char [ 4 ]` | Параметр исходного C-объявления. |
-| `chunk_data` | `const WebPData *` | Параметр исходного C-объявления. |
-| `copy_data` | `int` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in,out] Object, к которому добавляется chunk. |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC указанного chunk, например ICCP, XMP или EXIF. |
+| `chunk_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] Chunk data, которые требуется добавить. |
+| `copy_data` | `int` | [in] Copy flag: 1 копирует данные в mux object, 0 сохраняет reference. Без копирования данные должны существовать до WebPMuxAssemble(). |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetChunk ( WebPMux * mux , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )
@@ -4153,15 +4155,15 @@ for (i = 1; i <= 3; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxSetChunk`](../image.lm2#L62567):**
 
 ```lm2
-image\libwebp\WebPMuxSetChunk(mux := input_mux; fourcc := input_fourcc; chunk_data := input_chunk_data; copy_data := input_copy_data)
+image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145) · [mux.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L169) · [webpmux.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L468)
+Источник: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145) · [mux.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L169) · [webpmux.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L468) · [mux.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L159) · [mux.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L160) · [mux.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L157) · [mux.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L156)
 
 
 <a id="method-capi_7d7fc335f32bad84"></a>
@@ -4169,11 +4171,11 @@ image\libwebp\WebPMuxSetChunk(mux := input_mux; fourcc := input_fourcc; chunk_da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `WebPMux *` | Параметр исходного C-объявления. |
-| `bitstream` | `const WebPData *` | Параметр исходного C-объявления. |
-| `copy_data` | `int` | Параметр исходного C-объявления. |
+| `mux` | `@c.WebPMux` | [in,out] Object, в котором устанавливается image. |
+| `bitstream` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] Raw VP8/VP8L bitstream либо WebP file с одним image без animation. |
+| `copy_data` | `int` | [in] Copy flag: 1 копирует данные в mux object, 0 сохраняет reference. Без копирования данные должны существовать до WebPMuxAssemble(). |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetImage ( WebPMux * mux , const WebPData * bitstream , int copy_data )
@@ -4205,15 +4207,15 @@ ok = WriteWebP(mux_single, config->output);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова:**
+**Форма вызова [`WebPMuxSetImage`](../image.lm2#L62495):**
 
 ```lm2
-image\libwebp\WebPMuxSetImage(mux := input_mux; bitstream := input_bitstream; copy_data := input_copy_data)
+image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233) · [webpmux.c:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L934)
+Источник: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233) · [webpmux.c:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L934) · [mux.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L223) · [mux.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L225) · [mux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L222)
 
 
 <a id="method-capi_5e113a2544a5e9d5"></a>
@@ -4221,9 +4223,9 @@ image\libwebp\WebPMuxSetImage(mux := input_mux; bitstream := input_bitstream; co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPNewInternal ( int )
@@ -4231,10 +4233,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPNewInternal ( int )
 
 **Native result:** `WEBP_NODISCARD WebPMux *`.
 
-**Форма вызова:**
+**Форма вызова [`WebPNewInternal`](../image.lm2#L61129):**
 
 ```lm2
-image\libwebp\WebPNewInternal(arg1 := input_arg1)
+image\libwebp\WebPNewInternal(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4249,10 +4251,10 @@ image\libwebp\WebPNewInternal(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `arg2` | `WebPEncCSP` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `arg2` | `c.WebPEncCSP` | Colorspace WEBP_YUV420. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , WebPEncCSP )
@@ -4262,15 +4264,15 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , W
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureARGBToYUVA`](../image.lm2#L62634):**
 
 ```lm2
-image\libwebp\WebPPictureARGBToYUVA(picture := input_picture; arg2 := input_arg2)
+image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L490) · [encode.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L496)
+Источник: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L490) · [encode.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L496) · [encode.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L497)
 
 
 <a id="method-capi_efc7ce8b34c5de44"></a>
@@ -4278,11 +4280,11 @@ image\libwebp\WebPPictureARGBToYUVA(picture := input_picture; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `colorspace` | `WebPEncCSP` | Параметр исходного C-объявления. |
-| `dithering` | `float` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `colorspace` | `c.WebPEncCSP` | — |
+| `dithering` | `float` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * picture , WebPEncCSP colorspace , float dithering )
@@ -4292,10 +4294,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * pic
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureARGBToYUVADithered`](../image.lm2#L62650):**
 
 ```lm2
-image\libwebp\WebPPictureARGBToYUVADithered(picture := input_picture; colorspace := input_colorspace; dithering := input_dithering)
+image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4308,9 +4310,9 @@ image\libwebp\WebPPictureARGBToYUVADithered(picture := input_picture; colorspace
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )
@@ -4325,10 +4327,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureAlloc`](../image.lm2#L63186):**
 
 ```lm2
-image\libwebp\WebPPictureAlloc(picture := input_picture)
+image\libwebp\WebPPictureAlloc(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4341,10 +4343,10 @@ image\libwebp\WebPPictureAlloc(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const WebPPicture *` | Параметр исходного C-объявления. |
-| `dst` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `dst` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPPicture * dst )
@@ -4354,10 +4356,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPP
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureCopy`](../image.lm2#L61673):**
 
 ```lm2
-image\libwebp\WebPPictureCopy(src := input_src; dst := input_dst)
+image\libwebp\WebPPictureCopy(input_src input_dst)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4370,13 +4372,13 @@ image\libwebp\WebPPictureCopy(src := input_src; dst := input_dst)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `left` | `int` | Параметр исходного C-объявления. |
-| `top` | `int` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `left` | `int` | — |
+| `top` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int left , int top , int width , int height )
@@ -4388,10 +4390,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int lef
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureCrop`](../image.lm2#L62800):**
 
 ```lm2
-image\libwebp\WebPPictureCrop(picture := input_picture; left := input_left; top := input_top; width := input_width; height := input_height)
+image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4404,12 +4406,12 @@ image\libwebp\WebPPictureCrop(picture := input_picture; left := input_left; top 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const WebPPicture *` | Параметр исходного C-объявления. |
-| `ref` | `const WebPPicture *` | Параметр исходного C-объявления. |
-| `metric_type` | `int` | Параметр исходного C-объявления. |
-| `result` | `float [ 5 ]` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `ref` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `metric_type` | `int` | Метрика сравнения: 0 — PSNR, 1 — SSIM, 2 — LSIM. |
+| `result` | `c.lmx_media_libwebp_float_5_000fb5d16c` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src , const WebPPicture * ref , int metric_type , float result [ 5 ] )
@@ -4419,15 +4421,15 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src ,
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureDistortion`](../image.lm2#L61634):**
 
 ```lm2
-image\libwebp\WebPPictureDistortion(src := input_src; ref := input_ref; metric_type := input_metric_type; result := input_result)
+image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L419) · [encode.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L424)
+Источник: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L419) · [encode.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L424) · [encode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L426)
 
 
 <a id="method-capi_d68dbbff80857238"></a>
@@ -4435,9 +4437,9 @@ image\libwebp\WebPPictureDistortion(src := input_src; ref := input_ref; metric_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
@@ -4447,10 +4449,10 @@ WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureFree`](../image.lm2#L63227):**
 
 ```lm2
-image\libwebp\WebPPictureFree(picture := input_picture)
+image\libwebp\WebPPictureFree(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4463,9 +4465,9 @@ image\libwebp\WebPPictureFree(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `const WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
 
 ```c
 WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )
@@ -4477,10 +4479,10 @@ WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureHasTransparency`](../image.lm2#L61113):**
 
 ```lm2
-image\libwebp\WebPPictureHasTransparency(picture := input_picture)
+image\libwebp\WebPPictureHasTransparency(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4493,11 +4495,11 @@ image\libwebp\WebPPictureHasTransparency(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `bgr` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `bgr_stride` | `int` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgr_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , const uint8_t * bgr , int bgr_stride )
@@ -4509,10 +4511,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , co
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureImportBGR`](../image.lm2#L62665):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGR(picture := input_picture; bgr := input_bgr; bgr_stride := input_bgr_stride)
+image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4525,11 +4527,11 @@ image\libwebp\WebPPictureImportBGR(picture := input_picture; bgr := input_bgr; b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `bgra` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `bgra_stride` | `int` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgra_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRA ( WebPPicture * picture , const uint8_t * bgra , int bgra_stride )
@@ -4537,10 +4539,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRA ( WebPPicture * picture , c
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureImportBGRA`](../image.lm2#L62678):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGRA(picture := input_picture; bgra := input_bgra; bgra_stride := input_bgra_stride)
+image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4555,11 +4557,11 @@ image\libwebp\WebPPictureImportBGRA(picture := input_picture; bgra := input_bgra
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `bgrx` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `bgrx_stride` | `int` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `bgrx` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgrx_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRX ( WebPPicture * picture , const uint8_t * bgrx , int bgrx_stride )
@@ -4567,10 +4569,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRX ( WebPPicture * picture , c
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureImportBGRX`](../image.lm2#L62691):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGRX(picture := input_picture; bgrx := input_bgrx; bgrx_stride := input_bgrx_stride)
+image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4585,11 +4587,11 @@ image\libwebp\WebPPictureImportBGRX(picture := input_picture; bgrx := input_bgrx
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `rgb` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `rgb_stride` | `int` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgb_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGB ( WebPPicture * picture , const uint8_t * rgb , int rgb_stride )
@@ -4599,10 +4601,10 @@ function преобразования цветового пространств�
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureImportRGB`](../image.lm2#L62706):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGB(picture := input_picture; rgb := input_rgb; rgb_stride := input_rgb_stride)
+image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4615,11 +4617,11 @@ image\libwebp\WebPPictureImportRGB(picture := input_picture; rgb := input_rgb; r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `rgba` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `rgba_stride` | `int` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgba_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , const uint8_t * rgba , int rgba_stride )
@@ -4629,10 +4631,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , c
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureImportRGBA`](../image.lm2#L62720):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGBA(picture := input_picture; rgba := input_rgba; rgba_stride := input_rgba_stride)
+image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4645,11 +4647,11 @@ image\libwebp\WebPPictureImportRGBA(picture := input_picture; rgba := input_rgba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `rgbx` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `rgbx_stride` | `int` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `rgbx` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgbx_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , const uint8_t * rgbx , int rgbx_stride )
@@ -4659,10 +4661,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , c
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureImportRGBX`](../image.lm2#L62735):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGBX(picture := input_picture; rgbx := input_rgbx; rgbx_stride := input_rgbx_stride)
+image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4675,9 +4677,9 @@ image\libwebp\WebPPictureImportRGBX(picture := input_picture; rgbx := input_rgbx
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )
@@ -4687,10 +4689,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureInit`](../image.lm2#L63176):**
 
 ```lm2
-image\libwebp\WebPPictureInit(picture := input_picture)
+image\libwebp\WebPPictureInit(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4703,10 +4705,10 @@ image\libwebp\WebPPictureInit(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.WebPPicture` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )
@@ -4716,10 +4718,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureInitInternal`](../image.lm2#L62761):**
 
 ```lm2
-image\libwebp\WebPPictureInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4732,9 +4734,9 @@ image\libwebp\WebPPictureInitInternal(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `const WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
 
 ```c
 WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )
@@ -4744,10 +4746,10 @@ WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureIsView`](../image.lm2#L61119):**
 
 ```lm2
-image\libwebp\WebPPictureIsView(picture := input_picture)
+image\libwebp\WebPPictureIsView(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4760,11 +4762,11 @@ image\libwebp\WebPPictureIsView(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int width , int height )
@@ -4774,10 +4776,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int 
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureRescale`](../image.lm2#L62778):**
 
 ```lm2
-image\libwebp\WebPPictureRescale(picture := input_picture; width := input_width; height := input_height)
+image\libwebp\WebPPictureRescale(input_picture input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4790,9 +4792,9 @@ image\libwebp\WebPPictureRescale(picture := input_picture; width := input_width;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * picture )
@@ -4802,10 +4804,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * pictur
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureSharpARGBToYUVA`](../image.lm2#L63194):**
 
 ```lm2
-image\libwebp\WebPPictureSharpARGBToYUVA(picture := input_picture)
+image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4818,9 +4820,9 @@ image\libwebp\WebPPictureSharpARGBToYUVA(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * picture )
@@ -4832,10 +4834,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * pictur
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureSmartARGBToYUVA`](../image.lm2#L63200):**
 
 ```lm2
-image\libwebp\WebPPictureSmartARGBToYUVA(picture := input_picture)
+image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4848,14 +4850,14 @@ image\libwebp\WebPPictureSmartARGBToYUVA(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const WebPPicture *` | Параметр исходного C-объявления. |
-| `left` | `int` | Параметр исходного C-объявления. |
-| `top` | `int` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `dst` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `left` | `int` | — |
+| `top` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `dst` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int left , int top , int width , int height , WebPPicture * dst )
@@ -4865,10 +4867,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int l
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureView`](../image.lm2#L61658):**
 
 ```lm2
-image\libwebp\WebPPictureView(src := input_src; left := input_left; top := input_top; width := input_width; height := input_height; dst := input_dst)
+image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4881,9 +4883,9 @@ image\libwebp\WebPPictureView(src := input_src; left := input_left; top := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `WebPPicture *` | Параметр исходного C-объявления. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )
@@ -4895,10 +4897,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPictureYUVAToARGB`](../image.lm2#L63209):**
 
 ```lm2
-image\libwebp\WebPPictureYUVAToARGB(picture := input_picture)
+image\libwebp\WebPPictureYUVAToARGB(input_picture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4911,18 +4913,18 @@ image\libwebp\WebPPictureYUVAToARGB(picture := input_picture)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `src_stride` | `size_t` | Параметр исходного C-объявления. |
-| `ref` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `ref_stride` | `size_t` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `x_step` | `size_t` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `distortion` | `float *` | Параметр исходного C-объявления. |
-| `result` | `float *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `src_stride` | `size_t` | — |
+| `ref` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `ref_stride` | `size_t` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `x_step` | `size_t` | — |
+| `type` | `int` | Метрика сравнения: 0 — PSNR, 1 — SSIM, 2 — LSIM. |
+| `distortion` | `@float` | — |
+| `result` | `@float` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPlaneDistortion ( const uint8_t * src , size_t src_stride , const uint8_t * ref , size_t ref_stride , int width , int height , size_t x_step , int type , float * distortion , float * result )
@@ -4932,15 +4934,15 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPlaneDistortion ( const uint8_t * src , size_
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPPlaneDistortion`](../image.lm2#L61856):**
 
 ```lm2
-image\libwebp\WebPPlaneDistortion(src := input_src; src_stride := input_src_stride; ref := input_ref; ref_stride := input_ref_stride; width := input_width; height := input_height; x_step := input_x_step; type := input_type; distortion := input_distortion; result := input_result)
+image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L406) · [encode.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L413)
+Источник: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L406) · [encode.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L413) · [encode.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L416)
 
 
 <a id="method-capi_c415a924a107d3a6"></a>
@@ -4948,9 +4950,9 @@ image\libwebp\WebPPlaneDistortion(src := input_src; src_stride := input_src_stri
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const WebPConfig *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_media_libwebp_readonly_WebPConfig_1341dba2ea` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )
@@ -4960,10 +4962,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPValidateConfig`](../image.lm2#L61078):**
 
 ```lm2
-image\libwebp\WebPValidateConfig(config := input_config)
+image\libwebp\WebPValidateConfig(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4976,9 +4978,9 @@ image\libwebp\WebPValidateConfig(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const WebPDecoderConfig *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_media_libwebp_readonly_WebPDecoderConfig_0a0b067eba` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConfig * config )
@@ -4988,10 +4990,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConf
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Форма вызова:**
+**Форма вызова [`WebPValidateDecoderConfig`](../image.lm2#L61101):**
 
 ```lm2
-image\libwebp\WebPValidateDecoderConfig(config := input_config)
+image\libwebp\WebPValidateDecoderConfig(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

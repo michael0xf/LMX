@@ -17,4 +17,4 @@ probe:
             return: a * 10 + b
     ---
     run:
-        Seen\result := pair\read(b := source\next(2); a := source\next(1))
+        Seen\result := pair\read(b := source\next(2), a := source\next(1))

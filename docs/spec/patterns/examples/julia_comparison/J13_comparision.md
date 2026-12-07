@@ -71,7 +71,7 @@ Example:
     return: int
     run:
         throws: copy(@partial\throws) copy(@FxSeqRange\range\throws) copy(@any\throws)
-        return: any(range(1; length(xs); 1); partial(@Consecutive\accepts; (xs; limit)))
+        return: any(range(1, length(xs), 1), partial(@Consecutive\accepts, (xs; limit)))
 ```
 
 [Полный исходник](source/lmx/J13.lm3). 273 непробельных символов; 14 непустых строк. Все объявления и Throws включены.

@@ -45,10 +45,10 @@
 
   Всегда следует вызывать для инициализации новой structure WebPAnimEncoderOptions перед изменением. Возвращает false в случае несоответствия версий. Прежде чем использовать object 'enc_options', WebPAnimEncoderOptionsInit() должен завершиться успешно.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L62986):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderOptionsInit(enc_options := input_enc_options)
+  image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -61,10 +61,10 @@
 
   Внутренняя точка входа с проверкой версии.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62299):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+  image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@
 
   Всегда следует вызывать для инициализации новой structure WebPConfig перед изменением. Возвращает false в случае несоответствия версий. WebPConfigInit() должен завершиться успешно, прежде чем использовать object 'config'. Обратите внимание, что значения по умолчанию — без потерь = 0 и качество = 75.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L63026):**
 
   ```lm2
-  image\libwebp\WebPConfigInit(config := input_config)
+  image\libwebp\WebPConfigInit(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,10 +93,10 @@
 
   Внутренняя, с проверкой версии, точка входа
 
-  **Форма вызова:**
+  **Форма вызова [`WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62407):**
 
   ```lm2
-  image\libwebp\WebPConfigInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,10 +109,10 @@
 
   Активируйте режим сжатия без потерь с желаемым уровнем эффективности между 0 (самое быстрое, самое низкое сжатие) и 9 (медленное, лучшее сжатие). Хорошим уровнем по умолчанию является '6', обеспечивающий справедливый компромисс между скоростью сжатия и конечным размером сжатого файла. Эта function перезапишет несколько field из конфигурации: 'method', 'quality'  и 'lossless'. Возвращает false в случае ошибки parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L62423):**
 
   ```lm2
-  image\libwebp\WebPConfigLosslessPreset(config := input_config; level := input_level)
+  image\libwebp\WebPConfigLosslessPreset(input_config input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,10 +125,10 @@
 
   Эта function инициализирует конфигурацию в соответствии с заранее определенным набором parameter (обозначаемых 'preset') и заданным коэффициентом качества. Эту function можно вызвать как замену WebPConfigInit(). Вернет false в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L62390):**
 
   ```lm2
-  image\libwebp\WebPConfigPreset(config := input_config; preset := input_preset; quality := input_quality)
+  image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -141,10 +141,10 @@
 
   Перед любым использованием необходимо сначала вызвать следующее.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L63153):**
 
   ```lm2
-  image\libwebp\WebPMemoryWriterInit(writer := input_writer)
+  image\libwebp\WebPMemoryWriterInit(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,10 +157,10 @@
 
   ------------------------------------------------------------------------------ Утилиты WebPPicture
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L63186):**
 
   ```lm2
-  image\libwebp\WebPPictureAlloc(picture := input_picture)
+  image\libwebp\WebPPictureAlloc(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -173,10 +173,10 @@
 
   Скопируйте пиксели из *src в *dst, используя WebPPictureAlloc. По возвращении *dst будет полностью владеть скопированными пикселями (это не представление). Изображение 'dst' не нужно инициализировать, поскольку его содержимое перезаписывается. Возвращает false в случае ошибки memory allocation.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L61673):**
 
   ```lm2
-  image\libwebp\WebPPictureCopy(src := input_src; dst := input_dst)
+  image\libwebp\WebPPictureCopy(input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -189,10 +189,10 @@
 
   самостоятельно обрезает изображение до прямоугольника, определяемого параметрами сверху/слева/ширины/высоты. Возвращает false в случае ошибки распределения memory или если прямоугольник находится за пределами исходного изображения. Прямоугольник представления определяется координатами пикселя верхнего левого угла (слева, сверху), а также его шириной и высотой. Этот прямоугольник должен полностью находиться внутри исходного изображения 'src'. Если исходное изображение использует цветовое пространство YUV420, верхняя и левая координаты будут привязаны к четным значениям.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L62800):**
 
   ```lm2
-  image\libwebp\WebPPictureCrop(picture := input_picture; left := input_left; top := input_top; width := input_width; height := input_height)
+  image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +205,10 @@
 
   Варианты вышеописанного, но с входом BGR(A|X).
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L62665):**
 
   ```lm2
-  image\libwebp\WebPPictureImportBGR(picture := input_picture; bgr := input_bgr; bgr_stride := input_bgr_stride)
+  image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -219,10 +219,10 @@
 
 - [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L62678)
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L62678):**
 
   ```lm2
-  image\libwebp\WebPPictureImportBGRA(picture := input_picture; bgra := input_bgra; bgra_stride := input_bgra_stride)
+  image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,10 +233,10 @@
 
 - [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L62691)
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L62691):**
 
   ```lm2
-  image\libwebp\WebPPictureImportBGRX(picture := input_picture; bgrx := input_bgrx; bgrx_stride := input_bgrx_stride)
+  image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +249,10 @@
 
   function преобразования цветового пространства для импорта образцов RGB. Предыдущий buffer будет освобожден, если таковой имеется. *buffer RGB должен иметь размер не менее высоты * rgb_stride. Возвращает false в случае ошибки memory.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L62706):**
 
   ```lm2
-  image\libwebp\WebPPictureImportRGB(picture := input_picture; rgb := input_rgb; rgb_stride := input_rgb_stride)
+  image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,10 +265,10 @@
 
   То же, но для buffer RGBA.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L62720):**
 
   ```lm2
-  image\libwebp\WebPPictureImportRGBA(picture := input_picture; rgba := input_rgba; rgba_stride := input_rgba_stride)
+  image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -281,10 +281,10 @@
 
   То же, но для buffer RGBA. Импортирует RGB напрямую из input buffer битового format 32, игнорируя альфа-канал. Избегает необходимости копировать данные во временный 24-битовый buffer RGB для импорта только RGB.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L62735):**
 
   ```lm2
-  image\libwebp\WebPPictureImportRGBX(picture := input_picture; rgbx := input_rgbx; rgbx_stride := input_rgbx_stride)
+  image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -297,10 +297,10 @@
 
   Всегда следует вызывать для инициализации structure. Возвращает false в случае несоответствия версий. Прежде чем использовать object 'picture', WebPPictureInit() должен завершиться успешно. Обратите внимание, что по умолчанию use_argb имеет значение false, а цветовое пространство — WEBP_YUV420.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L63176):**
 
   ```lm2
-  image\libwebp\WebPPictureInit(picture := input_picture)
+  image\libwebp\WebPPictureInit(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,10 +313,10 @@
 
   Внутренняя, с проверкой версии, точка входа
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62761):**
 
   ```lm2
-  image\libwebp\WebPPictureInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+  image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,10 +329,10 @@
 
   Измените масштаб изображения до нового размера по ширине x высоте. Если 'width' или 'height' (но не оба) равны 0, соответствующий размер будет рассчитан с сохранением соотношения сторон. Гамма-коррекция не применяется. Возвращает false в случае ошибки (неверный parameter или недостаточно memory).
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L62778):**
 
   ```lm2
-  image\libwebp\WebPPictureRescale(picture := input_picture; width := input_width; height := input_height)
+  image\libwebp\WebPPictureRescale(input_picture input_width input_height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -345,10 +345,10 @@
 
   Извлекает вид из изображения 'src' в 'dst'. Прямоугольник представления определяется координатами пикселя верхнего левого угла (слева, сверху), а также его шириной и высотой. Этот прямоугольник должен полностью находиться внутри исходного изображения 'src'. Если исходное изображение использует цветовое пространство YUV420, верхняя и левая координаты будут привязаны к четным значениям. Изображение 'src' должно пережить изображение 'dst'. Допускается самоизвлечение изображения ('src' равно 'dst') как средство быстрого кадрирования (но учтите, что при этом исходный размер будет потерян). Изображение 'dst' не нужно инициализировать с помощью WebPPictureInit(), если оно отличается от 'src', поскольку его содержимое будет перезаписано. Возвращает false в случае недопустимых parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L61658):**
 
   ```lm2
-  image\libwebp\WebPPictureView(src := input_src; left := input_left; top := input_top; width := input_width; height := input_height; dst := input_dst)
+  image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,10 +361,10 @@
 
   Возвращает true, если 'config' не NULL и все parameter конфигурации находятся в допустимых диапазонах.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L61078):**
 
   ```lm2
-  image\libwebp\WebPValidateConfig(config := input_config)
+  image\libwebp\WebPValidateConfig(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +375,10 @@
 
 - [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64399)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64399):**
 
   ```lm2
-  image\lodepng\lodepng_compress_settings_init(settings := input_settings)
+  image\lodepng\lodepng_compress_settings_init(input_settings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@
 
 - [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64417)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64417):**
 
   ```lm2
-  image\lodepng\lodepng_decompress_settings_init(settings := input_settings)
+  image\lodepng\lodepng_decompress_settings_init(input_settings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,10 +403,10 @@
 
 - [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64426)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64426):**
 
   ```lm2
-  image\lodepng\lodepng_encoder_settings_init(settings := input_settings)
+  image\lodepng\lodepng_encoder_settings_init(input_settings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@
   **Результат:** В случае ошибки возвращается false, и frame->error_code устанавливается соответствующим образом.
   В противном случае возвращает true.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L62356):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderAdd(enc := input_enc; frame := input_frame; timestamp_ms := input_timestamp_ms; config := input_config)
+  image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +454,10 @@
 
   **Результат:** Правда об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L62373):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderAssemble(enc := input_enc; webp_data := input_webp_data)
+  image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -470,10 +470,10 @@
 
   Удаляет object WebPAnimEncoder. parameter: enc - (входной/выходной) object, который необходимо удалить.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L62973):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderDelete(enc := input_enc)
+  image\libwebp\WebPAnimEncoderDelete(input_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +490,10 @@
   WEBP_MUX_NOT_FOUND - , если enc не содержит чанка с заданным fourcc.
   WEBP_MUX_OK - об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62335):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderDeleteChunk(enc := input_enc; fourcc := input_fourcc)
+  image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -510,10 +510,10 @@
   WEBP_MUX_NOT_FOUND - , если enc не содержит чанка с заданным идентификатором.
   WEBP_MUX_OK - об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61225):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderGetChunk(enc := input_enc; fourcc := input_fourcc; chunk_data := input_chunk_data)
+  image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +528,10 @@
 
   **Результат:** NULL, если 'enc' равен NULL. В противном случае возвращается string ошибки, если при последнем вызове 'enc' произошла ошибка, или пустая string, если последний вызов был успешным.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L62964):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderGetError(enc := input_enc)
+  image\libwebp\WebPAnimEncoderGetError(input_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +547,10 @@
   **Результат:** pointer на вновь созданный object WebPAnimEncoder.
   Или NULL в случае ошибки memory.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L62236):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderNew(width := input_width; height := input_height; enc_options := input_enc_options)
+  image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -563,10 +563,10 @@
 
   Внутренняя точка входа с проверкой версии.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L62253):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderNewInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,10 +583,10 @@
   WEBP_MUX_MEMORY_ERROR - on.
   WEBP_MUX_OK - об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62318):**
 
   ```lm2
-  image\libwebp\WebPAnimEncoderSetChunk(enc := input_enc; fourcc := input_fourcc; chunk_data := input_chunk_data; copy_data := input_copy_data)
+  image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +617,10 @@
 
   ------------------------------------------------------------------------------ Главный вызов
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L61238):**
 
   ```lm2
-  image\libwebp\WebPEncode(config := input_config; picture := input_picture)
+  image\libwebp\WebPEncode(input_config input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,10 +631,10 @@
 
 - [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L61693)
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L61693):**
 
   ```lm2
-  image\libwebp\WebPEncodeBGR(bgr := input_bgr; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+  image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,10 +645,10 @@
 
 - [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L61712)
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L61712):**
 
   ```lm2
-  image\libwebp\WebPEncodeBGRA(bgra := input_bgra; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+  image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,10 +659,10 @@
 
 - [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L61770)
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L61770):**
 
   ```lm2
-  image\libwebp\WebPEncodeLosslessBGR(bgr := input_bgr; width := input_width; height := input_height; stride := input_stride; output := input_output)
+  image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,10 +673,10 @@
 
 - [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L61787)
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L61787):**
 
   ```lm2
-  image\libwebp\WebPEncodeLosslessBGRA(bgra := input_bgra; width := input_width; height := input_height; stride := input_stride; output := input_output)
+  image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,10 +689,10 @@
 
   Эти function эквивалентны вышеописанным, но сжимают без потерь. Файлы обычно больше format с потерями, но не страдают от потерь при сжатии. Обратите внимание, что эти function, как и версии с потерями, используют настройки библиотеки по умолчанию. Для режима без потерь это означает, что 'exact' отключен. Значения RGB в прозрачных областях будут изменены для улучшения сжатия. Чтобы избежать этого, используйте WebPEncode() и установите для WebPConfig::exact значение 1.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L61807):**
 
   ```lm2
-  image\libwebp\WebPEncodeLosslessRGB(rgb := input_rgb; width := input_width; height := input_height; stride := input_stride; output := input_output)
+  image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,10 +703,10 @@
 
 - [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L61824)
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L61824):**
 
   ```lm2
-  image\libwebp\WebPEncodeLosslessRGBA(rgba := input_rgba; width := input_width; height := input_height; stride := input_stride; output := input_output)
+  image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,10 +719,10 @@
 
   ------------------------------------------------------------------------------ Звонок из одного окна! Без вопросов:
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L61733):**
 
   ```lm2
-  image\libwebp\WebPEncodeRGB(rgb := input_rgb; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+  image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -733,10 +733,10 @@
 
 - [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L61752)
 
-  **Форма вызова:**
+  **Форма вызова [`WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L61752):**
 
   ```lm2
-  image\libwebp\WebPEncodeRGBA(rgba := input_rgba; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+  image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,7 +749,7 @@
 
   Возвращает номер версии кодировщика, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной/версии. Например: v2.5.7 — 0x020507.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L62902):**
 
   ```lm2
   image\libwebp\WebPGetEncoderVersion()
@@ -785,6 +785,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
+  **Форма вызова [`lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L63848):**
+
+  ```lm2
+  image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1014) · [lodepng.h:1015](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_ed4873d25120d1e5).
@@ -793,10 +801,10 @@
 
   То же, что lodepng_encode_memory, но всегда кодирует необработанное изображение 24-bit RGB.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L63988):**
 
   ```lm2
-  image\lodepng\lodepng_encode24(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h)
+  image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +817,10 @@
 
   То же, что lodepng_encode_file, но всегда кодирует необработанное изображение 24-bit RGB.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L63722):**
 
   ```lm2
-  image\lodepng\lodepng_encode24_file(filename := input_filename; image := input_image; w := input_w; h := input_h)
+  image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,6 +853,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
+  **Форма вызова [`lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L63998):**
+
+  ```lm2
+  image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L212) · [lodepng.h:213](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_15df76dd4fba9072).
@@ -873,6 +889,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
+  **Форма вызова [`lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L63731):**
+
+  ```lm2
+  image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_83cc33ae18519da7).
@@ -881,10 +905,10 @@
 
   Преобразует необработанные данные пикселей в файл PNG на диске. То же, что и другие function кодирования, но вместо этого в качестве вывода принимает имя файла.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L63705):**
 
   ```lm2
-  image\lodepng\lodepng_encode_file(filename := input_filename; image := input_image; w := input_w; h := input_h; colortype := input_colortype; bitdepth := input_bitdepth)
+  image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,10 +923,10 @@
 
   **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L63905):**
 
   ```lm2
-  image\lodepng\lodepng_encode_memory(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h; colortype := input_colortype; bitdepth := input_bitdepth)
+  image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -915,10 +939,10 @@
 
   Сжимает данные с помощью Zlib. Перераспределяет выходной buffer и добавляет данные. Zlib добавляет небольшой заголовок и трейлер вокруг данных выкачивания. Данные выводятся в format спецификации zlib. Либо *out должен быть NULL, а *outsize должен быть 0, либо *out должен быть допустимым buffer и *outsize его размера в byte. out должен быть освобожден пользователем после использования.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L63969):**
 
   ```lm2
-  image\lodepng\lodepng_zlib_compress(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+  image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -931,10 +955,10 @@
 
   Распаковывает данные Zlib. Перераспределяет выходной buffer и добавляет данные. Данные должны соответствовать спецификации zlib. Либо *out должен быть NULL, а *outsize должен быть 0, либо *out должен быть допустимым buffer и *outsize его размера в byte. out должен быть освобожден пользователем после использования.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L63879):**
 
   ```lm2
-  image\lodepng\lodepng_zlib_decompress(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+  image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,10 +971,10 @@
 
   Закодируйте необработанные пиксели RGB или RGBA в изображение QOI в memory.
 
-  **Форма вызова:**
+  **Форма вызова [`qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L65391):**
 
   ```lm2
-  image\qoi\qoi_encode(data := input_data; desc := input_desc; out_len := input_out_len)
+  image\qoi\qoi_encode(input_data input_desc input_out_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -961,10 +985,10 @@
 
 - [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60889)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60889):**
 
   ```lm2
-  image\libspng\spng_encode_chunks(ctx := input_ctx)
+  image\libspng\spng_encode_chunks(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -997,16 +1021,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
+  **Форма вызова [`spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L60295):**
+
+  ```lm2
+  image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L476) · [spng.h:477](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_07743c075eb49b7e).
 
 - [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L60262)
 
-  **Форма вызова:**
+  **Форма вызова [`spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L60262):**
 
   ```lm2
-  image\libspng\spng_encode_row(ctx := input_ctx; row := input_row; len := input_len)
+  image\libspng\spng_encode_row(input_ctx input_row input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1019,10 +1051,10 @@
 
   Прогрессивное кодирование
 
-  **Форма вызова:**
+  **Форма вызова [`spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L60276):**
 
   ```lm2
-  image\libspng\spng_encode_scanline(ctx := input_ctx; scanline := input_scanline; len := input_len)
+  image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,10 +1065,10 @@
 
 - [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L68835)
 
-  **Форма вызова:**
+  **Форма вызова [`stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L68835):**
 
   ```lm2
-  image\stb\stb_compress_bc4_block(dest := input_dest; src_r_one_byte_per_pixel := input_src_r_one_byte_per_pixel)
+  image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,10 +1079,10 @@
 
 - [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L68846)
 
-  **Форма вызова:**
+  **Форма вызова [`stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L68846):**
 
   ```lm2
-  image\stb\stb_compress_bc5_block(dest := input_dest; src_rg_two_byte_per_pixel := input_src_rg_two_byte_per_pixel)
+  image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1093,10 @@
 
 - [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L68862)
 
-  **Форма вызова:**
+  **Форма вызова [`stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L68862):**
 
   ```lm2
-  image\stb\stb_compress_dxt_block(dest := input_dest; src_rgba_four_bytes_per_pixel := input_src_rgba_four_bytes_per_pixel; alpha := input_alpha; mode := input_mode)
+  image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1131,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L67089):**
 
   ```lm2
-  image\sdl\SaveBMP(surface := input_surface; file := input_file)
+  image\sdl\SaveBMP(input_surface input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1117,10 +1149,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L67279):**
 
   ```lm2
-  image\sdl\SaveBMP_IO(surface := input_surface; dst := input_dst; closeio := input_closeio)
+  image\sdl\SaveBMP_IO(input_surface input_dst input_closeio)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1135,10 +1167,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SavePNG`](../../docs/core_catalog/bindings/image.lm2#L67097):**
 
   ```lm2
-  image\sdl\SavePNG(surface := input_surface; file := input_file)
+  image\sdl\SavePNG(input_surface input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1153,10 +1185,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L67288):**
 
   ```lm2
-  image\sdl\SavePNG_IO(surface := input_surface; dst := input_dst; closeio := input_closeio)
+  image\sdl\SavePNG_IO(input_surface input_dst input_closeio)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,10 +1203,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L67173):**
 
   ```lm2
-  image\sdl\WriteSurfacePixel(surface := input_surface; x := input_x; y := input_y; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\WriteSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,10 +1221,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L67197):**
 
   ```lm2
-  image\sdl\WriteSurfacePixelFloat(surface := input_surface; x := input_x; y := input_y; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\WriteSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1237,10 @@
 
   Пользовательский модуль записи, который будет использоваться с WebPMemoryWriter, как custom_ptr. По завершении write.mem и write.size будут хранить закодированные данные. write.mem необходимо освободить, вызвав WebPMemoryWriterClear.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L61872):**
 
   ```lm2
-  image\libwebp\WebPMemoryWrite(data := input_data; data_size := input_data_size; picture := input_picture)
+  image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,10 +1253,10 @@
 
   Для освобождения memory write->mem необходимо вызвать следующую команду. Сам object 'writer' не освобождается.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L63147):**
 
   ```lm2
-  image\libwebp\WebPMemoryWriterClear(writer := input_writer)
+  image\libwebp\WebPMemoryWriterClear(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,10 +1269,10 @@
 
   Достойная function "default", готовая к использованию «из коробки». Сохраняет удобный для анализа текстовый информационный файл вместе с изображением атласа. Параметр `names` может быть опционально NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2056):**
 
   ```lm2
-  image\cute_png\cp_default_save_atlas(out_path_image := input_out_path_image; out_path_atlas_txt := input_out_path_atlas_txt; atlas := input_atlas; imgs := input_imgs; img_count := input_img_count; names := input_names)
+  image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,10 +1283,10 @@
 
 - [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2034)
 
-  **Форма вызова:**
+  **Форма вызова [`cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2034):**
 
   ```lm2
-  image\cute_png\cp_save_png(file_name := input_file_name; img := input_img)
+  image\cute_png\cp_save_png(input_file_name input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,10 +1299,10 @@
 
   Сохраняет файл PNG в memory. Когда закончите, вызовите CUTE_PNG_FREE в .data.
 
-  **Форма вызова:**
+  **Форма вызова [`cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2010):**
 
   ```lm2
-  image\cute_png\cp_save_png_to_memory(img := input_img)
+  image\cute_png\cp_save_png_to_memory(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1307,6 +1339,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
+  **Форма вызова [`lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L63775):**
+
+  ```lm2
+  image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [lodepng.h:1181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1181) · [lodepng.h:1192](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_cb9fea4228524dbd).
@@ -1335,16 +1375,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Входной PNG/QOI и имя выходного файла с расширением .png либо .qoi.
 
+  **Форма вызова [`qoi_write`](../../docs/core_catalog/bindings/image.lm2#L65360):**
+
+  ```lm2
+  image\qoi\qoi_write(input_filename input_data input_desc)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [qoi.h:245](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L245) · [qoi.h:252](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_qoi.ru.md#method-capi_fcd773a6b86139d2).
 
 - [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L68039)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L68039):**
 
   ```lm2
-  image\stb\stbi_flip_vertically_on_write(flip_boolean := input_flip_boolean)
+  image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1355,10 +1403,10 @@
 
 - [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L68176)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L68176):**
 
   ```lm2
-  image\stb\stbi_write_bmp(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1369,10 +1417,10 @@
 
 - [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L68223)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L68223):**
 
   ```lm2
-  image\stb\stbi_write_bmp_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1383,10 +1431,10 @@
 
 - [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69502)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69502):**
 
   ```lm2
-  image\stb\stbi_write_bmp_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1445,10 @@
 
 - [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L69586)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L69586):**
 
   ```lm2
-  image\stb\stbi_write_bmp_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,10 +1459,10 @@
 
 - [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L68203)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L68203):**
 
   ```lm2
-  image\stb\stbi_write_hdr(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,10 +1473,10 @@
 
 - [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L68263)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L68263):**
 
   ```lm2
-  image\stb\stbi_write_hdr_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1439,10 +1487,10 @@
 
 - [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69546)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69546):**
 
   ```lm2
-  image\stb\stbi_write_hdr_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1453,10 +1501,10 @@
 
 - [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L69566)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L69566):**
 
   ```lm2
-  image\stb\stbi_write_hdr_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1467,10 +1515,10 @@
 
 - [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L68158)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L68158):**
 
   ```lm2
-  image\stb\stbi_write_jpg(filename := input_filename; x := input_x; y := input_y; comp := input_comp; data := input_data; quality := input_quality)
+  image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1481,10 +1529,10 @@
 
 - [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L68285)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L68285):**
 
   ```lm2
-  image\stb\stbi_write_jpg_strided(filename := input_filename; x := input_x; y := input_y; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes; quality := input_quality)
+  image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1495,10 +1543,10 @@
 
 - [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69480)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69480):**
 
   ```lm2
-  image\stb\stbi_write_jpg_strided_to_func(func := input_func; context := input_context; x := input_x; y := input_y; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes; quality := input_quality)
+  image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1509,10 +1557,10 @@
 
 - [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L69618)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L69618):**
 
   ```lm2
-  image\stb\stbi_write_jpg_to_func(func := input_func; context := input_context; x := input_x; y := input_y; comp := input_comp; data := input_data; quality := input_quality)
+  image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1571,10 @@
 
 - [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L68233)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L68233):**
 
   ```lm2
-  image\stb\stbi_write_png(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1537,10 +1585,10 @@
 
 - [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L69513)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L69513):**
 
   ```lm2
-  image\stb\stbi_write_png_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1551,10 +1599,10 @@
 
 - [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L68185)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L68185):**
 
   ```lm2
-  image\stb\stbi_write_tga(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1613,10 @@
 
 - [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L68243)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L68243):**
 
   ```lm2
-  image\stb\stbi_write_tga_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1579,10 +1627,10 @@
 
 - [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69524)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69524):**
 
   ```lm2
-  image\stb\stbi_write_tga_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1593,10 +1641,10 @@
 
 - [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L69596)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L69596):**
 
   ```lm2
-  image\stb\stbi_write_tga_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+  image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1622,10 +1670,10 @@
 
   Удалите информацию о прозрачности (если она присутствует), смешав цвет с цветом фона 'background_rgb' (указанным как 24-битный триплет RGB). После этого вызова все альфа-значения сбрасываются на 0xff.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L62748):**
 
   ```lm2
-  image\libwebp\WebPBlendAlpha(picture := input_picture; background_rgb := input_background_rgb)
+  image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1638,10 +1686,10 @@
 
   Вспомогательная function: учитывая плоскость ширины x высоты образцов RGBA или YUV(A), очищайте или сглаживайте образцы YUV или RGB в полностью прозрачной области, чтобы улучшить сжимаемость (хотя никаких гарантий нет).
 
-  **Форма вызова:**
+  **Форма вызова [`WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L63219):**
 
   ```lm2
-  image\libwebp\WebPCleanupTransparentArea(picture := input_picture)
+  image\libwebp\WebPCleanupTransparentArea(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1654,10 +1702,10 @@
 
   Преобразует данные изображения->argb в format YUV420A. parameter 'colorspace' устарел и должен быть равен WEBP_YUV420. По возвращении для Picture->use_argb устанавливается значение false. Обнаруживается наличие реальных непрозрачных прозрачных значений, и 'colorspace' будет соответствующим образом скорректирован. Обратите внимание, что этот method является method с потерями. Возвращает false в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L62634):**
 
   ```lm2
-  image\libwebp\WebPPictureARGBToYUVA(picture := input_picture; arg2 := input_arg2)
+  image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1670,10 +1718,10 @@
 
   То же, что и WebPPictureARGBToYUVA(), но преобразование выполняется с использованием псевдослучайного сглаживания с силой 'dithering' между 0.0 (без сглаживания) и 1.0 (максимальное сглаживание). Это полезно для фотографического изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L62650):**
 
   ```lm2
-  image\libwebp\WebPPictureARGBToYUVADithered(picture := input_picture; colorspace := input_colorspace; dithering := input_dithering)
+  image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1686,10 +1734,10 @@
 
   Вычислите метрику искажения PSNR, SSIM  или LSIM между двумя изображениями. Результаты находятся в dB и сохраняются в result[] в порядке B/G/R/A/All. Искажение всегда выполняется с использованием сэмплов ARGB. Следовательно, если на входе YUV(A), изображение будет внутренне преобразовано в ARGB (только для измерения). Внимание: эта function довольно требовательна к CPU.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L61634):**
 
   ```lm2
-  image\libwebp\WebPPictureDistortion(src := input_src; ref := input_ref; metric_type := input_metric_type; result := input_result)
+  image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1702,10 +1750,10 @@
 
   Освободите memory, выделенную function WebPPictureAlloc() или WebPPictureImport*(). Обратите внимание, что эта function _not_ освобождает memory, используемую самим object 'picture'. Помимо memory (которая освобождается), все остальные field 'picture' сохраняются.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L63227):**
 
   ```lm2
-  image\libwebp\WebPPictureFree(picture := input_picture)
+  image\libwebp\WebPPictureFree(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,10 +1766,10 @@
 
   Сканируйте изображение 'picture' на наличие не полностью непрозрачных значений альфа. В таком случае возвращает true. В противном случае возвращается false (указывая, что альфа-плоскость можно вообще игнорировать, например).
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L61113):**
 
   ```lm2
-  image\libwebp\WebPPictureHasTransparency(picture := input_picture)
+  image\libwebp\WebPPictureHasTransparency(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1734,10 +1782,10 @@
 
   Возвращает true, если 'picture' на самом деле является представлением и, следовательно, не владеет memory для пикселей.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L61119):**
 
   ```lm2
-  image\libwebp\WebPPictureIsView(picture := input_picture)
+  image\libwebp\WebPPictureIsView(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1750,10 +1798,10 @@
 
   Выполняет понижающую дискретизацию 'sharp' RGBA->YUVA420  и преобразование цветового пространства. В случае обрезки цвета понижающая дискретизация выполняется с особой осторожностью. Этот method примерно в 2 раза медленнее, чем WebPPictureARGBToYUVA(), но обеспечивает лучшее и четкое представление YUV. Возвращает false в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63194):**
 
   ```lm2
-  image\libwebp\WebPPictureSharpARGBToYUVA(picture := input_picture)
+  image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1766,10 +1814,10 @@
 
   сохранено для обратной совместимости:
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63200):**
 
   ```lm2
-  image\libwebp\WebPPictureSmartARGBToYUVA(picture := input_picture)
+  image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1782,10 +1830,10 @@
 
   Преобразует изображение->yuv в изображение->argb и устанавливает для изображения->use_argb значение true. format ввода должен быть YUV_420 или YUV_420A. Преобразование из YUV420 в ARGB также несет небольшие потери. Обратите внимание, что использование этого цветового пространства не рекомендуется, если у вас есть доступ к необработанным образцам ARGB, поскольку использование YUV420 приводит к сравнительно большим потерям. Возвращает false в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L63209):**
 
   ```lm2
-  image\libwebp\WebPPictureYUVAToARGB(picture := input_picture)
+  image\libwebp\WebPPictureYUVAToARGB(input_picture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1798,10 +1846,10 @@
 
   Вычислите одиночное искажение для упакованных плоскостей образцов. 'src' будет сравниваться с 'ref', а необработанное искажение будет сохранено в «*distortion». Уточненная метрика (log(MSE), log(1 - ssim),...» будет сохранена в «*result». 'x_step' — это горизонтальный stride (в byte) между выборками. «src/ref_stride» — расстояние в byte между строками. Возвращает false в случае ошибки (неправильный parameter, ошибка memory allocation, ...).
 
-  **Форма вызова:**
+  **Форма вызова [`WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L61856):**
 
   ```lm2
-  image\libwebp\WebPPlaneDistortion(src := input_src; src_stride := input_src_stride; ref := input_ref; ref_stride := input_ref_stride; width := input_width; height := input_height; x_step := input_x_step; type := input_type; distortion := input_distortion; result := input_result)
+  image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1825,10 +1873,10 @@
 
   Сжать buffer алгоритмом deflate. См. RFC 1951. Выходной buffer необходимо освободить после использования.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L63957):**
 
   ```lm2
-  image\lodepng\lodepng_deflate(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+  image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1841,10 +1889,10 @@
 
   Найдите ограниченный по длине код Хаффмана для заданных частот. Эта function присутствует в общедоступном интерфейсе только для тестов, она используется внутри lodepng_deflate.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L64326):**
 
   ```lm2
-  image\lodepng\lodepng_huffman_code_lengths(lengths := input_lengths; frequencies := input_frequencies; numcodes := input_numcodes; maxbitlen := input_maxbitlen)
+  image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1865,10 +1913,10 @@
 
 - [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70174)
 
-  **Форма вызова:**
+  **Форма вызова [`stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70174):**
 
   ```lm2
-  image\stb\stbiw_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
+  image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

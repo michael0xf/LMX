@@ -4,14 +4,16 @@ Pinned source version: `1.0.0-lmx`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_2d81a5a9e0f0d3cc"></a>
 ## `lmx_embedding_status_string`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `status` | `lmx_embedding_status` | Parameter of the source C declaration. |
+| `status` | `c.lmx_embedding_status` | — |
 
 ```c
 const char * lmx_embedding_status_string ( lmx_embedding_status status )
@@ -19,10 +21,10 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`lmx_embedding_status_string`](../ml.lm2#L187):**
 
 ```lm2
-ml\embedding\static_embeddings\lmx_embedding_status_string(status := input_status)
+ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,14 +39,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `const lmx_embedding_table *` | Parameter of the source C declaration. |
-| `ids` | `const uint32_t *` | Parameter of the source C declaration. |
-| `token_count` | `size_t` | Parameter of the source C declaration. |
-| `normalize` | `int` | Parameter of the source C declaration. |
-| `output` | `float *` | Parameter of the source C declaration. |
-| `output_count` | `size_t` | Parameter of the source C declaration. |
+| `table` | `c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e` | — |
+| `ids` | `c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e` | — |
+| `token_count` | `size_t` | — |
+| `normalize` | `int` | — |
+| `output` | `@float` | — |
+| `output_count` | `size_t` | — |
 
 ```c
 lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_table * table , const uint32_t * ids , size_t token_count , int normalize , float * output , size_t output_count )
@@ -67,10 +69,10 @@ not a promise of bit-identical NumPy/Model2Vec inference.
 
 **Native result:** `lmx_embedding_status`.
 
-**Call shape:**
+**Call shape [`lmx_static_embeddings_encode_ids`](../ml.lm2#L208):**
 
 ```lm2
-ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table := input_table; ids := input_ids; token_count := input_token_count; normalize := input_normalize; output := input_output; output_count := input_output_count)
+ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -8,4 +8,4 @@ Meter:
         return: neverPattern
 
 @: pattern (Meter\makeP() times 0)
-(matches(utf8Text(""); pattern); Meter\calls)
+(matches(utf8Text(""), pattern); Meter\calls)

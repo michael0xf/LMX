@@ -110,7 +110,7 @@ Name :: (int: x; return: int)
 
 ```lmx
 `%`(a, b)
-`**=`(target; exponent)
+`**=`(target exponent)
 ```
 
 `%` внутри точного имени не является маркером отключённого пункта. Соответствующее правило `%` вне кавычек менять не требуется.
@@ -145,7 +145,7 @@ Resize:
     int: size
     change:
         throws: copy(sys\resize\throws)
-        sys\resize(target; size)
+        sys\resize(target size)
 ```
 
 Здесь NAME `throws` принадлежит `Resize\change`, а источник списка — операция `sys\resize`. Статическое разрешение пути должно находить непустой фактический список, если эта операция имеет recoverable failures. Пустое описание допустимо только для действительно не имеющего таких исходов договора, с подтверждением исполнителя. Непубликация системного договора — незавершённая интеграция, а не основание молча считать список пустым.
@@ -348,7 +348,7 @@ items[next()]++
 
 ```lmx
 return: some(x) bind half bind half
-return: bind(bind(some(x); half); half)
+return: bind(bind(some(x), half), half)
 ```
 
 Это альтернативные записи одного вычисления. Каноническое имя монадической операции остаётся `bind`. Оба применения имеют реальные типы и конечный договор исключений соответствующих перегрузок.
@@ -494,7 +494,7 @@ scalar-договору. Выбранное базовое тело получа
 позиционные аргументы обычного ресивера. Для custom-метода форма явна:
 
 ```lmx
-DepthProbe\apply(left := first; depth := levels; right := arguments)
+DepthProbe\apply(left := first, depth := levels, right := arguments)
 ```
 
 Отсутствующий left не пополняется из right. Отсутствующий depth не захватывает

@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_f2f92e1e72142ad3"></a>
 ## `c99_gsl_rng_uniform`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `lmx_rng *` | Параметр исходного C-объявления. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
@@ -21,10 +23,10 @@ static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`c99_gsl_rng_uniform`](../random.lm2#L3176):**
 
 ```lm2
-random\xoshiro\c99_gsl_rng_uniform(rng := input_rng)
+random\xoshiro\c99_gsl_rng_uniform(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ random\xoshiro\c99_gsl_rng_uniform(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `lmx_rng *` | Параметр исходного C-объявления. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 void lmx_rng_jump ( lmx_rng * rng )
@@ -47,10 +49,10 @@ void lmx_rng_jump ( lmx_rng * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_rng_jump`](../random.lm2#L3190):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump(rng := input_rng)
+random\xoshiro\lmx_rng_jump(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,11 +67,11 @@ random\xoshiro\lmx_rng_jump(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `lmx_rng *` | Параметр исходного C-объявления. |
-| `c` | `uint64_t` | Параметр исходного C-объявления. |
-| `e` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `@c.lmx_rng` | — |
+| `c` | `c.uint64_t` | — |
+| `e` | `c.uint32_t` | — |
 
 ```c
 void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
@@ -77,10 +79,10 @@ void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_rng_jump_ce`](../random.lm2#L3155):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump_ce(rng := input_rng; c := input_c; e := input_e)
+random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +97,10 @@ random\xoshiro\lmx_rng_jump_ce(rng := input_rng; c := input_c; e := input_e)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `lmx_rng *` | Параметр исходного C-объявления. |
-| `jump` | `const uint64_t [ 4 ]` | Параметр исходного C-объявления. |
+| `rng` | `@c.lmx_rng` | — |
+| `jump` | `c.lmx_base_xoshiro_readonly_uint64_t_4_6660246752` | — |
 
 ```c
 void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
@@ -106,10 +108,10 @@ void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_rng_jump_n`](../random.lm2#L3130):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump_n(rng := input_rng; jump := input_jump)
+random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,9 +126,9 @@ random\xoshiro\lmx_rng_jump_n(rng := input_rng; jump := input_jump)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `lmx_rng *` | Параметр исходного C-объявления. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 void lmx_rng_long_jump ( lmx_rng * rng )
@@ -134,10 +136,10 @@ void lmx_rng_long_jump ( lmx_rng * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_rng_long_jump`](../random.lm2#L3195):**
 
 ```lm2
-random\xoshiro\lmx_rng_long_jump(rng := input_rng)
+random\xoshiro\lmx_rng_long_jump(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,9 +154,9 @@ random\xoshiro\lmx_rng_long_jump(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `lmx_rng *` | Параметр исходного C-объявления. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 uint64_t lmx_rng_next ( lmx_rng * rng )
@@ -162,10 +164,10 @@ uint64_t lmx_rng_next ( lmx_rng * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_rng_next`](../random.lm2#L3165):**
 
 ```lm2
-random\xoshiro\lmx_rng_next(rng := input_rng)
+random\xoshiro\lmx_rng_next(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,10 +182,10 @@ random\xoshiro\lmx_rng_next(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `lmx_rng *` | Параметр исходного C-объявления. |
-| `seed` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `@c.lmx_rng` | — |
+| `seed` | `c.uint64_t` | — |
 
 ```c
 void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
@@ -193,10 +195,10 @@ void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_rng_seed`](../random.lm2#L3142):**
 
 ```lm2
-random\xoshiro\lmx_rng_seed(rng := input_rng; seed := input_seed)
+random\xoshiro\lmx_rng_seed(input_rng input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,9 +211,9 @@ random\xoshiro\lmx_rng_seed(rng := input_rng; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `lmx_rng *` | Параметр исходного C-объявления. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 double lmx_rng_uniform ( lmx_rng * rng )
@@ -221,10 +223,10 @@ double lmx_rng_uniform ( lmx_rng * rng )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_rng_uniform`](../random.lm2#L3182):**
 
 ```lm2
-random\xoshiro\lmx_rng_uniform(rng := input_rng)
+random\xoshiro\lmx_rng_uniform(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

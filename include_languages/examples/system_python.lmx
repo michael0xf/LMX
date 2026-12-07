@@ -9,10 +9,10 @@ PythonSystemExample:
         private: @PythonOpenRequest: request (copy(PythonOpenRequest))
         request\mode := 2
         request\external := selected
-        private: @PythonSession: session openPython(context := context; request := request)
+        private: @PythonSession: session openPython(context := context, request := request)
         finally:
-            closePython(context := context; session := session)
-        return: PythonMathDemo\run(context; session)
+            closePython(context := context, session := session)
+        return: PythonMathDemo\run(context session)
 
 # No automatic PATH fallback, system package installation or in-process loading
 # of a second libpython. Worker generation and capabilities are verified at open.

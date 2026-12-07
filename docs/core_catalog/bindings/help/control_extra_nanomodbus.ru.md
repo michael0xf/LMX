@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_63c99a8e5a69fb81"></a>
 ## `nmbs_callbacks_create`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callbacks` | `nmbs_callbacks *` | pointer на instance nmbs_callbacks |
+| `callbacks` | `@c.nmbs_callbacks` | pointer на instance nmbs_callbacks |
 
 ```c
 void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
@@ -21,10 +23,10 @@ void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_callbacks_create`](../net.lm2#L22567):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_callbacks_create(callbacks := input_callbacks)
+net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,10 +39,10 @@ net\modbus\nanomodbus\nmbs_callbacks_create(callbacks := input_callbacks)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t, где будет создан клиент. |
-| `platform_conf` | `const nmbs_platform_conf *` | Структура nmbs_platform_conf с конфигурацией платформы. Он может быть отброшен после вызова этого method. |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t, где будет создан клиент. |
+| `platform_conf` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_platform_conf_e6d6eefb82` | Структура nmbs_platform_conf с конфигурацией платформы. Он может быть отброшен после вызова этого method. |
 
 ```c
 nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platform_conf )
@@ -50,10 +52,10 @@ nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platf
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_client_create`](../net.lm2#L22187):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_client_create(nmbs := input_nmbs; platform_conf := input_platform_conf)
+net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,11 +68,11 @@ net\modbus\nanomodbus\nmbs_client_create(nmbs := input_nmbs; platform_conf := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t *` | Данные |
-| `length` | `uint32_t` | Длина данных |
-| `arg` | `void *` | Необязательный argument (передается при использовании в качестве function платформы) |
+| `data` | `c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44` | Данные |
+| `length` | `c.uint32_t` | Длина данных |
+| `arg` | `@` | Необязательный argument (передается при использовании в качестве function платформы) |
 
 ```c
 uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
@@ -80,10 +82,10 @@ uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_crc_calc`](../net.lm2#L22151):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_crc_calc(data := input_data; length := input_length; arg := input_arg)
+net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,9 +98,9 @@ net\modbus\nanomodbus\nmbs_crc_calc(data := input_data; length := input_length; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `platform_conf` | `nmbs_platform_conf *` | pointer на instance nmbs_platform_conf |
+| `platform_conf` | `@c.nmbs_platform_conf` | pointer на instance nmbs_platform_conf |
 
 ```c
 void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
@@ -108,10 +110,10 @@ void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_platform_conf_create`](../net.lm2#L22577):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_platform_conf_create(platform_conf := input_platform_conf)
+net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,12 +126,12 @@ net\modbus\nanomodbus\nmbs_platform_conf_create(platform_conf := input_platform_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint16_t` | начальный адрес |
-| `quantity` | `uint16_t` | количество катушек |
-| `coils_out` | `nmbs_bitfield` | nmbs_bitfield, где будут храниться катушки |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint16_t` | начальный адрес |
+| `quantity` | `c.uint16_t` | количество катушек |
+| `coils_out` | `c.nmbs_bitfield` | nmbs_bitfield, где будут храниться катушки |
 
 ```c
 nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield coils_out )
@@ -139,10 +141,10 @@ nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantit
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_coils`](../net.lm2#L22293):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_coils(nmbs := input_nmbs; address := input_address; quantity := input_quantity; coils_out := input_coils_out)
+net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,12 +157,12 @@ net\modbus\nanomodbus\nmbs_read_coils(nmbs := input_nmbs; address := input_addre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `object_id` | `uint8_t` | запрошенный идентификатор object |
-| `buffer` | `char *` | char array, в котором будет храниться результирующее значение. |
-| `buffer_length` | `uint8_t` | длина array char |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `object_id` | `c.uint8_t` | запрошенный идентификатор object |
+| `buffer` | `@char` | char array, в котором будет храниться результирующее значение. |
+| `buffer_length` | `c.uint8_t` | длина array char |
 
 ```c
 nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id , char * buffer , uint8_t buffer_length )
@@ -170,10 +172,10 @@ nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id ,
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_device_identification`](../net.lm2#L22477):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_device_identification(nmbs := input_nmbs; object_id := input_object_id; buffer := input_buffer; buffer_length := input_buffer_length)
+net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -186,13 +188,13 @@ net\modbus\nanomodbus\nmbs_read_device_identification(nmbs := input_nmbs; object
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `vendor_name` | `char *` | array char, в котором будет храниться прочитанное значение VendorName. |
-| `product_code` | `char *` | array char, в котором будет храниться прочитанное значение ProductCode. |
-| `major_minor_revision` | `char *` | array char, в котором будет храниться прочитанное значение MajorMinorRevision. |
-| `buffers_length` | `uint8_t` | длина каждого array char |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `vendor_name` | `@char` | array char, в котором будет храниться прочитанное значение VendorName. |
+| `product_code` | `@char` | array char, в котором будет храниться прочитанное значение ProductCode. |
+| `major_minor_revision` | `@char` | array char, в котором будет храниться прочитанное значение MajorMinorRevision. |
+| `buffers_length` | `c.uint8_t` | длина каждого array char |
 
 ```c
 nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor_name , char * product_code , char * major_minor_revision , uint8_t buffers_length )
@@ -202,10 +204,10 @@ nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_device_identification_basic`](../net.lm2#L22534):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_device_identification_basic(nmbs := input_nmbs; vendor_name := input_vendor_name; product_code := input_product_code; major_minor_revision := input_major_minor_revision; buffers_length := input_buffers_length)
+net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,15 +220,15 @@ net\modbus\nanomodbus\nmbs_read_device_identification_basic(nmbs := input_nmbs; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `object_id_start` | `uint8_t` | Идентификатор object, с которого нужно начать чтение |
-| `ids` | `uint8_t *` | array, в котором будут храниться идентификаторы прочитанных object |
-| `buffers` | `char * *` | array array char, в котором будут храниться прочитанные значения |
-| `ids_length` | `uint8_t` | длина array идентификаторов и array buffer |
-| `buffer_length` | `uint8_t` | длина каждого array char |
-| `objects_count_out` | `uint8_t *` | количество полученных идентификаторов object |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `object_id_start` | `c.uint8_t` | Идентификатор object, с которого нужно начать чтение |
+| `ids` | `@c.uint8_t` | array, в котором будут храниться идентификаторы прочитанных object |
+| `buffers` | `@@char` | array array char, в котором будут храниться прочитанные значения |
+| `ids_length` | `c.uint8_t` | длина array идентификаторов и array buffer |
+| `buffer_length` | `c.uint8_t` | длина каждого array char |
+| `objects_count_out` | `@c.uint8_t` | количество полученных идентификаторов object |
 
 ```c
 nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t object_id_start , uint8_t * ids , char * * buffers , uint8_t ids_length , uint8_t buffer_length , uint8_t * objects_count_out )
@@ -236,10 +238,10 @@ nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t ob
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_INVALID_ARGUMENT, если buffers_count меньше количества полученных идентификаторов object, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_device_identification_extended`](../net.lm2#L22458):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_device_identification_extended(nmbs := input_nmbs; object_id_start := input_object_id_start; ids := input_ids; buffers := input_buffers; ids_length := input_ids_length; buffer_length := input_buffer_length; objects_count_out := input_objects_count_out)
+net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -252,14 +254,14 @@ net\modbus\nanomodbus\nmbs_read_device_identification_extended(nmbs := input_nmb
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `vendor_url` | `char *` | array char, в котором будет храниться прочитанное значение VendorUrl. |
-| `product_name` | `char *` | array char, в котором будет храниться прочитанное значение ProductName. |
-| `model_name` | `char *` | array char, в котором будет храниться прочитанное значение ModelName. |
-| `user_application_name` | `char *` | array char, в котором будет храниться прочитанное значение UserApplicationName. |
-| `buffers_length` | `uint8_t` | длина каждого array char |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `vendor_url` | `@char` | array char, в котором будет храниться прочитанное значение VendorUrl. |
+| `product_name` | `@char` | array char, в котором будет храниться прочитанное значение ProductName. |
+| `model_name` | `@char` | array char, в котором будет храниться прочитанное значение ModelName. |
+| `user_application_name` | `@char` | array char, в котором будет храниться прочитанное значение UserApplicationName. |
+| `buffers_length` | `c.uint8_t` | длина каждого array char |
 
 ```c
 nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vendor_url , char * product_name , char * model_name , char * user_application_name , uint8_t buffers_length )
@@ -269,10 +271,10 @@ nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vend
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_device_identification_regular`](../net.lm2#L22557):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_device_identification_regular(nmbs := input_nmbs; vendor_url := input_vendor_url; product_name := input_product_name; model_name := input_model_name; user_application_name := input_user_application_name; buffers_length := input_buffers_length)
+net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,12 +287,12 @@ net\modbus\nanomodbus\nmbs_read_device_identification_regular(nmbs := input_nmbs
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint16_t` | начальный адрес |
-| `quantity` | `uint16_t` | количество входов |
-| `inputs_out` | `nmbs_bitfield` | nmbs_bitfield, где будут храниться дискретные входы. |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint16_t` | начальный адрес |
+| `quantity` | `c.uint16_t` | количество входов |
+| `inputs_out` | `c.nmbs_bitfield` | nmbs_bitfield, где будут храниться дискретные входы. |
 
 ```c
 nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield inputs_out )
@@ -300,10 +302,10 @@ nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_discrete_inputs`](../net.lm2#L22310):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_discrete_inputs(nmbs := input_nmbs; address := input_address; quantity := input_quantity; inputs_out := input_inputs_out)
+net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,13 +318,13 @@ net\modbus\nanomodbus\nmbs_read_discrete_inputs(nmbs := input_nmbs; address := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `file_number` | `uint16_t` | номер файла (от 1 до 65535) |
-| `record_number` | `uint16_t` | номер record из файла (от 0000 до 9999) |
-| `registers` | `uint16_t *` | array регистров для чтения |
-| `count` | `uint16_t` | количество регистров |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `file_number` | `c.uint16_t` | номер файла (от 1 до 65535) |
+| `record_number` | `c.uint16_t` | номер record из файла (от 0000 до 9999) |
+| `registers` | `@c.uint16_t` | array регистров для чтения |
+| `count` | `c.uint16_t` | количество регистров |
 
 ```c
 nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , uint16_t * registers , uint16_t count )
@@ -332,10 +334,10 @@ nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_file_record`](../net.lm2#L22358):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_file_record(nmbs := input_nmbs; file_number := input_file_number; record_number := input_record_number; registers := input_registers; count := input_count)
+net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,12 +350,12 @@ net\modbus\nanomodbus\nmbs_read_file_record(nmbs := input_nmbs; file_number := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint16_t` | начальный адрес |
-| `quantity` | `uint16_t` | количество регистров |
-| `registers_out` | `uint16_t *` | array, в котором будут храниться регистры |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint16_t` | начальный адрес |
+| `quantity` | `c.uint16_t` | количество регистров |
+| `registers_out` | `@c.uint16_t` | array, в котором будут храниться регистры |
 
 ```c
 nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
@@ -363,10 +365,10 @@ nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_holding_registers`](../net.lm2#L22328):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_holding_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers_out := input_registers_out)
+net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,12 +381,12 @@ net\modbus\nanomodbus\nmbs_read_holding_registers(nmbs := input_nmbs; address :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint16_t` | начальный адрес |
-| `quantity` | `uint16_t` | количество регистров |
-| `registers_out` | `uint16_t *` | array, в котором будут храниться регистры |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint16_t` | начальный адрес |
+| `quantity` | `c.uint16_t` | количество регистров |
+| `registers_out` | `@c.uint16_t` | array, в котором будут храниться регистры |
 
 ```c
 nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
@@ -394,10 +396,10 @@ nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_input_registers`](../net.lm2#L22338):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_input_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers_out := input_registers_out)
+net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,15 +412,15 @@ net\modbus\nanomodbus\nmbs_read_input_registers(nmbs := input_nmbs; address := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `read_address` | `uint16_t` | начальный адрес чтения |
-| `read_quantity` | `uint16_t` | количество регистров для чтения |
-| `registers_out` | `uint16_t *` | array, в котором будут храниться регистры чтения |
-| `write_address` | `uint16_t` | начальный адрес записи |
-| `write_quantity` | `uint16_t` | количество регистров для записи |
-| `registers` | `const uint16_t *` | array значений регистров для записи |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `read_address` | `c.uint16_t` | начальный адрес чтения |
+| `read_quantity` | `c.uint16_t` | количество регистров для чтения |
+| `registers_out` | `@c.uint16_t` | array, в котором будут храниться регистры чтения |
+| `write_address` | `c.uint16_t` | начальный адрес записи |
+| `write_quantity` | `c.uint16_t` | количество регистров для записи |
+| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array значений регистров для записи |
 
 ```c
 nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , uint16_t read_quantity , uint16_t * registers_out , uint16_t write_address , uint16_t write_quantity , const uint16_t * registers )
@@ -428,10 +430,10 @@ nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , u
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_read_write_registers`](../net.lm2#L22382):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_write_registers(nmbs := input_nmbs; read_address := input_read_address; read_quantity := input_read_quantity; registers_out := input_registers_out; write_address := input_write_address; write_quantity := input_write_quantity; registers := input_registers)
+net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,11 +446,11 @@ net\modbus\nanomodbus\nmbs_read_write_registers(nmbs := input_nmbs; read_address
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `data_out` | `uint8_t *` | данные ответа. Вызывающая сторона должна преобразовать эти данные в byte order хоста. Может быть NULL. |
-| `data_out_len` | `uint8_t` | количество byte для получения |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `data_out` | `@c.uint8_t` | данные ответа. Вызывающая сторона должна преобразовать эти данные в byte order хоста. Может быть NULL. |
+| `data_out_len` | `c.uint8_t` | количество byte для получения |
 
 ```c
 nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , uint8_t data_out_len )
@@ -458,10 +460,10 @@ nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , 
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_receive_raw_pdu_response`](../net.lm2#L22513):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs := input_nmbs; data_out := input_data_out; data_out_len := input_data_out_len)
+net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,12 +476,12 @@ net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs := input_nmbs; data_out
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `fc` | `uint8_t` | запрос кода function |
-| `data` | `const uint8_t *` | запросить данные. Вызывающая сторона должна преобразовать эти данные в сетевой byte order. |
-| `data_len` | `uint16_t` | длина parameter данных |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `fc` | `c.uint8_t` | запрос кода function |
+| `data` | `c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44` | запросить данные. Вызывающая сторона должна преобразовать эти данные в сетевой byte order. |
+| `data_len` | `c.uint16_t` | длина parameter данных |
 
 ```c
 nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data , uint16_t data_len )
@@ -489,10 +491,10 @@ nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_send_raw_pdu`](../net.lm2#L22412):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_send_raw_pdu(nmbs := input_nmbs; fc := input_fc; data := input_data; data_len := input_data_len)
+net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,12 +507,12 @@ net\modbus\nanomodbus\nmbs_send_raw_pdu(nmbs := input_nmbs; fc := input_fc; data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t, где будет создан клиент. |
-| `address_rtu` | `uint8_t` | RTU адрес этого сервера. Может быть 0, если транспортировка отличается от RTU. |
-| `platform_conf` | `const nmbs_platform_conf *` | Структура nmbs_platform_conf с конфигурацией платформы. Он может быть отброшен после вызова этого method. |
-| `callbacks` | `const nmbs_callbacks *` | Структура nmbs_callbacks с callback запросов сервера. Он может быть отброшен после вызова этого method. |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t, где будет создан клиент. |
+| `address_rtu` | `c.uint8_t` | RTU адрес этого сервера. Может быть 0, если транспортировка отличается от RTU. |
+| `platform_conf` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_platform_conf_e6d6eefb82` | Структура nmbs_platform_conf с конфигурацией платформы. Он может быть отброшен после вызова этого method. |
+| `callbacks` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_callbacks_b351c05c1f` | Структура nmbs_callbacks с callback запросов сервера. Он может быть отброшен после вызова этого method. |
 
 ```c
 nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs_platform_conf * platform_conf , const nmbs_callbacks * callbacks )
@@ -520,10 +522,10 @@ nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_server_create`](../net.lm2#L22432):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_server_create(nmbs := input_nmbs; address_rtu := input_address_rtu; platform_conf := input_platform_conf; callbacks := input_callbacks)
+net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,9 +538,9 @@ net\modbus\nanomodbus\nmbs_server_create(nmbs := input_nmbs; address_rtu := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
 
 ```c
 nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
@@ -548,10 +550,10 @@ nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_server_poll`](../net.lm2#L22591):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_server_poll(nmbs := input_nmbs)
+net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,10 +566,10 @@ net\modbus\nanomodbus\nmbs_server_poll(nmbs := input_nmbs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `timeout_ms` | `int32_t` | timeout в миллисекундах. Если < 0, timeout отключен. |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `timeout_ms` | `c.int32_t` | timeout в миллисекундах. Если < 0, timeout отключен. |
 
 ```c
 void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
@@ -577,10 +579,10 @@ void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_set_byte_timeout`](../net.lm2#L22163):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_byte_timeout(nmbs := input_nmbs; timeout_ms := input_timeout_ms)
+net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,10 +595,10 @@ net\modbus\nanomodbus\nmbs_set_byte_timeout(nmbs := input_nmbs; timeout_ms := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `arg` | `void *` | argument пользовательских данных |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `arg` | `@` | argument пользовательских данных |
 
 ```c
 void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
@@ -606,10 +608,10 @@ void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_set_callbacks_arg`](../net.lm2#L22489):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_callbacks_arg(nmbs := input_nmbs; arg := input_arg)
+net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,10 +624,10 @@ net\modbus\nanomodbus\nmbs_set_callbacks_arg(nmbs := input_nmbs; arg := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint8_t` | адрес сервера |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint8_t` | адрес сервера |
 
 ```c
 void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
@@ -635,10 +637,10 @@ void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_set_destination_rtu_address`](../net.lm2#L22394):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_destination_rtu_address(nmbs := input_nmbs; address := input_address)
+net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +653,10 @@ net\modbus\nanomodbus\nmbs_set_destination_rtu_address(nmbs := input_nmbs; addre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `arg` | `void *` | argument пользовательских данных |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `arg` | `@` | argument пользовательских данных |
 
 ```c
 void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
@@ -664,10 +666,10 @@ void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_set_platform_arg`](../net.lm2#L22496):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_platform_arg(nmbs := input_nmbs; arg := input_arg)
+net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -680,10 +682,10 @@ net\modbus\nanomodbus\nmbs_set_platform_arg(nmbs := input_nmbs; arg := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `timeout_ms` | `int32_t` | timeout в миллисекундах. Если < 0, timeout отключен. |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `timeout_ms` | `c.int32_t` | timeout в миллисекундах. Если < 0, timeout отключен. |
 
 ```c
 void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
@@ -693,10 +695,10 @@ void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_set_read_timeout`](../net.lm2#L22172):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_read_timeout(nmbs := input_nmbs; timeout_ms := input_timeout_ms)
+net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -709,9 +711,9 @@ net\modbus\nanomodbus\nmbs_set_read_timeout(nmbs := input_nmbs; timeout_ms := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `nmbs_error` | ошибка, которую нужно преобразовать |
+| `error` | `c.nmbs_error` | ошибка, которую нужно преобразовать |
 
 ```c
 const char * nmbs_strerror ( nmbs_error error )
@@ -721,10 +723,10 @@ const char * nmbs_strerror ( nmbs_error error )
 
 **Результат:** строковое представление ошибки
 
-**Форма вызова:**
+**Форма вызова [`nmbs_strerror`](../net.lm2#L22136):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_strerror(error := input_error)
+net\modbus\nanomodbus\nmbs_strerror(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,13 +739,13 @@ net\modbus\nanomodbus\nmbs_strerror(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `file_number` | `uint16_t` | номер файла (от 1 до 65535) |
-| `record_number` | `uint16_t` | номер record из файла (от 0000 до 9999) |
-| `registers` | `const uint16_t *` | array регистров для записи |
-| `count` | `uint16_t` | количество регистров |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `file_number` | `c.uint16_t` | номер файла (от 1 до 65535) |
+| `record_number` | `c.uint16_t` | номер record из файла (от 0000 до 9999) |
+| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array регистров для записи |
+| `count` | `c.uint16_t` | количество регистров |
 
 ```c
 nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , const uint16_t * registers , uint16_t count )
@@ -753,10 +755,10 @@ nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint1
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_write_file_record`](../net.lm2#L22257):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_file_record(nmbs := input_nmbs; file_number := input_file_number; record_number := input_record_number; registers := input_registers; count := input_count)
+net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -769,12 +771,12 @@ net\modbus\nanomodbus\nmbs_write_file_record(nmbs := input_nmbs; file_number := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint16_t` | начальный адрес |
-| `quantity` | `uint16_t` | количество катушек |
-| `coils` | `const nmbs_bitfield` | битовое поле значений катушек |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint16_t` | начальный адрес |
+| `quantity` | `c.uint16_t` | количество катушек |
+| `coils` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_bitfield_14336852a2` | битовое поле значений катушек |
 
 ```c
 nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const nmbs_bitfield coils )
@@ -784,10 +786,10 @@ nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_write_multiple_coils`](../net.lm2#L22237):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_multiple_coils(nmbs := input_nmbs; address := input_address; quantity := input_quantity; coils := input_coils)
+net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,12 +802,12 @@ net\modbus\nanomodbus\nmbs_write_multiple_coils(nmbs := input_nmbs; address := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint16_t` | начальный адрес |
-| `quantity` | `uint16_t` | количество регистров |
-| `registers` | `const uint16_t *` | array значений регистров |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint16_t` | начальный адрес |
+| `quantity` | `c.uint16_t` | количество регистров |
+| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array значений регистров |
 
 ```c
 nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const uint16_t * registers )
@@ -815,10 +817,10 @@ nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , ui
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_write_multiple_registers`](../net.lm2#L22275):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_multiple_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers := input_registers)
+net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -831,11 +833,11 @@ net\modbus\nanomodbus\nmbs_write_multiple_registers(nmbs := input_nmbs; address 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint16_t` | адрес катушки |
-| `value` | `bool` | значение катушки |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint16_t` | адрес катушки |
+| `value` | `c.bool` | значение катушки |
 
 ```c
 nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool value )
@@ -845,10 +847,10 @@ nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool valu
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_write_single_coil`](../net.lm2#L22203):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_single_coil(nmbs := input_nmbs; address := input_address; value := input_value)
+net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,11 +863,11 @@ net\modbus\nanomodbus\nmbs_write_single_coil(nmbs := input_nmbs; address := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `nmbs_t *` | pointer на instance nmbs_t |
-| `address` | `uint16_t` | адрес регистрации |
-| `value` | `uint16_t` | регистровое значение |
+| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `address` | `c.uint16_t` | адрес регистрации |
+| `value` | `c.uint16_t` | регистровое значение |
 
 ```c
 nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint16_t value )
@@ -875,10 +877,10 @@ nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint1
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nmbs_write_single_register`](../net.lm2#L22219):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_single_register(nmbs := input_nmbs; address := input_address; value := input_value)
+net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

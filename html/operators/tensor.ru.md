@@ -39,7 +39,7 @@
 
 - [`tensor\ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2120)
 
-  **Форма вызова:**
+  **Форма вызова [`ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2120):**
 
   ```lm2
   tensor\utensil\ut_metal_ctx()
@@ -58,10 +58,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L1656):**
 
   ```lm2
-  tensor\utensil\ut_to_device(t := input_t; dev := input_dev)
+  tensor\utensil\ut_to_device(input_t input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2576):**
 
   ```lm2
-  tensor\utensil\ut_sync_gpu(t := input_t)
+  tensor\utensil\ut_sync_gpu(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,10 +96,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2567):**
 
   ```lm2
-  tensor\utensil\ut_sync_cpu(t := input_t)
+  tensor\utensil\ut_sync_cpu(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,10 +115,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2546):**
 
   ```lm2
-  tensor\utensil\ut_retain(t := input_t)
+  tensor\utensil\ut_retain(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -134,10 +134,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1026):**
 
   ```lm2
-  tensor\utensil\ut_alloc(ndim := input_ndim; dim := input_dim; dev := input_dev)
+  tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,10 +153,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2537):**
 
   ```lm2
-  tensor\utensil\ut_clone(t := input_t)
+  tensor\utensil\ut_clone(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -172,10 +172,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2558):**
 
   ```lm2
-  tensor\utensil\ut_free(t := input_t)
+  tensor\utensil\ut_free(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,10 +191,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1008):**
 
   ```lm2
-  tensor\utensil\ut_from_data(ndim := input_ndim; dim := input_dim; data := input_data; dev := input_dev)
+  tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,10 +210,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1077):**
 
   ```lm2
-  tensor\utensil\ut_linear_alloc(in := input_in; out := input_out; bias := input_bias; dev := input_dev)
+  tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -229,10 +229,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2276):**
 
   ```lm2
-  tensor\utensil\ut_linear_free(l := input_l)
+  tensor\utensil\ut_linear_free(input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -248,10 +248,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L988):**
 
   ```lm2
-  tensor\utensil\ut_shape_new(ndim := input_ndim; dim := input_dim)
+  tensor\utensil\ut_shape_new(input_ndim input_dim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +279,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L972):**
 
   ```lm2
-  tensor\utensil\ut_index(s := input_s; idx := input_idx)
+  tensor\utensil\ut_index(input_s input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,10 +298,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1706):**
 
   ```lm2
-  tensor\utensil\ut_view(t := input_t; ndim := input_ndim; dim := input_dim)
+  tensor\utensil\ut_view(input_t input_ndim input_dim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -319,10 +319,10 @@
 
   Объединение нескольких тензоров на определенной оси
 
-  **Форма вызова:**
+  **Форма вызова [`mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L589):**
 
   ```lm2
-  tensor\mint\mt_concat(inputs := input_inputs; num_inputs := input_num_inputs; axis := input_axis)
+  tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -340,10 +340,10 @@
 
   Изменение размера изображения до определенной цели с использованием билинейной интерполяции
 
-  **Форма вызова:**
+  **Форма вызова [`mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L260):**
 
   ```lm2
-  tensor\mint\mt_image_resize(t := input_t; target_height := input_target_height; target_width := input_target_width)
+  tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,10 +361,10 @@
 
   Основная function перестановки, которая выбирает подходящую реализацию
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L434):**
 
   ```lm2
-  tensor\mint\mt_tensor_permute_dims(t := input_t; dims := input_dims)
+  tensor\mint\mt_tensor_permute_dims(input_t input_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,10 +382,10 @@
 
   Измените форму тензора на месте. Старая и новая форма должны быть совместимыми.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L473):**
 
   ```lm2
-  tensor\mint\mt_tensor_reshape_inplace(t := input_t; new_shape := input_new_shape; new_ndim := input_new_ndim)
+  tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,10 +403,10 @@
 
   Тензорный срез
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L499):**
 
   ```lm2
-  tensor\mint\mt_tensor_slice(t := input_t; starts := input_starts; ends := input_ends; axes := input_axes; steps := input_steps; num_axes := input_num_axes)
+  tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -424,10 +424,10 @@
 
   Разбить тензор на части `n_split`
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L347):**
 
   ```lm2
-  tensor\mint\mt_tensor_split(t := input_t; axis := input_axis; splits := input_splits; n_split := input_n_split; out := input_out)
+  tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -445,10 +445,10 @@
 
   Сжать тензор по заданной оси
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L787):**
 
   ```lm2
-  tensor\mint\mt_tensor_squeeze_inplace(t := input_t)
+  tensor\mint\mt_tensor_squeeze_inplace(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,10 +466,10 @@
 
   Разжать по заданной оси
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L134):**
 
   ```lm2
-  tensor\mint\mt_tensor_unsqueeze_inplace(t := input_t; axis := input_axis)
+  tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -485,10 +485,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1722):**
 
   ```lm2
-  tensor\utensil\ut_reshape(t := input_t; ndim := input_ndim; dims := input_dims)
+  tensor\utensil\ut_reshape(input_t input_ndim input_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,10 +504,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L1757):**
 
   ```lm2
-  tensor\utensil\ut_transpose(t := input_t; dim0 := input_dim0; dim1 := input_dim1)
+  tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,10 +540,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1623):**
 
   ```lm2
-  tensor\utensil\ew_unary(a := input_a; kern := input_kern; fn := input_fn)
+  tensor\utensil\ew_unary(input_a input_kern input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,10 +559,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L1916):**
 
   ```lm2
-  tensor\utensil\ew_binary(a := input_a; b := input_b; kern := input_kern; fn := input_fn)
+  tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,10 +578,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1672):**
 
   ```lm2
-  tensor\utensil\ut_scale(a := input_a; s := input_s)
+  tensor\utensil\ut_scale(input_a input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,10 +597,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1935):**
 
   ```lm2
-  tensor\utensil\ew_add(out := input_out; a := input_a; b := input_b; n := input_n)
+  tensor\utensil\ew_add(input_out input_a input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -616,10 +616,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1947):**
 
   ```lm2
-  tensor\utensil\ew_div(out := input_out; a := input_a; b := input_b; n := input_n)
+  tensor\utensil\ew_div(input_out input_a input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1988):**
 
   ```lm2
-  tensor\utensil\ew_exp(out := input_out; a := input_a; n := input_n)
+  tensor\utensil\ew_exp(input_out input_a input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -654,10 +654,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1959):**
 
   ```lm2
-  tensor\utensil\ew_mul(out := input_out; a := input_a; b := input_b; n := input_n)
+  tensor\utensil\ew_mul(input_out input_a input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,10 +673,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2021):**
 
   ```lm2
-  tensor\utensil\ew_neg(out := input_out; a := input_a; n := input_n)
+  tensor\utensil\ew_neg(input_out input_a input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -692,10 +692,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1971):**
 
   ```lm2
-  tensor\utensil\ew_sub(out := input_out; a := input_a; b := input_b; n := input_n)
+  tensor\utensil\ew_sub(input_out input_a input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -713,10 +713,10 @@
 
   Поэлементное сложение
 
-  **Форма вызова:**
+  **Форма вызова [`mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L640):**
 
   ```lm2
-  tensor\mint\mt_add(a := input_a; b := input_b)
+  tensor\mint\mt_add(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -734,10 +734,10 @@
 
   Поэлементное деление
 
-  **Форма вызова:**
+  **Форма вызова [`mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L652):**
 
   ```lm2
-  tensor\mint\mt_div(a := input_a; b := input_b)
+  tensor\mint\mt_div(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,10 +755,10 @@
 
   Поэлементное возведение в степень
 
-  **Форма вызова:**
+  **Форма вызова [`mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L623):**
 
   ```lm2
-  tensor\mint\mt_exp(a := input_a)
+  tensor\mint\mt_exp(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,10 +776,10 @@
 
   Стандартизируйте изображение тензора RGB. И mu, и std должны иметь элементы 3.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L416):**
 
   ```lm2
-  tensor\mint\mt_image_standardize(t := input_t; mu := input_mu; std := input_std)
+  tensor\mint\mt_image_standardize(input_t input_mu input_std)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -797,10 +797,10 @@
 
   Местная норма реагирования, представленная в статье AlexNet.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L182):**
 
   ```lm2
-  tensor\mint\mt_local_response_norm(t := input_t; size := input_size; alpha := input_alpha; beta := input_beta; k := input_k)
+  tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,10 +818,10 @@
 
   Поэлементное умножение
 
-  **Форма вызова:**
+  **Форма вызова [`mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L676):**
 
   ```lm2
-  tensor\mint\mt_mul(a := input_a; b := input_b)
+  tensor\mint\mt_mul(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -839,10 +839,10 @@
 
   Поэлементное вычитание
 
-  **Форма вызова:**
+  **Форма вызова [`mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L688):**
 
   ```lm2
-  tensor\mint\mt_sub(a := input_a; b := input_b)
+  tensor\mint\mt_sub(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -860,10 +860,10 @@
 
   Клонировать тензор. Новый тензор будет управлять собственной областью memory для своих данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L703):**
 
   ```lm2
-  tensor\mint\mt_tensor_clone(t := input_t)
+  tensor\mint\mt_tensor_clone(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +881,10 @@
 
   Получить количество элементов тензора
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L718):**
 
   ```lm2
-  tensor\mint\mt_tensor_count_element(t := input_t)
+  tensor\mint\mt_tensor_count_element(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -902,10 +902,10 @@
 
   Вспомогательная function для печати сводки тензора
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L754):**
 
   ```lm2
-  tensor\mint\mt_tensor_debug_info(t := input_t)
+  tensor\mint\mt_tensor_debug_info(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -923,10 +923,10 @@
 
   Эта function дополняет тензор размерами до 4.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L454):**
 
   ```lm2
-  tensor\mint\mt_tensor_pad(t := input_t; pads := input_pads; mode := input_mode)
+  tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -944,10 +944,10 @@
 
   Распечатать представление тензорного содержимого
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L776):**
 
   ```lm2
-  tensor\mint\mt_tensor_print(t := input_t)
+  tensor\mint\mt_tensor_print(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -965,10 +965,10 @@
 
   4D-тензор с повышенной дискретизацией (NCHW, пакет изображений). Режим масштабирования 0: ближайший, 1: билинейный.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L100):**
 
   ```lm2
-  tensor\mint\mt_upsample(input := input_input; x_scale := input_x_scale; y_scale := input_y_scale; mode := input_mode)
+  tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -984,10 +984,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2442):**
 
   ```lm2
-  tensor\utensil\ut_add(a := input_a; b := input_b)
+  tensor\utensil\ut_add(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,10 +1003,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2452):**
 
   ```lm2
-  tensor\utensil\ut_div(a := input_a; b := input_b)
+  tensor\utensil\ut_div(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1022,10 +1022,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2364):**
 
   ```lm2
-  tensor\utensil\ut_exp(a := input_a)
+  tensor\utensil\ut_exp(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1041,10 +1041,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2472):**
 
   ```lm2
-  tensor\utensil\ut_mul(a := input_a; b := input_b)
+  tensor\utensil\ut_mul(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1060,10 +1060,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2391):**
 
   ```lm2
-  tensor\utensil\ut_neg(a := input_a)
+  tensor\utensil\ut_neg(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1079,10 +1079,10 @@
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2482):**
 
   ```lm2
-  tensor\utensil\ut_sub(a := input_a; b := input_b)
+  tensor\utensil\ut_sub(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1104,7 +1104,7 @@ Examples:
         @c.mt_tensor: t
         return: int
         run:
-            return: tensor\mt_tensor_count_element(t := t)
+            return: tensor\mt_tensor_count_element(t)
 ```
 
 Нативные входы этого примера:
@@ -1141,10 +1141,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`gemm`](../../docs/core_catalog/bindings/tensor.lm2#L956):**
 
   ```lm2
-  tensor\utensil\gemm(a := input_a; b := input_b; c := input_c; m := input_m; n := input_n; k := input_k; ta := input_ta; tb := input_tb)
+  tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,10 +1162,10 @@ Examples:
 
   Умножение матриц. И a, и b должны иметь размеры 2.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L664):**
 
   ```lm2
-  tensor\mint\mt_matmul(a := input_a; b := input_b)
+  tensor\mint\mt_matmul(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1181,10 +1181,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2462):**
 
   ```lm2
-  tensor\utensil\ut_matmul(a := input_a; b := input_b)
+  tensor\utensil\ut_matmul(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1200,10 +1200,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L1896):**
 
   ```lm2
-  tensor\utensil\ut_matmul_t(a := input_a; b := input_b; ta := input_ta; tb := input_tb)
+  tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1231,10 +1231,10 @@ Examples:
 
   Аффинное преобразование, т. е. matmul(x, w) + b. Тензор b должен иметь одно измерение с длиной конечного измерения результата matmul. Операция сложения будет транслировать b по первому измерению matmul(x, w).
 
-  **Форма вызова:**
+  **Форма вызова [`mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L822):**
 
   ```lm2
-  tensor\mint\mt_affine(x := input_x; w := input_w; b := input_b)
+  tensor\mint\mt_affine(input_x input_w input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1245,10 +1245,10 @@ Examples:
 
 - [`tensor\mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L598)
 
-  **Форма вызова:**
+  **Форма вызова [`mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L598):**
 
   ```lm2
-  tensor\mint\mt_layer_debug_info(l := input_l)
+  tensor\mint\mt_layer_debug_info(input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1259,10 +1259,10 @@ Examples:
 
 - [`tensor\mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L23)
 
-  **Форма вызова:**
+  **Форма вызова [`mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L23):**
 
   ```lm2
-  tensor\mint\mt_layer_kind_to_string(kind := input_kind)
+  tensor\mint\mt_layer_kind_to_string(input_kind)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1273,10 +1273,10 @@ Examples:
 
 - [`tensor\mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L35)
 
-  **Форма вызова:**
+  **Форма вызова [`mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L35):**
 
   ```lm2
-  tensor\mint\mt_model_get_output(model := input_model; name := input_name)
+  tensor\mint\mt_model_get_output(input_model input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1287,10 +1287,10 @@ Examples:
 
 - [`tensor\mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L61)
 
-  **Форма вызова:**
+  **Форма вызова [`mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L61):**
 
   ```lm2
-  tensor\mint\mt_model_run(model := input_model; callbak := input_callbak; data := input_data)
+  tensor\mint\mt_model_run(input_model input_callbak input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,10 +1301,10 @@ Examples:
 
 - [`tensor\mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L48)
 
-  **Форма вызова:**
+  **Форма вызова [`mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L48):**
 
   ```lm2
-  tensor\mint\mt_model_set_input(model := input_model; name := input_name; t := input_t)
+  tensor\mint\mt_model_set_input(input_model input_name input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1322,10 +1322,10 @@ Examples:
 
   stats and update running_mean/running_var (EMA); training=false вместо этого нормализуется с текущей статистикой (оценка/вывод), что соответствует nn.BatchNorm2d.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1259):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_forward(l := input_l; x := input_x; training := input_training; cache := input_cache)
+  tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1352,10 +1352,10 @@ Examples:
 
   Найдите максимальные значения по размерам
 
-  **Форма вызова:**
+  **Форма вызова [`mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L202):**
 
   ```lm2
-  tensor\mint\mt_max(input := input_input; axis := input_axis; keep_dims := input_keep_dims)
+  tensor\mint\mt_max(input_input input_axis input_keep_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1373,10 +1373,10 @@ Examples:
 
   Найдите средние значения по измерениям
 
-  **Форма вызова:**
+  **Форма вызова [`mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L215):**
 
   ```lm2
-  tensor\mint\mt_mean(input := input_input; axis := input_axis; keep_dims := input_keep_dims)
+  tensor\mint\mt_mean(input_input input_axis input_keep_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1394,10 +1394,10 @@ Examples:
 
   Найдите минимальные значения по размерам
 
-  **Форма вызова:**
+  **Форма вызова [`mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L228):**
 
   ```lm2
-  tensor\mint\mt_min(input := input_input; axis := input_axis; keep_dims := input_keep_dims)
+  tensor\mint\mt_min(input_input input_axis input_keep_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1415,10 @@ Examples:
 
   Общая function сокращения
 
-  **Форма вызова:**
+  **Форма вызова [`mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L158):**
 
   ```lm2
-  tensor\mint\mt_reduce(t := input_t; axis := input_axis; reduce_op := input_reduce_op; init_val := input_init_val; keep_dims := input_keep_dims)
+  tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1436,10 +1436,10 @@ Examples:
 
   Найдите значения суммы по измерениям
 
-  **Форма вызова:**
+  **Форма вызова [`mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L241):**
 
   ```lm2
-  tensor\mint\mt_sum(input := input_input; axis := input_axis; keep_dims := input_keep_dims)
+  tensor\mint\mt_sum(input_input input_axis input_keep_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1460,10 +1460,10 @@ Examples:
 
 - [`tensor\mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L607)
 
-  **Форма вызова:**
+  **Форма вызова [`mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L607):**
 
   ```lm2
-  tensor\mint\mt_model_free(model := input_model)
+  tensor\mint\mt_model_free(input_model)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1481,10 +1481,10 @@ Examples:
 
   Выделить тензор без инициализации значения
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L517):**
 
   ```lm2
-  tensor\mint\mt_tensor_alloc(shape := input_shape; ndim := input_ndim)
+  tensor\mint\mt_tensor_alloc(input_shape input_ndim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1502,10 +1502,10 @@ Examples:
 
   Выделите тензор и заполните данные постоянным значением
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L549):**
 
   ```lm2
-  tensor\mint\mt_tensor_alloc_fill(shape := input_shape; ndim := input_ndim; value := input_value)
+  tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1523,10 @@ Examples:
 
   Выделите тензор и заполните данные случайными значениями в диапазоне от 0 до 1.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L529):**
 
   ```lm2
-  tensor\mint\mt_tensor_alloc_random(shape := input_shape; ndim := input_ndim)
+  tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1544,10 +1544,10 @@ Examples:
 
   Выделите тензор и заполните данные указанным array значений.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L569):**
 
   ```lm2
-  tensor\mint\mt_tensor_alloc_values(shape := input_shape; ndim := input_ndim; values := input_values)
+  tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1565,10 @@ Examples:
 
   Свободный тензор
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L765):**
 
   ```lm2
-  tensor\mint\mt_tensor_free(t := input_t)
+  tensor\mint\mt_tensor_free(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1584,10 +1584,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1042):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_alloc(c := input_c; dev := input_dev)
+  tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1603,10 +1603,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2159):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_cache_free(c := input_c)
+  tensor\utensil\ut_batchnorm2d_cache_free(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1622,10 +1622,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2146):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_free(l := input_l)
+  tensor\utensil\ut_batchnorm2d_free(input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1641,10 +1641,10 @@ Examples:
 
 - [`tensor\mt_model_load`](../../docs/core_catalog/bindings/tensor.lm2#L13)
 
-  **Форма вызова:**
+  **Форма вызова [`mt_model_load`](../../docs/core_catalog/bindings/tensor.lm2#L13):**
 
   ```lm2
-  tensor\mint\mt_model_load(filename := input_filename)
+  tensor\mint\mt_model_load(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1662,10 +1662,10 @@ Examples:
 
   Загрузите изображение в виде тензора формы CxHxW. C — количество каналов, H — высота изображения, W — ширина изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L839):**
 
   ```lm2
-  tensor\mint\mt_tensor_load_image(filename := input_filename)
+  tensor\mint\mt_tensor_load_image(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1689,10 +1689,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1057):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_alloc(d := input_d; dev := input_dev)
+  tensor\utensil\ut_layernorm_alloc(input_d input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1708,10 +1708,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2263):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_cache_free(c := input_c)
+  tensor\utensil\ut_layernorm_cache_free(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1727,10 +1727,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1421):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_forward(l := input_l; x := input_x; cache := input_cache)
+  tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1746,10 +1746,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2250):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_free(l := input_l)
+  tensor\utensil\ut_layernorm_free(input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1777,10 +1777,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1999):**
 
   ```lm2
-  tensor\utensil\ew_hardsigmoid(out := input_out; a := input_a; n := input_n)
+  tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1796,10 +1796,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2010):**
 
   ```lm2
-  tensor\utensil\ew_hardswish(out := input_out; a := input_a; n := input_n)
+  tensor\utensil\ew_hardswish(input_out input_a input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1815,10 +1815,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2032):**
 
   ```lm2
-  tensor\utensil\ew_relu(out := input_out; a := input_a; n := input_n)
+  tensor\utensil\ew_relu(input_out input_a input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1834,10 +1834,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2043):**
 
   ```lm2
-  tensor\utensil\ew_relu6(out := input_out; a := input_a; n := input_n)
+  tensor\utensil\ew_relu6(input_out input_a input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1853,10 +1853,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2054):**
 
   ```lm2
-  tensor\utensil\ew_sigmoid(out := input_out; a := input_a; n := input_n)
+  tensor\utensil\ew_sigmoid(input_out input_a input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1872,10 +1872,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2065):**
 
   ```lm2
-  tensor\utensil\ew_tanh(out := input_out; a := input_a; n := input_n)
+  tensor\utensil\ew_tanh(input_out input_a input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,10 +1893,10 @@ Examples:
 
   Дырявое релю
 
-  **Форма вызова:**
+  **Форма вызова [`mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L78):**
 
   ```lm2
-  tensor\mint\mt_leaky_relu_inplace(t := input_t; alpha := input_alpha)
+  tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1914,10 +1914,10 @@ Examples:
 
   function активации Relu, версия на месте.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L732):**
 
   ```lm2
-  tensor\mint\mt_relu_inplace(t := input_t)
+  tensor\mint\mt_relu_inplace(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1935,10 +1935,10 @@ Examples:
 
   function активации сигмовидной кишки, версия на месте.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L743):**
 
   ```lm2
-  tensor\mint\mt_sigmoid_inplace(t := input_t)
+  tensor\mint\mt_sigmoid_inplace(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1956,10 +1956,10 @@ Examples:
 
   софтмакс
 
-  **Форма вызова:**
+  **Форма вызова [`mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L118):**
 
   ```lm2
-  tensor\mint\mt_softmax(input := input_input; axis := input_axis)
+  tensor\mint\mt_softmax(input_input input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1975,10 +1975,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2373):**
 
   ```lm2
-  tensor\utensil\ut_hardsigmoid(a := input_a)
+  tensor\utensil\ut_hardsigmoid(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1994,10 +1994,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2382):**
 
   ```lm2
-  tensor\utensil\ut_hardswish(a := input_a)
+  tensor\utensil\ut_hardswish(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2013,10 +2013,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2400):**
 
   ```lm2
-  tensor\utensil\ut_relu(a := input_a)
+  tensor\utensil\ut_relu(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2032,10 +2032,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2409):**
 
   ```lm2
-  tensor\utensil\ut_relu6(a := input_a)
+  tensor\utensil\ut_relu6(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2051,10 +2051,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2418):**
 
   ```lm2
-  tensor\utensil\ut_sigmoid(a := input_a)
+  tensor\utensil\ut_sigmoid(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,10 +2070,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1688):**
 
   ```lm2
-  tensor\utensil\ut_softmax(t := input_t; dim := input_dim)
+  tensor\utensil\ut_softmax(input_t input_dim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2089,10 +2089,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2427):**
 
   ```lm2
-  tensor\utensil\ut_tanh(a := input_a)
+  tensor\utensil\ut_tanh(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2123,10 +2123,10 @@ Examples:
 
   Адаптивная версия среднего пула. Обычно это позволяет использовать любой произвольный входной размер для получения согласованного размера представления промежуточного уровня.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L280):**
 
   ```lm2
-  tensor\mint\mt_adaptive_avg_pool_2d(x := input_x; out_h := input_out_h; out_w := input_out_w)
+  tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2144,10 +2144,10 @@ Examples:
 
   Средний пул
 
-  **Форма вызова:**
+  **Форма вызова [`mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L302):**
 
   ```lm2
-  tensor\mint\mt_avg_pool_2d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
+  tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2165,10 +2165,10 @@ Examples:
 
   Свертка 2d
 
-  **Форма вызова:**
+  **Форма вызова [`mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L397):**
 
   ```lm2
-  tensor\mint\mt_convolve_2d(x := input_x; w := input_w; b := input_b; stride := input_stride; pads := input_pads; dilations := input_dilations; group := input_group)
+  tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2186,10 +2186,10 @@ Examples:
 
   Объединение путем взятия среднего значения каждого канала и сведения матрицы каждого канала к одному значению, то есть к среднему значению.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L802):**
 
   ```lm2
-  tensor\mint\mt_global_avg_pool_2d(x := input_x)
+  tensor\mint\mt_global_avg_pool_2d(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2207,10 +2207,10 @@ Examples:
 
   Эта function выполняет максимальное объединение 2D на входном тензоре 4D (format NCHW). Он перемещает ядро ​​по входным данным, выбирая максимальное значение в каждом окне.
 
-  **Форма вызова:**
+  **Форма вызова [`mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L324):**
 
   ```lm2
-  tensor\mint\mt_maxpool_2d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pads := input_pads)
+  tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2228,10 +2228,10 @@ Examples:
 
   (заполнение считается нулевым, что соответствует count_include_pad = True по умолчанию PyTorch)
 
-  **Форма вызова:**
+  **Форма вызова [`ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1780):**
 
   ```lm2
-  tensor\utensil\ut_avgpool2d(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+  tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2247,10 +2247,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L1823):**
 
   ```lm2
-  tensor\utensil\ut_col2im(col := input_col; N := input_N; C := input_C; H := input_H; W := input_W; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+  tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2266,10 +2266,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1150):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_alloc(in_c := input_in_c; out_c := input_out_c; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+  tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2285,10 +2285,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2185):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_cache_free(c := input_c)
+  tensor\utensil\ut_conv1d_cache_free(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2304,10 +2304,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1299):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_forward(l := input_l; x := input_x; cache := input_cache)
+  tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2323,10 +2323,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2172):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_free(l := input_l)
+  tensor\utensil\ut_conv1d_free(input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2342,10 +2342,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1178):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_alloc(in_c := input_in_c; out_c := input_out_c; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+  tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2361,10 +2361,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2211):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_cache_free(c := input_c)
+  tensor\utensil\ut_conv2d_cache_free(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2380,10 +2380,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1339):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_forward(l := input_l; x := input_x; cache := input_cache)
+  tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2399,10 +2399,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2198):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_free(l := input_l)
+  tensor\utensil\ut_conv2d_free(input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2418,10 +2418,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1125):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_alloc(c := input_c; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+  tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2437,10 +2437,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2237):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_cache_free(c := input_c)
+  tensor\utensil\ut_dwconv2d_cache_free(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,10 +2458,10 @@ Examples:
 
   фильтр (без межканального смешивания) — половина по глубине разделяемого по глубине преобразования; затем введите 1x1 ut_conv2d для поточечной половины.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1381):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_forward(l := input_l; x := input_x; cache := input_cache)
+  tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2477,10 +2477,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2224):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_free(l := input_l)
+  tensor\utensil\ut_dwconv2d_free(input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2498,10 +2498,10 @@ Examples:
 
   ===================================================== Пулинг ====================================================
 
-  **Форма вызова:**
+  **Форма вызова [`ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2591):**
 
   ```lm2
-  tensor\utensil\ut_global_avgpool2d(x := input_x)
+  tensor\utensil\ut_global_avgpool2d(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2517,10 +2517,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L1793):**
 
   ```lm2
-  tensor\utensil\ut_im2col(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+  tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2536,10 +2536,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1876):**
 
   ```lm2
-  tensor\utensil\ut_maxpool2d(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; cache := input_cache)
+  tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2555,10 +2555,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2328):**
 
   ```lm2
-  tensor\utensil\ut_maxpool2d_cache_free(c := input_c)
+  tensor\utensil\ut_maxpool2d_cache_free(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2586,10 +2586,10 @@ Examples:
 
   ===================================================== LSTM ===================================================== Ванильный однослойный LSTM. Два больших matmuls на каждый шаг (x@W_ih, h@W_hh) проходят через ut_matmul, поэтому они выполняются на любом устройстве, на котором указаны веса/входы; Нелинейность стробирования и обновление состояния представляют собой простой цикл CPU, точно так же, как conv1d/conv2d завершают добавление смещения, а Layernorm/batchnorm2d вычисляют свою статистику. Укладка слоев или двунаправленная работа остается на усмотрение вызывающей стороны — соедините два instance ut_lstm вместе.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1099):**
 
   ```lm2
-  tensor\utensil\ut_lstm_alloc(in := input_in; hidden := input_hidden; dev := input_dev)
+  tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2605,10 +2605,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2302):**
 
   ```lm2
-  tensor\utensil\ut_lstm_cache_free(c := input_c)
+  tensor\utensil\ut_lstm_cache_free(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2626,10 +2626,10 @@ Examples:
 
   cache может быть NULL для прохода только для вывода (состояние шлюза для каждого шага не сохраняется, так же, как и передача NULL в _forward любого другого уровня в этом файле). Возвращает h_seq [T,B,скрытый]; записывает конечное состояние в *h_n/*c_n , если задано (оба новых тензора, которые вызывающий абонент должен освободить).
 
-  **Форма вызова:**
+  **Форма вызова [`ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1548):**
 
   ```lm2
-  tensor\utensil\ut_lstm_forward_seq(l := input_l; x_seq := input_x_seq; h0 := input_h0; c0 := input_c0; cache := input_cache; h_n := input_h_n; c_n := input_c_n)
+  tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2645,10 +2645,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2289):**
 
   ```lm2
-  tensor\utensil\ut_lstm_free(l := input_l)
+  tensor\utensil\ut_lstm_free(input_l)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2664,10 +2664,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2315):**
 
   ```lm2
-  tensor\utensil\ut_lstm_seq_cache_free(c := input_c)
+  tensor\utensil\ut_lstm_seq_cache_free(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2685,10 +2685,10 @@ Examples:
 
   состояние в *c_out:[B,hidden] (обязательно; вызывающая сторона владеет возвращенным тензором и обычно передает его обратно как c_prev на следующем шаге).
 
-  **Форма вызова:**
+  **Форма вызова [`ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1574):**
 
   ```lm2
-  tensor\utensil\ut_lstm_step(l := input_l; x := input_x; h_prev := input_h_prev; c_prev := input_c_prev; c_out := input_c_out; cache := input_cache)
+  tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2714,10 +2714,10 @@ Examples:
 
   выход = x@W + смещение
 
-  **Форма вызова:**
+  **Форма вызова [`ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1438):**
 
   ```lm2
-  tensor\utensil\ut_linear_forward(l := input_l; x := input_x)
+  tensor\utensil\ut_linear_forward(input_l input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2746,10 +2746,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2524):**
 
   ```lm2
-  tensor\utensil\ut_mse(pred := input_pred; target := input_target; grad_in := input_grad_in)
+  tensor\utensil\ut_mse(input_pred input_target input_grad_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2767,10 +2767,10 @@ Examples:
 
   Выполнить нормализацию instance
 
-  **Форма вызова:**
+  **Форма вызова [`mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L369):**
 
   ```lm2
-  tensor\mint\mt_instance_normalize(t := input_t; scale := input_scale; b := input_b; epsilon := input_epsilon)
+  tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2786,10 +2786,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L2111):**
 
   ```lm2
-  tensor\utensil\ut_adam_alloc(params := input_params; n := input_n; lr := input_lr; beta1 := input_beta1; beta2 := input_beta2; eps := input_eps; wd := input_wd)
+  tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2805,10 +2805,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2133):**
 
   ```lm2
-  tensor\utensil\ut_adam_free(o := input_o)
+  tensor\utensil\ut_adam_free(input_o)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2824,10 +2824,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1215):**
 
   ```lm2
-  tensor\utensil\ut_adam_step(o := input_o; clip := input_clip)
+  tensor\utensil\ut_adam_step(input_o input_clip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2843,10 +2843,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1852):**
 
   ```lm2
-  tensor\utensil\ut_avgpool2d_backward(grad_out := input_grad_out; N := input_N; C := input_C; H := input_H; W := input_W; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+  tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2862,10 +2862,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1237):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+  tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2881,10 +2881,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1281):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+  tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2900,10 +2900,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1321):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+  tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2919,10 +2919,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1641):**
 
   ```lm2
-  tensor\utensil\ut_cross_entropy(logits := input_logits; labels := input_labels; grad_in := input_grad_in)
+  tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2938,10 +2938,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1361):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+  tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2957,10 +2957,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1740):**
 
   ```lm2
-  tensor\utensil\ut_global_avgpool2d_backward(grad_out := input_grad_out; H := input_H; W := input_W)
+  tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2976,10 +2976,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1403):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+  tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2995,10 +2995,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1460):**
 
   ```lm2
-  tensor\utensil\ut_linear_backward(l := input_l; x := input_x; grad_out := input_grad_out; dW := input_dW; db := input_db)
+  tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3016,10 +3016,10 @@ Examples:
 
   обнуленный [B,hidden] тензор на последнем шаге последовательности). Накапливается в dW_ih/dW_hh/db (аккумуляторы, принадлежащие вызывающему абоненту, как и любой другой _backward в этом файле); пишет свежее *dx/*dh_prev/*dc_prev.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1493):**
 
   ```lm2
-  tensor\utensil\ut_lstm_backward(l := input_l; c := input_c; dh := input_dh; dc := input_dc; dW_ih := input_dW_ih; dW_hh := input_dW_hh; db := input_db; dx := input_dx; dh_prev := input_dh_prev; dc_prev := input_dc_prev)
+  tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3037,10 +3037,10 @@ Examples:
 
   временной шаг (ноль везде, кроме тех случаев, где фактически используется h_t — например, заполняется только последний срез для классификатора «многие к одному», который читает h_n). Накапливается в dW_ih/dW_hh/db; возвращает dx_seq [T,B,in].
 
-  **Форма вызова:**
+  **Форма вызова [`ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1519):**
 
   ```lm2
-  tensor\utensil\ut_lstm_backward_seq(l := input_l; cache := input_cache; grad_h_seq := input_grad_h_seq; dW_ih := input_dW_ih; dW_hh := input_dW_hh; db := input_db)
+  tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3056,10 +3056,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1590):**
 
   ```lm2
-  tensor\utensil\ut_maxpool2d_backward(cache := input_cache; grad_out := input_grad_out)
+  tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3075,10 +3075,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2497):**
 
   ```lm2
-  tensor\utensil\ut_relu6_backward(grad_out := input_grad_out; fwd_input := input_fwd_input)
+  tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3094,10 +3094,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2507):**
 
   ```lm2
-  tensor\utensil\ut_relu_backward(grad_out := input_grad_out; fwd_input := input_fwd_input)
+  tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3113,10 +3113,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L2085):**
 
   ```lm2
-  tensor\utensil\ut_sgd_alloc(params := input_params; n := input_n; lr := input_lr; mom := input_mom)
+  tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3132,10 +3132,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2341):**
 
   ```lm2
-  tensor\utensil\ut_sgd_free(o := input_o)
+  tensor\utensil\ut_sgd_free(input_o)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3151,10 +3151,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1605):**
 
   ```lm2
-  tensor\utensil\ut_sgd_step(o := input_o; clip := input_clip)
+  tensor\utensil\ut_sgd_step(input_o input_clip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3170,10 +3170,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2350):**
 
   ```lm2
-  tensor\utensil\ut_sgd_zero(o := input_o)
+  tensor\utensil\ut_sgd_zero(input_o)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3197,7 +3197,7 @@ Examples:
         @c.ut_tensor: grad_in
         return: float
         run:
-            return: tensor\ut_mse(pred := pred; target := target; grad_in := grad_in)
+            return: tensor\ut_mse(pred target grad_in)
 ```
 
 Нативные входы этого примера:
@@ -3236,10 +3236,10 @@ Examples:
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-  **Форма вызова:**
+  **Форма вызова [`ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1200):**
 
   ```lm2
-  tensor\utensil\ut_randn(ndim := input_ndim; dim := input_dim; mean := input_mean; stddev := input_stddev; dev := input_dev)
+  tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -45,7 +45,7 @@ C99Help_acoustic_jansson:
             int: micro 1
             return: int
             run:
-                return: document\json\jansson_version_cmp(major := major; minor := minor; micro := micro)
+                return: document\json\jansson_version_cmp(major minor micro)
     ---
     Tests:
         []char: file "acoustic_jansson.help.lm2"
@@ -60,13 +60,13 @@ C99Help_acoustic_jansson:
                 int: input00_00 2
                 int: input00_01 15
                 int: input00_02 1
-                int: actual00 C99Help_acoustic_jansson\Examples\usage\run(major := input00_00; minor := input00_01; micro := input00_02)
+                int: actual00 C99Help_acoustic_jansson\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0
                 int: input01_00 2
                 int: input01_01 15
                 int: input01_02 0
-                int: actual01 C99Help_acoustic_jansson\Examples\usage\run(major := input01_00; minor := input01_01; micro := input01_02)
+                int: actual01 C99Help_acoustic_jansson\Examples\usage\run(input01_00 input01_01 input01_02)
                 if: actual01 != (1)
                     return: 0
                 return: 1

@@ -32,10 +32,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L28806)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L28806):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRender(id := input_id; mode := input_mode)
+  image\gpu\sdl\glBeginConditionalRender(input_id input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -46,10 +46,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L28812)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L28812):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRenderNV(id := input_id; mode := input_mode)
+  image\gpu\sdl\glBeginConditionalRenderNV(input_id input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -60,10 +60,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L6693)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L6693):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRenderNVX(id := input_id)
+  image\gpu\sdl\glBeginConditionalRenderNVX(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,7 +74,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L44163)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L44163):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRender()
@@ -88,7 +88,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L44168)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L44168):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRenderNV()
@@ -102,7 +102,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L44173)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L44173):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRenderNVX()
@@ -125,7 +125,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L44228)
 
-  **Форма вызова:**
+  **Форма вызова [`glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L44228):**
 
   ```lm2
   image\gpu\sdl\glFrameTerminatorGREMEDY()
@@ -139,29 +139,29 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L28823)
 
-  **Форма вызова:**
+  **Форма вызова [`glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L28823):**
 
   ```lm2
-  image\gpu\sdl\glQueryCounter(id := input_id; target := input_target)
+  image\gpu\sdl\glQueryCounter(input_id input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1884)
+  Источник: [SDL_opengl_glext.h:1884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1884) · [glQueryCounter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glQueryCounter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_09f62fe48ed27379).
 
 - [`image\gpu\glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L28834)
 
-  **Форма вызова:**
+  **Форма вызова [`glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L28834):**
 
   ```lm2
-  image\gpu\sdl\glQueryCounterEXT(id := input_id; target := input_target)
+  image\gpu\sdl\glQueryCounterEXT(input_id input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1301)
+  Источник: [SDL_opengles2_gl2ext.h:1301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1301) · [glQueryCounter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glQueryCounter.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_304eabcb064aff79).
 
@@ -181,10 +181,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7009)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7009):**
 
   ```lm2
-  image\gpu\sdl\glBeginPerfMonitorAMD(monitor := input_monitor)
+  image\gpu\sdl\glBeginPerfMonitorAMD(input_monitor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7241)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7241):**
 
   ```lm2
-  image\gpu\sdl\glBeginPerfQueryINTEL(queryHandle := input_queryHandle)
+  image\gpu\sdl\glBeginPerfQueryINTEL(input_queryHandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,10 +209,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41074)
 
-  **Форма вызова:**
+  **Форма вызова [`glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41074):**
 
   ```lm2
-  image\gpu\sdl\glCreatePerfQueryINTEL(queryId := input_queryId; queryHandle := input_queryHandle)
+  image\gpu\sdl\glCreatePerfQueryINTEL(input_queryId input_queryHandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -223,10 +223,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27860)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27860):**
 
   ```lm2
-  image\gpu\sdl\glDeletePerfMonitorsAMD(n := input_n; monitors := input_monitors)
+  image\gpu\sdl\glDeletePerfMonitorsAMD(input_n input_monitors)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,10 +237,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7246)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7246):**
 
   ```lm2
-  image\gpu\sdl\glDeletePerfQueryINTEL(queryHandle := input_queryHandle)
+  image\gpu\sdl\glDeletePerfQueryINTEL(input_queryHandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,10 +251,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7014)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7014):**
 
   ```lm2
-  image\gpu\sdl\glEndPerfMonitorAMD(monitor := input_monitor)
+  image\gpu\sdl\glEndPerfMonitorAMD(input_monitor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,10 +265,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7251)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7251):**
 
   ```lm2
-  image\gpu\sdl\glEndPerfQueryINTEL(queryHandle := input_queryHandle)
+  image\gpu\sdl\glEndPerfQueryINTEL(input_queryHandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +279,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27866)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27866):**
 
   ```lm2
-  image\gpu\sdl\glGenPerfMonitorsAMD(n := input_n; monitors := input_monitors)
+  image\gpu\sdl\glGenPerfMonitorsAMD(input_n input_monitors)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,10 +293,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44492)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44492):**
 
   ```lm2
-  image\gpu\sdl\glGetFirstPerfQueryIdINTEL(queryId := input_queryId)
+  image\gpu\sdl\glGetFirstPerfQueryIdINTEL(input_queryId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,7 +307,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44117)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44117):**
 
   ```lm2
   image\gpu\sdl\glGetInstrumentsSGIX()
@@ -321,10 +321,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41063)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41063):**
 
   ```lm2
-  image\gpu\sdl\glGetNextPerfQueryIdINTEL(queryId := input_queryId; nextQueryId := input_nextQueryId)
+  image\gpu\sdl\glGetNextPerfQueryIdINTEL(input_queryId input_nextQueryId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,10 +335,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L30836)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L30836):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterDataAMD(monitor := input_monitor; pname := input_pname; dataSize := input_dataSize; data := input_data; bytesWritten := input_bytesWritten)
+  image\gpu\sdl\glGetPerfMonitorCounterDataAMD(input_monitor input_pname input_dataSize input_data input_bytesWritten)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,10 +349,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L38687)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L38687):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(group := input_group; counter := input_counter; pname := input_pname; data := input_data)
+  image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(input_group input_counter input_pname input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,10 +363,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39447)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39447):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterStringAMD(group := input_group; counter := input_counter; bufSize := input_bufSize; length := input_length; counterString := input_counterString)
+  image\gpu\sdl\glGetPerfMonitorCounterStringAMD(input_group input_counter input_bufSize input_length input_counterString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +377,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41039)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41039):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCountersAMD(group := input_group; numCounters := input_numCounters; maxActiveCounters := input_maxActiveCounters; counterSize := input_counterSize; counters := input_counters)
+  image\gpu\sdl\glGetPerfMonitorCountersAMD(input_group input_numCounters input_maxActiveCounters input_counterSize input_counters)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,10 +391,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L37898)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L37898):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorGroupStringAMD(group := input_group; bufSize := input_bufSize; length := input_length; groupString := input_groupString)
+  image\gpu\sdl\glGetPerfMonitorGroupStringAMD(input_group input_bufSize input_length input_groupString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +405,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L41613)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L41613):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorGroupsAMD(numGroups := input_numGroups; groupsSize := input_groupsSize; groups := input_groups)
+  image\gpu\sdl\glGetPerfMonitorGroupsAMD(input_numGroups input_groupsSize input_groups)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +419,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L39429)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L39429):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryDataINTEL(queryHandle := input_queryHandle; flags := input_flags; dataSize := input_dataSize; data := input_data; bytesWritten := input_bytesWritten)
+  image\gpu\sdl\glGetPerfQueryDataINTEL(input_queryHandle input_flags input_dataSize input_data input_bytesWritten)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +433,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L41587)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L41587):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryIdByNameINTEL(queryName := input_queryName; queryId := input_queryId)
+  image\gpu\sdl\glGetPerfQueryIdByNameINTEL(input_queryName input_queryId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,10 +447,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L40013)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L40013):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryInfoINTEL(queryId := input_queryId; queryNameLength := input_queryNameLength; queryName := input_queryName; dataSize := input_dataSize; noCounters := input_noCounters; noInstances := input_noInstances; capsMask := input_capsMask)
+  image\gpu\sdl\glGetPerfQueryInfoINTEL(input_queryId input_queryNameLength input_queryName input_dataSize input_noCounters input_noInstances input_capsMask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,10 +461,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L27648)
 
-  **Форма вызова:**
+  **Форма вызова [`glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L27648):**
 
   ```lm2
-  image\gpu\sdl\glInstrumentsBufferSGIX(size := input_size; buffer := input_buffer)
+  image\gpu\sdl\glInstrumentsBufferSGIX(input_size input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -475,10 +475,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44458)
 
-  **Форма вызова:**
+  **Форма вызова [`glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44458):**
 
   ```lm2
-  image\gpu\sdl\glPollInstrumentsSGIX(marker_p := input_marker_p)
+  image\gpu\sdl\glPollInstrumentsSGIX(input_marker_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,10 +489,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5639)
 
-  **Форма вызова:**
+  **Форма вызова [`glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5639):**
 
   ```lm2
-  image\gpu\sdl\glReadInstrumentsSGIX(marker := input_marker)
+  image\gpu\sdl\glReadInstrumentsSGIX(input_marker)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,10 +503,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L28434)
 
-  **Форма вызова:**
+  **Форма вызова [`glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L28434):**
 
   ```lm2
-  image\gpu\sdl\glSelectPerfMonitorCountersAMD(monitor := input_monitor; enable := input_enable; group := input_group; numCounters := input_numCounters; counterList := input_counterList)
+  image\gpu\sdl\glSelectPerfMonitorCountersAMD(input_monitor input_enable input_group input_numCounters input_counterList)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -517,7 +517,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44298)
 
-  **Форма вызова:**
+  **Форма вызова [`glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44298):**
 
   ```lm2
   image\gpu\sdl\glStartInstrumentsSGIX()
@@ -531,10 +531,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5644)
 
-  **Форма вызова:**
+  **Форма вызова [`glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5644):**
 
   ```lm2
-  image\gpu\sdl\glStopInstrumentsSGIX(marker := input_marker)
+  image\gpu\sdl\glStopInstrumentsSGIX(input_marker)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,24 +555,24 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L20554)
 
-  **Форма вызова:**
+  **Форма вызова [`glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L20554):**
 
   ```lm2
-  image\gpu\sdl\glCreateQueries(target := input_target; n := input_n; ids := input_ids)
+  image\gpu\sdl\glCreateQueries(input_target input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3110)
+  Источник: [SDL_opengl_glext.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3110) · [glCreateQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateQueries.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5a676b15b6ec0b4c).
 
 - [`image\gpu\glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27159)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27159):**
 
   ```lm2
-  image\gpu\sdl\glDeleteOcclusionQueriesNV(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteOcclusionQueriesNV(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,52 +583,52 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L27165)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L27165):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueries(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteQueries(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L838)
+  Источник: [SDL_opengl_glext.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L838) · [glDeleteQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteQueries.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7d23ebc0c56e703b).
 
 - [`image\gpu\glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27171)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27171):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueriesARB(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteQueriesARB(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4139)
+  Источник: [SDL_opengl_glext.h:4139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4139) · [glDeleteQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteQueries.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67a646feb2528985).
 
 - [`image\gpu\glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27194)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27194):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueriesEXT(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteQueriesEXT(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1297)
+  Источник: [SDL_opengles2_gl2ext.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1297) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ffcff5d31d5ba69).
 
 - [`image\gpu\glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27025)
 
-  **Форма вызова:**
+  **Форма вызова [`glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27025):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueryResourceTagNV(n := input_n; tagIds := input_tagIds)
+  image\gpu\sdl\glDeleteQueryResourceTagNV(input_n input_tagIds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,10 +639,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27792)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27792):**
 
   ```lm2
-  image\gpu\sdl\glGenOcclusionQueriesNV(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenOcclusionQueriesNV(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,52 +653,52 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L27798)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L27798):**
 
   ```lm2
-  image\gpu\sdl\glGenQueries(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenQueries(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L837)
+  Источник: [SDL_opengl_glext.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L837) · [glGenQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenQueries.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1d43725530f00454).
 
 - [`image\gpu\glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27804)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27804):**
 
   ```lm2
-  image\gpu\sdl\glGenQueriesARB(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenQueriesARB(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4138)
+  Источник: [SDL_opengl_glext.h:4138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4138) · [glGenQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenQueries.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bf6e8caf375e8163).
 
 - [`image\gpu\glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27827)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27827):**
 
   ```lm2
-  image\gpu\sdl\glGenQueriesEXT(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenQueriesEXT(input_n input_ids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1296)
+  Источник: [SDL_opengles2_gl2ext.h:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1296) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b6afe8164aed4bc6).
 
 - [`image\gpu\glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27637)
 
-  **Форма вызова:**
+  **Форма вызова [`glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27637):**
 
   ```lm2
-  image\gpu\sdl\glGenQueryResourceTagNV(n := input_n; tagIds := input_tagIds)
+  image\gpu\sdl\glGenQueryResourceTagNV(input_n input_tagIds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -709,10 +709,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6659)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6659):**
 
   ```lm2
-  image\gpu\sdl\glIsOcclusionQueryNV(id := input_id)
+  image\gpu\sdl\glIsOcclusionQueryNV(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,43 +723,43 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L6669)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L6669):**
 
   ```lm2
-  image\gpu\sdl\glIsQuery(id := input_id)
+  image\gpu\sdl\glIsQuery(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L839)
+  Источник: [SDL_opengl_glext.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L839) · [glIsQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsQuery.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef89ccb8e442f1e3).
 
 - [`image\gpu\glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6674)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6674):**
 
   ```lm2
-  image\gpu\sdl\glIsQueryARB(id := input_id)
+  image\gpu\sdl\glIsQueryARB(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4140)
+  Источник: [SDL_opengl_glext.h:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4140) · [glIsQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsQuery.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee39751ed2cc461a).
 
 - [`image\gpu\glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6737)
 
-  **Форма вызова:**
+  **Форма вызова [`glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6737):**
 
   ```lm2
-  image\gpu\sdl\glIsQueryEXT(id := input_id)
+  image\gpu\sdl\glIsQueryEXT(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1298)
+  Источник: [SDL_opengles2_gl2ext.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1298) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0291fc5a3a036e6b).
 
@@ -774,10 +774,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6698)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6698):**
 
   ```lm2
-  image\gpu\sdl\glBeginOcclusionQueryNV(id := input_id)
+  image\gpu\sdl\glBeginOcclusionQueryNV(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -788,63 +788,63 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L20825)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L20825):**
 
   ```lm2
-  image\gpu\sdl\glBeginQuery(target := input_target; id := input_id)
+  image\gpu\sdl\glBeginQuery(input_target input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L840)
+  Источник: [SDL_opengl_glext.h:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L840) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2946a3754956e79d).
 
 - [`image\gpu\glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L20831)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L20831):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryARB(target := input_target; id := input_id)
+  image\gpu\sdl\glBeginQueryARB(input_target input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4141)
+  Источник: [SDL_opengl_glext.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4141) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb0d13e81ddd6472).
 
 - [`image\gpu\glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L20860)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L20860):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryEXT(target := input_target; id := input_id)
+  image\gpu\sdl\glBeginQueryEXT(input_target input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1299)
+  Источник: [SDL_opengles2_gl2ext.h:1299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1299) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80130c6187c27098).
 
 - [`image\gpu\glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L21839)
 
-  **Форма вызова:**
+  **Форма вызова [`glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L21839):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryIndexed(target := input_target; index := input_index; id := input_id)
+  image\gpu\sdl\glBeginQueryIndexed(input_target input_index input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2098)
+  Источник: [SDL_opengl_glext.h:2098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2098) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87aa265c2f3caee2).
 
 - [`image\gpu\glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L44183)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L44183):**
 
   ```lm2
   image\gpu\sdl\glEndOcclusionQueryNV()
@@ -858,57 +858,57 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L3887)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L3887):**
 
   ```lm2
-  image\gpu\sdl\glEndQuery(target := input_target)
+  image\gpu\sdl\glEndQuery(input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L841)
+  Источник: [SDL_opengl_glext.h:841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L841) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_148a8f6561adc276).
 
 - [`image\gpu\glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L3892)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L3892):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryARB(target := input_target)
+  image\gpu\sdl\glEndQueryARB(input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4142)
+  Источник: [SDL_opengl_glext.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4142) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_180c13a707fb34e2).
 
 - [`image\gpu\glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L3959)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L3959):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryEXT(target := input_target)
+  image\gpu\sdl\glEndQueryEXT(input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1300)
+  Источник: [SDL_opengles2_gl2ext.h:1300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1300) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe32c7852bb3c8ff).
 
 - [`image\gpu\glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L20912)
 
-  **Форма вызова:**
+  **Форма вызова [`glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L20912):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryIndexed(target := input_target; index := input_index)
+  image\gpu\sdl\glEndQueryIndexed(input_target input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2099)
+  Источник: [SDL_opengl_glext.h:2099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2099) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c1caaa0079ccb44).
 
@@ -925,10 +925,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L32315)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L32315):**
 
   ```lm2
-  image\gpu\sdl\glGetOcclusionQueryivNV(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetOcclusionQueryivNV(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -939,10 +939,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L32763)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L32763):**
 
   ```lm2
-  image\gpu\sdl\glGetOcclusionQueryuivNV(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetOcclusionQueryuivNV(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,262 +953,262 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L38532)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L38532):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjecti64v(id := input_id; buffer := input_buffer; pname := input_pname; offset := input_offset)
+  image\gpu\sdl\glGetQueryBufferObjecti64v(input_id input_buffer input_pname input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3111)
+  Источник: [SDL_opengl_glext.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3111) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_958024e94eae7738).
 
 - [`image\gpu\glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L38540)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L38540):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectiv(id := input_id; buffer := input_buffer; pname := input_pname; offset := input_offset)
+  image\gpu\sdl\glGetQueryBufferObjectiv(input_id input_buffer input_pname input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3112)
+  Источник: [SDL_opengl_glext.h:3112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3112) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0227ae0d0dbeffc4).
 
 - [`image\gpu\glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L38548)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L38548):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectui64v(id := input_id; buffer := input_buffer; pname := input_pname; offset := input_offset)
+  image\gpu\sdl\glGetQueryBufferObjectui64v(input_id input_buffer input_pname input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3113)
+  Источник: [SDL_opengl_glext.h:3113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3113) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_316c58cf0e239bc1).
 
 - [`image\gpu\glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L38556)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L38556):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectuiv(id := input_id; buffer := input_buffer; pname := input_pname; offset := input_offset)
+  image\gpu\sdl\glGetQueryBufferObjectuiv(input_id input_buffer input_pname input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:3114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3114)
+  Источник: [SDL_opengl_glext.h:3114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3114) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a59074fd1577cb8).
 
 - [`image\gpu\glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L21370)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L21370):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryIndexediv(target := input_target; index := input_index; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryIndexediv(input_target input_index input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:2100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2100)
+  Источник: [SDL_opengl_glext.h:2100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2100) · [glGetQueryIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryIndexed.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00de9c0818a2502e).
 
 - [`image\gpu\glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L32701)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L32701):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjecti64v(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjecti64v(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1885)
+  Источник: [SDL_opengl_glext.h:1885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1885) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e54387b6650cd83).
 
 - [`image\gpu\glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32708)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32708):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjecti64vEXT(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjecti64vEXT(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:8992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8992)
+  Источник: [SDL_opengl_glext.h:8992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8992) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b735fd3d612b107a).
 
 - [`image\gpu\glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L32329)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L32329):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectiv(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectiv(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L843)
+  Источник: [SDL_opengl_glext.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L843) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06c78cf87f6cdc85).
 
 - [`image\gpu\glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L32336)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L32336):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectivARB(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectivARB(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4144)
+  Источник: [SDL_opengl_glext.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4144) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_20985d72d4953a6f).
 
 - [`image\gpu\glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L32356)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L32356):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectivEXT(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectivEXT(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1303)
+  Источник: [SDL_opengles2_gl2ext.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1303) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b5dd087352404930).
 
 - [`image\gpu\glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L32883)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L32883):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectui64v(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectui64v(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:1886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1886)
+  Источник: [SDL_opengl_glext.h:1886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1886) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dd631c85eb5925f1).
 
 - [`image\gpu\glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32890)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32890):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectui64vEXT(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectui64vEXT(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:8993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8993)
+  Источник: [SDL_opengl_glext.h:8993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8993) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b71f670cf8a62d85).
 
 - [`image\gpu\glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L32770)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L32770):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuiv(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectuiv(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L844)
+  Источник: [SDL_opengl_glext.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L844) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_229ebe16c1d64647).
 
 - [`image\gpu\glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L32777)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L32777):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuivARB(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectuivARB(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4145)
+  Источник: [SDL_opengl_glext.h:4145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4145) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38a77883db918d75).
 
 - [`image\gpu\glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32790)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32790):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuivEXT(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectuivEXT(input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1304)
+  Источник: [SDL_opengles2_gl2ext.h:1304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1304) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_695e4a2a7608c60c).
 
 - [`image\gpu\glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16022)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16022):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryiv(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryiv(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L842)
+  Источник: [SDL_opengl_glext.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L842) · [glGetQueryiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryiv.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_632c1c680bb0f1b4).
 
 - [`image\gpu\glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16029)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16029):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryivARB(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryivARB(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:4143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4143)
+  Источник: [SDL_opengl_glext.h:4143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4143) · [glGetQueryiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryiv.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a1cca864317faa61).
 
 - [`image\gpu\glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16118)
 
-  **Форма вызова:**
+  **Форма вызова [`glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16118):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryivEXT(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryivEXT(input_target input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1302)
+  Источник: [SDL_opengles2_gl2ext.h:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1302) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a032f9c1334c955a).
 
 - [`image\gpu\glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L38819)
 
-  **Форма вызова:**
+  **Форма вызова [`glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L38819):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjecti64vNV(gpu := input_gpu; id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMulticastGetQueryObjecti64vNV(input_gpu input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1219,10 +1219,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L38735)
 
-  **Форма вызова:**
+  **Форма вызова [`glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L38735):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectivNV(gpu := input_gpu; id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMulticastGetQueryObjectivNV(input_gpu input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1233,10 +1233,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38866)
 
-  **Форма вызова:**
+  **Форма вызова [`glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38866):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectui64vNV(gpu := input_gpu; id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMulticastGetQueryObjectui64vNV(input_gpu input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1247,10 +1247,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L38850)
 
-  **Форма вызова:**
+  **Форма вызова [`glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L38850):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectuivNV(gpu := input_gpu; id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMulticastGetQueryObjectuivNV(input_gpu input_id input_pname input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,10 +1274,10 @@ Query хранит результат измерения GPU, например �
 
   запросить свойства текущего командного buffer
 
-  **Форма вызова:**
+  **Форма вызова [`scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L51317):**
 
   ```lm2
-  image\gpu\sokol\scb_query_cmdbuf_info(cb := input_cb)
+  image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1290,10 +1290,10 @@ Query хранит результат измерения GPU, например �
 
   состояние ресурса command buffer запроса (действительно, неудачно, недействительно)
 
-  **Форма вызова:**
+  **Форма вызова [`scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L51327):**
 
   ```lm2
-  image\gpu\sokol\scb_query_cmdbuf_state(cb := input_cb)
+  image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,10 +1306,10 @@ Query хранит результат измерения GPU, например �
 
   запросить описание framebuffer с исправленными значениями по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51378):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_desc(fb := input_fb)
+  image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1322,10 +1322,10 @@ Query хранит результат измерения GPU, например �
 
   запросить текущие свойства фреймбуфера
 
-  **Форма вызова:**
+  **Форма вызова [`sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L51388):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_info(fb := input_fb)
+  image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1338,10 +1338,10 @@ Query хранит результат измерения GPU, например �
 
   запрос состояния ресурса framebuffer (действителен или недействителен)
 
-  **Форма вызова:**
+  **Форма вызова [`sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L51398):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_state(fb := input_fb)
+  image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1354,10 +1354,10 @@ Query хранит результат измерения GPU, например �
 
   D3D11: получить object ресурсов внутреннего buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51496):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1370,10 +1370,10 @@ Query хранит результат измерения GPU, например �
 
   D3D11: получить внутренние object ресурсов изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51600):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_image_info(img := input_img)
+  image\gpu\sokol\sg_d3d11_query_image_info(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1386,10 +1386,10 @@ Query хранит результат измерения GPU, например �
 
   D3D11: получить object ресурсов внутреннего конвейера.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51752):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_pipeline_info(pip := input_pip)
+  image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,10 +1402,10 @@ Query хранит результат измерения GPU, например �
 
   D3D11: получить внутренние object ресурсов сэмплера.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51848):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1418,10 +1418,10 @@ Query хранит результат измерения GPU, например �
 
   D3D11: получить внутренние object ресурсов shader.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51939):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1434,10 +1434,10 @@ Query хранит результат измерения GPU, например �
 
   D3D11: получить object ресурсов внутреннего представления.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52039):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_view_info(view := input_view)
+  image\gpu\sokol\sg_d3d11_query_view_info(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1450,10 +1450,10 @@ Query хранит результат измерения GPU, например �
 
   GL: получить object ресурсов внутреннего buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51506):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1466,10 +1466,10 @@ Query хранит результат измерения GPU, например �
 
   GL: получить внутренние object ресурсов изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51610):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_image_info(img := input_img)
+  image\gpu\sokol\sg_gl_query_image_info(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1482,10 +1482,10 @@ Query хранит результат измерения GPU, например �
 
   GL: получить внутренние object ресурсов сэмплера.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51858):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1498,10 +1498,10 @@ Query хранит результат измерения GPU, например �
 
   GL: получить внутренние object ресурсов shader.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51949):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_gl_query_shader_info(input_shd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1514,10 +1514,10 @@ Query хранит результат измерения GPU, например �
 
   GL: получить object ресурсов внутреннего представления.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52049):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_view_info(view := input_view)
+  image\gpu\sokol\sg_gl_query_view_info(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1530,10 +1530,10 @@ Query хранит результат измерения GPU, например �
 
   Metal: получить внутренние object ресурсов buffer, созданные с помощью __bridge.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51516):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1546,10 +1546,10 @@ Query хранит результат измерения GPU, например �
 
   Металл: получить внутренние object ресурсов изображения, преобразованные в __bridge.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51656):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_image_info(img := input_img)
+  image\gpu\sokol\sg_mtl_query_image_info(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1562,10 +1562,10 @@ Query хранит результат измерения GPU, например �
 
   Металл: получите внутренние object ресурсов трубопровода, отлитые из __bridge.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51762):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_pipeline_info(pip := input_pip)
+  image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1578,10 +1578,10 @@ Query хранит результат измерения GPU, например �
 
   Металл: получите внутренние object ресурсов сэмплера, созданные с помощью __bridge.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51868):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1594,10 +1594,10 @@ Query хранит результат измерения GPU, например �
 
   Металл: получите внутренние object ресурсов shader, созданные с помощью __bridge.
 
-  **Форма вызова:**
+  **Форма вызова [`sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51959):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1608,7 +1608,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L54241)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L54241):**
 
   ```lm2
   image\gpu\sokol\sg_query_backend()
@@ -1624,10 +1624,10 @@ Query хранит результат измерения GPU, например �
 
   получить структуру описания создания ресурса с заменой их значений по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L51009):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_buffer_defaults(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1640,10 +1640,10 @@ Query хранит результат измерения GPU, например �
 
   получить структуры desc, соответствующие конкретному ресурсу (обратите внимание, что не все атрибуты создания могут быть предоставлены)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51467):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_desc(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_desc(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1656,10 +1656,10 @@ Query хранит результат измерения GPU, например �
 
   получить информацию времени выполнения о ресурсе
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51477):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_info(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1672,10 +1672,10 @@ Query хранит результат измерения GPU, например �
 
   различные function запроса
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L51546):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_size(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_size(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1688,10 +1688,10 @@ Query хранит результат измерения GPU, например �
 
   получить текущее состояние ресурса (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L51526):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_state(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_state(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1702,10 +1702,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L51486)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L51486):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_usage(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_usage(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,7 +1718,7 @@ Query хранит результат измерения GPU, например �
 
   получение информации
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L54259):**
 
   ```lm2
   image\gpu\sokol\sg_query_desc()
@@ -1732,7 +1732,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L54275)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L54275):**
 
   ```lm2
   image\gpu\sokol\sg_query_features()
@@ -1746,10 +1746,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L51065)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L51065):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_image_defaults(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1760,10 +1760,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L51619)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L51619):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_desc(img := input_img)
+  image\gpu\sokol\sg_query_image_desc(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1774,10 +1774,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L51693)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L51693):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_height(img := input_img)
+  image\gpu\sokol\sg_query_image_height(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1788,10 +1788,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51628)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51628):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_info(img := input_img)
+  image\gpu\sokol\sg_query_image_info(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1802,10 +1802,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L51698)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L51698):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_num_mipmaps(img := input_img)
+  image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1816,10 +1816,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L51703)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L51703):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_num_slices(img := input_img)
+  image\gpu\sokol\sg_query_image_num_slices(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1830,10 +1830,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51665)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51665):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_pixelformat(img := input_img)
+  image\gpu\sokol\sg_query_image_pixelformat(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1844,10 +1844,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L51708)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L51708):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_sample_count(img := input_img)
+  image\gpu\sokol\sg_query_image_sample_count(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1858,10 +1858,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L51674)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L51674):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_state(img := input_img)
+  image\gpu\sokol\sg_query_image_state(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1872,10 +1872,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L51637)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L51637):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_type(img := input_img)
+  image\gpu\sokol\sg_query_image_type(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1886,10 +1886,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L51646)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L51646):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_usage(img := input_img)
+  image\gpu\sokol\sg_query_image_usage(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1900,10 +1900,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L51713)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L51713):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_width(img := input_img)
+  image\gpu\sokol\sg_query_image_width(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1914,7 +1914,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L54291)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L54291):**
 
   ```lm2
   image\gpu\sokol\sg_query_limits()
@@ -1928,7 +1928,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L54299)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L54299):**
 
   ```lm2
   image\gpu\sokol\sg_query_pass_state()
@@ -1942,10 +1942,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L51094)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L51094):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1956,10 +1956,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L51771)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L51771):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_desc(pip := input_pip)
+  image\gpu\sokol\sg_query_pipeline_desc(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1970,10 +1970,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51780)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51780):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_info(pip := input_pip)
+  image\gpu\sokol\sg_query_pipeline_info(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1984,10 +1984,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L51789)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L51789):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_state(pip := input_pip)
+  image\gpu\sokol\sg_query_pipeline_state(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1998,10 +1998,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51837)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51837):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pixelformat(fmt := input_fmt)
+  image\gpu\sokol\sg_query_pixelformat(input_fmt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2012,10 +2012,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L53327)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L53327):**
 
   ```lm2
-  image\gpu\sokol\sg_query_row_pitch(fmt := input_fmt; width := input_width; row_align_bytes := input_row_align_bytes)
+  image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2026,10 +2026,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L51123)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L51123):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_sampler_defaults(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2040,10 +2040,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L51886)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L51886):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_desc(smp := input_smp)
+  image\gpu\sokol\sg_query_sampler_desc(input_smp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2054,10 +2054,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51895)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51895):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_query_sampler_info(input_smp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2068,10 +2068,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L51877)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L51877):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_state(smp := input_smp)
+  image\gpu\sokol\sg_query_sampler_state(input_smp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2082,10 +2082,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L51142)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L51142):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_shader_defaults(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2096,10 +2096,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L51977)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L51977):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_desc(shd := input_shd)
+  image\gpu\sokol\sg_query_shader_desc(input_shd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2110,10 +2110,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51986)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51986):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_query_shader_info(input_shd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2124,10 +2124,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L51968)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L51968):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_state(shd := input_shd)
+  image\gpu\sokol\sg_query_shader_state(input_shd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2138,7 +2138,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L54331)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L54331):**
 
   ```lm2
   image\gpu\sokol\sg_query_stats()
@@ -2152,10 +2152,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L53343)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L53343):**
 
   ```lm2
-  image\gpu\sokol\sg_query_surface_pitch(fmt := input_fmt; width := input_width; height := input_height; row_align_bytes := input_row_align_bytes)
+  image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2166,10 +2166,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L52029)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L52029):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_buffer(view := input_view)
+  image\gpu\sokol\sg_query_view_buffer(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2180,10 +2180,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L51171)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L51171):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_view_defaults(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2194,10 +2194,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L52076)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L52076):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_desc(view := input_view)
+  image\gpu\sokol\sg_query_view_desc(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2208,10 +2208,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L52058)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L52058):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_image(view := input_view)
+  image\gpu\sokol\sg_query_view_image(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2222,10 +2222,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52085)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52085):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_info(view := input_view)
+  image\gpu\sokol\sg_query_view_info(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2236,10 +2236,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L52067)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L52067):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_state(view := input_view)
+  image\gpu\sokol\sg_query_view_state(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2250,10 +2250,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L52094)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L52094):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_type(view := input_view)
+  image\gpu\sokol\sg_query_view_type(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2266,10 +2266,10 @@ Query хранит результат измерения GPU, например �
 
   WebGPU: получить object ресурсов внутреннего buffer
 
-  **Форма вызова:**
+  **Форма вызова [`sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51536):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2282,10 +2282,10 @@ Query хранит результат измерения GPU, например �
 
   WebGPU: получить внутренние object ресурсов изображения
 
-  **Форма вызова:**
+  **Форма вызова [`sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51684):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_image_info(img := input_img)
+  image\gpu\sokol\sg_wgpu_query_image_info(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2298,10 +2298,10 @@ Query хранит результат измерения GPU, например �
 
   WebGPU: получение object ресурсов внутреннего конвейера
 
-  **Форма вызова:**
+  **Форма вызова [`sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51799):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_pipeline_info(pip := input_pip)
+  image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2314,10 +2314,10 @@ Query хранит результат измерения GPU, например �
 
   WebGPU: получить внутренние object ресурсов сэмплера
 
-  **Форма вызова:**
+  **Форма вызова [`sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51905):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2330,10 +2330,10 @@ Query хранит результат измерения GPU, например �
 
   WebGPU: получить внутренние object ресурсов shader
 
-  **Форма вызова:**
+  **Форма вызова [`sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51996):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2346,10 +2346,10 @@ Query хранит результат измерения GPU, например �
 
   WebGPU: получить object ресурсов внутреннего представления
 
-  **Форма вызова:**
+  **Форма вызова [`sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52104):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_view_info(view := input_view)
+  image\gpu\sokol\sg_wgpu_query_view_info(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2371,24 +2371,24 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L21276)
 
-  **Форма вызова:**
+  **Форма вызова [`glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L21276):**
 
   ```lm2
-  image\gpu\sdl\glQueryObjectParameteruiAMD(target := input_target; id := input_id; pname := input_pname; param := input_param)
+  image\gpu\sdl\glQueryObjectParameteruiAMD(input_target input_id input_pname input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:5949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5949)
+  Источник: [SDL_opengl_glext.h:5949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5949) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f0f3c00411d6d55).
 
 - [`image\gpu\glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L18761)
 
-  **Форма вызова:**
+  **Форма вызова [`glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L18761):**
 
   ```lm2
-  image\gpu\sdl\glQueryResourceNV(queryType := input_queryType; tagId := input_tagId; count := input_count; buffer := input_buffer)
+  image\gpu\sdl\glQueryResourceNV(input_queryType input_tagId input_count input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2399,10 +2399,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L26442)
 
-  **Форма вызова:**
+  **Форма вызова [`glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L26442):**
 
   ```lm2
-  image\gpu\sdl\glQueryResourceTagNV(tagId := input_tagId; tagString := input_tagString)
+  image\gpu\sdl\glQueryResourceTagNV(input_tagId input_tagString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2413,10 +2413,10 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20780)
 
-  **Форма вызова:**
+  **Форма вызова [`glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20780):**
 
   ```lm2
-  image\gpu\sdl\glTestObjectAPPLE(object := input_object; name := input_name)
+  image\gpu\sdl\glTestObjectAPPLE(input_object input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2434,7 +2434,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L54597)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L54597):**
 
   ```lm2
   image\gpu\sokol\sg_disable_stats()
@@ -2450,7 +2450,7 @@ Query хранит результат измерения GPU, например �
 
   фрейм и общая статистика
 
-  **Форма вызова:**
+  **Форма вызова [`sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L54603):**
 
   ```lm2
   image\gpu\sokol\sg_enable_stats()
@@ -2464,7 +2464,7 @@ Query хранит результат измерения GPU, например �
 
 - [`image\gpu\sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L53972)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L53972):**
 
   ```lm2
   image\gpu\sokol\sg_stats_enabled()

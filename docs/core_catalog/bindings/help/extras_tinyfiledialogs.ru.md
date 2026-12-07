@@ -4,6 +4,8 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_b0dfe54c34813926"></a>
 ## `tinyfd_beep`
 
@@ -39,7 +41,7 @@ wcscat(lBuffer, lWcharBuff);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_beep`](../ui.lm2#L12145):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_beep()
@@ -55,12 +57,12 @@ ui\tinyfiledialogs\tinyfd_beep()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `char const *` | Параметр исходного C-объявления. |
-| `aDefaultHexRGB` | `char const *` | Параметр исходного C-объявления. |
-| `aDefaultRGB` | `unsigned char const [ 3 ]` | Параметр исходного C-объявления. |
-| `aoResultRGB` | `unsigned char [ 3 ]` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultHexRGB` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальный цвет в hexadecimal RGB string, например "#FF0000"; при её отсутствии начальный цвет задаёт aDefaultRGB. |
+| `aDefaultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d` | [in] Три bytes начального цвета в порядке red, green, blue, используемые при отсутствии aDefaultHexRGB. Этот array может одновременно служить aoResultRGB. |
+| `aoResultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1` | [out] Выходной array из трёх bytes для выбранного и подтверждённого цвета в порядке red, green, blue. |
 
 ```c
 char * tinyfd_colorChooser ( char const * aTitle , char const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
@@ -90,15 +92,15 @@ if (!lTheHexColor)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_colorChooser`](../ui.lm2#L12044):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_colorChooser(aTitle := input_aTitle; aDefaultHexRGB := input_aDefaultHexRGB; aDefaultRGB := input_aDefaultRGB; aoResultRGB := input_aoResultRGB)
+ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L175) · [tinyfiledialogs.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L177) · [hello.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L253)
+Источник: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L175) · [tinyfiledialogs.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L177) · [hello.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L253) · [tinyfiledialogs.c:3572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3572)
 
 
 <a id="method-capi_21a08e64e3f97f8b"></a>
@@ -106,12 +108,12 @@ ui\tinyfiledialogs\tinyfd_colorChooser(aTitle := input_aTitle; aDefaultHexRGB :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aDefaultHexRGB` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aDefaultRGB` | `unsigned char const [ 3 ]` | Параметр исходного C-объявления. |
-| `aoResultRGB` | `unsigned char [ 3 ]` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Параметр заголовка dialog; этот Windows color dialog его не отображает. "tinyfd_query" по-прежнему запрашивает сведения о backend. |
+| `aDefaultHexRGB` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальный цвет в hexadecimal RGB string, например "#FF0000"; при её отсутствии начальный цвет задаёт aDefaultRGB. |
+| `aDefaultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_readonly_3_d24c71477d` | [in] Три bytes начального цвета в порядке red, green, blue, используемые при отсутствии aDefaultHexRGB. Этот array может одновременно служить aoResultRGB. |
+| `aoResultRGB` | `c.lmx_extras_tinyfiledialogs_unsigned_char_3_fa1e07b7b1` | [out] Выходной array из трёх bytes для выбранного и подтверждённого цвета в порядке red, green, blue. |
 
 ```c
 wchar_t * tinyfd_colorChooserW ( wchar_t const * aTitle , wchar_t const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
@@ -141,15 +143,15 @@ if (!lTheHexColor)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_colorChooserW`](../ui.lm2#L12133):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_colorChooserW(aTitle := input_aTitle; aDefaultHexRGB := input_aDefaultHexRGB; aDefaultRGB := input_aDefaultRGB; aoResultRGB := input_aoResultRGB)
+ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L239) · [tinyfiledialogs.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L240) · [hello_wchar_t.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L194)
+Источник: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L239) · [tinyfiledialogs.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L240) · [hello_wchar_t.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L194) · [tinyfiledialogs.c:2234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L2234)
 
 
 <a id="method-capi_2f500e747cc363d4"></a>
@@ -157,9 +159,9 @@ ui\tinyfiledialogs\tinyfd_colorChooserW(aTitle := input_aTitle; aDefaultHexRGB :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aCharVariableName` | `char const *` | Параметр исходного C-объявления. |
+| `aCharVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Имя читаемой global string: "tinyfd_version", "tinyfd_needs" или "tinyfd_response". |
 
 ```c
 char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
@@ -169,15 +171,15 @@ char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
 
 **Native result:** `char const *`.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_getGlobalChar`](../ui.lm2#L11826):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName := input_aCharVariableName)
+ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L90) · [tinyfiledialogs.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L91)
+Источник: [tinyfiledialogs.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L90) · [tinyfiledialogs.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L91) · [tinyfiledialogs.c:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L488)
 
 
 <a id="method-capi_5ac89950768b6cae"></a>
@@ -185,9 +187,9 @@ ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName := input_aCharVariable
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aIntVariableName` | `char const *` | Параметр исходного C-объявления. |
+| `aIntVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Имя global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole" или, на Windows, "tinyfd_winUtf8". |
 
 ```c
 int tinyfd_getGlobalInt ( char const * aIntVariableName )
@@ -197,15 +199,15 @@ int tinyfd_getGlobalInt ( char const * aIntVariableName )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_getGlobalInt`](../ui.lm2#L11836):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_getGlobalInt(aIntVariableName := input_aIntVariableName)
+ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L92) · [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L92)
+Источник: [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L92) · [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L92) · [tinyfiledialogs.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L498)
 
 
 <a id="method-capi_bcc1bd1be52c7ed5"></a>
@@ -213,11 +215,11 @@ ui\tinyfiledialogs\tinyfd_getGlobalInt(aIntVariableName := input_aIntVariableNam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `char const *` | Параметр исходного C-объявления. |
-| `aMessage` | `char const *` | Параметр исходного C-объявления. |
-| `aDefaultInput` | `char const *` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aDefaultInput` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальный текст input field. NULL выбирает password field; пустая string — пустой обычный input field. |
 
 ```c
 char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char const * aDefaultInput )
@@ -247,15 +249,15 @@ char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char cons
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_inputBox`](../ui.lm2#L11880):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_inputBox(aTitle := input_aTitle; aMessage := input_aMessage; aDefaultInput := input_aDefaultInput)
+ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L146) · [tinyfiledialogs.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L148) · [hello.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L114)
+Источник: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L146) · [tinyfiledialogs.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L148) · [hello.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L114) · [tinyfiledialogs.c:3249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3249)
 
 
 <a id="method-capi_4353dd9aa618a7a4"></a>
@@ -263,11 +265,11 @@ ui\tinyfiledialogs\tinyfd_inputBox(aTitle := input_aTitle; aMessage := input_aMe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aMessage` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aDefaultInput` | `wchar_t const *` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aDefaultInput` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальный текст input field. NULL выбирает password field; пустая string — пустой обычный input field. |
 
 ```c
 wchar_t * tinyfd_inputBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDefaultInput )
@@ -297,15 +299,15 @@ if (lWillBeGraphicMode)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_inputBoxW`](../ui.lm2#L11940):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_inputBoxW(aTitle := input_aTitle; aMessage := input_aMessage; aDefaultInput := input_aDefaultInput)
+ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L207) · [tinyfiledialogs.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L208) · [hello_wchar_t.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L79)
+Источник: [tinyfiledialogs.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L207) · [tinyfiledialogs.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L208) · [hello_wchar_t.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L79) · [tinyfiledialogs.c:1734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1734)
 
 
 <a id="method-capi_20fbeff760ac15fe"></a>
@@ -313,9 +315,9 @@ ui\tinyfiledialogs\tinyfd_inputBoxW(aTitle := input_aTitle; aMessage := input_aM
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aMbcsString` | `char const *` | Параметр исходного C-объявления. |
+| `aMbcsString` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Исходная string с нулевым завершением в Windows MBCS для преобразования в UTF-16. |
 
 ```c
 wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )
@@ -323,17 +325,15 @@ wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )
 
 **Native result:** `wchar_t *`.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_mbcsTo16`](../ui.lm2#L11845):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_mbcsTo16(aMbcsString := input_aMbcsString)
+ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L81)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L81) · [tinyfiledialogs.c:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L644)
 
 
 <a id="method-capi_2c675eb71d39ace1"></a>
@@ -341,9 +341,9 @@ ui\tinyfiledialogs\tinyfd_mbcsTo16(aMbcsString := input_aMbcsString)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aMbcsString` | `char const *` | Параметр исходного C-объявления. |
+| `aMbcsString` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Исходная string с нулевым завершением в Windows MBCS для преобразования в UTF-8. |
 
 ```c
 char * tinyfd_mbcsTo8 ( char const * aMbcsString )
@@ -351,17 +351,15 @@ char * tinyfd_mbcsTo8 ( char const * aMbcsString )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_mbcsTo8`](../ui.lm2#L11854):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_mbcsTo8(aMbcsString := input_aMbcsString)
+ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L82)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L82) · [tinyfiledialogs.c:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L730)
 
 
 <a id="method-capi_02ea26d88014973f"></a>
@@ -369,13 +367,13 @@ ui\tinyfiledialogs\tinyfd_mbcsTo8(aMbcsString := input_aMbcsString)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `char const *` | Параметр исходного C-объявления. |
-| `aMessage` | `char const *` | Параметр исходного C-объявления. |
-| `aDialogType` | `char const *` | Параметр исходного C-объявления. |
-| `aIconType` | `char const *` | Параметр исходного C-объявления. |
-| `aDefaultButton` | `int` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aDialogType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Набор buttons: "ok", "okcancel", "yesno" или "yesnocancel". |
+| `aIconType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Icon сообщения: "info", "warning", "error" или "question". |
+| `aDefaultButton` | `int` | [in] Изначально выбранный button: 1 выбирает OK/Yes, 0 — Cancel/No; в dialog yesnocancel значение 0 выбирает Cancel, а 2 — No. |
 
 ```c
 int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const * aDialogType , char const * aIconType , int aDefaultButton )
@@ -405,15 +403,15 @@ return имеет значение только для tinyfd_query
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_messageBox`](../ui.lm2#L12006):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_messageBox(aTitle := input_aTitle; aMessage := input_aMessage; aDialogType := input_aDialogType; aIconType := input_aIconType; aDefaultButton := input_aDefaultButton)
+ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L138) · [tinyfiledialogs.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L140) · [hello.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L127)
+Источник: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L138) · [tinyfiledialogs.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L140) · [hello.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L127) · [tinyfiledialogs.c:3108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3108)
 
 
 <a id="method-capi_f5ec86f33f5034dc"></a>
@@ -421,13 +419,13 @@ ui\tinyfiledialogs\tinyfd_messageBox(aTitle := input_aTitle; aMessage := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aMessage` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aDialogType` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aIconType` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aDefaultButton` | `int` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aDialogType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Набор buttons: "ok", "okcancel", "yesno" или "yesnocancel". |
+| `aIconType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Icon сообщения: "info", "warning", "error" или "question". |
+| `aDefaultButton` | `int` | [in] Изначально выбранный button: 1 выбирает OK/Yes, 0 — Cancel/No; в dialog yesnocancel значение 0 выбирает Cancel, а 2 — No. |
 
 ```c
 int tinyfd_messageBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDialogType , wchar_t const * aIconType , int aDefaultButton )
@@ -457,15 +455,15 @@ if (!lPassword) return 1;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_messageBoxW`](../ui.lm2#L12076):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_messageBoxW(aTitle := input_aTitle; aMessage := input_aMessage; aDialogType := input_aDialogType; aIconType := input_aIconType; aDefaultButton := input_aDefaultButton)
+ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L198) · [tinyfiledialogs.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L199) · [hello_wchar_t.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L98)
+Источник: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L198) · [tinyfiledialogs.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L199) · [hello_wchar_t.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L98) · [tinyfiledialogs.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1069)
 
 
 <a id="method-capi_e012504a5eed87b3"></a>
@@ -473,11 +471,11 @@ ui\tinyfiledialogs\tinyfd_messageBoxW(aTitle := input_aTitle; aMessage := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `char const *` | Параметр исходного C-объявления. |
-| `aMessage` | `char const *` | Параметр исходного C-объявления. |
-| `aIconType` | `char const *` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aIconType` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Icon уведомления: "info", "warning" или "error". |
 
 ```c
 int tinyfd_notifyPopup ( char const * aTitle , char const * aMessage , char const * aIconType )
@@ -507,15 +505,15 @@ console mode [No]\n\
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_notifyPopup`](../ui.lm2#L11894):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_notifyPopup(aTitle := input_aTitle; aMessage := input_aMessage; aIconType := input_aIconType)
+ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134) · [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134) · [hello.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L129)
+Источник: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134) · [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134) · [hello.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L129) · [tinyfiledialogs.c:3229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3229)
 
 
 <a id="method-capi_d760b37f9c1e3d0a"></a>
@@ -523,11 +521,11 @@ ui\tinyfiledialogs\tinyfd_notifyPopup(aTitle := input_aTitle; aMessage := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aMessage` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aIconType` | `wchar_t const *` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aMessage` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Текст message или prompt, отображаемый пользователю. |
+| `aIconType` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Icon уведомления: "info", "warning" или "error". |
 
 ```c
 int tinyfd_notifyPopupW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aIconType )
@@ -557,15 +555,15 @@ lTheSaveFileName = tinyfd_saveFileDialogW(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_notifyPopupW`](../ui.lm2#L11954):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_notifyPopupW(aTitle := input_aTitle; aMessage := input_aMessage; aIconType := input_aIconType)
+ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L192) · [tinyfiledialogs.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L193) · [hello_wchar_t.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L100)
+Источник: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L192) · [tinyfiledialogs.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L193) · [hello_wchar_t.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L100) · [tinyfiledialogs.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1545)
 
 
 <a id="method-capi_41c6386fe1198ce8"></a>
@@ -573,14 +571,14 @@ ui\tinyfiledialogs\tinyfd_notifyPopupW(aTitle := input_aTitle; aMessage := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `char const *` | Параметр исходного C-объявления. |
-| `aDefaultPathAndOrFile` | `char const *` | Параметр исходного C-объявления. |
-| `aNumOfFilterPatterns` | `int` | Параметр исходного C-объявления. |
-| `aFilterPatterns` | `char const * const *` | Параметр исходного C-объявления. |
-| `aSingleFilterDescription` | `char const *` | Параметр исходного C-объявления. |
-| `aAllowMultipleSelects` | `int` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
+| `aNumOfFilterPatterns` | `int` | [in] Число filename patterns в aFilterPatterns; 0 означает отсутствие заданных patterns. |
+| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
+| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Понятная пользователю подпись заданной группы filename patterns. |
+| `aAllowMultipleSelects` | `int` | [in] Разрешает ли dialog выбор нескольких файлов: 0 — один файл, 1 — несколько. Несколько возвращаемых paths разделены \|. |
 
 ```c
 char * tinyfd_openFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription , int aAllowMultipleSelects )
@@ -610,15 +608,15 @@ lTheOpenFileName = tinyfd_openFileDialog(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_openFileDialog`](../ui.lm2#L12027):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_openFileDialog(aTitle := input_aTitle; aDefaultPathAndOrFile := input_aDefaultPathAndOrFile; aNumOfFilterPatterns := input_aNumOfFilterPatterns; aFilterPatterns := input_aFilterPatterns; aSingleFilterDescription := input_aSingleFilterDescription; aAllowMultipleSelects := input_aAllowMultipleSelects)
+ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L160) · [tinyfiledialogs.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L162) · [hello.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L194)
+Источник: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L160) · [tinyfiledialogs.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L162) · [hello.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L194) · [tinyfiledialogs.c:3457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3457)
 
 
 <a id="method-capi_333133fe17df35b0"></a>
@@ -626,14 +624,14 @@ ui\tinyfiledialogs\tinyfd_openFileDialog(aTitle := input_aTitle; aDefaultPathAnd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aDefaultPathAndOrFile` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aNumOfFilterPatterns` | `int` | Параметр исходного C-объявления. |
-| `aFilterPatterns` | `wchar_t const * const *` | Параметр исходного C-объявления. |
-| `aSingleFilterDescription` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aAllowMultipleSelects` | `int` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
+| `aNumOfFilterPatterns` | `int` | [in] Число filename patterns в aFilterPatterns; 0 означает отсутствие заданных patterns. |
+| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
+| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Понятная пользователю подпись заданной группы filename patterns. |
+| `aAllowMultipleSelects` | `int` | [in] Разрешает ли dialog выбор нескольких файлов: 0 — один файл, 1 — несколько. Несколько возвращаемых paths разделены \|. |
 
 ```c
 wchar_t * tinyfd_openFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription , int aAllowMultipleSelects )
@@ -663,15 +661,15 @@ lTheOpenFileName = tinyfd_openFileDialogW(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_openFileDialogW`](../ui.lm2#L12116):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_openFileDialogW(aTitle := input_aTitle; aDefaultPathAndOrFile := input_aDefaultPathAndOrFile; aNumOfFilterPatterns := input_aNumOfFilterPatterns; aFilterPatterns := input_aFilterPatterns; aSingleFilterDescription := input_aSingleFilterDescription; aAllowMultipleSelects := input_aAllowMultipleSelects)
+ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L222) · [tinyfiledialogs.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L223) · [hello_wchar_t.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L139)
+Источник: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L222) · [tinyfiledialogs.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L223) · [hello_wchar_t.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L139) · [tinyfiledialogs.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1986)
 
 
 <a id="method-capi_e20e409a0e200ba2"></a>
@@ -679,13 +677,13 @@ ui\tinyfiledialogs\tinyfd_openFileDialogW(aTitle := input_aTitle; aDefaultPathAn
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `char const *` | Параметр исходного C-объявления. |
-| `aDefaultPathAndOrFile` | `char const *` | Параметр исходного C-объявления. |
-| `aNumOfFilterPatterns` | `int` | Параметр исходного C-объявления. |
-| `aFilterPatterns` | `char const * const *` | Параметр исходного C-объявления. |
-| `aSingleFilterDescription` | `char const *` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
+| `aNumOfFilterPatterns` | `int` | [in] Число filename patterns в aFilterPatterns; 0 означает отсутствие заданных patterns. |
+| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_char_readonly_const_65b8f0a84a` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
+| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Понятная пользователю подпись заданной группы filename patterns. |
 
 ```c
 char * tinyfd_saveFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription )
@@ -715,15 +713,15 @@ if (! lTheSaveFileName)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_saveFileDialog`](../ui.lm2#L11987):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_saveFileDialog(aTitle := input_aTitle; aDefaultPathAndOrFile := input_aDefaultPathAndOrFile; aNumOfFilterPatterns := input_aNumOfFilterPatterns; aFilterPatterns := input_aFilterPatterns; aSingleFilterDescription := input_aSingleFilterDescription)
+ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L152) · [tinyfiledialogs.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L154) · [hello.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L156)
+Источник: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L152) · [tinyfiledialogs.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L154) · [hello.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L156) · [tinyfiledialogs.c:3387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3387)
 
 
 <a id="method-capi_29af67c2bc7f1e25"></a>
@@ -731,13 +729,13 @@ ui\tinyfiledialogs\tinyfd_saveFileDialog(aTitle := input_aTitle; aDefaultPathAnd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aDefaultPathAndOrFile` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aNumOfFilterPatterns` | `int` | Параметр исходного C-объявления. |
-| `aFilterPatterns` | `wchar_t const * const *` | Параметр исходного C-объявления. |
-| `aSingleFilterDescription` | `wchar_t const *` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPathAndOrFile` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальные directory и/или filename в file dialog. Завершающий / задаёт только directory. |
+| `aNumOfFilterPatterns` | `int` | [in] Число filename patterns в aFilterPatterns; 0 означает отсутствие заданных patterns. |
+| `aFilterPatterns` | `c.lmx_extras_tinyfiledialogs_wchar_t_readonly_const_e6ed2b7c8a` | [in] Array filename patterns для фильтрации отображаемых файлов, например "*.png" и "*.jpg". |
+| `aSingleFilterDescription` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Понятная пользователю подпись заданной группы filename patterns. |
 
 ```c
 wchar_t * tinyfd_saveFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription )
@@ -767,15 +765,15 @@ if (! lTheSaveFileName)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_saveFileDialogW`](../ui.lm2#L12095):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_saveFileDialogW(aTitle := input_aTitle; aDefaultPathAndOrFile := input_aDefaultPathAndOrFile; aNumOfFilterPatterns := input_aNumOfFilterPatterns; aFilterPatterns := input_aFilterPatterns; aSingleFilterDescription := input_aSingleFilterDescription)
+ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L213) · [tinyfiledialogs.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L214) · [hello_wchar_t.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L107)
+Источник: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L213) · [tinyfiledialogs.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L214) · [hello_wchar_t.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L107) · [tinyfiledialogs.c:1884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1884)
 
 
 <a id="method-capi_b64f9f1d81d3e561"></a>
@@ -783,10 +781,10 @@ ui\tinyfiledialogs\tinyfd_saveFileDialogW(aTitle := input_aTitle; aDefaultPathAn
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `char const *` | Параметр исходного C-объявления. |
-| `aDefaultPath` | `char const *` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPath` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Начальная directory в dialog выбора folder. |
 
 ```c
 char * tinyfd_selectFolderDialog ( char const * aTitle , char const * aDefaultPath )
@@ -816,15 +814,15 @@ if (!lTheSelectFolderName)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_selectFolderDialog`](../ui.lm2#L11866):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_selectFolderDialog(aTitle := input_aTitle; aDefaultPath := input_aDefaultPath)
+ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L170) · [tinyfiledialogs.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L172) · [hello.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L237)
+Источник: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L170) · [tinyfiledialogs.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L172) · [hello.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L237) · [tinyfiledialogs.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3522)
 
 
 <a id="method-capi_36a58701e7a7ff56"></a>
@@ -832,10 +830,10 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialog(aTitle := input_aTitle; aDefaultPat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aTitle` | `wchar_t const *` | Параметр исходного C-объявления. |
-| `aDefaultPath` | `wchar_t const *` | Параметр исходного C-объявления. |
+| `aTitle` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Заголовок dialog; "tinyfd_query" запрашивает сведения о доступном dialog backend без показа dialog. |
+| `aDefaultPath` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Начальная directory в dialog выбора folder. |
 
 ```c
 wchar_t * tinyfd_selectFolderDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPath )
@@ -865,15 +863,15 @@ if (!lTheSelectFolderName)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_selectFolderDialogW`](../ui.lm2#L11926):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_selectFolderDialogW(aTitle := input_aTitle; aDefaultPath := input_aDefaultPath)
+ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L233) · [tinyfiledialogs.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L234) · [hello_wchar_t.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L177)
+Источник: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L233) · [tinyfiledialogs.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L234) · [hello_wchar_t.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L177) · [tinyfiledialogs.c:2183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L2183)
 
 
 <a id="method-capi_320c029b6afce95d"></a>
@@ -881,10 +879,10 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialogW(aTitle := input_aTitle; aDefaultPa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aIntVariableName` | `char const *` | Параметр исходного C-объявления. |
-| `aValue` | `int` | Параметр исходного C-объявления. |
+| `aIntVariableName` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Имя global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole" или, на Windows, "tinyfd_winUtf8". |
+| `aValue` | `int` | [in] Новое integer значение для setting, указанного в aIntVariableName. |
 
 ```c
 int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
@@ -894,15 +892,15 @@ int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_setGlobalInt`](../ui.lm2#L12057):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName := input_aIntVariableName; aValue := input_aValue)
+ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L93) · [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L93)
+Источник: [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L93) · [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L93) · [tinyfiledialogs.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L513)
 
 
 <a id="method-capi_9747372ede1a9e45"></a>
@@ -910,9 +908,9 @@ ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName := input_aIntVariableNam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aUtf16string` | `wchar_t const *` | Параметр исходного C-объявления. |
+| `aUtf16string` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Исходная string с нулевым завершением в UTF-16 для преобразования в UTF-8. |
 
 ```c
 char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )
@@ -920,17 +918,15 @@ char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_utf16to8`](../ui.lm2#L11963):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_utf16to8(aUtf16string := input_aUtf16string)
+ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L84)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L84) · [tinyfiledialogs.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L712)
 
 
 <a id="method-capi_fc4e34a691923208"></a>
@@ -938,9 +934,9 @@ ui\tinyfiledialogs\tinyfd_utf16to8(aUtf16string := input_aUtf16string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aUtf16string` | `wchar_t const *` | Параметр исходного C-объявления. |
+| `aUtf16string` | `c.lmx_extras_tinyfiledialogs_wchar_t_const_8f3d6ce1ee` | [in] Исходная string с нулевым завершением в UTF-16 для преобразования в Windows MBCS. |
 
 ```c
 char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )
@@ -948,17 +944,15 @@ char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_utf16toMbcs`](../ui.lm2#L11968):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_utf16toMbcs(aUtf16string := input_aUtf16string)
+ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L80)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L80) · [tinyfiledialogs.c:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L686)
 
 
 <a id="method-capi_a20e1a759424b96a"></a>
@@ -966,9 +960,9 @@ ui\tinyfiledialogs\tinyfd_utf16toMbcs(aUtf16string := input_aUtf16string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aUtf8string` | `char const *` | Параметр исходного C-объявления. |
+| `aUtf8string` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Исходная string с нулевым завершением в UTF-8 для преобразования в UTF-16. |
 
 ```c
 wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )
@@ -996,17 +990,15 @@ wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_utf8to16`](../ui.lm2#L11903):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_utf8to16(aUtf8string := input_aUtf8string)
+ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L83) · [hello.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L176)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L83) · [hello.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L176) · [tinyfiledialogs.c:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L662)
 
 
 <a id="method-capi_a2874539e7fd246d"></a>
@@ -1014,9 +1006,9 @@ ui\tinyfiledialogs\tinyfd_utf8to16(aUtf8string := input_aUtf8string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aUtf8string` | `char const *` | Параметр исходного C-объявления. |
+| `aUtf8string` | `c.lmx_extras_tinyfiledialogs_char_const_6c240ac963` | [in] Исходная string с нулевым завершением в UTF-8 для преобразования в Windows MBCS. |
 
 ```c
 char * tinyfd_utf8toMbcs ( char const * aUtf8string )
@@ -1026,12 +1018,12 @@ char * tinyfd_utf8toMbcs ( char const * aUtf8string )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`tinyfd_utf8toMbcs`](../ui.lm2#L11913):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_utf8toMbcs(aUtf8string := input_aUtf8string)
+ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tinyfiledialogs.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L78) · [tinyfiledialogs.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L79)
+Источник: [tinyfiledialogs.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L78) · [tinyfiledialogs.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L79) · [tinyfiledialogs.c:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L704)

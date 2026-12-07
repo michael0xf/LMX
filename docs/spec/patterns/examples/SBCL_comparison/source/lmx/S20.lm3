@@ -14,4 +14,4 @@ Example:
     return: @
     run:
         @: counter (int: calls 0)
-        return: (Producer\produce(counter; value) * 2; counter\calls)
+        return: (Producer\produce(counter value) * 2; counter\calls)

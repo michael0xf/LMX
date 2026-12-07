@@ -10,8 +10,8 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96098) | Additional APR services: encoding, containers, XML and data access. |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96313) | XML parsing, creation and editing, XPath queries and document validation. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96102) | Additional APR services: encoding, containers, XML and data access. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-strings"></a>
 ## Text, encodings and URIs
@@ -25,16 +25,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 | `cur`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `len`, `utf`, `str`, `str1`, `str2`, `cur`, `add`, `start` | xmlChar/UTF-8 strings, appended text and a length bound. UTF8 variants select code points; ordinary byte variants count bytes. |
 
-- [`document\xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L96905)
+- [`document\xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L96909)
 
   Check if both strings are equal of have same content. Should be a bit more readable and faster than #xmlStrcmp
 
   **Result:** 1 if they are equal, 0 if they are different
 
-  **Call shape:**
+  **Call shape [`xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L96909):**
 
   ```lm2
-  document\xml\libxml2\xmlStrEqual(str1 := input_str1; str2 := input_str2)
+  document\xml\libxml2\xmlStrEqual(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -45,22 +45,22 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
 - [`document\xml\xmlStrPrintf`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_270a2344c4baa1a8)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlStrPrintf`:** variadic arguments require a finite typed specialization
 
-  Source: [xmlstring.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlstring.h#L97)
+  Source: [xmlstring.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlstring.h#L97) · [xmlstring.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlstring.c#L516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_270a2344c4baa1a8).
 
-- [`document\xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L96833)
+- [`document\xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L96837)
 
   Check if a QName is Equal to a given string
 
   **Result:** 1 if they are equal, 0 if they are different
 
-  **Call shape:**
+  **Call shape [`xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L96837):**
 
   ```lm2
-  document\xml\libxml2\xmlStrQEqual(pref := input_pref; name := input_name; str := input_str)
+  document\xml\libxml2\xmlStrQEqual(input_pref input_name input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,16 +69,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36f5904b5323596d).
 
-- [`document\xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L100900)
+- [`document\xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L100904)
 
   Formats `msg` and places result into `buf`.
 
   **Result:** the number of characters written to `buf` or -1 if an error occurs.
 
-  **Call shape:**
+  **Call shape [`xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L100904):**
 
   ```lm2
-  document\xml\libxml2\xmlStrVPrintf(buf := input_buf; len := input_len; msg := input_msg; ap := input_ap)
+  document\xml\libxml2\xmlStrVPrintf(input_buf input_len input_msg input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,16 +87,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_be335a153c1b4179).
 
-- [`document\xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L96913)
+- [`document\xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L96917)
 
   a strcasecmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape:**
+  **Call shape [`xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L96917):**
 
   ```lm2
-  document\xml\libxml2\xmlStrcasecmp(str1 := input_str1; str2 := input_str2)
+  document\xml\libxml2\xmlStrcasecmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,16 +105,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d0387037c39814e8).
 
-- [`document\xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L96971)
+- [`document\xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L96975)
 
   a case-ignoring strstr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape:**
+  **Call shape [`xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L96975):**
 
   ```lm2
-  document\xml\libxml2\xmlStrcasestr(str := input_str; val := input_val)
+  document\xml\libxml2\xmlStrcasestr(input_str input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,17 +123,17 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac0152d1a6c3b40b).
 
-- [`document\xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L100851)
+- [`document\xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L100855)
 
   a strcat for array of xmlChar's. Since they are supposed to be encoded in UTF-8 or an encoding with 8bit based chars, we assume a termination mark of '0'.
 
   **Result:** a new xmlChar * containing the concatenated string. The original
   `cur` is reallocated and should not be freed.
 
-  **Call shape:**
+  **Call shape [`xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L100855):**
 
   ```lm2
-  document\xml\libxml2\xmlStrcat(cur := input_cur; add := input_add)
+  document\xml\libxml2\xmlStrcat(input_cur input_add)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -142,16 +142,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_086e88b7261d380d).
 
-- [`document\xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L98464)
+- [`document\xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L98468)
 
   a strchr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape:**
+  **Call shape [`xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L98468):**
 
   ```lm2
-  document\xml\libxml2\xmlStrchr(str := input_str; val := input_val)
+  document\xml\libxml2\xmlStrchr(input_str input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,16 +160,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2415519d978b070).
 
-- [`document\xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L96921)
+- [`document\xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L96925)
 
   a strcmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape:**
+  **Call shape [`xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L96925):**
 
   ```lm2
-  document\xml\libxml2\xmlStrcmp(str1 := input_str1; str2 := input_str2)
+  document\xml\libxml2\xmlStrcmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,16 +178,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_80c56e302c2271be).
 
-- [`document\xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L96720)
+- [`document\xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L96724)
 
   xmlChar handling
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape:**
+  **Call shape [`xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L96724):**
 
   ```lm2
-  document\xml\libxml2\xmlStrdup(cur := input_cur)
+  document\xml\libxml2\xmlStrdup(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,17 +196,17 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73fc332b7e49213b).
 
-- [`document\xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98775)
+- [`document\xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98779)
 
   Parse an attribute value and build a node list with text and entity reference nodes. The resulting nodes will be associated with the document if provided. The document is also used to look up entities.
 
   **Result:** a pointer to the first child or NULL if the value if empty
   or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98779):**
 
   ```lm2
-  document\xml\libxml2\xmlStringGetNodeList(doc := input_doc; value := input_value)
+  document\xml\libxml2\xmlStringGetNodeList(input_doc input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,17 +215,17 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b22947def191a7fe).
 
-- [`document\xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98791)
+- [`document\xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98795)
 
   See #xmlStringGetNodeList.
 
   **Result:** a pointer to the first child or NULL if the value if empty
   or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98795):**
 
   ```lm2
-  document\xml\libxml2\xmlStringLenGetNodeList(doc := input_doc; value := input_value; len := input_len)
+  document\xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,16 +234,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b4ed4bb22c3674c5).
 
-- [`document\xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L96946)
+- [`document\xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L96950)
 
   length of a xmlChar's string
 
   **Result:** the number of xmlChar contained in the ARRAY.
 
-  **Call shape:**
+  **Call shape [`xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L96950):**
 
   ```lm2
-  document\xml\libxml2\xmlStrlen(str := input_str)
+  document\xml\libxml2\xmlStrlen(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,16 +252,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de52a96810e94fae).
 
-- [`document\xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L98375)
+- [`document\xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L98379)
 
   a strncasecmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape:**
+  **Call shape [`xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L98379):**
 
   ```lm2
-  document\xml\libxml2\xmlStrncasecmp(str1 := input_str1; str2 := input_str2; len := input_len)
+  document\xml\libxml2\xmlStrncasecmp(input_str1 input_str2 input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,17 +270,17 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c5679d1cb3eac491).
 
-- [`document\xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L100868)
+- [`document\xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L100872)
 
   a strncat for array of xmlChar's, it will extend `cur` with the len first bytes of `add`. Note that if `len` < 0 then this is an API error and NULL will be returned.
 
   **Result:** a new xmlChar *, the original `cur` is reallocated and should
   not be freed.
 
-  **Call shape:**
+  **Call shape [`xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L100872):**
 
   ```lm2
-  document\xml\libxml2\xmlStrncat(cur := input_cur; add := input_add; len := input_len)
+  document\xml\libxml2\xmlStrncat(input_cur input_add input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -289,16 +289,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44eeb0202e74805a).
 
-- [`document\xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L98400)
+- [`document\xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L98404)
 
   same as #xmlStrncat, but creates a new string. The original two strings are not freed. If `len` is < 0 then the length will be calculated automatically.
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape:**
+  **Call shape [`xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L98404):**
 
   ```lm2
-  document\xml\libxml2\xmlStrncatNew(str1 := input_str1; str2 := input_str2; len := input_len)
+  document\xml\libxml2\xmlStrncatNew(input_str1 input_str2 input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,16 +307,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_905bee83e9a3a61d).
 
-- [`document\xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L98384)
+- [`document\xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L98388)
 
   a strncmp for xmlChar's
 
   **Result:** the integer result of the comparison
 
-  **Call shape:**
+  **Call shape [`xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L98388):**
 
   ```lm2
-  document\xml\libxml2\xmlStrncmp(str1 := input_str1; str2 := input_str2; len := input_len)
+  document\xml\libxml2\xmlStrncmp(input_str1 input_str2 input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,16 +325,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f5c8ebd314b52f4).
 
-- [`document\xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L98491)
+- [`document\xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L98495)
 
   a strndup for array of xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape:**
+  **Call shape [`xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L98495):**
 
   ```lm2
-  document\xml\libxml2\xmlStrndup(cur := input_cur; len := input_len)
+  document\xml\libxml2\xmlStrndup(input_cur input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,16 +343,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7aebfb4fd836c669).
 
-- [`document\xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L96979)
+- [`document\xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L96983)
 
   a strstr for xmlChar's
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape:**
+  **Call shape [`xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L96983):**
 
   ```lm2
-  document\xml\libxml2\xmlStrstr(str := input_str; val := input_val)
+  document\xml\libxml2\xmlStrstr(input_str input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,16 +361,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_082919557b8527b8).
 
-- [`document\xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L98583)
+- [`document\xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L98587)
 
   Extract a substring of a given string
 
   **Result:** the xmlChar * for the first occurrence or NULL.
 
-  **Call shape:**
+  **Call shape [`xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L98587):**
 
   ```lm2
-  document\xml\libxml2\xmlStrsub(str := input_str; start := input_start; len := input_len)
+  document\xml\libxml2\xmlStrsub(input_str input_start input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -379,16 +379,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_50eabf3aea988cd2).
 
-- [`document\xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L97043)
+- [`document\xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L97047)
 
   compares the two UCS4 values
 
   **Result:** result of the compare as with #xmlStrncmp
 
-  **Call shape:**
+  **Call shape [`xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L97047):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Charcmp(utf1 := input_utf1; utf2 := input_utf2)
+  document\xml\libxml2\xmlUTF8Charcmp(input_utf1 input_utf2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -397,16 +397,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_20ea24761e460def).
 
-- [`document\xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L97054)
+- [`document\xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L97058)
 
   calculates the internal size of a UTF8 character
 
   **Result:** the numbers of bytes in the character, -1 on format error
 
-  **Call shape:**
+  **Call shape [`xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L97058):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Size(utf := input_utf)
+  document\xml\libxml2\xmlUTF8Size(input_utf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,16 +415,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_18d0684aa9520dc0).
 
-- [`document\xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L97061)
+- [`document\xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L97065)
 
   compute the length of an UTF8 string, it doesn't do a full UTF8 checking of the content of the string.
 
   **Result:** the number of characters in the string or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L97065):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strlen(utf := input_utf)
+  document\xml\libxml2\xmlUTF8Strlen(input_utf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,17 +433,17 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b16970308d927675).
 
-- [`document\xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L97074)
+- [`document\xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L97078)
 
   a function to provide the relative location of a UTF8 char
 
   **Result:** the relative character position of the desired char
   or -1 if not found
 
-  **Call shape:**
+  **Call shape [`xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L97078):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strloc(utf := input_utf; utfchar := input_utfchar)
+  document\xml\libxml2\xmlUTF8Strloc(input_utf input_utfchar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,16 +452,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0609ab043ebf7d5e).
 
-- [`document\xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L98517)
+- [`document\xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L98521)
 
   a strndup for array of UTF8's
 
   **Result:** a new UTF8 * or NULL
 
-  **Call shape:**
+  **Call shape [`xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L98521):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strndup(utf := input_utf; len := input_len)
+  document\xml\libxml2\xmlUTF8Strndup(input_utf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,16 +470,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2bdef006426d5e21).
 
-- [`document\xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L98530)
+- [`document\xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L98534)
 
   a function to provide the equivalent of fetching a character from a string array
 
   **Result:** a pointer to the UTF8 character or NULL
 
-  **Call shape:**
+  **Call shape [`xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L98534):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strpos(utf := input_utf; pos := input_pos)
+  document\xml\libxml2\xmlUTF8Strpos(input_utf input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,17 +488,17 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e44131584af129e1).
 
-- [`document\xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L98504)
+- [`document\xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L98508)
 
   storage size of an UTF8 string the behaviour is not guaranteed if the input string is not UTF-8
 
   **Result:** the storage size of
   the first 'len' characters of ARRAY
 
-  **Call shape:**
+  **Call shape [`xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L98508):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strsize(utf := input_utf; len := input_len)
+  document\xml\libxml2\xmlUTF8Strsize(input_utf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,7 +507,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed7f98e57e0be874).
 
-- [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L98599)
+- [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L98603)
 
   Create a substring from a given UTF-8 string Note: positions are given in units of UTF-8 chars
 
@@ -515,10 +515,10 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   start index is out of bounds or a memory allocation failed.
   If len is too large, the result is truncated.
 
-  **Call shape:**
+  **Call shape [`xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L98603):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strsub(utf := input_utf; start := input_start; len := input_len)
+  document\xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,16 +527,16 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d2923cdce4889d9e).
 
-- [`document\xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L98995)
+- [`document\xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L98999)
 
   Export a few useful functions
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape:**
+  **Call shape [`xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L98999):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8ToIsolat1(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  document\xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -558,7 +558,7 @@ Examples:
         c.lmx_scientific_formats_libxml2_readonly_xmlChar_18ee657dac: str
         return: int
         run:
-            return: document\xml\xmlStrlen(str := str)
+            return: document\xml\xmlStrlen(str)
 ```
 
 Native inputs of this example:
@@ -583,16 +583,16 @@ Test execution status: `NOT_RUN`.
 | --- | --- |
 | `out`, `name`, `in`, `handler`, `output`, `enc`, `alias`, `input` | Encoding-conversion input/output and available lengths; after the call, inlen/outlen reports consumed/written lengths. Handler and its contexts retain converter state. |
 
-- [`document\xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96502)
+- [`document\xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96506)
 
   Interfaces for encoding names and aliases.
 
   **Result:** 0 in case of success, -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96506):**
 
   ```lm2
-  document\xml\libxml2\xmlAddEncodingAlias(name := input_name; alias := input_alias)
+  document\xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,16 +601,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f06e9e4523197d9a).
 
-- [`document\xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L107060)
+- [`document\xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L107064)
 
   Releases an xmlCharEncodingHandler. Must be called after a handler is no longer in use.
 
   **Result:** 0.
 
-  **Call shape:**
+  **Call shape [`xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L107064):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncCloseFunc(handler := input_handler)
+  document\xml\libxml2\xmlCharEncCloseFunc(input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -619,16 +619,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0b6961b7f19fcd01).
 
-- [`document\xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L100811)
+- [`document\xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L100815)
 
   DEPERECATED: Don't use.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape:**
+  **Call shape [`xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L100815):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncFirstLine(handler := input_handler; out := input_out; in := input_in)
+  document\xml\libxml2\xmlCharEncFirstLine(input_handler input_out input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -637,16 +637,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc45835bec64314b).
 
-- [`document\xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L100826)
+- [`document\xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L100830)
 
   Generic front-end for input encoding conversion.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape:**
+  **Call shape [`xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L100830):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncInFunc(handler := input_handler; out := input_out; in := input_in)
+  document\xml\libxml2\xmlCharEncInFunc(input_handler input_out input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,16 +655,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_69021894180b661d).
 
-- [`document\xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L97878)
+- [`document\xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L97882)
 
   Create a custom xmlCharEncodingHandler.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape:**
+  **Call shape [`xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L97882):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncNewCustomHandler(name := input_name; input := input_input; output := input_output; ctxtDtor := input_ctxtDtor; inputCtxt := input_inputCtxt; outputCtxt := input_outputCtxt; out := input_out)
+  document\xml\libxml2\xmlCharEncNewCustomHandler(input_name input_input input_output input_ctxtDtor input_inputCtxt input_outputCtxt input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,16 +673,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_936f6865494221b9).
 
-- [`document\xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L100835)
+- [`document\xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L100839)
 
   Generic front-end for output encoding conversion.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape:**
+  **Call shape [`xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L100839):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncOutFunc(handler := input_handler; out := input_out; in := input_in)
+  document\xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,16 +691,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_002495ed92ab664a).
 
-- [`document\xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L96594)
+- [`document\xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L96598)
 
   Checks `utf` for being valid UTF-8. `utf` is assumed to be null-terminated. This function is not super-strict, as it will allow longer UTF-8 sequences than necessary. Note that Java is capable of producing these sequences if provoked. Also note, this routine checks for the 4-byte maximum size, but does not check for 0x10ffff maximum value.
 
   **Result:** value: true if `utf` is valid.
 
-  **Call shape:**
+  **Call shape [`xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L96598):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckUTF8(utf := input_utf)
+  document\xml\libxml2\xmlCheckUTF8(input_utf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,11 +709,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e06489fb5decf4d).
 
-- [`document\xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106290)
+- [`document\xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106294)
 
   Cleanup the memory allocated for the char encoding support, it unregisters all the encoding handlers and the aliases.
 
-  **Call shape:**
+  **Call shape [`xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106294):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupCharEncodingHandlers()
@@ -725,11 +725,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d68206ca6f8d9f83).
 
-- [`document\xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L106296)
+- [`document\xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L106300)
 
   Unregisters all aliases.
 
-  **Call shape:**
+  **Call shape [`xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L106300):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupEncodingAliases()
@@ -741,17 +741,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d62ee66691fe2a93).
 
-- [`document\xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97916)
+- [`document\xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97920)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape:**
+  **Call shape [`xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97920):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateCharEncodingHandler(name := input_name; flags := input_flags; impl := input_impl; implCtxt := input_implCtxt; out := input_out)
+  document\xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,16 +760,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_253dc1cb247ac728).
 
-- [`document\xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96343)
+- [`document\xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96347)
 
   Unregisters an encoding alias.
 
   **Result:** 0 in case of success, -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96347):**
 
   ```lm2
-  document\xml\libxml2\xmlDelEncodingAlias(alias := input_alias)
+  document\xml\libxml2\xmlDelEncodingAlias(input_alias)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -778,16 +778,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_927097622dc2e555).
 
-- [`document\xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L98298)
+- [`document\xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L98302)
 
   Interfaces directly used by the parsers.
 
   **Result:** a xmlCharEncoding value.
 
-  **Call shape:**
+  **Call shape [`xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L98302):**
 
   ```lm2
-  document\xml\libxml2\xmlDetectCharEncoding(in := input_in; len := input_len)
+  document\xml\libxml2\xmlDetectCharEncoding(input_in input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -796,17 +796,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36a19c89355d149d).
 
-- [`document\xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L96525)
+- [`document\xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L96529)
 
   If the encoding is UTF-8, this will return a no-op handler that shouldn't be used.
 
   **Result:** the handler or NULL if no handler was found or an error
   occurred.
 
-  **Call shape:**
+  **Call shape [`xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L96529):**
 
   ```lm2
-  document\xml\libxml2\xmlFindCharEncodingHandler(name := input_name)
+  document\xml\libxml2\xmlFindCharEncodingHandler(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -815,15 +815,15 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4016865a9b578093).
 
-- [`document\xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97325)
+- [`document\xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97329)
 
   **Result:** the handler or NULL if no handler was found or an error
   occurred.
 
-  **Call shape:**
+  **Call shape [`xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97329):**
 
   ```lm2
-  document\xml\libxml2\xmlGetCharEncodingHandler(enc := input_enc)
+  document\xml\libxml2\xmlGetCharEncodingHandler(input_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -832,16 +832,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e480ab7da54cbb15).
 
-- [`document\xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L97315)
+- [`document\xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L97319)
 
   The "canonical" name for XML encoding. C.f. http://www.w3.org/TR/REC-xml#charencoding Section 4.3.3 Character Encoding in Entities
 
   **Result:** the canonical name for the given encoding.
 
-  **Call shape:**
+  **Call shape [`xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L97319):**
 
   ```lm2
-  document\xml\libxml2\xmlGetCharEncodingName(enc := input_enc)
+  document\xml\libxml2\xmlGetCharEncodingName(input_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,16 +850,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_26caef7bc44d6688).
 
-- [`document\xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96354)
+- [`document\xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96358)
 
   Lookup an encoding name for the given alias.
 
   **Result:** NULL if not found, otherwise the original name.
 
-  **Call shape:**
+  **Call shape [`xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96358):**
 
   ```lm2
-  document\xml\libxml2\xmlGetEncodingAlias(alias := input_alias)
+  document\xml\libxml2\xmlGetEncodingAlias(input_alias)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,17 +868,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9761a43d5524b898).
 
-- [`document\xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L98314)
+- [`document\xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L98318)
 
   Read the first UTF8 character from `utf`
 
   **Result:** the char value or -1 in case of error, and sets *len to
   the actual number of bytes consumed (0 in case of error)
 
-  **Call shape:**
+  **Call shape [`xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L98318):**
 
   ```lm2
-  document\xml\libxml2\xmlGetUTF8Char(utf := input_utf; len := input_len)
+  document\xml\libxml2\xmlGetUTF8Char(input_utf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -887,11 +887,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c8fad6736efc1cc).
 
-- [`document\xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106330)
+- [`document\xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106334)
 
   Interfaces for encoding handlers.
 
-  **Call shape:**
+  **Call shape [`xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106334):**
 
   ```lm2
   document\xml\libxml2\xmlInitCharEncodingHandlers()
@@ -903,16 +903,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e212ace04a05b805).
 
-- [`document\xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L98985)
+- [`document\xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L98989)
 
   Take a block of ISO Latin 1 chars in and try to convert it to an UTF-8 block of chars out.
 
   **Result:** the number of bytes written or an xmlCharEncError code.
 
-  **Call shape:**
+  **Call shape [`xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L98989):**
 
   ```lm2
-  document\xml\libxml2\xmlIsolat1ToUTF8(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  document\xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,17 +921,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c6ded24621516cbe).
 
-- [`document\xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L99023)
+- [`document\xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L99027)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape:**
+  **Call shape [`xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L99027):**
 
   ```lm2
-  document\xml\libxml2\xmlLookupCharEncodingHandler(enc := input_enc; out := input_out)
+  document\xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,16 +940,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7721ce9572e7041a).
 
-- [`document\xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97854)
+- [`document\xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97858)
 
   Create and registers an xmlCharEncodingHandler.
 
   **Result:** the xmlCharEncodingHandler created (or NULL in case of error).
 
-  **Call shape:**
+  **Call shape [`xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97858):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCharEncodingHandler(name := input_name; input := input_input; output := input_output)
+  document\xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,17 +958,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_88fec74312352efe).
 
-- [`document\xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L98081)
+- [`document\xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L98085)
 
   Find or create a handler matching the encoding. The following converters are looked up in order:
 
   **Result:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING or another
   xmlParserErrors error code.
 
-  **Call shape:**
+  **Call shape [`xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L98085):**
 
   ```lm2
-  document\xml\libxml2\xmlOpenCharEncodingHandler(name := input_name; output := input_output; out := input_out)
+  document\xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -977,14 +977,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0f194dafd062a650).
 
-- [`document\xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107049)
+- [`document\xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107053)
 
   Register the char encoding handler.
 
-  **Call shape:**
+  **Call shape [`xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107053):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterCharEncodingHandler(handler := input_handler)
+  document\xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1000,14 +1000,14 @@ Test execution status: `NOT_RUN`.
 | `cur`, `elem` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `URI`, `base`, `uri`, `path`, `str`, `target`, `text`, `quotes` | A URI/path and base URI for resolution, or text to represent with quotes. Pbuf/psize receives the constructed string and its size. |
 
-- [`document\xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L96178)
+- [`document\xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L96182)
 
   Append a piece of text to the end of a list
 
-  **Call shape:**
+  **Call shape [`apr_text_append`](../../docs/core_catalog/bindings/document.lm2#L96182):**
 
   ```lm2
-  document\xml\apr_util\text_append(p := input_p; hdr := input_hdr; text := input_text)
+  document\xml\apr_util\text_append(input_p input_hdr input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1016,16 +1016,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_19c7d87691b5cabe).
 
-- [`document\xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L96110)
+- [`document\xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L96114)
 
   return the URI's (existing) index, or insert it and return a new index
 
   **Result:** int The uri's index
 
-  **Call shape:**
+  **Call shape [`apr_xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L96114):**
 
   ```lm2
-  document\xml\apr_util\xml_insert_uri(uri_array := input_uri_array; uri := input_uri)
+  document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,14 +1034,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6d7106be78076d98).
 
-- [`document\xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L96206)
+- [`document\xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L96210)
 
   Quote an XML element
 
-  **Call shape:**
+  **Call shape [`apr_xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L96210):**
 
   ```lm2
-  document\xml\apr_util\xml_quote_elem(p := input_p; elem := input_elem)
+  document\xml\apr_util\xml_quote_elem(input_p input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1050,16 +1050,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c30dc69229a2cc40).
 
-- [`document\xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L96164)
+- [`document\xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L96168)
 
   quote an XML string Replace '\<', '\>', and '\&' with '\<', '\>', and '\&'.
 
   **Result:** The quoted string
 
-  **Call shape:**
+  **Call shape [`apr_xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L96168):**
 
   ```lm2
-  document\xml\apr_util\xml_quote_string(p := input_p; s := input_s; quotes := input_quotes)
+  document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1068,14 +1068,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_029c5d43f01e7863).
 
-- [`document\xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L96134)
+- [`document\xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L96138)
 
   Converts an XML element tree to flat text
 
-  **Call shape:**
+  **Call shape [`apr_xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L96138):**
 
   ```lm2
-  document\xml\apr_util\xml_to_text(p := input_p; elem := input_elem; style := input_style; namespaces := input_namespaces; ns_map := input_ns_map; pbuf := input_pbuf; psize := input_psize)
+  document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1084,17 +1084,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0c835d7d0cd1f2cf).
 
-- [`document\xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L96644)
+- [`document\xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L96648)
 
   See #xmlBuildRelativeURISafe.
 
   **Result:** a new URI string (to be freed by the caller) or NULL in case
   error.
 
-  **Call shape:**
+  **Call shape [`xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L96648):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildRelativeURI(URI := input_URI; base := input_base)
+  document\xml\libxml2\xmlBuildRelativeURI(input_URI input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1103,17 +1103,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_72ab821f655ecfad).
 
-- [`document\xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L98330)
+- [`document\xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L98334)
 
   Expresses the URI of the reference in terms relative to the base. Some examples of this operation include:
 
   **Result:** 0 on success, -1 if a memory allocation failed or an error
   code if URI or base are invalid.
 
-  **Call shape:**
+  **Call shape [`xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L98334):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildRelativeURISafe(URI := input_URI; base := input_base; out := input_out)
+  document\xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1122,17 +1122,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_016952d38ed81dfa).
 
-- [`document\xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L96653)
+- [`document\xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L96657)
 
   Computes he final URI of the reference done by checking that the given URI is valid, and building the final URI using the base URI. This is processed according to section 5.2 of the RFC 2396
 
   **Result:** a new URI string (to be freed by the caller) or NULL in case
   of error.
 
-  **Call shape:**
+  **Call shape [`xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L96657):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildURI(URI := input_URI; base := input_base)
+  document\xml\libxml2\xmlBuildURI(input_URI input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1141,17 +1141,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12c77ceb64ec9e5d).
 
-- [`document\xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L98340)
+- [`document\xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L98344)
 
   Computes he final URI of the reference done by checking that the given URI is valid, and building the final URI using the base URI. This is processed according to section 5.2 of the RFC 2396
 
   **Result:** 0 on success, -1 if a memory allocation failed or an error
   code if URI or base are invalid.
 
-  **Call shape:**
+  **Call shape [`xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L98344):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildURISafe(URI := input_URI; base := input_base; out := input_out)
+  document\xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,16 +1160,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6c5a614fdf0418b2).
 
-- [`document\xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L96809)
+- [`document\xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L96813)
 
   Prepares a path.
 
   **Result:** the escaped path.
 
-  **Call shape:**
+  **Call shape [`xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L96813):**
 
   ```lm2
-  document\xml\libxml2\xmlCanonicPath(path := input_path)
+  document\xml\libxml2\xmlCanonicPath(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1178,16 +1178,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0231e9645092f7a4).
 
-- [`document\xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L96365)
+- [`document\xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L96369)
 
   a strdup for char's to xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape:**
+  **Call shape [`xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L96369):**
 
   ```lm2
-  document\xml\libxml2\xmlCharStrdup(cur := input_cur)
+  document\xml\libxml2\xmlCharStrdup(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1196,16 +1196,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6308e3c5fe1dee6c).
 
-- [`document\xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L97987)
+- [`document\xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L97991)
 
   a strndup for char's to xmlChar's
 
   **Result:** a new xmlChar * or NULL
 
-  **Call shape:**
+  **Call shape [`xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L97991):**
 
   ```lm2
-  document\xml\libxml2\xmlCharStrndup(cur := input_cur; len := input_len)
+  document\xml\libxml2\xmlCharStrndup(input_cur input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,13 +1214,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6326a010e1d69ee).
 
-- [`document\xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L106561)
+- [`document\xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L106565)
 
   Simply creates an empty xmlURI
 
   **Result:** the new structure or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L106565):**
 
   ```lm2
   document\xml\libxml2\xmlCreateURI()
@@ -1232,14 +1232,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0842d5ce2fd8a4b5).
 
-- [`document\xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L109051)
+- [`document\xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L109055)
 
   Free up the xmlURI struct
 
-  **Call shape:**
+  **Call shape [`xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L109055):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeURI(uri := input_uri)
+  document\xml\libxml2\xmlFreeURI(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,16 +1248,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4f3525e4a6a0580f).
 
-- [`document\xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L109093)
+- [`document\xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L109097)
 
   Applies the 5 normalization steps to a path string--that is, RFC 2396 Section 5.2, steps 6.c through 6.g.
 
   **Result:** 0 or an error code
 
-  **Call shape:**
+  **Call shape [`xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L109097):**
 
   ```lm2
-  document\xml\libxml2\xmlNormalizeURIPath(path := input_path)
+  document\xml\libxml2\xmlNormalizeURIPath(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1266,7 +1266,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_592642c3c720b5cc).
 
-- [`document\xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L96818)
+- [`document\xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L96822)
 
   Constructs an URI expressing the existing path
 
@@ -1275,10 +1275,10 @@ Test execution status: `NOT_RUN`.
   occupied by the returned string. If there is insufficient memory available,
   or the argument is NULL, the function returns NULL.
 
-  **Call shape:**
+  **Call shape [`xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L96822):**
 
   ```lm2
-  document\xml\libxml2\xmlPathToURI(path := input_path)
+  document\xml\libxml2\xmlPathToURI(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1287,14 +1287,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea9167fab546dc19).
 
-- [`document\xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L100071)
+- [`document\xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L100075)
 
   Prints the URI in the stream `stream`.
 
-  **Call shape:**
+  **Call shape [`xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L100075):**
 
   ```lm2
-  document\xml\libxml2\xmlPrintURI(stream := input_stream; uri := input_uri)
+  document\xml\libxml2\xmlPrintURI(input_stream input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1303,16 +1303,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b33e88d009e323fc).
 
-- [`document\xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L96958)
+- [`document\xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L96962)
 
   Escaping routine, does not do validity checks ! It will try to escape the chars needing this, but this is heuristic based it's impossible to be sure.
 
   **Result:** an copy of the string, but escaped
 
-  **Call shape:**
+  **Call shape [`xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L96962):**
 
   ```lm2
-  document\xml\libxml2\xmlURIEscape(str := input_str)
+  document\xml\libxml2\xmlURIEscape(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1321,16 +1321,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7d42dae1074369c5).
 
-- [`document\xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L96935)
+- [`document\xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L96939)
 
   This routine escapes a string to hex, ignoring unreserved characters a-z, A-Z, 0-9, "-._~", a few sub-delims "!*'()", the gen-delim "@" (why?) and the characters in the exception list.
 
   **Result:** a new escaped string or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L96939):**
 
   ```lm2
-  document\xml\libxml2\xmlURIEscapeStr(str := input_str; list := input_list)
+  document\xml\libxml2\xmlURIEscapeStr(input_str input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1339,17 +1339,17 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cb2c6f4fcae52494).
 
-- [`document\xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L98164)
+- [`document\xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L98168)
 
   Unescaping routine, but does not check that the string is an URI. The output is a direct unsigned char translation of %XX values (no encoding) Note that the length of the result can only be smaller or same size as the input string.
 
   **Result:** a copy of the string, but unescaped, will return NULL only in case
   of error
 
-  **Call shape:**
+  **Call shape [`xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L98168):**
 
   ```lm2
-  document\xml\libxml2\xmlURIUnescapeString(str := input_str; len := input_len; target := input_target)
+  document\xml\libxml2\xmlURIUnescapeString(input_str input_len input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

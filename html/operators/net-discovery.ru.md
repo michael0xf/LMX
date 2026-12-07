@@ -39,10 +39,10 @@
 
 - [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L4055)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L4055):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_add_question_unicast(buffer := input_buffer; capacity := input_capacity; data := input_data; record_type := input_record_type; name := input_name; name_length := input_name_length; string_table := input_string_table)
+  net\discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity input_data input_record_type input_name input_name_length input_string_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -53,10 +53,10 @@
 
 - [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4024)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4024):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_add_record(buffer := input_buffer; capacity := input_capacity; data := input_data; record := input_record; string_table := input_string_table)
+  net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data input_record input_string_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +67,10 @@
 
 - [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4033)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4033):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_add_record_header(buffer := input_buffer; capacity := input_capacity; data := input_data; record := input_record; string_table := input_string_table)
+  net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity input_data input_record input_string_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,10 +81,10 @@
 
 - [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L4006)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L4006):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_add_txt_record(buffer := input_buffer; capacity := input_capacity; data := input_data; records := input_records; record_count := input_record_count; rclass := input_rclass; ttl := input_ttl; string_table := input_string_table)
+  net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_data input_records input_record_count input_rclass input_ttl input_string_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +95,10 @@
 
 - [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L3938)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L3938):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_multicast_rclass_ttl(sock := input_sock; buffer := input_buffer; capacity := input_capacity; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count; rclass := input_rclass; ttl := input_ttl)
+  net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count input_rclass input_ttl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,10 +111,10 @@
 
   Отправьте многоадресный запрос mDNS на указанный socket для заданных имен служб. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов. Каждый дополнительный запрос имени службы состоит из тройки — type record (mdns_record_type_t), pointer string имени (const char*) и длины имени (size_t). Список переменных argument должен завершаться record type 0. Запрос запросит одноадресный ответ, если socket привязан к временному порту, или многоадресный ответ, если socket mDNS привязан к порту 5353. Возвращает использованный запрос ID или <0 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L3636):**
 
   ```lm2
-  net\discovery\mdns\mdns_multiquery_send(sock := input_sock; query := input_query; count := input_count; buffer := input_buffer; capacity := input_capacity; query_id := input_query_id)
+  net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,10 +127,10 @@
 
   Отправьте переменный многоадресный ответ на запрос mDNS на любой вопрос с переменным количеством record. Используйте верхний bit field class запроса (MDNS_UNICAST_RESPONSE) в полученном запросе, чтобы определить, должен ли ответ быть отправлен одноадресно (bit установлен) или многоадресно (bit не установлен). buffer должен быть выровнен по bit 32. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L3910):**
 
   ```lm2
-  net\discovery\mdns\mdns_query_answer_multicast(sock := input_sock; buffer := input_buffer; capacity := input_capacity; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count)
+  net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +143,10 @@
 
   Отправьте переменный одноадресный ответ на запрос mDNS на любой вопрос с переменным количеством record на указанный адрес. Используйте верхний bit field class запроса (MDNS_UNICAST_RESPONSE) в полученном запросе, чтобы определить, должен ли ответ быть отправлен одноадресно (bit установлен) или многоадресно (bit не установлен). buffer должен быть выровнен по bit 32. type и имя record должны соответствовать данным из полученного запроса. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L3770):**
 
   ```lm2
-  net\discovery\mdns\mdns_query_answer_unicast(sock := input_sock; address := input_address; address_size := input_address_size; buffer := input_buffer; capacity := input_capacity; query_id := input_query_id; record_type := input_record_type; name := input_name; name_length := input_name_length; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count)
+  net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_address_size input_buffer input_capacity input_query_id input_record_type input_name input_name_length input_answer input_authority input_authority_count input_additional input_additional_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,10 +159,10 @@
 
   Получайте одноадресные ответы на запрос mDNS, отправленный с помощью mdns_[multi]query_send, при необходимости отфильтровывая любые ответы, не соответствующие данному запросу ID. Установите для запроса ID значение 0, чтобы проанализировать все ответы, даже если он не соответствует запросу ID, установленному в конкретном запросе. Любые данные будут переданы в данный callback для анализа. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных ответов.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L3853):**
 
   ```lm2
-  net\discovery\mdns\mdns_query_recv(sock := input_sock; buffer := input_buffer; capacity := input_capacity; callback := input_callback; user_data := input_user_data; query_id := input_query_id)
+  net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_callback input_user_data input_query_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -175,10 +175,10 @@
 
   Отправьте многоадресный запрос mDNS на указанный socket для данного имени службы. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов. Запрос запросит одноадресный ответ, если socket привязан к временному порту, или многоадресный ответ, если socket mDNS привязан к порту 5353. Возвращает использованный запрос ID или <0 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L3796):**
 
   ```lm2
-  net\discovery\mdns\mdns_query_send(sock := input_sock; type := input_type; name := input_name; length := input_length; buffer := input_buffer; capacity := input_capacity; query_id := input_query_id)
+  net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length input_buffer input_capacity input_query_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,10 +191,10 @@
 
   Анализ record A, возвращает адрес IPv4 в record.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L3538):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_a(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; addr := input_addr)
+  net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset input_length input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,10 +207,10 @@
 
   Анализ record AAAA, возвращает IPv6-адрес в record.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L3598):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_aaaa(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; addr := input_addr)
+  net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset input_length input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -223,10 +223,10 @@
 
   function анализа record
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L3579):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_ptr(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; strbuffer := input_strbuffer; capacity := input_capacity)
+  net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,10 +239,10 @@
 
   Анализирует record SRV, возвращает приоритет, вес, порт и имя в record.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L3559):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_srv(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; strbuffer := input_strbuffer; capacity := input_capacity)
+  net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +255,10 @@
 
   Анализирует record TXT, возвращает количество проанализированных record ключ=значение и сохраняет пары ключ-значение в предоставленном buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L3519):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_txt(buffer := input_buffer; size := input_size; offset := input_offset; length := input_length; records := input_records; capacity := input_capacity)
+  net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset input_length input_records input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,10 +269,10 @@
 
 - [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4082)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4082):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_update_rclass_ttl(record := input_record; rclass := input_rclass; ttl := input_ttl)
+  net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input_ttl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,10 +283,10 @@
 
 - [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L3666)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L3666):**
 
   ```lm2
-  net\discovery\mdns\mdns_records_parse(sock := input_sock; from := input_from; addrlen := input_addrlen; buffer := input_buffer; size := input_size; offset := input_offset; type := input_type; query_id := input_query_id; records := input_records; callback := input_callback; user_data := input_user_data)
+  net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_buffer input_size input_offset input_type input_query_id input_records input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,10 +303,10 @@
 
 - [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L3441)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L3441):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_get_record_count(records := input_records; record_count := input_record_count)
+  net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -337,10 +337,10 @@
 
   Отправьте переменное многоадресное объявление mDNS (в качестве незапрошенного ответа) с переменным количеством record. buffer должен быть выровнен по bit 32. Возвращает 0 в случае успеха или <0 в случае ошибки. Используйте это при запуске службы, чтобы объявить о своем instance в локальной сети.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L3880):**
 
   ```lm2
-  net\discovery\mdns\mdns_announce_multicast(sock := input_sock; buffer := input_buffer; capacity := input_capacity; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count)
+  net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -353,10 +353,10 @@
 
   Получайте одноадресные ответы на DNS-SD , отправленные с помощью mdns_discovery_send. Любые данные будут переданы в данный callback для анализа. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных ответов.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L3817):**
 
   ```lm2
-  net\discovery\mdns\mdns_discovery_recv(sock := input_sock; buffer := input_buffer; capacity := input_capacity; callback := input_callback; user_data := input_user_data)
+  net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -369,10 +369,10 @@
 
   Отправьте многоадресный запрос DNS-SD reqeuest на данный socket, чтобы обнаружить доступные службы. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L3404):**
 
   ```lm2
-  net\discovery\mdns\mdns_discovery_send(sock := input_sock)
+  net\discovery\mdns\mdns_discovery_send(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,10 +385,10 @@
 
   Отправьте переменное многоадресное объявление mDNS. Используйте это на стороне службы для удаления ресурса из локальной сети. record должны быть идентичны соответствующему объявлению.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L3894):**
 
   ```lm2
-  net\discovery\mdns\mdns_goodbye_multicast(sock := input_sock; buffer := input_buffer; capacity := input_capacity; answer := input_answer; authority := input_authority; authority_count := input_authority_count; additional := input_additional; additional_count := input_additional_count)
+  net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -399,10 +399,10 @@
 
 - [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L3962)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L3962):**
 
   ```lm2
-  net\discovery\mdns\mdns_htonl(data := input_data; val := input_val)
+  net\discovery\mdns\mdns_htonl(input_data input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -413,10 +413,10 @@
 
 - [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L3950)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L3950):**
 
   ```lm2
-  net\discovery\mdns\mdns_htons(data := input_data; val := input_val)
+  net\discovery\mdns\mdns_htons(input_data input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,10 +427,10 @@
 
 - [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L3712)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L3712):**
 
   ```lm2
-  net\discovery\mdns\mdns_multicast_send(sock := input_sock; buffer := input_buffer; size := input_size)
+  net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,10 +441,10 @@
 
 - [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L3382)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L3382):**
 
   ```lm2
-  net\discovery\mdns\mdns_ntohl(data := input_data)
+  net\discovery\mdns\mdns_ntohl(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -457,10 +457,10 @@
 
   Реализации
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L3373):**
 
   ```lm2
-  net\discovery\mdns\mdns_ntohs(data := input_data)
+  net\discovery\mdns\mdns_ntohs(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -473,10 +473,10 @@
 
   Прослушивайте входящие запросы многоадресной рассылки DNS-SD  и mDNS. socket должен был быть открыт на порту MDNS_PORT с помощью одной из function открытия или настройки socket mdns. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных запросов.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L3829):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_listen(sock := input_sock; buffer := input_buffer; capacity := input_capacity; callback := input_callback; user_data := input_user_data)
+  net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,10 +489,10 @@
 
   mDNS/DNS-SD публичный API
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L3362):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_open_ipv4(saddr := input_saddr)
+  net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,10 +505,10 @@
 
   Откройте и настройте socket IPv6 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для in6addr_any. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L3351):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_open_ipv6(saddr := input_saddr)
+  net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -521,10 +521,10 @@
 
   Сравните, равны ли две string. Если string равны, возвращается >0, а переменные offset обновляются до конца соответствующих string. Если string не равны, возвращается 0, а переменные offset не обновляются.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L3464):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_equal(buffer_lhs := input_buffer_lhs; size_lhs := input_size_lhs; ofs_lhs := input_ofs_lhs; buffer_rhs := input_buffer_rhs; size_rhs := input_size_rhs; ofs_rhs := input_ofs_rhs)
+  net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_lhs input_buffer_rhs input_size_rhs input_ofs_rhs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,10 +537,10 @@
 
   Внутренние function
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L3483):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_extract(buffer := input_buffer; size := input_size; offset := input_offset; str := input_str; capacity := input_capacity)
+  net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset input_str input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -551,10 +551,10 @@
 
 - [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L3429)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L3429):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_find(str := input_str; length := input_length; c := input_c; offset := input_offset)
+  net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -565,10 +565,10 @@
 
 - [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L3982)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L3982):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_make(buffer := input_buffer; capacity := input_capacity; data := input_data; name := input_name; length := input_length; string_table := input_string_table)
+  net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input_name input_length input_string_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@
 
 - [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L4069)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L4069):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_make_ref(data := input_data; capacity := input_capacity; ref_offset := input_ref_offset)
+  net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,10 +593,10 @@
 
 - [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L3497)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L3497):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_skip(buffer := input_buffer; size := input_size; offset := input_offset)
+  net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -607,10 +607,10 @@
 
 - [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L4113)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L4113):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_table_add(string_table := input_string_table; offset := input_offset)
+  net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -621,10 +621,10 @@
 
 - [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L4102)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L4102):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_table_find(string_table := input_string_table; buffer := input_buffer; capacity := input_capacity; str := input_str; first_length := input_first_length; total_length := input_total_length)
+  net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_capacity input_str input_first_length input_total_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@
 
 - [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L3730)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L3730):**
 
   ```lm2
-  net\discovery\mdns\mdns_unicast_send(sock := input_sock; address := input_address; address_size := input_address_size; buffer := input_buffer; size := input_size)
+  net\discovery\mdns\mdns_unicast_send(input_sock input_address input_address_size input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -660,7 +660,7 @@ Examples:
         c.lmx_network_extra_mdns_readonly_void_1a744a92d1: data
         return: c.uint16_t
         run:
-            return: net\discovery\mdns_ntohs(data := data)
+            return: net\discovery\mdns_ntohs(data)
 ```
 
 Нативные входы этого примера:
@@ -690,10 +690,10 @@ Examples:
 
 - [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L3612)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L3612):**
 
   ```lm2
-  net\discovery\mdns\mdns_get_next_substring(rawdata := input_rawdata; size := input_size; offset := input_offset)
+  net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -704,10 +704,10 @@ Examples:
 
 - [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L3392)
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L3392):**
 
   ```lm2
-  net\discovery\mdns\mdns_is_string_ref(val := input_val)
+  net\discovery\mdns\mdns_is_string_ref(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,10 +726,10 @@ Examples:
 
   Закройте socket, открытый с помощью mdns_socket_open_ipv4 и mdns_socket_open_ipv6.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L3413):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_close(sock := input_sock)
+  net\discovery\mdns\mdns_socket_close(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -748,10 +748,10 @@ Examples:
 
   Настройте уже открытый socket IPv4 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для INADDR_ANY. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L3698):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_setup_ipv4(sock := input_sock; saddr := input_saddr)
+  net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,10 +764,10 @@ Examples:
 
   Настройте уже открытый socket IPv6 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для in6addr_any. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
-  **Форма вызова:**
+  **Форма вызова [`mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L3682):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_setup_ipv6(sock := input_sock; saddr := input_saddr)
+  net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

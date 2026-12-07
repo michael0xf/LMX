@@ -48,7 +48,7 @@ C99Help_netsurf_extra_libparserutils:
             size_t: len
             return: c.uint16_t
             run:
-                return: text\unicode\parserutils_charset_mibenum_from_name(alias := alias; len := len)
+                return: text\unicode\parserutils_charset_mibenum_from_name(alias len)
     ---
     Tests:
         []char: file "netsurf_extra_libparserutils.help.lm2"
@@ -64,7 +64,7 @@ C99Help_netsurf_extra_libparserutils:
             check:
                 c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8: input00_00 alias
                 size_t: input00_01 len
-                c.uint16_t: actual00 C99Help_netsurf_extra_libparserutils\Examples\usage\run(alias := input00_00; len := input00_01)
+                c.uint16_t: actual00 C99Help_netsurf_extra_libparserutils\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (106)
                     return: 0
                 return: 1

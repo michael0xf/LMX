@@ -49,7 +49,7 @@ C99Help_media_TinySoundFont:
             int: size
             return: c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
             run:
-                return: audio\tml_load_memory(buffer := buffer; size := size)
+                return: audio\tml_load_memory(buffer size)
     ---
     Tests:
         []char: file "media_TinySoundFont.help.lm2"
@@ -65,7 +65,7 @@ C99Help_media_TinySoundFont:
             check:
                 c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: input00_00 buffer
                 int: input00_01 size
-                c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5: actual00 C99Help_media_TinySoundFont\Examples\usage\run(buffer := input00_00; size := input00_01)
+                c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5: actual00 C99Help_media_TinySoundFont\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0
                     return: 0
                 return: 1

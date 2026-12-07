@@ -11,7 +11,7 @@
 | --- | --- |
 | [H01.lm3](haskell_comparision/source/lmx/H01.lm3) | `ApplyProbe\run()` |
 | [H02.lm3](haskell_comparision/source/lmx/H02.lm3) | `SignatureProbe\run()` |
-| [H03.lm3](haskell_comparision/source/lmx/H03.lm3) | `ClosureProbe\run()`; `add5(1; saved := 25)` |
+| [H03.lm3](haskell_comparision/source/lmx/H03.lm3) | `ClosureProbe\run()`; `add5(1, saved := 25)` |
 | [H04.lm3](haskell_comparision/source/lmx/H04.lm3) | `DefaultProbe\run()` |
 | [H05.lm3](haskell_comparision/source/lmx/H05.lm3) | `BindingProbe\run()` |
 | [H06.lm3](haskell_comparision/source/lmx/H06.lm3) | `CompositionProbe\run()` |

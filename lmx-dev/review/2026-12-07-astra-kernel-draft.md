@@ -121,9 +121,9 @@ Mutex **не удерживается на всём протяжении тел�
 ходе R0 выполняет `Thread\execution\turn`, работу расписания, а затем:
 
 ```lm2
-Manager\dispatch\round(manager; ticks; now)
-Orphan\cycle\maintain((cast: (@c.lmx) \fields\orphans); now)
-Settle\cycle\children(thread; arena; now)
+Manager\dispatch\round(manager ticks now)
+Orphan\cycle\maintain((cast: (@c.lmx) \fields\orphans), now)
+Settle\cycle\children(thread arena now)
 ```
 
 Это фрагменты вызовов; проверки их результатов остаются в исходнике. `launch\run`
@@ -193,8 +193,8 @@ R0 в специальном цикле. Новый native-прогон тако
 
 | Выражение | Наблюдение source pipeline |
 | --- | --- |
-| `arg\f(1; 2)` | Отказ: `too many actual arguments` |
-| `c.sizeof(arg\f(1; 2))` | Принято; выдано `sizeof(int)` |
+| `arg\f(1 2)` | Отказ: `too many actual arguments` |
+| `c.sizeof(arg\f(1 2))` | Принято; выдано `sizeof(int)` |
 | `arg\f(wrong := 1)` | Отказ: `unknown named argument 'wrong'` |
 | `c.sizeof(arg\f(wrong := 1))` | Принято; выдано `sizeof(int)` |
 
@@ -336,8 +336,8 @@ CODE, TYPE, actual, индекс и невычисляемый операнд р
 
 [Thread](../kernel-draft/kernel/thread.lm2), `invocation\dispatch`, выбирает:
 
-- `Calls\host\invoke(entry; graph\parent)` для переданного host entry;
-- `Calls\graph\invoke(arena; graph; @value)` для исполнения значения graph.
+- `Calls\host\invoke(entry graph\parent)` для переданного host entry;
+- `Calls\graph\invoke(arena, graph, @value)` для исполнения значения graph.
 
 Во втором случае конкретная Structure выбирается во время исполнения.
 [Calls](../kernel-draft/kernel/calls.lm2) читает native-дескриптор через
@@ -381,7 +381,7 @@ L3 Thread на одной OS-нити.
 4. `lm_find`/`lm_bound` внутри wrapper находят активный DATA уже известного владельца.
    Это не поиск вызываемого метода по имени. Нулевой `has_x` в direct-call означает,
    что actual уже записан в общий DATA до wrapper и не должен записываться повторно.
-5. Для `pair\read(b := source\next(2); a := source\next(1))` выдача сохраняет
+5. Для `pair\read(b := source\next(2), a := source\next(1))` выдача сохраняет
    порядок: первый actual и запись `b`, второй actual и запись `a`, затем тело.
    Побочные эффекты не переданы неопределённому порядку аргументов C-функции.
 6. Общий `int: x`, затем `x := 7` и `f()` без явного actual проходят pipeline

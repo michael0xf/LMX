@@ -35,6 +35,6 @@ Commissioning:
         int: seen candidate\observe()
         return: ack = 1 && seen = command
     check:
-        int: on cycle(candidate := candidate; command := 1)
-        int: off cycle(candidate := candidate; command := 0)
+        int: on cycle(candidate := candidate, command := 1)
+        int: off cycle(candidate := candidate, command := 0)
         return: on && off

@@ -9,7 +9,7 @@ C99CallbackAdapters_pdf_extra_pdfio:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_dict_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_b10c901cf824a869; sourceId := "capi_b10c901cf824a869"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_dict_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_b10c901cf824a869, sourceId := "capi_b10c901cf824a869", context := context, owner := owner, lifetime := lifetime)
         ---
         pdfio_error_cb_t:
             @C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_error_cb_t: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_pdf_extra_pdfio:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_error_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_e222371b21f00134; sourceId := "capi_e222371b21f00134"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_error_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_e222371b21f00134, sourceId := "capi_e222371b21f00134", context := context, owner := owner, lifetime := lifetime)
         ---
         pdfio_output_cb_t:
             @C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_output_cb_t: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_pdf_extra_pdfio:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_output_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_fd1ed55c8647539c; sourceId := "capi_fd1ed55c8647539c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_output_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_fd1ed55c8647539c, sourceId := "capi_fd1ed55c8647539c", context := context, owner := owner, lifetime := lifetime)
         ---
         pdfio_password_cb_t:
             @C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_password_cb_t: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_pdf_extra_pdfio:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_password_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_66413ba17048ac51; sourceId := "capi_66413ba17048ac51"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\pdfio_password_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_66413ba17048ac51, sourceId := "capi_66413ba17048ac51", context := context, owner := owner, lifetime := lifetime)
         ---
         ttf_err_cb_t:
             @C99Signatures_pdf_extra_pdfio\Callbacks\ttf_err_cb_t: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_pdf_extra_pdfio:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\ttf_err_cb_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_4486222fdd4b2e32; sourceId := "capi_4486222fdd4b2e32"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_pdf_extra_pdfio\Callbacks\ttf_err_cb_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_pdf_extra_pdfio\capi_4486222fdd4b2e32, sourceId := "capi_4486222fdd4b2e32", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_pdf_extra_pdfio:
     Callbacks:

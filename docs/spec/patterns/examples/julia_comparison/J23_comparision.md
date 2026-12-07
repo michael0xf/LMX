@@ -42,7 +42,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 735 | 1233 | 38 |
+| LMX процедурный | 730 | 1228 | 38 |
 | LMX функциональный | 104 | 143 | 6 |
 | Julia | <span style="color:#176233"><u>82</u></span> | 97 | 4 |
 
@@ -62,7 +62,7 @@ Example:
         bigint: count 0
         int: i 0
         while: i < length(parts)
-            @: part FxSeqRead\read(parts; i)
+            @: part FxSeqRead\read(parts i)
             @: info FxSeqInfo\get(part)
             if: i = 0
                 kind := info\arrayType
@@ -72,26 +72,26 @@ Example:
             i += 1
         if: uniform = 0
             kind := []@
-        @: out FxSeqAllocate\make(kind; 0)
+        @: out FxSeqAllocate\make(kind 0)
         @: info FxSeqInfo\get(out)
         if: count > info\maxLength
             throw: SequenceSize()
         int: size count
-        sys\resize(out; size)
+        sys\resize(out size)
         int: at 0
         i := length(parts) - 1
         while: i >= 0
-            @: part FxSeqRead\read(parts; i)
+            @: part FxSeqRead\read(parts i)
             int: j length(part) - 1
             while: j >= 0
-                FxSeqStore\write(out; at; FxSeqRead\read(part; j))
+                FxSeqStore\write(out, at, FxSeqRead\read(part j))
                 at += 1
                 j -= 1
             i -= 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J23.lm3). 735 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J23.lm3). 730 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

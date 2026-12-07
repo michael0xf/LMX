@@ -52,7 +52,7 @@ C99Help_knowledge_extra_matio:
             c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: subs
             return: c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc
             run:
-                return: document\matrix\Mat_CalcSingleSubscript(rank := rank; dims := dims; subs := subs)
+                return: document\matrix\Mat_CalcSingleSubscript(rank dims subs)
     ---
     Tests:
         []char: file "knowledge_extra_matio.help.lm2"
@@ -70,7 +70,7 @@ C99Help_knowledge_extra_matio:
                 int: input00_00 rank
                 c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: input00_01 dims
                 c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: input00_02 subs
-                c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc: actual00 C99Help_knowledge_extra_matio\Examples\usage\run(rank := input00_00; dims := input00_01; subs := input00_02)
+                c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc: actual00 C99Help_knowledge_extra_matio\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (5)
                     return: 0
                 return: 1

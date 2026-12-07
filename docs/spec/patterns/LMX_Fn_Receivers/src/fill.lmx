@@ -7,6 +7,6 @@ FxArrayFill:
         FxSeqInfo\get(target)
         int: i 0
         while: i < length(target)
-            FxSeqStore\write(target; i; value)
+            FxSeqStore\write(target i value)
             i += 1
         return: target

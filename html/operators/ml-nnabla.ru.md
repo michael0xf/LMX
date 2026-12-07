@@ -37,10 +37,10 @@
 
   Выделить локальный context Flip
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -53,10 +53,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +69,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -85,10 +85,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +101,10 @@
 
   Выделить локальный context Shift
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -117,10 +117,10 @@
 
   Локальный context Free Flip
 
-  **Форма вызова:**
+  **Форма вызова [`free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_flip_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
 
   Локальный context Free Identity
 
-  **Форма вызова:**
+  **Форма вызова [`free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_identity_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,10 +149,10 @@
 
   Бесплатный локальный context MatrixDiag
 
-  **Форма вызова:**
+  **Форма вызова [`free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,10 +165,10 @@
 
   Бесплатный локальный context MatrixDiagPart
 
-  **Форма вызова:**
+  **Форма вызова [`free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,10 +181,10 @@
 
   Местный context Free Shift
 
-  **Форма вызова:**
+  **Форма вызова [`free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_shift_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@
 
 - [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1966)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1966):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(context := input_context; data := input_data; size := input_size)
+  ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -219,10 +219,10 @@
 
   Локальный context Free Slice
 
-  **Форма вызова:**
+  **Форма вызова [`free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_slice_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -235,10 +235,10 @@
 
   Выделить локальный context Slice
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,10 +251,10 @@
 
   Выделить объединение локального context
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,10 +267,10 @@
 
   Выделить локальный context Pad
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,10 +283,10 @@
 
   Выделить локальный context Reshape
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +299,10 @@
 
   Выделить локальный context разделения
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_split_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -315,10 +315,10 @@
 
   Выделить локальный context stack
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,10 +331,10 @@
 
   Выделить Транспонировать локальный context
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -347,10 +347,10 @@
 
   Объединение руководителей
 
-  **Форма вызова:**
+  **Форма вызова [`exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2606):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_concatenate(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,10 +363,10 @@
 
   Исполнительное изменение формы
 
-  **Форма вызова:**
+  **Форма вызова [`exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2792):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_reshape(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,10 +379,10 @@
 
   Исполнительный срез
 
-  **Форма вызова:**
+  **Форма вызова [`exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2828):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_slice(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,10 +395,10 @@
 
   Исполнительный Сплит
 
-  **Форма вызова:**
+  **Форма вызова [`exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2840):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_split(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_split(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,10 +411,10 @@
 
   Исполнительный stack
 
-  **Форма вызова:**
+  **Форма вызова [`exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2846):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_stack(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,10 +427,10 @@
 
   Исполнительное транспонирование
 
-  **Форма вызова:**
+  **Форма вызова [`exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2882):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_transpose(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -443,10 +443,10 @@
 
   Свободное объединение локального context
 
-  **Форма вызова:**
+  **Форма вызова [`free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -459,10 +459,10 @@
 
   Локальный context Free Pad
 
-  **Форма вызова:**
+  **Форма вызова [`free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pad_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -475,10 +475,10 @@
 
   Бесплатное изменение локального context
 
-  **Форма вызова:**
+  **Форма вызова [`free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_reshape_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -491,10 +491,10 @@
 
   Свободный локальный context Сплита
 
-  **Форма вызова:**
+  **Форма вызова [`free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_split_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -507,10 +507,10 @@
 
   Локальный context бесплатного stack
 
-  **Форма вызова:**
+  **Форма вызова [`free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_stack_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -523,10 +523,10 @@
 
   Свободное транспонирование локального context
 
-  **Форма вызова:**
+  **Форма вызова [`free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_transpose_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -550,10 +550,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2150):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,10 +566,10 @@
 
   Выделить локальный context Add2
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2156):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +582,10 @@
 
   Выделить локальный context AddScalar
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2162):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -598,10 +598,10 @@
 
   Выделить локальный context Div2
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -614,10 +614,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -630,10 +630,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_log_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -646,10 +646,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -662,10 +662,10 @@
 
   Выделить локальный context MaximumScalar
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,10 +678,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +694,10 @@
 
   Выделить локальный context MinimumScalar
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +710,10 @@
 
   Выделить локальный context Mul2
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,10 +726,10 @@
 
   Выделить локальный context MulScalar
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,10 +742,10 @@
 
   Выделить локальный context Pow2
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -758,10 +758,10 @@
 
   Выделить локальный context PowScalar
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -774,10 +774,10 @@
 
   Выделить локальный context RDivScalar
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,10 +790,10 @@
 
   Выделить локальный context RPowScalar
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -806,10 +806,10 @@
 
   Выделить локальный context RSubScalar
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,10 +822,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_round_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,10 +838,10 @@
 
   Выделить локальный context Sign
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -854,10 +854,10 @@
 
   Выделить локальный context Sub2
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -870,10 +870,10 @@
 
   Исполнительный пресс
 
-  **Форма вызова:**
+  **Форма вызова [`exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2522):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_abs(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,10 +886,10 @@
 
   Руководитель Add2
 
-  **Форма вызова:**
+  **Форма вызова [`exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2528):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_add2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -902,10 +902,10 @@
 
   Выполнить AddScalar.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2534):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_add_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -918,10 +918,10 @@
 
   Выполнить Div2.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2636):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_div2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -934,10 +934,10 @@
 
   Опыт руководителя
 
-  **Форма вызова:**
+  **Форма вызова [`exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2654):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_exp(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -950,10 +950,10 @@
 
   Журнал руководителей
 
-  **Форма вызова:**
+  **Форма вызова [`exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2678):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_log(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_log(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -966,10 +966,10 @@
 
   Выполнить Maximum2.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2702):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_maximum2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +982,10 @@
 
   Выполнить MaximumScalar
 
-  **Форма вызова:**
+  **Форма вызова [`exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2708):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -998,10 +998,10 @@
 
   Выполнить Minimum2.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2720):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_minimum2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1014,10 +1014,10 @@
 
   Выполнить MinimumScalar.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2726):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1030,10 +1030,10 @@
 
   Выполнить Mul2.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2732):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mul2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1046,10 +1046,10 @@
 
   Исполнительный директор MulScalar
 
-  **Форма вызова:**
+  **Форма вызова [`exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2738):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mul_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,10 +1062,10 @@
 
   Исполнительный Pow2
 
-  **Форма вызова:**
+  **Форма вызова [`exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2750):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pow2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1078,10 +1078,10 @@
 
   Исполнительный PowScalar
 
-  **Форма вызова:**
+  **Форма вызова [`exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2756):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pow_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1094,10 +1094,10 @@
 
   Исполнительный RDivScalar
 
-  **Форма вызова:**
+  **Форма вызова [`exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1110,10 +1110,10 @@
 
   Исполнительный RPowScalar
 
-  **Форма вызова:**
+  **Форма вызова [`exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2774):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1126,10 +1126,10 @@
 
   Исполнительный RSubScalar
 
-  **Форма вызова:**
+  **Форма вызова [`exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2780):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1142,10 +1142,10 @@
 
   Исполнительный раунд
 
-  **Форма вызова:**
+  **Форма вызова [`exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2798):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_round(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_round(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1158,10 +1158,10 @@
 
   Знак руководителя
 
-  **Форма вызова:**
+  **Форма вызова [`exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2822):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sign(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,10 +1174,10 @@
 
   Выполнить Sub2
 
-  **Форма вызова:**
+  **Форма вызова [`exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2852):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sub2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1190,10 +1190,10 @@
 
   Свободный пресс в местном context
 
-  **Форма вызова:**
+  **Форма вызова [`free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2894):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_abs_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1206,10 +1206,10 @@
 
   Бесплатный локальный context Add2
 
-  **Форма вызова:**
+  **Форма вызова [`free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2900):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_add2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1222,10 +1222,10 @@
 
   Бесплатный локальный context AddScalar
 
-  **Форма вызова:**
+  **Форма вызова [`free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2906):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1238,10 +1238,10 @@
 
   Бесплатный локальный context Div2
 
-  **Форма вызова:**
+  **Форма вызова [`free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_div2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1254,10 +1254,10 @@
 
   Местный context свободного опыта
 
-  **Форма вызова:**
+  **Форма вызова [`free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_exp_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1270,10 +1270,10 @@
 
   Локальный context свободного журнала
 
-  **Форма вызова:**
+  **Форма вызова [`free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_log_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1286,10 +1286,10 @@
 
   Бесплатный локальный context Maximum2
 
-  **Форма вызова:**
+  **Форма вызова [`free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1302,10 +1302,10 @@
 
   Свободный локальный context MaximumScalar
 
-  **Форма вызова:**
+  **Форма вызова [`free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1318,10 +1318,10 @@
 
   Освободить local context Minimum2.
 
-  **Форма вызова:**
+  **Форма вызова [`free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1334,10 +1334,10 @@
 
   Освободить локальный context MinimumScalar.
 
-  **Форма вызова:**
+  **Форма вызова [`free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1350,10 +1350,10 @@
 
   Бесплатный локальный context Mul2
 
-  **Форма вызова:**
+  **Форма вызова [`free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mul2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,10 +1366,10 @@
 
   Свободный локальный context MulScalar
 
-  **Форма вызова:**
+  **Форма вызова [`free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,10 +1382,10 @@
 
   Бесплатный локальный context Pow2
 
-  **Форма вызова:**
+  **Форма вызова [`free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pow2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1398,10 +1398,10 @@
 
   Бесплатный локальный context PowScalar
 
-  **Форма вызова:**
+  **Форма вызова [`free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1414,10 +1414,10 @@
 
   Бесплатный локальный context RDivScalar
 
-  **Форма вызова:**
+  **Форма вызова [`free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1430,10 +1430,10 @@
 
   Бесплатный локальный context RPowScalar
 
-  **Форма вызова:**
+  **Форма вызова [`free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1446,10 +1446,10 @@
 
   Свободный локальный context RSubScalar
 
-  **Форма вызова:**
+  **Форма вызова [`free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1462,10 +1462,10 @@
 
   Бесплатный раунд в местном context
 
-  **Форма вызова:**
+  **Форма вызова [`free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_round_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1478,10 +1478,10 @@
 
   Бесплатный знак в местном context
 
-  **Форма вызова:**
+  **Форма вызова [`free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sign_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1494,10 +1494,10 @@
 
   Бесплатный локальный context Sub2
 
-  **Форма вызова:**
+  **Форма вызова [`free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sub2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1515,10 +1515,10 @@
 
   Выделить локальный context BatchMatmul
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2180):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1531,10 +1531,10 @@
 
   Exec BatchMatmul
 
-  **Форма вызова:**
+  **Форма вызова [`exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2552):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1547,10 +1547,10 @@
 
   Бесплатный локальный context BatchMatmul
 
-  **Форма вызова:**
+  **Форма вызова [`free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2924):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,10 +1568,10 @@
 
   Выделить локальный context BatchNormalization
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2186):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1584,10 +1584,10 @@
 
   Выполнить BatchNormalization.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2558):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1600,10 +1600,10 @@
 
   Локальный context Free BatchNormalization
 
-  **Форма вызова:**
+  **Форма вызова [`free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2930):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1621,10 @@
 
   Выделить локальный context MeanSubtraction
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1637,10 +1637,10 @@
 
   Выполнить MeanSubtraction.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2714):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1653,10 +1653,10 @@
 
   Свободный локальный context MeanSubtraction
 
-  **Форма вызова:**
+  **Форма вызова [`free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1674,10 +1674,10 @@
 
   Выделить сумму в локальном context
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1690,10 +1690,10 @@
 
   Исполнительная сумма
 
-  **Форма вызова:**
+  **Форма вызова [`exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2858):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sum(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1706,10 +1706,10 @@
 
   Свободная сумма в местном context
 
-  **Форма вызова:**
+  **Форма вызова [`free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sum_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1733,10 +1733,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2204):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1749,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,10 +1765,10 @@
 
   Выделить локальный context CReLU
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1781,10 +1781,10 @@
 
   Выделить локальный context LeakyReLU
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1797,10 @@
 
   Выделить локальный context PReLU
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1813,10 +1813,10 @@
 
   Выделить локальный context ReLU
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1829,10 +1829,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1845,10 +1845,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1861,10 +1861,10 @@
 
   Выполнить BinarySigmoid.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2576):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,10 +1877,10 @@
 
   Выполнить BinaryTanh.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2582):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_tanh(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,10 +1893,10 @@
 
   Исполнительный директор CReLU
 
-  **Форма вызова:**
+  **Форма вызова [`exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2618):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_crelu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1909,10 +1909,10 @@
 
   Исполнительный директор LeakyReLU
 
-  **Форма вызова:**
+  **Форма вызова [`exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2672):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_leaky_relu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1925,10 +1925,10 @@
 
   Выполнить PReLU
 
-  **Форма вызова:**
+  **Форма вызова [`exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2762):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_prelu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1941,10 +1941,10 @@
 
   Выполнить ReLU.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2786):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_relu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,10 +1957,10 @@
 
   Исполнительный сигмовидный
 
-  **Форма вызова:**
+  **Форма вызова [`exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2816):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sigmoid(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +1973,10 @@
 
   Исполнительный Тан
 
-  **Форма вызова:**
+  **Форма вызова [`exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2876):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_tanh(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1989,10 +1989,10 @@
 
   Бесплатный локальный context BinarySigmoid
 
-  **Форма вызова:**
+  **Форма вызова [`free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2948):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2005,10 +2005,10 @@
 
   Бесплатный локальный context BinaryTanh
 
-  **Форма вызова:**
+  **Форма вызова [`free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2021,10 +2021,10 @@
 
   Бесплатный локальный context CReLU
 
-  **Форма вызова:**
+  **Форма вызова [`free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_crelu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2037,10 +2037,10 @@
 
   Бесплатный локальный context LeakyReLU
 
-  **Форма вызова:**
+  **Форма вызова [`free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,10 +2053,10 @@
 
   Бесплатный локальный context PReLU
 
-  **Форма вызова:**
+  **Форма вызова [`free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_prelu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2069,10 +2069,10 @@
 
   Бесплатный локальный context ReLU
 
-  **Форма вызова:**
+  **Форма вызова [`free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_relu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2085,10 +2085,10 @@
 
   Свободный локальный context сигмовидной кишки
 
-  **Форма вызова:**
+  **Форма вызова [`free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2101,10 +2101,10 @@
 
   Свободный местный context Таня
 
-  **Форма вызова:**
+  **Форма вызова [`free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_tanh_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2122,10 +2122,10 @@
 
   Выделить локальный context CELU
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2138,10 +2138,10 @@
 
   Выделить локальный context ELU
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2154,10 +2154,10 @@
 
   Выделить локальный context SELU
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2170,10 +2170,10 @@
 
   @}
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2186,10 +2186,10 @@
 
   Исполнительный CELU
 
-  **Форма вызова:**
+  **Форма вызова [`exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2600):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_celu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2202,10 +2202,10 @@
 
   Исполнительный ELU
 
-  **Форма вызова:**
+  **Форма вызова [`exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2648):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_elu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2218,10 +2218,10 @@
 
   Исполнительный SELU
 
-  **Форма вызова:**
+  **Форма вызова [`exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2804):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_selu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2234,10 +2234,10 @@
 
   Исполнительный Свиш
 
-  **Форма вызова:**
+  **Форма вызова [`exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2870):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_swish(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2250,10 +2250,10 @@
 
   Бесплатный локальный context CELU
 
-  **Форма вызова:**
+  **Форма вызова [`free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_celu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2266,10 +2266,10 @@
 
   Бесплатный локальный context ELU
 
-  **Форма вызова:**
+  **Форма вызова [`free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_elu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2282,10 +2282,10 @@
 
   Бесплатный локальный context SELU
 
-  **Форма вызова:**
+  **Форма вызова [`free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_selu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2298,10 +2298,10 @@
 
   Бесплатный местный context Swish
 
-  **Форма вызова:**
+  **Форма вызова [`free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_swish_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2319,10 +2319,10 @@
 
   Выделить локальный context Softmax
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2335,10 +2335,10 @@
 
   Исполнительный директор Softmax
 
-  **Форма вызова:**
+  **Форма вызова [`exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2834):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_softmax(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2351,10 +2351,10 @@
 
   Бесплатный локальный context Softmax
 
-  **Форма вызова:**
+  **Форма вызова [`free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_softmax_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2374,10 +2374,10 @@
 
   Выделить локальный context AveragePooling
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2174):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2390,10 +2390,10 @@
 
   Выделить локальный context BinaryConnectConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2198):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2406,10 +2406,10 @@
 
   Выделить локальный context BinaryWeightConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2422,10 +2422,10 @@
 
   Выделить локальный context свертки
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2438,10 +2438,10 @@
 
   Выделить локальный context деконволюции
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2454,10 +2454,10 @@
 
   Выделить локальный context DepthwiseConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2470,10 +2470,10 @@
 
   Выделить локальный context MaxPooling
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2486,10 +2486,10 @@
 
   Выделить локальный context SumPooling
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2502,10 +2502,10 @@
 
   Выделение локального context отмены пула
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2518,10 +2518,10 @@
 
   Exec AveragePooling
 
-  **Форма вызова:**
+  **Форма вызова [`exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2546):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_average_pooling(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2534,10 +2534,10 @@
 
   Exec BinaryConnectConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2570):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2550,10 +2550,10 @@
 
   Exec BinaryWeightConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2594):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2566,10 +2566,10 @@
 
   Исполнительная свертка
 
-  **Форма вызова:**
+  **Форма вызова [`exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2612):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_convolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2582,10 +2582,10 @@
 
   Исполнительная деконволюция
 
-  **Форма вызова:**
+  **Форма вызова [`exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2624):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_deconvolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2598,10 +2598,10 @@
 
   Exec DepthwiseConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2614,10 +2614,10 @@
 
   Выполнить MaxPooling.
 
-  **Форма вызова:**
+  **Форма вызова [`exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2696):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_max_pooling(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2630,10 +2630,10 @@
 
   Выполнить SumPooling
 
-  **Форма вызова:**
+  **Форма вызова [`exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2864):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sum_pooling(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2646,10 +2646,10 @@
 
   Эксплуатация
 
-  **Форма вызова:**
+  **Форма вызова [`exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2888):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_unpooling(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2662,10 +2662,10 @@
 
   Бесплатный локальный context AveragePooling
 
-  **Форма вызова:**
+  **Форма вызова [`free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2918):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2678,10 +2678,10 @@
 
   Бесплатный локальный context BinaryConnectConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2942):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2694,10 +2694,10 @@
 
   Бесплатный локальный context BinaryWeightConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2710,10 +2710,10 @@
 
   Локальный context Free Convolution
 
-  **Форма вызова:**
+  **Форма вызова [`free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2726,10 +2726,10 @@
 
   Локальный context свободной деконволюции
 
-  **Форма вызова:**
+  **Форма вызова [`free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2742,10 +2742,10 @@
 
   Бесплатный локальный context DepthwiseConvolution
 
-  **Форма вызова:**
+  **Форма вызова [`free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2758,10 +2758,10 @@
 
   Бесплатный локальный context MaxPooling
 
-  **Форма вызова:**
+  **Форма вызова [`free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2774,10 +2774,10 @@
 
   Бесплатный локальный context SumPooling
 
-  **Форма вызова:**
+  **Форма вызова [`free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2790,10 +2790,10 @@
 
   Бесплатное удаление локального context
 
-  **Форма вызова:**
+  **Форма вызова [`free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2818,10 +2818,10 @@
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова:**
+  **Форма вызова [`rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L1952):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_add_callback(context := input_context; type := input_type; allocate_local_context := input_allocate_local_context)
+  ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2834,10 +2834,10 @@
 
   Выделить аффинный локальный context
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2168):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2850,10 +2850,10 @@
 
   Выделить локальный context BinaryConnectAffine
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2192):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2866,10 +2866,10 @@
 
   Выделить локальный context BinaryWeightAffine
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2882,10 +2882,10 @@
 
   Выделить локальный context Dropout
 
-  **Форма вызова:**
+  **Форма вызова [`allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2898,10 +2898,10 @@
 
   Исполнительный Аффин
 
-  **Форма вызова:**
+  **Форма вызова [`exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2540):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_affine(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2914,10 +2914,10 @@
 
   Exec BinaryConnectAffine
 
-  **Форма вызова:**
+  **Форма вызова [`exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2564):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2930,10 +2930,10 @@
 
   Выполнить BinaryWeightAffine
 
-  **Форма вызова:**
+  **Форма вызова [`exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2588):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2946,10 +2946,10 @@
 
   Отсев руководителя
 
-  **Форма вызова:**
+  **Форма вызова [`exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2642):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_dropout(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2962,10 +2962,10 @@
 
   Бесплатный аффинный локальный context
 
-  **Форма вызова:**
+  **Форма вызова [`free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2912):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2978,10 +2978,10 @@
 
   Бесплатный локальный context BinaryConnectAffine
 
-  **Форма вызова:**
+  **Форма вызова [`free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2936):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2994,10 +2994,10 @@
 
   Бесплатный локальный context BinaryWeightAffine
 
-  **Форма вызова:**
+  **Форма вызова [`free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3010,10 +3010,10 @@
 
   Локальный context Free Dropout
 
-  **Форма вызова:**
+  **Форма вызова [`free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_dropout_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3028,10 +3028,10 @@
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова:**
+  **Форма вызова [`rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2132):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_allocate_context(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3044,7 +3044,7 @@
 
   вернуть string версии среды выполнения c
 
-  **Форма вызова:**
+  **Форма вызова [`rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2098):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
@@ -3062,10 +3062,10 @@
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова:**
+  **Форма вызова [`rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L1906):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_forward(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3080,10 +3080,10 @@
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова:**
+  **Форма вызова [`rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2139):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_free_context(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3098,10 +3098,10 @@
 
   **Результат:** `rt_return_value_t`
 
-  **Форма вызова:**
+  **Форма вызова [`rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L1981):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_initialize_context(context := input_context; network := input_network)
+  ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3116,10 +3116,10 @@
 
   **Результат:** pointer
 
-  **Форма вызова:**
+  **Форма вызова [`rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2032):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_buffer(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3134,10 +3134,10 @@
 
   **Результат:** Размер размера
 
-  **Форма вызова:**
+  **Форма вызова [`rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L1995):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_dimension(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3152,10 +3152,10 @@
 
   **Результат:** Размер
 
-  **Форма вызова:**
+  **Форма вызова [`rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2079):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_shape(context := input_context; index := input_index; shape_index := input_shape_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3170,10 +3170,10 @@
 
   **Результат:** Размер данных
 
-  **Форма вызова:**
+  **Форма вызова [`rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2003):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_size(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3188,10 +3188,10 @@
 
   **Результат:** pointer на описание переменной.
 
-  **Форма вызова:**
+  **Форма вызова [`rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2054):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_variable(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3204,7 +3204,7 @@
 
   вернуть string версии nnabla
 
-  **Форма вызова:**
+  **Форма вызова [`rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2104):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
@@ -3220,7 +3220,7 @@
 
   вернуть редакцию nnb
 
-  **Форма вызова:**
+  **Форма вызова [`rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2110):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
@@ -3244,6 +3244,14 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 3. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2119):**
+
+  ```lm2
+  ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [runtime.h:319](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L319) · [runtime.h:320](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.ru.md#method-capi_ba13fbc7a4db6d45).
@@ -3254,10 +3262,10 @@
 
   **Результат:** Количество входов
 
-  **Форма вызова:**
+  **Форма вызова [`rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L1917):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_num_of_input(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3272,10 +3280,10 @@
 
   **Результат:** Количество выходов
 
-  **Форма вызова:**
+  **Форма вызова [`rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L1924):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_num_of_output(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3290,10 +3298,10 @@
 
   **Результат:** pointer
 
-  **Форма вызова:**
+  **Форма вызова [`rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2040):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_buffer(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3308,10 +3316,10 @@
 
   **Результат:** Размер размера
 
-  **Форма вызова:**
+  **Форма вызова [`rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2011):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_dimension(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3326,10 +3334,10 @@
 
   **Результат:** Размер
 
-  **Форма вызова:**
+  **Форма вызова [`rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2088):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_shape(context := input_context; index := input_index; shape_index := input_shape_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3344,10 +3352,10 @@
 
   **Результат:** Размер данных
 
-  **Форма вызова:**
+  **Форма вызова [`rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2019):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_size(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3362,10 +3370,10 @@
 
   **Результат:** pointer на описание переменной.
 
-  **Форма вызова:**
+  **Форма вызова [`rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2063):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_variable(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3378,10 +3386,10 @@
 
   Пользователь устанавливает свободную функцию.
 
-  **Форма вызова:**
+  **Форма вызова [`rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1888):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_free(user_free := input_user_free)
+  ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3394,10 +3402,10 @@
 
   пользователь установил функцию malloc.
 
-  **Форма вызова:**
+  **Форма вызова [`rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1872):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_malloc(user_malloc := input_user_malloc)
+  ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3410,10 +3418,10 @@
 
   пользовательская переменная, свободная функция.
 
-  **Форма вызова:**
+  **Форма вызова [`rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1894):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_variable_free(user_free := input_user_free)
+  ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3426,10 +3434,10 @@
 
   Пользователь устанавливает переменную malloc func.
 
-  **Форма вызова:**
+  **Форма вызова [`rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1878):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(user_malloc := input_user_malloc)
+  ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3479,10 +3487,10 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   Исполнительный флип
 
-  **Форма вызова:**
+  **Форма вызова [`exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2660):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_flip(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3495,10 +3503,10 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   Личность руководителя
 
-  **Форма вызова:**
+  **Форма вызова [`exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2666):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_identity(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3511,10 +3519,10 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   Exec MatrixDiag
 
-  **Форма вызова:**
+  **Форма вызова [`exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2684):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_matrix_diag(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3527,10 +3535,10 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   Exec MatrixDiagPart
 
-  **Форма вызова:**
+  **Форма вызова [`exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2690):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3543,10 +3551,10 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   Исполнительный блокнот
 
-  **Форма вызова:**
+  **Форма вызова [`exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2744):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pad(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3559,10 +3567,10 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
   Исполнительная смена
 
-  **Форма вызова:**
+  **Форма вызова [`exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2810):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_shift(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3573,10 +3581,10 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
 
 - [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1936)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1936):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(data := input_data; size := input_size)
+  ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

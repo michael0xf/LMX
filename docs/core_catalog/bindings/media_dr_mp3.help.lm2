@@ -65,7 +65,7 @@ C99Help_media_dr_mp3:
             @c.drmp3dec_frame_info: info
             return: int
             run:
-                return: audio\drmp3dec_decode_frame(dec := dec; mp3 := mp3; mp3_bytes := mp3_bytes; pcm := pcm; info := info)
+                return: audio\drmp3dec_decode_frame(dec mp3 mp3_bytes pcm info)
     ---
     Tests:
         []char: file "media_dr_mp3.help.lm2"
@@ -95,10 +95,10 @@ C99Help_media_dr_mp3:
                 int: input00_02 mp3_bytes
                 @: input00_03 pcm
                 @c.drmp3dec_frame_info: input00_04 info
-                int: actual00 C99Help_media_dr_mp3\Examples\usage\run(dec := input00_00; mp3 := input00_01; mp3_bytes := input00_02; pcm := input00_03; info := input00_04)
+                int: actual00 C99Help_media_dr_mp3\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (0)
                     return: 0
-                int: observed0DetectedLayer savedDetectedLayer(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0DetectedLayer savedDetectedLayer(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0DetectedLayer != (0)
                     return: 0
                 return: 1

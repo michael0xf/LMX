@@ -47,7 +47,7 @@ FxIterateUntilStop:
         while: 1
             @: step FxKernel\attemptAccepted(heldIteration)
             if: step\ok = 0
-                if: FxEqualFields\equalFields(step\failure; "Stop")
+                if: FxEqualFields\equalFields(step\failure "Stop")
                     break
                 throw: FxCallFailure(step)
             @: result FxKernel\attemptAccepted(heldBody)
@@ -108,8 +108,8 @@ whileJust next body = iterateUntilStop (convert <$> next) body
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | Primary complete Cycles helper | 75 | 11 | 193 |
-| Optional adapter entry | 344 | 16 | 542 |
-| Optional adapter and all reachable LMX roots | 13178 | 701 | 20215 |
+| Optional adapter entry | 343 | 16 | 541 |
+| Optional adapter and all reachable LMX roots | 13137 | 701 | 20174 |
 | Complete Haskell comparison module | 644 | 19 | 830 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

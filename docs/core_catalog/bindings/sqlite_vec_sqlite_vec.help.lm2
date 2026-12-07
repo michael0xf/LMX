@@ -59,7 +59,7 @@ C99Help_sqlite_vec_sqlite_vec:
             c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: pApi
             return: int
             run:
-                return: db\sql\vector\sqlite3_vec_init(db := db; pzErrMsg := pzErrMsg; pApi := pApi)
+                return: db\sql\vector\sqlite3_vec_init(db pzErrMsg pApi)
     ---
     Tests:
         []char: file "sqlite_vec_sqlite_vec.help.lm2"
@@ -85,10 +85,10 @@ C99Help_sqlite_vec_sqlite_vec:
                 @c.sqlite3: input00_00 db
                 @@char: input00_01 pzErrMsg
                 c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: input00_02 pApi
-                int: actual00 C99Help_sqlite_vec_sqlite_vec\Examples\usage\run(db := input00_00; pzErrMsg := input00_01; pApi := input00_02)
+                int: actual00 C99Help_sqlite_vec_sqlite_vec\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0
-                double: observed0VecDistanceL2SQLResult savedVecDistanceL2SQLResult(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                double: observed0VecDistanceL2SQLResult savedVecDistanceL2SQLResult(input00_00 input00_01 input00_02 actual00)
                 if: observed0VecDistanceL2SQLResult != (5.0)
                     return: 0
                 return: 1

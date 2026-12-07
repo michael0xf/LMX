@@ -4,15 +4,17 @@ Pinned source version: `1.0.0`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_ffe28c23608dfadc"></a>
 ## `minmea_check`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const char *` | Parameter of the source C declaration. |
-| `strict` | `bool` | Parameter of the source C declaration. |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `strict` | `c.bool` | — |
 
 ```c
 bool minmea_check ( const char * sentence , bool strict )
@@ -22,10 +24,10 @@ Check sentence validity and checksum. Returns true for valid sentences.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`minmea_check`](../geo.lm2#L3374):**
 
 ```lm2
-geo\minmea\minmea_check(sentence := input_sentence; strict := input_strict)
+geo\minmea\minmea_check(input_sentence input_strict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,9 +40,9 @@ Source: [minmea.h:204](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 uint8_t minmea_checksum ( const char * sentence )
@@ -50,10 +52,10 @@ Calculate raw sentence checksum. Does not check sentence integrity.
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`minmea_checksum`](../geo.lm2#L3320):**
 
 ```lm2
-geo\minmea\minmea_checksum(sentence := input_sentence)
+geo\minmea\minmea_checksum(input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,11 +68,11 @@ Source: [minmea.h:199](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `struct tm *` | Parameter of the source C declaration. |
-| `date` | `const struct minmea_date *` | Parameter of the source C declaration. |
-| `time_` | `const struct minmea_time *` | Parameter of the source C declaration. |
+| `tm` | `c.lmx_geospatial_minmea_struct_tm_06b916d467` | — |
+| `date` | `c.lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a` | — |
+| `time_` | `c.lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51` | — |
 
 ```c
 int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , const struct minmea_time * time_ )
@@ -80,10 +82,10 @@ Convert GPS UTC date/time representation to a UNIX calendar time.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`minmea_getdatetime`](../geo.lm2#L3538):**
 
 ```lm2
-geo\minmea\minmea_getdatetime(tm := input_tm; date := input_date; time_ := input_time_)
+geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,11 +98,11 @@ Source: [minmea.h:253](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ts` | `struct timespec *` | Parameter of the source C declaration. |
-| `date` | `const struct minmea_date *` | Parameter of the source C declaration. |
-| `time_` | `const struct minmea_time *` | Parameter of the source C declaration. |
+| `ts` | `c.lmx_geospatial_minmea_struct_timespec_6a8023a82f` | — |
+| `date` | `c.lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a` | — |
+| `time_` | `c.lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51` | — |
 
 ```c
 int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , const struct minmea_time * time_ )
@@ -110,10 +112,10 @@ Convert GPS UTC date/time representation to a UNIX timestamp.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`minmea_gettime`](../geo.lm2#L3523):**
 
 ```lm2
-geo\minmea\minmea_gettime(ts := input_ts; date := input_date; time_ := input_time_)
+geo\minmea\minmea_gettime(input_ts input_date input_time_)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,9 +128,9 @@ Source: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 static inline bool minmea_isfield ( char c )
@@ -138,10 +140,10 @@ Check whether a character belongs to the set of characters allowed in a sentence
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`minmea_isfield`](../geo.lm2#L3348):**
 
 ```lm2
-geo\minmea\minmea_isfield(c := input_c)
+geo\minmea\minmea_isfield(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +156,10 @@ Source: [minmea.h:306](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gbs *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gbs_99b7fbffa3` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * sentence )
@@ -167,10 +169,10 @@ Parse a specific type of sentence. Return true on success.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`minmea_parse_gbs`](../geo.lm2#L3412):**
 
 ```lm2
-geo\minmea\minmea_parse_gbs(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +185,10 @@ Source: [minmea.h:240](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gga *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gga_8ac59b2cc2` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gga ( struct minmea_sentence_gga * frame , const char * sentence )
@@ -214,10 +216,10 @@ case MINMEA_SENTENCE_GGA: {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_parse_gga`](../geo.lm2#L3424):**
 
 ```lm2
-geo\minmea\minmea_parse_gga(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gga(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,10 +234,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gll *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gll_a860835fe9` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * sentence )
@@ -243,10 +245,10 @@ bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`minmea_parse_gll`](../geo.lm2#L3436):**
 
 ```lm2
-geo\minmea\minmea_parse_gll(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gll(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -261,10 +263,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gsa *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gsa_759649d0e5` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * sentence )
@@ -272,10 +274,10 @@ bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`minmea_parse_gsa`](../geo.lm2#L3448):**
 
 ```lm2
-geo\minmea\minmea_parse_gsa(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,10 +292,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gst *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gst_ddd5a3d9cb` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gst ( struct minmea_sentence_gst * frame , const char * sentence )
@@ -321,10 +323,10 @@ case MINMEA_SENTENCE_GST: {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_parse_gst`](../geo.lm2#L3460):**
 
 ```lm2
-geo\minmea\minmea_parse_gst(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gst(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -339,10 +341,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gsv *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gsv_8af88500c1` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gsv ( struct minmea_sentence_gsv * frame , const char * sentence )
@@ -370,10 +372,10 @@ case MINMEA_SENTENCE_GSV: {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_parse_gsv`](../geo.lm2#L3472):**
 
 ```lm2
-geo\minmea\minmea_parse_gsv(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,10 +390,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_rmc *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_rmc_eed9b0332d` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_rmc ( struct minmea_sentence_rmc * frame , const char * sentence )
@@ -419,10 +421,10 @@ while (fgets(line, sizeof(line), stdin) != NULL) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_parse_rmc`](../geo.lm2#L3484):**
 
 ```lm2
-geo\minmea\minmea_parse_rmc(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,10 +439,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_vtg *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_vtg_d4442b4112` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_vtg ( struct minmea_sentence_vtg * frame , const char * sentence )
@@ -468,10 +470,10 @@ case MINMEA_SENTENCE_VTG: {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_parse_vtg`](../geo.lm2#L3496):**
 
 ```lm2
-geo\minmea\minmea_parse_vtg(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -486,10 +488,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `struct minmea_sentence_zda *` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_zda_63b8adac35` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_zda ( struct minmea_sentence_zda * frame , const char * sentence )
@@ -517,10 +519,10 @@ case MINMEA_SENTENCE_ZDA: {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_parse_zda`](../geo.lm2#L3508):**
 
 ```lm2
-geo\minmea\minmea_parse_zda(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_zda(input_frame input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +537,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `const struct minmea_float *` | Parameter of the source C declaration. |
-| `new_scale` | `int_least32_t` | Parameter of the source C declaration. |
+| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
+| `new_scale` | `c.int_least32_t` | — |
 
 ```c
 static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int_least32_t new_scale )
@@ -568,10 +570,10 @@ Rescale a fixed-point value to a different scale. Rounds towards zero.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_rescale`](../geo.lm2#L3399):**
 
 ```lm2
-geo\minmea\minmea_rescale(f := input_f; new_scale := input_new_scale)
+geo\minmea\minmea_rescale(input_f input_new_scale)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,13 +586,13 @@ Source: [minmea.h:263](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const char *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `format` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 bool minmea_scan ( const char * sentence , const char * format , ... )
@@ -600,7 +602,7 @@ Scanf-like processor for NMEA sentences. Supports the following formats: c - sin
 
 **Native result:** `bool`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `minmea_scan`:** variadic arguments require a finite typed specialization
 
 Source: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L224) · [minmea.h:238](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
 
@@ -610,9 +612,9 @@ Source: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `id` | `enum minmea_sentence_id` | Parameter of the source C declaration. |
+| `id` | `c.lmx_geospatial_minmea_enum_minmea_sentence_id_99b2c29ee9` | — |
 
 ```c
 const char * minmea_sentence ( enum minmea_sentence_id id )
@@ -622,10 +624,10 @@ Get sentence id as string.
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`minmea_sentence`](../geo.lm2#L3309):**
 
 ```lm2
-geo\minmea\minmea_sentence(id := input_id)
+geo\minmea\minmea_sentence(input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,10 +640,10 @@ Source: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const char *` | Parameter of the source C declaration. |
-| `strict` | `bool` | Parameter of the source C declaration. |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `strict` | `c.bool` | — |
 
 ```c
 enum minmea_sentence_id minmea_sentence_id ( const char * sentence , bool strict )
@@ -671,10 +673,10 @@ int main(void)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_sentence_id`](../geo.lm2#L3386):**
 
 ```lm2
-geo\minmea\minmea_sentence_id(sentence := input_sentence; strict := input_strict)
+geo\minmea\minmea_sentence_id(input_sentence input_strict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +689,10 @@ Source: [minmea.h:219](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `talker` | `char [ 3 ]` | Parameter of the source C declaration. |
-| `sentence` | `const char *` | Parameter of the source C declaration. |
+| `talker` | `c.lmx_geospatial_minmea_char_3_df6311d1a7` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
@@ -700,10 +702,10 @@ Determine talker identifier.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`minmea_talker_id`](../geo.lm2#L3361):**
 
 ```lm2
-geo\minmea\minmea_talker_id(talker := input_talker; sentence := input_sentence)
+geo\minmea\minmea_talker_id(input_talker input_sentence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -716,9 +718,9 @@ Source: [minmea.h:209](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `const struct minmea_float *` | Parameter of the source C declaration. |
+| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
 
 ```c
 static inline float minmea_tocoord ( const struct minmea_float * f )
@@ -748,10 +750,10 @@ Convert a raw coordinate to a floating point DD.DDD... value. Returns NaN for "u
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_tocoord`](../geo.lm2#L3331):**
 
 ```lm2
-geo\minmea\minmea_tocoord(f := input_f)
+geo\minmea\minmea_tocoord(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,9 +766,9 @@ Source: [minmea.h:289](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `const struct minmea_float *` | Parameter of the source C declaration. |
+| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
 
 ```c
 static inline float minmea_tofloat ( const struct minmea_float * f )
@@ -796,10 +798,10 @@ case MINMEA_SENTENCE_GGA: {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Call shape:**
+**Call shape [`minmea_tofloat`](../geo.lm2#L3337):**
 
 ```lm2
-geo\minmea\minmea_tofloat(f := input_f)
+geo\minmea\minmea_tofloat(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

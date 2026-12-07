@@ -69,9 +69,9 @@
         },
         {
           "variant": "Explicit saved actual through returned method",
-          "invoke": "add5(1; saved := 25)",
+          "invoke": "add5(1, saved := 25)",
           "expected_rejection": "unknown explicit formal; the returned callable only exposes p0, saved is not a formal",
-          "setup": "Obtain add5 with partial(Addition\\add; prefix := (5)), then attempt the explicit saved actual."
+          "setup": "Obtain add5 with partial(Addition\\add, prefix := (5)), then attempt the explicit saved actual."
         }
       ],
       "lmx_sources": {
@@ -708,7 +708,7 @@
       },
       "lmx_cases": [
         {
-          "setup": "Fresh (merge(Indicator; (int: fault 0))) supplied as candidate",
+          "setup": "Fresh (merge(Indicator, (int: fault 0))) supplied as candidate",
           "invoke": "Commissioning\\check(candidate := device)",
           "expected": 1,
           "writes": 2,
@@ -719,7 +719,7 @@
           "observe_from": "The actual copied owner parent(device\\set), not the grouping container."
         },
         {
-          "setup": "Fresh (merge(Indicator; (int: fault 1))) supplied as candidate",
+          "setup": "Fresh (merge(Indicator, (int: fault 1))) supplied as candidate",
           "invoke": "Commissioning\\check(candidate := device)",
           "expected": 0,
           "writes": 2,
@@ -730,7 +730,7 @@
           "observe_from": "The actual copied owner parent(device\\set), not the grouping container."
         },
         {
-          "setup": "Fresh (merge(Indicator; (int: fault 2))) supplied as candidate",
+          "setup": "Fresh (merge(Indicator, (int: fault 2))) supplied as candidate",
           "invoke": "Commissioning\\check(candidate := device)",
           "expected": 0,
           "writes": 2,

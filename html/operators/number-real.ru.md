@@ -41,10 +41,10 @@
 
   трансцендентные function
 
-  **Форма вызова:**
+  **Форма вызова [`bf_const_log2`](../../docs/core_catalog/bindings/number.lm2#L15054):**
 
   ```lm2
-  number\real\libbf\const_log2(T := input_T; prec := input_prec; flags := input_flags)
+  number\real\libbf\const_log2(input_T input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -55,10 +55,10 @@
 
 - [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L15061)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L15061):**
 
   ```lm2
-  number\real\libbf\const_pi(T := input_T; prec := input_prec; flags := input_flags)
+  number\real\libbf\const_pi(input_T input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -71,10 +71,10 @@
 
   константы
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L16564):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_0(a := input_a)
+  number\real\libtomfloat\mpf_const_0(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -87,10 +87,10 @@
 
   1/Пи
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L16570):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_1pi(a := input_a)
+  number\real\libtomfloat\mpf_const_1pi(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -103,10 +103,10 @@
 
   1/кв.(2)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L16576):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_1r2(a := input_a)
+  number\real\libtomfloat\mpf_const_1r2(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -119,10 +119,10 @@
 
   2/Пи
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L16582):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_2pi(a := input_a)
+  number\real\libtomfloat\mpf_const_2pi(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -135,10 +135,10 @@
 
   2/кв.(Пи)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L16588):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_2rpi(a := input_a)
+  number\real\libtomfloat\mpf_const_2rpi(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,10 +151,10 @@
 
   действительный д
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L16499):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_d(a := input_a; d := input_d)
+  number\real\libtomfloat\mpf_const_d(input_a input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,10 +167,10 @@
 
   математические константы в том виде, в котором они представлены в math.h
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L16594):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_e(a := input_a)
+  number\real\libtomfloat\mpf_const_e(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,10 +183,10 @@
 
   log_10 е
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L16600):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_l10e(a := input_a)
+  number\real\libtomfloat\mpf_const_l10e(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -199,10 +199,10 @@
 
   log_2 е
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L16606):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_l2e(a := input_a)
+  number\real\libtomfloat\mpf_const_l2e(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,10 +215,10 @@
 
   log_e 2
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L16612):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_le2(a := input_a)
+  number\real\libtomfloat\mpf_const_le2(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -231,10 +231,10 @@
 
   а = ln(б)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L16480):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_ln_d(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -247,10 +247,10 @@
 
   Пи
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16618):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_pi(a := input_a)
+  number\real\libtomfloat\mpf_const_pi(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +263,10 @@
 
   Пи/2
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L16624):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_pi2(a := input_a)
+  number\real\libtomfloat\mpf_const_pi2(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +279,10 @@
 
   Пи/4
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L16630):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_pi4(a := input_a)
+  number\real\libtomfloat\mpf_const_pi4(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -295,10 +295,10 @@
 
   кврт(2)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L16636):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_r2(a := input_a)
+  number\real\libtomfloat\mpf_const_r2(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -311,10 +311,10 @@
 
   а = sqrt(б);
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L16487):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_sqrt_d(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,10 +344,10 @@
 
   вернуть показатель степени отдельно
 
-  **Форма вызова:**
+  **Форма вызова [`bf_atof`](../../docs/core_catalog/bindings/number.lm2#L15427):**
 
   ```lm2
-  number\real\libbf\atof(a := input_a; str := input_str; pnext := input_pnext; radix := input_radix; prec := input_prec; flags := input_flags)
+  number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -360,10 +360,10 @@
 
   эта версия принимает prec = BF_PREC_INF и возвращает показатель системы счисления
 
-  **Форма вызова:**
+  **Форма вызова [`bf_atof2`](../../docs/core_catalog/bindings/number.lm2#L15560):**
 
   ```lm2
-  number\real\libbf\atof2(r := input_r; pexponent := input_pexponent; str := input_str; pnext := input_pnext; radix := input_radix; prec := input_prec; flags := input_flags)
+  number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,10 +376,10 @@
 
   верните "Infinity" вместо "Inf" и добавьте "+" для положительных показателей
 
-  **Форма вызова:**
+  **Форма вызова [`bf_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16063):**
 
   ```lm2
-  number\real\libbf\ftoa(plen := input_plen; a := input_a; radix := input_radix; prec := input_prec; flags := input_flags)
+  number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,10 +390,10 @@
 
 - [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14426)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14426):**
 
   ```lm2
-  number\real\libbf\get_exp_bits(flags := input_flags)
+  number\real\libbf\get_exp_bits(input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,10 +406,10 @@
 
   Возвращает e, например a=m*2^e с m нечетным integer. верните 0, если a равно нулю, бесконечно или Nan.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L14448):**
 
   ```lm2
-  number\real\libbf\get_exp_min(a := input_a)
+  number\real\libbf\get_exp_min(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,10 +420,10 @@
 
 - [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L16044)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L16044):**
 
   ```lm2
-  number\real\libbf\get_fft_size(pdpl := input_pdpl; pnb_mods := input_pnb_mods; len := input_len)
+  number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,10 +434,10 @@
 
 - [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L14694)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_get_float64`](../../docs/core_catalog/bindings/number.lm2#L14694):**
 
   ```lm2
-  number\real\libbf\get_float64(a := input_a; pres := input_pres; rnd_mode := input_rnd_mode)
+  number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +450,10 @@
 
   по модулю 2^n вместо насыщения. NaN и возврат бесконечности 0
 
-  **Форма вызова:**
+  **Форма вызова [`bf_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16016):**
 
   ```lm2
-  number\real\libbf\get_int32(pres := input_pres; a := input_a; flags := input_flags)
+  number\real\libbf\get_int32(input_pres input_a input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,10 +466,10 @@
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_get_int64`](../../docs/core_catalog/bindings/number.lm2#L15872):**
 
   ```lm2
-  number\real\libbf\get_int64(pres := input_pres; a := input_a; flags := input_flags)
+  number\real\libbf\get_int64(input_pres input_a input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,10 +482,10 @@
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_get_uint64`](../../docs/core_catalog/bindings/number.lm2#L15939):**
 
   ```lm2
-  number\real\libbf\get_uint64(pres := input_pres; a := input_a)
+  number\real\libbf\get_uint64(input_pres input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,10 +498,10 @@
 
   для отладки
 
-  **Форма вызова:**
+  **Форма вызова [`bf_print_str`](../../docs/core_catalog/bindings/number.lm2#L14706):**
 
   ```lm2
-  number\real\libbf\print_str(str := input_str; a := input_a)
+  number\real\libbf\print_str(input_str input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,10 +514,10 @@
 
   вернуть 0 или BF_ST_MEM_ERROR
 
-  **Форма вызова:**
+  **Форма вызова [`bf_set`](../../docs/core_catalog/bindings/number.lm2#L15102):**
 
   ```lm2
-  number\real\libbf\set(r := input_r; a := input_a)
+  number\real\libbf\set(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +528,10 @@
 
 - [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14650)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14650):**
 
   ```lm2
-  number\real\libbf\set_exp_bits(n := input_n)
+  number\real\libbf\set_exp_bits(input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -542,10 +542,10 @@
 
 - [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L15469)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_set_float64`](../../docs/core_catalog/bindings/number.lm2#L15469):**
 
   ```lm2
-  number\real\libbf\set_float64(a := input_a; d := input_d)
+  number\real\libbf\set_float64(input_a input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -556,10 +556,10 @@
 
 - [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L15480)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15480):**
 
   ```lm2
-  number\real\libbf\set_inf(r := input_r; is_neg := input_is_neg)
+  number\real\libbf\set_inf(input_r input_is_neg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -570,10 +570,10 @@
 
 - [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L16136)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16136):**
 
   ```lm2
-  number\real\libbf\set_nan(r := input_r)
+  number\real\libbf\set_nan(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -586,10 +586,10 @@
 
   вернуть 0 или BF_ST_MEM_ERROR
 
-  **Форма вызова:**
+  **Форма вызова [`bf_set_si`](../../docs/core_catalog/bindings/number.lm2#L15026):**
 
   ```lm2
-  number\real\libbf\set_si(r := input_r; a := input_a)
+  number\real\libbf\set_si(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,10 +602,10 @@
 
   вернуть 0 или BF_ST_MEM_ERROR
 
-  **Форма вызова:**
+  **Форма вызова [`bf_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15457):**
 
   ```lm2
-  number\real\libbf\set_ui(r := input_r; a := input_a)
+  number\real\libbf\set_ui(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -616,10 +616,10 @@
 
 - [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L15486)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15486):**
 
   ```lm2
-  number\real\libbf\set_zero(r := input_r; is_neg := input_is_neg)
+  number\real\libbf\set_zero(input_r input_is_neg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -630,10 +630,10 @@
 
 - [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L16089)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L16089):**
 
   ```lm2
-  number\real\libbf\dbuf_error(s := input_s)
+  number\real\libbf\dbuf_error(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,10 +644,10 @@
 
 - [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L16097)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L16097):**
 
   ```lm2
-  number\real\libbf\dbuf_free(s := input_s)
+  number\real\libbf\dbuf_free(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,10 +658,10 @@
 
 - [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L16102)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L16102):**
 
   ```lm2
-  number\real\libbf\dbuf_init(s := input_s)
+  number\real\libbf\dbuf_init(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,10 +672,10 @@
 
 - [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L14854)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L14854):**
 
   ```lm2
-  number\real\libbf\dbuf_init2(s := input_s; opaque := input_opaque; realloc_func := input_realloc_func)
+  number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -686,7 +686,7 @@
 
 - [`number\real\dbuf_printf`](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Результат: несбалансированное объявление C
+  **Форма вызова `dbuf_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Результат: несбалансированное объявление C
 
   Источник: [cutils.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L165)
 
@@ -694,10 +694,10 @@
 
 - [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L14805)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L14805):**
 
   ```lm2
-  number\real\libbf\dbuf_put(s := input_s; data := input_data; len := input_len)
+  number\real\libbf\dbuf_put(input_s input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -708,10 +708,10 @@
 
 - [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L14817)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L14817):**
 
   ```lm2
-  number\real\libbf\dbuf_put_u16(s := input_s; val := input_val)
+  number\real\libbf\dbuf_put_u16(input_s input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,10 +722,10 @@
 
 - [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L14829)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L14829):**
 
   ```lm2
-  number\real\libbf\dbuf_put_u32(s := input_s; val := input_val)
+  number\real\libbf\dbuf_put_u32(input_s input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -736,10 +736,10 @@
 
 - [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L14841)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L14841):**
 
   ```lm2
-  number\real\libbf\dbuf_putc(s := input_s; c := input_c)
+  number\real\libbf\dbuf_putc(input_s input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -750,10 +750,10 @@
 
 - [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L14791)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L14791):**
 
   ```lm2
-  number\real\libbf\dbuf_putstr(s := input_s; str := input_str)
+  number\real\libbf\dbuf_putstr(input_s input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -766,10 +766,10 @@
 
   вернуть < 0, если ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14867):**
 
   ```lm2
-  number\real\libbf\dbuf_realloc(s := input_s; new_size := input_new_size)
+  number\real\libbf\dbuf_realloc(input_s input_new_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -780,10 +780,10 @@
 
 - [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L14883)
 
-  **Форма вызова:**
+  **Форма вызова [`dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L14883):**
 
   ```lm2
-  number\real\libbf\dbuf_write(s := input_s; offset := input_offset; data := input_data; len := input_len)
+  number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,10 +794,10 @@
 
 - [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L14583)
 
-  **Форма вызова:**
+  **Форма вызова [`get_u16`](../../docs/core_catalog/bindings/number.lm2#L14583):**
 
   ```lm2
-  number\real\libbf\get_u16(tab := input_tab)
+  number\real\libbf\get_u16(input_tab)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +808,10 @@
 
 - [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L14588)
 
-  **Форма вызова:**
+  **Форма вызова [`get_u32`](../../docs/core_catalog/bindings/number.lm2#L14588):**
 
   ```lm2
-  number\real\libbf\get_u32(tab := input_tab)
+  number\real\libbf\get_u32(input_tab)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -824,10 +824,10 @@
 
   следующие function экспортируются только для тестирования.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L14746):**
 
   ```lm2
-  number\real\libbf\mp_print_str(str := input_str; tab := input_tab; n := input_n)
+  number\real\libbf\mp_print_str(input_str input_tab input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,7 +838,7 @@
 
 - [`number\real\mpf_from_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_5abf8394302bb334)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `mpf_from_string`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [tomfloat.h:103](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L103)
 
@@ -848,7 +848,7 @@
 
   ASCII <=> mp_float конверсии
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `mpf_to_string`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [tomfloat.h:101](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L101) · [tomfloat.h:102](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L102)
 
@@ -858,10 +858,10 @@
 
   strcat и обрезать.
 
-  **Форма вызова:**
+  **Форма вызова [`pstrcat`](../../docs/core_catalog/bindings/number.lm2#L15989):**
 
   ```lm2
-  number\real\libbf\pstrcat(buf := input_buf; buf_size := input_buf_size; s := input_s)
+  number\real\libbf\pstrcat(input_buf input_buf_size input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,10 +872,10 @@
 
 - [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L16001)
 
-  **Форма вызова:**
+  **Форма вызова [`pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L16001):**
 
   ```lm2
-  number\real\libbf\pstrcpy(buf := input_buf; buf_size := input_buf_size; str := input_str)
+  number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,10 +886,10 @@
 
 - [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L15950)
 
-  **Форма вызова:**
+  **Форма вызова [`put_u16`](../../docs/core_catalog/bindings/number.lm2#L15950):**
 
   ```lm2
-  number\real\libbf\put_u16(tab := input_tab; val := input_val)
+  number\real\libbf\put_u16(input_tab input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,10 +900,10 @@
 
 - [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L15961)
 
-  **Форма вызова:**
+  **Форма вызова [`put_u32`](../../docs/core_catalog/bindings/number.lm2#L15961):**
 
   ```lm2
-  number\real\libbf\put_u32(tab := input_tab; val := input_val)
+  number\real\libbf\put_u32(input_tab input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,10 +914,10 @@
 
 - [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L14732)
 
-  **Форма вызова:**
+  **Форма вызова [`strstart`](../../docs/core_catalog/bindings/number.lm2#L14732):**
 
   ```lm2
-  number\real\libbf\strstart(str := input_str; val := input_val; ptr := input_ptr)
+  number\real\libbf\strstart(input_str input_val input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -930,10 +930,10 @@
 
   верните -1 в случае ошибки. *pp в этом случае не обновляется. max_len должен быть >= 1.
 
-  **Форма вызова:**
+  **Форма вызова [`unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L14761):**
 
   ```lm2
-  number\real\libbf\unicode_from_utf8(p := input_p; max_len := input_max_len; pp := input_pp)
+  number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,10 +946,10 @@
 
   Примечание. Закодировано не более bit 21. Выводится не более UTF8_CHAR_LEN_MAX byte.
 
-  **Форма вызова:**
+  **Форма вызова [`unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L15974):**
 
   ```lm2
-  number\real\libbf\unicode_to_utf8(buf := input_buf; c := input_c)
+  number\real\libbf\unicode_to_utf8(input_buf input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,10 +971,10 @@
 
 - [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L15793)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L15793):**
 
   ```lm2
-  number\real\libbf\bfdec_atof(r := input_r; str := input_str; pnext := input_pnext; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +987,10 @@
 
   преобразовать двоичное число float в десятичное float.
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L15630):**
 
   ```lm2
-  number\real\libbf\bfdec_from_f(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1001,10 +1001,10 @@
 
 - [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16079)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16079):**
 
   ```lm2
-  number\real\libbf\bfdec_ftoa(plen := input_plen; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1017,10 +1017,10 @@
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае. Ошибка memory невозможна.
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16030):**
 
   ```lm2
-  number\real\libbf\bfdec_get_int32(pres := input_pres; a := input_a)
+  number\real\libbf\bfdec_get_int32(input_pres input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,10 +1033,10 @@
 
   для отладки
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L14718):**
 
   ```lm2
-  number\real\libbf\bfdec_print_str(str := input_str; a := input_a)
+  number\real\libbf\bfdec_print_str(input_str input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,10 +1047,10 @@
 
 - [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L15642)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L15642):**
 
   ```lm2
-  number\real\libbf\bfdec_set(r := input_r; a := input_a)
+  number\real\libbf\bfdec_set(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1061,10 @@
 
 - [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15816)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15816):**
 
   ```lm2
-  number\real\libbf\bfdec_set_inf(r := input_r; is_neg := input_is_neg)
+  number\real\libbf\bfdec_set_inf(input_r input_is_neg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1075,10 +1075,10 @@
 
 - [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16166)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16166):**
 
   ```lm2
-  number\real\libbf\bfdec_set_nan(r := input_r)
+  number\real\libbf\bfdec_set_nan(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1089,10 +1089,10 @@
 
 - [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L15572)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L15572):**
 
   ```lm2
-  number\real\libbf\bfdec_set_si(r := input_r; a := input_a)
+  number\real\libbf\bfdec_set_si(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1103,10 +1103,10 @@
 
 - [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15805)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15805):**
 
   ```lm2
-  number\real\libbf\bfdec_set_ui(r := input_r; a := input_a)
+  number\real\libbf\bfdec_set_ui(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1117,10 +1117,10 @@
 
 - [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15822)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15822):**
 
   ```lm2
-  number\real\libbf\bfdec_set_zero(r := input_r; is_neg := input_is_neg)
+  number\real\libbf\bfdec_set_zero(input_r input_is_neg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1133,10 +1133,10 @@
 
   преобразовать десятичное число float в двоичное float.
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L15406):**
 
   ```lm2
-  number\real\libbf\bfdec_to_f(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1157,10 @@
 
   Стандартное сравнение с плавающей запятой: возвращает 2, если один из операндов имеет значение NaN (неупорядоченный) или -1, 0, 1 , в зависимости от порядка, предполагающего -0 == +0.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_cmp`](../../docs/core_catalog/bindings/number.lm2#L14480):**
 
   ```lm2
-  number\real\libbf\cmp(a := input_a; b := input_b)
+  number\real\libbf\cmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,10 +1171,10 @@
 
 - [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14486)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14486):**
 
   ```lm2
-  number\real\libbf\cmp_eq(a := input_a; b := input_b)
+  number\real\libbf\cmp_eq(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1187,10 +1187,10 @@
 
   Полный порядок: -0 < 0, NaN == NaN и NaN больше всех остальных чисел.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14493):**
 
   ```lm2
-  number\real\libbf\cmp_full(a := input_a; b := input_b)
+  number\real\libbf\cmp_full(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1201,10 +1201,10 @@
 
 - [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14499)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14499):**
 
   ```lm2
-  number\real\libbf\cmp_le(a := input_a; b := input_b)
+  number\real\libbf\cmp_le(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1215,10 +1215,10 @@
 
 - [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14505)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14505):**
 
   ```lm2
-  number\real\libbf\cmp_lt(a := input_a; b := input_b)
+  number\real\libbf\cmp_lt(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1231,10 +1231,10 @@
 
   сравните абсолютное значение 'a' и 'b'. Верните < 0, если a < b, 0, если a = b, и > 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14512):**
 
   ```lm2
-  number\real\libbf\cmpu(a := input_a; b := input_b)
+  number\real\libbf\cmpu(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1245,10 +1245,10 @@
 
 - [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L14457)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14457):**
 
   ```lm2
-  number\real\libbf\is_finite(a := input_a)
+  number\real\libbf\is_finite(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1259,10 +1259,10 @@
 
 - [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L14462)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14462):**
 
   ```lm2
-  number\real\libbf\is_nan(a := input_a)
+  number\real\libbf\is_nan(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1273,10 +1273,10 @@
 
 - [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L14467)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14467):**
 
   ```lm2
-  number\real\libbf\is_zero(a := input_a)
+  number\real\libbf\is_zero(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1289,10 +1289,10 @@
 
   возвратный этаж(кв.(а))
 
-  **Форма вызова:**
+  **Форма вызова [`bf_isqrt`](../../docs/core_catalog/bindings/number.lm2#L14437):**
 
   ```lm2
-  number\real\libbf\isqrt(a := input_a)
+  number\real\libbf\isqrt(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1303,10 +1303,10 @@
 
 - [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L14600)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_max`](../../docs/core_catalog/bindings/number.lm2#L14600):**
 
   ```lm2
-  number\real\libbf\max(a := input_a; b := input_b)
+  number\real\libbf\max(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1317,10 +1317,10 @@
 
 - [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L14606)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_min`](../../docs/core_catalog/bindings/number.lm2#L14606):**
 
   ```lm2
-  number\real\libbf\min(a := input_a; b := input_b)
+  number\real\libbf\min(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1331,10 +1331,10 @@
 
 - [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L14543)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L14543):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp(a := input_a; b := input_b)
+  number\real\libbf\bfdec_cmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1345,10 +1345,10 @@
 
 - [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14549)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14549):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp_eq(a := input_a; b := input_b)
+  number\real\libbf\bfdec_cmp_eq(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1359,10 +1359,10 @@
 
 - [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14555)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14555):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp_full(a := input_a; b := input_b)
+  number\real\libbf\bfdec_cmp_full(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1373,10 +1373,10 @@
 
 - [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14561)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14561):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp_le(a := input_a; b := input_b)
+  number\real\libbf\bfdec_cmp_le(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1387,10 +1387,10 @@
 
 - [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14567)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14567):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp_lt(a := input_a; b := input_b)
+  number\real\libbf\bfdec_cmp_lt(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1401,10 +1401,10 @@
 
 - [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14573)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14573):**
 
   ```lm2
-  number\real\libbf\bfdec_cmpu(a := input_a; b := input_b)
+  number\real\libbf\bfdec_cmpu(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1415,10 @@
 
 - [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14522)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14522):**
 
   ```lm2
-  number\real\libbf\bfdec_is_finite(a := input_a)
+  number\real\libbf\bfdec_is_finite(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1429,10 +1429,10 @@
 
 - [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14527)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14527):**
 
   ```lm2
-  number\real\libbf\bfdec_is_nan(a := input_a)
+  number\real\libbf\bfdec_is_nan(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,10 +1443,10 @@
 
 - [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14532)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14532):**
 
   ```lm2
-  number\real\libbf\bfdec_is_zero(a := input_a)
+  number\real\libbf\bfdec_is_zero(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1457,10 +1457,10 @@
 
 - [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L14663)
 
-  **Форма вызова:**
+  **Форма вызова [`clamp_int`](../../docs/core_catalog/bindings/number.lm2#L14663):**
 
   ```lm2
-  number\real\libbf\clamp_int(val := input_val; min_val := input_min_val; max_val := input_max_val)
+  number\real\libbf\clamp_int(input_val input_min_val input_max_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1471,10 +1471,10 @@
 
 - [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L14635)
 
-  **Форма вызова:**
+  **Форма вызова [`max_int`](../../docs/core_catalog/bindings/number.lm2#L14635):**
 
   ```lm2
-  number\real\libbf\max_int(a := input_a; b := input_b)
+  number\real\libbf\max_int(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1485,10 +1485,10 @@
 
 - [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L14641)
 
-  **Форма вызова:**
+  **Форма вызова [`min_int`](../../docs/core_catalog/bindings/number.lm2#L14641):**
 
   ```lm2
-  number\real\libbf\min_int(a := input_a; b := input_b)
+  number\real\libbf\min_int(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1501,10 +1501,10 @@
 
   сравнивает
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L16697):**
 
   ```lm2
-  number\real\libtomfloat\mpf_cmp(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_cmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1517,10 +1517,10 @@
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L16553):**
 
   ```lm2
-  number\real\libtomfloat\mpf_cmp_d(a := input_a; b := input_b; res := input_res)
+  number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1543,7 +1543,7 @@ Examples:
         c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: b
         return: int
         run:
-            return: number\real\cmp(a := a; b := b)
+            return: number\real\cmp(a b)
 ```
 
 Нативные входы этого примера:
@@ -1578,7 +1578,7 @@ Examples:
         @c.mp_float: b
         return: int
         run:
-            return: number\real\mpf_cmp(a := a; b := b)
+            return: number\real\mpf_cmp(a b)
 ```
 
 Нативные входы этого примера:
@@ -1617,10 +1617,10 @@ Examples:
 
 - [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L15282)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_add`](../../docs/core_catalog/bindings/number.lm2#L15282):**
 
   ```lm2
-  number\real\libbf\add(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  number\real\libbf\add(input_r input_a input_b input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1631,10 +1631,10 @@ Examples:
 
 - [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L15362)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_add_si`](../../docs/core_catalog/bindings/number.lm2#L15362):**
 
   ```lm2
-  number\real\libbf\add_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1645,10 +1645,10 @@ Examples:
 
 - [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L15291)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_div`](../../docs/core_catalog/bindings/number.lm2#L15291):**
 
   ```lm2
-  number\real\libbf\div(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  number\real\libbf\div(input_r input_a input_b input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1661,10 +1661,10 @@ Examples:
 
   деление и остаток.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_divrem`](../../docs/core_catalog/bindings/number.lm2#L15537):**
 
   ```lm2
-  number\real\libbf\divrem(q := input_q; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1675,10 +1675,10 @@ Examples:
 
 - [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L15300)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_mul`](../../docs/core_catalog/bindings/number.lm2#L15300):**
 
   ```lm2
-  number\real\libbf\mul(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1691,10 +1691,10 @@ Examples:
 
   умножьте 'r' на 2^e
 
-  **Форма вызова:**
+  **Форма вызова [`bf_mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L15444):**
 
   ```lm2
-  number\real\libbf\mul_2exp(r := input_r; e := input_e; prec := input_prec; flags := input_flags)
+  number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,10 +1707,10 @@ Examples:
 
   вычислить пол(a*b) или потолок(a*b) с b = log2(основание) или b=1/log2(основание). Для is_inv = 0, строгая точность не гарантируется, если основание системы счисления не является степенью двойки.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L14779):**
 
   ```lm2
-  number\real\libbf\mul_log2_radix(a1 := input_a1; radix := input_radix; is_inv := input_is_inv; is_ceil1 := input_is_ceil1)
+  number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1723,10 +1723,10 @@ Examples:
 
   вычислить и округлить T * radix^expn.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L15153):**
 
   ```lm2
-  number\real\libbf\mul_pow_radix(r := input_r; T := input_T; radix := input_radix; expn := input_expn; prec := input_prec; flags := input_flags)
+  number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1737,10 +1737,10 @@ Examples:
 
 - [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L15371)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15371):**
 
   ```lm2
-  number\real\libbf\mul_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1751,10 +1751,10 @@ Examples:
 
 - [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L15389)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_mul_ui`](../../docs/core_catalog/bindings/number.lm2#L15389):**
 
   ```lm2
-  number\real\libbf\mul_ui(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,10 +1765,10 @@ Examples:
 
 - [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L16131)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_neg`](../../docs/core_catalog/bindings/number.lm2#L16131):**
 
   ```lm2
-  number\real\libbf\neg(r := input_r)
+  number\real\libbf\neg(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1779,10 +1779,10 @@ Examples:
 
 - [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L15132)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_rem`](../../docs/core_catalog/bindings/number.lm2#L15132):**
 
   ```lm2
-  number\real\libbf\rem(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1793,10 +1793,10 @@ Examples:
 
 - [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L15926)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_remquo`](../../docs/core_catalog/bindings/number.lm2#L15926):**
 
   ```lm2
-  number\real\libbf\remquo(pq := input_pq; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1807,10 +1807,10 @@ Examples:
 
 - [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L15309)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_sub`](../../docs/core_catalog/bindings/number.lm2#L15309):**
 
   ```lm2
-  number\real\libbf\sub(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1821,10 +1821,10 @@ Examples:
 
 - [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L15904)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L15904):**
 
   ```lm2
-  number\real\libbf\mp_add(res := input_res; op1 := input_op1; op2 := input_op2; n := input_n; carry := input_carry)
+  number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1835,10 +1835,10 @@ Examples:
 
 - [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L15886)
 
-  **Форма вызова:**
+  **Форма вызова [`mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L15886):**
 
   ```lm2
-  number\real\libbf\mp_add_ui(tab := input_tab; b := input_b; n := input_n)
+  number\real\libbf\mp_add_ui(input_tab input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1851,10 +1851,10 @@ Examples:
 
   XXX: измените API, чтобы можно было распределить результат.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L14983):**
 
   ```lm2
-  number\real\libbf\mp_mul(s := input_s; result := input_result; op1 := input_op1; op1_size := input_op1_size; op2 := input_op2; op2_size := input_op2_size)
+  number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1867,10 +1867,10 @@ Examples:
 
   вычислите r=B^(2*n)/a, например a*r < B^(2*n) < a*r + 2 с n >= 1. 'a' has n конечностей с a[n-1] >= B/2 и 'r' имеет n+1 ветвей с r[n] = 1.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_recip`](../../docs/core_catalog/bindings/number.lm2#L14962):**
 
   ```lm2
-  number\real\libbf\mp_recip(s := input_s; tabr := input_tabr; taba := input_taba; n := input_n)
+  number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1883,10 +1883,10 @@ Examples:
 
   operator знаков
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L16669):**
 
   ```lm2
-  number\real\libtomfloat\mpf_abs(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_abs(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1899,10 +1899,10 @@ Examples:
 
   в = а + б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_add`](../../docs/core_catalog/bindings/number.lm2#L16813):**
 
   ```lm2
-  number\real\libtomfloat\mpf_add(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_add(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1915,10 +1915,10 @@ Examples:
 
   в = а + б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L16514):**
 
   ```lm2
-  number\real\libtomfloat\mpf_add_d(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1931,10 +1931,10 @@ Examples:
 
   с = а/б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_div`](../../docs/core_catalog/bindings/number.lm2#L16821):**
 
   ```lm2
-  number\real\libtomfloat\mpf_div(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_div(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1947,10 +1947,10 @@ Examples:
 
   б = а/2
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L16711):**
 
   ```lm2
-  number\real\libtomfloat\mpf_div_2(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_div_2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1963,10 +1963,10 @@ Examples:
 
   с = а/б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L16522):**
 
   ```lm2
-  number\real\libtomfloat\mpf_div_d(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1979,10 +1979,10 @@ Examples:
 
   б = 1/а
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L16732):**
 
   ```lm2
-  number\real\libtomfloat\mpf_inv(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_inv(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1995,10 +1995,10 @@ Examples:
 
   в = а * б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L16829):**
 
   ```lm2
-  number\real\libtomfloat\mpf_mul(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_mul(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2011,10 +2011,10 @@ Examples:
 
   базовая математика
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L16753):**
 
   ```lm2
-  number\real\libtomfloat\mpf_mul_2(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_mul_2(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2027,10 +2027,10 @@ Examples:
 
   в = а * б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L16530):**
 
   ```lm2
-  number\real\libtomfloat\mpf_mul_d(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2043,10 +2043,10 @@ Examples:
 
   отрицание
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L16760):**
 
   ```lm2
-  number\real\libtomfloat\mpf_neg(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_neg(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2059,10 +2059,10 @@ Examples:
 
   б = а^2
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L16774):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sqr(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_sqr(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2075,10 +2075,10 @@ Examples:
 
   в = а - б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L16845):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sub(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_sub(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2091,10 +2091,10 @@ Examples:
 
   в = а - б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L16538):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sub_d(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2115,10 +2115,10 @@ Examples:
 
 - [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L15701)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L15701):**
 
   ```lm2
-  number\real\libbf\bfdec_add(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2129,10 +2129,10 @@ Examples:
 
 - [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L15766)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L15766):**
 
   ```lm2
-  number\real\libbf\bfdec_add_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2143,10 +2143,10 @@ Examples:
 
 - [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L15710)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L15710):**
 
   ```lm2
-  number\real\libbf\bfdec_div(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2159,10 +2159,10 @@ Examples:
 
   деление и остаток.
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L15857):**
 
   ```lm2
-  number\real\libbf\bfdec_divrem(q := input_q; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2173,10 +2173,10 @@ Examples:
 
 - [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L15719)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L15719):**
 
   ```lm2
-  number\real\libbf\bfdec_mul(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2187,10 +2187,10 @@ Examples:
 
 - [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15775)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15775):**
 
   ```lm2
-  number\real\libbf\bfdec_mul_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2201,10 +2201,10 @@ Examples:
 
 - [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L16161)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L16161):**
 
   ```lm2
-  number\real\libbf\bfdec_neg(r := input_r)
+  number\real\libbf\bfdec_neg(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2215,10 +2215,10 @@ Examples:
 
 - [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L15748)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L15748):**
 
   ```lm2
-  number\real\libbf\bfdec_rem(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+  number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2229,10 +2229,10 @@ Examples:
 
 - [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L15728)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L15728):**
 
   ```lm2
-  number\real\libbf\bfdec_sub(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2253,10 +2253,10 @@ Examples:
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_logic_or`](../../docs/core_catalog/bindings/number.lm2#L15176):**
 
   ```lm2
-  number\real\libbf\logic_or(r := input_r; a := input_a; b := input_b)
+  number\real\libbf\logic_or(input_r input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2269,10 +2269,10 @@ Examples:
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_logic_and`](../../docs/core_catalog/bindings/number.lm2#L15168):**
 
   ```lm2
-  number\real\libbf\logic_and(r := input_r; a := input_a; b := input_b)
+  number\real\libbf\logic_and(input_r input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2285,10 +2285,10 @@ Examples:
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_logic_xor`](../../docs/core_catalog/bindings/number.lm2#L15184):**
 
   ```lm2
-  number\real\libbf\logic_xor(r := input_r; a := input_a; b := input_b)
+  number\real\libbf\logic_xor(input_r input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2301,10 +2301,10 @@ Examples:
 
   предупреждение: не определено, если a = 0
 
-  **Форма вызова:**
+  **Форма вызова [`clz32`](../../docs/core_catalog/bindings/number.lm2#L16187):**
 
   ```lm2
-  number\real\libbf\clz32(a := input_a)
+  number\real\libbf\clz32(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2317,10 +2317,10 @@ Examples:
 
   предупреждение: не определено, если a = 0
 
-  **Форма вызова:**
+  **Форма вызова [`clz64`](../../docs/core_catalog/bindings/number.lm2#L14617):**
 
   ```lm2
-  number\real\libbf\clz64(a := input_a)
+  number\real\libbf\clz64(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2333,10 +2333,10 @@ Examples:
 
   предупреждение: не определено, если a = 0
 
-  **Форма вызова:**
+  **Форма вызова [`ctz32`](../../docs/core_catalog/bindings/number.lm2#L16193):**
 
   ```lm2
-  number\real\libbf\ctz32(a := input_a)
+  number\real\libbf\ctz32(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2349,10 +2349,10 @@ Examples:
 
   предупреждение: не определено, если a = 0
 
-  **Форма вызова:**
+  **Форма вызова [`ctz64`](../../docs/core_catalog/bindings/number.lm2#L14623):**
 
   ```lm2
-  number\real\libbf\ctz64(a := input_a)
+  number\real\libbf\ctz64(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2375,10 +2375,10 @@ Examples:
 
   XXX: проверьте случай, когда показатель степени будет увеличиваться за счет округления.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_can_round`](../../docs/core_catalog/bindings/number.lm2#L14680):**
 
   ```lm2
-  number\real\libbf\can_round(a := input_a; prec := input_prec; rnd_mode := input_rnd_mode; k := input_k)
+  number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2391,10 +2391,10 @@ Examples:
 
   'r' должно быть конечным числом.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15075):**
 
   ```lm2
-  number\real\libbf\normalize_and_round(r := input_r; prec1 := input_prec1; flags := input_flags)
+  number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2407,10 +2407,10 @@ Examples:
 
   округление до integer с бесконечной точностью
 
-  **Форма вызова:**
+  **Форма вызова [`bf_rint`](../../docs/core_catalog/bindings/number.lm2#L15498):**
 
   ```lm2
-  number\real\libbf\rint(r := input_r; rnd_mode := input_rnd_mode)
+  number\real\libbf\rint(input_r input_rnd_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2423,10 +2423,10 @@ Examples:
 
   Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_round`](../../docs/core_catalog/bindings/number.lm2#L15089):**
 
   ```lm2
-  number\real\libbf\round(r := input_r; prec := input_prec; flags := input_flags)
+  number\real\libbf\round(input_r input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2439,10 +2439,10 @@ Examples:
 
   'r' должно быть конечным числом. Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15599):**
 
   ```lm2
-  number\real\libbf\bfdec_normalize_and_round(r := input_r; prec1 := input_prec1; flags := input_flags)
+  number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2455,10 +2455,10 @@ Examples:
 
   преобразовать в integer (бесконечная точность)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L15834):**
 
   ```lm2
-  number\real\libbf\bfdec_rint(r := input_r; rnd_mode := input_rnd_mode)
+  number\real\libbf\bfdec_rint(input_r input_rnd_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2471,10 +2471,10 @@ Examples:
 
   Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L15613):**
 
   ```lm2
-  number\real\libbf\bfdec_round(r := input_r; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_round(input_r input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2487,10 +2487,10 @@ Examples:
 
   сопровождающие/разное
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L16648):**
 
   ```lm2
-  number\real\libtomfloat\mpf_normalize(a := input_a)
+  number\real\libtomfloat\mpf_normalize(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2503,10 +2503,10 @@ Examples:
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L16468):**
 
   ```lm2
-  number\real\libtomfloat\mpf_normalize_to(a := input_a; radix := input_radix)
+  number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2526,10 +2526,10 @@ Examples:
 
 - [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L15200)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_acos`](../../docs/core_catalog/bindings/number.lm2#L15200):**
 
   ```lm2
-  number\real\libbf\acos(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\acos(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2540,10 +2540,10 @@ Examples:
 
 - [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L15208)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_asin`](../../docs/core_catalog/bindings/number.lm2#L15208):**
 
   ```lm2
-  number\real\libbf\asin(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\asin(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2554,10 +2554,10 @@ Examples:
 
 - [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L15216)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_atan`](../../docs/core_catalog/bindings/number.lm2#L15216):**
 
   ```lm2
-  number\real\libbf\atan(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\atan(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2568,10 +2568,10 @@ Examples:
 
 - [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L15344)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_atan2`](../../docs/core_catalog/bindings/number.lm2#L15344):**
 
   ```lm2
-  number\real\libbf\atan2(r := input_r; y := input_y; x := input_x; prec := input_prec; flags := input_flags)
+  number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2582,10 +2582,10 @@ Examples:
 
 - [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L15224)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_cos`](../../docs/core_catalog/bindings/number.lm2#L15224):**
 
   ```lm2
-  number\real\libbf\cos(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\cos(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2596,10 +2596,10 @@ Examples:
 
 - [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L15248)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_sin`](../../docs/core_catalog/bindings/number.lm2#L15248):**
 
   ```lm2
-  number\real\libbf\sin(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\sin(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2610,10 +2610,10 @@ Examples:
 
 - [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L15264)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_tan`](../../docs/core_catalog/bindings/number.lm2#L15264):**
 
   ```lm2
-  number\real\libbf\tan(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\tan(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2626,10 +2626,10 @@ Examples:
 
   б = акос(а)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L16676):**
 
   ```lm2
-  number\real\libtomfloat\mpf_acos(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_acos(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2642,10 +2642,10 @@ Examples:
 
   б = асин(а)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L16683):**
 
   ```lm2
-  number\real\libtomfloat\mpf_asin(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_asin(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2658,10 +2658,10 @@ Examples:
 
   б = атан(а)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L16690):**
 
   ```lm2
-  number\real\libtomfloat\mpf_atan(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_atan(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2674,10 +2674,10 @@ Examples:
 
   Триг
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L16704):**
 
   ```lm2
-  number\real\libtomfloat\mpf_cos(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_cos(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2690,10 +2690,10 @@ Examples:
 
   б = грех(а)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L16767):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sin(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_sin(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2706,10 +2706,10 @@ Examples:
 
   б = загар(а)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L16788):**
 
   ```lm2
-  number\real\libtomfloat\mpf_tan(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_tan(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2730,10 +2730,10 @@ Examples:
 
 - [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L15232)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_exp`](../../docs/core_catalog/bindings/number.lm2#L15232):**
 
   ```lm2
-  number\real\libbf\exp(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\exp(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2744,10 +2744,10 @@ Examples:
 
 - [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L15240)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_log`](../../docs/core_catalog/bindings/number.lm2#L15240):**
 
   ```lm2
-  number\real\libbf\log(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\log(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2760,10 +2760,10 @@ Examples:
 
   prec = BF_PREC_INF принимается для целых чисел x и y и y >= 0
 
-  **Форма вызова:**
+  **Форма вызова [`bf_pow`](../../docs/core_catalog/bindings/number.lm2#L15327):**
 
   ```lm2
-  number\real\libbf\pow(r := input_r; x := input_x; y := input_y; prec := input_prec; flags := input_flags)
+  number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2774,10 +2774,10 @@ Examples:
 
 - [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L15256)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15256):**
 
   ```lm2
-  number\real\libbf\sqrt(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\sqrt(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2790,10 +2790,10 @@ Examples:
 
   Целый квадратный корень с остатком. 'a' должно быть integer. r = Floor(sqrt(a)) и rem = a - r^2. BF_ST_INEXACT  устанавливается, если результат неточный. 'rem' может быть NULL, если остаток не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`bf_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15514):**
 
   ```lm2
-  number\real\libbf\sqrtrem(r := input_r; rem1 := input_rem1; a := input_a)
+  number\real\libbf\sqrtrem(input_r input_rem1 input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2806,10 +2806,10 @@ Examples:
 
   степень до integer с бесконечной точностью
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L15667):**
 
   ```lm2
-  number\real\libbf\bfdec_pow_ui(r := input_r; a := input_a; b := input_b)
+  number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2820,10 +2820,10 @@ Examples:
 
 - [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15683)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15683):**
 
   ```lm2
-  number\real\libbf\bfdec_sqrt(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+  number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2836,10 +2836,10 @@ Examples:
 
   Алгоритм из статьи "Karatsuba Square Root" Пола Циммермана, вдохновленный его реализацией GMP.
 
-  **Форма вызова:**
+  **Форма вызова [`mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15000):**
 
   ```lm2
-  number\real\libbf\mp_sqrtrem(s := input_s; tabs := input_tabs; taba := input_taba; n := input_n)
+  number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2852,10 +2852,10 @@ Examples:
 
   Алгебра
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L16718):**
 
   ```lm2
-  number\real\libtomfloat\mpf_exp(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_exp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2868,10 +2868,10 @@ Examples:
 
   б = 1/кв.(а)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L16739):**
 
   ```lm2
-  number\real\libtomfloat\mpf_invsqrt(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_invsqrt(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2884,10 +2884,10 @@ Examples:
 
   б = ln а
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L16746):**
 
   ```lm2
-  number\real\libtomfloat\mpf_ln(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_ln(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2900,10 +2900,10 @@ Examples:
 
   с = а^б
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L16837):**
 
   ```lm2
-  number\real\libtomfloat\mpf_pow(a := input_a; b := input_b; c := input_c)
+  number\real\libtomfloat\mpf_pow(input_a input_b input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2916,10 +2916,10 @@ Examples:
 
   б = кврт(а)
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16781):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sqrt(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_sqrt(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2942,10 +2942,10 @@ Examples:
 
   свободная memory, выделенная для данных cache bf
 
-  **Форма вызова:**
+  **Форма вызова [`bf_clear_cache`](../../docs/core_catalog/bindings/number.lm2#L16112):**
 
   ```lm2
-  number\real\libbf\clear_cache(s := input_s)
+  number\real\libbf\clear_cache(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2956,10 +2956,10 @@ Examples:
 
 - [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L16117)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_context_end`](../../docs/core_catalog/bindings/number.lm2#L16117):**
 
   ```lm2
-  number\real\libbf\context_end(s := input_s)
+  number\real\libbf\context_end(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2970,10 +2970,10 @@ Examples:
 
 - [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L14921)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_context_init`](../../docs/core_catalog/bindings/number.lm2#L14921):**
 
   ```lm2
-  number\real\libbf\context_init(s := input_s; realloc_func := input_realloc_func; realloc_opaque := input_realloc_opaque)
+  number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2984,10 +2984,10 @@ Examples:
 
 - [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L16126)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_delete`](../../docs/core_catalog/bindings/number.lm2#L16126):**
 
   ```lm2
-  number\real\libbf\delete(r := input_r)
+  number\real\libbf\delete(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2998,10 +2998,10 @@ Examples:
 
 - [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L14894)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_free`](../../docs/core_catalog/bindings/number.lm2#L14894):**
 
   ```lm2
-  number\real\libbf\free(s := input_s; ptr := input_ptr)
+  number\real\libbf\free(input_s input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3012,10 +3012,10 @@ Examples:
 
 - [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L14932)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_init`](../../docs/core_catalog/bindings/number.lm2#L14932):**
 
   ```lm2
-  number\real\libbf\init(s := input_s; r := input_r)
+  number\real\libbf\init(input_s input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3028,10 +3028,10 @@ Examples:
 
   'size' должно быть != 0
 
-  **Форма вызова:**
+  **Форма вызова [`bf_malloc`](../../docs/core_catalog/bindings/number.lm2#L15013):**
 
   ```lm2
-  number\real\libbf\malloc(s := input_s; size := input_size)
+  number\real\libbf\malloc(input_s input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3042,10 +3042,10 @@ Examples:
 
 - [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L15112)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15112):**
 
   ```lm2
-  number\real\libbf\memcpy(r := input_r; a := input_a)
+  number\real\libbf\memcpy(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3058,10 +3058,10 @@ Examples:
 
   эквивалент bf_set(r, a); bf_delete(а)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_move`](../../docs/core_catalog/bindings/number.lm2#L16147):**
 
   ```lm2
-  number\real\libbf\move(r := input_r; a := input_a)
+  number\real\libbf\move(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3072,10 +3072,10 @@ Examples:
 
 - [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L14908)
 
-  **Форма вызова:**
+  **Форма вызова [`bf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14908):**
 
   ```lm2
-  number\real\libbf\realloc(s := input_s; ptr := input_ptr; size := input_size)
+  number\real\libbf\realloc(input_s input_ptr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3088,10 +3088,10 @@ Examples:
 
   верните 0, если OK, -1 если ошибка распределения
 
-  **Форма вызова:**
+  **Форма вызова [`bf_resize`](../../docs/core_catalog/bindings/number.lm2#L15039):**
 
   ```lm2
-  number\real\libbf\resize(r := input_r; len := input_len)
+  number\real\libbf\resize(input_r input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3102,10 +3102,10 @@ Examples:
 
 - [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L16156)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L16156):**
 
   ```lm2
-  number\real\libbf\bfdec_delete(r := input_r)
+  number\real\libbf\bfdec_delete(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3118,10 +3118,10 @@ Examples:
 
   десятичная с плавающей запятой
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L14944):**
 
   ```lm2
-  number\real\libbf\bfdec_init(s := input_s; r := input_r)
+  number\real\libbf\bfdec_init(input_s input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3132,10 +3132,10 @@ Examples:
 
 - [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15652)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15652):**
 
   ```lm2
-  number\real\libbf\bfdec_memcpy(r := input_r; a := input_a)
+  number\real\libbf\bfdec_memcpy(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3146,10 +3146,10 @@ Examples:
 
 - [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L16176)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L16176):**
 
   ```lm2
-  number\real\libbf\bfdec_move(r := input_r; a := input_a)
+  number\real\libbf\bfdec_move(input_r input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3160,10 +3160,10 @@ Examples:
 
 - [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L15584)
 
-  **Форма вызова:**
+  **Форма вызова [`bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L15584):**
 
   ```lm2
-  number\real\libbf\bfdec_resize(r := input_r; len := input_len)
+  number\real\libbf\bfdec_resize(input_r input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3176,10 +3176,10 @@ Examples:
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L16657):**
 
   ```lm2
-  number\real\libtomfloat\mpf_clear(a := input_a)
+  number\real\libtomfloat\mpf_clear(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3190,7 +3190,7 @@ Examples:
 
 - [`number\real\mpf_clear_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `mpf_clear_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tomfloat.h:30](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L30)
 
@@ -3200,10 +3200,10 @@ Examples:
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L16857):**
 
   ```lm2
-  number\real\libtomfloat\mpf_copy(src := input_src; dest := input_dest)
+  number\real\libtomfloat\mpf_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3216,10 +3216,10 @@ Examples:
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L16799):**
 
   ```lm2
-  number\real\libtomfloat\mpf_exch(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_exch(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3232,10 +3232,10 @@ Examples:
 
   инициализаторы
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_init`](../../docs/core_catalog/bindings/number.lm2#L16461):**
 
   ```lm2
-  number\real\libtomfloat\mpf_init(a := input_a; radix := input_radix)
+  number\real\libtomfloat\mpf_init(input_a input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3248,10 +3248,10 @@ Examples:
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L16725):**
 
   ```lm2
-  number\real\libtomfloat\mpf_init_copy(a := input_a; b := input_b)
+  number\real\libtomfloat\mpf_init_copy(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3262,7 +3262,7 @@ Examples:
 
 - [`number\real\mpf_init_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `mpf_init_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tomfloat.h:29](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L29)
 
@@ -3272,10 +3272,10 @@ Examples:
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова:**
+  **Форма вызова [`mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L16642):**
 
   ```lm2
-  number\real\libtomfloat\mpf_iterations(a := input_a)
+  number\real\libtomfloat\mpf_iterations(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

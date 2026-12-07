@@ -28,8 +28,8 @@ The selected driver is part of the fixture, not a special entry point. The root 
 
 | Style | Ordinary call after startup |
 | --- | --- |
-| Procedural | `Topological\run(graph; TopoProcedural\run)` |
-| Functional | `Topological\run(graph; TopoFunctional\run)` |
+| Procedural | `Topological\run(graph TopoProcedural\run)` |
+| Functional | `Topological\run(graph TopoFunctional\run)` |
 
 [Shared AlgorithmArray — complete body](README.md#общая-подготовка-массива), [source](examples/lmx/common/array.lm3), allocates an array and explicitly fills it using [core fill](../LMX_Fn_Receivers/src/fill.lmx). Its body is included once in the complete boundary of each style. It does not assume a zero-valued resize result and does not hide the task algorithm.
 
@@ -55,9 +55,9 @@ Topological:
         @: state (@: graph 0; int: n 0; @: degree 0; @: queue 0; int: head 0; int: tail 0)
         state\graph := graph
         state\n := length(graph)
-        state\degree := AlgorithmArray\make([]int; state\n; (0 record))
-        state\queue := FxSeqAllocate\make([]int; state\n)
-        FxApply\apply(traverse; FxOne\make(state))
+        state\degree := AlgorithmArray\make([]int, state\n, (0 record))
+        state\queue := FxSeqAllocate\make([]int, state\n)
+        FxApply\apply(traverse, FxOne\make(state))
         if: state\tail != state\n
             return: none()
         return: some(state\queue)
@@ -112,19 +112,19 @@ TopoProcedural:
             @: row state\graph[i]
             int: j 0
             while: j < length(row)
-                TopoCount\run(state; 0; row[j])
+                TopoCount\run(state, 0, row[j])
                 j += 1
             i += 1
         i := 0
         while: i < state\n
-            TopoEnqueue\run(state; i)
+            TopoEnqueue\run(state i)
             i += 1
         while: state\head < state\tail
             @: row state\graph[state\queue[state\head]]
             state\head += 1
             int: j 0
             while: j < length(row)
-                state\tail := TopoRemove\run(state; state\tail; row[j])
+                state\tail := TopoRemove\run(state, state\tail, row[j])
                 j += 1
         ---
         return: 0
@@ -141,7 +141,7 @@ TopoRow:
     return: int
     count:
         throws: copy(@foldl\throws) copy(@partial\throws)
-        return: \foldl(row; (0 record); partial(@TopoCount\run; (state)))
+        return: \foldl(row, (0 record), partial(@TopoCount\run, (state)))
 
 TopoVisit:
     @: state
@@ -152,7 +152,7 @@ TopoVisit:
             throw: Stop()
         int: vertex state\queue[state\head]
         state\head += 1
-        state\tail := \foldl(state\graph[vertex]; (state\tail record); partial(@TopoRemove\run; (state)))
+        state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@TopoRemove\run, (state)))
         return: vertex
 
 TopoFunctional:
@@ -160,9 +160,9 @@ TopoFunctional:
     return: int
     run:
         throws: copy(@map\throws) copy(@range\throws) copy(@collect\throws) copy(@partial\throws)
-        map(state\graph; partial(@TopoRow\count; (state)))
-        map(range(0; state\n); partial(@TopoEnqueue\run; (state)))
-        collect(partial(@TopoVisit\next; (state)))
+        map(state\graph, partial(@TopoRow\count, (state)))
+        map(range(0 state\n), partial(@TopoEnqueue\run, (state)))
+        collect(partial(@TopoVisit\next, (state)))
         return: 0
 ```
 
@@ -235,8 +235,8 @@ The programs in other languages were checked with a [reproducible runner](tests/
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 1579 | 88 |
-| LMX — functional | 1829 | 89 |
+| LMX — procedural | 1576 | 88 |
+| LMX — functional | 1826 | 89 |
 | Python | <span style="color:#176233"><u>333</u></span> | 15 |
 | Java | 423 | 18 |
 

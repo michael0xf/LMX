@@ -1,0 +1,204 @@
+# PREPARED REENTRY AND CLEANUP OBSERVATIONS; P0/compiler/runtime NOT_RUN.
+# Every named case is a later ordinary call after normal R0/provider setup.
+# FxAround returns a typed-record reference. Numeric success values are read
+# through ordinary dereference; callback failures retain FxCallFailure(outcome).
+# A case returns observations, not a PASS verdict for an unexecuted runtime.
+
+FxReentryBracketJournal:
+    int: demands 0
+    int: acquires 0
+    int: releases 0
+    int: actions 0
+    int: releaseTrace 0
+    int: outerAcquires 0
+    int: innerAcquires 0
+    int: outerReleases 0
+    int: innerReleases 0
+    int: outerActions 0
+    int: innerActions 0
+    int: outerResource 0
+    int: innerResource 0
+    int: innerResult 0
+    @: failure 0
+
+FxReentryBracketReset:
+    run:
+        FxReentryBracketJournal\demands := 0
+        FxReentryBracketJournal\acquires := 0
+        FxReentryBracketJournal\releases := 0
+        FxReentryBracketJournal\actions := 0
+        FxReentryBracketJournal\releaseTrace := 0
+        FxReentryBracketJournal\outerAcquires := 0
+        FxReentryBracketJournal\innerAcquires := 0
+        FxReentryBracketJournal\outerReleases := 0
+        FxReentryBracketJournal\innerReleases := 0
+        FxReentryBracketJournal\outerActions := 0
+        FxReentryBracketJournal\innerActions := 0
+        FxReentryBracketJournal\outerResource := 0
+        FxReentryBracketJournal\innerResource := 0
+        FxReentryBracketJournal\innerResult := 0
+        FxReentryBracketJournal\failure := 0
+        return
+
+FxReentryBracketAcquire:
+    return: int
+    good:
+        FxReentryBracketJournal\acquires += 1
+        return: 10
+    fail:
+        throws: ReentryAcquireFailure
+        FxReentryBracketJournal\acquires += 1
+        throw: ReentryAcquireFailure(10)
+
+FxReentryBracketAction:
+    int: resource
+    return: int
+    good:
+        FxReentryBracketJournal\actions += 1
+        return: resource + 1
+    fail:
+        throws: ReentryActionFailure
+        FxReentryBracketJournal\actions += 1
+        throw: ReentryActionFailure(resource)
+
+FxReentryBracketRelease:
+    int: resource
+    return: int
+    good:
+        FxReentryBracketJournal\releases += 1
+        FxReentryBracketJournal\releaseTrace := FxReentryBracketJournal\releaseTrace * 100 + resource
+        return: 0
+    fail:
+        throws: ReentryReleaseFailure
+        FxReentryBracketJournal\releases += 1
+        FxReentryBracketJournal\releaseTrace := FxReentryBracketJournal\releaseTrace * 100 + resource
+        throw: ReentryReleaseFailure(resource)
+
+FxReentryControlProducer:
+    @: probe
+    return: @
+    fail:
+        throws: FxTypeToken
+        probe\demands += 1
+        throw: FxTypeToken()
+
+# The model is first; one copy map retains around and its actual DATA owner.
+# probe is an ordinary observation input of this fixture's derived DATA only.
+# release is a computed DATA default, not an effectful explicit actual.
+# Its producer receives the original journal explicitly, so copying lexical
+# owners does not redirect the observed counter to a copied graph field.
+FxReentryDeferredControls:
+    @: probe
+    @: release FxReentryControlProducer\fail(probe)
+
+FxReentryDeferredAround: merge(@FxAround @FxReentryDeferredControls)
+
+FxReentryInnerAcquire:
+    return: int
+    run:
+        FxReentryBracketJournal\acquires += 1
+        FxReentryBracketJournal\innerAcquires += 1
+        return: 20
+
+FxReentryInnerAction:
+    int: resource
+    int: bias
+    return: int
+    run:
+        FxReentryBracketJournal\actions += 1
+        FxReentryBracketJournal\innerActions += 1
+        FxReentryBracketJournal\innerResource := resource
+        return: resource + bias
+
+FxReentryInnerRelease:
+    int: resource
+    return: int
+    run:
+        FxReentryBracketJournal\releases += 1
+        FxReentryBracketJournal\innerReleases += 1
+        FxReentryBracketJournal\releaseTrace := FxReentryBracketJournal\releaseTrace * 100 + resource
+        return: 0
+
+FxReentryOuterAcquire:
+    return: int
+    run:
+        throws: copy(@FxThrows\traversal)
+        FxReentryBracketJournal\acquires += 1
+        FxReentryBracketJournal\outerAcquires += 1
+        @: nested FxAround\around(@FxReentryInnerAcquire\run, @FxReentryInnerRelease\run, @FxReentryInnerAction\run, arguments := (2))
+        FxReentryBracketJournal\innerResult := \nested
+        return: 10
+
+FxReentryOuterAction:
+    int: resource
+    int: bias
+    return: int
+    run:
+        FxReentryBracketJournal\actions += 1
+        FxReentryBracketJournal\outerActions += 1
+        FxReentryBracketJournal\outerResource := resource
+        return: resource + bias
+
+FxReentryOuterRelease:
+    int: resource
+    return: int
+    run:
+        FxReentryBracketJournal\releases += 1
+        FxReentryBracketJournal\outerReleases += 1
+        FxReentryBracketJournal\releaseTrace := FxReentryBracketJournal\releaseTrace * 100 + resource
+        return: 0
+
+FxReentryBracketCases:
+    return: int
+    controlDemand:
+        throws: copy(@FxThrows\traversal)
+        FxReentryBracketReset\run()
+        FxReentryDeferredAround\around(acquire := @FxReentryBracketAcquire\good, action := @FxReentryBracketAction\good, probe := @FxReentryBracketJournal)
+        return: 0
+        catch:
+            FxTypeToken:
+                return: 1
+    ---
+    acquireFailure:
+        throws: copy(@FxThrows\traversal)
+        FxReentryBracketReset\run()
+        FxAround\around(@FxReentryBracketAcquire\fail, @FxReentryBracketRelease\good, @FxReentryBracketAction\good)
+        return: 0
+        catch:
+            @: outcome
+            FxCallFailure:
+                FxReentryBracketJournal\failure := outcome
+                return: 1
+    ---
+    actionFailure:
+        throws: copy(@FxThrows\traversal)
+        FxReentryBracketReset\run()
+        FxAround\around(@FxReentryBracketAcquire\good, @FxReentryBracketRelease\good, @FxReentryBracketAction\fail)
+        return: 0
+        catch:
+            @: outcome
+            FxCallFailure:
+                FxReentryBracketJournal\failure := outcome
+                return: 1
+    ---
+    success:
+        throws: copy(@FxThrows\traversal)
+        FxReentryBracketReset\run()
+        @: result FxAround\around(@FxReentryBracketAcquire\good, @FxReentryBracketRelease\good, @FxReentryBracketAction\good)
+        return: \result
+    releaseFailure:
+        throws: copy(@FxThrows\traversal)
+        FxReentryBracketReset\run()
+        FxAround\around(@FxReentryBracketAcquire\good, @FxReentryBracketRelease\fail, @FxReentryBracketAction\good)
+        return: 0
+        catch:
+            @: outcome
+            FxCallFailure:
+                FxReentryBracketJournal\failure := outcome
+                return: 1
+    ---
+    nestedAcquire:
+        throws: copy(@FxThrows\traversal)
+        FxReentryBracketReset\run()
+        @: result FxAround\around(@FxReentryOuterAcquire\run, @FxReentryOuterRelease\run, @FxReentryOuterAction\run, arguments := (3))
+        return: \result

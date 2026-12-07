@@ -12,6 +12,6 @@ Example:
         while: i < length(left)
             int: score 2 * left[i] + right[i] * right[i]
             if: score >= limit
-                FxSeqPush\append(out; (score record))
+                FxSeqPush\append(out, (score record))
             i += 1
         return: out

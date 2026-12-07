@@ -29,4 +29,4 @@ thunkFactory :: int -> (`->`(int))
 acceptThunk :: (`->`(int)) -> int
 curried3 :: int -> (int -> (int -> int))
 addGrouped :: (int -> int int)
-addCallForm :: `->`(int; int; int)
+addCallForm :: `->`(int int int)

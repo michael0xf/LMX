@@ -38,10 +38,10 @@
   **Результат:** Возвращает APR_ENOKEY, если парольная фраза отсутствует или пуста, или если при создании ключа произошла внутренняя ошибка. APR_ENOCIPHER, если type или режим не поддерживается конкретной серверной частью. APR_EKEYTYPE, если type ключа неизвестен. APR_EPADDING, если заполнение было запрошено, но не поддерживается.
   APR_ENOTIMPL, если не реализовано.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_crypto_passphrase`](../../docs/core_catalog/bindings/crypto.lm2#L275):**
 
   ```lm2
-  crypto\apr_util\crypto_passphrase(key := input_key; ivSize := input_ivSize; pass := input_pass; passLen := input_passLen; salt := input_salt; saltLen := input_saltLen; type := input_type; mode := input_mode; doPad := input_doPad; iterations := input_iterations; f := input_f; p := input_p)
+  crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,10 +54,10 @@
 
   С помощью этой function не забудьте сохранить все parameter, включая идентификатор алгоритма, чтобы получить детерминированный результат. Определения crypto_pwhash_*, включая crypto_pwhash_ALG_DEFAULT, могут измениться.
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L4667):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash(out := input_out; outlen := input_outlen; passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; opslimit := input_opslimit; memlimit := input_memlimit; alg := input_alg)
+  crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,7 +68,7 @@
 
 - [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6211)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6211):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_default()
@@ -82,7 +82,7 @@
 
 - [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7285)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7285):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_bytes_max()
@@ -96,7 +96,7 @@
 
 - [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7290)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7290):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_bytes_min()
@@ -110,7 +110,7 @@
 
 - [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7295)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7295):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_interactive()
@@ -124,7 +124,7 @@
 
 - [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7300)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7300):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_max()
@@ -138,7 +138,7 @@
 
 - [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7305)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7305):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_min()
@@ -152,7 +152,7 @@
 
 - [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7310)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7310):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_moderate()
@@ -166,7 +166,7 @@
 
 - [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7315)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7315):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_sensitive()
@@ -180,7 +180,7 @@
 
 - [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7320)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7320):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_interactive()
@@ -194,7 +194,7 @@
 
 - [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7325)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7325):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_max()
@@ -208,7 +208,7 @@
 
 - [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7330)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7330):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_min()
@@ -222,7 +222,7 @@
 
 - [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7335)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7335):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_moderate()
@@ -236,7 +236,7 @@
 
 - [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7340)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7340):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_sensitive()
@@ -250,7 +250,7 @@
 
 - [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_passwd_max()
@@ -264,7 +264,7 @@
 
 - [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_passwd_min()
@@ -278,7 +278,7 @@
 
 - [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6110)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6110):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_primitive()
@@ -292,7 +292,7 @@
 
 - [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7355)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7355):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_saltbytes()
@@ -308,10 +308,10 @@
 
   Выходная string уже содержит все необходимые parameter, включая идентификатор алгоритма. string — это все, что необходимо сохранить для проверки пароля.
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2258):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -322,10 +322,10 @@
 
 - [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2238)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2238):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_alg(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit; alg := input_alg)
+  crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -336,10 +336,10 @@
 
 - [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2347)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2347):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_needs_rehash(str := input_str; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -350,10 +350,10 @@
 
 - [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2382)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2382):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_verify(str := input_str; passwd := input_passwd; passwdlen := input_passwdlen)
+  crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -364,7 +364,7 @@
 
 - [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7430)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7430):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_strbytes()
@@ -378,7 +378,7 @@
 
 - [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6120)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6120):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_strprefix()
@@ -403,10 +403,10 @@
 
 - [`crypto\crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L24146)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L24146):**
 
   ```lm2
-  crypto\monocypher\crypto_argon2(hash := input_hash; hash_size := input_hash_size; work_area := input_work_area; config := input_config; inputs := input_inputs; extras := input_extras)
+  crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -417,7 +417,7 @@
 
 - [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6201)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6201):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_argon2i13()
@@ -431,7 +431,7 @@
 
 - [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6206)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6206):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_argon2id13()
@@ -445,10 +445,10 @@
 
 - [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L4679)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L4679):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i(out := input_out; outlen := input_outlen; passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; opslimit := input_opslimit; memlimit := input_memlimit; alg := input_alg)
+  crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -459,7 +459,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6216)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6216):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
@@ -473,7 +473,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
@@ -487,7 +487,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
@@ -501,7 +501,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7135)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7135):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
@@ -515,7 +515,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7140)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7140):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
@@ -529,7 +529,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7145)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7145):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
@@ -543,7 +543,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7150)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7150):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
@@ -557,7 +557,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7155)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7155):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
@@ -571,7 +571,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7160)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7160):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
@@ -585,7 +585,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7165)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7165):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
@@ -599,7 +599,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7170)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7170):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
@@ -613,7 +613,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7175)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7175):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
@@ -627,7 +627,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7180)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7180):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
@@ -641,7 +641,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7185)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7185):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
@@ -655,7 +655,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7190)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7190):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
@@ -669,7 +669,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
@@ -683,10 +683,10 @@
 
 - [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2276)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2276):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,10 +697,10 @@
 
 - [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2326)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2326):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(str := input_str; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,10 +711,10 @@
 
 - [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2361)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2361):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str_verify(str := input_str; passwd := input_passwd; passwdlen := input_passwdlen)
+  crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,7 +725,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_strbytes()
@@ -739,7 +739,7 @@
 
 - [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6100)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6100):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_strprefix()
@@ -753,10 +753,10 @@
 
 - [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L4691)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L4691):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id(out := input_out; outlen := input_outlen; passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; opslimit := input_opslimit; memlimit := input_memlimit; alg := input_alg)
+  crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -767,7 +767,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6221)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6221):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
@@ -781,7 +781,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7205)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7205):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
@@ -795,7 +795,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7210)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7210):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
@@ -809,7 +809,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7215)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7215):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
@@ -823,7 +823,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7220)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7220):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
@@ -837,7 +837,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7225)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7225):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
@@ -851,7 +851,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7230)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7230):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
@@ -865,7 +865,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7235)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7235):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
@@ -879,7 +879,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7240)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7240):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
@@ -893,7 +893,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7245)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7245):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
@@ -907,7 +907,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7250)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7250):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
@@ -921,7 +921,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7255)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7255):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
@@ -935,7 +935,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7260)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7260):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
@@ -949,7 +949,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7265)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7265):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
@@ -963,7 +963,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7270)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7270):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
@@ -977,7 +977,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
@@ -991,10 +991,10 @@
 
 - [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2294)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2294):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,10 +1005,10 @@
 
 - [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2333)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2333):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(str := input_str; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1019,10 +1019,10 @@
 
 - [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2368)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2368):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str_verify(str := input_str; passwd := input_passwd; passwdlen := input_passwdlen)
+  crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,7 +1033,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_strbytes()
@@ -1047,7 +1047,7 @@
 
 - [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6105)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6105):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_strprefix()
@@ -1073,7 +1073,7 @@
 
 - [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6920)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6920):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_bytes_max()
@@ -1087,7 +1087,7 @@
 
 - [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6925)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6925):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_bytes_min()
@@ -1101,7 +1101,7 @@
 
 - [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_contextbytes()
@@ -1115,10 +1115,10 @@
 
 - [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4619)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4619):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_derive_from_key(subkey := input_subkey; subkey_len := input_subkey_len; subkey_id := input_subkey_id; ctx := input_ctx; key := input_key)
+  crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1129,7 +1129,7 @@
 
 - [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_keybytes()
@@ -1143,7 +1143,7 @@
 
 - [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6940)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6940):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_bytes_max()
@@ -1157,7 +1157,7 @@
 
 - [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6945)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6945):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_bytes_min()
@@ -1171,7 +1171,7 @@
 
 - [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6950)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6950):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_contextbytes()
@@ -1185,10 +1185,10 @@
 
 - [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4601)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4601):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_derive_from_key(subkey := input_subkey; subkey_len := input_subkey_len; subkey_id := input_subkey_id; ctx := input_ctx; key := input_key)
+  crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1199,7 +1199,7 @@
 
 - [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6995)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6995):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_keybytes()
@@ -1213,10 +1213,10 @@
 
 - [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2028)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2028):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_keygen(k := input_k)
+  crypto\libsodium\crypto_kdf_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1227,7 +1227,7 @@
 
 - [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6080)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6080):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_primitive()
@@ -1250,10 +1250,10 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21788):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_abort(operation := input_operation)
+  crypto\mbedtls\psa_key_derivation_abort(input_operation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1273,10 +1273,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L11918):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_get_capacity(operation := input_operation; capacity := input_capacity)
+  crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1299,10 +1299,10 @@
   #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19893):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_bytes(operation := input_operation; step := input_step; data := input_data; data_length := input_data_length)
+  crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1325,10 +1325,10 @@
   #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19940):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_integer(operation := input_operation; step := input_step; value := input_value)
+  crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1354,10 +1354,10 @@
   #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19918):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_key(operation := input_operation; step := input_step; key := input_key)
+  crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1383,10 +1383,10 @@
   #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого соглашения о ключах `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19869):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_key_agreement(operation := input_operation; step := input_step; private_key := input_private_key; peer_key := input_peer_key; peer_key_length := input_peer_key_length)
+  crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1399,7 +1399,7 @@
 
   Возвращает начальное значение для object операции получения ключа.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20719):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_operation_init()
@@ -1427,10 +1427,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19990):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_bytes(operation := input_operation; output := input_output; output_length := input_output_length)
+  crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1465,10 +1465,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L11842):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key(attributes := input_attributes; operation := input_operation; key := input_key)
+  crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1503,10 +1503,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11769):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key_custom(attributes := input_attributes; operation := input_operation; custom := input_custom; custom_data := input_custom_data; custom_data_length := input_custom_data_length; key := input_key)
+  crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1541,10 +1541,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11809):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key_ext(attributes := input_attributes; operation := input_operation; params := input_params; params_data_length := input_params_data_length; key := input_key)
+  crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1565,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L20009):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_set_capacity(operation := input_operation; capacity := input_capacity)
+  crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1592,10 +1592,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19836):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_setup(operation := input_operation; alg := input_alg)
+  crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1631,6 +1631,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19815):**
+
+  ```lm2
+  crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [crypto.h:3960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3960) · [crypto.h:4013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4013)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5dc65b22fecd9d95).
@@ -1653,10 +1661,10 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19968):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_verify_key(operation := input_operation; expected := input_expected)
+  crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1679,7 +1687,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6955)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6955):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
@@ -1693,7 +1701,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6960)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6960):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
@@ -1707,10 +1715,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4522)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4522):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_expand(out := input_out; out_len := input_out_len; ctx := input_ctx; ctx_len := input_ctx_len; prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,10 +1729,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4851)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4851):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract(prk := input_prk; salt := input_salt; salt_len := input_salt_len; ikm := input_ikm; ikm_len := input_ikm_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,10 +1743,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5498)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5498):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(state := input_state; prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1757,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5486)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5486):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(state := input_state; salt := input_salt; salt_len := input_salt_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1763,10 +1771,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5473)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5473):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(state := input_state; ikm := input_ikm; ikm_len := input_ikm_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1777,7 +1785,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6965)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6965):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
@@ -1791,10 +1799,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2037)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2037):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1805,7 +1813,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
@@ -1819,7 +1827,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6975)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6975):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
@@ -1833,7 +1841,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6980)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6980):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
@@ -1847,10 +1855,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4583)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4583):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_expand(out := input_out; out_len := input_out_len; ctx := input_ctx; ctx_len := input_ctx_len; prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1861,10 +1869,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4869)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4869):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract(prk := input_prk; salt := input_salt; salt_len := input_salt_len; ikm := input_ikm; ikm_len := input_ikm_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1875,10 +1883,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5537)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5537):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(state := input_state; prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1889,10 +1897,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5525)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5525):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(state := input_state; salt := input_salt; salt_len := input_salt_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1903,10 +1911,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5512)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5512):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(state := input_state; ikm := input_ikm; ikm_len := input_ikm_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1917,7 +1925,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
@@ -1931,10 +1939,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2046)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2046):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1945,7 +1953,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6990)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6990):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
@@ -1959,10 +1967,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L24169)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L24169):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hkdf(okm := input_okm; okm_size := input_okm_size; ikm := input_ikm; ikm_size := input_ikm_size; salt := input_salt; salt_size := input_salt_size; info := input_info; info_size := input_info_size)
+  crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +1981,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L24221)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L24221):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hkdf_expand(okm := input_okm; okm_size := input_okm_size; prk := input_prk; prk_size := input_prk_size; info := input_info; info_size := input_info_size)
+  crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1993,10 +2001,10 @@ Extract получает промежуточный ключ, expand строи�
   #MBEDTLS_ERR_HKDF_BAD_INPUT_DATA, если parameter недействительны.
   Ошибка MBEDTLS_ERR_MD_* для ошибок, возвращаемых базовым слоем MD.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L11038):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf(md := input_md; salt := input_salt; salt_len := input_salt_len; ikm := input_ikm; ikm_len := input_ikm_len; info := input_info; info_len := input_info_len; okm := input_okm; okm_len := input_okm_len)
+  crypto\mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2013,10 +2021,10 @@ Extract получает промежуточный ключ, expand строи�
   #MBEDTLS_ERR_HKDF_BAD_INPUT_DATA, если parameter недействительны.
   Ошибка MBEDTLS_ERR_MD_* для ошибок, возвращаемых базовым слоем MD.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L11005):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf_expand(md := input_md; prk := input_prk; prk_len := input_prk_len; info := input_info; info_len := input_info_len; okm := input_okm; okm_len := input_okm_len)
+  crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2033,10 +2041,10 @@ Extract получает промежуточный ключ, expand строи�
   #MBEDTLS_ERR_HKDF_BAD_INPUT_DATA, если parameter недействительны.
   Ошибка MBEDTLS_ERR_MD_* для ошибок, возвращаемых базовым слоем MD.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L11084):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf_extract(md := input_md; salt := input_salt; salt_len := input_salt_len; ikm := input_ikm; ikm_len := input_ikm_len; prk := input_prk)
+  crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2057,10 +2065,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4713)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4713):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(out := input_out; outlen := input_outlen; passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2071,7 +2079,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7360)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7360):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
@@ -2085,7 +2093,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7365)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7365):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
@@ -2099,10 +2107,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2435)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2435):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; saltlen := input_saltlen; N := input_N; r := input_r; p := input_p; buf := input_buf; buflen := input_buflen)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2113,7 +2121,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7370)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7370):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
@@ -2127,7 +2135,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7375)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7375):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
@@ -2141,7 +2149,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7380)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7380):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
@@ -2155,7 +2163,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
@@ -2169,7 +2177,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7390)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7390):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
@@ -2183,7 +2191,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7395)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7395):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
@@ -2197,7 +2205,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7400)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7400):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
@@ -2211,7 +2219,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7405)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7405):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
@@ -2225,7 +2233,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
@@ -2239,7 +2247,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
@@ -2253,7 +2261,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7420)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7420):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
@@ -2267,10 +2275,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2312)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2312):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2281,10 +2289,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2340)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2340):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(str := input_str; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2295,10 +2303,10 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2375)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2375):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(str := input_str; passwd := input_passwd; passwdlen := input_passwdlen)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2309,7 +2317,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7425)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7425):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
@@ -2323,7 +2331,7 @@ Extract получает промежуточный ключ, expand строи�
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6115)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6115):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
@@ -2355,10 +2363,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0`, если context готов к использованию.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L9319):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_check(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2374,10 +2382,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L16166):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_derive_secret(ctx := input_ctx; buf := input_buf; len := input_len; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2390,10 +2398,10 @@ Extract получает промежуточный ключ, expand строи�
 
   Это очищает context ECJPAKE и освобождает любую встроенную structure данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L21198):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2406,10 +2414,10 @@ Extract получает промежуточный ключ, expand строи�
 
   Инициализируйте context ECJPAKE.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L21204):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2425,10 +2433,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16129):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_read_round_one(ctx := input_ctx; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2444,10 +2452,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16140):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_read_round_two(ctx := input_ctx; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2462,10 +2470,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10175):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_ecjpake_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2481,10 +2489,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если `point_format` недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L16254):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_set_point_format(ctx := input_ctx; point_format := input_point_format)
+  crypto\mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2500,10 +2508,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16239):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_setup(ctx := input_ctx; role := input_role; hash := input_hash; curve := input_curve; secret := input_secret; len := input_len)
+  crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2519,10 +2527,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16182):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_round_one(ctx := input_ctx; buf := input_buf; len := input_len; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2538,10 +2546,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16198):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_round_two(ctx := input_ctx; buf := input_buf; len := input_len; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2557,10 +2565,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L16214):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_shared_key(ctx := input_ctx; buf := input_buf; len := input_len; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2577,10 +2585,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE
   Cipher_suite  еще не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L11611):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(inputs := input_inputs; cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2596,10 +2604,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_BAD_STATE Пароль еще не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L11561):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_password(inputs := input_inputs; buffer := input_buffer; buffer_size := input_buffer_size; buffer_length := input_buffer_length)
+  crypto\mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2615,10 +2623,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_BAD_STATE Пароль еще не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L11517):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_password_len(inputs := input_inputs; password_len := input_password_len)
+  crypto\mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2635,10 +2643,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Идентификатор узла еще не установлен.
   #PSA_ERROR_BUFFER_TOO_SMALL Размер `peer_id` слишком мал.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L11579):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_peer(inputs := input_inputs; peer_id := input_peer_id; peer_id_size := input_peer_id_size; peer_id_length := input_peer_id_length)
+  crypto\mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2654,10 +2662,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_BAD_STATE Идентификатор узла еще не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L11530):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs := input_inputs; peer_len := input_peer_len)
+  crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2674,10 +2682,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Идентификатор пользователя еще не установлен.
   #PSA_ERROR_BUFFER_TOO_SMALL Размер `user_id` слишком мал.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L11597):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_user(inputs := input_inputs; user_id := input_user_id; user_id_size := input_user_id_size; user_id_len := input_user_id_len)
+  crypto\mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2693,10 +2701,10 @@ Extract получает промежуточный ключ, expand строи�
   **Результат:** #PSA_SUCCESS Успех.
   #PSA_ERROR_BAD_STATE Идентификатор пользователя еще не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L11543):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_user_len(inputs := input_inputs; user_len := input_user_len)
+  crypto\mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2715,10 +2723,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21826):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_abort(operation := input_operation)
+  crypto\mbedtls\psa_pake_abort(input_operation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2731,7 +2739,7 @@ Extract получает промежуточный ключ, expand строи�
 
   Возвращает начальное значение для object набора шифров PAKE.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20737):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cipher_suite_init()
@@ -2749,10 +2757,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** Алгоритм PAKE хранится в structure набора шифров.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9715):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_algorithm(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2767,10 +2775,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** Примитивный битовый размер PAKE хранится в structure набора шифров.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9756):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_bits(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2785,10 +2793,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** Семейство PAKE хранится в structure набора шифров.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L9734):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_family(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2803,10 +2811,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** Алгоритм хеширования хранится в structure набора шифров. return value — 0, если PAKE не параметризован алгоритмом хеширования или если алгоритм хеширования не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9723):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_hash(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2821,10 +2829,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** Примитив, хранящийся в structure набора шифров.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L9745):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_primitive(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2837,10 +2845,10 @@ Extract получает промежуточный ключ, expand строи�
 
   Объявите алгоритм PAKE для набора шифров.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20132):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_algorithm(cipher_suite := input_cipher_suite; algorithm := input_algorithm)
+  crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2853,10 +2861,10 @@ Extract получает промежуточный ключ, expand строи�
 
   Объявите алгоритм хеширования для набора шифров PAKE.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20144):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_hash(cipher_suite := input_cipher_suite; hash := input_hash)
+  crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2869,10 +2877,10 @@ Extract получает промежуточный ключ, expand строи�
 
   Объявите примитив для набора шифров PAKE.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L20157):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_primitive(cipher_suite := input_cipher_suite; primitive := input_primitive)
+  crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2898,10 +2906,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Состояние операции PAKE недопустимо (оно должно быть активным, но помимо этого допустимость зависит от алгоритма), или библиотека не была ранее инициализирована с помощью psa_crypto_init(), или состояние `output` недопустимо для шага #PSA_KEY_DERIVATION_INPUT_SECRET. Это может произойти, если шаг не по порядку или приложение уже выполнило этот шаг и его нельзя повторить.
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L20354):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_get_implicit_key(operation := input_operation; output := input_output)
+  crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2927,10 +2935,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и полностью настроенным, и этот вызов должен соответствовать требованиям алгоритма для порядка шагов ввода и вывода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L20301):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_input(operation := input_operation; step := input_step; input := input_input; input_length := input_input_length)
+  crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2943,7 +2951,7 @@ Extract получает промежуточный ключ, expand строи�
 
   Возвращает начальное значение для object операции PAKE.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20746):**
 
   ```lm2
   crypto\mbedtls\psa_pake_operation_init()
@@ -2973,10 +2981,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и полностью настроенным, и этот вызов должен соответствовать требованиям алгоритма для порядка шагов ввода и вывода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L20330):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_output(operation := input_operation; step := input_step; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3003,10 +3011,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть установлено), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L20253):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_password_key(operation := input_operation; password := input_password)
+  crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3028,10 +3036,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Вызов psa_pake_set_peer() недопустим для алгоритма `operation`, состояние операции недопустимо или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L20204):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_peer(operation := input_operation; peer_id := input_peer_id; peer_id_len := input_peer_id_len)
+  crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3052,10 +3060,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L20275):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_role(operation := input_operation; role := input_role)
+  crypto\mbedtls\psa_pake_set_role(input_operation input_role)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3077,10 +3085,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L20226):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_user(operation := input_operation; user_id := input_user_id; user_id_len := input_user_id_len)
+  crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3101,10 +3109,10 @@ Extract получает промежуточный ключ, expand строи�
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20180):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_setup(operation := input_operation; cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3131,10 +3139,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10499):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(oid := input_oid; md_alg := input_md_alg; cipher_alg := input_cipher_alg)
+  crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3149,10 +3157,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или ошибка type MD, BIGNUM .
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L12210):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_derivation(data := input_data; datalen := input_datalen; pwd := input_pwd; pwdlen := input_pwdlen; salt := input_salt; saltlen := input_saltlen; mbedtls_md := input_mbedtls_md; id := input_id; iterations := input_iterations)
+  crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3167,10 +3175,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L14409):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_pbe(pbe_params := input_pbe_params; mode := input_mode; cipher_type := input_cipher_type; md_type := input_md_type; pwd := input_pwd; pwdlen := input_pwdlen; data := input_data; len := input_len; output := input_output)
+  crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3185,10 +3193,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14444):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_pbe_ext(pbe_params := input_pbe_params; mode := input_mode; cipher_type := input_cipher_type; md_type := input_md_type; pwd := input_pwd; pwdlen := input_pwdlen; data := input_data; len := input_len; output := input_output; output_size := input_output_size; output_len := input_output_len)
+  crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3203,10 +3211,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX в случае неудачной проверки.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L10469):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbes2(pbe_params := input_pbe_params; mode := input_mode; pwd := input_pwd; pwdlen := input_pwdlen; data := input_data; datalen := input_datalen; output := input_output)
+  crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3221,10 +3229,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX в случае сбоя анализа или расшифровки.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10443):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(pbe_params := input_pbe_params; mode := input_mode; pwd := input_pwd; pwdlen := input_pwdlen; data := input_data; datalen := input_datalen; output := input_output; output_size := input_output_size; output_len := input_output_len)
+  crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3239,10 +3247,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX в случае неудачной проверки.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L17351):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(ctx := input_ctx; password := input_password; plen := input_plen; salt := input_salt; slen := input_slen; iteration_count := input_iteration_count; key_length := input_key_length; output := input_output)
+  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3257,10 +3265,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или код MBEDTLS_ERR_XXX в случае неудачной проверки.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12981):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(md_type := input_md_type; password := input_password; plen := input_plen; salt := input_salt; slen := input_slen; iteration_count := input_iteration_count; key_length := input_key_length; output := input_output)
+  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3275,10 +3283,10 @@ Extract получает промежуточный ключ, expand строи�
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10231):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

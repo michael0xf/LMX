@@ -45,7 +45,7 @@ shape/strides как **host service data** уже подготовленного
 | --- | --- |
 | `sys\typeof(array)` | Фактический Array TYPE. |
 | `sys\typeof(pointer)` | TYPE указателя; не фактический TYPE его цели. |
-| `ArrayActualType\get(port; pointer)` | Предлагаемый запрос фактического TYPE допущенного Array по адресу его value. |
+| `ArrayActualType\get(port pointer)` | Предлагаемый запрос фактического TYPE допущенного Array по адресу его value. |
 | `sys\descriptor(actualType)` | То же каноническое неизменяемое описание. |
 | `sys\descriptor(array)` | Три живых адреса полей экземпляра parent/length/storage. |
 | `FxKernel\arrayInfo(...).arrayType` | Требование для нового **линейного unconstrained результата** с полным типом элемента, а не исходная геометрия Array. |

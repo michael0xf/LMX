@@ -9,7 +9,7 @@ C99CallbackAdapters_graphics_libspng:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_calloc_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_libspng\capi_e93e899e2f14a863; sourceId := "capi_e93e899e2f14a863"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_calloc_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_libspng\capi_e93e899e2f14a863, sourceId := "capi_e93e899e2f14a863", context := context, owner := owner, lifetime := lifetime)
         ---
         spng_free_fn:
             @C99Signatures_graphics_libspng\Callbacks\spng_free_fn: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_graphics_libspng:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_free_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_libspng\capi_ee63a620d61ac025; sourceId := "capi_ee63a620d61ac025"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_free_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_libspng\capi_ee63a620d61ac025, sourceId := "capi_ee63a620d61ac025", context := context, owner := owner, lifetime := lifetime)
         ---
         spng_malloc_fn:
             @C99Signatures_graphics_libspng\Callbacks\spng_malloc_fn: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_graphics_libspng:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_malloc_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_libspng\capi_874754d2c605e3bc; sourceId := "capi_874754d2c605e3bc"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_malloc_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_libspng\capi_874754d2c605e3bc, sourceId := "capi_874754d2c605e3bc", context := context, owner := owner, lifetime := lifetime)
         ---
         spng_read_fn:
             @C99Signatures_graphics_libspng\Callbacks\spng_read_fn: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_graphics_libspng:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_read_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_libspng\capi_b6f6e86da6375714; sourceId := "capi_b6f6e86da6375714"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_read_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_libspng\capi_b6f6e86da6375714, sourceId := "capi_b6f6e86da6375714", context := context, owner := owner, lifetime := lifetime)
         ---
         spng_realloc_fn:
             @C99Signatures_graphics_libspng\Callbacks\spng_realloc_fn: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_graphics_libspng:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_realloc_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_libspng\capi_fb0346a525715b2e; sourceId := "capi_fb0346a525715b2e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_realloc_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_libspng\capi_fb0346a525715b2e, sourceId := "capi_fb0346a525715b2e", context := context, owner := owner, lifetime := lifetime)
         ---
         spng_rw_fn:
             @C99Signatures_graphics_libspng\Callbacks\spng_rw_fn: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_graphics_libspng:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_rw_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_libspng\capi_221f5f315ddf5aa9; sourceId := "capi_221f5f315ddf5aa9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_rw_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_libspng\capi_221f5f315ddf5aa9, sourceId := "capi_221f5f315ddf5aa9", context := context, owner := owner, lifetime := lifetime)
         ---
         spng_write_fn:
             @C99Signatures_graphics_libspng\Callbacks\spng_write_fn: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_graphics_libspng:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_write_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_libspng\capi_d0b5ee9e2996eec2; sourceId := "capi_d0b5ee9e2996eec2"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_libspng\Callbacks\spng_write_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_libspng\capi_d0b5ee9e2996eec2, sourceId := "capi_d0b5ee9e2996eec2", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_graphics_libspng:
     Callbacks:

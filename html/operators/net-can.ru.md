@@ -31,10 +31,10 @@ CAN передаёт короткие кадры с идентификатора
 
   True, если обработка прошла успешно, и false, если какой-либо из argument недействителен. О других сбоях сообщают счетчики. Эту function не следует вызывать из callback. callback подписки могут выполняться синхронно до возврата этой function. lifetime can_data может закончиться после возврата этой function. Доминирующими затратами в устойчивом состоянии являются поиск по подписке/сеансу во время регистрации; memory RX выделяется только тогда, когда требуется новое состояние, а владение payload нескольких frame передается через источник.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1159):**
 
   ```lm2
-  net\can\libcanard\canard_ingest_frame(self := input_self; timestamp := input_timestamp; iface_index := input_iface_index; extended_can_id := input_extended_can_id; can_data := input_can_data)
+  net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,10 +54,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Его можно вызвать после инициализации, чтобы вручную назначить нужный узел — ID. Это не отключает мониторинг занятости/столкновений; назначенный ID будет изменен, если будет обнаружено столкновение. Начатые многокадровые продолжения TX отменяются, а реконфигурация фильтра запланирована на следующий canard_poll(). Анонимный узел ID не разрешен. Ноль подходит только в том случае, если не требуется совместимость с устаревшим протоколом. Возвращает false, если какой-либо из argument недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1294):**
 
   ```lm2
-  net\can\libcanard\canard_set_node_id(self := input_self; node_id := input_node_id)
+  net\can\libcanard\canard_set_node_id(input_self input_node_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,10 +81,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Приложение должно уничтожить все подписки, прежде чем вызывать это (это утверждается). Приложение также должно освободить все сохраненные представления frame TX, прежде чем вызывать это. queue TX будет очищена автоматически, если она не пуста.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L887):**
 
   ```lm2
-  net\can\libcanard\canard_destroy(self := input_self)
+  net\can\libcanard\canard_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -110,10 +110,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Возвращает установленную подписку, если она найдена, в противном случае NULL. Недопустимые значения типа также возвращают NULL. Сложность — это время регистрации в наборе подписок запрошенного типа.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1372):**
 
   ```lm2
-  net\can\libcanard\canard_find_subscription(self := input_self; kind := input_kind; port_id := input_port_id)
+  net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,10 +126,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Возвращает растровое изображение интерфейсов, ожидающих передачи. Это полезно для мультиплексирования IO.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L920):**
 
   ```lm2
-  net\can\libcanard\canard_pending_ifaces(self := input_self)
+  net\can\libcanard\canard_pending_ifaces(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -142,10 +142,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Это необходимо периодически вызывать, чтобы обеспечить живость. function должна вызываться как можно скорее, как только любой из интерфейсов, для которых имеются ожидающие исходящие передачи, станет доступным для записи, и не реже, чем раз в несколько миллисекунд. Частота вызовов определяет разрешение обработки крайнего срока. Работа пропорциональна истекшей/ожидающей работе TX; грязные фильтры RX могут привести к увеличению единовременной платы в зависимости от подписки. Здесь также предпринимаются попытки отложенной реконфигурации аппаратного фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1307):**
 
   ```lm2
-  net\can\libcanard\canard_poll(self := input_self; tx_ready_iface_bitmap := input_tx_ready_iface_bitmap)
+  net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +156,10 @@ CAN передаёт короткие кадры с идентификатора
 
 - [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1206)
 
-  **Форма вызова:**
+  **Форма вызова [`canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1206):**
 
   ```lm2
-  net\can\libcanard\canard_publish_13b(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; subject_id := input_subject_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -172,10 +172,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Поставьте в очередь передачу сообщений на указанных интерфейсах. Используйте CANARD_IFACE_BITMAP_ALL для отправки на все интерфейсы. Bitmap объединяется побитовой операцией AND с доступными интерфейсами узла, установленными в init; передача, нацеленная на отсутствие доступного интерфейса, нигде не ставится в очередь, и возвращается false. Порядок сообщений, наблюдаемый на шине, гарантируется для каждого субъекта до тех пор, пока приоритет более поздних сообщений не выше (в численном отношении не ниже), чем у более ранних сообщений. context передается в function vtable tx().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1222):**
 
   ```lm2
-  net\can\libcanard\canard_publish_16b(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; subject_id := input_subject_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -188,10 +188,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Выпустите frame TX, сохраненный ранее. self должен владеть базовым ресурсом tx_frame. Это не применимо к представлениям payload RX.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1017):**
 
   ```lm2
-  net\can\libcanard\canard_refcount_dec(self := input_self; obj := input_obj)
+  net\can\libcanard\canard_refcount_dec(input_self input_obj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -204,10 +204,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Сохраните представление frame TX, полученное из tx(), чтобы оно могло пережить callback и запись в queue TX. Сохраненное представление должно быть освобождено до вызова canard_destroy() на instance-владельце. Это не применимо к представлениям payload RX.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L899):**
 
   ```lm2
-  net\can\libcanard\canard_refcount_inc(obj := input_obj)
+  net\can\libcanard\canard_refcount_inc(input_obj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +220,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Поставить запрос на обслуживание на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_request`](../../docs/core_catalog/bindings/net.lm2#L1004):**
 
   ```lm2
-  net\can\libcanard\canard_request(self := input_self; deadline := input_deadline; priority := input_priority; service_id := input_service_id; server_node_id := input_server_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,10 +236,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Поставить в очередь ответ службы на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_respond`](../../docs/core_catalog/bindings/net.lm2#L979):**
 
   ```lm2
-  net\can\libcanard\canard_respond(self := input_self; deadline := input_deadline; priority := input_priority; service_id := input_service_id; client_node_id := input_client_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -250,10 +250,10 @@ CAN передаёт короткие кадры с идентификатора
 
 - [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1265)
 
-  **Форма вызова:**
+  **Форма вызова [`canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1265):**
 
   ```lm2
-  net\can\libcanard\canard_subscribe_13b(self := input_self; subscription := input_subscription; subject_id := input_subject_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,10 +266,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Зарегистрируйте новую подписку на тему с 13-bit или 16-bit ID. На каждую тему может быть не более одной подписки — ID под каждый размер ID; Идентификаторы разных размеров не конфликтуют. instance подписки нельзя перемещать во время использования.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1278):**
 
   ```lm2
-  net\can\libcanard\canard_subscribe_16b(self := input_self; subscription := input_subscription; subject_id := input_subject_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,10 +282,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Одноадресные передачи в Cyphal/can v1.1 должны моделироваться как запросы к сервису-ID 511,  с array элементов 128 счетчиков передачи-ID, по одному на каждый удаленный компьютер. Для удовлетворения требований дедупликации требуется некоторый большой ненулевой timeout передачи-ID. Это выходит за рамки данной библиотеки, поэтому здесь не реализовано. Для каждой услуги может быть не более одной подписки по запросу — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1246):**
 
   ```lm2
-  net\can\libcanard\canard_subscribe_request(self := input_self; subscription := input_subscription; service_id := input_service_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,10 +298,10 @@ CAN передаёт короткие кадры с идентификатора
 
   На каждую услугу может быть не более одной подписки на ответ — ID. Передачи ответов обязательно имеют нулевое timeout передачи — ID: https://github.com/OpenCyphal/libcanard/issues/247. Обновления подписки записываются во время журнала; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L953):**
 
   ```lm2
-  net\can\libcanard\canard_subscribe_response(self := input_self; subscription := input_subscription; service_id := input_service_id; extent := input_extent; vtable := input_vtable)
+  net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,10 +314,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Это можно использовать для отмены всех видов подписок, в т.ч. v0. Сложность зависит от времени регистрации в наборе подписок плюс линейно от количества принадлежащих ему удаленных сеансов.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1085):**
 
   ```lm2
-  net\can\libcanard\canard_unsubscribe(self := input_self; subscription := input_subscription)
+  net\can\libcanard\canard_unsubscribe(input_self input_subscription)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Вычисляет контрольную сумму CRC-16/CCITT-FALSE  signature datatype в byte order с прямым byte order. Это значение затем используется для заполнения передачи CRC для передач UAVCAN v0 и DroneCAN.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L932):**
 
   ```lm2
-  net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(data_type_signature := input_data_type_signature)
+  net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,10 +346,10 @@ CAN передаёт короткие кадры с идентификатора
 
   --------------------------------- UAVCAN v0 и устаревшая совместимость DroneCAN API ---------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1137):**
 
   ```lm2
-  net\can\libcanard\canard_v0_publish(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Поставьте в очередь запрос на обслуживание устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1072):**
 
   ```lm2
-  net\can\libcanard\canard_v0_request(self := input_self; deadline := input_deadline; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; server_node_id := input_server_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -378,10 +378,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Поставьте в очередь ответ службы устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1045):**
 
   ```lm2
-  net\can\libcanard\canard_v0_respond(self := input_self; deadline := input_deadline; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; client_node_id := input_client_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+  net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,10 +394,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Зарегистрируйте подписку на сообщения устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b(). Анонимные сообщения v0 содержат только младшие bit datatype 2 ID, поэтому их может принимать только data_type_id в [0,3] .
 
-  **Форма вызова:**
+  **Форма вызова [`canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1332):**
 
   ```lm2
-  net\can\libcanard\canard_v0_subscribe(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,10 +410,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Зарегистрируйте подписку на запрос устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1356):**
 
   ```lm2
-  net\can\libcanard\canard_v0_subscribe_request(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+  net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@ CAN передаёт короткие кадры с идентификатора
 
   Зарегистрируйте подписку на ответ устаревшей версии 0. Передачи ответов обязательно имеют нулевой timeout передачи — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова:**
+  **Форма вызова [`canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1182):**
 
   ```lm2
-  net\can\libcanard\canard_v0_subscribe_response(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; vtable := input_vtable)
+  net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -451,7 +451,7 @@ Examples:
         c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: data_type_signature
         return: c.uint16_t
         run:
-            return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature := data_type_signature)
+            return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature)
 ```
 
 Нативные входы этого примера:
@@ -474,10 +474,10 @@ Examples:
 
 - [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L909)
 
-  **Форма вызова:**
+  **Форма вызова [`canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L909):**
 
   ```lm2
-  net\can\libcanard\canard_kind_version(kind := input_kind)
+  net\can\libcanard\canard_kind_version(input_kind)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,10 +500,10 @@ Examples:
 
   queue TX совместно используется всеми резервными интерфейсами с дедупликацией (каждый frame ставится в queue только один раз). Таким образом, установленная здесь мощность представляет собой общую мощность всех интерфейсов.
 
-  **Форма вызова:**
+  **Форма вызова [`canard_new`](../../docs/core_catalog/bindings/net.lm2#L1109):**
 
   ```lm2
-  net\can\libcanard\canard_new(self := input_self; vtable := input_vtable; memory := input_memory; iface_bitmap := input_iface_bitmap; tx_queue_capacity := input_tx_queue_capacity; prng_seed := input_prng_seed; filter_count := input_filter_count)
+  net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -9,7 +9,7 @@ Example:
         int: i 0
         while: 1
             if: balance < 0
-                FxSeqPush\append(out; (balance record))
+                FxSeqPush\append(out, (balance record))
             if: i = length(xs)
                 break
             balance += xs[i]

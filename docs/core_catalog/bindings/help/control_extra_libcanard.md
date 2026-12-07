@@ -4,14 +4,16 @@ Pinned source version: `5.0.0`. License: MIT AND CC0-1.0 (embedded splitmix64 al
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_6517eaa0e95eb228"></a>
 ## `canard_destroy`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
 
 ```c
 void canard_destroy ( canard_t * const self )
@@ -21,10 +23,10 @@ The application MUST destroy all subscriptions before invoking this (this is ass
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`canard_destroy`](../net.lm2#L887):**
 
 ```lm2
-net\can\libcanard\canard_destroy(self := input_self)
+net\can\libcanard\canard_destroy(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,11 +39,11 @@ Source: [canard.h:399](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const canard_t * const` | Parameter of the source C declaration. |
-| `kind` | `const canard_kind_t` | Parameter of the source C declaration. |
-| `port_id` | `const uint16_t` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1` | — |
+| `kind` | `c.lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1` | — |
+| `port_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
 
 ```c
 canard_subscription_t * canard_find_subscription ( const canard_t * const self , const canard_kind_t kind , const uint16_t port_id )
@@ -51,10 +53,10 @@ Returns the installed subscription if found, otherwise NULL. Invalid kind values
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape:**
+**Call shape [`canard_find_subscription`](../net.lm2#L1372):**
 
 ```lm2
-net\can\libcanard\canard_find_subscription(self := input_self; kind := input_kind; port_id := input_port_id)
+net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,13 +69,13 @@ Source: [canard.h:540](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `timestamp` | `const canard_us_t` | Parameter of the source C declaration. |
-| `iface_index` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `extended_can_id` | `const uint32_t` | Parameter of the source C declaration. |
-| `can_data` | `const canard_bytes_t` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `timestamp` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `iface_index` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `extended_can_id` | `c.lmx_control_extra_libcanard_readonly_uint32_t_1bf8506097` | — |
+| `can_data` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
 
 ```c
 bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp , const uint_least8_t iface_index , const uint32_t extended_can_id , const canard_bytes_t can_data )
@@ -83,10 +85,10 @@ True if successfully processed, false if any of the arguments are invalid. Other
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_ingest_frame`](../net.lm2#L1159):**
 
 ```lm2
-net\can\libcanard\canard_ingest_frame(self := input_self; timestamp := input_timestamp; iface_index := input_iface_index; extended_can_id := input_extended_can_id; can_data := input_can_data)
+net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,9 +101,9 @@ Source: [canard.h:422](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kind` | `const canard_kind_t` | Parameter of the source C declaration. |
+| `kind` | `c.lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1` | — |
 
 ```c
 static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )
@@ -109,10 +111,10 @@ static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )
 
 **Native result:** `uint_least8_t`.
 
-**Call shape:**
+**Call shape [`canard_kind_version`](../net.lm2#L909):**
 
 ```lm2
-net\can\libcanard\canard_kind_version(kind := input_kind)
+net\can\libcanard\canard_kind_version(input_kind)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,15 +129,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `vtable` | `const canard_vtable_t * const` | Parameter of the source C declaration. |
-| `memory` | `const canard_mem_set_t` | Parameter of the source C declaration. |
-| `iface_bitmap` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `tx_queue_capacity` | `const size_t` | Parameter of the source C declaration. |
-| `prng_seed` | `const uint64_t` | Parameter of the source C declaration. |
-| `filter_count` | `const size_t` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_vtable_t_const_ec5f78cca5` | — |
+| `memory` | `c.lmx_control_extra_libcanard_readonly_canard_mem_set_t_f0af50971f` | — |
+| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `tx_queue_capacity` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `prng_seed` | `c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315` | — |
+| `filter_count` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
 
 ```c
 bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable , const canard_mem_set_t memory , const uint_least8_t iface_bitmap , const size_t tx_queue_capacity , const uint64_t prng_seed , const size_t filter_count )
@@ -171,10 +173,10 @@ Returns true on success, false if any of the parameters are invalid.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_new`](../net.lm2#L1109):**
 
 ```lm2
-net\can\libcanard\canard_new(self := input_self; vtable := input_vtable; memory := input_memory; iface_bitmap := input_iface_bitmap; tx_queue_capacity := input_tx_queue_capacity; prng_seed := input_prng_seed; filter_count := input_filter_count)
+net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,9 +189,9 @@ Source: [canard.h:363](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `const canard_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1` | — |
 
 ```c
 uint_least8_t canard_pending_ifaces ( const canard_t * const self )
@@ -199,10 +201,10 @@ Returns a bitmap of interfaces that have pending transmissions. This is useful f
 
 **Native result:** `uint_least8_t`.
 
-**Call shape:**
+**Call shape [`canard_pending_ifaces`](../net.lm2#L920):**
 
 ```lm2
-net\can\libcanard\canard_pending_ifaces(self := input_self)
+net\can\libcanard\canard_pending_ifaces(input_self)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,10 +217,10 @@ Source: [canard.h:419](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `tx_ready_iface_bitmap` | `const uint_least8_t` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `tx_ready_iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
 
 ```c
 void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bitmap )
@@ -228,10 +230,10 @@ This must be invoked periodically to ensure liveliness. The function must be cal
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`canard_poll`](../net.lm2#L1307):**
 
 ```lm2
-net\can\libcanard\canard_poll(self := input_self; tx_ready_iface_bitmap := input_tx_ready_iface_bitmap)
+net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,16 +246,16 @@ Source: [canard.h:411](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `deadline` | `const canard_us_t` | Parameter of the source C declaration. |
-| `iface_bitmap` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `priority` | `const canard_prio_t` | Parameter of the source C declaration. |
-| `subject_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `transfer_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `payload` | `const canard_bytes_chain_t` | Parameter of the source C declaration. |
-| `user_context` | `void * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
+| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
+| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
 
 ```c
 bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -261,10 +263,10 @@ bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , c
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_publish_13b`](../net.lm2#L1206):**
 
 ```lm2
-net\can\libcanard\canard_publish_13b(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; subject_id := input_subject_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,16 +281,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `deadline` | `const canard_us_t` | Parameter of the source C declaration. |
-| `iface_bitmap` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `priority` | `const canard_prio_t` | Parameter of the source C declaration. |
-| `subject_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `transfer_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `payload` | `const canard_bytes_chain_t` | Parameter of the source C declaration. |
-| `user_context` | `void * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
+| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
+| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
 
 ```c
 bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -305,10 +307,10 @@ increments no counter.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_publish_16b`](../net.lm2#L1222):**
 
 ```lm2
-net\can\libcanard\canard_publish_16b(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; subject_id := input_subject_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,10 +323,10 @@ Source: [canard.h:444](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `obj` | `const canard_bytes_t` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `obj` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
 
 ```c
 void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
@@ -334,10 +336,10 @@ Release a TX frame retained earlier. self shall own the underlying tx_frame reso
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`canard_refcount_dec`](../net.lm2#L1017):**
 
 ```lm2
-net\can\libcanard\canard_refcount_dec(self := input_self; obj := input_obj)
+net\can\libcanard\canard_refcount_dec(input_self input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,9 +352,9 @@ Source: [canard.h:440](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const canard_bytes_t` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
 
 ```c
 void canard_refcount_inc ( const canard_bytes_t obj )
@@ -362,10 +364,10 @@ Retain a TX frame view obtained from tx() so it may outlive the callback and the
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`canard_refcount_inc`](../net.lm2#L899):**
 
 ```lm2
-net\can\libcanard\canard_refcount_inc(obj := input_obj)
+net\can\libcanard\canard_refcount_inc(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,16 +380,16 @@ Source: [canard.h:435](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `deadline` | `const canard_us_t` | Parameter of the source C declaration. |
-| `priority` | `const canard_prio_t` | Parameter of the source C declaration. |
-| `service_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `server_node_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `transfer_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `payload` | `const canard_bytes_chain_t` | Parameter of the source C declaration. |
-| `user_context` | `void * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
+| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `server_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
+| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
 
 ```c
 bool canard_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -397,10 +399,10 @@ Enqueue a service request on all ifaces; other semantics, failure modes, and mem
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_request`](../net.lm2#L1004):**
 
 ```lm2
-net\can\libcanard\canard_request(self := input_self; deadline := input_deadline; priority := input_priority; service_id := input_service_id; server_node_id := input_server_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -413,16 +415,16 @@ Source: [canard.h:474](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `deadline` | `const canard_us_t` | Parameter of the source C declaration. |
-| `priority` | `const canard_prio_t` | Parameter of the source C declaration. |
-| `service_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `client_node_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `transfer_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `payload` | `const canard_bytes_chain_t` | Parameter of the source C declaration. |
-| `user_context` | `void * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
+| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `client_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
+| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
 
 ```c
 bool canard_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -432,10 +434,10 @@ Enqueue a service response on all ifaces; other semantics, failure modes, and me
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_respond`](../net.lm2#L979):**
 
 ```lm2
-net\can\libcanard\canard_respond(self := input_self; deadline := input_deadline; priority := input_priority; service_id := input_service_id; client_node_id := input_client_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +450,10 @@ Source: [canard.h:484](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `node_id` | `const uint_least8_t` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
 
 ```c
 bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
@@ -461,10 +463,10 @@ This can be invoked after initialization to manually assign the desired node-ID.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_set_node_id`](../net.lm2#L1294):**
 
 ```lm2
-net\can\libcanard\canard_set_node_id(self := input_self; node_id := input_node_id)
+net\can\libcanard\canard_set_node_id(input_self input_node_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,14 +479,14 @@ Source: [canard.h:404](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `subscription` | `canard_subscription_t * const` | Parameter of the source C declaration. |
-| `subject_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `extent` | `const size_t` | Parameter of the source C declaration. |
-| `transfer_id_timeout` | `const canard_us_t` | Parameter of the source C declaration. |
-| `vtable` | `const canard_subscription_vtable_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
 
 ```c
 canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -492,10 +494,10 @@ canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_su
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape:**
+**Call shape [`canard_subscribe_13b`](../net.lm2#L1265):**
 
 ```lm2
-net\can\libcanard\canard_subscribe_13b(self := input_self; subscription := input_subscription; subject_id := input_subject_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -510,14 +512,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `subscription` | `canard_subscription_t * const` | Parameter of the source C declaration. |
-| `subject_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `extent` | `const size_t` | Parameter of the source C declaration. |
-| `transfer_id_timeout` | `const canard_us_t` | Parameter of the source C declaration. |
-| `vtable` | `const canard_subscription_vtable_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
 
 ```c
 canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -534,10 +536,10 @@ or NULL if any of the arguments are invalid. Clobbers the passed subscription on
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape:**
+**Call shape [`canard_subscribe_16b`](../net.lm2#L1278):**
 
 ```lm2
-net\can\libcanard\canard_subscribe_16b(self := input_self; subscription := input_subscription; subject_id := input_subject_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -550,14 +552,14 @@ Source: [canard.h:494](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `subscription` | `canard_subscription_t * const` | Parameter of the source C declaration. |
-| `service_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `extent` | `const size_t` | Parameter of the source C declaration. |
-| `transfer_id_timeout` | `const canard_us_t` | Parameter of the source C declaration. |
-| `vtable` | `const canard_subscription_vtable_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
 
 ```c
 canard_subscription_t * canard_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -567,10 +569,10 @@ Unicast transfers in Cyphal/CAN v1.1 are supposed to be modeled as requests to s
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape:**
+**Call shape [`canard_subscribe_request`](../net.lm2#L1246):**
 
 ```lm2
-net\can\libcanard\canard_subscribe_request(self := input_self; subscription := input_subscription; service_id := input_service_id; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,13 +585,13 @@ Source: [canard.h:517](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `subscription` | `canard_subscription_t * const` | Parameter of the source C declaration. |
-| `service_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `extent` | `const size_t` | Parameter of the source C declaration. |
-| `vtable` | `const canard_subscription_vtable_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
 
 ```c
 canard_subscription_t * canard_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_subscription_vtable_t * const vtable )
@@ -599,10 +601,10 @@ There may be at most one response subscription per service-ID. Response transfer
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape:**
+**Call shape [`canard_subscribe_response`](../net.lm2#L953):**
 
 ```lm2
-net\can\libcanard\canard_subscribe_response(self := input_self; subscription := input_subscription; service_id := input_service_id; extent := input_extent; vtable := input_vtable)
+net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -615,10 +617,10 @@ Source: [canard.h:530](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `subscription` | `canard_subscription_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
 
 ```c
 void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const subscription )
@@ -628,10 +630,10 @@ This can be used to undo all kinds of subscriptions, incl. v0. Complexity is log
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`canard_unsubscribe`](../net.lm2#L1085):**
 
 ```lm2
-net\can\libcanard\canard_unsubscribe(self := input_self; subscription := input_subscription)
+net\can\libcanard\canard_unsubscribe(input_self input_subscription)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -644,9 +646,9 @@ Source: [canard.h:546](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data_type_signature` | `const uint64_t` | Parameter of the source C declaration. |
+| `data_type_signature` | `c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315` | — |
 
 ```c
 uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )
@@ -656,10 +658,10 @@ Computes the CRC-16/CCITT-FALSE checksum of the data type signature in the littl
 
 **Native result:** `uint16_t`.
 
-**Call shape:**
+**Call shape [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L932):**
 
 ```lm2
-net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(data_type_signature := input_data_type_signature)
+net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -672,17 +674,17 @@ Source: [canard.h:655](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `deadline` | `const canard_us_t` | Parameter of the source C declaration. |
-| `iface_bitmap` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `priority` | `const canard_prio_t` | Parameter of the source C declaration. |
-| `data_type_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `crc_seed` | `const uint16_t` | Parameter of the source C declaration. |
-| `transfer_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `payload` | `const canard_bytes_chain_t` | Parameter of the source C declaration. |
-| `user_context` | `void * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
+| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
+| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
 
 ```c
 bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t data_type_id , const uint16_t crc_seed , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -728,10 +730,10 @@ A nonzero local node-ID is required.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_v0_publish`](../net.lm2#L1137):**
 
 ```lm2
-net\can\libcanard\canard_v0_publish(self := input_self; deadline := input_deadline; iface_bitmap := input_iface_bitmap; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,17 +746,17 @@ Source: [canard.h:550](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `deadline` | `const canard_us_t` | Parameter of the source C declaration. |
-| `priority` | `const canard_prio_t` | Parameter of the source C declaration. |
-| `data_type_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `crc_seed` | `const uint16_t` | Parameter of the source C declaration. |
-| `server_node_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `transfer_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `payload` | `const canard_bytes_chain_t` | Parameter of the source C declaration. |
-| `user_context` | `void * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
+| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `server_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
+| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
 
 ```c
 bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -764,10 +766,10 @@ Enqueue a legacy v0 service request on all interfaces. A nonzero local node-ID a
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_v0_request`](../net.lm2#L1072):**
 
 ```lm2
-net\can\libcanard\canard_v0_request(self := input_self; deadline := input_deadline; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; server_node_id := input_server_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,17 +782,17 @@ Source: [canard.h:597](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `deadline` | `const canard_us_t` | Parameter of the source C declaration. |
-| `priority` | `const canard_prio_t` | Parameter of the source C declaration. |
-| `data_type_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `crc_seed` | `const uint16_t` | Parameter of the source C declaration. |
-| `client_node_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `transfer_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `payload` | `const canard_bytes_chain_t` | Parameter of the source C declaration. |
-| `user_context` | `void * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
+| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `client_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
+| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
 
 ```c
 bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -800,10 +802,10 @@ Enqueue a legacy v0 service response on all interfaces. A nonzero local node-ID 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`canard_v0_respond`](../net.lm2#L1045):**
 
 ```lm2
-net\can\libcanard\canard_v0_respond(self := input_self; deadline := input_deadline; priority := input_priority; data_type_id := input_data_type_id; crc_seed := input_crc_seed; client_node_id := input_client_node_id; transfer_id := input_transfer_id; payload := input_payload; user_context := input_user_context)
+net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -816,15 +818,15 @@ Source: [canard.h:609](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `subscription` | `canard_subscription_t * const` | Parameter of the source C declaration. |
-| `data_type_id` | `const uint16_t` | Parameter of the source C declaration. |
-| `crc_seed` | `const uint16_t` | Parameter of the source C declaration. |
-| `extent` | `const size_t` | Parameter of the source C declaration. |
-| `transfer_id_timeout` | `const canard_us_t` | Parameter of the source C declaration. |
-| `vtable` | `const canard_subscription_vtable_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
 
 ```c
 canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -834,10 +836,10 @@ Register a legacy v0 message subscription. Subscription updates are log-time; pe
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape:**
+**Call shape [`canard_v0_subscribe`](../net.lm2#L1332):**
 
 ```lm2
-net\can\libcanard\canard_v0_subscribe(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,15 +852,15 @@ Source: [canard.h:621](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `subscription` | `canard_subscription_t * const` | Parameter of the source C declaration. |
-| `data_type_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `crc_seed` | `const uint16_t` | Parameter of the source C declaration. |
-| `extent` | `const size_t` | Parameter of the source C declaration. |
-| `transfer_id_timeout` | `const canard_us_t` | Parameter of the source C declaration. |
-| `vtable` | `const canard_subscription_vtable_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
+| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
 
 ```c
 canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -868,10 +870,10 @@ Register a legacy v0 request subscription. Subscription updates are log-time; pe
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape:**
+**Call shape [`canard_v0_subscribe_request`](../net.lm2#L1356):**
 
 ```lm2
-net\can\libcanard\canard_v0_subscribe_request(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; transfer_id_timeout := input_transfer_id_timeout; vtable := input_vtable)
+net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,14 +886,14 @@ Source: [canard.h:633](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `canard_t * const` | Parameter of the source C declaration. |
-| `subscription` | `canard_subscription_t * const` | Parameter of the source C declaration. |
-| `data_type_id` | `const uint_least8_t` | Parameter of the source C declaration. |
-| `crc_seed` | `const uint16_t` | Parameter of the source C declaration. |
-| `extent` | `const size_t` | Parameter of the source C declaration. |
-| `vtable` | `const canard_subscription_vtable_t * const` | Parameter of the source C declaration. |
+| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
 
 ```c
 canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_subscription_vtable_t * const vtable )
@@ -901,10 +903,10 @@ Register a legacy v0 response subscription. Response transfers necessarily have 
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape:**
+**Call shape [`canard_v0_subscribe_response`](../net.lm2#L1182):**
 
 ```lm2
-net\can\libcanard\canard_v0_subscribe_response(self := input_self; subscription := input_subscription; data_type_id := input_data_type_id; crc_seed := input_crc_seed; extent := input_extent; vtable := input_vtable)
+net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

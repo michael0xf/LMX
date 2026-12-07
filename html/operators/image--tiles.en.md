@@ -33,10 +33,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Constructs an atlas image in-memory. The atlas pixels are stored in the returned image. free the pixels when done with them. The user must provide an array of cp_atlas_image_t for the `imgs` param. `imgs` holds information about uv coordinates for an associated image in the `pngs` array. Output image has NULL pixels buffer in the event of errors.
 
-  **Call shape:**
+  **Call shape [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2117):**
 
   ```lm2
-  image\cute_png\cp_make_atlas(atlasWidth := input_atlasWidth; atlasHeight := input_atlasHeight; pngs := input_pngs; png_count := input_png_count; imgs_out := input_imgs_out)
+  image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -60,10 +60,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   get a unique id for the connected component this is in; it's not necessarily small, you'll need a hash table or something to remap it (or just use
 
-  **Call shape:**
+  **Call shape [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L69344):**
 
   ```lm2
-  image\stb\stbcc_get_unique_id(g := input_g; x := input_x; y := input_y)
+  image\stb\stbcc_get_unique_id(input_g input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,7 +76,7 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L70268):**
 
   ```lm2
   image\stb\stbcc_grid_sizeof()
@@ -92,10 +92,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   initialize the grid, value of map[] is 0 = traversable, non-0 is solid
 
-  **Call shape:**
+  **Call shape [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L69314):**
 
   ```lm2
-  image\stb\stbcc_init_grid(g := input_g; map := input_map; w := input_w; h := input_h)
+  image\stb\stbcc_init_grid(input_g input_map input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,10 +108,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   query if two grid squares are reachable from each other
 
-  **Call shape:**
+  **Call shape [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L69379):**
 
   ```lm2
-  image\stb\stbcc_query_grid_node_connection(g := input_g; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2)
+  image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,10 +124,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L70365):**
 
   ```lm2
-  image\stb\stbcc_update_batch_begin(g := input_g)
+  image\stb\stbcc_update_batch_begin(input_g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,10 +138,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
 - [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L70370)
 
-  **Call shape:**
+  **Call shape [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L70370):**
 
   ```lm2
-  image\stb\stbcc_update_batch_end(g := input_g)
+  image\stb\stbcc_update_batch_end(input_g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +154,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L69360):**
 
   ```lm2
-  image\stb\stbcc_update_grid(g := input_g; x := input_x; y := input_y; solid := input_solid)
+  image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,10 +170,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   query the grid data structure for whether a given square is open or not
 
-  **Call shape:**
+  **Call shape [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L69329):**
 
   ```lm2
-  image\stb\stbcc_query_grid_open(g := input_g; x := input_x; y := input_y)
+  image\stb\stbcc_query_grid_open(input_g input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,10 +197,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   build a tileset from an image that conforms to a template created by this library. (you allocate storage for stbhw_tileset and function fills it out; memory for individual tiles are malloc()ed). returns non-zero on success, 0 on error
 
-  **Call shape:**
+  **Call shape [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L69433):**
 
   ```lm2
-  image\stb\stbhw_build_tileset_from_image(ts := input_ts; pixels := input_pixels; stride_in_bytes := input_stride_in_bytes; w := input_w; h := input_h)
+  image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,10 +213,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   free a tileset built by stbhw_build_tileset_from_image
 
-  **Call shape:**
+  **Call shape [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L70380):**
 
   ```lm2
-  image\stb\stbhw_free_tileset(ts := input_ts)
+  image\stb\stbhw_free_tileset(input_ts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -229,10 +229,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   generate a map that is w * h pixels (3-bytes each) returns non-zero on success, 0 on error not thread-safe (uses a global data structure to avoid memory management) weighting should be NULL, as non-NULL weighting is currently untested
 
-  **Call shape:**
+  **Call shape [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L69456):**
 
   ```lm2
-  image\stb\stbhw_generate_image(ts := input_ts; weighting := input_weighting; pixels := input_pixels; stride_in_bytes := input_stride_in_bytes; w := input_w; h := input_h)
+  image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,7 +245,7 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   returns description of last error produced by any function (not thread-safe)
 
-  **Call shape:**
+  **Call shape [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L70254):**
 
   ```lm2
   image\stb\stbhw_get_last_error()
@@ -261,10 +261,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   computes the size needed for the template image
 
-  **Call shape:**
+  **Call shape [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L69412):**
 
   ```lm2
-  image\stb\stbhw_get_template_size(c := input_c; w := input_w; h := input_h)
+  image\stb\stbhw_get_template_size(input_c input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,10 +277,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   generates a template image, assuming data is 3*w*h bytes long, RGB format
 
-  **Call shape:**
+  **Call shape [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L69398):**
 
   ```lm2
-  image\stb\stbhw_make_template(c := input_c; data := input_data; w := input_w; h := input_h; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,10 +307,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Call this to set the buffer into which stbvox will write the mesh it creates. It can build more than one mesh in parallel (distinguished by the 'mesh' parameter), and each mesh can be made up of more than one buffer (distinguished by the 'slot' parameter).
 
-  **Call shape:**
+  **Call shape [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L70409):**
 
   ```lm2
-  image\stb\stbvox_get_buffer_count(mm := input_mm)
+  image\stb\stbvox_get_buffer_count(input_mm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,10 +323,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Returns the number of buffers needed per mesh as described above.
 
-  **Call shape:**
+  **Call shape [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L70037):**
 
   ```lm2
-  image\stb\stbvox_get_buffer_size_per_quad(mm := input_mm; slot := input_slot)
+  image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -339,7 +339,7 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Returns the (currently GLSL-only) vertex shader.
 
-  **Call shape:**
+  **Call shape [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L70231):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader()
@@ -355,10 +355,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Selects which mesh the mesher will output to (see previous function) if the input doesn't specify a per-voxel selector. (I doubt this is useful, but it's here just in case.)
 
-  **Call shape:**
+  **Call shape [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L70428):**
 
   ```lm2
-  image\stb\stbvox_get_input_description(mm := input_mm)
+  image\stb\stbvox_get_input_description(input_mm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,10 +371,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Call this function to create mesh data for the currently configured set of input data. This appends to the currently configured mesh output buffer. Returns 1 on success. If there is not enough room in the buffer, it outputs as much as it can, and returns 0; you need to switch output buffers (either by calling stbvox_set_buffer to set new buffers, or by copying the data out and calling stbvox_reset_buffers), and then call this function again without changing any of the input parameters.
 
-  **Call shape:**
+  **Call shape [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L70011):**
 
   ```lm2
-  image\stb\stbvox_get_quad_count(mm := input_mm; mesh := input_mesh)
+  image\stb\stbvox_get_quad_count(input_mm input_mesh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -387,10 +387,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Returns the bounds for the mesh in global coordinates. Use this for e.g. frustum culling the mesh. @BUG: this just uses the values from stbvox_set_input_range(), so if you build by appending multiple values, this will be wrong, and you need to set stbvox_set_input_range() to the full size. Someday this will switch to tracking the actual bounds of the *mesh*, though.
 
-  **Call shape:**
+  **Call shape [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L69995):**
 
   ```lm2
-  image\stb\stbvox_get_transform(mm := input_mm; transform := input_transform)
+  image\stb\stbvox_get_transform(input_mm input_transform)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,10 +401,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
 - [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L70129)
 
-  **Call shape:**
+  **Call shape [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L70129):**
 
   ```lm2
-  image\stb\stbvox_get_uniform_info(info := input_info; uniform := input_uniform)
+  image\stb\stbvox_get_uniform_info(input_info input_uniform)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -417,7 +417,7 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Call this function if you're done with the current output buffer but want to reuse it (e.g. you're done appending with stbvox_make_mesh and you've copied the data out to your graphics API so can reuse the buffer).
 
-  **Call shape:**
+  **Call shape [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L70245):**
 
   ```lm2
   image\stb\stbvox_get_vertex_shader()
@@ -433,10 +433,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L70438):**
 
   ```lm2
-  image\stb\stbvox_init_mesh_maker(mm := input_mm)
+  image\stb\stbvox_init_mesh_maker(input_mm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,10 +449,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   This sets the range of values in the 3D array for the voxels that the mesh generator will convert. The lower values are inclusive, the higher values are exclusive, so (0,0,0) to (16,16,16) generates mesh data associated with voxels up to (15,15,15) but no higher.
 
-  **Call shape:**
+  **Call shape [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L70417):**
 
   ```lm2
-  image\stb\stbvox_make_mesh(mm := input_mm)
+  image\stb\stbvox_make_mesh(input_mm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -465,10 +465,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Returns the 'transform' data for the shader uniforms. It is your job to set this to the shader before drawing the mesh. It is the only uniform that needs to change per-mesh. Note that it is not a 3x3 matrix, but rather a scale to decode fixed point numbers as floats, a translate from relative to global space, and a special translation for texture coordinate generation that avoids floating-point precision issues. @TODO: currently we add the global translation to the vertex, than multiply by modelview, but this means if camera location and vertex are far from the origin, we lose precision. Need to make a special modelview with the translation (or some of it) factored out to avoid this.
 
-  **Call shape:**
+  **Call shape [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L70447):**
 
   ```lm2
-  image\stb\stbvox_reset_buffers(mm := input_mm)
+  image\stb\stbvox_reset_buffers(input_mm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +481,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Call this function to initialize a mesh-maker context structure used to build meshes. You should have one context per thread that's building meshes.
 
-  **Call shape:**
+  **Call shape [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L70117):**
 
   ```lm2
-  image\stb\stbvox_set_buffer(mm := input_mm; mesh := input_mesh; slot := input_slot; buffer := input_buffer; len := input_len)
+  image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,10 +497,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Returns how much of a given buffer will get used per quad. This allows you to choose correct relative sizes for each buffer, although the values are fixed based on the configuration you've selected at compile time, and the details are described in stbvox_set_buffer.
 
-  **Call shape:**
+  **Call shape [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L70025):**
 
   ```lm2
-  image\stb\stbvox_set_default_mesh(mm := input_mm; mesh := input_mesh)
+  image\stb\stbvox_set_default_mesh(input_mm input_mesh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +513,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   This sets the stride between successive elements of the 3D arrays in the stbvox_input_description. Z values are always stored consecutively. (The preferred coordinate system for stbvox is X right, Y forwards, Z up.)
 
-  **Call shape:**
+  **Call shape [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L70097):**
 
   ```lm2
-  image\stb\stbvox_set_input_range(mm := input_mm; x0 := input_x0; y0 := input_y0; z0 := input_z0; x1 := input_x1; y1 := input_y1; z1 := input_z1)
+  image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -529,10 +529,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   This function call returns a pointer to the stbvox_input_description part of stbvox_mesh_maker (which you should otherwise treat as opaque). You zero this structure, then fill out the relevant pointers to the data describing your voxel object/world.
 
-  **Call shape:**
+  **Call shape [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L70054):**
 
   ```lm2
-  image\stb\stbvox_set_input_stride(mm := input_mm; x_stride_in_elements := input_x_stride_in_elements; y_stride_in_elements := input_y_stride_in_elements)
+  image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -545,10 +545,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Returns the number of quads in the mesh currently generated by mm. This is the sum of all consecutive stbvox_make_mesh runs appending to the same buffer. 'mesh' distinguishes between the multiple user meshes available via 'selector' or stbvox_set_default_mesh.
 
-  **Call shape:**
+  **Call shape [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L70073):**
 
   ```lm2
-  image\stb\stbvox_set_mesh_coordinates(mm := input_mm; x := input_x; y := input_y; z := input_z)
+  image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -572,10 +572,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
 - [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L69686)
 
-  **Call shape:**
+  **Call shape [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L69686):**
 
   ```lm2
-  image\stb\stbte_action(tm := input_tm; act := input_act)
+  image\stb\stbte_action(input_tm input_act)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -588,10 +588,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   set the dimensions of the level, overrides previous stbte_create_map() values or anything the user has changed
 
-  **Call shape:**
+  **Call shape [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L70390):**
 
   ```lm2
-  image\stb\stbte_clear_map(tm := input_tm)
+  image\stb\stbte_clear_map(input_tm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -604,10 +604,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   /////
 
-  **Call shape:**
+  **Call shape [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L68070):**
 
   ```lm2
-  image\stb\stbte_create_map(map_x := input_map_x; map_y := input_map_y; map_layers := input_map_layers; spacing_x := input_spacing_x; spacing_y := input_spacing_y; max_tiles := input_max_tiles)
+  image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -620,10 +620,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   create an editable tilemap map_x : dimensions of map horizontally (user can change this in editor), <= STBTE_MAX_TILEMAP_X map_y : dimensions of map vertically (user can change this in editor) <= STBTE_MAX_TILEMAP_Y map_layers : number of layers to use (fixed), <= STBTE_MAX_LAYERS spacing_x : initial horizontal distance between left edges of map tiles in stb_tilemap_editor pixels spacing_y : initial vertical distance between top edges of map tiles in stb_tilemap_editor pixels max_tiles : maximum number of tiles that can defined
 
-  **Call shape:**
+  **Call shape [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L69725):**
 
   ```lm2
-  image\stb\stbte_define_tile(tm := input_tm; id := input_id; layermask := input_layermask; category := input_category)
+  image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -636,10 +636,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   call this once to set the size; if you resize, call it again
 
-  **Call shape:**
+  **Call shape [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L70396):**
 
   ```lm2
-  image\stb\stbte_draw(tm := input_tm)
+  image\stb\stbte_draw(input_tm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,10 +652,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   /////////////
 
-  **Call shape:**
+  **Call shape [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69965):**
 
   ```lm2
-  image\stb\stbte_get_dimensions(tm := input_tm; max_x := input_max_x; max_y := input_max_y)
+  image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +668,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   get the property array associated with the tile at x,y. this is an array of floats that is STBTE_MAX_PROPERTIES in length; you have to interpret the slots according to the semantics you've chosen
 
-  **Call shape:**
+  **Call shape [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L69951):**
 
   ```lm2
-  image\stb\stbte_get_link(tm := input_tm; x := input_x; y := input_y; destx := input_destx; desty := input_desty)
+  image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -684,10 +684,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   returns an array of shorts that is 'map_layers' in length. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY.
 
-  **Call shape:**
+  **Call shape [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L69807):**
 
   ```lm2
-  image\stb\stbte_get_properties(tm := input_tm; x := input_x; y := input_y)
+  image\stb\stbte_get_properties(input_tm input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -700,10 +700,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   get the dimensions of the level, since the user can change them
 
-  **Call shape:**
+  **Call shape [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L69792):**
 
   ```lm2
-  image\stb\stbte_get_tile(tm := input_tm; x := input_x; y := input_y)
+  image\stb\stbte_get_tile(input_tm input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,10 +714,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
 - [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L69932)
 
-  **Call shape:**
+  **Call shape [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L69932):**
 
   ```lm2
-  image\stb\stbte_mouse_button(tm := input_tm; x := input_x; y := input_y; right := input_right; down := input_down; shifted := input_shifted; scrollkey := input_scrollkey)
+  image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,10 +730,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   otherwise, hook these up explicitly:
 
-  **Call shape:**
+  **Call shape [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L69911):**
 
   ```lm2
-  image\stb\stbte_mouse_move(tm := input_tm; x := input_x; y := input_y; shifted := input_shifted; scrollkey := input_scrollkey)
+  image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,10 +746,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   /////////
 
-  **Call shape:**
+  **Call shape [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L69706):**
 
   ```lm2
-  image\stb\stbte_mouse_sdl(tm := input_tm; sdl_event := input_sdl_event; xscale := input_xscale; yscale := input_yscale; xoffset := input_xoffset; yoffset := input_yoffset)
+  image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,10 +760,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
 - [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L69822)
 
-  **Call shape:**
+  **Call shape [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L69822):**
 
   ```lm2
-  image\stb\stbte_mouse_wheel(tm := input_tm; x := input_x; y := input_y; vscroll := input_vscroll)
+  image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +776,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   set a link going from x,y to destx,desty. to force no link, use destx=desty=-1
 
-  **Call shape:**
+  **Call shape [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L69737):**
 
   ```lm2
-  image\stb\stbte_set_background_tile(tm := input_tm; id := input_id)
+  image\stb\stbte_set_background_tile(input_tm input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,10 +792,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   returns an array of map_layers shorts. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY
 
-  **Call shape:**
+  **Call shape [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69778):**
 
   ```lm2
-  image\stb\stbte_set_dimensions(tm := input_tm; max_x := input_max_x; max_y := input_max_y)
+  image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -808,10 +808,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   call this repeatedly for each tile to install the tile definitions into the editable tilemap tm : tilemap created by stbte_create_map id : unique identifier for each tile, 0 <= id < 32768 layermask : bitmask of which layers tile is allowed on: 1 = layer 0, 255 = layers 0..7 (note that onscreen, the editor numbers the layers from 1 not 0) layer 0 is the furthest back, layer 1 is just in front of layer 0, etc category : which category this tile is grouped in
 
-  **Call shape:**
+  **Call shape [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L68138):**
 
   ```lm2
-  image\stb\stbte_set_display(x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+  image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -824,10 +824,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   call this to set the spacing of map tiles and the spacing of palette tiles. if you rescale your display, call it again (e.g. you can implement map zooming yourself)
 
-  **Call shape:**
+  **Call shape [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L69763):**
 
   ```lm2
-  image\stb\stbte_set_layername(tm := input_tm; layer := input_layer; layername := input_layername)
+  image\stb\stbte_set_layername(input_tm input_layer input_layername)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +840,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   set the value of the n'th slot of the tile at x,y
 
-  **Call shape:**
+  **Call shape [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L69894):**
 
   ```lm2
-  image\stb\stbte_set_link(tm := input_tm; x := input_x; y := input_y; destx := input_destx; desty := input_desty)
+  image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,10 +856,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   tile is your tile_id from define_tile, or STBTE_EMPTY
 
-  **Call shape:**
+  **Call shape [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L69859):**
 
   ```lm2
-  image\stb\stbte_set_property(tm := input_tm; x := input_x; y := input_y; n := input_n; val := input_val)
+  image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,10 +872,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   selects the tile to fill the bottom layer with and used to clear bottom tiles to; should be same ID as
 
-  **Call shape:**
+  **Call shape [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L68050):**
 
   ```lm2
-  image\stb\stbte_set_sidewidths(left := input_left; right := input_right)
+  image\stb\stbte_set_sidewidths(input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -888,10 +888,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   call this once to set the left & right side widths. don't call it again since the user can change it
 
-  **Call shape:**
+  **Call shape [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L69877):**
 
   ```lm2
-  image\stb\stbte_set_spacing(tm := input_tm; spacing_x := input_spacing_x; spacing_y := input_spacing_y; palette_spacing_x := input_palette_spacing_x; palette_spacing_y := input_palette_spacing_y)
+  image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -904,10 +904,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   clears the map, including the region outside the defined region, so if the user expands the map, they won't see garbage there
 
-  **Call shape:**
+  **Call shape [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L69841):**
 
   ```lm2
-  image\stb\stbte_set_tile(tm := input_tm; x := input_x; y := input_y; layer := input_layer; tile := input_tile)
+  image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -918,10 +918,10 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
 - [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L69748)
 
-  **Call shape:**
+  **Call shape [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L69748):**
 
   ```lm2
-  image\stb\stbte_tick(tm := input_tm; time_in_seconds_since_last_frame := input_time_in_seconds_since_last_frame)
+  image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

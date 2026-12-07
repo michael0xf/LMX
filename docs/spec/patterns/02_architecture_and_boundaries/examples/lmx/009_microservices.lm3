@@ -9,4 +9,4 @@ Checkout:
     @: exchange
     return: int
     buy:
-        return: exchange(endpoint := "https://catalog.example"; route := "/quote"; quantity := quantity)
+        return: exchange(endpoint := "https://catalog.example", route := "/quote", quantity := quantity)

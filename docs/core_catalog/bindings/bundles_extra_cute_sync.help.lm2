@@ -44,7 +44,7 @@ C99Help_bundles_extra_cute_sync:
             @c.cute_atomic_int_t: atomic
             return: int
             run:
-                return: os\thread\cute_atomic_get(atomic := atomic)
+                return: os\thread\cute_atomic_get(atomic)
     ---
     Tests:
         []char: file "bundles_extra_cute_sync.help.lm2"
@@ -58,7 +58,7 @@ C99Help_bundles_extra_cute_sync:
             return: int
             check:
                 @c.cute_atomic_int_t: input00_00 atomic
-                int: actual00 C99Help_bundles_extra_cute_sync\Examples\usage\run(atomic := input00_00)
+                int: actual00 C99Help_bundles_extra_cute_sync\Examples\usage\run(input00_00)
                 if: actual00 != (42)
                     return: 0
                 return: 1

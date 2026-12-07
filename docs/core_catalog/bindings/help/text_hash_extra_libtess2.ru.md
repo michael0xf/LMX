@@ -4,18 +4,20 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_978eb2430789b8f5"></a>
 ## `tessAddContour`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
-| `pointer` | `const void *` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | Pointer на tessellator object. |
+| `size` | `int` | Число coordinates на vertex; должно быть 2 или 3. |
+| `pointer` | `c.lmx_text_hash_extra_libtess2_readonly_void_7811f1cbdc` | Pointer на первую coordinate первого vertex в array. |
+| `stride` | `int` | Offset в bytes между последовательными vertices. |
+| `count` | `int` | Число vertices в contour. |
 
 ```c
 void tessAddContour ( TESStesselator * tess , int size , const void * pointer , int stride , int count )
@@ -25,15 +27,15 @@ tessAddContour() — добавляет контур для мозаики. type
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tessAddContour`](../geo.lm2#L4663):**
 
 ```lm2
-geo\tessellation\libtess2\tessAddContour(tess := input_tess; size := input_size; pointer := input_pointer; stride := input_stride; count := input_count)
+geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L200) · [tesselator.h:208](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L208)
+Источник: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L200) · [tesselator.h:208](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L208) · [tesselator.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L207) · [tesselator.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L205) · [tesselator.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L204) · [tesselator.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L206) · [tesselator.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L203)
 
 
 <a id="method-capi_5e43d201f0e80eea"></a>
@@ -41,9 +43,9 @@ geo\tessellation\libtess2\tessAddContour(tess := input_tess; size := input_size;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | Pointer на удаляемый tessellator object. |
 
 ```c
 void tessDeleteTess ( TESStesselator * tess )
@@ -53,15 +55,15 @@ tessDeleteTess() — удаляет тесселятор. parameter: tess - poin
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tessDeleteTess`](../geo.lm2#L4780):**
 
 ```lm2
-geo\tessellation\libtess2\tessDeleteTess(tess := input_tess)
+geo\tessellation\libtess2\tessDeleteTess(input_tess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L195) · [tesselator.h:198](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L198)
+Источник: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L195) · [tesselator.h:198](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L198) · [tesselator.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L197)
 
 
 <a id="method-capi_91d3e09bf582cb8b"></a>
@@ -69,9 +71,9 @@ geo\tessellation\libtess2\tessDeleteTess(tess := input_tess)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 int tessGetElementCount ( TESStesselator * tess )
@@ -81,10 +83,10 @@ tessGetElementCount() — возвращает количество элемен
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`tessGetElementCount`](../geo.lm2#L4765):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetElementCount(tess := input_tess)
+geo\tessellation\libtess2\tessGetElementCount(input_tess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,9 +99,9 @@ geo\tessellation\libtess2\tessGetElementCount(tess := input_tess)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 const TESSindex * tessGetElements ( TESStesselator * tess )
@@ -109,10 +111,10 @@ tessGetElements() — возвращает pointer на первый элеме�
 
 **Native result:** `const TESSindex *`.
 
-**Форма вызова:**
+**Форма вызова [`tessGetElements`](../geo.lm2#L4737):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetElements(tess := input_tess)
+geo\tessellation\libtess2\tessGetElements(input_tess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,9 +127,9 @@ geo\tessellation\libtess2\tessGetElements(tess := input_tess)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 TESSstatus tessGetStatus ( TESStesselator * tess )
@@ -137,10 +139,10 @@ TESSstatus tessGetStatus ( TESStesselator * tess )
 
 **Native result:** `TESSstatus`.
 
-**Форма вызова:**
+**Форма вызова [`tessGetStatus`](../geo.lm2#L4727):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetStatus(tess := input_tess)
+geo\tessellation\libtess2\tessGetStatus(input_tess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,9 +155,9 @@ geo\tessellation\libtess2\tessGetStatus(tess := input_tess)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 int tessGetVertexCount ( TESStesselator * tess )
@@ -165,10 +167,10 @@ tessGetVertexCount() — возвращает количество vertex в м�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`tessGetVertexCount`](../geo.lm2#L4771):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertexCount(tess := input_tess)
+geo\tessellation\libtess2\tessGetVertexCount(input_tess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,9 +183,9 @@ geo\tessellation\libtess2\tessGetVertexCount(tess := input_tess)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 const TESSindex * tessGetVertexIndices ( TESStesselator * tess )
@@ -193,10 +195,10 @@ tessGetVertexIndices() — возвращает pointer на index первой 
 
 **Native result:** `const TESSindex *`.
 
-**Форма вызова:**
+**Форма вызова [`tessGetVertexIndices`](../geo.lm2#L4745):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertexIndices(tess := input_tess)
+geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,9 +211,9 @@ geo\tessellation\libtess2\tessGetVertexIndices(tess := input_tess)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | — |
 
 ```c
 const TESSreal * tessGetVertices ( TESStesselator * tess )
@@ -221,10 +223,10 @@ tessGetVertices() — Возвращает pointer на первую коорд�
 
 **Native result:** `const TESSreal *`.
 
-**Форма вызова:**
+**Форма вызова [`tessGetVertices`](../geo.lm2#L4755):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertices(tess := input_tess)
+geo\tessellation\libtess2\tessGetVertices(input_tess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,9 +239,9 @@ geo\tessellation\libtess2\tessGetVertices(tess := input_tess)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `TESSalloc *` | Параметр исходного C-объявления. |
+| `alloc` | `@c.TESSalloc` | Pointer на заполненную struct TESSalloc либо NULL для default allocator на основе malloc. |
 
 ```c
 TESStesselator * tessNewTess ( TESSalloc * alloc )
@@ -254,15 +256,15 @@ alloc — pointer на заполненную структуру TESSalloc ил�
 
 **Результат:** новый object тесселятора.
 
-**Форма вызова:**
+**Форма вызова [`tessNewTess`](../geo.lm2#L4714):**
 
 ```lm2
-geo\tessellation\libtess2\tessNewTess(alloc := input_alloc)
+geo\tessellation\libtess2\tessNewTess(input_alloc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193)
+Источник: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193) · [tesselator.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L190)
 
 
 <a id="method-capi_62ed488404da0ee2"></a>
@@ -270,11 +272,11 @@ geo\tessellation\libtess2\tessNewTess(alloc := input_alloc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
-| `option` | `int` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | — |
+| `option` | `int` | Одно из значений TessOption. |
+| `value` | `int` | 1 — включено, 0 — выключено. |
 
 ```c
 void tessSetOption ( TESStesselator * tess , int option , int value )
@@ -284,15 +286,15 @@ tessSetOption() — переключает дополнительные paramete
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tessSetOption`](../geo.lm2#L4678):**
 
 ```lm2
-geo\tessellation\libtess2\tessSetOption(tess := input_tess; option := input_option; value := input_value)
+geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L210) · [tesselator.h:214](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L214)
+Источник: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L210) · [tesselator.h:214](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L214) · [tesselator.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L212) · [tesselator.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L213)
 
 
 <a id="method-capi_c8e1f5868b0f5b0f"></a>
@@ -300,14 +302,14 @@ geo\tessellation\libtess2\tessSetOption(tess := input_tess; option := input_opti
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `TESStesselator *` | Параметр исходного C-объявления. |
-| `windingRule` | `int` | Параметр исходного C-объявления. |
-| `elementType` | `int` | Параметр исходного C-объявления. |
-| `polySize` | `int` | Параметр исходного C-объявления. |
-| `vertexSize` | `int` | Параметр исходного C-объявления. |
-| `normal` | `const TESSreal *` | Параметр исходного C-объявления. |
+| `tess` | `@c.TESStesselator` | Pointer на tessellator object. |
+| `windingRule` | `int` | Winding rule для tessellation; одно из значений TessWindingRule. |
+| `elementType` | `int` | Тип элемента результата tessellation; одно из значений TessElementType. |
+| `polySize` | `int` | Максимальное число vertices на polygon, если output состоит из polygons. |
+| `vertexSize` | `int` | Число coordinates в vertex результата tessellation; должно быть 2 или 3. |
+| `normal` | `c.lmx_text_hash_extra_libtess2_readonly_TESSreal_bf67506ee9` | Normal входных contours; при null normal вычисляется автоматически. |
 
 ```c
 int tessTesselate ( TESStesselator * tess , int windingRule , int elementType , int polySize , int vertexSize , const TESSreal * normal )
@@ -317,12 +319,12 @@ tessTesselate() — мозаичные контуры. parameter: tess — point
 
 **Результат:** 1 в случае успеха, 0 в случае неудачи (tessGetStatus можно использовать после, чтобы получить более конкретный статус ошибки)
 
-**Форма вызова:**
+**Форма вызова [`tessTesselate`](../geo.lm2#L4702):**
 
 ```lm2
-geo\tessellation\libtess2\tessTesselate(tess := input_tess; windingRule := input_windingRule; elementType := input_elementType; polySize := input_polySize; vertexSize := input_vertexSize; normal := input_normal)
+geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tesselator.h:216](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L216) · [tesselator.h:227](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227)
+Источник: [tesselator.h:216](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L216) · [tesselator.h:227](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227) · [tesselator.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L220) · [tesselator.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L223) · [tesselator.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L221) · [tesselator.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L218) · [tesselator.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L222) · [tesselator.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L219)

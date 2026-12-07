@@ -30,10 +30,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a map to the backend.
 
-  **Call shape:**
+  **Call shape [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1428):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_map(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,10 +44,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1371)
 
-  **Call shape:**
+  **Call shape [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1371):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map16(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_map16(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -58,10 +58,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1434)
 
-  **Call shape:**
+  **Call shape [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1434):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map32(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_map32(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,10 +74,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Finishes writing an array.
 
-  **Call shape:**
+  **Call shape [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6524):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_array(writer := input_writer)
+  document\binary\mpack\mpack_finish_array(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,10 +90,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Finishes writing a map.
 
-  **Call shape:**
+  **Call shape [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6542):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_map(writer := input_writer)
+  document\binary\mpack\mpack_finish_map(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Opens an array.
 
-  **Call shape:**
+  **Call shape [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5619):**
 
   ```lm2
-  document\binary\mpack\mpack_start_array(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_start_array(input_writer input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Opens a map.
 
-  **Call shape:**
+  **Call shape [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5634):**
 
   ```lm2
-  document\binary\mpack\mpack_start_map(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_start_map(input_writer input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,10 +144,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L1584)
 
-  **Call shape:**
+  **Call shape [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L1584):**
 
   ```lm2
-  document\binary\cmp\cmp_write_float(ctx := input_ctx; f := input_f)
+  document\binary\cmp\cmp_write_float(input_ctx input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,10 +160,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a signed integer to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L945):**
 
   ```lm2
-  document\binary\cmp\cmp_write_integer(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_write_integer(input_ctx input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -174,10 +174,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L920)
 
-  **Call shape:**
+  **Call shape [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L920):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s16(ctx := input_ctx; s := input_s)
+  document\binary\cmp\cmp_write_s16(input_ctx input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -188,10 +188,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L932)
 
-  **Call shape:**
+  **Call shape [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L932):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s32(ctx := input_ctx; i := input_i)
+  document\binary\cmp\cmp_write_s32(input_ctx input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L956)
 
-  **Call shape:**
+  **Call shape [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L956):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s64(ctx := input_ctx; l := input_l)
+  document\binary\cmp\cmp_write_s64(input_ctx input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,10 +216,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L974)
 
-  **Call shape:**
+  **Call shape [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L974):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s8(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_s8(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -230,10 +230,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1348)
 
-  **Call shape:**
+  **Call shape [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1348):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u16(ctx := input_ctx; s := input_s)
+  document\binary\cmp\cmp_write_u16(input_ctx input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,10 +244,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1389)
 
-  **Call shape:**
+  **Call shape [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1389):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u32(ctx := input_ctx; i := input_i)
+  document\binary\cmp\cmp_write_u32(input_ctx input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,10 +258,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1469)
 
-  **Call shape:**
+  **Call shape [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1469):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u64(ctx := input_ctx; l := input_l)
+  document\binary\cmp\cmp_write_u64(input_ctx input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L1512)
 
-  **Call shape:**
+  **Call shape [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L1512):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u8(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_u8(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an unsigned char's value to the backend as a boolean. This is useful if you are using a different boolean type in your application.
 
-  **Call shape:**
+  **Call shape [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L1495):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u8_as_bool(ctx := input_ctx; b := input_b)
+  document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,10 +304,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an unsigned integer to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1481):**
 
   ```lm2
-  document\binary\cmp\cmp_write_uinteger(ctx := input_ctx; u := input_u)
+  document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3770)
 
-  **Call shape:**
+  **Call shape [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3770):**
 
   ```lm2
-  document\binary\mpack\mpack_print_append(print := input_print; data := input_data; count := input_count)
+  document\binary\mpack\mpack_print_append(input_print input_data input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,10 +332,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3757)
 
-  **Call shape:**
+  **Call shape [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3757):**
 
   ```lm2
-  document\binary\mpack\mpack_print_append_cstr(print := input_print; cstr := input_cstr)
+  document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +346,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L5896)
 
-  **Call shape:**
+  **Call shape [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L5896):**
 
   ```lm2
-  document\binary\mpack\mpack_store_double(p := input_p; value := input_value)
+  document\binary\mpack\mpack_store_double(input_p input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,10 +360,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L5907)
 
-  **Call shape:**
+  **Call shape [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L5907):**
 
   ```lm2
-  document\binary\mpack\mpack_store_float(p := input_p; value := input_value)
+  document\binary\mpack\mpack_store_float(input_p input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,10 +374,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L5852)
 
-  **Call shape:**
+  **Call shape [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L5852):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u16(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_u16(input_p input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,10 +388,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L5863)
 
-  **Call shape:**
+  **Call shape [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L5863):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u32(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_u32(input_p input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,10 +402,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L5874)
 
-  **Call shape:**
+  **Call shape [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L5874):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u64(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_u64(input_p input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -416,10 +416,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L5885)
 
-  **Call shape:**
+  **Call shape [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L5885):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u8(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_u8(input_p input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -432,10 +432,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a boolean.
 
-  **Call shape:**
+  **Call shape [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5207):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bool(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_bool(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a double.
 
-  **Call shape:**
+  **Call shape [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5718):**
 
   ```lm2
-  document\binary\mpack\mpack_write_double(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_double(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +464,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a float.
 
-  **Call shape:**
+  **Call shape [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5730):**
 
   ```lm2
-  document\binary\mpack\mpack_write_float(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_float(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +480,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5261):**
 
   ```lm2
-  document\binary\mpack\mpack_write_int(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_int(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,10 +496,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a double from a raw uint64_t.
 
-  **Call shape:**
+  **Call shape [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5676):**
 
   ```lm2
-  document\binary\mpack\mpack_write_raw_double(writer := input_writer; raw_value := input_raw_value)
+  document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,10 +512,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a float from a raw uint32_t.
 
-  **Call shape:**
+  **Call shape [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5653):**
 
   ```lm2
-  document\binary\mpack\mpack_write_raw_float(writer := input_writer; raw_value := input_raw_value)
+  document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,10 +528,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an 16-bit unsigned integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5607):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u16(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_u16(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,10 +544,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an 32-bit unsigned integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5664):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u32(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_u32(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -560,10 +560,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an 64-bit unsigned integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5687):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u64(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_u64(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,10 +576,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an 8-bit unsigned integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5706):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u8(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_u8(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -592,10 +592,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an unsigned integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5694):**
 
   ```lm2
-  document\binary\mpack\mpack_write_uint(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_uint(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,10 +608,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Encode a float value so that it appears like a double in the encoded message.
 
-  **Call shape:**
+  **Call shape [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L7689):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_float_as_double(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,10 +624,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Encode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
 
-  **Call shape:**
+  **Call shape [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7539):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_svarint(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_svarint(input_stream input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,10 +640,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Encode an integer in the varint format. This works for bool, enum, int32, int64, uint32 and uint64 field types.
 
-  **Call shape:**
+  **Call shape [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L7676):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_varint(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_varint(input_stream input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,7 +666,7 @@ Examples:
         c.uint64_t: value
         return: c.bool
         run:
-            return: document\binary\pb_encode_varint(stream := stream; value := value)
+            return: document\binary\pb_encode_varint(stream value)
 ```
 
 Native inputs of this example:
@@ -705,10 +705,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L991)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L991):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext16_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,10 +719,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L997)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L997):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext1_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,10 +733,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1043)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1043):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext2(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -747,10 +747,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1003)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1003):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext2_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,10 +761,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1050)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1050):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext4(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,10 +775,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1009)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1009):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext4_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,10 +789,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1057)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1057):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext8(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1015)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1015):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext8_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,10 +817,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L1226)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L1226):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixstr(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -831,10 +831,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L1547)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L1547):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixstr_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,10 +847,10 @@ Test execution status: `NOT_RUN`.
 
   Writes NULL to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2198):**
 
   ```lm2
-  document\binary\cmp\cmp_write_nil(ctx := input_ctx)
+  document\binary\cmp\cmp_write_nil(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -863,10 +863,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a string to the backend; according to the MessagePack spec, this must be encoded using UTF-8, but CMP leaves that job up to the programmer.
 
-  **Call shape:**
+  **Call shape [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L1195):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,10 +877,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L1179)
 
-  **Call shape:**
+  **Call shape [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L1179):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str16(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -891,10 +891,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1377)
 
-  **Call shape:**
+  **Call shape [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1377):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str16_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,10 +905,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L1202)
 
-  **Call shape:**
+  **Call shape [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L1202):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str32(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,10 +919,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1440)
 
-  **Call shape:**
+  **Call shape [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1440):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str32_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,10 +933,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L1233)
 
-  **Call shape:**
+  **Call shape [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L1233):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str8(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,10 +947,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L1553)
 
-  **Call shape:**
+  **Call shape [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L1553):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str8_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -963,10 +963,10 @@ Test execution status: `NOT_RUN`.
 
   Writes the string marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
 
-  **Call shape:**
+  **Call shape [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1448):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +979,10 @@ Test execution status: `NOT_RUN`.
 
   Writes the string marker to the backend. This is useful if you are writing data in chunks instead of a single shot. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries. No encoding is assumed in this case, not that it matters.
 
-  **Call shape:**
+  **Call shape [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1457):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_marker_v4(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,10 +995,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a string to the backend. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries. No encoding is assumed in this case, not that it matters.
 
-  **Call shape:**
+  **Call shape [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L1212):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_v4(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1011,10 +1011,10 @@ Test execution status: `NOT_RUN`.
 
   Finishes writing a binary blob.
 
-  **Call shape:**
+  **Call shape [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6530):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_bin(writer := input_writer)
+  document\binary\mpack\mpack_finish_bin(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,10 +1027,10 @@ Test execution status: `NOT_RUN`.
 
   Finishes writing an extended type binary data blob.
 
-  **Call shape:**
+  **Call shape [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6536):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_ext(writer := input_writer)
+  document\binary\mpack\mpack_finish_ext(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1043,10 +1043,10 @@ Test execution status: `NOT_RUN`.
 
   Finishes writing a string.
 
-  **Call shape:**
+  **Call shape [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6548):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_str(writer := input_writer)
+  document\binary\mpack\mpack_finish_str(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1059,10 +1059,10 @@ Test execution status: `NOT_RUN`.
 
   Opens a binary blob. `count` bytes should be written with calls to mpack_write_bytes(), and mpack_finish_bin() should be called when done.
 
-  **Call shape:**
+  **Call shape [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5627):**
 
   ```lm2
-  document\binary\mpack\mpack_start_bin(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_start_bin(input_writer input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1075,10 +1075,10 @@ Test execution status: `NOT_RUN`.
 
   Opens an extension type. `count` bytes should be written with calls to mpack_write_bytes(), and mpack_finish_ext() should be called when done.
 
-  **Call shape:**
+  **Call shape [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5330):**
 
   ```lm2
-  document\binary\mpack\mpack_start_ext(writer := input_writer; exttype := input_exttype; count := input_count)
+  document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1091,10 +1091,10 @@ Test execution status: `NOT_RUN`.
 
   Opens a string. `count` bytes should be written with calls to mpack_write_bytes(), and mpack_finish_str() should be called when done.
 
-  **Call shape:**
+  **Call shape [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5642):**
 
   ```lm2
-  document\binary\mpack\mpack_start_str(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_start_str(input_writer input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1107,10 +1107,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a binary blob.
 
-  **Call shape:**
+  **Call shape [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5411):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bin(writer := input_writer; data := input_data; count := input_count)
+  document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1123,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a portion of bytes for a string, binary blob or extension type which was opened by mpack_write_tag() or one of the mpack_start_*() functions.
 
-  **Call shape:**
+  **Call shape [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5460):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bytes(writer := input_writer; data := input_data; count := input_count)
+  document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,10 +1139,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a null-terminated string. (The null-terminator is not written.)
 
-  **Call shape:**
+  **Call shape [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5342):**
 
   ```lm2
-  document\binary\mpack\mpack_write_cstr(writer := input_writer; cstr := input_cstr)
+  document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,10 +1155,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a null-terminated string, or a nil node if the given cstr pointer is NULL. (The null-terminator is not written.)
 
-  **Call shape:**
+  **Call shape [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5350):**
 
   ```lm2
-  document\binary\mpack\mpack_write_cstr_or_nil(writer := input_writer; cstr := input_cstr)
+  document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,10 +1171,10 @@ Test execution status: `NOT_RUN`.
 
   Writes an extension type.
 
-  **Call shape:**
+  **Call shape [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5315):**
 
   ```lm2
-  document\binary\mpack\mpack_write_ext(writer := input_writer; exttype := input_exttype; data := input_data; count := input_count)
+  document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,10 +1187,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a nil.
 
-  **Call shape:**
+  **Call shape [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6560):**
 
   ```lm2
-  document\binary\mpack\mpack_write_nil(writer := input_writer)
+  document\binary\mpack\mpack_write_nil(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1203,10 +1203,10 @@ Test execution status: `NOT_RUN`.
 
   Write a pre-encoded messagepack object
 
-  **Call shape:**
+  **Call shape [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5446):**
 
   ```lm2
-  document\binary\mpack\mpack_write_object_bytes(writer := input_writer; data := input_data; bytes := input_bytes)
+  document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,10 +1219,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a string.
 
-  **Call shape:**
+  **Call shape [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5424):**
 
   ```lm2
-  document\binary\mpack\mpack_write_str(writer := input_writer; str := input_str; length := input_length)
+  document\binary\mpack\mpack_write_str(input_writer input_str input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1235,10 +1235,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a MessagePack object header (an MPack Tag.)
 
-  **Call shape:**
+  **Call shape [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5492):**
 
   ```lm2
-  document\binary\mpack\mpack_write_tag(writer := input_writer; tag := input_tag)
+  document\binary\mpack\mpack_write_tag(input_writer input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1251,10 +1251,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a timestamp.
 
-  **Call shape:**
+  **Call shape [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5504):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp_struct(writer := input_writer; timestamp := input_timestamp)
+  document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1267,10 +1267,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a null-terminated string, ensuring that it is valid UTF-8. (The null-terminator is not written.)
 
-  **Call shape:**
+  **Call shape [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5357):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8_cstr(writer := input_writer; cstr := input_cstr)
+  document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1283,10 +1283,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a null-terminated string ensuring that it is valid UTF-8, or writes nil if the given cstr pointer is NULL. (The null-terminator is not written.)
 
-  **Call shape:**
+  **Call shape [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5365):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8_cstr_or_nil(writer := input_writer; cstr := input_cstr)
+  document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1299,10 +1299,10 @@ Test execution status: `NOT_RUN`.
 
   Returns the custom context for writer callbacks.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6480):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_context(writer := input_writer)
+  document\binary\mpack\mpack_writer_context(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,10 +1315,10 @@ Test execution status: `NOT_RUN`.
 
   Cleans up the MPack writer, flushing and closing the underlying stream, if any. Returns the final error state of the writer.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6464):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_destroy(writer := input_writer)
+  document\binary\mpack\mpack_writer_destroy(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1331,10 +1331,10 @@ Test execution status: `NOT_RUN`.
 
   Sets the custom pointer to pass to the writer callbacks, such as flush or teardown.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5742):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_context(writer := input_writer; context := input_context)
+  document\binary\mpack\mpack_writer_set_context(input_writer input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1345,10 +1345,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5797)
 
-  **Call shape:**
+  **Call shape [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5797):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_bytes(writer := input_writer; count := input_count)
+  document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1361,10 +1361,10 @@ Test execution status: `NOT_RUN`.
 
   Encode a string or bytes type field. For strings, pass strlen(s) as size.
 
-  **Call shape:**
+  **Call shape [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L7569):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_string(stream := input_stream; buffer := input_buffer; size := input_size)
+  document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,10 +1377,10 @@ Test execution status: `NOT_RUN`.
 
   Encode field header by manually specifying wire type. You need to use this if you want to write out packed arrays from a callback field.
 
-  **Call shape:**
+  **Call shape [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L7663):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_tag(stream := input_stream; wiretype := input_wiretype; field_number := input_field_number)
+  document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1393,10 +1393,10 @@ Test execution status: `NOT_RUN`.
 
   Encode field header based on type and field number defined in the field structure. Call this from the callback before writing out field contents.
 
-  **Call shape:**
+  **Call shape [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L7583):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_tag_for_field(stream := input_stream; field := input_field)
+  document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,10 +1409,10 @@ Test execution status: `NOT_RUN`.
 
   Create an output stream for writing into a memory buffer. The number of bytes written can be found in stream.bytes_written after encoding the message.
 
-  **Call shape:**
+  **Call shape [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7277):**
 
   ```lm2
-  document\binary\nanopb\pb_ostream_from_buffer(buf := input_buf; bufsize := input_bufsize)
+  document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,10 +1433,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L1541)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L1541):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixmap(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1447,10 +1447,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L968)
 
-  **Call shape:**
+  **Call shape [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L968):**
 
   ```lm2
-  document\binary\cmp\cmp_write_nfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_nfix(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,10 +1463,10 @@ Test execution status: `NOT_RUN`.
 
   Writes an object to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1246):**
 
   ```lm2
-  document\binary\cmp\cmp_write_object(ctx := input_ctx; obj := input_obj)
+  document\binary\cmp\cmp_write_object(input_ctx input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1479,10 +1479,10 @@ Test execution status: `NOT_RUN`.
 
   Writes an object to the backend. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries.
 
-  **Call shape:**
+  **Call shape [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1254):**
 
   ```lm2
-  document\binary\cmp\cmp_write_object_v4(ctx := input_ctx; obj := input_obj)
+  document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1493,10 +1493,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L1506)
 
-  **Call shape:**
+  **Call shape [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L1506):**
 
   ```lm2
-  document\binary\cmp\cmp_write_pfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_pfix(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1507,10 +1507,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L980)
 
-  **Call shape:**
+  **Call shape [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L980):**
 
   ```lm2
-  document\binary\cmp\cmp_write_sfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_sfix(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,10 +1523,10 @@ Test execution status: `NOT_RUN`.
 
   Writes true to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2204):**
 
   ```lm2
-  document\binary\cmp\cmp_write_true(ctx := input_ctx)
+  document\binary\cmp\cmp_write_true(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1537,10 +1537,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L1518)
 
-  **Call shape:**
+  **Call shape [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L1518):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ufix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_write_ufix(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1553,10 +1553,10 @@ Test execution status: `NOT_RUN`.
 
   Starts building an array.
 
-  **Call shape:**
+  **Call shape [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L2653):**
 
   ```lm2
-  document\binary\mpack\mpack_build_array(writer := input_writer)
+  document\binary\mpack\mpack_build_array(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1569,10 +1569,10 @@ Test execution status: `NOT_RUN`.
 
   Starts building a map.
 
-  **Call shape:**
+  **Call shape [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L2659):**
 
   ```lm2
-  document\binary\mpack\mpack_build_map(writer := input_writer)
+  document\binary\mpack\mpack_build_map(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,10 +1583,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6513)
 
-  **Call shape:**
+  **Call shape [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6513):**
 
   ```lm2
-  document\binary\mpack\mpack_builder_compound_pop(writer := input_writer)
+  document\binary\mpack\mpack_builder_compound_pop(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1597,10 +1597,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6518)
 
-  **Call shape:**
+  **Call shape [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6518):**
 
   ```lm2
-  document\binary\mpack\mpack_builder_compound_push(writer := input_writer)
+  document\binary\mpack\mpack_builder_compound_push(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1613,10 +1613,10 @@ Test execution status: `NOT_RUN`.
 
   Completes an array being built.
 
-  **Call shape:**
+  **Call shape [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L2665):**
 
   ```lm2
-  document\binary\mpack\mpack_complete_array(writer := input_writer)
+  document\binary\mpack\mpack_complete_array(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,10 +1629,10 @@ Test execution status: `NOT_RUN`.
 
   Completes a map being built.
 
-  **Call shape:**
+  **Call shape [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L2671):**
 
   ```lm2
-  document\binary\mpack\mpack_complete_map(writer := input_writer)
+  document\binary\mpack\mpack_complete_map(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1645,10 +1645,10 @@ Test execution status: `NOT_RUN`.
 
   Finishes writing the given compound type.
 
-  **Call shape:**
+  **Call shape [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5516):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_type(writer := input_writer; type := input_type)
+  document\binary\mpack\mpack_finish_type(input_writer input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1659,10 +1659,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L5808)
 
-  **Call shape:**
+  **Call shape [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L5808):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i16(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_i16(input_p input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1673,10 +1673,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L5819)
 
-  **Call shape:**
+  **Call shape [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L5819):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i32(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_i32(input_p input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1687,10 +1687,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L5830)
 
-  **Call shape:**
+  **Call shape [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L5830):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i64(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_i64(input_p input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1701,10 +1701,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L5841)
 
-  **Call shape:**
+  **Call shape [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L5841):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i8(p := input_p; val := input_val)
+  document\binary\mpack\mpack_store_i8(input_p input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1717,10 +1717,10 @@ Test execution status: `NOT_RUN`.
 
   C++ generic writers for primitive values
 
-  **Call shape:**
+  **Call shape [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5288):**
 
   ```lm2
-  document\binary\mpack\mpack_write(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1733,10 +1733,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a boolean with value false.
 
-  **Call shape:**
+  **Call shape [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6554):**
 
   ```lm2
-  document\binary\mpack\mpack_write_false(writer := input_writer)
+  document\binary\mpack\mpack_write_false(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,10 +1749,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a 16-bit integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5219):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i16(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_i16(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1765,10 +1765,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a 32-bit integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5231):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i32(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_i32(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1781,10 +1781,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a 64-bit integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5254):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i64(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_i64(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,10 +1797,10 @@ Test execution status: `NOT_RUN`.
 
   Writes an 8-bit integer in the most efficient packing available.
 
-  **Call shape:**
+  **Call shape [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5299):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i8(writer := input_writer; value := input_value)
+  document\binary\mpack\mpack_write_i8(input_writer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,10 +1813,10 @@ Test execution status: `NOT_RUN`.
 
   C++ generic write for key-value pairs
 
-  **Call shape:**
+  **Call shape [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5397):**
 
   ```lm2
-  document\binary\mpack\mpack_write_kv(writer := input_writer; key := input_key; value := input_value)
+  document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,10 +1829,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a timestamp.
 
-  **Call shape:**
+  **Call shape [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5275):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp(writer := input_writer; seconds := input_seconds; nanoseconds := input_nanoseconds)
+  document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1845,10 +1845,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a timestamp with the given number of seconds (and zero nanoseconds).
 
-  **Call shape:**
+  **Call shape [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5243):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp_seconds(writer := input_writer; seconds := input_seconds)
+  document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,10 +1861,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a boolean with value true.
 
-  **Call shape:**
+  **Call shape [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6566):**
 
   ```lm2
-  document\binary\mpack\mpack_write_true(writer := input_writer)
+  document\binary\mpack\mpack_write_true(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1877,10 +1877,10 @@ Test execution status: `NOT_RUN`.
 
   Writes a string, ensuring that it is valid UTF-8.
 
-  **Call shape:**
+  **Call shape [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5432):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8(writer := input_writer; str := input_str; length := input_length)
+  document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1893,10 +1893,10 @@ Test execution status: `NOT_RUN`.
 
   Returns the amount of space left in the buffer. This may be reset after a write if bytes are flushed to an underlying stream.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6491):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_left(writer := input_writer)
+  document\binary\mpack\mpack_writer_buffer_left(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1909,10 +1909,10 @@ Test execution status: `NOT_RUN`.
 
   Returns the (current) size of the buffer. This may change after a write if the flush callback changes the buffer.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6498):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_size(writer := input_writer)
+  document\binary\mpack\mpack_writer_buffer_size(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,10 +1925,10 @@ Test execution status: `NOT_RUN`.
 
   Returns the number of bytes currently stored in the buffer. This may be less than the total number of bytes written if bytes have been flushed to an underlying stream.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6505):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_used(writer := input_writer)
+  document\binary\mpack\mpack_writer_buffer_used(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1941,10 +1941,10 @@ Test execution status: `NOT_RUN`.
 
   Queries the error state of the MPack writer.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6470):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_error(writer := input_writer)
+  document\binary\mpack\mpack_writer_error(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,10 +1957,10 @@ Test execution status: `NOT_RUN`.
 
   Places the writer in the given error state, calling the error callback if one is set.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5472):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_flag_error(writer := input_writer; error := input_error)
+  document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,10 +1973,10 @@ Test execution status: `NOT_RUN`.
 
   Flushes any buffered data to the underlying stream.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6572):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_flush_message(writer := input_writer)
+  document\binary\mpack\mpack_writer_flush_message(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1989,10 +1989,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes an MPack writer with the given buffer. The writer does not assume ownership of the buffer.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5772):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init(writer := input_writer; buffer := input_buffer; size := input_size)
+  document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2005,10 +2005,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes an MPack writer directly into an error state. Use this if you are writing a wrapper to mpack_writer_init() which can fail its setup.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5480):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_error(writer := input_writer; error := input_error)
+  document\binary\mpack\mpack_writer_init_error(input_writer input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,10 +2021,10 @@ Test execution status: `NOT_RUN`.
 
   Deprecated.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5376):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_file(writer := input_writer; filename := input_filename)
+  document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2037,10 +2037,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes an MPack writer that writes to a file.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5383):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_filename(writer := input_writer; filename := input_filename)
+  document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,10 +2053,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes an MPack writer using a growable buffer.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5786):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_growable(writer := input_writer; data := input_data; size := input_size)
+  document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2069,10 +2069,10 @@ Test execution status: `NOT_RUN`.
 
   Initializes an MPack writer that writes to a libc FILE. This can be used to write to stdout or stderr, or to a file opened separately.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5758):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_stdfile(writer := input_writer; stdfile := input_stdfile; close_when_done := input_close_when_done)
+  document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,10 +2085,10 @@ Test execution status: `NOT_RUN`.
 
   Sets the error function to call when an error is flagged on the writer.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5571):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_error_handler(writer := input_writer; error_fn := input_error_fn)
+  document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2101,10 +2101,10 @@ Test execution status: `NOT_RUN`.
 
   Sets the flush function to write out the data when the buffer is full.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5583):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_flush(writer := input_writer; flush := input_flush)
+  document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2117,10 +2117,10 @@ Test execution status: `NOT_RUN`.
 
   Sets the teardown function to call when the writer is destroyed.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5595):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_teardown(writer := input_writer; teardown := input_teardown)
+  document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2133,10 +2133,10 @@ Test execution status: `NOT_RUN`.
 
   Sets the version of the MessagePack spec that will be generated.
 
-  **Call shape:**
+  **Call shape [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5559):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_version(writer := input_writer; version := input_version)
+  document\binary\mpack\mpack_writer_set_version(input_writer input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2147,10 +2147,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5522)
 
-  **Call shape:**
+  **Call shape [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5522):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_pop(writer := input_writer; type := input_type)
+  document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2161,10 +2161,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5528)
 
-  **Call shape:**
+  **Call shape [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5528):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_pop_builder(writer := input_writer; type := input_type)
+  document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2175,10 +2175,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5547)
 
-  **Call shape:**
+  **Call shape [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5547):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_push(writer := input_writer; type := input_type; count := input_count)
+  document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2189,10 +2189,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5534)
 
-  **Call shape:**
+  **Call shape [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5534):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_push_builder(writer := input_writer; type := input_type)
+  document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2205,10 +2205,10 @@ Test execution status: `NOT_RUN`.
 
   Encode a single protocol buffers message from C structure into a stream. Returns true on success, false on any failure. The actual struct pointed to by src_struct must match the description in fields. All required fields in the struct are assumed to have been filled in.
 
-  **Call shape:**
+  **Call shape [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L7617):**
 
   ```lm2
-  document\binary\nanopb\pb_encode(stream := input_stream; fields := input_fields; src_struct := input_src_struct)
+  document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2221,10 +2221,10 @@ Test execution status: `NOT_RUN`.
 
   Extended version of pb_encode, with several options to control the encoding process:
 
-  **Call shape:**
+  **Call shape [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L7600):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_ex(stream := input_stream; fields := input_fields; src_struct := input_src_struct; flags := input_flags)
+  document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2237,10 +2237,10 @@ Test execution status: `NOT_RUN`.
 
   Encode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
-  **Call shape:**
+  **Call shape [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7640):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_fixed32(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2253,10 +2253,10 @@ Test execution status: `NOT_RUN`.
 
   Encode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
 
-  **Call shape:**
+  **Call shape [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7647):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_fixed64(stream := input_stream; value := input_value)
+  document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2269,10 +2269,10 @@ Test execution status: `NOT_RUN`.
 
   Encode a submessage field. You need to pass the pb_field_t array and pointer to struct, just like with pb_encode(). This internally encodes the submessage twice, first to calculate message size and then to actually write it out.
 
-  **Call shape:**
+  **Call shape [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L7627):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_submessage(stream := input_stream; fields := input_fields; src_struct := input_src_struct)
+  document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2285,10 +2285,10 @@ Test execution status: `NOT_RUN`.
 
   Encode the message to get the size of the encoded data, but do not store the data.
 
-  **Call shape:**
+  **Call shape [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L7704):**
 
   ```lm2
-  document\binary\nanopb\pb_get_encoded_size(size := input_size; fields := input_fields; src_struct := input_src_struct)
+  document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2301,10 +2301,10 @@ Test execution status: `NOT_RUN`.
 
   Function to write into a pb_ostream_t stream. You can use this if you need to append or prepend some custom headers to the message.
 
-  **Call shape:**
+  **Call shape [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L7555):**
 
   ```lm2
-  document\binary\nanopb\pb_write(stream := input_stream; buf := input_buf; count := input_count)
+  document\binary\nanopb\pb_write(input_stream input_buf input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

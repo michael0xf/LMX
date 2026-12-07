@@ -4,14 +4,16 @@ Pinned source version: `1.08`. License: zlib (selected alternative; public-domai
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_4ed153e8708e1d06"></a>
 ## `spritebatch_clear`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 void spritebatch_clear ( spritebatch_t * sb )
@@ -21,10 +23,10 @@ Clears buffers from `spritebatch_flush` in case you need to bail on rendering fo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_clear`](../image.lm2#L67882):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_clear(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ Source: [cute_spritebatch.h:266](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 int spritebatch_defrag ( spritebatch_t * sb )
@@ -49,10 +51,10 @@ All textures created so far by `spritebatch_flush` will be considered as candida
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spritebatch_defrag`](../image.lm2#L67863):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_defrag(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,12 +67,12 @@ Source: [cute_spritebatch.h:270](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
-| `image_id` | `SPRITEBATCH_U64` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
+| `image_id` | `c.SPRITEBATCH_U64` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
@@ -80,10 +82,10 @@ If a match for `image_id` is found, the texture id and uv coordinates are looked
 
 **Native result:** `spritebatch_sprite_t`.
 
-**Call shape:**
+**Call shape [`spritebatch_fetch`](../image.lm2#L67753):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_fetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,9 +98,9 @@ Source: [cute_spritebatch.h:251](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 int spritebatch_flush ( spritebatch_t * sb )
@@ -108,10 +110,10 @@ Sorts the internal sprites and flushes the buffer built by `spritebatch_push`. W
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spritebatch_flush`](../image.lm2#L67872):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_flush(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,11 +126,11 @@ Source: [cute_spritebatch.h:259](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
-| `config` | `spritebatch_config_t *` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
+| `config` | `@c.spritebatch_config_t` | — |
+| `udata` | `@` | — |
 
 ```c
 int spritebatch_init ( spritebatch_t * sb , spritebatch_config_t * config , void * udata )
@@ -136,10 +138,10 @@ int spritebatch_init ( spritebatch_t * sb , spritebatch_config_t * config , void
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`spritebatch_init`](../image.lm2#L67819):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_init(sb := input_sb; config := input_config; udata := input_udata)
+image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +156,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
-| `image_id` | `SPRITEBATCH_U64` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
+| `image_id` | `c.SPRITEBATCH_U64` | — |
 
 ```c
 void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
@@ -167,10 +169,10 @@ Useful for re-uploading pixels to the GPU. Invalidates the internal cache for a 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_invalidate`](../image.lm2#L67734):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_invalidate(sb := input_sb; image_id := input_image_id)
+image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,12 +185,12 @@ Source: [cute_spritebatch.h:242](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
-| `image_id` | `SPRITEBATCH_U64` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
+| `image_id` | `c.SPRITEBATCH_U64` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
@@ -198,10 +200,10 @@ Ensures the image associated with your unique `image_id` is loaded up into sprit
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_prefetch`](../image.lm2#L67771):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_prefetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,10 +216,10 @@ Source: [cute_spritebatch.h:235](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
-| `sprite` | `spritebatch_sprite_t` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
+| `sprite` | `c.spritebatch_sprite_t` | — |
 
 ```c
 void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
@@ -227,10 +229,10 @@ Pushes a sprite onto an internal buffer. Does no other logic.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_push`](../image.lm2#L67805):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_push(sb := input_sb; sprite := input_sprite)
+image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,14 +245,14 @@ Source: [cute_spritebatch.h:232](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
-| `texture_id` | `SPRITEBATCH_U64` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `sprite_count` | `int` | Parameter of the source C declaration. |
-| `sprites` | `spritebatch_premade_sprite_t *` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
+| `texture_id` | `c.SPRITEBATCH_U64` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `sprite_count` | `int` | — |
+| `sprites` | `@c.spritebatch_premade_sprite_t` | — |
 
 ```c
 void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 texture_id , int w , int h , int sprite_count , spritebatch_premade_sprite_t * sprites )
@@ -266,10 +268,10 @@ can become a lot simpler than flooding `spritebatch_push` with a lot of unique g
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_register_premade_atlas`](../image.lm2#L67793):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb := input_sb; texture_id := input_texture_id; w := input_w; h := input_h; sprite_count := input_sprite_count; sprites := input_sprites)
+image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,14 +284,14 @@ Source: [cute_spritebatch.h:292](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
-| `batch_callback` | `submit_batch_fn *` | Parameter of the source C declaration. |
-| `get_pixels_callback` | `get_pixels_fn *` | Parameter of the source C declaration. |
-| `generate_texture_callback` | `generate_texture_handle_fn *` | Parameter of the source C declaration. |
-| `delete_texture_callback` | `destroy_texture_handle_fn *` | Parameter of the source C declaration. |
-| `sprites_sorter_callback` | `sprites_sorter_fn *` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
+| `batch_callback` | `@c.submit_batch_fn` | — |
+| `get_pixels_callback` | `@c.get_pixels_fn` | — |
+| `generate_texture_callback` | `@c.generate_texture_handle_fn` | — |
+| `delete_texture_callback` | `@c.destroy_texture_handle_fn` | — |
+| `sprites_sorter_callback` | `@c.sprites_sorter_fn` | — |
 
 ```c
 void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * batch_callback , get_pixels_fn * get_pixels_callback , generate_texture_handle_fn * generate_texture_callback , destroy_texture_handle_fn * delete_texture_callback , sprites_sorter_fn * sprites_sorter_callback )
@@ -299,10 +301,10 @@ Sets all function pointers originally defined in the `config` struct when callin
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_reset_function_ptrs`](../image.lm2#L67840):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(sb := input_sb; batch_callback := input_batch_callback; get_pixels_callback := input_get_pixels_callback; generate_texture_callback := input_generate_texture_callback; delete_texture_callback := input_delete_texture_callback; sprites_sorter_callback := input_sprites_sorter_callback)
+image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -315,9 +317,9 @@ Source: [cute_spritebatch.h:345](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `spritebatch_config_t *` | Parameter of the source C declaration. |
+| `config` | `@c.spritebatch_config_t` | — |
 
 ```c
 void spritebatch_set_default_config ( spritebatch_config_t * config )
@@ -327,10 +329,10 @@ Initializes a set of good default paramaters. The users must still set the four 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_set_default_config`](../image.lm2#L67850):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_set_default_config(config := input_config)
+image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,9 +345,9 @@ Source: [cute_spritebatch.h:349](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 void spritebatch_term ( spritebatch_t * sb )
@@ -353,10 +355,10 @@ void spritebatch_term ( spritebatch_t * sb )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_term`](../image.lm2#L67887):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_term(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_term(input_sb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,9 +373,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sb` | `spritebatch_t *` | Parameter of the source C declaration. |
+| `sb` | `@c.spritebatch_t` | — |
 
 ```c
 void spritebatch_tick ( spritebatch_t * sb )
@@ -383,10 +385,10 @@ Increments internal timestamps on all textures, for use in `spritebatch_defrag`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`spritebatch_tick`](../image.lm2#L67893):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_tick(sb := input_sb)
+image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

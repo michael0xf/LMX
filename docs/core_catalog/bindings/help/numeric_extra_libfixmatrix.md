@@ -4,18 +4,20 @@ Pinned source version: `snapshot a8d583e4fe1f`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_b300240bbb38e718"></a>
 ## `fa16_dot`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const fix16_t *` | Parameter of the source C declaration. |
-| `a_stride` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `b` | `const fix16_t *` | Parameter of the source C declaration. |
-| `b_stride` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `n` | `uint_fast8_t` | Parameter of the source C declaration. |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42` | — |
+| `a_stride` | `c.uint_fast8_t` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42` | — |
+| `b_stride` | `c.uint_fast8_t` | — |
+| `n` | `c.uint_fast8_t` | — |
 
 ```c
 fix16_t fa16_dot ( const fix16_t * a , uint_fast8_t a_stride , const fix16_t * b , uint_fast8_t b_stride , uint_fast8_t n )
@@ -25,10 +27,10 @@ Calculates the dotproduct of two vectors of size n. If overflow happens, returns
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fa16_dot`](../math.lm2#L30976):**
 
 ```lm2
-math\linear\libfixmatrix\fa16_dot(a := input_a; a_stride := input_a_stride; b := input_b; b_stride := input_b_stride; n := input_n)
+math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -41,11 +43,11 @@ Source: [fixarray.h:8](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const fix16_t *` | Parameter of the source C declaration. |
-| `a_stride` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `n` | `uint_fast8_t` | Parameter of the source C declaration. |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42` | — |
+| `a_stride` | `c.uint_fast8_t` | — |
+| `n` | `c.uint_fast8_t` | — |
 
 ```c
 fix16_t fa16_norm ( const fix16_t * a , uint_fast8_t a_stride , uint_fast8_t n )
@@ -57,10 +59,10 @@ Calculates the norm of a vector
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`fa16_norm`](../math.lm2#L30991):**
 
 ```lm2
-math\linear\libfixmatrix\fa16_norm(a := input_a; a_stride := input_a_stride; n := input_n)
+math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -73,13 +75,13 @@ Source: [fixarray.c:120](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `void *` | Parameter of the source C declaration. |
-| `a` | `void * *` | Parameter of the source C declaration. |
-| `b` | `void * *` | Parameter of the source C declaration. |
-| `tmp` | `void *` | Parameter of the source C declaration. |
-| `size` | `unsigned` | Parameter of the source C declaration. |
+| `dest` | `@` | — |
+| `a` | `@@` | — |
+| `b` | `@@` | — |
+| `tmp` | `@` | — |
+| `size` | `unsigned` | — |
 
 ```c
 void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigned size )
@@ -89,10 +91,10 @@ Unalias function arguments using a temporary storage if necessary (not really re
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fa16_unalias`](../math.lm2#L31010):**
 
 ```lm2
-math\linear\libfixmatrix\fa16_unalias(dest := input_dest; a := input_a; b := input_b; tmp := input_tmp; size := input_size)
+math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,11 +107,11 @@ Source: [fixarray.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `a` | `const mf16 *` | Parameter of the source C declaration. |
-| `b` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -119,10 +121,10 @@ In addition and subtraction, a = dest and b = dest are allowed.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_add`](../math.lm2#L31170):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_add(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +137,10 @@ Source: [fixmatrix.h:80](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `matrix` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_cholesky ( mf16 * dest , const mf16 * matrix )
@@ -165,10 +167,10 @@ Cholesky decomposition *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_cholesky`](../math.lm2#L31102):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_cholesky(dest := input_dest; matrix := input_matrix)
+math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,11 +183,11 @@ Source: [fixmatrix.c:406](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `matrix` | `const mf16 *` | Parameter of the source C declaration. |
-| `scalar` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `scalar` | `c.fix16_t` | — |
 
 ```c
 void mf16_div_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
@@ -193,10 +195,10 @@ void mf16_div_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_div_s`](../math.lm2#L31129):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_div_s(dest := input_dest; matrix := input_matrix; scalar := input_scalar)
+math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,10 +213,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `value` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `value` | `c.fix16_t` | — |
 
 ```c
 void mf16_fill ( mf16 * dest , fix16_t value )
@@ -230,10 +232,10 @@ Initialization functions *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_fill`](../math.lm2#L31083):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_fill(dest := input_dest; value := input_value)
+math\linear\libfixmatrix\mf16_fill(input_dest input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +248,10 @@ Source: [fixmatrix.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `value` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `value` | `c.fix16_t` | — |
 
 ```c
 void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
@@ -259,10 +261,10 @@ Fill the diagonal entries with the given value and everything else with zeroes, 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_fill_diagonal`](../math.lm2#L31090):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_fill_diagonal(dest := input_dest; value := input_value)
+math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +277,10 @@ Source: [fixmatrix.h:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `matrix` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )
@@ -302,10 +304,10 @@ Lower-triangular matrix inverse *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_invert_lt`](../math.lm2#L31109):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_invert_lt(dest := input_dest; matrix := input_matrix)
+math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,11 +320,11 @@ Source: [fixmatrix.c:484](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `a` | `const mf16 *` | Parameter of the source C declaration. |
-| `b` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -336,10 +338,10 @@ Operations between 2 matrices *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_mul`](../math.lm2#L31178):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_mul(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,11 +354,11 @@ Source: [fixmatrix.c:35](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `at` | `const mf16 *` | Parameter of the source C declaration. |
-| `b` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `at` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
@@ -366,10 +368,10 @@ Multiply transpose of at with b
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_mul_at`](../math.lm2#L31211):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_mul_at(dest := input_dest; at := input_at; b := input_b)
+math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,11 +384,11 @@ Source: [fixmatrix.c:70](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `a` | `const mf16 *` | Parameter of the source C declaration. |
-| `bt` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `bt` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
@@ -396,10 +398,10 @@ Multiply a with transpose of bt
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_mul_bt`](../math.lm2#L31198):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_mul_bt(dest := input_dest; a := input_a; bt := input_bt)
+math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -412,11 +414,11 @@ Source: [fixmatrix.h:77](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `matrix` | `const mf16 *` | Parameter of the source C declaration. |
-| `scalar` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `scalar` | `c.fix16_t` | — |
 
 ```c
 void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
@@ -426,10 +428,10 @@ Operations of a matrix and a scalar matrix and dest can alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_mul_s`](../math.lm2#L31137):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_mul_s(dest := input_dest; matrix := input_matrix; scalar := input_scalar)
+math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,12 +444,12 @@ Source: [fixmatrix.h:88](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `mf16 *` | Parameter of the source C declaration. |
-| `r` | `mf16 *` | Parameter of the source C declaration. |
-| `matrix` | `const mf16 *` | Parameter of the source C declaration. |
-| `reorthogonalize` | `int` | Parameter of the source C declaration. |
+| `q` | `@c.mf16` | — |
+| `r` | `@c.mf16` | — |
+| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `reorthogonalize` | `int` | — |
 
 ```c
 void mf16_qr_decomposition ( mf16 * q , mf16 * r , const mf16 * matrix , int reorthogonalize )
@@ -475,10 +477,10 @@ may alias i.e. point to the same memory location.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_qr_decomposition`](../math.lm2#L31239):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_qr_decomposition(q := input_q; r := input_r; matrix := input_matrix; reorthogonalize := input_reorthogonalize)
+math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,12 +493,12 @@ Source: [fixmatrix.h:93](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `q` | `const mf16 *` | Parameter of the source C declaration. |
-| `r` | `const mf16 *` | Parameter of the source C declaration. |
-| `matrix` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `r` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * matrix )
@@ -506,10 +508,10 @@ Solving a system of linear equations Ax = b, or equivalently, left division A\b,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_solve`](../math.lm2#L31156):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_solve(dest := input_dest; q := input_q; r := input_r; matrix := input_matrix)
+math\linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,11 +524,11 @@ Source: [fixmatrix.h:114](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `a` | `const mf16 *` | Parameter of the source C declaration. |
-| `b` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_sub ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -534,10 +536,10 @@ void mf16_sub ( mf16 * dest , const mf16 * a , const mf16 * b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_sub`](../math.lm2#L31185):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_sub(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,10 +554,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `matrix` | `const mf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void mf16_transpose ( mf16 * dest , const mf16 * matrix )
@@ -569,10 +571,10 @@ Operations on a single matrix *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mf16_transpose`](../math.lm2#L31116):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_transpose(dest := input_dest; matrix := input_matrix)
+math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,12 +587,12 @@ Source: [fixmatrix.c:172](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `FILE *` | Parameter of the source C declaration. |
-| `value` | `fix16_t` | Parameter of the source C declaration. |
-| `width` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `decimals` | `uint_fast8_t` | Parameter of the source C declaration. |
+| `stream` | `@c.FILE` | — |
+| `value` | `c.fix16_t` | — |
+| `width` | `c.uint_fast8_t` | — |
+| `decimals` | `c.uint_fast8_t` | — |
 
 ```c
 void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_fast8_t decimals )
@@ -600,10 +602,10 @@ All print_*() functions have interface similar to fprintf().
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`print_fix16_t`](../math.lm2#L31026):**
 
 ```lm2
-math\linear\libfixmatrix\print_fix16_t(stream := input_stream; value := input_value; width := input_width; decimals := input_decimals)
+math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,10 +618,10 @@ Source: [fixstring.h:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `FILE *` | Parameter of the source C declaration. |
-| `matrix` | `const mf16 *` | Parameter of the source C declaration. |
+| `stream` | `@c.FILE` | — |
+| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
 
 ```c
 void print_mf16 ( FILE * stream , const mf16 * matrix )
@@ -627,10 +629,10 @@ void print_mf16 ( FILE * stream , const mf16 * matrix )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`print_mf16`](../math.lm2#L31037):**
 
 ```lm2
-math\linear\libfixmatrix\print_mf16(stream := input_stream; matrix := input_matrix)
+math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +647,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `FILE *` | Parameter of the source C declaration. |
-| `quat` | `const qf16 *` | Parameter of the source C declaration. |
+| `stream` | `@c.FILE` | — |
+| `quat` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 void print_qf16 ( FILE * stream , const qf16 * quat )
@@ -656,10 +658,10 @@ void print_qf16 ( FILE * stream , const qf16 * quat )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`print_qf16`](../math.lm2#L31048):**
 
 ```lm2
-math\linear\libfixmatrix\print_qf16(stream := input_stream; quat := input_quat)
+math\linear\libfixmatrix\print_qf16(input_stream input_quat)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +676,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `FILE *` | Parameter of the source C declaration. |
-| `vector` | `const v2d *` | Parameter of the source C declaration. |
+| `stream` | `@c.FILE` | — |
+| `vector` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
 
 ```c
 void print_v2d ( FILE * stream , const v2d * vector )
@@ -685,10 +687,10 @@ void print_v2d ( FILE * stream , const v2d * vector )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`print_v2d`](../math.lm2#L31059):**
 
 ```lm2
-math\linear\libfixmatrix\print_v2d(stream := input_stream; vector := input_vector)
+math\linear\libfixmatrix\print_v2d(input_stream input_vector)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -703,10 +705,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `FILE *` | Parameter of the source C declaration. |
-| `vector` | `const v3d *` | Parameter of the source C declaration. |
+| `stream` | `@c.FILE` | — |
+| `vector` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
 
 ```c
 void print_v3d ( FILE * stream , const v3d * vector )
@@ -714,10 +716,10 @@ void print_v3d ( FILE * stream , const v3d * vector )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`print_v3d`](../math.lm2#L31070):**
 
 ```lm2
-math\linear\libfixmatrix\print_v3d(stream := input_stream; vector := input_vector)
+math\linear\libfixmatrix\print_v3d(input_stream input_vector)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -732,11 +734,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
-| `r` | `const qf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `r` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
@@ -746,10 +748,10 @@ Add two quaternions, dest = q + r
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_add`](../math.lm2#L31307):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_add(dest := input_dest; q := input_q; r := input_r)
+math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,12 +764,12 @@ Source: [fixquat.h:23](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `q1` | `const qf16 *` | Parameter of the source C declaration. |
-| `q2` | `const qf16 *` | Parameter of the source C declaration. |
-| `weight` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `q1` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `q2` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `weight` | `c.fix16_t` | — |
 
 ```c
 void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight )
@@ -780,10 +782,10 @@ See http://www.acsu.buffalo.edu/~johnc/ave_sfm07.pdf
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_avg`](../math.lm2#L31332):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_avg(dest := input_dest; q1 := input_q1; q2 := input_q2; weight := input_weight)
+math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -796,10 +798,10 @@ Source: [fixquat.c:87](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 void qf16_conj ( qf16 * dest , const qf16 * q )
@@ -809,10 +811,10 @@ Conjugate of quaternion
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_conj`](../math.lm2#L31251):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_conj(dest := input_dest; q := input_q)
+math\linear\libfixmatrix\qf16_conj(input_dest input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -825,11 +827,11 @@ Source: [fixquat.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
-| `s` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `s` | `c.fix16_t` | — |
 
 ```c
 void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
@@ -839,10 +841,10 @@ Divide quaternion by scalar
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_div_s`](../math.lm2#L31285):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_div_s(dest := input_dest; q := input_q; s := input_s)
+math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -855,10 +857,10 @@ Source: [fixquat.c:42](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
-| `r` | `const qf16 *` | Parameter of the source C declaration. |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `r` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 fix16_t qf16_dot ( const qf16 * q , const qf16 * r )
@@ -868,10 +870,10 @@ Dot product of two quaternions
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`qf16_dot`](../math.lm2#L30911):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_dot(q := input_q; r := input_r)
+math\linear\libfixmatrix\qf16_dot(input_q input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,11 +886,11 @@ Source: [fixquat.h:32](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `axis` | `const v3d *` | Parameter of the source C declaration. |
-| `angle` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `axis` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `angle` | `c.fix16_t` | — |
 
 ```c
 void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
@@ -898,10 +900,10 @@ Unit quaternion from axis and angle. Axis should have unit length and angle in r
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_from_axis_angle`](../math.lm2#L31346):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_from_axis_angle(dest := input_dest; axis := input_axis; angle := input_angle)
+math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,11 +916,11 @@ Source: [fixquat.h:48](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `qf16 *` | Parameter of the source C declaration. |
-| `v` | `const v3d *` | Parameter of the source C declaration. |
-| `a` | `fix16_t` | Parameter of the source C declaration. |
+| `q` | `@c.qf16` | — |
+| `v` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `a` | `c.fix16_t` | — |
 
 ```c
 static inline void qf16_from_v3d ( qf16 * q , const v3d * v , fix16_t a )
@@ -926,10 +928,10 @@ static inline void qf16_from_v3d ( qf16 * q , const v3d * v , fix16_t a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_from_v3d`](../math.lm2#L31358):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_from_v3d(q := input_q; v := input_v; a := input_a)
+math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -944,11 +946,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
-| `r` | `const qf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `r` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
@@ -960,10 +962,10 @@ Multiply two quaternions, dest = a * b.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_mul`](../math.lm2#L31315):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_mul(dest := input_dest; q := input_q; r := input_r)
+math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -976,11 +978,11 @@ Source: [fixquat.c:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
-| `s` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `s` | `c.fix16_t` | — |
 
 ```c
 void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
@@ -990,10 +992,10 @@ Multiply quaternion by scalar
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_mul_s`](../math.lm2#L31293):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_mul_s(dest := input_dest; q := input_q; s := input_s)
+math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1006,9 +1008,9 @@ Source: [fixquat.c:33](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 fix16_t qf16_norm ( const qf16 * q )
@@ -1018,10 +1020,10 @@ Quaternion norm
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`qf16_norm`](../math.lm2#L30899):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_norm(q := input_q)
+math\linear\libfixmatrix\qf16_norm(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1036,10 @@ Source: [fixquat.c:56](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 void qf16_normalize ( qf16 * dest , const qf16 * q )
@@ -1047,10 +1049,10 @@ Normalize quaternion
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_normalize`](../math.lm2#L31258):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_normalize(dest := input_dest; q := input_q)
+math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,11 +1065,11 @@ Source: [fixquat.c:62](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `qf16 *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
-| `power` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.qf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `power` | `c.fix16_t` | — |
 
 ```c
 void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
@@ -1079,10 +1081,10 @@ Quaternion power
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_pow`](../math.lm2#L31272):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_pow(dest := input_dest; q := input_q; power := input_power)
+math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,11 +1097,11 @@ Source: [fixquat.c:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v3d *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
-| `v` | `const v3d *` | Parameter of the source C declaration. |
+| `dest` | `@c.v3d` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `v` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
 
 ```c
 void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
@@ -1109,10 +1111,10 @@ Rotate vector using quaternion
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_rotate`](../math.lm2#L31437):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_rotate(dest := input_dest; q := input_q; v := input_v)
+math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,10 +1127,10 @@ Source: [fixquat.h:55](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mf16 *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
+| `dest` | `@c.mf16` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 void qf16_to_matrix ( mf16 * dest , const qf16 * q )
@@ -1138,10 +1140,10 @@ Unit quaternion to rotation matrix
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_to_matrix`](../math.lm2#L31223):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_to_matrix(dest := input_dest; q := input_q)
+math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,10 +1156,10 @@ Source: [fixquat.c:123](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `v3d *` | Parameter of the source C declaration. |
-| `q` | `const qf16 *` | Parameter of the source C declaration. |
+| `v` | `@c.v3d` | — |
+| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
 
 ```c
 static inline void qf16_to_v3d ( v3d * v , const qf16 * q )
@@ -1165,10 +1167,10 @@ static inline void qf16_to_v3d ( v3d * v , const qf16 * q )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`qf16_to_v3d`](../math.lm2#L31448):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_to_v3d(v := input_v; q := input_q)
+math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1183,11 +1185,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v2d *` | Parameter of the source C declaration. |
-| `a` | `const v2d *` | Parameter of the source C declaration. |
-| `b` | `const v2d *` | Parameter of the source C declaration. |
+| `dest` | `@c.v2d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
 
 ```c
 void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
@@ -1197,10 +1199,10 @@ Basic arithmetic
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v2d_add`](../math.lm2#L31372):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_add(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v2d_add(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,11 +1215,11 @@ Source: [fixvector2d.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v2d *` | Parameter of the source C declaration. |
-| `a` | `const v2d *` | Parameter of the source C declaration. |
-| `b` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.v2d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 void v2d_div_s ( v2d * dest , const v2d * a , fix16_t b )
@@ -1225,10 +1227,10 @@ void v2d_div_s ( v2d * dest , const v2d * a , fix16_t b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v2d_div_s`](../math.lm2#L31416):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_div_s(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1243,10 +1245,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const v2d *` | Parameter of the source C declaration. |
-| `b` | `const v2d *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
 
 ```c
 fix16_t v2d_dot ( const v2d * a , const v2d * b )
@@ -1256,10 +1258,10 @@ Dot product
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`v2d_dot`](../math.lm2#L30934):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_dot(a := input_a; b := input_b)
+math\linear\libfixmatrix\v2d_dot(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1272,11 +1274,11 @@ Source: [fixvector2d.c:40](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v2d *` | Parameter of the source C declaration. |
-| `a` | `const v2d *` | Parameter of the source C declaration. |
-| `b` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.v2d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 void v2d_mul_s ( v2d * dest , const v2d * a , fix16_t b )
@@ -1284,10 +1286,10 @@ void v2d_mul_s ( v2d * dest , const v2d * a , fix16_t b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v2d_mul_s`](../math.lm2#L31423):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_mul_s(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,9 +1304,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const v2d *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
 
 ```c
 fix16_t v2d_norm ( const v2d * a )
@@ -1314,10 +1316,10 @@ Norm
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`v2d_norm`](../math.lm2#L30922):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_norm(a := input_a)
+math\linear\libfixmatrix\v2d_norm(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,10 +1332,10 @@ Source: [fixvector2d.c:29](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v2d *` | Parameter of the source C declaration. |
-| `a` | `const v2d *` | Parameter of the source C declaration. |
+| `dest` | `@c.v2d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
 
 ```c
 void v2d_normalize ( v2d * dest , const v2d * a )
@@ -1341,10 +1343,10 @@ void v2d_normalize ( v2d * dest , const v2d * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v2d_normalize`](../math.lm2#L31390):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_normalize(dest := input_dest; a := input_a)
+math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1359,11 +1361,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v2d *` | Parameter of the source C declaration. |
-| `a` | `const v2d *` | Parameter of the source C declaration. |
-| `angle` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.v2d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `angle` | `c.fix16_t` | — |
 
 ```c
 void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
@@ -1373,10 +1375,10 @@ Rotation (positive direction = counter-clockwise, angle in radians)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v2d_rotate`](../math.lm2#L31404):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_rotate(dest := input_dest; a := input_a; angle := input_angle)
+math\linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1389,11 +1391,11 @@ Source: [fixvector2d.c:46](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v2d *` | Parameter of the source C declaration. |
-| `a` | `const v2d *` | Parameter of the source C declaration. |
-| `b` | `const v2d *` | Parameter of the source C declaration. |
+| `dest` | `@c.v2d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
 
 ```c
 void v2d_sub ( v2d * dest , const v2d * a , const v2d * b )
@@ -1401,10 +1403,10 @@ void v2d_sub ( v2d * dest , const v2d * a , const v2d * b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v2d_sub`](../math.lm2#L31379):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_sub(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1419,11 +1421,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v3d *` | Parameter of the source C declaration. |
-| `a` | `const v3d *` | Parameter of the source C declaration. |
-| `b` | `const v3d *` | Parameter of the source C declaration. |
+| `dest` | `@c.v3d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
 
 ```c
 void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
@@ -1433,10 +1435,10 @@ Basic arithmetic
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v3d_add`](../math.lm2#L31493):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_add(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1449,11 +1451,11 @@ Source: [fixvector3d.h:14](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v3d *` | Parameter of the source C declaration. |
-| `a` | `const v3d *` | Parameter of the source C declaration. |
-| `b` | `const v3d *` | Parameter of the source C declaration. |
+| `dest` | `@c.v3d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
 
 ```c
 void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
@@ -1463,10 +1465,10 @@ Cross product
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v3d_cross`](../math.lm2#L31501):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_cross(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1479,11 +1481,11 @@ Source: [fixvector3d.c:49](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v3d *` | Parameter of the source C declaration. |
-| `a` | `const v3d *` | Parameter of the source C declaration. |
-| `b` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.v3d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 void v3d_div_s ( v3d * dest , const v3d * a , fix16_t b )
@@ -1491,10 +1493,10 @@ void v3d_div_s ( v3d * dest , const v3d * a , fix16_t b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v3d_div_s`](../math.lm2#L31472):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_div_s(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1511,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const v3d *` | Parameter of the source C declaration. |
-| `b` | `const v3d *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
 
 ```c
 fix16_t v3d_dot ( const v3d * a , const v3d * b )
@@ -1522,10 +1524,10 @@ Dot product
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`v3d_dot`](../math.lm2#L30957):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_dot(a := input_a; b := input_b)
+math\linear\libfixmatrix\v3d_dot(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,11 +1540,11 @@ Source: [fixvector3d.c:43](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v3d *` | Parameter of the source C declaration. |
-| `a` | `const v3d *` | Parameter of the source C declaration. |
-| `b` | `fix16_t` | Parameter of the source C declaration. |
+| `dest` | `@c.v3d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `b` | `c.fix16_t` | — |
 
 ```c
 void v3d_mul_s ( v3d * dest , const v3d * a , fix16_t b )
@@ -1550,10 +1552,10 @@ void v3d_mul_s ( v3d * dest , const v3d * a , fix16_t b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v3d_mul_s`](../math.lm2#L31479):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_mul_s(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1568,9 +1570,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const v3d *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
 
 ```c
 fix16_t v3d_norm ( const v3d * a )
@@ -1580,10 +1582,10 @@ Norm
 
 **Native result:** `fix16_t`.
 
-**Call shape:**
+**Call shape [`v3d_norm`](../math.lm2#L30945):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_norm(a := input_a)
+math\linear\libfixmatrix\v3d_norm(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,10 +1598,10 @@ Source: [fixvector3d.c:32](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v3d *` | Parameter of the source C declaration. |
-| `a` | `const v3d *` | Parameter of the source C declaration. |
+| `dest` | `@c.v3d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
 
 ```c
 void v3d_normalize ( v3d * dest , const v3d * a )
@@ -1607,10 +1609,10 @@ void v3d_normalize ( v3d * dest , const v3d * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v3d_normalize`](../math.lm2#L31459):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_normalize(dest := input_dest; a := input_a)
+math\linear\libfixmatrix\v3d_normalize(input_dest input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,11 +1627,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `v3d *` | Parameter of the source C declaration. |
-| `a` | `const v3d *` | Parameter of the source C declaration. |
-| `b` | `const v3d *` | Parameter of the source C declaration. |
+| `dest` | `@c.v3d` | — |
+| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
 
 ```c
 void v3d_sub ( v3d * dest , const v3d * a , const v3d * b )
@@ -1637,10 +1639,10 @@ void v3d_sub ( v3d * dest , const v3d * a , const v3d * b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`v3d_sub`](../math.lm2#L31508):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_sub(dest := input_dest; a := input_a; b := input_b)
+math\linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

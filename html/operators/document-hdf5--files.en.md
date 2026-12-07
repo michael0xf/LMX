@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L36111) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L36115) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 <a id="purpose-files"></a>
 ## Files and drivers
@@ -27,7 +27,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `flags`, `scope`, `file_info`, `config_ptr`, `intent`, `buf_ptr`, `buf_len` | Open/flush mode, file information and cache settings. A file-image buffer is accompanied by its length. |
 
-- [`document\hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L36749)
+- [`document\hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L36753)
 
   ------------------------------------------------------------------------- Function: H5Fclear_elink_file_cache
 
@@ -35,10 +35,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L36753):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclear_elink_file_cache(file_id := input_file_id)
+  document\hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -47,7 +47,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2b44b6325e8a2c0d).
 
-- [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L36757)
+- [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L36761)
 
   file_id) by flushing all data to storage.
 
@@ -55,10 +55,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L36761):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclose(file_id := input_file_id)
+  document\hdf5\hdf5\H5Fclose(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,7 +67,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0179c80ef62e70c2).
 
-- [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L50990)
+- [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L50994)
 
   ------------------------------------------------------------------------- Function: H5Fclose_async
 
@@ -75,10 +75,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L50994):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclose_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; file_id := input_file_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,7 +87,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5aa970d2990ba3d1).
 
-- [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L51371)
+- [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L51375)
 
   H5Fcreate() is the primary function for creating HDF5 files; it creates a new HDF5 file with the specified name and property lists.
 
@@ -99,10 +99,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L51375):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fcreate(filename := input_filename; flags := input_flags; fcpl_id := input_fcpl_id; fapl_id := input_fapl_id)
+  document\hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -111,7 +111,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f5e10402092aaacd).
 
-- [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L49614)
+- [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L49618)
 
   ------------------------------------------------------------------------- Function: H5Fcreate_async
 
@@ -119,10 +119,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    H5I_INVALID_HID
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L49618):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fcreate_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; filename := input_filename; flags := input_flags; fcpl_id := input_fcpl_id; fapl_id := input_fapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,7 +131,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_90c3074b6fc58128).
 
-- [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L38994)
+- [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L38998)
 
   H5Fflush() causes all buffers associated with a file to be immediately flushed to storage without removing the data from the cache.
 
@@ -141,10 +141,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L38998):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fflush(object_id := input_object_id; scope := input_scope)
+  document\hdf5\hdf5\H5Fflush(input_object_id input_scope)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,7 +153,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bf28aff92288c49d).
 
-- [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L50338)
+- [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L50342)
 
   ------------------------------------------------------------------------- Function: H5Fflush_async
 
@@ -162,10 +162,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L50342):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fflush_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; object_id := input_object_id; scope := input_scope; es_id := input_es_id)
+  document\hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -174,7 +174,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_095c461150917489).
 
-- [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36707)
+- [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36711)
 
   Internal API routines
 
@@ -182,10 +182,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36711):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fformat_convert(fid := input_fid)
+  document\hdf5\hdf5\H5Fformat_convert(input_fid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -194,7 +194,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f21d069568a1b6fd).
 
-- [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36719)
+- [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36723)
 
   ------------------------------------------------------------------------- Function: H5Fget_access_plist
 
@@ -205,10 +205,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36723):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_access_plist(file_id := input_file_id)
+  document\hdf5\hdf5\H5Fget_access_plist(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,7 +217,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_54b1e1963ed19e3d).
 
-- [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36727)
+- [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36731)
 
   ------------------------------------------------------------------------- Function: H5Fget_create_plist
 
@@ -228,10 +228,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36731):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_create_plist(file_id := input_file_id)
+  document\hdf5\hdf5\H5Fget_create_plist(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,16 +240,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4ac45640f56b4e6).
 
-- [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L46490)
+- [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L46494)
 
   H5Fget_dset_no_attrs_hint() retrieves the no dataset attributes hint setting for the file specified by the file identifier \p file_id. This setting is used to inform the library to create minimized dataset object headers when `true.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L46494):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(file_id := input_file_id; minimize := input_minimize)
+  document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,16 +258,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_96dfa0f0d2d037a9).
 
-- [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L46711)
+- [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L46715)
 
   H5Fget_eoa() retrieves the file's EOA and returns it in the parameter eoa.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L46715):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_eoa(file_id := input_file_id; eoa := input_eoa)
+  document\hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,16 +276,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a1ebf2a970d08f18).
 
-- [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L45524)
+- [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L45528)
 
   H5Fget_file_image() retrieves a copy of the image of an existing, open file. This routine can be used with files opened using the SEC2 (or POSIX), STDIO, and Core (or Memory) virtual file drivers (VFDs).
 
   **Result:** ssize_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L45528):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_file_image(file_id := input_file_id; buf_ptr := input_buf_ptr; buf_len := input_buf_len)
+  document\hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,16 +294,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_eb92882fddcbd555).
 
-- [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L45223)
+- [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L45227)
 
   H5Fget_fileno() retrieves a file number for a file specified by the file identifier `file_id` and the pointer `fnumber` to the file number.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L45227):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_fileno(file_id := input_file_id; fileno := input_fileno)
+  document\hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -312,16 +312,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7b5991f02a95d264).
 
-- [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L46825)
+- [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L46829)
 
   H5Fget_filesize() returns the size of the HDF5 file specified by file_id.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L46829):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_filesize(file_id := input_file_id; size := input_size)
+  document\hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,17 +330,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a1c158e948175af0).
 
-- [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L38978)
+- [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L38982)
 
   H5Fget_free_sections() retrieves free-space section information for the free-space manager with type that is associated with file file_id. If type is #H5FD_MEM_DEFAULT, this routine retrieves free-space section information for all the free-space managers in the file.
 
   **Result:** Returns the number of free-space sections for the specified
   free-space manager in the file; otherwise returns a negative value.
 
-  **Call shape:**
+  **Call shape [`H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L38982):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_free_sections(file_id := input_file_id; type := input_type; nsects := input_nsects; sect_info := input_sect_info)
+  document\hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,7 +349,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6d0414ea3de0a5f3).
 
-- [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L36813)
+- [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L36817)
 
   ------------------------------------------------------------------------- Function: H5Fget_freespace
 
@@ -357,10 +357,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    -1
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L36817):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_freespace(file_id := input_file_id)
+  document\hdf5\hdf5\H5Fget_freespace(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -369,16 +369,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a7c1eedb96395364).
 
-- [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L46123)
+- [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L46127)
 
   H5Fget_info1() returns global information for the file associated with the object identifier `obj_id` in the H5F_info1_t `struct` named `file_info.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L46127):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_info1(obj_id := input_obj_id; file_info := input_file_info)
+  document\hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -387,16 +387,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_978780a7ee6f913d).
 
-- [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L46138)
+- [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L46142)
 
   H5Fget_info2() returns global information for the file associated with the object identifier `obj_id` in the H5F_info2_t `struct` named `file_info.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L46142):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_info2(obj_id := input_obj_id; file_info := input_file_info)
+  document\hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,16 +405,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f31808ec218a2b06).
 
-- [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L47807)
+- [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L47811)
 
   Given the identifier of an open file, `file_id`, H5Fget_intent() retrieves the intended access mode" flag passed with H5Fopen() when the file was opened.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L47811):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_intent(file_id := input_file_id; intent := input_intent)
+  document\hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -423,16 +423,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_293099838c7f0f79).
 
-- [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L45558)
+- [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L45562)
 
   H5AC-cache-config-t "here". H5Fget_mdc_config() loads the current metadata cache configuration into the instance of H5AC_cache_config_t pointed to by the `config_ptr` parameter.\n The fields of the H5AC_cache_config_t structure are shown below: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L45562):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_config(file_id := input_file_id; config_ptr := input_config_ptr)
+  document\hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,16 +441,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5b17ea7bb213051c).
 
-- [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L47300)
+- [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L47304)
 
   hit_rate_ptr is undefined if the API call fails H5Fget_mdc_hit_rate() queries the metadata cache of the target file to obtain its hit rate {(cache hits / (cache hits + cache misses))} since the last time hit rate statistics were reset. If the cache has not been accessed since the last time the hit rate stats were reset, the hit rate is defined to be 0.0.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L47304):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_hit_rate(file_id := input_file_id; hit_rate_ptr := input_hit_rate_ptr)
+  document\hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -459,16 +459,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0732832a0de3447a).
 
-- [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L46727)
+- [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L46731)
 
   H5Fget_mdc_image_info() returns information about a cache image if it exists.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L46731):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_image_info(file_id := input_file_id; image_addr := input_image_addr; image_size := input_image_size)
+  document\hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,16 +477,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a83e1f550ec89891).
 
-- [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L46658)
+- [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L46662)
 
   The metadata cache is a central part of the HDF5 library through which all \Emph{file metadata} reads and writes take place. File metadata is normally invisible to the user and is used by the library for purposes such as locating and indexing data. File metadata should not be confused with user metadata, which consists of attributes created by users and attached to HDF5 objects such as datasets via H5A API calls.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L46662):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_logging_status(file_id := input_file_id; is_enabled := input_is_enabled; is_currently_logging := input_is_currently_logging)
+  document\hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,16 +495,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_21a02e824fb35fe2).
 
-- [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L47714)
+- [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L47718)
 
   H5Fget_mdc_size() queries the metadata cache of the target file for the desired size information, and returns this information in the locations indicated by the pointer parameters. If any pointer parameter is NULL, the associated data is not returned.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L47718):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_size(file_id := input_file_id; max_size_ptr := input_max_size_ptr; min_clean_size_ptr := input_min_clean_size_ptr; cur_size_ptr := input_cur_size_ptr; cur_num_entries_ptr := input_cur_num_entries_ptr)
+  document\hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,16 +513,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b5561c4998af8dfa).
 
-- [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L46171)
+- [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L46175)
 
   \Bold{Failure Modes:} When the input identifier is not a file identifier. When the pointer to the output structure is NULL. When the memory allocation for `retries` failed.
 
   **Result:** \herr_t\n
 
-  **Call shape:**
+  **Call shape [`H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L46175):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_metadata_read_retry_info(file_id := input_file_id; info := input_info)
+  document\hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -531,16 +531,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_82c3c8e2c791a08d).
 
-- [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L46474)
+- [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L46478)
 
   1 -- MPI file access is set to atomic mode. 0 -- MPI file access is set to nonatomic mode. H5Fget_mpi_atomicity() retrieves the current consistency semantics mode for data access for the file `file_id.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L46478):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mpi_atomicity(file_id := input_file_id; flag := input_flag)
+  document\hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,17 +549,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d73e42eaccf71cb5).
 
-- [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L47251)
+- [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L47255)
 
   H5Fget_name() retrieves the name of the file to which the object \p obj_id belongs. The object can be a file, group, dataset, attribute, or named datatype.
 
   **Result:** Returns the length of the file name if successful; otherwise returns
   a negative value.
 
-  **Call shape:**
+  **Call shape [`H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L47255):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_name(obj_id := input_obj_id; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,7 +568,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4ef7a37741466731).
 
-- [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L48726)
+- [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L48730)
 
   Given the identifier of an open file, file_id, and the desired object types, types, H5Fget_obj_count() returns the number of open object identifiers for the file.
 
@@ -581,10 +581,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L48730):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_obj_count(file_id := input_file_id; types := input_types)
+  document\hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,17 +593,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_548dcee9e495addc).
 
-- [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L49234)
+- [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L49238)
 
   ------------------------------------------------------------------------- obj_id_list Given the file identifier `file_id` and the type of objects to be identified, types, H5Fget_obj_ids() returns the list of identifiers for all open HDF5 objects fitting the specified criteria.
 
   **Result:** Returns number of objects placed into `obj_id_list` if successful;
   otherwise returns a negative value.
 
-  **Call shape:**
+  **Call shape [`H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L49238):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_obj_ids(file_id := input_file_id; types := input_types; max_objs := input_max_objs; obj_id_list := input_obj_id_list)
+  document\hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -612,16 +612,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7be5834c5b4abfc2).
 
-- [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L45194)
+- [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L45198)
 
   H5Fget_page_buffering_stats() retrieves page buffering statistics such as the number of metadata and raw data accesses (`accesses`), hits (`hits`), misses (`misses`), evictions (`evictions`), and accesses that bypass the page buffer (`bypasses`).
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L45198):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_page_buffering_stats(file_id := input_file_id; accesses := input_accesses; hits := input_hits; misses := input_misses; evictions := input_evictions; bypasses := input_bypasses)
+  document\hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -630,16 +630,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_24277aa8f56d16e5).
 
-- [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L40859)
+- [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L40863)
 
   Given the file identifier `file_id` and the file access property list `fapl_id`, H5Fget_vfd_handle() returns a pointer to the file handle from the low-level file driver currently being used by the HDF5 library for file I/O.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L40863):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_vfd_handle(file_id := input_file_id; fapl := input_fapl; file_handle := input_file_handle)
+  document\hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -648,7 +648,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_87c9fbbf74e7ac55).
 
-- [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L41055)
+- [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L41059)
 
   H5Fincrement_filesize() sets the file's EOA to the maximum of (EOA, EOF) + `increment.` The EOA is the end-of-file address stored in the file's superblock while EOF is the file's actual end-of-file.
 
@@ -658,10 +658,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L41059):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fincrement_filesize(file_id := input_file_id; increment := input_increment)
+  document\hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -670,7 +670,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0edb165397e99a80).
 
-- [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L49506)
+- [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L49510)
 
   H5Fis_accessible() checks if the file specified by \p container_name can be opened with the file access property list fapl_id.
 
@@ -681,10 +681,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L49510):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fis_accessible(container_name := input_container_name; fapl_id := input_fapl_id)
+  document\hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -693,7 +693,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a7da4f202853f2c).
 
-- [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L38116)
+- [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L38120)
 
   H5Fis_hdf5() determines whether a file is in the HDF5 format.
 
@@ -703,10 +703,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L38120):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fis_hdf5(file_name := input_file_name)
+  document\hdf5\hdf5\H5Fis_hdf5(input_file_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,7 +715,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b98dd3332971455f).
 
-- [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L44060)
+- [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L44064)
 
   H5Fmount() mounts the file specified by `child` onto the object specified by `loc` and `name` using the mount properties `plist` If the object specified by `loc` is a dataset, named datatype or attribute, then the file will be mounted at the location where the attribute, dataset, or named datatype is attached.
 
@@ -725,10 +725,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L44064):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fmount(loc_id := input_loc_id; name := input_name; child := input_child; plist := input_plist)
+  document\hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,7 +737,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef3ff4d8979966b3).
 
-- [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L51330)
+- [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L51334)
 
   {it is neither tested nor supported} for use in applications. \fapl_id H5Fopen() is the primary function for accessing existing HDF5 files. This function opens the named file in the specified access mode and with the specified access property list.
 
@@ -749,10 +749,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L51334):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fopen(filename := input_filename; flags := input_flags; fapl_id := input_fapl_id)
+  document\hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,7 +761,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e666fdf2acb650f).
 
-- [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L50096)
+- [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L50100)
 
   ------------------------------------------------------------------------- Function: H5Fopen_async
 
@@ -770,10 +770,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L50100):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fopen_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; filename := input_filename; flags := input_flags; access_plist := input_access_plist; es_id := input_es_id)
+  document\hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -782,7 +782,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c2aab4eb3725b1b4).
 
-- [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L36737)
+- [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L36741)
 
   H5Freopen() returns a new file identifier for an already-open HDF5 file, as specified by `file_id.` Both identifiers share caches and other information. The only difference between the identifiers is that the new identifier is not mounted anywhere and no files are mounted on it.
 
@@ -794,10 +794,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L36741):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freopen(file_id := input_file_id)
+  document\hdf5\hdf5\H5Freopen(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -806,7 +806,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e8707c2b8d3af2ce).
 
-- [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L51010)
+- [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L51014)
 
   ------------------------------------------------------------------------- Function: H5Freopen_async
 
@@ -815,10 +815,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L51014):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freopen_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; file_id := input_file_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,7 +827,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_23c8460eff981adf).
 
-- [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L36766)
+- [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L36770)
 
   H5Freset_mdc_hit_rate_stats() resets the hit rate statistics counters in the metadata cache associated with the specified file.
 
@@ -835,10 +835,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L36770):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id := input_file_id)
+  document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,7 +847,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_32ea39a0d9208496).
 
-- [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L36775)
+- [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L36779)
 
   ------------------------------------------------------------------------- Function: H5Freset_page_buffering_stats
 
@@ -855,10 +855,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L36779):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freset_page_buffering_stats(file_id := input_file_id)
+  document\hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -867,7 +867,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9041e9f960c041f7).
 
-- [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L40046)
+- [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L40050)
 
   H5Fset_dset_no_attrs_hint() sets the no dataset attributes hint setting for the file specified by the file identifier `file_id.` If the boolean flag `minimize` is set to `true`, then the library will create minimized dataset object headers in the file. {All} files that refer to the same file-on-disk will be affected by the most recent setting, regardless of the file identifier/handle (e.g., as returned by H5Fopen()). By setting the minimize flag to `true`, the library expects that no attributes will be added to the dataset - attributes can be added, but they are appended with a continuation message, which can reduce performance.
 
@@ -877,10 +877,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L40050):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(file_id := input_file_id; minimize := input_minimize)
+  document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,7 +889,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cda2da06944673d4).
 
-- [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L40028)
+- [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L40032)
 
   ------------------------------------------------------------------------- Function: H5Fset_latest_format
 
@@ -899,10 +899,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L40032):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_latest_format(file_id := input_file_id; latest_format := input_latest_format)
+  document\hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -911,7 +911,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1783cf5d672cd339).
 
-- [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L38938)
+- [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L38942)
 
   H5Fset_libver_bounds() enables the switch of version bounds setting for an open file associated with `file_id.`
 
@@ -921,10 +921,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L38942):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_libver_bounds(file_id := input_file_id; low := input_low; high := input_high)
+  document\hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,7 +933,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_656ec2b81e9be546).
 
-- [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L41341)
+- [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L41345)
 
   H5AC-cache-config-t "here". H5Fset_mdc_config() attempts to configure the file's metadata cache according configuration supplied in `config_ptr.` H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -943,10 +943,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L41345):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_mdc_config(file_id := input_file_id; config_ptr := input_config_ptr)
+  document\hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -955,7 +955,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a41738113054e937).
 
-- [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L40014)
+- [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L40018)
 
   `1` -- Sets MPI file access to atomic mode. `0` -- Sets MPI file access to nonatomic mode. Motivation H5Fset_mpi_atomicity() is applicable only in parallel environments using MPI I/O. The function is one of the tools used to ensure sequential consistency. This means that a set of operations will behave as though they were performed in a serial order consistent with the program order.
 
@@ -966,10 +966,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L40018):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_mpi_atomicity(file_id := input_file_id; flag := input_flag)
+  document\hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -978,7 +978,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6dcfc9f4334ee38d).
 
-- [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36783)
+- [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36787)
 
   ------------------------------------------------------------------------- Function: H5Fstart_mdc_logging
 
@@ -986,10 +986,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36787):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstart_mdc_logging(file_id := input_file_id)
+  document\hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,7 +998,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4391d80aec1cb003).
 
-- [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L36793)
+- [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L36797)
 
   Check that the file is opened with write access (#H5F_ACC_RDWR). Check that the file is opened with the latest library format to ensure data structures with check-summed metadata are used. Check that the file is not already marked in SWMR writing mode. Enable reading retries for check-summed metadata to remedy possible checksum failures from reading inconsistent metadata on a system that is not atomic. Turn off usage of the library's accumulator to avoid possible ordering problem on a system that is not atomic. Perform a flush of the file's data buffers and metadata to set a consistent state for starting SWMR write operations.
 
@@ -1006,10 +1006,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L36797):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstart_swmr_write(file_id := input_file_id)
+  document\hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1018,7 +1018,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3c70323210d5de4d).
 
-- [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36801)
+- [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36805)
 
   ------------------------------------------------------------------------- Function: H5Fstop_mdc_logging
 
@@ -1026,10 +1026,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Failure:    Negative
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36805):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstop_mdc_logging(file_id := input_file_id)
+  document\hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1038,7 +1038,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b8fb12453a6f20c7).
 
-- [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L41638)
+- [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L41642)
 
   Given a mount point, H5Funmount() dissociates the mount point's file from the file mounted there. This function does not close either file.
 
@@ -1048,10 +1048,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L41642):**
 
   ```lm2
-  document\hdf5\hdf5\H5Funmount(loc_id := input_loc_id; name := input_name)
+  document\hdf5\hdf5\H5Funmount(input_loc_id input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1060,7 +1060,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ac96a1295b377f36).
 
-- [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L53589)
+- [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L53593)
 
   H5free_memory() frees the memory that has been allocated by the caller with H5allocate_memory() or by the HDF5 library on behalf of the caller.
 
@@ -1070,10 +1070,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L53593):**
 
   ```lm2
-  document\hdf5\hdf5\H5free_memory(mem := input_mem)
+  document\hdf5\hdf5\H5free_memory(input_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1091,7 +1091,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `dxpl_id`, `fapl_id` | Property lists for creation, access and data transfer. Supply the class required by the argument: for example, fapl controls file access and dxpl dataset transfer. |
 | `file`, `bufs`, `count`, `offsets`, `element_sizes`, `size`, `addr`, `buf` | A file-driver object and physical I/O ranges. Vector variants take parallel address, size and buffer arrays with a shared count. |
 
-- [`document\hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L52857)
+- [`document\hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L52861)
 
   ------------------------------------------------------------------------- Function: H5FDalloc
 
@@ -1101,10 +1101,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L52861):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDalloc(file := input_file; type := input_type; dxpl_id := input_dxpl_id; size := input_size)
+  document\hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1113,7 +1113,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8d72f55d46fa088f).
 
-- [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L53630)
+- [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L53634)
 
   ------------------------------------------------------------------------- Function: H5FDclose
 
@@ -1121,10 +1121,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L53634):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDclose(file := input_file)
+  document\hdf5\hdf5\H5FDclose(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,7 +1133,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_89439e4e14e4e91a).
 
-- [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L38027)
+- [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L38031)
 
   ------------------------------------------------------------------------- Function: H5FDcmp
 
@@ -1149,10 +1149,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L38031):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDcmp(f1 := input_f1; f2 := input_f2)
+  document\hdf5\hdf5\H5FDcmp(input_f1 input_f2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1161,7 +1161,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_73579fbfae4b5cb4).
 
-- [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L53122)
+- [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L53126)
 
   ------------------------------------------------------------------------- Function: H5FDctl
 
@@ -1169,10 +1169,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L53126):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDctl(file := input_file; op_code := input_op_code; flags := input_flags; input := input_input; output := input_output)
+  document\hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,7 +1181,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4480abfd5fdf4fc).
 
-- [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L49534)
+- [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L49538)
 
   ------------------------------------------------------------------------- Function: H5FDdelete
 
@@ -1189,10 +1189,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L49538):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDdelete(name := input_name; fapl_id := input_fapl_id)
+  document\hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,16 +1201,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_236b9e2e48942316).
 
-- [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L45209)
+- [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L45213)
 
   Queries a virtual file driver (VFD) for feature flags. Takes a VFD hid_t so it can be used before the file is opened. For example, this could be used to check if a VFD supports SWMR.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L45213):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDdriver_query(driver_id := input_driver_id; flags := input_flags)
+  document\hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,7 +1219,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_22058ec1ade45192).
 
-- [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L53033)
+- [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L53037)
 
   ------------------------------------------------------------------------- Function: H5FDflush
 
@@ -1227,10 +1227,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L53037):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDflush(file := input_file; dxpl_id := input_dxpl_id; closing := input_closing)
+  document\hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1239,7 +1239,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_048870132a5527bd).
 
-- [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L52795)
+- [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L52799)
 
   ------------------------------------------------------------------------- Function: H5FDfree
 
@@ -1247,10 +1247,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L52799):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDfree(file := input_file; type := input_type; dxpl_id := input_dxpl_id; addr := input_addr; size := input_size)
+  document\hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,7 +1259,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f85278d81a2f60b7).
 
-- [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L52748)
+- [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L52752)
 
   ------------------------------------------------------------------------- Function: H5FDget_eoa
 
@@ -1268,10 +1268,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L52752):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_eoa(file := input_file; type := input_type)
+  document\hdf5\hdf5\H5FDget_eoa(input_file input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1280,7 +1280,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ced0e1a0ed05cfe4).
 
-- [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L52757)
+- [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L52761)
 
   ------------------------------------------------------------------------- Function: H5FDget_eof
 
@@ -1290,10 +1290,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L52761):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_eof(file := input_file; type := input_type)
+  document\hdf5\hdf5\H5FDget_eof(input_file input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,12 +1302,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6edc12effab3793).
 
-- [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L53101)
+- [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L53105)
 
-  **Call shape:**
+  **Call shape [`H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L53105):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_vfd_handle(file := input_file; fapl := input_fapl; file_handle := input_file_handle)
+  document\hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,7 +1316,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d9ae5c7b7af512ca).
 
-- [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38105)
+- [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38109)
 
   ------------------------------------------------------------------------- Function: H5FDis_driver_registered_by_name
 
@@ -1326,10 +1326,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38109):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDis_driver_registered_by_name(driver_name := input_driver_name)
+  document\hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1338,7 +1338,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8855a0a3fa85d7c4).
 
-- [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36151)
+- [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36155)
 
   ------------------------------------------------------------------------- Function: H5FDis_driver_registered_by_value
 
@@ -1348,10 +1348,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36155):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDis_driver_registered_by_value(driver_value := input_driver_value)
+  document\hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1360,7 +1360,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_43746ce6bc63729f).
 
-- [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L53016)
+- [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L53020)
 
   ------------------------------------------------------------------------- Function: H5FDlock
 
@@ -1368,10 +1368,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L53020):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDlock(file := input_file; rw := input_rw)
+  document\hdf5\hdf5\H5FDlock(input_file input_rw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1380,16 +1380,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2bba198e8043c43f).
 
-- [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L49573)
+- [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L49577)
 
   -------------------------------------------------------------------------- H5FDonion_get_revision_count() returns the number of revisions for an onion file. It takes the file name and file access property list that is set for the onion VFD driver.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L49577):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDonion_get_revision_count(filename := input_filename; fapl_id := input_fapl_id; revision_count := input_revision_count)
+  document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1398,7 +1398,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c739aa2e1a64c96).
 
-- [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L51349)
+- [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L51353)
 
   ------------------------------------------------------------------------- Function: H5FDopen
 
@@ -1408,10 +1408,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L51353):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDopen(name := input_name; flags := input_flags; fapl_id := input_fapl_id; maxaddr := input_maxaddr)
+  document\hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,12 +1420,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_46ea8d48865d8beb).
 
-- [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L49392)
+- [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L49396)
 
-  **Call shape:**
+  **Call shape [`H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L49396):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDquery(f := input_f; flags := input_flags)
+  document\hdf5\hdf5\H5FDquery(input_f input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1434,12 +1434,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_883daabd2fdc78ad).
 
-- [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L52838)
+- [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L52842)
 
-  **Call shape:**
+  **Call shape [`H5FDread`](../../docs/core_catalog/bindings/document.lm2#L52842):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread(file := input_file; type := input_type; dxpl_id := input_dxpl_id; addr := input_addr; size := input_size; buf := input_buf)
+  document\hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1448,7 +1448,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e78ecf989b7b253a).
 
-- [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52963)
+- [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52967)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDread_selection() with the exception noted below.
 
@@ -1462,10 +1462,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52967):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_from_selection(file := input_file; type := input_type; dxpl_id := input_dxpl_id; count := input_count; mem_space_ids := input_mem_space_ids; file_space_ids := input_file_space_ids; offsets := input_offsets; element_sizes := input_element_sizes; bufs := input_bufs)
+  document\hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,12 +1474,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_592c8ef2157c1ea5).
 
-- [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L52988)
+- [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L52992)
 
-  **Call shape:**
+  **Call shape [`H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L52992):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_selection(file := input_file; type := input_type; dxpl_id := input_dxpl_id; count := input_count; mem_spaces := input_mem_spaces; file_spaces := input_file_spaces; offsets := input_offsets; element_sizes := input_element_sizes; bufs := input_bufs)
+  document\hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,12 +1488,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9acd78d64188d345).
 
-- [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L53087)
+- [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L53091)
 
-  **Call shape:**
+  **Call shape [`H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L53091):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_vector(file := input_file; dxpl_id := input_dxpl_id; count := input_count; types := input_types; addrs := input_addrs; sizes := input_sizes; bufs := input_bufs)
+  document\hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1502,12 +1502,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_910504f3e5520467).
 
-- [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L53001)
+- [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L53005)
 
-  **Call shape:**
+  **Call shape [`H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L53005):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_vector_from_selection(file := input_file; type := input_type; dxpl_id := input_dxpl_id; count := input_count; mem_spaces := input_mem_spaces; file_spaces := input_file_spaces; offsets := input_offsets; element_sizes := input_element_sizes; bufs := input_bufs)
+  document\hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1516,7 +1516,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6ab947ea5525b738).
 
-- [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L38010)
+- [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L38014)
 
   ------------------------------------------------------------------------- Function: H5FDregister
 
@@ -1528,10 +1528,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L38014):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDregister(cls := input_cls)
+  document\hdf5\hdf5\H5FDregister(input_cls)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1540,7 +1540,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_db2f14d7e345ba5f).
 
-- [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L52774)
+- [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L52778)
 
   ------------------------------------------------------------------------- Function: H5FDset_eoa
 
@@ -1549,10 +1549,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L52778):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDset_eoa(file := input_file; type := input_type; eoa := input_eoa)
+  document\hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,7 +1561,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b72f079d62fd78ef).
 
-- [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L47451)
+- [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L47455)
 
   H5FDsubfiling_get_file_mapping() retrieves the names of all physical subfiles that collectively make up a logical HDF5 file using the subfiling Virtual File Driver (VFD). The subfiling VFD distributes file data across multiple subfiles to improve parallel I/O performance, particularly systems where metadata operations can become a bottleneck.
 
@@ -1578,11 +1578,19 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L47455):**
+
+  ```lm2
+  document\hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [H5FDsubfiling.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.h#L420) · [H5FDsubfiling.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.h#L515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_326f1b882268d986).
 
-- [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L53043)
+- [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L53047)
 
   ------------------------------------------------------------------------- Function: H5FDtruncate
 
@@ -1590,10 +1598,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L53047):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDtruncate(file := input_file; dxpl_id := input_dxpl_id; closing := input_closing)
+  document\hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1602,7 +1610,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_057798cd6caf3c27).
 
-- [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L53638)
+- [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L53642)
 
   ------------------------------------------------------------------------- Function: H5FDunlock
 
@@ -1610,10 +1618,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L53642):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDunlock(file := input_file)
+  document\hdf5\hdf5\H5FDunlock(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1622,7 +1630,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a21d64def91eb1fc).
 
-- [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L36479)
+- [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L36483)
 
   ------------------------------------------------------------------------- Function: H5FDunregister
 
@@ -1630,10 +1638,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L36483):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDunregister(driver_id := input_driver_id)
+  document\hdf5\hdf5\H5FDunregister(input_driver_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1642,7 +1650,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e6173d185b0b6991).
 
-- [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L52818)
+- [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L52822)
 
   ------------------------------------------------------------------------- Function: H5FDwrite
 
@@ -1650,10 +1658,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L52822):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite(file := input_file; type := input_type; dxpl_id := input_dxpl_id; addr := input_addr; size := input_size; buf := input_buf)
+  document\hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1662,7 +1670,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7f520bd8a62d2c30).
 
-- [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52887)
+- [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52891)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDwrite_selection() with the exception noted below.
 
@@ -1674,10 +1682,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52891):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_from_selection(file := input_file; type := input_type; dxpl_id := input_dxpl_id; count := input_count; mem_space_ids := input_mem_space_ids; file_space_ids := input_file_space_ids; offsets := input_offsets; element_sizes := input_element_sizes; bufs := input_bufs)
+  document\hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1686,7 +1694,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08ef8ad352e33f12).
 
-- [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L52915)
+- [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L52919)
 
   ------------------------------------------------------------------------- Function: H5FDwrite_selection
 
@@ -1698,10 +1706,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L52919):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_selection(file := input_file; type := input_type; dxpl_id := input_dxpl_id; count := input_count; mem_spaces := input_mem_spaces; file_spaces := input_file_spaces; offsets := input_offsets; element_sizes := input_element_sizes; bufs := input_bufs)
+  document\hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,12 +1718,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a7cad08330af53f8).
 
-- [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L53065)
+- [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L53069)
 
-  **Call shape:**
+  **Call shape [`H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L53069):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_vector(file := input_file; dxpl_id := input_dxpl_id; count := input_count; types := input_types; addrs := input_addrs; sizes := input_sizes; bufs := input_bufs)
+  document\hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1724,7 +1732,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e999d714d25a40b).
 
-- [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52932)
+- [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52936)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDwrite_selection() with the exception noted below.
 
@@ -1736,10 +1744,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52936):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_vector_from_selection(file := input_file; type := input_type; dxpl_id := input_dxpl_id; count := input_count; mem_spaces := input_mem_spaces; file_spaces := input_file_spaces; offsets := input_offsets; element_sizes := input_element_sizes; bufs := input_bufs)
+  document\hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1748,7 +1756,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e78c44f68bfae609).
 
-- [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L49520)
+- [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L49524)
 
   H5Fdelete() deletes an HDF5 file `filename` with a file access property list `fapl_id.` The `fapl_id` should be configured with the same VOL connector or VFD that was used to open the file.
 
@@ -1758,10 +1766,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L49524):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fdelete(filename := input_filename; fapl_id := input_fapl_id)
+  document\hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,12 +1791,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `req`, `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `connector_id`, `req`, `obj`, `args`, `loc_params`, `dset`, `attr`, `dt` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 
-- [`document\hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L51762)
+- [`document\hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L51766)
 
-  **Call shape:**
+  **Call shape [`H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L51766):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_close(attr := input_attr; connector_id := input_connector_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,14 +1805,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_16f2938b032b2e8c).
 
-- [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L52652)
+- [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L52656)
 
   Public wrappers for attribute callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L52656):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_create(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; attr_name := input_attr_name; type_id := input_type_id; space_id := input_space_id; acpl_id := input_acpl_id; aapl_id := input_aapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,12 +1821,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80a4f9ff660220dd).
 
-- [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L51980)
+- [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L51984)
 
-  **Call shape:**
+  **Call shape [`H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L51984):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_get(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1827,12 +1835,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2028bfb99efc3f68).
 
-- [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L52480)
+- [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L52484)
 
-  **Call shape:**
+  **Call shape [`H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L52484):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_open(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; name := input_name; aapl_id := input_aapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1841,12 +1849,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4d26d1dac746dfac).
 
-- [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L52169)
+- [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L52173)
 
-  **Call shape:**
+  **Call shape [`H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L52173):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_optional(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1855,7 +1863,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_008c4943c8cc8156).
 
-- [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50451)
+- [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50455)
 
   ------------------------------------------------------------------------- Function: H5VLattr_optional_op
 
@@ -1864,10 +1872,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50455):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_optional_op(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; attr_id := input_attr_id; args := input_args; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1876,12 +1884,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_988e3a5f46a37257).
 
-- [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L51746)
+- [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L51750)
 
-  **Call shape:**
+  **Call shape [`H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L51750):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_read(attr := input_attr; connector_id := input_connector_id; dtype_id := input_dtype_id; buf := input_buf; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1890,12 +1898,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8b5250a9003afb85).
 
-- [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L52348)
+- [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L52352)
 
-  **Call shape:**
+  **Call shape [`H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L52352):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_specific(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1904,12 +1912,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c89752ae5eb321d).
 
-- [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L51726)
+- [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L51730)
 
-  **Call shape:**
+  **Call shape [`H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L51730):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_write(attr := input_attr; connector_id := input_connector_id; dtype_id := input_dtype_id; buf := input_buf; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1918,12 +1926,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5151426a08b28962).
 
-- [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L51887)
+- [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L51891)
 
-  **Call shape:**
+  **Call shape [`H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L51891):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_get(obj := input_obj; connector_id := input_connector_id; blob_id := input_blob_id; buf := input_buf; size := input_size; ctx := input_ctx)
+  document\hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1932,7 +1940,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a80559f02fda19df).
 
-- [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L51962)
+- [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L51966)
 
   ------------------------------------------------------------------------- Function: H5VLblob_optional
 
@@ -1940,10 +1948,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L51966):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_optional(obj := input_obj; connector_id := input_connector_id; blob_id := input_blob_id; args := input_args)
+  document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1952,7 +1960,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dda2e41447b4a1c3).
 
-- [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L51909)
+- [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L51913)
 
   Public wrappers for blob callbacks
 
@@ -1960,10 +1968,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L51913):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_put(obj := input_obj; connector_id := input_connector_id; buf := input_buf; size := input_size; blob_id := input_blob_id; ctx := input_ctx)
+  document\hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1972,7 +1980,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_703478808f3ca8eb).
 
-- [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L51944)
+- [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L51948)
 
   ------------------------------------------------------------------------- Function: H5VLblob_specific
 
@@ -1980,10 +1988,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L51948):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_specific(obj := input_obj; connector_id := input_connector_id; blob_id := input_blob_id; args := input_args)
+  document\hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1992,12 +2000,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6beabd0d4531427a).
 
-- [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L51777)
+- [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L51781)
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L51781):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_close(dset := input_dset; connector_id := input_connector_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2006,14 +2014,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c11a254bdf6cddf9).
 
-- [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L52418)
+- [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L52422)
 
   Public wrappers for dataset callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L52422):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_create(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; name := input_name; lcpl_id := input_lcpl_id; type_id := input_type_id; space_id := input_space_id; dcpl_id := input_dcpl_id; dapl_id := input_dapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2022,12 +2030,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d049685aa3d907a2).
 
-- [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L51998)
+- [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L52002)
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L52002):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_get(dset := input_dset; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2036,12 +2044,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b312ac7a2a8152ff).
 
-- [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L52501)
+- [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L52505)
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L52505):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_open(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; name := input_name; dapl_id := input_dapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2050,12 +2058,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f4aadce73a8a414b).
 
-- [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L52178)
+- [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L52182)
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L52182):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_optional(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2064,7 +2072,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6ac77dfd80656afa).
 
-- [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50475)
+- [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50479)
 
   ------------------------------------------------------------------------- Function: H5VLdataset_optional_op
 
@@ -2073,10 +2081,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50479):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_optional_op(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; dset_id := input_dset_id; args := input_args; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,12 +2093,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a6aa9e9744c9e12f).
 
-- [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L53409)
+- [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L53413)
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L53413):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_read(count := input_count; dset := input_dset; connector_id := input_connector_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; plist_id := input_plist_id; buf := input_buf; req := input_req)
+  document\hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2099,12 +2107,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_20fc279d7082dd23).
 
-- [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L52016)
+- [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L52020)
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L52020):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_specific(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2113,12 +2121,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8d1e72dc69b3c77e).
 
-- [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L53383)
+- [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L53387)
 
-  **Call shape:**
+  **Call shape [`H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L53387):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_write(count := input_count; dset := input_dset; connector_id := input_connector_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; plist_id := input_plist_id; buf := input_buf; req := input_req)
+  document\hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2127,12 +2135,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d8871261f657a035).
 
-- [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L51792)
+- [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L51796)
 
-  **Call shape:**
+  **Call shape [`H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L51796):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_close(dt := input_dt; connector_id := input_connector_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2141,14 +2149,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_56a9532cd2c2d501).
 
-- [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L52680)
+- [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L52684)
 
   Public wrappers for named datatype callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L52684):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_commit(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; name := input_name; type_id := input_type_id; lcpl_id := input_lcpl_id; tcpl_id := input_tcpl_id; tapl_id := input_tapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2157,12 +2165,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e90b8f7f0868318a).
 
-- [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L52034)
+- [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L52038)
 
-  **Call shape:**
+  **Call shape [`H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L52038):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_get(dt := input_dt; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2171,12 +2179,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b7634c69313d77f5).
 
-- [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L52543)
+- [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L52547)
 
-  **Call shape:**
+  **Call shape [`H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L52547):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_open(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; name := input_name; tapl_id := input_tapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2185,12 +2193,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_45c8981a7d2d22b3).
 
-- [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L52187)
+- [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L52191)
 
-  **Call shape:**
+  **Call shape [`H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L52191):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_optional(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2199,7 +2207,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9ad45cb88129047a).
 
-- [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50547)
+- [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50551)
 
   ------------------------------------------------------------------------- Function: H5VLdatatype_optional_op
 
@@ -2208,10 +2216,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50551):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_optional_op(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; type_id := input_type_id; args := input_args; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2220,12 +2228,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a225dce1d247a98).
 
-- [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L52052)
+- [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L52056)
 
-  **Call shape:**
+  **Call shape [`H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L52056):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_specific(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2244,12 +2252,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `req`, `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `req`, `connector_id`, `args`, `obj`, `loc_params`, `file`, `grp` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 
-- [`document\hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L51807)
+- [`document\hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L51811)
 
-  **Call shape:**
+  **Call shape [`H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L51811):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_close(file := input_file; connector_id := input_connector_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2258,14 +2266,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6b444feb6cd4609).
 
-- [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L51281)
+- [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L51285)
 
   Public wrappers for file callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L51285):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_create(name := input_name; flags := input_flags; fcpl_id := input_fcpl_id; fapl_id := input_fapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2274,12 +2282,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bd0e7cc1d19e085e).
 
-- [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L52070)
+- [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L52074)
 
-  **Call shape:**
+  **Call shape [`H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L52074):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_get(file := input_file; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2288,12 +2296,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6e30359949e3d5c0).
 
-- [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L51260)
+- [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L51264)
 
-  **Call shape:**
+  **Call shape [`H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L51264):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_open(name := input_name; flags := input_flags; fapl_id := input_fapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2302,12 +2310,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a5c8f0516319148f).
 
-- [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L52196)
+- [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L52200)
 
-  **Call shape:**
+  **Call shape [`H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L52200):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_optional(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2316,7 +2324,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e5a8633e8522b655).
 
-- [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50499)
+- [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50503)
 
   ------------------------------------------------------------------------- Function: H5VLfile_optional_op
 
@@ -2325,10 +2333,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50503):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_optional_op(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; file_id := input_file_id; args := input_args; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2337,12 +2345,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c75d0431f650dcd6).
 
-- [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L52088)
+- [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L52092)
 
-  **Call shape:**
+  **Call shape [`H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L52092):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_specific(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2351,12 +2359,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f6106258e6a5d91c).
 
-- [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L51822)
+- [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L51826)
 
-  **Call shape:**
+  **Call shape [`H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L51826):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_close(grp := input_grp; connector_id := input_connector_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2365,14 +2373,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d0d8a50fba89d752).
 
-- [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L52287)
+- [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L52291)
 
   Public wrappers for group callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L52291):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_create(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; name := input_name; lcpl_id := input_lcpl_id; gcpl_id := input_gcpl_id; gapl_id := input_gapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2381,12 +2389,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_00b8c9d9b071fa72).
 
-- [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L52106)
+- [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L52110)
 
-  **Call shape:**
+  **Call shape [`H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L52110):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_get(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2395,12 +2403,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_33d8c79328ad73b5).
 
-- [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L52522)
+- [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L52526)
 
-  **Call shape:**
+  **Call shape [`H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L52526):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_open(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; name := input_name; gapl_id := input_gapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2409,12 +2417,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_04acf8f6a76e2a3b).
 
-- [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L52205)
+- [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L52209)
 
-  **Call shape:**
+  **Call shape [`H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L52209):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_optional(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2423,7 +2431,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_55bd20f41a78305f).
 
-- [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50523)
+- [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50527)
 
   ------------------------------------------------------------------------- Function: H5VLgroup_optional_op
 
@@ -2432,10 +2440,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50527):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_optional_op(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; group_id := input_group_id; args := input_args; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2444,12 +2452,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_321107113d5f9211).
 
-- [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L52124)
+- [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L52128)
 
-  **Call shape:**
+  **Call shape [`H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L52128):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_specific(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2458,12 +2466,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_da6239835f488c0e).
 
-- [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L52374)
+- [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L52378)
 
-  **Call shape:**
+  **Call shape [`H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L52378):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_copy(src_obj := input_src_obj; loc_params1 := input_loc_params1; dst_obj := input_dst_obj; loc_params2 := input_loc_params2; connector_id := input_connector_id; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2472,14 +2480,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d53a895324236cd5).
 
-- [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L53234)
+- [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L53238)
 
   Public wrappers for link callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L53238):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_create(args := input_args; obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2488,12 +2496,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d871fff29ab39b01).
 
-- [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L52438)
+- [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L52442)
 
-  **Call shape:**
+  **Call shape [`H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L52442):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_get(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2502,12 +2510,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_53f909a00e432d00).
 
-- [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L52387)
+- [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L52391)
 
-  **Call shape:**
+  **Call shape [`H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L52391):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_move(src_obj := input_src_obj; loc_params1 := input_loc_params1; dst_obj := input_dst_obj; loc_params2 := input_loc_params2; connector_id := input_connector_id; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2516,12 +2524,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cf6529924ec851a8).
 
-- [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L52583)
+- [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L52587)
 
-  **Call shape:**
+  **Call shape [`H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L52587):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_optional(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2530,7 +2538,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_380c397aaaf9f143).
 
-- [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50812)
+- [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50816)
 
   ------------------------------------------------------------------------- Function: H5VLlink_optional_op
 
@@ -2539,10 +2547,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50816):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_optional_op(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; lapl_id := input_lapl_id; args := input_args; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2551,12 +2559,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e186570c77d33711).
 
-- [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L52458)
+- [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L52462)
 
-  **Call shape:**
+  **Call shape [`H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L52462):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_specific(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2565,7 +2573,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_950952943543010c).
 
-- [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L37139)
+- [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L37143)
 
   --------------------------------------------------------------------------- Function: H5VLobject
 
@@ -2574,10 +2582,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L37143):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject(obj_id := input_obj_id)
+  document\hdf5\hdf5\H5VLobject(input_obj_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2586,12 +2594,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d60bf58590b56047).
 
-- [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L52623)
+- [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L52627)
 
-  **Call shape:**
+  **Call shape [`H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L52627):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_copy(src_obj := input_src_obj; loc_params1 := input_loc_params1; src_name := input_src_name; dst_obj := input_dst_obj; loc_params2 := input_loc_params2; dst_name := input_dst_name; connector_id := input_connector_id; ocpypl_id := input_ocpypl_id; lcpl_id := input_lcpl_id; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2600,12 +2608,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3f4c1536116a69d4).
 
-- [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L52307)
+- [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L52311)
 
-  **Call shape:**
+  **Call shape [`H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L52311):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_get(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2614,7 +2622,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d2189270d026e88d).
 
-- [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L46504)
+- [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L46508)
 
   --------------------------------------------------------------------------- Function: H5VLobject_is_native
 
@@ -2624,10 +2632,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L46508):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_is_native(obj_id := input_obj_id; is_native := input_is_native)
+  document\hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2636,14 +2644,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4463cb4502488f4c).
 
-- [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L52328)
+- [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L52332)
 
   Public wrappers for object callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L52332):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_open(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; opened_type := input_opened_type; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2652,12 +2660,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a433bfdf96f90b9).
 
-- [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L52593)
+- [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L52597)
 
-  **Call shape:**
+  **Call shape [`H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L52597):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_optional(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2666,7 +2674,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_150506db8a612b6f).
 
-- [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50828)
+- [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50832)
 
   ------------------------------------------------------------------------- Function: H5VLobject_optional_op
 
@@ -2675,10 +2683,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50832):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_optional_op(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; lapl_id := input_lapl_id; args := input_args; dxpl_id := input_dxpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2687,12 +2695,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9e85cccf1939f8b0).
 
-- [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L52563)
+- [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L52567)
 
-  **Call shape:**
+  **Call shape [`H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L52567):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_specific(obj := input_obj; loc_params := input_loc_params; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2714,7 +2722,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `connector_id`, `obj`, `req`, `args` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 | `subcls`, `token`, `info`, `state`, `wrap_ctx`, `op_name`, `context`, `token_str` | Connector information/state, wrapping context and an object token. Cap_flags describes capabilities; op_name/op_val registers or locates an optional operation. |
 
-- [`document\hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L36423)
+- [`document\hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L36427)
 
   H5VLclose() closes a VOL connector identifier. This does not affect the file access property lists which have been defined to use this VOL connector or files which are already opened under this connector.
 
@@ -2725,10 +2733,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L36427):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLclose(connector_id := input_connector_id)
+  document\hdf5\hdf5\H5VLclose(input_connector_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2737,16 +2745,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_340b47b3322d3a91).
 
-- [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53577)
+- [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53581)
 
   Closes the internal state of the HDF5 library, undoing the effects of H5VLopen_lib_context(). This function must be called as a \em pair with H5VLopen_lib_context(). It can be invoked before, after, or independently of H5VLfree_lib_state().
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53581):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLclose_lib_context(context := input_context)
+  document\hdf5\hdf5\H5VLclose_lib_context(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2755,7 +2763,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_170a8f1cca9eec08).
 
-- [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L53251)
+- [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L53255)
 
   Helper routines for VOL connector authors
 
@@ -2765,10 +2773,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L53255):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcmp_connector_cls(cmp := input_cmp; connector_id1 := input_connector_id1; connector_id2 := input_connector_id2)
+  document\hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2777,7 +2785,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a89a5e23fff8f692).
 
-- [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53271)
+- [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53275)
 
   --------------------------------------------------------------------------- Function: H5VLcmp_connector_info
 
@@ -2789,10 +2797,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53275):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcmp_connector_info(cmp := input_cmp; connector_id := input_connector_id; info1 := input_info1; info2 := input_info2)
+  document\hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2801,7 +2809,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fc3c08e8e3b7af88).
 
-- [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L51424)
+- [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L51428)
 
   --------------------------------------------------------------------------- Function: H5VLconnector_info_to_str
 
@@ -2810,10 +2818,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L51428):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLconnector_info_to_str(info := input_info; connector_id := input_connector_id; str := input_str)
+  document\hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2822,12 +2830,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_971a3283d2fb0df8).
 
-- [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L49587)
+- [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L49591)
 
-  **Call shape:**
+  **Call shape [`H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L49591):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLconnector_str_to_info(str := input_str; connector_id := input_connector_id; info := input_info)
+  document\hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2836,7 +2844,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b9094ce595d98a5).
 
-- [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L47391)
+- [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L47395)
 
   Public wrappers for info fields and callbacks
 
@@ -2845,10 +2853,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L47395):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcopy_connector_info(connector_id := input_connector_id; dst_vol_info := input_dst_vol_info; src_vol_info := input_src_vol_info)
+  document\hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2857,12 +2865,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dd7e744ab216a22a).
 
-- [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38547)
+- [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38551)
 
-  **Call shape:**
+  **Call shape [`H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38551):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfind_opt_operation(subcls := input_subcls; op_name := input_op_name; op_val := input_op_val)
+  document\hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2871,7 +2879,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_05458e8fe6b81755).
 
-- [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L45399)
+- [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L45403)
 
   --------------------------------------------------------------------------- Function: H5VLfree_connector_info
 
@@ -2880,10 +2888,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L45403):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_connector_info(connector_id := input_connector_id; vol_info := input_vol_info)
+  document\hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2892,7 +2900,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7ffb249cc68fd3b3).
 
-- [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53601)
+- [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53605)
 
   --------------------------------------------------------------------------- Function: H5VLfree_lib_state
 
@@ -2901,10 +2909,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53605):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_lib_state(state := input_state)
+  document\hdf5\hdf5\H5VLfree_lib_state(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2913,7 +2921,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6b19e082e7a2df48).
 
-- [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L51610)
+- [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L51614)
 
   --------------------------------------------------------------------------- Function: H5VLfree_wrap_ctx
 
@@ -2922,10 +2930,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L51614):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_wrap_ctx(wrap_ctx := input_wrap_ctx; connector_id := input_connector_id)
+  document\hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2934,12 +2942,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ee2331546198ffc7).
 
-- [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L47039)
+- [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L47043)
 
-  **Call shape:**
+  **Call shape [`H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L47043):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_cap_flags(connector_id := input_connector_id; cap_flags := input_cap_flags)
+  document\hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2948,7 +2956,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c53b4b517fe62a1d).
 
-- [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L37115)
+- [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L37119)
 
   ------------------------------------------------------------------------- Function: H5VLget_connector_id
 
@@ -2959,10 +2967,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L37119):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id(obj_id := input_obj_id)
+  document\hdf5\hdf5\H5VLget_connector_id(input_obj_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2971,7 +2979,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b8519af9c2a2e174).
 
-- [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L38130)
+- [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L38134)
 
   H5VLget_connector_id_by_name() retrieves the identifier for a registered VOL connector with the name `name.` The identifier must be closed with H5VLclose() when no longer in use.
 
@@ -2986,10 +2994,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L38134):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id_by_name(name := input_name)
+  document\hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2998,7 +3006,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_623068519831a2b7).
 
-- [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L36262)
+- [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L36266)
 
   H5VLget_connector_id_by_value() retrieves the identifier for a registered VOL connector with the value `connector_value.` The identifier will need to be closed by H5VLclose().
 
@@ -3013,10 +3021,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L36266):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id_by_value(connector_value := input_connector_value)
+  document\hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3025,16 +3033,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_904bcaf1d3e946f7).
 
-- [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L47216)
+- [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L47220)
 
   H5VLget_connector_name() retrieves up to `size` elements of the VOL name `name` associated with the object or file identifier \p id.
 
   **Result:** Returns the length of the connector name on success, and a negative value on failure.
 
-  **Call shape:**
+  **Call shape [`H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L47220):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_name(id := input_id; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3043,7 +3051,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_21116e635348ebd3).
 
-- [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L51681)
+- [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L51685)
 
   ------------------------------------------------------------------------- Function: H5VLget_file_type
 
@@ -3051,10 +3059,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L51685):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_file_type(file_obj := input_file_obj; connector_id := input_connector_id; dtype_id := input_dtype_id)
+  document\hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3063,7 +3071,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_26c57f408071e417).
 
-- [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L51573)
+- [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L51577)
 
   Pass-through callbacks
 
@@ -3072,10 +3080,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L51577):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_object(obj := input_obj; connector_id := input_connector_id)
+  document\hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3084,12 +3092,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1429d40b95d78bed).
 
-- [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L46371)
+- [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L46375)
 
-  **Call shape:**
+  **Call shape [`H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L46375):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_value(connector_id := input_connector_id; conn_value := input_conn_value)
+  document\hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3098,12 +3106,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_038e0a8074554e1a).
 
-- [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L52260)
+- [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L52264)
 
-  **Call shape:**
+  **Call shape [`H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L52264):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_wrap_ctx(obj := input_obj; connector_id := input_connector_id; wrap_ctx := input_wrap_ctx)
+  document\hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3112,7 +3120,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5c53aaa4b64fc292).
 
-- [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L36455)
+- [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L36459)
 
   Public wrappers for generic callbacks
 
@@ -3121,10 +3129,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L36459):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLinitialize(connector_id := input_connector_id; vipl_id := input_vipl_id)
+  document\hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3133,12 +3141,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a4b9713f5b5f5a2d).
 
-- [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L51407)
+- [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L51411)
 
-  **Call shape:**
+  **Call shape [`H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L51411):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_get_cap_flags(info := input_info; connector_id := input_connector_id; cap_flags := input_cap_flags)
+  document\hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3147,14 +3155,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f8b20924e4a56ba8).
 
-- [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L51627)
+- [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L51631)
 
   Public wrappers for connector/container introspection callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L51631):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_get_conn_cls(obj := input_obj; connector_id := input_connector_id; lvl := input_lvl; conn_cls := input_conn_cls)
+  document\hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3163,12 +3171,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1aaf9802687b600a).
 
-- [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L51664)
+- [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L51668)
 
-  **Call shape:**
+  **Call shape [`H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L51668):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_opt_query(obj := input_obj; connector_id := input_connector_id; subcls := input_subcls; opt_type := input_opt_type; flags := input_flags)
+  document\hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3177,7 +3185,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_039ba775c3e05f39).
 
-- [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38143)
+- [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38147)
 
   H5VLis_connector_registered_by_name() tests whether a VOL class has been registered or not, according to the supplied connector name name.
 
@@ -3189,10 +3197,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38147):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLis_connector_registered_by_name(name := input_name)
+  document\hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3201,7 +3209,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5de20a957a495a65).
 
-- [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36275)
+- [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36279)
 
   H5VLis_connector_registered_by_value() tests whether a VOL class has been registered, according to the supplied connector value \p connector_value.
 
@@ -3213,10 +3221,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36279):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLis_connector_registered_by_value(connector_value := input_connector_value)
+  document\hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3225,7 +3233,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_458f19376f78f04a).
 
-- [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L40229)
+- [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L40233)
 
   This API call maps pre-VOL haddr_t native file format addresses to the more generic H5O_token_t tokens used by the VOL.
 
@@ -3235,10 +3243,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L40233):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLnative_addr_to_token(loc_id := input_loc_id; addr := input_addr; token := input_token)
+  document\hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3247,7 +3255,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b55270eda753ab14).
 
-- [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L39135)
+- [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L39139)
 
   This API call maps generic H5O_token_t tokens used by the VOL to pre-VOL haddr_t native file format addresses.
 
@@ -3257,10 +3265,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L39139):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLnative_token_to_addr(loc_id := input_loc_id; token := input_token; addr := input_addr)
+  document\hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3269,17 +3277,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dbab92bf890a4b57).
 
-- [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53695)
+- [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53699)
 
   Opens a new internal context for the HDF5 library. The context returned (via the OUT parameter) must be passed to H5VLclose_lib_context() to conclude the library's context and release resources.
 
   **Result:** Returns a non-negative value if `*context` is set; otherwise returns
   negative value if `*context` is unset.
 
-  **Call shape:**
+  **Call shape [`H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53699):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLopen_lib_context(context := input_context)
+  document\hdf5\hdf5\H5VLopen_lib_context(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3288,14 +3296,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a16f740cf733839).
 
-- [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L52215)
+- [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L52219)
 
   Public wrappers for generic 'optional' callback
 
-  **Call shape:**
+  **Call shape [`H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L52219):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLoptional(obj := input_obj; connector_id := input_connector_id; args := input_args; dxpl_id := input_dxpl_id; req := input_req)
+  document\hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3304,14 +3312,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_adff6db7a7872294).
 
-- [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L39530)
+- [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L39534)
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L39534):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLquery_optional(obj_id := input_obj_id; subcls := input_subcls; opt_type := input_opt_type; flags := input_flags)
+  document\hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3320,7 +3328,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fd3d3a959690a51a).
 
-- [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L49454)
+- [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L49458)
 
   H5VLregister_connector() registers a new VOL connector as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -3334,10 +3342,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L49458):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector(cls := input_cls; vipl_id := input_vipl_id)
+  document\hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3346,7 +3354,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4d0f7d179939ac33).
 
-- [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L49491)
+- [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L49495)
 
   H5VLregister_connector_by_name() registers a new VOL connector with the name `connector_name` as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -3360,10 +3368,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L49495):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector_by_name(connector_name := input_connector_name; vipl_id := input_vipl_id)
+  document\hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3372,7 +3380,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_29659db6af07c781).
 
-- [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L38517)
+- [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L38521)
 
   H5VLregister_connector_by_value() registers a new VOL connector with value connector_value as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -3386,10 +3394,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L38521):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector_by_value(connector_value := input_connector_value; vipl_id := input_vipl_id)
+  document\hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3398,14 +3406,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d7c2a4585359b4d6).
 
-- [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38555)
+- [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38559)
 
   User-defined optional operations
 
-  **Call shape:**
+  **Call shape [`H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38559):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_opt_operation(subcls := input_subcls; op_name := input_op_name; op_val := input_op_val)
+  document\hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3414,12 +3422,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b727a36656908094).
 
-- [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L52246)
+- [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L52250)
 
-  **Call shape:**
+  **Call shape [`H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L52250):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_cancel(req := input_req; connector_id := input_connector_id; status := input_status)
+  document\hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3428,7 +3436,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_970628f2909d23b6).
 
-- [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L51596)
+- [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L51600)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_free
 
@@ -3437,10 +3445,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L51600):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_free(req := input_req; connector_id := input_connector_id)
+  document\hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3449,7 +3457,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b322478f7c98fd4).
 
-- [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L51646)
+- [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L51650)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_notify
 
@@ -3458,10 +3466,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L51650):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_notify(req := input_req; connector_id := input_connector_id; cb := input_cb; ctx := input_ctx)
+  document\hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3470,7 +3478,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3679b139f6876464).
 
-- [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L52141)
+- [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L52145)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_optional
 
@@ -3479,10 +3487,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L52145):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_optional(req := input_req; connector_id := input_connector_id; args := input_args)
+  document\hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3491,7 +3499,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ec990e05324bf7b1).
 
-- [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L52151)
+- [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L52155)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_optional_op
 
@@ -3500,10 +3508,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L52155):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_optional_op(req := input_req; connector_id := input_connector_id; args := input_args)
+  document\hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3512,7 +3520,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e4d2b70f5f53ae22).
 
-- [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L52232)
+- [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L52236)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_specific
 
@@ -3521,10 +3529,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L52236):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_specific(req := input_req; connector_id := input_connector_id; args := input_args)
+  document\hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3533,14 +3541,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08e962ef855897f1).
 
-- [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L51926)
+- [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L51930)
 
   Public wrappers for asynchronous request callbacks
 
-  **Call shape:**
+  **Call shape [`H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L51930):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_wait(req := input_req; connector_id := input_connector_id; timeout := input_timeout; status := input_status)
+  document\hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3549,7 +3557,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c54658e396da73e8).
 
-- [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L38222)
+- [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L38226)
 
   --------------------------------------------------------------------------- Function: H5VLrestore_lib_state
 
@@ -3558,10 +3566,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L38226):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrestore_lib_state(state := input_state)
+  document\hdf5\hdf5\H5VLrestore_lib_state(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3570,14 +3578,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d9bdbe075cb01e88).
 
-- [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53705)
+- [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53709)
 
   Library context and state routines
 
-  **Call shape:**
+  **Call shape [`H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53709):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLretrieve_lib_state(state := input_state)
+  document\hdf5\hdf5\H5VLretrieve_lib_state(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3586,7 +3594,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4044df973c9eacfb).
 
-- [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L36431)
+- [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L36435)
 
   ------------------------------------------------------------------------- Function: H5VLterminate
 
@@ -3595,10 +3603,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L36435):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLterminate(connector_id := input_connector_id)
+  document\hdf5\hdf5\H5VLterminate(input_connector_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3607,7 +3615,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5f6ee55e9c7bb960).
 
-- [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L51844)
+- [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L51848)
 
   Public wrappers for token callbacks
 
@@ -3619,10 +3627,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L51848):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_cmp(obj := input_obj; connector_id := input_connector_id; token1 := input_token1; token2 := input_token2; cmp_value := input_cmp_value)
+  document\hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3631,7 +3639,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_31ec4095d362f7c3).
 
-- [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51518)
+- [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51522)
 
   --------------------------------------------------------------------------- Function: H5VLtoken_from_str
 
@@ -3640,10 +3648,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51522):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_from_str(obj := input_obj; obj_type := input_obj_type; connector_id := input_connector_id; token_str := input_token_str; token := input_token)
+  document\hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3652,7 +3660,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a8364e4429c2c005).
 
-- [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L51539)
+- [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L51543)
 
   --------------------------------------------------------------------------- Function: H5VLtoken_to_str
 
@@ -3661,10 +3669,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L51543):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_to_str(obj := input_obj; obj_type := input_obj_type; connector_id := input_connector_id; token := input_token; token_str := input_token_str)
+  document\hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3673,7 +3681,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c63fa14770b6340).
 
-- [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L36441)
+- [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L36445)
 
   H5VLunregister_connector() removes a VOL connector identifier from the library. This does not affect the file access property lists which have been defined to use the VOL connector or any files which are already opened with this connector.
 
@@ -3684,10 +3692,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L36445):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunregister_connector(connector_id := input_connector_id)
+  document\hdf5\hdf5\H5VLunregister_connector(input_connector_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3696,7 +3704,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3f096d714f712483).
 
-- [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38533)
+- [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38537)
 
   --------------------------------------------------------------------------- Function: H5VLunregister_opt_operation
 
@@ -3705,10 +3713,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38537):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunregister_opt_operation(subcls := input_subcls; op_name := input_op_name)
+  document\hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3717,7 +3725,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1638030b9a4816a6).
 
-- [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51582)
+- [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51586)
 
   --------------------------------------------------------------------------- Function: H5VLunwrap_object
 
@@ -3726,10 +3734,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51586):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunwrap_object(obj := input_obj; connector_id := input_connector_id)
+  document\hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3738,7 +3746,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e1919e81e65ac535).
 
-- [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51558)
+- [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51562)
 
   --------------------------------------------------------------------------- Function: H5VLwrap_object
 
@@ -3747,10 +3755,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51562):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLwrap_object(obj := input_obj; obj_type := input_obj_type; connector_id := input_connector_id; wrap_ctx := input_wrap_ctx)
+  document\hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3759,7 +3767,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b82158e12984eabd).
 
-- [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L51497)
+- [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L51501)
 
   --------------------------------------------------------------------------- Function: H5VLwrap_register
 
@@ -3770,10 +3778,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L51501):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLwrap_register(obj := input_obj; type := input_type)
+  document\hdf5\hdf5\H5VLwrap_register(input_obj input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

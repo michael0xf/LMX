@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_2585a83e8ccbd515"></a>
 ## `tinydir_close`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
+| `dir` | `@c.tinydir_dir` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static void tinydir_close ( tinydir_dir * dir )
@@ -34,10 +36,10 @@ bail:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова:**
+**Форма вызова [`tinydir_close`](../os.lm2#L5345):**
 
 ```lm2
-os\path\tinydir\tinydir_close(dir := input_dir)
+os\path\tinydir\tinydir_close(input_dir)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -52,10 +54,10 @@ os\path\tinydir\tinydir_close(dir := input_dir)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `tinydir_file *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `file` | `@c.tinydir_file` | — |
+| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_file_open ( tinydir_file * file , const char * path )
@@ -83,10 +85,10 @@ printf("Path: %s\nName: %s\nExtension: %s\nIs dir? %s\nIs regular file? %s\n",
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова:**
+**Форма вызова [`tinydir_file_open`](../os.lm2#L5327):**
 
 ```lm2
-os\path\tinydir\tinydir_file_open(file := input_file; path := input_path)
+os\path\tinydir\tinydir_file_open(input_file input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,9 +103,9 @@ os\path\tinydir\tinydir_file_open(file := input_file; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
+| `dir` | `@c.tinydir_dir` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_next ( tinydir_dir * dir )
@@ -131,10 +133,10 @@ bail:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова:**
+**Форма вызова [`tinydir_next`](../os.lm2#L5337):**
 
 ```lm2
-os\path\tinydir\tinydir_next(dir := input_dir)
+os\path\tinydir\tinydir_next(input_dir)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,10 +151,10 @@ os\path\tinydir\tinydir_next(dir := input_dir)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `dir` | `@c.tinydir_dir` | — |
+| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )
@@ -182,10 +184,10 @@ int main(void)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова:**
+**Форма вызова [`tinydir_open`](../os.lm2#L5297):**
 
 ```lm2
-os\path\tinydir\tinydir_open(dir := input_dir; path := input_path)
+os\path\tinydir\tinydir_open(input_dir input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -198,10 +200,10 @@ os\path\tinydir\tinydir_open(dir := input_dir; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `dir` | `@c.tinydir_dir` | — |
+| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open_sorted ( tinydir_dir * dir , const char * path )
@@ -229,10 +231,10 @@ int main(int argc, char *argv[])
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова:**
+**Форма вызова [`tinydir_open_sorted`](../os.lm2#L5303):**
 
 ```lm2
-os\path\tinydir\tinydir_open_sorted(dir := input_dir; path := input_path)
+os\path\tinydir\tinydir_open_sorted(input_dir input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -247,10 +249,10 @@ os\path\tinydir\tinydir_open_sorted(dir := input_dir; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Параметр исходного C-объявления. |
-| `i` | `size_t` | Параметр исходного C-объявления. |
+| `dir` | `@c.tinydir_dir` | — |
+| `i` | `size_t` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * dir , size_t i )
@@ -258,10 +260,10 @@ __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * di
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`tinydir_open_subdir_n`](../os.lm2#L5315):**
 
 ```lm2
-os\path\tinydir\tinydir_open_subdir_n(dir := input_dir; i := input_i)
+os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +278,10 @@ os\path\tinydir\tinydir_open_subdir_n(dir := input_dir; i := input_i)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `const tinydir_dir *` | Параметр исходного C-объявления. |
-| `file` | `tinydir_file *` | Параметр исходного C-объявления. |
+| `dir` | `c.lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed` | — |
+| `file` | `@c.tinydir_file` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_readfile ( const tinydir_dir * dir , tinydir_file * file )
@@ -307,10 +309,10 @@ while (dir.has_next)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова:**
+**Форма вызова [`tinydir_readfile`](../os.lm2#L5270):**
 
 ```lm2
-os\path\tinydir\tinydir_readfile(dir := input_dir; file := input_file)
+os\path\tinydir\tinydir_readfile(input_dir input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,11 +327,11 @@ os\path\tinydir\tinydir_readfile(dir := input_dir; file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `const tinydir_dir *` | Параметр исходного C-объявления. |
-| `file` | `tinydir_file *` | Параметр исходного C-объявления. |
-| `i` | `size_t` | Параметр исходного C-объявления. |
+| `dir` | `c.lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed` | — |
+| `file` | `@c.tinydir_file` | — |
+| `i` | `size_t` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_readfile_n ( const tinydir_dir * dir , tinydir_file * file , size_t i )
@@ -357,10 +359,10 @@ for (i = 0; i < dir.n_files; i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова:**
+**Форма вызова [`tinydir_readfile_n`](../os.lm2#L5284):**
 
 ```lm2
-os\path\tinydir\tinydir_readfile_n(dir := input_dir; file := input_file; i := input_i)
+os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

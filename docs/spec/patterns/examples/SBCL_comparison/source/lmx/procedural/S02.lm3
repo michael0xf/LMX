@@ -5,7 +5,7 @@ Example:
     run:
         throws: copy(@sys\resize\throws)
         []int: accepted []
-        sys\resize(accepted; length(items))
+        sys\resize(accepted, length(items))
         int: used 0
         int: total 0
         int: i 0
@@ -16,5 +16,5 @@ Example:
                 used += 1
                 total += value
             i += 1
-        sys\resize(accepted; used)
+        sys\resize(accepted used)
         return: (accepted; total; length(items) - used)

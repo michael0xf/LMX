@@ -45,8 +45,8 @@ LmxCatalogueProblemMake:
     @: detail
     return: @LmxCatalogueProblem
     make:
-        @: problem (merge(@LmxCatalogueProblem; ()))
-        sys\resize(problem\reason; length(reason))
+        @: problem (merge(@LmxCatalogueProblem, ()))
+        sys\resize(problem\reason, length(reason))
         problem\reason := reason
         problem\limit := limit
         problem\detail := detail
@@ -148,7 +148,7 @@ LmxCatalogueDrain:
     return: @LmxServerStage
     collect:
         throws: copy(@LmxServerPortThrows)
-        @: batch port\begin(scope := scope; basis := cursor\basis)
+        @: batch port\begin(scope := scope, basis := cursor\basis)
         int: transferred 0
         finally:
             if: transferred = 0
@@ -168,8 +168,8 @@ LmxCatalogueDrain:
             if: next\hasValue != 1
                 throw: LmxServerPortFailure(next)
             if: count >= maxFacts
-                throw: LmxServerPortFailure(LmxCatalogueProblemMake\make(reason := "fact-budget"; limit := maxFacts; detail := next))
-            port\append(batch := batch; fact := next\value)
+                throw: LmxServerPortFailure(LmxCatalogueProblemMake\make(reason := "fact-budget", limit := maxFacts, detail := next))
+            port\append(batch := batch, fact := next\value)
             count += 1
 
 LmxCataloguePrepare:
@@ -181,11 +181,11 @@ LmxCataloguePrepare:
     prepare:
         throws: copy(@LmxServerPortThrows)
         if: maxFacts < 0
-            throw: LmxServerPortFailure(LmxCatalogueProblemMake\make(reason := "invalid-fact-budget"; limit := maxFacts; detail := observation))
-        @LmxCatalogueCursor: cursor port\openFacts(scope := scope; observation := observation)
+            throw: LmxServerPortFailure(LmxCatalogueProblemMake\make(reason := "invalid-fact-budget", limit := maxFacts, detail := observation))
+        @LmxCatalogueCursor: cursor port\openFacts(scope := scope, observation := observation)
         finally:
             port\closeFacts(cursor := cursor)
-        return: LmxCatalogueDrain\collect(port := port; scope := scope; cursor := cursor; maxFacts := maxFacts)
+        return: LmxCatalogueDrain\collect(port := port, scope := scope, cursor := cursor, maxFacts := maxFacts)
 
 LmxCatalogueQueuePublication:
     @LmxCataloguePort: port
@@ -197,7 +197,7 @@ LmxCatalogueQueuePublication:
         if: stage\ready = 0
             return: stage\payload
         if: stage\ready = 1
-            return: port\stagePublication(scope := scope; stage := stage)
+            return: port\stagePublication(scope := scope, stage := stage)
         throw: LmxServerPortFailure(stage)
 
 LmxCatalogueSearch:
@@ -209,7 +209,7 @@ LmxCatalogueSearch:
     return: @LmxServerReceipt
     search:
         throws: copy(@LmxServerPortThrows)
-        return: port\search(scope := scope; query := query; limit := limit; cursor := cursor)
+        return: port\search(scope := scope, query := query, limit := limit, cursor := cursor)
 
 LmxCatalogueDescribe:
     @LmxCataloguePort: port
@@ -218,7 +218,7 @@ LmxCatalogueDescribe:
     return: @LmxServerReceipt
     describe:
         throws: copy(@LmxServerPortThrows)
-        return: port\describe(scope := scope; item := item)
+        return: port\describe(scope := scope, item := item)
 
 LmxCatalogueCallers:
     @LmxCataloguePort: port
@@ -229,7 +229,7 @@ LmxCatalogueCallers:
     return: @LmxServerReceipt
     callers:
         throws: copy(@LmxServerPortThrows)
-        return: port\callers(scope := scope; item := item; limit := limit; cursor := cursor)
+        return: port\callers(scope := scope, item := item, limit := limit, cursor := cursor)
 
 LmxCatalogueDependencies:
     @LmxCataloguePort: port
@@ -240,7 +240,7 @@ LmxCatalogueDependencies:
     return: @LmxServerReceipt
     dependencies:
         throws: copy(@LmxServerPortThrows)
-        return: port\dependencies(scope := scope; item := item; limit := limit; cursor := cursor)
+        return: port\dependencies(scope := scope, item := item, limit := limit, cursor := cursor)
 
 LmxCatalogueStatus:
     @LmxCataloguePort: port

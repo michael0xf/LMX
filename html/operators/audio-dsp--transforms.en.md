@@ -35,10 +35,10 @@ Transform signals and estimate their spectral characteristics.
 
   Disable automatic display scaling based on noise floor estimation
 
-  **Call shape:**
+  **Call shape [`asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4155):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_autoscale_disable(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_autoscale_disable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -51,10 +51,10 @@ Transform signals and estimate their spectral characteristics.
 
   Enable automatic display scaling based on noise floor estimation
 
-  **Call shape:**
+  **Call shape [`asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_autoscale_enable(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_autoscale_enable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +67,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -83,10 +83,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create asgram object with size _nfft
 
-  **Call shape:**
+  **Call shape [`asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30491):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_create(_nfft := input__nfft)
+  audio\dsp\liquid_dsp\asgramcf_create(input__nfft)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,10 +99,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy asgram object, freeing all internally-allocated memory
 
-  **Call shape:**
+  **Call shape [`asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4167):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,10 +115,10 @@ Transform signals and estimate their spectral characteristics.
 
   Compute spectral periodogram output from current buffer contents and return the ascii character string to display along with the peak value and its frequency location
 
-  **Call shape:**
+  **Call shape [`asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12413):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_execute(_q := input__q; _ascii := input__ascii; _peakval := input__peakval; _peakfreq := input__peakfreq)
+  audio\dsp\liquid_dsp\asgramcf_execute(input__q input__ascii input__peakval input__peakfreq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,10 +131,10 @@ Transform signals and estimate their spectral characteristics.
 
   Compute spectral periodogram output from current buffer contents and print standard format to stdout
 
-  **Call shape:**
+  **Call shape [`asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4173):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,10 +147,10 @@ Transform signals and estimate their spectral characteristics.
 
   Push a single sample into the asgram object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\asgramcf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset the internal state of the asgram object
 
-  **Call shape:**
+  **Call shape [`asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4179):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +179,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the display's 10 characters for output string starting from the weakest and ending with the strongest
 
-  **Call shape:**
+  **Call shape [`asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_set_display(_q := input__q; _ascii := input__ascii)
+  audio\dsp\liquid_dsp\asgramcf_set_display(input__q input__ascii)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the scale and offset for spectrogram in terms of dB for display purposes
 
-  **Call shape:**
+  **Call shape [`asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_set_scale(_q := input__q; _ref := input__ref; _div := input__div)
+  audio\dsp\liquid_dsp\asgramcf_set_scale(input__q input__ref input__div)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,10 +211,10 @@ Transform signals and estimate their spectral characteristics.
 
   Write a block of samples to the asgram object, executing internal transforms as necessary.
 
-  **Call shape:**
+  **Call shape [`asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L12395):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\asgramcf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -227,10 +227,10 @@ Transform signals and estimate their spectral characteristics.
 
   Disable automatic display scaling based on noise floor estimation
 
-  **Call shape:**
+  **Call shape [`asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_autoscale_disable(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_autoscale_disable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +243,10 @@ Transform signals and estimate their spectral characteristics.
 
   Enable automatic display scaling based on noise floor estimation
 
-  **Call shape:**
+  **Call shape [`asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4206):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_autoscale_enable(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_autoscale_enable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create asgram object with size _nfft
 
-  **Call shape:**
+  **Call shape [`asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L30501):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_create(_nfft := input__nfft)
+  audio\dsp\liquid_dsp\asgramf_create(input__nfft)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,10 +291,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy asgram object, freeing all internally-allocated memory
 
-  **Call shape:**
+  **Call shape [`asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4212):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,10 +307,10 @@ Transform signals and estimate their spectral characteristics.
 
   Compute spectral periodogram output from current buffer contents and return the ascii character string to display along with the peak value and its frequency location
 
-  **Call shape:**
+  **Call shape [`asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_execute(_q := input__q; _ascii := input__ascii; _peakval := input__peakval; _peakfreq := input__peakfreq)
+  audio\dsp\liquid_dsp\asgramf_execute(input__q input__ascii input__peakval input__peakfreq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,10 +323,10 @@ Transform signals and estimate their spectral characteristics.
 
   Compute spectral periodogram output from current buffer contents and print standard format to stdout
 
-  **Call shape:**
+  **Call shape [`asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L4218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_print(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -339,10 +339,10 @@ Transform signals and estimate their spectral characteristics.
 
   Push a single sample into the asgram object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L12439):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\asgramf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -355,10 +355,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset the internal state of the asgram object
 
-  **Call shape:**
+  **Call shape [`asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,10 +371,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the display's 10 characters for output string starting from the weakest and ending with the strongest
 
-  **Call shape:**
+  **Call shape [`asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_set_display(_q := input__q; _ascii := input__ascii)
+  audio\dsp\liquid_dsp\asgramf_set_display(input__q input__ascii)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -387,10 +387,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the scale and offset for spectrogram in terms of dB for display purposes
 
-  **Call shape:**
+  **Call shape [`asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12454):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_set_scale(_q := input__q; _ref := input__ref; _div := input__div)
+  audio\dsp\liquid_dsp\asgramf_set_scale(input__q input__ref input__div)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +403,10 @@ Transform signals and estimate their spectral characteristics.
 
   Write a block of samples to the asgram object, executing internal transforms as necessary.
 
-  **Call shape:**
+  **Call shape [`asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L12487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\asgramf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,10 +426,10 @@ Transform signals and estimate their spectral characteristics.
 
 - [`audio\dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L28129)
 
-  **Call shape:**
+  **Call shape [`fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L28129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_create_plan(_n := input__n; _x := input__x; _y := input__y; _dir := input__dir; _flags := input__flags)
+  audio\dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input__flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,10 +440,10 @@ Transform signals and estimate their spectral characteristics.
 
 - [`audio\dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L28323)
 
-  **Call shape:**
+  **Call shape [`fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L28323):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(_n := input__n; _x := input__x; _y := input__y; _type := input__type; _flags := input__flags)
+  audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__type input__flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,10 +456,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy transform and free all internally-allocated memory
 
-  **Call shape:**
+  **Call shape [`fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L5799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_destroy_plan(_p := input__p)
+  audio\dsp\liquid_dsp\fft_destroy_plan(input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ Transform signals and estimate their spectral characteristics.
 
   Run the transform on the assigned input buffer and write the result to the assigned output buffer.
 
-  **Call shape:**
+  **Call shape [`fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L5805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_execute(_p := input__p)
+  audio\dsp\liquid_dsp\fft_execute(input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,10 +488,10 @@ Transform signals and estimate their spectral characteristics.
 
   Free the one-dimensional array allocated by fft_malloc.
 
-  **Call shape:**
+  **Call shape [`fft_free`](../../docs/core_catalog/bindings/audio.lm2#L29640):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_free(_x := input__x)
+  audio\dsp\liquid_dsp\fft_free(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,10 +504,10 @@ Transform signals and estimate their spectral characteristics.
 
   Allocate a one-dimensional array similar to the ordinary malloc. The implementation may internally align the allocated memory to support some optimizations. Use the result as the input or output array argument to one of the fft_create* methods. As with the ordinary malloc, the result must be typecast to the proper type. Memory allocated by this function must be deallocated by fft_free and not by the ordinary free.
 
-  **Call shape:**
+  **Call shape [`fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_malloc(_n := input__n)
+  audio\dsp\liquid_dsp\fft_malloc(input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,10 +520,10 @@ Transform signals and estimate their spectral characteristics.
 
   Print transform plan and internal strategy to stdout. This includes information on the strategy for computing large transforms with many prime factors or with large prime factors.
 
-  **Call shape:**
+  **Call shape [`fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L5812):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_print_plan(_p := input__p)
+  audio\dsp\liquid_dsp\fft_print_plan(input__p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +536,10 @@ Transform signals and estimate their spectral characteristics.
 
   Perform n-point real one-dimensional FFT allocating plan internally _nfft : fft size
 
-  **Call shape:**
+  **Call shape [`fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L28341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_r2r_1d_run(_n := input__n; _x := input__x; _y := input__y; _type := input__type; _flags := input__flags)
+  audio\dsp\liquid_dsp\fft_r2r_1d_run(input__n input__x input__y input__type input__flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,10 +552,10 @@ Transform signals and estimate their spectral characteristics.
 
   Perform n-point FFT allocating plan internally _nfft : fft size
 
-  **Call shape:**
+  **Call shape [`fft_run`](../../docs/core_catalog/bindings/audio.lm2#L28147):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_run(_n := input__n; _x := input__x; _y := input__y; _dir := input__dir; _flags := input__flags)
+  audio\dsp\liquid_dsp\fft_run(input__n input__x input__y input__dir input__flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,10 +568,10 @@ Transform signals and estimate their spectral characteristics.
 
   Perform _n-point FFT shift in O(n) time and O(1) memory
 
-  **Call shape:**
+  **Call shape [`fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L24661):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_shift(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\fft_shift(input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,7 +584,7 @@ Transform signals and estimate their spectral characteristics.
 
   If using fftw library (and not overridden with configuration), clean up planner's persistent data. This must be done outside any methods as fftw uses *static memory* in its planner which cannot be cleaned up if any other function or method in the calling process creates or uses an fftw plan.
 
-  **Call shape:**
+  **Call shape [`liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L29615):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
@@ -610,10 +610,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +626,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create FFT-based FIR filter using external coefficients
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25056):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  audio\dsp\liquid_dsp\fftfilt_cccf_create(input__h input__h_len input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +642,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy filter object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +658,10 @@ Transform signals and estimate their spectral characteristics.
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\fftfilt_cccf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +674,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get length of filter object's internal coefficients
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5702):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,10 +690,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14546):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_cccf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,10 +706,10 @@ Transform signals and estimate their spectral characteristics.
 
   Print filter object information to stdout
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,10 +738,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_cccf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,10 +754,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +770,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create FFT-based FIR filter using external coefficients
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  audio\dsp\liquid_dsp\fftfilt_crcf_create(input__h input__h_len input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,10 +786,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy filter object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,10 +802,10 @@ Transform signals and estimate their spectral characteristics.
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14591):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\fftfilt_crcf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,10 +818,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get length of filter object's internal coefficients
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5745):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -834,10 +834,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_crcf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,10 +850,10 @@ Transform signals and estimate their spectral characteristics.
 
   Print filter object information to stdout
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5729):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,10 +866,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5735):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -882,10 +882,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14575):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_crcf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +898,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5756):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,10 +914,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create FFT-based FIR filter using external coefficients
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26807):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_create(input__h input__h_len input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +930,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy filter object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5766):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +946,10 @@ Transform signals and estimate their spectral characteristics.
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14646):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -962,10 +962,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get length of filter object's internal coefficients
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -978,10 +978,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -994,10 +994,10 @@ Transform signals and estimate their spectral characteristics.
 
   Print filter object information to stdout
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5772):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,10 +1010,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5778):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,10 +1026,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1055,10 +1055,10 @@ Transform signals and estimate their spectral characteristics.
 
   Clears the internal state of the object, but not the internal buffer
 
-  **Call shape:**
+  **Call shape [`spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10359):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_clear(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1071,10 +1071,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1087,10 +1087,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create spgram object, fully defined
 
-  **Call shape:**
+  **Call shape [`spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27986):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay)
+  audio\dsp\liquid_dsp\spgramcf_create(input__nfft input__wtype input__window_len input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1103,10 +1103,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create default spgram object of a particular transform size using the Kaiser-Bessel window (LIQUID_WINDOW_KAISER), a window length equal to _nfft/2, and a delay of _nfft/4
 
-  **Call shape:**
+  **Call shape [`spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30512):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_create_default(_nfft := input__nfft)
+  audio\dsp\liquid_dsp\spgramcf_create_default(input__nfft)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1119,10 +1119,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy spgram object, freeing all internally-allocated memory
 
-  **Call shape:**
+  **Call shape [`spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1135,10 +1135,10 @@ Transform signals and estimate their spectral characteristics.
 
   Estimate spectrum on input signal (create temporary object for convenience
 
-  **Call shape:**
+  **Call shape [`spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28253):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_estimate_psd(_nfft := input__nfft; _x := input__x; _n := input__n; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramcf_estimate_psd(input__nfft input__x input__n input__psd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1151,10 +1151,10 @@ Transform signals and estimate their spectral characteristics.
 
   Export stand-alone gnuplot file for plotting output spectrum, returning 0 on success, anything other than 0 for failure
 
-  **Call shape:**
+  **Call shape [`spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21588):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_export_gnuplot(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\spgramcf_export_gnuplot(input__q input__filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1167,10 +1167,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get the filter bandwidth for accumulating independent transform squared magnitude outputs.
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10349):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_alpha(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_alpha(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1183,10 +1183,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get delay between transforms
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10394):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1199,10 +1199,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get transform (FFT) size
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10400):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_nfft(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_nfft(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1215,10 +1215,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of samples processed since reset
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_samples(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_num_samples(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,10 +1231,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of samples processed since object was created
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10327):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_num_samples_total(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1247,10 +1247,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of transforms processed since reset
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10333):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_transforms(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_num_transforms(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1263,10 +1263,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of transforms processed since object was created
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10339):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_transforms_total(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_num_transforms_total(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1279,10 +1279,10 @@ Transform signals and estimate their spectral characteristics.
 
   Compute spectral periodogram output (fft-shifted values in dB) from current buffer contents
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21658):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_psd(_q := input__q; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramcf_get_psd(input__q input__psd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1295,10 +1295,10 @@ Transform signals and estimate their spectral characteristics.
 
   Compute spectral periodogram output (fft-shifted values, linear) from current buffer contents
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21665):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_psd_mag(_q := input__q; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramcf_get_psd_mag(input__q input__psd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1311,10 +1311,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get length of input tapering window
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_window_len(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_window_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,10 +1327,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get window type used for spectral estimation
 
-  **Call shape:**
+  **Call shape [`spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10371):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_wtype(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_wtype(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,10 +1343,10 @@ Transform signals and estimate their spectral characteristics.
 
   Print internal state of the object to stdout
 
-  **Call shape:**
+  **Call shape [`spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10377):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1359,10 +1359,10 @@ Transform signals and estimate their spectral characteristics.
 
   Push a single sample into the object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21574):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\spgramcf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1375,10 +1375,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
-  **Call shape:**
+  **Call shape [`spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10384):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1391,10 +1391,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the filter bandwidth for accumulating independent transform squared magnitude outputs. This is used to compute a running time-average power spectral density output. The value of _alpha determines how the power spectral estimate is accumulated across transforms and can range from 0 to 1 with a special case of -1 to accumulate infinitely. Setting _alpha to 0 minimizes the bandwidth and the PSD estimate will never update. Setting _alpha to 1 forces the object to always use the most recent spectral estimate. Setting _alpha to -1 is a special case to enable infinite spectral accumulation.
 
-  **Call shape:**
+  **Call shape [`spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_alpha(_q := input__q; _alpha := input__alpha)
+  audio\dsp\liquid_dsp\spgramcf_set_alpha(input__q input__alpha)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1407,10 +1407,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_freq(_q := input__q; _freq := input__freq)
+  audio\dsp\liquid_dsp\spgramcf_set_freq(input__q input__freq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,10 +1423,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\spgramcf_set_rate(input__q input__rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1439,10 +1439,10 @@ Transform signals and estimate their spectral characteristics.
 
   Write a block of samples to the object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\spgramcf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1455,10 +1455,10 @@ Transform signals and estimate their spectral characteristics.
 
   Clears the internal state of the object, but not the internal buffer
 
-  **Call shape:**
+  **Call shape [`spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10465):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_clear(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1471,10 +1471,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10417):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1487,10 +1487,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create spgram object, fully defined
 
-  **Call shape:**
+  **Call shape [`spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L28002):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay)
+  audio\dsp\liquid_dsp\spgramf_create(input__nfft input__wtype input__window_len input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1503,10 +1503,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create default spgram object of a particular transform size using the Kaiser-Bessel window (LIQUID_WINDOW_KAISER), a window length equal to _nfft/2, and a delay of _nfft/4
 
-  **Call shape:**
+  **Call shape [`spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30523):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_create_default(_nfft := input__nfft)
+  audio\dsp\liquid_dsp\spgramf_create_default(input__nfft)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1519,10 +1519,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy spgram object, freeing all internally-allocated memory
 
-  **Call shape:**
+  **Call shape [`spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10471):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1535,10 +1535,10 @@ Transform signals and estimate their spectral characteristics.
 
   Estimate spectrum on input signal (create temporary object for convenience
 
-  **Call shape:**
+  **Call shape [`spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28449):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_estimate_psd(_nfft := input__nfft; _x := input__x; _n := input__n; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramf_estimate_psd(input__nfft input__x input__n input__psd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1551,10 +1551,10 @@ Transform signals and estimate their spectral characteristics.
 
   Export stand-alone gnuplot file for plotting output spectrum, returning 0 on success, anything other than 0 for failure
 
-  **Call shape:**
+  **Call shape [`spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21679):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_export_gnuplot(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\spgramf_export_gnuplot(input__q input__filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1567,10 +1567,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get the filter bandwidth for accumulating independent transform squared magnitude outputs.
 
-  **Call shape:**
+  **Call shape [`spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_alpha(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_alpha(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,10 +1583,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get delay between transforms
 
-  **Call shape:**
+  **Call shape [`spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1599,10 +1599,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get transform (FFT) size
 
-  **Call shape:**
+  **Call shape [`spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10506):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_nfft(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_nfft(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1615,10 +1615,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of samples processed since reset
 
-  **Call shape:**
+  **Call shape [`spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10427):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_samples(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_num_samples(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1631,10 +1631,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of samples processed since object was created
 
-  **Call shape:**
+  **Call shape [`spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_num_samples_total(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1647,10 +1647,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of transforms processed since reset
 
-  **Call shape:**
+  **Call shape [`spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10439):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_transforms(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_num_transforms(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1663,10 +1663,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of transforms processed since object was created
 
-  **Call shape:**
+  **Call shape [`spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_transforms_total(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_num_transforms_total(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1679,10 +1679,10 @@ Transform signals and estimate their spectral characteristics.
 
   Compute spectral periodogram output (fft-shifted values in dB) from current buffer contents
 
-  **Call shape:**
+  **Call shape [`spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21746):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_psd(_q := input__q; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramf_get_psd(input__q input__psd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1695,10 +1695,10 @@ Transform signals and estimate their spectral characteristics.
 
   Compute spectral periodogram output (fft-shifted values, linear) from current buffer contents
 
-  **Call shape:**
+  **Call shape [`spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21753):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_psd_mag(_q := input__q; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramf_get_psd_mag(input__q input__psd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1711,10 +1711,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get length of input tapering window
 
-  **Call shape:**
+  **Call shape [`spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10512):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_window_len(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_window_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1727,10 +1727,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get window type used for spectral estimation
 
-  **Call shape:**
+  **Call shape [`spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10477):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_wtype(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_wtype(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1743,10 +1743,10 @@ Transform signals and estimate their spectral characteristics.
 
   Print internal state of the object to stdout
 
-  **Call shape:**
+  **Call shape [`spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L10483):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_print(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1759,10 +1759,10 @@ Transform signals and estimate their spectral characteristics.
 
   Push a single sample into the object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L21733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\spgramf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1775,10 +1775,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
-  **Call shape:**
+  **Call shape [`spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10490):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1791,10 +1791,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the filter bandwidth for accumulating independent transform squared magnitude outputs. This is used to compute a running time-average power spectral density output. The value of _alpha determines how the power spectral estimate is accumulated across transforms and can range from 0 to 1 with a special case of -1 to accumulate infinitely. Setting _alpha to 0 minimizes the bandwidth and the PSD estimate will never update. Setting _alpha to 1 forces the object to always use the most recent spectral estimate. Setting _alpha to -1 is a special case to enable infinite spectral accumulation.
 
-  **Call shape:**
+  **Call shape [`spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21695):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_alpha(_q := input__q; _alpha := input__alpha)
+  audio\dsp\liquid_dsp\spgramf_set_alpha(input__q input__alpha)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1807,10 +1807,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21708):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_freq(_q := input__q; _freq := input__freq)
+  audio\dsp\liquid_dsp\spgramf_set_freq(input__q input__freq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1823,10 +1823,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\spgramf_set_rate(input__q input__rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1839,10 +1839,10 @@ Transform signals and estimate their spectral characteristics.
 
   Write a block of samples to the object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L21768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\spgramf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1866,10 +1866,10 @@ Transform signals and estimate their spectral characteristics.
 
   Clears the internal state of the object, but not the internal buffer
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10553):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_clear(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1882,10 +1882,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10523):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1898,10 +1898,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create spwaterfall object, fully defined
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay; _time := input__time)
+  audio\dsp\liquid_dsp\spwaterfallcf_create(input__nfft input__wtype input__window_len input__delay input__time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1914,10 +1914,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create default spwaterfall object (Kaiser-Bessel window)
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_create_default(_nfft := input__nfft; _time := input__time)
+  audio\dsp\liquid_dsp\spwaterfallcf_create_default(input__nfft input__time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1930,10 +1930,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy spwaterfall object, freeing all internally-allocated memory
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10559):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1946,10 +1946,10 @@ Transform signals and estimate their spectral characteristics.
 
   Export set of files for plotting
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L21794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_export(_q := input__q; _base := input__base)
+  audio\dsp\liquid_dsp\spwaterfallcf_export(input__q input__base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1962,10 +1962,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get delay between transforms used in spectral estimation
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10588):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1978,10 +1978,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get FFT size (columns in PSD output)
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_freq(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_freq(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1994,10 +1994,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of samples processed since object was created
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10543):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2010,10 +2010,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of accumulated FFTs (rows in PSD output)
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_time(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_time(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2026,10 +2026,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get power spectral density (PSD), size: nfft x time
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_psd(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_psd(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2042,10 +2042,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get window length used in spectral estimation
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10606):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_window_len(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_window_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2058,10 +2058,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get window type used in spectral estimation
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_wtype(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_wtype(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2074,10 +2074,10 @@ Transform signals and estimate their spectral characteristics.
 
   Print internal state of the object to stdout
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10571):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2090,10 +2090,10 @@ Transform signals and estimate their spectral characteristics.
 
   Push a single sample into the object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\spwaterfallcf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2106,10 +2106,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2122,10 +2122,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set commands for executing directly before 'plot' statement.
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21806):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_commands(_q := input__q; _commands := input__commands)
+  audio\dsp\liquid_dsp\spwaterfallcf_set_commands(input__q input__commands)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,10 +2138,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the canvas size. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21863):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_dims(_q := input__q; _width := input__width; _height := input__height)
+  audio\dsp\liquid_dsp\spwaterfallcf_set_dims(input__q input__width input__height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,10 +2154,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21820):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_freq(_q := input__q; _freq := input__freq)
+  audio\dsp\liquid_dsp\spwaterfallcf_set_freq(input__q input__freq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2170,10 +2170,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21833):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\spwaterfallcf_set_rate(input__q input__rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2186,10 +2186,10 @@ Transform signals and estimate their spectral characteristics.
 
   Write a block of samples to the object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\spwaterfallcf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2202,10 +2202,10 @@ Transform signals and estimate their spectral characteristics.
 
   Clears the internal state of the object, but not the internal buffer
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10647):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_clear(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2218,10 +2218,10 @@ Transform signals and estimate their spectral characteristics.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2234,10 +2234,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create spwaterfall object, fully defined
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L28039):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay; _time := input__time)
+  audio\dsp\liquid_dsp\spwaterfallf_create(input__nfft input__wtype input__window_len input__delay input__time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2250,10 +2250,10 @@ Transform signals and estimate their spectral characteristics.
 
   Create default spwaterfall object (Kaiser-Bessel window)
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_create_default(_nfft := input__nfft; _time := input__time)
+  audio\dsp\liquid_dsp\spwaterfallf_create_default(input__nfft input__time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2266,10 +2266,10 @@ Transform signals and estimate their spectral characteristics.
 
   Destroy spwaterfall object, freeing all internally-allocated memory
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2282,10 +2282,10 @@ Transform signals and estimate their spectral characteristics.
 
   Export set of files for plotting
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L21876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_export(_q := input__q; _base := input__base)
+  audio\dsp\liquid_dsp\spwaterfallf_export(input__q input__base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2298,10 +2298,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get delay between transforms used in spectral estimation
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2314,10 +2314,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get FFT size (columns in PSD output)
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10688):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2330,10 +2330,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of samples processed since object was created
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10637):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_samples_total(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2346,10 +2346,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get number of accumulated FFTs (rows in PSD output)
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10694):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_time(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_time(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2362,10 +2362,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get power spectral density (PSD), size: nfft x time
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_psd(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_psd(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2378,10 +2378,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get window length used in spectral estimation
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_window_len(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_window_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2394,10 +2394,10 @@ Transform signals and estimate their spectral characteristics.
 
   Get window type used in spectral estimation
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_wtype(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_wtype(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2410,10 +2410,10 @@ Transform signals and estimate their spectral characteristics.
 
   Print internal state of the object to stdout
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L10665):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_print(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2426,10 +2426,10 @@ Transform signals and estimate their spectral characteristics.
 
   Push a single sample into the object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L21927):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\spwaterfallf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2442,10 +2442,10 @@ Transform signals and estimate their spectral characteristics.
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2458,10 +2458,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set commands for executing directly before 'plot' statement.
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_commands(_q := input__q; _commands := input__commands)
+  audio\dsp\liquid_dsp\spwaterfallf_set_commands(input__q input__commands)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2474,10 +2474,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the canvas size. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21957):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_dims(_q := input__q; _width := input__width; _height := input__height)
+  audio\dsp\liquid_dsp\spwaterfallf_set_dims(input__q input__width input__height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2490,10 +2490,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_freq(_q := input__q; _freq := input__freq)
+  audio\dsp\liquid_dsp\spwaterfallf_set_freq(input__q input__freq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2506,10 +2506,10 @@ Transform signals and estimate their spectral characteristics.
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\spwaterfallf_set_rate(input__q input__rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2522,10 +2522,10 @@ Transform signals and estimate their spectral characteristics.
 
   Write a block of samples to the object, executing internal transform as necessary.
 
-  **Call shape:**
+  **Call shape [`spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L21942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\spwaterfallf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

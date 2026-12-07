@@ -47,7 +47,7 @@ C99Help_bundles_extra_cute_net:
             c.cn_endpoint_t: b
             return: int
             run:
-                return: net\cn_endpoint_equals(a := a; b := b)
+                return: net\cn_endpoint_equals(a b)
     ---
     Tests:
         []char: file "bundles_extra_cute_net.help.lm2"
@@ -63,7 +63,7 @@ C99Help_bundles_extra_cute_net:
             check:
                 c.cn_endpoint_t: input00_00 a
                 c.cn_endpoint_t: input00_01 b
-                int: actual00 C99Help_bundles_extra_cute_net\Examples\usage\run(a := input00_00; b := input00_01)
+                int: actual00 C99Help_bundles_extra_cute_net\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

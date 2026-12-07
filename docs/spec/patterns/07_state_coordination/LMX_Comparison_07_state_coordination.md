@@ -1,6 +1,6 @@
 # Координация состояния: Message и общая память
 
-Редакция 5 декабря 2026 года. Полные размеры листингов.
+Редакция 7 декабря 2026 года. Полные размеры листингов.
 
 ## Координация состояния: Message и общая память
 
@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 065 | Read-Write Lock | <span style="color:#176233"><u>107</u></span> | 348 | 239 | Сценарий |
 | 066 | Double-Checked Locking | <span style="color:#176233"><u>117</u></span> | 292 | 179 | Сценарий |
-| 067 | Guarded Suspension | 253 | <span style="color:#176233"><u>208</u></span> | 386 | Сценарий |
+| 067 | Guarded Suspension | 252 | <span style="color:#176233"><u>208</u></span> | 386 | Сценарий |
 | 068 | Balking | <span style="color:#176233"><u>106</u></span> | 211 | 296 | Сценарий |
 | 069 | Thread-Local Storage | <span style="color:#176233"><u>70</u></span> | 202 | 157 | Сценарий |
 | 070 | Monitor Object | <span style="color:#176233"><u>143</u></span> | 184 | 299 | Сценарий |

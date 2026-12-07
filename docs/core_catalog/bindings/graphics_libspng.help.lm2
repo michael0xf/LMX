@@ -58,7 +58,7 @@ C99Help_graphics_libspng:
             @size_t: len
             return: int
             run:
-                return: image\spng_decoded_image_size(ctx := ctx; fmt := fmt; len := len)
+                return: image\spng_decoded_image_size(ctx fmt len)
     ---
     Tests:
         []char: file "graphics_libspng.help.lm2"
@@ -84,10 +84,10 @@ C99Help_graphics_libspng:
                 @c.spng_ctx: input00_00 ctx
                 int: input00_01 fmt
                 @size_t: input00_02 len
-                int: actual00 C99Help_graphics_libspng\Examples\usage\run(ctx := input00_00; fmt := input00_01; len := input00_02)
+                int: actual00 C99Help_graphics_libspng\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0
-                size_t: observed0DecodedBytes savedDecodedBytes(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                size_t: observed0DecodedBytes savedDecodedBytes(input00_00 input00_01 input00_02 actual00)
                 if: observed0DecodedBytes != (4)
                     return: 0
                 return: 1

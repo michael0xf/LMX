@@ -4,14 +4,16 @@ Pinned source version: `r557 (Kautodiff r556); pinned snapshot 2025-06-06`. Lice
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_493263fca773885a"></a>
 ## `kad_1minus`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_1minus ( kad_node_t * x )
@@ -21,10 +23,10 @@ f(x) = 1 - x
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_1minus`](../ml.lm2#L1487):**
 
 ```lm2
-ml\kann\kad_1minus(x := input_x)
+ml\kann\kad_1minus(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,10 +39,10 @@ Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
@@ -50,10 +52,10 @@ operators taking two operands
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_add`](../ml.lm2#L1571):**
 
 ```lm2
-ml\kann\kad_add(x := input_x; y := input_y)
+ml\kann\kad_add(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +68,10 @@ Source: [kautodiff.h:147](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `x` | `@@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_avg ( int n , kad_node_t * * x )
@@ -79,10 +81,10 @@ operators taking an indefinite number of operands (e.g. pooling)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_avg`](../ml.lm2#L685):**
 
 ```lm2
-ml\kann\kad_avg(n := input_n; x := input_x)
+ml\kann\kad_avg(input_n input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,12 +97,12 @@ Source: [kautodiff.h:187](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `kernel_size` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `kernel_size` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
 
 ```c
 kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad )
@@ -110,10 +112,10 @@ kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_avg1d`](../ml.lm2#L978):**
 
 ```lm2
-ml\kann\kad_avg1d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
+ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +128,10 @@ Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
@@ -139,10 +141,10 @@ binary cross-entropy for (0,1)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_ce_bin`](../ml.lm2#L1578):**
 
 ```lm2
-ml\kann\kad_ce_bin(x := input_x; y := input_y)
+ml\kann\kad_ce_bin(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +157,10 @@ Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
@@ -168,10 +170,10 @@ binary cross-entropy for (-1,1)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_ce_bin_neg`](../ml.lm2#L1585):**
 
 ```lm2
-ml\kann\kad_ce_bin_neg(x := input_x; y := input_y)
+ml\kann\kad_ce_bin_neg(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +186,10 @@ Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
@@ -197,10 +199,10 @@ multi-class cross-entropy; x is the preidction and y is the truth
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_ce_multi`](../ml.lm2#L1592):**
 
 ```lm2
-ml\kann\kad_ce_multi(x := input_x; y := input_y)
+ml\kann\kad_ce_multi(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,11 +215,11 @@ Source: [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pred` | `kad_node_t *` | Parameter of the source C declaration. |
-| `truth` | `kad_node_t *` | Parameter of the source C declaration. |
-| `weight` | `kad_node_t *` | Parameter of the source C declaration. |
+| `pred` | `@c.kad_node_t` | — |
+| `truth` | `@c.kad_node_t` | — |
+| `weight` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , kad_node_t * weight )
@@ -225,10 +227,10 @@ kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , ka
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_ce_multi_weighted`](../ml.lm2#L1477):**
 
 ```lm2
-ml\kann\kad_ce_multi_weighted(pred := input_pred; truth := input_truth; weight := input_weight)
+ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,11 +245,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `kad_node_t * *` | Parameter of the source C declaration. |
-| `from` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `a` | `@@c.kad_node_t` | — |
+| `from` | `int` | — |
 
 ```c
 void kad_check_grad ( int n , kad_node_t * * a , int from )
@@ -255,10 +257,10 @@ void kad_check_grad ( int n , kad_node_t * * a , int from )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kad_check_grad`](../ml.lm2#L727):**
 
 ```lm2
-ml\kann\kad_check_grad(n := input_n; a := input_a; from := input_from)
+ml\kann\kad_check_grad(input_n input_a input_from)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,11 +275,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `v` | `kad_node_t * *` | Parameter of the source C declaration. |
-| `batch_size` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `v` | `@@c.kad_node_t` | — |
+| `batch_size` | `int` | — |
 
 ```c
 kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
@@ -285,10 +287,10 @@ kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
 
 **Native result:** `kad_node_t * *`.
 
-**Call shape:**
+**Call shape [`kad_clone`](../ml.lm2#L761):**
 
 ```lm2
-ml\kann\kad_clone(n := input_n; v := input_v; batch_size := input_batch_size)
+ml\kann\kad_clone(input_n input_v input_batch_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,10 +305,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
@@ -316,10 +318,10 @@ f(x,y) = x * y^T (column-wise matrix product; i.e. y is transposed)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_cmul`](../ml.lm2#L1599):**
 
 ```lm2
-ml\kann\kad_cmul(x := input_x; y := input_y)
+ml\kann\kad_cmul(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,13 +334,13 @@ Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_node` | `int *` | Parameter of the source C declaration. |
-| `n_roots` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `n_node` | `@int` | — |
+| `n_roots` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )
@@ -348,7 +350,7 @@ an alternative API to above
 
 **Native result:** `kad_node_t * *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kad_compile`:** variadic arguments require a finite typed specialization
 
 Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100) · [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
 
@@ -358,11 +360,11 @@ Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_node` | `int *` | number of nodes (out) |
+| `n_node` | `@int` | number of nodes (out) |
 | `n_roots` | `int` | number of nodes without predecessors |
-| `roots` | `kad_node_t * *` | list of nodes without predecessors |
+| `roots` | `@@c.kad_node_t` | list of nodes without predecessors |
 
 ```c
 kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * roots )
@@ -374,10 +376,10 @@ IMPORTANT: kad_node_t::tmp MUST BE set to zero before calling this function
 
 **Result:** list of nodes, of size *n_node
 
-**Call shape:**
+**Call shape [`kad_compile_array`](../ml.lm2#L1329):**
 
 ```lm2
-ml\kann\kad_compile_array(n_node := input_n_node; n_roots := input_n_roots; roots := input_roots)
+ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,13 +392,13 @@ Source: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `axis` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `axis` | `int` | — |
+| `n` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kad_node_t * kad_concat ( int axis , int n , ... )
@@ -406,7 +408,7 @@ concatenate on the axis-th dimension
 
 **Native result:** `kad_node_t *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kad_concat`:** variadic arguments require a finite typed specialization
 
 Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199) · [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
 
@@ -416,11 +418,11 @@ Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `axis` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `p` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `axis` | `int` | — |
+| `n` | `int` | — |
+| `p` | `@@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
@@ -430,10 +432,10 @@ the array version of concat
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_concat_array`](../ml.lm2#L621):**
 
 ```lm2
-ml\kann\kad_concat_array(axis := input_axis; n := input_n; p := input_p)
+ml\kann\kad_concat_array(input_axis input_n input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -446,13 +448,13 @@ Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float *` | Parameter of the source C declaration. |
-| `n_d` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `x` | `@float` | — |
+| `n_d` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kad_node_t * kad_const ( float * x , int n_d , ... )
@@ -462,7 +464,7 @@ a constant; no gradients computed; not unrolled
 
 **Native result:** `kad_node_t *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kad_const`:** variadic arguments require a finite typed specialization
 
 Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144) · [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
 
@@ -472,12 +474,12 @@ Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `w` | `kad_node_t *` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `w` | `@c.kad_node_t` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
 
 ```c
 kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad )
@@ -487,10 +489,10 @@ kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_conv1d`](../ml.lm2#L1084):**
 
 ```lm2
-ml\kann\kad_conv1d(x := input_x; w := input_w; stride := input_stride; pad := input_pad)
+ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,14 +505,14 @@ Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `w` | `kad_node_t *` | Parameter of the source C declaration. |
-| `r_stride` | `int` | Parameter of the source C declaration. |
-| `c_stride` | `int` | Parameter of the source C declaration. |
-| `r_pad` | `int` | Parameter of the source C declaration. |
-| `c_pad` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `w` | `@c.kad_node_t` | — |
+| `r_stride` | `int` | — |
+| `c_stride` | `int` | — |
+| `r_pad` | `int` | — |
+| `c_pad` | `int` | — |
 
 ```c
 kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c_stride , int r_pad , int c_pad )
@@ -520,10 +522,10 @@ kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_conv2d`](../ml.lm2#L1105):**
 
 ```lm2
-ml\kann\kad_conv2d(x := input_x; w := input_w; r_stride := input_r_stride; c_stride := input_c_stride; r_pad := input_r_pad; c_pad := input_c_pad)
+ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +538,10 @@ Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `a` | `@@c.kad_node_t` | — |
 
 ```c
 void kad_delete ( int n , kad_node_t * * a )
@@ -553,10 +555,10 @@ Miscellaneous on compiled graphs *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kad_delete`](../ml.lm2#L655):**
 
 ```lm2
-ml\kann\kad_delete(n := input_n; a := input_a)
+ml\kann\kad_delete(input_n input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,9 +571,9 @@ Source: [kautodiff.c:496](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `void *` | Parameter of the source C declaration. |
+| `d` | `@` | — |
 
 ```c
 double kad_drand ( void * d )
@@ -579,10 +581,10 @@ double kad_drand ( void * d )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kad_drand`](../ml.lm2#L1439):**
 
 ```lm2
-ml\kann\kad_drand(d := input_d)
+ml\kann\kad_drand(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,9 +599,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `void *` | Parameter of the source C declaration. |
+| `d` | `@` | — |
 
 ```c
 double kad_drand_normal ( void * d )
@@ -607,10 +609,10 @@ double kad_drand_normal ( void * d )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kad_drand_normal`](../ml.lm2#L1444):**
 
 ```lm2
-ml\kann\kad_drand_normal(d := input_d)
+ml\kann\kad_drand_normal(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,10 +627,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `r` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `r` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
@@ -640,10 +642,10 @@ dropout at rate r
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_dropout`](../ml.lm2#L1559):**
 
 ```lm2
-ml\kann\kad_dropout(x := input_x; r := input_r)
+ml\kann\kad_dropout(input_x input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -656,10 +658,10 @@ Source: [kautodiff.c:273](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | number of nodes |
-| `a` | `kad_node_t * *` | list of nodes |
+| `a` | `@@c.kad_node_t` | list of nodes |
 | `from` | `int` | compute the value at this node, 0<=from<n |
 
 ```c
@@ -671,10 +673,10 @@ Compute the value at a node
 **Result:** a pointer to the value (pointing to kad_node_t::x, so don't call
 free() on it!)
 
-**Call shape:**
+**Call shape [`kad_eval_at`](../ml.lm2#L715):**
 
 ```lm2
-ml\kann\kad_eval_at(n := input_n; a := input_a; from := input_from)
+ml\kann\kad_eval_at(input_n input_a input_from)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +689,10 @@ Source: [kautodiff.h:103](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `a` | `@@c.kad_node_t` | — |
 
 ```c
 void kad_eval_marked ( int n , kad_node_t * * a )
@@ -698,10 +700,10 @@ void kad_eval_marked ( int n , kad_node_t * * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kad_eval_marked`](../ml.lm2#L661):**
 
 ```lm2
-ml\kann\kad_eval_marked(n := input_n; a := input_a)
+ml\kann\kad_eval_marked(input_n input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -716,9 +718,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_exp ( kad_node_t * x )
@@ -728,10 +730,10 @@ f(x) = exp(x)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_exp`](../ml.lm2#L1493):**
 
 ```lm2
-ml\kann\kad_exp(x := input_x)
+ml\kann\kad_exp(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,12 +746,12 @@ Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_d` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `n_d` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kad_node_t * kad_feed ( int n_d , ... )
@@ -759,7 +761,7 @@ an input/output; no gradients computed; unrolled
 
 **Native result:** `kad_node_t *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kad_feed`:** variadic arguments require a finite typed specialization
 
 Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145) · [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
 
@@ -769,10 +771,10 @@ Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | number of nodes |
-| `a` | `kad_node_t * *` | list of nodes |
+| `a` | `@@c.kad_node_t` | list of nodes |
 | `from` | `int` | the function node; must be a scalar (compute \nabla a[from]) |
 
 ```c
@@ -783,10 +785,10 @@ Compute gradient
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kad_grad`](../ml.lm2#L735):**
 
 ```lm2
-ml\kann\kad_grad(n := input_n; a := input_a; from := input_from)
+ml\kann\kad_grad(input_n input_a input_from)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,9 +801,9 @@ Source: [kautodiff.h:118](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const kad_node_t *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_kann_kann_readonly_kad_node_t_34e369b675` | — |
 
 ```c
 static int kad_len ( const kad_node_t * p )
@@ -809,10 +811,10 @@ static int kad_len ( const kad_node_t * p )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kad_len`](../ml.lm2#L416):**
 
 ```lm2
-ml\kann\kad_len(p := input_p)
+ml\kann\kad_len(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,10 +829,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `FILE *` | Parameter of the source C declaration. |
-| `_n_node` | `int *` | Parameter of the source C declaration. |
+| `fp` | `@c.FILE` | — |
+| `_n_node` | `@int` | — |
 
 ```c
 kad_node_t * * kad_load ( FILE * fp , int * _n_node )
@@ -838,10 +840,10 @@ kad_node_t * * kad_load ( FILE * fp , int * _n_node )
 
 **Native result:** `kad_node_t * *`.
 
-**Call shape:**
+**Call shape [`kad_load`](../ml.lm2#L855):**
 
 ```lm2
-ml\kann\kad_load(fp := input_fp; _n_node := input__n_node)
+ml\kann\kad_load(input_fp input__n_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,9 +858,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_log ( kad_node_t * x )
@@ -868,10 +870,10 @@ f(x) = log(x)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_log`](../ml.lm2#L1499):**
 
 ```lm2
-ml\kann\kad_log(x := input_x)
+ml\kann\kad_log(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,10 +886,10 @@ Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
@@ -897,10 +899,10 @@ f(x,y) = x * y (general matrix product)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_matmul`](../ml.lm2#L1606):**
 
 ```lm2
-ml\kann\kad_matmul(x := input_x; y := input_y)
+ml\kann\kad_matmul(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +915,10 @@ Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `x` | `@@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_max ( int n , kad_node_t * * x )
@@ -926,10 +928,10 @@ f(x_1,...,x_n) = max{x_1,...,x_n} (max pooling)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_max`](../ml.lm2#L692):**
 
 ```lm2
-ml\kann\kad_max(n := input_n; x := input_x)
+ml\kann\kad_max(input_n input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -942,12 +944,12 @@ Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `kernel_size` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `kernel_size` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
 
 ```c
 kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad )
@@ -957,10 +959,10 @@ kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_max1d`](../ml.lm2#L987):**
 
 ```lm2
-ml\kann\kad_max1d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
+ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,15 +975,15 @@ Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `kernel_h` | `int` | Parameter of the source C declaration. |
-| `kernel_w` | `int` | Parameter of the source C declaration. |
-| `r_stride` | `int` | Parameter of the source C declaration. |
-| `c_stride` | `int` | Parameter of the source C declaration. |
-| `r_pad` | `int` | Parameter of the source C declaration. |
-| `c_pad` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `kernel_h` | `int` | — |
+| `kernel_w` | `int` | — |
+| `r_stride` | `int` | — |
+| `c_stride` | `int` | — |
+| `r_pad` | `int` | — |
+| `c_pad` | `int` | — |
 
 ```c
 kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_stride , int c_stride , int r_pad , int c_pad )
@@ -991,10 +993,10 @@ kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_st
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_max2d`](../ml.lm2#L1028):**
 
 ```lm2
-ml\kann\kad_max2d(x := input_x; kernel_h := input_kernel_h; kernel_w := input_kernel_w; r_stride := input_r_stride; c_stride := input_c_stride; r_pad := input_r_pad; c_pad := input_c_pad)
+ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1007,10 +1009,10 @@ Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
@@ -1020,10 +1022,10 @@ loss functions; output scalar
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_mse`](../ml.lm2#L1613):**
 
 ```lm2
-ml\kann\kad_mse(x := input_x; y := input_y)
+ml\kann\kad_mse(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,10 +1038,10 @@ Source: [kautodiff.h:155](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
@@ -1049,10 +1051,10 @@ f(x,y) = x * y (generalized element-wise product)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_mul`](../ml.lm2#L1620):**
 
 ```lm2
-ml\kann\kad_mul(x := input_x; y := input_y)
+ml\kann\kad_mul(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,10 +1067,10 @@ Source: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_v` | `int` | Parameter of the source C declaration. |
-| `v` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `n_v` | `int` | — |
+| `v` | `@@c.kad_node_t` | — |
 
 ```c
 int kad_n_pivots ( int n_v , kad_node_t * * v )
@@ -1076,10 +1078,10 @@ int kad_n_pivots ( int n_v , kad_node_t * * v )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kad_n_pivots`](../ml.lm2#L644):**
 
 ```lm2
-ml\kann\kad_n_pivots(n_v := input_n_v; v := input_v)
+ml\kann\kad_n_pivots(input_n_v input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,11 +1096,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `FILE *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `v` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `fp` | `@c.FILE` | — |
+| `n` | `int` | — |
+| `v` | `@@c.kad_node_t` | — |
 
 ```c
 void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
@@ -1106,10 +1108,10 @@ void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kad_print_graph`](../ml.lm2#L831):**
 
 ```lm2
-ml\kann\kad_print_graph(fp := input_fp; n := input_n; v := input_v)
+ml\kann\kad_print_graph(input_fp input_n input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1124,9 +1126,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `void *` | Parameter of the source C declaration. |
+| `d` | `@` | — |
 
 ```c
 uint64_t kad_rand ( void * d )
@@ -1134,10 +1136,10 @@ uint64_t kad_rand ( void * d )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`kad_rand`](../ml.lm2#L1430):**
 
 ```lm2
-ml\kann\kad_rand(d := input_d)
+ml\kann\kad_rand(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,10 +1154,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `axis` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `axis` | `int` | — |
 
 ```c
 kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
@@ -1165,10 +1167,10 @@ tf.reduce_mean(x, axis)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_reduce_mean`](../ml.lm2#L891):**
 
 ```lm2
-ml\kann\kad_reduce_mean(x := input_x; axis := input_axis)
+ml\kann\kad_reduce_mean(input_x input_axis)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,10 +1183,10 @@ Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `axis` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `axis` | `int` | — |
 
 ```c
 kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
@@ -1194,10 +1196,10 @@ dimension reduction
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_reduce_sum`](../ml.lm2#L898):**
 
 ```lm2
-ml\kann\kad_reduce_sum(x := input_x; axis := input_axis)
+ml\kann\kad_reduce_sum(input_x input_axis)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1210,9 +1212,9 @@ Source: [kautodiff.h:193](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_relu ( kad_node_t * x )
@@ -1222,10 +1224,10 @@ f(x) = max{0,x} (element-wise rectifier, aka ReLU)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_relu`](../ml.lm2#L1505):**
 
 ```lm2
-ml\kann\kad_relu(x := input_x)
+ml\kann\kad_relu(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1238,11 +1240,11 @@ Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n_d` | `int` | Parameter of the source C declaration. |
-| `d` | `int *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `n_d` | `int` | — |
+| `d` | `@int` | — |
 
 ```c
 kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
@@ -1252,10 +1254,10 @@ reshape; similar behavior to TensorFlow's reshape()
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_reshape`](../ml.lm2#L1067):**
 
 ```lm2
-ml\kann\kad_reshape(x := input_x; n_d := input_n_d; d := input_d)
+ml\kann\kad_reshape(input_x input_n_d input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1268,10 +1270,10 @@ Source: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `axis` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `axis` | `int` | — |
 
 ```c
 kad_node_t * kad_reverse ( kad_node_t * x , int axis )
@@ -1279,10 +1281,10 @@ kad_node_t * kad_reverse ( kad_node_t * x , int axis )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_reverse`](../ml.lm2#L904):**
 
 ```lm2
-ml\kann\kad_reverse(x := input_x; axis := input_axis)
+ml\kann\kad_reverse(input_x input_axis)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1307,7 +1309,7 @@ random number generator
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`kad_rng`](../ml.lm2#L1412):**
 
 ```lm2
 ml\kann\kad_rng()
@@ -1323,9 +1325,9 @@ Source: [kautodiff.h:213](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_sample_normal ( kad_node_t * x )
@@ -1335,10 +1337,10 @@ f(x) = x * r, where r is drawn from a standard normal distribution
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_sample_normal`](../ml.lm2#L1511):**
 
 ```lm2
-ml\kann\kad_sample_normal(x := input_x)
+ml\kann\kad_sample_normal(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1351,11 +1353,11 @@ Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `FILE *` | Parameter of the source C declaration. |
-| `n_node` | `int` | Parameter of the source C declaration. |
-| `node` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `fp` | `@c.FILE` | — |
+| `n_node` | `int` | — |
+| `node` | `@@c.kad_node_t` | — |
 
 ```c
 int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
@@ -1365,10 +1367,10 @@ graph I/O
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kad_save`](../ml.lm2#L819):**
 
 ```lm2
-ml\kann\kad_save(fp := input_fp; n_node := input_n_node; node := input_node)
+ml\kann\kad_save(input_fp input_n_node input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1381,12 +1383,12 @@ Source: [kautodiff.h:209](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `a` | `float` | Parameter of the source C declaration. |
-| `x` | `const float *` | Parameter of the source C declaration. |
-| `y` | `float *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `a` | `float` | — |
+| `x` | `c.lmx_kann_kann_readonly_float_70970642d3` | — |
+| `y` | `@float` | — |
 
 ```c
 void kad_saxpy ( int n , float a , const float * x , float * y )
@@ -1394,10 +1396,10 @@ void kad_saxpy ( int n , float a , const float * x , float * y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kad_saxpy`](../ml.lm2#L606):**
 
 ```lm2
-ml\kann\kad_saxpy(n := input_n; a := input_a; x := input_x; y := input_y)
+ml\kann\kad_saxpy(input_n input_a input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1412,11 +1414,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `kad_node_t * *` | Parameter of the source C declaration. |
-| `which` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `x` | `@@c.kad_node_t` | — |
+| `which` | `int` | — |
 
 ```c
 kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
@@ -1426,10 +1428,10 @@ f(x_1,...,x_n;i) = x_i (select pooling; -1 for the last)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_select`](../ml.lm2#L775):**
 
 ```lm2
-ml\kann\kad_select(n := input_n; x := input_x; which := input_which)
+ml\kann\kad_select(input_n input_x input_which)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1442,9 +1444,9 @@ Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_sigm ( kad_node_t * x )
@@ -1454,10 +1456,10 @@ f(x) = 1/(1+exp(-x)) (element-wise sigmoid)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_sigm`](../ml.lm2#L1517):**
 
 ```lm2
-ml\kann\kad_sigm(x := input_x)
+ml\kann\kad_sigm(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1470,9 +1472,9 @@ Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_sin ( kad_node_t * x )
@@ -1482,10 +1484,10 @@ f(x) = sin(x)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_sin`](../ml.lm2#L1523):**
 
 ```lm2
-ml\kann\kad_sin(x := input_x)
+ml\kann\kad_sin(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1498,10 +1500,10 @@ Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `v` | `kad_node_t * const *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `v` | `c.lmx_kann_kann_kad_node_t_const_77084b9675` | — |
 
 ```c
 int kad_size_const ( int n , kad_node_t * const * v )
@@ -1511,10 +1513,10 @@ total size of all constants
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kad_size_const`](../ml.lm2#L562):**
 
 ```lm2
-ml\kann\kad_size_const(n := input_n; v := input_v)
+ml\kann\kad_size_const(input_n input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1527,10 +1529,10 @@ Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `v` | `kad_node_t * const *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `v` | `c.lmx_kann_kann_kad_node_t_const_77084b9675` | — |
 
 ```c
 int kad_size_var ( int n , kad_node_t * const * v )
@@ -1540,10 +1542,10 @@ miscellaneous operations on a compiled graph
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kad_size_var`](../ml.lm2#L569):**
 
 ```lm2
-ml\kann\kad_size_var(n := input_n; v := input_v)
+ml\kann\kad_size_var(input_n input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1556,12 +1558,12 @@ Source: [kautodiff.h:205](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `axis` | `int` | Parameter of the source C declaration. |
-| `start` | `int` | Parameter of the source C declaration. |
-| `end` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `axis` | `int` | — |
+| `start` | `int` | — |
+| `end` | `int` | — |
 
 ```c
 kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
@@ -1573,10 +1575,10 @@ special operators
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_slice`](../ml.lm2#L962):**
 
 ```lm2
-ml\kann\kad_slice(x := input_x; axis := input_axis; start := input_start; end := input_end)
+ml\kann\kad_slice(input_x input_axis input_start input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,9 +1591,9 @@ Source: [kautodiff.c:291](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_softmax ( kad_node_t * x )
@@ -1601,10 +1603,10 @@ f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_softmax`](../ml.lm2#L1529):**
 
 ```lm2
-ml\kann\kad_softmax(x := input_x)
+ml\kann\kad_softmax(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1617,9 +1619,9 @@ Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_square ( kad_node_t * x )
@@ -1629,10 +1631,10 @@ operators taking one operand
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_square`](../ml.lm2#L1535):**
 
 ```lm2
-ml\kann\kad_square(x := input_x)
+ml\kann\kad_square(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1645,10 +1647,10 @@ Source: [kautodiff.h:174](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `void *` | Parameter of the source C declaration. |
-| `seed` | `uint64_t` | Parameter of the source C declaration. |
+| `d` | `@` | — |
+| `seed` | `c.uint64_t` | — |
 
 ```c
 void kad_srand ( void * d , uint64_t seed )
@@ -1656,10 +1658,10 @@ void kad_srand ( void * d , uint64_t seed )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kad_srand`](../ml.lm2#L804):**
 
 ```lm2
-ml\kann\kad_srand(d := input_d; seed := input_seed)
+ml\kann\kad_srand(input_d input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1674,10 +1676,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `x` | `@@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_stack ( int n , kad_node_t * * x )
@@ -1687,10 +1689,10 @@ f(x_1,...,x_n) = [x_1,...,x_n] (stack pooling)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_stack`](../ml.lm2#L699):**
 
 ```lm2
-ml\kann\kad_stack(n := input_n; x := input_x)
+ml\kann\kad_stack(input_n input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1703,9 +1705,9 @@ Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_stdnorm ( kad_node_t * x )
@@ -1715,10 +1717,10 @@ layer normalization; applied to the last dimension
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_stdnorm`](../ml.lm2#L1541):**
 
 ```lm2
-ml\kann\kad_stdnorm(x := input_x)
+ml\kann\kad_stdnorm(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1731,10 +1733,10 @@ Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
-| `y` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
+| `y` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
@@ -1744,10 +1746,10 @@ f(x,y) = x - y (generalized element-wise subtraction)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_sub`](../ml.lm2#L1627):**
 
 ```lm2
-ml\kann\kad_sub(x := input_x; y := input_y)
+ml\kann\kad_sub(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1760,10 +1762,10 @@ Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `p` | `kad_node_t * *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `p` | `@@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_switch ( int n , kad_node_t * * p )
@@ -1773,10 +1775,10 @@ manually (as a hyperparameter) choose one input, default to 0
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_switch`](../ml.lm2#L673):**
 
 ```lm2
-ml\kann\kad_switch(n := input_n; p := input_p)
+ml\kann\kad_switch(input_n input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1789,11 +1791,11 @@ Source: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `v` | `kad_node_t * *` | Parameter of the source C declaration. |
-| `batch_size` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `v` | `@@c.kad_node_t` | — |
+| `batch_size` | `int` | — |
 
 ```c
 int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
@@ -1801,10 +1803,10 @@ int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kad_sync_dim`](../ml.lm2#L748):**
 
 ```lm2
-ml\kann\kad_sync_dim(n := input_n; v := input_v; batch_size := input_batch_size)
+ml\kann\kad_sync_dim(input_n input_v input_batch_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,9 +1821,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `kad_node_t *` | Parameter of the source C declaration. |
+| `x` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kad_tanh ( kad_node_t * x )
@@ -1831,10 +1833,10 @@ f(x) = (1-exp(-2x)) / (1+exp(-2x)) (element-wise tanh)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kad_tanh`](../ml.lm2#L1547):**
 
 ```lm2
-ml\kann\kad_tanh(x := input_x)
+ml\kann\kad_tanh(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,7 +1863,7 @@ debugging routines
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kad_trap_fe`](../ml.lm2#L1420):**
 
 ```lm2
 ml\kann\kad_trap_fe()
@@ -1877,12 +1879,12 @@ Source: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `n_v` | `int` | number of nodes |
-| `v` | `kad_node_t * *` | list of nodes |
-| `new_n` | `int *` | number of nodes in the unrolled graph (out) |
-| `len` | `int *` | how many times to unroll, one for each pivot |
+| `v` | `@@c.kad_node_t` | list of nodes |
+| `new_n` | `@int` | number of nodes in the unrolled graph (out) |
+| `len` | `@int` | how many times to unroll, one for each pivot |
 
 ```c
 kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len )
@@ -1892,10 +1894,10 @@ Unroll a recurrent computation graph
 
 **Result:** list of nodes in the unrolled graph
 
-**Call shape:**
+**Call shape [`kad_unroll`](../ml.lm2#L793):**
 
 ```lm2
-ml\kann\kad_unroll(n_v := input_n_v; v := input_v; new_n := input_new_n; len := input_len)
+ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1908,14 +1910,14 @@ Source: [kautodiff.h:127](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float *` | Parameter of the source C declaration. |
-| `g` | `float *` | Parameter of the source C declaration. |
-| `n_d` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `x` | `@float` | — |
+| `g` | `@float` | — |
+| `n_d` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kad_node_t * kad_var ( float * x , float * g , int n_d , ... )
@@ -1925,7 +1927,7 @@ define a variable, a constant or a feed (placeholder in TensorFlow)
 
 **Native result:** `kad_node_t *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kad_var`:** variadic arguments require a finite typed specialization
 
 Source: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L142) · [kautodiff.h:143](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L143)
 
@@ -1935,15 +1937,15 @@ Source: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | number of variables |
 | `h0` | `float` | learning rate |
-| `h` | `const float *` | per-variable learning rate; NULL if not applicable |
+| `h` | `c.lmx_kann_kann_readonly_float_70970642d3` | per-variable learning rate; NULL if not applicable |
 | `decay` | `float` | RMSprop decay; use 0.9 if unsure |
-| `g` | `const float *` | gradient, of size n |
-| `t` | `float *` | variables to change |
-| `r` | `float *` | memory, of size n |
+| `g` | `c.lmx_kann_kann_readonly_float_70970642d3` | gradient, of size n |
+| `t` | `@float` | variables to change |
+| `r` | `@float` | memory, of size n |
 
 ```c
 void kann_RMSprop ( int n , float h0 , const float * h , float decay , const float * g , float * t , float * r )
@@ -1957,10 +1959,10 @@ RMSprop update
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_RMSprop`](../ml.lm2#L591):**
 
 ```lm2
-ml\kann\kann_RMSprop(n := input_n; h0 := input_h0; h := input_h; decay := input_decay; g := input_g; t := input_t; r := input_r)
+ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,10 +1975,10 @@ Source: [kann.c:795](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
-| `x` | `float *` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
+| `x` | `@float` | — |
 
 ```c
 const float * kann_apply1 ( kann_t * a , float * x )
@@ -1984,10 +1986,10 @@ const float * kann_apply1 ( kann_t * a , float * x )
 
 **Native result:** `const float *`.
 
-**Call shape:**
+**Call shape [`kann_apply1`](../ml.lm2#L1285):**
 
 ```lm2
-ml\kann\kann_apply1(a := input_a; x := input_x)
+ml\kann\kann_apply1(input_a input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2002,12 +2004,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
-| `x` | `float *` | Parameter of the source C declaration. |
-| `ext_flag` | `int` | Parameter of the source C declaration. |
-| `ext_label` | `int` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
+| `x` | `@float` | — |
+| `ext_flag` | `int` | — |
+| `ext_label` | `int` | — |
 
 ```c
 const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_label )
@@ -2015,10 +2017,10 @@ const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_l
 
 **Native result:** `const float *`.
 
-**Call shape:**
+**Call shape [`kann_apply1_to`](../ml.lm2#L1301):**
 
 ```lm2
-ml\kann\kann_apply1_to(a := input_a; x := input_x; ext_flag := input_ext_flag; ext_label := input_ext_label)
+ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2033,10 +2035,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `const kann_t *` | Parameter of the source C declaration. |
-| `base` | `int *` | Parameter of the source C declaration. |
+| `ann` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | — |
+| `base` | `@int` | — |
 
 ```c
 int kann_class_error ( const kann_t * ann , int * base )
@@ -2044,10 +2046,10 @@ int kann_class_error ( const kann_t * ann , int * base )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kann_class_error`](../ml.lm2#L523):**
 
 ```lm2
-ml\kann\kann_class_error(ann := input_ann; base := input_base)
+ml\kann\kann_class_error(input_ann input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,10 +2064,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
-| `batch_size` | `int` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
+| `batch_size` | `int` | — |
 
 ```c
 kann_t * kann_clone ( kann_t * a , int batch_size )
@@ -2073,10 +2075,10 @@ kann_t * kann_clone ( kann_t * a , int batch_size )
 
 **Native result:** `kann_t *`.
 
-**Call shape:**
+**Call shape [`kann_clone`](../ml.lm2#L1204):**
 
 ```lm2
-ml\kann\kann_clone(a := input_a; batch_size := input_batch_size)
+ml\kann\kann_clone(input_a input_batch_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2091,9 +2093,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | network |
+| `a` | `@c.kann_t` | network |
 | `mbs` | `int` | mini-batch size; use kad_sync_dim(a->n, a->v, -1) for robustness to RNN |
 | `i` | `int` | node ID |
 
@@ -2108,10 +2110,10 @@ each node. This function copies values back to a specified node.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_copy_mt`](../ml.lm2#L1244):**
 
 ```lm2
-ml\kann\kann_copy_mt(a := input_a; mbs := input_mbs; i := input_i)
+ml\kann\kann_copy_mt(input_a input_mbs input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2124,9 +2126,9 @@ Source: [kann.h:139](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | network |
+| `a` | `@c.kann_t` | network |
 | `cost_label` | `int` | required external label |
 | `cal_grad` | `int` | whether to compute gradients |
 
@@ -2138,10 +2140,10 @@ Compute the cost and optionally gradients
 
 **Result:** cost
 
-**Call shape:**
+**Call shape [`kann_cost`](../ml.lm2#L1231):**
 
 ```lm2
-ml\kann\kann_cost(a := input_a; cost_label := input_cost_label; cal_grad := input_cal_grad)
+ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,12 +2156,12 @@ Source: [kann.h:124](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `float * *` | Parameter of the source C declaration. |
-| `y` | `float * *` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
+| `n` | `int` | — |
+| `x` | `@@float` | — |
+| `y` | `@@float` | — |
 
 ```c
 float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
@@ -2167,10 +2169,10 @@ float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`kann_cost_fnn1`](../ml.lm2#L1273):**
 
 ```lm2
-ml\kann\kann_cost_fnn1(a := input_a; n := input_n; x := input_x; y := input_y)
+ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2185,9 +2187,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `kann_data_t *` | Parameter of the source C declaration. |
+| `d` | `@c.kann_data_t` | — |
 
 ```c
 void kann_data_free ( kann_data_t * d )
@@ -2195,10 +2197,10 @@ void kann_data_free ( kann_data_t * d )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_data_free`](../ml.lm2#L1636):**
 
 ```lm2
-ml\kann\kann_data_free(d := input_d)
+ml\kann\kann_data_free(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2213,9 +2215,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const char *` | Parameter of the source C declaration. |
+| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
 
 ```c
 kann_data_t * kann_data_read ( const char * fn )
@@ -2223,10 +2225,10 @@ kann_data_t * kann_data_read ( const char * fn )
 
 **Native result:** `kann_data_t *`.
 
-**Call shape:**
+**Call shape [`kann_data_read`](../ml.lm2#L397):**
 
 ```lm2
-ml\kann\kann_data_read(fn := input_fn)
+ml\kann\kann_data_read(input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2241,9 +2243,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
 
 ```c
 void kann_delete ( kann_t * a )
@@ -2253,10 +2255,10 @@ delete a network generated by kann_new() or kann_layer_final()
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_delete`](../ml.lm2#L1655):**
 
 ```lm2
-ml\kann\kann_delete(a := input_a)
+ml\kann\kann_delete(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2269,9 +2271,9 @@ Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
 
 ```c
 void kann_delete_unrolled ( kann_t * a )
@@ -2281,10 +2283,10 @@ delete a network generated by kann_unroll()
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_delete_unrolled`](../ml.lm2#L1661):**
 
 ```lm2
-ml\kann\kann_delete_unrolled(a := input_a)
+ml\kann\kann_delete_unrolled(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2297,11 +2299,11 @@ Source: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
-| `ext_flag` | `uint32_t` | Parameter of the source C declaration. |
-| `ext_label` | `int` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
+| `ext_flag` | `c.uint32_t` | — |
+| `ext_label` | `int` | — |
 
 ```c
 int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
@@ -2309,10 +2311,10 @@ int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kann_eval`](../ml.lm2#L1137):**
 
 ```lm2
-ml\kann\kann_eval(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2327,9 +2329,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
 
 ```c
 int kann_eval_out ( kann_t * a )
@@ -2337,10 +2339,10 @@ int kann_eval_out ( kann_t * a )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kann_eval_out`](../ml.lm2#L1646):**
 
 ```lm2
-ml\kann\kann_eval_out(a := input_a)
+ml\kann\kann_eval_out(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2355,12 +2357,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | network |
-| `ext_flag` | `uint32_t` | required external flags |
-| `ext_label` | `int32_t` | required external label |
-| `x` | `float * *` | pointers (size equal to the number of matching feed nodes) |
+| `a` | `@c.kann_t` | network |
+| `ext_flag` | `c.uint32_t` | required external flags |
+| `ext_label` | `c.int32_t` | required external label |
+| `x` | `@@float` | pointers (size equal to the number of matching feed nodes) |
 
 ```c
 int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float * * x )
@@ -2370,10 +2372,10 @@ Bind float arrays to feed nodes
 
 **Result:** number of matching feed nodes
 
-**Call shape:**
+**Call shape [`kann_feed_bind`](../ml.lm2#L1123):**
 
 ```lm2
-ml\kann\kann_feed_bind(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label; x := input_x)
+ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2386,11 +2388,11 @@ Source: [kann.h:112](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const kann_t *` | network |
-| `ext_flag` | `uint32_t` | required external flags |
-| `ext_label` | `int32_t` | required external label |
+| `a` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | network |
+| `ext_flag` | `c.uint32_t` | required external flags |
+| `ext_label` | `c.int32_t` | required external label |
 
 ```c
 int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
@@ -2400,10 +2402,10 @@ Get the size of a feed node, assuming mini-batch size 1
 
 **Result:** size>=0; -1 if not found; -2 if found multiple
 
-**Call shape:**
+**Call shape [`kann_feed_dim`](../ml.lm2#L502):**
 
 ```lm2
-ml\kann\kann_feed_dim(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2416,11 +2418,11 @@ Source: [kann.h:162](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const kann_t *` | network |
-| `ext_flag` | `uint32_t` | required external flags; set to 0 to match all flags |
-| `ext_label` | `int32_t` | required external label |
+| `a` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | network |
+| `ext_flag` | `c.uint32_t` | required external flags; set to 0 to match all flags |
+| `ext_label` | `c.int32_t` | required external label |
 
 ```c
 int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
@@ -2430,10 +2432,10 @@ Find a node
 
 **Result:** >=0 if found; -1 if not found; -2 if found multiple
 
-**Call shape:**
+**Call shape [`kann_find`](../ml.lm2#L511):**
 
 ```lm2
-ml\kann\kann_find(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+ml\kann\kann_find(input_a input_ext_flag input_ext_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2446,11 +2448,11 @@ Source: [kann.h:151](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thres` | `float` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `g` | `float *` | Parameter of the source C declaration. |
+| `thres` | `float` | — |
+| `n` | `int` | — |
+| `g` | `@float` | — |
 
 ```c
 float kann_grad_clip ( float thres , int n , float * g )
@@ -2458,10 +2460,10 @@ float kann_grad_clip ( float thres , int n , float * g )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`kann_grad_clip`](../ml.lm2#L549):**
 
 ```lm2
-ml\kann\kann_grad_clip(thres := input_thres; n := input_n; g := input_g)
+ml\kann\kann_grad_clip(input_thres input_n input_g)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2476,13 +2478,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n_flt` | `int` | Parameter of the source C declaration. |
-| `k_size` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `in` | `@c.kad_node_t` | — |
+| `n_flt` | `int` | — |
+| `k_size` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int stride , int pad )
@@ -2490,10 +2492,10 @@ kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_conv1d`](../ml.lm2#L1005):**
 
 ```lm2
-ml\kann\kann_layer_conv1d(in := input_in; n_flt := input_n_flt; k_size := input_k_size; stride := input_stride; pad := input_pad)
+ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2508,16 +2510,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n_flt` | `int` | Parameter of the source C declaration. |
-| `k_rows` | `int` | Parameter of the source C declaration. |
-| `k_cols` | `int` | Parameter of the source C declaration. |
-| `stride_r` | `int` | Parameter of the source C declaration. |
-| `stride_c` | `int` | Parameter of the source C declaration. |
-| `pad_r` | `int` | Parameter of the source C declaration. |
-| `pad_c` | `int` | Parameter of the source C declaration. |
+| `in` | `@c.kad_node_t` | — |
+| `n_flt` | `int` | — |
+| `k_rows` | `int` | — |
+| `k_cols` | `int` | — |
+| `stride_r` | `int` | — |
+| `stride_c` | `int` | — |
+| `pad_r` | `int` | — |
+| `pad_c` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int k_cols , int stride_r , int stride_c , int pad_r , int pad_c )
@@ -2525,10 +2527,10 @@ kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_conv2d`](../ml.lm2#L1052):**
 
 ```lm2
-ml\kann\kann_layer_conv2d(in := input_in; n_flt := input_n_flt; k_rows := input_k_rows; k_cols := input_k_cols; stride_r := input_stride_r; stride_c := input_stride_c; pad_r := input_pad_r; pad_c := input_pad_c)
+ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2543,11 +2545,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n_out` | `int` | Parameter of the source C declaration. |
-| `cost_type` | `int` | Parameter of the source C declaration. |
+| `t` | `@c.kad_node_t` | — |
+| `n_out` | `int` | — |
+| `cost_type` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
@@ -2555,10 +2557,10 @@ kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_cost`](../ml.lm2#L945):**
 
 ```lm2
-ml\kann\kann_layer_cost(t := input_t; n_out := input_n_out; cost_type := input_cost_type)
+ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2573,10 +2575,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n1` | `int` | Parameter of the source C declaration. |
+| `in` | `@c.kad_node_t` | — |
+| `n1` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
@@ -2584,10 +2586,10 @@ kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_dense`](../ml.lm2#L879):**
 
 ```lm2
-ml\kann\kann_layer_dense(in := input_in; n1 := input_n1)
+ml\kann\kann_layer_dense(input_in input_n1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2602,12 +2604,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `int *` | Parameter of the source C declaration. |
-| `par` | `kad_node_p *` | Parameter of the source C declaration. |
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n1` | `int` | Parameter of the source C declaration. |
+| `offset` | `@int` | — |
+| `par` | `@c.kad_node_p` | — |
+| `in` | `@c.kad_node_t` | — |
+| `n1` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * in , int n1 )
@@ -2615,10 +2617,10 @@ kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_dense2`](../ml.lm2#L1361):**
 
 ```lm2
-ml\kann\kann_layer_dense2(offset := input_offset; par := input_par; in := input_in; n1 := input_n1)
+ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2633,10 +2635,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `kad_node_t *` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
+| `t` | `@c.kad_node_t` | — |
+| `r` | `float` | — |
 
 ```c
 kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
@@ -2644,10 +2646,10 @@ kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_dropout`](../ml.lm2#L867):**
 
 ```lm2
-ml\kann\kann_layer_dropout(t := input_t; r := input_r)
+ml\kann\kann_layer_dropout(input_t input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2662,12 +2664,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `int *` | Parameter of the source C declaration. |
-| `par` | `kad_node_p *` | Parameter of the source C declaration. |
-| `t` | `kad_node_t *` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
+| `offset` | `@int` | — |
+| `par` | `@c.kad_node_p` | — |
+| `t` | `@c.kad_node_t` | — |
+| `r` | `float` | — |
 
 ```c
 kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t * t , float r )
@@ -2675,10 +2677,10 @@ kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_dropout2`](../ml.lm2#L1345):**
 
 ```lm2
-ml\kann\kann_layer_dropout2(offset := input_offset; par := input_par; t := input_t; r := input_r)
+ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2693,11 +2695,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n1` | `int` | Parameter of the source C declaration. |
-| `rnn_flag` | `int` | Parameter of the source C declaration. |
+| `in` | `@c.kad_node_t` | — |
+| `n1` | `int` | — |
+| `rnn_flag` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
@@ -2705,10 +2707,10 @@ kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_gru`](../ml.lm2#L918):**
 
 ```lm2
-ml\kann\kann_layer_gru(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2723,13 +2725,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `int *` | Parameter of the source C declaration. |
-| `par` | `kad_node_t * *` | Parameter of the source C declaration. |
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `h0` | `kad_node_t *` | Parameter of the source C declaration. |
-| `rnn_flag` | `int` | Parameter of the source C declaration. |
+| `offset` | `@int` | — |
+| `par` | `@@c.kad_node_t` | — |
+| `in` | `@c.kad_node_t` | — |
+| `h0` | `@c.kad_node_t` | — |
+| `rnn_flag` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )
@@ -2737,10 +2739,10 @@ kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_gru2`](../ml.lm2#L1393):**
 
 ```lm2
-ml\kann\kann_layer_gru2(offset := input_offset; par := input_par; in := input_in; h0 := input_h0; rnn_flag := input_rnn_flag)
+ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2755,9 +2757,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n1` | `int` | Parameter of the source C declaration. |
+| `n1` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_input ( int n1 )
@@ -2767,10 +2769,10 @@ common layers
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_input`](../ml.lm2#L427):**
 
 ```lm2
-ml\kann\kann_layer_input(n1 := input_n1)
+ml\kann\kann_layer_input(input_n1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2783,9 +2785,9 @@ Source: [kann.h:206](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
+| `in` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kann_layer_layernorm ( kad_node_t * in )
@@ -2793,10 +2795,10 @@ kad_node_t * kann_layer_layernorm ( kad_node_t * in )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_layernorm`](../ml.lm2#L1464):**
 
 ```lm2
-ml\kann\kann_layer_layernorm(in := input_in)
+ml\kann\kann_layer_layernorm(input_in)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2811,11 +2813,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `int *` | Parameter of the source C declaration. |
-| `par` | `kad_node_t * *` | Parameter of the source C declaration. |
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
+| `offset` | `@int` | — |
+| `par` | `@@c.kad_node_t` | — |
+| `in` | `@c.kad_node_t` | — |
 
 ```c
 kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_node_t * in )
@@ -2823,10 +2825,10 @@ kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_nod
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_layernorm2`](../ml.lm2#L1375):**
 
 ```lm2
-ml\kann\kann_layer_layernorm2(offset := input_offset; par := input_par; in := input_in)
+ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2841,11 +2843,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n1` | `int` | Parameter of the source C declaration. |
-| `rnn_flag` | `int` | Parameter of the source C declaration. |
+| `in` | `@c.kad_node_t` | — |
+| `n1` | `int` | — |
+| `rnn_flag` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
@@ -2853,10 +2855,10 @@ kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_lstm`](../ml.lm2#L925):**
 
 ```lm2
-ml\kann\kann_layer_lstm(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2871,11 +2873,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `n1` | `int` | Parameter of the source C declaration. |
-| `rnn_flag` | `int` | Parameter of the source C declaration. |
+| `in` | `@c.kad_node_t` | — |
+| `n1` | `int` | — |
+| `rnn_flag` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
@@ -2883,10 +2885,10 @@ kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_rnn`](../ml.lm2#L932):**
 
 ```lm2
-ml\kann\kann_layer_rnn(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2901,13 +2903,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `int *` | Parameter of the source C declaration. |
-| `par` | `kad_node_t * *` | Parameter of the source C declaration. |
-| `in` | `kad_node_t *` | Parameter of the source C declaration. |
-| `h0` | `kad_node_t *` | Parameter of the source C declaration. |
-| `rnn_flag` | `int` | Parameter of the source C declaration. |
+| `offset` | `@int` | — |
+| `par` | `@@c.kad_node_t` | — |
+| `in` | `@c.kad_node_t` | — |
+| `h0` | `@c.kad_node_t` | — |
+| `rnn_flag` | `int` | — |
 
 ```c
 kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )
@@ -2915,10 +2917,10 @@ kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_layer_rnn2`](../ml.lm2#L1402):**
 
 ```lm2
-ml\kann\kann_layer_rnn2(offset := input_offset; par := input_par; in := input_in; h0 := input_h0; rnn_flag := input_rnn_flag)
+ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2933,9 +2935,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const char *` | Parameter of the source C declaration. |
+| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
 
 ```c
 kann_t * kann_load ( const char * fn )
@@ -2943,10 +2945,10 @@ kann_t * kann_load ( const char * fn )
 
 **Native result:** `kann_t *`.
 
-**Call shape:**
+**Call shape [`kann_load`](../ml.lm2#L406):**
 
 ```lm2
-ml\kann\kann_load(fn := input_fn)
+ml\kann\kann_load(input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2961,9 +2963,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `FILE *` | Parameter of the source C declaration. |
+| `fp` | `@c.FILE` | — |
 
 ```c
 kann_t * kann_load_fp ( FILE * fp )
@@ -2971,10 +2973,10 @@ kann_t * kann_load_fp ( FILE * fp )
 
 **Native result:** `kann_t *`.
 
-**Call shape:**
+**Call shape [`kann_load_fp`](../ml.lm2#L1454):**
 
 ```lm2
-ml\kann\kann_load_fp(fp := input_fp)
+ml\kann\kann_load_fp(input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2989,9 +2991,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `kann_t *` | network |
+| `ann` | `@c.kann_t` | network |
 | `n_threads` | `int` | number of threads; <=1 to completely disable multi-threading |
 | `max_batch_size` | `int` | max mini-batch size; shall no smaller than n_threads |
 
@@ -3007,10 +3009,10 @@ multi-threading.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_mt`](../ml.lm2#L1257):**
 
 ```lm2
-ml\kann\kann_mt(ann := input_ann; n_threads := input_n_threads; max_batch_size := input_max_batch_size)
+ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3023,13 +3025,13 @@ Source: [kann.h:99](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cost` | `kad_node_t *` | cost node (must be a scalar, i.e. cost->n_d==0) |
+| `cost` | `@c.kad_node_t` | cost node (must be a scalar, i.e. cost->n_d==0) |
 | `n_rest` | `int` | number of other nodes without predecessors |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kann_t * kann_new ( kad_node_t * cost , int n_rest , ... )
@@ -3045,7 +3047,7 @@ primary cost node.
 
 **Result:** network on success, or NULL otherwise
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kann_new`:** variadic arguments require a finite typed specialization
 
 Source: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L69) · [kann.h:82](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L82)
 
@@ -3055,9 +3057,9 @@ Source: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
+| `n` | `int` | — |
 
 ```c
 kad_node_t * kann_new_bias ( int n )
@@ -3065,10 +3067,10 @@ kad_node_t * kann_new_bias ( int n )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_new_bias`](../ml.lm2#L475):**
 
 ```lm2
-ml\kann\kann_new_bias(n := input_n)
+ml\kann\kann_new_bias(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3083,14 +3085,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flag` | `uint8_t` | Parameter of the source C declaration. |
-| `x0_01` | `float` | Parameter of the source C declaration. |
-| `n_d` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `flag` | `c.uint8_t` | — |
+| `x0_01` | `float` | — |
+| `n_d` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kad_node_t * kann_new_leaf ( uint8_t flag , float x0_01 , int n_d , ... )
@@ -3100,7 +3102,7 @@ flag can be KAD_CONST or KAD_VAR
 
 **Native result:** `kad_node_t *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kann_new_leaf`:** variadic arguments require a finite typed specialization
 
 Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218) · [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
 
@@ -3110,16 +3112,16 @@ Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `int *` | Parameter of the source C declaration. |
-| `par` | `kad_node_p *` | Parameter of the source C declaration. |
-| `flag` | `uint8_t` | Parameter of the source C declaration. |
-| `x0_01` | `float` | Parameter of the source C declaration. |
-| `n_d` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `offset` | `@int` | — |
+| `par` | `@c.kad_node_p` | — |
+| `flag` | `c.uint8_t` | — |
+| `x0_01` | `float` | — |
+| `n_d` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kad_node_t * kann_new_leaf2 ( int * offset , kad_node_p * par , uint8_t flag , float x0_01 , int n_d , ... )
@@ -3127,7 +3129,7 @@ kad_node_t * kann_new_leaf2 ( int * offset , kad_node_p * par , uint8_t flag , f
 
 **Native result:** `kad_node_t *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kann_new_leaf2`:** variadic arguments require a finite typed specialization
 
 Source: [kann.h:225](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L225)
 
@@ -3139,10 +3141,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `flag` | `uint8_t` | Parameter of the source C declaration. |
-| `x` | `float` | Parameter of the source C declaration. |
+| `flag` | `c.uint8_t` | — |
+| `x` | `float` | — |
 
 ```c
 kad_node_t * kann_new_scalar ( uint8_t flag , float x )
@@ -3150,10 +3152,10 @@ kad_node_t * kann_new_scalar ( uint8_t flag , float x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_new_scalar`](../ml.lm2#L535):**
 
 ```lm2
-ml\kann\kann_new_scalar(flag := input_flag; x := input_x)
+ml\kann\kann_new_scalar(input_flag input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3168,10 +3170,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_row` | `int` | Parameter of the source C declaration. |
-| `n_col` | `int` | Parameter of the source C declaration. |
+| `n_row` | `int` | — |
+| `n_col` | `int` | — |
 
 ```c
 kad_node_t * kann_new_weight ( int n_row , int n_col )
@@ -3179,10 +3181,10 @@ kad_node_t * kann_new_weight ( int n_row , int n_col )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_new_weight`](../ml.lm2#L466):**
 
 ```lm2
-ml\kann\kann_new_weight(n_row := input_n_row; n_col := input_n_col)
+ml\kann\kann_new_weight(input_n_row input_n_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3197,11 +3199,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_out` | `int` | Parameter of the source C declaration. |
-| `n_in` | `int` | Parameter of the source C declaration. |
-| `kernel_len` | `int` | Parameter of the source C declaration. |
+| `n_out` | `int` | — |
+| `n_in` | `int` | — |
+| `kernel_len` | `int` | — |
 
 ```c
 kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )
@@ -3209,10 +3211,10 @@ kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_new_weight_conv1d`](../ml.lm2#L455):**
 
 ```lm2
-ml\kann\kann_new_weight_conv1d(n_out := input_n_out; n_in := input_n_in; kernel_len := input_kernel_len)
+ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3227,12 +3229,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_out` | `int` | Parameter of the source C declaration. |
-| `n_in` | `int` | Parameter of the source C declaration. |
-| `k_row` | `int` | Parameter of the source C declaration. |
-| `k_col` | `int` | Parameter of the source C declaration. |
+| `n_out` | `int` | — |
+| `n_in` | `int` | — |
+| `k_row` | `int` | — |
+| `k_col` | `int` | — |
 
 ```c
 kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_col )
@@ -3240,10 +3242,10 @@ kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_c
 
 **Native result:** `kad_node_t *`.
 
-**Call shape:**
+**Call shape [`kann_new_weight_conv2d`](../ml.lm2#L442):**
 
 ```lm2
-ml\kann\kann_new_weight_conv2d(n_out := input_n_out; n_in := input_n_in; k_row := input_k_row; k_col := input_k_col)
+ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3258,9 +3260,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
 
 ```c
 void kann_rnn_end ( kann_t * a )
@@ -3268,10 +3270,10 @@ void kann_rnn_end ( kann_t * a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_rnn_end`](../ml.lm2#L1666):**
 
 ```lm2
-ml\kann\kann_rnn_end(a := input_a)
+ml\kann\kann_rnn_end(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3286,9 +3288,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | network |
+| `a` | `@c.kann_t` | network |
 
 ```c
 void kann_rnn_start ( kann_t * a )
@@ -3298,10 +3300,10 @@ Get an RNN ready for continuous feeding
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_rnn_start`](../ml.lm2#L1672):**
 
 ```lm2
-ml\kann\kann_rnn_start(a := input_a)
+ml\kann\kann_rnn_start(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3314,10 +3316,10 @@ Source: [kann.h:173](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const char *` | Parameter of the source C declaration. |
-| `ann` | `kann_t *` | Parameter of the source C declaration. |
+| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
+| `ann` | `@c.kann_t` | — |
 
 ```c
 void kann_save ( const char * fn , kann_t * ann )
@@ -3325,10 +3327,10 @@ void kann_save ( const char * fn , kann_t * ann )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_save`](../ml.lm2#L486):**
 
 ```lm2
-ml\kann\kann_save(fn := input_fn; ann := input_ann)
+ml\kann\kann_save(input_fn input_ann)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3343,10 +3345,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `FILE *` | Parameter of the source C declaration. |
-| `ann` | `kann_t *` | Parameter of the source C declaration. |
+| `fp` | `@c.FILE` | — |
+| `ann` | `@c.kann_t` | — |
 
 ```c
 void kann_save_fp ( FILE * fp , kann_t * ann )
@@ -3360,10 +3362,10 @@ model I/O
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_save_fp`](../ml.lm2#L843):**
 
 ```lm2
-ml\kann\kann_save_fp(fp := input_fp; ann := input_ann)
+ml\kann\kann_save_fp(input_fp input_ann)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3376,10 +3378,10 @@ Source: [kann.c:473](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | Parameter of the source C declaration. |
-| `s` | `int *` | Parameter of the source C declaration. |
+| `n` | `int` | — |
+| `s` | `@int` | — |
 
 ```c
 void kann_shuffle ( int n , int * s )
@@ -3387,10 +3389,10 @@ void kann_shuffle ( int n , int * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_shuffle`](../ml.lm2#L632):**
 
 ```lm2
-ml\kann\kann_shuffle(n := input_n; s := input_s)
+ml\kann\kann_shuffle(input_n input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3405,9 +3407,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | network |
+| `a` | `@c.kann_t` | network |
 | `is_train` | `int` | 0 for prediction network and non-zero for training net |
 
 ```c
@@ -3418,10 +3420,10 @@ Switch between training and prediction networks (effective only when there are s
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kann_switch`](../ml.lm2#L1215):**
 
 ```lm2
-ml\kann\kann_switch(a := input_a; is_train := input_is_train)
+ml\kann\kann_switch(input_a input_is_train)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3434,17 +3436,17 @@ Source: [kann.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `kann_t *` | Parameter of the source C declaration. |
-| `lr` | `float` | Parameter of the source C declaration. |
-| `mini_size` | `int` | Parameter of the source C declaration. |
-| `max_epoch` | `int` | Parameter of the source C declaration. |
-| `max_drop_streak` | `int` | Parameter of the source C declaration. |
-| `frac_val` | `float` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `_x` | `float * *` | Parameter of the source C declaration. |
-| `_y` | `float * *` | Parameter of the source C declaration. |
+| `ann` | `@c.kann_t` | — |
+| `lr` | `float` | — |
+| `mini_size` | `int` | — |
+| `max_epoch` | `int` | — |
+| `max_drop_streak` | `int` | — |
+| `frac_val` | `float` | — |
+| `n` | `int` | — |
+| `_x` | `@@float` | — |
+| `_y` | `@@float` | — |
 
 ```c
 int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )
@@ -3452,10 +3454,10 @@ int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kann_train_fnn1`](../ml.lm2#L1163):**
 
 ```lm2
-ml\kann\kann_train_fnn1(ann := input_ann; lr := input_lr; mini_size := input_mini_size; max_epoch := input_max_epoch; max_drop_streak := input_max_drop_streak; frac_val := input_frac_val; n := input_n; _x := input__x; _y := input__y)
+ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3470,18 +3472,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `kann_t *` | Parameter of the source C declaration. |
-| `lr` | `float` | Parameter of the source C declaration. |
-| `mini_size` | `int` | Parameter of the source C declaration. |
-| `max_epoch` | `int` | Parameter of the source C declaration. |
-| `min_epoch` | `int` | Parameter of the source C declaration. |
-| `max_drop_streak` | `int` | Parameter of the source C declaration. |
-| `frac_val` | `float` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `_x` | `float * *` | Parameter of the source C declaration. |
-| `_y` | `float * *` | Parameter of the source C declaration. |
+| `ann` | `@c.kann_t` | — |
+| `lr` | `float` | — |
+| `mini_size` | `int` | — |
+| `max_epoch` | `int` | — |
+| `min_epoch` | `int` | — |
+| `max_drop_streak` | `int` | — |
+| `frac_val` | `float` | — |
+| `n` | `int` | — |
+| `_x` | `@@float` | — |
+| `_y` | `@@float` | — |
 
 ```c
 int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch , int min_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )
@@ -3495,10 +3497,10 @@ operations on network with a single input node and a single output node
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kann_train_fnn1b`](../ml.lm2#L1192):**
 
 ```lm2
-ml\kann\kann_train_fnn1b(ann := input_ann; lr := input_lr; mini_size := input_mini_size; max_epoch := input_max_epoch; min_epoch := input_min_epoch; max_drop_streak := input_max_drop_streak; frac_val := input_frac_val; n := input_n; _x := input__x; _y := input__y)
+ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3511,12 +3513,12 @@ Source: [kann.c:850](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | network |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | network |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 kann_t * kann_unroll ( kann_t * a , ... )
@@ -3526,7 +3528,7 @@ Unroll an RNN
 
 **Result:** an unrolled network, or NULL if the network is not an RNN
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kann_unroll`:** variadic arguments require a finite typed specialization
 
 Source: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L84) · [kann.h:92](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L92)
 
@@ -3536,10 +3538,10 @@ Source: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `kann_t *` | Parameter of the source C declaration. |
-| `len` | `int *` | Parameter of the source C declaration. |
+| `a` | `@c.kann_t` | — |
+| `len` | `@int` | — |
 
 ```c
 kann_t * kann_unroll_array ( kann_t * a , int * len )
@@ -3547,10 +3549,10 @@ kann_t * kann_unroll_array ( kann_t * a , int * len )
 
 **Native result:** `kann_t *`.
 
-**Call shape:**
+**Call shape [`kann_unroll_array`](../ml.lm2#L1313):**
 
 ```lm2
-ml\kann\kann_unroll_array(a := input_a; len := input_len)
+ml\kann\kann_unroll_array(input_a input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

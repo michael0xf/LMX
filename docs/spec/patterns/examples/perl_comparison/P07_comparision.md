@@ -47,8 +47,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 1037 | 1528 | 38 |
-| LMX функциональный | <span style="color:#176233"><u>139</u></span> | 210 | 10 |
+| LMX процедурный | 1028 | 1519 | 38 |
+| LMX функциональный | <span style="color:#176233"><u>136</u></span> | 207 | 10 |
 | Perl | 146 | 186 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -64,39 +64,39 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@FxSeqBounds\count\throws) copy(@FxSeqSize\sum\throws) copy(@FxKernel\arrayWrite\throws) copy(@sys\resize\throws)
-        int: removedCount FxSeqBounds\count(items; begin; end)
+        int: removedCount FxSeqBounds\count(items begin end)
         @: info FxSeqInfo\get(items)
         FxSeqInfo\get(values)
         int: oldSize length(items)
-        int: newSize FxSeqSize\sum(oldSize - removedCount; length(values); info\maxLength)
-        @: removed FxSeqAllocate\make(info\arrayType; removedCount)
-        @: staged FxSeqAllocate\make(info\arrayType; newSize)
+        int: newSize FxSeqSize\sum(oldSize - removedCount, length(values), info\maxLength)
+        @: removed FxSeqAllocate\make(info\arrayType removedCount)
+        @: staged FxSeqAllocate\make(info\arrayType newSize)
         int: i 0
         while: i < removedCount
-            FxSeqStore\write(removed; i; FxSeqRead\read(items; begin + i))
+            FxSeqStore\write(removed, i, FxSeqRead\read(items, begin + i))
             i += 1
         i := 0
         while: i < newSize
             @: value
             if: i < begin
-                value := FxSeqRead\read(items; i)
+                value := FxSeqRead\read(items i)
             else:
                 if: i - begin < length(values)
-                    value := FxSeqRead\read(values; i - begin)
+                    value := FxSeqRead\read(values, i - begin)
                 else:
-                    value := FxSeqRead\read(items; end + (i - begin - length(values)))
+                    value := FxSeqRead\read(items, end + (i - begin - length(values)))
             ---
-            FxSeqStore\write(staged; i; value)
+            FxSeqStore\write(staged i value)
             i += 1
-        sys\resize(items; newSize)
+        sys\resize(items newSize)
         i := 0
         while: i < newSize
-            FxKernel\arrayWrite(items; i; FxSeqRead\read(staged; i))
+            FxKernel\arrayWrite(items, i, FxSeqRead\read(staged i))
             i += 1
         return: (items; removed)
 ```
 
-[Полный исходник](source/lmx/procedural/P07.lm3). 1037 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P07.lm3). 1028 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -109,11 +109,11 @@ Example:
     return: @
     run:
         throws: copy(@splice\throws)
-        @: removed splice(items; begin; end; values)
+        @: removed splice(items begin end values)
         return: (items; removed)
 ```
 
-[Полный исходник](source/lmx/P07.lm3). 139 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P07.lm3). 136 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

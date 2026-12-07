@@ -10,5 +10,5 @@ Example:
     return: @
     run:
         throws: copy(@byteText\throws) copy(@split\throws) copy(@count\throws)
-        @: fields split(byteText(text); ",")
-        return: (fields; length(fields) = columns; count(fields; @Empty\test))
+        @: fields split(byteText(text), ",")
+        return: (fields; length(fields) = columns; count(fields, @Empty\test))

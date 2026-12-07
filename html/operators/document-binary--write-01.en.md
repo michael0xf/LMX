@@ -37,10 +37,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTB64TextToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11286):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64TextToMap(pCtx := input_pCtx; szLabel := input_szLabel; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,10 +53,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTB64TextToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10669):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64TextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +69,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTB64URLTextToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11294):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(pCtx := input_pCtx; szLabel := input_szLabel; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,10 +85,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTB64URLTextToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10677):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,10 +101,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBigFloatBigNumToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11527):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(pCtx := input_pCtx; szLabel := input_szLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -117,10 +117,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBigFloatBigNumToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10823):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +133,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBigFloatToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11579):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatToMap(pCtx := input_pCtx; szLabel := input_szLabel; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBigFloatToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L10919):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,10 +165,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBinaryUUIDToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11328):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,10 +181,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBinaryUUIDToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L10711):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,10 +197,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddBoolToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11940):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMap(pCtx := input_pCtx; szLabel := input_szLabel; b := input_b)
+  document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,10 +211,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L10836)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L10836):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMapN(pCtx := input_pCtx; nLabel := input_nLabel; b := input_b)
+  document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -225,10 +225,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; b := input_b)
+  document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,10 +239,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11335)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11335):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -253,10 +253,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L10718)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L10718):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,10 +269,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddBytesToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11343):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -283,10 +283,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L10725)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L10725):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -297,10 +297,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,10 +313,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDateEpochToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11593):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpochToMap(pCtx := input_pCtx; szLabel := input_szLabel; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,10 +329,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDateEpochToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L10850):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -345,10 +345,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDateStringToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11751):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateStringToMap(pCtx := input_pCtx; szLabel := input_szLabel; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +361,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDateStringToMapN instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10933):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +377,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDecimalFractionBigNumToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10806):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,10 +393,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDecimalFractionBigNumToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11510):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,10 +409,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDecimalFractionToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11564):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(pCtx := input_pCtx; szLabel := input_szLabel; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,10 +425,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDecimalFractionToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L10904):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,10 +441,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddDoubleNoPreferredToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11961):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -455,10 +455,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11194)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11194):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +469,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11968)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11968):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -485,10 +485,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddDoubleToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11976):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMap(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,10 +499,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11201)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11201):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +513,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11983)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11983):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -529,10 +529,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddEncodedToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11363):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMap(pCtx := input_pCtx; szLabel := input_szLabel; Encoded := input_Encoded)
+  document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -543,10 +543,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L10737)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L10737):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Encoded := input_Encoded)
+  document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,10 +557,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11370)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11370):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Encoded := input_Encoded)
+  document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -573,10 +573,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddFloatNoPreferredToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11997):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,10 +587,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11226)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11226):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(pCtx := input_pCtx; nLabel := input_nLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,10 +601,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12004)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12004):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +617,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddFloatToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L12012):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMap(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,10 +631,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11214)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11214):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +645,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12019)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12019):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,10 +661,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddInt64ToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11606):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMap(pCtx := input_pCtx; szLabel := input_szLabel; nNum := input_nNum)
+  document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -675,10 +675,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10862)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10862):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nNum := input_nNum)
+  document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -689,10 +689,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11613)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11613):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; nNum := input_nNum)
+  document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -705,10 +705,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTMIMEDataToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11383):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(pCtx := input_pCtx; szLabel := input_szLabel; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -721,10 +721,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTMIMEDataToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L10750):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(pCtx := input_pCtx; nLabel := input_nLabel; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,10 +737,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddNULLToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11831):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -751,10 +751,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L10592)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L10592):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -765,10 +765,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11837)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11837):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,10 +781,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTNegativeBignumToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11307):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(pCtx := input_pCtx; szLabel := input_szLabel; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,10 +797,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTNegativeBignumToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10690):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,10 +813,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   QCBOREncode_AddTPositiveBignumToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11315):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(pCtx := input_pCtx; szLabel := input_szLabel; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,10 +829,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTPositiveBignumToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10698):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,10 +845,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTRegexToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11396):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegexToMap(pCtx := input_pCtx; szLabel := input_szLabel; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +861,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTRegexToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L10763):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegexToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,10 +877,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddSZStringToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11764):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMap(pCtx := input_pCtx; szLabel := input_szLabel; szString := input_szString)
+  document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -891,10 +891,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10945)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10945):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; szString := input_szString)
+  document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,10 +905,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11771)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11771):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; szString := input_szString)
+  document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,10 +921,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddSimpleToMapSZ instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11541):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMap(pCtx := input_pCtx; szLabel := input_szLabel; uSimple := input_uSimple)
+  document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -935,10 +935,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12058)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12058):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uSimple := input_uSimple)
+  document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +949,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11548)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11548):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uSimple := input_uSimple)
+  document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -963,10 +963,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10973)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10973):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -977,10 +977,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11651)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11651):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -991,10 +991,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10981)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10981):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1005,10 +1005,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11659)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11659):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1019,10 +1019,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11096)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11096):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1033,10 +1033,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1047,10 +1047,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11158)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11158):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1061,10 +1061,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11272)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11272):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1075,10 +1075,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11017)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11017):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,10 +1089,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11695)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11695):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1103,10 +1103,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11111)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11111):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,10 +1117,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11478)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11478):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,10 +1131,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11173)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11173):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1145,10 +1145,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11628)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11628):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1159,10 +1159,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11125)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11125):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,10 +1173,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11492)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11492):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,10 +1187,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11181)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11181):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,10 +1201,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11636)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11636):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1215,10 +1215,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11078)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11078):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,10 +1229,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1243,10 +1243,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11142)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11142):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,10 +1257,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11256)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11256):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1271,10 +1271,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11031)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11031):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1285,10 +1285,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11709)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11709):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1299,10 +1299,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10995)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10995):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1313,10 +1313,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11673)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11673):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,10 +1327,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11003)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11003):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1341,10 +1341,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11681)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11681):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1355,10 +1355,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11045)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11045):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegexToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1369,10 +1369,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11723)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11723):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1383,10 +1383,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11059)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11059):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURIToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1397,10 +1397,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11737)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11737):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1413,10 +1413,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTextToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11409):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMap(pCtx := input_pCtx; szLabel := input_szLabel; Text := input_Text)
+  document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1427,10 +1427,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10775)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10775):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Text := input_Text)
+  document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1441,10 +1441,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Text := input_Text)
+  document\binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1457,10 +1457,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddUInt64ToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11443):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMap(pCtx := input_pCtx; szLabel := input_szLabel; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1471,10 +1471,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10958)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10958):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1485,10 +1485,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11450)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11450):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1501,10 +1501,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTURIToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11429):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURIToMap(pCtx := input_pCtx; szLabel := input_szLabel; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,10 +1517,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTURIToMapN() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L10788):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURIToMapN(pCtx := input_pCtx; nLabel := input_nLabel; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,10 +1533,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddUndefToMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11844):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,10 +1547,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L10598)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L10598):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,10 +1561,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11850)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11850):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,10 +1577,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_BstrWrapInMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11857):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1591,10 +1591,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10604)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10604):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,10 +1605,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11863)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11863):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1621,10 +1621,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Close an open array.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L13330):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseArray(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,10 +1637,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Close an open indefinite length array.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13337):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,10 +1651,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12606)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12606):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBstrWrap(pCtx := input_pCtx; pWrappedCBOR := input_pWrappedCBOR)
+  document\binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1667,10 +1667,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Close a wrapping bstr.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L10570):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBstrWrap2(pCtx := input_pCtx; bIncludeCBORHead := input_bIncludeCBORHead; pWrappedCBOR := input_pWrappedCBOR)
+  document\binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1683,10 +1683,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Close out a byte string written directly to encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L12636):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBytes(pCtx := input_pCtx; uAmount := input_uAmount)
+  document\binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1699,10 +1699,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Close an open map.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L13346):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseMap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1715,10 +1715,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Close an open indefinite length map.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13353):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1731,10 +1731,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Indicates that the next items added are in an array.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L13360):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArray(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1747,10 +1747,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_OpenArrayInMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11870):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1761,10 +1761,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L10610)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L10610):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1775,10 +1775,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11876)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11876):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1791,10 +1791,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Indicates that the next items added are in an indefinite length array.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13368):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1807,10 +1807,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_OpenArrayIndefiniteLengthInMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11883):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1821,10 +1821,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10616)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10616):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1835,10 +1835,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1851,10 +1851,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Set up to write a byte string value directly to encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12568):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytes(pCtx := input_pCtx; pPlace := input_pPlace)
+  document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1865,10 +1865,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L11239)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L11239):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytesInMapN(pCtx := input_pCtx; nLabel := input_nLabel; pPlace := input_pPlace)
+  document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1879,10 +1879,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11463)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11463):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pPlace := input_pPlace)
+  document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1895,10 +1895,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Indicates that the next items added are in a map.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L13379):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1911,10 +1911,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_OpenMapInMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11896):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,10 +1925,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10622)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10622):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1939,10 +1939,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11902)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11902):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,10 +1955,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Indicates that the next items added are in an indefinite length map.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13387):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1971,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_OpenMapIndefiniteLengthInMapSZ() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11909):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1985,10 +1985,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10628)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10628):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1999,10 +1999,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11915)
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11915):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2015,10 +2015,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12186):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2031,10 +2031,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12193):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2047,10 +2047,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12200):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2063,10 +2063,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12207):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2079,10 +2079,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Closes the CBOR container (array or map) provided by `containerEncoder` and updates the CBOR stream provided by `encoder.` Both parameters must be the same as were passed to cbor_encoder_create_array() or cbor_encoder_create_map().
 
-  **Call shape:**
+  **Call shape [`cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15084):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_close_container(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+  document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2093,10 +2093,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15090)
 
-  **Call shape:**
+  **Call shape [`cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15090):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_close_container_checked(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+  document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2109,10 +2109,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an array to the backend.
 
-  **Call shape:**
+  **Call shape [`cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1401):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_array(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2123,10 +2123,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1359)
 
-  **Call shape:**
+  **Call shape [`cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1359):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array16(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_array16(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2137,10 +2137,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1407)
 
-  **Call shape:**
+  **Call shape [`cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1407):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array32(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_array32(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2163,10 +2163,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBigFloat() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10888):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloat(pCtx := input_pCtx; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2179,10 +2179,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBigFloatBigNum() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L10531):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(pCtx := input_pCtx; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2195,10 +2195,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a standard Boolean.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L10544):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBool(pCtx := input_pCtx; b := input_b)
+  document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2211,10 +2211,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDecimalFraction() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10875):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFraction(pCtx := input_pCtx; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2227,10 +2227,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDecimalFractionBigNum() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L10516):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(pCtx := input_pCtx; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2243,10 +2243,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a double-precision floating-point number to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12512):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDouble(pCtx := input_pCtx; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2259,10 +2259,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a double-precision floating-point number without preferred encoding.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12521):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(pCtx := input_pCtx; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2275,10 +2275,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a single-precision floating-point number to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12536):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloat(pCtx := input_pCtx; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2291,10 +2291,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a single-precision floating-point number without preferred encoding.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12545):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(pCtx := input_pCtx; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2307,10 +2307,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a signed 64-bit integer to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L10655):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64(pCtx := input_pCtx; nNum := input_nNum)
+  document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2323,10 +2323,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTNegativeBignum() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L10386):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignum(pCtx := input_pCtx; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2339,10 +2339,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTPositiveBignum() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L10393):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignum(pCtx := input_pCtx; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2355,10 +2355,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a big floating-point number to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12453):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloat(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2371,10 +2371,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a big floating-point number with a big number mantissa to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L12370):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2387,10 +2387,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a decimal fraction to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12432):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFraction(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2403,10 +2403,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a decimal fraction with a big number mantissa to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L12350):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2419,10 +2419,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a negative big number to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L12259):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2435,10 +2435,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a positive big number to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L12267):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2451,10 +2451,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add an unsigned 64-bit integer to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L12136):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64(pCtx := input_pCtx; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2467,10 +2467,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private function for adding a double with preferred encoding. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12032):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(pMe := input_pMe; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2483,10 +2483,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private function for adding a float with preferred encoding. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12045):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(pMe := input_pMe; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2499,10 +2499,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append a `double` to the `UsefulOutBuf`
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13010):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendDouble(pUOutBuf := input_pUOutBuf; d := input_d)
+  document\binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2515,10 +2515,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append a `float` to the `UsefulOutBuf`
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13039):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendFloat(pUOutBuf := input_pUOutBuf; f := input_f)
+  document\binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2531,10 +2531,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append an integer to the `UsefulOutBuf`
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L12893):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint16(pUOutBuf := input_pUOutBuf; uInteger16 := input_uInteger16)
+  document\binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2547,10 +2547,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append an integer to the `UsefulOutBuf`
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L12923):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint32(pUOutBuf := input_pUOutBuf; uInteger32 := input_uInteger32)
+  document\binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2563,10 +2563,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append an integer to the `UsefulOutBuf`
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L12953):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint64(pUOutBuf := input_pUOutBuf; uInteger64 := input_uInteger64)
+  document\binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2579,10 +2579,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Insert a `double` into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13026):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertDouble(pUOutBuf := input_pUOutBuf; d := input_d; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2595,10 +2595,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Insert a `float` into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13055):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertFloat(pUOutBuf := input_pUOutBuf; f := input_f; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2611,10 +2611,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Insert a 16-bit integer into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L12909):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint16(pUOutBuf := input_pUOutBuf; uInteger16 := input_uInteger16; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2627,10 +2627,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Insert a 32-bit integer into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L12939):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint32(pUOutBuf := input_pUOutBuf; uInteger32 := input_uInteger32; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2643,10 +2643,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Insert a 64-bit integer into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L12969):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint64(pUOutBuf := input_pUOutBuf; uInteger64 := input_uInteger64; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2657,10 +2657,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15056)
 
-  **Call shape:**
+  **Call shape [`cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15056):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_boolean(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2671,10 +2671,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15214)
 
-  **Call shape:**
+  **Call shape [`cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15214):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_double(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2685,10 +2685,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15226)
 
-  **Call shape:**
+  **Call shape [`cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15226):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_float(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2699,10 +2699,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15232)
 
-  **Call shape:**
+  **Call shape [`cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15232):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_float_as_half_float(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2715,10 +2715,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Appends the floating-point value of type `fpType` and pointed to by \a value to the CBOR stream provided by `encoder.` The value of `fpType` must be one of CborHalfFloatType, CborFloatType or CborDoubleType, otherwise the behavior of this function is undefined.
 
-  **Call shape:**
+  **Call shape [`cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15044):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_floating_point(encoder := input_encoder; fpType := input_fpType; value := input_value)
+  document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2729,10 +2729,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15163)
 
-  **Call shape:**
+  **Call shape [`cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15163):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_half_float(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2745,10 +2745,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Appends the signed 64-bit integer `value` to the CBOR stream provided by encoder.
 
-  **Call shape:**
+  **Call shape [`cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15069):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_int(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2761,10 +2761,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Appends the negative 64-bit integer whose absolute value is \a absolute_value to the CBOR stream provided by `encoder.`
 
-  **Call shape:**
+  **Call shape [`cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15177):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_negative_int(encoder := input_encoder; absolute_value := input_absolute_value)
+  document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2777,10 +2777,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Appends the unsigned 64-bit integer `value` to the CBOR stream provided by encoder.
 
-  **Call shape:**
+  **Call shape [`cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15189):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_uint(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2793,10 +2793,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a boolean value to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L908):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bool(ctx := input_ctx; b := input_b)
+  document\binary\cmp\cmp_write_bool(input_ctx input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2809,10 +2809,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes a floating-point value (either single or double-precision) to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L1566):**
 
   ```lm2
-  document\binary\cmp\cmp_write_decimal(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_write_decimal(input_ctx input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2823,10 +2823,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L1572)
 
-  **Call shape:**
+  **Call shape [`cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L1572):**
 
   ```lm2
-  document\binary\cmp\cmp_write_double(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_write_double(input_ctx input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2848,10 +2848,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTB64Text() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L10368):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64Text(pCtx := input_pCtx; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2864,10 +2864,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTB64URLText() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L10375):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLText(pCtx := input_pCtx; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2880,10 +2880,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTBinaryUUID() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L10404):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUID(pCtx := input_pCtx; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2896,10 +2896,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a byte string to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L10413):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytes(pCtx := input_pCtx; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2912,10 +2912,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private method to add only the type and length of a byte string.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L10428):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnly(pCtx := input_pCtx; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2928,10 +2928,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDateEpoch() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L10582):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpoch(pCtx := input_pCtx; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2944,10 +2944,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTDateString() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11820):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateString(pCtx := input_pCtx; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2960,10 +2960,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTMIMEData() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L10455):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEData(pCtx := input_pCtx; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2976,10 +2976,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a NULL to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L13283):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULL(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2992,10 +2992,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a UTF-8 text string to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11926):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZString(pCtx := input_pCtx; szString := input_szString)
+  document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3008,10 +3008,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a simple value.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12123):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimple(pCtx := input_pCtx; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3024,10 +3024,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add Base64-encoded text to encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L12236):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64Text(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3040,10 +3040,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add base64url encoded data to encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L12246):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLText(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3056,10 +3056,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a binary UUID to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L12282):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUID(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3072,10 +3072,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add an epoch-based date.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12394):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpoch(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3088,10 +3088,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add an RFC 3339 date string
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L12473):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateString(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3104,10 +3104,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add an epoch-based day-count date.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L12411):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpoch(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3120,10 +3120,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a date-only string.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L12487):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysString(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3136,10 +3136,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   MIME encoded data to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L12297):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEData(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3152,10 +3152,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a text URI to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L12328):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURI(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3168,10 +3168,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a tag number.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L12154):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTag(pCtx := input_pCtx; uTag := input_uTag)
+  document\binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3184,10 +3184,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add a UTF-8 text string to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L10489):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddText(pCtx := input_pCtx; Text := input_Text)
+  document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3200,10 +3200,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTURI() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L10500):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURI(pCtx := input_pCtx; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3216,10 +3216,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Indicate start of encoded CBOR to be wrapped in a bstr.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13311):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3232,10 +3232,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Cancel byte string wrapping.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13320):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CancelBstrWrap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3253,10 +3253,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   As described in QCBOREncode_Init(), `Storage.ptr` may be give as `NULL`
   for output size calculation. This returns 1 when that is the true, and 0 if not.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13250):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_IsBufferNULL(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3271,10 +3271,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **Result:** Pointer and length of of substring.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12072):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_SubString(pCtx := input_pCtx; uStart := input_uStart)
+  document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3287,10 +3287,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append a byte to the `UsefulOutBuf`
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L12982):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendByte(pUOutBuf := input_pUOutBuf; byte := input_byte)
+  document\binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3303,10 +3303,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append a NULL-terminated string to the `UsefulOutBuf`
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L12816):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendString(pUOutBuf := input_pUOutBuf; szString := input_szString)
+  document\binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3319,10 +3319,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Insert a byte into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L12997):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertByte(pUOutBuf := input_pUOutBuf; byte := input_byte; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3335,10 +3335,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Insert a NULL-terminated string into the UsefulOutBuf.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L12830):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertString(pUOutBuf := input_pUOutBuf; szString := input_szString; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3353,10 +3353,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **Result:** the length of the encoded string
 
-  **Call shape:**
+  **Call shape [`apr_base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L589):**
 
   ```lm2
-  document\binary\apr_util\base64_encode_binary(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+  document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3377,10 +3377,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base16 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape:**
+  **Call shape [`apr_decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L65):**
 
   ```lm2
-  document\binary\apr\decode_base16_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3401,10 +3401,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base32 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape:**
+  **Call shape [`apr_decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L85):**
 
   ```lm2
-  document\binary\apr\decode_base32_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3425,10 +3425,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base64 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape:**
+  **Call shape [`apr_decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L105):**
 
   ```lm2
-  document\binary\apr\decode_base64_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3446,10 +3446,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
   encode.
 
-  **Call shape:**
+  **Call shape [`apr_encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L441):**
 
   ```lm2
-  document\binary\apr\encode_base16_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3467,10 +3467,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
   encode.
 
-  **Call shape:**
+  **Call shape [`apr_encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L457):**
 
   ```lm2
-  document\binary\apr\encode_base32_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3488,10 +3488,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
   encode.
 
-  **Call shape:**
+  **Call shape [`apr_encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L474):**
 
   ```lm2
-  document\binary\apr\encode_base64_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3508,10 +3508,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base16_binary errors).
 
-  **Call shape:**
+  **Call shape [`apr_pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L221):**
 
   ```lm2
-  document\binary\apr\pdecode_base16_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3528,10 +3528,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base32_binary errors).
 
-  **Call shape:**
+  **Call shape [`apr_pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L235):**
 
   ```lm2
-  document\binary\apr\pdecode_base32_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3548,10 +3548,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base64_binary errors).
 
-  **Call shape:**
+  **Call shape [`apr_pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L249):**
 
   ```lm2
-  document\binary\apr\pdecode_base64_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3568,10 +3568,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base16_binary errors).
 
-  **Call shape:**
+  **Call shape [`apr_pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L271):**
 
   ```lm2
-  document\binary\apr\pencode_base16_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3588,10 +3588,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base32_binary errors).
 
-  **Call shape:**
+  **Call shape [`apr_pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L284):**
 
   ```lm2
-  document\binary\apr\pencode_base32_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3608,10 +3608,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base64_binary errors).
 
-  **Call shape:**
+  **Call shape [`apr_pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L298):**
 
   ```lm2
-  document\binary\apr\pencode_base64_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3624,10 +3624,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Appends the byte string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR byte strings are arbitrary raw data.
 
-  **Call shape:**
+  **Call shape [`cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15151):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_byte_string(encoder := input_encoder; string := input_string; length := input_length)
+  document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3638,10 +3638,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15351)
 
-  **Call shape:**
+  **Call shape [`cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15351):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_null(encoder := input_encoder)
+  document\binary\tinycbor\cbor_encode_null(input_encoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3654,10 +3654,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Appends the CBOR Simple Type of value `value` to the CBOR stream provided by encoder.
 
-  **Call shape:**
+  **Call shape [`cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15202):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_simple_value(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3670,10 +3670,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Appends the CBOR tag `tag` to the CBOR stream provided by `encoder.`
 
-  **Call shape:**
+  **Call shape [`cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15027):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_tag(encoder := input_encoder; tag := input_tag)
+  document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3686,10 +3686,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Appends the text string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR requires that `string` be valid UTF-8, but TinyCBOR makes no verification of correctness.
 
-  **Call shape:**
+  **Call shape [`cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15118):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_text_string(encoder := input_encoder; string := input_string; length := input_length)
+  document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3700,10 +3700,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15102)
 
-  **Call shape:**
+  **Call shape [`cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15102):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_text_stringz(encoder := input_encoder; string := input_string)
+  document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3714,10 +3714,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15356)
 
-  **Call shape:**
+  **Call shape [`cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15356):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_undefined(encoder := input_encoder)
+  document\binary\tinycbor\cbor_encode_undefined(input_encoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3728,10 +3728,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L14443)
 
-  **Call shape:**
+  **Call shape [`cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L14443):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder := input_encoder)
+  document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3742,10 +3742,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15404)
 
-  **Call shape:**
+  **Call shape [`cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15404):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_finish_string_iteration(value := input_value)
+  document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3758,10 +3758,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes binary data to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L1315):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3772,10 +3772,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L1300)
 
-  **Call shape:**
+  **Call shape [`cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L1300):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin16(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3786,10 +3786,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1365)
 
-  **Call shape:**
+  **Call shape [`cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1365):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin16_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3800,10 +3800,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L1322)
 
-  **Call shape:**
+  **Call shape [`cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L1322):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin32(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3814,10 +3814,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1413)
 
-  **Call shape:**
+  **Call shape [`cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1413):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin32_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3828,10 +3828,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L1336)
 
-  **Call shape:**
+  **Call shape [`cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L1336):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin8(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3842,10 +3842,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1529)
 
-  **Call shape:**
+  **Call shape [`cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1529):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin8_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3858,10 +3858,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes the binary data marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
 
-  **Call shape:**
+  **Call shape [`cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1421):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3874,10 +3874,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes an extended type to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1127):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3888,10 +3888,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1087)
 
-  **Call shape:**
+  **Call shape [`cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1087):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext16(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3902,10 +3902,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1071)
 
-  **Call shape:**
+  **Call shape [`cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1071):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext16_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3916,10 +3916,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1135)
 
-  **Call shape:**
+  **Call shape [`cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1135):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext32(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3930,10 +3930,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1101)
 
-  **Call shape:**
+  **Call shape [`cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1101):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext32_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3944,10 +3944,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1165)
 
-  **Call shape:**
+  **Call shape [`cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1165):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext8(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3958,10 +3958,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1149)
 
-  **Call shape:**
+  **Call shape [`cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1149):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext8_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3974,10 +3974,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes the extended type marker to the backend. This is useful if you want to write the type's data in chunks instead of a single shot.
 
-  **Call shape:**
+  **Call shape [`cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1110):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3988,10 +3988,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1029)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1029):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext1(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4002,10 +4002,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1036)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1036):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext16(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4029,10 +4029,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add some already-encoded CBOR bytes.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L10444):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncoded(pCtx := input_pCtx; Encoded := input_Encoded)
+  document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4045,10 +4045,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Use QCBOREncode_AddTRegex() instead
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L10466):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegex(pCtx := input_pCtx; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4061,10 +4061,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add Perl Compatible Regular Expression.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L12312):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegex(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4077,10 +4077,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Add an "undef" to the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L13292):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndef(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4095,10 +4095,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **Result:** Pointer and length of the encoded head or
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8156):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_EncodeHead(Buffer := input_Buffer; uMajorType := input_uMajorType; uMinLen := input_uMinLen; uNumber := input_uNumber)
+  document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4153,10 +4153,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   The third type are due to limits in this implementation.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L12596):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Finish(pCtx := input_pCtx; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4174,10 +4174,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   This functions the same as QCBOREncode_Finish(), but only returns the
   size of the encoded output.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L12621):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_FinishGetSize(pCtx := input_pCtx; uEncodedLen := input_uEncodedLen)
+  document\binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4198,10 +4198,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   get the error result before finish should there be a need to halt
   encoding before QCBOREncode_Finish() is called.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L13226):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_GetErrorState(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4214,10 +4214,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Initialize the encoder.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L10356):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Init(pCtx := input_pCtx; Storage := input_Storage)
+  document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4230,10 +4230,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L12221):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddBuffer(pCtx := input_pCtx; uMajorType := input_uMajorType; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4246,10 +4246,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L12174):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(pCtx := input_pCtx; uTag := input_uTag; BigNumMantissa := input_BigNumMantissa; bBigNumIsNegative := input_bBigNumIsNegative; nMantissa := input_nMantissa; nExponent := input_nExponent)
+  document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4262,10 +4262,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private method to add simple items and floating-point.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12106):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddType7(pMe := input_pMe; uMinLen := input_uMinLen; uArgument := input_uArgument)
+  document\binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4278,10 +4278,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12089):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(pMe := input_pMe; uMajorType := input_uMajorType; uArgument := input_uArgument; uMinLen := input_uMinLen)
+  document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4300,10 +4300,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or the error state. It just returns the exact `UsefulOutBuf` given
   to QCBOREncode_Init().
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13238):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4343,10 +4343,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   and inserts the lengths of definite-length arrays and maps when
   they are closed. This insertion will make the offsets incorrect.
 
-  **Call shape:**
+  **Call shape [`QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13272):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Tell(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_Tell(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4359,10 +4359,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append bytes to the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L12879):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendData(pUOutBuf := input_pUOutBuf; pBytes := input_pBytes; uLen := input_uLen)
+  document\binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4375,10 +4375,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Append a `UsefulBuf` into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12790):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(pUOutBuf := input_pUOutBuf; NewData := input_NewData)
+  document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4393,10 +4393,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **Result:** 1 if output position is at start, 0 if not.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L13568):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AtStart(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4409,10 +4409,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Insert a data buffer into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L12864):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertData(pUOutBuf := input_pUOutBuf; pBytes := input_pBytes; uLen := input_uLen; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4425,10 +4425,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Inserts bytes into the `UsefulOutBuf`.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12804):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(pUOutBuf := input_pUOutBuf; NewData := input_NewData; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4443,10 +4443,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **Result:** the length of the encoded string
 
-  **Call shape:**
+  **Call shape [`apr_base64_encode`](../../docs/core_catalog/bindings/document.lm2#L573):**
 
   ```lm2
-  document\binary\apr_util\base64_encode(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+  document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4462,10 +4462,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   **Result:** the length of the string after it is encoded, including the
   trailing \0
 
-  **Call shape:**
+  **Call shape [`apr_base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L529):**
 
   ```lm2
-  document\binary\apr_util\base64_encode_len(len := input_len)
+  document\binary\apr_util\base64_encode_len(input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4486,10 +4486,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base16 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape:**
+  **Call shape [`apr_decode_base16`](../../docs/core_catalog/bindings/document.lm2#L326):**
 
   ```lm2
-  document\binary\apr\decode_base16(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4510,10 +4510,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base32 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape:**
+  **Call shape [`apr_decode_base32`](../../docs/core_catalog/bindings/document.lm2#L345):**
 
   ```lm2
-  document\binary\apr\decode_base32(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4534,10 +4534,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base64 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape:**
+  **Call shape [`apr_decode_base64`](../../docs/core_catalog/bindings/document.lm2#L364):**
 
   ```lm2
-  document\binary\apr\decode_base64(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4555,10 +4555,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
   APR_ENCODE_STRING) is too big to encode.
 
-  **Call shape:**
+  **Call shape [`apr_encode_base16`](../../docs/core_catalog/bindings/document.lm2#L381):**
 
   ```lm2
-  document\binary\apr\encode_base16(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4576,10 +4576,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
   APR_ENCODE_STRING) is too big to encode.
 
-  **Call shape:**
+  **Call shape [`apr_encode_base32`](../../docs/core_catalog/bindings/document.lm2#L398):**
 
   ```lm2
-  document\binary\apr\encode_base32(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4597,10 +4597,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
   APR_ENCODE_STRING) is too big to encode.
 
-  **Call shape:**
+  **Call shape [`apr_encode_base64`](../../docs/core_catalog/bindings/document.lm2#L416):**
 
   ```lm2
-  document\binary\apr\encode_base64(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4617,10 +4617,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base16 errors).
 
-  **Call shape:**
+  **Call shape [`apr_pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L128):**
 
   ```lm2
-  document\binary\apr\pdecode_base16(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4637,10 +4637,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base32 errors).
 
-  **Call shape:**
+  **Call shape [`apr_pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L142):**
 
   ```lm2
-  document\binary\apr\pdecode_base32(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4657,10 +4657,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base64_binary errors).
 
-  **Call shape:**
+  **Call shape [`apr_pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L156):**
 
   ```lm2
-  document\binary\apr\pdecode_base64(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4677,10 +4677,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base16 errors).
 
-  **Call shape:**
+  **Call shape [`apr_pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L170):**
 
   ```lm2
-  document\binary\apr\pencode_base16(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4697,10 +4697,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base32 errors).
 
-  **Call shape:**
+  **Call shape [`apr_pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L184):**
 
   ```lm2
-  document\binary\apr\pencode_base32(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4717,10 +4717,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base64 errors).
 
-  **Call shape:**
+  **Call shape [`apr_pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L199):**
 
   ```lm2
-  document\binary\apr\pencode_base64(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4733,10 +4733,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Puts the data of length `length` in `raw` into to the encoding buffer of \a encoder. This function can be used if you have stored CBOR encoded data and want to push it to your current encoding buffer. Be aware, you are responsible for the data in `raw` is valid and that the validity of the resulting stream after this operation remains valid.
 
-  **Call shape:**
+  **Call shape [`cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15136):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_raw(encoder := input_encoder; raw := input_raw; length := input_length)
+  document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4749,10 +4749,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Creates a CBOR array in the CBOR stream provided by `parentEncoder` and initializes `arrayEncoder` so that items can be added to the array using the CborEncoder functions. The array must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `arrayEncoder` parameters.
 
-  **Call shape:**
+  **Call shape [`cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15250):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_create_array(parentEncoder := input_parentEncoder; arrayEncoder := input_arrayEncoder; length := input_length)
+  document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4765,10 +4765,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Creates a CBOR map in the CBOR stream provided by `parentEncoder` and initializes `mapEncoder` so that items can be added to the map using the CborEncoder functions. The map must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `mapEncoder` parameters.
 
-  **Call shape:**
+  **Call shape [`cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15267):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_create_map(parentEncoder := input_parentEncoder; mapEncoder := input_mapEncoder; length := input_length)
+  document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4779,10 +4779,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L14620)
 
-  **Call shape:**
+  **Call shape [`cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L14620):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder := input_encoder; buffer := input_buffer)
+  document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4795,10 +4795,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Initializes a CborEncoder structure `encoder` by pointing it to buffer \a buffer of size `size.` The `flags` field is currently unused and must be zero.
 
-  **Call shape:**
+  **Call shape [`cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15284):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_init(encoder := input_encoder; buffer := input_buffer; size := input_size; flags := input_flags)
+  document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4809,10 +4809,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15014)
 
-  **Call shape:**
+  **Call shape [`cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15014):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_init_writer(encoder := input_encoder; writer := input_writer; arg3 := input_arg3)
+  document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4825,10 +4825,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   Writes false to the backend
 
-  **Call shape:**
+  **Call shape [`cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2192):**
 
   ```lm2
-  document\binary\cmp\cmp_write_false(ctx := input_ctx)
+  document\binary\cmp\cmp_write_false(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4839,10 +4839,10 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
 - [`document\binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1535)
 
-  **Call shape:**
+  **Call shape [`cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1535):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixarray(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4864,7 +4864,7 @@ Examples:
         int: len
         return: int
         run:
-            return: document\binary\base64_encode_len(len := len)
+            return: document\binary\base64_encode_len(len)
 ```
 
 Native inputs of this example:
@@ -4897,7 +4897,7 @@ Examples:
         c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: buffer
         return: size_t
         run:
-            return: document\binary\cbor_encoder_get_buffer_size(encoder := encoder; buffer := buffer)
+            return: document\binary\cbor_encoder_get_buffer_size(encoder buffer)
 ```
 
 Native inputs of this example:

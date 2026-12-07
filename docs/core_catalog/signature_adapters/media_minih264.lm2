@@ -9,7 +9,7 @@ C99CallbackAdapters_media_minih264:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_minih264\Callbacks\nalu_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_minih264\capi_6c35d25db7ae04d5; sourceId := "capi_6c35d25db7ae04d5"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_minih264\Callbacks\nalu_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_minih264\capi_6c35d25db7ae04d5, sourceId := "capi_6c35d25db7ae04d5", context := context, owner := owner, lifetime := lifetime)
         ---
         run_func_in_thread:
             @C99Signatures_media_minih264\Callbacks\run_func_in_thread: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_media_minih264:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_minih264\Callbacks\run_func_in_thread; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_minih264\capi_bf3aab08b12abe6c; sourceId := "capi_bf3aab08b12abe6c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_minih264\Callbacks\run_func_in_thread, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_minih264\capi_bf3aab08b12abe6c, sourceId := "capi_bf3aab08b12abe6c", context := context, owner := owner, lifetime := lifetime)
         ---
         run_func_in_thread__arg_job_func:
             @C99Signatures_media_minih264\Callbacks\run_func_in_thread__arg_job_func: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_media_minih264:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_minih264\Callbacks\run_func_in_thread__arg_job_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_minih264\capi_bf3aab08b12abe6c_arg1; sourceId := "capi_bf3aab08b12abe6c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_minih264\Callbacks\run_func_in_thread__arg_job_func, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_minih264\capi_bf3aab08b12abe6c_arg1, sourceId := "capi_bf3aab08b12abe6c", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_media_minih264:
     Callbacks:

@@ -25,12 +25,12 @@ FxPartial:
         int: k length(prefix)
         if: k > n
             throw: FxArity()
-        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(target; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes prefix)
+        @: remaining FxSlice\slice(info\inputTypes, k, n - k)
+        @: contract FxSignatures\make(remaining info\resultType)
+        @: policy FxPrefixPolicy\make(target captured)
         @: emptyPayload ()
-        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)
+        return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)
 ```
 
 ## Common Lisp: отдельная реализация того же профиля

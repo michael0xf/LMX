@@ -4,16 +4,18 @@ Pinned source version: `classic MiniZip 1.1 Zip64 as shipped in zlib 1.4`. Licen
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_543c76eec78cad8d"></a>
 ## `call_zopen64`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pfilefunc` | `const zlib_filefunc64_32_def *` | Parameter of the source C declaration. |
-| `filename` | `const void *` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `pfilefunc` | `c.lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `mode` | `int` | — |
 
 ```c
 voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * filename , int mode )
@@ -25,10 +27,10 @@ In darwin and perhaps other BSD variants off_t is a 64 bit value, hence no need 
 
 **Native result:** `voidpf`.
 
-**Call shape:**
+**Call shape [`call_zopen64`](../archive.lm2#L9078):**
 
 ```lm2
-archive\minizip\call_zopen64(pfilefunc := input_pfilefunc; filename := input_filename; mode := input_mode)
+archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -41,12 +43,12 @@ Source: [ioapi.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pfilefunc` | `const zlib_filefunc64_32_def *` | Parameter of the source C declaration. |
-| `filestream` | `voidpf` | Parameter of the source C declaration. |
-| `offset` | `ZPOS64_T` | Parameter of the source C declaration. |
-| `origin` | `int` | Parameter of the source C declaration. |
+| `pfilefunc` | `c.lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c` | — |
+| `filestream` | `c.voidpf` | — |
+| `offset` | `c.ZPOS64_T` | — |
+| `origin` | `int` | — |
 
 ```c
 long call_zseek64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream , ZPOS64_T offset , int origin )
@@ -54,10 +56,10 @@ long call_zseek64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream
 
 **Native result:** `long`.
 
-**Call shape:**
+**Call shape [`call_zseek64`](../archive.lm2#L9062):**
 
 ```lm2
-archive\minizip\call_zseek64(pfilefunc := input_pfilefunc; filestream := input_filestream; offset := input_offset; origin := input_origin)
+archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -72,10 +74,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pfilefunc` | `const zlib_filefunc64_32_def *` | Parameter of the source C declaration. |
-| `filestream` | `voidpf` | Parameter of the source C declaration. |
+| `pfilefunc` | `c.lmx_xlsxio_minizip_readonly_zlib_filefunc64_32_def_e418c96a4c` | — |
+| `filestream` | `c.voidpf` | — |
 
 ```c
 ZPOS64_T call_ztell64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream )
@@ -83,10 +85,10 @@ ZPOS64_T call_ztell64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filest
 
 **Native result:** `ZPOS64_T`.
 
-**Call shape:**
+**Call shape [`call_ztell64`](../archive.lm2#L9090):**
 
 ```lm2
-archive\minizip\call_ztell64(pfilefunc := input_pfilefunc; filestream := input_filestream)
+archive\minizip\call_ztell64(input_pfilefunc input_filestream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,9 +103,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pzlib_filefunc_def` | `zlib_filefunc64_def *` | Parameter of the source C declaration. |
+| `pzlib_filefunc_def` | `@c.zlib_filefunc64_def` | — |
 
 ```c
 void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
@@ -111,10 +113,10 @@ void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fill_fopen64_filefunc`](../archive.lm2#L9755):**
 
 ```lm2
-archive\minizip\fill_fopen64_filefunc(pzlib_filefunc_def := input_pzlib_filefunc_def)
+archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,9 +131,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pzlib_filefunc_def` | `zlib_filefunc_def *` | Parameter of the source C declaration. |
+| `pzlib_filefunc_def` | `@c.zlib_filefunc_def` | — |
 
 ```c
 void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
@@ -139,10 +141,10 @@ void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fill_fopen_filefunc`](../archive.lm2#L9764):**
 
 ```lm2
-archive\minizip\fill_fopen_filefunc(pzlib_filefunc_def := input_pzlib_filefunc_def)
+archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +159,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_filefunc64_32` | `zlib_filefunc64_32_def *` | Parameter of the source C declaration. |
-| `p_filefunc32` | `const zlib_filefunc_def *` | Parameter of the source C declaration. |
+| `p_filefunc64_32` | `@c.zlib_filefunc64_32_def` | — |
+| `p_filefunc32` | `c.lmx_xlsxio_minizip_readonly_zlib_filefunc_def_308eb6309e` | — |
 
 ```c
 void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_filefunc64_32 , const zlib_filefunc_def * p_filefunc32 )
@@ -168,10 +170,10 @@ void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_fi
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L9731):**
 
 ```lm2
-archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(p_filefunc64_32 := input_p_filefunc64_32; p_filefunc32 := input_p_filefunc32)
+archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,9 +188,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern int ZEXPORT unzClose ( unzFile file )
@@ -203,10 +205,10 @@ return UNZ_OK if there is no problem.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzClose`](../archive.lm2#L8863):**
 
 ```lm2
-archive\minizip\unzClose(file := input_file)
+archive\minizip\unzClose(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,9 +221,9 @@ Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
@@ -234,10 +236,10 @@ Return UNZ_CRCERROR if all the file was read but the CRC is not good
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzCloseCurrentFile`](../archive.lm2#L8871):**
 
 ```lm2
-archive\minizip\unzCloseCurrentFile(file := input_file)
+archive\minizip\unzCloseCurrentFile(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,16 +252,16 @@ Source: [unzip.c:1863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `pfile_info` | `unz_file_info *` | Parameter of the source C declaration. |
-| `szFileName` | `char *` | Parameter of the source C declaration. |
-| `fileNameBufferSize` | `uLong` | Parameter of the source C declaration. |
-| `extraField` | `void *` | Parameter of the source C declaration. |
-| `extraFieldBufferSize` | `uLong` | Parameter of the source C declaration. |
-| `szComment` | `char *` | Parameter of the source C declaration. |
-| `commentBufferSize` | `uLong` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `pfile_info` | `@c.unz_file_info` | — |
+| `szFileName` | `@char` | — |
+| `fileNameBufferSize` | `c.uLong` | — |
+| `extraField` | `@` | — |
+| `extraFieldBufferSize` | `c.uLong` | — |
+| `szComment` | `@char` | — |
+| `commentBufferSize` | `c.uLong` | — |
 
 ```c
 extern int ZEXPORT unzGetCurrentFileInfo ( unzFile file , unz_file_info * pfile_info , char * szFileName , uLong fileNameBufferSize , void * extraField , uLong extraFieldBufferSize , char * szComment , uLong commentBufferSize )
@@ -267,10 +269,10 @@ extern int ZEXPORT unzGetCurrentFileInfo ( unzFile file , unz_file_info * pfile_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGetCurrentFileInfo`](../archive.lm2#L9246):**
 
 ```lm2
-archive\minizip\unzGetCurrentFileInfo(file := input_file; pfile_info := input_pfile_info; szFileName := input_szFileName; fileNameBufferSize := input_fileNameBufferSize; extraField := input_extraField; extraFieldBufferSize := input_extraFieldBufferSize; szComment := input_szComment; commentBufferSize := input_commentBufferSize)
+archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,16 +287,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `pfile_info` | `unz_file_info64 *` | Parameter of the source C declaration. |
-| `szFileName` | `char *` | Parameter of the source C declaration. |
-| `fileNameBufferSize` | `uLong` | Parameter of the source C declaration. |
-| `extraField` | `void *` | Parameter of the source C declaration. |
-| `extraFieldBufferSize` | `uLong` | Parameter of the source C declaration. |
-| `szComment` | `char *` | Parameter of the source C declaration. |
-| `commentBufferSize` | `uLong` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `pfile_info` | `@c.unz_file_info64` | — |
+| `szFileName` | `@char` | — |
+| `fileNameBufferSize` | `c.uLong` | — |
+| `extraField` | `@` | — |
+| `extraFieldBufferSize` | `c.uLong` | — |
+| `szComment` | `@char` | — |
+| `commentBufferSize` | `c.uLong` | — |
 
 ```c
 extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pfile_info , char * szFileName , uLong fileNameBufferSize , void * extraField , uLong extraFieldBufferSize , char * szComment , uLong commentBufferSize )
@@ -304,10 +306,10 @@ Write info about the ZipFile in the *pglobal_info structure. No preparation of t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGetCurrentFileInfo64`](../archive.lm2#L9222):**
 
 ```lm2
-archive\minizip\unzGetCurrentFileInfo64(file := input_file; pfile_info := input_pfile_info; szFileName := input_szFileName; fileNameBufferSize := input_fileNameBufferSize; extraField := input_extraField; extraFieldBufferSize := input_extraFieldBufferSize; szComment := input_szComment; commentBufferSize := input_commentBufferSize)
+archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,9 +322,9 @@ Source: [unzip.c:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
@@ -332,10 +334,10 @@ Addition for GDAL : START
 
 **Native result:** `ZPOS64_T`.
 
-**Call shape:**
+**Call shape [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L8821):**
 
 ```lm2
-archive\minizip\unzGetCurrentFileZStreamPos64(file := input_file)
+archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -348,10 +350,10 @@ Source: [unzip.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `file_pos` | `unz_file_pos *` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `file_pos` | `@c.unz_file_pos` | — |
 
 ```c
 extern int ZEXPORT unzGetFilePos ( unzFile file , unz_file_pos * file_pos )
@@ -359,10 +361,10 @@ extern int ZEXPORT unzGetFilePos ( unzFile file , unz_file_pos * file_pos )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGetFilePos`](../archive.lm2#L9258):**
 
 ```lm2
-archive\minizip\unzGetFilePos(file := input_file; file_pos := input_file_pos)
+archive\minizip\unzGetFilePos(input_file input_file_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +379,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `file_pos` | `unz64_file_pos *` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `file_pos` | `@c.unz64_file_pos` | — |
 
 ```c
 extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
@@ -390,10 +392,10 @@ typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset in file
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGetFilePos64`](../archive.lm2#L9196):**
 
 ```lm2
-archive\minizip\unzGetFilePos64(file := input_file; file_pos := input_file_pos)
+archive\minizip\unzGetFilePos64(input_file input_file_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,11 +408,11 @@ Source: [unzip.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `szComment` | `char *` | Parameter of the source C declaration. |
-| `uSizeBuf` | `uLong` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `szComment` | `@char` | — |
+| `uSizeBuf` | `c.uLong` | — |
 
 ```c
 extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong uSizeBuf )
@@ -424,10 +426,10 @@ return the number of byte copied or an error code <0
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGetGlobalComment`](../archive.lm2#L9309):**
 
 ```lm2
-archive\minizip\unzGetGlobalComment(file := input_file; szComment := input_szComment; uSizeBuf := input_uSizeBuf)
+archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,10 +442,10 @@ Source: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `pglobal_info` | `unz_global_info *` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `pglobal_info` | `@c.unz_global_info` | — |
 
 ```c
 extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_info )
@@ -453,10 +455,10 @@ Close a ZipFile opened with unzOpen. If there is files inside the .Zip opened wi
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGetGlobalInfo`](../archive.lm2#L9279):**
 
 ```lm2
-archive\minizip\unzGetGlobalInfo(file := input_file; pglobal_info := input_pglobal_info)
+archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +471,10 @@ Source: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `pglobal_info` | `unz_global_info64 *` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `pglobal_info` | `@c.unz_global_info64` | — |
 
 ```c
 extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglobal_info )
@@ -482,10 +484,10 @@ Write info about the ZipFile in the *pglobal_info structure. No preparation of t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGetGlobalInfo64`](../archive.lm2#L9293):**
 
 ```lm2
-archive\minizip\unzGetGlobalInfo64(file := input_file; pglobal_info := input_pglobal_info)
+archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,11 +500,11 @@ Source: [unzip.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `buf` | `voidp` | Parameter of the source C declaration. |
-| `len` | `unsigned` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `buf` | `c.voidp` | — |
+| `len` | `unsigned` | — |
 
 ```c
 extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned len )
@@ -523,10 +525,10 @@ the error code
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGetLocalExtrafield`](../archive.lm2#L9173):**
 
 ```lm2
-archive\minizip\unzGetLocalExtrafield(file := input_file; buf := input_buf; len := input_len)
+archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -539,9 +541,9 @@ Source: [unzip.c:1808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern uLong ZEXPORT unzGetOffset ( unzFile file )
@@ -549,10 +551,10 @@ extern uLong ZEXPORT unzGetOffset ( unzFile file )
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`unzGetOffset`](../archive.lm2#L8841):**
 
 ```lm2
-archive\minizip\unzGetOffset(file := input_file)
+archive\minizip\unzGetOffset(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -567,9 +569,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
@@ -581,10 +583,10 @@ Additions by RX '2004
 
 **Native result:** `ZPOS64_T`.
 
-**Call shape:**
+**Call shape [`unzGetOffset64`](../archive.lm2#L8827):**
 
 ```lm2
-archive\minizip\unzGetOffset64(file := input_file)
+archive\minizip\unzGetOffset64(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +599,10 @@ Source: [unzip.c:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `file_pos` | `unz_file_pos *` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `file_pos` | `@c.unz_file_pos` | — |
 
 ```c
 extern int ZEXPORT unzGoToFilePos ( unzFile file , unz_file_pos * file_pos )
@@ -608,10 +610,10 @@ extern int ZEXPORT unzGoToFilePos ( unzFile file , unz_file_pos * file_pos )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGoToFilePos`](../archive.lm2#L9264):**
 
 ```lm2
-archive\minizip\unzGoToFilePos(file := input_file; file_pos := input_file_pos)
+archive\minizip\unzGoToFilePos(input_file input_file_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +628,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `file_pos` | `const unz64_file_pos *` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `file_pos` | `c.lmx_xlsxio_minizip_readonly_unz64_file_pos_9503562f16` | — |
 
 ```c
 extern int ZEXPORT unzGoToFilePos64 ( unzFile file , const unz64_file_pos * file_pos )
@@ -637,10 +639,10 @@ extern int ZEXPORT unzGoToFilePos64 ( unzFile file , const unz64_file_pos * file
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGoToFilePos64`](../archive.lm2#L9146):**
 
 ```lm2
-archive\minizip\unzGoToFilePos64(file := input_file; file_pos := input_file_pos)
+archive\minizip\unzGoToFilePos64(input_file input_file_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,9 +657,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern int ZEXPORT unzGoToFirstFile ( unzFile file )
@@ -670,10 +672,10 @@ return UNZ_OK if there is no problem
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGoToFirstFile`](../archive.lm2#L8877):**
 
 ```lm2
-archive\minizip\unzGoToFirstFile(file := input_file)
+archive\minizip\unzGoToFirstFile(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -686,9 +688,9 @@ Source: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern int ZEXPORT unzGoToNextFile ( unzFile file )
@@ -702,10 +704,10 @@ return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzGoToNextFile`](../archive.lm2#L8883):**
 
 ```lm2
-archive\minizip\unzGoToNextFile(file := input_file)
+archive\minizip\unzGoToNextFile(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,11 +720,11 @@ Source: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `szFileName` | `const char *` | Parameter of the source C declaration. |
-| `iCaseSensitivity` | `int` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `szFileName` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `iCaseSensitivity` | `int` | — |
 
 ```c
 extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int iCaseSensitivity )
@@ -736,10 +738,10 @@ For the iCaseSensitivity signification, see unzStringFileNameCompare
 **Result:** UNZ_OK if the file is found. It becomes the current file.
 UNZ_END_OF_LIST_OF_FILE if the file is not found
 
-**Call shape:**
+**Call shape [`unzLocateFile`](../archive.lm2#L9134):**
 
 ```lm2
-archive\minizip\unzLocateFile(file := input_file; szFileName := input_szFileName; iCaseSensitivity := input_iCaseSensitivity)
+archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -752,9 +754,9 @@ Source: [unzip.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
 
 ```c
 extern unzFile ZEXPORT unzOpen ( const char * path )
@@ -764,10 +766,10 @@ Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison
 
 **Native result:** `unzFile`.
 
-**Call shape:**
+**Call shape [`unzOpen`](../archive.lm2#L8800):**
 
 ```lm2
-archive\minizip\unzOpen(path := input_path)
+archive\minizip\unzOpen(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,10 +782,10 @@ Source: [unzip.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `pzlib_filefunc_def` | `zlib_filefunc_def *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `pzlib_filefunc_def` | `@c.zlib_filefunc_def` | — |
 
 ```c
 extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_filefunc_def )
@@ -793,10 +795,10 @@ Open a Zip file. path contain the full pathname (by example, on a Windows XP com
 
 **Native result:** `unzFile`.
 
-**Call shape:**
+**Call shape [`unzOpen2`](../archive.lm2#L8989):**
 
 ```lm2
-archive\minizip\unzOpen2(path := input_path; pzlib_filefunc_def := input_pzlib_filefunc_def)
+archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -809,10 +811,10 @@ Source: [unzip.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const void *` | Parameter of the source C declaration. |
-| `pzlib_filefunc_def` | `zlib_filefunc64_def *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `pzlib_filefunc_def` | `@c.zlib_filefunc64_def` | — |
 
 ```c
 extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * pzlib_filefunc_def )
@@ -822,10 +824,10 @@ Open a Zip file, like unzOpen, but provide a set of file low level API for read/
 
 **Native result:** `unzFile`.
 
-**Call shape:**
+**Call shape [`unzOpen2_64`](../archive.lm2#L9046):**
 
 ```lm2
-archive\minizip\unzOpen2_64(path := input_path; pzlib_filefunc_def := input_pzlib_filefunc_def)
+archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,9 +840,9 @@ Source: [unzip.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const void *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
 
 ```c
 extern unzFile ZEXPORT unzOpen64 ( const void * path )
@@ -848,10 +850,10 @@ extern unzFile ZEXPORT unzOpen64 ( const void * path )
 
 **Native result:** `unzFile`.
 
-**Call shape:**
+**Call shape [`unzOpen64`](../archive.lm2#L8810):**
 
 ```lm2
-archive\minizip\unzOpen64(path := input_path)
+archive\minizip\unzOpen64(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,9 +868,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
@@ -878,10 +880,10 @@ for reading the content of the current zipfile, you can open it, read data from 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzOpenCurrentFile`](../archive.lm2#L8890):**
 
 ```lm2
-archive\minizip\unzOpenCurrentFile(file := input_file)
+archive\minizip\unzOpenCurrentFile(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -894,12 +896,12 @@ Source: [unzip.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `method` | `int *` | Parameter of the source C declaration. |
-| `level` | `int *` | Parameter of the source C declaration. |
-| `raw` | `int` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `method` | `@int` | — |
+| `level` | `@int` | — |
+| `raw` | `int` | — |
 
 ```c
 extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * level , int raw )
@@ -909,10 +911,10 @@ Open for reading data the current file in the zipfile. password is a crypting pa
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzOpenCurrentFile2`](../archive.lm2#L9327):**
 
 ```lm2
-archive\minizip\unzOpenCurrentFile2(file := input_file; method := input_method; level := input_level; raw := input_raw)
+archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,13 +927,13 @@ Source: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `method` | `int *` | Parameter of the source C declaration. |
-| `level` | `int *` | Parameter of the source C declaration. |
-| `raw` | `int` | Parameter of the source C declaration. |
-| `password` | `const char *` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `method` | `@int` | — |
+| `level` | `@int` | — |
+| `raw` | `int` | — |
+| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
 
 ```c
 extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * level , int raw , const char * password )
@@ -944,10 +946,10 @@ If there is no error and the file is opened, the return value is UNZ_OK.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzOpenCurrentFile3`](../archive.lm2#L9348):**
 
 ```lm2
-archive\minizip\unzOpenCurrentFile3(file := input_file; method := input_method; level := input_level; raw := input_raw; password := input_password)
+archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -960,10 +962,10 @@ Source: [unzip.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `password` | `const char *` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
 
 ```c
 extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * password )
@@ -973,10 +975,10 @@ Open for reading data the current file in the zipfile. If there is no error, the
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzOpenCurrentFilePassword`](../archive.lm2#L9116):**
 
 ```lm2
-archive\minizip\unzOpenCurrentFilePassword(file := input_file; password := input_password)
+archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,11 +991,11 @@ Source: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `buf` | `voidp` | Parameter of the source C declaration. |
-| `len` | `unsigned` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `buf` | `c.voidp` | — |
+| `len` | `unsigned` | — |
 
 ```c
 extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len )
@@ -1012,10 +1014,10 @@ return <0 with error code if there is an error
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzReadCurrentFile`](../archive.lm2#L9182):**
 
 ```lm2
-archive\minizip\unzReadCurrentFile(file := input_file; buf := input_buf; len := input_len)
+archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1028,13 +1030,13 @@ Source: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `const char *` | file to recover |
-| `fileOut` | `const char *` | output file after recovery |
-| `fileOutTmp` | `const char *` | temporary file name used for recovery |
-| `nRecovered` | `uLong *` | Parameter of the source C declaration. |
-| `bytesRecovered` | `uLong *` | Parameter of the source C declaration. |
+| `file` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | file to recover |
+| `fileOut` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | output file after recovery |
+| `fileOutTmp` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | temporary file name used for recovery |
+| `nRecovered` | `@c.uLong` | — |
+| `bytesRecovered` | `@c.uLong` | — |
 
 ```c
 extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const char * fileOutTmp , uLong * nRecovered , uLong * bytesRecovered )
@@ -1044,10 +1046,10 @@ Repair a ZIP file (missing central directory)
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzRepair`](../archive.lm2#L8926):**
 
 ```lm2
-archive\minizip\unzRepair(file := input_file; fileOut := input_fileOut; fileOutTmp := input_fileOutTmp; nRecovered := input_nRecovered; bytesRecovered := input_bytesRecovered)
+archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1060,10 +1062,10 @@ Source: [mztools.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `pos` | `uLong` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `pos` | `c.uLong` | — |
 
 ```c
 extern int ZEXPORT unzSetOffset ( unzFile file , uLong pos )
@@ -1071,10 +1073,10 @@ extern int ZEXPORT unzSetOffset ( unzFile file , uLong pos )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzSetOffset`](../archive.lm2#L9158):**
 
 ```lm2
-archive\minizip\unzSetOffset(file := input_file; pos := input_pos)
+archive\minizip\unzSetOffset(input_file input_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,10 +1091,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
-| `pos` | `ZPOS64_T` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
+| `pos` | `c.ZPOS64_T` | — |
 
 ```c
 extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
@@ -1102,10 +1104,10 @@ Set the current file offset
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzSetOffset64`](../archive.lm2#L9103):**
 
 ```lm2
-archive\minizip\unzSetOffset64(file := input_file; pos := input_pos)
+archive\minizip\unzSetOffset64(input_file input_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,11 +1120,11 @@ Source: [unzip.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fileName1` | `const char *` | Parameter of the source C declaration. |
-| `fileName2` | `const char *` | Parameter of the source C declaration. |
-| `iCaseSensitivity` | `int` | Parameter of the source C declaration. |
+| `fileName1` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `fileName2` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `iCaseSensitivity` | `int` | — |
 
 ```c
 extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const char * fileName2 , int iCaseSensitivity )
@@ -1132,10 +1134,10 @@ Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzStringFileNameCompare`](../archive.lm2#L8943):**
 
 ```lm2
-archive\minizip\unzStringFileNameCompare(fileName1 := input_fileName1; fileName2 := input_fileName2; iCaseSensitivity := input_iCaseSensitivity)
+archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1148,9 +1150,9 @@ Source: [unzip.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern int ZEXPORT unzeof ( unzFile file )
@@ -1162,10 +1164,10 @@ return 1 if the end of file was reached, 0 elsewhere
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`unzeof`](../archive.lm2#L8896):**
 
 ```lm2
-archive\minizip\unzeof(file := input_file)
+archive\minizip\unzeof(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1178,9 +1180,9 @@ Source: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern z_off_t ZEXPORT unztell ( unzFile file )
@@ -1197,10 +1199,10 @@ Give the current position in uncompressed data
 
 **Native result:** `z_off_t`.
 
-**Call shape:**
+**Call shape [`unztell`](../archive.lm2#L8852):**
 
 ```lm2
-archive\minizip\unztell(file := input_file)
+archive\minizip\unztell(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,9 +1215,9 @@ Source: [unzip.c:1753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | Parameter of the source C declaration. |
+| `file` | `c.unzFile` | — |
 
 ```c
 extern ZPOS64_T ZEXPORT unztell64 ( unzFile file )
@@ -1223,10 +1225,10 @@ extern ZPOS64_T ZEXPORT unztell64 ( unzFile file )
 
 **Native result:** `ZPOS64_T`.
 
-**Call shape:**
+**Call shape [`unztell64`](../archive.lm2#L8832):**
 
 ```lm2
-archive\minizip\unztell64(file := input_file)
+archive\minizip\unztell64(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1241,10 +1243,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `name` | `char const *` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `name` | `c.lmx_xlsxio_minizip_char_const_6cbbdd3c19` | — |
 
 ```c
 extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
@@ -1254,10 +1256,10 @@ Return 0 if name is not in the central directory so far, 1 if it is, -1 if the c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipAlreadyThere`](../archive.lm2#L9376):**
 
 ```lm2
-archive\minizip\zipAlreadyThere(file := input_file; name := input_name)
+archive\minizip\zipAlreadyThere(input_file input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1270,10 +1272,10 @@ Source: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `global_comment` | `const char *` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `global_comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
 
 ```c
 extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
@@ -1283,10 +1285,10 @@ Close the current file in the zipfile, for file opened with parameter raw=1 in z
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipClose`](../archive.lm2#L9390):**
 
 ```lm2
-archive\minizip\zipClose(file := input_file; global_comment := input_global_comment)
+archive\minizip\zipClose(input_file input_global_comment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1299,9 +1301,9 @@ Source: [zip.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
 
 ```c
 extern int ZEXPORT zipCloseFileInZip ( zipFile file )
@@ -1311,10 +1313,10 @@ Write data in the zipfile
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipCloseFileInZip`](../archive.lm2#L8907):**
 
 ```lm2
-archive\minizip\zipCloseFileInZip(file := input_file)
+archive\minizip\zipCloseFileInZip(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,11 +1329,11 @@ Source: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `uncompressed_size` | `uLong` | Parameter of the source C declaration. |
-| `crc32` | `uLong` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `uncompressed_size` | `c.uLong` | — |
+| `crc32` | `c.uLong` | — |
 
 ```c
 extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size , uLong crc32 )
@@ -1341,10 +1343,10 @@ Close the current file in the zipfile
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipCloseFileInZipRaw`](../archive.lm2#L9720):**
 
 ```lm2
-archive\minizip\zipCloseFileInZipRaw(file := input_file; uncompressed_size := input_uncompressed_size; crc32 := input_crc32)
+archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1357,11 +1359,11 @@ Source: [zip.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `uncompressed_size` | `ZPOS64_T` | Parameter of the source C declaration. |
-| `crc32` | `uLong` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `uncompressed_size` | `c.ZPOS64_T` | — |
+| `crc32` | `c.uLong` | — |
 
 ```c
 extern int ZEXPORT zipCloseFileInZipRaw64 ( zipFile file , ZPOS64_T uncompressed_size , uLong crc32 )
@@ -1369,10 +1371,10 @@ extern int ZEXPORT zipCloseFileInZipRaw64 ( zipFile file , ZPOS64_T uncompressed
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipCloseFileInZipRaw64`](../archive.lm2#L9362):**
 
 ```lm2
-archive\minizip\zipCloseFileInZipRaw64(file := input_file; uncompressed_size := input_uncompressed_size; crc32 := input_crc32)
+archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1387,10 +1389,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const char *` | Parameter of the source C declaration. |
-| `append` | `int` | Parameter of the source C declaration. |
+| `pathname` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `append` | `int` | — |
 
 ```c
 extern zipFile ZEXPORT zipOpen ( const char * pathname , int append )
@@ -1398,10 +1400,10 @@ extern zipFile ZEXPORT zipOpen ( const char * pathname , int append )
 
 **Native result:** `zipFile`.
 
-**Call shape:**
+**Call shape [`zipOpen`](../archive.lm2#L8955):**
 
 ```lm2
-archive\minizip\zipOpen(pathname := input_pathname; append := input_append)
+archive\minizip\zipOpen(input_pathname input_append)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1416,12 +1418,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const char *` | Parameter of the source C declaration. |
-| `append` | `int` | Parameter of the source C declaration. |
-| `globalcomment` | `zipcharpc *` | Parameter of the source C declaration. |
-| `pzlib_filefunc_def` | `zlib_filefunc_def *` | Parameter of the source C declaration. |
+| `pathname` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `append` | `int` | — |
+| `globalcomment` | `@c.zipcharpc` | — |
+| `pzlib_filefunc_def` | `@c.zlib_filefunc_def` | — |
 
 ```c
 extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc * globalcomment , zlib_filefunc_def * pzlib_filefunc_def )
@@ -1431,10 +1433,10 @@ Note : there is no delete function into a zipfile. If you want delete file into 
 
 **Native result:** `zipFile`.
 
-**Call shape:**
+**Call shape [`zipOpen2`](../archive.lm2#L8974):**
 
 ```lm2
-archive\minizip\zipOpen2(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc_def := input_pzlib_filefunc_def)
+archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1447,12 +1449,12 @@ Source: [zip.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const void *` | Parameter of the source C declaration. |
-| `append` | `int` | Parameter of the source C declaration. |
-| `globalcomment` | `zipcharpc *` | Parameter of the source C declaration. |
-| `pzlib_filefunc_def` | `zlib_filefunc64_def *` | Parameter of the source C declaration. |
+| `pathname` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `append` | `int` | — |
+| `globalcomment` | `@c.zipcharpc` | — |
+| `pzlib_filefunc_def` | `@c.zlib_filefunc64_def` | — |
 
 ```c
 extern zipFile ZEXPORT zipOpen2_64 ( const void * pathname , int append , zipcharpc * globalcomment , zlib_filefunc64_def * pzlib_filefunc_def )
@@ -1460,10 +1462,10 @@ extern zipFile ZEXPORT zipOpen2_64 ( const void * pathname , int append , zipcha
 
 **Native result:** `zipFile`.
 
-**Call shape:**
+**Call shape [`zipOpen2_64`](../archive.lm2#L9033):**
 
 ```lm2
-archive\minizip\zipOpen2_64(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc_def := input_pzlib_filefunc_def)
+archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1478,12 +1480,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const void *` | Parameter of the source C declaration. |
-| `append` | `int` | Parameter of the source C declaration. |
-| `globalcomment` | `zipcharpc *` | Parameter of the source C declaration. |
-| `pzlib_filefunc64_32_def` | `zlib_filefunc64_32_def *` | Parameter of the source C declaration. |
+| `pathname` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `append` | `int` | — |
+| `globalcomment` | `@c.zipcharpc` | — |
+| `pzlib_filefunc64_32_def` | `@c.zlib_filefunc64_32_def` | — |
 
 ```c
 extern zipFile ZEXPORT zipOpen3 ( const void * pathname , int append , zipcharpc * globalcomment , zlib_filefunc64_32_def * pzlib_filefunc64_32_def )
@@ -1491,10 +1493,10 @@ extern zipFile ZEXPORT zipOpen3 ( const void * pathname , int append , zipcharpc
 
 **Native result:** `zipFile`.
 
-**Call shape:**
+**Call shape [`zipOpen3`](../archive.lm2#L9017):**
 
 ```lm2
-archive\minizip\zipOpen3(pathname := input_pathname; append := input_append; globalcomment := input_globalcomment; pzlib_filefunc64_32_def := input_pzlib_filefunc64_32_def)
+archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1511,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const void *` | Parameter of the source C declaration. |
-| `append` | `int` | Parameter of the source C declaration. |
+| `pathname` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `append` | `int` | — |
 
 ```c
 extern zipFile ZEXPORT zipOpen64 ( const void * pathname , int append )
@@ -1520,10 +1522,10 @@ extern zipFile ZEXPORT zipOpen64 ( const void * pathname , int append )
 
 **Native result:** `zipFile`.
 
-**Call shape:**
+**Call shape [`zipOpen64`](../archive.lm2#L9001):**
 
 ```lm2
-archive\minizip\zipOpen64(pathname := input_pathname; append := input_append)
+archive\minizip\zipOpen64(input_pathname input_append)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,18 +1540,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `zipfi` | `const zip_fileinfo *` | Parameter of the source C declaration. |
-| `extrafield_local` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_local` | `uInt` | Parameter of the source C declaration. |
-| `extrafield_global` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_global` | `uInt` | Parameter of the source C declaration. |
-| `comment` | `const char *` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
+| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_local` | `c.uInt` | — |
+| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_global` | `c.uInt` | — |
+| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `method` | `int` | — |
+| `level` | `int` | — |
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level )
@@ -1557,10 +1559,10 @@ extern int ZEXPORT zipOpenNewFileInZip ( zipFile file , const char * filename , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipOpenNewFileInZip`](../archive.lm2#L9501):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level)
+archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1575,19 +1577,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `filename` | `const char *` | the filename in zip (if NULL, '-' without quote will be used |
-| `zipfi` | `const zip_fileinfo *` | Parameter of the source C declaration. |
-| `extrafield_local` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_local` | `uInt` | Parameter of the source C declaration. |
-| `extrafield_global` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_global` | `uInt` | Parameter of the source C declaration. |
-| `comment` | `const char *` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `raw` | `int` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | the filename in zip (if NULL, '-' without quote will be used |
+| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
+| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_local` | `c.uInt` | — |
+| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_global` | `c.uInt` | — |
+| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `method` | `int` | — |
+| `level` | `int` | — |
+| `raw` | `int` | — |
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw )
@@ -1597,10 +1599,10 @@ Open a file in the ZIP for writing. zipfi contain supplemental information if ex
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipOpenNewFileInZip2`](../archive.lm2#L9660):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip2(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw)
+archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1613,20 +1615,20 @@ Source: [zip.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `zipfi` | `const zip_fileinfo *` | Parameter of the source C declaration. |
-| `extrafield_local` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_local` | `uInt` | Parameter of the source C declaration. |
-| `extrafield_global` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_global` | `uInt` | Parameter of the source C declaration. |
-| `comment` | `const char *` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `raw` | `int` | Parameter of the source C declaration. |
-| `zip64` | `int` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
+| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_local` | `c.uInt` | — |
+| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_global` | `c.uInt` | — |
+| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `method` | `int` | — |
+| `level` | `int` | — |
+| `raw` | `int` | — |
+| `zip64` | `int` | — |
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip2_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int zip64 )
@@ -1634,10 +1636,10 @@ extern int ZEXPORT zipOpenNewFileInZip2_64 ( zipFile file , const char * filenam
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipOpenNewFileInZip2_64`](../archive.lm2#L9533):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip2_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; zip64 := input_zip64)
+archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1652,24 +1654,24 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `zipfi` | `const zip_fileinfo *` | Parameter of the source C declaration. |
-| `extrafield_local` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_local` | `uInt` | Parameter of the source C declaration. |
-| `extrafield_global` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_global` | `uInt` | Parameter of the source C declaration. |
-| `comment` | `const char *` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `raw` | `int` | Parameter of the source C declaration. |
-| `windowBits` | `int` | Parameter of the source C declaration. |
-| `memLevel` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
-| `password` | `const char *` | Parameter of the source C declaration. |
-| `crcForCrypting` | `uLong` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
+| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_local` | `c.uInt` | — |
+| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_global` | `c.uInt` | — |
+| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `method` | `int` | — |
+| `level` | `int` | — |
+| `raw` | `int` | — |
+| `windowBits` | `int` | — |
+| `memLevel` | `int` | — |
+| `strategy` | `int` | — |
+| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `crcForCrypting` | `c.uLong` | — |
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting )
@@ -1679,10 +1681,10 @@ Same than zipOpenNewFileInZip, except if raw=1, we write raw file
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipOpenNewFileInZip3`](../archive.lm2#L9431):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip3(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting)
+archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1695,25 +1697,25 @@ Source: [zip.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `zipfi` | `const zip_fileinfo *` | Parameter of the source C declaration. |
-| `extrafield_local` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_local` | `uInt` | Parameter of the source C declaration. |
-| `extrafield_global` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_global` | `uInt` | Parameter of the source C declaration. |
-| `comment` | `const char *` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `raw` | `int` | Parameter of the source C declaration. |
-| `windowBits` | `int` | Parameter of the source C declaration. |
-| `memLevel` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
-| `password` | `const char *` | Parameter of the source C declaration. |
-| `crcForCrypting` | `uLong` | Parameter of the source C declaration. |
-| `zip64` | `int` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
+| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_local` | `c.uInt` | — |
+| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_global` | `c.uInt` | — |
+| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `method` | `int` | — |
+| `level` | `int` | — |
+| `raw` | `int` | — |
+| `windowBits` | `int` | — |
+| `memLevel` | `int` | — |
+| `strategy` | `int` | — |
+| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `crcForCrypting` | `c.uLong` | — |
+| `zip64` | `int` | — |
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip3_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , int zip64 )
@@ -1721,10 +1723,10 @@ extern int ZEXPORT zipOpenNewFileInZip3_64 ( zipFile file , const char * filenam
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipOpenNewFileInZip3_64`](../archive.lm2#L9473):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip3_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; zip64 := input_zip64)
+archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1739,26 +1741,26 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `zipfi` | `const zip_fileinfo *` | Parameter of the source C declaration. |
-| `extrafield_local` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_local` | `uInt` | Parameter of the source C declaration. |
-| `extrafield_global` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_global` | `uInt` | Parameter of the source C declaration. |
-| `comment` | `const char *` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `raw` | `int` | Parameter of the source C declaration. |
-| `windowBits` | `int` | Parameter of the source C declaration. |
-| `memLevel` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
-| `password` | `const char *` | crypting password (NULL for no crypting) |
-| `crcForCrypting` | `uLong` | crc of file to compress (needed for crypting) |
-| `versionMadeBy` | `uLong` | Parameter of the source C declaration. |
-| `flagBase` | `uLong` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
+| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_local` | `c.uInt` | — |
+| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_global` | `c.uInt` | — |
+| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `method` | `int` | — |
+| `level` | `int` | — |
+| `raw` | `int` | — |
+| `windowBits` | `int` | — |
+| `memLevel` | `int` | — |
+| `strategy` | `int` | — |
+| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | crypting password (NULL for no crypting) |
+| `crcForCrypting` | `c.uLong` | crc of file to compress (needed for crypting) |
+| `versionMadeBy` | `c.uLong` | — |
+| `flagBase` | `c.uLong` | — |
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase )
@@ -1768,10 +1770,10 @@ Same than zipOpenNewFileInZip2, except windowBits,memLevel,,strategy : see param
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipOpenNewFileInZip4`](../archive.lm2#L9578):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip4(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; versionMadeBy := input_versionMadeBy; flagBase := input_flagBase)
+archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1784,27 +1786,27 @@ Source: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `zipfi` | `const zip_fileinfo *` | Parameter of the source C declaration. |
-| `extrafield_local` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_local` | `uInt` | Parameter of the source C declaration. |
-| `extrafield_global` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_global` | `uInt` | Parameter of the source C declaration. |
-| `comment` | `const char *` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `raw` | `int` | Parameter of the source C declaration. |
-| `windowBits` | `int` | Parameter of the source C declaration. |
-| `memLevel` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
-| `password` | `const char *` | Parameter of the source C declaration. |
-| `crcForCrypting` | `uLong` | Parameter of the source C declaration. |
-| `versionMadeBy` | `uLong` | Parameter of the source C declaration. |
-| `flagBase` | `uLong` | Parameter of the source C declaration. |
-| `zip64` | `int` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
+| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_local` | `c.uInt` | — |
+| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_global` | `c.uInt` | — |
+| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `method` | `int` | — |
+| `level` | `int` | — |
+| `raw` | `int` | — |
+| `windowBits` | `int` | — |
+| `memLevel` | `int` | — |
+| `strategy` | `int` | — |
+| `password` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `crcForCrypting` | `c.uLong` | — |
+| `versionMadeBy` | `c.uLong` | — |
+| `flagBase` | `c.uLong` | — |
+| `zip64` | `int` | — |
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase , int zip64 )
@@ -1817,10 +1819,10 @@ unnecessary allocations.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipOpenNewFileInZip4_64`](../archive.lm2#L9626):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip4_64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; raw := input_raw; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; password := input_password; crcForCrypting := input_crcForCrypting; versionMadeBy := input_versionMadeBy; flagBase := input_flagBase; zip64 := input_zip64)
+archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,19 +1835,19 @@ Source: [zip.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `zipfi` | `const zip_fileinfo *` | Parameter of the source C declaration. |
-| `extrafield_local` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_local` | `uInt` | Parameter of the source C declaration. |
-| `extrafield_global` | `const void *` | Parameter of the source C declaration. |
-| `size_extrafield_global` | `uInt` | Parameter of the source C declaration. |
-| `comment` | `const char *` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `zip64` | `int` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `filename` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `zipfi` | `c.lmx_xlsxio_minizip_readonly_zip_fileinfo_598fd09e29` | — |
+| `extrafield_local` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_local` | `c.uInt` | — |
+| `extrafield_global` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `size_extrafield_global` | `c.uInt` | — |
+| `comment` | `c.lmx_xlsxio_minizip_readonly_char_89fe709c25` | — |
+| `method` | `int` | — |
+| `level` | `int` | — |
+| `zip64` | `int` | — |
 
 ```c
 extern int ZEXPORT zipOpenNewFileInZip64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int zip64 )
@@ -1853,10 +1855,10 @@ extern int ZEXPORT zipOpenNewFileInZip64 ( zipFile file , const char * filename 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipOpenNewFileInZip64`](../archive.lm2#L9689):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip64(file := input_file; filename := input_filename; zipfi := input_zipfi; extrafield_local := input_extrafield_local; size_extrafield_local := input_size_extrafield_local; extrafield_global := input_extrafield_global; size_extrafield_global := input_size_extrafield_global; comment := input_comment; method := input_method; level := input_level; zip64 := input_zip64)
+archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1871,11 +1873,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `char *` | Parameter of the source C declaration. |
-| `dataLen` | `int *` | Parameter of the source C declaration. |
-| `sHeader` | `short` | Parameter of the source C declaration. |
+| `pData` | `@char` | — |
+| `dataLen` | `@int` | — |
+| `sHeader` | `c.short` | — |
 
 ```c
 extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , short sHeader )
@@ -1885,10 +1887,10 @@ Close the zipfile
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipRemoveExtraInfoBlock`](../archive.lm2#L9746):**
 
 ```lm2
-archive\minizip\zipRemoveExtraInfoBlock(pData := input_pData; dataLen := input_dataLen; sHeader := input_sHeader)
+archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1901,11 +1903,11 @@ Source: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | Parameter of the source C declaration. |
-| `buf` | `const void *` | Parameter of the source C declaration. |
-| `len` | `unsigned` | Parameter of the source C declaration. |
+| `file` | `c.zipFile` | — |
+| `buf` | `c.lmx_xlsxio_minizip_readonly_void_bdca332ebc` | — |
+| `len` | `unsigned` | — |
 
 ```c
 extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsigned len )
@@ -1915,10 +1917,10 @@ Same than zipOpenNewFileInZip4, except versionMadeBy : value for Version made by
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`zipWriteInFileInZip`](../archive.lm2#L9705):**
 
 ```lm2
-archive\minizip\zipWriteInFileInZip(file := input_file; buf := input_buf; len := input_len)
+archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

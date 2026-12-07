@@ -9,7 +9,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\add_event_listener; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_25f8f15fb8ed5d11; sourceId := "capi_25f8f15fb8ed5d11"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\add_event_listener, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_25f8f15fb8ed5d11, sourceId := "capi_25f8f15fb8ed5d11", context := context, owner := owner, lifetime := lifetime)
         ---
         add_event_listener_ns:
             @C99Signatures_netsurf_extra_libdom\Callbacks\add_event_listener_ns: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\add_event_listener_ns; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_87ac7b2e8c786df8; sourceId := "capi_87ac7b2e8c786df8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\add_event_listener_ns, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_87ac7b2e8c786df8, sourceId := "capi_87ac7b2e8c786df8", context := context, owner := owner, lifetime := lifetime)
         ---
         close:
             @C99Signatures_netsurf_extra_libdom\Callbacks\close: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\close; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b33140e09b1dcf98; sourceId := "capi_b33140e09b1dcf98"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\close, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b33140e09b1dcf98, sourceId := "capi_b33140e09b1dcf98", context := context, owner := owner, lifetime := lifetime)
         ---
         dispatch_event:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dispatch_event: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dispatch_event; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9bcc1a5978ef6ef3; sourceId := "capi_9bcc1a5978ef6ef3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dispatch_event, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9bcc1a5978ef6ef3, sourceId := "capi_9bcc1a5978ef6ef3", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_attr_get_name_3c45bc8e9a610139:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_name_3c45bc8e9a610139: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_name_3c45bc8e9a610139; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3c45bc8e9a610139; sourceId := "capi_3c45bc8e9a610139"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_name_3c45bc8e9a610139, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3c45bc8e9a610139, sourceId := "capi_3c45bc8e9a610139", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_attr_get_owner_element_d978de8a37ec2c3e:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_owner_element_d978de8a37ec2c3e: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_owner_element_d978de8a37ec2c3e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d978de8a37ec2c3e; sourceId := "capi_d978de8a37ec2c3e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_owner_element_d978de8a37ec2c3e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d978de8a37ec2c3e, sourceId := "capi_d978de8a37ec2c3e", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_attr_get_schema_type_info_869e23d75c320929:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_schema_type_info_869e23d75c320929: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_schema_type_info_869e23d75c320929; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_869e23d75c320929; sourceId := "capi_869e23d75c320929"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_schema_type_info_869e23d75c320929, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_869e23d75c320929, sourceId := "capi_869e23d75c320929", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_attr_get_specified_1d52eb001f119e29:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_specified_1d52eb001f119e29: target
@@ -86,7 +86,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_specified_1d52eb001f119e29; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1d52eb001f119e29; sourceId := "capi_1d52eb001f119e29"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_specified_1d52eb001f119e29, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1d52eb001f119e29, sourceId := "capi_1d52eb001f119e29", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_attr_get_value_b73fd333a46e481a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_value_b73fd333a46e481a: target
@@ -97,7 +97,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_value_b73fd333a46e481a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b73fd333a46e481a; sourceId := "capi_b73fd333a46e481a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_get_value_b73fd333a46e481a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b73fd333a46e481a, sourceId := "capi_b73fd333a46e481a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_attr_is_id_6938d32a1b94cce1:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_is_id_6938d32a1b94cce1: target
@@ -108,7 +108,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_is_id_6938d32a1b94cce1; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6938d32a1b94cce1; sourceId := "capi_6938d32a1b94cce1"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_is_id_6938d32a1b94cce1, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6938d32a1b94cce1, sourceId := "capi_6938d32a1b94cce1", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_attr_set_value_37233a6452e18c48:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_set_value_37233a6452e18c48: target
@@ -119,7 +119,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_set_value_37233a6452e18c48; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_37233a6452e18c48; sourceId := "capi_37233a6452e18c48"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_attr_set_value_37233a6452e18c48, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_37233a6452e18c48, sourceId := "capi_37233a6452e18c48", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_characterdata_append_data_0ab521440d6fa401:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_append_data_0ab521440d6fa401: target
@@ -130,7 +130,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_append_data_0ab521440d6fa401; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0ab521440d6fa401; sourceId := "capi_0ab521440d6fa401"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_append_data_0ab521440d6fa401, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0ab521440d6fa401, sourceId := "capi_0ab521440d6fa401", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_characterdata_delete_data_1ff2b6084a6b8431:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_delete_data_1ff2b6084a6b8431: target
@@ -141,7 +141,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_delete_data_1ff2b6084a6b8431; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1ff2b6084a6b8431; sourceId := "capi_1ff2b6084a6b8431"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_delete_data_1ff2b6084a6b8431, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1ff2b6084a6b8431, sourceId := "capi_1ff2b6084a6b8431", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_characterdata_get_data_ec7135ac145ede33:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_get_data_ec7135ac145ede33: target
@@ -152,7 +152,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_get_data_ec7135ac145ede33; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ec7135ac145ede33; sourceId := "capi_ec7135ac145ede33"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_get_data_ec7135ac145ede33, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ec7135ac145ede33, sourceId := "capi_ec7135ac145ede33", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_characterdata_get_length_e3109eaa94688685:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_get_length_e3109eaa94688685: target
@@ -163,7 +163,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_get_length_e3109eaa94688685; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e3109eaa94688685; sourceId := "capi_e3109eaa94688685"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_get_length_e3109eaa94688685, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e3109eaa94688685, sourceId := "capi_e3109eaa94688685", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_characterdata_insert_data_fc1c876470d91fc0:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_insert_data_fc1c876470d91fc0: target
@@ -174,7 +174,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_insert_data_fc1c876470d91fc0; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fc1c876470d91fc0; sourceId := "capi_fc1c876470d91fc0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_insert_data_fc1c876470d91fc0, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fc1c876470d91fc0, sourceId := "capi_fc1c876470d91fc0", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_characterdata_replace_data_9ec6f2426922958d:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_replace_data_9ec6f2426922958d: target
@@ -185,7 +185,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_replace_data_9ec6f2426922958d; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9ec6f2426922958d; sourceId := "capi_9ec6f2426922958d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_replace_data_9ec6f2426922958d, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9ec6f2426922958d, sourceId := "capi_9ec6f2426922958d", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_characterdata_set_data_6a3da653f70ebea8:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_set_data_6a3da653f70ebea8: target
@@ -196,7 +196,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_set_data_6a3da653f70ebea8; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6a3da653f70ebea8; sourceId := "capi_6a3da653f70ebea8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_set_data_6a3da653f70ebea8, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6a3da653f70ebea8, sourceId := "capi_6a3da653f70ebea8", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_characterdata_substring_data_bd103f89c72eaee7:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_substring_data_bd103f89c72eaee7: target
@@ -207,7 +207,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_substring_data_bd103f89c72eaee7; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_bd103f89c72eaee7; sourceId := "capi_bd103f89c72eaee7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_characterdata_substring_data_bd103f89c72eaee7, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_bd103f89c72eaee7, sourceId := "capi_bd103f89c72eaee7", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_default_action_callback:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_default_action_callback: target
@@ -218,7 +218,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_default_action_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3aa4ad8e8a4efadf; sourceId := "capi_3aa4ad8e8a4efadf"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_default_action_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3aa4ad8e8a4efadf, sourceId := "capi_3aa4ad8e8a4efadf", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_adopt_node_589bb34e7604a566:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_adopt_node_589bb34e7604a566: target
@@ -229,7 +229,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_adopt_node_589bb34e7604a566; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_589bb34e7604a566; sourceId := "capi_589bb34e7604a566"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_adopt_node_589bb34e7604a566, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_589bb34e7604a566, sourceId := "capi_589bb34e7604a566", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_attribute_6bb1b77eaa94371b:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_attribute_6bb1b77eaa94371b: target
@@ -240,7 +240,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_attribute_6bb1b77eaa94371b; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6bb1b77eaa94371b; sourceId := "capi_6bb1b77eaa94371b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_attribute_6bb1b77eaa94371b, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6bb1b77eaa94371b, sourceId := "capi_6bb1b77eaa94371b", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_attribute_ns_39ca35e3823b360f:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_attribute_ns_39ca35e3823b360f: target
@@ -251,7 +251,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_attribute_ns_39ca35e3823b360f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_39ca35e3823b360f; sourceId := "capi_39ca35e3823b360f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_attribute_ns_39ca35e3823b360f, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_39ca35e3823b360f, sourceId := "capi_39ca35e3823b360f", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_cdata_section_c4615574b4e13923:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_cdata_section_c4615574b4e13923: target
@@ -262,7 +262,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_cdata_section_c4615574b4e13923; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c4615574b4e13923; sourceId := "capi_c4615574b4e13923"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_cdata_section_c4615574b4e13923, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c4615574b4e13923, sourceId := "capi_c4615574b4e13923", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_comment_72f238547ee7cebf:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_comment_72f238547ee7cebf: target
@@ -273,7 +273,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_comment_72f238547ee7cebf; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_72f238547ee7cebf; sourceId := "capi_72f238547ee7cebf"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_comment_72f238547ee7cebf, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_72f238547ee7cebf, sourceId := "capi_72f238547ee7cebf", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_document_fragment_5e86d4712c7a72c6:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_document_fragment_5e86d4712c7a72c6: target
@@ -284,7 +284,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_document_fragment_5e86d4712c7a72c6; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_5e86d4712c7a72c6; sourceId := "capi_5e86d4712c7a72c6"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_document_fragment_5e86d4712c7a72c6, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_5e86d4712c7a72c6, sourceId := "capi_5e86d4712c7a72c6", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_element_49d77152fa8f3910:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_element_49d77152fa8f3910: target
@@ -295,7 +295,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_element_49d77152fa8f3910; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_49d77152fa8f3910; sourceId := "capi_49d77152fa8f3910"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_element_49d77152fa8f3910, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_49d77152fa8f3910, sourceId := "capi_49d77152fa8f3910", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_element_ns_5c9e96b72ab875c6:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_element_ns_5c9e96b72ab875c6: target
@@ -306,7 +306,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_element_ns_5c9e96b72ab875c6; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_5c9e96b72ab875c6; sourceId := "capi_5c9e96b72ab875c6"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_element_ns_5c9e96b72ab875c6, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_5c9e96b72ab875c6, sourceId := "capi_5c9e96b72ab875c6", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_entity_reference_1474d27ae9f0834e:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_entity_reference_1474d27ae9f0834e: target
@@ -317,7 +317,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_entity_reference_1474d27ae9f0834e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1474d27ae9f0834e; sourceId := "capi_1474d27ae9f0834e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_entity_reference_1474d27ae9f0834e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1474d27ae9f0834e, sourceId := "capi_1474d27ae9f0834e", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_processing_instruction_76e78fc33267cbe6:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_processing_instruction_76e78fc33267cbe6: target
@@ -328,7 +328,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_processing_instruction_76e78fc33267cbe6; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_76e78fc33267cbe6; sourceId := "capi_76e78fc33267cbe6"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_processing_instruction_76e78fc33267cbe6, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_76e78fc33267cbe6, sourceId := "capi_76e78fc33267cbe6", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_create_text_node_022138ead7c280ae:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_text_node_022138ead7c280ae: target
@@ -339,7 +339,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_text_node_022138ead7c280ae; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_022138ead7c280ae; sourceId := "capi_022138ead7c280ae"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_create_text_node_022138ead7c280ae, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_022138ead7c280ae, sourceId := "capi_022138ead7c280ae", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_doctype_f911f8bcb2a4e6d3:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_doctype_f911f8bcb2a4e6d3: target
@@ -350,7 +350,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_doctype_f911f8bcb2a4e6d3; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f911f8bcb2a4e6d3; sourceId := "capi_f911f8bcb2a4e6d3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_doctype_f911f8bcb2a4e6d3, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f911f8bcb2a4e6d3, sourceId := "capi_f911f8bcb2a4e6d3", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_document_element_9d665ec3687b7e24:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_document_element_9d665ec3687b7e24: target
@@ -361,7 +361,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_document_element_9d665ec3687b7e24; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9d665ec3687b7e24; sourceId := "capi_9d665ec3687b7e24"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_document_element_9d665ec3687b7e24, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9d665ec3687b7e24, sourceId := "capi_9d665ec3687b7e24", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_dom_config_b957b9107735692a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_dom_config_b957b9107735692a: target
@@ -372,7 +372,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_dom_config_b957b9107735692a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b957b9107735692a; sourceId := "capi_b957b9107735692a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_dom_config_b957b9107735692a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b957b9107735692a, sourceId := "capi_b957b9107735692a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_element_by_id_19d38911355be036:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_element_by_id_19d38911355be036: target
@@ -383,7 +383,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_element_by_id_19d38911355be036; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_19d38911355be036; sourceId := "capi_19d38911355be036"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_element_by_id_19d38911355be036, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_19d38911355be036, sourceId := "capi_19d38911355be036", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_elements_by_tag_name_e34b4f5f96f5f3cf:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_elements_by_tag_name_e34b4f5f96f5f3cf: target
@@ -394,7 +394,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_elements_by_tag_name_e34b4f5f96f5f3cf; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e34b4f5f96f5f3cf; sourceId := "capi_e34b4f5f96f5f3cf"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_elements_by_tag_name_e34b4f5f96f5f3cf, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e34b4f5f96f5f3cf, sourceId := "capi_e34b4f5f96f5f3cf", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_elements_by_tag_name_ns_4439f243d4522b9b:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_elements_by_tag_name_ns_4439f243d4522b9b: target
@@ -405,7 +405,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_elements_by_tag_name_ns_4439f243d4522b9b; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_4439f243d4522b9b; sourceId := "capi_4439f243d4522b9b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_elements_by_tag_name_ns_4439f243d4522b9b, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_4439f243d4522b9b, sourceId := "capi_4439f243d4522b9b", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_implementation_0a49e134c4f09735:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_implementation_0a49e134c4f09735: target
@@ -416,7 +416,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_implementation_0a49e134c4f09735; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0a49e134c4f09735; sourceId := "capi_0a49e134c4f09735"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_implementation_0a49e134c4f09735, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0a49e134c4f09735, sourceId := "capi_0a49e134c4f09735", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_input_encoding_9e71f059ea53a4ed:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_input_encoding_9e71f059ea53a4ed: target
@@ -427,7 +427,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_input_encoding_9e71f059ea53a4ed; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9e71f059ea53a4ed; sourceId := "capi_9e71f059ea53a4ed"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_input_encoding_9e71f059ea53a4ed, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9e71f059ea53a4ed, sourceId := "capi_9e71f059ea53a4ed", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_strict_error_checking_386f4b3cd22fc984:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_strict_error_checking_386f4b3cd22fc984: target
@@ -438,7 +438,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_strict_error_checking_386f4b3cd22fc984; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_386f4b3cd22fc984; sourceId := "capi_386f4b3cd22fc984"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_strict_error_checking_386f4b3cd22fc984, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_386f4b3cd22fc984, sourceId := "capi_386f4b3cd22fc984", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_uri_14fdd4b497a2a9f8:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_uri_14fdd4b497a2a9f8: target
@@ -449,7 +449,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_uri_14fdd4b497a2a9f8; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_14fdd4b497a2a9f8; sourceId := "capi_14fdd4b497a2a9f8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_uri_14fdd4b497a2a9f8, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_14fdd4b497a2a9f8, sourceId := "capi_14fdd4b497a2a9f8", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_xml_encoding_d7de9bb7fd732cba:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_encoding_d7de9bb7fd732cba: target
@@ -460,7 +460,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_encoding_d7de9bb7fd732cba; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d7de9bb7fd732cba; sourceId := "capi_d7de9bb7fd732cba"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_encoding_d7de9bb7fd732cba, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d7de9bb7fd732cba, sourceId := "capi_d7de9bb7fd732cba", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_xml_standalone_f1b9500b36fb0712:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_standalone_f1b9500b36fb0712: target
@@ -471,7 +471,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_standalone_f1b9500b36fb0712; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f1b9500b36fb0712; sourceId := "capi_f1b9500b36fb0712"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_standalone_f1b9500b36fb0712, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f1b9500b36fb0712, sourceId := "capi_f1b9500b36fb0712", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_get_xml_version_df27aad225200777:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_version_df27aad225200777: target
@@ -482,7 +482,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_version_df27aad225200777; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_df27aad225200777; sourceId := "capi_df27aad225200777"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_get_xml_version_df27aad225200777, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_df27aad225200777, sourceId := "capi_df27aad225200777", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_import_node_28867f5385d24281:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_import_node_28867f5385d24281: target
@@ -493,7 +493,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_import_node_28867f5385d24281; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_28867f5385d24281; sourceId := "capi_28867f5385d24281"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_import_node_28867f5385d24281, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_28867f5385d24281, sourceId := "capi_28867f5385d24281", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_normalize_a49eac99dd3b239e:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_normalize_a49eac99dd3b239e: target
@@ -504,7 +504,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_normalize_a49eac99dd3b239e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_a49eac99dd3b239e; sourceId := "capi_a49eac99dd3b239e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_normalize_a49eac99dd3b239e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_a49eac99dd3b239e, sourceId := "capi_a49eac99dd3b239e", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_rename_node_ed61c16157ca38e9:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_rename_node_ed61c16157ca38e9: target
@@ -515,7 +515,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_rename_node_ed61c16157ca38e9; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ed61c16157ca38e9; sourceId := "capi_ed61c16157ca38e9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_rename_node_ed61c16157ca38e9, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ed61c16157ca38e9, sourceId := "capi_ed61c16157ca38e9", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_set_strict_error_checking_ed102430aab107a9:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_strict_error_checking_ed102430aab107a9: target
@@ -526,7 +526,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_strict_error_checking_ed102430aab107a9; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ed102430aab107a9; sourceId := "capi_ed102430aab107a9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_strict_error_checking_ed102430aab107a9, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ed102430aab107a9, sourceId := "capi_ed102430aab107a9", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_set_uri_33aa7ba27619ce15:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_uri_33aa7ba27619ce15: target
@@ -537,7 +537,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_uri_33aa7ba27619ce15; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_33aa7ba27619ce15; sourceId := "capi_33aa7ba27619ce15"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_uri_33aa7ba27619ce15, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_33aa7ba27619ce15, sourceId := "capi_33aa7ba27619ce15", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_set_xml_standalone_607c695aad0ef02a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_xml_standalone_607c695aad0ef02a: target
@@ -548,7 +548,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_xml_standalone_607c695aad0ef02a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_607c695aad0ef02a; sourceId := "capi_607c695aad0ef02a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_xml_standalone_607c695aad0ef02a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_607c695aad0ef02a, sourceId := "capi_607c695aad0ef02a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_set_xml_version_0a23a63f4509087c:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_xml_version_0a23a63f4509087c: target
@@ -559,7 +559,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_xml_version_0a23a63f4509087c; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0a23a63f4509087c; sourceId := "capi_0a23a63f4509087c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_set_xml_version_0a23a63f4509087c, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0a23a63f4509087c, sourceId := "capi_0a23a63f4509087c", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_type_get_entities_d83d6ba421ab46a8:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_entities_d83d6ba421ab46a8: target
@@ -570,7 +570,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_entities_d83d6ba421ab46a8; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d83d6ba421ab46a8; sourceId := "capi_d83d6ba421ab46a8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_entities_d83d6ba421ab46a8, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d83d6ba421ab46a8, sourceId := "capi_d83d6ba421ab46a8", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_type_get_internal_subset_8e83538c94d5a45a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_internal_subset_8e83538c94d5a45a: target
@@ -581,7 +581,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_internal_subset_8e83538c94d5a45a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_8e83538c94d5a45a; sourceId := "capi_8e83538c94d5a45a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_internal_subset_8e83538c94d5a45a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_8e83538c94d5a45a, sourceId := "capi_8e83538c94d5a45a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_type_get_name_7213353131dd22fe:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_name_7213353131dd22fe: target
@@ -592,7 +592,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_name_7213353131dd22fe; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_7213353131dd22fe; sourceId := "capi_7213353131dd22fe"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_name_7213353131dd22fe, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_7213353131dd22fe, sourceId := "capi_7213353131dd22fe", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_type_get_notations_8f167aa173b8adfc:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_notations_8f167aa173b8adfc: target
@@ -603,7 +603,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_notations_8f167aa173b8adfc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_8f167aa173b8adfc; sourceId := "capi_8f167aa173b8adfc"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_notations_8f167aa173b8adfc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_8f167aa173b8adfc, sourceId := "capi_8f167aa173b8adfc", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_type_get_public_id_c189ec56085b35a3:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_public_id_c189ec56085b35a3: target
@@ -614,7 +614,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_public_id_c189ec56085b35a3; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c189ec56085b35a3; sourceId := "capi_c189ec56085b35a3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_public_id_c189ec56085b35a3, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c189ec56085b35a3, sourceId := "capi_c189ec56085b35a3", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_document_type_get_system_id_5651c615d7821178:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_system_id_5651c615d7821178: target
@@ -625,7 +625,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_system_id_5651c615d7821178; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_5651c615d7821178; sourceId := "capi_5651c615d7821178"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_document_type_get_system_id_5651c615d7821178, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_5651c615d7821178, sourceId := "capi_5651c615d7821178", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_attribute_e8ad1c96c73cc91d:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_e8ad1c96c73cc91d: target
@@ -636,7 +636,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_e8ad1c96c73cc91d; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e8ad1c96c73cc91d; sourceId := "capi_e8ad1c96c73cc91d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_e8ad1c96c73cc91d, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e8ad1c96c73cc91d, sourceId := "capi_e8ad1c96c73cc91d", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_attribute_node_e947b445c542c70c:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_node_e947b445c542c70c: target
@@ -647,7 +647,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_node_e947b445c542c70c; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e947b445c542c70c; sourceId := "capi_e947b445c542c70c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_node_e947b445c542c70c, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e947b445c542c70c, sourceId := "capi_e947b445c542c70c", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_attribute_node_ns_9fa7aa407b154220:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_node_ns_9fa7aa407b154220: target
@@ -658,7 +658,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_node_ns_9fa7aa407b154220; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9fa7aa407b154220; sourceId := "capi_9fa7aa407b154220"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_node_ns_9fa7aa407b154220, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9fa7aa407b154220, sourceId := "capi_9fa7aa407b154220", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_attribute_ns_59ac89f3a5cb722e:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_ns_59ac89f3a5cb722e: target
@@ -669,7 +669,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_ns_59ac89f3a5cb722e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_59ac89f3a5cb722e; sourceId := "capi_59ac89f3a5cb722e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_attribute_ns_59ac89f3a5cb722e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_59ac89f3a5cb722e, sourceId := "capi_59ac89f3a5cb722e", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_classes_13e806e39822933a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_classes_13e806e39822933a: target
@@ -680,7 +680,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_classes_13e806e39822933a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_13e806e39822933a; sourceId := "capi_13e806e39822933a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_classes_13e806e39822933a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_13e806e39822933a, sourceId := "capi_13e806e39822933a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_elements_by_tag_name_f08a0e3e1098ea59:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_elements_by_tag_name_f08a0e3e1098ea59: target
@@ -691,7 +691,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_elements_by_tag_name_f08a0e3e1098ea59; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f08a0e3e1098ea59; sourceId := "capi_f08a0e3e1098ea59"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_elements_by_tag_name_f08a0e3e1098ea59, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f08a0e3e1098ea59, sourceId := "capi_f08a0e3e1098ea59", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_elements_by_tag_name_ns_74e6118c59501b90:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_elements_by_tag_name_ns_74e6118c59501b90: target
@@ -702,7 +702,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_elements_by_tag_name_ns_74e6118c59501b90; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_74e6118c59501b90; sourceId := "capi_74e6118c59501b90"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_elements_by_tag_name_ns_74e6118c59501b90, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_74e6118c59501b90, sourceId := "capi_74e6118c59501b90", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_schema_type_info_30152290333c1a93:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_schema_type_info_30152290333c1a93: target
@@ -713,7 +713,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_schema_type_info_30152290333c1a93; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_30152290333c1a93; sourceId := "capi_30152290333c1a93"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_schema_type_info_30152290333c1a93, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_30152290333c1a93, sourceId := "capi_30152290333c1a93", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_get_tag_name_e61c12b9c03b3047:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_tag_name_e61c12b9c03b3047: target
@@ -724,7 +724,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_tag_name_e61c12b9c03b3047; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e61c12b9c03b3047; sourceId := "capi_e61c12b9c03b3047"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_get_tag_name_e61c12b9c03b3047, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e61c12b9c03b3047, sourceId := "capi_e61c12b9c03b3047", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_has_attribute_90a2c72f231fc033:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_attribute_90a2c72f231fc033: target
@@ -735,7 +735,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_attribute_90a2c72f231fc033; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_90a2c72f231fc033; sourceId := "capi_90a2c72f231fc033"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_attribute_90a2c72f231fc033, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_90a2c72f231fc033, sourceId := "capi_90a2c72f231fc033", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_has_attribute_ns_88e7f8cda5da3f06:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_attribute_ns_88e7f8cda5da3f06: target
@@ -746,7 +746,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_attribute_ns_88e7f8cda5da3f06; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_88e7f8cda5da3f06; sourceId := "capi_88e7f8cda5da3f06"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_attribute_ns_88e7f8cda5da3f06, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_88e7f8cda5da3f06, sourceId := "capi_88e7f8cda5da3f06", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_has_class_588f7e95d8e0d016:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_class_588f7e95d8e0d016: target
@@ -757,7 +757,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_class_588f7e95d8e0d016; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_588f7e95d8e0d016; sourceId := "capi_588f7e95d8e0d016"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_has_class_588f7e95d8e0d016, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_588f7e95d8e0d016, sourceId := "capi_588f7e95d8e0d016", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_remove_attribute_c35b98ac6072ef4e:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_c35b98ac6072ef4e: target
@@ -768,7 +768,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_c35b98ac6072ef4e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c35b98ac6072ef4e; sourceId := "capi_c35b98ac6072ef4e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_c35b98ac6072ef4e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c35b98ac6072ef4e, sourceId := "capi_c35b98ac6072ef4e", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_remove_attribute_node_3ab4fce8872feede:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_node_3ab4fce8872feede: target
@@ -779,7 +779,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_node_3ab4fce8872feede; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3ab4fce8872feede; sourceId := "capi_3ab4fce8872feede"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_node_3ab4fce8872feede, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3ab4fce8872feede, sourceId := "capi_3ab4fce8872feede", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_remove_attribute_ns_fe0d0294f54bdaa7:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_ns_fe0d0294f54bdaa7: target
@@ -790,7 +790,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_ns_fe0d0294f54bdaa7; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fe0d0294f54bdaa7; sourceId := "capi_fe0d0294f54bdaa7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_remove_attribute_ns_fe0d0294f54bdaa7, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fe0d0294f54bdaa7, sourceId := "capi_fe0d0294f54bdaa7", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_set_attribute_0ce3c0252ee2d216:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_0ce3c0252ee2d216: target
@@ -801,7 +801,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_0ce3c0252ee2d216; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0ce3c0252ee2d216; sourceId := "capi_0ce3c0252ee2d216"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_0ce3c0252ee2d216, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0ce3c0252ee2d216, sourceId := "capi_0ce3c0252ee2d216", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_set_attribute_node_488d371a3875e97b:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_node_488d371a3875e97b: target
@@ -812,7 +812,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_node_488d371a3875e97b; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_488d371a3875e97b; sourceId := "capi_488d371a3875e97b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_node_488d371a3875e97b, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_488d371a3875e97b, sourceId := "capi_488d371a3875e97b", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_set_attribute_node_ns_0bee0754e5ff9da7:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_node_ns_0bee0754e5ff9da7: target
@@ -823,7 +823,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_node_ns_0bee0754e5ff9da7; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0bee0754e5ff9da7; sourceId := "capi_0bee0754e5ff9da7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_node_ns_0bee0754e5ff9da7, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0bee0754e5ff9da7, sourceId := "capi_0bee0754e5ff9da7", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_set_attribute_ns_6e8472557cfe4663:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_ns_6e8472557cfe4663: target
@@ -834,7 +834,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_ns_6e8472557cfe4663; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6e8472557cfe4663; sourceId := "capi_6e8472557cfe4663"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_attribute_ns_6e8472557cfe4663, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6e8472557cfe4663, sourceId := "capi_6e8472557cfe4663", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_set_id_attribute_fed83e8838cc1fad:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_fed83e8838cc1fad: target
@@ -845,7 +845,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_fed83e8838cc1fad; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fed83e8838cc1fad; sourceId := "capi_fed83e8838cc1fad"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_fed83e8838cc1fad, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fed83e8838cc1fad, sourceId := "capi_fed83e8838cc1fad", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_set_id_attribute_node_98e38a3c0ee6fffe:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_node_98e38a3c0ee6fffe: target
@@ -856,7 +856,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_node_98e38a3c0ee6fffe; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_98e38a3c0ee6fffe; sourceId := "capi_98e38a3c0ee6fffe"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_node_98e38a3c0ee6fffe, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_98e38a3c0ee6fffe, sourceId := "capi_98e38a3c0ee6fffe", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_element_set_id_attribute_ns_f35c2cf8b30fc2fa:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_ns_f35c2cf8b30fc2fa: target
@@ -867,7 +867,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_ns_f35c2cf8b30fc2fa; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f35c2cf8b30fc2fa; sourceId := "capi_f35c2cf8b30fc2fa"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_element_set_id_attribute_ns_f35c2cf8b30fc2fa, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f35c2cf8b30fc2fa, sourceId := "capi_f35c2cf8b30fc2fa", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_events_default_action_fetcher:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_events_default_action_fetcher: target
@@ -878,7 +878,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_events_default_action_fetcher; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_784ac175105f7092; sourceId := "capi_784ac175105f7092"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_events_default_action_fetcher, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_784ac175105f7092, sourceId := "capi_784ac175105f7092", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_get_class_name_397a374fb120c67a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_class_name_397a374fb120c67a: target
@@ -889,7 +889,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_class_name_397a374fb120c67a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_397a374fb120c67a; sourceId := "capi_397a374fb120c67a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_class_name_397a374fb120c67a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_397a374fb120c67a, sourceId := "capi_397a374fb120c67a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_get_dir_22820096301f42d7:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_dir_22820096301f42d7: target
@@ -900,7 +900,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_dir_22820096301f42d7; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_22820096301f42d7; sourceId := "capi_22820096301f42d7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_dir_22820096301f42d7, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_22820096301f42d7, sourceId := "capi_22820096301f42d7", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_get_id_18cee6316018f0ea:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_id_18cee6316018f0ea: target
@@ -911,7 +911,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_id_18cee6316018f0ea; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_18cee6316018f0ea; sourceId := "capi_18cee6316018f0ea"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_id_18cee6316018f0ea, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_18cee6316018f0ea, sourceId := "capi_18cee6316018f0ea", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_get_lang_da1206d12e78c394:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_lang_da1206d12e78c394: target
@@ -922,7 +922,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_lang_da1206d12e78c394; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_da1206d12e78c394; sourceId := "capi_da1206d12e78c394"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_lang_da1206d12e78c394, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_da1206d12e78c394, sourceId := "capi_da1206d12e78c394", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_get_tag_type_6b66ae43cb0074c6:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_tag_type_6b66ae43cb0074c6: target
@@ -933,7 +933,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_tag_type_6b66ae43cb0074c6; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6b66ae43cb0074c6; sourceId := "capi_6b66ae43cb0074c6"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_tag_type_6b66ae43cb0074c6, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6b66ae43cb0074c6, sourceId := "capi_6b66ae43cb0074c6", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_get_title_45e826efdba81262:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_title_45e826efdba81262: target
@@ -944,7 +944,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_title_45e826efdba81262; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_45e826efdba81262; sourceId := "capi_45e826efdba81262"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_get_title_45e826efdba81262, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_45e826efdba81262, sourceId := "capi_45e826efdba81262", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_set_class_name_0c6fa53a51de63b8:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_class_name_0c6fa53a51de63b8: target
@@ -955,7 +955,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_class_name_0c6fa53a51de63b8; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0c6fa53a51de63b8; sourceId := "capi_0c6fa53a51de63b8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_class_name_0c6fa53a51de63b8, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0c6fa53a51de63b8, sourceId := "capi_0c6fa53a51de63b8", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_set_dir_3de1f43b87bf317c:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_dir_3de1f43b87bf317c: target
@@ -966,7 +966,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_dir_3de1f43b87bf317c; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3de1f43b87bf317c; sourceId := "capi_3de1f43b87bf317c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_dir_3de1f43b87bf317c, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3de1f43b87bf317c, sourceId := "capi_3de1f43b87bf317c", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_set_id_d93f06aec915452a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_id_d93f06aec915452a: target
@@ -977,7 +977,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_id_d93f06aec915452a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d93f06aec915452a; sourceId := "capi_d93f06aec915452a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_id_d93f06aec915452a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d93f06aec915452a, sourceId := "capi_d93f06aec915452a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_set_lang_ad0881fe7a29b16a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_lang_ad0881fe7a29b16a: target
@@ -988,7 +988,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_lang_ad0881fe7a29b16a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ad0881fe7a29b16a; sourceId := "capi_ad0881fe7a29b16a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_lang_ad0881fe7a29b16a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ad0881fe7a29b16a, sourceId := "capi_ad0881fe7a29b16a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_html_element_set_title_e8299eba8b402112:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_title_e8299eba8b402112: target
@@ -999,7 +999,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_title_e8299eba8b402112; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e8299eba8b402112; sourceId := "capi_e8299eba8b402112"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_html_element_set_title_e8299eba8b402112, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e8299eba8b402112, sourceId := "capi_e8299eba8b402112", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_append_child_f2c5b828942f0c81:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_append_child_f2c5b828942f0c81: target
@@ -1010,7 +1010,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_append_child_f2c5b828942f0c81; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f2c5b828942f0c81; sourceId := "capi_f2c5b828942f0c81"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_append_child_f2c5b828942f0c81, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f2c5b828942f0c81, sourceId := "capi_f2c5b828942f0c81", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_clone_node_d41caf621d8bb816:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_clone_node_d41caf621d8bb816: target
@@ -1021,7 +1021,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_clone_node_d41caf621d8bb816; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d41caf621d8bb816; sourceId := "capi_d41caf621d8bb816"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_clone_node_d41caf621d8bb816, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d41caf621d8bb816, sourceId := "capi_d41caf621d8bb816", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_compare_document_position_0bb82af68a429540:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_compare_document_position_0bb82af68a429540: target
@@ -1032,7 +1032,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_compare_document_position_0bb82af68a429540; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0bb82af68a429540; sourceId := "capi_0bb82af68a429540"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_compare_document_position_0bb82af68a429540, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0bb82af68a429540, sourceId := "capi_0bb82af68a429540", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_attributes_7de34b02de43f521:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_attributes_7de34b02de43f521: target
@@ -1043,7 +1043,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_attributes_7de34b02de43f521; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_7de34b02de43f521; sourceId := "capi_7de34b02de43f521"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_attributes_7de34b02de43f521, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_7de34b02de43f521, sourceId := "capi_7de34b02de43f521", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_base_a4f7fab898a283e1:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_base_a4f7fab898a283e1: target
@@ -1054,7 +1054,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_base_a4f7fab898a283e1; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_a4f7fab898a283e1; sourceId := "capi_a4f7fab898a283e1"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_base_a4f7fab898a283e1, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_a4f7fab898a283e1, sourceId := "capi_a4f7fab898a283e1", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_child_nodes_e1d3ef267ee8c0cd:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_child_nodes_e1d3ef267ee8c0cd: target
@@ -1065,7 +1065,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_child_nodes_e1d3ef267ee8c0cd; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e1d3ef267ee8c0cd; sourceId := "capi_e1d3ef267ee8c0cd"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_child_nodes_e1d3ef267ee8c0cd, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e1d3ef267ee8c0cd, sourceId := "capi_e1d3ef267ee8c0cd", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_feature_8c3f0730448e0c2d:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_feature_8c3f0730448e0c2d: target
@@ -1076,7 +1076,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_feature_8c3f0730448e0c2d; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_8c3f0730448e0c2d; sourceId := "capi_8c3f0730448e0c2d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_feature_8c3f0730448e0c2d, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_8c3f0730448e0c2d, sourceId := "capi_8c3f0730448e0c2d", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_first_child_3ca32469de1aeb63:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_first_child_3ca32469de1aeb63: target
@@ -1087,7 +1087,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_first_child_3ca32469de1aeb63; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3ca32469de1aeb63; sourceId := "capi_3ca32469de1aeb63"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_first_child_3ca32469de1aeb63, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3ca32469de1aeb63, sourceId := "capi_3ca32469de1aeb63", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_last_child_c16de0779264c3fb:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_last_child_c16de0779264c3fb: target
@@ -1098,7 +1098,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_last_child_c16de0779264c3fb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c16de0779264c3fb; sourceId := "capi_c16de0779264c3fb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_last_child_c16de0779264c3fb, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c16de0779264c3fb, sourceId := "capi_c16de0779264c3fb", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_local_name_e4fba924bc8407ff:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_local_name_e4fba924bc8407ff: target
@@ -1109,7 +1109,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_local_name_e4fba924bc8407ff; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e4fba924bc8407ff; sourceId := "capi_e4fba924bc8407ff"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_local_name_e4fba924bc8407ff, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e4fba924bc8407ff, sourceId := "capi_e4fba924bc8407ff", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_namespace_a69d1f668ee047e6:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_namespace_a69d1f668ee047e6: target
@@ -1120,7 +1120,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_namespace_a69d1f668ee047e6; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_a69d1f668ee047e6; sourceId := "capi_a69d1f668ee047e6"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_namespace_a69d1f668ee047e6, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_a69d1f668ee047e6, sourceId := "capi_a69d1f668ee047e6", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_next_sibling_3acc750cb9c225e7:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_next_sibling_3acc750cb9c225e7: target
@@ -1131,7 +1131,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_next_sibling_3acc750cb9c225e7; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3acc750cb9c225e7; sourceId := "capi_3acc750cb9c225e7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_next_sibling_3acc750cb9c225e7, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3acc750cb9c225e7, sourceId := "capi_3acc750cb9c225e7", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_node_name_a86fd62ab3db8b3d:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_name_a86fd62ab3db8b3d: target
@@ -1142,7 +1142,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_name_a86fd62ab3db8b3d; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_a86fd62ab3db8b3d; sourceId := "capi_a86fd62ab3db8b3d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_name_a86fd62ab3db8b3d, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_a86fd62ab3db8b3d, sourceId := "capi_a86fd62ab3db8b3d", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_node_type_47fad2437845dbe2:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_type_47fad2437845dbe2: target
@@ -1153,7 +1153,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_type_47fad2437845dbe2; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_47fad2437845dbe2; sourceId := "capi_47fad2437845dbe2"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_type_47fad2437845dbe2, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_47fad2437845dbe2, sourceId := "capi_47fad2437845dbe2", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_node_value_daa095aa04747ee0:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_value_daa095aa04747ee0: target
@@ -1164,7 +1164,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_value_daa095aa04747ee0; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_daa095aa04747ee0; sourceId := "capi_daa095aa04747ee0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_node_value_daa095aa04747ee0, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_daa095aa04747ee0, sourceId := "capi_daa095aa04747ee0", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_owner_document_96adb6ecd9aaeac0:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_owner_document_96adb6ecd9aaeac0: target
@@ -1175,7 +1175,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_owner_document_96adb6ecd9aaeac0; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_96adb6ecd9aaeac0; sourceId := "capi_96adb6ecd9aaeac0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_owner_document_96adb6ecd9aaeac0, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_96adb6ecd9aaeac0, sourceId := "capi_96adb6ecd9aaeac0", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_parent_node_879d38573cb8281a:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_parent_node_879d38573cb8281a: target
@@ -1186,7 +1186,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_parent_node_879d38573cb8281a; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_879d38573cb8281a; sourceId := "capi_879d38573cb8281a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_parent_node_879d38573cb8281a, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_879d38573cb8281a, sourceId := "capi_879d38573cb8281a", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_prefix_8f0caaac4436cf3c:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_prefix_8f0caaac4436cf3c: target
@@ -1197,7 +1197,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_prefix_8f0caaac4436cf3c; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_8f0caaac4436cf3c; sourceId := "capi_8f0caaac4436cf3c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_prefix_8f0caaac4436cf3c, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_8f0caaac4436cf3c, sourceId := "capi_8f0caaac4436cf3c", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_previous_sibling_c232fcad0c856b15:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_previous_sibling_c232fcad0c856b15: target
@@ -1208,7 +1208,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_previous_sibling_c232fcad0c856b15; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c232fcad0c856b15; sourceId := "capi_c232fcad0c856b15"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_previous_sibling_c232fcad0c856b15, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c232fcad0c856b15, sourceId := "capi_c232fcad0c856b15", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_text_content_82732ccd54a9d7ea:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_text_content_82732ccd54a9d7ea: target
@@ -1219,7 +1219,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_text_content_82732ccd54a9d7ea; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_82732ccd54a9d7ea; sourceId := "capi_82732ccd54a9d7ea"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_text_content_82732ccd54a9d7ea, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_82732ccd54a9d7ea, sourceId := "capi_82732ccd54a9d7ea", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_get_user_data_771d21d9b0e96577:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_user_data_771d21d9b0e96577: target
@@ -1230,7 +1230,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_user_data_771d21d9b0e96577; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_771d21d9b0e96577; sourceId := "capi_771d21d9b0e96577"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_get_user_data_771d21d9b0e96577, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_771d21d9b0e96577, sourceId := "capi_771d21d9b0e96577", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_has_attributes_205dfe63ea1df141:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_has_attributes_205dfe63ea1df141: target
@@ -1241,7 +1241,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_has_attributes_205dfe63ea1df141; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_205dfe63ea1df141; sourceId := "capi_205dfe63ea1df141"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_has_attributes_205dfe63ea1df141, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_205dfe63ea1df141, sourceId := "capi_205dfe63ea1df141", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_has_child_nodes_bf7152842629f613:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_has_child_nodes_bf7152842629f613: target
@@ -1252,7 +1252,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_has_child_nodes_bf7152842629f613; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_bf7152842629f613; sourceId := "capi_bf7152842629f613"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_has_child_nodes_bf7152842629f613, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_bf7152842629f613, sourceId := "capi_bf7152842629f613", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_insert_before_405c02fc6475995e:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_insert_before_405c02fc6475995e: target
@@ -1263,7 +1263,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_insert_before_405c02fc6475995e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_405c02fc6475995e; sourceId := "capi_405c02fc6475995e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_insert_before_405c02fc6475995e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_405c02fc6475995e, sourceId := "capi_405c02fc6475995e", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_is_default_namespace_e380fc5230aad943:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_default_namespace_e380fc5230aad943: target
@@ -1274,7 +1274,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_default_namespace_e380fc5230aad943; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e380fc5230aad943; sourceId := "capi_e380fc5230aad943"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_default_namespace_e380fc5230aad943, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e380fc5230aad943, sourceId := "capi_e380fc5230aad943", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_is_equal_62845d10ac1936c7:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_equal_62845d10ac1936c7: target
@@ -1285,7 +1285,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_equal_62845d10ac1936c7; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_62845d10ac1936c7; sourceId := "capi_62845d10ac1936c7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_equal_62845d10ac1936c7, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_62845d10ac1936c7, sourceId := "capi_62845d10ac1936c7", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_is_same_77a65b1c00ea8560:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_same_77a65b1c00ea8560: target
@@ -1296,7 +1296,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_same_77a65b1c00ea8560; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_77a65b1c00ea8560; sourceId := "capi_77a65b1c00ea8560"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_same_77a65b1c00ea8560, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_77a65b1c00ea8560, sourceId := "capi_77a65b1c00ea8560", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_is_supported_6fde12e9b8a5a8fb:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_supported_6fde12e9b8a5a8fb: target
@@ -1307,7 +1307,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_supported_6fde12e9b8a5a8fb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6fde12e9b8a5a8fb; sourceId := "capi_6fde12e9b8a5a8fb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_is_supported_6fde12e9b8a5a8fb, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_6fde12e9b8a5a8fb, sourceId := "capi_6fde12e9b8a5a8fb", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_lookup_namespace_1f630d289b454085:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_lookup_namespace_1f630d289b454085: target
@@ -1318,7 +1318,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_lookup_namespace_1f630d289b454085; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1f630d289b454085; sourceId := "capi_1f630d289b454085"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_lookup_namespace_1f630d289b454085, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1f630d289b454085, sourceId := "capi_1f630d289b454085", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_lookup_prefix_7c5e555d625156db:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_lookup_prefix_7c5e555d625156db: target
@@ -1329,7 +1329,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_lookup_prefix_7c5e555d625156db; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_7c5e555d625156db; sourceId := "capi_7c5e555d625156db"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_lookup_prefix_7c5e555d625156db, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_7c5e555d625156db, sourceId := "capi_7c5e555d625156db", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_normalize_ebd75728631919c9:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_normalize_ebd75728631919c9: target
@@ -1340,7 +1340,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_normalize_ebd75728631919c9; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ebd75728631919c9; sourceId := "capi_ebd75728631919c9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_normalize_ebd75728631919c9, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_ebd75728631919c9, sourceId := "capi_ebd75728631919c9", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_remove_child_b9450c2e4d13e443:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_remove_child_b9450c2e4d13e443: target
@@ -1351,7 +1351,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_remove_child_b9450c2e4d13e443; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b9450c2e4d13e443; sourceId := "capi_b9450c2e4d13e443"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_remove_child_b9450c2e4d13e443, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b9450c2e4d13e443, sourceId := "capi_b9450c2e4d13e443", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_replace_child_f63167433efee78d:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_replace_child_f63167433efee78d: target
@@ -1362,7 +1362,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_replace_child_f63167433efee78d; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f63167433efee78d; sourceId := "capi_f63167433efee78d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_replace_child_f63167433efee78d, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f63167433efee78d, sourceId := "capi_f63167433efee78d", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_set_node_value_9cbf0d526b20e07c:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_node_value_9cbf0d526b20e07c: target
@@ -1373,7 +1373,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_node_value_9cbf0d526b20e07c; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9cbf0d526b20e07c; sourceId := "capi_9cbf0d526b20e07c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_node_value_9cbf0d526b20e07c, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9cbf0d526b20e07c, sourceId := "capi_9cbf0d526b20e07c", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_set_prefix_23bb2ff7ed761b12:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_prefix_23bb2ff7ed761b12: target
@@ -1384,7 +1384,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_prefix_23bb2ff7ed761b12; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_23bb2ff7ed761b12; sourceId := "capi_23bb2ff7ed761b12"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_prefix_23bb2ff7ed761b12, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_23bb2ff7ed761b12, sourceId := "capi_23bb2ff7ed761b12", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_set_text_content_455cab191127cd6e:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_text_content_455cab191127cd6e: target
@@ -1395,7 +1395,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_text_content_455cab191127cd6e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_455cab191127cd6e; sourceId := "capi_455cab191127cd6e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_text_content_455cab191127cd6e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_455cab191127cd6e, sourceId := "capi_455cab191127cd6e", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_set_user_data_20162365124685ba:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_user_data_20162365124685ba: target
@@ -1406,7 +1406,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_user_data_20162365124685ba; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_20162365124685ba; sourceId := "capi_20162365124685ba"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_set_user_data_20162365124685ba, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_20162365124685ba, sourceId := "capi_20162365124685ba", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_node_try_destroy_cefa444080945227:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_try_destroy_cefa444080945227: target
@@ -1417,7 +1417,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_try_destroy_cefa444080945227; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_cefa444080945227; sourceId := "capi_cefa444080945227"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_node_try_destroy_cefa444080945227, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_cefa444080945227, sourceId := "capi_cefa444080945227", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_script:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_script: target
@@ -1428,7 +1428,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_script; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_68ed97b571824d9b; sourceId := "capi_68ed97b571824d9b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_script, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_68ed97b571824d9b, sourceId := "capi_68ed97b571824d9b", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_text_get_is_element_content_whitespace_34f803d696146f94:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_get_is_element_content_whitespace_34f803d696146f94: target
@@ -1439,7 +1439,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_get_is_element_content_whitespace_34f803d696146f94; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_34f803d696146f94; sourceId := "capi_34f803d696146f94"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_get_is_element_content_whitespace_34f803d696146f94, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_34f803d696146f94, sourceId := "capi_34f803d696146f94", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_text_get_whole_text_18ccb4bce140c91e:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_get_whole_text_18ccb4bce140c91e: target
@@ -1450,7 +1450,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_get_whole_text_18ccb4bce140c91e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_18ccb4bce140c91e; sourceId := "capi_18ccb4bce140c91e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_get_whole_text_18ccb4bce140c91e, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_18ccb4bce140c91e, sourceId := "capi_18ccb4bce140c91e", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_text_replace_whole_text_abf1f9ae7c3ae1e0:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_replace_whole_text_abf1f9ae7c3ae1e0: target
@@ -1461,7 +1461,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_replace_whole_text_abf1f9ae7c3ae1e0; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_abf1f9ae7c3ae1e0; sourceId := "capi_abf1f9ae7c3ae1e0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_replace_whole_text_abf1f9ae7c3ae1e0, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_abf1f9ae7c3ae1e0, sourceId := "capi_abf1f9ae7c3ae1e0", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_text_split_text_34f7b1272bc36261:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_split_text_34f7b1272bc36261: target
@@ -1472,7 +1472,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_split_text_34f7b1272bc36261; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_34f7b1272bc36261; sourceId := "capi_34f7b1272bc36261"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_text_split_text_34f7b1272bc36261, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_34f7b1272bc36261, sourceId := "capi_34f7b1272bc36261", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_user_data_handler:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_user_data_handler: target
@@ -1483,7 +1483,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_user_data_handler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0d57a489191c0685; sourceId := "capi_0d57a489191c0685"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_user_data_handler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0d57a489191c0685, sourceId := "capi_0d57a489191c0685", context := context, owner := owner, lifetime := lifetime)
         ---
         dom_walk_cb:
             @C99Signatures_netsurf_extra_libdom\Callbacks\dom_walk_cb: target
@@ -1494,7 +1494,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_walk_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_cea815f007fe801b; sourceId := "capi_cea815f007fe801b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\dom_walk_cb, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_cea815f007fe801b, sourceId := "capi_cea815f007fe801b", context := context, owner := owner, lifetime := lifetime)
         ---
         get_anchors:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_anchors: target
@@ -1505,7 +1505,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_anchors; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fb487fc3addcaac4; sourceId := "capi_fb487fc3addcaac4"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_anchors, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fb487fc3addcaac4, sourceId := "capi_fb487fc3addcaac4", context := context, owner := owner, lifetime := lifetime)
         ---
         get_applets:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_applets: target
@@ -1516,7 +1516,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_applets; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3ecc52ca7a778e23; sourceId := "capi_3ecc52ca7a778e23"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_applets, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3ecc52ca7a778e23, sourceId := "capi_3ecc52ca7a778e23", context := context, owner := owner, lifetime := lifetime)
         ---
         get_body:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_body: target
@@ -1527,7 +1527,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_body; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_2ea15d4dbb3e05c9; sourceId := "capi_2ea15d4dbb3e05c9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_body, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_2ea15d4dbb3e05c9, sourceId := "capi_2ea15d4dbb3e05c9", context := context, owner := owner, lifetime := lifetime)
         ---
         get_cookie:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_cookie: target
@@ -1538,7 +1538,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_cookie; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9c3d10db8d33ea13; sourceId := "capi_9c3d10db8d33ea13"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_cookie, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9c3d10db8d33ea13, sourceId := "capi_9c3d10db8d33ea13", context := context, owner := owner, lifetime := lifetime)
         ---
         get_domain:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_domain: target
@@ -1549,7 +1549,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_domain; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3f91e9bc6d518073; sourceId := "capi_3f91e9bc6d518073"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_domain, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3f91e9bc6d518073, sourceId := "capi_3f91e9bc6d518073", context := context, owner := owner, lifetime := lifetime)
         ---
         get_elements_by_name:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_elements_by_name: target
@@ -1560,7 +1560,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_elements_by_name; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_4ffdc5f4e32619a7; sourceId := "capi_4ffdc5f4e32619a7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_elements_by_name, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_4ffdc5f4e32619a7, sourceId := "capi_4ffdc5f4e32619a7", context := context, owner := owner, lifetime := lifetime)
         ---
         get_forms:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_forms: target
@@ -1571,7 +1571,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_forms; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_69ee0a1981604719; sourceId := "capi_69ee0a1981604719"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_forms, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_69ee0a1981604719, sourceId := "capi_69ee0a1981604719", context := context, owner := owner, lifetime := lifetime)
         ---
         get_images:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_images: target
@@ -1582,7 +1582,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_images; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0055168d91be2d8d; sourceId := "capi_0055168d91be2d8d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_images, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_0055168d91be2d8d, sourceId := "capi_0055168d91be2d8d", context := context, owner := owner, lifetime := lifetime)
         ---
         get_links:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_links: target
@@ -1593,7 +1593,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_links; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3acfc9168d7d9c94; sourceId := "capi_3acfc9168d7d9c94"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_links, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_3acfc9168d7d9c94, sourceId := "capi_3acfc9168d7d9c94", context := context, owner := owner, lifetime := lifetime)
         ---
         get_quirks_mode:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_quirks_mode: target
@@ -1604,7 +1604,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_quirks_mode; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_abcdf65d19eb5fdd; sourceId := "capi_abcdf65d19eb5fdd"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_quirks_mode, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_abcdf65d19eb5fdd, sourceId := "capi_abcdf65d19eb5fdd", context := context, owner := owner, lifetime := lifetime)
         ---
         get_referrer:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_referrer: target
@@ -1615,7 +1615,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_referrer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b85fbed48192bba5; sourceId := "capi_b85fbed48192bba5"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_referrer, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_b85fbed48192bba5, sourceId := "capi_b85fbed48192bba5", context := context, owner := owner, lifetime := lifetime)
         ---
         get_title:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_title: target
@@ -1626,7 +1626,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_title; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9f70ed311dca9a2d; sourceId := "capi_9f70ed311dca9a2d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_title, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_9f70ed311dca9a2d, sourceId := "capi_9f70ed311dca9a2d", context := context, owner := owner, lifetime := lifetime)
         ---
         get_url:
             @C99Signatures_netsurf_extra_libdom\Callbacks\get_url: target
@@ -1637,7 +1637,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_url; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f0e3e4e73ceb1737; sourceId := "capi_f0e3e4e73ceb1737"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\get_url, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_f0e3e4e73ceb1737, sourceId := "capi_f0e3e4e73ceb1737", context := context, owner := owner, lifetime := lifetime)
         ---
         handle_event:
             @C99Signatures_netsurf_extra_libdom\Callbacks\handle_event: target
@@ -1648,7 +1648,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\handle_event; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fb2672ee4898bd0e; sourceId := "capi_fb2672ee4898bd0e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\handle_event, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_fb2672ee4898bd0e, sourceId := "capi_fb2672ee4898bd0e", context := context, owner := owner, lifetime := lifetime)
         ---
         open:
             @C99Signatures_netsurf_extra_libdom\Callbacks\open: target
@@ -1659,7 +1659,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\open; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_2fb910ad9c4310cd; sourceId := "capi_2fb910ad9c4310cd"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\open, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_2fb910ad9c4310cd, sourceId := "capi_2fb910ad9c4310cd", context := context, owner := owner, lifetime := lifetime)
         ---
         remove_event_listener:
             @C99Signatures_netsurf_extra_libdom\Callbacks\remove_event_listener: target
@@ -1670,7 +1670,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\remove_event_listener; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_91158b5799ce43f7; sourceId := "capi_91158b5799ce43f7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\remove_event_listener, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_91158b5799ce43f7, sourceId := "capi_91158b5799ce43f7", context := context, owner := owner, lifetime := lifetime)
         ---
         remove_event_listener_ns:
             @C99Signatures_netsurf_extra_libdom\Callbacks\remove_event_listener_ns: target
@@ -1681,7 +1681,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\remove_event_listener_ns; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_77dd156e3444b9c9; sourceId := "capi_77dd156e3444b9c9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\remove_event_listener_ns, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_77dd156e3444b9c9, sourceId := "capi_77dd156e3444b9c9", context := context, owner := owner, lifetime := lifetime)
         ---
         set_body:
             @C99Signatures_netsurf_extra_libdom\Callbacks\set_body: target
@@ -1692,7 +1692,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\set_body; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1c6e38d6d444407b; sourceId := "capi_1c6e38d6d444407b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\set_body, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_1c6e38d6d444407b, sourceId := "capi_1c6e38d6d444407b", context := context, owner := owner, lifetime := lifetime)
         ---
         set_cookie:
             @C99Signatures_netsurf_extra_libdom\Callbacks\set_cookie: target
@@ -1703,7 +1703,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\set_cookie; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_14781421f12d6d49; sourceId := "capi_14781421f12d6d49"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\set_cookie, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_14781421f12d6d49, sourceId := "capi_14781421f12d6d49", context := context, owner := owner, lifetime := lifetime)
         ---
         set_quirks_mode:
             @C99Signatures_netsurf_extra_libdom\Callbacks\set_quirks_mode: target
@@ -1714,7 +1714,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\set_quirks_mode; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e15c29e08d0c1353; sourceId := "capi_e15c29e08d0c1353"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\set_quirks_mode, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_e15c29e08d0c1353, sourceId := "capi_e15c29e08d0c1353", context := context, owner := owner, lifetime := lifetime)
         ---
         set_title:
             @C99Signatures_netsurf_extra_libdom\Callbacks\set_title: target
@@ -1725,7 +1725,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\set_title; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_dfa0c6e4e9f09d2c; sourceId := "capi_dfa0c6e4e9f09d2c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\set_title, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_dfa0c6e4e9f09d2c, sourceId := "capi_dfa0c6e4e9f09d2c", context := context, owner := owner, lifetime := lifetime)
         ---
         write:
             @C99Signatures_netsurf_extra_libdom\Callbacks\write: target
@@ -1736,7 +1736,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\write; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d28a60481626a5f2; sourceId := "capi_d28a60481626a5f2"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\write, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_d28a60481626a5f2, sourceId := "capi_d28a60481626a5f2", context := context, owner := owner, lifetime := lifetime)
         ---
         writeln:
             @C99Signatures_netsurf_extra_libdom\Callbacks\writeln: target
@@ -1747,7 +1747,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\writeln; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_197133e28a2b8ed3; sourceId := "capi_197133e28a2b8ed3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libdom\Callbacks\writeln, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_197133e28a2b8ed3, sourceId := "capi_197133e28a2b8ed3", context := context, owner := owner, lifetime := lifetime)
     ---
     Frames:
         dom_msg:
@@ -1759,7 +1759,7 @@ C99CallbackAdapters_netsurf_extra_libdom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c1ffbb46f3a07eda; sourceId := "capi_c1ffbb46f3a07eda"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureFrameCallbackBuild\make(target := target, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libdom\capi_c1ffbb46f3a07eda, sourceId := "capi_c1ffbb46f3a07eda", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_netsurf_extra_libdom:
     Callbacks:

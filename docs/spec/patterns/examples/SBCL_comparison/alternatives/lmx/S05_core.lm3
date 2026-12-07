@@ -13,8 +13,8 @@ Example:
     run:
         throws: copy(@FxThrows\predicate)
         Probe\calls := 0
-        int: a any(items; @Probe\Test\run)
+        int: a any(items, @Probe\Test\run)
         int: ac Probe\calls
         Probe\calls := 0
-        int: b all(items; @Probe\Test\run)
+        int: b all(items, @Probe\Test\run)
         return: (a; ac; b; Probe\calls)

@@ -20622,14 +20622,15 @@ C99Native_platform_extra_sdl3:
             []char: resolution "retained_declaration"
             []char: return_source "void *"
             size_t: line 2505
+            Aliases:
+                []char: item0 "lmx_platform_extra_sdl3_readonly_void_5af3955e71"
             Conditions:
                 []char: item0 "ifndef SDL_stdinc_h_"
             Targets:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument dst: compound C declarator needs source resolution"
-                []char: item1 "argument src: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_1babe0bd421fc5cb:
             []char: symbol "SDL_memmove"
             []char: header "SDL3/SDL_stdinc.h"
@@ -20640,14 +20641,15 @@ C99Native_platform_extra_sdl3:
             []char: resolution "retained_declaration"
             []char: return_source "void *"
             size_t: line 2561
+            Aliases:
+                []char: item0 "lmx_platform_extra_sdl3_readonly_void_5af3955e71"
             Conditions:
                 []char: item0 "ifndef SDL_stdinc_h_"
             Targets:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument dst: compound C declarator needs source resolution"
-                []char: item1 "argument src: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_b0c24590daabf4da:
             []char: symbol "SDL_memset"
             []char: header "SDL3/SDL_stdinc.h"
@@ -20664,7 +20666,7 @@ C99Native_platform_extra_sdl3:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument dst: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_12d4447e44a29330:
             []char: symbol "SDL_memset4"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21085,7 +21087,7 @@ C99Native_platform_extra_sdl3:
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
                 []char: item0 "variadic arguments require a finite typed specialization"
-                []char: item1 "argument text: compound C declarator needs source resolution"
+                []char: item1 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_7cd9ed001749fd0e:
             []char: symbol "SDL_sqrt"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21255,7 +21257,7 @@ C99Native_platform_extra_sdl3:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument dst: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_6bfecf8331e20cb2:
             []char: symbol "SDL_strlcpy"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21274,7 +21276,7 @@ C99Native_platform_extra_sdl3:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument dst: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_5e6e3e983070e685:
             []char: symbol "SDL_strlen"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21600,7 +21602,7 @@ C99Native_platform_extra_sdl3:
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
                 []char: item0 "variadic arguments require a finite typed specialization"
-                []char: item1 "argument text: compound C declarator needs source resolution"
+                []char: item1 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_256735740e1c4b47:
             []char: symbol "SDL_tan"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21776,7 +21778,7 @@ C99Native_platform_extra_sdl3:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument dst: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_f6833a187aa35088:
             []char: symbol "SDL_utf8strlen"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21846,7 +21848,7 @@ C99Native_platform_extra_sdl3:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument text: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_d7b793038ed1152f:
             []char: symbol "SDL_vsscanf"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21883,7 +21885,7 @@ C99Native_platform_extra_sdl3:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument text: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_616a127f38ad2fd3:
             []char: symbol "SDL_wcscasecmp"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21953,7 +21955,7 @@ C99Native_platform_extra_sdl3:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument dst: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_5a93a0f7c9fda842:
             []char: symbol "SDL_wcslcpy"
             []char: header "SDL3/SDL_stdinc.h"
@@ -21972,7 +21974,7 @@ C99Native_platform_extra_sdl3:
                 []char: item0 "LMX::sdl3"
                 []char: item1 "SDL3::SDL3-static"
             Requirements:
-                []char: item0 "argument dst: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_f96eeef53aa2484b:
             []char: symbol "SDL_wcslen"
             []char: header "SDL3/SDL_stdinc.h"

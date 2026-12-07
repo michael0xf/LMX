@@ -111,8 +111,8 @@ SignatureProbe:
     return: int
     run:
         @PairOperation: selected @Candidate\encode
-        int: first selected(a := 2; b := 7)
-        int: second Candidate\encode(a := 2; b := 7)
+        int: first selected(a := 2, b := 7)
+        int: second Candidate\encode(a := 2, b := 7)
         return: first * 100 + second
 ```
 
@@ -134,7 +134,7 @@ SignatureProbe:
     return: int
     run:
         @PairOperation: selected @Candidate\encode
-        return: selected(a := 2; b := 7) * 100 + Candidate\encode(a := 2; b := 7)
+        return: selected(a := 2, b := 7) * 100 + Candidate\encode(a := 2, b := 7)
 ```
 
 [Полный исходник](examples/haskell_comparision/source/lmx/H02.lm3). 216 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
@@ -207,14 +207,14 @@ CapturePrototype:
         int: second
         return: int
         apply:
-            return: node\binary(node\saved; second)
+            return: node\binary(node\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance (merge(@CapturePrototype; ()))
+        @: instance (merge(@CapturePrototype, ()))
         @: owner parent(@instance\inputs)
         owner\saved := first
         owner\binary := binary
@@ -230,13 +230,13 @@ Addition:
 ClosureProbe:
     return: int
     run:
-        @: add5 Curry\capture(@Addition\add; 5)
-        @: add100 Curry\capture(@Addition\add; 100)
+        @: add5 Curry\capture(@Addition\add, 5)
+        @: add100 Curry\capture(@Addition\add, 100)
         int: saved 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H03.lm3). 504 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H03.lm3). 503 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -252,8 +252,8 @@ ClosureProbe:
     return: int
     run:
         throws: copy(@partial\throws)
-        @: add5 partial(@Addition\add; (5))
-        @: add100 partial(@Addition\add; (100))
+        @: add5 partial(@Addition\add, (5))
+        @: add100 partial(@Addition\add, (100))
         int: saved 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
@@ -300,7 +300,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 504 | 31 |
+| LMX — процедурный | 503 | 31 |
 | LMX — функциональный | 242 | 14 |
 | Haskell | 137 | 7 |
 
@@ -327,11 +327,11 @@ DefaultProbe:
     return: int
     run:
         int: y 100
-        @: fiveContext (merge(@Addition; (int: y 5)))
+        @: fiveContext (merge(@Addition, (int: y 5)))
         @: add5 fiveContext\add
         int: first add5(1)
-        int: second add5(1; y := 25)
-        int: third add5(1; y := 0)
+        int: second add5(1, y := 25)
+        int: third add5(1, y := 0)
         int: fourth add5(1)
         return: first * 1000000 + second * 10000 + third * 100 + fourth
 ```
@@ -352,9 +352,9 @@ DefaultProbe:
     return: int
     run:
         int: y 100
-        @: fiveContext (merge(@Addition; (int: y 5)))
+        @: fiveContext (merge(@Addition, (int: y 5)))
         @: add5 fiveContext\add
-        return: add5(1) * 1000000 + add5(1; y := 25) * 10000 + add5(1; y := 0) * 100 + add5(1)
+        return: add5(1) * 1000000 + add5(1, y := 25) * 10000 + add5(1, y := 0) * 100 + add5(1)
 ```
 
 [Полный исходник](examples/haskell_comparision/source/lmx/H04.lm3). 206 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
@@ -427,7 +427,7 @@ Source:
 BindingProbe:
     return: int
     run:
-        @: copied (merge(@Source; ()))
+        @: copied (merge(@Source, ()))
         Source\dynamic\y := 8
         int: y 25
         int: a copied\methods\contextual(1)
@@ -454,7 +454,7 @@ Source:
 BindingProbe:
     return: int
     run:
-        @: copied (merge(@Source; ()))
+        @: copied (merge(@Source, ()))
         Source\dynamic\y := 8
         int: y 25
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)
@@ -914,7 +914,7 @@ RecordPatch:
 MergeProbe:
     return: int
     run:
-        @: result (merge(@RecordModel; @RecordPatch))
+        @: result (merge(@RecordModel, @RecordPatch))
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 
@@ -934,7 +934,7 @@ RecordPatch:
 MergeProbe:
     return: int
     run:
-        @: result derive(@RecordModel; @RecordPatch)
+        @: result derive(@RecordModel, @RecordPatch)
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 
@@ -1088,7 +1088,7 @@ ImportProbe:
         import: Provider
         int: value 99
         int: original read()
-        @: copied (merge(@Provider; ()))
+        @: copied (merge(@Provider, ()))
         @: copiedOwner parent(@copied\read)
         copiedOwner\value := 12
         return: original * 100 + copied\read()
@@ -1283,7 +1283,7 @@ SharedPair:
 SharingProbe:
     return: int
     run:
-        @: copied (merge(@SharedPair; ()))
+        @: copied (merge(@SharedPair, ()))
         copied\left\value := 21
         return: copied\right\value * 100 + SharedValue\value
 ```
@@ -1364,7 +1364,7 @@ CycleProbe:
     return: int
     run:
         Ring\self := @Ring
-        @: copied (merge(@Ring; ()))
+        @: copied (merge(@Ring, ()))
         copied\self\value := 8
         return: copied\self\value * 10 + Ring\value
 ```
@@ -1718,10 +1718,10 @@ TicketCode:
     return: int
     accepts:
         throws: copy(@matches\throws)
-        return: matches(byteText(candidate); (within("A"; "Z") times 2) then "-" then (asciiDigit times 2))
+        return: matches(byteText(candidate), (within("A" "Z") times 2) then "-" then (asciiDigit times 2))
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/V02.lm3). 161 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/haskell_comparision/source/lmx/V02.lm3). 160 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1764,7 +1764,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
 | LMX — процедурный | 226 | 19 |
-| LMX — функциональный | 161 | 6 |
+| LMX — функциональный | 160 | 6 |
 | Haskell | 146 | 7 |
 
 <a id="v03"></a>
@@ -1800,7 +1800,7 @@ SamplingCheck:
         return: 7
     check:
         node\calls := 0
-        int: result candidate(gain := 4; read := fixedRead)
+        int: result candidate(gain := 4, read := fixedRead)
         if: result != 28
             return: 0
         return: node\calls = 1
@@ -1832,7 +1832,7 @@ SamplingCheck:
         return: 7
     check:
         node\calls := 0
-        int: result candidate(gain := 4; read := fixedRead)
+        int: result candidate(gain := 4, read := fixedRead)
         return: result = 28 && node\calls = 1
 ```
 
@@ -2025,8 +2025,8 @@ Commissioning:
         int: seen candidate\observe()
         return: ack = 1 && seen = command
     check:
-        int: on cycle(candidate := candidate; command := 1)
-        int: off cycle(candidate := candidate; command := 0)
+        int: on cycle(candidate := candidate, command := 1)
+        int: off cycle(candidate := candidate, command := 0)
         return: on && off
 ```
 
@@ -2779,7 +2779,7 @@ Message — изолированный граф с владением. Испо�
 | --- | --- | --- |
 | Ссылка на callable, `apply`, смена стратегии | H01–H02 | B-09–B-12, T02, P02 |
 | `makeAdder`, `partial` или CODE-ссылка в явно сохранённом DATA | H03 | G12, P03 |
-| Default и явный `add5(1; y := 25)` | H04 | B-01 |
+| Default и явный `add5(1, y := 25)` | H04 | B-01 |
 | Принимающее динамическое имя и явный лексический путь | H05, H08 | B-02–B-06 |
 | Композиция функций | H06 | P06, P08, P18 |
 | Выражение, значение, отложенность, повтор эффектов | H07 | OP03–OP05, OP10–OP12 |
@@ -2874,7 +2874,7 @@ runghc examples/haskell_comparision/Analogies.hs
 **Ожидается:** SignatureProbe\run() → 2772 (27 и72).
 
 
-Конструктор `->` принимает полные TYPE-токены в едином порядке: входы, затем результат. Обычная форма — `` `->`(T0; T1; R) ``, общая операндная — `T0 -> T1 R`; `` `->`(R) `` описывает отсутствие входов. Это не прежнее размещение результата слева. Построенные публичные метки `p0/p1` отображаются на реальные позиции кандидата; тип токена как записи не превращает описываемый им вход в int. Отражение уже существующего callable выполняет `signature(operation := F)`.
+Конструктор `->` принимает полные TYPE-токены в едином порядке: входы, затем результат. Обычная форма — `` `->`(T0 T1 R) ``, общая операндная — `T0 -> T1 R`; `` `->`(R) `` описывает отсутствие входов. Это не прежнее размещение результата слева. Построенные публичные метки `p0/p1` отображаются на реальные позиции кандидата; тип токена как записи не превращает описываемый им вход в int. Отражение уже существующего callable выполняет `signature(operation := F)`.
 
 Бинарный оператор связывает одно левое и одно правое вхождение. В `(a b) op (c d)` каждая сторона остаётся отдельной группой, которую метод читает по своему контракту. Массив `S` внутри выражения сохраняет свою границу: `1 + 2 + S + 4` группируется как `1 + 2 + (содержимое S) + 4`. При `S1: 3` и `S2: 5` запись `1 + 2 + S1 S2 + 4` содержит два Expression и даёт LMX-группу `(6 9)`. Любая группа — тоже LMX: структура и массив. При вычислении Expression runtime снимает одноэлементные оболочки: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. В графе все структуры сохраняются как написано; в нём ничего не раскрывается. Группировка не исполняет невостребованные аргументы и не повторяет эффекты; потребитель выбирает чтение значения, места или исходной формы. DATA целевого метода определено до связывания аргументов. [Общий алгоритм](../EXPRESSION_GROUPING.md).
 
@@ -2911,7 +2911,7 @@ runghc examples/haskell_comparision/Analogies.hs
 
 **Ожидается:** DefaultProbe\run() → 6260106 (6,26,1,6).
 
-**Связь двух форм.** Обе текущие записи сохраняют прямой merge: процедурная явно хранит результаты четырёх вызовов, функциональная сразу собирает их в возвращаемое значение. `bindFields(@Addition\add; (int: y 5))` — дополнительный общий способ объединить создание копии и выбор метода; для пояснения этой замены третья копия всей программы не нужна.
+**Связь двух форм.** Обе текущие записи сохраняют прямой merge: процедурная явно хранит результаты четырёх вызовов, функциональная сразу собирает их в возвращаемое значение. `bindFields(@Addition\add, (int: y 5))` — дополнительный общий способ объединить создание копии и выбор метода; для пояснения этой замены третья копия всей программы не нужна.
 
 **Граница сравнения.** Обычный merge создаёт копию с готовым y=5; явные y=25 и y=0 заменяют default только в соответствующем вызове. Имена, четыре вызова и результат сохранены; тонкий bindFields описан одной заменой, без повторной программы.
 
@@ -2925,7 +2925,7 @@ runghc examples/haskell_comparision/Analogies.hs
 
 На свежем источнике результат — **2606**: `contextual(1)` получает `25` через видимое принимающее объявление `dynamic: int: y`, а `lexical(1)` читает скопированное `5` по явному пути владельца. Оригинальный `Source\dynamic\y` уже содержит `8`. `copy` сохраняет написанное разрешение принимающего имени; `merge` использует те же обычные правила.
 
-В H05 объявление `y` находится в `Source`, выше непосредственного DATA `methods`; в самом `methods` формалом остаётся `x`. Поэтому `contextual(1; y := 25)` не является допустимой именованной передачей формала этого метода. Причина — место объявления, а не отсутствие у `dynamic` статуса полноценной декларации. Перенос `dynamic: y` в непосредственный parent/DATA сделал бы `y` обычным формальным аргументом с вычисляемым типом. В показанном варианте выполняется чтение: `BindingProbe` объявляет обычное `int: y 25`, без модификатора на стороне источника. `lexical` получает фактического владельца через `parent()` и читает `owner\dynamic\y`.
+В H05 объявление `y` находится в `Source`, выше непосредственного DATA `methods`; в самом `methods` формалом остаётся `x`. Поэтому `contextual(1, y := 25)` не является допустимой именованной передачей формала этого метода. Причина — место объявления, а не отсутствие у `dynamic` статуса полноценной декларации. Перенос `dynamic: y` в непосредственный parent/DATA сделал бы `y` обычным формальным аргументом с вычисляемым типом. В показанном варианте выполняется чтение: `BindingProbe` объявляет обычное `int: y 25`, без модификатора на стороне источника. `lexical` получает фактического владельца через `parent()` и читает `owner\dynamic\y`.
 
 Удобная Haskell-модель такого динамического источника — явно передаваемое окружение `Env -> Int -> Int`; для лексического варианта — функция, созданная с конкретным `Env`. Это способ представить зависимость, а не утверждение, что Haskell сам использует неявное динамическое связывание. [Основание](../LMX_semantics.en.md#binding-caller-place).
 
@@ -2942,7 +2942,7 @@ runghc examples/haskell_comparision/Analogies.hs
 **Ожидается:** CompositionProbe\run() → 910 (9 и10). Журнал эффектов: twice,next,next,twice.
 
 
-`compose(outer := second; inner := first)` создаёт callable, сохраняя реальные входные договоры first и точный результат second. Построение не исполняет стадии; промежуточные типы могут различаться. `pipe(value; stages)` и его операндная форма `value pipe first second` выполняют другой договор: передают уже заданное значение через стадии и возвращают фактический конечный результат. `pipe` больше не является именем фабрики композиции. Эти общие реализации показаны отдельно от двух компактных клиентов H06.
+`compose(outer := second, inner := first)` создаёт callable, сохраняя реальные входные договоры first и точный результат second. Построение не исполняет стадии; промежуточные типы могут различаться. `pipe(value stages)` и его операндная форма `value pipe first second` выполняют другой договор: передают уже заданное значение через стадии и возвращают фактический конечный результат. `pipe` больше не является именем фабрики композиции. Эти общие реализации показаны отдельно от двух компактных клиентов H06.
 
 [Отдельное сравнение реализаций](examples/library_comparisons/h06_pipe_comparision.md).
 
@@ -3022,7 +3022,7 @@ Haskell выражает обновление заранее известной 
 
 Если затем приложение явно переназначит ссылку на `result`, оно будет использовать новую ветвь. Независимо сохранённая другая копия автоматически не обновится. «Изменение структуры» и «глобальная синхронизация всех когда-либо созданных копий» — разные обязательства.
 
-**Связь двух форм.** `derive(@RecordModel; @RecordPatch)` и `(merge(@RecordModel; @RecordPatch))` выражают одну композицию. Обе полные клиентские записи и их отдельные размеры опубликованы в R01; справочное тело общего helper хранится один раз.
+**Связь двух форм.** `derive(@RecordModel, @RecordPatch)` и `(merge(@RecordModel, @RecordPatch))` выражают одну композицию. Обе полные клиентские записи и их отдельные размеры опубликованы в R01; справочное тело общего helper хранится один раз.
 
 [Отдельное сравнение реализаций](examples/library_comparisons/r01_derive_comparision.md).
 
@@ -3063,7 +3063,7 @@ Haskell-ближайший аналог позиционного обмена �
 ### Пояснения к R03
 
 
-Ожидается **712**. `import` открывает исходный read с его фактическим родителем Provider; готовое собственное значение 7 не вытесняется вызывающим 99. Независимый граф создаётся через `merge(@Provider; ())`. Для записи выбран настоящий DATA метода: `parent(@copied\read)`. У этого нового владельца value становится 12, а Provider.value остаётся 7.
+Ожидается **712**. `import` открывает исходный read с его фактическим родителем Provider; готовое собственное значение 7 не вытесняется вызывающим 99. Независимый граф создаётся через `merge(@Provider, ())`. Для записи выбран настоящий DATA метода: `parent(@copied\read)`. У этого нового владельца value становится 12, а Provider.value остаётся 7.
 
 | Операция | Результат и владелец метода |
 | --- | --- |
@@ -3077,9 +3077,9 @@ Haskell-ближайший аналог позиционного обмена �
 
 Три дополнительных проверки:
 
-1. `Struct: merge(@A; @B)` объединяет только `A` и `B`. Уже написанное `Struct.x` не становится модельным слотом операции.
+1. `Struct: merge(@A, @B)` объединяет только `A` и `B`. Уже написанное `Struct.x` не становится модельным слотом операции.
 2. Два самостоятельных merge имеют отдельные карты копирования. Приём второго потока не сливает его с накопленным DATA: повторное имя переменной одного уровня запрещено, одноимённые структуры остаются отдельными вхождениями с явным индексом.
-3. `f(import(@A; @B))` отдаёт поток `f`; побочного дополнительного импорта в caller нет. `Producer()` внутри источников исполняется при потреблении по обычному CODE-контракту и в DATA, и в CODE. Построение P0 его не исполняет.
+3. `f(import(@A, @B))` отдаёт поток `f`; побочного дополнительного импорта в caller нет. `Producer()` внутри источников исполняется при потреблении по обычному CODE-контракту и в DATA, и в CODE. Построение P0 его не исполняет.
 
 Основание: [import](../LMX_semantics.en.md#import-receiver) и [композиция](../LMX_semantics.en.md#composition).
 
@@ -3203,7 +3203,7 @@ Haskell-эквивалент проверки приведён в [полном 
 | `SamplingCheck\check(candidate := Measurement\biased)` | 0 | 1 |
 | `SamplingCheck\check(candidate := Measurement\readsTwice)` | 0 | 2 |
 
-Выполняется настоящий кандидат. Checker передаёт оба actual явно: `candidate(gain := 4; read := fixedRead)`. Подменяется зависимость `read`, а проверяемый алгоритм исполняется без замены. Для этой задачи не требуется динамическое связывание; счётчик mock находится в явно доступном лексическом состоянии.
+Выполняется настоящий кандидат. Checker передаёт оба actual явно: `candidate(gain := 4, read := fixedRead)`. Подменяется зависимость `read`, а проверяемый алгоритм исполняется без замены. Для этой задачи не требуется динамическое связывание; счётчик mock находится в явно доступном лексическом состоянии.
 
 Последний кандидат специально возвращает правильное число `28`, но делает два чтения. Проверка только результата пропустила бы дефект. Haskell-аналог — параметр `readSample :: IO Int` у `sample`, с тестовым действием, которое возвращает `7` и увеличивает `IORef`. Подмена зависимости не требует отдельного языка тестов ни в одном варианте.
 
@@ -3233,7 +3233,7 @@ Haskell можно дать явный результат `Either Failure Int` �
 Из обсуждения автомобиля берём одну законченно определённую процедуру: включить индикатор, прочитать обратную связь, выключить, снова прочитать. ACK команды и состояние датчика проверяются отдельно.
 
 
-Для каждой строки стенд создаёт свежую копию `device = (merge(@Indicator; (int: fault F)))`, подставляя конкретное значение `F`, и вызывает `Commissioning\check(candidate := device)`. Это запись подготовки стенда; присваивание без объявления новой переменной не предлагается.
+Для каждой строки стенд создаёт свежую копию `device = (merge(@Indicator, (int: fault F)))`, подставляя конкретное значение `F`, и вызывает `Commissioning\check(candidate := device)`. Это запись подготовки стенда; присваивание без объявления новой переменной не предлагается.
 
 Счётчики `writes`, `reads`, `trace` и конечные `commanded/sensed` стенд наблюдает у фактического скопированного владельца `parent(device\set)`; `parent(device\observe)` должен указывать на того же владельца. Внешний группирующий контейнер `device` имеет собственные ячейки, поэтому чтение `device\writes` само по себе не заменяет наблюдение состояния, которое меняет `node\writes` в методе. Это следует из [контракта копирования](../LMX_semantics.en.md#composition).
 

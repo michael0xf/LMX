@@ -4,19 +4,21 @@ Pinned source version: `v1.5.1`. License: BSD-3-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_cafc2c3b84540eff"></a>
 ## `c99_snprintf`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
+| `size` | `size_t` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 __inline int c99_snprintf ( char * str , size_t size , const char * format , ... )
@@ -24,7 +26,7 @@ __inline int c99_snprintf ( char * str , size_t size , const char * format , ...
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `c99_snprintf`:** variadic arguments require a finite typed specialization
 
 Source: [win32.h:38](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L38)
 
@@ -36,12 +38,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `ap` | `va_list` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
+| `size` | `size_t` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va_list ap )
@@ -49,10 +51,10 @@ __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c99_vsnprintf`](../db.lm2#L15901):**
 
 ```lm2
-db\redis\hiredis\c99_vsnprintf(str := input_str; size := input_size; format := input_format; ap := input_ap)
+db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,11 +69,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `dict *` | Parameter of the source C declaration. |
-| `key` | `void *` | Parameter of the source C declaration. |
-| `val` | `void *` | Parameter of the source C declaration. |
+| `ht` | `@c.dict` | — |
+| `key` | `@` | — |
+| `val` | `@` | — |
 
 ```c
 static int dictAdd ( dict * ht , void * key , void * val )
@@ -81,10 +83,10 @@ Add an element to the target hash table
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dictAdd`](../db.lm2#L15248):**
 
 ```lm2
-db\redis\hiredis\dictAdd(ht := input_ht; key := input_key; val := input_val)
+db\redis\hiredis\dictAdd(input_ht input_key input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,10 +99,10 @@ Source: [dict.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `dictType *` | Parameter of the source C declaration. |
-| `privDataPtr` | `void *` | Parameter of the source C declaration. |
+| `type` | `@c.dictType` | — |
+| `privDataPtr` | `@` | — |
 
 ```c
 static dict * dictCreate ( dictType * type , void * privDataPtr )
@@ -110,10 +112,10 @@ Create a new hash table
 
 **Native result:** `dict *`.
 
-**Call shape:**
+**Call shape [`dictCreate`](../db.lm2#L15196):**
 
 ```lm2
-db\redis\hiredis\dictCreate(type := input_type; privDataPtr := input_privDataPtr)
+db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +128,10 @@ Source: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `dict *` | Parameter of the source C declaration. |
-| `key` | `const void *` | Parameter of the source C declaration. |
+| `ht` | `@c.dict` | — |
+| `key` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
 
 ```c
 static int dictDelete ( dict * ht , const void * key )
@@ -139,10 +141,10 @@ Search and remove an element
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dictDelete`](../db.lm2#L15209):**
 
 ```lm2
-db\redis\hiredis\dictDelete(ht := input_ht; key := input_key)
+db\redis\hiredis\dictDelete(input_ht input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +157,10 @@ Source: [dict.c:193](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `dict *` | Parameter of the source C declaration. |
-| `size` | `unsigned long` | Parameter of the source C declaration. |
+| `ht` | `@c.dict` | — |
+| `size` | `c.lmx_databases_hiredis_unsigned_long_982b1b0038` | — |
 
 ```c
 static int dictExpand ( dict * ht , unsigned long size )
@@ -168,10 +170,10 @@ Expand or create the hashtable
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dictExpand`](../db.lm2#L15233):**
 
 ```lm2
-db\redis\hiredis\dictExpand(ht := input_ht; size := input_size)
+db\redis\hiredis\dictExpand(input_ht input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +186,10 @@ Source: [dict.c:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `dict *` | Parameter of the source C declaration. |
-| `key` | `const void *` | Parameter of the source C declaration. |
+| `ht` | `@c.dict` | — |
+| `key` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
 
 ```c
 static dictEntry * dictFind ( dict * ht , const void * key )
@@ -195,10 +197,10 @@ static dictEntry * dictFind ( dict * ht , const void * key )
 
 **Native result:** `dictEntry *`.
 
-**Call shape:**
+**Call shape [`dictFind`](../db.lm2#L15220):**
 
 ```lm2
-db\redis\hiredis\dictFind(ht := input_ht; key := input_key)
+db\redis\hiredis\dictFind(input_ht input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,10 +215,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_databases_hiredis_readonly_unsigned_char_3fa485b21f` | — |
+| `len` | `int` | — |
 
 ```c
 static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
@@ -229,10 +231,10 @@ I tested a few and this was the best.
 
 **Native result:** `unsigned int`.
 
-**Call shape:**
+**Call shape [`dictGenHashFunction`](../db.lm2#L14744):**
 
 ```lm2
-db\redis\hiredis\dictGenHashFunction(buf := input_buf; len := input_len)
+db\redis\hiredis\dictGenHashFunction(input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +247,10 @@ Source: [dict.c:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `dictIterator *` | Parameter of the source C declaration. |
-| `ht` | `dict *` | Parameter of the source C declaration. |
+| `iter` | `@c.dictIterator` | — |
+| `ht` | `@c.dict` | — |
 
 ```c
 static void dictInitIterator ( dictIterator * iter , dict * ht )
@@ -256,10 +258,10 @@ static void dictInitIterator ( dictIterator * iter , dict * ht )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dictInitIterator`](../db.lm2#L15183):**
 
 ```lm2
-db\redis\hiredis\dictInitIterator(iter := input_iter; ht := input_ht)
+db\redis\hiredis\dictInitIterator(input_iter input_ht)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,9 +276,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `dictIterator *` | Parameter of the source C declaration. |
+| `iter` | `@c.dictIterator` | — |
 
 ```c
 static dictEntry * dictNext ( dictIterator * iter )
@@ -284,10 +286,10 @@ static dictEntry * dictNext ( dictIterator * iter )
 
 **Native result:** `dictEntry *`.
 
-**Call shape:**
+**Call shape [`dictNext`](../db.lm2#L16547):**
 
 ```lm2
-db\redis\hiredis\dictNext(iter := input_iter)
+db\redis\hiredis\dictNext(input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,9 +304,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `dict *` | Parameter of the source C declaration. |
+| `ht` | `@c.dict` | — |
 
 ```c
 static void dictRelease ( dict * ht )
@@ -314,10 +316,10 @@ Clear & Release the hash table
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dictRelease`](../db.lm2#L16537):**
 
 ```lm2
-db\redis\hiredis\dictRelease(ht := input_ht)
+db\redis\hiredis\dictRelease(input_ht)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,11 +332,11 @@ Source: [dict.c:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `dict *` | Parameter of the source C declaration. |
-| `key` | `void *` | Parameter of the source C declaration. |
-| `val` | `void *` | Parameter of the source C declaration. |
+| `ht` | `@c.dict` | — |
+| `key` | `@` | — |
+| `val` | `@` | — |
 
 ```c
 static int dictReplace ( dict * ht , void * key , void * val )
@@ -344,10 +346,10 @@ Add an element, discarding the old if the key already exists. Return 1 if the ke
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dictReplace`](../db.lm2#L15257):**
 
 ```lm2
-db\redis\hiredis\dictReplace(ht := input_ht; key := input_key; val := input_val)
+db\redis\hiredis\dictReplace(input_ht input_key input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,11 +362,11 @@ Source: [dict.c:165](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const char *` | Parameter of the source C declaration. |
-| `end` | `const char *` | Parameter of the source C declaration. |
-| `out` | `double *` | Parameter of the source C declaration. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@double` | — |
 
 ```c
 ffc_result ffc_from_chars_double ( const char * start , const char * end , double * out )
@@ -374,10 +376,10 @@ When included from a FFC_IMPL translation unit, the critical-path API functions 
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_from_chars_double`](../db.lm2#L14549):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_double(start := input_start; end := input_end; out := input_out)
+db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,12 +392,12 @@ Source: [ffc.h:239](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const char *` | Parameter of the source C declaration. |
-| `end` | `const char *` | Parameter of the source C declaration. |
-| `out` | `double *` | Parameter of the source C declaration. |
-| `options` | `ffc_parse_options` | Parameter of the source C declaration. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@double` | — |
+| `options` | `c.ffc_parse_options` | — |
 
 ```c
 ffc_result ffc_from_chars_double_options ( const char * start , const char * end , double * out , ffc_parse_options options )
@@ -403,10 +405,10 @@ ffc_result ffc_from_chars_double_options ( const char * start , const char * end
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_from_chars_double_options`](../db.lm2#L14519):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_double_options(start := input_start; end := input_end; out := input_out; options := input_options)
+db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,11 +423,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const char *` | Parameter of the source C declaration. |
-| `end` | `const char *` | Parameter of the source C declaration. |
-| `out` | `float *` | Parameter of the source C declaration. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@float` | — |
 
 ```c
 ffc_result ffc_from_chars_float ( const char * start , const char * end , float * out )
@@ -433,10 +435,10 @@ ffc_result ffc_from_chars_float ( const char * start , const char * end , float 
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_from_chars_float`](../db.lm2#L14533):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_float(start := input_start; end := input_end; out := input_out)
+db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -451,12 +453,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const char *` | Parameter of the source C declaration. |
-| `end` | `const char *` | Parameter of the source C declaration. |
-| `out` | `float *` | Parameter of the source C declaration. |
-| `options` | `ffc_parse_options` | Parameter of the source C declaration. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@float` | — |
+| `options` | `c.ffc_parse_options` | — |
 
 ```c
 ffc_result ffc_from_chars_float_options ( const char * start , const char * end , float * out , ffc_parse_options options )
@@ -464,10 +466,10 @@ ffc_result ffc_from_chars_float_options ( const char * start , const char * end 
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_from_chars_float_options`](../db.lm2#L14600):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_float_options(start := input_start; end := input_end; out := input_out; options := input_options)
+db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -482,11 +484,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `out` | `double *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@double` | — |
 
 ```c
 ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
@@ -494,10 +496,10 @@ ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_parse_double`](../db.lm2#L16122):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_double(len := input_len; input := input_input; out := input_out)
+db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,11 +514,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `outcome` | `ffc_outcome *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome * outcome )
@@ -526,10 +528,10 @@ A simplified API; the result will be 0.0 on error, not uninitialized. If outcome
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`ffc_parse_double_simple`](../db.lm2#L16093):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_double_simple(len := input_len; input := input_input; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,11 +544,11 @@ Source: [ffc.h:206](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `out` | `float *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@float` | — |
 
 ```c
 ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
@@ -554,10 +556,10 @@ ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_parse_float`](../db.lm2#L16136):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_float(len := input_len; s := input_s; out := input_out)
+db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -572,11 +574,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `outcome` | `ffc_outcome *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outcome )
@@ -586,10 +588,10 @@ A simplified API; the result will be 0.0 on error, not uninitialized. If outcome
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`ffc_parse_float_simple`](../db.lm2#L16108):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_float_simple(len := input_len; s := input_s; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,12 +604,12 @@ Source: [ffc.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
-| `out` | `int32_t *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `out` | `@c.int32_t` | — |
 
 ```c
 ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t * out )
@@ -615,10 +617,10 @@ ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t 
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_parse_i32`](../db.lm2#L16029):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i32(len := input_len; input := input_input; base := input_base; out := input_out)
+db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -633,12 +635,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
-| `outcome` | `ffc_outcome *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -646,10 +648,10 @@ int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`ffc_parse_i32_simple`](../db.lm2#L15966):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i32_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -664,12 +666,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
-| `out` | `int64_t *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t * out )
@@ -677,10 +679,10 @@ ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t 
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_parse_i64`](../db.lm2#L16045):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i64(len := input_len; input := input_input; base := input_base; out := input_out)
+db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -695,12 +697,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
-| `outcome` | `ffc_outcome *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -710,10 +712,10 @@ A simplified API; the result will be 0 on error, not uninitialized. If outcome i
 
 **Native result:** `int64_t`.
 
-**Call shape:**
+**Call shape [`ffc_parse_i64_simple`](../db.lm2#L15983):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i64_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -726,11 +728,11 @@ Source: [ffc.h:271](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const char *` | Parameter of the source C declaration. |
-| `end` | `const char *` | Parameter of the source C declaration. |
-| `out` | `ffc_json_number *` | Parameter of the source C declaration. |
+| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `out` | `@c.ffc_json_number` | — |
 
 ```c
 ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_json_number * out )
@@ -738,10 +740,10 @@ ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_j
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_parse_json_number`](../db.lm2#L14584):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_json_number(start := input_start; end := input_end; out := input_out)
+db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -766,7 +768,7 @@ section: parse
 
 **Native result:** `ffc_parse_options`.
 
-**Call shape:**
+**Call shape [`ffc_parse_options_default`](../db.lm2#L16146):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_options_default()
@@ -782,12 +784,12 @@ Source: [ffc.h:1224](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
-| `out` | `uint32_t *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `out` | `@c.uint32_t` | — |
 
 ```c
 ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t * out )
@@ -795,10 +797,10 @@ ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_parse_u32`](../db.lm2#L16061):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u32(len := input_len; input := input_input; base := input_base; out := input_out)
+db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,12 +815,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
-| `outcome` | `ffc_outcome *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -826,10 +828,10 @@ uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`ffc_parse_u32_simple`](../db.lm2#L15998):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u32_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,12 +846,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
-| `out` | `uint64_t *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `out` | `@c.uint64_t` | — |
 
 ```c
 ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t * out )
@@ -857,10 +859,10 @@ ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t
 
 **Native result:** `ffc_result`.
 
-**Call shape:**
+**Call shape [`ffc_parse_u64`](../db.lm2#L16077):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u64(len := input_len; input := input_input; base := input_base; out := input_out)
+db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,12 +877,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `input` | `const char *` | Parameter of the source C declaration. |
-| `base` | `int` | Parameter of the source C declaration. |
-| `outcome` | `ffc_outcome *` | Parameter of the source C declaration. |
+| `len` | `size_t` | — |
+| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `base` | `int` | — |
+| `outcome` | `@c.ffc_outcome` | — |
 
 ```c
 uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -888,10 +890,10 @@ uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`ffc_parse_u64_simple`](../db.lm2#L16013):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u64_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -906,9 +908,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `redisRunLoop` | `RedisRunLoop *` | Parameter of the source C declaration. |
+| `redisRunLoop` | `@c.RedisRunLoop` | — |
 
 ```c
 static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
@@ -916,10 +918,10 @@ static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`freeRedisRunLoop`](../db.lm2#L16527):**
 
 ```lm2
-db\redis\hiredis\freeRedisRunLoop(redisRunLoop := input_redisRunLoop)
+db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -934,9 +936,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reply` | `void *` | Parameter of the source C declaration. |
+| `reply` | `@` | — |
 
 ```c
 void freeReplyObject ( void * reply )
@@ -968,10 +970,10 @@ free(argv);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape:**
+**Call shape [`freeReplyObject`](../db.lm2#L16471):**
 
 ```lm2
-db\redis\hiredis\freeReplyObject(reply := input_reply)
+db\redis\hiredis\freeReplyObject(input_reply)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,10 +986,10 @@ Source: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nmemb` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `nmemb` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * hi_calloc ( size_t nmemb , size_t size )
@@ -995,10 +997,10 @@ void * hi_calloc ( size_t nmemb , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`hi_calloc`](../db.lm2#L16794):**
 
 ```lm2
-db\redis\hiredis\hi_calloc(nmemb := input_nmemb; size := input_size)
+db\redis\hiredis\hi_calloc(input_nmemb input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1013,9 +1015,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
 
 ```c
 void hi_free ( void * ptr )
@@ -1023,10 +1025,10 @@ void hi_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hi_free`](../db.lm2#L16457):**
 
 ```lm2
-db\redis\hiredis\hi_free(ptr := input_ptr)
+db\redis\hiredis\hi_free(input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1041,9 +1043,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `size` | `size_t` | — |
 
 ```c
 void * hi_malloc ( size_t size )
@@ -1051,10 +1053,10 @@ void * hi_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`hi_malloc`](../db.lm2#L16803):**
 
 ```lm2
-db\redis\hiredis\hi_malloc(size := input_size)
+db\redis\hiredis\hi_malloc(input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,10 +1071,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * hi_realloc ( void * ptr , size_t size )
@@ -1080,10 +1082,10 @@ void * hi_realloc ( void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`hi_realloc`](../db.lm2#L15094):**
 
 ```lm2
-db\redis\hiredis\hi_realloc(ptr := input_ptr; size := input_size)
+db\redis\hiredis\hi_realloc(input_ptr input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1098,9 +1100,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 char * hi_strdup ( const char * str )
@@ -1108,10 +1110,10 @@ char * hi_strdup ( const char * str )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`hi_strdup`](../db.lm2#L14106):**
 
 ```lm2
-db\redis\hiredis\hi_strdup(str := input_str)
+db\redis\hiredis\hi_strdup(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,7 +1138,7 @@ Reset allocators to use libc defaults
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hiredisResetAllocators`](../db.lm2#L16194):**
 
 ```lm2
 db\redis\hiredis\hiredisResetAllocators()
@@ -1152,9 +1154,9 @@ Source: [alloc.c:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ha` | `hiredisAllocFuncs *` | Parameter of the source C declaration. |
+| `ha` | `@c.hiredisAllocFuncs` | — |
 
 ```c
 hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
@@ -1164,10 +1166,10 @@ Override hiredis' allocators with ones supplied by the user
 
 **Native result:** `hiredisAllocFuncs`.
 
-**Call shape:**
+**Call shape [`hiredisSetAllocators`](../db.lm2#L16567):**
 
 ```lm2
-db\redis\hiredis\hiredisSetAllocators(ha := input_ha)
+db\redis\hiredis\hiredisSetAllocators(input_ha)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1180,9 +1182,9 @@ Source: [alloc.c:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `uv_handle_t *` | Parameter of the source C declaration. |
+| `handle` | `@c.uv_handle_t` | — |
 
 ```c
 static void on_handle_close ( uv_handle_t * handle )
@@ -1190,10 +1192,10 @@ static void on_handle_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`on_handle_close`](../db.lm2#L16768):**
 
 ```lm2
-db\redis\hiredis\on_handle_close(handle := input_handle)
+db\redis\hiredis\on_handle_close(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,9 +1210,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `uv_handle_t *` | Parameter of the source C declaration. |
+| `handle` | `@c.uv_handle_t` | — |
 
 ```c
 static void on_timer_close ( uv_handle_t * handle )
@@ -1218,10 +1220,10 @@ static void on_timer_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`on_timer_close`](../db.lm2#L16773):**
 
 ```lm2
-db\redis\hiredis\on_timer_close(handle := input_handle)
+db\redis\hiredis\on_timer_close(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1236,9 +1238,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeAddRead ( void * privdata )
@@ -1246,10 +1248,10 @@ static void redisAeAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAeAddRead`](../db.lm2#L16244):**
 
 ```lm2
-db\redis\hiredis\redisAeAddRead(privdata := input_privdata)
+db\redis\hiredis\redisAeAddRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1264,9 +1266,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeAddWrite ( void * privdata )
@@ -1274,10 +1276,10 @@ static void redisAeAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAeAddWrite`](../db.lm2#L16249):**
 
 ```lm2
-db\redis\hiredis\redisAeAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisAeAddWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1292,10 +1294,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `loop` | `aeEventLoop *` | Parameter of the source C declaration. |
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `loop` | `@c.aeEventLoop` | — |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
@@ -1303,10 +1305,10 @@ static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisAeAttach`](../db.lm2#L15172):**
 
 ```lm2
-db\redis\hiredis\redisAeAttach(loop := input_loop; ac := input_ac)
+db\redis\hiredis\redisAeAttach(input_loop input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1321,9 +1323,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeCleanup ( void * privdata )
@@ -1331,10 +1333,10 @@ static void redisAeCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAeCleanup`](../db.lm2#L16254):**
 
 ```lm2
-db\redis\hiredis\redisAeCleanup(privdata := input_privdata)
+db\redis\hiredis\redisAeCleanup(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1349,9 +1351,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeDelRead ( void * privdata )
@@ -1359,10 +1361,10 @@ static void redisAeDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAeDelRead`](../db.lm2#L16259):**
 
 ```lm2
-db\redis\hiredis\redisAeDelRead(privdata := input_privdata)
+db\redis\hiredis\redisAeDelRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,9 +1379,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisAeDelWrite ( void * privdata )
@@ -1387,10 +1389,10 @@ static void redisAeDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAeDelWrite`](../db.lm2#L16264):**
 
 ```lm2
-db\redis\hiredis\redisAeDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisAeDelWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,12 +1407,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `el` | `aeEventLoop *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `mask` | `int` | Parameter of the source C declaration. |
+| `el` | `@c.aeEventLoop` | — |
+| `fd` | `int` | — |
+| `privdata` | `@` | — |
+| `mask` | `int` | — |
 
 ```c
 static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int mask )
@@ -1418,10 +1420,10 @@ static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAeReadEvent`](../db.lm2#L15152):**
 
 ```lm2
-db\redis\hiredis\redisAeReadEvent(el := input_el; fd := input_fd; privdata := input_privdata; mask := input_mask)
+db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1436,12 +1438,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `el` | `aeEventLoop *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `mask` | `int` | Parameter of the source C declaration. |
+| `el` | `@c.aeEventLoop` | — |
+| `fd` | `int` | — |
+| `privdata` | `@` | — |
+| `mask` | `int` | — |
 
 ```c
 static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , int mask )
@@ -1449,10 +1451,10 @@ static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAeWriteEvent`](../db.lm2#L15160):**
 
 ```lm2
-db\redis\hiredis\redisAeWriteEvent(el := input_el; fd := input_fd; privdata := input_privdata; mask := input_mask)
+db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,13 +1469,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 int redisAppendCommand ( redisContext * c , const char * format , ... )
@@ -1481,7 +1483,7 @@ int redisAppendCommand ( redisContext * c , const char * format , ... )
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `redisAppendCommand`:** variadic arguments require a finite typed specialization
 
 Source: [hiredis.h:347](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
 
@@ -1493,12 +1495,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `argc` | `int` | Parameter of the source C declaration. |
-| `argv` | `const char * *` | Parameter of the source C declaration. |
-| `argvlen` | `const size_t *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv , const size_t * argvlen )
@@ -1506,10 +1508,10 @@ int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisAppendCommandArgv`](../db.lm2#L15623):**
 
 ```lm2
-db\redis\hiredis\redisAppendCommandArgv(c := input_c; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,11 +1526,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `cmd` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `cmd` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t len )
@@ -1538,10 +1540,10 @@ Write a formatted command to the output buffer. Use these functions in blocking 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisAppendFormattedCommand`](../db.lm2#L15509):**
 
 ```lm2
-db\redis\hiredis\redisAppendFormattedCommand(c := input_c; cmd := input_cmd; len := input_len)
+db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1554,15 +1556,15 @@ Source: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `fn` | `redisCallbackFn *` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisCallbackFn` | — |
+| `privdata` | `@` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , ... )
@@ -1570,7 +1572,7 @@ int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * p
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `redisAsyncCommand`:** variadic arguments require a finite typed specialization
 
 **Upstream usage excerpt:**
 
@@ -1602,14 +1604,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `fn` | `redisCallbackFn *` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `argc` | `int` | Parameter of the source C declaration. |
-| `argv` | `const char * *` | Parameter of the source C declaration. |
-| `argvlen` | `const size_t *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisCallbackFn` | — |
+| `privdata` | `@` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , int argc , const char * * argv , const size_t * argvlen )
@@ -1617,10 +1619,10 @@ int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisAsyncCommandArgv`](../db.lm2#L15413):**
 
 ```lm2
-db\redis\hiredis\redisAsyncCommandArgv(ac := input_ac; fn := input_fn; privdata := input_privdata; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1635,10 +1637,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnect ( const char * ip , int port )
@@ -1666,10 +1668,10 @@ int main (int argc, char **argv) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape:**
+**Call shape [`redisAsyncConnect`](../db.lm2#L14624):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnect(ip := input_ip; port := input_port)
+db\redis\hiredis\redisAsyncConnect(input_ip input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1684,11 +1686,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
-| `source_addr` | `const char *` | Parameter of the source C declaration. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const char * source_addr )
@@ -1696,10 +1698,10 @@ redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const c
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape:**
+**Call shape [`redisAsyncConnectBind`](../db.lm2#L14657):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectBind(ip := input_ip; port := input_port; source_addr := input_source_addr)
+db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1714,11 +1716,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
-| `source_addr` | `const char *` | Parameter of the source C declaration. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port , const char * source_addr )
@@ -1726,10 +1728,10 @@ redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port 
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape:**
+**Call shape [`redisAsyncConnectBindWithReuse`](../db.lm2#L14664):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectBindWithReuse(ip := input_ip; port := input_port; source_addr := input_source_addr)
+db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1744,9 +1746,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnectUnix ( const char * path )
@@ -1754,10 +1756,10 @@ redisAsyncContext * redisAsyncConnectUnix ( const char * path )
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape:**
+**Call shape [`redisAsyncConnectUnix`](../db.lm2#L14083):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectUnix(path := input_path)
+db\redis\hiredis\redisAsyncConnectUnix(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1772,9 +1774,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `const redisOptions *` | Parameter of the source C declaration. |
+| `options` | `c.lmx_databases_hiredis_readonly_redisOptions_399ceaa51e` | — |
 
 ```c
 redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options )
@@ -1784,10 +1786,10 @@ Functions that proxy to hiredis
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape:**
+**Call shape [`redisAsyncConnectWithOptions`](../db.lm2#L14117):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectWithOptions(options := input_options)
+db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1800,9 +1802,9 @@ Source: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncDisconnect ( redisAsyncContext * ac )
@@ -1832,10 +1834,10 @@ void connectCallback(const redisAsyncContext *c, int status) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape:**
+**Call shape [`redisAsyncDisconnect`](../db.lm2#L16612):**
 
 ```lm2
-db\redis\hiredis\redisAsyncDisconnect(ac := input_ac)
+db\redis\hiredis\redisAsyncDisconnect(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1848,13 +1850,13 @@ Source: [async.c:454](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `fn` | `redisCallbackFn *` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `cmd` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisCallbackFn` | — |
+| `privdata` | `@` | — |
+| `cmd` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * cmd , size_t len )
@@ -1862,10 +1864,10 @@ int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisAsyncFormattedCommand`](../db.lm2#L15373):**
 
 ```lm2
-db\redis\hiredis\redisAsyncFormattedCommand(ac := input_ac; fn := input_fn; privdata := input_privdata; cmd := input_cmd; len := input_len)
+db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1880,9 +1882,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncFree ( redisAsyncContext * ac )
@@ -1892,10 +1894,10 @@ Free the async context. When this function is called from a callback, control ne
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAsyncFree`](../db.lm2#L16620):**
 
 ```lm2
-db\redis\hiredis\redisAsyncFree(ac := input_ac)
+db\redis\hiredis\redisAsyncFree(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1908,9 +1910,9 @@ Source: [async.c:411](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleRead ( redisAsyncContext * ac )
@@ -1923,10 +1925,10 @@ It processes all replies that can be read and executes their callbacks.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAsyncHandleRead`](../db.lm2#L16626):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleRead(ac := input_ac)
+db\redis\hiredis\redisAsyncHandleRead(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1939,9 +1941,9 @@ Source: [async.c:721](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleTimeout ( redisAsyncContext * ac )
@@ -1949,10 +1951,10 @@ void redisAsyncHandleTimeout ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAsyncHandleTimeout`](../db.lm2#L16631):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleTimeout(ac := input_ac)
+db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1967,9 +1969,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleWrite ( redisAsyncContext * ac )
@@ -1977,10 +1979,10 @@ void redisAsyncHandleWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAsyncHandleWrite`](../db.lm2#L16636):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleWrite(ac := input_ac)
+db\redis\hiredis\redisAsyncHandleWrite(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1995,9 +1997,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncRead ( redisAsyncContext * ac )
@@ -2005,10 +2007,10 @@ void redisAsyncRead ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAsyncRead`](../db.lm2#L16641):**
 
 ```lm2
-db\redis\hiredis\redisAsyncRead(ac := input_ac)
+db\redis\hiredis\redisAsyncRead(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2023,10 +2025,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `fn` | `redisConnectCallback *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisConnectCallback` | — |
 
 ```c
 int redisAsyncSetConnectCallback ( redisAsyncContext * ac , redisConnectCallback * fn )
@@ -2054,10 +2056,10 @@ while (!exit_loop)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape:**
+**Call shape [`redisAsyncSetConnectCallback`](../db.lm2#L15425):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetConnectCallback(ac := input_ac; fn := input_fn)
+db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2072,10 +2074,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `fn` | `redisConnectCallbackNC *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisConnectCallbackNC` | — |
 
 ```c
 int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallbackNC * fn )
@@ -2083,10 +2085,10 @@ int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallba
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisAsyncSetConnectCallbackNC`](../db.lm2#L15437):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetConnectCallbackNC(ac := input_ac; fn := input_fn)
+db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2101,10 +2103,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `fn` | `redisDisconnectCallback *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisDisconnectCallback` | — |
 
 ```c
 int redisAsyncSetDisconnectCallback ( redisAsyncContext * ac , redisDisconnectCallback * fn )
@@ -2132,10 +2134,10 @@ return 0;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape:**
+**Call shape [`redisAsyncSetDisconnectCallback`](../db.lm2#L15449):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetDisconnectCallback(ac := input_ac; fn := input_fn)
+db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2150,10 +2152,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `fn` | `redisAsyncPushFn *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisAsyncPushFn` | — |
 
 ```c
 redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsyncPushFn * fn )
@@ -2161,10 +2163,10 @@ redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsy
 
 **Native result:** `redisAsyncPushFn *`.
 
-**Call shape:**
+**Call shape [`redisAsyncSetPushCallback`](../db.lm2#L15355):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetPushCallback(ac := input_ac; fn := input_fn)
+db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2179,10 +2181,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
@@ -2190,10 +2192,10 @@ int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisAsyncSetTimeout`](../db.lm2#L15305):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetTimeout(ac := input_ac; tv := input_tv)
+db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2208,9 +2210,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 void redisAsyncWrite ( redisAsyncContext * ac )
@@ -2218,10 +2220,10 @@ void redisAsyncWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisAsyncWrite`](../db.lm2#L16646):**
 
 ```lm2
-db\redis\hiredis\redisAsyncWrite(ac := input_ac)
+db\redis\hiredis\redisAsyncWrite(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,9 +2238,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisBufferRead ( redisContext * c )
@@ -2251,10 +2253,10 @@ see if there is a reply available.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisBufferRead`](../db.lm2#L16676):**
 
 ```lm2
-db\redis\hiredis\redisBufferRead(c := input_c)
+db\redis\hiredis\redisBufferRead(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2267,10 +2269,10 @@ Source: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `done` | `int *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `done` | `@int` | — |
 
 ```c
 int redisBufferWrite ( redisContext * c , int * done )
@@ -2287,10 +2289,10 @@ c->funcs->write function.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisBufferWrite`](../db.lm2#L15702):**
 
 ```lm2
-db\redis\hiredis\redisBufferWrite(c := input_c; done := input_done)
+db\redis\hiredis\redisBufferWrite(input_c input_done)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2303,10 +2305,10 @@ Source: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `completed` | `int *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `completed` | `@int` | — |
 
 ```c
 int redisCheckConnectDone ( redisContext * c , int * completed )
@@ -2314,10 +2316,10 @@ int redisCheckConnectDone ( redisContext * c , int * completed )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisCheckConnectDone`](../db.lm2#L15690):**
 
 ```lm2
-db\redis\hiredis\redisCheckConnectDone(c := input_c; completed := input_completed)
+db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2332,9 +2334,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisCheckSocketError ( redisContext * c )
@@ -2342,10 +2344,10 @@ int redisCheckSocketError ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisCheckSocketError`](../db.lm2#L16681):**
 
 ```lm2
-db\redis\hiredis\redisCheckSocketError(c := input_c)
+db\redis\hiredis\redisCheckSocketError(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2360,13 +2362,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 void * redisCommand ( redisContext * c , const char * format , ... )
@@ -2374,7 +2376,7 @@ void * redisCommand ( redisContext * c , const char * format , ... )
 
 **Native result:** `void *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `redisCommand`:** variadic arguments require a finite typed specialization
 
 **Upstream usage excerpt:**
 
@@ -2406,12 +2408,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `argc` | `int` | Parameter of the source C declaration. |
-| `argv` | `const char * *` | Parameter of the source C declaration. |
-| `argvlen` | `const size_t *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 void * redisCommandArgv ( redisContext * c , int argc , const char * * argv , const size_t * argvlen )
@@ -2439,10 +2441,10 @@ if (reply->type == REDIS_REPLY_INTEGER) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape:**
+**Call shape [`redisCommandArgv`](../db.lm2#L15638):**
 
 ```lm2
-db\redis\hiredis\redisCommandArgv(c := input_c; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2457,10 +2459,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
 
 ```c
 redisContext * redisConnect ( const char * ip , int port )
@@ -2470,10 +2472,10 @@ Connect to a Redis instance. On error the field error in the returned context wi
 
 **Native result:** `redisContext *`.
 
-**Call shape:**
+**Call shape [`redisConnect`](../db.lm2#L14637):**
 
 ```lm2
-db\redis\hiredis\redisConnect(ip := input_ip; port := input_port)
+db\redis\hiredis\redisConnect(input_ip input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2486,11 +2488,11 @@ Source: [hiredis.c:882](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
-| `source_addr` | `const char *` | Parameter of the source C declaration. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisContext * redisConnectBindNonBlock ( const char * ip , int port , const char * source_addr )
@@ -2498,10 +2500,10 @@ redisContext * redisConnectBindNonBlock ( const char * ip , int port , const cha
 
 **Native result:** `redisContext *`.
 
-**Call shape:**
+**Call shape [`redisConnectBindNonBlock`](../db.lm2#L14677):**
 
 ```lm2
-db\redis\hiredis\redisConnectBindNonBlock(ip := input_ip; port := input_port; source_addr := input_source_addr)
+db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2516,11 +2518,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
-| `source_addr` | `const char *` | Parameter of the source C declaration. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , const char * source_addr )
@@ -2528,10 +2530,10 @@ redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , 
 
 **Native result:** `redisContext *`.
 
-**Call shape:**
+**Call shape [`redisConnectBindNonBlockWithReuse`](../db.lm2#L14684):**
 
 ```lm2
-db\redis\hiredis\redisConnectBindNonBlockWithReuse(ip := input_ip; port := input_port; source_addr := input_source_addr)
+db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2546,9 +2548,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `redisFD` | Parameter of the source C declaration. |
+| `fd` | `c.redisFD` | — |
 
 ```c
 redisContext * redisConnectFd ( redisFD fd )
@@ -2556,10 +2558,10 @@ redisContext * redisConnectFd ( redisFD fd )
 
 **Native result:** `redisContext *`.
 
-**Call shape:**
+**Call shape [`redisConnectFd`](../db.lm2#L14201):**
 
 ```lm2
-db\redis\hiredis\redisConnectFd(fd := input_fd)
+db\redis\hiredis\redisConnectFd(input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2574,10 +2576,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
 
 ```c
 redisContext * redisConnectNonBlock ( const char * ip , int port )
@@ -2585,10 +2587,10 @@ redisContext * redisConnectNonBlock ( const char * ip , int port )
 
 **Native result:** `redisContext *`.
 
-**Call shape:**
+**Call shape [`redisConnectNonBlock`](../db.lm2#L14643):**
 
 ```lm2
-db\redis\hiredis\redisConnectNonBlock(ip := input_ip; port := input_port)
+db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2603,9 +2605,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisContext * redisConnectUnix ( const char * path )
@@ -2613,10 +2615,10 @@ redisContext * redisConnectUnix ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Call shape:**
+**Call shape [`redisConnectUnix`](../db.lm2#L14092):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnix(path := input_path)
+db\redis\hiredis\redisConnectUnix(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2631,9 +2633,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 redisContext * redisConnectUnixNonBlock ( const char * path )
@@ -2641,10 +2643,10 @@ redisContext * redisConnectUnixNonBlock ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Call shape:**
+**Call shape [`redisConnectUnixNonBlock`](../db.lm2#L14097):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnixNonBlock(path := input_path)
+db\redis\hiredis\redisConnectUnixNonBlock(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2659,10 +2661,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `tv` | `const struct timeval` | Parameter of the source C declaration. |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
 
 ```c
 redisContext * redisConnectUnixWithTimeout ( const char * path , const struct timeval tv )
@@ -2690,10 +2692,10 @@ if (c == NULL || c->err) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape:**
+**Call shape [`redisConnectUnixWithTimeout`](../db.lm2#L14612):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnixWithTimeout(path := input_path; tv := input_tv)
+db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2708,9 +2710,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `const redisOptions *` | Parameter of the source C declaration. |
+| `options` | `c.lmx_databases_hiredis_readonly_redisOptions_399ceaa51e` | — |
 
 ```c
 redisContext * redisConnectWithOptions ( const redisOptions * options )
@@ -2738,10 +2740,10 @@ enableClientTracking(c);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis 6+ с RESP3, без обязательного TLS/auth; тестовые key:* будут изменены.
 
-**Call shape:**
+**Call shape [`redisConnectWithOptions`](../db.lm2#L14126):**
 
 ```lm2
-db\redis\hiredis\redisConnectWithOptions(options := input_options)
+db\redis\hiredis\redisConnectWithOptions(input_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2756,11 +2758,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
-| `tv` | `const struct timeval` | Parameter of the source C declaration. |
+| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
 
 ```c
 redisContext * redisConnectWithTimeout ( const char * ip , int port , const struct timeval tv )
@@ -2788,10 +2790,10 @@ if (c == NULL || c->err) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape:**
+**Call shape [`redisConnectWithTimeout`](../db.lm2#L14698):**
 
 ```lm2
-db\redis\hiredis\redisConnectWithTimeout(ip := input_ip; port := input_port; tv := input_tv)
+db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2806,13 +2808,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `addr` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
-| `timeout` | `const struct timeval *` | Parameter of the source C declaration. |
-| `source_addr` | `const char *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
+| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port , const struct timeval * timeout , const char * source_addr )
@@ -2820,10 +2822,10 @@ int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisContextConnectBindTcp`](../db.lm2#L15543):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectBindTcp(c := input_c; addr := input_addr; port := input_port; timeout := input_timeout; source_addr := input_source_addr)
+db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2838,12 +2840,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `addr` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
-| `timeout` | `const struct timeval *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `port` | `int` | — |
+| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
 
 ```c
 int redisContextConnectTcp ( redisContext * c , const char * addr , int port , const struct timeval * timeout )
@@ -2851,10 +2853,10 @@ int redisContextConnectTcp ( redisContext * c , const char * addr , int port , c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisContextConnectTcp`](../db.lm2#L15525):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectTcp(c := input_c; addr := input_addr; port := input_port; timeout := input_timeout)
+db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2869,11 +2871,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `timeout` | `const struct timeval *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
 
 ```c
 int redisContextConnectUnix ( redisContext * c , const char * path , const struct timeval * timeout )
@@ -2881,10 +2883,10 @@ int redisContextConnectUnix ( redisContext * c , const char * path , const struc
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisContextConnectUnix`](../db.lm2#L15557):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectUnix(c := input_c; path := input_path; timeout := input_timeout)
+db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2899,10 +2901,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `timeout` | `unsigned int` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `timeout` | `unsigned` | — |
 
 ```c
 int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
@@ -2910,10 +2912,10 @@ int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisContextSetTcpUserTimeout`](../db.lm2#L15736):**
 
 ```lm2
-db\redis\hiredis\redisContextSetTcpUserTimeout(c := input_c; timeout := input_timeout)
+db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2928,10 +2930,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `tv` | `const struct timeval` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
 
 ```c
 int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
@@ -2939,10 +2941,10 @@ int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisContextSetTimeout`](../db.lm2#L15569):**
 
 ```lm2
-db\redis\hiredis\redisContextSetTimeout(c := input_c; tv := input_tv)
+db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2957,14 +2959,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cacert_filename` | `const char *` | Parameter of the source C declaration. |
-| `capath` | `const char *` | Parameter of the source C declaration. |
-| `cert_filename` | `const char *` | Parameter of the source C declaration. |
-| `private_key_filename` | `const char *` | Parameter of the source C declaration. |
-| `server_name` | `const char *` | Parameter of the source C declaration. |
-| `error` | `redisSSLContextError *` | Parameter of the source C declaration. |
+| `cacert_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `capath` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `cert_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `private_key_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `server_name` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `error` | `@c.redisSSLContextError` | — |
 
 ```c
 redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const char * capath , const char * cert_filename , const char * private_key_filename , const char * server_name , redisSSLContextError * error )
@@ -2994,10 +2996,10 @@ redisSSLContext helper context initialization.
 
 **Native result:** `redisSSLContext *`.
 
-**Call shape:**
+**Call shape [`redisCreateSSLContext`](../db.lm2#L14570):**
 
 ```lm2
-db\redis\hiredis\redisCreateSSLContext(cacert_filename := input_cacert_filename; capath := input_capath; cert_filename := input_cert_filename; private_key_filename := input_private_key_filename; server_name := input_server_name; error := input_error)
+db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3010,10 +3012,10 @@ Source: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `redisSSLOptions *` | Parameter of the source C declaration. |
-| `error` | `redisSSLContextError *` | Parameter of the source C declaration. |
+| `options` | `@c.redisSSLOptions` | — |
+| `error` | `@c.redisSSLContextError` | — |
 
 ```c
 redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options , redisSSLContextError * error )
@@ -3028,10 +3030,10 @@ If error is non-null, it will be populated in case the context creation fails
 
 **Native result:** `redisSSLContext *`.
 
-**Call shape:**
+**Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L15783):**
 
 ```lm2
-db\redis\hiredis\redisCreateSSLContextWithOptions(options := input_options; error := input_error)
+db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3044,9 +3046,9 @@ Source: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisEnableKeepAlive ( redisContext * c )
@@ -3056,10 +3058,10 @@ Enable connection KeepAlive.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisEnableKeepAlive`](../db.lm2#L16687):**
 
 ```lm2
-db\redis\hiredis\redisEnableKeepAlive(c := input_c)
+db\redis\hiredis\redisEnableKeepAlive(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3072,10 +3074,10 @@ Source: [hiredis.c:961](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `interval` | `int` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `interval` | `int` | — |
 
 ```c
 int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
@@ -3083,10 +3085,10 @@ int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisEnableKeepAliveWithInterval`](../db.lm2#L15601):**
 
 ```lm2
-db\redis\hiredis\redisEnableKeepAliveWithInterval(c := input_c; interval := input_interval)
+db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3101,13 +3103,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `char * *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `target` | `@@char` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 int redisFormatCommand ( char * * target , const char * format , ... )
@@ -3115,7 +3117,7 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `redisFormatCommand`:** variadic arguments require a finite typed specialization
 
 Source: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
@@ -3127,12 +3129,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `char * *` | Parameter of the source C declaration. |
-| `argc` | `int` | Parameter of the source C declaration. |
-| `argv` | `const char * *` | Parameter of the source C declaration. |
-| `argvlen` | `const size_t *` | Parameter of the source C declaration. |
+| `target` | `@@char` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 long long redisFormatCommandArgv ( char * * target , int argc , const char * * argv , const size_t * argvlen )
@@ -3142,10 +3144,10 @@ Format a command according to the Redis protocol. This function takes the number
 
 **Native result:** `long long`.
 
-**Call shape:**
+**Call shape [`redisFormatCommandArgv`](../db.lm2#L15935):**
 
 ```lm2
-db\redis\hiredis\redisFormatCommandArgv(target := input_target; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3158,12 +3160,12 @@ Source: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `sds *` | Parameter of the source C declaration. |
-| `argc` | `int` | Parameter of the source C declaration. |
-| `argv` | `const char * *` | Parameter of the source C declaration. |
-| `argvlen` | `const size_t *` | Parameter of the source C declaration. |
+| `target` | `@c.sds` | — |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
+| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
 
 ```c
 long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * argv , const size_t * argvlen )
@@ -3173,10 +3175,10 @@ Format a command according to the Redis protocol using an sds string and sdscatf
 
 **Native result:** `long long`.
 
-**Call shape:**
+**Call shape [`redisFormatSdsCommandArgv`](../db.lm2#L15844):**
 
 ```lm2
-db\redis\hiredis\redisFormatSdsCommandArgv(target := input_target; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3189,9 +3191,9 @@ Source: [hiredis.c:587](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 void redisFree ( redisContext * c )
@@ -3219,10 +3221,10 @@ if (c == NULL || c->err) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape:**
+**Call shape [`redisFree`](../db.lm2#L16706):**
 
 ```lm2
-db\redis\hiredis\redisFree(c := input_c)
+db\redis\hiredis\redisFree(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3237,9 +3239,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cmd` | `char *` | Parameter of the source C declaration. |
+| `cmd` | `@char` | — |
 
 ```c
 void redisFreeCommand ( char * cmd )
@@ -3247,10 +3249,10 @@ void redisFreeCommand ( char * cmd )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisFreeCommand`](../db.lm2#L16782):**
 
 ```lm2
-db\redis\hiredis\redisFreeCommand(cmd := input_cmd)
+db\redis\hiredis\redisFreeCommand(input_cmd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3265,9 +3267,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 redisFD redisFreeKeepFd ( redisContext * c )
@@ -3275,10 +3277,10 @@ redisFD redisFreeKeepFd ( redisContext * c )
 
 **Native result:** `redisFD`.
 
-**Call shape:**
+**Call shape [`redisFreeKeepFd`](../db.lm2#L16656):**
 
 ```lm2
-db\redis\hiredis\redisFreeKeepFd(c := input_c)
+db\redis\hiredis\redisFreeKeepFd(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3293,9 +3295,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `redis_ssl_ctx` | `redisSSLContext *` | Parameter of the source C declaration. |
+| `redis_ssl_ctx` | `@c.redisSSLContext` | — |
 
 ```c
 void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
@@ -3305,10 +3307,10 @@ Free a previously created OpenSSL context.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisFreeSSLContext`](../db.lm2#L16759):**
 
 ```lm2
-db\redis\hiredis\redisFreeSSLContext(redis_ssl_ctx := input_redis_ssl_ctx)
+db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3321,9 +3323,9 @@ Source: [hiredis_ssl.h:156](https://github.com/redis/hiredis/blob/644e39907c7722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cmd` | `sds` | Parameter of the source C declaration. |
+| `cmd` | `c.sds` | — |
 
 ```c
 void redisFreeSdsCommand ( sds cmd )
@@ -3331,10 +3333,10 @@ void redisFreeSdsCommand ( sds cmd )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisFreeSdsCommand`](../db.lm2#L14221):**
 
 ```lm2
-db\redis\hiredis\redisFreeSdsCommand(cmd := input_cmd)
+db\redis\hiredis\redisFreeSdsCommand(input_cmd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3349,10 +3351,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `reply` | `void * *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `reply` | `@@` | — |
 
 ```c
 int redisGetReply ( redisContext * c , void * * reply )
@@ -3362,10 +3364,10 @@ In a blocking context, this function first checks if there are unconsumed replie
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisGetReply`](../db.lm2#L15717):**
 
 ```lm2
-db\redis\hiredis\redisGetReply(c := input_c; reply := input_reply)
+db\redis\hiredis\redisGetReply(input_c input_reply)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3378,10 +3380,10 @@ Source: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `reply` | `void * *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `reply` | `@@` | — |
 
 ```c
 int redisGetReplyFromReader ( redisContext * c , void * * reply )
@@ -3391,10 +3393,10 @@ Get a reply from our reader or set an error in the context.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisGetReplyFromReader`](../db.lm2#L15724):**
 
 ```lm2
-db\redis\hiredis\redisGetReplyFromReader(c := input_c; reply := input_reply)
+db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3421,7 +3423,7 @@ elsewhere.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisInitOpenSSL`](../db.lm2#L16172):**
 
 ```lm2
 db\redis\hiredis\redisInitOpenSSL()
@@ -3437,10 +3439,10 @@ Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `ssl` | `struct ssl_st *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `ssl` | `c.lmx_databases_hiredis_struct_ssl_st_a49444bfcb` | — |
 
 ```c
 int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
@@ -3450,10 +3452,10 @@ Initiate SSL/TLS negotiation on a provided OpenSSL SSL object.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisInitiateSSL`](../db.lm2#L15589):**
 
 ```lm2
-db\redis\hiredis\redisInitiateSSL(c := input_c; ssl := input_ssl)
+db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3466,10 +3468,10 @@ Source: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `redis_ssl_ctx` | `redisSSLContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `redis_ssl_ctx` | `@c.redisSSLContext` | — |
 
 ```c
 int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl_ctx )
@@ -3486,10 +3488,10 @@ manage their own SSL objects.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L15664):**
 
 ```lm2
-db\redis\hiredis\redisInitiateSSLWithContext(c := input_c; redis_ssl_ctx := input_redis_ssl_ctx)
+db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3502,9 +3504,9 @@ Source: [ssl.c:503](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisAddRead ( void * privdata )
@@ -3512,10 +3514,10 @@ static void redisIvykisAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisIvykisAddRead`](../db.lm2#L16269):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAddRead(privdata := input_privdata)
+db\redis\hiredis\redisIvykisAddRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3530,9 +3532,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisAddWrite ( void * privdata )
@@ -3540,10 +3542,10 @@ static void redisIvykisAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisIvykisAddWrite`](../db.lm2#L16274):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisIvykisAddWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3558,9 +3560,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 static int redisIvykisAttach ( redisAsyncContext * ac )
@@ -3568,10 +3570,10 @@ static int redisIvykisAttach ( redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisIvykisAttach`](../db.lm2#L16586):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAttach(ac := input_ac)
+db\redis\hiredis\redisIvykisAttach(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3586,9 +3588,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisCleanup ( void * privdata )
@@ -3596,10 +3598,10 @@ static void redisIvykisCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisIvykisCleanup`](../db.lm2#L16279):**
 
 ```lm2
-db\redis\hiredis\redisIvykisCleanup(privdata := input_privdata)
+db\redis\hiredis\redisIvykisCleanup(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3614,9 +3616,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisDelRead ( void * privdata )
@@ -3624,10 +3626,10 @@ static void redisIvykisDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisIvykisDelRead`](../db.lm2#L16284):**
 
 ```lm2
-db\redis\hiredis\redisIvykisDelRead(privdata := input_privdata)
+db\redis\hiredis\redisIvykisDelRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3642,9 +3644,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisIvykisDelWrite ( void * privdata )
@@ -3652,10 +3654,10 @@ static void redisIvykisDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisIvykisDelWrite`](../db.lm2#L16289):**
 
 ```lm2
-db\redis\hiredis\redisIvykisDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisIvykisDelWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3670,9 +3672,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `arg` | `@` | — |
 
 ```c
 static void redisIvykisReadEvent ( void * arg )
@@ -3680,10 +3682,10 @@ static void redisIvykisReadEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisIvykisReadEvent`](../db.lm2#L16203):**
 
 ```lm2
-db\redis\hiredis\redisIvykisReadEvent(arg := input_arg)
+db\redis\hiredis\redisIvykisReadEvent(input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3698,9 +3700,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `arg` | `@` | — |
 
 ```c
 static void redisIvykisWriteEvent ( void * arg )
@@ -3708,10 +3710,10 @@ static void redisIvykisWriteEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisIvykisWriteEvent`](../db.lm2#L16208):**
 
 ```lm2
-db\redis\hiredis\redisIvykisWriteEvent(arg := input_arg)
+db\redis\hiredis\redisIvykisWriteEvent(input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3726,10 +3728,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `interval` | `int` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `interval` | `int` | — |
 
 ```c
 int redisKeepAlive ( redisContext * c , int interval )
@@ -3737,10 +3739,10 @@ int redisKeepAlive ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisKeepAlive`](../db.lm2#L15607):**
 
 ```lm2
-db\redis\hiredis\redisKeepAlive(c := input_c; interval := input_interval)
+db\redis\hiredis\redisKeepAlive(input_c input_interval)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3755,9 +3757,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevAddRead ( void * privdata )
@@ -3765,10 +3767,10 @@ static void redisLibevAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevAddRead`](../db.lm2#L16294):**
 
 ```lm2
-db\redis\hiredis\redisLibevAddRead(privdata := input_privdata)
+db\redis\hiredis\redisLibevAddRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3783,9 +3785,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevAddWrite ( void * privdata )
@@ -3793,10 +3795,10 @@ static void redisLibevAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevAddWrite`](../db.lm2#L16299):**
 
 ```lm2
-db\redis\hiredis\redisLibevAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibevAddWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3811,9 +3813,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `EV_P_ redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `c.lmx_databases_hiredis_EV_P__redisAsyncContext_4cab6ea435` | — |
 
 ```c
 static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
@@ -3821,10 +3823,10 @@ static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisLibevAttach`](../db.lm2#L14052):**
 
 ```lm2
-db\redis\hiredis\redisLibevAttach(ac := input_ac)
+db\redis\hiredis\redisLibevAttach(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3839,9 +3841,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevCleanup ( void * privdata )
@@ -3849,10 +3851,10 @@ static void redisLibevCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevCleanup`](../db.lm2#L16304):**
 
 ```lm2
-db\redis\hiredis\redisLibevCleanup(privdata := input_privdata)
+db\redis\hiredis\redisLibevCleanup(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3867,9 +3869,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevDelRead ( void * privdata )
@@ -3877,10 +3879,10 @@ static void redisLibevDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevDelRead`](../db.lm2#L16309):**
 
 ```lm2
-db\redis\hiredis\redisLibevDelRead(privdata := input_privdata)
+db\redis\hiredis\redisLibevDelRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3895,9 +3897,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevDelWrite ( void * privdata )
@@ -3905,10 +3907,10 @@ static void redisLibevDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevDelWrite`](../db.lm2#L16314):**
 
 ```lm2
-db\redis\hiredis\redisLibevDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibevDelWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3923,10 +3925,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `watcher` | `EV_P_ ev_io *` | Parameter of the source C declaration. |
-| `revents` | `int` | Parameter of the source C declaration. |
+| `watcher` | `c.lmx_databases_hiredis_EV_P__ev_io_34d16f40d3` | — |
+| `revents` | `int` | — |
 
 ```c
 static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
@@ -3934,10 +3936,10 @@ static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevReadEvent`](../db.lm2#L14469):**
 
 ```lm2
-db\redis\hiredis\redisLibevReadEvent(watcher := input_watcher; revents := input_revents)
+db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3952,10 +3954,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
@@ -3963,10 +3965,10 @@ static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevSetTimeout`](../db.lm2#L15035):**
 
 ```lm2
-db\redis\hiredis\redisLibevSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3981,9 +3983,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibevStopTimer ( void * privdata )
@@ -3991,10 +3993,10 @@ static void redisLibevStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevStopTimer`](../db.lm2#L16319):**
 
 ```lm2
-db\redis\hiredis\redisLibevStopTimer(privdata := input_privdata)
+db\redis\hiredis\redisLibevStopTimer(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4009,10 +4011,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `EV_P_ ev_timer *` | Parameter of the source C declaration. |
-| `revents` | `int` | Parameter of the source C declaration. |
+| `timer` | `c.lmx_databases_hiredis_EV_P__ev_timer_74f9202fac` | — |
+| `revents` | `int` | — |
 
 ```c
 static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
@@ -4020,10 +4022,10 @@ static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevTimeout`](../db.lm2#L14486):**
 
 ```lm2
-db\redis\hiredis\redisLibevTimeout(timer := input_timer; revents := input_revents)
+db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4038,10 +4040,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `watcher` | `EV_P_ ev_io *` | Parameter of the source C declaration. |
-| `revents` | `int` | Parameter of the source C declaration. |
+| `watcher` | `c.lmx_databases_hiredis_EV_P__ev_io_34d16f40d3` | — |
+| `revents` | `int` | — |
 
 ```c
 static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
@@ -4049,10 +4051,10 @@ static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibevWriteEvent`](../db.lm2#L14475):**
 
 ```lm2
-db\redis\hiredis\redisLibevWriteEvent(watcher := input_watcher; revents := input_revents)
+db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4067,9 +4069,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventAddRead ( void * privdata )
@@ -4077,10 +4079,10 @@ static void redisLibeventAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventAddRead`](../db.lm2#L16324):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAddRead(privdata := input_privdata)
+db\redis\hiredis\redisLibeventAddRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4095,9 +4097,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventAddWrite ( void * privdata )
@@ -4105,10 +4107,10 @@ static void redisLibeventAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventAddWrite`](../db.lm2#L16329):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibeventAddWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4123,10 +4125,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `base` | `struct event_base *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `base` | `c.lmx_databases_hiredis_struct_event_base_4a0ab717c6` | — |
 
 ```c
 static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * base )
@@ -4134,10 +4136,10 @@ static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * ba
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisLibeventAttach`](../db.lm2#L15281):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAttach(ac := input_ac; base := input_base)
+db\redis\hiredis\redisLibeventAttach(input_ac input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4152,9 +4154,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventCleanup ( void * privdata )
@@ -4162,10 +4164,10 @@ static void redisLibeventCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventCleanup`](../db.lm2#L16334):**
 
 ```lm2
-db\redis\hiredis\redisLibeventCleanup(privdata := input_privdata)
+db\redis\hiredis\redisLibeventCleanup(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4180,9 +4182,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventDelRead ( void * privdata )
@@ -4190,10 +4192,10 @@ static void redisLibeventDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventDelRead`](../db.lm2#L16339):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDelRead(privdata := input_privdata)
+db\redis\hiredis\redisLibeventDelRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4208,9 +4210,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibeventDelWrite ( void * privdata )
@@ -4218,10 +4220,10 @@ static void redisLibeventDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventDelWrite`](../db.lm2#L16344):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibeventDelWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4236,9 +4238,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `redisLibeventEvents *` | Parameter of the source C declaration. |
+| `e` | `@c.redisLibeventEvents` | — |
 
 ```c
 static void redisLibeventDestroy ( redisLibeventEvents * e )
@@ -4246,10 +4248,10 @@ static void redisLibeventDestroy ( redisLibeventEvents * e )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventDestroy`](../db.lm2#L16720):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDestroy(e := input_e)
+db\redis\hiredis\redisLibeventDestroy(input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4264,11 +4266,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `evutil_socket_t` | Parameter of the source C declaration. |
-| `event` | `short` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `fd` | `c.evutil_socket_t` | — |
+| `event` | `c.short` | — |
+| `arg` | `@` | — |
 
 ```c
 static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg )
@@ -4276,10 +4278,10 @@ static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventHandler`](../db.lm2#L14441):**
 
 ```lm2
-db\redis\hiredis\redisLibeventHandler(fd := input_fd; event := input_event; arg := input_arg)
+db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4294,10 +4296,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
@@ -4305,10 +4307,10 @@ static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventSetTimeout`](../db.lm2#L15041):**
 
 ```lm2
-db\redis\hiredis\redisLibeventSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4323,11 +4325,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `flag` | `short` | Parameter of the source C declaration. |
-| `isRemove` | `int` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
+| `flag` | `c.short` | — |
+| `isRemove` | `int` | — |
 
 ```c
 static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
@@ -4335,10 +4337,10 @@ static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibeventUpdate`](../db.lm2#L15082):**
 
 ```lm2
-db\redis\hiredis\redisLibeventUpdate(privdata := input_privdata; flag := input_flag; isRemove := input_isRemove)
+db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4353,9 +4355,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvAddRead ( void * privdata )
@@ -4363,10 +4365,10 @@ static void redisLibhvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibhvAddRead`](../db.lm2#L16349):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAddRead(privdata := input_privdata)
+db\redis\hiredis\redisLibhvAddRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4381,9 +4383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvAddWrite ( void * privdata )
@@ -4391,10 +4393,10 @@ static void redisLibhvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibhvAddWrite`](../db.lm2#L16354):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibhvAddWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4409,10 +4411,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `loop` | `hloop_t *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `loop` | `@c.hloop_t` | — |
 
 ```c
 static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
@@ -4420,10 +4422,10 @@ static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisLibhvAttach`](../db.lm2#L15343):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAttach(ac := input_ac; loop := input_loop)
+db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4438,9 +4440,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvCleanup ( void * privdata )
@@ -4448,10 +4450,10 @@ static void redisLibhvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibhvCleanup`](../db.lm2#L16359):**
 
 ```lm2
-db\redis\hiredis\redisLibhvCleanup(privdata := input_privdata)
+db\redis\hiredis\redisLibhvCleanup(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4466,9 +4468,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvDelRead ( void * privdata )
@@ -4476,10 +4478,10 @@ static void redisLibhvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibhvDelRead`](../db.lm2#L16364):**
 
 ```lm2
-db\redis\hiredis\redisLibhvDelRead(privdata := input_privdata)
+db\redis\hiredis\redisLibhvDelRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4494,9 +4496,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibhvDelWrite ( void * privdata )
@@ -4504,10 +4506,10 @@ static void redisLibhvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibhvDelWrite`](../db.lm2#L16369):**
 
 ```lm2
-db\redis\hiredis\redisLibhvDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibhvDelWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4522,9 +4524,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `hio_t *` | Parameter of the source C declaration. |
+| `io` | `@c.hio_t` | — |
 
 ```c
 static void redisLibhvHandleEvents ( hio_t * io )
@@ -4532,10 +4534,10 @@ static void redisLibhvHandleEvents ( hio_t * io )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibhvHandleEvents`](../db.lm2#L16556):**
 
 ```lm2
-db\redis\hiredis\redisLibhvHandleEvents(io := input_io)
+db\redis\hiredis\redisLibhvHandleEvents(input_io)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4550,10 +4552,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
@@ -4561,10 +4563,10 @@ static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibhvSetTimeout`](../db.lm2#L15047):**
 
 ```lm2
-db\redis\hiredis\redisLibhvSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4579,9 +4581,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `htimer_t *` | Parameter of the source C declaration. |
+| `timer` | `@c.htimer_t` | — |
 
 ```c
 static void redisLibhvTimeout ( htimer_t * timer )
@@ -4589,10 +4591,10 @@ static void redisLibhvTimeout ( htimer_t * timer )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibhvTimeout`](../db.lm2#L16576):**
 
 ```lm2
-db\redis\hiredis\redisLibhvTimeout(timer := input_timer)
+db\redis\hiredis\redisLibhvTimeout(input_timer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4607,9 +4609,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventAddRead ( void * userdata )
@@ -4617,10 +4619,10 @@ static void redisLibsdeventAddRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventAddRead`](../db.lm2#L16479):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAddRead(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4635,9 +4637,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventAddWrite ( void * userdata )
@@ -4645,10 +4647,10 @@ static void redisLibsdeventAddWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventAddWrite`](../db.lm2#L16484):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAddWrite(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4663,10 +4665,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `event` | `struct sd_event *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `event` | `c.lmx_databases_hiredis_struct_sd_event_6be00ce5a6` | — |
 
 ```c
 static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * event )
@@ -4674,10 +4676,10 @@ static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * ev
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventAttach`](../db.lm2#L15293):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAttach(ac := input_ac; event := input_event)
+db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4692,9 +4694,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventCleanup ( void * userdata )
@@ -4702,10 +4704,10 @@ static void redisLibsdeventCleanup ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventCleanup`](../db.lm2#L16489):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventCleanup(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4720,9 +4722,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventDelRead ( void * userdata )
@@ -4730,10 +4732,10 @@ static void redisLibsdeventDelRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventDelRead`](../db.lm2#L16494):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDelRead(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4748,9 +4750,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `userdata` | `@` | — |
 
 ```c
 static void redisLibsdeventDelWrite ( void * userdata )
@@ -4758,10 +4760,10 @@ static void redisLibsdeventDelWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventDelWrite`](../db.lm2#L16499):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDelWrite(userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4776,9 +4778,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `redisLibsdeventEvents *` | Parameter of the source C declaration. |
+| `e` | `@c.redisLibsdeventEvents` | — |
 
 ```c
 static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
@@ -4786,10 +4788,10 @@ static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventDestroy`](../db.lm2#L16729):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDestroy(e := input_e)
+db\redis\hiredis\redisLibsdeventDestroy(input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4804,12 +4806,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sd_event_source *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `event` | `uint32_t` | Parameter of the source C declaration. |
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `s` | `@c.sd_event_source` | — |
+| `fd` | `int` | — |
+| `event` | `c.uint32_t` | — |
+| `userdata` | `@` | — |
 
 ```c
 static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t event , void * userdata )
@@ -4817,10 +4819,10 @@ static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t even
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventHandler`](../db.lm2#L15813):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventHandler(s := input_s; fd := input_fd; event := input_event; userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4835,10 +4837,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `void *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval` | Parameter of the source C declaration. |
+| `userdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
@@ -4846,10 +4848,10 @@ static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventSetTimeout`](../db.lm2#L15069):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventSetTimeout(userdata := input_userdata; tv := input_tv)
+db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4864,11 +4866,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sd_event_source *` | Parameter of the source C declaration. |
-| `usec` | `uint64_t` | Parameter of the source C declaration. |
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `s` | `@c.sd_event_source` | — |
+| `usec` | `c.uint64_t` | — |
+| `userdata` | `@` | — |
 
 ```c
 static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec , void * userdata )
@@ -4876,10 +4878,10 @@ static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisLibsdeventTimeoutHandler`](../db.lm2#L15797):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventTimeoutHandler(s := input_s; usec := input_usec; userdata := input_userdata)
+db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4894,9 +4896,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvAddRead ( void * privdata )
@@ -4904,10 +4906,10 @@ static void redisLibuvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibuvAddRead`](../db.lm2#L16374):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAddRead(privdata := input_privdata)
+db\redis\hiredis\redisLibuvAddRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4922,9 +4924,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvAddWrite ( void * privdata )
@@ -4932,10 +4934,10 @@ static void redisLibuvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibuvAddWrite`](../db.lm2#L16379):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibuvAddWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4950,10 +4952,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `loop` | `uv_loop_t *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `loop` | `@c.uv_loop_t` | — |
 
 ```c
 static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
@@ -4961,10 +4963,10 @@ static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisLibuvAttach`](../db.lm2#L15461):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAttach(ac := input_ac; loop := input_loop)
+db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4979,9 +4981,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvCleanup ( void * privdata )
@@ -4989,10 +4991,10 @@ static void redisLibuvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibuvCleanup`](../db.lm2#L16384):**
 
 ```lm2
-db\redis\hiredis\redisLibuvCleanup(privdata := input_privdata)
+db\redis\hiredis\redisLibuvCleanup(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5007,9 +5009,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvDelRead ( void * privdata )
@@ -5017,10 +5019,10 @@ static void redisLibuvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibuvDelRead`](../db.lm2#L16389):**
 
 ```lm2
-db\redis\hiredis\redisLibuvDelRead(privdata := input_privdata)
+db\redis\hiredis\redisLibuvDelRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5035,9 +5037,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisLibuvDelWrite ( void * privdata )
@@ -5045,10 +5047,10 @@ static void redisLibuvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibuvDelWrite`](../db.lm2#L16394):**
 
 ```lm2
-db\redis\hiredis\redisLibuvDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisLibuvDelWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5063,11 +5065,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `uv_poll_t *` | Parameter of the source C declaration. |
-| `status` | `int` | Parameter of the source C declaration. |
-| `events` | `int` | Parameter of the source C declaration. |
+| `handle` | `@c.uv_poll_t` | — |
+| `status` | `int` | — |
+| `events` | `int` | — |
 
 ```c
 static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
@@ -5075,10 +5077,10 @@ static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibuvPoll`](../db.lm2#L15874):**
 
 ```lm2
-db\redis\hiredis\redisLibuvPoll(handle := input_handle; status := input_status; events := input_events)
+db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5093,10 +5095,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
@@ -5104,10 +5106,10 @@ static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibuvSetTimeout`](../db.lm2#L15053):**
 
 ```lm2
-db\redis\hiredis\redisLibuvSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5122,10 +5124,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `uv_timer_t *` | Parameter of the source C declaration. |
-| `status` | `int` | Parameter of the source C declaration. |
+| `timer` | `@c.uv_timer_t` | — |
+| `status` | `int` | — |
 
 ```c
 static void redisLibuvTimeout ( uv_timer_t * timer , int status )
@@ -5133,10 +5135,10 @@ static void redisLibuvTimeout ( uv_timer_t * timer , int status )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisLibuvTimeout`](../db.lm2#L15885):**
 
 ```lm2
-db\redis\hiredis\redisLibuvTimeout(timer := input_timer; status := input_status)
+db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5151,9 +5153,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSAddRead ( void * privdata )
@@ -5161,10 +5163,10 @@ static void redisMacOSAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisMacOSAddRead`](../db.lm2#L16399):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAddRead(privdata := input_privdata)
+db\redis\hiredis\redisMacOSAddRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5179,9 +5181,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSAddWrite ( void * privdata )
@@ -5189,10 +5191,10 @@ static void redisMacOSAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisMacOSAddWrite`](../db.lm2#L16404):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisMacOSAddWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5207,13 +5209,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `CFSocketRef __unused` | Parameter of the source C declaration. |
-| `callbackType` | `CFSocketCallBackType` | Parameter of the source C declaration. |
-| `address` | `CFDataRef __unused` | Parameter of the source C declaration. |
-| `data` | `const void __unused *` | Parameter of the source C declaration. |
-| `info` | `void *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_databases_hiredis_CFSocketRef___unused_4c1f3bd1e9` | — |
+| `callbackType` | `c.CFSocketCallBackType` | — |
+| `address` | `c.lmx_databases_hiredis_CFDataRef___unused_d44cbcbf7c` | — |
+| `data` | `c.lmx_databases_hiredis_readonly_void___unused_2cccf48244` | — |
+| `info` | `@` | — |
 
 ```c
 static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackType callbackType , CFDataRef __unused address , const void __unused * data , void * info )
@@ -5221,10 +5223,10 @@ static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackT
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisMacOSAsyncCallback`](../db.lm2#L14458):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAsyncCallback(s := input_s; callbackType := input_callbackType; address := input_address; data := input_data; info := input_info)
+db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5239,10 +5241,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `redisAsyncCtx` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `runLoop` | `CFRunLoopRef` | Parameter of the source C declaration. |
+| `redisAsyncCtx` | `@c.redisAsyncContext` | — |
+| `runLoop` | `c.CFRunLoopRef` | — |
 
 ```c
 static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef runLoop )
@@ -5250,10 +5252,10 @@ static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef r
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisMacOSAttach`](../db.lm2#L15269):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAttach(redisAsyncCtx := input_redisAsyncCtx; runLoop := input_runLoop)
+db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5268,9 +5270,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSCleanup ( void * privdata )
@@ -5278,10 +5280,10 @@ static void redisMacOSCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisMacOSCleanup`](../db.lm2#L16409):**
 
 ```lm2
-db\redis\hiredis\redisMacOSCleanup(privdata := input_privdata)
+db\redis\hiredis\redisMacOSCleanup(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5296,9 +5298,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSDelRead ( void * privdata )
@@ -5306,10 +5308,10 @@ static void redisMacOSDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisMacOSDelRead`](../db.lm2#L16414):**
 
 ```lm2
-db\redis\hiredis\redisMacOSDelRead(privdata := input_privdata)
+db\redis\hiredis\redisMacOSDelRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5324,9 +5326,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static void redisMacOSDelWrite ( void * privdata )
@@ -5334,10 +5336,10 @@ static void redisMacOSDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisMacOSDelWrite`](../db.lm2#L16419):**
 
 ```lm2
-db\redis\hiredis\redisMacOSDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisMacOSDelWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5352,9 +5354,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleAddRead ( void * privdata )
@@ -5362,10 +5364,10 @@ static inline void redisModuleAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleAddRead`](../db.lm2#L16424):**
 
 ```lm2
-db\redis\hiredis\redisModuleAddRead(privdata := input_privdata)
+db\redis\hiredis\redisModuleAddRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5380,9 +5382,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleAddWrite ( void * privdata )
@@ -5390,10 +5392,10 @@ static inline void redisModuleAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleAddWrite`](../db.lm2#L16429):**
 
 ```lm2
-db\redis\hiredis\redisModuleAddWrite(privdata := input_privdata)
+db\redis\hiredis\redisModuleAddWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5408,10 +5410,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `module_ctx` | `RedisModuleCtx *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `module_ctx` | `@c.RedisModuleCtx` | — |
 
 ```c
 static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * module_ctx )
@@ -5419,10 +5421,10 @@ static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisModuleAttach`](../db.lm2#L15331):**
 
 ```lm2
-db\redis\hiredis\redisModuleAttach(ac := input_ac; module_ctx := input_module_ctx)
+db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5437,9 +5439,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleCleanup ( void * privdata )
@@ -5447,10 +5449,10 @@ static inline void redisModuleCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleCleanup`](../db.lm2#L16434):**
 
 ```lm2
-db\redis\hiredis\redisModuleCleanup(privdata := input_privdata)
+db\redis\hiredis\redisModuleCleanup(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5475,7 +5477,7 @@ Check if Redis version is compatible with the adapter.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisModuleCompatibilityCheck`](../db.lm2#L16178):**
 
 ```lm2
 db\redis\hiredis\redisModuleCompatibilityCheck()
@@ -5491,9 +5493,9 @@ Source: [redismoduleapi.h:102](https://github.com/redis/hiredis/blob/644e39907c7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleDelRead ( void * privdata )
@@ -5501,10 +5503,10 @@ static inline void redisModuleDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleDelRead`](../db.lm2#L16439):**
 
 ```lm2
-db\redis\hiredis\redisModuleDelRead(privdata := input_privdata)
+db\redis\hiredis\redisModuleDelRead(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5519,9 +5521,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleDelWrite ( void * privdata )
@@ -5529,10 +5531,10 @@ static inline void redisModuleDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleDelWrite`](../db.lm2#L16444):**
 
 ```lm2
-db\redis\hiredis\redisModuleDelWrite(privdata := input_privdata)
+db\redis\hiredis\redisModuleDelWrite(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5547,11 +5549,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `mask` | `int` | Parameter of the source C declaration. |
+| `fd` | `int` | — |
+| `privdata` | `@` | — |
+| `mask` | `int` | — |
 
 ```c
 static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
@@ -5559,10 +5561,10 @@ static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleReadEvent`](../db.lm2#L15007):**
 
 ```lm2
-db\redis\hiredis\redisModuleReadEvent(fd := input_fd; privdata := input_privdata; mask := input_mask)
+db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5577,10 +5579,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
@@ -5588,10 +5590,10 @@ static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleSetTimeout`](../db.lm2#L15059):**
 
 ```lm2
-db\redis\hiredis\redisModuleSetTimeout(privdata := input_privdata; tv := input_tv)
+db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5606,9 +5608,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleStopTimer ( void * privdata )
@@ -5616,10 +5618,10 @@ static inline void redisModuleStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleStopTimer`](../db.lm2#L16449):**
 
 ```lm2
-db\redis\hiredis\redisModuleStopTimer(privdata := input_privdata)
+db\redis\hiredis\redisModuleStopTimer(input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5634,10 +5636,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `RedisModuleCtx *` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.RedisModuleCtx` | — |
+| `privdata` | `@` | — |
 
 ```c
 static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
@@ -5645,10 +5647,10 @@ static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleTimeout`](../db.lm2#L15137):**
 
 ```lm2
-db\redis\hiredis\redisModuleTimeout(ctx := input_ctx; privdata := input_privdata)
+db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5663,11 +5665,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `mask` | `int` | Parameter of the source C declaration. |
+| `fd` | `int` | — |
+| `privdata` | `@` | — |
+| `mask` | `int` | — |
 
 ```c
 static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
@@ -5675,10 +5677,10 @@ static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisModuleWriteEvent`](../db.lm2#L15014):**
 
 ```lm2
-db\redis\hiredis\redisModuleWriteEvent(fd := input_fd; privdata := input_privdata; mask := input_mask)
+db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5693,9 +5695,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 void redisNetClose ( redisContext * c )
@@ -5703,10 +5705,10 @@ void redisNetClose ( redisContext * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisNetClose`](../db.lm2#L16711):**
 
 ```lm2
-db\redis\hiredis\redisNetClose(c := input_c)
+db\redis\hiredis\redisNetClose(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5721,11 +5723,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `bufcap` | `size_t` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `buf` | `@char` | — |
+| `bufcap` | `size_t` | — |
 
 ```c
 ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
@@ -5733,10 +5735,10 @@ ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`redisNetRead`](../db.lm2#L15678):**
 
 ```lm2
-db\redis\hiredis\redisNetRead(c := input_c; buf := input_buf; bufcap := input_bufcap)
+db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5751,9 +5753,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 ssize_t redisNetWrite ( redisContext * c )
@@ -5761,10 +5763,10 @@ ssize_t redisNetWrite ( redisContext * c )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`redisNetWrite`](../db.lm2#L16665):**
 
 ```lm2
-db\redis\hiredis\redisNetWrite(c := input_c)
+db\redis\hiredis\redisNetWrite(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5779,9 +5781,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollAddRead ( void * data )
@@ -5789,10 +5791,10 @@ static void redisPollAddRead ( void * data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisPollAddRead`](../db.lm2#L16216):**
 
 ```lm2
-db\redis\hiredis\redisPollAddRead(data := input_data)
+db\redis\hiredis\redisPollAddRead(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5807,9 +5809,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollAddWrite ( void * data )
@@ -5817,10 +5819,10 @@ static void redisPollAddWrite ( void * data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisPollAddWrite`](../db.lm2#L16221):**
 
 ```lm2
-db\redis\hiredis\redisPollAddWrite(data := input_data)
+db\redis\hiredis\redisPollAddWrite(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5835,9 +5837,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 static int redisPollAttach ( redisAsyncContext * ac )
@@ -5865,10 +5867,10 @@ while (!exit_loop)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape:**
+**Call shape [`redisPollAttach`](../db.lm2#L16591):**
 
 ```lm2
-db\redis\hiredis\redisPollAttach(ac := input_ac)
+db\redis\hiredis\redisPollAttach(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5883,9 +5885,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollCleanup ( void * data )
@@ -5893,10 +5895,10 @@ static void redisPollCleanup ( void * data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisPollCleanup`](../db.lm2#L16226):**
 
 ```lm2
-db\redis\hiredis\redisPollCleanup(data := input_data)
+db\redis\hiredis\redisPollCleanup(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5911,9 +5913,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollDelRead ( void * data )
@@ -5921,10 +5923,10 @@ static void redisPollDelRead ( void * data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisPollDelRead`](../db.lm2#L16231):**
 
 ```lm2
-db\redis\hiredis\redisPollDelRead(data := input_data)
+db\redis\hiredis\redisPollDelRead(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5939,9 +5941,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
+| `data` | `@` | — |
 
 ```c
 static void redisPollDelWrite ( void * data )
@@ -5949,10 +5951,10 @@ static void redisPollDelWrite ( void * data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisPollDelWrite`](../db.lm2#L16236):**
 
 ```lm2
-db\redis\hiredis\redisPollDelWrite(data := input_data)
+db\redis\hiredis\redisPollDelWrite(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5975,7 +5977,7 @@ static double redisPollGetNow ( void )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`redisPollGetNow`](../db.lm2#L16163):**
 
 ```lm2
 db\redis\hiredis\redisPollGetNow()
@@ -5993,10 +5995,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
-| `tv` | `struct timeval` | Parameter of the source C declaration. |
+| `data` | `@` | — |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
 
 ```c
 static void redisPollScheduleTimer ( void * data , struct timeval tv )
@@ -6004,10 +6006,10 @@ static void redisPollScheduleTimer ( void * data , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisPollScheduleTimer`](../db.lm2#L15025):**
 
 ```lm2
-db\redis\hiredis\redisPollScheduleTimer(data := input_data; tv := input_tv)
+db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6022,10 +6024,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `timeout` | `double` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `timeout` | `double` | — |
 
 ```c
 static int redisPollTick ( redisAsyncContext * ac , double timeout )
@@ -6051,10 +6053,10 @@ Poll for io, handling any pending callbacks. The timeout argument can be positiv
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape:**
+**Call shape [`redisPollTick`](../db.lm2#L15319):**
 
 ```lm2
-db\redis\hiredis\redisPollTick(ac := input_ac; timeout := input_timeout)
+db\redis\hiredis\redisPollTick(input_ac input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6067,9 +6069,9 @@ Source: [poll.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tv` | `struct timeval *` | Parameter of the source C declaration. |
+| `tv` | `c.lmx_databases_hiredis_struct_timeval_9070f75e66` | — |
 
 ```c
 static double redisPollTimevalToDouble ( struct timeval * tv )
@@ -6077,10 +6079,10 @@ static double redisPollTimevalToDouble ( struct timeval * tv )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`redisPollTimevalToDouble`](../db.lm2#L14191):**
 
 ```lm2
-db\redis\hiredis\redisPollTimevalToDouble(tv := input_tv)
+db\redis\hiredis\redisPollTimevalToDouble(input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6103,7 +6105,7 @@ redisReader * redisReaderCreate ( void )
 
 **Native result:** `redisReader *`.
 
-**Call shape:**
+**Call shape [`redisReaderCreate`](../db.lm2#L16186):**
 
 ```lm2
 db\redis\hiredis\redisReaderCreate()
@@ -6121,9 +6123,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `redisReplyObjectFunctions *` | Parameter of the source C declaration. |
+| `fn` | `@c.redisReplyObjectFunctions` | — |
 
 ```c
 redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
@@ -6133,10 +6135,10 @@ Public API for the protocol parser.
 
 **Native result:** `redisReader *`.
 
-**Call shape:**
+**Call shape [`redisReaderCreateWithFunctions`](../db.lm2#L16749):**
 
 ```lm2
-db\redis\hiredis\redisReaderCreateWithFunctions(fn := input_fn)
+db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6149,11 +6151,11 @@ Source: [read.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `redisReader *` | Parameter of the source C declaration. |
-| `buf` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `r` | `@c.redisReader` | — |
+| `buf` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
@@ -6161,10 +6163,10 @@ int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisReaderFeed`](../db.lm2#L15757):**
 
 ```lm2
-db\redis\hiredis\redisReaderFeed(r := input_r; buf := input_buf; len := input_len)
+db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6179,9 +6181,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `redisReader *` | Parameter of the source C declaration. |
+| `r` | `@c.redisReader` | — |
 
 ```c
 void redisReaderFree ( redisReader * r )
@@ -6189,10 +6191,10 @@ void redisReaderFree ( redisReader * r )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redisReaderFree`](../db.lm2#L16738):**
 
 ```lm2
-db\redis\hiredis\redisReaderFree(r := input_r)
+db\redis\hiredis\redisReaderFree(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6207,10 +6209,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `redisReader *` | Parameter of the source C declaration. |
-| `reply` | `void * *` | Parameter of the source C declaration. |
+| `r` | `@c.redisReader` | — |
+| `reply` | `@@` | — |
 
 ```c
 int redisReaderGetReply ( redisReader * r , void * * reply )
@@ -6218,10 +6220,10 @@ int redisReaderGetReply ( redisReader * r , void * * reply )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisReaderGetReply`](../db.lm2#L15769):**
 
 ```lm2
-db\redis\hiredis\redisReaderGetReply(r := input_r; reply := input_reply)
+db\redis\hiredis\redisReaderGetReply(input_r input_reply)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6236,9 +6238,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisReconnect ( redisContext * c )
@@ -6254,10 +6256,10 @@ Returns REDIS_OK on successful connect or REDIS_ERR otherwise.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisReconnect`](../db.lm2#L16693):**
 
 ```lm2
-db\redis\hiredis\redisReconnect(c := input_c)
+db\redis\hiredis\redisReconnect(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6270,9 +6272,9 @@ Source: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `redisSSLContextError` | Parameter of the source C declaration. |
+| `error` | `c.redisSSLContextError` | — |
 
 ```c
 const char * redisSSLContextGetError ( redisSSLContextError error )
@@ -6284,10 +6286,10 @@ redisSSLContext helper context destruction.
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`redisSSLContextGetError`](../db.lm2#L14212):**
 
 ```lm2
-db\redis\hiredis\redisSSLContextGetError(error := input_error)
+db\redis\hiredis\redisSSLContextGetError(input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6300,10 +6302,10 @@ Source: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `fn` | `redisPushFn *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `fn` | `@c.redisPushFn` | — |
 
 ```c
 redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
@@ -6313,10 +6315,10 @@ Set a user provided RESP3 PUSH handler and return any old one set.
 
 **Native result:** `redisPushFn *`.
 
-**Call shape:**
+**Call shape [`redisSetPushCallback`](../db.lm2#L15651):**
 
 ```lm2
-db\redis\hiredis\redisSetPushCallback(c := input_c; fn := input_fn)
+db\redis\hiredis\redisSetPushCallback(input_c input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6329,9 +6331,9 @@ Source: [hiredis.c:971](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
 
 ```c
 int redisSetTcpNoDelay ( redisContext * c )
@@ -6339,10 +6341,10 @@ int redisSetTcpNoDelay ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisSetTcpNoDelay`](../db.lm2#L16698):**
 
 ```lm2
-db\redis\hiredis\redisSetTcpNoDelay(c := input_c)
+db\redis\hiredis\redisSetTcpNoDelay(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6357,10 +6359,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `timeout` | `unsigned int` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `timeout` | `unsigned` | — |
 
 ```c
 int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
@@ -6370,10 +6372,10 @@ Set the socket option TCP_USER_TIMEOUT.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisSetTcpUserTimeout`](../db.lm2#L15743):**
 
 ```lm2
-db\redis\hiredis\redisSetTcpUserTimeout(c := input_c; timeout := input_timeout)
+db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6386,10 +6388,10 @@ Source: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `tv` | `const struct timeval` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
 
 ```c
 int redisSetTimeout ( redisContext * c , const struct timeval tv )
@@ -6399,10 +6401,10 @@ Set read/write timeout on a blocking socket.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisSetTimeout`](../db.lm2#L15576):**
 
 ```lm2
-db\redis\hiredis\redisSetTimeout(c := input_c; tv := input_tv)
+db\redis\hiredis\redisSetTimeout(input_c input_tv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6415,9 +6417,9 @@ Source: [hiredis.c:950](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `gpointer` | Parameter of the source C declaration. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_add_read ( gpointer data )
@@ -6425,10 +6427,10 @@ static void redis_source_add_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redis_source_add_read`](../db.lm2#L14022):**
 
 ```lm2
-db\redis\hiredis\redis_source_add_read(data := input_data)
+db\redis\hiredis\redis_source_add_read(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6443,9 +6445,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `gpointer` | Parameter of the source C declaration. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_add_write ( gpointer data )
@@ -6453,10 +6455,10 @@ static void redis_source_add_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redis_source_add_write`](../db.lm2#L14027):**
 
 ```lm2
-db\redis\hiredis\redis_source_add_write(data := input_data)
+db\redis\hiredis\redis_source_add_write(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6471,9 +6473,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `GSource *` | Parameter of the source C declaration. |
+| `source` | `@c.GSource` | — |
 
 ```c
 static gboolean redis_source_check ( GSource * source )
@@ -6481,10 +6483,10 @@ static gboolean redis_source_check ( GSource * source )
 
 **Native result:** `gboolean`.
 
-**Call shape:**
+**Call shape [`redis_source_check`](../db.lm2#L16509):**
 
 ```lm2
-db\redis\hiredis\redis_source_check(source := input_source)
+db\redis\hiredis\redis_source_check(input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6499,9 +6501,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `gpointer` | Parameter of the source C declaration. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_cleanup ( gpointer data )
@@ -6509,10 +6511,10 @@ static void redis_source_cleanup ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redis_source_cleanup`](../db.lm2#L14032):**
 
 ```lm2
-db\redis\hiredis\redis_source_cleanup(data := input_data)
+db\redis\hiredis\redis_source_cleanup(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6527,9 +6529,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `gpointer` | Parameter of the source C declaration. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_del_read ( gpointer data )
@@ -6537,10 +6539,10 @@ static void redis_source_del_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redis_source_del_read`](../db.lm2#L14037):**
 
 ```lm2
-db\redis\hiredis\redis_source_del_read(data := input_data)
+db\redis\hiredis\redis_source_del_read(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6555,9 +6557,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `gpointer` | Parameter of the source C declaration. |
+| `data` | `c.gpointer` | — |
 
 ```c
 static void redis_source_del_write ( gpointer data )
@@ -6565,10 +6567,10 @@ static void redis_source_del_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redis_source_del_write`](../db.lm2#L14042):**
 
 ```lm2
-db\redis\hiredis\redis_source_del_write(data := input_data)
+db\redis\hiredis\redis_source_del_write(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6583,11 +6585,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `GSource *` | Parameter of the source C declaration. |
-| `callback` | `GSourceFunc` | Parameter of the source C declaration. |
-| `user_data` | `gpointer` | Parameter of the source C declaration. |
+| `source` | `@c.GSource` | — |
+| `callback` | `c.GSourceFunc` | — |
+| `user_data` | `c.gpointer` | — |
 
 ```c
 static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback , gpointer user_data )
@@ -6595,10 +6597,10 @@ static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback 
 
 **Native result:** `gboolean`.
 
-**Call shape:**
+**Call shape [`redis_source_dispatch`](../db.lm2#L15114):**
 
 ```lm2
-db\redis\hiredis\redis_source_dispatch(source := input_source; callback := input_callback; user_data := input_user_data)
+db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6613,9 +6615,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `GSource *` | Parameter of the source C declaration. |
+| `source` | `@c.GSource` | — |
 
 ```c
 static void redis_source_finalize ( GSource * source )
@@ -6623,10 +6625,10 @@ static void redis_source_finalize ( GSource * source )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`redis_source_finalize`](../db.lm2#L16517):**
 
 ```lm2
-db\redis\hiredis\redis_source_finalize(source := input_source)
+db\redis\hiredis\redis_source_finalize(input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6641,9 +6643,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
 
 ```c
 static GSource * redis_source_new ( redisAsyncContext * ac )
@@ -6651,10 +6653,10 @@ static GSource * redis_source_new ( redisAsyncContext * ac )
 
 **Native result:** `GSource *`.
 
-**Call shape:**
+**Call shape [`redis_source_new`](../db.lm2#L16600):**
 
 ```lm2
-db\redis\hiredis\redis_source_new(ac := input_ac)
+db\redis\hiredis\redis_source_new(input_ac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6669,10 +6671,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `GSource *` | Parameter of the source C declaration. |
-| `timeout_` | `gint *` | Parameter of the source C declaration. |
+| `source` | `@c.GSource` | — |
+| `timeout_` | `@c.gint` | — |
 
 ```c
 static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
@@ -6680,10 +6682,10 @@ static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
 
 **Native result:** `gboolean`.
 
-**Call shape:**
+**Call shape [`redis_source_prepare`](../db.lm2#L15126):**
 
 ```lm2
-db\redis\hiredis\redis_source_prepare(source := input_source; timeout_ := input_timeout_)
+db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6698,11 +6700,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `ap` | `va_list` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
@@ -6712,10 +6714,10 @@ Write a command to the output buffer. Use these functions in blocking mode to ge
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisvAppendCommand`](../db.lm2#L15476):**
 
 ```lm2
-db\redis\hiredis\redisvAppendCommand(c := input_c; format := input_format; ap := input_ap)
+db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6728,13 +6730,13 @@ Source: [hiredis.h:344](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `redisAsyncContext *` | Parameter of the source C declaration. |
-| `fn` | `redisCallbackFn *` | Parameter of the source C declaration. |
-| `privdata` | `void *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `ap` | `va_list` | Parameter of the source C declaration. |
+| `ac` | `@c.redisAsyncContext` | — |
+| `fn` | `@c.redisCallbackFn` | — |
+| `privdata` | `@` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , va_list ap )
@@ -6744,10 +6746,10 @@ Command functions for an async context. Write the command to the output buffer a
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisvAsyncCommand`](../db.lm2#L15393):**
 
 ```lm2
-db\redis\hiredis\redisvAsyncCommand(ac := input_ac; fn := input_fn; privdata := input_privdata; format := input_format; ap := input_ap)
+db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6760,11 +6762,11 @@ Source: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `redisContext *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `ap` | `va_list` | Parameter of the source C declaration. |
+| `c` | `@c.redisContext` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 void * redisvCommand ( redisContext * c , const char * format , va_list ap )
@@ -6774,10 +6776,10 @@ Issue a command to Redis. In a blocking context, it is identical to calling redi
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`redisvCommand`](../db.lm2#L15493):**
 
 ```lm2
-db\redis\hiredis\redisvCommand(c := input_c; format := input_format; ap := input_ap)
+db\redis\hiredis\redisvCommand(input_c input_format input_ap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6790,11 +6792,11 @@ Source: [hiredis.h:350](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `char * *` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `ap` | `va_list` | Parameter of the source C declaration. |
+| `target` | `@@char` | — |
+| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int redisvFormatCommand ( char * * target , const char * format , va_list ap )
@@ -6804,10 +6806,10 @@ Functions to format a command according to the protocol.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`redisvFormatCommand`](../db.lm2#L15916):**
 
 ```lm2
-db\redis\hiredis\redisvFormatCommand(target := input_target; format := input_format; ap := input_ap)
+db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6820,9 +6822,9 @@ Source: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
 
 ```c
 void * sdsAllocPtr ( sds s )
@@ -6832,10 +6834,10 @@ Return the pointer of the actual SDS allocation (normally SDS strings are refere
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`sdsAllocPtr`](../db.lm2#L14243):**
 
 ```lm2
-db\redis\hiredis\sdsAllocPtr(s := input_s)
+db\redis\hiredis\sdsAllocPtr(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6848,9 +6850,9 @@ Source: [sds.c:288](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
 
 ```c
 size_t sdsAllocSize ( sds s )
@@ -6860,10 +6862,10 @@ Return the total size of the allocation of the specifed sds string, including: 1
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`sdsAllocSize`](../db.lm2#L14254):**
 
 ```lm2
-db\redis\hiredis\sdsAllocSize(s := input_s)
+db\redis\hiredis\sdsAllocSize(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6876,10 +6878,10 @@ Source: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `incr` | `int` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `incr` | `int` | — |
 
 ```c
 void sdsIncrLen ( sds s , int incr )
@@ -6908,10 +6910,10 @@ sdsIncrLen(s, nread);
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdsIncrLen`](../db.lm2#L14930):**
 
 ```lm2
-db\redis\hiredis\sdsIncrLen(s := input_s; incr := input_incr)
+db\redis\hiredis\sdsIncrLen(input_s input_incr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6924,10 +6926,10 @@ Source: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `addlen` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `addlen` | `size_t` | — |
 
 ```c
 sds sdsMakeRoomFor ( sds s , size_t addlen )
@@ -6944,10 +6946,10 @@ by sdslen(), but only the free buffer space we have.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsMakeRoomFor`](../db.lm2#L14943):**
 
 ```lm2
-db\redis\hiredis\sdsMakeRoomFor(s := input_s; addlen := input_addlen)
+db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6960,9 +6962,9 @@ Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
 
 ```c
 sds sdsRemoveFreeSpace ( sds s )
@@ -6975,10 +6977,10 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsRemoveFreeSpace`](../db.lm2#L14232):**
 
 ```lm2
-db\redis\hiredis\sdsRemoveFreeSpace(s := input_s)
+db\redis\hiredis\sdsRemoveFreeSpace(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6991,10 +6993,10 @@ Source: [sds.c:244](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `argc` | `int` | Parameter of the source C declaration. |
-| `argv` | `char * [ ]` | Parameter of the source C declaration. |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_databases_hiredis_char_3511b58cd7` | — |
 
 ```c
 int sdsTest ( int argc , char * argv [ ] )
@@ -7002,10 +7004,10 @@ int sdsTest ( int argc , char * argv [ ] )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sdsTest`](../db.lm2#L14994):**
 
 ```lm2
-db\redis\hiredis\sdsTest(argc := input_argc; argv := input_argv)
+db\redis\hiredis\sdsTest(input_argc input_argv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7020,9 +7022,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
 
 ```c
 void sds_free ( void * ptr )
@@ -7030,10 +7032,10 @@ void sds_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sds_free`](../db.lm2#L16462):**
 
 ```lm2
-db\redis\hiredis\sds_free(ptr := input_ptr)
+db\redis\hiredis\sds_free(input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7048,9 +7050,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `size` | `size_t` | — |
 
 ```c
 void * sds_malloc ( size_t size )
@@ -7066,10 +7068,10 @@ even if they use a different allocator.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`sds_malloc`](../db.lm2#L16811):**
 
 ```lm2
-db\redis\hiredis\sds_malloc(size := input_size)
+db\redis\hiredis\sds_malloc(input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7082,10 +7084,10 @@ Source: [sds.c:1109](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * sds_realloc ( void * ptr , size_t size )
@@ -7093,10 +7095,10 @@ void * sds_realloc ( void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`sds_realloc`](../db.lm2#L15100):**
 
 ```lm2
-db\redis\hiredis\sds_realloc(ptr := input_ptr; size := input_size)
+db\redis\hiredis\sds_realloc(input_ptr input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7111,9 +7113,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const sds` | Parameter of the source C declaration. |
+| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 static inline size_t sdsalloc ( const sds s )
@@ -7123,10 +7125,10 @@ sdsalloc() = sdsavail() + sdslen()
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`sdsalloc`](../db.lm2#L14162):**
 
 ```lm2
-db\redis\hiredis\sdsalloc(s := input_s)
+db\redis\hiredis\sdsalloc(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7139,9 +7141,9 @@ Source: [sds.h:189](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const sds` | Parameter of the source C declaration. |
+| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 static inline size_t sdsavail ( const sds s )
@@ -7149,10 +7151,10 @@ static inline size_t sdsavail ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`sdsavail`](../db.lm2#L14167):**
 
 ```lm2
-db\redis\hiredis\sdsavail(s := input_s)
+db\redis\hiredis\sdsavail(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7167,10 +7169,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `t` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 sds sdscat ( sds s , const char * t )
@@ -7183,10 +7185,10 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdscat`](../db.lm2#L14798):**
 
 ```lm2
-db\redis\hiredis\sdscat(s := input_s; t := input_t)
+db\redis\hiredis\sdscat(input_s input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7199,13 +7201,13 @@ Source: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `fmt` | `char const *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `fmt` | `c.lmx_databases_hiredis_char_const_9a66d2d31e` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 sds sdscatfmt ( sds s , char const * fmt , ... )
@@ -7213,7 +7215,7 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 
 **Native result:** `sds`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `sdscatfmt`:** variadic arguments require a finite typed specialization
 
 Source: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
@@ -7225,11 +7227,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `t` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `len` | `size_t` | — |
 
 ```c
 sds sdscatlen ( sds s , const void * t , size_t len )
@@ -7242,10 +7244,10 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdscatlen`](../db.lm2#L14899):**
 
 ```lm2
-db\redis\hiredis\sdscatlen(s := input_s; t := input_t; len := input_len)
+db\redis\hiredis\sdscatlen(input_s input_t input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7258,13 +7260,13 @@ Source: [sds.c:376](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `fmt` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -7272,7 +7274,7 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 
 **Native result:** `sds`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `sdscatprintf`:** variadic arguments require a finite typed specialization
 
 Source: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
@@ -7284,11 +7286,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `p` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `p` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 sds sdscatrepr ( sds s , const char * p , size_t len )
@@ -7301,10 +7303,10 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdscatrepr`](../db.lm2#L14855):**
 
 ```lm2
-db\redis\hiredis\sdscatrepr(s := input_s; p := input_p; len := input_len)
+db\redis\hiredis\sdscatrepr(input_s input_p input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7317,10 +7319,10 @@ Source: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `t` | `const sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 sds sdscatsds ( sds s , const sds t )
@@ -7333,10 +7335,10 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdscatsds`](../db.lm2#L14883):**
 
 ```lm2
-db\redis\hiredis\sdscatsds(s := input_s; t := input_t)
+db\redis\hiredis\sdscatsds(input_s input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7349,11 +7351,11 @@ Source: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `ap` | `va_list` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `fmt` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
@@ -7363,10 +7365,10 @@ Like sdscatprintf() but gets va_list instead of being variadic.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdscatvprintf`](../db.lm2#L14839):**
 
 ```lm2
-db\redis\hiredis\sdscatvprintf(s := input_s; fmt := input_fmt; ap := input_ap)
+db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7379,9 +7381,9 @@ Source: [sds.c:505](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdsclear ( sds s )
@@ -7391,10 +7393,10 @@ Modify an sds string in-place to make it empty (zero length). However all the ex
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdsclear`](../db.lm2#L14265):**
 
 ```lm2
-db\redis\hiredis\sdsclear(s := input_s)
+db\redis\hiredis\sdsclear(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7407,10 +7409,10 @@ Source: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const sds` | Parameter of the source C declaration. |
-| `s2` | `const sds` | Parameter of the source C declaration. |
+| `s1` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s2` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 int sdscmp ( const sds s1 , const sds s2 )
@@ -7426,10 +7428,10 @@ If two strings share exactly the same prefix, but one of the two has
 additional characters, the longer string is considered to be greater than
 the smaller one.
 
-**Call shape:**
+**Call shape [`sdscmp`](../db.lm2#L14142):**
 
 ```lm2
-db\redis\hiredis\sdscmp(s1 := input_s1; s2 := input_s2)
+db\redis\hiredis\sdscmp(input_s1 input_s2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7442,10 +7444,10 @@ Source: [sds.c:773](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `t` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 sds sdscpy ( sds s , const char * t )
@@ -7455,10 +7457,10 @@ Like sdscpylen() but 't' must be a null-terminated string so that the length of 
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdscpy`](../db.lm2#L14806):**
 
 ```lm2
-db\redis\hiredis\sdscpy(s := input_s; t := input_t)
+db\redis\hiredis\sdscpy(input_s input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7471,11 +7473,11 @@ Source: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `t` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `size_t` | — |
 
 ```c
 sds sdscpylen ( sds s , const char * t , size_t len )
@@ -7485,10 +7487,10 @@ Destructively modify the sds string 's' to hold the specified binary safe string
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdscpylen`](../db.lm2#L14870):**
 
 ```lm2
-db\redis\hiredis\sdscpylen(s := input_s; t := input_t; len := input_len)
+db\redis\hiredis\sdscpylen(input_s input_t input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7501,9 +7503,9 @@ Source: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const sds` | Parameter of the source C declaration. |
+| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 sds sdsdup ( const sds s )
@@ -7513,10 +7515,10 @@ Duplicate an sds string.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsdup`](../db.lm2#L14152):**
 
 ```lm2
-db\redis\hiredis\sdsdup(s := input_s)
+db\redis\hiredis\sdsdup(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7539,7 +7541,7 @@ Create an empty (zero length) sds string. Even in this case the string always ha
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsempty`](../db.lm2#L16155):**
 
 ```lm2
 db\redis\hiredis\sdsempty()
@@ -7555,9 +7557,9 @@ Source: [sds.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdsfree ( sds s )
@@ -7567,10 +7569,10 @@ Free an sds string. No operation is performed if 's' is NULL.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdsfree`](../db.lm2#L14271):**
 
 ```lm2
-db\redis\hiredis\sdsfree(s := input_s)
+db\redis\hiredis\sdsfree(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7583,10 +7585,10 @@ Source: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tokens` | `sds *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `tokens` | `@c.sds` | — |
+| `count` | `int` | — |
 
 ```c
 void sdsfreesplitres ( sds * tokens , int count )
@@ -7596,10 +7598,10 @@ Free the result returned by sdssplitlen(), or do nothing if 'tokens' is NULL.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdsfreesplitres`](../db.lm2#L15825):**
 
 ```lm2
-db\redis\hiredis\sdsfreesplitres(tokens := input_tokens; count := input_count)
+db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7612,9 +7614,9 @@ Source: [sds.c:861](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `long long` | Parameter of the source C declaration. |
+| `value` | `c.lmx_databases_hiredis_long_long_a2f21382fd` | — |
 
 ```c
 sds sdsfromlonglong ( long long value )
@@ -7626,10 +7628,10 @@ sdscatprintf(sdsempty(),"%lld\n", value);
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsfromlonglong`](../db.lm2#L14063):**
 
 ```lm2
-db\redis\hiredis\sdsfromlonglong(value := input_value)
+db\redis\hiredis\sdsfromlonglong(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7642,10 +7644,10 @@ Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `len` | `size_t` | — |
 
 ```c
 sds sdsgrowzero ( sds s , size_t len )
@@ -7658,10 +7660,10 @@ is performed.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsgrowzero`](../db.lm2#L14966):**
 
 ```lm2
-db\redis\hiredis\sdsgrowzero(s := input_s; len := input_len)
+db\redis\hiredis\sdsgrowzero(input_s input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7674,10 +7676,10 @@ Source: [sds.c:358](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `inc` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `inc` | `size_t` | — |
 
 ```c
 static inline void sdsinclen ( sds s , size_t inc )
@@ -7685,10 +7687,10 @@ static inline void sdsinclen ( sds s , size_t inc )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdsinclen`](../db.lm2#L14953):**
 
 ```lm2
-db\redis\hiredis\sdsinclen(s := input_s; inc := input_inc)
+db\redis\hiredis\sdsinclen(input_s input_inc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7703,11 +7705,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `char * *` | Parameter of the source C declaration. |
-| `argc` | `int` | Parameter of the source C declaration. |
-| `sep` | `char *` | Parameter of the source C declaration. |
+| `argv` | `@@char` | — |
+| `argc` | `int` | — |
+| `sep` | `@char` | — |
 
 ```c
 sds sdsjoin ( char * * argv , int argc , char * sep )
@@ -7717,10 +7719,10 @@ Join an array of C strings using the specified separator (also a C string). Retu
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsjoin`](../db.lm2#L15950):**
 
 ```lm2
-db\redis\hiredis\sdsjoin(argv := input_argv; argc := input_argc; sep := input_sep)
+db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7733,12 +7735,12 @@ Source: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `sds *` | Parameter of the source C declaration. |
-| `argc` | `int` | Parameter of the source C declaration. |
-| `sep` | `const char *` | Parameter of the source C declaration. |
-| `seplen` | `size_t` | Parameter of the source C declaration. |
+| `argv` | `@c.sds` | — |
+| `argc` | `int` | — |
+| `sep` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `seplen` | `size_t` | — |
 
 ```c
 sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
@@ -7748,10 +7750,10 @@ Like sdsjoin, but joins an array of SDS strings.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsjoinsds`](../db.lm2#L15861):**
 
 ```lm2
-db\redis\hiredis\sdsjoinsds(argv := input_argv; argc := input_argc; sep := input_sep; seplen := input_seplen)
+db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7764,9 +7766,9 @@ Source: [sds.c:1097](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const sds` | Parameter of the source C declaration. |
+| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
 
 ```c
 static inline size_t sdslen ( const sds s )
@@ -7774,10 +7776,10 @@ static inline size_t sdslen ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`sdslen`](../db.lm2#L14172):**
 
 ```lm2
-db\redis\hiredis\sdslen(s := input_s)
+db\redis\hiredis\sdslen(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7792,12 +7794,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `from` | `const char *` | Parameter of the source C declaration. |
-| `to` | `const char *` | Parameter of the source C declaration. |
-| `setlen` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `from` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `to` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `setlen` | `size_t` | — |
 
 ```c
 sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
@@ -7813,10 +7815,10 @@ as the input pointer since no resize is needed.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsmapchars`](../db.lm2#L14824):**
 
 ```lm2
-db\redis\hiredis\sdsmapchars(s := input_s; from := input_from; to := input_to; setlen := input_setlen)
+db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7829,9 +7831,9 @@ Source: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `init` | `const char *` | Parameter of the source C declaration. |
+| `init` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 sds sdsnew ( const char * init )
@@ -7841,10 +7843,10 @@ Create a new sds string starting from a null terminated C string.
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsnew`](../db.lm2#L14074):**
 
 ```lm2
-db\redis\hiredis\sdsnew(init := input_init)
+db\redis\hiredis\sdsnew(input_init)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7857,10 +7859,10 @@ Source: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `init` | `const void *` | Parameter of the source C declaration. |
-| `initlen` | `size_t` | Parameter of the source C declaration. |
+| `init` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `initlen` | `size_t` | — |
 
 ```c
 sds sdsnewlen ( const void * init , size_t initlen )
@@ -7879,10 +7881,10 @@ end of the string. However the string is binary safe and can contain
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdsnewlen`](../db.lm2#L14758):**
 
 ```lm2
-db\redis\hiredis\sdsnewlen(init := input_init; initlen := input_initlen)
+db\redis\hiredis\sdsnewlen(input_init input_initlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7895,11 +7897,11 @@ Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `start` | `ssize_t` | Parameter of the source C declaration. |
-| `end` | `ssize_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `start` | `c.ssize_t` | — |
+| `end` | `c.ssize_t` | — |
 
 ```c
 int sdsrange ( sds s , ssize_t start , ssize_t end )
@@ -7923,10 +7925,10 @@ Example:
 s = sdsnew("Hello World");
 sdsrange(s,1,-1); => "ello World"
 
-**Call shape:**
+**Call shape [`sdsrange`](../db.lm2#L14917):**
 
 ```lm2
-db\redis\hiredis\sdsrange(s := input_s; start := input_start; end := input_end)
+db\redis\hiredis\sdsrange(input_s input_start input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7939,10 +7941,10 @@ Source: [sds.c:709](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `newlen` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `newlen` | `size_t` | — |
 
 ```c
 static inline void sdssetalloc ( sds s , size_t newlen )
@@ -7950,10 +7952,10 @@ static inline void sdssetalloc ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdssetalloc`](../db.lm2#L14976):**
 
 ```lm2
-db\redis\hiredis\sdssetalloc(s := input_s; newlen := input_newlen)
+db\redis\hiredis\sdssetalloc(input_s input_newlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7968,10 +7970,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `newlen` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `newlen` | `size_t` | — |
 
 ```c
 static inline void sdssetlen ( sds s , size_t newlen )
@@ -7979,10 +7981,10 @@ static inline void sdssetlen ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdssetlen`](../db.lm2#L14982):**
 
 ```lm2
-db\redis\hiredis\sdssetlen(s := input_s; newlen := input_newlen)
+db\redis\hiredis\sdssetlen(input_s input_newlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7997,10 +7999,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `line` | `const char *` | Parameter of the source C declaration. |
-| `argc` | `int *` | Parameter of the source C declaration. |
+| `line` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `argc` | `@int` | — |
 
 ```c
 sds * sdssplitargs ( const char * line , int * argc )
@@ -8026,10 +8028,10 @@ as in: "foo"bar or "foo'
 
 **Native result:** `sds *`.
 
-**Call shape:**
+**Call shape [`sdssplitargs`](../db.lm2#L14731):**
 
 ```lm2
-db\redis\hiredis\sdssplitargs(line := input_line; argc := input_argc)
+db\redis\hiredis\sdssplitargs(input_line input_argc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8042,13 +8044,13 @@ Source: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
-| `sep` | `const char *` | Parameter of the source C declaration. |
-| `seplen` | `int` | Parameter of the source C declaration. |
-| `count` | `int *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `len` | `int` | — |
+| `sep` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `seplen` | `int` | — |
+| `count` | `@int` | — |
 
 ```c
 sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , int * count )
@@ -8070,10 +8072,10 @@ same function but for zero-terminated strings.
 
 **Native result:** `sds *`.
 
-**Call shape:**
+**Call shape [`sdssplitlen`](../db.lm2#L14718):**
 
 ```lm2
-db\redis\hiredis\sdssplitlen(s := input_s; len := input_len; sep := input_sep; seplen := input_seplen; count := input_count)
+db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8086,9 +8088,9 @@ Source: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdstolower ( sds s )
@@ -8098,10 +8100,10 @@ Apply tolower() to every character of the sds string 's'.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdstolower`](../db.lm2#L14277):**
 
 ```lm2
-db\redis\hiredis\sdstolower(s := input_s)
+db\redis\hiredis\sdstolower(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8114,9 +8116,9 @@ Source: [sds.c:759](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdstoupper ( sds s )
@@ -8126,10 +8128,10 @@ Apply toupper() to every character of the sds string 's'.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdstoupper`](../db.lm2#L14283):**
 
 ```lm2
-db\redis\hiredis\sdstoupper(s := input_s)
+db\redis\hiredis\sdstoupper(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8142,10 +8144,10 @@ Source: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
-| `cset` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
+| `cset` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
 
 ```c
 sds sdstrim ( sds s , const char * cset )
@@ -8166,10 +8168,10 @@ Output will be just "Hello World".
 
 **Native result:** `sds`.
 
-**Call shape:**
+**Call shape [`sdstrim`](../db.lm2#L14786):**
 
 ```lm2
-db\redis\hiredis\sdstrim(s := input_s; cset := input_cset)
+db\redis\hiredis\sdstrim(input_s input_cset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8182,9 +8184,9 @@ Source: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | Parameter of the source C declaration. |
+| `s` | `c.sds` | — |
 
 ```c
 void sdsupdatelen ( sds s )
@@ -8206,10 +8208,10 @@ remains 6 bytes.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdsupdatelen`](../db.lm2#L14290):**
 
 ```lm2
-db\redis\hiredis\sdsupdatelen(s := input_s)
+db\redis\hiredis\sdsupdatelen(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8222,11 +8224,11 @@ Source: [sds.c:163](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `SOCKET` | Parameter of the source C declaration. |
-| `addr` | `const struct sockaddr *` | Parameter of the source C declaration. |
-| `addrlen` | `socklen_t` | Parameter of the source C declaration. |
+| `sockfd` | `c.SOCKET` | — |
+| `addr` | `c.lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1` | — |
+| `addrlen` | `c.socklen_t` | — |
 
 ```c
 int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrlen )
@@ -8234,10 +8236,10 @@ int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrle
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_bind`](../db.lm2#L14327):**
 
 ```lm2
-db\redis\hiredis\win32_bind(sockfd := input_sockfd; addr := input_addr; addrlen := input_addrlen)
+db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8252,9 +8254,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `SOCKET` | Parameter of the source C declaration. |
+| `fd` | `c.SOCKET` | — |
 
 ```c
 int win32_close ( SOCKET fd )
@@ -8262,10 +8264,10 @@ int win32_close ( SOCKET fd )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_close`](../db.lm2#L14013):**
 
 ```lm2
-db\redis\hiredis\win32_close(fd := input_fd)
+db\redis\hiredis\win32_close(input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8280,11 +8282,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `SOCKET` | Parameter of the source C declaration. |
-| `addr` | `const struct sockaddr *` | Parameter of the source C declaration. |
-| `addrlen` | `socklen_t` | Parameter of the source C declaration. |
+| `sockfd` | `c.SOCKET` | — |
+| `addr` | `c.lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1` | — |
+| `addrlen` | `c.socklen_t` | — |
 
 ```c
 int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrlen )
@@ -8292,10 +8294,10 @@ int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t add
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_connect`](../db.lm2#L14334):**
 
 ```lm2
-db\redis\hiredis\win32_connect(sockfd := input_sockfd; addr := input_addr; addrlen := input_addrlen)
+db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8310,9 +8312,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `struct addrinfo *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_databases_hiredis_struct_addrinfo_36063784cc` | — |
 
 ```c
 void win32_freeaddrinfo ( struct addrinfo * res )
@@ -8320,10 +8322,10 @@ void win32_freeaddrinfo ( struct addrinfo * res )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`win32_freeaddrinfo`](../db.lm2#L14181):**
 
 ```lm2
-db\redis\hiredis\win32_freeaddrinfo(res := input_res)
+db\redis\hiredis\win32_freeaddrinfo(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8338,9 +8340,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `errcode` | `int` | Parameter of the source C declaration. |
+| `errcode` | `int` | — |
 
 ```c
 const char * win32_gai_strerror ( int errcode )
@@ -8348,10 +8350,10 @@ const char * win32_gai_strerror ( int errcode )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`win32_gai_strerror`](../db.lm2#L14313):**
 
 ```lm2
-db\redis\hiredis\win32_gai_strerror(errcode := input_errcode)
+db\redis\hiredis\win32_gai_strerror(input_errcode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8366,12 +8368,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `const char *` | Parameter of the source C declaration. |
-| `service` | `const char *` | Parameter of the source C declaration. |
-| `hints` | `const struct addrinfo *` | Parameter of the source C declaration. |
-| `res` | `struct addrinfo * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `service` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `hints` | `c.lmx_databases_hiredis_readonly_struct_addrinfo_a8c9393617` | — |
+| `res` | `c.lmx_databases_hiredis_struct_addrinfo_0f4060689a` | — |
 
 ```c
 int win32_getaddrinfo ( const char * node , const char * service , const struct addrinfo * hints , struct addrinfo * * res )
@@ -8381,10 +8383,10 @@ Emulate the parts of the BSD socket API that we need (override the winsock signa
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_getaddrinfo`](../db.lm2#L14503):**
 
 ```lm2
-db\redis\hiredis\win32_getaddrinfo(node := input_node; service := input_service; hints := input_hints; res := input_res)
+db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8397,13 +8399,13 @@ Source: [sockcompat.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `SOCKET` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `optname` | `int` | Parameter of the source C declaration. |
-| `optval` | `void *` | Parameter of the source C declaration. |
-| `optlen` | `socklen_t *` | Parameter of the source C declaration. |
+| `sockfd` | `c.SOCKET` | — |
+| `level` | `int` | — |
+| `optname` | `int` | — |
+| `optval` | `@` | — |
+| `optlen` | `@c.socklen_t` | — |
 
 ```c
 int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval , socklen_t * optlen )
@@ -8411,10 +8413,10 @@ int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_getsockopt`](../db.lm2#L14412):**
 
 ```lm2
-db\redis\hiredis\win32_getsockopt(sockfd := input_sockfd; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8429,11 +8431,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `SOCKET` | Parameter of the source C declaration. |
-| `request` | `unsigned long` | Parameter of the source C declaration. |
-| `argp` | `unsigned long *` | Parameter of the source C declaration. |
+| `fd` | `c.SOCKET` | — |
+| `request` | `c.lmx_databases_hiredis_unsigned_long_982b1b0038` | — |
+| `argp` | `c.lmx_databases_hiredis_unsigned_long_9454ea456f` | — |
 
 ```c
 int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
@@ -8441,10 +8443,10 @@ int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_ioctl`](../db.lm2#L14364):**
 
 ```lm2
-db\redis\hiredis\win32_ioctl(fd := input_fd; request := input_request; argp := input_argp)
+db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8459,11 +8461,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fds` | `struct pollfd *` | Parameter of the source C declaration. |
-| `nfds` | `nfds_t` | Parameter of the source C declaration. |
-| `timeout` | `int` | Parameter of the source C declaration. |
+| `fds` | `c.lmx_databases_hiredis_struct_pollfd_c54012f786` | — |
+| `nfds` | `c.nfds_t` | — |
+| `timeout` | `int` | — |
 
 ```c
 int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
@@ -8471,10 +8473,10 @@ int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_poll`](../db.lm2#L14772):**
 
 ```lm2
-db\redis\hiredis\win32_poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8489,12 +8491,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `SOCKET` | Parameter of the source C declaration. |
-| `buf` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `sockfd` | `c.SOCKET` | — |
+| `buf` | `@` | — |
+| `len` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
@@ -8502,10 +8504,10 @@ ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`win32_recv`](../db.lm2#L14428):**
 
 ```lm2
-db\redis\hiredis\win32_recv(sockfd := input_sockfd; buf := input_buf; len := input_len; flags := input_flags)
+db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8520,10 +8522,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `SOCKET` | Parameter of the source C declaration. |
-| `interval_ms` | `int` | Parameter of the source C declaration. |
+| `sockfd` | `c.SOCKET` | — |
+| `interval_ms` | `int` | — |
 
 ```c
 int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
@@ -8531,10 +8533,10 @@ int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_redisKeepAlive`](../db.lm2#L14376):**
 
 ```lm2
-db\redis\hiredis\win32_redisKeepAlive(sockfd := input_sockfd; interval_ms := input_interval_ms)
+db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8549,12 +8551,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `SOCKET` | Parameter of the source C declaration. |
-| `buf` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `sockfd` | `c.SOCKET` | — |
+| `buf` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `len` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
@@ -8562,10 +8564,10 @@ ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`win32_send`](../db.lm2#L14350):**
 
 ```lm2
-db\redis\hiredis\win32_send(sockfd := input_sockfd; buf := input_buf; len := input_len; flags := input_flags)
+db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8580,13 +8582,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `SOCKET` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `optname` | `int` | Parameter of the source C declaration. |
-| `optval` | `const void *` | Parameter of the source C declaration. |
-| `optlen` | `socklen_t` | Parameter of the source C declaration. |
+| `sockfd` | `c.SOCKET` | — |
+| `level` | `int` | — |
+| `optname` | `int` | — |
+| `optval` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `optlen` | `c.socklen_t` | — |
 
 ```c
 int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * optval , socklen_t optlen )
@@ -8594,10 +8596,10 @@ int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * op
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`win32_setsockopt`](../db.lm2#L14394):**
 
 ```lm2
-db\redis\hiredis\win32_setsockopt(sockfd := input_sockfd; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8612,11 +8614,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `domain` | `int` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `protocol` | `int` | Parameter of the source C declaration. |
+| `domain` | `int` | — |
+| `type` | `int` | — |
+| `protocol` | `int` | — |
 
 ```c
 SOCKET win32_socket ( int domain , int type , int protocol )
@@ -8624,10 +8626,10 @@ SOCKET win32_socket ( int domain , int type , int protocol )
 
 **Native result:** `SOCKET`.
 
-**Call shape:**
+**Call shape [`win32_socket`](../db.lm2#L14304):**
 
 ```lm2
-db\redis\hiredis\win32_socket(domain := input_domain; type := input_type; protocol := input_protocol)
+db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

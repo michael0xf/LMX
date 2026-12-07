@@ -32,10 +32,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,10 +48,10 @@
 
   Создайте object кольцевого buffer определенной максимальной длины хранения.
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_create`](../../docs/core_catalog/bindings/audio.lm2#L30296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_create(_max_size := input__max_size)
+  audio\dsp\liquid_dsp\cbuffercf_create(input__max_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -64,10 +64,10 @@
 
   Создайте object кольцевого buffer определенного максимального размера storage и укажите максимальное количество элементов, которые можно прочитать в любой момент времени.
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30273):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_create_max(_max_size := input__max_size; _max_read := input__max_read)
+  audio\dsp\liquid_dsp\cbuffercf_create_max(input__max_size input__max_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@
 
   Уничтожить object cbuffer, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4525):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,10 +96,10 @@
 
   flag возврата, указывающий, пуст ли buffer или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L4531):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_is_empty(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_is_empty(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,10 +112,10 @@
 
   flag возврата, указывающий, заполнен buffer или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L4537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_is_full(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_is_full(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +128,10 @@
 
   Получите максимальное количество элементов, которые вы можете прочитать одновременно
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L4559):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_max_read(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_max_read(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,10 +144,10 @@
 
   Получите максимальное количество элементов, которые может содержать buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L4565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_max_size(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_max_size(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -160,10 +160,10 @@
 
   Удалите и верните один элемент из buffer, установив значение выходной выборки, на которую указывает _v.
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_pop`](../../docs/core_catalog/bindings/audio.lm2#L12843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_pop(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\cbuffercf_pop(input__q input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@
 
   Распечатать свойства object cbuffer на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_print`](../../docs/core_catalog/bindings/audio.lm2#L4543):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_print(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -192,10 +192,10 @@
 
   Записать один образец в buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_push`](../../docs/core_catalog/bindings/audio.lm2#L12830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\cbuffercf_push(input__q input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -208,10 +208,10 @@
 
   Прочитайте содержимое buffer, вернув pointer на линеаризованный array; обратите внимание, что возвращаемый pointer действителен только до тех пор, пока не будет выполнена другая операция с object кольцевого buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_read`](../../docs/core_catalog/bindings/audio.lm2#L12889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_read(_q := input__q; _num_requested := input__num_requested; _v := input__v; _num_read := input__num_read)
+  audio\dsp\liquid_dsp\cbuffercf_read(input__q input__num_requested input__v input__num_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,10 +224,10 @@
 
   Освободить _n выборок из buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_release`](../../docs/core_catalog/bindings/audio.lm2#L12871):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_release(_q := input__q; _n := input__n)
+  audio\dsp\liquid_dsp\cbuffercf_release(input__q input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +240,10 @@
 
   Очистить внутренний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -256,10 +256,10 @@
 
   Получить количество элементов, находящихся в настоящее время в buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_size`](../../docs/core_catalog/bindings/audio.lm2#L4571):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_size(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_size(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@
 
   Получить количество доступных слотов (max_size - размер)
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L4577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_space_available(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_space_available(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@
 
   Записать блок семплов в buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbuffercf_write`](../../docs/core_catalog/bindings/audio.lm2#L12858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_write(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\cbuffercf_write(input__q input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -304,10 +304,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4588):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +320,10 @@
 
   Создайте object кольцевого buffer определенной максимальной длины хранения.
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_create`](../../docs/core_catalog/bindings/audio.lm2#L30306):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_create(_max_size := input__max_size)
+  audio\dsp\liquid_dsp\cbufferf_create(input__max_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -336,10 +336,10 @@
 
   Создайте object кольцевого buffer определенного максимального размера storage и укажите максимальное количество элементов, которые можно прочитать в любой момент времени.
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_create_max(_max_size := input__max_size; _max_read := input__max_read)
+  audio\dsp\liquid_dsp\cbufferf_create_max(input__max_size input__max_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +352,10 @@
 
   Уничтожить object cbuffer, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4598):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -368,10 +368,10 @@
 
   flag возврата, указывающий, пуст ли buffer или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L4604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_is_empty(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_is_empty(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -384,10 +384,10 @@
 
   flag возврата, указывающий, заполнен buffer или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L4610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_is_full(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_is_full(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -400,10 +400,10 @@
 
   Получите максимальное количество элементов, которые вы можете прочитать одновременно
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L4632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_max_read(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_max_read(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -416,10 +416,10 @@
 
   Получите максимальное количество элементов, которые может содержать buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L4638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_max_size(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_max_size(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -432,10 +432,10 @@
 
   Удалите и верните один элемент из buffer, установив значение выходной выборки, на которую указывает _v.
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_pop`](../../docs/core_catalog/bindings/audio.lm2#L12915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_pop(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\cbufferf_pop(input__q input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,10 +448,10 @@
 
   Распечатать свойства object cbuffer на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_print`](../../docs/core_catalog/bindings/audio.lm2#L4616):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_print(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,10 +464,10 @@
 
   Записать один образец в buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_push`](../../docs/core_catalog/bindings/audio.lm2#L12902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\cbufferf_push(input__q input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@
 
   Прочитайте содержимое buffer, вернув pointer на линеаризованный array; обратите внимание, что возвращаемый pointer действителен только до тех пор, пока не будет выполнена другая операция с object кольцевого buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_read`](../../docs/core_catalog/bindings/audio.lm2#L12961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_read(_q := input__q; _num_requested := input__num_requested; _v := input__v; _num_read := input__num_read)
+  audio\dsp\liquid_dsp\cbufferf_read(input__q input__num_requested input__v input__num_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,10 +496,10 @@
 
   Освободить _n выборок из buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_release`](../../docs/core_catalog/bindings/audio.lm2#L12943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_release(_q := input__q; _n := input__n)
+  audio\dsp\liquid_dsp\cbufferf_release(input__q input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -512,10 +512,10 @@
 
   Очистить внутренний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +528,10 @@
 
   Получить количество элементов, находящихся в настоящее время в buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_size`](../../docs/core_catalog/bindings/audio.lm2#L4644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_size(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_size(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -544,10 +544,10 @@
 
   Получить количество доступных слотов (max_size - размер)
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L4650):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_space_available(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_space_available(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -560,10 +560,10 @@
 
   Записать блок семплов в buffer
 
-  **Форма вызова:**
+  **Форма вызова [`cbufferf_write`](../../docs/core_catalog/bindings/audio.lm2#L12930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_write(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\cbufferf_write(input__q input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -586,10 +586,10 @@
 
   Отрегулируйте абсолютную задержку object (количество выборок) с помощью _delta, игнорируя номинальную задержку фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L14308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_adjust_delay(_q := input__q; _delta := input__delta)
+  audio\dsp\liquid_dsp\fdelay_crcf_adjust_delay(input__q input__delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,10 +602,10 @@
 
   Скопируйте object задержки, включая все внутренние object и состояние.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_copy(_q_orig := input__q_orig)
+  audio\dsp\liquid_dsp\fdelay_crcf_copy(input__q_orig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,10 +618,10 @@
 
   Создайте object задержки с максимальным offset и спецификацией фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_create(_nmax := input__nmax; _m := input__m; _npfb := input__npfb)
+  audio\dsp\liquid_dsp\fdelay_crcf_create(input__nmax input__m input__npfb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -634,10 +634,10 @@
 
   Создайте object задержки с максимальным offset и parameter фильтра по умолчанию (_m = 8, _npfb = 64)
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30561):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_create_default(_nmax := input__nmax)
+  audio\dsp\liquid_dsp\fdelay_crcf_create_default(input__nmax)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,10 +650,10 @@
 
   Уничтожить object задержки и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5522):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,10 +666,10 @@
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\fdelay_crcf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +682,10 @@
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14354):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\fdelay_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -698,10 +698,10 @@
 
   Получите текущую задержку от object (количество выборок), игнорируя номинальную задержку фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5512):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -714,10 +714,10 @@
 
   Получите номинальную задержку фильтра (количество выборок)
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L5544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_get_m(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,10 +730,10 @@
 
   Получить максимальную задержку, допустимую для object (количество выборок)
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L5550):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_nmax(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_get_nmax(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -746,10 +746,10 @@
 
   Получить количество фильтров в банке многофазных фильтров.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L5556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_npfb(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_get_npfb(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,10 +762,10 @@
 
   Внутренние данные object задержки печати
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -778,10 +778,10 @@
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L14283):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\fdelay_crcf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,10 +794,10 @@
 
   Сбросить внутренние параметры object задержки
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5534):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -810,10 +810,10 @@
 
   Установите абсолютную задержку object (количество выборок), игнорируя номинальную задержку фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L14296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_set_delay(_q := input__q; _delay := input__delay)
+  audio\dsp\liquid_dsp\fdelay_crcf_set_delay(input__q input__delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,10 +826,10 @@
 
   Запишите блок выборок во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L14336):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\fdelay_crcf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -842,10 +842,10 @@
 
   Отрегулируйте абсолютную задержку object (количество выборок) с помощью _delta, игнорируя номинальную задержку фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L14379):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_adjust_delay(_q := input__q; _delta := input__delta)
+  audio\dsp\liquid_dsp\fdelay_rrrf_adjust_delay(input__q input__delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,10 +858,10 @@
 
   Скопируйте object задержки, включая все внутренние object и состояние.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5567):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_copy(_q_orig := input__q_orig)
+  audio\dsp\liquid_dsp\fdelay_rrrf_copy(input__q_orig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,10 +874,10 @@
 
   Создайте object задержки с максимальным offset и спецификацией фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30551):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_create(_nmax := input__nmax; _m := input__m; _npfb := input__npfb)
+  audio\dsp\liquid_dsp\fdelay_rrrf_create(input__nmax input__m input__npfb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,10 +890,10 @@
 
   Создайте object задержки с максимальным offset и parameter фильтра по умолчанию (_m = 8, _npfb = 64)
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30571):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_create_default(_nmax := input__nmax)
+  audio\dsp\liquid_dsp\fdelay_rrrf_create_default(input__nmax)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -906,10 +906,10 @@
 
   Уничтожить object задержки и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,10 +922,10 @@
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14404):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\fdelay_rrrf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,10 +938,10 @@
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14437):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\fdelay_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -954,10 +954,10 @@
 
   Получите текущую задержку от object (количество выборок), игнорируя номинальную задержку фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -970,10 +970,10 @@
 
   Получите номинальную задержку фильтра (количество выборок)
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L5609):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_get_m(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -986,10 +986,10 @@
 
   Получить максимальную задержку, допустимую для object (количество выборок)
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L5615):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_nmax(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_get_nmax(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,10 +1002,10 @@
 
   Получить количество фильтров в банке многофазных фильтров.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L5621):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_npfb(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_get_npfb(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1018,10 @@
 
   Внутренние данные object задержки печати
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5593):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,10 +1034,10 @@
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L14391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\fdelay_rrrf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,10 +1050,10 @@
 
   Сбросить внутренние параметры object задержки
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5599):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,10 +1066,10 @@
 
   Установите абсолютную задержку object (количество выборок), игнорируя номинальную задержку фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L14367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_set_delay(_q := input__q; _delay := input__delay)
+  audio\dsp\liquid_dsp\fdelay_rrrf_set_delay(input__q input__delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1082,10 +1082,10 @@
 
   Запишите блок выборок во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`fdelay_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L14419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\fdelay_rrrf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,10 +1107,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`wdelaycf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\wdelaycf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1123,10 +1123,10 @@
 
   Создайте object buffer задержки с определенным количеством выборок задержки.
 
-  **Форма вызова:**
+  **Форма вызова [`wdelaycf_create`](../../docs/core_catalog/bindings/audio.lm2#L29881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_create(_delay := input__delay)
+  audio\dsp\liquid_dsp\wdelaycf_create(input__delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1139,10 +1139,10 @@
 
   Уничтожить object buffer задержки, освободив внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`wdelaycf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\wdelaycf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1155,10 +1155,10 @@
 
   Распечатать состояние object buffer задержки на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`wdelaycf_print`](../../docs/core_catalog/bindings/audio.lm2#L11302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_print(_q := input__q)
+  audio\dsp\liquid_dsp\wdelaycf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,10 +1171,10 @@
 
   Поместите новый сэмпл в object buffer задержки.
 
-  **Форма вызова:**
+  **Форма вызова [`wdelaycf_push`](../../docs/core_catalog/bindings/audio.lm2#L22476):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\wdelaycf_push(input__q input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1187,10 +1187,10 @@
 
   Считайте отложенную выборку в начале buffer и сохраните ее в выходном pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`wdelaycf_read`](../../docs/core_catalog/bindings/audio.lm2#L22489):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_read(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\wdelaycf_read(input__q input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1203,10 +1203,10 @@
 
   Воссоздать object buffer задержки, отрегулировав размер задержки, сохранив внутреннее состояние object.
 
-  **Форма вызова:**
+  **Форма вызова [`wdelaycf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_recreate(_q := input__q; _delay := input__delay)
+  audio\dsp\liquid_dsp\wdelaycf_recreate(input__q input__delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1219,10 +1219,10 @@
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова:**
+  **Форма вызова [`wdelaycf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\wdelaycf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,10 +1235,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`wdelayf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11319):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\wdelayf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,10 +1251,10 @@
 
   Создайте object buffer задержки с определенным количеством выборок задержки.
 
-  **Форма вызова:**
+  **Форма вызова [`wdelayf_create`](../../docs/core_catalog/bindings/audio.lm2#L29891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_create(_delay := input__delay)
+  audio\dsp\liquid_dsp\wdelayf_create(input__delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,10 +1267,10 @@
 
   Уничтожить object buffer задержки, освободив внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`wdelayf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11329):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\wdelayf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1283,10 +1283,10 @@
 
   Распечатать состояние object buffer задержки на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`wdelayf_print`](../../docs/core_catalog/bindings/audio.lm2#L11335):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_print(_q := input__q)
+  audio\dsp\liquid_dsp\wdelayf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1299,10 +1299,10 @@
 
   Поместите новый сэмпл в object buffer задержки.
 
-  **Форма вызова:**
+  **Форма вызова [`wdelayf_push`](../../docs/core_catalog/bindings/audio.lm2#L22515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\wdelayf_push(input__q input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1315,10 +1315,10 @@
 
   Считайте отложенную выборку в начале buffer и сохраните ее в выходном pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`wdelayf_read`](../../docs/core_catalog/bindings/audio.lm2#L22528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_read(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\wdelayf_read(input__q input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1331,10 +1331,10 @@
 
   Воссоздать object buffer задержки, отрегулировав размер задержки, сохранив внутреннее состояние object.
 
-  **Форма вызова:**
+  **Форма вызова [`wdelayf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22541):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_recreate(_q := input__q; _delay := input__delay)
+  audio\dsp\liquid_dsp\wdelayf_recreate(input__q input__delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1347,10 +1347,10 @@
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова:**
+  **Форма вызова [`wdelayf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\wdelayf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

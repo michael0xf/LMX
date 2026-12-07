@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_cjson.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\json](../bindings/document.lm2#L57963).
+Адаптеры: [document\json](../bindings/document.lm2#L57967).
 
 Версия: `v1.7.19`.
 Записей: **99**; кандидатов вызова: **92**; scalar prototypes: **0**.

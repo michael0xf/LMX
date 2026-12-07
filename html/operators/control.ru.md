@@ -26,10 +26,10 @@ PID-регулятор хранит состояние между измерен
 
 - [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25)
 
-  **Форма вызова:**
+  **Форма вызова [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L25):**
 
   ```lm2
-  control\pid\PIDController_Init(pid := input_pid)
+  control\pid\PIDController_Init(input_pid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -40,10 +40,10 @@ PID-регулятор хранит состояние между измерен
 
 - [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16)
 
-  **Форма вызова:**
+  **Форма вызова [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L16):**
 
   ```lm2
-  control\pid\PIDController_Update(pid := input_pid; setpoint := input_setpoint; measurement := input_measurement)
+  control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,7 +67,7 @@ Examples:
         float: measurement
         return: float
         run:
-            return: control\PIDController_Update(pid := pid; setpoint := setpoint; measurement := measurement)
+            return: control\PIDController_Update(pid setpoint measurement)
 ```
 
 Нативные входы этого примера:

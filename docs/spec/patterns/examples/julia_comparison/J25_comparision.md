@@ -34,7 +34,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 333 | 546 | 20 |
+| LMX процедурный | 332 | 545 | 20 |
 | LMX функциональный | 217 | 295 | 10 |
 | Julia | <span style="color:#176233"><u>93</u></span> | 117 | 4 |
 
@@ -52,7 +52,7 @@ Example:
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@sys\resize\throws)
         @: info FxSeqInfo\get(xs)
-        @: out FxSeqAllocate\make(info\arrayType; length(xs))
+        @: out FxSeqAllocate\make(info\arrayType, length(xs))
         int: used 0
         int: i 0
         while: i < length(xs)
@@ -61,11 +61,11 @@ Example:
                 out[used] := value
                 used += 1
             i += 1
-        sys\resize(out; used)
+        sys\resize(out used)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J25.lm3). 333 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J25.lm3). 332 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -79,7 +79,7 @@ Example:
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws) copy(@`>=`\throws) copy(@compress\throws)
         @: calibrated fuse(gain * xs + bias)
-        return: compress(calibrated; calibrated >= limit)
+        return: compress(calibrated, calibrated >= limit)
 ```
 
 [Полный исходник](source/lmx/J25.lm3). 217 непробельных символов; 10 непустых строк. Все объявления и Throws включены.

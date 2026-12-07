@@ -34,10 +34,10 @@ Design filters and process sample sequences.
 
 - [`audio\dsp\bessel_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L28095)
 
-  **Call shape:**
+  **Call shape [`bessel_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L28095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bessel_azpkf(_n := input__n; _z := input__z; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\bessel_azpkf(input__n input__z input__p input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ Design filters and process sample sequences.
 
   compute bilinear z-transform using polynomial expansion in numerator and denominator
 
-  **Call shape:**
+  **Call shape [`bilinear_nd`](../../docs/core_catalog/bindings/audio.lm2#L24994):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bilinear_nd(_b := input__b; _b_order := input__b_order; _a := input__a; _a_order := input__a_order; _m := input__m; _bd := input__bd; _ad := input__ad)
+  audio\dsp\liquid_dsp\bilinear_nd(input__b input__b_order input__a input__a_order input__m input__bd input__ad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ Design filters and process sample sequences.
 
   convert analog z/p/k form to discrete z/p/k form (bilinear z-transform)
 
-  **Call shape:**
+  **Call shape [`bilinear_zpkf`](../../docs/core_catalog/bindings/audio.lm2#L24971):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bilinear_zpkf(_za := input__za; _nza := input__nza; _pa := input__pa; _npa := input__npa; _ka := input__ka; _m := input__m; _zd := input__zd; _pd := input__pd; _kd := input__kd)
+  audio\dsp\liquid_dsp\bilinear_zpkf(input__za input__nza input__pa input__npa input__ka input__m input__zd input__pd input__kd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -82,10 +82,10 @@ Design filters and process sample sequences.
 
   compute analog zeros, poles, gain for specific filter types
 
-  **Call shape:**
+  **Call shape [`butter_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L28111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\butter_azpkf(_n := input__n; _za := input__za; _pa := input__pa; _ka := input__ka)
+  audio\dsp\liquid_dsp\butter_azpkf(input__n input__za input__pa input__ka)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ Design filters and process sample sequences.
 
   Compute analog zeros, poles, gain of low-pass Chebyshev Type I filter, grouping complex conjugates together. If the filter order is odd, the single real pole is at the end of the array. There are no zeros for the analog Chebyshev Type I filter. _za : output analog zeros [length: 0] _pa : output analog poles [length: _n] _ka : output analog gain
 
-  **Call shape:**
+  **Call shape [`cheby1_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L27809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cheby1_azpkf(_n := input__n; _ep := input__ep; _z := input__z; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\cheby1_azpkf(input__n input__ep input__z input__p input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ Design filters and process sample sequences.
 
   Compute analog zeros, poles, gain of low-pass Chebyshev Type II filter, grouping complex conjugates together. If the filter order is odd, the single real pole is at the end of the array. _ep : epsilon, related to stop-band ripple _za : output analog zeros [length: 2*floor(_n/2)] _pa : output analog poles [length: _n] _ka : output analog gain
 
-  **Call shape:**
+  **Call shape [`cheby2_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L27829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cheby2_azpkf(_n := input__n; _es := input__es; _z := input__z; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\cheby2_azpkf(input__n input__es input__z input__p input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +128,10 @@ Design filters and process sample sequences.
 
 - [`audio\dsp\ellip_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L27770)
 
-  **Call shape:**
+  **Call shape [`ellip_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L27770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ellip_azpkf(_n := input__n; _ep := input__ep; _es := input__es; _z := input__z; _p := input__p; _k := input__k)
+  audio\dsp\liquid_dsp\ellip_azpkf(input__n input__ep input__es input__z input__p input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,10 +144,10 @@ Design filters and process sample sequences.
 
   estimate filter stop-band attenuation given
 
-  **Call shape:**
+  **Call shape [`estimate_req_filter_As`](../../docs/core_catalog/bindings/audio.lm2#L22800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_As(_df := input__df; _n := input__n)
+  audio\dsp\liquid_dsp\estimate_req_filter_As(input__df input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,10 +160,10 @@ Design filters and process sample sequences.
 
   estimate filter transition bandwidth given
 
-  **Call shape:**
+  **Call shape [`estimate_req_filter_df`](../../docs/core_catalog/bindings/audio.lm2#L22788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_df(_as := input__as; _n := input__n)
+  audio\dsp\liquid_dsp\estimate_req_filter_df(input__as input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Design filters and process sample sequences.
 
   estimate required filter length given
 
-  **Call shape:**
+  **Call shape [`estimate_req_filter_len`](../../docs/core_catalog/bindings/audio.lm2#L11536):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_len(_df := input__df; _as := input__as)
+  audio\dsp\liquid_dsp\estimate_req_filter_len(input__df input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ Design filters and process sample sequences.
 
   Compute group delay for an FIR filter
 
-  **Call shape:**
+  **Call shape [`fir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L26426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fir_group_delay(_h := input__h; _n := input__n; _fc := input__fc)
+  audio\dsp\liquid_dsp\fir_group_delay(input__h input__n input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firdespm_copy`](../../docs/core_catalog/bindings/audio.lm2#L5952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firdespm_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +224,10 @@ Design filters and process sample sequences.
 
   create firdespm object
 
-  **Call shape:**
+  **Call shape [`firdespm_create`](../../docs/core_catalog/bindings/audio.lm2#L29192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_create(_h_len := input__h_len; _num_bands := input__num_bands; _bands := input__bands; _des := input__des; _weights := input__weights; _wtype := input__wtype; _btype := input__btype)
+  audio\dsp\liquid_dsp\firdespm_create(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ Design filters and process sample sequences.
 
   create firdespm object with user-defined callback
 
-  **Call shape:**
+  **Call shape [`firdespm_create_callback`](../../docs/core_catalog/bindings/audio.lm2#L29169):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_create_callback(_h_len := input__h_len; _num_bands := input__num_bands; _bands := input__bands; _btype := input__btype; _callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\firdespm_create_callback(input__h_len input__num_bands input__bands input__btype input__callback input__userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +256,10 @@ Design filters and process sample sequences.
 
   destroy firdespm object
 
-  **Call shape:**
+  **Call shape [`firdespm_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5962):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firdespm_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ Design filters and process sample sequences.
 
   execute filter design, storing result in _h
 
-  **Call shape:**
+  **Call shape [`firdespm_execute`](../../docs/core_catalog/bindings/audio.lm2#L14881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_execute(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firdespm_execute(input__q input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ Design filters and process sample sequences.
 
   run filter design for basic low-pass filter
 
-  **Call shape:**
+  **Call shape [`firdespm_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_lowpass(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu; _h := input__h)
+  audio\dsp\liquid_dsp\firdespm_lowpass(input__n input__fc input__as input__mu input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,10 +304,10 @@ Design filters and process sample sequences.
 
   print firdespm object internals
 
-  **Call shape:**
+  **Call shape [`firdespm_print`](../../docs/core_catalog/bindings/audio.lm2#L5968):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_print(_q := input__q)
+  audio\dsp\liquid_dsp\firdespm_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,10 +320,10 @@ Design filters and process sample sequences.
 
   run filter design (full life cycle of object)
 
-  **Call shape:**
+  **Call shape [`firdespm_run`](../../docs/core_catalog/bindings/audio.lm2#L29217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_run(_h_len := input__h_len; _num_bands := input__num_bands; _bands := input__bands; _des := input__des; _weights := input__weights; _wtype := input__wtype; _btype := input__btype; _h := input__h)
+  audio\dsp\liquid_dsp\firdespm_run(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ Design filters and process sample sequences.
 
   Compute group delay for an IIR filter
 
-  **Call shape:**
+  **Call shape [`iir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L26738):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iir_group_delay(_b := input__b; _nb := input__nb; _a := input__a; _na := input__na; _fc := input__fc)
+  audio\dsp\liquid_dsp\iir_group_delay(input__b input__nb input__a input__na input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -365,10 +365,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5823):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -381,10 +381,10 @@ Design filters and process sample sequences.
 
   Create decimator from external coefficients
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28162):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create(_M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firdecim_cccf_create(input__M input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -397,10 +397,10 @@ Design filters and process sample sequences.
 
   Create decimator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28564):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create_kaiser(_M := input__M; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firdecim_cccf_create_kaiser(input__M input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -413,10 +413,10 @@ Design filters and process sample sequences.
 
   Create decimator object from filter prototype
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create_prototype(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firdecim_cccf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,10 +429,10 @@ Design filters and process sample sequences.
 
   Destroy decimator object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5833):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,10 +445,10 @@ Design filters and process sample sequences.
 
   Execute decimator on _M input samples
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14703):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_cccf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -461,10 +461,10 @@ Design filters and process sample sequences.
 
   Execute decimator on block of _n*_M input samples
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14720):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,10 +477,10 @@ Design filters and process sample sequences.
 
   Compute complex frequency response \(H\) of decimator on prototype filter coefficients at a specific frequency \(f_c\)
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L14675):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_freqresp(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firdecim_cccf_freqresp(input__q input__fc input__H)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -493,10 +493,10 @@ Design filters and process sample sequences.
 
   Get decimation rate as an integer value
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L5855):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,10 +509,10 @@ Design filters and process sample sequences.
 
   Get output scaling for decimator
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14688):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_cccf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -525,10 +525,10 @@ Design filters and process sample sequences.
 
   Print decimator object properties to stdout
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5839):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,10 +541,10 @@ Design filters and process sample sequences.
 
   Reset decimator object internal state
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5845):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,10 +557,10 @@ Design filters and process sample sequences.
 
   Set output scaling for decimator
 
-  **Call shape:**
+  **Call shape [`firdecim_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_cccf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -573,10 +573,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5866):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +589,10 @@ Design filters and process sample sequences.
 
   Create decimator from external coefficients
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create(_M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firdecim_crcf_create(input__M input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -605,10 +605,10 @@ Design filters and process sample sequences.
 
   Create decimator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create_kaiser(_M := input__M; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firdecim_crcf_create_kaiser(input__M input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -621,10 +621,10 @@ Design filters and process sample sequences.
 
   Create decimator object from filter prototype
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23061):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create_prototype(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firdecim_crcf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -637,10 +637,10 @@ Design filters and process sample sequences.
 
   Destroy decimator object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -653,10 +653,10 @@ Design filters and process sample sequences.
 
   Execute decimator on _M input samples
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_crcf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,10 +669,10 @@ Design filters and process sample sequences.
 
   Execute decimator on block of _n*_M input samples
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,10 +685,10 @@ Design filters and process sample sequences.
 
   Compute complex frequency response \(H\) of decimator on prototype filter coefficients at a specific frequency \(f_c\)
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L14749):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_freqresp(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firdecim_crcf_freqresp(input__q input__fc input__H)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +701,10 @@ Design filters and process sample sequences.
 
   Get decimation rate as an integer value
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L5898):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_get_decim_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_get_decim_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,10 +717,10 @@ Design filters and process sample sequences.
 
   Get output scaling for decimator
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_crcf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,10 +733,10 @@ Design filters and process sample sequences.
 
   Print decimator object properties to stdout
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5882):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,10 +749,10 @@ Design filters and process sample sequences.
 
   Reset decimator object internal state
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -765,10 +765,10 @@ Design filters and process sample sequences.
 
   Set output scaling for decimator
 
-  **Call shape:**
+  **Call shape [`firdecim_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_crcf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,10 +781,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,10 +797,10 @@ Design filters and process sample sequences.
 
   Create decimator from external coefficients
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create(_M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firdecim_rrrf_create(input__M input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,10 +813,10 @@ Design filters and process sample sequences.
 
   Create decimator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create_kaiser(_M := input__M; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firdecim_rrrf_create_kaiser(input__M input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,10 +829,10 @@ Design filters and process sample sequences.
 
   Create decimator object from filter prototype
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create_prototype(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firdecim_rrrf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,10 +845,10 @@ Design filters and process sample sequences.
 
   Destroy decimator object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +861,10 @@ Design filters and process sample sequences.
 
   Execute decimator on _M input samples
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14851):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_rrrf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,10 +877,10 @@ Design filters and process sample sequences.
 
   Execute decimator on block of _n*_M input samples
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firdecim_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,10 +893,10 @@ Design filters and process sample sequences.
 
   Compute complex frequency response \(H\) of decimator on prototype filter coefficients at a specific frequency \(f_c\)
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L14823):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_freqresp(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firdecim_rrrf_freqresp(input__q input__fc input__H)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -909,10 +909,10 @@ Design filters and process sample sequences.
 
   Get decimation rate as an integer value
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L5941):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_get_decim_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_get_decim_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +925,10 @@ Design filters and process sample sequences.
 
   Get output scaling for decimator
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14836):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_rrrf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,10 +941,10 @@ Design filters and process sample sequences.
 
   Print decimator object properties to stdout
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,10 +957,10 @@ Design filters and process sample sequences.
 
   Reset decimator object internal state
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5931):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firdecim_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +973,10 @@ Design filters and process sample sequences.
 
   Set output scaling for decimator
 
-  **Call shape:**
+  **Call shape [`firdecim_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14807):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firdecim_rrrf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ Design filters and process sample sequences.
 
   Create firfarrow object
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28811):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_create(_h_len := input__h_len; _p := input__p; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfarrow_crcf_create(input__h_len input__p input__fc input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1018,10 +1018,10 @@ Design filters and process sample sequences.
 
   Destroy firfarrow object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5979):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1034,10 @@ Design filters and process sample sequences.
 
   Execute firfarrow internal dot product
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14947):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfarrow_crcf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1050,10 +1050,10 @@ Design filters and process sample sequences.
 
   Execute firfarrow filter on block of samples. In-place operation is permitted (the input and output arrays may share the same pointer)
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14965):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfarrow_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1066,10 @@ Design filters and process sample sequences.
 
   Compute complex frequency response
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L14934):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfarrow_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1082,10 +1082,10 @@ Design filters and process sample sequences.
 
   Get coefficients of firfarrow object
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L14978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_get_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfarrow_crcf_get_coefficients(input__q input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1098,10 +1098,10 @@ Design filters and process sample sequences.
 
   Get length of firfarrow object (number of filter taps)
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6001):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_crcf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,10 +1114,10 @@ Design filters and process sample sequences.
 
   Compute group delay [samples]
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14907):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfarrow_crcf_groupdelay(input__q input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1130,10 +1130,10 @@ Design filters and process sample sequences.
 
   Print firfarrow object's internal properties
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1146,10 +1146,10 @@ Design filters and process sample sequences.
 
   Push sample into firfarrow object
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L14894):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfarrow_crcf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1162,10 +1162,10 @@ Design filters and process sample sequences.
 
   Reset firfarrow object's internal state
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1178,10 +1178,10 @@ Design filters and process sample sequences.
 
   Set fractional delay of firfarrow object
 
-  **Call shape:**
+  **Call shape [`firfarrow_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L14919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_set_delay(_q := input__q; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfarrow_crcf_set_delay(input__q input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1194,10 +1194,10 @@ Design filters and process sample sequences.
 
   Create firfarrow object
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28827):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_create(_h_len := input__h_len; _p := input__p; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_create(input__h_len input__p input__fc input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1210,10 +1210,10 @@ Design filters and process sample sequences.
 
   Destroy firfarrow object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6012):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1226,10 +1226,10 @@ Design filters and process sample sequences.
 
   Execute firfarrow internal dot product
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,10 +1242,10 @@ Design filters and process sample sequences.
 
   Execute firfarrow filter on block of samples. In-place operation is permitted (the input and output arrays may share the same pointer)
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15073):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,10 +1258,10 @@ Design filters and process sample sequences.
 
   Compute complex frequency response
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15030):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,10 +1274,10 @@ Design filters and process sample sequences.
 
   Get coefficients of firfarrow object
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_get_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_get_coefficients(input__q input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1290,10 +1290,10 @@ Design filters and process sample sequences.
 
   Get length of firfarrow object (number of filter taps)
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,10 +1306,10 @@ Design filters and process sample sequences.
 
   Compute group delay [samples]
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_groupdelay(input__q input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1322,10 +1322,10 @@ Design filters and process sample sequences.
 
   Print firfarrow object's internal properties
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1338,10 +1338,10 @@ Design filters and process sample sequences.
 
   Push sample into firfarrow object
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L15015):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1354,10 +1354,10 @@ Design filters and process sample sequences.
 
   Reset firfarrow object's internal state
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1370,10 +1370,10 @@ Design filters and process sample sequences.
 
   Set fractional delay of firfarrow object
 
-  **Call shape:**
+  **Call shape [`firfarrow_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L15003):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_set_delay(_q := input__q; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfarrow_rrrf_set_delay(input__q input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1399,10 +1399,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6045):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1415,10 +1415,10 @@ Design filters and process sample sequences.
 
   Copy internal coefficients to external buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15154):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_copy_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfilt_cccf_copy_coefficients(input__q input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1431,10 +1431,10 @@ Design filters and process sample sequences.
 
   Create a finite impulse response filter (firfilt) object by directly specifying the filter coefficients in an array
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_cccf_create(input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1447,10 +1447,10 @@ Design filters and process sample sequences.
 
   Create DC blocking filter from prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L27366):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_dc_blocker(_m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_dc_blocker(input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,10 +1463,10 @@ Design filters and process sample sequences.
 
   Create object from Parks-McClellan algorithm prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L27479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_firdespm(_h_len := input__h_len; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1479,10 +1479,10 @@ Design filters and process sample sequences.
 
   Create object using Kaiser-Bessel windowed sinc method
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27655):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_kaiser(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1495,10 +1495,10 @@ Design filters and process sample sequences.
 
   Create notch filter from prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L27521):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_notch(_m := input__m; _as := input__as; _f0 := input__f0)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_notch(input__m input__as input__f0)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1511,10 +1511,10 @@ Design filters and process sample sequences.
 
   Create rectangular filter prototype; that is \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30363):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_rect(_n := input__n)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_rect(input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1527,10 +1527,10 @@ Design filters and process sample sequences.
 
   Create object from square-root Nyquist prototype. The filter length will be \(2 k m + 1 \) samples long with a delay of \( k m + 1 \) samples.
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_cccf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1543,10 +1543,10 @@ Design filters and process sample sequences.
 
   Destroy filter object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,10 +1559,10 @@ Design filters and process sample sequences.
 
   Execute vector dot product on the filter's internal buffer and coefficients
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15178):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_cccf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1575,10 +1575,10 @@ Design filters and process sample sequences.
 
   Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15226):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1591,10 +1591,10 @@ Design filters and process sample sequences.
 
   Execute filter on one sample, equivalent to push() and execute()
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L15113):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_cccf_execute_one(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1607,10 +1607,10 @@ Design filters and process sample sequences.
 
   Compute complex frequency response of filter object
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15141):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfilt_cccf_freqresponse(input__q input__fc input__H)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1623,10 +1623,10 @@ Design filters and process sample sequences.
 
   Get pointer to coefficients array
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L6055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_get_coefficients(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1639,10 +1639,10 @@ Design filters and process sample sequences.
 
   Get length of filter object (number of internal coefficients)
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6087):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1655,10 +1655,10 @@ Design filters and process sample sequences.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15166):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_cccf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1671,10 +1671,10 @@ Design filters and process sample sequences.
 
   Compute and return group delay of filter object
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfilt_cccf_groupdelay(input__q input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1687,10 +1687,10 @@ Design filters and process sample sequences.
 
   Print filter object information to stdout
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1703,10 +1703,10 @@ Design filters and process sample sequences.
 
   Push sample into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L15098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfilt_cccf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1719,10 +1719,10 @@ Design filters and process sample sequences.
 
   Re-create filter object of potentially a different length with different coefficients. If the length of the filter does not change, not memory reallocation is invoked.
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L15194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_cccf_recreate(input__q input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1735,10 +1735,10 @@ Design filters and process sample sequences.
 
   Reset filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6077):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,10 +1751,10 @@ Design filters and process sample sequences.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_cccf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1767,10 +1767,10 @@ Design filters and process sample sequences.
 
   Write block of samples into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L15208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_cccf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,10 +1783,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1799,10 +1799,10 @@ Design filters and process sample sequences.
 
   Copy internal coefficients to external buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_copy_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfilt_crcf_copy_coefficients(input__q input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1815,10 +1815,10 @@ Design filters and process sample sequences.
 
   Create a finite impulse response filter (firfilt) object by directly specifying the filter coefficients in an array
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26306):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_crcf_create(input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1831,10 +1831,10 @@ Design filters and process sample sequences.
 
   Create DC blocking filter from prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L27378):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_dc_blocker(_m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_dc_blocker(input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1847,10 +1847,10 @@ Design filters and process sample sequences.
 
   Create object from Parks-McClellan algorithm prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L27493):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_firdespm(_h_len := input__h_len; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1863,10 +1863,10 @@ Design filters and process sample sequences.
 
   Create object using Kaiser-Bessel windowed sinc method
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_kaiser(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1879,10 +1879,10 @@ Design filters and process sample sequences.
 
   Create notch filter from prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L27535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_notch(_m := input__m; _as := input__as; _f0 := input__f0)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_notch(input__m input__as input__f0)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1895,10 +1895,10 @@ Design filters and process sample sequences.
 
   Create rectangular filter prototype; that is \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_rect(_n := input__n)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_rect(input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1911,10 +1911,10 @@ Design filters and process sample sequences.
 
   Create object from square-root Nyquist prototype. The filter length will be \(2 k m + 1 \) samples long with a delay of \( k m + 1 \) samples.
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23211):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_crcf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1927,10 +1927,10 @@ Design filters and process sample sequences.
 
   Destroy filter object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6118):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1943,10 +1943,10 @@ Design filters and process sample sequences.
 
   Execute vector dot product on the filter's internal buffer and coefficients
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15307):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_crcf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1959,10 +1959,10 @@ Design filters and process sample sequences.
 
   Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1975,10 +1975,10 @@ Design filters and process sample sequences.
 
   Execute filter on one sample, equivalent to push() and execute()
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L15254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_crcf_execute_one(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1991,10 +1991,10 @@ Design filters and process sample sequences.
 
   Compute complex frequency response of filter object
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15294):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfilt_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2007,10 +2007,10 @@ Design filters and process sample sequences.
 
   Get pointer to coefficients array
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L6108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_get_coefficients(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2023,10 +2023,10 @@ Design filters and process sample sequences.
 
   Get length of filter object (number of internal coefficients)
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6140):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2039,10 +2039,10 @@ Design filters and process sample sequences.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_crcf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2055,10 +2055,10 @@ Design filters and process sample sequences.
 
   Compute and return group delay of filter object
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfilt_crcf_groupdelay(input__q input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2071,10 +2071,10 @@ Design filters and process sample sequences.
 
   Print filter object information to stdout
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2087,10 +2087,10 @@ Design filters and process sample sequences.
 
   Push sample into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L15239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfilt_crcf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2103,10 +2103,10 @@ Design filters and process sample sequences.
 
   Re-create filter object of potentially a different length with different coefficients. If the length of the filter does not change, not memory reallocation is invoked.
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L15381):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_crcf_recreate(input__q input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2119,10 +2119,10 @@ Design filters and process sample sequences.
 
   Reset filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6130):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2135,10 +2135,10 @@ Design filters and process sample sequences.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15279):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_crcf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2151,10 +2151,10 @@ Design filters and process sample sequences.
 
   Write block of samples into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L15322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_crcf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2167,10 +2167,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6151):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2183,10 +2183,10 @@ Design filters and process sample sequences.
 
   Copy internal coefficients to external buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15461):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_copy_coefficients(_q := input__q; _h := input__h)
+  audio\dsp\liquid_dsp\firfilt_rrrf_copy_coefficients(input__q input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2199,10 +2199,10 @@ Design filters and process sample sequences.
 
   Create a finite impulse response filter (firfilt) object by directly specifying the filter coefficients in an array
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26319):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create(input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2215,10 +2215,10 @@ Design filters and process sample sequences.
 
   Create DC blocking filter from prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L27390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_dc_blocker(_m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_dc_blocker(input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2231,10 +2231,10 @@ Design filters and process sample sequences.
 
   Create object from Parks-McClellan algorithm prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L27507):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_firdespm(_h_len := input__h_len; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2247,10 +2247,10 @@ Design filters and process sample sequences.
 
   Create object using Kaiser-Bessel windowed sinc method
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27687):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_kaiser(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2263,10 +2263,10 @@ Design filters and process sample sequences.
 
   Create notch filter from prototype
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L27549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_notch(_m := input__m; _as := input__as; _f0 := input__f0)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_notch(input__m input__as input__f0)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2279,10 +2279,10 @@ Design filters and process sample sequences.
 
   Create rectangular filter prototype; that is \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_rect(_n := input__n)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_rect(input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2295,10 +2295,10 @@ Design filters and process sample sequences.
 
   Create object from square-root Nyquist prototype. The filter length will be \(2 k m + 1 \) samples long with a delay of \( k m + 1 \) samples.
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _mu := input__mu)
+  audio\dsp\liquid_dsp\firfilt_rrrf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2311,10 +2311,10 @@ Design filters and process sample sequences.
 
   Destroy filter object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2327,10 +2327,10 @@ Design filters and process sample sequences.
 
   Execute vector dot product on the filter's internal buffer and coefficients
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15485):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_rrrf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2343,10 +2343,10 @@ Design filters and process sample sequences.
 
   Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2359,10 +2359,10 @@ Design filters and process sample sequences.
 
   Execute filter on one sample, equivalent to push() and execute()
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L15448):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firfilt_rrrf_execute_one(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2375,10 +2375,10 @@ Design filters and process sample sequences.
 
   Compute complex frequency response of filter object
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\firfilt_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2391,10 +2391,10 @@ Design filters and process sample sequences.
 
   Get pointer to coefficients array
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L6161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_get_coefficients(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2407,10 +2407,10 @@ Design filters and process sample sequences.
 
   Get length of filter object (number of internal coefficients)
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6193):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2423,10 +2423,10 @@ Design filters and process sample sequences.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15473):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2439,10 +2439,10 @@ Design filters and process sample sequences.
 
   Compute and return group delay of filter object
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15394):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\firfilt_rrrf_groupdelay(input__q input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2455,10 +2455,10 @@ Design filters and process sample sequences.
 
   Print filter object information to stdout
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2471,10 +2471,10 @@ Design filters and process sample sequences.
 
   Push sample into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L15418):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firfilt_rrrf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2487,10 +2487,10 @@ Design filters and process sample sequences.
 
   Re-create filter object of potentially a different length with different coefficients. If the length of the filter does not change, not memory reallocation is invoked.
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L15501):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_rrrf_recreate(input__q input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2503,10 +2503,10 @@ Design filters and process sample sequences.
 
   Reset filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firfilt_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2519,10 +2519,10 @@ Design filters and process sample sequences.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2535,10 +2535,10 @@ Design filters and process sample sequences.
 
   Write block of samples into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L15515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firfilt_rrrf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2561,10 +2561,10 @@ Design filters and process sample sequences.
 
   Execute Hilbert transform (complex to real)
 
-  **Call shape:**
+  **Call shape [`firhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L15565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_c2r_execute(_q := input__q; _x := input__x; _y0 := input__y0; _y1 := input__y1)
+  audio\dsp\liquid_dsp\firhilbf_c2r_execute(input__q input__x input__y0 input__y1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2577,10 +2577,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6204):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firhilbf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,10 +2593,10 @@ Design filters and process sample sequences.
 
   Create a firhilb object with a particular filter semi-length and desired stop-band attenuation. Internally the object designs a half-band filter based on applying a Kaiser-Bessel window to a sinc function to guarantee zeros at all off-center odd indexed samples.
 
-  **Call shape:**
+  **Call shape [`firhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L27404):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_create(_m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firhilbf_create(input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2609,10 +2609,10 @@ Design filters and process sample sequences.
 
   Execute Hilbert transform decimator (real to complex)
 
-  **Call shape:**
+  **Call shape [`firhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L15612):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_decim_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_decim_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2625,10 +2625,10 @@ Design filters and process sample sequences.
 
   Execute Hilbert transform decimator (real to complex) on a block of samples
 
-  **Call shape:**
+  **Call shape [`firhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15629):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_decim_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_decim_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2641,10 +2641,10 @@ Design filters and process sample sequences.
 
   Destroy finite impulse response Hilbert transform, freeing all internally-allocated memory and objects.
 
-  **Call shape:**
+  **Call shape [`firhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firhilbf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2657,10 +2657,10 @@ Design filters and process sample sequences.
 
   Execute Hilbert transform interpolator (real to complex)
 
-  **Call shape:**
+  **Call shape [`firhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L15548):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_interp_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_interp_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2673,10 +2673,10 @@ Design filters and process sample sequences.
 
   Execute Hilbert transform interpolator (complex to real) on a block of samples
 
-  **Call shape:**
+  **Call shape [`firhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15597):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_interp_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_interp_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2689,10 +2689,10 @@ Design filters and process sample sequences.
 
   Print firhilb object internals to stdout
 
-  **Call shape:**
+  **Call shape [`firhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L6220):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firhilbf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2705,10 +2705,10 @@ Design filters and process sample sequences.
 
   Execute Hilbert transform (real to complex)
 
-  **Call shape:**
+  **Call shape [`firhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L15580):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_r2c_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firhilbf_r2c_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2721,10 +2721,10 @@ Design filters and process sample sequences.
 
   Reset firhilb object internal state
 
-  **Call shape:**
+  **Call shape [`firhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6226):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firhilbf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2750,10 +2750,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6237):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2766,10 +2766,10 @@ Design filters and process sample sequences.
 
   Create interpolator from external coefficients. Internally the interpolator creates a polyphase filter bank to efficiently realize resampling of the input signal. If the input filter length is not a multiple of the interpolation factor \(M\), the object internally pads the coefficients with zeros to compensate.
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28178):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create(_interp := input__interp; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firinterp_cccf_create(input__interp input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2782,10 +2782,10 @@ Design filters and process sample sequences.
 
   Create interpolator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28649):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_kaiser(_interp := input__interp; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firinterp_cccf_create_kaiser(input__interp input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2798,10 +2798,10 @@ Design filters and process sample sequences.
 
   Create linear interpolator object
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30150):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_linear(_interp := input__interp)
+  audio\dsp\liquid_dsp\firinterp_cccf_create_linear(input__interp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2814,10 +2814,10 @@ Design filters and process sample sequences.
 
   Create interpolator object from filter prototype
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23097):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_prototype(_type := input__type; _interp := input__interp; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firinterp_cccf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2830,10 +2830,10 @@ Design filters and process sample sequences.
 
   Create window interpolator object
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_window(_interp := input__interp; _m := input__m)
+  audio\dsp\liquid_dsp\firinterp_cccf_create_window(input__interp input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2846,10 +2846,10 @@ Design filters and process sample sequences.
 
   Destroy firinterp object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6247):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2862,10 +2862,10 @@ Design filters and process sample sequences.
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_cccf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2878,10 +2878,10 @@ Design filters and process sample sequences.
 
   Execute interpolation on block of input samples, increasing the sample rate of the input by the interpolation factor \(M\).
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2894,10 +2894,10 @@ Design filters and process sample sequences.
 
   Execute interpolation with zero-valued input (e.g. flush internal state)
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_flush`](../../docs/core_catalog/bindings/audio.lm2#L15682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_flush(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_cccf_flush(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2910,10 +2910,10 @@ Design filters and process sample sequences.
 
   Get interpolation rate
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L6269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_interp_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_get_interp_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2926,10 +2926,10 @@ Design filters and process sample sequences.
 
   Get output scaling for interpolator
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_cccf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2942,10 +2942,10 @@ Design filters and process sample sequences.
 
   Get sub-filter length (length of each poly-phase filter)
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L6275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2958,10 +2958,10 @@ Design filters and process sample sequences.
 
   Print firinterp object's internal properties to stdout
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6253):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2974,10 +2974,10 @@ Design filters and process sample sequences.
 
   Reset internal state
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2990,10 +2990,10 @@ Design filters and process sample sequences.
 
   Set output scaling for interpolator
 
-  **Call shape:**
+  **Call shape [`firinterp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_cccf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3006,10 +3006,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3022,10 +3022,10 @@ Design filters and process sample sequences.
 
   Create interpolator from external coefficients. Internally the interpolator creates a polyphase filter bank to efficiently realize resampling of the input signal. If the input filter length is not a multiple of the interpolation factor \(M\), the object internally pads the coefficients with zeros to compensate.
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create(_interp := input__interp; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firinterp_crcf_create(input__interp input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3038,10 +3038,10 @@ Design filters and process sample sequences.
 
   Create interpolator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28663):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_kaiser(_interp := input__interp; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firinterp_crcf_create_kaiser(input__interp input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3054,10 +3054,10 @@ Design filters and process sample sequences.
 
   Create linear interpolator object
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_linear(_interp := input__interp)
+  audio\dsp\liquid_dsp\firinterp_crcf_create_linear(input__interp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3070,10 +3070,10 @@ Design filters and process sample sequences.
 
   Create interpolator object from filter prototype
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23115):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_prototype(_type := input__type; _interp := input__interp; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firinterp_crcf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3086,10 +3086,10 @@ Design filters and process sample sequences.
 
   Create window interpolator object
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30128):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_window(_interp := input__interp; _m := input__m)
+  audio\dsp\liquid_dsp\firinterp_crcf_create_window(input__interp input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3102,10 +3102,10 @@ Design filters and process sample sequences.
 
   Destroy firinterp object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3118,10 +3118,10 @@ Design filters and process sample sequences.
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15715):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_crcf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3134,10 +3134,10 @@ Design filters and process sample sequences.
 
   Execute interpolation on block of input samples, increasing the sample rate of the input by the interpolation factor \(M\).
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3150,10 +3150,10 @@ Design filters and process sample sequences.
 
   Execute interpolation with zero-valued input (e.g. flush internal state)
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_flush`](../../docs/core_catalog/bindings/audio.lm2#L15741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_flush(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_crcf_flush(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3166,10 +3166,10 @@ Design filters and process sample sequences.
 
   Get interpolation rate
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L6318):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_interp_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_get_interp_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3182,10 +3182,10 @@ Design filters and process sample sequences.
 
   Get output scaling for interpolator
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15772):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_crcf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3198,10 +3198,10 @@ Design filters and process sample sequences.
 
   Get sub-filter length (length of each poly-phase filter)
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L6324):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_sub_len(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_get_sub_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3214,10 +3214,10 @@ Design filters and process sample sequences.
 
   Print firinterp object's internal properties to stdout
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3230,10 +3230,10 @@ Design filters and process sample sequences.
 
   Reset internal state
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3246,10 +3246,10 @@ Design filters and process sample sequences.
 
   Set output scaling for interpolator
 
-  **Call shape:**
+  **Call shape [`firinterp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15728):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_crcf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3262,10 +3262,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6335):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3278,10 +3278,10 @@ Design filters and process sample sequences.
 
   Create interpolator from external coefficients. Internally the interpolator creates a polyphase filter bank to efficiently realize resampling of the input signal. If the input filter length is not a multiple of the interpolation factor \(M\), the object internally pads the coefficients with zeros to compensate.
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28402):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create(_interp := input__interp; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create(input__interp input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3294,10 +3294,10 @@ Design filters and process sample sequences.
 
   Create interpolator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28677):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_kaiser(_interp := input__interp; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create_kaiser(input__interp input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3310,10 +3310,10 @@ Design filters and process sample sequences.
 
   Create linear interpolator object
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30170):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_linear(_interp := input__interp)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create_linear(input__interp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3326,10 +3326,10 @@ Design filters and process sample sequences.
 
   Create interpolator object from filter prototype
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_prototype(_type := input__type; _interp := input__interp; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3342,10 +3342,10 @@ Design filters and process sample sequences.
 
   Create window interpolator object
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30140):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_window(_interp := input__interp; _m := input__m)
+  audio\dsp\liquid_dsp\firinterp_rrrf_create_window(input__interp input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3358,10 +3358,10 @@ Design filters and process sample sequences.
 
   Destroy firinterp object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6345):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3374,10 +3374,10 @@ Design filters and process sample sequences.
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_rrrf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3390,10 +3390,10 @@ Design filters and process sample sequences.
 
   Execute interpolation on block of input samples, increasing the sample rate of the input by the interpolation factor \(M\).
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3406,10 +3406,10 @@ Design filters and process sample sequences.
 
   Execute interpolation with zero-valued input (e.g. flush internal state)
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_flush`](../../docs/core_catalog/bindings/audio.lm2#L15825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_flush(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firinterp_rrrf_flush(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3422,10 +3422,10 @@ Design filters and process sample sequences.
 
   Get interpolation rate
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L6367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_interp_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_get_interp_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3438,10 +3438,10 @@ Design filters and process sample sequences.
 
   Get output scaling for interpolator
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_rrrf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3454,10 +3454,10 @@ Design filters and process sample sequences.
 
   Get sub-filter length (length of each poly-phase filter)
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L6373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_sub_len(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_get_sub_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3470,10 +3470,10 @@ Design filters and process sample sequences.
 
   Print firinterp object's internal properties to stdout
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6351):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3486,10 +3486,10 @@ Design filters and process sample sequences.
 
   Reset internal state
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6357):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firinterp_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3502,10 +3502,10 @@ Design filters and process sample sequences.
 
   Set output scaling for interpolator
 
-  **Call shape:**
+  **Call shape [`firinterp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15785):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firinterp_rrrf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3531,10 +3531,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6384):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3547,10 +3547,10 @@ Design filters and process sample sequences.
 
   Create firpfb object with _num_filters sub-filters each having exactly _h_len/_num_filters coefficients from an external array of coefficients multiple of _num_filters), _h_len >= _num_filters
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28193):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create(_num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_cccf_create(input__num_filters input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3563,10 +3563,10 @@ Design filters and process sample sequences.
 
   Create firpfb object using Kaiser-Bessel windowed sinc filter design method, using default values for cut-off frequency and stop-band attenuation. This is equivalent to: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) which creates a Nyquist filter at the appropriate cut-off frequency.
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30585):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_default(_num_filters := input__num_filters; _m := input__m)
+  audio\dsp\liquid_dsp\firpfb_cccf_create_default(input__num_filters input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3579,10 +3579,10 @@ Design filters and process sample sequences.
 
   Create from square-root derivative Nyquist prototype
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_drnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_cccf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3595,10 +3595,10 @@ Design filters and process sample sequences.
 
   Create firpfb object using Kaiser-Bessel windowed sinc filter design method
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_kaiser(_num_filters := input__num_filters; _m := input__m; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firpfb_cccf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3611,10 +3611,10 @@ Design filters and process sample sequences.
 
   Create firpfb from square-root Nyquist prototype
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_rnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_cccf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3627,10 +3627,10 @@ Design filters and process sample sequences.
 
   Destroy firpfb object, freeing all internal memory and destroying all internal objects
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6394):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3643,10 +3643,10 @@ Design filters and process sample sequences.
 
   Execute vector dot product on the filter's internal buffer and coefficients using the coefficients from sub-filter at index _i
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15912):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_execute(_q := input__q; _i := input__i; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_cccf_execute(input__q input__i input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3659,10 +3659,10 @@ Design filters and process sample sequences.
 
   Execute the filter on a block of input samples, all using index _i. In-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_execute_block(_q := input__q; _i := input__i; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_cccf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3675,10 +3675,10 @@ Design filters and process sample sequences.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_cccf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3691,10 +3691,10 @@ Design filters and process sample sequences.
 
   Print firpfb object's parameters to stdout
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6400):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3707,10 +3707,10 @@ Design filters and process sample sequences.
 
   Push sample into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L15868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firpfb_cccf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3723,10 +3723,10 @@ Design filters and process sample sequences.
 
   Re-create firpfb object of potentially a different length with different coefficients. If the length of the filter does not change, not memory reallocation is invoked. multiple of _num_filters), _h_len >= _num_filters
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L15930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_recreate(_q := input__q; _num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_cccf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3739,10 +3739,10 @@ Design filters and process sample sequences.
 
   Reset firpfb object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3755,10 +3755,10 @@ Design filters and process sample sequences.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15856):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_cccf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3771,10 +3771,10 @@ Design filters and process sample sequences.
 
   Write a block of samples into object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L15896):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firpfb_cccf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3787,10 +3787,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6417):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3803,10 +3803,10 @@ Design filters and process sample sequences.
 
   Create firpfb object with _num_filters sub-filters each having exactly _h_len/_num_filters coefficients from an external array of coefficients multiple of _num_filters), _h_len >= _num_filters
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28417):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create(_num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_crcf_create(input__num_filters input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3819,10 +3819,10 @@ Design filters and process sample sequences.
 
   Create firpfb object using Kaiser-Bessel windowed sinc filter design method, using default values for cut-off frequency and stop-band attenuation. This is equivalent to: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) which creates a Nyquist filter at the appropriate cut-off frequency.
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30599):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_default(_num_filters := input__num_filters; _m := input__m)
+  audio\dsp\liquid_dsp\firpfb_crcf_create_default(input__num_filters input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3835,10 +3835,10 @@ Design filters and process sample sequences.
 
   Create from square-root derivative Nyquist prototype
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23497):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_drnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_crcf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3851,10 +3851,10 @@ Design filters and process sample sequences.
 
   Create firpfb object using Kaiser-Bessel windowed sinc filter design method
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28875):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_kaiser(_num_filters := input__num_filters; _m := input__m; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firpfb_crcf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3867,10 +3867,10 @@ Design filters and process sample sequences.
 
   Create firpfb from square-root Nyquist prototype
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23507):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_rnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_crcf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3883,10 +3883,10 @@ Design filters and process sample sequences.
 
   Destroy firpfb object, freeing all internal memory and destroying all internal objects
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6427):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3899,10 +3899,10 @@ Design filters and process sample sequences.
 
   Execute vector dot product on the filter's internal buffer and coefficients using the coefficients from sub-filter at index _i
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16020):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_execute(_q := input__q; _i := input__i; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_crcf_execute(input__q input__i input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3915,10 +3915,10 @@ Design filters and process sample sequences.
 
   Execute the filter on a block of input samples, all using index _i. In-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16040):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_execute_block(_q := input__q; _i := input__i; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_crcf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3931,10 +3931,10 @@ Design filters and process sample sequences.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16004):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_crcf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3947,10 +3947,10 @@ Design filters and process sample sequences.
 
   Print firpfb object's parameters to stdout
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3963,10 +3963,10 @@ Design filters and process sample sequences.
 
   Push sample into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L15963):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firpfb_crcf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3979,10 +3979,10 @@ Design filters and process sample sequences.
 
   Re-create firpfb object of potentially a different length with different coefficients. If the length of the filter does not change, not memory reallocation is invoked. multiple of _num_filters), _h_len >= _num_filters
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16058):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_recreate(_q := input__q; _num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_crcf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3995,10 +3995,10 @@ Design filters and process sample sequences.
 
   Reset firpfb object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6439):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4011,10 +4011,10 @@ Design filters and process sample sequences.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15976):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_crcf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4027,10 +4027,10 @@ Design filters and process sample sequences.
 
   Write a block of samples into object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L15991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firpfb_crcf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4043,10 +4043,10 @@ Design filters and process sample sequences.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6450):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4059,10 +4059,10 @@ Design filters and process sample sequences.
 
   Create firpfb object with _num_filters sub-filters each having exactly _h_len/_num_filters coefficients from an external array of coefficients multiple of _num_filters), _h_len >= _num_filters
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28432):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create(_num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create(input__num_filters input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4075,10 +4075,10 @@ Design filters and process sample sequences.
 
   Create firpfb object using Kaiser-Bessel windowed sinc filter design method, using default values for cut-off frequency and stop-band attenuation. This is equivalent to: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) which creates a Nyquist filter at the appropriate cut-off frequency.
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_default(_num_filters := input__num_filters; _m := input__m)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create_default(input__num_filters input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4091,10 +4091,10 @@ Design filters and process sample sequences.
 
   Create from square-root derivative Nyquist prototype
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23525):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_drnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4107,10 +4107,10 @@ Design filters and process sample sequences.
 
   Create firpfb object using Kaiser-Bessel windowed sinc filter design method
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_kaiser(_num_filters := input__num_filters; _m := input__m; _fc := input__fc; _as := input__as)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4123,10 +4123,10 @@ Design filters and process sample sequences.
 
   Create firpfb from square-root Nyquist prototype
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_rnyquist(_type := input__type; _num_filters := input__num_filters; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\firpfb_rrrf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4139,10 +4139,10 @@ Design filters and process sample sequences.
 
   Destroy firpfb object, freeing all internal memory and destroying all internal objects
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4155,10 +4155,10 @@ Design filters and process sample sequences.
 
   Execute vector dot product on the filter's internal buffer and coefficients using the coefficients from sub-filter at index _i
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16127):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_execute(_q := input__q; _i := input__i; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_rrrf_execute(input__q input__i input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4171,10 +4171,10 @@ Design filters and process sample sequences.
 
   Execute the filter on a block of input samples, all using index _i. In-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_execute_block(_q := input__q; _i := input__i; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\firpfb_rrrf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4187,10 +4187,10 @@ Design filters and process sample sequences.
 
   Get output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16096):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_rrrf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4203,10 +4203,10 @@ Design filters and process sample sequences.
 
   Print firpfb object's parameters to stdout
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6466):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4219,10 +4219,10 @@ Design filters and process sample sequences.
 
   Push sample into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L16083):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firpfb_rrrf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4235,10 +4235,10 @@ Design filters and process sample sequences.
 
   Re-create firpfb object of potentially a different length with different coefficients. If the length of the filter does not change, not memory reallocation is invoked. multiple of _num_filters), _h_len >= _num_filters
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_recreate(_q := input__q; _num_filters := input__num_filters; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\firpfb_rrrf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4251,10 +4251,10 @@ Design filters and process sample sequences.
 
   Reset firpfb object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfb_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4267,10 +4267,10 @@ Design filters and process sample sequences.
 
   Set output scaling for filter
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L16071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\firpfb_rrrf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4283,10 +4283,10 @@ Design filters and process sample sequences.
 
   Write a block of samples into object's internal buffer
 
-  **Call shape:**
+  **Call shape [`firpfb_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L16111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\firpfb_rrrf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4310,10 +4310,10 @@ Design filters and process sample sequences.
 
   Copy object recursively including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6483):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4326,10 +4326,10 @@ Design filters and process sample sequences.
 
   Create firpfbch2 object with prototype filter from external coefficients
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L23374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_create(_type := input__type; _M := input__M; _m := input__m; _h := input__h)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_create(input__type input__M input__m input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4342,10 +4342,10 @@ Design filters and process sample sequences.
 
   Create firpfbch2 object using Kaiser window prototype
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L22992):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_create_kaiser(_type := input__type; _M := input__M; _m := input__m; _As := input__As)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4358,10 +4358,10 @@ Design filters and process sample sequences.
 
   Destroy firpfbch2 object, freeing internal memory
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6493):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4374,10 +4374,10 @@ Design filters and process sample sequences.
 
   Execute filterbank channelizer LIQUID_ANALYZER: input: M/2, output: M LIQUID_SYNTHESIZER: input: M, output: M/2
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16180):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4390,10 +4390,10 @@ Design filters and process sample sequences.
 
   Get number of channels, M
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L6521):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_M(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_get_M(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4406,10 +4406,10 @@ Design filters and process sample sequences.
 
   Get prototype filter semi-length, m
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6527):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_get_m(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4422,10 +4422,10 @@ Design filters and process sample sequences.
 
   Get type, either LIQUID_ANALYZER or LIQUID_SYNTHESIZER
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L6499):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_get_type(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4438,10 +4438,10 @@ Design filters and process sample sequences.
 
   Print firpfbch2 object internals
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6505):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4454,10 +4454,10 @@ Design filters and process sample sequences.
 
   Reset firpfbch2 object internals
 
-  **Call shape:**
+  **Call shape [`firpfbch2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6511):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch2_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4470,10 +4470,10 @@ Design filters and process sample sequences.
 
   Execute filterbank as analyzer on block of samples
 
-  **Call shape:**
+  **Call shape [`firpfbch_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L16195):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_analyzer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch_cccf_analyzer_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4486,10 +4486,10 @@ Design filters and process sample sequences.
 
   Create finite impulse response polyphase filter-bank channelizer object from external coefficients
 
-  **Call shape:**
+  **Call shape [`firpfbch_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L23357):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create(_type := input__type; _M := input__M; _p := input__p; _h := input__h)
+  audio\dsp\liquid_dsp\firpfbch_cccf_create(input__type input__M input__p input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4502,10 +4502,10 @@ Design filters and process sample sequences.
 
   Create FIR polyphase filterbank channelizer object with prototype filter based on windowed Kaiser design
 
-  **Call shape:**
+  **Call shape [`firpfbch_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L23008):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create_kaiser(_type := input__type; _M := input__M; _m := input__m; _As := input__As)
+  audio\dsp\liquid_dsp\firpfbch_cccf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4518,10 +4518,10 @@ Design filters and process sample sequences.
 
   Create FIR polyphase filterbank channelizer object with prototype root-Nyquist filter
 
-  **Call shape:**
+  **Call shape [`firpfbch_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23285):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create_rnyquist(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _ftype := input__ftype)
+  audio\dsp\liquid_dsp\firpfbch_cccf_create_rnyquist(input__type input__M input__m input__beta input__ftype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4534,10 +4534,10 @@ Design filters and process sample sequences.
 
   Destroy firpfbch object
 
-  **Call shape:**
+  **Call shape [`firpfbch_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6538):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4550,10 +4550,10 @@ Design filters and process sample sequences.
 
   Print firpfbch internal parameters to stdout
 
-  **Call shape:**
+  **Call shape [`firpfbch_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4566,10 +4566,10 @@ Design filters and process sample sequences.
 
   Clear/reset firpfbch internal state
 
-  **Call shape:**
+  **Call shape [`firpfbch_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6550):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4582,10 +4582,10 @@ Design filters and process sample sequences.
 
   Execute filterbank as synthesizer on block of samples
 
-  **Call shape:**
+  **Call shape [`firpfbch_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L16203):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4598,10 +4598,10 @@ Design filters and process sample sequences.
 
   Execute filterbank as analyzer on block of samples
 
-  **Call shape:**
+  **Call shape [`firpfbch_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L16218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_analyzer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch_crcf_analyzer_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4614,10 +4614,10 @@ Design filters and process sample sequences.
 
   Create finite impulse response polyphase filter-bank channelizer object from external coefficients
 
-  **Call shape:**
+  **Call shape [`firpfbch_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L23390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create(_type := input__type; _M := input__M; _p := input__p; _h := input__h)
+  audio\dsp\liquid_dsp\firpfbch_crcf_create(input__type input__M input__p input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4630,10 +4630,10 @@ Design filters and process sample sequences.
 
   Create FIR polyphase filterbank channelizer object with prototype filter based on windowed Kaiser design
 
-  **Call shape:**
+  **Call shape [`firpfbch_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L23024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create_kaiser(_type := input__type; _M := input__M; _m := input__m; _As := input__As)
+  audio\dsp\liquid_dsp\firpfbch_crcf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4646,10 +4646,10 @@ Design filters and process sample sequences.
 
   Create FIR polyphase filterbank channelizer object with prototype root-Nyquist filter
 
-  **Call shape:**
+  **Call shape [`firpfbch_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23303):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create_rnyquist(_type := input__type; _M := input__M; _m := input__m; _beta := input__beta; _ftype := input__ftype)
+  audio\dsp\liquid_dsp\firpfbch_crcf_create_rnyquist(input__type input__M input__m input__beta input__ftype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4662,10 +4662,10 @@ Design filters and process sample sequences.
 
   Destroy firpfbch object
 
-  **Call shape:**
+  **Call shape [`firpfbch_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6561):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4678,10 +4678,10 @@ Design filters and process sample sequences.
 
   Print firpfbch internal parameters to stdout
 
-  **Call shape:**
+  **Call shape [`firpfbch_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6567):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4694,10 +4694,10 @@ Design filters and process sample sequences.
 
   Clear/reset firpfbch internal state
 
-  **Call shape:**
+  **Call shape [`firpfbch_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6573):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbch_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4710,10 +4710,10 @@ Design filters and process sample sequences.
 
   Execute filterbank as synthesizer on block of samples
 
-  **Call shape:**
+  **Call shape [`firpfbch_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L16226):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_synthesizer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbch_crcf_synthesizer_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4736,10 +4736,10 @@ Design filters and process sample sequences.
 
   Create rational rate resampling channelizer (firpfbchr) object by specifying filter coefficients directly
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29443):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_create(_chans := input__chans; _decim := input__decim; _m := input__m; _h := input__h)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_create(input__chans input__decim input__m input__h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4752,10 +4752,10 @@ Design filters and process sample sequences.
 
   Create rational rate resampling channelizer (firpfbchr) object by specifying filter design parameters for Kaiser prototype
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29346):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_create_kaiser(_chans := input__chans; _decim := input__decim; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_create_kaiser(input__chans input__decim input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4768,10 +4768,10 @@ Design filters and process sample sequences.
 
   Destroy firpfbchr object, freeing internal memory
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6584):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4784,10 +4784,10 @@ Design filters and process sample sequences.
 
   Execute filterbank channelizer, writing complex baseband samples for each channel into output array
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4798,10 +4798,10 @@ Design filters and process sample sequences.
 
 - [`audio\dsp\firpfbchr_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L6605)
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L6605):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_M(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_M(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4812,10 +4812,10 @@ Design filters and process sample sequences.
 
 - [`audio\dsp\firpfbchr_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L6610)
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L6610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_P(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_P(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4828,10 +4828,10 @@ Design filters and process sample sequences.
 
   Get decimation factor for channelizer
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L6616):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4844,10 +4844,10 @@ Design filters and process sample sequences.
 
   get semi-length to channelizer filter prototype
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_m(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4860,10 +4860,10 @@ Design filters and process sample sequences.
 
   Get number of output channels to channelizer
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_get_num_channels`](../../docs/core_catalog/bindings/audio.lm2#L6628):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_num_channels(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_get_num_channels(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4876,10 +4876,10 @@ Design filters and process sample sequences.
 
   Print firpfbchr object internals to stdout
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6590):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4892,10 +4892,10 @@ Design filters and process sample sequences.
 
   Push buffer of samples into filter bank
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L16239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4908,10 +4908,10 @@ Design filters and process sample sequences.
 
   Reset firpfbchr object internal state and buffers
 
-  **Call shape:**
+  **Call shape [`firpfbchr_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6596):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\firpfbchr_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

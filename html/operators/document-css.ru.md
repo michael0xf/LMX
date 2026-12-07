@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibCSS | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L22559) | Разбор CSS и подбор стилей с представлением поддерживаемых числовых значений в формате с фиксированной точкой. |
+| LibCSS | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L22563) | Разбор CSS и подбор стилей с представлением поддерживаемых числовых значений в формате с фиксированной точкой. |
 
 ## Содержание
 
@@ -29,16 +29,16 @@
 | `sheet`, `ctx`, `parent`, `stylesheet`, `child` | Таблица стилей, контекст выбора или computed style. Parent/child задают стороны композиции стилей, node — элемент, для которого выполняется выбор. |
 | `url`, `media`, `origin`, `index`, `disabled`, `data`, `len`, `params` | CSS-текст с длиной, базовый URL и параметры таблицы. Origin/media/index задают происхождение, условия и место таблицы в каскаде; disabled отключает её участие. |
 
-- [`document\css\css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L23680)
+- [`document\css\css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L23684)
 
   Добавить таблицу стилей в context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L23684):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_append_sheet(ctx := input_ctx; sheet := input_sheet; origin := input_origin; media := input_media)
+  document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -47,16 +47,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_dc9481c01608de7d).
 
-- [`document\css\css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L23792)
+- [`document\css\css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L23796)
 
   Подсчитайте количество листов верхнего уровня в context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L23796):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_count_sheets(ctx := input_ctx; count := input_count)
+  document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,16 +65,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e44b4587256a2cb8).
 
-- [`document\css\css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L23730)
+- [`document\css\css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L23734)
 
   Получить лист из context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L23734):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_get_sheet(ctx := input_ctx; index := input_index; sheet := input_sheet)
+  document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -83,16 +83,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_68e8cb54a596970c).
 
-- [`document\css\css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L23700)
+- [`document\css\css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L23704)
 
   Вставка таблицы стилей в context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L23704):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_insert_sheet(ctx := input_ctx; sheet := input_sheet; index := input_index; origin := input_origin; media := input_media)
+  document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,16 +101,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_af5f0b8f85d20410).
 
-- [`document\css\css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L23714)
+- [`document\css\css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L23718)
 
   Удаление листа из context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L23718):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_remove_sheet(ctx := input_ctx; sheet := input_sheet)
+  document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -119,16 +119,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_273e3251e86975fa).
 
-- [`document\css\css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L23871)
+- [`document\css\css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L23875)
 
   Добавить исходные данные в таблицу стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L23875):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_append_data(sheet := input_sheet; data := input_data; len := input_len)
+  document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,16 +137,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c524fac499dafeeb).
 
-- [`document\css\css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L23642)
+- [`document\css\css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L23646)
 
   Создать таблицу стилей
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при неверных parameter, CSS_NOMEM при нехватке memory
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L23646):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_create(params := input_params; stylesheet := input_stylesheet)
+  document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,16 +155,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8d68065ab8641ff8).
 
-- [`document\css\css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L24034)
+- [`document\css\css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L24038)
 
   Пометить, что были просмотрены последние данные таблицы стилей
 
   **Результат:** CSS_OK в случае успеха, CSS_IMPORTS_PENDING, если ожидается импорт, в противном случае соответствующая ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L24038):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_data_done(sheet := input_sheet)
+  document\css\libcss\css_stylesheet_data_done(input_sheet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -173,16 +173,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2b5b28013e80c753).
 
-- [`document\css\css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L24041)
+- [`document\css\css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L24045)
 
   Уничтожить таблицу стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L24045):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_destroy(sheet := input_sheet)
+  document\css\libcss\css_stylesheet_destroy(input_sheet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,16 +191,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ea5c46202801267a).
 
-- [`document\css\css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L23898)
+- [`document\css\css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L23902)
 
   Получить отключенный статус таблицы стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L23902):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_get_disabled(sheet := input_sheet; disabled := input_disabled)
+  document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,16 +209,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5dd3193ae10b4656).
 
-- [`document\css\css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L23925)
+- [`document\css\css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L23929)
 
   Получить уровень языка таблицы стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L23929):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_get_language_level(sheet := input_sheet; level := input_level)
+  document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,16 +227,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_9715894bede9ee21).
 
-- [`document\css\css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L23842)
+- [`document\css\css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L23846)
 
   Получить заголовок, связанный с таблицей стилей
 
   **Результат:** CSS_Ok в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L23846):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_get_title(sheet := input_sheet; title := input_title)
+  document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,16 +245,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_48c7077751189a02).
 
-- [`document\css\css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L23855)
+- [`document\css\css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L23859)
 
   Получите URL, связанный с таблицей стилей.
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L23859):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_get_url(sheet := input_sheet; url := input_url)
+  document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,7 +263,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_dcd5aaa34bbe30e6).
 
-- [`document\css\css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L23946)
+- [`document\css\css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L23950)
 
   Получить следующий ожидающий импорт для родительской таблицы стилей.
 
@@ -275,10 +275,10 @@
 
   Если клиент не может получить импортированную таблицу стилей, он должен зарегистрировать на ее месте пустую таблицу стилей с родительским элементом.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L23950):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_next_pending_import(parent := input_parent; url := input_url)
+  document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -287,16 +287,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bfa6e43f326a21d8).
 
-- [`document\css\css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L23885)
+- [`document\css\css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L23889)
 
   Определите, разрешен ли необычный синтаксический анализ в таблице стилей.
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L23889):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_quirks_allowed(sheet := input_sheet; allowed := input_allowed)
+  document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -305,7 +305,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e9f2366b60474298).
 
-- [`document\css\css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L24023)
+- [`document\css\css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L24027)
 
   Зарегистрируйте импортированную таблицу стилей с ее родителем
 
@@ -313,10 +313,10 @@
 
   Право собственности на импортированную таблицу стилей сохраняется за клиентом.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L24027):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_register_import(parent := input_parent; child := input_child)
+  document\css\libcss\css_stylesheet_register_import(input_parent input_child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,16 +325,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2b5c74fa3e4286fb).
 
-- [`document\css\css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L23828)
+- [`document\css\css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L23832)
 
   Установить отключенное состояние таблицы стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L23832):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_set_disabled(sheet := input_sheet; disabled := input_disabled)
+  document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -343,16 +343,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_9c46cefc8d04c715).
 
-- [`document\css\css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L23960)
+- [`document\css\css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L23964)
 
   Определить резидентный размер таблицы стилей в memory
 
   **Результат:** CSS_OK об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L23964):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_size(sheet := input_sheet; size := input_size)
+  document\css\libcss\css_stylesheet_size(input_sheet input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,16 +361,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_722bc72dad943bde).
 
-- [`document\css\css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L23911)
+- [`document\css\css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L23915)
 
   Определите, использовался ли необычный синтаксический анализ в таблице стилей.
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L23915):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_used_quirks(sheet := input_sheet; quirks := input_quirks)
+  document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,12 +392,12 @@
 | `length`, `unit`, `color`, `hlength`, `hunit`, `vlength`, `vunit`, `number` | Места для вычисленных свойств. Размер возвращается вместе с unit, цвет — отдельно; в computed-методах результат вызова также различает состояние свойства (например auto) и явное значение. |
 | `unit_ctx`, `available_px`, `px_out` | Контекст единиц, доступный размер и DPI для перевода CSS-размеров. Px_out/device_pixels принимают размер после преобразования. |
 
-- [`document\css\css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L22591)
+- [`document\css\css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L22595)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L22595):**
 
   ```lm2
-  document\css\libcss\css_computed_align_content(style := input_style)
+  document\css\libcss\css_computed_align_content(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,12 +406,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c9b9ba8bac8023fa).
 
-- [`document\css\css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L22596)
+- [`document\css\css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L22600)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L22600):**
 
   ```lm2
-  document\css\libcss\css_computed_align_items(style := input_style)
+  document\css\libcss\css_computed_align_items(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,12 +420,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a8fde3542ff7b2c5).
 
-- [`document\css\css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L22601)
+- [`document\css\css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L22605)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L22605):**
 
   ```lm2
-  document\css\libcss\css_computed_align_self(style := input_style)
+  document\css\libcss\css_computed_align_self(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,12 +434,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c6be7d348fd6cbec).
 
-- [`document\css\css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L23280)
+- [`document\css\css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L23284)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L23284):**
 
   ```lm2
-  document\css\libcss\css_computed_background_position(style := input_style; hlength := input_hlength; hunit := input_hunit; vlength := input_vlength; vunit := input_vunit)
+  document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,12 +448,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0c042d9d479727f9).
 
-- [`document\css\css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L23409)
+- [`document\css\css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L23413)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L23413):**
 
   ```lm2
-  document\css\libcss\css_computed_border_bottom_color(style := input_style; color := input_color)
+  document\css\libcss\css_computed_border_bottom_color(input_style input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -462,12 +462,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b268fa4c85a36298).
 
-- [`document\css\css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L22616)
+- [`document\css\css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L22620)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L22620):**
 
   ```lm2
-  document\css\libcss\css_computed_border_bottom_style(style := input_style)
+  document\css\libcss\css_computed_border_bottom_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -476,12 +476,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ff7c95481ed2e994).
 
-- [`document\css\css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L22999)
+- [`document\css\css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L23003)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L23003):**
 
   ```lm2
-  document\css\libcss\css_computed_border_bottom_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,12 +490,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3d86e28379dbba51).
 
-- [`document\css\css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L22621)
+- [`document\css\css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L22625)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L22625):**
 
   ```lm2
-  document\css\libcss\css_computed_border_collapse(style := input_style)
+  document\css\libcss\css_computed_border_collapse(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,12 +504,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f1ab169b2c491612).
 
-- [`document\css\css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L23415)
+- [`document\css\css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L23419)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L23419):**
 
   ```lm2
-  document\css\libcss\css_computed_border_left_color(style := input_style; color := input_color)
+  document\css\libcss\css_computed_border_left_color(input_style input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -518,12 +518,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bd9814eeea6c655a).
 
-- [`document\css\css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L22626)
+- [`document\css\css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L22630)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L22630):**
 
   ```lm2
-  document\css\libcss\css_computed_border_left_style(style := input_style)
+  document\css\libcss\css_computed_border_left_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,12 +532,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7c4b48a30bf906b8).
 
-- [`document\css\css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L23006)
+- [`document\css\css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L23010)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L23010):**
 
   ```lm2
-  document\css\libcss\css_computed_border_left_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -546,12 +546,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7686248e1008f84b).
 
-- [`document\css\css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L23421)
+- [`document\css\css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L23425)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L23425):**
 
   ```lm2
-  document\css\libcss\css_computed_border_right_color(style := input_style; color := input_color)
+  document\css\libcss\css_computed_border_right_color(input_style input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -560,12 +560,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3de720b500d46295).
 
-- [`document\css\css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L22631)
+- [`document\css\css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L22635)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L22635):**
 
   ```lm2
-  document\css\libcss\css_computed_border_right_style(style := input_style)
+  document\css\libcss\css_computed_border_right_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -574,12 +574,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e5a624529e0d35da).
 
-- [`document\css\css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L23013)
+- [`document\css\css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L23017)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L23017):**
 
   ```lm2
-  document\css\libcss\css_computed_border_right_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,12 +588,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_87179eb7351cd6b1).
 
-- [`document\css\css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L23289)
+- [`document\css\css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L23293)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L23293):**
 
   ```lm2
-  document\css\libcss\css_computed_border_spacing(style := input_style; hlength := input_hlength; hunit := input_hunit; vlength := input_vlength; vunit := input_vunit)
+  document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,12 +602,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8614575738748f5b).
 
-- [`document\css\css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L23427)
+- [`document\css\css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L23431)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L23431):**
 
   ```lm2
-  document\css\libcss\css_computed_border_top_color(style := input_style; color := input_color)
+  document\css\libcss\css_computed_border_top_color(input_style input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -616,12 +616,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_907c27bafcd5e22a).
 
-- [`document\css\css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L22636)
+- [`document\css\css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L22640)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L22640):**
 
   ```lm2
-  document\css\libcss\css_computed_border_top_style(style := input_style)
+  document\css\libcss\css_computed_border_top_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -630,12 +630,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fb978c63ada390a3).
 
-- [`document\css\css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L23020)
+- [`document\css\css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L23024)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L23024):**
 
   ```lm2
-  document\css\libcss\css_computed_border_top_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,12 +644,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d9c0a2fd9a8f56e2).
 
-- [`document\css\css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L23027)
+- [`document\css\css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L23031)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L23031):**
 
   ```lm2
-  document\css\libcss\css_computed_bottom(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_bottom(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,12 +658,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4b8122c60dbd7531).
 
-- [`document\css\css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L22641)
+- [`document\css\css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L22645)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L22645):**
 
   ```lm2
-  document\css\libcss\css_computed_box_sizing(style := input_style)
+  document\css\libcss\css_computed_box_sizing(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,12 +672,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3ba6ba5a12f344b9).
 
-- [`document\css\css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L22666)
+- [`document\css\css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L22670)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L22670):**
 
   ```lm2
-  document\css\libcss\css_computed_clear(style := input_style)
+  document\css\libcss\css_computed_clear(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -686,12 +686,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bcdcad5b71b006f5).
 
-- [`document\css\css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L23508)
+- [`document\css\css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L23512)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L23512):**
 
   ```lm2
-  document\css\libcss\css_computed_column_count(style := input_style; column_count := input_column_count)
+  document\css\libcss\css_computed_column_count(input_style input_column_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -700,12 +700,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_555951df40efa7cf).
 
-- [`document\css\css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L22671)
+- [`document\css\css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L22675)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L22675):**
 
   ```lm2
-  document\css\libcss\css_computed_column_fill(style := input_style)
+  document\css\libcss\css_computed_column_fill(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -714,12 +714,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7925b92ceb40ab97).
 
-- [`document\css\css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L23034)
+- [`document\css\css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L23038)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L23038):**
 
   ```lm2
-  document\css\libcss\css_computed_column_gap(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -728,12 +728,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_39044cf8c064c97d).
 
-- [`document\css\css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L23439)
+- [`document\css\css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L23443)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L23443):**
 
   ```lm2
-  document\css\libcss\css_computed_column_rule_color(style := input_style; color := input_color)
+  document\css\libcss\css_computed_column_rule_color(input_style input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,12 +742,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_37b6a1339cb0672d).
 
-- [`document\css\css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L22676)
+- [`document\css\css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L22680)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L22680):**
 
   ```lm2
-  document\css\libcss\css_computed_column_rule_style(style := input_style)
+  document\css\libcss\css_computed_column_rule_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -756,12 +756,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cf069582bf9726bf).
 
-- [`document\css\css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L23041)
+- [`document\css\css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L23045)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L23045):**
 
   ```lm2
-  document\css\libcss\css_computed_column_rule_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,12 +770,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_51bbe120cad17832).
 
-- [`document\css\css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L22681)
+- [`document\css\css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L22685)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L22685):**
 
   ```lm2
-  document\css\libcss\css_computed_column_span(style := input_style)
+  document\css\libcss\css_computed_column_span(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -784,12 +784,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_929e9fa2233bf63e).
 
-- [`document\css\css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L23048)
+- [`document\css\css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L23052)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L23052):**
 
   ```lm2
-  document\css\libcss\css_computed_column_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_column_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -798,12 +798,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bd4f832aa4197d4c).
 
-- [`document\css\css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L23391)
+- [`document\css\css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L23395)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L23395):**
 
   ```lm2
-  document\css\libcss\css_computed_display(style := input_style; root := input_root)
+  document\css\libcss\css_computed_display(input_style input_root)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,12 +812,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f2e12e301a92e3fd).
 
-- [`document\css\css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L22691)
+- [`document\css\css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L22695)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L22695):**
 
   ```lm2
-  document\css\libcss\css_computed_display_static(style := input_style)
+  document\css\libcss\css_computed_display_static(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,12 +826,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2d28df76be62e36d).
 
-- [`document\css\css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L23055)
+- [`document\css\css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L23059)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L23059):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_basis(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,12 +840,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0a51c432d9732be4).
 
-- [`document\css\css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L22701)
+- [`document\css\css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L22705)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L22705):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_direction(style := input_style)
+  document\css\libcss\css_computed_flex_direction(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -854,12 +854,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ec9c11a060b2f9f7).
 
-- [`document\css\css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L23468)
+- [`document\css\css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L23472)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L23472):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_grow(style := input_style; number := input_number)
+  document\css\libcss\css_computed_flex_grow(input_style input_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -868,12 +868,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_6b451636e7a028d7).
 
-- [`document\css\css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L23474)
+- [`document\css\css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L23478)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L23478):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_shrink(style := input_style; number := input_number)
+  document\css\libcss\css_computed_flex_shrink(input_style input_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -882,12 +882,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d88d157253acfde2).
 
-- [`document\css\css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L22706)
+- [`document\css\css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L22710)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L22710):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_wrap(style := input_style)
+  document\css\libcss\css_computed_flex_wrap(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -896,12 +896,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_180e044cf9db5661).
 
-- [`document\css\css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L22711)
+- [`document\css\css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L22715)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L22715):**
 
   ```lm2
-  document\css\libcss\css_computed_float(style := input_style)
+  document\css\libcss\css_computed_float(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,12 +910,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2f2045241c1ad7c0).
 
-- [`document\css\css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L23069)
+- [`document\css\css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L23073)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L23073):**
 
   ```lm2
-  document\css\libcss\css_computed_height(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_height(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -924,12 +924,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2d601333ca5cdb21).
 
-- [`document\css\css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L22731)
+- [`document\css\css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L22735)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L22735):**
 
   ```lm2
-  document\css\libcss\css_computed_justify_content(style := input_style)
+  document\css\libcss\css_computed_justify_content(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,12 +938,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b34dc0eb3875bba6).
 
-- [`document\css\css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L23076)
+- [`document\css\css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L23080)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L23080):**
 
   ```lm2
-  document\css\libcss\css_computed_left(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_left(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -952,12 +952,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0e15381201183947).
 
-- [`document\css\css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L23092)
+- [`document\css\css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L23096)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L23096):**
 
   ```lm2
-  document\css\libcss\css_computed_line_height(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_line_height(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -966,12 +966,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d4c1d50bbda43084).
 
-- [`document\css\css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L22736)
+- [`document\css\css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L22740)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L22740):**
 
   ```lm2
-  document\css\libcss\css_computed_list_style_position(style := input_style)
+  document\css\libcss\css_computed_list_style_position(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -980,12 +980,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3feeb693ea11d685).
 
-- [`document\css\css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L23099)
+- [`document\css\css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L23103)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L23103):**
 
   ```lm2
-  document\css\libcss\css_computed_margin_bottom(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -994,12 +994,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d850f76876251c6f).
 
-- [`document\css\css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L23106)
+- [`document\css\css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L23110)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L23110):**
 
   ```lm2
-  document\css\libcss\css_computed_margin_left(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1008,12 +1008,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_11bf1fa480f71350).
 
-- [`document\css\css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L23113)
+- [`document\css\css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L23117)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L23117):**
 
   ```lm2
-  document\css\libcss\css_computed_margin_right(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1022,12 +1022,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_427ee470c36d7a2b).
 
-- [`document\css\css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L23120)
+- [`document\css\css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L23124)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L23124):**
 
   ```lm2
-  document\css\libcss\css_computed_margin_top(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1036,12 +1036,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d80a55932e4195f6).
 
-- [`document\css\css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L23127)
+- [`document\css\css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L23131)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L23131):**
 
   ```lm2
-  document\css\libcss\css_computed_max_height(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_max_height(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,12 +1050,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_251e5b2d31c3aa2d).
 
-- [`document\css\css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L23134)
+- [`document\css\css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L23138)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L23138):**
 
   ```lm2
-  document\css\libcss\css_computed_max_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_max_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1064,12 +1064,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_21467ef9da445572).
 
-- [`document\css\css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L23141)
+- [`document\css\css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L23145)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L23145):**
 
   ```lm2
-  document\css\libcss\css_computed_min_height(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_min_height(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1078,12 +1078,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_86b67ba2c7176de2).
 
-- [`document\css\css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L23148)
+- [`document\css\css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L23152)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L23152):**
 
   ```lm2
-  document\css\libcss\css_computed_min_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_min_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1092,12 +1092,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_56d680a3572bfb45).
 
-- [`document\css\css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L23519)
+- [`document\css\css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L23523)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L23523):**
 
   ```lm2
-  document\css\libcss\css_computed_order(style := input_style; order := input_order)
+  document\css\libcss\css_computed_order(input_style input_order)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1106,12 +1106,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2149a281cbf7803f).
 
-- [`document\css\css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L23155)
+- [`document\css\css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L23159)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L23159):**
 
   ```lm2
-  document\css\libcss\css_computed_outline_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1120,12 +1120,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_51fa364151477df3).
 
-- [`document\css\css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L22751)
+- [`document\css\css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L22755)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L22755):**
 
   ```lm2
-  document\css\libcss\css_computed_overflow_x(style := input_style)
+  document\css\libcss\css_computed_overflow_x(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1134,12 +1134,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_14a1395eb7095fc1).
 
-- [`document\css\css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L22756)
+- [`document\css\css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L22760)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L22760):**
 
   ```lm2
-  document\css\libcss\css_computed_overflow_y(style := input_style)
+  document\css\libcss\css_computed_overflow_y(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,12 +1148,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4d00ac3da1001fdf).
 
-- [`document\css\css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L23162)
+- [`document\css\css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L23166)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L23166):**
 
   ```lm2
-  document\css\libcss\css_computed_padding_bottom(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,12 +1162,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ea28883186608fb6).
 
-- [`document\css\css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L23169)
+- [`document\css\css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L23173)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L23173):**
 
   ```lm2
-  document\css\libcss\css_computed_padding_left(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1176,12 +1176,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_157eff0bf3c8a666).
 
-- [`document\css\css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L23176)
+- [`document\css\css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L23180)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L23180):**
 
   ```lm2
-  document\css\libcss\css_computed_padding_right(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1190,12 +1190,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a47d359787ba5b78).
 
-- [`document\css\css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L23183)
+- [`document\css\css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L23187)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L23187):**
 
   ```lm2
-  document\css\libcss\css_computed_padding_top(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1204,12 +1204,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5b0c98a5cfe15718).
 
-- [`document\css\css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L22776)
+- [`document\css\css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L22780)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L22780):**
 
   ```lm2
-  document\css\libcss\css_computed_position(style := input_style)
+  document\css\libcss\css_computed_position(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,12 +1218,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3608aea2c7af298e).
 
-- [`document\css\css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L23190)
+- [`document\css\css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L23194)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L23194):**
 
   ```lm2
-  document\css\libcss\css_computed_right(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_right(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1232,12 +1232,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0d0092a1c6adbca3).
 
-- [`document\css\css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L22786)
+- [`document\css\css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L22790)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L22790):**
 
   ```lm2
-  document\css\libcss\css_computed_text_align(style := input_style)
+  document\css\libcss\css_computed_text_align(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,12 +1246,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_89fa87ae5ebce5b1).
 
-- [`document\css\css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L23211)
+- [`document\css\css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L23215)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L23215):**
 
   ```lm2
-  document\css\libcss\css_computed_top(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_top(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1260,12 +1260,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_853c7b6b9ea19a1f).
 
-- [`document\css\css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L23218)
+- [`document\css\css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L23222)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L23222):**
 
   ```lm2
-  document\css\libcss\css_computed_vertical_align(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,12 +1274,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cc009cefda557394).
 
-- [`document\css\css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L23225)
+- [`document\css\css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L23229)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L23229):**
 
   ```lm2
-  document\css\libcss\css_computed_width(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_width(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1288,16 +1288,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_596a5dc5062839e0).
 
-- [`document\css\css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L22964)
+- [`document\css\css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L22968)
 
   Получите значение свойства ширины в пикселях устройства.
 
   **Результат:** CSS_WIDTH_SET или CSS_WIDTH_AUTO.
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L22968):**
 
   ```lm2
-  document\css\libcss\css_computed_width_px(style := input_style; unit_ctx := input_unit_ctx; available_px := input_available_px; px_out := input_px_out)
+  document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1313,12 +1313,12 @@
 | `style` | Таблица стилей, контекст выбора или computed style. Parent/child задают стороны композиции стилей, node — элемент, для которого выполняется выбор. |
 | `color`, `opacity`, `z_index` | Места для вычисленных свойств. Размер возвращается вместе с unit, цвет — отдельно; в computed-методах результат вызова также различает состояние свойства (например auto) и явное значение. |
 
-- [`document\css\css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L22606)
+- [`document\css\css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L22610)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L22610):**
 
   ```lm2
-  document\css\libcss\css_computed_background_attachment(style := input_style)
+  document\css\libcss\css_computed_background_attachment(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1327,12 +1327,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ff8701bf1d5f9499).
 
-- [`document\css\css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L23403)
+- [`document\css\css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L23407)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L23407):**
 
   ```lm2
-  document\css\libcss\css_computed_background_color(style := input_style; color := input_color)
+  document\css\libcss\css_computed_background_color(input_style input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1341,12 +1341,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5f8197c9547d4fe0).
 
-- [`document\css\css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L23244)
+- [`document\css\css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L23248)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L23248):**
 
   ```lm2
-  document\css\libcss\css_computed_background_image(style := input_style; url := input_url)
+  document\css\libcss\css_computed_background_image(input_style input_url)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1355,12 +1355,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1d46a1f8f2615577).
 
-- [`document\css\css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L22611)
+- [`document\css\css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L22615)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L22615):**
 
   ```lm2
-  document\css\libcss\css_computed_background_repeat(style := input_style)
+  document\css\libcss\css_computed_background_repeat(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1369,12 +1369,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_6f14260b77dd80e3).
 
-- [`document\css\css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L23433)
+- [`document\css\css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L23437)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L23437):**
 
   ```lm2
-  document\css\libcss\css_computed_color(style := input_style; color := input_color)
+  document\css\libcss\css_computed_color(input_style input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1383,12 +1383,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_077db7f2875e6d82).
 
-- [`document\css\css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L23457)
+- [`document\css\css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L23461)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L23461):**
 
   ```lm2
-  document\css\libcss\css_computed_fill_opacity(style := input_style; fill_opacity := input_fill_opacity)
+  document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,12 +1397,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_706627dc2811a6e4).
 
-- [`document\css\css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L23485)
+- [`document\css\css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L23489)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L23489):**
 
   ```lm2
-  document\css\libcss\css_computed_opacity(style := input_style; opacity := input_opacity)
+  document\css\libcss\css_computed_opacity(input_style input_opacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,12 +1411,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_73b45efb3af53c48).
 
-- [`document\css\css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L23445)
+- [`document\css\css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L23449)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L23449):**
 
   ```lm2
-  document\css\libcss\css_computed_outline_color(style := input_style; color := input_color)
+  document\css\libcss\css_computed_outline_color(input_style input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,12 +1425,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_03bd466568cbad08).
 
-- [`document\css\css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L22746)
+- [`document\css\css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L22750)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L22750):**
 
   ```lm2
-  document\css\libcss\css_computed_outline_style(style := input_style)
+  document\css\libcss\css_computed_outline_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1439,12 +1439,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f4337afff33c482a).
 
-- [`document\css\css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L23496)
+- [`document\css\css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L23500)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L23500):**
 
   ```lm2
-  document\css\libcss\css_computed_stroke_opacity(style := input_style; stroke_opacity := input_stroke_opacity)
+  document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1453,12 +1453,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_132ec53bd8cd6762).
 
-- [`document\css\css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L22806)
+- [`document\css\css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L22810)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L22810):**
 
   ```lm2
-  document\css\libcss\css_computed_visibility(style := input_style)
+  document\css\libcss\css_computed_visibility(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1467,12 +1467,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_98aec801991de0e3).
 
-- [`document\css\css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L23552)
+- [`document\css\css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L23556)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L23556):**
 
   ```lm2
-  document\css\libcss\css_computed_z_index(style := input_style; z_index := input_z_index)
+  document\css\libcss\css_computed_z_index(input_style input_z_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1490,12 +1490,12 @@
 | `unit_ctx` | Контекст единиц, доступный размер и DPI для перевода CSS-размеров. Px_out/device_pixels принимают размер после преобразования. |
 | `result`, `results`, `media` | Callbacks доступа к дереву с пользовательским pw и результат выбора стиля. Для изменения узла action/clone_node уточняют событие, относящееся к сохранённым данным libcss. |
 
-- [`document\css\css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L23319)
+- [`document\css\css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L23323)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L23323):**
 
   ```lm2
-  document\css\libcss\css_computed_font_family(style := input_style; names := input_names)
+  document\css\libcss\css_computed_font_family(input_style input_names)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1504,12 +1504,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8fbe70a866e2a503).
 
-- [`document\css\css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L23062)
+- [`document\css\css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L23066)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L23066):**
 
   ```lm2
-  document\css\libcss\css_computed_font_size(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_font_size(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1518,12 +1518,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e0ecc82770deb999).
 
-- [`document\css\css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L22716)
+- [`document\css\css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L22720)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L22720):**
 
   ```lm2
-  document\css\libcss\css_computed_font_style(style := input_style)
+  document\css\libcss\css_computed_font_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1532,12 +1532,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d5f03bac5f2ed943).
 
-- [`document\css\css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L22721)
+- [`document\css\css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L22725)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L22725):**
 
   ```lm2
-  document\css\libcss\css_computed_font_variant(style := input_style)
+  document\css\libcss\css_computed_font_variant(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1546,12 +1546,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ed42d0741c6d2334).
 
-- [`document\css\css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22726)
+- [`document\css\css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22730)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22730):**
 
   ```lm2
-  document\css\libcss\css_computed_font_weight(style := input_style)
+  document\css\libcss\css_computed_font_weight(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1560,14 +1560,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cfd99f8008d17782).
 
-- [`document\css\css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L23085)
+- [`document\css\css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L23089)
 
   **************************************************************************** Средства доступа к свойствам * *************************************************************************
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L23089):**
 
   ```lm2
-  document\css\libcss\css_computed_letter_spacing(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1576,12 +1576,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_978188605ba42988).
 
-- [`document\css\css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L22791)
+- [`document\css\css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L22795)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L22795):**
 
   ```lm2
-  document\css\libcss\css_computed_text_decoration(style := input_style)
+  document\css\libcss\css_computed_text_decoration(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1590,12 +1590,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8b6397b6cfb44710).
 
-- [`document\css\css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L23204)
+- [`document\css\css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L23208)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L23208):**
 
   ```lm2
-  document\css\libcss\css_computed_text_indent(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1604,12 +1604,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_16ed1c995a3faf6f).
 
-- [`document\css\css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L22796)
+- [`document\css\css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L22800)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L22800):**
 
   ```lm2
-  document\css\libcss\css_computed_text_transform(style := input_style)
+  document\css\libcss\css_computed_text_transform(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1618,12 +1618,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5b10913bf6b5f5a0).
 
-- [`document\css\css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L22811)
+- [`document\css\css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L22815)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L22815):**
 
   ```lm2
-  document\css\libcss\css_computed_white_space(style := input_style)
+  document\css\libcss\css_computed_white_space(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1632,12 +1632,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bc15e74a25dbe04c).
 
-- [`document\css\css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L23232)
+- [`document\css\css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L23236)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L23236):**
 
   ```lm2
-  document\css\libcss\css_computed_word_spacing(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1646,12 +1646,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_45aac5a3de0e3522).
 
-- [`document\css\css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L22816)
+- [`document\css\css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L22820)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L22820):**
 
   ```lm2
-  document\css\libcss\css_computed_writing_mode(style := input_style)
+  document\css\libcss\css_computed_writing_mode(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1660,16 +1660,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2075d58ced58983f).
 
-- [`document\css\css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L23662)
+- [`document\css\css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L23666)
 
   Поиск context выбора для определенных гарнитур шрифтов
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L23666):**
 
   ```lm2
-  document\css\libcss\css_select_font_faces(ctx := input_ctx; media := input_media; unit_ctx := input_unit_ctx; font_family := input_font_family; result := input_result)
+  document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1678,16 +1678,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4d55caf1b0213847).
 
-- [`document\css\css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L23996)
+- [`document\css\css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24000)
 
   Уничтожить набор результатов шрифта
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24000):**
 
   ```lm2
-  document\css\libcss\css_select_font_faces_results_destroy(results := input_results)
+  document\css\libcss\css_select_font_faces_results_destroy(input_results)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1705,12 +1705,12 @@
 | `unit_ctx` | Контекст единиц, доступный размер и DPI для перевода CSS-размеров. Px_out/device_pixels принимают размер после преобразования. |
 | `handler`, `pw`, `result`, `results`, `media`, `action`, `clone_node`, `libcss_node_data` | Callbacks доступа к дереву с пользовательским pw и результат выбора стиля. Для изменения узла action/clone_node уточняют событие, относящееся к сохранённым данным libcss. |
 
-- [`document\css\css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L22646)
+- [`document\css\css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L22650)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L22650):**
 
   ```lm2
-  document\css\libcss\css_computed_break_after(style := input_style)
+  document\css\libcss\css_computed_break_after(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1719,12 +1719,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_939a37f458ac393b).
 
-- [`document\css\css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L22651)
+- [`document\css\css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L22655)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L22655):**
 
   ```lm2
-  document\css\libcss\css_computed_break_before(style := input_style)
+  document\css\libcss\css_computed_break_before(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1733,12 +1733,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e3a8cdddc8394cea).
 
-- [`document\css\css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22656)
+- [`document\css\css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22660)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22660):**
 
   ```lm2
-  document\css\libcss\css_computed_break_inside(style := input_style)
+  document\css\libcss\css_computed_break_inside(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1747,12 +1747,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b7198fe807ac25b6).
 
-- [`document\css\css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L22661)
+- [`document\css\css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L22665)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L22665):**
 
   ```lm2
-  document\css\libcss\css_computed_caption_side(style := input_style)
+  document\css\libcss\css_computed_caption_side(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1761,12 +1761,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2626f68cec4561a0).
 
-- [`document\css\css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L22946)
+- [`document\css\css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L22950)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L22950):**
 
   ```lm2
-  document\css\libcss\css_computed_clip(style := input_style; rect := input_rect)
+  document\css\libcss\css_computed_clip(input_style input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1775,12 +1775,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_45910c35c48ad55a).
 
-- [`document\css\css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L23262)
+- [`document\css\css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L23266)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L23266):**
 
   ```lm2
-  document\css\libcss\css_computed_content(style := input_style; content := input_content)
+  document\css\libcss\css_computed_content(input_style input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1789,12 +1789,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a11fe91bde69df2b).
 
-- [`document\css\css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L23301)
+- [`document\css\css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L23305)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L23305):**
 
   ```lm2
-  document\css\libcss\css_computed_counter_increment(style := input_style; counters := input_counters)
+  document\css\libcss\css_computed_counter_increment(input_style input_counters)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1803,12 +1803,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3949bd2169abdc6a).
 
-- [`document\css\css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L23307)
+- [`document\css\css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L23311)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L23311):**
 
   ```lm2
-  document\css\libcss\css_computed_counter_reset(style := input_style; counters := input_counters)
+  document\css\libcss\css_computed_counter_reset(input_style input_counters)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1817,12 +1817,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e473c445e6b32615).
 
-- [`document\css\css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L23341)
+- [`document\css\css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L23345)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L23345):**
 
   ```lm2
-  document\css\libcss\css_computed_cursor(style := input_style; urls := input_urls)
+  document\css\libcss\css_computed_cursor(input_style input_urls)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1831,12 +1831,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1555b9cfa5e0d0bc).
 
-- [`document\css\css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L22686)
+- [`document\css\css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L22690)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L22690):**
 
   ```lm2
-  document\css\libcss\css_computed_direction(style := input_style)
+  document\css\libcss\css_computed_direction(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1845,12 +1845,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f0c2dc39f3745dc3).
 
-- [`document\css\css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L22696)
+- [`document\css\css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L22700)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L22700):**
 
   ```lm2
-  document\css\libcss\css_computed_empty_cells(style := input_style)
+  document\css\libcss\css_computed_empty_cells(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1859,16 +1859,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b4efa8165fab9328).
 
-- [`document\css\css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L22985)
+- [`document\css\css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L22989)
 
   Форматирование значения в текстовую string, управляемую стилем списка.
 
   **Результат:** CSS_OK об успехе и buffer и format_length обновлены.
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L22989):**
 
   ```lm2
-  document\css\libcss\css_computed_format_list_style(style := input_style; value := input_value; buffer := input_buffer; buffer_length := input_buffer_length; format_length := input_format_length)
+  document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,12 +1877,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e25444f6455746ef).
 
-- [`document\css\css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L23250)
+- [`document\css\css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L23254)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L23254):**
 
   ```lm2
-  document\css\libcss\css_computed_list_style_image(style := input_style; url := input_url)
+  document\css\libcss\css_computed_list_style_image(input_style input_url)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1891,12 +1891,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7b19aecef074f4ec).
 
-- [`document\css\css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L22741)
+- [`document\css\css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L22745)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L22745):**
 
   ```lm2
-  document\css\libcss\css_computed_list_style_type(style := input_style)
+  document\css\libcss\css_computed_list_style_type(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1905,12 +1905,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5acda1e1e09c6338).
 
-- [`document\css\css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L23530)
+- [`document\css\css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L23534)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L23534):**
 
   ```lm2
-  document\css\libcss\css_computed_orphans(style := input_style; orphans := input_orphans)
+  document\css\libcss\css_computed_orphans(input_style input_orphans)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1919,12 +1919,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d524ffb05f9a8af6).
 
-- [`document\css\css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L22761)
+- [`document\css\css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L22765)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L22765):**
 
   ```lm2
-  document\css\libcss\css_computed_page_break_after(style := input_style)
+  document\css\libcss\css_computed_page_break_after(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1933,12 +1933,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e373f21ebf9cd16c).
 
-- [`document\css\css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L22766)
+- [`document\css\css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L22770)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L22770):**
 
   ```lm2
-  document\css\libcss\css_computed_page_break_before(style := input_style)
+  document\css\libcss\css_computed_page_break_before(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1947,12 +1947,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_daecb92acb9cc04b).
 
-- [`document\css\css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22771)
+- [`document\css\css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22775)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22775):**
 
   ```lm2
-  document\css\libcss\css_computed_page_break_inside(style := input_style)
+  document\css\libcss\css_computed_page_break_inside(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1961,12 +1961,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_85d1ac9ba3169d73).
 
-- [`document\css\css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L23330)
+- [`document\css\css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L23334)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L23334):**
 
   ```lm2
-  document\css\libcss\css_computed_quotes(style := input_style; quotes := input_quotes)
+  document\css\libcss\css_computed_quotes(input_style input_quotes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1975,12 +1975,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_168e069844c55cc9).
 
-- [`document\css\css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L23197)
+- [`document\css\css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L23201)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L23201):**
 
   ```lm2
-  document\css\libcss\css_computed_row_gap(style := input_style; length := input_length; unit := input_unit)
+  document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1989,16 +1989,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_77daa26727cc4206).
 
-- [`document\css\css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L23570)
+- [`document\css\css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L23574)
 
   Составьте два вычисляемых стиля
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L23574):**
 
   ```lm2
-  document\css\libcss\css_computed_style_compose(parent := input_parent; child := input_child; unit_ctx := input_unit_ctx; result := input_result)
+  document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2007,16 +2007,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3ea89517dc21e917).
 
-- [`document\css\css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L23972)
+- [`document\css\css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L23976)
 
   Уничтожить вычисленный стиль
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L23976):**
 
   ```lm2
-  document\css\libcss\css_computed_style_destroy(style := input_style)
+  document\css\libcss\css_computed_style_destroy(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2025,12 +2025,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e1188fc0ff751cdc).
 
-- [`document\css\css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L22781)
+- [`document\css\css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L22785)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L22785):**
 
   ```lm2
-  document\css\libcss\css_computed_table_layout(style := input_style)
+  document\css\libcss\css_computed_table_layout(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2039,12 +2039,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_441e9ecffe40cfe9).
 
-- [`document\css\css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L22801)
+- [`document\css\css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L22805)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L22805):**
 
   ```lm2
-  document\css\libcss\css_computed_unicode_bidi(style := input_style)
+  document\css\libcss\css_computed_unicode_bidi(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,12 +2053,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cccaefa3af2bbf9c).
 
-- [`document\css\css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L23541)
+- [`document\css\css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L23545)
 
-  **Форма вызова:**
+  **Форма вызова [`css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L23545):**
 
   ```lm2
-  document\css\libcss\css_computed_widows(style := input_style; widows := input_widows)
+  document\css\libcss\css_computed_widows(input_style input_widows)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2067,16 +2067,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_637bcd8095608069).
 
-- [`document\css\css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L23814)
+- [`document\css\css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L23818)
 
   Обработка libcss_node_data при изменении/удалении DOM.
 
   **Результат:** CSS_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L23818):**
 
   ```lm2
-  document\css\libcss\css_libcss_node_data_handler(handler := input_handler; action := input_action; pw := input_pw; node := input_node; clone_node := input_clone_node; libcss_node_data := input_libcss_node_data)
+  document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2085,16 +2085,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1a90a59527bc0641).
 
-- [`document\css\css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L24053)
+- [`document\css\css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L24057)
 
   Создайте context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L24057):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_create(result := input_result)
+  document\css\libcss\css_select_ctx_create(input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2103,16 +2103,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_515eca50da17d0ac).
 
-- [`document\css\css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L23984)
+- [`document\css\css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L23988)
 
   Уничтожить context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L23988):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_destroy(ctx := input_ctx)
+  document\css\libcss\css_select_ctx_destroy(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2121,16 +2121,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_162b0915aa5af4bf).
 
-- [`document\css\css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L23778)
+- [`document\css\css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L23782)
 
   Получите стиль по умолчанию, например. для анонимного блока подразумеваемого элемента
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L23782):**
 
   ```lm2
-  document\css\libcss\css_select_default_style(ctx := input_ctx; handler := input_handler; pw := input_pw; style := input_style)
+  document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2139,16 +2139,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_df18c02f84a02de1).
 
-- [`document\css\css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24008)
+- [`document\css\css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24012)
 
   Уничтожить набор результатов выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24012):**
 
   ```lm2
-  document\css\libcss\css_select_results_destroy(results := input_results)
+  document\css\libcss\css_select_results_destroy(input_results)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2157,7 +2157,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8d24c22db59b6570).
 
-- [`document\css\css_select_style`](../../docs/core_catalog/bindings/document.lm2#L23760)
+- [`document\css\css_select_style`](../../docs/core_catalog/bindings/document.lm2#L23764)
 
   Выберите стиль для данного узла
 
@@ -2168,10 +2168,10 @@
 
   Этот двухэтапный подход к вычислению стиля позволяет клиенту сохранять частично вычисленный стиль и эффективно обновлять полностью вычисленный стиль узла при изменении макета.
 
-  **Форма вызова:**
+  **Форма вызова [`css_select_style`](../../docs/core_catalog/bindings/document.lm2#L23764):**
 
   ```lm2
-  document\css\libcss\css_select_style(ctx := input_ctx; node := input_node; unit_ctx := input_unit_ctx; media := input_media; inline_style := input_inline_style; handler := input_handler; pw := input_pw; result := input_result)
+  document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2192,16 +2192,16 @@ Font face описывает семейство шрифта и доступны
 | `device_dpi`, `css_pixels`, `device_pixels` | Контекст единиц, доступный размер и DPI для перевода CSS-размеров. Px_out/device_pixels принимают размер после преобразования. |
 | `font_face`, `src`, `font_family`, `count`, `index`, `location` | Font face и его источники: index выбирает источник, location возвращает его адрес, font_family — имя семейства. |
 
-- [`document\css\css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L23600)
+- [`document\css\css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L23604)
 
   Получите количество потенциальных местоположений источников для шрифта.
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L23604):**
 
   ```lm2
-  document\css\libcss\css_font_face_count_srcs(font_face := input_font_face; count := input_count)
+  document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2210,16 +2210,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fd7a9b136d1567cb).
 
-- [`document\css\css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L22884)
+- [`document\css\css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L22888)
 
   Получите стиль шрифта для шрифта-face.
 
   **Результат:** Стиль, как css_font_style_e
 
-  **Форма вызова:**
+  **Форма вызова [`css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L22888):**
 
   ```lm2
-  document\css\libcss\css_font_face_font_style(font_face := input_font_face)
+  document\css\libcss\css_font_face_font_style(input_font_face)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2228,16 +2228,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_724490157bf9407c).
 
-- [`document\css\css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22891)
+- [`document\css\css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22895)
 
   Получите вес шрифта для шрифта-face.
 
   **Результат:** Стиль, как css_font_weight_e
 
-  **Форма вызова:**
+  **Форма вызова [`css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22895):**
 
   ```lm2
-  document\css\libcss\css_font_face_font_weight(font_face := input_font_face)
+  document\css\libcss\css_font_face_font_weight(input_font_face)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2246,16 +2246,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_da5eb3a56742f09f).
 
-- [`document\css\css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L23614)
+- [`document\css\css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L23618)
 
   Получить имя семейства шрифтов шрифта
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L23618):**
 
   ```lm2
-  document\css\libcss\css_font_face_get_font_family(font_face := input_font_face; font_family := input_font_family)
+  document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2264,16 +2264,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1371fe5a009f8cf8).
 
-- [`document\css\css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L23586)
+- [`document\css\css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L23590)
 
   Получить определенное местоположение источника из шрифта
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L23590):**
 
   ```lm2
-  document\css\libcss\css_font_face_get_src(font_face := input_font_face; index := input_index; src := input_src)
+  document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2282,16 +2282,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fc871ceb124df683).
 
-- [`document\css\css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L22903)
+- [`document\css\css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L22907)
 
   Получите format шрифта для источника Font-face.
 
   **Результат:** format, если он указан
 
-  **Форма вызова:**
+  **Форма вызова [`css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L22907):**
 
   ```lm2
-  document\css\libcss\css_font_face_src_format(src := input_src)
+  document\css\libcss\css_font_face_src_format(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2300,16 +2300,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3972ad1227ba508b).
 
-- [`document\css\css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L23628)
+- [`document\css\css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L23632)
 
   Получите местоположение источника шрифта-face.
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L23632):**
 
   ```lm2
-  document\css\libcss\css_font_face_src_get_location(src := input_src; location := input_location)
+  document\css\libcss\css_font_face_src_get_location(input_src input_location)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2318,16 +2318,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a9810ee4e1dd79d5).
 
-- [`document\css\css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L22914)
+- [`document\css\css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L22918)
 
   Получите type местоположения для источника шрифта-face.
 
   **Результат:** type местоположения
 
-  **Форма вызова:**
+  **Форма вызова [`css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L22918):**
 
   ```lm2
-  document\css\libcss\css_font_face_src_location_type(src := input_src)
+  document\css\libcss\css_font_face_src_location_type(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2336,16 +2336,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b31beab700c08902).
 
-- [`document\css\css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L22830)
+- [`document\css\css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L22834)
 
   Преобразование пикселей CSS в физические пиксели.
 
   **Результат:** Длина в пикселях устройства.
 
-  **Форма вызова:**
+  **Форма вызова [`css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L22834):**
 
   ```lm2
-  document\css\libcss\css_unit_css2device_px(css_pixels := input_css_pixels; device_dpi := input_device_dpi)
+  document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2354,16 +2354,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d0b443b616874540).
 
-- [`document\css\css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L22843)
+- [`document\css\css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L22847)
 
   Преобразуйте пиксели устройства в пиксели CSS.
 
   **Результат:** Длина в CSS-пикселях.
 
-  **Форма вызова:**
+  **Форма вызова [`css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L22847):**
 
   ```lm2
-  document\css\libcss\css_unit_device2css_px(device_pixels := input_device_pixels; device_dpi := input_device_dpi)
+  document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2372,16 +2372,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c3a1d57d79f9b47b).
 
-- [`document\css\css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L23359)
+- [`document\css\css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L23363)
 
   Преобразуйте длину в точки (pt).
 
   **Результат:** Длина в пунктах.
 
-  **Форма вызова:**
+  **Форма вызова [`css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L23363):**
 
   ```lm2
-  document\css\libcss\css_unit_font_size_len2pt(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+  document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2390,16 +2390,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f95ceeafdd355ee3).
 
-- [`document\css\css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L23369)
+- [`document\css\css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L23373)
 
   Преобразуйте длину в пиксели CSS.
 
   **Результат:** Длина в пикселях CSS.
 
-  **Форма вызова:**
+  **Форма вызова [`css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L23373):**
 
   ```lm2
-  document\css\libcss\css_unit_len2css_px(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+  document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2408,16 +2408,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e74ac8ef874528e5).
 
-- [`document\css\css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L23379)
+- [`document\css\css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L23383)
 
   Преобразуйте длину в пиксели устройства.
 
   **Результат:** Длина в пикселях устройства.
 
-  **Форма вызова:**
+  **Форма вызова [`css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L23383):**
 
   ```lm2
-  document\css\libcss\css_unit_len2device_px(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+  document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2435,12 +2435,12 @@ Font face описывает семейство шрифта и доступны
 | --- | --- |
 | `x`, `y`, `a`, `value`, `error` | Операнды арифметики с фиксированной точкой или значение преобразования. Error передают функции получения текста ошибки CSS. |
 
-- [`document\css\css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L22854)
+- [`document\css\css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L22858)
 
-  **Форма вызова:**
+  **Форма вызова [`css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L22858):**
 
   ```lm2
-  document\css\libcss\css_add_fixed(x := input_x; y := input_y)
+  document\css\libcss\css_add_fixed(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2449,12 +2449,12 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_315cb96c839b6e83).
 
-- [`document\css\css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L22860)
+- [`document\css\css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L22864)
 
-  **Форма вызова:**
+  **Форма вызова [`css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L22864):**
 
   ```lm2
-  document\css\libcss\css_divide_fixed(x := input_x; y := input_y)
+  document\css\libcss\css_divide_fixed(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2463,16 +2463,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_baa366239306685c).
 
-- [`document\css\css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L22569)
+- [`document\css\css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L22573)
 
   Преобразование значения ошибки libcss в string
 
   **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-  **Форма вызова:**
+  **Форма вызова [`css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L22573):**
 
   ```lm2
-  document\css\libcss\css_error_to_string(error := input_error)
+  document\css\libcss\css_error_to_string(input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2481,12 +2481,12 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2565fef9f27072d1).
 
-- [`document\css\css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22924)
+- [`document\css\css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22928)
 
-  **Форма вызова:**
+  **Форма вызова [`css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22928):**
 
   ```lm2
-  document\css\libcss\css_float_to_fixed(a := input_a)
+  document\css\libcss\css_float_to_fixed(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2495,12 +2495,12 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_eb8f485296e358af).
 
-- [`document\css\css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22934)
+- [`document\css\css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22938)
 
-  **Форма вызова:**
+  **Форма вызова [`css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22938):**
 
   ```lm2
-  document\css\libcss\css_int_to_fixed(a := input_a)
+  document\css\libcss\css_int_to_fixed(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2509,12 +2509,12 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d727ee68b3b0352c).
 
-- [`document\css\css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L22866)
+- [`document\css\css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L22870)
 
-  **Форма вызова:**
+  **Форма вызова [`css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L22870):**
 
   ```lm2
-  document\css\libcss\css_multiply_fixed(x := input_x; y := input_y)
+  document\css\libcss\css_multiply_fixed(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2523,16 +2523,16 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e27868817aafe0c4).
 
-- [`document\css\css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L22581)
+- [`document\css\css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L22585)
 
   Округлите значение css_fixed до ближайшего целого числа.
 
   **Результат:** Значение округляется до целого числа.
 
-  **Форма вызова:**
+  **Форма вызова [`css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L22585):**
 
   ```lm2
-  document\css\libcss\css_round_fixed(value := input_value)
+  document\css\libcss\css_round_fixed(input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2541,12 +2541,12 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a6202453d30e45bb).
 
-- [`document\css\css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L22872)
+- [`document\css\css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L22876)
 
-  **Форма вызова:**
+  **Форма вызова [`css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L22876):**
 
   ```lm2
-  document\css\libcss\css_subtract_fixed(x := input_x; y := input_y)
+  document\css\libcss\css_subtract_fixed(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2568,7 +2568,7 @@ Examples:
         c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: a
         return: c.css_fixed
         run:
-            return: document\css\css_int_to_fixed(a := a)
+            return: document\css\css_int_to_fixed(a)
 ```
 
 Нативные входы этого примера:

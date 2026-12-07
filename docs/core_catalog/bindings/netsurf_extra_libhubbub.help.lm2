@@ -51,7 +51,7 @@ C99Help_netsurf_extra_libhubbub:
             @c.hubbub_parser: parser
             return: c.hubbub_error
             run:
-                return: document\html\hubbub_parser_completed(parser := parser)
+                return: document\html\hubbub_parser_completed(parser)
     ---
     Tests:
         []char: file "netsurf_extra_libhubbub.help.lm2"
@@ -80,13 +80,13 @@ C99Help_netsurf_extra_libhubbub:
                 @C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens: savedEofTokens observeEofTokens
                 @C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx: savedTextIsLmx observeTextIsLmx
                 @c.hubbub_parser: input00_00 parser
-                c.hubbub_error: actual00 C99Help_netsurf_extra_libhubbub\Examples\usage\run(parser := input00_00)
+                c.hubbub_error: actual00 C99Help_netsurf_extra_libhubbub\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
-                int: observed0EofTokens savedEofTokens(input0 := input00_00; nativeResult := actual00)
+                int: observed0EofTokens savedEofTokens(input00_00 actual00)
                 if: observed0EofTokens != (1)
                     return: 0
-                []u8: observed0TextIsLmx savedTextIsLmx(input0 := input00_00; nativeResult := actual00)
+                []u8: observed0TextIsLmx savedTextIsLmx(input00_00 actual00)
                 if: length(observed0TextIsLmx) != 3
                     return: 0
                 if: observed0TextIsLmx[0] != 76

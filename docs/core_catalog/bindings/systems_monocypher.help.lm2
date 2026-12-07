@@ -49,7 +49,7 @@ C99Help_systems_monocypher:
             c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: b
             return: int
             run:
-                return: crypto\crypto_verify16(a := a; b := b)
+                return: crypto\crypto_verify16(a b)
     ---
     Tests:
         []char: file "systems_monocypher.help.lm2"
@@ -65,7 +65,7 @@ C99Help_systems_monocypher:
             check:
                 c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: input00_00 a
                 c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962: input00_01 b
-                int: actual00 C99Help_systems_monocypher\Examples\usage\run(a := input00_00; b := input00_01)
+                int: actual00 C99Help_systems_monocypher\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0
                 return: 1

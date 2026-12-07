@@ -35,10 +35,10 @@
 
   **Результат:** (_u0 > _u1) если (_minimize == 1) (_u0 < _u1) иначе
 
-  **Форма вызова:**
+  **Форма вызова [`optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L22760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\optim_threshold_switch(_u0 := input__u0; _u1 := input__u1; _minimize := input__minimize)
+  audio\dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -51,10 +51,10 @@
 
   сортировать значения кандидатов по index
 
-  **Форма вызова:**
+  **Форма вызова [`optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L25970):**
 
   ```lm2
-  audio\dsp\liquid_dsp\optim_sort(_v := input__v; _rank := input__rank; _len := input__len; _descending := input__descending)
+  audio\dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,10 +65,10 @@
 
 - [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L9506)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L9506):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,10 +81,10 @@
 
   создать object поиска method квазиньютона
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18282):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_create(_u := input__u; _userdata := input__userdata; _direction := input__direction)
+  audio\dsp\liquid_dsp\qs1dsearch_create(input__u input__userdata input__direction)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +95,10 @@
 
 - [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9529)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9529):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,10 +109,10 @@
 
 - [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L9534)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L9534):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_execute(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_execute(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,10 +123,10 @@
 
 - [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L9558)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L9558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,10 +137,10 @@
 
 - [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L9515)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L9515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_opt_u(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_get_opt_u(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,10 +151,10 @@
 
 - [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L9520)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L9520):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_opt_v(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_get_opt_v(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,10 +167,10 @@
 
   выполнить первоначальный поиск
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L20222):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init(_q := input__q; _v0 := input__v0)
+  audio\dsp\liquid_dsp\qs1dsearch_init(input__q input__v0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,10 +181,10 @@
 
 - [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L20250)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L20250):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init_bounds(_q := input__q; _vn := input__vn; _vp := input__vp)
+  audio\dsp\liquid_dsp\qs1dsearch_init_bounds(input__q input__vn input__vp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,10 +197,10 @@
 
   выполнить первоначальный поиск в определенном направлении
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L20237):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init_direction(_q := input__q; _v_init := input__v_init; _step := input__step)
+  audio\dsp\liquid_dsp\qs1dsearch_init_direction(input__q input__v_init input__step)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@
 
 - [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9539)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9539):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_print(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -225,10 +225,10 @@
 
 - [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9544)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,10 +239,10 @@
 
 - [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9549)
 
-  **Форма вызова:**
+  **Форма вызова [`qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_step(_q := input__q)
+  audio\dsp\liquid_dsp\qs1dsearch_step(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,10 +267,10 @@
 
   копировать внутренние характеристики существующих хромосом (все остальные внутренние parameter должны быть равны)
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L4744):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_copy(_parent := input__parent; _child := input__child)
+  audio\dsp\liquid_dsp\chromosome_copy(input__parent input__child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,10 +283,10 @@
 
   создать object хромосомы, переменные bit/признак
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L18675):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create(_bits_per_trait := input__bits_per_trait; _num_traits := input__num_traits)
+  audio\dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +299,10 @@
 
   создать object хромосомы, все черты имеют одинаковое разрешение
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L30625):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create_basic(_num_traits := input__num_traits; _bits_per_trait := input__bits_per_trait)
+  audio\dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -315,10 +315,10 @@
 
   создать object хромосомы, клонировав родителя
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L4732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create_clone(_parent := input__parent)
+  audio\dsp\liquid_dsp\chromosome_create_clone(input__parent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,10 +331,10 @@
 
   Полученная хромосома _c представляет собой скрещивание родителей _p1 и _p2 на _threshold.
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L13068):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_crossover(_p1 := input__p1; _p2 := input__p2; _c := input__c; _threshold := input__threshold)
+  audio\dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -347,10 +347,10 @@
 
   Уничтожить object хромосомы
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4688):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_destroy(_c := input__c)
+  audio\dsp\liquid_dsp\chromosome_destroy(input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,10 +363,10 @@
 
   получить количество признаков в хромосоме
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L4722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_get_num_traits(_c := input__c)
+  audio\dsp\liquid_dsp\chromosome_get_num_traits(input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,10 +379,10 @@
 
   инициализировать хромосому integer значениями
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L13081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_init(_c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\chromosome_init(input__c input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,10 +395,10 @@
 
   Инициализирует хромосому случайным значением
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L4694):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_init_random(_c := input__c)
+  audio\dsp\liquid_dsp\chromosome_init_random(input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,10 +411,10 @@
 
   инициализировать хромосому значениями с плавающей запятой
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L13094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_initf(_c := input__c; _v := input__v)
+  audio\dsp\liquid_dsp\chromosome_initf(input__c input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,10 +427,10 @@
 
   Мутирует хромосому _c в _index
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L13119):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_mutate(_c := input__c; _index := input__index)
+  audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -443,10 +443,10 @@
 
   Вывести значения хромосом на экран (двоичное представление)
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L4700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_print(_c := input__c)
+  audio\dsp\liquid_dsp\chromosome_print(input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -459,10 +459,10 @@
 
   Вывод значений хромосом на экран (представление с плавающей запятой)
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L4706):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_printf(_c := input__c)
+  audio\dsp\liquid_dsp\chromosome_printf(input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -475,10 +475,10 @@
 
   очистить хромосому (установить признаки на ноль)
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L4712):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_reset(_c := input__c)
+  audio\dsp\liquid_dsp\chromosome_reset(input__c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -491,10 +491,10 @@
 
   Возвращает integer представление хромосомы
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L13131):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_value(_c := input__c; _index := input__index)
+  audio\dsp\liquid_dsp\chromosome_value(input__c input__index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -507,10 +507,10 @@
 
   Возвращает представление хромосомы с плавающей запятой
 
-  **Форма вызова:**
+  **Форма вызова [`chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L13107):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_valuef(_c := input__c; _index := input__index)
+  audio\dsp\liquid_dsp\chromosome_valuef(input__c input__index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -523,10 +523,10 @@
 
   Создайте простой object gasearch; parameter задаются внутри _utility : служебная function приспособленности хромосомы
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16836):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_create(_u := input__u; _userdata := input__userdata; _parent := input__parent; _minmax := input__minmax)
+  audio\dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -539,10 +539,10 @@
 
   Создайте object gasearch, указав parameter поиска.
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L16857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_create_advanced(_utility := input__utility; _userdata := input__userdata; _parent := input__parent; _minmax := input__minmax; _population_size := input__population_size; _mutation_rate := input__mutation_rate)
+  audio\dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,10 +555,10 @@
 
   Уничтожить object газового поиска
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gasearch_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -571,10 +571,10 @@
 
   Перебрать одну эволюцию алгоритма поиска.
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L7055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_evolve(_q := input__q)
+  audio\dsp\liquid_dsp\gasearch_evolve(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,10 +587,10 @@
 
   Получите оптимальную хромосому
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L16775):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_getopt(_q := input__q; _c := input__c; _utility_opt := input__utility_opt)
+  audio\dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -603,10 +603,10 @@
 
   Распечатать внутренние parameter поиска
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7061):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_print(_q := input__q)
+  audio\dsp\liquid_dsp\gasearch_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,10 +619,10 @@
 
   Выполнить поиск максимального количества итераций или целевой утилиты.
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L16803):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_run(_q := input__q; _max_iterations := input__max_iterations; _target_utility := input__target_utility)
+  audio\dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@
 
   Установить частоту мутаций для object gasearch
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L16788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_set_mutation_rate(_q := input__q; _mutation_rate := input__mutation_rate)
+  audio\dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +651,10 @@
 
   Установить размер совокупности/выборки
 
-  **Форма вызова:**
+  **Форма вызова [`gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L16818):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_set_population_size(_q := input__q; _population_size := input__population_size; _selection_size := input__selection_size)
+  audio\dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,10 +678,10 @@
 
   Создайте object поиска градиента _u: pointer служебной function
 
-  **Форма вызова:**
+  **Форма вызова [`gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23611):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_create(_userdata := input__userdata; _v := input__v; _num_parameters := input__num_parameters; _utility := input__utility; _direction := input__direction)
+  audio\dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +694,10 @@
 
   Уничтожить object градпоиска
 
-  **Форма вызова:**
+  **Форма вызова [`gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gradsearch_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +710,10 @@
 
   Выполнить поиск нескольких итераций, пока не будут выполнены критерии остановки.
 
-  **Форма вызова:**
+  **Форма вызова [`gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L17029):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_execute(_q := input__q; _max_iterations := input__max_iterations; _target_utility := input__target_utility)
+  audio\dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,10 +726,10 @@
 
   Печатает текущий статус поиска
 
-  **Форма вызова:**
+  **Форма вызова [`gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7248):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_print(_q := input__q)
+  audio\dsp\liquid_dsp\gradsearch_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,10 +742,10 @@
 
   Выполните итерацию одного шага, возвращая текущую утилиту.
 
-  **Форма вызова:**
+  **Форма вызова [`gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L7233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_step(_q := input__q)
+  audio\dsp\liquid_dsp\gradsearch_step(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -758,10 +758,10 @@
 
   Создайте простой object qnsearch; parameter указываются внутри _get_utility : pointer служебной function
 
-  **Форма вызова:**
+  **Форма вызова [`qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23593):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_create(_userdata := input__userdata; _v := input__v; _num_parameters := input__num_parameters; _u := input__u; _direction := input__direction)
+  audio\dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -774,10 +774,10 @@
 
   Уничтожить object qnsearch
 
-  **Форма вызова:**
+  **Форма вызова [`qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_destroy(_g := input__g)
+  audio\dsp\liquid_dsp\qnsearch_destroy(input__g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,10 +790,10 @@
 
   Выполнить поиск нескольких итераций, пока не будут выполнены критерии остановки.
 
-  **Форма вызова:**
+  **Форма вызова [`qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L20015):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_execute(_q := input__q; _max_iterations := input__max_iterations; _target_utility := input__target_utility)
+  audio\dsp\liquid_dsp\qnsearch_execute(input__q input__max_iterations input__target_utility)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -806,10 +806,10 @@
 
   Печатает текущий статус поиска
 
-  **Форма вызова:**
+  **Форма вызова [`qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_print(_g := input__g)
+  audio\dsp\liquid_dsp\qnsearch_print(input__g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,10 +822,10 @@
 
   Сбрасывает внутреннее состояние
 
-  **Форма вызова:**
+  **Форма вызова [`qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_reset(_g := input__g)
+  audio\dsp\liquid_dsp\qnsearch_reset(input__g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,10 +838,10 @@
 
   Выполните итерацию одного шага, возвращая текущую утилиту.
 
-  **Форма вызова:**
+  **Форма вызова [`qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_step(_g := input__g)
+  audio\dsp\liquid_dsp\qnsearch_step(input__g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -862,10 +862,10 @@
 
   n-мерная мультимодальная function полезности (минимум при _v = {0,0,0...}
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L23558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_multimodal(_userdata := input__userdata; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -878,10 +878,10 @@
 
   n-мерная function полезности Розенброка (минимум при _v = {1,1,1...}
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L23566):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rosenbrock(_userdata := input__userdata; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -894,10 +894,10 @@
 
   n-мерная спиральная function полезности (минимум при _v = {0,0,0...}
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L23574):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_spiral(_userdata := input__userdata; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

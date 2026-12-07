@@ -1,6 +1,6 @@
 # Функциональные вычисления
 
-Редакция 5 декабря 2026 года. Полные размеры листингов.
+Редакция 7 декабря 2026 года. Полные размеры листингов.
 
 ## Функциональные вычисления
 
@@ -10,18 +10,18 @@
 | --- | --- | --- | --- | --- | --- |
 | 082 | Monad | 191 | 183 | <span style="color:#176233"><u>125</u></span> | 135 |
 | 083 | Trampoline | <span style="color:#176233"><u>82</u></span> | 357 | 307 | 265 |
-| 084 | Execute Around | 747 | 625 | 642 | <span style="color:#176233"><u>521</u></span> |
-| 085 | Currying | 502 | 207 | <span style="color:#176233"><u>131</u></span> | 169 |
-| Итого | — | 1522 | 1372 | 1205 | <span style="color:#176233"><u>1090</u></span> |
+| 084 | Execute Around | 745 | 623 | 642 | <span style="color:#176233"><u>521</u></span> |
+| 085 | Currying | 501 | 207 | <span style="color:#176233"><u>131</u></span> | 169 |
+| Итого | — | 1519 | 1370 | 1205 | <span style="color:#176233"><u>1090</u></span> |
 
 ### Общие реализации библиотеки
 
 | ID | Компонент | LMX — реализация | Haskell | Scala |
 | --- | --- | --- | --- | --- |
 | 091 | Maybe container and bind implementation | 389 | 271 | <span style="color:#176233"><u>265</u></span> |
-| 092 | Trampoline container and runner implementation | 560 | <span style="color:#176233"><u>198</u></span> | 303 |
-| 098 | Execute Around implementation | 404 | <span style="color:#176233"><u>390</u></span> | 836 |
-| 099 | General partial-application implementation | 500 | 699 | <span style="color:#176233"><u>263</u></span> |
+| 092 | Trampoline container and runner implementation | 559 | <span style="color:#176233"><u>198</u></span> | 303 |
+| 098 | Execute Around implementation | 401 | <span style="color:#176233"><u>390</u></span> | 836 |
+| 099 | General partial-application implementation | 497 | 699 | <span style="color:#176233"><u>263</u></span> |
 
 Haskell даёт естественный контроль для Maybe/Monad и каррирования. Scala сочетает функциональные приёмы с JVM, явным батутом и обычным управлением ресурсами. Эти языки выбраны за подходящие механизмы, а не для универсального рейтинга краткости.
 

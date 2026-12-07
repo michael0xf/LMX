@@ -41,10 +41,10 @@
 
   libssh2_keepalive_config()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L25720):**
 
   ```lm2
-  net\ssh\libssh2\keepalive_config(session := input_session; want_reply := input_want_reply; interval := input_interval)
+  net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -57,10 +57,10 @@
 
   libssh2_session_banner_set Установите локальный баннер, который будет использоваться при подтверждении связи с сервером.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L25513):**
 
   ```lm2
-  net\ssh\libssh2\session_banner_set(session := input_session; banner := input_banner)
+  net\ssh\libssh2\session_banner_set(input_session input_banner)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -73,7 +73,7 @@
 
   'приведение type': от pointer function к pointer данных
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `libssh2_session_callback_set`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L569) · [libssh2.h:660](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L660)
 
@@ -83,10 +83,10 @@
 
   libssh2_session_callback_set2
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L25706):**
 
   ```lm2
-  net\ssh\libssh2\session_callback_set2(session := input_session; cbtype := input_cbtype; callback := input_callback)
+  net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -119,6 +119,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L25591):**
+
+  ```lm2
+  net\ssh\libssh2\session_set_blocking(input_session input_blocking)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dec40dc1cf20fe86).
@@ -127,10 +135,10 @@
 
   libssh2_session_set_last_error
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L25645):**
 
   ```lm2
-  net\ssh\libssh2\session_set_last_error(session := input_session; errcode := input_errcode; errmsg := input_errmsg)
+  net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +151,10 @@
 
   libssh2_session_set_read_timeout
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L25560):**
 
   ```lm2
-  net\ssh\libssh2\session_set_read_timeout(session := input_session; timeout := input_timeout)
+  net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,10 +167,10 @@
 
   libssh2_session_set_timeout
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L25567):**
 
   ```lm2
-  net\ssh\libssh2\session_set_timeout(session := input_session; timeout := input_timeout)
+  net\ssh\libssh2\session_set_timeout(input_session input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -186,10 +194,10 @@
 
   libssh2_keepalive_send()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L25759):**
 
   ```lm2
-  net\ssh\libssh2\keepalive_send(session := input_session; seconds_to_next := input_seconds_to_next)
+  net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +210,10 @@
 
   libssh2_session_abstract Получить pointer на абстрактное свойство.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L26360):**
 
   ```lm2
-  net\ssh\libssh2\session_abstract(session := input_session)
+  net\ssh\libssh2\session_abstract(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +226,10 @@
 
   libssh2_session_disconnect_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L25676):**
 
   ```lm2
-  net\ssh\libssh2\session_disconnect_ex(session := input_session; reason := input_reason; description := input_description; lang := input_lang)
+  net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,10 +242,10 @@
 
   libssh2_session_flag
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L25691):**
 
   ```lm2
-  net\ssh\libssh2\session_flag(session := input_session; flag := input_flag; value := input_value)
+  net\ssh\libssh2\session_flag(input_session input_flag input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,6 +280,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L25290):**
+
+  ```lm2
+  net\ssh\libssh2\session_handshake(input_session input_sock)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [session.c:865](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L865) · [libssh2.h:672](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0f77e79cdd32c328).
@@ -299,6 +315,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+
+  **Форма вызова [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L26303):**
+
+  ```lm2
+  net\ssh\libssh2\session_last_errno(input_session)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1387) · [libssh2.h:698](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L698)
 
@@ -328,6 +352,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L25808):**
+
+  ```lm2
+  net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0ce0e800cd9a0091).
@@ -336,10 +368,10 @@
 
   libssh2_session_method_pref Установить предпочтительный method
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L25659):**
 
   ```lm2
-  net\ssh\libssh2\session_method_pref(session := input_session; method_type := input_method_type; prefs := input_prefs)
+  net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +384,10 @@
 
   libssh2_session_methods
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L25615):**
 
   ```lm2
-  net\ssh\libssh2\session_methods(session := input_session; method_type := input_method_type)
+  net\ssh\libssh2\session_methods(input_session input_method_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -370,7 +402,7 @@
 
   **Результат:** 0 в случае успеха или ненулевое значение в случае неудачи.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `libssh2_session_startup`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [session.c:884](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L884) · [libssh2.h:670](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L670)
 
@@ -380,10 +412,10 @@
 
   libssh2_session_supported_algs()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L25630):**
 
   ```lm2
-  net\ssh\libssh2\session_supported_algs(session := input_session; method_type := input_method_type; algs := input_algs)
+  net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -402,10 +434,10 @@
 
   libssh2_session_banner_get Получить удаленный баннер (string сервера ID)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L26259):**
 
   ```lm2
-  net\ssh\libssh2\session_banner_get(session := input_session)
+  net\ssh\libssh2\session_banner_get(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,10 +450,10 @@
 
   libssh2_session_get_blocking
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L26297):**
 
   ```lm2
-  net\ssh\libssh2\session_get_blocking(session := input_session)
+  net\ssh\libssh2\session_get_blocking(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,10 +466,10 @@
 
   libssh2_session_get_read_timeout
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26269):**
 
   ```lm2
-  net\ssh\libssh2\session_get_read_timeout(session := input_session)
+  net\ssh\libssh2\session_get_read_timeout(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +482,10 @@
 
   libssh2_session_get_timeout
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L26275):**
 
   ```lm2
-  net\ssh\libssh2\session_get_timeout(session := input_session)
+  net\ssh\libssh2\session_get_timeout(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -475,7 +507,7 @@ Examples:
         @c.LIBSSH2_SESSION: session
         return: int
         run:
-            return: net\ssh\session_get_blocking(session := session)
+            return: net\ssh\session_get_blocking(session)
 ```
 
 Нативные входы этого примера:
@@ -525,6 +557,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L26291):**
+
+  ```lm2
+  net\ssh\libssh2\session_free(input_session)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [session.c:1169](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1169) · [libssh2.h:682](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b648ae195fcbd073).
@@ -542,7 +582,7 @@ Examples:
 
   Сеанс API
 
-  **Форма вызова:** argument my_alloc: составное объявление C необходимо уточнить по исходникам; argument my_free: составное объявление C необходимо уточнить по исходникам; argument my_realloc: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `libssh2_session_init_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [session.c:432](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L432) · [libssh2.h:644](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L644)
 
@@ -572,10 +612,10 @@ Examples:
 
   libssh2_agent_connect()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L26132):**
 
   ```lm2
-  net\ssh\libssh2\agent_connect(agent := input_agent)
+  net\ssh\libssh2\agent_connect(input_agent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,10 +628,10 @@ Examples:
 
   libssh2_agent_disconnect()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L26138):**
 
   ```lm2
-  net\ssh\libssh2\agent_disconnect(agent := input_agent)
+  net\ssh\libssh2\agent_disconnect(input_agent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,10 +644,10 @@ Examples:
 
   libssh2_agent_list_identities()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L26144):**
 
   ```lm2
-  net\ssh\libssh2\agent_list_identities(agent := input_agent)
+  net\ssh\libssh2\agent_list_identities(input_agent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,10 +660,10 @@ Examples:
 
   libssh2_agent_sign()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L24720):**
 
   ```lm2
-  net\ssh\libssh2\agent_sign(agent := input_agent; identity := input_identity; sig := input_sig; s_len := input_s_len; data := input_data; d_len := input_d_len; method := input_method; method_len := input_method_len)
+  net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,10 +676,10 @@ Examples:
 
   libssh2_agent_userauth()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L24695):**
 
   ```lm2
-  net\ssh\libssh2\agent_userauth(agent := input_agent; username := input_username; identity := input_identity)
+  net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,10 +692,10 @@ Examples:
 
   libssh2_channel_request_auth_agent
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L26188):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_auth_agent(channel := input_channel)
+  net\ssh\libssh2\channel_request_auth_agent(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -688,6 +728,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L25603):**
+
+  ```lm2
+  net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b29d195275c1b6a0).
@@ -696,10 +744,10 @@ Examples:
 
   libssh2_knownhost_add
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L25089):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_add(hosts := input_hosts; host := input_host; salt := input_salt; key := input_key; keylen := input_keylen; typemask := input_typemask; store := input_store)
+  net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -712,10 +760,10 @@ Examples:
 
   libssh2_knownhost_addc()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L25116):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_addc(hosts := input_hosts; host := input_host; salt := input_salt; key := input_key; keylen := input_keylen; comment := input_comment; commentlen := input_commentlen; typemask := input_typemask; store := input_store)
+  net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -735,10 +783,10 @@ Examples:
   LIBSSH2_KNOWNHOST_CHECK_MATCH
   LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L25139):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_check(hosts := input_hosts; host := input_host; key := input_key; keylen := input_keylen; typemask := input_typemask; knownhost := input_knownhost)
+  net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,6 +824,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L25066):**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4bf9e2b984771692).
@@ -784,10 +840,10 @@ Examples:
 
   libssh2_knownhost_del()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L25189):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_del(hosts := input_hosts; entry := input_entry)
+  net\ssh\libssh2\knownhost_del(input_hosts input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -820,6 +876,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L25015):**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_fb03d0be8dc139a2).
@@ -828,10 +892,10 @@ Examples:
 
   libssh2_knownhost_readline()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L25040):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_readline(hosts := input_hosts; line := input_line; len := input_len; type := input_type)
+  net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -864,6 +928,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L25023):**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2c138bfd0cd9a675).
@@ -872,10 +944,10 @@ Examples:
 
   libssh2_knownhost_writeline()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L25160):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_writeline(hosts := input_hosts; known := input_known; buffer := input_buffer; buflen := input_buflen; outlen := input_outlen; type := input_type)
+  net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,10 +960,10 @@ Examples:
 
   libssh2_publickey_add_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L25249):**
 
   ```lm2
-  net\ssh\libssh2\publickey_add_ex(pkey := input_pkey; name := input_name; name_len := input_name_len; blob := input_blob; blob_len := input_blob_len; overwrite := input_overwrite; num_attrs := input_num_attrs; attrs := input_attrs)
+  net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,10 +976,10 @@ Examples:
 
   libssh2_publickey_list_fetch Получить список поддерживаемых public key с сервера.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L25264):**
 
   ```lm2
-  net\ssh\libssh2\publickey_list_fetch(pkey := input_pkey; num_keys := input_num_keys; pkey_list := input_pkey_list)
+  net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -920,10 +992,10 @@ Examples:
 
   libssh2_publickey_remove_ex Удалите существующий открытый ключ, чтобы с его помощью больше нельзя было выполнять аутентификацию.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L25224):**
 
   ```lm2
-  net\ssh\libssh2\publickey_remove_ex(pkey := input_pkey; name := input_name; name_len := input_name_len; blob := input_blob; blob_len := input_blob_len)
+  net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -956,6 +1028,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L25823):**
+
+  ```lm2
+  net\ssh\libssh2\session_hostkey(input_session input_len input_type)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1ca62bf4663872fe).
@@ -966,10 +1046,10 @@ Examples:
 
   **Результат:** 0, если еще не аутентифицирован 1, если аутентифицирован уже
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L26310):**
 
   ```lm2
-  net\ssh\libssh2\userauth_authenticated(session := input_session)
+  net\ssh\libssh2\userauth_authenticated(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +1062,10 @@ Examples:
 
   libssh2_userauth_banner
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L25772):**
 
   ```lm2
-  net\ssh\libssh2\userauth_banner(session := input_session; banner := input_banner)
+  net\ssh\libssh2\userauth_banner(input_session input_banner)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -998,10 +1078,10 @@ Examples:
 
   libssh2_userauth_hostbased_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25397):**
 
   ```lm2
-  net\ssh\libssh2\userauth_hostbased_fromfile_ex(session := input_session; username := input_username; username_len := input_username_len; publickey := input_publickey; privatekey := input_privatekey; passphrase := input_passphrase; hostname := input_hostname; hostname_len := input_hostname_len; local_username := input_local_username; local_username_len := input_local_username_len)
+  net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1014,7 +1094,7 @@ Examples:
 
   response_callback снабжен заполненным array подсказок библиотеки, но клиент должен выделить и заполнить отдельные ответы. array ответов уже выделен. Данные ответов будут освобождены libssh2 после возврата callback, но до последующего вызова callback.
 
-  **Форма вызова:** argument response_callback: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [userauth.c:2368](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2368) · [libssh2.h:788](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L788)
 
@@ -1044,6 +1124,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L25528):**
+
+  ```lm2
+  net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L230) · [libssh2.h:708](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L708)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_39c7acb5656ff490).
@@ -1052,7 +1140,7 @@ Examples:
 
   libssh2_userauth_password_ex
 
-  **Форма вызова:** argument passwd_change_cb: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `libssh2_userauth_password_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L541) · [libssh2.h:717](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L717)
 
@@ -1062,7 +1150,7 @@ Examples:
 
   libssh2_userauth_publickey_ex Аутентификация с использованием внешней callback.
 
-  **Форма вызова:** argument sign_callback: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `libssh2_userauth_publickey`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2068) · [libssh2.h:747](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L747)
 
@@ -1072,10 +1160,10 @@ Examples:
 
   libssh2_userauth_publickey_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25311):**
 
   ```lm2
-  net\ssh\libssh2\userauth_publickey_fromfile_ex(session := input_session; username := input_username; username_len := input_username_len; publickey := input_publickey; privatekey := input_privatekey; passphrase := input_passphrase)
+  net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1088,10 +1176,10 @@ Examples:
 
   libssh2_userauth_publickey_frommemory Аутентификация с использованием пары ключей из memory.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L25422):**
 
   ```lm2
-  net\ssh\libssh2\userauth_publickey_frommemory(session := input_session; username := input_username; username_len := input_username_len; publickeyfiledata := input_publickeyfiledata; publickeyfiledata_len := input_publickeyfiledata_len; privatekeyfiledata := input_privatekeyfiledata; privatekeyfiledata_len := input_privatekeyfiledata_len; passphrase := input_passphrase)
+  net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1104,7 +1192,7 @@ Examples:
 
   libssh2_userauth_publickey_sk
 
-  **Форма вызова:** argument sign_callback: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808)
 
@@ -1123,10 +1211,10 @@ Examples:
 
   libssh2_agent_free()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L26153):**
 
   ```lm2
-  net\ssh\libssh2\agent_free(agent := input_agent)
+  net\ssh\libssh2\agent_free(input_agent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,6 +1247,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L26216):**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_free(input_hosts)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [knownhost.c:595](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L595) · [libssh2.h:1249](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_16a9392296e547b5).
@@ -1167,10 +1263,10 @@ Examples:
 
   libssh2_publickey_list_free Освободить ранее полученный список public key.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L25276):**
 
   ```lm2
-  net\ssh\libssh2\publickey_list_free(pkey := input_pkey; pkey_list := input_pkey_list)
+  net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1183,10 +1279,10 @@ Examples:
 
   libssh2_publickey_shutdown Завершите работу подсистемы открытых ключей.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26248):**
 
   ```lm2
-  net\ssh\libssh2\publickey_shutdown(pkey := input_pkey)
+  net\ssh\libssh2\publickey_shutdown(input_pkey)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1211,10 +1307,10 @@ Examples:
   **Результат:** 0, если точный public key был сохранен в 'store'
   1 , если конец public key [отрицательный] при ошибках
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L24736):**
 
   ```lm2
-  net\ssh\libssh2\agent_get_identity(agent := input_agent; store := input_store; prev := input_prev)
+  net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1227,10 +1323,10 @@ Examples:
 
   libssh2_agent_get_identity_path()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L26122):**
 
   ```lm2
-  net\ssh\libssh2\agent_get_identity_path(agent := input_agent)
+  net\ssh\libssh2\agent_get_identity_path(input_agent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,10 +1342,10 @@ Examples:
   **Результат:** 0, если в 'store'
   1  был сохранен точный хост, если конец хостов [отрицательный] при ошибках
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L25176):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_get(hosts := input_hosts; store := input_store; prev := input_prev)
+  net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1268,10 +1364,10 @@ Examples:
 
   libssh2_agent_init()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L26320):**
 
   ```lm2
-  net\ssh\libssh2\agent_init(session := input_session)
+  net\ssh\libssh2\agent_init(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1304,6 +1400,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L26330):**
+
+  ```lm2
+  net\ssh\libssh2\knownhost_init(input_session)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L87) · [libssh2.h:1103](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6c838e22d303555a).
@@ -1312,10 +1416,10 @@ Examples:
 
   Подсистема открытых ключей
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L26340):**
 
   ```lm2
-  net\ssh\libssh2\publickey_init(session := input_session)
+  net\ssh\libssh2\publickey_init(input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1334,10 +1438,10 @@ Examples:
 
   libssh2_agent_set_identity_path()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L24680):**
 
   ```lm2
-  net\ssh\libssh2\agent_set_identity_path(agent := input_agent; path := input_path)
+  net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1381,6 +1485,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L26164):**
+
+  ```lm2
+  net\ssh\libssh2\channel_close(input_channel)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [channel.c:2729](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2729) · [libssh2.h:1045](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_29cb60341dd84180).
@@ -1409,6 +1521,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L26176):**
+
+  ```lm2
+  net\ssh\libssh2\channel_free(input_channel)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2893) · [libssh2.h:1047](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1047)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f1699f30b1988a24).
@@ -1417,10 +1537,10 @@ Examples:
 
   libssh2_channel_wait_closed
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L26200):**
 
   ```lm2
-  net\ssh\libssh2\channel_wait_closed(channel := input_channel)
+  net\ssh\libssh2\channel_wait_closed(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1447,10 +1567,10 @@ Examples:
 
   libssh2_channel_direct_streamlocal_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L25349):**
 
   ```lm2
-  net\ssh\libssh2\channel_direct_streamlocal_ex(session := input_session; socket_path := input_socket_path; shost := input_shost; sport := input_sport)
+  net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1463,10 +1583,10 @@ Examples:
 
   libssh2_channel_direct_tcpip_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L25479):**
 
   ```lm2
-  net\ssh\libssh2\channel_direct_tcpip_ex(session := input_session; host := input_host; port := input_port; shost := input_shost; sport := input_sport)
+  net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,10 +1599,10 @@ Examples:
 
   libssh2_channel_eof
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L26170):**
 
   ```lm2
-  net\ssh\libssh2\channel_eof(channel := input_channel)
+  net\ssh\libssh2\channel_eof(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1495,10 +1615,10 @@ Examples:
 
   libssh2_channel_flush_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L24906):**
 
   ```lm2
-  net\ssh\libssh2\channel_flush_ex(channel := input_channel; streamid := input_streamid)
+  net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1511,10 +1631,10 @@ Examples:
 
   libssh2_channel_forward_accept
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L26237):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_accept(listener := input_listener)
+  net\ssh\libssh2\channel_forward_accept(input_listener)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1527,10 +1647,10 @@ Examples:
 
   libssh2_channel_forward_cancel
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L26227):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_cancel(listener := input_listener)
+  net\ssh\libssh2\channel_forward_cancel(input_listener)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1543,10 +1663,10 @@ Examples:
 
   libssh2_channel_forward_listen_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L25368):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_listen_ex(session := input_session; host := input_host; port := input_port; bound_port := input_bound_port; queue_maxsize := input_queue_maxsize)
+  net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1559,7 +1679,7 @@ Examples:
 
   libssh2_channel_handle_extended_data (устарело, не используйте!)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `libssh2_channel_handle_extended_data`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2042) · [libssh2.h:1005](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1005)
 
@@ -1569,10 +1689,10 @@ Examples:
 
   libssh2_channel_handle_extended_data2
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L24894):**
 
   ```lm2
-  net\ssh\libssh2\channel_handle_extended_data2(channel := input_channel; ignore_mode := input_ignore_mode)
+  net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1585,10 +1705,10 @@ Examples:
 
   Возвращается любой function, которая блокируется во время операции чтения/записи.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L25445):**
 
   ```lm2
-  net\ssh\libssh2\channel_open_ex(session := input_session; channel_type := input_channel_type; channel_type_len := input_channel_type_len; window_size := input_window_size; packet_size := input_packet_size; message := input_message; message_len := input_message_len)
+  net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1601,10 +1721,10 @@ Examples:
 
   libssh2_channel_process_startup
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L24782):**
 
   ```lm2
-  net\ssh\libssh2\channel_process_startup(channel := input_channel; request := input_request; request_len := input_request_len; message := input_message; message_len := input_message_len)
+  net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1617,10 +1737,10 @@ Examples:
 
   libssh2_channel_read_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24977):**
 
   ```lm2
-  net\ssh\libssh2\channel_read_ex(channel := input_channel; stream_id := input_stream_id; buf := input_buf; buflen := input_buflen)
+  net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1633,7 +1753,7 @@ Examples:
 
   libssh2_channel_receive_window_adjust (устарело, не используйте!)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `libssh2_channel_receive_window_adjust`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1934) · [libssh2.h:961](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L961)
 
@@ -1643,10 +1763,10 @@ Examples:
 
   libssh2_channel_receive_window_adjust2
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L24858):**
 
   ```lm2
-  net\ssh\libssh2\channel_receive_window_adjust2(channel := input_channel; adjustment := input_adjustment; force := input_force; storewindow := input_storewindow)
+  net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1659,10 +1779,10 @@ Examples:
 
   libssh2_channel_request_pty_ex Да... Запросить PTY
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L24763):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_pty_ex(channel := input_channel; term := input_term; term_len := input_term_len; modes := input_modes; modes_len := input_modes_len; width := input_width; height := input_height; width_px := input_width_px; height_px := input_height_px)
+  net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1675,10 +1795,10 @@ Examples:
 
   libssh2_channel_send_eof
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L26194):**
 
   ```lm2
-  net\ssh\libssh2\channel_send_eof(channel := input_channel)
+  net\ssh\libssh2\channel_send_eof(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1689,10 +1809,10 @@ Examples:
 
 - [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L24814)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L24814):**
 
   ```lm2
-  net\ssh\libssh2\channel_signal_ex(channel := input_channel; signame := input_signame; signame_len := input_signame_len)
+  net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1705,10 +1825,10 @@ Examples:
 
   libssh2_channel_wait_eof
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L26206):**
 
   ```lm2
-  net\ssh\libssh2\channel_wait_eof(channel := input_channel)
+  net\ssh\libssh2\channel_wait_eof(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1719,10 +1839,10 @@ Examples:
 
 - [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24828)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24828):**
 
   ```lm2
-  net\ssh\libssh2\channel_window_read_ex(channel := input_channel; read_avail := input_read_avail; window_size_initial := input_window_size_initial)
+  net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,10 +1855,10 @@ Examples:
 
   libssh2_channel_window_write_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24841):**
 
   ```lm2
-  net\ssh\libssh2\channel_window_write_ex(channel := input_channel; window_size_initial := input_window_size_initial)
+  net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1751,10 +1871,10 @@ Examples:
 
   libssh2_channel_write_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24942):**
 
   ```lm2
-  net\ssh\libssh2\channel_write_ex(channel := input_channel; stream_id := input_stream_id; buf := input_buf; buflen := input_buflen)
+  net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1767,10 +1887,10 @@ Examples:
 
   libssh2_channel_x11_req_ex Переадресация запроса X11
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L24925):**
 
   ```lm2
-  net\ssh\libssh2\channel_x11_req_ex(channel := input_channel; single_connection := input_single_connection; auth_proto := input_auth_proto; auth_cookie := input_auth_cookie; screen_number := input_screen_number)
+  net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1783,10 +1903,10 @@ Examples:
 
   libssh2_poll_channel_read
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L24882):**
 
   ```lm2
-  net\ssh\libssh2\poll_channel_read(channel := input_channel; extended := input_extended)
+  net\ssh\libssh2\poll_channel_read(input_channel input_extended)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1829,6 +1949,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L25000):**
+
+  ```lm2
+  net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c869d83719fe01ea).
@@ -1857,16 +1985,24 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L26182):**
+
+  ```lm2
+  net\ssh\libssh2\channel_get_exit_status(input_channel)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [channel.c:1780](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1780) · [libssh2.h:1034](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1034)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_8c6a767239004f0c).
 
 - [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L24960)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L24960):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_pty_size_ex(channel := input_channel; width := input_width; height := input_height; width_px := input_width_px; height_px := input_height_px)
+  net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1879,10 +2015,10 @@ Examples:
 
   libssh2_sftp_get_channel Верните канал sftp, тогда вызывающий абонент сможет управлять поведением канала.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L26391):**
 
   ```lm2
-  net\ssh\libssh2\sftp_get_channel(sftp := input_sftp)
+  net\ssh\libssh2\sftp_get_channel(input_sftp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1904,10 +2040,10 @@ Examples:
 
   libssh2_channel_set_blocking
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L24870):**
 
   ```lm2
-  net\ssh\libssh2\channel_set_blocking(channel := input_channel; blocking := input_blocking)
+  net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1920,10 +2056,10 @@ Examples:
 
   libssh2_channel_setenv_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L24800):**
 
   ```lm2
-  net\ssh\libssh2\channel_setenv_ex(channel := input_channel; varname := input_varname; varname_len := input_varname_len; value := input_value; value_len := input_value_len)
+  net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1954,7 +2090,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_scp_recv
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `libssh2_scp_recv`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051)
 
@@ -1964,10 +2100,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   Используйте libssh2_scp_recv2() для поддержки больших (> 2 ГБ) файлов в Windows.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L25460):**
 
   ```lm2
-  net\ssh\libssh2\scp_recv2(session := input_session; path := input_path; sb := input_sb)
+  net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1980,10 +2116,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_scp_send64
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L25332):**
 
   ```lm2
-  net\ssh\libssh2\scp_send64(session := input_session; path := input_path; mode := input_mode; size := input_size; mtime := input_mtime; atime := input_atime)
+  net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1996,10 +2132,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_scp_send_ex
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L25500):**
 
   ```lm2
-  net\ssh\libssh2\scp_send_ex(session := input_session; path := input_path; mode := input_mode; size := input_size; mtime := input_mtime; atime := input_atime)
+  net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2032,6 +2168,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L26285):**
+
+  ```lm2
+  net\ssh\libssh2\session_block_directions(input_session)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [session.c:1930](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1930) · [libssh2.h:702](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_155648a6f97585a5).
@@ -2040,10 +2184,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_fstat_ex Получить или установить статистику файла
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L25865):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fstat_ex(handle := input_handle; attrs := input_attrs; setstat := input_setstat)
+  net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2056,10 +2200,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_fstatvfs Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка fstatvfs@openssh.com на сервере)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L25879):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fstatvfs(handle := input_handle; st := input_st)
+  net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2072,10 +2216,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_fsync Зафиксировать данные handle на диске.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L26418):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fsync(handle := input_handle)
+  net\ssh\libssh2\sftp_fsync(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2108,6 +2252,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L26371):**
+
+  ```lm2
+  net\ssh\libssh2\sftp_last_error(input_sftp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [sftp.c:3952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3952) · [libssh2_sftp.h:225](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2179e8f3ca5e952b).
@@ -2116,10 +2268,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_mkdir_ex Создайте каталог SFTP.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25952):**
 
   ```lm2
-  net\ssh\libssh2\sftp_mkdir_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; mode := input_mode)
+  net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2132,10 +2284,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   Операции с файлами/каталогами
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L26057):**
 
   ```lm2
-  net\ssh\libssh2\sftp_open_ex(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len; flags := input_flags; mode := input_mode; open_type := input_open_type)
+  net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2148,10 +2300,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_open_ex_r
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L25975):**
 
   ```lm2
-  net\ssh\libssh2\sftp_open_ex_r(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len; flags := input_flags; mode := input_mode; open_type := input_open_type; attrs := input_attrs)
+  net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2164,10 +2316,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_posix_rename_ex Переименуйте файл на удаленном сервере, используя расширение posix-rename@openssh.com.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26036):**
 
   ```lm2
-  net\ssh\libssh2\sftp_posix_rename_ex(sftp := input_sftp; source_filename := input_source_filename; srouce_filename_len := input_srouce_filename_len; dest_filename := input_dest_filename; dest_filename_len := input_dest_filename_len)
+  net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2200,13 +2352,21 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L25894):**
+
+  ```lm2
+  net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [sftp.c:1793](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1793) · [libssh2_sftp.h:255](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_93a9ba4deae5aca9).
 
 - [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
 
-  **Форма вызова:** argument buffer: неподдерживаемый спецификатор type C
+  **Форма вызова `libssh2_sftp_readdir_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [libssh2_sftp.h:258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L258)
 
@@ -2216,10 +2376,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   Разные операции
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26017):**
 
   ```lm2
-  net\ssh\libssh2\sftp_rename_ex(sftp := input_sftp; source_filename := input_source_filename; srouce_filename_len := input_srouce_filename_len; dest_filename := input_dest_filename; dest_filename_len := input_dest_filename_len; flags := input_flags)
+  net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2232,10 +2392,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_rmdir_ex Удалить каталог
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25935):**
 
   ```lm2
-  net\ssh\libssh2\sftp_rmdir_ex(sftp := input_sftp; path := input_path; path_len := input_path_len)
+  net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2248,10 +2408,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_seek Установить pointer чтения/записи в произвольную позицию в файле.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L25906):**
 
   ```lm2
-  net\ssh\libssh2\sftp_seek(handle := input_handle; offset := input_offset)
+  net\ssh\libssh2\sftp_seek(input_handle input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2264,10 +2424,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_seek64 Установить pointer чтения/записи в произвольную позицию в файле.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L25835):**
 
   ```lm2
-  net\ssh\libssh2\sftp_seek64(handle := input_handle; offset := input_offset)
+  net\ssh\libssh2\sftp_seek64(input_handle input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2280,10 +2440,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_stat_ex Статус файла или символической ссылки
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L26094):**
 
   ```lm2
-  net\ssh\libssh2\sftp_stat_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; stat_type := input_stat_type; attrs := input_attrs)
+  net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2296,10 +2456,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_statvfs_ex Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка statvfs@openssh.com на сервере)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L26075):**
 
   ```lm2
-  net\ssh\libssh2\sftp_statvfs(sftp := input_sftp; path := input_path; path_len := input_path_len; st := input_st)
+  net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2312,10 +2472,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_symlink_ex Чтение или установка символической ссылки
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25996):**
 
   ```lm2
-  net\ssh\libssh2\sftp_symlink_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; target := input_target; target_len := input_target_len; link_type := input_link_type)
+  net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2328,10 +2488,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_tell Возвращает текущее offset pointer чтения/записи.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L26428):**
 
   ```lm2
-  net\ssh\libssh2\sftp_tell(handle := input_handle)
+  net\ssh\libssh2\sftp_tell(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2344,10 +2504,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_tell64 Возвращает текущее offset pointer чтения/записи.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L26402):**
 
   ```lm2
-  net\ssh\libssh2\sftp_tell64(handle := input_handle)
+  net\ssh\libssh2\sftp_tell64(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2360,10 +2520,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_unlink_ex Удалить файл с удаленного сервера
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25921):**
 
   ```lm2
-  net\ssh\libssh2\sftp_unlink_ex(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len)
+  net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2376,10 +2536,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_write Запись данных в file handle.
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L25850):**
 
   ```lm2
-  net\ssh\libssh2\sftp_write(handle := input_handle; buffer := input_buffer; count := input_count)
+  net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2398,10 +2558,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_sftp_close_handle
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L26412):**
 
   ```lm2
-  net\ssh\libssh2\sftp_close_handle(handle := input_handle)
+  net\ssh\libssh2\sftp_close_handle(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2433,6 +2593,14 @@ SFTP и SCP задают файловый обмен с собственными
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+
+  **Форма вызова [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26381):**
+
+  ```lm2
+  net\ssh\libssh2\sftp_shutdown(input_sftp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [sftp.c:1125](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1125) · [libssh2_sftp.h:224](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L224)
 
@@ -2468,6 +2636,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L26350):**
+
+  ```lm2
+  net\ssh\libssh2\sftp_init(input_session)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [sftp.c:1031](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1031) · [libssh2_sftp.h:222](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L222)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dcb0478dd26d6763).
@@ -2489,7 +2665,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_banner_set Установить локальный баннер. устаревший VERSION
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+  **Форма вызова `libssh2_banner_set`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
   Источник: [session.c:422](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L422) · [libssh2.h:666](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L666)
 
@@ -2499,10 +2675,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   устарел
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L25791):**
 
   ```lm2
-  net\ssh\libssh2\base64_decode(session := input_session; dest := input_dest; dest_len := input_dest_len; src := input_src; src_len := input_src_len)
+  net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2513,7 +2689,7 @@ SFTP и SCP задают файловый обмен с собственными
 
 - [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L26103)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L26103):**
 
   ```lm2
   net\ssh\libssh2\crypto_engine()
@@ -2549,6 +2725,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L26111):**
+
+  ```lm2
+  net\ssh\libssh2\exit()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L616) · [libssh2.h:621](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1b35217636878d6a).
@@ -2557,10 +2741,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_free()
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L25732):**
 
   ```lm2
-  net\ssh\libssh2\free(session := input_session; ptr := input_ptr)
+  net\ssh\libssh2\free(input_session input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2593,6 +2777,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L24659):**
+
+  ```lm2
+  net\ssh\libssh2\init(input_flags)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d2e2a72555aba9ee).
@@ -2601,10 +2793,10 @@ SFTP и SCP задают файловый обмен с собственными
 
   libssh2_poll
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L25204):**
 
   ```lm2
-  net\ssh\libssh2\poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+  net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2615,10 +2807,10 @@ SFTP и SCP задают файловый обмен с собственными
 
 - [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L25548)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L25548):**
 
   ```lm2
-  net\ssh\libssh2\sign_sk(session := input_session; sig := input_sig; sig_len := input_sig_len; data := input_data; data_len := input_data_len; abstract := input_abstract)
+  net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2651,16 +2843,24 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
+  **Форма вызова [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L25580):**
+
+  ```lm2
+  net\ssh\libssh2\trace(input_session input_bitmask)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [libssh2.h:1487](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1487) · [libssh2.h:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b2920da4f2ecf27d).
 
 - [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L25746)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L25746):**
 
   ```lm2
-  net\ssh\libssh2\trace_sethandler(session := input_session; context := input_context; callback := input_callback)
+  net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,10 +2871,10 @@ SFTP и SCP задают файловый обмен с собственными
 
 - [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L24668)
 
-  **Форма вызова:**
+  **Форма вызова [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L24668):**
 
   ```lm2
-  net\ssh\libssh2\version(req_version_num := input_req_version_num)
+  net\ssh\libssh2\version(input_req_version_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

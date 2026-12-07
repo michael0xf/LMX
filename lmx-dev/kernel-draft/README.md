@@ -61,7 +61,7 @@
 имена, result и начальные данные. Вложенный helper добавляет свой DATA и получает внешний
 кадр лексически. Значение, нужное после повторного входа, сохраняется в CODE local.
 
-`Deliver\arena_limit\create(arena; limit)` создаёт обычный Thread с собственным пустым графом
+`Deliver\arena_limit\create(arena limit)` создаёт обычный Thread с собственным пустым графом
 и `parent=0`. Его body получает текущий Thread и выполняет физический шаг доставки.
 Клиентская связка `{postman, registry, API}` создаётся отдельно в арене вызывающего;
 registry принадлежит той же арене. Эта связка служит отправке и поиску и не помещается
@@ -122,7 +122,7 @@ pointer или dense composite возвращает partial до pruning/sweep. 
 
 Message, который создаёт `Message\chunk_size\open`, — владелец контекста типов и имён, а не Message программы. Его граф —
 отдельная пустая Structure `lmx` длины 0 в той же арене с обычным заголовком (`parent` 0, `length` 0, `storage`),
-созданная `Graph\arena_parent_count\create(arena; 0; 0U)`. Служебный корень арены (`arena\root`: таблицы, первичные описания)
+созданная `Graph\arena_parent_count\create(arena 0 0U)`. Служебный корень арены (`arena\root`: таблицы, первичные описания)
 остаётся полем арены и не служит графом ни одного Message: граф Message — корень языка
 ([CORE §7](../../docs/spec/CORE.md)). `MemoryCheck\run` (случай `memory`) утверждает, что граф такого Message — Structure
 длины 0, а не `arena\root`.

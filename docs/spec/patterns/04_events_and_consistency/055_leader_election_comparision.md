@@ -22,8 +22,8 @@ CandidateMessage:
         int: token coordinator\acquire(id)
         if: token = 0
             return: 0
-        int: result resource\writeIfCurrent(token; id)
-        coordinator\release(id; token)
+        int: result resource\writeIfCurrent(token id)
+        coordinator\release(id token)
         return: result
 ```
 
@@ -89,7 +89,7 @@ CandidateMessage — участник. coordinator.acquire(id) и resource.write
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 199 | 12 |
+| LMX | 197 | 12 |
 | Java | 319 | 14 |
 | Go | 278 | 10 |
 

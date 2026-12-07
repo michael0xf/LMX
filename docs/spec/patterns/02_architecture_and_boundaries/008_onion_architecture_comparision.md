@@ -34,7 +34,7 @@ Application:
         save(order := order)
         return: order\total()
     demo:
-        return: submit(@Order; @Repository\save)
+        return: submit(@Order, @Repository\save)
 ```
 
 Вызов Application\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.

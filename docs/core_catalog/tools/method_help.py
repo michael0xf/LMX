@@ -15,9 +15,12 @@ import hashlib
 import html
 import json
 from pathlib import Path
+import posixpath
 import re
 import subprocess
 import textwrap
+
+from call_syntax import format_actuals
 
 FORMAT = "lmx.native-method-help.v1"
 TRANSLATION_FORMAT = "lmx.native-method-help-translations.v1"
@@ -490,10 +493,20 @@ def load_translations(path=RUSSIAN_TRANSLATIONS):
     return HelpTranslations(document.get("translations"), str(path))
 
 
+def display_examples(record, compact=False):
+    """Keep a call shape visible even when upstream examples fill the card."""
+    examples = record.get("examples", [])
+    call_shape = next((example for example in examples if example["kind"] == "call_shape"), None)
+    if call_shape is None:
+        return examples[:1 if compact else 3]
+    ordinary = [example for example in examples if example["kind"] != "call_shape"]
+    return ordinary[:1 if compact else 2] + [call_shape]
+
+
 def record_translation_sources(record):
     """Yield prose used by a full card, excluding code, identifiers and URLs."""
     for argument in record.get("arguments", []):
-        if argument.get("description"):
+        if argument.get("description") and not argument.get("description_ru"):
             yield argument["description"]
     for field in ("summary", "details", "returns", "notes"):
         if record.get(field):
@@ -501,7 +514,7 @@ def record_translation_sources(record):
     yield from record.get("native_build_requirements", [])
     if not record["available"]:
         yield from record.get("limitations", [])
-    for example in record.get("examples", [])[:3]:
+    for example in display_examples(record):
         if example.get("note"):
             yield example["note"]
     for source in record.get("sources", []):
@@ -515,24 +528,101 @@ def localized_help_file(path, language):
     return base[:-3] + ".ru.md" if language.lower().startswith("ru") else base
 
 
+def enrich_binding_contracts(records, bindings):
+    """Project exact DATA types and first body locations into copied help rows."""
+    available = bindings.get("entries", {})
+    unavailable = bindings.get("unavailable", {})
+    if available.keys() & unavailable.keys() or set(records) != available.keys() | unavailable.keys():
+        raise ValueError("Method help and native binding identities differ")
+    result = {}
+    for eid, original in records.items():
+        admitted = eid in available
+        binding = available[eid] if admitted else unavailable[eid]
+        if (original.get("id") != eid or original.get("available") != admitted or
+                any(original.get(key) != binding.get(key) for key in ("component", "symbol"))):
+            raise ValueError("Method-help identity differs from its binding: " + eid)
+        data = binding.get("data", [])
+        mappings = binding.get("parameter_mapping", [])
+        if len(data) != len(mappings):
+            raise ValueError("Native parameter mapping differs from DATA: " + eid)
+        formals = {}
+        for formal, mapping in zip(data, mappings):
+            name = mapping.get("c_name")
+            if (not name or name in formals or formal.get("name") != mapping.get("name") or
+                    not formal.get("type")):
+                raise ValueError("Invalid native DATA parameter mapping: " + eid)
+            formals[name] = formal, mapping
+        arguments, matched = [], set()
+        for argument in original.get("arguments", []):
+            argument = dict(argument)
+            name = argument.get("c_name", argument["name"])
+            if name in matched:
+                raise ValueError("Duplicate method-help parameter: " + eid + ":" + name)
+            if name in formals:
+                formal, mapping = formals[name]
+                if (argument.get("c_type") != mapping.get("c_type") or
+                        admitted and argument["name"] != formal["name"]):
+                    raise ValueError("Method-help parameter differs from native DATA: " + eid + ":" + name)
+                argument.update(name=formal["name"], type=formal["type"])
+                matched.add(name)
+            elif admitted:
+                raise ValueError("Method-help parameter has no native DATA field: " + eid + ":" + name)
+            else:
+                # A source declarator needs a retained, exact type mapping.
+                argument.update(name=name, type="")
+            arguments.append(argument)
+        if matched != formals.keys() or admitted and len(arguments) != len(data):
+            raise ValueError("Method-help parameters do not cover native DATA: " + eid)
+        if admitted and [a["name"] for a in arguments] != [a["name"] for a in data]:
+            raise ValueError("Method-help parameter order differs from native DATA: " + eid)
+        record = dict(original, arguments=arguments)
+        record.pop("adapter_source", None)
+        if admitted:
+            path, line, body = (binding.get(key) for key in ("adapter_file", "body_line", "body_path"))
+            if (not isinstance(path, str) or not path.startswith("bindings/") or
+                    not path.endswith(".lm2") or ".." in path.split("/") or
+                    not isinstance(line, int) or isinstance(line, bool) or line < 1 or not body):
+                raise ValueError("Missing first native adapter declaration: " + eid)
+            record["adapter_source"] = {"path": path, "line": line, "body_path": body}
+        result[eid] = record
+    return result
+
+
+def adapter_method_link(record, compact=False):
+    """Link to the method body beside its DATA, never to a later alias."""
+    label = "`" + record["symbol"] + "`"
+    if not record["available"]:
+        return label
+    location = record.get("adapter_source")
+    if not location:
+        raise ValueError("Missing first native adapter declaration: " + record["id"])
+    path = ("../../docs/core_catalog/" + location["path"] if compact else
+            posixpath.relpath(location["path"], posixpath.dirname(record["help_file"])))
+    return "[" + label + "](" + path + "#L" + str(location["line"]) + ")"
+
+
 def render_markdown(record, language="en", compact=False, translations=None):
     """Render source facts; compact output follows an existing Arguments block."""
     ru = language.lower().startswith("ru")
     translate = (translations if translations is not None else load_translations()) if ru else lambda value: value
     lines = []
     if not compact:
-        lines += ['<a id="' + record["help_anchor"] + '"></a>', "## `" + record["symbol"] + "`", "", "### " + ("Аргументы" if ru else "Arguments"), ""]
+        anchors = dict.fromkeys([record["help_anchor"], *record.get("legacy_help_anchors", [])])
+        lines += ['<a id="' + anchor + '"></a>' for anchor in anchors]
+        lines += ["## `" + record["symbol"] + "`", "", "### " + ("Аргументы" if ru else "Arguments"), ""]
         if record["arguments"]:
-            lines += ["| " + ("Имя | Native type | Назначение" if ru else "Name | Native type | Meaning") + " |", "|---|---|---|"]
+            lines += ["| " + ("Имя | Тип LMX | Назначение" if ru else "Name | LMX type | Meaning") + " |", "|---|---|---|"]
             for arg in record["arguments"]:
-                description = translate(arg["description"]) or ("Параметр исходного C-объявления." if ru else "Parameter of the source C declaration.")
-                lines.append("| `" + _md(arg["name"]) + "` | `" + _md(arg["c_type"]) + "` | " + _md(description) + " |")
+                description = arg.get("description_ru") if ru else None
+                description = description or translate(arg["description"]) or "—"
+                typ = "`" + _md(arg["type"]) + "`" if arg.get("type") else "—"
+                lines.append("| `" + _md(arg["name"]) + "` | " + typ + " | " + _md(description) + " |")
         elif record.get("argument_contract") == "unspecified":
             lines.append("C-объявление не задаёт прототип аргументов." if ru else "The C declaration does not specify an argument prototype.")
         else:
             lines.append("Без аргументов." if ru else "No arguments.")
         if record.get("argument_contract") == "variadic":
-            lines += ["", "Дополнительные аргументы variadic; требуется конкретная native specialization." if ru else "Additional arguments are variadic; a concrete native specialization is required."]
+            lines += ["", "Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs)." if ru else "The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs)."]
         lines.append("")
         lines += ["```c", record["signature"], "```", ""]
     if record.get("native_build_requirements"):
@@ -550,12 +640,15 @@ def render_markdown(record, language="en", compact=False, translations=None):
     if record.get("notes") and not compact:
         lines += [translate(record["notes"]), ""]
     if not record["available"]:
-        lines += [("**Форма вызова:** " if ru else "**Call form:** ") + "; ".join(translate(value) for value in record["limitations"]), ""]
+        title = "Форма вызова" if ru else "Call form"
+        lines += ["**" + title + " " + adapter_method_link(record, compact) + ":** " + "; ".join(translate(value) for value in record["limitations"]), ""]
     if record.get("examples"):
-        for example in record["examples"][:1 if compact else 3]:
+        for example in display_examples(record, compact):
             title = {"upstream_documentation": "Upstream example", "upstream_excerpt": "Upstream usage excerpt", "written_lmx": "LMX example", "written_c": "C usage example", "call_shape": "Call shape"}.get(example["kind"], "Example")
             if ru:
                 title = {"Upstream example": "Пример из документации", "Upstream usage excerpt": "Фрагмент исходного примера", "LMX example": "Пример LMX", "C usage example": "Пример использования C", "Call shape": "Форма вызова"}.get(title, "Пример")
+            if example["kind"] == "call_shape":
+                title += " " + adapter_method_link(record, compact)
             displayed = "\n".join(line if line.rstrip(" \t").endswith("\\") else line.rstrip(" \t")
                                   for line in example["code"].split("\n"))
             lines += ["**" + title + ":**", "", "```" + example["language"], displayed, "```", "", translate(example["note"]), ""]
@@ -564,7 +657,8 @@ def render_markdown(record, language="en", compact=False, translations=None):
         lines += [("Источник: " if ru else "Source: ") + " · ".join("[" + (translate(s["label"]) if s.get("label") else Path(s["path"]).name + ":" + str(s["line"])) + "](" + s["url"] + ")" for s in sources), ""]
     if compact:
         lines += [("[Полная справка](" if ru else "[Full method reference](") + "../../docs/core_catalog/" + localized_help_file(record["help_file"], language) + "#" + record["help_anchor"] + ").", ""]
-    elif record["documentation"] == "declaration_only":
+    elif record["documentation"] == "declaration_only" and not any(
+            argument.get("meaning_sources") for argument in record["arguments"]):
         lines += ["В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён." if ru else "The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.", ""]
     return "\n".join(lines)
 
@@ -587,9 +681,11 @@ def render_help_pages(records, components, languages=("en", "ru"), translations=
                 license_text = translations(info["license"]) if info.get("license") else "см. уведомления в исходниках"
                 lines = ["# " + component + " — справка по методам", "",
                          "Закреплённая версия исходников: `" + version + "`. Лицензия: " + license_text + ".", "",
-                         "После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.", ""]
+                         "После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.", "",
+                         "[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).", ""]
             else:
-                lines = ["# " + component + " — method reference", "", "Pinned source version: `" + str(info.get("version") or "recorded snapshot") + "`. License: " + info.get("license", "see source notices") + ".", "", "Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.", ""]
+                lines = ["# " + component + " — method reference", "", "Pinned source version: `" + str(info.get("version") or "recorded snapshot") + "`. License: " + info.get("license", "see source notices") + ".", "", "Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.", "",
+                         "[Argument types and their implementation code](../../types/README.en.md#type-registry).", ""]
             for record in ordered:
                 lines += [render_markdown(record, language, translations=translations), ""]
             path = localized_help_file("bindings/help/" + ident(component) + ".md", language)
@@ -775,10 +871,10 @@ class MethodHelp:
             case = topic["direct_cases"][0]
             if len(case["args_lmx"]) == len(arguments):
                 examples.append({"kind": "written_lmx", "language": "lm2",
-                                 "code": path + "(" + "; ".join(case["args_lmx"]) + ")",
+                                 "code": path + "(" + format_actuals(case["args_lmx"]) + ")",
                                  "note": "Source-grounded example from the component help. Expected result: " + case.get("expected_lmx", topic.get("expected_lmx", "see the component check")) + ". Execution: NOT_RUN."})
         if available and path:
-            examples.append({"kind": "call_shape", "language": "lm2", "code": path + "(" + "; ".join(a["name"] + " := input_" + a["name"] for a in arguments) + ")",
+            examples.append({"kind": "call_shape", "language": "lm2", "code": path + "(" + format_actuals("input_" + a["name"] for a in arguments) + ")",
                              "note": "Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes." if arguments else "This operation takes no arguments. Its native build profile and documented prerequisites still apply."})
         record = {"id": eid, "component": component, "symbol": symbol,
                   "binding_path": path, "arguments": arguments,
@@ -823,6 +919,8 @@ class MethodHelp:
         return self.register(entry, binding, available=False)
 
     def output_files(self, languages=("en", "ru"), translations=None):
+        from argument_help import enrich_argument_meanings, load_argument_help
+        self.records = enrich_argument_meanings(self.records, load_argument_help(self.root))
         grouped = defaultdict(list)
         counts = Counter()
         for record in self.records.values():

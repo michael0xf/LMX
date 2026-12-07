@@ -24,8 +24,8 @@ Factory:
     return: @
     create:
         if: kind = 0
-            return: (merge(@Small; ()))
-        return: (merge(@Large; ()))
+            return: (merge(@Small, ()))
+        return: (merge(@Large, ()))
 
 Demo:
     return: int

@@ -43,10 +43,10 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L59690):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMget_image_info(loc_id := input_loc_id; dset_name := input_dset_name; width := input_width; height := input_height; planes := input_planes; interlace := input_interlace; npals := input_npals)
+  image\hdf5\hdf5\H5IMget_image_info(input_loc_id input_dset_name input_width input_height input_planes input_interlace input_npals)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,10 +68,10 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L59512):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMis_image(loc_id := input_loc_id; dset_name := input_dset_name)
+  image\hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +95,10 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L59664):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMmake_image_24bit(loc_id := input_loc_id; dset_name := input_dset_name; width := input_width; height := input_height; interlace := input_interlace; buffer := input_buffer)
+  image\hdf5\hdf5\H5IMmake_image_24bit(input_loc_id input_dset_name input_width input_height input_interlace input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L59637):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMmake_image_8bit(loc_id := input_loc_id; dset_name := input_dset_name; width := input_width; height := input_height; buffer := input_buffer)
+  image\hdf5\hdf5\H5IMmake_image_8bit(input_loc_id input_dset_name input_width input_height input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -145,10 +145,10 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L59614):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMread_image(loc_id := input_loc_id; dset_name := input_dset_name; buffer := input_buffer)
+  image\hdf5\hdf5\H5IMread_image(input_loc_id input_dset_name input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +190,10 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L59729):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMget_npalettes(loc_id := input_loc_id; image_name := input_image_name; npals := input_npals)
+  image\hdf5\hdf5\H5IMget_npalettes(input_loc_id input_image_name input_npals)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,10 +215,10 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L59575):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMget_palette(loc_id := input_loc_id; image_name := input_image_name; pal_number := input_pal_number; pal_data := input_pal_data)
+  image\hdf5\hdf5\H5IMget_palette(input_loc_id input_image_name input_pal_number input_pal_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +240,10 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L59711):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMget_palette_info(loc_id := input_loc_id; image_name := input_image_name; pal_number := input_pal_number; pal_dims := input_pal_dims)
+  image\hdf5\hdf5\H5IMget_palette_info(input_loc_id input_image_name input_pal_number input_pal_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,10 +265,10 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L59523):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMis_palette(loc_id := input_loc_id; dset_name := input_dset_name)
+  image\hdf5\hdf5\H5IMis_palette(input_loc_id input_dset_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -292,10 +292,10 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59544):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMlink_palette(loc_id := input_loc_id; image_name := input_image_name; pal_name := input_pal_name)
+  image\hdf5\hdf5\H5IMlink_palette(input_loc_id input_image_name input_pal_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,10 +317,10 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L59596):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMmake_palette(loc_id := input_loc_id; pal_name := input_pal_name; pal_dims := input_pal_dims; pal_data := input_pal_data)
+  image\hdf5\hdf5\H5IMmake_palette(input_loc_id input_pal_name input_pal_dims input_pal_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -342,10 +342,10 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59555):**
 
   ```lm2
-  image\hdf5\hdf5\H5IMunlink_palette(loc_id := input_loc_id; image_name := input_image_name; pal_name := input_pal_name)
+  image\hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

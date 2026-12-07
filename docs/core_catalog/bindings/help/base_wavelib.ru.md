@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_211e472aa0d2e50a"></a>
 ## `conv_init`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `L` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `L` | `int` | — |
 
 ```c
 conv_object conv_init ( int N , int L )
@@ -20,10 +22,10 @@ conv_object conv_init ( int N , int L )
 
 **Native result:** `conv_object`.
 
-**Форма вызова:**
+**Форма вызова [`conv_init`](../math.lm2#L38417):**
 
 ```lm2
-math\transform\wavelib\conv_init(N := input_N; L := input_L)
+math\transform\wavelib\conv_init(input_N input_L)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,10 +40,10 @@ math\transform\wavelib\conv_init(N := input_N; L := input_L)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | Параметр исходного C-объявления. |
-| `inp` | `const double *` | Параметр исходного C-объявления. |
+| `wt` | `c.cwt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void cwt ( cwt_object wt , const double * inp )
@@ -49,10 +51,10 @@ void cwt ( cwt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cwt`](../math.lm2#L38452):**
 
 ```lm2
-math\transform\wavelib\cwt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\cwt(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,9 +69,9 @@ math\transform\wavelib\cwt(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cwt_object` | Параметр исходного C-объявления. |
+| `object` | `c.cwt_object` | — |
 
 ```c
 void cwt_free ( cwt_object object )
@@ -77,10 +79,10 @@ void cwt_free ( cwt_object object )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cwt_free`](../math.lm2#L38296):**
 
 ```lm2
-math\transform\wavelib\cwt_free(object := input_object)
+math\transform\wavelib\cwt_free(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,13 +97,13 @@ math\transform\wavelib\cwt_free(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `const char *` | Параметр исходного C-объявления. |
-| `param` | `double` | Параметр исходного C-объявления. |
-| `siglength` | `int` | Параметр исходного C-объявления. |
-| `dt` | `double` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
+| `wave` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `param` | `double` | — |
+| `siglength` | `int` | — |
+| `dt` | `double` | — |
+| `J` | `int` | — |
 
 ```c
 cwt_object cwt_init ( const char * wave , double param , int siglength , double dt , int J )
@@ -109,10 +111,10 @@ cwt_object cwt_init ( const char * wave , double param , int siglength , double 
 
 **Native result:** `cwt_object`.
 
-**Форма вызова:**
+**Форма вызова [`cwt_init`](../math.lm2#L38526):**
 
 ```lm2
-math\transform\wavelib\cwt_init(wave := input_wave; param := input_param; siglength := input_siglength; dt := input_dt; J := input_J)
+math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,9 +129,9 @@ math\transform\wavelib\cwt_init(wave := input_wave; param := input_param; siglen
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | Параметр исходного C-объявления. |
+| `wt` | `c.cwt_object` | — |
 
 ```c
 void cwt_summary ( cwt_object wt )
@@ -137,10 +139,10 @@ void cwt_summary ( cwt_object wt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cwt_summary`](../math.lm2#L38304):**
 
 ```lm2
-math\transform\wavelib\cwt_summary(wt := input_wt)
+math\transform\wavelib\cwt_summary(input_wt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,11 +157,11 @@ math\transform\wavelib\cwt_summary(wt := input_wt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | Параметр исходного C-объявления. |
-| `signal` | `double *` | Параметр исходного C-объявления. |
-| `denoised` | `double *` | Параметр исходного C-объявления. |
+| `obj` | `c.denoise_object` | — |
+| `signal` | `@double` | — |
+| `denoised` | `@double` | — |
 
 ```c
 void denoise ( denoise_object obj , double * signal , double * denoised )
@@ -167,7 +169,7 @@ void denoise ( denoise_object obj , double * signal , double * denoised )
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `denoise`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:37](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L37)
 
@@ -179,9 +181,9 @@ void denoise ( denoise_object obj , double * signal , double * denoised )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `denoise_object` | Параметр исходного C-объявления. |
+| `object` | `c.denoise_object` | — |
 
 ```c
 void denoise_free ( denoise_object object )
@@ -189,7 +191,7 @@ void denoise_free ( denoise_object object )
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `denoise_free`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:47](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L47)
 
@@ -201,11 +203,11 @@ void denoise_free ( denoise_object object )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
-| `wname` | `const char *` | Параметр исходного C-объявления. |
+| `length` | `int` | — |
+| `J` | `int` | — |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 denoise_object denoise_init ( int length , int J , const char * wname )
@@ -213,7 +215,7 @@ denoise_object denoise_init ( int length , int J , const char * wname )
 
 **Native result:** `denoise_object`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `denoise_init`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:15](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L15)
 
@@ -225,11 +227,11 @@ denoise_object denoise_init ( int length , int J , const char * wname )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `double *` | Параметр исходного C-объявления. |
-| `row` | `int` | Параметр исходного C-объявления. |
-| `col` | `int` | Параметр исходного C-объявления. |
+| `A` | `@double` | — |
+| `row` | `int` | — |
+| `col` | `int` | — |
 
 ```c
 void dispWT2Coeffs ( double * A , int row , int col )
@@ -237,10 +239,10 @@ void dispWT2Coeffs ( double * A , int row , int col )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dispWT2Coeffs`](../math.lm2#L38907):**
 
 ```lm2
-math\transform\wavelib\dispWT2Coeffs(A := input_A; row := input_row; col := input_col)
+math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +257,10 @@ math\transform\wavelib\dispWT2Coeffs(A := input_A; row := input_row; col := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | Параметр исходного C-объявления. |
-| `inp` | `const double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wpt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void dwpt ( wpt_object wt , const double * inp )
@@ -266,10 +268,10 @@ void dwpt ( wpt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dwpt`](../math.lm2#L38622):**
 
 ```lm2
-math\transform\wavelib\dwpt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\dwpt(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,10 +286,10 @@ math\transform\wavelib\dwpt(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `inp` | `const double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void dwt ( wt_object wt , const double * inp )
@@ -295,10 +297,10 @@ void dwt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dwt`](../math.lm2#L38781):**
 
 ```lm2
-math\transform\wavelib\dwt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\dwt(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,10 +315,10 @@ math\transform\wavelib\dwt(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
-| `inp` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
+| `inp` | `@double` | — |
 
 ```c
 double * dwt2 ( wt2_object wt , double * inp )
@@ -324,10 +326,10 @@ double * dwt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Форма вызова:**
+**Форма вызова [`dwt2`](../math.lm2#L38685):**
 
 ```lm2
-math\transform\wavelib\dwt2(wt := input_wt; inp := input_inp)
+math\transform\wavelib\dwt2(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -342,10 +344,10 @@ math\transform\wavelib\dwt2(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `sgn` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `sgn` | `int` | — |
 
 ```c
 fft_object fft_init ( int N , int sgn )
@@ -358,10 +360,10 @@ hsfft.c
 
 **Native result:** `fft_object`.
 
-**Форма вызова:**
+**Форма вызова [`fft_init`](../math.lm2#L38429):**
 
 ```lm2
-math\transform\wavelib\fft_init(N := input_N; sgn := input_sgn)
+math\transform\wavelib\fft_init(input_N input_sgn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -374,10 +376,10 @@ math\transform\wavelib\fft_init(N := input_N; sgn := input_sgn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `sgn` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `sgn` | `int` | — |
 
 ```c
 fft_real_object fft_real_init ( int N , int sgn )
@@ -390,10 +392,10 @@ fft_real_object fft_real_init ( int N , int sgn )
 
 **Native result:** `fft_real_object`.
 
-**Форма вызова:**
+**Форма вызова [`fft_real_init`](../math.lm2#L38441):**
 
 ```lm2
-math\transform\wavelib\fft_real_init(N := input_N; sgn := input_sgn)
+math\transform\wavelib\fft_real_init(input_N input_sgn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,9 +408,9 @@ math\transform\wavelib\fft_real_init(N := input_N; sgn := input_sgn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
 
 ```c
 int getCWTScaleLength ( int N )
@@ -424,10 +426,10 @@ math\transform\wavelib\getCWTScaleLength(8)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`getCWTScaleLength`](../math.lm2#L38406):**
 
 ```lm2
-math\transform\wavelib\getCWTScaleLength(N := input_N)
+math\transform\wavelib\getCWTScaleLength(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -442,13 +444,13 @@ math\transform\wavelib\getCWTScaleLength(N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | Параметр исходного C-объявления. |
-| `X` | `int` | Параметр исходного C-объявления. |
-| `Y` | `int` | Параметр исходного C-объявления. |
-| `coeffs` | `double *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `wt` | `c.wpt_object` | — |
+| `X` | `int` | — |
+| `Y` | `int` | — |
+| `coeffs` | `@double` | — |
+| `N` | `int` | — |
 
 ```c
 void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
@@ -456,10 +458,10 @@ void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`getDWPTCoeffs`](../math.lm2#L38651):**
 
 ```lm2
-math\transform\wavelib\getDWPTCoeffs(wt := input_wt; X := input_X; Y := input_Y; coeffs := input_coeffs; N := input_N)
+math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,10 +476,10 @@ math\transform\wavelib\getDWPTCoeffs(wt := input_wt; X := input_X; Y := input_Y;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | Параметр исходного C-объявления. |
-| `X` | `int` | Параметр исходного C-объявления. |
+| `wt` | `c.wpt_object` | — |
+| `X` | `int` | — |
 
 ```c
 int getDWPTNodelength ( wpt_object wt , int X )
@@ -485,10 +487,10 @@ int getDWPTNodelength ( wpt_object wt , int X )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`getDWPTNodelength`](../math.lm2#L38634):**
 
 ```lm2
-math\transform\wavelib\getDWPTNodelength(wt := input_wt; X := input_X)
+math\transform\wavelib\getDWPTNodelength(input_wt input_X)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,19 +505,19 @@ math\transform\wavelib\getDWPTNodelength(wt := input_wt; X := input_X)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `coeff` | `double *` | Параметр исходного C-объявления. |
-| `length` | `int *` | Параметр исходного C-объявления. |
-| `ctype` | `const char *` | Параметр исходного C-объявления. |
-| `ext` | `const char *` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
-| `lpr` | `double *` | Параметр исходного C-объявления. |
-| `hpr` | `double *` | Параметр исходного C-объявления. |
-| `lf` | `int` | Параметр исходного C-объявления. |
-| `siglength` | `int` | Параметр исходного C-объявления. |
-| `reccoeff` | `double *` | Параметр исходного C-объявления. |
+| `coeff` | `@double` | — |
+| `length` | `@int` | — |
+| `ctype` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `level` | `int` | — |
+| `J` | `int` | — |
+| `lpr` | `@double` | — |
+| `hpr` | `@double` | — |
+| `lf` | `int` | — |
+| `siglength` | `int` | — |
+| `reccoeff` | `@double` | — |
 
 ```c
 void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const char * ext , int level , int J , double * lpr , double * hpr , int lf , int siglength , double * reccoeff )
@@ -523,7 +525,7 @@ void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `getDWTRecCoeff`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:49](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L49)
 
@@ -535,10 +537,10 @@ void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `wavecoeffs` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `wavecoeffs` | `@double` | — |
 
 ```c
 double * getDWTmra ( wt_object wt , double * wavecoeffs )
@@ -546,10 +548,10 @@ double * getDWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Форма вызова:**
+**Форма вызова [`getDWTmra`](../math.lm2#L38831):**
 
 ```lm2
-math\transform\wavelib\getDWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,10 +566,10 @@ math\transform\wavelib\getDWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `wavecoeffs` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `wavecoeffs` | `@double` | — |
 
 ```c
 double * getMODWTmra ( wt_object wt , double * wavecoeffs )
@@ -575,10 +577,10 @@ double * getMODWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Форма вызова:**
+**Форма вызова [`getMODWTmra`](../math.lm2#L38837):**
 
 ```lm2
-math\transform\wavelib\getMODWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -593,10 +595,10 @@ math\transform\wavelib\getMODWTmra(wt := input_wt; wavecoeffs := input_wavecoeff
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `wavecoeffs` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `wavecoeffs` | `@double` | — |
 
 ```c
 double * getSWTmra ( wt_object wt , double * wavecoeffs )
@@ -604,10 +606,10 @@ double * getSWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Форма вызова:**
+**Форма вызова [`getSWTmra`](../math.lm2#L38843):**
 
 ```lm2
-math\transform\wavelib\getSWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,14 +624,14 @@ math\transform\wavelib\getSWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
-| `wcoeffs` | `double *` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `type` | `char *` | Параметр исходного C-объявления. |
-| `rows` | `int *` | Параметр исходного C-объявления. |
-| `cols` | `int *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
+| `wcoeffs` | `@double` | — |
+| `level` | `int` | — |
+| `type` | `@char` | — |
+| `rows` | `@int` | — |
+| `cols` | `@int` | — |
 
 ```c
 double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * type , int * rows , int * cols )
@@ -637,10 +639,10 @@ double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * ty
 
 **Native result:** `double *`.
 
-**Форма вызова:**
+**Форма вызова [`getWT2Coeffs`](../math.lm2#L38717):**
 
 ```lm2
-math\transform\wavelib\getWT2Coeffs(wt := input_wt; wcoeffs := input_wcoeffs; level := input_level; type := input_type; rows := input_rows; cols := input_cols)
+math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,13 +657,13 @@ math\transform\wavelib\getWT2Coeffs(wt := input_wt; wcoeffs := input_wcoeffs; le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | Параметр исходного C-объявления. |
-| `X` | `int` | Параметр исходного C-объявления. |
-| `Y` | `int` | Параметр исходного C-объявления. |
-| `coeffs` | `double *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `wt` | `c.wtree_object` | — |
+| `X` | `int` | — |
+| `Y` | `int` | — |
+| `coeffs` | `@double` | — |
+| `N` | `int` | — |
 
 ```c
 void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N )
@@ -669,10 +671,10 @@ void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`getWTREECoeffs`](../math.lm2#L38894):**
 
 ```lm2
-math\transform\wavelib\getWTREECoeffs(wt := input_wt; X := input_X; Y := input_Y; coeffs := input_coeffs; N := input_N)
+math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,10 +689,10 @@ math\transform\wavelib\getWTREECoeffs(wt := input_wt; X := input_X; Y := input_Y
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | Параметр исходного C-объявления. |
-| `X` | `int` | Параметр исходного C-объявления. |
+| `wt` | `c.wtree_object` | — |
+| `X` | `int` | — |
 
 ```c
 int getWTREENodelength ( wtree_object wt , int X )
@@ -698,10 +700,10 @@ int getWTREENodelength ( wtree_object wt , int X )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`getWTREENodelength`](../math.lm2#L38877):**
 
 ```lm2
-math\transform\wavelib\getWTREENodelength(wt := input_wt; X := input_X)
+math\transform\wavelib\getWTREENodelength(input_wt input_X)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -716,10 +718,10 @@ math\transform\wavelib\getWTREENodelength(wt := input_wt; X := input_X)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | Параметр исходного C-объявления. |
-| `cwtop` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.cwt_object` | — |
+| `cwtop` | `@double` | — |
 
 ```c
 void icwt ( cwt_object wt , double * cwtop )
@@ -727,10 +729,10 @@ void icwt ( cwt_object wt , double * cwtop )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`icwt`](../math.lm2#L38508):**
 
 ```lm2
-math\transform\wavelib\icwt(wt := input_wt; cwtop := input_cwtop)
+math\transform\wavelib\icwt(input_wt input_cwtop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -745,10 +747,10 @@ math\transform\wavelib\icwt(wt := input_wt; cwtop := input_cwtop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | Параметр исходного C-объявления. |
-| `dwtop` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wpt_object` | — |
+| `dwtop` | `@double` | — |
 
 ```c
 void idwpt ( wpt_object wt , double * dwtop )
@@ -756,10 +758,10 @@ void idwpt ( wpt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`idwpt`](../math.lm2#L38662):**
 
 ```lm2
-math\transform\wavelib\idwpt(wt := input_wt; dwtop := input_dwtop)
+math\transform\wavelib\idwpt(input_wt input_dwtop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -774,10 +776,10 @@ math\transform\wavelib\idwpt(wt := input_wt; dwtop := input_dwtop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `dwtop` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `dwtop` | `@double` | — |
 
 ```c
 void idwt ( wt_object wt , double * dwtop )
@@ -785,10 +787,10 @@ void idwt ( wt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`idwt`](../math.lm2#L38804):**
 
 ```lm2
-math\transform\wavelib\idwt(wt := input_wt; dwtop := input_dwtop)
+math\transform\wavelib\idwt(input_wt input_dwtop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,11 +805,11 @@ math\transform\wavelib\idwt(wt := input_wt; dwtop := input_dwtop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
-| `wavecoeff` | `double *` | Параметр исходного C-объявления. |
-| `oup` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
+| `wavecoeff` | `@double` | — |
+| `oup` | `@double` | — |
 
 ```c
 void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
@@ -815,10 +817,10 @@ void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`idwt2`](../math.lm2#L38730):**
 
 ```lm2
-math\transform\wavelib\idwt2(wt := input_wt; wavecoeff := input_wavecoeff; oup := input_oup)
+math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,10 +835,10 @@ math\transform\wavelib\idwt2(wt := input_wt; wavecoeff := input_wavecoeff; oup :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `dwtop` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `dwtop` | `@double` | — |
 
 ```c
 void imodwt ( wt_object wt , double * dwtop )
@@ -844,10 +846,10 @@ void imodwt ( wt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`imodwt`](../math.lm2#L38810):**
 
 ```lm2
-math\transform\wavelib\imodwt(wt := input_wt; dwtop := input_dwtop)
+math\transform\wavelib\imodwt(input_wt input_dwtop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -862,11 +864,11 @@ math\transform\wavelib\imodwt(wt := input_wt; dwtop := input_dwtop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
-| `wavecoeff` | `double *` | Параметр исходного C-объявления. |
-| `oup` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
+| `wavecoeff` | `@double` | — |
+| `oup` | `@double` | — |
 
 ```c
 void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
@@ -874,10 +876,10 @@ void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`imodwt2`](../math.lm2#L38737):**
 
 ```lm2
-math\transform\wavelib\imodwt2(wt := input_wt; wavecoeff := input_wavecoeff; oup := input_oup)
+math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -892,10 +894,10 @@ math\transform\wavelib\imodwt2(wt := input_wt; wavecoeff := input_wavecoeff; oup
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `swtop` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `swtop` | `@double` | — |
 
 ```c
 void iswt ( wt_object wt , double * swtop )
@@ -903,10 +905,10 @@ void iswt ( wt_object wt , double * swtop )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`iswt`](../math.lm2#L38820):**
 
 ```lm2
-math\transform\wavelib\iswt(wt := input_wt; swtop := input_swtop)
+math\transform\wavelib\iswt(input_wt input_swtop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -921,11 +923,11 @@ math\transform\wavelib\iswt(wt := input_wt; swtop := input_swtop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
-| `wavecoeffs` | `double *` | Параметр исходного C-объявления. |
-| `oup` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
+| `wavecoeffs` | `@double` | — |
+| `oup` | `@double` | — |
 
 ```c
 void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
@@ -933,10 +935,10 @@ void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`iswt2`](../math.lm2#L38749):**
 
 ```lm2
-math\transform\wavelib\iswt2(wt := input_wt; wavecoeffs := input_wavecoeffs; oup := input_oup)
+math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -951,10 +953,10 @@ math\transform\wavelib\iswt2(wt := input_wt; wavecoeffs := input_wavecoeffs; oup
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `x` | `@double` | — |
+| `N` | `int` | — |
 
 ```c
 double mad ( double * x , int N )
@@ -962,7 +964,7 @@ double mad ( double * x , int N )
 
 **Native result:** `double`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `mad`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:52](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L52)
 
@@ -974,10 +976,10 @@ double mad ( double * x , int N )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `inp` | `const double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void modwt ( wt_object wt , const double * inp )
@@ -985,10 +987,10 @@ void modwt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`modwt`](../math.lm2#L38787):**
 
 ```lm2
-math\transform\wavelib\modwt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\modwt(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,10 +1005,10 @@ math\transform\wavelib\modwt(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
-| `inp` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
+| `inp` | `@double` | — |
 
 ```c
 double * modwt2 ( wt2_object wt , double * inp )
@@ -1014,10 +1016,10 @@ double * modwt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Форма вызова:**
+**Форма вызова [`modwt2`](../math.lm2#L38691):**
 
 ```lm2
-math\transform\wavelib\modwt2(wt := input_wt; inp := input_inp)
+math\transform\wavelib\modwt2(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,16 +1034,16 @@ math\transform\wavelib\modwt2(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signal` | `double *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
-| `wname` | `const char *` | Параметр исходного C-объявления. |
-| `cmethod` | `const char *` | Параметр исходного C-объявления. |
-| `ext` | `const char *` | Параметр исходного C-объявления. |
-| `thresh` | `const char *` | Параметр исходного C-объявления. |
-| `denoised` | `double *` | Параметр исходного C-объявления. |
+| `signal` | `@double` | — |
+| `N` | `int` | — |
+| `J` | `int` | — |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `cmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `denoised` | `@double` | — |
 
 ```c
 void modwtshrink ( double * signal , int N , int J , const char * wname , const char * cmethod , const char * ext , const char * thresh , double * denoised )
@@ -1049,7 +1051,7 @@ void modwtshrink ( double * signal , int N , int J , const char * wname , const 
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `modwtshrink`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:35](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L35)
 
@@ -1061,10 +1063,10 @@ void modwtshrink ( double * signal , int N , int J , const char * wname , const 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | Параметр исходного C-объявления. |
-| `pad` | `int` | Параметр исходного C-объявления. |
+| `wt` | `c.cwt_object` | — |
+| `pad` | `int` | — |
 
 ```c
 void setCWTPadding ( cwt_object wt , int pad )
@@ -1072,10 +1074,10 @@ void setCWTPadding ( cwt_object wt , int pad )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setCWTPadding`](../math.lm2#L38497):**
 
 ```lm2
-math\transform\wavelib\setCWTPadding(wt := input_wt; pad := input_pad)
+math\transform\wavelib\setCWTPadding(input_wt input_pad)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1090,13 +1092,13 @@ math\transform\wavelib\setCWTPadding(wt := input_wt; pad := input_pad)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | Параметр исходного C-объявления. |
-| `scale` | `const double *` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
-| `s0` | `double` | Параметр исходного C-объявления. |
-| `dj` | `double` | Параметр исходного C-объявления. |
+| `wt` | `c.cwt_object` | — |
+| `scale` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `J` | `int` | — |
+| `s0` | `double` | — |
+| `dj` | `double` | — |
 
 ```c
 void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s0 , double dj )
@@ -1104,10 +1106,10 @@ void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setCWTScaleVector`](../math.lm2#L38469):**
 
 ```lm2
-math\transform\wavelib\setCWTScaleVector(wt := input_wt; scale := input_scale; J := input_J; s0 := input_s0; dj := input_dj)
+math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1122,13 +1124,13 @@ math\transform\wavelib\setCWTScaleVector(wt := input_wt; scale := input_scale; J
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `cwt_object` | Параметр исходного C-объявления. |
-| `s0` | `double` | Параметр исходного C-объявления. |
-| `dj` | `double` | Параметр исходного C-объявления. |
-| `type` | `const char *` | Параметр исходного C-объявления. |
-| `power` | `int` | Параметр исходного C-объявления. |
+| `wt` | `c.cwt_object` | — |
+| `s0` | `double` | — |
+| `dj` | `double` | — |
+| `type` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `power` | `int` | — |
 
 ```c
 void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , int power )
@@ -1136,10 +1138,10 @@ void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setCWTScales`](../math.lm2#L38486):**
 
 ```lm2
-math\transform\wavelib\setCWTScales(wt := input_wt; s0 := input_s0; dj := input_dj; type := input_type; power := input_power)
+math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1154,11 +1156,11 @@ math\transform\wavelib\setCWTScales(wt := input_wt; s0 := input_s0; dj := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | Параметр исходного C-объявления. |
-| `entropy` | `const char *` | Параметр исходного C-объявления. |
-| `eparam` | `double` | Параметр исходного C-объявления. |
+| `wt` | `c.wpt_object` | — |
+| `entropy` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `eparam` | `double` | — |
 
 ```c
 void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
@@ -1166,10 +1168,10 @@ void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setDWPTEntropy`](../math.lm2#L38611):**
 
 ```lm2
-math\transform\wavelib\setDWPTEntropy(wt := input_wt; entropy := input_entropy; eparam := input_eparam)
+math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1184,10 +1186,10 @@ math\transform\wavelib\setDWPTEntropy(wt := input_wt; entropy := input_entropy; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | Параметр исходного C-объявления. |
-| `extension` | `const char *` | Параметр исходного C-объявления. |
+| `wt` | `c.wpt_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDWPTExtension ( wpt_object wt , const char * extension )
@@ -1195,10 +1197,10 @@ void setDWPTExtension ( wpt_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setDWPTExtension`](../math.lm2#L38598):**
 
 ```lm2
-math\transform\wavelib\setDWPTExtension(wt := input_wt; extension := input_extension)
+math\transform\wavelib\setDWPTExtension(input_wt input_extension)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1213,10 +1215,10 @@ math\transform\wavelib\setDWPTExtension(wt := input_wt; extension := input_exten
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
-| `extension` | `const char *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDWT2Extension ( wt2_object wt , const char * extension )
@@ -1224,10 +1226,10 @@ void setDWT2Extension ( wt2_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setDWT2Extension`](../math.lm2#L38673):**
 
 ```lm2
-math\transform\wavelib\setDWT2Extension(wt := input_wt; extension := input_extension)
+math\transform\wavelib\setDWT2Extension(input_wt input_extension)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1242,10 +1244,10 @@ math\transform\wavelib\setDWT2Extension(wt := input_wt; extension := input_exten
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `extension` | `const char *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDWTExtension ( wt_object wt , const char * extension )
@@ -1253,10 +1255,10 @@ void setDWTExtension ( wt_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setDWTExtension`](../math.lm2#L38770):**
 
 ```lm2
-math\transform\wavelib\setDWTExtension(wt := input_wt; extension := input_extension)
+math\transform\wavelib\setDWTExtension(input_wt input_extension)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1271,10 +1273,10 @@ math\transform\wavelib\setDWTExtension(wt := input_wt; extension := input_extens
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | Параметр исходного C-объявления. |
-| `dmethod` | `const char *` | Параметр исходного C-объявления. |
+| `obj` | `c.denoise_object` | — |
+| `dmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDenoiseMethod ( denoise_object obj , const char * dmethod )
@@ -1282,7 +1284,7 @@ void setDenoiseMethod ( denoise_object obj , const char * dmethod )
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `setDenoiseMethod`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:39](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L39)
 
@@ -1294,11 +1296,11 @@ void setDenoiseMethod ( denoise_object obj , const char * dmethod )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | Параметр исходного C-объявления. |
-| `thresh` | `const char *` | Параметр исходного C-объявления. |
-| `level` | `const char *` | Параметр исходного C-объявления. |
+| `obj` | `c.denoise_object` | — |
+| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDenoiseParameters ( denoise_object obj , const char * thresh , const char * level )
@@ -1306,7 +1308,7 @@ void setDenoiseParameters ( denoise_object obj , const char * thresh , const cha
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `setDenoiseParameters`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:45](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L45)
 
@@ -1318,10 +1320,10 @@ void setDenoiseParameters ( denoise_object obj , const char * thresh , const cha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | Параметр исходного C-объявления. |
-| `extension` | `const char *` | Параметр исходного C-объявления. |
+| `obj` | `c.denoise_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDenoiseWTExtension ( denoise_object obj , const char * extension )
@@ -1329,7 +1331,7 @@ void setDenoiseWTExtension ( denoise_object obj , const char * extension )
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `setDenoiseWTExtension`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:43](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L43)
 
@@ -1341,10 +1343,10 @@ void setDenoiseWTExtension ( denoise_object obj , const char * extension )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `denoise_object` | Параметр исходного C-объявления. |
-| `wmethod` | `const char *` | Параметр исходного C-объявления. |
+| `obj` | `c.denoise_object` | — |
+| `wmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
@@ -1352,7 +1354,7 @@ void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `setDenoiseWTMethod`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:41](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L41)
 
@@ -1364,10 +1366,10 @@ void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `cmethod` | `const char *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `cmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setWTConv ( wt_object wt , const char * cmethod )
@@ -1375,10 +1377,10 @@ void setWTConv ( wt_object wt , const char * cmethod )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setWTConv`](../math.lm2#L38760):**
 
 ```lm2
-math\transform\wavelib\setWTConv(wt := input_wt; cmethod := input_cmethod)
+math\transform\wavelib\setWTConv(input_wt input_cmethod)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,10 +1395,10 @@ math\transform\wavelib\setWTConv(wt := input_wt; cmethod := input_cmethod)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | Параметр исходного C-объявления. |
-| `extension` | `const char *` | Параметр исходного C-объявления. |
+| `wt` | `c.wtree_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setWTREEExtension ( wtree_object wt , const char * extension )
@@ -1404,10 +1406,10 @@ void setWTREEExtension ( wtree_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`setWTREEExtension`](../math.lm2#L38854):**
 
 ```lm2
-math\transform\wavelib\setWTREEExtension(wt := input_wt; extension := input_extension)
+math\transform\wavelib\setWTREEExtension(input_wt input_extension)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1422,17 +1424,17 @@ math\transform\wavelib\setWTREEExtension(wt := input_wt; extension := input_exte
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signal` | `double *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
-| `wname` | `const char *` | Параметр исходного C-объявления. |
-| `method` | `const char *` | Параметр исходного C-объявления. |
-| `ext` | `const char *` | Параметр исходного C-объявления. |
-| `thresh` | `const char *` | Параметр исходного C-объявления. |
-| `level` | `const char *` | Параметр исходного C-объявления. |
-| `denoised` | `double *` | Параметр исходного C-объявления. |
+| `signal` | `@double` | — |
+| `N` | `int` | — |
+| `J` | `int` | — |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `denoised` | `@double` | — |
 
 ```c
 void sureshrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
@@ -1440,7 +1442,7 @@ void sureshrink ( double * signal , int N , int J , const char * wname , const c
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `sureshrink`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:33](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L33)
 
@@ -1452,10 +1454,10 @@ void sureshrink ( double * signal , int N , int J , const char * wname , const c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
-| `inp` | `const double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void swt ( wt_object wt , const double * inp )
@@ -1463,10 +1465,10 @@ void swt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`swt`](../math.lm2#L38793):**
 
 ```lm2
-math\transform\wavelib\swt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\swt(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1481,10 +1483,10 @@ math\transform\wavelib\swt(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
-| `inp` | `double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
+| `inp` | `@double` | — |
 
 ```c
 double * swt2 ( wt2_object wt , double * inp )
@@ -1492,10 +1494,10 @@ double * swt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Форма вызова:**
+**Форма вызова [`swt2`](../math.lm2#L38697):**
 
 ```lm2
-math\transform\wavelib\swt2(wt := input_wt; inp := input_inp)
+math\transform\wavelib\swt2(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1510,17 +1512,17 @@ math\transform\wavelib\swt2(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signal` | `double *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
-| `wname` | `const char *` | Параметр исходного C-объявления. |
-| `method` | `const char *` | Параметр исходного C-объявления. |
-| `ext` | `const char *` | Параметр исходного C-объявления. |
-| `thresh` | `const char *` | Параметр исходного C-объявления. |
-| `level` | `const char *` | Параметр исходного C-объявления. |
-| `denoised` | `double *` | Параметр исходного C-объявления. |
+| `signal` | `@double` | — |
+| `N` | `int` | — |
+| `J` | `int` | — |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `denoised` | `@double` | — |
 
 ```c
 void visushrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
@@ -1528,7 +1530,7 @@ void visushrink ( double * signal , int N , int J , const char * wname , const c
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `visushrink`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [wauxlib.h:31](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L31)
 
@@ -1540,9 +1542,9 @@ void visushrink ( double * signal , int N , int J , const char * wname , const c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `wave_object` | Параметр исходного C-объявления. |
+| `object` | `c.wave_object` | — |
 
 ```c
 void wave_free ( wave_object object )
@@ -1550,10 +1552,10 @@ void wave_free ( wave_object object )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wave_free`](../math.lm2#L38331):**
 
 ```lm2
-math\transform\wavelib\wave_free(object := input_object)
+math\transform\wavelib\wave_free(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,9 +1570,9 @@ math\transform\wavelib\wave_free(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wname` | `const char *` | Параметр исходного C-объявления. |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 wave_object wave_init ( const char * wname )
@@ -1578,10 +1580,10 @@ wave_object wave_init ( const char * wname )
 
 **Native result:** `wave_object`.
 
-**Форма вызова:**
+**Форма вызова [`wave_init`](../math.lm2#L38314):**
 
 ```lm2
-math\transform\wavelib\wave_init(wname := input_wname)
+math\transform\wavelib\wave_init(input_wname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1596,9 +1598,9 @@ math\transform\wavelib\wave_init(wname := input_wname)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `wave_object` | Параметр исходного C-объявления. |
+| `obj` | `c.wave_object` | — |
 
 ```c
 void wave_summary ( wave_object obj )
@@ -1606,10 +1608,10 @@ void wave_summary ( wave_object obj )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wave_summary`](../math.lm2#L38323):**
 
 ```lm2
-math\transform\wavelib\wave_summary(obj := input_obj)
+math\transform\wavelib\wave_summary(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1624,9 +1626,9 @@ math\transform\wavelib\wave_summary(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `wpt_object` | Параметр исходного C-объявления. |
+| `object` | `c.wpt_object` | — |
 
 ```c
 void wpt_free ( wpt_object object )
@@ -1634,10 +1636,10 @@ void wpt_free ( wpt_object object )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wpt_free`](../math.lm2#L38340):**
 
 ```lm2
-math\transform\wavelib\wpt_free(object := input_object)
+math\transform\wavelib\wpt_free(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1652,11 +1654,11 @@ math\transform\wavelib\wpt_free(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `wave_object` | Параметр исходного C-объявления. |
-| `siglength` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
+| `wave` | `c.wave_object` | — |
+| `siglength` | `int` | — |
+| `J` | `int` | — |
 
 ```c
 wpt_object wpt_init ( wave_object wave , int siglength , int J )
@@ -1664,10 +1666,10 @@ wpt_object wpt_init ( wave_object wave , int siglength , int J )
 
 **Native result:** `wpt_object`.
 
-**Форма вызова:**
+**Форма вызова [`wpt_init`](../math.lm2#L38574):**
 
 ```lm2
-math\transform\wavelib\wpt_init(wave := input_wave; siglength := input_siglength; J := input_J)
+math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1682,9 +1684,9 @@ math\transform\wavelib\wpt_init(wave := input_wave; siglength := input_siglength
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wpt_object` | Параметр исходного C-объявления. |
+| `wt` | `c.wpt_object` | — |
 
 ```c
 void wpt_summary ( wpt_object wt )
@@ -1692,10 +1694,10 @@ void wpt_summary ( wpt_object wt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wpt_summary`](../math.lm2#L38348):**
 
 ```lm2
-math\transform\wavelib\wpt_summary(wt := input_wt)
+math\transform\wavelib\wpt_summary(input_wt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1710,9 +1712,9 @@ math\transform\wavelib\wpt_summary(wt := input_wt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
 
 ```c
 void wt2_free ( wt2_object wt )
@@ -1720,10 +1722,10 @@ void wt2_free ( wt2_object wt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wt2_free`](../math.lm2#L38357):**
 
 ```lm2
-math\transform\wavelib\wt2_free(wt := input_wt)
+math\transform\wavelib\wt2_free(input_wt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1738,13 +1740,13 @@ math\transform\wavelib\wt2_free(wt := input_wt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `wave_object` | Параметр исходного C-объявления. |
-| `method` | `const char *` | Параметр исходного C-объявления. |
-| `rows` | `int` | Параметр исходного C-объявления. |
-| `cols` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
+| `wave` | `c.wave_object` | — |
+| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
+| `J` | `int` | — |
 
 ```c
 wt2_object wt2_init ( wave_object wave , const char * method , int rows , int cols , int J )
@@ -1752,10 +1754,10 @@ wt2_object wt2_init ( wave_object wave , const char * method , int rows , int co
 
 **Native result:** `wt2_object`.
 
-**Форма вызова:**
+**Форма вызова [`wt2_init`](../math.lm2#L38560):**
 
 ```lm2
-math\transform\wavelib\wt2_init(wave := input_wave; method := input_method; rows := input_rows; cols := input_cols; J := input_J)
+math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1770,9 +1772,9 @@ math\transform\wavelib\wt2_init(wave := input_wave; method := input_method; rows
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt2_object` | Параметр исходного C-объявления. |
+| `wt` | `c.wt2_object` | — |
 
 ```c
 void wt2_summary ( wt2_object wt )
@@ -1780,10 +1782,10 @@ void wt2_summary ( wt2_object wt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wt2_summary`](../math.lm2#L38362):**
 
 ```lm2
-math\transform\wavelib\wt2_summary(wt := input_wt)
+math\transform\wavelib\wt2_summary(input_wt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1798,9 +1800,9 @@ math\transform\wavelib\wt2_summary(wt := input_wt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `wt_object` | Параметр исходного C-объявления. |
+| `object` | `c.wt_object` | — |
 
 ```c
 void wt_free ( wt_object object )
@@ -1808,10 +1810,10 @@ void wt_free ( wt_object object )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wt_free`](../math.lm2#L38371):**
 
 ```lm2
-math\transform\wavelib\wt_free(object := input_object)
+math\transform\wavelib\wt_free(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1826,12 +1828,12 @@ math\transform\wavelib\wt_free(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `wave_object` | Параметр исходного C-объявления. |
-| `method` | `const char *` | Параметр исходного C-объявления. |
-| `siglength` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
+| `wave` | `c.wave_object` | — |
+| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `siglength` | `int` | — |
+| `J` | `int` | — |
 
 ```c
 wt_object wt_init ( wave_object wave , const char * method , int siglength , int J )
@@ -1839,10 +1841,10 @@ wt_object wt_init ( wave_object wave , const char * method , int siglength , int
 
 **Native result:** `wt_object`.
 
-**Форма вызова:**
+**Форма вызова [`wt_init`](../math.lm2#L38542):**
 
 ```lm2
-math\transform\wavelib\wt_init(wave := input_wave; method := input_method; siglength := input_siglength; J := input_J)
+math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1857,9 +1859,9 @@ math\transform\wavelib\wt_init(wave := input_wave; method := input_method; sigle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wt_object` | Параметр исходного C-объявления. |
+| `wt` | `c.wt_object` | — |
 
 ```c
 void wt_summary ( wt_object wt )
@@ -1867,10 +1869,10 @@ void wt_summary ( wt_object wt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wt_summary`](../math.lm2#L38379):**
 
 ```lm2
-math\transform\wavelib\wt_summary(wt := input_wt)
+math\transform\wavelib\wt_summary(input_wt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1885,10 +1887,10 @@ math\transform\wavelib\wt_summary(wt := input_wt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | Параметр исходного C-объявления. |
-| `inp` | `const double *` | Параметр исходного C-объявления. |
+| `wt` | `c.wtree_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void wtree ( wtree_object wt , const double * inp )
@@ -1896,10 +1898,10 @@ void wtree ( wtree_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wtree`](../math.lm2#L38865):**
 
 ```lm2
-math\transform\wavelib\wtree(wt := input_wt; inp := input_inp)
+math\transform\wavelib\wtree(input_wt input_inp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1914,9 +1916,9 @@ math\transform\wavelib\wtree(wt := input_wt; inp := input_inp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `wtree_object` | Параметр исходного C-объявления. |
+| `object` | `c.wtree_object` | — |
 
 ```c
 void wtree_free ( wtree_object object )
@@ -1924,10 +1926,10 @@ void wtree_free ( wtree_object object )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wtree_free`](../math.lm2#L38388):**
 
 ```lm2
-math\transform\wavelib\wtree_free(object := input_object)
+math\transform\wavelib\wtree_free(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1942,11 +1944,11 @@ math\transform\wavelib\wtree_free(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `wave_object` | Параметр исходного C-объявления. |
-| `siglength` | `int` | Параметр исходного C-объявления. |
-| `J` | `int` | Параметр исходного C-объявления. |
+| `wave` | `c.wave_object` | — |
+| `siglength` | `int` | — |
+| `J` | `int` | — |
 
 ```c
 wtree_object wtree_init ( wave_object wave , int siglength , int J )
@@ -1954,10 +1956,10 @@ wtree_object wtree_init ( wave_object wave , int siglength , int J )
 
 **Native result:** `wtree_object`.
 
-**Форма вызова:**
+**Форма вызова [`wtree_init`](../math.lm2#L38587):**
 
 ```lm2
-math\transform\wavelib\wtree_init(wave := input_wave; siglength := input_siglength; J := input_J)
+math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1972,9 +1974,9 @@ math\transform\wavelib\wtree_init(wave := input_wave; siglength := input_sigleng
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `wtree_object` | Параметр исходного C-объявления. |
+| `wt` | `c.wtree_object` | — |
 
 ```c
 void wtree_summary ( wtree_object wt )
@@ -1982,10 +1984,10 @@ void wtree_summary ( wtree_object wt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`wtree_summary`](../math.lm2#L38396):**
 
 ```lm2
-math\transform\wavelib\wtree_summary(wt := input_wt)
+math\transform\wavelib\wtree_summary(input_wt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

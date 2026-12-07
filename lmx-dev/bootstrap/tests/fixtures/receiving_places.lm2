@@ -58,8 +58,8 @@ probe:
     run:
         int: v 99
         probe\Seen\author_nested := probe\Three\run(1 + (b := 2) + (a := 3) + 5)
-        probe\Seen\author_flat := probe\Three\run(11, b := 2; a := 3)
-        probe\Seen\author_spaced := probe\Three\run(11 b := 2; a := 3)
+        probe\Seen\author_flat := probe\Three\run(11, b := 2, a := 3)
+        probe\Seen\author_spaced := probe\Three\run(11 b := 2 a := 3)
         probe\Seen\norm_six := probe\Ten\run(1 + v := 2 + 3)
         probe\Seen\norm_two := probe\Ten\run(1 + (v := 2) + 3)
         probe\Seen\compound := probe\Ten\run(1 + (v += 1))
@@ -69,9 +69,9 @@ probe:
         probe\Seen\second_reference := chosen(1 + (v += 1))
         probe\Seen\nested := probe\Ten\run(probe\Three\run(1 + (b := 2)) / 100 + (v := 3))
         probe\Seen\filled := probe\Filled\run(1 + (u := 4))
-        probe\Seen\elements := probe\Rows\run(row[0] := 3; 4; row[1] := 5)
-        probe\Seen\through := probe\Pointed\run(\p := 7; 2)
-        probe\Seen\compounded := probe\Ten\run(4; v += 1)
+        probe\Seen\elements := probe\Rows\run(row[0] := 3, 4, row[1] := 5)
+        probe\Seen\through := probe\Pointed\run(\p := 7, 2)
+        probe\Seen\compounded := probe\Ten\run(4, v += 1)
         probe\Seen\listed := probe\Three\run(1, b := 2)
         probe\Seen\compound_field := probe\Three\run(11, b += 2, 1)
         probe\Seen\caller_v := v

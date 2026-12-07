@@ -30,10 +30,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L760)
 
-  **Call shape:**
+  **Call shape [`cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L760):**
 
   ```lm2
-  audio\cute_sound\cs_error_as_string(error := input_error)
+  audio\cute_sound\cs_error_as_string(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,10 +44,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L41234)
 
-  **Call shape:**
+  **Call shape [`ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L41234):**
 
   ```lm2
-  audio\miniaudio\ma_log_callback_init(onLog := input_onLog; pUserData := input_pUserData)
+  audio\miniaudio\ma_log_callback_init(input_onLog input_pUserData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -58,10 +58,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L38465)
 
-  **Call shape:**
+  **Call shape [`ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L38465):**
 
   ```lm2
-  audio\miniaudio\ma_log_init(pAllocationCallbacks := input_pAllocationCallbacks; pLog := input_pLog)
+  audio\miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,10 +74,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Converts a log level to a string.
 
-  **Call shape:**
+  **Call shape [`ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L38361):**
 
   ```lm2
-  audio\miniaudio\ma_log_level_to_string(logLevel := input_logLevel)
+  audio\miniaudio\ma_log_level_to_string(input_logLevel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -88,10 +88,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L43783)
 
-  **Call shape:**
+  **Call shape [`ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L43783):**
 
   ```lm2
-  audio\miniaudio\ma_log_post(pLog := input_pLog; level := input_level; pMessage := input_pMessage)
+  audio\miniaudio\ma_log_post(input_pLog input_level input_pMessage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,7 +102,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_log_postf`](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eacdc321e51c8240)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `ma_log_postf`:** variadic arguments require a finite typed specialization
 
   Source: [miniaudio.h:4588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4588)
 
@@ -110,10 +110,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L43799)
 
-  **Call shape:**
+  **Call shape [`ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L43799):**
 
   ```lm2
-  audio\miniaudio\ma_log_postv(pLog := input_pLog; level := input_level; pFormat := input_pFormat; args := input_args)
+  audio\miniaudio\ma_log_postv(input_pLog input_level input_pFormat input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,10 +124,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L43763)
 
-  **Call shape:**
+  **Call shape [`ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L43763):**
 
   ```lm2
-  audio\miniaudio\ma_log_register_callback(pLog := input_pLog; callback := input_callback)
+  audio\miniaudio\ma_log_register_callback(input_pLog input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,10 +138,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47715)
 
-  **Call shape:**
+  **Call shape [`ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47715):**
 
   ```lm2
-  audio\miniaudio\ma_log_uninit(pLog := input_pLog)
+  audio\miniaudio\ma_log_uninit(input_pLog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,10 +152,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L43769)
 
-  **Call shape:**
+  **Call shape [`ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L43769):**
 
   ```lm2
-  audio\miniaudio\ma_log_unregister_callback(pLog := input_pLog; callback := input_callback)
+  audio\miniaudio\ma_log_unregister_callback(input_pLog input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,10 +168,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Retrieves a human readable description of the given result code.
 
-  **Call shape:**
+  **Call shape [`ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L38247):**
 
   ```lm2
-  audio\miniaudio\ma_result_description(result := input_result)
+  audio\miniaudio\ma_result_description(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +184,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Retrieves the version of miniaudio as separated integers. Each component can be NULL if it's not required.
 
-  **Call shape:**
+  **Call shape [`ma_version`](../../docs/core_catalog/bindings/audio.lm2#L48139):**
 
   ```lm2
-  audio\miniaudio\ma_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+  audio\miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -200,7 +200,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Retrieves the version of miniaudio as a string which can be useful for logging purposes.
 
-  **Call shape:**
+  **Call shape [`ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L47163):**
 
   ```lm2
   audio\miniaudio\ma_version_string()
@@ -224,10 +224,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   play_frequency_in_Hz depends on your audio files, 44100 is typical.
 
-  **Call shape:**
+  **Call shape [`cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1114):**
 
   ```lm2
-  audio\cute_sound\cs_init(play_frequency_in_Hz := input_play_frequency_in_Hz; user_allocator_context := input_user_allocator_context)
+  audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,7 +238,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\cs_shutdown`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_fb6989d73ee1817e)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cs_shutdown`:** C99 f() does not establish the argument contract
 
   Source: [cute_sound.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L205)
 
@@ -257,10 +257,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Setup a callback for whenever the current song finishes playing. This will get called from the mixer thread, which means you'll need to deal with a multithreaded callback if you've spawned a separate mixing thread.
 
-  **Call shape:**
+  **Call shape [`cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1030):**
 
   ```lm2
-  audio\cute_sound\cs_on_music_finished_callback(on_finish := input_on_finish; udata := input_udata)
+  audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,10 +273,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Setup a callback for whenever a sound finishes playing. This will get called from the mixer thread, which means you'll need to deal with a multithreaded callback if you've spawned a separate mixing thread.
 
-  **Call shape:**
+  **Call shape [`cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1017):**
 
   ```lm2
-  audio\cute_sound\cs_on_sound_finished_callback(on_finish := input_on_finish; udata := input_udata)
+  audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,6 +309,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Указанные пользователем звуковые файлы и устройство вывода.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L47629):**
+
+  ```lm2
+  audio\miniaudio\ma_event_init(input_pEvent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:6227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6227) · [miniaudio.h:6230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e02146d541f2a062).
@@ -337,6 +345,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Указанные пользователем звуковые файлы и устройство вывода.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L47635):**
+
+  ```lm2
+  audio\miniaudio\ma_event_signal(input_pEvent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:6242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6242) · [miniaudio.h:6245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_084e5f1ad934ac5d).
@@ -345,10 +361,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Uninitializes an auto-reset event.
 
-  **Call shape:**
+  **Call shape [`ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47650):**
 
   ```lm2
-  audio\miniaudio\ma_event_uninit(pEvent := input_pEvent)
+  audio\miniaudio\ma_event_uninit(input_pEvent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -381,6 +397,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Указанные пользователем звуковые файлы и устройство вывода.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L47641):**
+
+  ```lm2
+  audio\miniaudio\ma_event_wait(input_pEvent)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:6237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6237) · [miniaudio.h:6240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5bd7ab5bcf113319).
@@ -389,10 +413,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Increment counter.
 
-  **Call shape:**
+  **Call shape [`ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L47661):**
 
   ```lm2
-  audio\miniaudio\ma_fence_acquire(pFence := input_pFence)
+  audio\miniaudio\ma_fence_acquire(input_pFence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +427,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L47666)
 
-  **Call shape:**
+  **Call shape [`ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L47666):**
 
   ```lm2
-  audio\miniaudio\ma_fence_init(pFence := input_pFence)
+  audio\miniaudio\ma_fence_init(input_pFence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,10 +443,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Decrement counter.
 
-  **Call shape:**
+  **Call shape [`ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L47672):**
 
   ```lm2
-  audio\miniaudio\ma_fence_release(pFence := input_pFence)
+  audio\miniaudio\ma_fence_release(input_pFence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,10 +457,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47686)
 
-  **Call shape:**
+  **Call shape [`ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47686):**
 
   ```lm2
-  audio\miniaudio\ma_fence_uninit(pFence := input_pFence)
+  audio\miniaudio\ma_fence_uninit(input_pFence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,10 +473,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Wait for counter to reach 0.
 
-  **Call shape:**
+  **Call shape [`ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L47678):**
 
   ```lm2
-  audio\miniaudio\ma_fence_wait(pFence := input_pFence)
+  audio\miniaudio\ma_fence_wait(input_pFence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -465,10 +489,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Creates a mutex.
 
-  **Call shape:**
+  **Call shape [`ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L47756):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_init(pMutex := input_pMutex)
+  audio\miniaudio\ma_mutex_init(input_pMutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +505,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Locks a mutex with an infinite timeout.
 
-  **Call shape:**
+  **Call shape [`ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L47765):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_lock(pMutex := input_pMutex)
+  audio\miniaudio\ma_mutex_lock(input_pMutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,10 +521,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Deletes a mutex.
 
-  **Call shape:**
+  **Call shape [`ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47771):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_uninit(pMutex := input_pMutex)
+  audio\miniaudio\ma_mutex_uninit(input_pMutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +537,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Unlocks a mutex.
 
-  **Call shape:**
+  **Call shape [`ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L47777):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_unlock(pMutex := input_pMutex)
+  audio\miniaudio\ma_mutex_unlock(input_pMutex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +551,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L41462)
 
-  **Call shape:**
+  **Call shape [`ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L41462):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_init(initialValue := input_initialValue; pSemaphore := input_pSemaphore)
+  audio\miniaudio\ma_semaphore_init(input_initialValue input_pSemaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,10 +565,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L48026)
 
-  **Call shape:**
+  **Call shape [`ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L48026):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_release(pSemaphore := input_pSemaphore)
+  audio\miniaudio\ma_semaphore_release(input_pSemaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +579,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48039)
 
-  **Call shape:**
+  **Call shape [`ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48039):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_uninit(pSemaphore := input_pSemaphore)
+  audio\miniaudio\ma_semaphore_uninit(input_pSemaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,10 +593,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L48031)
 
-  **Call shape:**
+  **Call shape [`ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L48031):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_wait(pSemaphore := input_pSemaphore)
+  audio\miniaudio\ma_semaphore_wait(input_pSemaphore)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,10 +609,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Locks a spinlock.
 
-  **Call shape:**
+  **Call shape [`ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L38154):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_lock(pSpinlock := input_pSpinlock)
+  audio\miniaudio\ma_spinlock_lock(input_pSpinlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,10 +625,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Locks a spinlock, but does not yield() when looping.
 
-  **Call shape:**
+  **Call shape [`ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L38160):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_lock_noyield(pSpinlock := input_pSpinlock)
+  audio\miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +641,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Unlocks a spinlock.
 
-  **Call shape:**
+  **Call shape [`ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L38166):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_unlock(pSpinlock := input_pSpinlock)
+  audio\miniaudio\ma_spinlock_unlock(input_pSpinlock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +666,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Free's an aligned malloc'd buffer.
 
-  **Call shape:**
+  **Call shape [`ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41474):**
 
   ```lm2
-  audio\miniaudio\ma_aligned_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +682,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Performs an aligned malloc, with the assumption that the alignment is a power of 2.
 
-  **Call shape:**
+  **Call shape [`ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L47133):**
 
   ```lm2
-  audio\miniaudio\ma_aligned_malloc(sz := input_sz; alignment := input_alignment; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_aligned_malloc(input_sz input_alignment input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +698,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   calloc()
 
-  **Call shape:**
+  **Call shape [`ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L47095):**
 
   ```lm2
-  audio\miniaudio\ma_calloc(sz := input_sz; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_calloc(input_sz input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,10 +714,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   free()
 
-  **Call shape:**
+  **Call shape [`ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41481):**
 
   ```lm2
-  audio\miniaudio\ma_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_free(input_p input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -726,6 +750,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L47102):**
+
+  ```lm2
+  audio\miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:6122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6122) · [miniaudio.h:6125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_de71c0397be9a43b).
@@ -734,10 +766,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   realloc()
 
-  **Call shape:**
+  **Call shape [`ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41934):**
 
   ```lm2
-  audio\miniaudio\ma_realloc(p := input_p; sz := input_sz; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_realloc(input_p input_sz input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,10 +780,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L45581)
 
-  **Call shape:**
+  **Call shape [`ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L45581):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_alloc(pAllocator := input_pAllocator; pSlot := input_pSlot)
+  audio\miniaudio\ma_slot_allocator_alloc(input_pAllocator input_pSlot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,10 +794,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38291)
 
-  **Call shape:**
+  **Call shape [`ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38291):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_config_init(capacity := input_capacity)
+  audio\miniaudio\ma_slot_allocator_config_init(input_capacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +808,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L45569)
 
-  **Call shape:**
+  **Call shape [`ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L45569):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_free(pAllocator := input_pAllocator; slot := input_slot)
+  audio\miniaudio\ma_slot_allocator_free(input_pAllocator input_slot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +822,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40269)
 
-  **Call shape:**
+  **Call shape [`ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40269):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_slot_allocator_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -804,10 +836,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L40257)
 
-  **Call shape:**
+  **Call shape [`ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L40257):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pAllocator := input_pAllocator)
+  audio\miniaudio\ma_slot_allocator_init(input_pConfig input_pAllocationCallbacks input_pAllocator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,10 +850,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40243)
 
-  **Call shape:**
+  **Call shape [`ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40243):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pAllocator := input_pAllocator)
+  audio\miniaudio\ma_slot_allocator_init_preallocated(input_pConfig input_pHeap input_pAllocator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -832,10 +864,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45557)
 
-  **Call shape:**
+  **Call shape [`ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45557):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_uninit(pAllocator := input_pAllocator; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_slot_allocator_uninit(input_pAllocator input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,10 +888,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L47291)
 
-  **Call shape:**
+  **Call shape [`ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L47291):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_init(pNotificationEvent := input_pNotificationEvent)
+  audio\miniaudio\ma_async_notification_event_init(input_pNotificationEvent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +902,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L47296)
 
-  **Call shape:**
+  **Call shape [`ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L47296):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_signal(pNotificationEvent := input_pNotificationEvent)
+  audio\miniaudio\ma_async_notification_event_signal(input_pNotificationEvent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,10 +916,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47301)
 
-  **Call shape:**
+  **Call shape [`ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47301):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_uninit(pNotificationEvent := input_pNotificationEvent)
+  audio\miniaudio\ma_async_notification_event_uninit(input_pNotificationEvent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +930,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L47306)
 
-  **Call shape:**
+  **Call shape [`ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L47306):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_wait(pNotificationEvent := input_pNotificationEvent)
+  audio\miniaudio\ma_async_notification_event_wait(input_pNotificationEvent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -912,10 +944,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L47316)
 
-  **Call shape:**
+  **Call shape [`ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L47316):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_poll_init(pNotificationPoll := input_pNotificationPoll)
+  audio\miniaudio\ma_async_notification_poll_init(input_pNotificationPoll)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,10 +958,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L37157)
 
-  **Call shape:**
+  **Call shape [`ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L37157):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_poll_is_signalled(pNotificationPoll := input_pNotificationPoll)
+  audio\miniaudio\ma_async_notification_poll_is_signalled(input_pNotificationPoll)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,10 +972,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L47281)
 
-  **Call shape:**
+  **Call shape [`ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L47281):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_signal(pNotification := input_pNotification)
+  audio\miniaudio\ma_async_notification_signal(input_pNotification)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -954,10 +986,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L38257)
 
-  **Call shape:**
+  **Call shape [`ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L38257):**
 
   ```lm2
-  audio\miniaudio\ma_job_init(code := input_code)
+  audio\miniaudio\ma_job_init(input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,10 +1000,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L47696)
 
-  **Call shape:**
+  **Call shape [`ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L47696):**
 
   ```lm2
-  audio\miniaudio\ma_job_process(pJob := input_pJob)
+  audio\miniaudio\ma_job_process(input_pJob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -982,10 +1014,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38351)
 
-  **Call shape:**
+  **Call shape [`ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38351):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_config_init(flags := input_flags; capacity := input_capacity)
+  audio\miniaudio\ma_job_queue_config_init(input_flags input_capacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -996,10 +1028,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39555)
 
-  **Call shape:**
+  **Call shape [`ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39555):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_job_queue_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,10 +1042,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L39529)
 
-  **Call shape:**
+  **Call shape [`ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L39529):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pQueue := input_pQueue)
+  audio\miniaudio\ma_job_queue_init(input_pConfig input_pAllocationCallbacks input_pQueue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1024,10 +1056,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39543)
 
-  **Call shape:**
+  **Call shape [`ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39543):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pQueue := input_pQueue)
+  audio\miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_pQueue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1040,10 +1072,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   Returns MA_CANCELLED if the next job is a quit job.
 
-  **Call shape:**
+  **Call shape [`ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L43696):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_next(pQueue := input_pQueue; pJob := input_pJob)
+  audio\miniaudio\ma_job_queue_next(input_pQueue input_pJob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1054,10 +1086,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L43683)
 
-  **Call shape:**
+  **Call shape [`ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L43683):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_post(pQueue := input_pQueue; pJob := input_pJob)
+  audio\miniaudio\ma_job_queue_post(input_pQueue input_pJob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1068,10 +1100,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
 - [`audio\ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43671)
 
-  **Call shape:**
+  **Call shape [`ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43671):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_uninit(pQueue := input_pQueue; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_job_queue_uninit(input_pQueue input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -9,7 +9,7 @@ C99CallbackAdapters_systems_cjson:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_cjson\Callbacks\free_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_cjson\capi_b32ce2d019640883; sourceId := "capi_b32ce2d019640883"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_systems_cjson\Callbacks\free_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_systems_cjson\capi_b32ce2d019640883, sourceId := "capi_b32ce2d019640883", context := context, owner := owner, lifetime := lifetime)
         ---
         malloc_fn:
             @C99Signatures_systems_cjson\Callbacks\malloc_fn: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_systems_cjson:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_cjson\Callbacks\malloc_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_cjson\capi_ffd808db540e02b7; sourceId := "capi_ffd808db540e02b7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_systems_cjson\Callbacks\malloc_fn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_systems_cjson\capi_ffd808db540e02b7, sourceId := "capi_ffd808db540e02b7", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_systems_cjson:
     Callbacks:

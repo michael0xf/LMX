@@ -35,10 +35,10 @@ FFT переводит блок между временным и частотн�
 
   Отключить автоматическое масштабирование дисплея на основе оценки минимального уровня шума.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4155):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_autoscale_disable(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_autoscale_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -51,10 +51,10 @@ FFT переводит блок между временным и частотн�
 
   Включить автоматическое масштабирование дисплея на основе оценки минимального уровня шума.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_autoscale_enable(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_autoscale_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +67,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -83,10 +83,10 @@ FFT переводит блок между временным и частотн�
 
   Создайте object asgram размером _nfft.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30491):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_create(_nfft := input__nfft)
+  audio\dsp\liquid_dsp\asgramcf_create(input__nfft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,10 +99,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object asgram, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4167):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,10 +115,10 @@ FFT переводит блок между временным и частотн�
 
   Вычислить выходные данные спектральной периодограммы из текущего содержимого buffer и вернуть string символов ascii для отображения вместе с пиковым значением и его местоположением на частоте.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12413):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_execute(_q := input__q; _ascii := input__ascii; _peakval := input__peakval; _peakfreq := input__peakfreq)
+  audio\dsp\liquid_dsp\asgramcf_execute(input__q input__ascii input__peakval input__peakfreq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -131,10 +131,10 @@ FFT переводит блок между временным и частотн�
 
   Вычислить выходные данные спектральной периодограммы на основе текущего содержимого buffer и вывести стандартный format на стандартный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4173):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,10 +147,10 @@ FFT переводит блок между временным и частотн�
 
   Поместите один образец в object аграммы, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\asgramcf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@ FFT переводит блок между временным и частотн�
 
   Сброс внутреннего состояния object аграммы
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4179):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\asgramcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@ FFT переводит блок между временным и частотн�
 
   Установите символы дисплея 10 для выходной string, начиная с самого слабого и заканчивая самым сильным.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_set_display(_q := input__q; _ascii := input__ascii)
+  audio\dsp\liquid_dsp\asgramcf_set_display(input__q input__ascii)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@ FFT переводит блок между временным и частотн�
 
   Установите масштаб и offset спектрограммы в формате dB для целей отображения.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_set_scale(_q := input__q; _ref := input__ref; _div := input__div)
+  audio\dsp\liquid_dsp\asgramcf_set_scale(input__q input__ref input__div)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@ FFT переводит блок между временным и частотн�
 
   Запишите блок образцов в object asgram, выполняя внутренние преобразования по мере необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L12395):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\asgramcf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,10 +227,10 @@ FFT переводит блок между временным и частотн�
 
   Отключить автоматическое масштабирование дисплея на основе оценки минимального уровня шума.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_autoscale_disable(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_autoscale_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +243,10 @@ FFT переводит блок между временным и частотн�
 
   Включить автоматическое масштабирование дисплея на основе оценки минимального уровня шума.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4206):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_autoscale_enable(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_autoscale_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,10 +259,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,10 +275,10 @@ FFT переводит блок между временным и частотн�
 
   Создайте object asgram размером _nfft.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L30501):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_create(_nfft := input__nfft)
+  audio\dsp\liquid_dsp\asgramf_create(input__nfft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +291,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object asgram, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4212):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +307,10 @@ FFT переводит блок между временным и частотн�
 
   Вычислить выходные данные спектральной периодограммы из текущего содержимого buffer и вернуть string символов ascii для отображения вместе с пиковым значением и его местоположением на частоте.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_execute(_q := input__q; _ascii := input__ascii; _peakval := input__peakval; _peakfreq := input__peakfreq)
+  audio\dsp\liquid_dsp\asgramf_execute(input__q input__ascii input__peakval input__peakfreq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -323,10 +323,10 @@ FFT переводит блок между временным и частотн�
 
   Вычислить выходные данные спектральной периодограммы на основе текущего содержимого buffer и вывести стандартный format на стандартный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L4218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_print(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,10 +339,10 @@ FFT переводит блок между временным и частотн�
 
   Поместите один образец в object аграммы, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L12439):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\asgramf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -355,10 +355,10 @@ FFT переводит блок между временным и частотн�
 
   Сброс внутреннего состояния object аграммы
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\asgramf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,10 +371,10 @@ FFT переводит блок между временным и частотн�
 
   Установите символы дисплея 10 для выходной string, начиная с самого слабого и заканчивая самым сильным.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_set_display(_q := input__q; _ascii := input__ascii)
+  audio\dsp\liquid_dsp\asgramf_set_display(input__q input__ascii)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,10 +387,10 @@ FFT переводит блок между временным и частотн�
 
   Установите масштаб и offset спектрограммы в формате dB для целей отображения.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12454):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_set_scale(_q := input__q; _ref := input__ref; _div := input__div)
+  audio\dsp\liquid_dsp\asgramf_set_scale(input__q input__ref input__div)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,10 +403,10 @@ FFT переводит блок между временным и частотн�
 
   Запишите блок образцов в object asgram, выполняя внутренние преобразования по мере необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L12487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\asgramf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@ FFT переводит блок между временным и частотн�
 
 - [`audio\dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L28129)
 
-  **Форма вызова:**
+  **Форма вызова [`fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L28129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_create_plan(_n := input__n; _x := input__x; _y := input__y; _dir := input__dir; _flags := input__flags)
+  audio\dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input__flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,10 +440,10 @@ FFT переводит блок между временным и частотн�
 
 - [`audio\dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L28323)
 
-  **Форма вызова:**
+  **Форма вызова [`fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L28323):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(_n := input__n; _x := input__x; _y := input__y; _type := input__type; _flags := input__flags)
+  audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__type input__flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +456,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить преобразование и освободить всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L5799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_destroy_plan(_p := input__p)
+  audio\dsp\liquid_dsp\fft_destroy_plan(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -472,10 +472,10 @@ FFT переводит блок между временным и частотн�
 
   Запустите преобразование в назначенном input buffer и запишите результат в назначенный output buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L5805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_execute(_p := input__p)
+  audio\dsp\liquid_dsp\fft_execute(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -488,10 +488,10 @@ FFT переводит блок между временным и частотн�
 
   Освободите одномерный array, выделенный fft_malloc.
 
-  **Форма вызова:**
+  **Форма вызова [`fft_free`](../../docs/core_catalog/bindings/audio.lm2#L29640):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_free(_x := input__x)
+  audio\dsp\liquid_dsp\fft_free(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,10 +504,10 @@ FFT переводит блок между временным и частотн�
 
   Выделите одномерный array, аналогичный обычному malloc. Реализация может внутренне выравнивать выделенную memory для поддержки некоторых оптимизаций. Используйте результат в качестве argument входного или выходного array для одного из method fft_create*. Как и в случае с обычным malloc, результат должен быть приведен к правильному type. memory, выделенная этой function, должна быть освобождена fft_free, а не обычным свободным.
 
-  **Форма вызова:**
+  **Форма вызова [`fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_malloc(_n := input__n)
+  audio\dsp\liquid_dsp\fft_malloc(input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,10 +520,10 @@ FFT переводит блок между временным и частотн�
 
   Вывести план преобразования и внутреннюю стратегию на стандартный вывод. Сюда входит информация о стратегии вычисления больших преобразований со многими простыми множителями или с большими простыми множителями.
 
-  **Форма вызова:**
+  **Форма вызова [`fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L5812):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_print_plan(_p := input__p)
+  audio\dsp\liquid_dsp\fft_print_plan(input__p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +536,10 @@ FFT переводит блок между временным и частотн�
 
   Выполнить n-точечный реальный одномерный план распределения FFT внутри _nfft : размер fft
 
-  **Форма вызова:**
+  **Форма вызова [`fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L28341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_r2r_1d_run(_n := input__n; _x := input__x; _y := input__y; _type := input__type; _flags := input__flags)
+  audio\dsp\liquid_dsp\fft_r2r_1d_run(input__n input__x input__y input__type input__flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,10 +552,10 @@ FFT переводит блок между временным и частотн�
 
   Выполнить внутренний план распределения n-точек FFT _nfft : размер fft
 
-  **Форма вызова:**
+  **Форма вызова [`fft_run`](../../docs/core_catalog/bindings/audio.lm2#L28147):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_run(_n := input__n; _x := input__x; _y := input__y; _dir := input__dir; _flags := input__flags)
+  audio\dsp\liquid_dsp\fft_run(input__n input__x input__y input__dir input__flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -568,10 +568,10 @@ FFT переводит блок между временным и частотн�
 
   Выполните сдвиг _n-точки FFT за время O(n) и memory O(1).
 
-  **Форма вызова:**
+  **Форма вызова [`fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L24661):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_shift(_x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\fft_shift(input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -584,7 +584,7 @@ FFT переводит блок между временным и частотн�
 
   Если вы используете библиотеку fftw (и не переопределены в конфигурации), очистите постоянные данные планировщика. Это необходимо делать вне каких-либо method, поскольку fftw использует *статическую memory* в своем планировщике, которую невозможно очистить, если какая-либо другая function или method в вызывающем процессе создает или использует план fftw.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L29615):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
@@ -610,10 +610,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -626,10 +626,10 @@ FFT переводит блок между временным и частотн�
 
   Создайте фильтр FIR на основе FFT с использованием внешних коэффициентов.
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25056):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  audio\dsp\liquid_dsp\fftfilt_cccf_create(input__h input__h_len input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +642,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,10 +658,10 @@ FFT переводит блок между временным и частотн�
 
   Выполнить фильтр на внутреннем buffer и коэффициентах, заданных блоком входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\fftfilt_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,10 +674,10 @@ FFT переводит блок между временным и частотн�
 
   Получить длину внутренних коэффициентов object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5702):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,10 +690,10 @@ FFT переводит блок между временным и частотн�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14546):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -706,10 +706,10 @@ FFT переводит блок между временным и частотн�
 
   Вывести информацию об object фильтра на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,10 +722,10 @@ FFT переводит блок между временным и частотн�
 
   Сбросить внутренний buffer object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -738,10 +738,10 @@ FFT переводит блок между временным и частотн�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -754,10 +754,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,10 +770,10 @@ FFT переводит блок между временным и частотн�
 
   Создайте фильтр FIR на основе FFT с использованием внешних коэффициентов.
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  audio\dsp\liquid_dsp\fftfilt_crcf_create(input__h input__h_len input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,10 +786,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -802,10 +802,10 @@ FFT переводит блок между временным и частотн�
 
   Выполнить фильтр на внутреннем buffer и коэффициентах, заданных блоком входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14591):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\fftfilt_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,10 +818,10 @@ FFT переводит блок между временным и частотн�
 
   Получить длину внутренних коэффициентов object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5745):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -834,10 +834,10 @@ FFT переводит блок между временным и частотн�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -850,10 +850,10 @@ FFT переводит блок между временным и частотн�
 
   Вывести информацию об object фильтра на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5729):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -866,10 +866,10 @@ FFT переводит блок между временным и частотн�
 
   Сбросить внутренний buffer object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5735):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -882,10 +882,10 @@ FFT переводит блок между временным и частотн�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14575):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -898,10 +898,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5756):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,10 +914,10 @@ FFT переводит блок между временным и частотн�
 
   Создайте фильтр FIR на основе FFT с использованием внешних коэффициентов.
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26807):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_create(_h := input__h; _h_len := input__h_len; _n := input__n)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_create(input__h input__h_len input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -930,10 +930,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5766):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,10 +946,10 @@ FFT переводит блок между временным и частотн�
 
   Выполнить фильтр на внутреннем buffer и коэффициентах, заданных блоком входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14646):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -962,10 +962,10 @@ FFT переводит блок между временным и частотн�
 
   Получить длину внутренних коэффициентов object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -978,10 +978,10 @@ FFT переводит блок между временным и частотн�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -994,10 +994,10 @@ FFT переводит блок между временным и частотн�
 
   Вывести информацию об object фильтра на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5772):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1010,10 +1010,10 @@ FFT переводит блок между временным и частотн�
 
   Сбросить внутренний buffer object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5778):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1026,10 +1026,10 @@ FFT переводит блок между временным и частотн�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\fftfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1055,10 +1055,10 @@ FFT переводит блок между временным и частотн�
 
   Очищает внутреннее состояние object, но не внутренний buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10359):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_clear(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1071,10 +1071,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1087,10 +1087,10 @@ FFT переводит блок между временным и частотн�
 
   Создать object spgram, полностью определенный
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27986):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay)
+  audio\dsp\liquid_dsp\spgramcf_create(input__nfft input__wtype input__window_len input__delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1103,10 +1103,10 @@ FFT переводит блок между временным и частотн�
 
   Создайте object программы по умолчанию определенного размера преобразования, используя окно Кайзера-Бесселя (LIQUID_WINDOW_KAISER), длину окна, равную _nfft/2, и задержку _nfft/4.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30512):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_create_default(_nfft := input__nfft)
+  audio\dsp\liquid_dsp\spgramcf_create_default(input__nfft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1119,10 +1119,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object spgram, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1135,10 +1135,10 @@ FFT переводит блок между временным и частотн�
 
   Оцените спектр входного сигнала (для удобства создайте временный object).
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28253):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_estimate_psd(_nfft := input__nfft; _x := input__x; _n := input__n; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramcf_estimate_psd(input__nfft input__x input__n input__psd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1151,10 +1151,10 @@ FFT переводит блок между временным и частотн�
 
   Экспортировать отдельный файл gnuplot для построения выходного спектра, возвращая 0 в случае успеха и все, кроме 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21588):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_export_gnuplot(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\spgramcf_export_gnuplot(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1167,10 +1167,10 @@ FFT переводит блок между временным и частотн�
 
   Получите полосу пропускания фильтра для накопления независимых выходных значений квадрата величины преобразования.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10349):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_alpha(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_alpha(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1183,10 +1183,10 @@ FFT переводит блок между временным и частотн�
 
   Получить задержку между преобразованиями
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10394):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1199,10 +1199,10 @@ FFT переводит блок между временным и частотн�
 
   Получить размер преобразования (FFT)
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10400):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_nfft(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_nfft(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1215,10 +1215,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество образцов, обработанных с момента сброса
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_samples(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_num_samples(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1231,10 +1231,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество образцов, обработанных с момента создания object.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10327):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_num_samples_total(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1247,10 +1247,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество преобразований, обработанных с момента сброса
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10333):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_transforms(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_num_transforms(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1263,10 +1263,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество преобразований, обработанных с момента создания object.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10339):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_transforms_total(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_num_transforms_total(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1279,10 +1279,10 @@ FFT переводит блок между временным и частотн�
 
   Вычислить выходные данные спектральной периодограммы (значения со сдвигом FFT в dB) из текущего содержимого buffer
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21658):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_psd(_q := input__q; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramcf_get_psd(input__q input__psd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1295,10 +1295,10 @@ FFT переводит блок между временным и частотн�
 
   Вычислить выходные данные спектральной периодограммы (значения со сдвигом FFT, линейные) из текущего содержимого buffer
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21665):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_psd_mag(_q := input__q; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramcf_get_psd_mag(input__q input__psd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,10 +1311,10 @@ FFT переводит блок между временным и частотн�
 
   Получить длину входного окна сужения
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_window_len(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_window_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1327,10 +1327,10 @@ FFT переводит блок между временным и частотн�
 
   Получите type окна, используемый для спектральной оценки
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10371):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_wtype(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_get_wtype(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1343,10 +1343,10 @@ FFT переводит блок между временным и частотн�
 
   Распечатать внутреннее состояние object на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10377):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1359,10 +1359,10 @@ FFT переводит блок между временным и частотн�
 
   Вставьте один образец в object, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21574):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\spgramcf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1375,10 +1375,10 @@ FFT переводит блок между временным и частотн�
 
   Полностью верните object в исходное состояние. Это эффективно выполняет методclear(), а затем сбрасывает внутренний buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10384):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\spgramcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1391,10 +1391,10 @@ FFT переводит блок между временным и частотн�
 
   Установите полосу пропускания фильтра для накопления независимых выходных сигналов преобразования в квадрате величины. Это используется для вычисления средней по времени выходной спектральной плотности мощности. Значение _alpha определяет, как оценка спектра мощности накапливается при преобразованиях, и может варьироваться от 0 до 1, а в особом случае -1 накапливается бесконечно. Установка для _alpha значения 0 минимизирует пропускную способность, и оценка PSD никогда не будет обновляться. Установка _alpha в 1 заставляет object всегда использовать самую последнюю спектральную оценку. Установка _alpha на -1 — это особый случай, позволяющий включить бесконечное спектральное накопление.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_alpha(_q := input__q; _alpha := input__alpha)
+  audio\dsp\liquid_dsp\spgramcf_set_alpha(input__q input__alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1407,10 +1407,10 @@ FFT переводит блок между временным и частотн�
 
   Установите центральную частоту принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_freq(_q := input__q; _freq := input__freq)
+  audio\dsp\liquid_dsp\spgramcf_set_freq(input__q input__freq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1423,10 +1423,10 @@ FFT переводит блок между временным и частотн�
 
   Установите частоту дискретизации (частоту) принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\spgramcf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1439,10 +1439,10 @@ FFT переводит блок между временным и частотн�
 
   Запишите в object блок образцов, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\spgramcf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1455,10 +1455,10 @@ FFT переводит блок между временным и частотн�
 
   Очищает внутреннее состояние object, но не внутренний buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10465):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_clear(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1471,10 +1471,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10417):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1487,10 +1487,10 @@ FFT переводит блок между временным и частотн�
 
   Создать object spgram, полностью определенный
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L28002):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay)
+  audio\dsp\liquid_dsp\spgramf_create(input__nfft input__wtype input__window_len input__delay)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1503,10 +1503,10 @@ FFT переводит блок между временным и частотн�
 
   Создайте object программы по умолчанию определенного размера преобразования, используя окно Кайзера-Бесселя (LIQUID_WINDOW_KAISER), длину окна, равную _nfft/2, и задержку _nfft/4.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30523):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_create_default(_nfft := input__nfft)
+  audio\dsp\liquid_dsp\spgramf_create_default(input__nfft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1519,10 +1519,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object spgram, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10471):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1535,10 +1535,10 @@ FFT переводит блок между временным и частотн�
 
   Оцените спектр входного сигнала (для удобства создайте временный object).
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28449):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_estimate_psd(_nfft := input__nfft; _x := input__x; _n := input__n; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramf_estimate_psd(input__nfft input__x input__n input__psd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1551,10 +1551,10 @@ FFT переводит блок между временным и частотн�
 
   Экспортировать отдельный файл gnuplot для построения выходного спектра, возвращая 0 в случае успеха и все, кроме 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21679):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_export_gnuplot(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\spgramf_export_gnuplot(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1567,10 +1567,10 @@ FFT переводит блок между временным и частотн�
 
   Получите полосу пропускания фильтра для накопления независимых выходных значений квадрата величины преобразования.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_alpha(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_alpha(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1583,10 +1583,10 @@ FFT переводит блок между временным и частотн�
 
   Получить задержку между преобразованиями
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1599,10 +1599,10 @@ FFT переводит блок между временным и частотн�
 
   Получить размер преобразования (FFT)
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10506):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_nfft(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_nfft(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1615,10 +1615,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество образцов, обработанных с момента сброса
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10427):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_samples(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_num_samples(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1631,10 +1631,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество образцов, обработанных с момента создания object.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_num_samples_total(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1647,10 +1647,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество преобразований, обработанных с момента сброса
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10439):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_transforms(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_num_transforms(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1663,10 +1663,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество преобразований, обработанных с момента создания object.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_transforms_total(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_num_transforms_total(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1679,10 +1679,10 @@ FFT переводит блок между временным и частотн�
 
   Вычислить выходные данные спектральной периодограммы (значения со сдвигом FFT в dB) из текущего содержимого buffer
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21746):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_psd(_q := input__q; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramf_get_psd(input__q input__psd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1695,10 +1695,10 @@ FFT переводит блок между временным и частотн�
 
   Вычислить выходные данные спектральной периодограммы (значения со сдвигом FFT, линейные) из текущего содержимого buffer
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21753):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_psd_mag(_q := input__q; _psd := input__psd)
+  audio\dsp\liquid_dsp\spgramf_get_psd_mag(input__q input__psd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1711,10 +1711,10 @@ FFT переводит блок между временным и частотн�
 
   Получить длину входного окна сужения
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10512):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_window_len(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_window_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1727,10 +1727,10 @@ FFT переводит блок между временным и частотн�
 
   Получите type окна, используемый для спектральной оценки
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10477):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_wtype(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_get_wtype(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1743,10 +1743,10 @@ FFT переводит блок между временным и частотн�
 
   Распечатать внутреннее состояние object на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L10483):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_print(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1759,10 +1759,10 @@ FFT переводит блок между временным и частотн�
 
   Вставьте один образец в object, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L21733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\spgramf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1775,10 +1775,10 @@ FFT переводит блок между временным и частотн�
 
   Полностью верните object в исходное состояние. Это эффективно выполняет методclear(), а затем сбрасывает внутренний buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10490):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\spgramf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1791,10 +1791,10 @@ FFT переводит блок между временным и частотн�
 
   Установите полосу пропускания фильтра для накопления независимых выходных сигналов преобразования в квадрате величины. Это используется для вычисления средней по времени выходной спектральной плотности мощности. Значение _alpha определяет, как оценка спектра мощности накапливается при преобразованиях, и может варьироваться от 0 до 1, а в особом случае -1 накапливается бесконечно. Установка для _alpha значения 0 минимизирует пропускную способность, и оценка PSD никогда не будет обновляться. Установка _alpha в 1 заставляет object всегда использовать самую последнюю спектральную оценку. Установка _alpha на -1 — это особый случай, позволяющий включить бесконечное спектральное накопление.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21695):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_alpha(_q := input__q; _alpha := input__alpha)
+  audio\dsp\liquid_dsp\spgramf_set_alpha(input__q input__alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1807,10 +1807,10 @@ FFT переводит блок между временным и частотн�
 
   Установите центральную частоту принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21708):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_freq(_q := input__q; _freq := input__freq)
+  audio\dsp\liquid_dsp\spgramf_set_freq(input__q input__freq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1823,10 +1823,10 @@ FFT переводит блок между временным и частотн�
 
   Установите частоту дискретизации (частоту) принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\spgramf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1839,10 +1839,10 @@ FFT переводит блок между временным и частотн�
 
   Запишите в object блок образцов, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L21768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\spgramf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1866,10 +1866,10 @@ FFT переводит блок между временным и частотн�
 
   Очищает внутреннее состояние object, но не внутренний buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10553):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_clear(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1882,10 +1882,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10523):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1898,10 +1898,10 @@ FFT переводит блок между временным и частотн�
 
   Создать object spwaterfall, полностью определенный
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay; _time := input__time)
+  audio\dsp\liquid_dsp\spwaterfallcf_create(input__nfft input__wtype input__window_len input__delay input__time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1914,10 +1914,10 @@ FFT переводит блок между временным и частотн�
 
   Создать object spwaterfall по умолчанию (окно Кайзера-Бесселя)
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_create_default(_nfft := input__nfft; _time := input__time)
+  audio\dsp\liquid_dsp\spwaterfallcf_create_default(input__nfft input__time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1930,10 +1930,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object spwaterfall, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10559):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1946,10 +1946,10 @@ FFT переводит блок между временным и частотн�
 
   Экспорт набора файлов для печати
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L21794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_export(_q := input__q; _base := input__base)
+  audio\dsp\liquid_dsp\spwaterfallcf_export(input__q input__base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1962,10 +1962,10 @@ FFT переводит блок между временным и частотн�
 
   Получите задержку между преобразованиями, используемыми в спектральной оценке
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10588):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1978,10 +1978,10 @@ FFT переводит блок между временным и частотн�
 
   Получить размер FFT (столбцы в выходных данных PSD)
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_freq(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_freq(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1994,10 +1994,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество образцов, обработанных с момента создания object.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10543):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2010,10 +2010,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество накопленных FFT (строки в выводе PSD)
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_time(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_num_time(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2026,10 +2026,10 @@ FFT переводит блок между временным и частотн�
 
   Получите спектральную плотность мощности (PSD), размер: nfft x time.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_psd(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_psd(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2042,10 +2042,10 @@ FFT переводит блок между временным и частотн�
 
   Получите длину окна, используемую в спектральной оценке
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10606):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_window_len(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_window_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2058,10 +2058,10 @@ FFT переводит блок между временным и частотн�
 
   Получить type окна, используемый в спектральной оценке
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_wtype(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_get_wtype(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2074,10 +2074,10 @@ FFT переводит блок между временным и частотн�
 
   Распечатать внутреннее состояние object на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10571):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2090,10 +2090,10 @@ FFT переводит блок между временным и частотн�
 
   Вставьте один образец в object, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\spwaterfallcf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2106,10 +2106,10 @@ FFT переводит блок между временным и частотн�
 
   Полностью верните object в исходное состояние. Это эффективно выполняет методclear(), а затем сбрасывает внутренний buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2122,10 +2122,10 @@ FFT переводит блок между временным и частотн�
 
   Установите команды для выполнения непосредственно перед оператором 'plot'.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21806):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_commands(_q := input__q; _commands := input__commands)
+  audio\dsp\liquid_dsp\spwaterfallcf_set_commands(input__q input__commands)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2138,10 +2138,10 @@ FFT переводит блок между временным и частотн�
 
   Установите размер холста. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21863):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_dims(_q := input__q; _width := input__width; _height := input__height)
+  audio\dsp\liquid_dsp\spwaterfallcf_set_dims(input__q input__width input__height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2154,10 +2154,10 @@ FFT переводит блок между временным и частотн�
 
   Установите центральную частоту принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21820):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_freq(_q := input__q; _freq := input__freq)
+  audio\dsp\liquid_dsp\spwaterfallcf_set_freq(input__q input__freq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2170,10 +2170,10 @@ FFT переводит блок между временным и частотн�
 
   Установите частоту дискретизации (частоту) принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21833):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\spwaterfallcf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2186,10 +2186,10 @@ FFT переводит блок между временным и частотн�
 
   Запишите в object блок образцов, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\spwaterfallcf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2202,10 +2202,10 @@ FFT переводит блок между временным и частотн�
 
   Очищает внутреннее состояние object, но не внутренний buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10647):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_clear(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_clear(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2218,10 +2218,10 @@ FFT переводит блок между временным и частотн�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2234,10 +2234,10 @@ FFT переводит блок между временным и частотн�
 
   Создать object spwaterfall, полностью определенный
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L28039):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_create(_nfft := input__nfft; _wtype := input__wtype; _window_len := input__window_len; _delay := input__delay; _time := input__time)
+  audio\dsp\liquid_dsp\spwaterfallf_create(input__nfft input__wtype input__window_len input__delay input__time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2250,10 +2250,10 @@ FFT переводит блок между временным и частотн�
 
   Создать object spwaterfall по умолчанию (окно Кайзера-Бесселя)
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_create_default(_nfft := input__nfft; _time := input__time)
+  audio\dsp\liquid_dsp\spwaterfallf_create_default(input__nfft input__time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2266,10 +2266,10 @@ FFT переводит блок между временным и частотн�
 
   Уничтожить object spwaterfall, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2282,10 +2282,10 @@ FFT переводит блок между временным и частотн�
 
   Экспорт набора файлов для печати
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L21876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_export(_q := input__q; _base := input__base)
+  audio\dsp\liquid_dsp\spwaterfallf_export(input__q input__base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2298,10 +2298,10 @@ FFT переводит блок между временным и частотн�
 
   Получите задержку между преобразованиями, используемыми в спектральной оценке
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2314,10 +2314,10 @@ FFT переводит блок между временным и частотн�
 
   Получить размер FFT (столбцы в выходных данных PSD)
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10688):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2330,10 +2330,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество образцов, обработанных с момента создания object.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10637):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_samples_total(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2346,10 +2346,10 @@ FFT переводит блок между временным и частотн�
 
   Получить количество накопленных FFT (строки в выводе PSD)
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10694):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_time(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_num_time(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2362,10 +2362,10 @@ FFT переводит блок между временным и частотн�
 
   Получите спектральную плотность мощности (PSD), размер: nfft x time.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_psd(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_psd(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2378,10 +2378,10 @@ FFT переводит блок между временным и частотн�
 
   Получите длину окна, используемую в спектральной оценке
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_window_len(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_window_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2394,10 +2394,10 @@ FFT переводит блок между временным и частотн�
 
   Получить type окна, используемый в спектральной оценке
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_wtype(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_get_wtype(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2410,10 +2410,10 @@ FFT переводит блок между временным и частотн�
 
   Распечатать внутреннее состояние object на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L10665):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_print(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2426,10 +2426,10 @@ FFT переводит блок между временным и частотн�
 
   Вставьте один образец в object, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L21927):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\spwaterfallf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2442,10 +2442,10 @@ FFT переводит блок между временным и частотн�
 
   Полностью верните object в исходное состояние. Это эффективно выполняет методclear(), а затем сбрасывает внутренний buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\spwaterfallf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,10 +2458,10 @@ FFT переводит блок между временным и частотн�
 
   Установите команды для выполнения непосредственно перед оператором 'plot'.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_commands(_q := input__q; _commands := input__commands)
+  audio\dsp\liquid_dsp\spwaterfallf_set_commands(input__q input__commands)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2474,10 +2474,10 @@ FFT переводит блок между временным и частотн�
 
   Установите размер холста. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21957):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_dims(_q := input__q; _width := input__width; _height := input__height)
+  audio\dsp\liquid_dsp\spwaterfallf_set_dims(input__q input__width input__height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2490,10 +2490,10 @@ FFT переводит блок между временным и частотн�
 
   Установите центральную частоту принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_freq(_q := input__q; _freq := input__freq)
+  audio\dsp\liquid_dsp\spwaterfallf_set_freq(input__q input__freq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2506,10 +2506,10 @@ FFT переводит блок между временным и частотн�
 
   Установите частоту дискретизации (частоту) принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\spwaterfallf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2522,10 +2522,10 @@ FFT переводит блок между временным и частотн�
 
   Запишите в object блок образцов, при необходимости выполнив внутреннее преобразование.
 
-  **Форма вызова:**
+  **Форма вызова [`spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L21942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\spwaterfallf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -19,7 +19,7 @@ Row:
     int: cents 150
     return: int
     update:
-        return: node\db\execute("UPDATE account SET cents = ? WHERE id = ?"; node\cents; node\id)
+        return: node\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\cents node\id)
 ```
 
 node выбирает хранимые id/cents шлюза. Внешний код может явным присваиванием изменить поле перед update.
@@ -66,7 +66,7 @@ node выбирает хранимые id/cents шлюза. Внешний ко�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 121 | 7 |
+| LMX | 119 | 7 |
 | Python | 176 | 5 |
 | C# | 214 | 5 |
 

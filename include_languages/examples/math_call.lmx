@@ -7,22 +7,22 @@ PythonMathDemo:
     run:
         throws: copy(PythonBridgeThrows)
         private: @: held (copy(()))
-        sys\resize(held; 4)
+        sys\resize(held 4)
         private: int: count 0
         finally:
             while: count > 0
                 count -= 1
-                PythonGate\release\run(context := context; session := session; handle := held[count])
+                PythonGate\release\run(context := context, session := session, handle := held[count])
         ---
         held[0] := py.__import__("math")
         count := 1
-        held[1] := py.getattr(held[0]; "factorial")
+        held[1] := py.getattr(held[0], "factorial")
         count := 2
-        held[2] := PythonGate\fromValue\run(context := context; session := session; value := PythonInteger\make(6))
+        held[2] := PythonGate\fromValue\run(context := context, session := session, value := PythonInteger\make(6))
         count := 3
-        held[3] := PythonGate\call\run(context := context; session := session; callable := held[1]; args := (held[2]); kwargs := (copy(())))
+        held[3] := PythonGate\call\run(context := context, session := session, callable := held[1], args := (held[2]), kwargs := (copy(())))
         count := 4
-        private: @PythonValue: result PythonGate\toValue\run(context := context; session := session; handle := held[3]; maxDepth := 1; maxItems := 1)
+        private: @PythonValue: result PythonGate\toValue\run(context := context, session := session, handle := held[3], maxDepth := 1, maxItems := 1)
         return: PythonIntegerRead\read(result)
 
 # Expected actual execution result: 720. No Python source string or eval.
@@ -39,6 +39,6 @@ PythonDirectExample:
         throws: copy(PythonBridgeThrows)
         private: @PythonHandle: answer py.score(21)
         finally:
-            PythonGate\release\run(context; session; answer)
-        private: @PythonValue: result PythonGate\toValue\run(context; session; answer; 1; 1)
+            PythonGate\release\run(context session answer)
+        private: @PythonValue: result PythonGate\toValue\run(context session answer 1 1)
         return: PythonIntegerRead\read(result)

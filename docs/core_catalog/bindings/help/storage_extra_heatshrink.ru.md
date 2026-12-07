@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_480f41f89effe56e"></a>
 ## `heatshrink_decoder_alloc`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_buffer_size` | `uint16_t` | Параметр исходного C-объявления. |
-| `expansion_buffer_sz2` | `uint8_t` | Параметр исходного C-объявления. |
-| `lookahead_sz2` | `uint8_t` | Параметр исходного C-объявления. |
+| `input_buffer_size` | `c.uint16_t` | — |
+| `expansion_buffer_sz2` | `c.uint8_t` | — |
+| `lookahead_sz2` | `c.uint8_t` | — |
 
 ```c
 heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uint8_t expansion_buffer_sz2 , uint8_t lookahead_sz2 )
@@ -23,10 +25,10 @@ heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uin
 
 **Native result:** `heatshrink_decoder *`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_decoder_alloc`](../archive.lm2#L40):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_alloc(input_buffer_size := input_input_buffer_size; expansion_buffer_sz2 := input_expansion_buffer_sz2; lookahead_sz2 := input_lookahead_sz2)
+archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,9 +41,9 @@ archive\heatshrink\heatshrink_decoder_alloc(input_buffer_size := input_input_buf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Параметр исходного C-объявления. |
+| `hsd` | `@c.heatshrink_decoder` | — |
 
 ```c
 HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
@@ -51,10 +53,10 @@ HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
 
 **Native result:** `HSD_finish_res`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_decoder_finish`](../archive.lm2#L122):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_finish(hsd := input_hsd)
+archive\heatshrink\heatshrink_decoder_finish(input_hsd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,9 +69,9 @@ archive\heatshrink\heatshrink_decoder_finish(hsd := input_hsd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Параметр исходного C-объявления. |
+| `hsd` | `@c.heatshrink_decoder` | — |
 
 ```c
 void heatshrink_decoder_free ( heatshrink_decoder * hsd )
@@ -79,10 +81,10 @@ void heatshrink_decoder_free ( heatshrink_decoder * hsd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_decoder_free`](../archive.lm2#L131):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_free(hsd := input_hsd)
+archive\heatshrink\heatshrink_decoder_free(input_hsd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,12 +97,12 @@ archive\heatshrink\heatshrink_decoder_free(hsd := input_hsd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Параметр исходного C-объявления. |
-| `out_buf` | `uint8_t *` | Параметр исходного C-объявления. |
-| `out_buf_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_size` | `size_t *` | Параметр исходного C-объявления. |
+| `hsd` | `@c.heatshrink_decoder` | — |
+| `out_buf` | `@c.uint8_t` | — |
+| `out_buf_size` | `size_t` | — |
+| `output_size` | `@size_t` | — |
 
 ```c
 HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
@@ -110,10 +112,10 @@ HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_
 
 **Native result:** `HSD_poll_res`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_decoder_poll`](../archive.lm2#L75):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_poll(hsd := input_hsd; out_buf := input_out_buf; out_buf_size := input_out_buf_size; output_size := input_output_size)
+archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,9 +128,9 @@ archive\heatshrink\heatshrink_decoder_poll(hsd := input_hsd; out_buf := input_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Параметр исходного C-объявления. |
+| `hsd` | `@c.heatshrink_decoder` | — |
 
 ```c
 void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
@@ -138,10 +140,10 @@ void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_decoder_reset`](../archive.lm2#L137):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_reset(hsd := input_hsd)
+archive\heatshrink\heatshrink_decoder_reset(input_hsd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,12 +156,12 @@ archive\heatshrink\heatshrink_decoder_reset(hsd := input_hsd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Параметр исходного C-объявления. |
-| `in_buf` | `uint8_t *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `input_size` | `size_t *` | Параметр исходного C-объявления. |
+| `hsd` | `@c.heatshrink_decoder` | — |
+| `in_buf` | `@c.uint8_t` | — |
+| `size` | `size_t` | — |
+| `input_size` | `@size_t` | — |
 
 ```c
 HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_buf , size_t size , size_t * input_size )
@@ -171,10 +173,10 @@ HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_b
 
 **Native result:** `HSD_sink_res`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_decoder_sink`](../archive.lm2#L58):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_sink(hsd := input_hsd; in_buf := input_in_buf; size := input_size; input_size := input_input_size)
+archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -187,10 +189,10 @@ archive\heatshrink\heatshrink_decoder_sink(hsd := input_hsd; in_buf := input_in_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `window_sz2` | `uint8_t` | Параметр исходного C-объявления. |
-| `lookahead_sz2` | `uint8_t` | Параметр исходного C-объявления. |
+| `window_sz2` | `c.uint8_t` | — |
+| `lookahead_sz2` | `c.uint8_t` | — |
 
 ```c
 heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t lookahead_sz2 )
@@ -200,10 +202,10 @@ heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t loo
 
 **Native result:** `heatshrink_encoder *`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_encoder_alloc`](../archive.lm2#L23):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_alloc(window_sz2 := input_window_sz2; lookahead_sz2 := input_lookahead_sz2)
+archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -216,9 +218,9 @@ archive\heatshrink\heatshrink_encoder_alloc(window_sz2 := input_window_sz2; look
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Параметр исходного C-объявления. |
+| `hse` | `@c.heatshrink_encoder` | — |
 
 ```c
 HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
@@ -228,10 +230,10 @@ HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
 
 **Native result:** `HSE_finish_res`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_encoder_finish`](../archive.lm2#L149):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_finish(hse := input_hse)
+archive\heatshrink\heatshrink_encoder_finish(input_hse)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,9 +246,9 @@ archive\heatshrink\heatshrink_encoder_finish(hse := input_hse)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Параметр исходного C-объявления. |
+| `hse` | `@c.heatshrink_encoder` | — |
 
 ```c
 void heatshrink_encoder_free ( heatshrink_encoder * hse )
@@ -256,10 +258,10 @@ void heatshrink_encoder_free ( heatshrink_encoder * hse )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_encoder_free`](../archive.lm2#L158):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_free(hse := input_hse)
+archive\heatshrink\heatshrink_encoder_free(input_hse)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,12 +274,12 @@ archive\heatshrink\heatshrink_encoder_free(hse := input_hse)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Параметр исходного C-объявления. |
-| `out_buf` | `uint8_t *` | Параметр исходного C-объявления. |
-| `out_buf_size` | `size_t` | Параметр исходного C-объявления. |
-| `output_size` | `size_t *` | Параметр исходного C-объявления. |
+| `hse` | `@c.heatshrink_encoder` | — |
+| `out_buf` | `@c.uint8_t` | — |
+| `out_buf_size` | `size_t` | — |
+| `output_size` | `@size_t` | — |
 
 ```c
 HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
@@ -287,10 +289,10 @@ HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_
 
 **Native result:** `HSE_poll_res`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_encoder_poll`](../archive.lm2#L110):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_poll(hse := input_hse; out_buf := input_out_buf; out_buf_size := input_out_buf_size; output_size := input_output_size)
+archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,9 +305,9 @@ archive\heatshrink\heatshrink_encoder_poll(hse := input_hse; out_buf := input_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Параметр исходного C-объявления. |
+| `hse` | `@c.heatshrink_encoder` | — |
 
 ```c
 void heatshrink_encoder_reset ( heatshrink_encoder * hse )
@@ -315,10 +317,10 @@ void heatshrink_encoder_reset ( heatshrink_encoder * hse )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_encoder_reset`](../archive.lm2#L164):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_reset(hse := input_hse)
+archive\heatshrink\heatshrink_encoder_reset(input_hse)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,12 +333,12 @@ archive\heatshrink\heatshrink_encoder_reset(hse := input_hse)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Параметр исходного C-объявления. |
-| `in_buf` | `uint8_t *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `input_size` | `size_t *` | Параметр исходного C-объявления. |
+| `hse` | `@c.heatshrink_encoder` | — |
+| `in_buf` | `@c.uint8_t` | — |
+| `size` | `size_t` | — |
+| `input_size` | `@size_t` | — |
 
 ```c
 HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_buf , size_t size , size_t * input_size )
@@ -346,10 +348,10 @@ HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_b
 
 **Native result:** `HSE_sink_res`.
 
-**Форма вызова:**
+**Форма вызова [`heatshrink_encoder_sink`](../archive.lm2#L93):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_sink(hse := input_hse; in_buf := input_in_buf; size := input_size; input_size := input_input_size)
+archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

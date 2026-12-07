@@ -54,7 +54,7 @@ C99Help_systems_miniz:
             size_t: buf_len
             return: c.mz_ulong
             run:
-                return: archive\mz_crc32(crc := crc; ptr := ptr; buf_len := buf_len)
+                return: archive\mz_crc32(crc ptr buf_len)
     ---
     Tests:
         []char: file "systems_miniz.help.lm2"
@@ -72,7 +72,7 @@ C99Help_systems_miniz:
                 c.mz_ulong: input00_00 crc
                 c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab: input00_01 ptr
                 size_t: input00_02 buf_len
-                c.mz_ulong: actual00 C99Help_systems_miniz\Examples\usage\run(crc := input00_00; ptr := input00_01; buf_len := input00_02)
+                c.mz_ulong: actual00 C99Help_systems_miniz\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (3421780262)
                     return: 0
                 return: 1

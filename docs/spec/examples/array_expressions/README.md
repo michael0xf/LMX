@@ -14,9 +14,9 @@ Production parser, translator и LMX runtime: **NOT_RUN**.
 
 MatrixExpression получает a shape(2,3)=[1,2,3,4,5,6], b shape(3,2)=[7,8,9,10,11,12], e shape(2,2)=[1,2,3,4]. ElementwiseExpression, напротив, получает три согласованных матрицы ранга 2; SameCoordinates в приведённом ожидании — два вектора. Все аргументы имеют свои полные реальные описания.
 
-- `MatrixExpression\run(a; b; e)`: {"shape": [2, 2], "flat": [59, 66, 142, 158]}.
-- `ElementwiseExpression\run(a; b; e)`: "при shape(2,2), a=[1,2,3,4], b=[5,6,7,8], e=[1,1,1,1]: flat [6,13,22,33], один проход".
-- `SameCoordinates\run([1 2 3]; [1 8 3])`: [1, 0, 1].
+- `MatrixExpression\run(a b e)`: {"shape": [2, 2], "flat": [59, 66, 142, 158]}.
+- `ElementwiseExpression\run(a b e)`: "при shape(2,2), a=[1,2,3,4], b=[5,6,7,8], e=[1,1,1,1]: flat [6,13,22,33], один проход".
+- `SameCoordinates\run([1 2 3], [1 8 3])`: [1, 0, 1].
 
 ```lmx
 # Integration examples. The caller's full Array description supplies shape:
@@ -61,9 +61,9 @@ SameCoordinates:
 
 Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.
 
-- `FusedUpdate\run([1 2 3]; 2; 1)`: [3, 5, 7].
-- `ConditionalFusion\run([1 2 3]; 1; 2; 1)`: [2, 4, 6].
-- `ConditionalFusion\run([1 2 3]; 0; 2; 1)`: [2, 3, 4].
+- `FusedUpdate\run([1 2 3], 2, 1)`: [3, 5, 7].
+- `ConditionalFusion\run([1 2 3], 1, 2, 1)`: [2, 4, 6].
+- `ConditionalFusion\run([1 2 3], 0, 2, 1)`: [2, 3, 4].
 
 ```lmx
 # scale and bias are complete formals whose types come from explicit actuals.
@@ -247,7 +247,7 @@ EmptyMatrixPower:
 
 [Полный исходник](matrix_bridge_models.lm3).
 
-Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.
+Независимые mutable fields создаются глубоким merge(@Model, ()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.
 
 - `ReverseMatrixView\make(reverseAxisAccess := @ProvidedReverseAxis)`: {"model": "BridgeData\\Tensor", "source_type": "[2][3]double", "declared_shape_source": "shared actual Array TYPE", "tensor_fields": ["array", "access"], "resolved_access": {"shape": [2, 3], "strides": [3, -1], "offset": 2, "reachable_range": [0, 5]}, "logical_flat": [3, 2, 1, 6, 5, 4], "native_admission": "REQUIRE_IMPLEMENTATION"}.
 - `PlanarComplexVector\make()`: {"model": "BridgeData\\ComplexBuffer", "layout": "planar", "profile": "double", "component_shape": [2, 3], "logical_shape": [3], "real": [1, 2, 3], "imaginary": [10, 20, 30], "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"}.
@@ -271,9 +271,9 @@ ReverseMatrixView:
     make:
         throws: BridgeLowerError
         [2][3]double: values [1 2 3; 4 5 6]
-        @: view (merge(@BridgeData\Tensor; ()))
+        @: view (merge(@BridgeData\Tensor, ()))
         view\array := @values
-        view\access := reverseAxisAccess(array := @values; axis := 1)
+        view\access := reverseAxisAccess(array := @values, axis := 1)
         # Logical rows are [3 2 1] and [6 5 4]. Shape (2,3) remains in TYPE;
         # effective signed strides (3,-1), offset 2 belong to the access plan.
         return: view
@@ -284,14 +284,14 @@ PlanarComplexVector:
     return: @
     make:
         [2][3]double: values [1 2 3; 10 20 30]
-        @: view (merge(@BridgeData\Tensor; ()))
+        @: view (merge(@BridgeData\Tensor, ()))
         view\array := @values
         # access=0 uses the source TYPE and its normal dense access plan.
-        @: result (merge(@BridgeData\ComplexBuffer; ()))
+        @: result (merge(@BridgeData\ComplexBuffer, ()))
         result\components := view
-        sys\resize(result\layout; 6)
+        sys\resize(result\layout 6)
         result\layout := "planar"
-        sys\resize(result\profile; 6)
+        sys\resize(result\profile 6)
         result\profile := "double"
         return: result
 
@@ -300,17 +300,17 @@ SparseMatrixData:
     return: @
     make:
         [3]double: values [10 20 30]
-        @: entries (merge(@BridgeData\Buffer; ()))
+        @: entries (merge(@BridgeData\Buffer, ()))
         entries\array := @values
         entries\count := 3
-        @: result (merge(@BridgeData\SparseMatrix; ()))
-        sys\resize(result\format; 3)
+        @: result (merge(@BridgeData\SparseMatrix, ()))
+        sys\resize(result\format 3)
         result\format := "csr"
         result\shape := ([2]size_t: [2 3])
         result\values := entries
-        sys\resize(result\indices; 3)
+        sys\resize(result\indices 3)
         result\indices := ([]size_t: [0 2 1])
-        sys\resize(result\pointers; 3)
+        sys\resize(result\pointers 3)
         result\pointers := ([]size_t: [0 2 3])
         return: result
 ```

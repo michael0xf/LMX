@@ -4,6 +4,8 @@ Pinned source version: `0.1.8`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_6cf4d2e35be6982c"></a>
 ## `svgtiny_create`
 
@@ -19,7 +21,7 @@ Create a new svgtiny_diagram structure.
 
 **Native result:** `struct svgtiny_diagram *`.
 
-**Call shape:**
+**Call shape [`svgtiny_create`](../image.lm2#L70839):**
 
 ```lm2
 image\svg\libsvgtiny\svgtiny_create()
@@ -35,9 +37,9 @@ Source: [svgtiny.c:1297](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `svg` | `struct svgtiny_diagram *` | Parameter of the source C declaration. |
+| `svg` | `c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f` | — |
 
 ```c
 void svgtiny_free ( struct svgtiny_diagram * svg )
@@ -47,10 +49,10 @@ Free all memory used by a diagram.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`svgtiny_free`](../image.lm2#L70808):**
 
 ```lm2
-image\svg\libsvgtiny\svgtiny_free(svg := input_svg)
+image\svg\libsvgtiny\svgtiny_free(input_svg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,14 +65,14 @@ Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `diagram` | `struct svgtiny_diagram *` | Parameter of the source C declaration. |
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `url` | `const char *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
+| `diagram` | `c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f` | — |
+| `buffer` | `c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7` | — |
+| `size` | `size_t` | — |
+| `url` | `c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
 
 ```c
 svgtiny_code svgtiny_parse ( struct svgtiny_diagram * diagram , const char * buffer , size_t size , const char * url , int width , int height )
@@ -80,10 +82,10 @@ Parse a block of memory into a svgtiny_diagram.
 
 **Native result:** `svgtiny_code`.
 
-**Call shape:**
+**Call shape [`svgtiny_parse`](../image.lm2#L70829):**
 
 ```lm2
-image\svg\libsvgtiny\svgtiny_parse(diagram := input_diagram; buffer := input_buffer; size := input_size; url := input_url; width := input_width; height := input_height)
+image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

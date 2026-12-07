@@ -47,7 +47,7 @@ C99Help_kann_kann:
             c.lmx_kann_kann_readonly_kad_node_t_34e369b675: p
             return: int
             run:
-                return: ml\kad_len(p := p)
+                return: ml\kad_len(p)
     ---
     Tests:
         []char: file "kann_kann.help.lm2"
@@ -61,7 +61,7 @@ C99Help_kann_kann:
             return: int
             check:
                 c.lmx_kann_kann_readonly_kad_node_t_34e369b675: input00_00 p
-                int: actual00 C99Help_kann_kann\Examples\usage\run(p := input00_00)
+                int: actual00 C99Help_kann_kann\Examples\usage\run(input00_00)
                 if: actual00 != (6)
                     return: 0
                 return: 1

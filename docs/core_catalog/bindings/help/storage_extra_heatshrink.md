@@ -4,16 +4,18 @@ Pinned source version: `0.4.1`. License: ISC.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_480f41f89effe56e"></a>
 ## `heatshrink_decoder_alloc`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input_buffer_size` | `uint16_t` | Parameter of the source C declaration. |
-| `expansion_buffer_sz2` | `uint8_t` | Parameter of the source C declaration. |
-| `lookahead_sz2` | `uint8_t` | Parameter of the source C declaration. |
+| `input_buffer_size` | `c.uint16_t` | — |
+| `expansion_buffer_sz2` | `c.uint8_t` | — |
+| `lookahead_sz2` | `c.uint8_t` | — |
 
 ```c
 heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uint8_t expansion_buffer_sz2 , uint8_t lookahead_sz2 )
@@ -23,10 +25,10 @@ Allocate a decoder with an input buffer of INPUT_BUFFER_SIZE bytes, an expansion
 
 **Native result:** `heatshrink_decoder *`.
 
-**Call shape:**
+**Call shape [`heatshrink_decoder_alloc`](../archive.lm2#L40):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_alloc(input_buffer_size := input_input_buffer_size; expansion_buffer_sz2 := input_expansion_buffer_sz2; lookahead_sz2 := input_lookahead_sz2)
+archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,9 +41,9 @@ Source: [heatshrink_decoder.h:70](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Parameter of the source C declaration. |
+| `hsd` | `@c.heatshrink_decoder` | — |
 
 ```c
 HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
@@ -51,10 +53,10 @@ Notify the dencoder that the input stream is finished. If the return value is HS
 
 **Native result:** `HSD_finish_res`.
 
-**Call shape:**
+**Call shape [`heatshrink_decoder_finish`](../archive.lm2#L122):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_finish(hsd := input_hsd)
+archive\heatshrink\heatshrink_decoder_finish(input_hsd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,9 +69,9 @@ Source: [heatshrink_decoder.h:95](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Parameter of the source C declaration. |
+| `hsd` | `@c.heatshrink_decoder` | — |
 
 ```c
 void heatshrink_decoder_free ( heatshrink_decoder * hsd )
@@ -79,10 +81,10 @@ Free a decoder.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`heatshrink_decoder_free`](../archive.lm2#L131):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_free(hsd := input_hsd)
+archive\heatshrink\heatshrink_decoder_free(input_hsd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,12 +97,12 @@ Source: [heatshrink_decoder.h:78](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Parameter of the source C declaration. |
-| `out_buf` | `uint8_t *` | Parameter of the source C declaration. |
-| `out_buf_size` | `size_t` | Parameter of the source C declaration. |
-| `output_size` | `size_t *` | Parameter of the source C declaration. |
+| `hsd` | `@c.heatshrink_decoder` | — |
+| `out_buf` | `@c.uint8_t` | — |
+| `out_buf_size` | `size_t` | — |
+| `output_size` | `@size_t` | — |
 
 ```c
 HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
@@ -110,10 +112,10 @@ Poll for output from the decoder, copying at most OUT_BUF_SIZE bytes into OUT_BU
 
 **Native result:** `HSD_poll_res`.
 
-**Call shape:**
+**Call shape [`heatshrink_decoder_poll`](../archive.lm2#L75):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_poll(hsd := input_hsd; out_buf := input_out_buf; out_buf_size := input_out_buf_size; output_size := input_output_size)
+archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,9 +128,9 @@ Source: [heatshrink_decoder.h:90](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Parameter of the source C declaration. |
+| `hsd` | `@c.heatshrink_decoder` | — |
 
 ```c
 void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
@@ -138,10 +140,10 @@ Reset a decoder.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`heatshrink_decoder_reset`](../archive.lm2#L137):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_reset(hsd := input_hsd)
+archive\heatshrink\heatshrink_decoder_reset(input_hsd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,12 +156,12 @@ Source: [heatshrink_decoder.h:82](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hsd` | `heatshrink_decoder *` | Parameter of the source C declaration. |
-| `in_buf` | `uint8_t *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `input_size` | `size_t *` | Parameter of the source C declaration. |
+| `hsd` | `@c.heatshrink_decoder` | — |
+| `in_buf` | `@c.uint8_t` | — |
+| `size` | `size_t` | — |
+| `input_size` | `@size_t` | — |
 
 ```c
 HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_buf , size_t size , size_t * input_size )
@@ -171,10 +173,10 @@ Copy SIZE bytes into the decoder's input buffer, if it will fit.
 
 **Native result:** `HSD_sink_res`.
 
-**Call shape:**
+**Call shape [`heatshrink_decoder_sink`](../archive.lm2#L58):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_sink(hsd := input_hsd; in_buf := input_in_buf; size := input_size; input_size := input_input_size)
+archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,10 +189,10 @@ Source: [heatshrink_decoder.c:94](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `window_sz2` | `uint8_t` | Parameter of the source C declaration. |
-| `lookahead_sz2` | `uint8_t` | Parameter of the source C declaration. |
+| `window_sz2` | `c.uint8_t` | — |
+| `lookahead_sz2` | `c.uint8_t` | — |
 
 ```c
 heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t lookahead_sz2 )
@@ -200,10 +202,10 @@ Allocate a new encoder struct and its buffers. Returns NULL on error.
 
 **Native result:** `heatshrink_encoder *`.
 
-**Call shape:**
+**Call shape [`heatshrink_encoder_alloc`](../archive.lm2#L23):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_alloc(window_sz2 := input_window_sz2; lookahead_sz2 := input_lookahead_sz2)
+archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,9 +218,9 @@ Source: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Parameter of the source C declaration. |
+| `hse` | `@c.heatshrink_encoder` | — |
 
 ```c
 HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
@@ -228,10 +230,10 @@ Notify the encoder that the input stream is finished. If the return value is HSE
 
 **Native result:** `HSE_finish_res`.
 
-**Call shape:**
+**Call shape [`heatshrink_encoder_finish`](../archive.lm2#L149):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_finish(hse := input_hse)
+archive\heatshrink\heatshrink_encoder_finish(input_hse)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,9 +246,9 @@ Source: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Parameter of the source C declaration. |
+| `hse` | `@c.heatshrink_encoder` | — |
 
 ```c
 void heatshrink_encoder_free ( heatshrink_encoder * hse )
@@ -256,10 +258,10 @@ Free an encoder.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`heatshrink_encoder_free`](../archive.lm2#L158):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_free(hse := input_hse)
+archive\heatshrink\heatshrink_encoder_free(input_hse)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,12 +274,12 @@ Source: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Parameter of the source C declaration. |
-| `out_buf` | `uint8_t *` | Parameter of the source C declaration. |
-| `out_buf_size` | `size_t` | Parameter of the source C declaration. |
-| `output_size` | `size_t *` | Parameter of the source C declaration. |
+| `hse` | `@c.heatshrink_encoder` | — |
+| `out_buf` | `@c.uint8_t` | — |
+| `out_buf_size` | `size_t` | — |
+| `output_size` | `@size_t` | — |
 
 ```c
 HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
@@ -287,10 +289,10 @@ Poll for output from the encoder, copying at most OUT_BUF_SIZE bytes into OUT_BU
 
 **Native result:** `HSE_poll_res`.
 
-**Call shape:**
+**Call shape [`heatshrink_encoder_poll`](../archive.lm2#L110):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_poll(hse := input_hse; out_buf := input_out_buf; out_buf_size := input_out_buf_size; output_size := input_output_size)
+archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,9 +305,9 @@ Source: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Parameter of the source C declaration. |
+| `hse` | `@c.heatshrink_encoder` | — |
 
 ```c
 void heatshrink_encoder_reset ( heatshrink_encoder * hse )
@@ -315,10 +317,10 @@ Reset an encoder.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`heatshrink_encoder_reset`](../archive.lm2#L164):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_reset(hse := input_hse)
+archive\heatshrink\heatshrink_encoder_reset(input_hse)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,12 +333,12 @@ Source: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hse` | `heatshrink_encoder *` | Parameter of the source C declaration. |
-| `in_buf` | `uint8_t *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `input_size` | `size_t *` | Parameter of the source C declaration. |
+| `hse` | `@c.heatshrink_encoder` | — |
+| `in_buf` | `@c.uint8_t` | — |
+| `size` | `size_t` | — |
+| `input_size` | `@size_t` | — |
 
 ```c
 HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_buf , size_t size , size_t * input_size )
@@ -346,10 +348,10 @@ Sink up to SIZE bytes from IN_BUF into the encoder. INPUT_SIZE is set to the num
 
 **Native result:** `HSE_sink_res`.
 
-**Call shape:**
+**Call shape [`heatshrink_encoder_sink`](../archive.lm2#L93):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_sink(hse := input_hse; in_buf := input_in_buf; size := input_size; input_size := input_input_size)
+archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

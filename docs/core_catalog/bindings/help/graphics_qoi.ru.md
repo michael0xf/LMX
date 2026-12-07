@@ -4,17 +4,19 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_3d56ff4bdb00c6eb"></a>
 ## `qoi_decode`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
-| `desc` | `qoi_desc *` | Параметр исходного C-объявления. |
-| `channels` | `int` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
+| `size` | `int` | — |
+| `desc` | `@c.qoi_desc` | — |
+| `channels` | `int` | — |
 
 ```c
 void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )
@@ -28,10 +30,10 @@ function либо возвращает NULL в случае сбоя (невер
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`qoi_decode`](../image.lm2#L65408):**
 
 ```lm2
-image\qoi\qoi_decode(data := input_data; size := input_size; desc := input_desc; channels := input_channels)
+image\qoi\qoi_decode(input_data input_size input_desc input_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,11 +46,11 @@ image\qoi\qoi_decode(data := input_data; size := input_size; desc := input_desc;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `desc` | `const qoi_desc *` | Параметр исходного C-объявления. |
-| `out_len` | `int *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
+| `desc` | `c.lmx_graphics_qoi_readonly_qoi_desc_32e89d4622` | — |
+| `out_len` | `@int` | — |
 
 ```c
 void * qoi_encode ( const void * data , const qoi_desc * desc , int * out_len )
@@ -62,10 +64,10 @@ function либо возвращает NULL в случае сбоя (невер
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`qoi_encode`](../image.lm2#L65391):**
 
 ```lm2
-image\qoi\qoi_encode(data := input_data; desc := input_desc; out_len := input_out_len)
+image\qoi\qoi_encode(input_data input_desc input_out_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,11 +80,11 @@ image\qoi\qoi_encode(data := input_data; desc := input_desc; out_len := input_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `desc` | `qoi_desc *` | Параметр исходного C-объявления. |
-| `channels` | `int` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_graphics_qoi_readonly_char_cb6b0f6e1b` | — |
+| `desc` | `@c.qoi_desc` | — |
+| `channels` | `int` | — |
 
 ```c
 void * qoi_read ( const char * filename , qoi_desc * desc , int channels )
@@ -116,10 +118,10 @@ if (pixels == NULL) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Входной PNG/QOI и имя выходного файла с расширением .png либо .qoi.
 
-**Форма вызова:**
+**Форма вызова [`qoi_read`](../image.lm2#L65376):**
 
 ```lm2
-image\qoi\qoi_read(filename := input_filename; desc := input_desc; channels := input_channels)
+image\qoi\qoi_read(input_filename input_desc input_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -132,11 +134,11 @@ image\qoi\qoi_read(filename := input_filename; desc := input_desc; channels := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `desc` | `const qoi_desc *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_graphics_qoi_readonly_char_cb6b0f6e1b` | — |
+| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
+| `desc` | `c.lmx_graphics_qoi_readonly_qoi_desc_32e89d4622` | — |
 
 ```c
 int qoi_write ( const char * filename , const void * data , const qoi_desc * desc )
@@ -168,10 +170,10 @@ else if (STR_ENDS_WITH(argv[2], ".qoi")) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Входной PNG/QOI и имя выходного файла с расширением .png либо .qoi.
 
-**Форма вызова:**
+**Форма вызова [`qoi_write`](../image.lm2#L65360):**
 
 ```lm2
-image\qoi\qoi_write(filename := input_filename; data := input_data; desc := input_desc)
+image\qoi\qoi_write(input_filename input_data input_desc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

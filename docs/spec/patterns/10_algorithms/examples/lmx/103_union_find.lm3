@@ -3,8 +3,8 @@ DsuFunctional:
     return: int
     run:
         throws: copy(@range\throws) copy(@map\throws) copy(@foldl\throws) copy(@partial\throws)
-        @: vertices range(0; state\n)
-        map(vertices; partial(@DsuInitialize\run; (state)))
-        int: count \foldl(state\pairs; (state\n record); partial(@DsuJoin\run; (state)))
-        map(vertices; partial(@DsuEmit\run; (state)))
+        @: vertices range(0 state\n)
+        map(vertices, partial(@DsuInitialize\run, (state)))
+        int: count \foldl(state\pairs, (state\n record), partial(@DsuJoin\run, (state)))
+        map(vertices, partial(@DsuEmit\run, (state)))
         return: count

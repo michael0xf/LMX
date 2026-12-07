@@ -1,0 +1,17 @@
+Transform:
+    int: value
+    @: prepare
+    @: finish
+    return: int
+    increment:
+        return: value + 1
+    twice:
+        return: value * 2
+    square:
+        return: value * value
+    execute:
+        value := prepare(value)
+        return: finish(value)
+    demo:
+        int: first execute(2, @increment, @twice)
+        return: first + execute(2, @increment, @square)

@@ -15,7 +15,7 @@ FxNumericFold:
         FxSeqInfo\get(heldItems)
         int: i 0
         while: i < length(heldItems)
-            @: value FxSeqRead\read(heldItems; i)
+            @: value FxSeqRead\read(heldItems i)
             if: product != 0
                 total := ((\total * \value) record)
             else:
@@ -29,7 +29,7 @@ FxSum:
     return: @
     sum:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        return: FxNumericFold\fold(items; initial; 0)
+        return: FxNumericFold\fold(items initial 0)
 
 FxProduct:
     @: items
@@ -37,7 +37,7 @@ FxProduct:
     return: @
     product:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        return: FxNumericFold\fold(items; initial; 1)
+        return: FxNumericFold\fold(items initial 1)
 
 FxNumericExtreme:
     @: items
@@ -48,24 +48,24 @@ FxNumericExtreme:
         FxSeqInfo\get(items)
         if: length(items) = 0
             throw: SequenceSize()
-        @: value FxSeqRead\read(items; 0)
+        @: value FxSeqRead\read(items 0)
         int: at 0
         int: i 1
         while: i < length(items)
-            @: candidate FxSeqRead\read(items; i)
-            @: selected FxNumericPair\choose(value; candidate; greatest)
+            @: candidate FxSeqRead\read(items i)
+            @: selected FxNumericPair\choose(value candidate greatest)
             if: selected != value
                 value := selected
                 at := i
             i += 1
-        return: FxTwo\make(value; (at record))
+        return: FxTwo\make(value, (at record))
 
 FxMinimum:
     @: items
     return: @
     minimum:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        @: result FxNumericExtreme\find(items; 0)
+        @: result FxNumericExtreme\find(items 0)
         return: result[0]
 
 FxMaximum:
@@ -73,7 +73,7 @@ FxMaximum:
     return: @
     maximum:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        @: result FxNumericExtreme\find(items; 1)
+        @: result FxNumericExtreme\find(items 1)
         return: result[0]
 
 FxArgMin:
@@ -81,7 +81,7 @@ FxArgMin:
     return: int
     argMin:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        @: result FxNumericExtreme\find(items; 0)
+        @: result FxNumericExtreme\find(items 0)
         return: \result[1]
 
 FxArgMax:
@@ -89,7 +89,7 @@ FxArgMax:
     return: int
     argMax:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        @: result FxNumericExtreme\find(items; 1)
+        @: result FxNumericExtreme\find(items 1)
         return: \result[1]
 
 FxExtrema:
@@ -97,7 +97,7 @@ FxExtrema:
     return: @
     extrema:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        return: FxTwo\make(FxMinimum\minimum(items); FxMaximum\maximum(items))
+        return: FxTwo\make(FxMinimum\minimum(items), FxMaximum\maximum(items))
 
 FxNumericPair:
     @: first
@@ -115,14 +115,14 @@ FxMin:
     @: second
     return: @
     min:
-        return: FxNumericPair\choose(first; second; 0)
+        return: FxNumericPair\choose(first second 0)
 
 FxMax:
     @: first
     @: second
     return: @
     max:
-        return: FxNumericPair\choose(first; second; 1)
+        return: FxNumericPair\choose(first second 1)
 
 FxMinMax:
     @: first
@@ -130,8 +130,8 @@ FxMinMax:
     return: @
     minMax:
         if: \second < \first
-            return: FxTwo\make(second; first)
-        return: FxTwo\make(first; second)
+            return: FxTwo\make(second first)
+        return: FxTwo\make(first second)
 
 FxClamp:
     @: value
@@ -142,7 +142,7 @@ FxClamp:
         throws: NumericDomain
         if: \upper < \lower
             throw: NumericDomain()
-        return: FxMin\min(FxMax\max(value; lower); upper)
+        return: FxMin\min(FxMax\max(value lower), upper)
 
 FxSign:
     @: value
@@ -174,7 +174,7 @@ FxLcm:
     lcm:
         if: first = 0 || second = 0
             return: 0
-        bigint: result (first / FxGcd\gcd(first; second)) * second
+        bigint: result (first / FxGcd\gcd(first second)) * second
         if: result < 0
             result := -result
         return: result

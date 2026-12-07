@@ -1,6 +1,6 @@
 # Облако, HTTP и отказоустойчивость
 
-Редакция 5 декабря 2026 года. Полные размеры листингов.
+Редакция 7 декабря 2026 года. Полные размеры листингов.
 
 ## Облако, HTTP и отказоустойчивость
 
@@ -10,12 +10,12 @@
 | --- | --- | --- | --- | --- | --- |
 | 038 | Circuit Breaker | 216 | 205 | <span style="color:#176233"><u>200</u></span> | Сценарий |
 | 039 | Retry | 264 | <span style="color:#176233"><u>112</u></span> | 125 | Общий клиент |
-| 097 | Retry Library — Implementation | 717 | <span style="color:#176233"><u>276</u></span> | 420 | Реализация |
+| 097 | Retry Library — Implementation | 715 | <span style="color:#176233"><u>276</u></span> | 420 | Реализация |
 | 040 | Bulkhead | <span style="color:#176233"><u>113</u></span> | 238 | 196 | Сценарий |
-| 042 | API Gateway | 189 | 227 | <span style="color:#176233"><u>175</u></span> | Сценарий |
+| 042 | API Gateway | 187 | 227 | <span style="color:#176233"><u>175</u></span> | Сценарий |
 | 043 | Backends for Frontends | 146 | 136 | <span style="color:#176233"><u>130</u></span> | Сценарий |
 | 044 | Sidecar | 132 | <span style="color:#176233"><u>130</u></span> | 204 | Сценарий |
-| 045 | Ambassador | 220 | 177 | <span style="color:#176233"><u>167</u></span> | Общий клиент |
+| 045 | Ambassador | 219 | 177 | <span style="color:#176233"><u>167</u></span> | Общий клиент |
 | 049 | Cache-Aside | <span style="color:#176233"><u>182</u></span> | 234 | 222 | Сценарий |
 | 052 | Throttling | 179 | 177 | <span style="color:#176233"><u>170</u></span> | Сценарий |
 | 053 | Queue-Based Load Leveling | <span style="color:#176233"><u>113</u></span> | 189 | 202 | Сценарий |

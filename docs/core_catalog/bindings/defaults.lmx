@@ -1,4 +1,5 @@
 C99DefaultBindings:
+    @: libraryPriority0 ("math";("sdl"))
     @: choice0 ("archive\\adler32";"archive\\miniz\\adler32")
     @: choice1 ("archive\\compress";"archive\\miniz\\compress")
     @: choice2 ("archive\\compress2";"archive\\miniz\\compress2")

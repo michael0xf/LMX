@@ -284,7 +284,7 @@ ConditionalAssignment:
 
 ### Свежий результат fuse и обычное присваивание в исходный массив
 
-[Полный исходник](012_fused_assignment.lm3); вызов `FusedAssignment\run(values; scale; bias)`.
+[Полный исходник](012_fused_assignment.lm3); вызов `FusedAssignment\run(values scale bias)`.
 
 Входы: `[{"values": [1, 2, 3], "scale": 2, "bias": 1}]`.
 
@@ -411,7 +411,7 @@ FlatFusedPlaces:
 
 ### Отказ: число элементов не совпадает; singleton Array не скаляр
 
-[Полный исходник](negative/014_shape_mismatch.lm3); вызов `ShapeMismatch\run(values; useSingleton)`.
+[Полный исходник](negative/014_shape_mismatch.lm3); вызов `ShapeMismatch\run(values useSingleton)`.
 
 Входы: `[{"values": [1, 2, 3], "useSingleton": 0}, {"values": [1, 2, 3], "useSingleton": 1}]`.
 
@@ -454,7 +454,7 @@ AdmissionBeforeWrites:
 
 ### Отказ: fuse не превращает свёртку в поэлементное умножение
 
-[Полный исходник](negative/016_fuse_contraction.lm3); вызов `FuseContraction\run(values; factors)`.
+[Полный исходник](negative/016_fuse_contraction.lm3); вызов `FuseContraction\run(values factors)`.
 
 Входы: `[{"values": [1, 2], "factors": [3, 4]}]`.
 

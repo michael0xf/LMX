@@ -14,5 +14,5 @@ Mapper:
         result\cents := row[1]
         return: result
     save:
-        rowStore\write(account\id; account\cents)
+        rowStore\write(account\id account\cents)
         return: account

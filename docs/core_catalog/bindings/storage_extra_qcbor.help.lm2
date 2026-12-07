@@ -55,7 +55,7 @@ C99Help_storage_extra_qcbor:
             c.uint32_t: uIndex
             return: c.uint64_t
             run:
-                return: document\binary\QCBORDecode_GetNthTag(pCtx := pCtx; pItem := pItem; uIndex := uIndex)
+                return: document\binary\QCBORDecode_GetNthTag(pCtx pItem uIndex)
     ---
     Tests:
         []char: file "storage_extra_qcbor.help.lm2"
@@ -73,7 +73,7 @@ C99Help_storage_extra_qcbor:
                 @c.QCBORDecodeContext: input00_00 pCtx
                 c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546: input00_01 pItem
                 c.uint32_t: input00_02 uIndex
-                c.uint64_t: actual00 C99Help_storage_extra_qcbor\Examples\usage\run(pCtx := input00_00; pItem := input00_01; uIndex := input00_02)
+                c.uint64_t: actual00 C99Help_storage_extra_qcbor\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1000)
                     return: 0
                 return: 1

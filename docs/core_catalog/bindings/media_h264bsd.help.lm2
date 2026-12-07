@@ -50,7 +50,7 @@ C99Help_media_h264bsd:
             c.u32: length
             return: c.u32
             run:
-                return: video\h264bsdCountLeadingZeros(value := value; length := length)
+                return: video\h264bsdCountLeadingZeros(value length)
     ---
     Tests:
         []char: file "media_h264bsd.help.lm2"
@@ -66,7 +66,7 @@ C99Help_media_h264bsd:
             check:
                 c.u32: input00_00 value
                 c.u32: input00_01 length
-                c.u32: actual00 C99Help_media_h264bsd\Examples\usage\run(value := input00_00; length := input00_01)
+                c.u32: actual00 C99Help_media_h264bsd\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (7)
                     return: 0
                 return: 1

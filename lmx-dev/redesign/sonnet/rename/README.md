@@ -28,7 +28,7 @@ python -B lmx-dev/redesign/sonnet/rename/check_equiv.py lmx-dev/kernel-draft COP
   resolved without a position, as `analyze` does.
 - The resolver sees the DATA of a scope only. Locals of nested blocks are found by the tool itself, by position and block:
   such a first name is kept as written.
-- The member of `c.offsetof(T; member)` is a C name and is never touched.
+- The member of `c.offsetof(T member)` is a C name and is never touched.
 - A relative spelling keeps its form when the new first name is not hidden by a visible name; otherwise the path is
   written with its module (40 places in this run).
 

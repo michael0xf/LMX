@@ -1,0 +1,11 @@
+Point:
+    int: x 3
+    int: y 4
+    return: int
+    score:
+        return: x * 10 + y
+    demo:
+        throws: ReceiverParent
+        @: original bindFields(@Point\score, (int: x 7))
+        @: replica bindFields(original, (int: y 9))
+        return: original() + replica()

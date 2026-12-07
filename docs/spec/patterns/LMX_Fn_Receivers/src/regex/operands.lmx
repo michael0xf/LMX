@@ -28,17 +28,17 @@ RxRepeatOperands:
     times:
         throws: copy(@FxThrows\pattern)
         int: count \right
-        return: RxRepeated\repeated(pattern := left; minimum := count; maximum := right)
+        return: RxRepeated\repeated(pattern := left, minimum := count, maximum := right)
     atLeast:
         throws: copy(@FxThrows\pattern)
         int: count \right
-        return: RxRepeated\repeated(pattern := left; minimum := count)
+        return: RxRepeated\repeated(pattern := left, minimum := count)
     atMost:
         throws: copy(@FxThrows\pattern)
         int: count \right
         if: count < 0
             throw: PatternArgument()
-        return: RxRepeated\repeated(pattern := left; maximum := right)
+        return: RxRepeated\repeated(pattern := left, maximum := right)
 
 # Genuine suffix: no right field and no fabricated empty right vector.
 RxOptionalOperand:
@@ -48,7 +48,7 @@ RxOptionalOperand:
     return: @
     optional:
         throws: copy(@FxThrows\pattern)
-        return: RxRepeated\repeated(pattern := left; maximum := 1)
+        return: RxRepeated\repeated(pattern := left, maximum := 1)
 
 RxAlternativeDispatchResult:
     int: handled 0

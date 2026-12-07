@@ -10,4 +10,4 @@ Example:
     int: height
     return: @
     run:
-        return: (Area\area(height := height; width := width); Area\area(width := width))
+        return: (Area\area(height := height, width := width); Area\area(width := width))

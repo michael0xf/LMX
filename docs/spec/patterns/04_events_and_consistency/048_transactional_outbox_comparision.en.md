@@ -19,11 +19,11 @@ OutboxMessage:
     int: cents
     int: eventId
     write:
-        db\updateAccount(accountId; cents)
-        db\insertOutbox(eventId; accountId; cents)
+        db\updateAccount(accountId cents)
+        db\insertOutbox(eventId accountId cents)
     execute:
         throws: copy(@partial\throws)
-        db\atomic(body := partial(@write; (db; accountId; cents; eventId)))
+        db\atomic(body := partial(@write, (db; accountId; cents; eventId)))
 
 RelayMessage:
     @: db
@@ -120,7 +120,7 @@ The application protocol runs in ordinary Message turns. post already provides a
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 393 | 22 |
+| LMX | 390 | 22 |
 | Java | 563 | 21 |
 | Go | 588 | 23 |
 

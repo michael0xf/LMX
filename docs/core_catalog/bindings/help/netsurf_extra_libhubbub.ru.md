@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_17cca74c4d6d4e21"></a>
 ## `hubbub_error_to_string`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `hubbub_error` | error code для преобразования |
+| `error` | `c.hubbub_error` | error code для преобразования |
 
 ```c
 const char * hubbub_error_to_string ( hubbub_error error )
@@ -23,10 +25,10 @@ const char * hubbub_error_to_string ( hubbub_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова:**
+**Форма вызова [`hubbub_error_to_string`](../document.lm2#L56757):**
 
 ```lm2
-document\html\libhubbub\hubbub_error_to_string(error := input_error)
+document\html\libhubbub\hubbub_error_to_string(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,9 +41,9 @@ document\html\libhubbub\hubbub_error_to_string(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `hubbub_parser *` | parser для информирования |
+| `parser` | `@c.hubbub_parser` | parser для информирования |
 
 ```c
 hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
@@ -51,10 +53,10 @@ hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`hubbub_parser_completed`](../document.lm2#L56841):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_completed(parser := input_parser)
+document\html\libhubbub\hubbub_parser_completed(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,11 +69,11 @@ document\html\libhubbub\hubbub_parser_completed(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `const char *` | Кодировка исходного документа или NULL для автоматического определения. |
-| `fix_enc` | `bool` | Разрешить исправление кодировки, если ею часто злоупотребляют. |
-| `parser` | `hubbub_parser * *` | pointer на местоположение для получения instance parser |
+| `enc` | `c.lmx_netsurf_extra_libhubbub_readonly_char_57dec632ee` | Кодировка исходного документа или NULL для автоматического определения. |
+| `fix_enc` | `c.bool` | Разрешить исправление кодировки, если ею часто злоупотребляют. |
+| `parser` | `@@c.hubbub_parser` | pointer на местоположение для получения instance parser |
 
 ```c
 hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_parser * * parser )
@@ -81,10 +83,10 @@ hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_par
 
 **Результат:** HUBBUB_OK в случае успеха, HUBBUB_BADPARM в случае неверных parameter, HUBBUB_NOMEM в случае нехватки memory, HUBBUB_BADENCODING, если `enc` не поддерживается.
 
-**Форма вызова:**
+**Форма вызова [`hubbub_parser_create`](../document.lm2#L56774):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_create(enc := input_enc; fix_enc := input_fix_enc; parser := input_parser)
+document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,9 +99,9 @@ document\html\libhubbub\hubbub_parser_create(enc := input_enc; fix_enc := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `hubbub_parser *` | instance parser для уничтожения |
+| `parser` | `@c.hubbub_parser` | instance parser для уничтожения |
 
 ```c
 hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
@@ -109,10 +111,10 @@ hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`hubbub_parser_destroy`](../document.lm2#L56848):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_destroy(parser := input_parser)
+document\html\libhubbub\hubbub_parser_destroy(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,10 +127,10 @@ document\html\libhubbub\hubbub_parser_destroy(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `hubbub_parser *` | instance parser для использования |
-| `data` | `const uint8_t *` | Данные для анализа (закодированные во входной кодировке) |
+| `parser` | `@c.hubbub_parser` | instance parser для использования |
+| `data` | `c.lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a` | Данные для анализа (закодированные во входной кодировке) |
 | `len` | `size_t` | Длина данных в byte |
 
 ```c
@@ -147,10 +149,10 @@ hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`hubbub_parser_insert_chunk`](../document.lm2#L56806):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_insert_chunk(parser := input_parser; data := input_data; len := input_len)
+document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +165,10 @@ document\html\libhubbub\hubbub_parser_insert_chunk(parser := input_parser; data 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `hubbub_parser *` | instance parser для использования |
-| `data` | `const uint8_t *` | Данные для анализа (закодированные во входной кодировке) |
+| `parser` | `@c.hubbub_parser` | instance parser для использования |
+| `data` | `c.lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a` | Данные для анализа (закодированные во входной кодировке) |
 | `len` | `size_t` | Длина данных в byte |
 
 ```c
@@ -179,10 +181,10 @@ hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t 
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`hubbub_parser_parse_chunk`](../document.lm2#L56815):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +197,10 @@ document\html\libhubbub\hubbub_parser_parse_chunk(parser := input_parser; data :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `hubbub_parser *` | instance parser для запроса |
-| `source` | `hubbub_charset_source *` | pointer на местоположение для получения источника кодировки |
+| `parser` | `@c.hubbub_parser` | instance parser для запроса |
+| `source` | `@c.hubbub_charset_source` | pointer на местоположение для получения источника кодировки |
 
 ```c
 const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charset_source * source )
@@ -208,10 +210,10 @@ const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charse
 
 **Результат:** pointer на имя набора символов (постоянный; не освобождать) или NULL, если неизвестно.
 
-**Форма вызова:**
+**Форма вызова [`hubbub_parser_read_charset`](../document.lm2#L56829):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_read_charset(parser := input_parser; source := input_source)
+document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,11 +226,11 @@ document\html\libhubbub\hubbub_parser_read_charset(parser := input_parser; sourc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `hubbub_parser *` | instance parser для настройки |
-| `type` | `hubbub_parser_opttype` | Возможность установки |
-| `params` | `hubbub_parser_optparams *` | parameter, специфичные для опции |
+| `parser` | `@c.hubbub_parser` | instance parser для настройки |
+| `type` | `c.hubbub_parser_opttype` | Возможность установки |
+| `params` | `@c.hubbub_parser_optparams` | parameter, специфичные для опции |
 
 ```c
 hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_opttype type , hubbub_parser_optparams * params )
@@ -238,10 +240,10 @@ hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_optty
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`hubbub_parser_setopt`](../document.lm2#L56790):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_setopt(parser := input_parser; type := input_type; params := input_params)
+document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -1277,7 +1277,7 @@ P0 — единственный парсер. Он сохраняет запис
 
 Отдельное `v := expression` в позиции аргумента — это именованный фактический аргумент. Присваивание, встроенное в фактическое выражение, вместо этого записывает соответствующее место в namespace принимающего вызова и вносит своё значение в объемлющее выражение; оно не создаёт дополнительного фактического аргумента и не сдвигает позиционный счётчик. “DATA вызываемого” здесь обозначает объявленные логические места вызова, а не физическое изменение его исходного графа DATA.
 
-Для `f` с первым формальным `x` и другим объявленным местом `v`, `f(1 + v := 2 + 3)` передаёт ровно один позиционный фактический аргумент, 6, и записывает 5 в `v` этого вызова. `f(1 + (v := 2) + 3)` тоже передаёт 6, но записывает 2. Отдельный одноимённый `v` вызывающего не изменяется. Напротив, `f(v := 2 + 3; 6)` содержит два фактических аргумента и допускается только тогда, когда подходит обычный порядок именованных и позиционных аргументов; когда `v` стоит первым, его именование на этой позиции оставляет позиционный счётчик активным. Обязательные принимающие места существуют, когда фактическое выражение к ним обращается.
+Для `f` с первым формальным `x` и другим объявленным местом `v`, `f(1 + v := 2 + 3)` передаёт ровно один позиционный фактический аргумент, 6, и записывает 5 в `v` этого вызова. `f(1 + (v := 2) + 3)` тоже передаёт 6, но записывает 2. Отдельный одноимённый `v` вызывающего не изменяется. Напротив, `f(v := 2 + 3, 6)` содержит два фактических аргумента и допускается только тогда, когда подходит обычный порядок именованных и позиционных аргументов; когда `v` стоит первым, его именование на этой позиции оставляет позиционный счётчик активным. Обязательные принимающие места существуют, когда фактическое выражение к ним обращается.
 
 Объявление, выполняемое внутри выражения, сохраняет обычные правила объявления/допуска и области видимости; его значение — присвоенное значение. Метод объявления места, *переданный как фактическая форма*, вместо этого сохраняется как DATA в соответствии с [аргументами объявления](#declaration-arguments): одна только передача никогда не вычисляет его инициализатор. Это разные позиции потребления, а не разные парсеры. Обычный фактический аргумент `Producer()` остаётся вызовом.
 
@@ -1829,7 +1829,7 @@ Demand preserves short-circuiting: neither `0 && (x := 1)` nor `1 || (x := 1)` w
 
 A standalone argument-position `v := expression` is a named actual. An assignment embedded inside an actual expression instead writes the corresponding place in the receiving call's namespace and contributes its value to the enclosing expression; it creates no additional actual and does not move the positional counter. “The callee's DATA” here identifies the call's declared logical places, not physical mutation of its source DATA graph.
 
-For `f` with first formal `x` and another declared place `v`, `f(1 + v := 2 + 3)` supplies exactly one positional actual, 6, and writes 5 to that call's `v`. `f(1 + (v := 2) + 3)` also supplies 6 but writes 2. The caller's separate same-named `v` is unchanged. In contrast, `f(v := 2 + 3; 6)` contains two actuals and is allowed only if the normal named/positional ordering fits; when `v` is first, naming it at that position leaves the positional counter active. Required receiving places exist when an actual expression addresses them.
+For `f` with first formal `x` and another declared place `v`, `f(1 + v := 2 + 3)` supplies exactly one positional actual, 6, and writes 5 to that call's `v`. `f(1 + (v := 2) + 3)` also supplies 6 but writes 2. The caller's separate same-named `v` is unchanged. In contrast, `f(v := 2 + 3, 6)` contains two actuals and is allowed only if the normal named/positional ordering fits; when `v` is first, naming it at that position leaves the positional counter active. Required receiving places exist when an actual expression addresses them.
 
 A declaration *executed inside an expression* retains ordinary declaration/admission and scope rules; its value is the value assigned. A place-declaration method *supplied as an actual form* is instead preserved as DATA under [declaration arguments](#declaration-arguments): transmission alone never evaluates its initializer. These are different consuming positions, not separate parsers. An ordinary `Producer()` actual remains a call.
 
@@ -2218,7 +2218,7 @@ Callable — просто Structure: метод запуска не выбира
 уже сохранённая переменная-указатель передаётся своим значением, без ещё одного
 `@`. Параметры метода сохраняют имена `args` и `code` и требования обязательных
 входов. Именованная подача — `call(code := @C)` либо
-`call(args := @A; code := @C)` для соответствующей разрешённой формы. Два договора
+`call(args := @A, code := @C)` для соответствующей разрешённой формы. Два договора
 call не разрешают выбирать цель альтернативными чтениями «целиком/раскрыть».
 Если одноимённые объявления надо различить, вхождение выбирается явно по общим
 [правилам цели и DATA](#declaration-selection).
@@ -2350,7 +2350,7 @@ SumContext:
 @SumSignature: sumPtr @SumContext\sum
 ```
 
-`sumPtr(a := 2; b := 3)` вызывает выбранную реализацию через позиционную сигнатуру и даёт 5. Прямой `SumContext\sum(a := 2; b := 3)` использует собственные метки входов. Имена формалов могут служить явному именованному отображению актуалов, но не входят в равенство типов и не переставляют типы для совпадения. Значения по умолчанию, required, dynamic-политика и тело принадлежат выбранной реализации, а не произвольному шаблону сигнатуры. У сигнатуры нет собственного исполнимого тела и native-входа.
+`sumPtr(a := 2, b := 3)` вызывает выбранную реализацию через позиционную сигнатуру и даёт 5. Прямой `SumContext\sum(a := 2, b := 3)` использует собственные метки входов. Имена формалов могут служить явному именованному отображению актуалов, но не входят в равенство типов и не переставляют типы для совпадения. Значения по умолчанию, required, dynamic-политика и тело принадлежат выбранной реализации, а не произвольному шаблону сигнатуры. У сигнатуры нет собственного исполнимого тела и native-входа.
 
 Обычная структурная модель сопоставляет используемые поля по именам. Игнорирование имён в тождестве позиционной сигнатуры не превращает любой структурный шаблон в сигнатуру. Объявление не создаёт выбор перегрузки: целевая структура разрешается до заполнения известных DATA-мест.
 
@@ -2408,7 +2408,7 @@ Reordered:
 @SelectSignature: chosen @First\select
 ```
 
-В CODE `chosen(text := "x"; count := 3)` отображает text на позицию 2 (`s`) и count на позицию 1 (`n`) и возвращает 3. Прямой вызов `First\select(s := "x"; n := 3)` также допустим. Прямой вызов `Reordered\select(count := 3; text := "x")` может быть допустим, но присваивание этого вызываемого `chosen` завершается ошибкой: `[Array<char>, int]` не совпадает с `[int, Array<char>]`. Если бы оба типа были `int`, переименованные или переставленные метки не изменили бы позиционного отображения: публичные `a=1, b=2` по-прежнему попадают в позиции кандидата 1 и 2.
+В CODE `chosen(text := "x", count := 3)` отображает text на позицию 2 (`s`) и count на позицию 1 (`n`) и возвращает 3. Прямой вызов `First\select(s := "x", n := 3)` также допустим. Прямой вызов `Reordered\select(count := 3, text := "x")` может быть допустим, но присваивание этого вызываемого `chosen` завершается ошибкой: `[Array<char>, int]` не совпадает с `[int, Array<char>]`. Если бы оба типа были `int`, переименованные или переставленные метки не изменили бы позиционного отображения: публичные `a=1, b=2` по-прежнему попадают в позиции кандидата 1 и 2.
 
 `dynamic: x` в настоящем DATA/parent входит в обычное число и порядок формалов. Его тип вычисляется по общим правилам из допущенных actuals или выбранного источника в контексте исходного объявления. Сигнатура/reflection/partial сохраняют это объявление и позицию; вход нельзя исключать или подменять универсальным TypeRef `@`. Пока тип не определён, действуют обычные правила востребования/выбора; выдуманная разрешённая сигнатура не выдаётся. Разрешение принимающей динамики не становится новым компонентом тождества типа callable. Отдельной нединамической формы такого объявления с вычисляемым типом нет; вычисление значения типизированной переменной и обычные выражения типов остаются отдельными понятиями.
 
@@ -2422,7 +2422,7 @@ Reordered:
 В CODE return на том же уровне тела, что if и else, — следующий оператор объемлющего метода. Обе ветви следующего валидного фрагмента тела доходят до последнего return:
 
 ```lmx
-@size_t: place reserve_query\find(arena; item)
+@size_t: place reserve_query\find(arena item)
 if: place = 0
     \result := item.length
 else:
@@ -2446,7 +2446,7 @@ return: 0
 
 Самостоятельный фактический аргумент `a := value` выбирает формальный `a` и поставляет правую часть по его принимающему контракту. Через ссылку, ограниченную сигнатурой, `a` является публичной меткой этой сигнатуры и отображается на позицию кандидата; прямые вызовы используют собственные имена кандидата. `f(a := a(5))` вычисляет явный внутренний вызов один раз. Обычный фактический аргумент `a(5)` или `a: 5` — это вызов, результат которого поставляется позиционно, а не именованный фактический аргумент лишь потому, что его головная часть совпадает с формальным. Простое имя вызываемого — это ссылка, и оно ничего не вызывает.
 
-Счётчик позиций следует одному правилу. Именование формального на текущей позиции по-прежнему считается позиционным и оставляет счётчик активным. Именование другой позиции отключает его; все последующие фактические аргументы должны быть именованными. Он никогда не перезапускается. Неизвестные явные имена, повторная подстановка и лишние фактические аргументы являются ошибками. Разделяйте именованные фактические аргументы символом `;`: `f(a := 1; b := 2)` поставляет два фактических аргумента; запятая не обязательно завершает правую часть первого присваивания.
+Счётчик позиций следует одному правилу. Именование формального на текущей позиции по-прежнему считается позиционным и оставляет счётчик активным. Именование другой позиции отключает его; все последующие фактические аргументы должны быть именованными. Он никогда не перезапускается. Неизвестные явные имена, повторная подстановка и лишние фактические аргументы являются ошибками. Позиционные и именованные фактические аргументы записываются через пробелы или запятые. `f(a := 1 b := 2)` и `f(a := 1, b := 2)` передают по два именованных аргумента. Для ясной границы вычисляемого аргумента используйте запятую, как в `subtract(right + 1, left)`. Оператор `:=` не открывает короткую форму; `;` сохраняет свою структурную роль.
 
 <a id="declaration-arguments"></a>
 #### Поставленное объявление — это Structure данных
@@ -2624,8 +2624,8 @@ numbers:
 | `f(@S)` | Один целый указатель на структуру |
 | `f((a b))` | Одна многополевая группа; её поля не становятся внешними актуалами |
 | `f(makeLmx())` | Один вызов производителя, затем обработка lmx-результата |
-| `f(a := 1; b := 2)` в порядке a,b | Именованная передача также продвигает позиционный счётчик |
-| `f(b := 2; 1)` для входов a,b | Позиционная передача после имени не на своей позиции отвергается |
+| `f(a := 1, b := 2)` в порядке a,b | Именованная передача также продвигает позиционный счётчик |
+| `f(b := 2, 1)` для входов a,b | Позиционная передача после имени не на своей позиции отвергается |
 | Две написанные переменные x одного уровня | Ошибка; они не становятся выбираемыми позициями кадра |
 | То же исходное объявление достигнуто снова в цикле | Обычное повторное исполнение объявления |
 | Следующий вызов использует активный DATA | Заполнить переданные позиции, сохранить установленное переиспользование |
@@ -2668,9 +2668,9 @@ numbers:
 | C24 | Consumer вызывает lookup; кандидат без lookup сравнивается с обычным шаблоном Priorities | Отказ структурной проверки: используемое поле lookup отсутствует |
 | C25 | Сигнатура `[int, Array<char>] → int`, кандидат с теми же типами и другими именами | Сопоставление сигнатуры положительно; имена не ключи сравнения |
 | C26 | Та же сигнатура, кандидат `[Array<char>, int] → int`, имена совпадают | Отказ сопоставление сигнатуры; совпавшие имена не переставляют позиции |
-| C27 | `chosen(text := "x"; count := 3)` из раздела о публичных метках сигнатуры | Подача через внешние метки сигнатуры; candidate n = 3, s = "x"; результат 3 |
+| C27 | `chosen(text := "x", count := 3)` из раздела о публичных метках сигнатуры | Подача через внешние метки сигнатуры; candidate n = 3, s = "x"; результат 3 |
 | C28 | Именованный actual использует только внутреннее имя n, которого нет в интерфейсе сигнатуры chosen | Отказ по неизвестному внешнему имени; прямой вызов First\select с n допустим |
-| C29 | Сигнатура `[int a, int b]`, кандидат `[int b, int a]`; `p(a := 1; b := 2)` | Сопоставление сигнатуры положительно; кандидат получает b = 1, a = 2, без перестановки по именам |
+| C29 | Сигнатура `[int a, int b]`, кандидат `[int b, int a]`; `p(a := 1, b := 2)` | Сопоставление сигнатуры положительно; кандидат получает b = 1, a = 2, без перестановки по именам |
 | C30 | Именованные actuals записаны в обратном порядке и имеют наблюдаемые эффекты | Меняется карта назначения, но эффекты происходят однократно в написанном порядке |
 | C31 | Шаблон сигнатуры `int: x 1`, кандидат `int: y 2`, остальные типы совпадают | Сопоставление сигнатуры положительно; допустимый p() использует default кандидата 2, p(x := 3) передаёт 3 в y |
 | C32 | Сигнатура описывает int; выбранная реализация требует явный int-актуал; он пропущен | Типы сигнатуры совпадают, но вызов отклоняется по requiredness; другая цель или скрытое значение его не спасает |
@@ -2797,7 +2797,7 @@ Here C and A name known Structures. The explicit addresses pass them whole; an
 already stored pointer variable is passed by its value, without another `@`.
 The method parameters retain the names `args` and `code` and their required
 input contracts. Named supply is `call(code := @C)` or
-`call(args := @A; code := @C)` for the corresponding resolved form. The two call
+`call(args := @A, code := @C)` for the corresponding resolved form. The two call
 contracts do not authorize alternative whole/expanded readings to select a target.
 If same-named declarations need distinguishing, select the occurrence explicitly
 under the common [target and DATA rules](#declaration-selection).
@@ -2927,7 +2927,7 @@ SumContext:
 @SumSignature: sumPtr @SumContext\sum
 ```
 
-`sumPtr(a := 2; b := 3)` calls the selected implementation through its positional signature and yields 5. Direct `SumContext\sum(a := 2; b := 3)` uses its own input labels. Formal names may support explicit named-actual mapping, but do not enter type equality or reorder types to make a match. Defaults, requiredness, dynamic-input policy and body belong to the selected implementation, not to an arbitrary signature template. A signature has no executable body or native entry of its own.
+`sumPtr(a := 2, b := 3)` calls the selected implementation through its positional signature and yields 5. Direct `SumContext\sum(a := 2, b := 3)` uses its own input labels. Formal names may support explicit named-actual mapping, but do not enter type equality or reorder types to make a match. Defaults, requiredness, dynamic-input policy and body belong to the selected implementation, not to an arbitrary signature template. A signature has no executable body or native entry of its own.
 
 An ordinary structural model matches used fields by name. Ignoring names for positional signature identity does not turn every structural model into a positional signature. This declaration does not create overload selection: the target Structure is resolved before its known DATA places are filled.
 
@@ -2985,7 +2985,7 @@ Reordered:
 @SelectSignature: chosen @First\select
 ```
 
-In CODE, `chosen(text := "x"; count := 3)` maps text to position 2 (`s`) and count to position 1 (`n`), and returns 3. Direct `First\select(s := "x"; n := 3)` is also valid. Direct `Reordered\select(count := 3; text := "x")` can be valid, but assigning that callable to `chosen` fails: `[Array<char>, int]` does not match `[int, Array<char>]`. If both types were `int`, renamed or swapped labels would not change the positional map: public `a=1, b=2` still reaches candidate positions 1 and 2.
+In CODE, `chosen(text := "x", count := 3)` maps text to position 2 (`s`) and count to position 1 (`n`), and returns 3. Direct `First\select(s := "x", n := 3)` is also valid. Direct `Reordered\select(count := 3, text := "x")` can be valid, but assigning that callable to `chosen` fails: `[Array<char>, int]` does not match `[int, Array<char>]`. If both types were `int`, renamed or swapped labels would not change the positional map: public `a=1, b=2` still reaches candidate positions 1 and 2.
 
 A `dynamic: x` declaration in the actual DATA/parent is included in the ordinary number and order of formals. Its type is computed by the normal rules from admitted actuals or the selected source in the original declaration context. Signature/reflection/partial retain that source declaration and position; they must not omit the input or substitute a universal `@` TypeRef. If the type is not yet determined, the ordinary demand/selection rules govern; no fabricated resolved signature is reported. Receiving permission does not become a new component of callable type identity. There is no separate non-dynamic form of this computed-type declaration; explicitly typed value computation and ordinary type expressions remain distinct.
 
@@ -2999,7 +2999,7 @@ The source parser builds nesting from indentation and explicit structural bounda
 In CODE, a return at the same body level as `if` and `else` is the next statement of the enclosing method. Both branches in the following valid body fragment reach the final return:
 
 ```lmx
-@size_t: place reserve_query\find(arena; item)
+@size_t: place reserve_query\find(arena item)
 if: place = 0
     \result := item.length
 else:
@@ -3023,7 +3023,7 @@ The result of a call is described by the `return` field of the data (the norm of
 
 A standalone actual `a := value` selects formal `a` and supplies the RHS under its receiving contract. Through a signature-constrained reference, `a` is the public label of that signature and maps to the candidate's position; direct calls use the candidate's own names. `f(a := a(5))` evaluates the explicit inner call once. An ordinary `a(5)` or `a: 5` actual is a call whose result is supplied positionally, not a named actual merely because its head matches a formal. A callable passed in this whole-value actual position remains a reference; this does not override the CODE/Expression name/parent guard.
 
-The positional counter follows one rule. Naming the formal at the current position still counts as positional and leaves the counter active. Naming a different position disables it; all subsequent actuals must be named. It never restarts. Unknown explicit names, duplicate supply and excess actuals are errors. Separate named actuals with `;`: `f(a := 1; b := 2)` supplies two actuals; a comma does not necessarily terminate the first assignment's RHS.
+The positional counter follows one rule. Naming the formal at the current position still counts as positional and leaves the counter active. Naming a different position disables it; all subsequent actuals must be named. It never restarts. Unknown explicit names, duplicate supply and excess actuals are errors. Positional and named actuals use whitespace or commas. `f(a := 1 b := 2)` and `f(a := 1, b := 2)` each supply two named actuals. Use commas to make the boundary of a computed actual clear, as in `subtract(right + 1, left)`. The operator `:=` does not open a short form; `;` retains its structural role.
 
 <a id="declaration-arguments"></a>
 #### A supplied declaration is a data Structure
@@ -3201,8 +3201,8 @@ A signature-constrained pointer maps its public labels to the known target posit
 | `f(@S)` | One whole structural pointer |
 | `f((a b))` | One multi-field group; its fields do not become outer actuals |
 | `f(makeLmx())` | Producer runs once; process its lmx result before continuing |
-| `f(a := 1; b := 2)` in a,b order | Named supply also advances positional order |
-| `f(b := 2; 1)` for a,b inputs | Positional supply after an out-of-position name is rejected |
+| `f(a := 1, b := 2)` in a,b order | Named supply also advances positional order |
+| `f(b := 2, 1)` for a,b inputs | Positional supply after an out-of-position name is rejected |
 | Two written same-level variable declarations x | Reject before treating them as selectable frame positions |
 | Same source declaration runs again in a loop | Normal repeated execution of that declaration |
 | An active DATA frame is reused by a later call | Fill supplied positions; preserve the established retained-DATA behavior |
@@ -3245,9 +3245,9 @@ A returned reference preserves its exact target identity. Constructing a result,
 | C24 | Consumer calls `lookup`; a candidate without `lookup` is compared with the ordinary template `Priorities` | Refusal of the structural check: the used field `lookup` is missing |
 | C25 | A signature `[int, Array<char>] → int`, a candidate with the same types and other names | The signature match is positive; the names are not keys of the comparison |
 | C26 | The same signature, a candidate `[Array<char>, int] → int`, the names coincide | The signature match is refused; the coinciding names do not rearrange the positions |
-| C27 | `chosen(text := "x"; count := 3)` from the section on public labels | The supply through the external labels of the signature; candidate `n = 3`, `s = "x"`; the result 3 |
+| C27 | `chosen(text := "x", count := 3)` from the section on public labels | The supply through the external labels of the signature; candidate `n = 3`, `s = "x"`; the result 3 |
 | C28 | A named actual uses only the inner name `n`, which is not in the signature interface of `chosen` | Refusal by the unknown external name; the direct call `First\select` with `n` is allowed |
-| C29 | A signature `[int a, int b]`, a candidate `[int b, int a]`; `p(a := 1; b := 2)` | The signature match is positive; the candidate gets `b = 1`, `a = 2`, without a permutation by names |
+| C29 | A signature `[int a, int b]`, a candidate `[int b, int a]`; `p(a := 1, b := 2)` | The signature match is positive; the candidate gets `b = 1`, `a = 2`, without a permutation by names |
 | C30 | The named actuals are written in the reverse order and have observable effects | The assignment map changes, but the effects happen once in the written order |
 | C31 | The signature template `int: x 1`, the candidate `int: y 2`, the other types coincide | The signature match is positive; an admissible `p()` uses the default 2 of the candidate, `p(x := 3)` passes 3 into `y` |
 | C32 | A signature describes int; the selected implementation requires an explicit int actual; it is omitted | Signature types match, but the selected call is rejected by requiredness; no alternative target or hidden value rescues it |
@@ -6450,7 +6450,7 @@ f0 :: (return: int)
 
 Maybe использует `present` и ссылку на запись значения. Result использует `ok` и ссылку на запись значения или записи причины. Публичные конструкторы `some(x)`, `ok(x)`, `err(x)` и `done(x)` захватывают одно целое фактическое значение ровно один раз через существующий адаптивный контекст преобразования актора. Общий `FxRecordAdapter` сохраняет полное фактическое требование и точный результат цели (`@FxMaybe` или `@FxResult`, где применимо). Пользовательский вызов `record`, фабрика для каждого типа и лишняя ссылочная коробка не требуются. Внутренние конструкторы, явно потребляющие уже подготовленную запись, сохраняют свой протокол. Опущенный вход отвергается; 0, null, пустая строка и пустой Array остаются присутствующими значениями. `err(x)` — значение, а не исключение.
 
-`bind(m; f)` и `m bind f` выбирают одно и то же семейство Maybe, Result или последовательности по его полному принимающему контракту. Maybe и Result останавливаются на первых None/Err, сохраняя этот контейнер и его причину. Отказ обратного вызова остаётся объявленным путём `FxCallFailure`, а не неявным преобразованием в None/Err. Связывание последовательности склеивает один уровень результатов в установленный новый `[]@`. Контекст выбирает представление вызова или операнда до обычного выбора перегрузки; физическое совпадение Structure и Array не даёт скрытого предпочтения Maybe, Result или общей последовательности. Подлинная неоднозначность сообщается без пробного исполнения. [Монадические операции](MONADIC_OPERATIONS.md) определяют общий адаптер, одну реализацию цепочки, точные результаты и все случаи допуска.
+`bind(m f)` и `m bind f` выбирают одно и то же семейство Maybe, Result или последовательности по его полному принимающему контракту. Maybe и Result останавливаются на первых None/Err, сохраняя этот контейнер и его причину. Отказ обратного вызова остаётся объявленным путём `FxCallFailure`, а не неявным преобразованием в None/Err. Связывание последовательности склеивает один уровень результатов в установленный новый `[]@`. Контекст выбирает представление вызова или операнда до обычного выбора перегрузки; физическое совпадение Structure и Array не даёт скрытого предпочтения Maybe, Result или общей последовательности. Подлинная неоднозначность сообщается без пробного исполнения. [Монадические операции](MONADIC_OPERATIONS.md) определяют общий адаптер, одну реализацию цепочки, точные результаты и все случаи допуска.
 
 List — обычная последовательность ссылок, описанная выше. Bounce хранит либо `done` с записью результата, либо `more` с нульарным вызываемым. `trampoline` многократно вызывает одно сохранённое продолжение до завершения. Само продолжение может иметь захваченным любой конечный набор аргументов через `partial`; в Bounce не встроено фиксированного слота для одного аргумента int. Ни один из этих контейнеров не вводит планировщик и не делит арену с другим Message неявно.
 
@@ -6486,13 +6486,13 @@ List — обычная последовательность ссылок, оп�
 | `bind` | Maybe с любой типизированной записью; next получает фактическое значение нагрузки | [containers.lmx](patterns/LMX_Fn_Receivers/src/containers.lmx) |
 | `traverse` | Maybe прямого вектора записей Structure; остановка на первом отсутствии | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `memoize` | любая арность и R; явное равенство векторов ключей, линейный кэш, локальный для Message | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
-| `fix` | F(self;T0..Tn)->R становится T0..Tn->R | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
+| `fix` | F(self, T0..Tn)->R становится T0..Tn->R | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `select` | выбор по фактическому типу с сохранением плотного или ссылочного профиля | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `omit` | пропуски по фактическому типу с сохранением плотного или ссылочного профиля | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `rename` | одна графовая копия, затем обновление канонических имён полей | [reflection_bridges.lmx](patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx) |
 | `reorder` | полная проверенная перестановка, любые типы значений полей | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `project` | одна общая графовая копия выбранных полей | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
-| `defaults` | merge(fallback; source), существующее присутствие, включая uninit, побеждает | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
+| `defaults` | merge(fallback source), существующее присутствие, включая uninit, побеждает | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `diff` | патч по вектору идентичностей, а не глубокое равенство нагрузки | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `patch` | предварительно проверенный патч по вектору идентичностей в новом контейнере | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `bindFields` | значения DATA по умолчанию через merge; остаточные входные позиции не удаляются | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
@@ -6594,16 +6594,16 @@ List — обычная последовательность ссылок, оп�
 <a id="range-replacement-results"></a>
 ### Замена диапазона и возвращаемые значения
 
-`replaceRange(target; begin; end; values)` меняет полуоткрытый интервал `[begin,end)` и возвращает тот же дескриптор цели. `splice` принимает те же четыре аргумента и выполняет ту же мутацию, но возвращает свежий внешний контейнер удалённых элементов до записи. Оба используют один общий алгоритм мутации: границы, размер и допуск фактических плотных элементов проверяются до мутации. Вставляемые значения, пересекающиеся с целью, и удаляемый интервал, нужный для результата `splice`, стабилизируются раньше, чем любая запись или изменение размера успеет их изменить. Фиксация не запускает ни пользовательских конвертеров, ни обратных вызовов. Существующие правила отказов по ресурсам и фактического вычисления не становятся общей гарантией отката.
+`replaceRange(target begin end values)` меняет полуоткрытый интервал `[begin,end)` и возвращает тот же дескриптор цели. `splice` принимает те же четыре аргумента и выполняет ту же мутацию, но возвращает свежий внешний контейнер удалённых элементов до записи. Оба используют один общий алгоритм мутации: границы, размер и допуск фактических плотных элементов проверяются до мутации. Вставляемые значения, пересекающиеся с целью, и удаляемый интервал, нужный для результата `splice`, стабилизируются раньше, чем любая запись или изменение размера успеет их изменить. Фиксация не запускает ни пользовательских конвертеров, ни обратных вызовов. Существующие правила отказов по ресурсам и фактического вычисления не становятся общей гарантией отката.
 
 Плотная цель []T даёт свежий плотный удалённый результат []T; цель Structure/[]@ даёт свежий []@, содержащий её исходные ссылки на записи. Этот снимок мелкий. Он сохраняет фактические требования к элементам, идентичности ссылок и фактических лексических родителей. Его внешние места независимы; объекты, на которые ссылаются несколько контейнеров, остаются общими. Пустой удаляемый интервал возвращает инициализированный пустой контейнер того же профиля. `replaceRange` не обязан выделять неиспользуемый контейнер удалённого результата. `append`, `insert` и `deleteAt` сохраняют результат «та же цель» и делегируют общему алгоритму.
 
-Текстовый `replace(source; pattern; replacement)` сохраняет свой существующий отдельный контракт: порождает новый текст, не изменяя источник. Эти три имени методов используют обычный выбор объявлений и вызовы; добавлять диспетчер перегрузок или синтаксис не нужно. См. [контракт мутации последовательностей](CORE_SEQUENCES_REGEX.ru.md#sequences).
+Текстовый `replace(source pattern replacement)` сохраняет свой существующий отдельный контракт: порождает новый текст, не изменяя источник. Эти три имени методов используют обычный выбор объявлений и вызовы; добавлять диспетчер перегрузок или синтаксис не нужно. См. [контракт мутации последовательностей](CORE_SEQUENCES_REGEX.ru.md#sequences).
 
 <a id="pattern-boundary-predicates"></a>
 ### Граничные предикаты Pattern
 
-`hasPrefix(source; pattern)` возвращает int 1 в точности тогда, когда допустимый кандидат начинается в 0, иначе 0. `hasSuffix(source; pattern)` возвращает int 1 в точности тогда, когда допустимый кандидат с некоторым допустимым началом заканчивается в конце источника, иначе 0. Оба принимают Pattern или литеральный текст. `wholeMatch` сохраняет Maybe от Match, покрывающего весь источник; `matches` сохраняет int 1/0 для этого условия на весь источник. Литеральный текст — не синтаксис regex.
+`hasPrefix(source pattern)` возвращает int 1 в точности тогда, когда допустимый кандидат начинается в 0, иначе 0. `hasSuffix(source pattern)` возвращает int 1 в точности тогда, когда допустимый кандидат с некоторым допустимым началом заканчивается в конце источника, иначе 0. Оба принимают Pattern или литеральный текст. `wholeMatch` сохраняет Maybe от Match, покрывающего весь источник; `matches` сохраняет int 1/0 для этого условия на весь источник. Литеральный текст — не синтаксис regex.
 
 Проверка суффикса включает перекрывающиеся начала и более поздние альтернативы с тем же началом. На `ab` выражение `literal("a") | "ab"` успешно через второго кандидата; на `ababa` литерал `aba` успешен с начала 2. Поэтому последний неперекрывающийся результат `find`/`eachMatch` не может определять `hasSuffix`. Явные ограничения `atomic` по-прежнему действуют. Пустые совпадения на нужной границе допустимы. Якоря и lookaround сохраняют контекст всего источника; текст не разворачивается и не обрезается, чтобы изменить этот контекст. Объявленные и системные ошибки остаются ошибками, а не отрицательным результатом предиката. См. [единый контракт Pattern](CORE_SEQUENCES_REGEX.ru.md#patterns).
 
@@ -6633,11 +6633,11 @@ List — обычная последовательность ссылок, оп�
 
 Отсутствие актуала — это не явные `0`, `nil`, нулевая ссылка или пустая Structure и не запись `uninit:T`. Нельзя передавать фиктивное значение вместо отсутствия: оно подавит собственное значение по умолчанию или изменит выбор кандидата. Вход `required` без явного актуала текущего вызова отклоняет вызов до CODE даже со своим default, удержанным значением DATA или разрешённым связыванием. Достигнутый `required` в CODE проверяет факт этой же явной подачи в момент исполнения; присваивание и заполнение места его не заменяют. Эти проверки не сливаются в новую обязательность всех параметров.
 
-При построении адаптера, отражении сигнатуры, проверке `satisfies` и подготовке неиспользуемой ветви вычисляемые значения по умолчанию не исполняются и не превращаются в нетерпеливые снимки. Если исходный F не читает необязательное поле, общая обвязка тоже не читает его только ради формирования вектора. Происхождение значения по умолчанию сохраняется: его лексические ссылки, `node`, фактический DATA и доступ к остальным местам той же целевой активации; простого копирования текста initializer в новый DATA недостаточно. Обязательный случай: у F входы `x` и `y`, значение по умолчанию `y` зависит от `x`; `partial(F; prefix := (5))` при пропущенном `y` использует принятый `x = 5` и исходный смысл значения по умолчанию. Удаление `x` из публичного остаточного списка не удаляет его из целевой активации и не заставляет значение по умолчанию читать одноимённую переменную фабрики. Обычные декларационные актуалы сохраняют форму и подстановку namespace, где это допускает исходное вызываемое; их не сводят к заранее вычисленной нагрузке. Уже готовый типизированный префикс `partial` сохраняет свой нынешний договор: примитив принимается по значению, ссылка сохраняет цель; это не основание глубоко копировать цели или исполнять сохранённое объявление сверх обычного приёма.
+При построении адаптера, отражении сигнатуры, проверке `satisfies` и подготовке неиспользуемой ветви вычисляемые значения по умолчанию не исполняются и не превращаются в нетерпеливые снимки. Если исходный F не читает необязательное поле, общая обвязка тоже не читает его только ради формирования вектора. Происхождение значения по умолчанию сохраняется: его лексические ссылки, `node`, фактический DATA и доступ к остальным местам той же целевой активации; простого копирования текста initializer в новый DATA недостаточно. Обязательный случай: у F входы `x` и `y`, значение по умолчанию `y` зависит от `x`; `partial(F, prefix := (5))` при пропущенном `y` использует принятый `x = 5` и исходный смысл значения по умолчанию. Удаление `x` из публичного остаточного списка не удаляет его из целевой активации и не заставляет значение по умолчанию читать одноимённую переменную фабрики. Обычные декларационные актуалы сохраняют форму и подстановку namespace, где это допускает исходное вызываемое; их не сводят к заранее вычисленной нагрузке. Уже готовый типизированный префикс `partial` сохраняет свой нынешний договор: примитив принимается по значению, ссылка сохраняет цель; это не основание глубоко копировать цели или исполнять сохранённое объявление сверх обычного приёма.
 
 Служебные `state`, `engine`, `record`, временные указатели и счётчики адаптера используют обычные лексические объявления и явные пути или аргументы. Их принимающие места не помечаются dynamic только ради передачи пользовательских входов. Адаптер сохраняет политику каждого пользовательского входа и фактическую границу вызова; отдельных флагов экспорта или исключения чтений источника нет; dynamic выбранного источника сохраняет разрешение прямой динамической записи. Автозаполнение использует разрешённый контекст текущего вызова, а не контекст создания фабрики и не случайные locals внутреннего engine; для двух вызовов одного адаптера из разных разрешённых контекстов связывание соответствует этим двум вызовам. Различие собственного места и прозрачного места вызывающего сохраняется в документированном договоре конкретного адаптера: заполнение объявленного входа не превращается в alias вызывающего, а выбранное прозрачное связывание не превращается в копию с записью обратно при выходе. Для тождественного пустого `partial` эталон — прямой F; обёртка со своей последовательностью вызовов явно определяет точку связывания и применяет обычные правила цепочки. Это не требование пропустить промежуточный вызов B в A → B → C: если B только передаёт имя и не сформировал прозрачной связи, обычный fallback C может дать собственную копию, а не место A, и такую цепочку не выдают за тождественную прямому вызову. Разрешение принимающего dynamic не выдумывается, а время жизни не продлевается наличием ссылки: если отложенное описание зависит от закончившейся активации, применяются существующие правила допустимости и захвата, а висячий указатель не маскируется скрытым глубоким копированием произвольного графа. Требования всех возможных потомков не собираются статически, глобальный снимок окружения не заводится.
 
-Конструктору, которому даны только типы и нет исходного F, значения по умолчанию и происхождение имён не выдумывают: его собственные входы строятся обычными объявлениями с явно заданной политикой. Требования, вытекающие из смысла операции, выражаются её обычным контрактом, а не универсальной пометкой `required` или `dynamic` для любого порождённого вызываемого. `partial(F; prefix := ())` можно свести к F, если это удовлетворяет объявленному интерфейсу и наблюдаемому договору; это не заменяет исправления для непустого префикса и остальных фабрик.
+Конструктору, которому даны только типы и нет исходного F, значения по умолчанию и происхождение имён не выдумывают: его собственные входы строятся обычными объявлениями с явно заданной политикой. Требования, вытекающие из смысла операции, выражаются её обычным контрактом, а не универсальной пометкой `required` или `dynamic` для любого порождённого вызываемого. `partial(F, prefix := ())` можно свести к F, если это удовлетворяет объявленному интерфейсу и наблюдаемому договору; это не заменяет исправления для непустого префикса и остальных фабрик.
 
 <a id="adapter-wrappers"></a>
 #### Собственное поведение обёрток
@@ -6646,7 +6646,7 @@ List — обычная последовательность ссылок, оп�
 
 | Операция | Что сохраняется | Допустимые собственные действия |
 | --- | --- | --- |
-| `partial(F; пустой prefix)` | Обычный допуск, пропуски, значения по умолчанию, связывание и результат F при соответствующем отображении актуалов | Дополнительный запуск F/значения по умолчанию при построении не допускается |
+| `partial(F, prefix := ())` | Обычный допуск, пропуски, значения по умолчанию, связывание и результат F при соответствующем отображении актуалов | Дополнительный запуск F/значения по умолчанию при построении не допускается |
 | `partial` с непустым prefix | Семантика остаточных входов в целевой активации с уже принятым prefix | Принятие явного prefix при создании; независимые последующие вызовы |
 | `flip`/`permute` | Политика каждой переставляемой позиции, результат, исходы и связи | Объявленная перестановка позиций |
 | `once` | Обычная подготовка явно написанных актуалов при каждом вызове; первый успешный результат и повтор после неуспеха | На cache hit F не исполняется; невостребованные пропущенные значения по умолчанию не форсируются общей обвязкой |
@@ -6664,7 +6664,7 @@ List — обычная последовательность ссылок, оп�
 <a id="uncurry-contract"></a>
 #### `uncurry` без искусственного `Ti → @`
 
-`uncurry(curried; contract; failures)` сохраняется. Явный плоский `contract` задаёт количество N входных позиций, их полные требования и окончательный R/void; `failures` задаёт разрешённые именованные исходы ступеней. Обычная цепочка может происходить из `curry` или быть построена пользователем самостоятельно. При N > 0 выполняется ровно N ступеней. При N = 0 исходное нульарное вызываемое вызывается один раз. При N = 1 выполняется один вызов. Если окончательный R — вызываемое или Structure, оно возвращается как результат: дополнительный шаг не выполняется, а условие остановки «пока результат вызываемый» запрещено. Фабрика не запускает ступени, не пробует их на фиктивных аргументах и не вычисляет значения по умолчанию ради узнавания следующей функции. Не требуется приводить все промежуточные результаты к `@` или вручную оборачивать каждую ступень.
+`uncurry(curried contract failures)` сохраняется. Явный плоский `contract` задаёт количество N входных позиций, их полные требования и окончательный R/void; `failures` задаёт разрешённые именованные исходы ступеней. Обычная цепочка может происходить из `curry` или быть построена пользователем самостоятельно. При N > 0 выполняется ровно N ступеней. При N = 0 исходное нульарное вызываемое вызывается один раз. При N = 1 выполняется один вызов. Если окончательный R — вызываемое или Structure, оно возвращается как результат: дополнительный шаг не выполняется, а условие остановки «пока результат вызываемый» запрещено. Фабрика не запускает ступени, не пробует их на фиктивных аргументах и не вычисляет значения по умолчанию ради узнавания следующей функции. Не требуется приводить все промежуточные результаты к `@` или вручную оборачивать каждую ступень.
 
 Вместо безусловной таблицы `Ti → @` используется фактическое описание текущей ступени. Где оно заранее известно без исполнения, оно сохраняется полным. Где следующая ступень зависит от значения или ветви, обычный анализ продолжается после получения действительного результата предыдущего вызова. Проверка входа и результата выполняется штатными правилами LMX: не добавляются ни отдельная статическая ковариантность, ни безусловное стирание модели до `@`, ни запрет более узких результатов; проверяется полное требование — сигнатура вызываемого, структурная модель, тип элементов и квалификаторы там, где они входят в обычный допуск. Указатель на типизированную запись результата и нагрузку вызываемого/Structure не смешивают: внутренний транспорт может пользоваться `@` как ссылкой на запись, но это не делает объявленный тип результата всех ступеней равным `@`; точная модель результата сохраняется до обычного приёма и следующего вызова. Случай, который обычный допуск нынешнего ядра уже принимает, сохраняется и закрепляется регрессией; для него не добавляется лишнее преобразование.
 
@@ -6698,7 +6698,7 @@ List — обычная последовательность ссылок, оп�
 | A08 | Один адаптер вызывается из двух контекстов с разными разрешёнными одноимёнными locals | Autofill берёт текущий допустимый источник, не окружение создания и не служебный pN |
 | A09 | Обычные/dynamic получатели и источники; чтение, собственное заполнение, прямая динамическая запись и явные actuals | Получатель dynamic допускает поиск; обычный источник даёт чтение/заполнение. Только исходный dynamic разрешает прямую динамическую запись при обычных лексических условиях. Явные actuals/пути/ссылки сохраняют обычное поведение |
 | A10 | Own-вход получен autofill и изменён; отдельно выбрано прозрачное связывание; отдельно forwarding-цепочка | Own-вход не меняет caller. Непосредственная динамическая запись в действительно выбранное внешнее место caller допустима только при dynamic у исходного поля и обычной допустимости лексической записи; иначе запись отклоняется в выбранное место без поиска более дальнего источника, copy-out или неявной копии. Обычный fallback не превращается в alias. Для пустого тождественного partial эталон — прямой F, для других обёрток — их явно описанная точка связывания |
-| A11 | F(x; y), default y зависит от x; partial принимает x = 5, y пропущен | Default видит принятый prefix и правильный DATA/лексический контекст |
+| A11 | F(x y), default y зависит от x; partial принимает x = 5, y пропущен | Default видит принятый prefix и правильный DATA/лексический контекст |
 | A12 | Default использует node/вложенную структуру; несколько адаптеров одного F | Сохраняются исходные связи, независимость активаций и допустимая идентичность ссылок |
 | A13 | Вызов через именованное требование с метками, отличными от собственных имён F; затем типовой вариант | Явные actuals отображаются по позиции; неявное заполнение использует реальный кандидат; сопоставление сигнатуры не переносит template-default |
 | A14 | Допустимый декларационный actual и initializer со счётчиком | Полная Structure, обычное отображение по позиции или внешнему имени и момент исполнения сохранены; переотображения по внутреннему имени и раннего вычисления инициализатора в vector capture нет |
@@ -6968,7 +6968,7 @@ that explicitly consume an already prepared record keep that protocol.
 Omitted input is rejected; 0, null, an empty string and an empty Array remain
 present values. `err(x)` is a value, not an exception.
 
-`bind(m; f)` and `m bind f` select the same Maybe, Result or sequence family
+`bind(m f)` and `m bind f` select the same Maybe, Result or sequence family
 under its full receiving contract. Maybe/Result stop at the first None/Err,
 preserving that container and its reason. A callback failure remains the
 declared `FxCallFailure` path, never an implicit None/Err conversion. Sequence
@@ -7020,13 +7020,13 @@ TypeRef change has executed. Production acceptance for that migration is **NOT_R
 | `bind` | Maybe of any typed record; next gets actual payload value | [containers.lmx](patterns/LMX_Fn_Receivers/src/containers.lmx) |
 | `traverse` | Maybe of direct Structure record vector; stop at first absence | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `memoize` | any arity/R; explicit key-vector equality, Message-local linear cache | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
-| `fix` | F(self;T0..Tn)->R becomes T0..Tn->R | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
+| `fix` | F(self, T0..Tn)->R becomes T0..Tn->R | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `select` | actual-type selection preserving dense/reference profile | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `omit` | actual-type omissions preserving dense/reference profile | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `rename` | one graph copy then canonical field names updated | [reflection_bridges.lmx](patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx) |
 | `reorder` | full checked permutation, any field value types | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `project` | one shared graph copy of selected fields | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
-| `defaults` | merge(fallback; source), existing presence including uninit wins | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
+| `defaults` | merge(fallback source), existing presence including uninit wins | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `diff` | identity-vector patch, not deep payload equality | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `patch` | prevalidated identity-vector patch in fresh container | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
 | `bindFields` | DATA defaults through merge; residual input positions not removed | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
@@ -7135,7 +7135,7 @@ including declarations and control operations.
 <a id="range-replacement-results"></a>
 ### Range replacement and returned values
 
-`replaceRange(target; begin; end; values)` changes the half-open interval
+`replaceRange(target begin end values)` changes the half-open interval
 `[begin,end)` and returns the same target descriptor. `splice` takes the same
 four arguments and performs the same mutation, but returns a fresh outer
 container of the removed pre-write elements. Both use one shared mutation
@@ -7154,7 +7154,7 @@ returns an initialized empty container of that same profile. `replaceRange`
 need not allocate an unused removed-result container. `append`, `insert`, and
 `deleteAt` retain their same-target result and delegate to the shared algorithm.
 
-Text `replace(source; pattern; replacement)` keeps its existing separate
+Text `replace(source pattern replacement)` keeps its existing separate
 contract: produce new text without mutating source. These three method names
 use ordinary declaration selection and calls; no added overload dispatcher or
 syntax is needed. See the [sequence mutation contract](CORE_SEQUENCES_REGEX.en.md#sequences).
@@ -7162,8 +7162,8 @@ syntax is needed. See the [sequence mutation contract](CORE_SEQUENCES_REGEX.en.m
 <a id="pattern-boundary-predicates"></a>
 ### Pattern boundary predicates
 
-`hasPrefix(source; pattern)` returns int 1 exactly when a permitted candidate
-starts at 0, otherwise 0. `hasSuffix(source; pattern)` returns int 1 exactly
+`hasPrefix(source pattern)` returns int 1 exactly when a permitted candidate
+starts at 0, otherwise 0. `hasSuffix(source pattern)` returns int 1 exactly
 when a permitted candidate at some valid start ends at source end, otherwise
 0. Both accept a Pattern or literal text. `wholeMatch` retains Maybe of Match
 covering the entire source; `matches` retains int 1/0 for that whole-source
@@ -7252,7 +7252,7 @@ optional field, the common wrapper does not read it either merely to form a vect
 The origin of a default is kept: its lexical references, `node`, the actual DATA and
 access to the other places of the same target activation; copying the text of the
 initializer into a new DATA is not enough. Required case: F has inputs `x` and `y`,
-the default of `y` depends on `x`; `partial(F; prefix := (5))` with `y` omitted uses
+the default of `y` depends on `x`; `partial(F, prefix := (5))` with `y` omitted uses
 the accepted `x = 5` and the original meaning of the default. Removing `x` from the
 public residual list does not remove it from the target activation and does not make
 the default read a same-name variable of the factory. Ordinary declaration actuals
@@ -7289,7 +7289,7 @@ For a constructor that is given only types and has no original F, defaults and t
 origin of names are not invented: its own inputs are built by ordinary declarations
 with an explicitly given policy. Requirements that follow from the meaning of an
 operation are expressed by its ordinary contract, not by a universal
-required or dynamic mark for any generated callable. `partial(F; prefix := ())` may be
+required or dynamic mark for any generated callable. `partial(F, prefix := ())` may be
 reduced to F if that satisfies the declared interface and the observable contract;
 this does not replace the correction for a non-empty prefix and for the other
 factories.
@@ -7304,7 +7304,7 @@ the operation. The common wrapper must not impose additional reads.
 
 | Operation | What is preserved | Permitted own actions |
 | --- | --- | --- |
-| `partial(F; empty prefix)` | Ordinary admission, omissions, defaults, binding and result of F under the corresponding mapping of actuals | An additional start of F/of a default at construction is not permitted |
+| `partial(F, prefix := ())` | Ordinary admission, omissions, defaults, binding and result of F under the corresponding mapping of actuals | An additional start of F/of a default at construction is not permitted |
 | `partial` with a non-empty prefix | The semantics of the residual inputs in the target activation with the prefix already accepted | Acceptance of the explicit prefix at creation; independent subsequent calls |
 | `flip`/`permute` | The policy of every permuted position, the result, the exits and the links | The declared permutation of positions |
 | `once` | Ordinary preparation of the explicitly written actuals at every call; the first successful result and a retry after a failure | On a cache hit F is not executed; unrequested omitted defaults are not forced by the common wrapper |
@@ -7338,7 +7338,7 @@ mean removing the meaning of staging, caching, an explicit contract or a snapsho
 <a id="uncurry-contract"></a>
 #### `uncurry` without an artificial `Ti → @`
 
-`uncurry(curried; contract; failures)` is preserved. The explicit flat `contract`
+`uncurry(curried contract failures)` is preserved. The explicit flat `contract`
 sets the number N of input positions, their full requirements and the final R/void;
 `failures` sets the permitted named exits of the stages. The ordinary chain may come
 from `curry` or be built by the user. For N > 0 exactly N stages are executed. For N
@@ -7437,7 +7437,7 @@ silent transfer of the whole test to the interpreter does not count as coverage.
 | A08 | One adapter is called from two contexts with different permitted same-name locals | Autofill takes the current permitted source, not the creation environment and not the service pN |
 | A09 | Plain/dynamic methods; plain/dynamic caller sources; reads, own filling, direct dynamic writes and explicit actuals | Method dynamic admits lookup; plain sources supply reads/filling. Only source dynamic permits direct dynamic writes under ordinary lexical rules. Explicit actuals/paths/references retain ordinary behavior |
 | A10 | An own input obtained by autofill and changed; separately a transparent binding is chosen; separately a forwarding chain | An own input does not change the caller. An actually selected external caller place permits an immediate dynamic write only when that source field is dynamic and the ordinary lexical write rules admit it; otherwise the write is rejected at the selected place, without a farther-source search, copy-out or an implicit copy. The ordinary fallback does not become an alias. For an empty identical partial the reference is the direct F, for other wrappers their explicitly described binding point |
-| A11 | F(x; y), the default of y depends on x; partial accepts x = 5, y is omitted | The default sees the accepted prefix and the correct DATA/lexical context |
+| A11 | F(x y), the default of y depends on x; partial accepts x = 5, y is omitted | The default sees the accepted prefix and the correct DATA/lexical context |
 | A12 | A default uses node/a nested Structure; several adapters of one F | The original links, the independence of activations and the permitted identity of references are kept |
 | A13 | A call through a named requirement with labels different from F's own names; then a type-based variant | Explicit actuals map by position; implicit filling uses the real candidate; signature match does not carry over the template default |
 | A14 | A permitted declaration actual and an initializer with a counter | The complete Structure, ordinary positional/outer-name mapping and moment of execution are kept; there is no internal-name remapping or early initializer evaluation in the vector capture |

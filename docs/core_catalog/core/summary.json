@@ -4,6 +4,7 @@
   "noncallable_symbols": 24,
   "internal_kernel_interfaces": 20,
   "system_and_language_receiver_entries": 32,
+  "selfbuild_signature_declarations": 5762,
   "language_form_families": 35,
   "planned_profile_role_groups": 33,
   "packages": {
@@ -19,14 +20,13 @@
   },
   "computed_type_input_declarations": 0,
   "runtime_executed": false,
-  "source_catalog_sha256": "3410a126a3874e4d84fa9212d1c28d72c1307e7b66d8c232b17597539bf12d1c",
+  "source_catalog_sha256": "9e6dc40ab406813b6895ec2858a1be59d9a3f183febc0f9eef182ae4c5b16228",
   "governing_inputs_sha256": {
-    "docs/spec/patterns/LMX_Fn_Receivers/catalog.json": "0eb8eade8169e7dcba271d35d0099e7ff46c87bc3d0a915ff59951b1b5ba59a3",
+    "docs/spec/patterns/LMX_Fn_Receivers/catalog.json": "9e6dc40ab406813b6895ec2858a1be59d9a3f183febc0f9eef182ae4c5b16228",
     "docs/spec/patterns/LMX_Fn_Receivers/value_symbols.json": "6588ca89e3d01644dd905afc93c8b1f00e9118d642aa9fceda2cee4ba093a8b8",
-    "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx": "b77d5c1da013f88fbe484c05646c0ccb6e38f674a12a7ee1c0e1ce6fee2ee8dc",
-    "docs/spec/LMX_semantics.en.md": "eabf660dbadbf7b24ad245ceecbb617d339d2ce79b71b8335f9f953222b6d6c5",
-    "docs/spec/OPERATION_FORMS.md": "464b8427f1af3b8e453ce14ca3c745d630b54a8b75e7a19ef62a0458d24f14b5",
-    "docs/spec/L2_spec_en.md": "918d062bf6052391ba50b9960a0dd9e811e213095853f95a0bce15410aef891a"
-  },
-  "selfbuild_signature_declarations": 5762
+    "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx": "2f495375fd58bd32bb18d7e76f93b9d8f74c6f2c5e098ec9255ec9fa6e4b566c",
+    "docs/spec/LMX_semantics.en.md": "7f80ce47daf6dcc88114d54d5bb0dc99d5156f4ad2a342146f3e1ca6260bf46a",
+    "docs/spec/OPERATION_FORMS.md": "acd2c5753b502696787e3ab9ff9c25e941d65b385905f2adc3eaaa09923e3ffc",
+    "docs/spec/L2_spec_en.md": "f59d0f1b13c366abae922ed53c9d71d5dfa9483b863e2fbeaed7ce4f65eaaa6b"
+  }
 }

@@ -4,21 +4,23 @@ Pinned source version: `1.5`. License: LicenseRef-Markwardt-and-MINPACK.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_093ab4309a828439"></a>
 ## `mpfit`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `funct` | `mp_func` | Parameter of the source C declaration. |
-| `m` | `int` | Parameter of the source C declaration. |
-| `npar` | `int` | Parameter of the source C declaration. |
-| `xall` | `double *` | Parameter of the source C declaration. |
-| `pars` | `mp_par *` | Parameter of the source C declaration. |
-| `config` | `mp_config *` | Parameter of the source C declaration. |
-| `private_data` | `void *` | Parameter of the source C declaration. |
-| `result` | `mp_result *` | Parameter of the source C declaration. |
+| `funct` | `c.mp_func` | — |
+| `m` | `int` | — |
+| `npar` | `int` | — |
+| `xall` | `@double` | — |
+| `pars` | `@c.mp_par` | — |
+| `config` | `@c.mp_config` | — |
+| `private_data` | `@` | — |
+| `result` | `@c.mp_result` | — |
 
 ```c
 extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )
@@ -234,10 +236,10 @@ burton s. garbow, kenneth e. hillstrom, jorge j. more
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpfit`](../math.lm2#L2672):**
 
 ```lm2
-math\fit\cmpfit\mpfit(funct := input_funct; m := input_m; npar := input_npar; xall := input_xall; pars := input_pars; config := input_config; private_data := input_private_data; result := input_result)
+math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -70,7 +70,7 @@ os:
         P:
             return: int
             run:
-                return: c.NoSuchWin32Call(undefined_name; other_undefined_name)
+                return: c.NoSuchWin32Call(undefined_name other_undefined_name)
     default:
         P:
             return: int

@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_1b3155b96ef3418e"></a>
 ## `pdfioArrayAppendArray`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `pdfio_array_t *` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `@c.pdfio_array_t` | [in] Значение. |
 
 ```c
 extern bool pdfioArrayAppendArray ( pdfio_array_t * a , pdfio_array_t * value ) _PDFIO_PUBLIC
@@ -22,15 +24,15 @@ function...
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendArray`](../document.lm2#L91980):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendArray(a := input_a; value := input_value)
+document\pdf\pdfio\pdfioArrayAppendArray(input_a input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:128](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L128) · [pdfio.h:132](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L132)
+Источник: [pdfio.h:128](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L128) · [pdfio.h:132](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L132) · [pdfio-array.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L26) · [pdfio-array.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L27)
 
 
 <a id="method-capi_a3a65ca1df58d5a9"></a>
@@ -38,11 +40,11 @@ document\pdf\pdfio\pdfioArrayAppendArray(a := input_a; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `valuelen` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Значение. |
+| `valuelen` | `size_t` | [in] Длина value. |
 
 ```c
 extern bool pdfioArrayAppendBinary ( pdfio_array_t * a , const unsigned char * value , size_t valuelen ) _PDFIO_PUBLIC
@@ -50,17 +52,15 @@ extern bool pdfioArrayAppendBinary ( pdfio_array_t * a , const unsigned char * v
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendBinary`](../document.lm2#L90266):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendBinary(a := input_a; value := input_value; valuelen := input_valuelen)
+document\pdf\pdfio\pdfioArrayAppendBinary(input_a input_value input_valuelen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:133](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L133)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:133](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L133) · [pdfio-array.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L50) · [pdfio-array.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L51) · [pdfio-array.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L52)
 
 
 <a id="method-capi_f12ec090c48c204c"></a>
@@ -68,10 +68,10 @@ document\pdf\pdfio\pdfioArrayAppendBinary(a := input_a; value := input_value; va
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `bool` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `c.bool` | [in] Значение. |
 
 ```c
 extern bool pdfioArrayAppendBoolean ( pdfio_array_t * a , bool value ) _PDFIO_PUBLIC
@@ -79,17 +79,15 @@ extern bool pdfioArrayAppendBoolean ( pdfio_array_t * a , bool value ) _PDFIO_PU
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendBoolean`](../document.lm2#L90234):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendBoolean(a := input_a; value := input_value)
+document\pdf\pdfio\pdfioArrayAppendBoolean(input_a input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L134)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L134) · [pdfio-array.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L88) · [pdfio-array.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L89)
 
 
 <a id="method-capi_49584214d88253d8"></a>
@@ -97,10 +95,10 @@ document\pdf\pdfio\pdfioArrayAppendBoolean(a := input_a; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `time_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `c.time_t` | [in] Значение. |
 
 ```c
 extern bool pdfioArrayAppendDate ( pdfio_array_t * a , time_t value ) _PDFIO_PUBLIC
@@ -108,17 +106,15 @@ extern bool pdfioArrayAppendDate ( pdfio_array_t * a , time_t value ) _PDFIO_PUB
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendDate`](../document.lm2#L90278):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendDate(a := input_a; value := input_value)
+document\pdf\pdfio\pdfioArrayAppendDate(input_a input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L135)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L135) · [pdfio-array.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L112) · [pdfio-array.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L113)
 
 
 <a id="method-capi_e09a975179ac17a8"></a>
@@ -126,10 +122,10 @@ document\pdf\pdfio\pdfioArrayAppendDate(a := input_a; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `@c.pdfio_dict_t` | [in] Значение. |
 
 ```c
 extern bool pdfioArrayAppendDict ( pdfio_array_t * a , pdfio_dict_t * value ) _PDFIO_PUBLIC
@@ -137,17 +133,15 @@ extern bool pdfioArrayAppendDict ( pdfio_array_t * a , pdfio_dict_t * value ) _P
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendDict`](../document.lm2#L90302):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendDict(a := input_a; value := input_value)
+document\pdf\pdfio\pdfioArrayAppendDict(input_a input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L136)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L136) · [pdfio-array.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L136) · [pdfio-array.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L137)
 
 
 <a id="method-capi_13175d3256cdc4bb"></a>
@@ -155,10 +149,10 @@ document\pdf\pdfio\pdfioArrayAppendDict(a := input_a; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern bool pdfioArrayAppendName ( pdfio_array_t * a , const char * value ) _PDFIO_PUBLIC
@@ -166,17 +160,15 @@ extern bool pdfioArrayAppendName ( pdfio_array_t * a , const char * value ) _PDF
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendName`](../document.lm2#L90246):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendName(a := input_a; value := input_value)
+document\pdf\pdfio\pdfioArrayAppendName(input_a input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L137)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L137) · [pdfio-array.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L160) · [pdfio-array.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L161)
 
 
 <a id="method-capi_e52d5a6fcb4db201"></a>
@@ -184,10 +176,10 @@ document\pdf\pdfio\pdfioArrayAppendName(a := input_a; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `double` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `double` | [in] Значение. |
 
 ```c
 extern bool pdfioArrayAppendNumber ( pdfio_array_t * a , double value ) _PDFIO_PUBLIC
@@ -195,17 +187,15 @@ extern bool pdfioArrayAppendNumber ( pdfio_array_t * a , double value ) _PDFIO_P
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendNumber`](../document.lm2#L90290):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendNumber(a := input_a; value := input_value)
+document\pdf\pdfio\pdfioArrayAppendNumber(input_a input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L138)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L138) · [pdfio-array.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L184) · [pdfio-array.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L185)
 
 
 <a id="method-capi_0659fad67cedef73"></a>
@@ -213,10 +203,10 @@ document\pdf\pdfio\pdfioArrayAppendNumber(a := input_a; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `@c.pdfio_obj_t` | [in] Значение. |
 
 ```c
 extern bool pdfioArrayAppendObj ( pdfio_array_t * a , pdfio_obj_t * value ) _PDFIO_PUBLIC
@@ -224,17 +214,15 @@ extern bool pdfioArrayAppendObj ( pdfio_array_t * a , pdfio_obj_t * value ) _PDF
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendObj`](../document.lm2#L90314):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendObj(a := input_a; value := input_value)
+document\pdf\pdfio\pdfioArrayAppendObj(input_a input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L139)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L139) · [pdfio-array.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L208) · [pdfio-array.c:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L209)
 
 
 <a id="method-capi_d88155222432ef01"></a>
@@ -242,10 +230,10 @@ document\pdf\pdfio\pdfioArrayAppendObj(a := input_a; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern bool pdfioArrayAppendString ( pdfio_array_t * a , const char * value ) _PDFIO_PUBLIC
@@ -253,17 +241,15 @@ extern bool pdfioArrayAppendString ( pdfio_array_t * a , const char * value ) _P
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayAppendString`](../document.lm2#L90252):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayAppendString(a := input_a; value := input_value)
+document\pdf\pdfio\pdfioArrayAppendString(input_a input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L140)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L140) · [pdfio-array.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L233) · [pdfio-array.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L234)
 
 
 <a id="method-capi_9b6df76da86683ba"></a>
@@ -271,10 +257,10 @@ document\pdf\pdfio\pdfioArrayAppendString(a := input_a; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `a` | `@c.pdfio_array_t` | [in] Исходный array. |
 
 ```c
 extern pdfio_array_t * pdfioArrayCopy ( pdfio_file_t * pdf , pdfio_array_t * a ) _PDFIO_PUBLIC
@@ -282,17 +268,15 @@ extern pdfio_array_t * pdfioArrayCopy ( pdfio_file_t * pdf , pdfio_array_t * a )
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayCopy`](../document.lm2#L91015):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayCopy(pdf := input_pdf; a := input_a)
+document\pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:141](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L141)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:141](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L141) · [pdfio-array.c:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L257) · [pdfio-array.c:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L256)
 
 
 <a id="method-capi_0a9d87dfcc2ecb2b"></a>
@@ -300,9 +284,9 @@ document\pdf\pdfio\pdfioArrayCopy(pdf := input_pdf; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern pdfio_array_t * pdfioArrayCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -310,10 +294,10 @@ extern pdfio_array_t * pdfioArrayCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayCreate`](../document.lm2#L92072):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayCreate(pdf := input_pdf)
+document\pdf\pdfio\pdfioArrayCreate(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -328,10 +312,10 @@ document\pdf\pdfio\pdfioArrayCreate(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `icc_object` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `icc_object` | `@c.pdfio_obj_t` | [in] Object ICC profile. |
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromICCObj ( pdfio_file_t * pdf , pdfio_obj_t * icc_object ) _PDFIO_PUBLIC
@@ -343,15 +327,15 @@ function цветового array...
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayCreateColorFromICCObj`](../document.lm2#L91086):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(pdf := input_pdf; icc_object := input_icc_object)
+document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:60](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L60) · [pdfio-content.h:65](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L65)
+Источник: [pdfio-content.h:60](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L60) · [pdfio-content.h:65](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L65) · [pdfio-content.c:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L202) · [pdfio-content.c:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L201)
 
 
 <a id="method-capi_0cc06e5fcf141931"></a>
@@ -359,13 +343,13 @@ document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(pdf := input_pdf; icc_object 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `num_colors` | `size_t` | Параметр исходного C-объявления. |
-| `gamma` | `double` | Параметр исходного C-объявления. |
-| `matrix` | `const double [ 3 ] [ 3 ]` | Параметр исходного C-объявления. |
-| `white_point` | `const double [ 3 ]` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `num_colors` | `size_t` | [in] Число colors: 1 или 3. |
+| `gamma` | `double` | [in] Значение gamma. |
+| `matrix` | `c.lmx_pdf_extra_pdfio_readonly_double_3_3_a27c7b94a2` | [in] XYZ transform. |
+| `white_point` | `c.lmx_pdf_extra_pdfio_readonly_double_3_55995bbdd1` | [in] White point. |
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromMatrix ( pdfio_file_t * pdf , size_t num_colors , double gamma , const double matrix [ 3 ] [ 3 ] , const double white_point [ 3 ] ) _PDFIO_PUBLIC
@@ -373,17 +357,15 @@ extern pdfio_array_t * pdfioArrayCreateColorFromMatrix ( pdfio_file_t * pdf , si
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayCreateColorFromMatrix`](../document.lm2#L91183):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(pdf := input_pdf; num_colors := input_num_colors; gamma := input_gamma; matrix := input_matrix; white_point := input_white_point)
+document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(input_pdf input_num_colors input_gamma input_matrix input_white_point)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:66](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L66)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:66](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L66) · [pdfio-content.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L230) · [pdfio-content.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L231) · [pdfio-content.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L229) · [pdfio-content.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L228) · [pdfio-content.c:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L232)
 
 
 <a id="method-capi_d8c292ef14facb46"></a>
@@ -391,11 +373,11 @@ document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(pdf := input_pdf; num_colors 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `num_colors` | `size_t` | Параметр исходного C-объявления. |
-| `colors` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `num_colors` | `size_t` | [in] Число colors. |
+| `colors` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] RGB values цветов. |
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromPalette ( pdfio_file_t * pdf , size_t num_colors , const unsigned char * colors ) _PDFIO_PUBLIC
@@ -403,17 +385,15 @@ extern pdfio_array_t * pdfioArrayCreateColorFromPalette ( pdfio_file_t * pdf , s
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayCreateColorFromPalette`](../document.lm2#L91151):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayCreateColorFromPalette(pdf := input_pdf; num_colors := input_num_colors; colors := input_colors)
+document\pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors input_colors)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:67](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L67)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:67](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L67) · [pdfio-content.c:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L316) · [pdfio-content.c:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L315) · [pdfio-content.c:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L314)
 
 
 <a id="method-capi_c0d0ef9dd3498f50"></a>
@@ -421,19 +401,19 @@ document\pdf\pdfio\pdfioArrayCreateColorFromPalette(pdf := input_pdf; num_colors
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `num_colors` | `size_t` | Параметр исходного C-объявления. |
-| `gamma` | `double` | Параметр исходного C-объявления. |
-| `wx` | `double` | Параметр исходного C-объявления. |
-| `wy` | `double` | Параметр исходного C-объявления. |
-| `rx` | `double` | Параметр исходного C-объявления. |
-| `ry` | `double` | Параметр исходного C-объявления. |
-| `gx` | `double` | Параметр исходного C-объявления. |
-| `gy` | `double` | Параметр исходного C-объявления. |
-| `bx` | `double` | Параметр исходного C-объявления. |
-| `by` | `double` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `num_colors` | `size_t` | [in] Число colors: 1 или 3. |
+| `gamma` | `double` | [in] Значение gamma. |
+| `wx` | `double` | [in] X chromaticity white point. |
+| `wy` | `double` | [in] Y chromaticity white point. |
+| `rx` | `double` | [in] X chromaticity красного цвета. |
+| `ry` | `double` | [in] Y chromaticity красного цвета. |
+| `gx` | `double` | [in] X chromaticity зелёного цвета. |
+| `gy` | `double` | [in] Y chromaticity зелёного цвета. |
+| `bx` | `double` | [in] X chromaticity blue primary. |
+| `by` | `double` | [in] Y chromaticity blue primary. |
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromPrimaries ( pdfio_file_t * pdf , size_t num_colors , double gamma , double wx , double wy , double rx , double ry , double gx , double gy , double bx , double by ) _PDFIO_PUBLIC
@@ -441,17 +421,15 @@ extern pdfio_array_t * pdfioArrayCreateColorFromPrimaries ( pdfio_file_t * pdf ,
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayCreateColorFromPrimaries`](../document.lm2#L91213):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(pdf := input_pdf; num_colors := input_num_colors; gamma := input_gamma; wx := input_wx; wy := input_wy; rx := input_rx; ry := input_ry; gx := input_gx; gy := input_gy; bx := input_bx; by := input_by)
+document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(input_pdf input_num_colors input_gamma input_wx input_wy input_rx input_ry input_gx input_gy input_bx input_by)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:68](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L68)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:68](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L68) · [pdfio-content.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L353) · [pdfio-content.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L354) · [pdfio-content.c:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L346) · [pdfio-content.c:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L351) · [pdfio-content.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L352) · [pdfio-content.c:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L345) · [pdfio-content.c:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L344) · [pdfio-content.c:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L349) · [pdfio-content.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L350) · [pdfio-content.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L347) · [pdfio-content.c:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L348)
 
 
 <a id="method-capi_b18764a8e7aae02e"></a>
@@ -459,11 +437,11 @@ document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(pdf := input_pdf; num_colo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `num_colors` | `size_t` | Параметр исходного C-объявления. |
-| `cs` | `pdfio_cs_t` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `num_colors` | `size_t` | [in] Число colors: 1, 3 или 4. |
+| `cs` | `c.pdfio_cs_t` | [in] Color space enum. |
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromStandard ( pdfio_file_t * pdf , size_t num_colors , pdfio_cs_t cs )
@@ -471,17 +449,15 @@ extern pdfio_array_t * pdfioArrayCreateColorFromStandard ( pdfio_file_t * pdf , 
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayCreateColorFromStandard`](../document.lm2#L91165):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayCreateColorFromStandard(pdf := input_pdf; num_colors := input_num_colors; cs := input_cs)
+document\pdf\pdfio\pdfioArrayCreateColorFromStandard(input_pdf input_num_colors input_cs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:69](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L69)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:69](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L69) · [pdfio-content.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L422) · [pdfio-content.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L421) · [pdfio-content.c:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L420)
 
 
 <a id="method-capi_ed3b6f95970ba498"></a>
@@ -489,10 +465,10 @@ document\pdf\pdfio\pdfioArrayCreateColorFromStandard(pdf := input_pdf; num_color
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern pdfio_array_t * pdfioArrayGetArray ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -500,17 +476,15 @@ extern pdfio_array_t * pdfioArrayGetArray ( pdfio_array_t * a , size_t n ) _PDFI
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetArray`](../document.lm2#L90326):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetArray(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetArray(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:143](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L143)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:143](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L143) · [pdfio-array.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L406) · [pdfio-array.c:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L407)
 
 
 <a id="method-capi_d4c001a8b27eb874"></a>
@@ -518,11 +492,11 @@ document\pdf\pdfio\pdfioArrayGetArray(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
-| `length` | `size_t *` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
+| `length` | `@size_t` | [out] Длина string. |
 
 ```c
 extern unsigned char * pdfioArrayGetBinary ( pdfio_array_t * a , size_t n , size_t * length ) _PDFIO_PUBLIC
@@ -530,17 +504,15 @@ extern unsigned char * pdfioArrayGetBinary ( pdfio_array_t * a , size_t n , size
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetBinary`](../document.lm2#L90429):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetBinary(a := input_a; n := input_n; length := input_length)
+document\pdf\pdfio\pdfioArrayGetBinary(input_a input_n input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:144](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L144)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:144](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L144) · [pdfio-array.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L422) · [pdfio-array.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L424) · [pdfio-array.c:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L423)
 
 
 <a id="method-capi_855bfcc9408afd67"></a>
@@ -548,10 +520,10 @@ document\pdf\pdfio\pdfioArrayGetBinary(a := input_a; n := input_n; length := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern bool pdfioArrayGetBoolean ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -559,17 +531,15 @@ extern bool pdfioArrayGetBoolean ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetBoolean`](../document.lm2#L90337):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetBoolean(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetBoolean(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:145](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L145)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:145](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L145) · [pdfio-array.c:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L455) · [pdfio-array.c:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L456)
 
 
 <a id="method-capi_ba3175cdd74c1cd2"></a>
@@ -577,10 +547,10 @@ document\pdf\pdfio\pdfioArrayGetBoolean(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern time_t pdfioArrayGetDate ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -588,17 +558,15 @@ extern time_t pdfioArrayGetDate ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 
 **Native result:** `time_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetDate`](../document.lm2#L90382):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetDate(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetDate(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:146](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L146)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:146](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L146) · [pdfio-array.c:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L470) · [pdfio-array.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L471)
 
 
 <a id="method-capi_0013afe182a653e5"></a>
@@ -606,10 +574,10 @@ document\pdf\pdfio\pdfioArrayGetDate(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern pdfio_dict_t * pdfioArrayGetDict ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -617,17 +585,15 @@ extern pdfio_dict_t * pdfioArrayGetDict ( pdfio_array_t * a , size_t n ) _PDFIO_
 
 **Native result:** `pdfio_dict_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetDict`](../document.lm2#L90404):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetDict(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetDict(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:147](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L147)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:147](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L147) · [pdfio-array.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L485) · [pdfio-array.c:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L486)
 
 
 <a id="method-capi_b42190da4c35685d"></a>
@@ -635,10 +601,10 @@ document\pdf\pdfio\pdfioArrayGetDict(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern const char * pdfioArrayGetName ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -646,17 +612,15 @@ extern const char * pdfioArrayGetName ( pdfio_array_t * a , size_t n ) _PDFIO_PU
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetName`](../document.lm2#L90354):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetName(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetName(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:148](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L148)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:148](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L148) · [pdfio-array.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L500) · [pdfio-array.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L501)
 
 
 <a id="method-capi_644109ee9227e8f5"></a>
@@ -664,10 +628,10 @@ document\pdf\pdfio\pdfioArrayGetName(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern double pdfioArrayGetNumber ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -675,17 +639,15 @@ extern double pdfioArrayGetNumber ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetNumber`](../document.lm2#L90393):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetNumber(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetNumber(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L149)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L149) · [pdfio-array.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L515) · [pdfio-array.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L516)
 
 
 <a id="method-capi_5a377cfc177162a5"></a>
@@ -693,10 +655,10 @@ document\pdf\pdfio\pdfioArrayGetNumber(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern pdfio_obj_t * pdfioArrayGetObj ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -704,17 +666,15 @@ extern pdfio_obj_t * pdfioArrayGetObj ( pdfio_array_t * a , size_t n ) _PDFIO_PU
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetObj`](../document.lm2#L90415):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetObj(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetObj(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L150)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L150) · [pdfio-array.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L530) · [pdfio-array.c:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L531)
 
 
 <a id="method-capi_98004f45defe6c26"></a>
@@ -722,9 +682,9 @@ document\pdf\pdfio\pdfioArrayGetObj(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | — |
 
 ```c
 extern size_t pdfioArrayGetSize ( pdfio_array_t * a ) _PDFIO_PUBLIC
@@ -732,10 +692,10 @@ extern size_t pdfioArrayGetSize ( pdfio_array_t * a ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetSize`](../document.lm2#L91968):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetSize(a := input_a)
+document\pdf\pdfio\pdfioArrayGetSize(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -750,10 +710,10 @@ document\pdf\pdfio\pdfioArrayGetSize(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern const char * pdfioArrayGetString ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -761,17 +721,15 @@ extern const char * pdfioArrayGetString ( pdfio_array_t * a , size_t n ) _PDFIO_
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetString`](../document.lm2#L90360):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetString(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetString(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:152](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L152)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:152](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L152) · [pdfio-array.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L580) · [pdfio-array.c:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L581)
 
 
 <a id="method-capi_1a762650a2955b6b"></a>
@@ -779,10 +737,10 @@ document\pdf\pdfio\pdfioArrayGetString(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern pdfio_valtype_t pdfioArrayGetType ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -790,17 +748,15 @@ extern pdfio_valtype_t pdfioArrayGetType ( pdfio_array_t * a , size_t n ) _PDFIO
 
 **Native result:** `pdfio_valtype_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayGetType`](../document.lm2#L90371):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayGetType(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayGetType(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:153](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L153)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:153](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L153) · [pdfio-array.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L595) · [pdfio-array.c:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L596)
 
 
 <a id="method-capi_8d8fa98a07dbc8d8"></a>
@@ -808,10 +764,10 @@ document\pdf\pdfio\pdfioArrayGetType(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.pdfio_array_t` | [in] Array. |
+| `n` | `size_t` | [in] Index. |
 
 ```c
 extern bool pdfioArrayRemove ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -819,17 +775,15 @@ extern bool pdfioArrayRemove ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioArrayRemove`](../document.lm2#L90343):**
 
 ```lm2
-document\pdf\pdfio\pdfioArrayRemove(a := input_a; n := input_n)
+document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:154](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L154)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:154](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L154) · [pdfio-array.c:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L675) · [pdfio-array.c:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L676)
 
 
 <a id="method-capi_fe05d65dab9bdebe"></a>
@@ -837,11 +791,11 @@ document\pdf\pdfio\pdfioArrayRemove(a := input_a; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `tag` | `const char *` | Параметр исходного C-объявления. |
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `tag` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя tag для marked content. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary parameters либо `NULL`, если их нет. |
 
 ```c
 extern bool pdfioContentBeginMarked ( pdfio_stream_t * st , const char * tag , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -851,15 +805,15 @@ PDF function рисования контента...
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentBeginMarked`](../document.lm2#L91336):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentBeginMarked(st := input_st; tag := input_tag; dict := input_dict)
+document\pdf\pdfio\pdfioContentBeginMarked(input_st input_tag input_dict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:71](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L71) · [pdfio-content.h:72](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L72)
+Источник: [pdfio-content.h:71](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L71) · [pdfio-content.h:72](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L72) · [pdfio-content.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L487) · [pdfio-content.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L485) · [pdfio-content.c:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L486)
 
 
 <a id="method-capi_736ccbbdc5748892"></a>
@@ -867,10 +821,10 @@ document\pdf\pdfio\pdfioContentBeginMarked(st := input_st; tag := input_tag; dic
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `even_odd` | `bool` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `even_odd` | `c.bool` | [in] Выбор even/odd fill вместо non-zero winding rule. |
 
 ```c
 extern bool pdfioContentClip ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
@@ -878,17 +832,15 @@ extern bool pdfioContentClip ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBL
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentClip`](../document.lm2#L91277):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentClip(st := input_st; even_odd := input_even_odd)
+document\pdf\pdfio\pdfioContentClip(input_st input_even_odd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:73](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L73)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:73](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L73) · [pdfio-content.c:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L531) · [pdfio-content.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L530)
 
 
 <a id="method-capi_f804db2d77f5232a"></a>
@@ -896,14 +848,14 @@ document\pdf\pdfio\pdfioContentClip(st := input_st; even_odd := input_even_odd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
-| `w` | `double` | Параметр исходного C-объявления. |
-| `h` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя image. |
+| `x` | `double` | [in] X offset image. |
+| `y` | `double` | [in] Y offset image. |
+| `w` | `double` | [in] Ширина image. |
+| `h` | `double` | [in] Высота image. |
 
 ```c
 extern bool pdfioContentDrawImage ( pdfio_stream_t * st , const char * name , double x , double y , double w , double h ) _PDFIO_PUBLIC
@@ -911,17 +863,15 @@ extern bool pdfioContentDrawImage ( pdfio_stream_t * st , const char * name , do
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentDrawImage`](../document.lm2#L91356):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentDrawImage(st := input_st; name := input_name; x := input_x; y := input_y; w := input_w; h := input_h)
+document\pdf\pdfio\pdfioContentDrawImage(input_st input_name input_x input_y input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:74](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L74)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:74](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L74) · [pdfio-content.c:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L551) · [pdfio-content.c:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L547) · [pdfio-content.c:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L546) · [pdfio-content.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L550) · [pdfio-content.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L548) · [pdfio-content.c:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L549)
 
 
 <a id="method-capi_2931cb3a9b38fa9b"></a>
@@ -929,9 +879,9 @@ document\pdf\pdfio\pdfioContentDrawImage(st := input_st; name := input_name; x :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
 
 ```c
 extern bool pdfioContentEndMarked ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -939,17 +889,15 @@ extern bool pdfioContentEndMarked ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentEndMarked`](../document.lm2#L92214):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentEndMarked(st := input_st)
+document\pdf\pdfio\pdfioContentEndMarked(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:75](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L75)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:75](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L75) · [pdfio-content.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L568)
 
 
 <a id="method-capi_62290b2cd4956539"></a>
@@ -957,10 +905,10 @@ document\pdf\pdfio\pdfioContentEndMarked(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `even_odd` | `bool` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `even_odd` | `c.bool` | [in] Выбор even/odd fill вместо non-zero winding rule. |
 
 ```c
 extern bool pdfioContentFill ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
@@ -968,17 +916,15 @@ extern bool pdfioContentFill ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBL
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentFill`](../document.lm2#L91283):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentFill(st := input_st; even_odd := input_even_odd)
+document\pdf\pdfio\pdfioContentFill(input_st input_even_odd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:76](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L76)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:76](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L76) · [pdfio-content.c:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L581) · [pdfio-content.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L580)
 
 
 <a id="method-capi_8a825eddf831991a"></a>
@@ -986,10 +932,10 @@ document\pdf\pdfio\pdfioContentFill(st := input_st; even_odd := input_even_odd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `even_odd` | `bool` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `even_odd` | `c.bool` | [in] Выбор even/odd fill вместо non-zero winding. |
 
 ```c
 extern bool pdfioContentFillAndStroke ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
@@ -997,17 +943,15 @@ extern bool pdfioContentFillAndStroke ( pdfio_stream_t * st , bool even_odd ) _P
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentFillAndStroke`](../document.lm2#L91289):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentFillAndStroke(st := input_st; even_odd := input_even_odd)
+document\pdf\pdfio\pdfioContentFillAndStroke(input_st input_even_odd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:77](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L77)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:77](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L77) · [pdfio-content.c:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L594) · [pdfio-content.c:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L593)
 
 
 <a id="method-capi_e76f9d4d5575d852"></a>
@@ -1015,10 +959,10 @@ document\pdf\pdfio\pdfioContentFillAndStroke(st := input_st; even_odd := input_e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `m` | `pdfio_matrix_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `m` | `c.pdfio_matrix_t` | [in] Transform matrix. |
 
 ```c
 extern bool pdfioContentMatrixConcat ( pdfio_stream_t * st , pdfio_matrix_t m ) _PDFIO_PUBLIC
@@ -1026,17 +970,15 @@ extern bool pdfioContentMatrixConcat ( pdfio_stream_t * st , pdfio_matrix_t m ) 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentMatrixConcat`](../document.lm2#L91449):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentMatrixConcat(st := input_st; m := input_m)
+document\pdf\pdfio\pdfioContentMatrixConcat(input_st input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:78](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L78)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:78](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L78) · [pdfio-content.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L608) · [pdfio-content.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L607)
 
 
 <a id="method-capi_2403ecd85f2ab93d"></a>
@@ -1044,10 +986,10 @@ document\pdf\pdfio\pdfioContentMatrixConcat(st := input_st; m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `degrees` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `degrees` | `double` | [in] Угол rotation в градусах против часовой стрелки. |
 
 ```c
 extern bool pdfioContentMatrixRotate ( pdfio_stream_t * st , double degrees ) _PDFIO_PUBLIC
@@ -1055,17 +997,15 @@ extern bool pdfioContentMatrixRotate ( pdfio_stream_t * st , double degrees ) _P
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentMatrixRotate`](../document.lm2#L91479):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentMatrixRotate(st := input_st; degrees := input_degrees)
+document\pdf\pdfio\pdfioContentMatrixRotate(input_st input_degrees)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:79](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L79)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:79](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L79) · [pdfio-content.c:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L621) · [pdfio-content.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L620)
 
 
 <a id="method-capi_a35cc59cd2011c96"></a>
@@ -1073,11 +1013,11 @@ document\pdf\pdfio\pdfioContentMatrixRotate(st := input_st; degrees := input_deg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `sx` | `double` | Параметр исходного C-объявления. |
-| `sy` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `sx` | `double` | [in] X scale. |
+| `sy` | `double` | [in] Y scale. |
 
 ```c
 extern bool pdfioContentMatrixScale ( pdfio_stream_t * st , double sx , double sy ) _PDFIO_PUBLIC
@@ -1085,17 +1025,15 @@ extern bool pdfioContentMatrixScale ( pdfio_stream_t * st , double sx , double s
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentMatrixScale`](../document.lm2#L91605):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentMatrixScale(st := input_st; sx := input_sx; sy := input_sy)
+document\pdf\pdfio\pdfioContentMatrixScale(input_st input_sx input_sy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:80](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L80)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:80](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L80) · [pdfio-content.c:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L639) · [pdfio-content.c:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L640) · [pdfio-content.c:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L641)
 
 
 <a id="method-capi_f3e2895601f52d91"></a>
@@ -1103,11 +1041,11 @@ document\pdf\pdfio\pdfioContentMatrixScale(st := input_st; sx := input_sx; sy :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `tx` | `double` | Параметр исходного C-объявления. |
-| `ty` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `tx` | `double` | [in] X offset. |
+| `ty` | `double` | [in] Y offset. |
 
 ```c
 extern bool pdfioContentMatrixTranslate ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
@@ -1115,17 +1053,15 @@ extern bool pdfioContentMatrixTranslate ( pdfio_stream_t * st , double tx , doub
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentMatrixTranslate`](../document.lm2#L91618):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentMatrixTranslate(st := input_st; tx := input_tx; ty := input_ty)
+document\pdf\pdfio\pdfioContentMatrixTranslate(input_st input_tx input_ty)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:81](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L81)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:81](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L81) · [pdfio-content.c:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L653) · [pdfio-content.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L654) · [pdfio-content.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L655)
 
 
 <a id="method-capi_2b074edc7cba1d7b"></a>
@@ -1133,9 +1069,9 @@ document\pdf\pdfio\pdfioContentMatrixTranslate(st := input_st; tx := input_tx; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
 
 ```c
 extern bool pdfioContentPathClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -1143,17 +1079,15 @@ extern bool pdfioContentPathClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentPathClose`](../document.lm2#L92219):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentPathClose(st := input_st)
+document\pdf\pdfio\pdfioContentPathClose(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:82](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L82)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:82](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L82) · [pdfio-content.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L667)
 
 
 <a id="method-capi_2400790a543ab6c5"></a>
@@ -1161,15 +1095,15 @@ document\pdf\pdfio\pdfioContentPathClose(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `x1` | `double` | Параметр исходного C-объявления. |
-| `y1` | `double` | Параметр исходного C-объявления. |
-| `x2` | `double` | Параметр исходного C-объявления. |
-| `y2` | `double` | Параметр исходного C-объявления. |
-| `x3` | `double` | Параметр исходного C-объявления. |
-| `y3` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `x1` | `double` | [in] X position 1. |
+| `y1` | `double` | [in] Y position 1. |
+| `x2` | `double` | [in] X position 2. |
+| `y2` | `double` | [in] Y position 2. |
+| `x3` | `double` | [in] X position 3. |
+| `y3` | `double` | [in] Y position 3. |
 
 ```c
 extern bool pdfioContentPathCurve ( pdfio_stream_t * st , double x1 , double y1 , double x2 , double y2 , double x3 , double y3 ) _PDFIO_PUBLIC
@@ -1177,17 +1111,15 @@ extern bool pdfioContentPathCurve ( pdfio_stream_t * st , double x1 , double y1 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentPathCurve`](../document.lm2#L91825):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentPathCurve(st := input_st; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3)
+document\pdf\pdfio\pdfioContentPathCurve(input_st input_x1 input_y1 input_x2 input_y2 input_x3 input_y3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:83](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L83)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:83](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L83) · [pdfio-content.c:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L679) · [pdfio-content.c:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L680) · [pdfio-content.c:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L682) · [pdfio-content.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L684) · [pdfio-content.c:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L681) · [pdfio-content.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L683) · [pdfio-content.c:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L685)
 
 
 <a id="method-capi_05c139fa17f813f9"></a>
@@ -1195,13 +1127,13 @@ document\pdf\pdfio\pdfioContentPathCurve(st := input_st; x1 := input_x1; y1 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `x1` | `double` | Параметр исходного C-объявления. |
-| `y1` | `double` | Параметр исходного C-объявления. |
-| `x3` | `double` | Параметр исходного C-объявления. |
-| `y3` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `x1` | `double` | [in] X position 1. |
+| `y1` | `double` | [in] Y position 1. |
+| `x3` | `double` | [in] X position 3. |
+| `y3` | `double` | [in] Y position 3. |
 
 ```c
 extern bool pdfioContentPathCurve13 ( pdfio_stream_t * st , double x1 , double y1 , double x3 , double y3 ) _PDFIO_PUBLIC
@@ -1209,17 +1141,15 @@ extern bool pdfioContentPathCurve13 ( pdfio_stream_t * st , double x1 , double y
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentPathCurve13`](../document.lm2#L91769):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentPathCurve13(st := input_st; x1 := input_x1; y1 := input_y1; x3 := input_x3; y3 := input_y3)
+document\pdf\pdfio\pdfioContentPathCurve13(input_st input_x1 input_y1 input_x3 input_y3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L84)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L84) · [pdfio-content.c:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L697) · [pdfio-content.c:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L698) · [pdfio-content.c:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L700) · [pdfio-content.c:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L699) · [pdfio-content.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L701)
 
 
 <a id="method-capi_59db04057fa6c94d"></a>
@@ -1227,13 +1157,13 @@ document\pdf\pdfio\pdfioContentPathCurve13(st := input_st; x1 := input_x1; y1 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `x2` | `double` | Параметр исходного C-объявления. |
-| `y2` | `double` | Параметр исходного C-объявления. |
-| `x3` | `double` | Параметр исходного C-объявления. |
-| `y3` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `x2` | `double` | [in] X position 2. |
+| `y2` | `double` | [in] Y position 2. |
+| `x3` | `double` | [in] X position 3. |
+| `y3` | `double` | [in] Y position 3. |
 
 ```c
 extern bool pdfioContentPathCurve23 ( pdfio_stream_t * st , double x2 , double y2 , double x3 , double y3 ) _PDFIO_PUBLIC
@@ -1241,17 +1171,15 @@ extern bool pdfioContentPathCurve23 ( pdfio_stream_t * st , double x2 , double y
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentPathCurve23`](../document.lm2#L91786):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentPathCurve23(st := input_st; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3)
+document\pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 input_y3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:85](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L85)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:85](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L85) · [pdfio-content.c:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L713) · [pdfio-content.c:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L714) · [pdfio-content.c:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L716) · [pdfio-content.c:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L715) · [pdfio-content.c:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L717)
 
 
 <a id="method-capi_142547a1f5f81c48"></a>
@@ -1259,9 +1187,9 @@ document\pdf\pdfio\pdfioContentPathCurve23(st := input_st; x2 := input_x2; y2 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | — |
 
 ```c
 extern bool pdfioContentPathEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -1269,10 +1197,10 @@ extern bool pdfioContentPathEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentPathEnd`](../document.lm2#L92224):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentPathEnd(st := input_st)
+document\pdf\pdfio\pdfioContentPathEnd(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1287,11 +1215,11 @@ document\pdf\pdfio\pdfioContentPathEnd(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `x` | `double` | [in] X position. |
+| `y` | `double` | [in] Y position. |
 
 ```c
 extern bool pdfioContentPathLineTo ( pdfio_stream_t * st , double x , double y ) _PDFIO_PUBLIC
@@ -1299,17 +1227,15 @@ extern bool pdfioContentPathLineTo ( pdfio_stream_t * st , double x , double y )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentPathLineTo`](../document.lm2#L91645):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentPathLineTo(st := input_st; x := input_x; y := input_y)
+document\pdf\pdfio\pdfioContentPathLineTo(input_st input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L87)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L87) · [pdfio-content.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L742) · [pdfio-content.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L743) · [pdfio-content.c:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L744)
 
 
 <a id="method-capi_7151ed5598ab2762"></a>
@@ -1317,11 +1243,11 @@ document\pdf\pdfio\pdfioContentPathLineTo(st := input_st; x := input_x; y := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `x` | `double` | [in] X position. |
+| `y` | `double` | [in] Y position. |
 
 ```c
 extern bool pdfioContentPathMoveTo ( pdfio_stream_t * st , double x , double y ) _PDFIO_PUBLIC
@@ -1329,17 +1255,15 @@ extern bool pdfioContentPathMoveTo ( pdfio_stream_t * st , double x , double y )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentPathMoveTo`](../document.lm2#L91652):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentPathMoveTo(st := input_st; x := input_x; y := input_y)
+document\pdf\pdfio\pdfioContentPathMoveTo(input_st input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L88)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L88) · [pdfio-content.c:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L756) · [pdfio-content.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L757) · [pdfio-content.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L758)
 
 
 <a id="method-capi_21145a614bd24101"></a>
@@ -1347,13 +1271,13 @@ document\pdf\pdfio\pdfioContentPathMoveTo(st := input_st; x := input_x; y := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
-| `width` | `double` | Параметр исходного C-объявления. |
-| `height` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `x` | `double` | [in] X offset. |
+| `y` | `double` | [in] Y offset. |
+| `width` | `double` | [in] Ширина. |
+| `height` | `double` | [in] Высота. |
 
 ```c
 extern bool pdfioContentPathRect ( pdfio_stream_t * st , double x , double y , double width , double height ) _PDFIO_PUBLIC
@@ -1361,17 +1285,15 @@ extern bool pdfioContentPathRect ( pdfio_stream_t * st , double x , double y , d
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentPathRect`](../document.lm2#L91803):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentPathRect(st := input_st; x := input_x; y := input_y; width := input_width; height := input_height)
+document\pdf\pdfio\pdfioContentPathRect(input_st input_x input_y input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:89](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L89)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:89](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L89) · [pdfio-content.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L774) · [pdfio-content.c:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L770) · [pdfio-content.c:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L773) · [pdfio-content.c:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L771) · [pdfio-content.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L772)
 
 
 <a id="method-capi_b98461d5b6852b6d"></a>
@@ -1379,9 +1301,9 @@ document\pdf\pdfio\pdfioContentPathRect(st := input_st; x := input_x; y := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
 
 ```c
 extern bool pdfioContentRestore ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -1389,17 +1311,15 @@ extern bool pdfioContentRestore ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentRestore`](../document.lm2#L92229):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentRestore(st := input_st)
+document\pdf\pdfio\pdfioContentRestore(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:90](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L90)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:90](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L90) · [pdfio-content.c:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L786)
 
 
 <a id="method-capi_4f83d7353c43eb0f"></a>
@@ -1407,9 +1327,9 @@ document\pdf\pdfio\pdfioContentRestore(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | — |
 
 ```c
 extern bool pdfioContentSave ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -1417,10 +1337,10 @@ extern bool pdfioContentSave ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSave`](../document.lm2#L92234):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSave(st := input_st)
+document\pdf\pdfio\pdfioContentSave(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1435,12 +1355,12 @@ document\pdf\pdfio\pdfioContentSave(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `phase` | `double` | Параметр исходного C-объявления. |
-| `on` | `double` | Параметр исходного C-объявления. |
-| `off` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `phase` | `double` | [in] Phase — offset внутри pattern. |
+| `on` | `double` | [in] Длина штриха (on). |
+| `off` | `double` | [in] Длина пропуска (off). |
 
 ```c
 extern bool pdfioContentSetDashPattern ( pdfio_stream_t * st , double phase , double on , double off ) _PDFIO_PUBLIC
@@ -1448,17 +1368,15 @@ extern bool pdfioContentSetDashPattern ( pdfio_stream_t * st , double phase , do
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetDashPattern`](../document.lm2#L91686):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetDashPattern(st := input_st; phase := input_phase; on := input_on; off := input_off)
+document\pdf\pdfio\pdfioContentSetDashPattern(input_st input_phase input_on input_off)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L92)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L92) · [pdfio-content.c:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L815) · [pdfio-content.c:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L814) · [pdfio-content.c:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L813) · [pdfio-content.c:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L812)
 
 
 <a id="method-capi_f23cadd76c510abc"></a>
@@ -1466,13 +1384,13 @@ document\pdf\pdfio\pdfioContentSetDashPattern(st := input_st; phase := input_pha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `m` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
-| `k` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `c` | `double` | [in] Cyan component от 0.0 до 1.0. |
+| `m` | `double` | [in] Значение magenta от 0.0 до 1.0. |
+| `y` | `double` | [in] Значение yellow от 0.0 до 1.0. |
+| `k` | `double` | [in] Black component от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetFillColorDeviceCMYK ( pdfio_stream_t * st , double c , double m , double y , double k ) _PDFIO_PUBLIC
@@ -1480,17 +1398,15 @@ extern bool pdfioContentSetFillColorDeviceCMYK ( pdfio_stream_t * st , double c 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetFillColorDeviceCMYK`](../document.lm2#L91743):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(st := input_st; c := input_c; m := input_m; y := input_y; k := input_k)
+document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(input_st input_c input_m input_y input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:93](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L93)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:93](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L93) · [pdfio-content.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L833) · [pdfio-content.c:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L836) · [pdfio-content.c:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L834) · [pdfio-content.c:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L832) · [pdfio-content.c:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L835)
 
 
 <a id="method-capi_5c45572c435e16bc"></a>
@@ -1498,10 +1414,10 @@ document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(st := input_st; c := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `g` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `g` | `double` | [in] Значение gray от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetFillColorDeviceGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
@@ -1509,17 +1425,15 @@ extern bool pdfioContentSetFillColorDeviceGray ( pdfio_stream_t * st , double g 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetFillColorDeviceGray`](../document.lm2#L91501):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(st := input_st; g := input_g)
+document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(input_st input_g)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:94](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L94)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:94](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L94) · [pdfio-content.c:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L849) · [pdfio-content.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L848)
 
 
 <a id="method-capi_0941b04df0008f97"></a>
@@ -1527,12 +1441,12 @@ document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(st := input_st; g := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `r` | `double` | Параметр исходного C-объявления. |
-| `g` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `r` | `double` | [in] Значение red от 0.0 до 1.0. |
+| `g` | `double` | [in] Значение green от 0.0 до 1.0. |
+| `b` | `double` | [in] Blue component от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetFillColorDeviceRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
@@ -1540,17 +1454,15 @@ extern bool pdfioContentSetFillColorDeviceRGB ( pdfio_stream_t * st , double r ,
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetFillColorDeviceRGB`](../document.lm2#L91701):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(st := input_st; r := input_r; g := input_g; b := input_b)
+document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(input_st input_r input_g input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:95](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L95)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:95](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L95) · [pdfio-content.c:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L864) · [pdfio-content.c:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L863) · [pdfio-content.c:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L862) · [pdfio-content.c:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L861)
 
 
 <a id="method-capi_3617514c1a1f72d2"></a>
@@ -1558,10 +1470,10 @@ document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(st := input_st; r := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `g` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `g` | `double` | [in] Значение gray от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetFillColorGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
@@ -1569,17 +1481,15 @@ extern bool pdfioContentSetFillColorGray ( pdfio_stream_t * st , double g ) _PDF
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetFillColorGray`](../document.lm2#L91507):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetFillColorGray(st := input_st; g := input_g)
+document\pdf\pdfio\pdfioContentSetFillColorGray(input_st input_g)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:96](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L96)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:96](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L96) · [pdfio-content.c:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L877) · [pdfio-content.c:876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L876)
 
 
 <a id="method-capi_6fa5184ba3e03fa0"></a>
@@ -1587,12 +1497,12 @@ document\pdf\pdfio\pdfioContentSetFillColorGray(st := input_st; g := input_g)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `r` | `double` | Параметр исходного C-объявления. |
-| `g` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `r` | `double` | [in] Значение red от 0.0 до 1.0. |
+| `g` | `double` | [in] Значение green от 0.0 до 1.0. |
+| `b` | `double` | [in] Blue component от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetFillColorRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
@@ -1600,17 +1510,15 @@ extern bool pdfioContentSetFillColorRGB ( pdfio_stream_t * st , double r , doubl
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetFillColorRGB`](../document.lm2#L91709):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetFillColorRGB(st := input_st; r := input_r; g := input_g; b := input_b)
+document\pdf\pdfio\pdfioContentSetFillColorRGB(input_st input_r input_g input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:97](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L97)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:97](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L97) · [pdfio-content.c:892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L892) · [pdfio-content.c:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L891) · [pdfio-content.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L890) · [pdfio-content.c:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L889)
 
 
 <a id="method-capi_14e2a08904d3f6f9"></a>
@@ -1618,10 +1526,10 @@ document\pdf\pdfio\pdfioContentSetFillColorRGB(st := input_st; r := input_r; g :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя color space. |
 
 ```c
 extern bool pdfioContentSetFillColorSpace ( pdfio_stream_t * st , const char * name ) _PDFIO_PUBLIC
@@ -1629,17 +1537,15 @@ extern bool pdfioContentSetFillColorSpace ( pdfio_stream_t * st , const char * n
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetFillColorSpace`](../document.lm2#L91368):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetFillColorSpace(st := input_st; name := input_name)
+document\pdf\pdfio\pdfioContentSetFillColorSpace(input_st input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L98)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L98) · [pdfio-content.c:905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L905) · [pdfio-content.c:904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L904)
 
 
 <a id="method-capi_717bc506cd33f850"></a>
@@ -1647,10 +1553,10 @@ document\pdf\pdfio\pdfioContentSetFillColorSpace(st := input_st; name := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `f` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `f` | `double` | [in] Значение flatness от 0.0 до 100.0. |
 
 ```c
 extern bool pdfioContentSetFlatness ( pdfio_stream_t * st , double f ) _PDFIO_PUBLIC
@@ -1658,17 +1564,15 @@ extern bool pdfioContentSetFlatness ( pdfio_stream_t * st , double f ) _PDFIO_PU
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetFlatness`](../document.lm2#L91490):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetFlatness(st := input_st; f := input_f)
+document\pdf\pdfio\pdfioContentSetFlatness(input_st input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:99](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L99)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:99](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L99) · [pdfio-content.c:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L918) · [pdfio-content.c:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L917)
 
 
 <a id="method-capi_a1aa5ddfe4ff2e85"></a>
@@ -1676,10 +1580,10 @@ document\pdf\pdfio\pdfioContentSetFlatness(st := input_st; f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `lc` | `pdfio_linecap_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `lc` | `c.pdfio_linecap_t` | [in] Значение line cap. |
 
 ```c
 extern bool pdfioContentSetLineCap ( pdfio_stream_t * st , pdfio_linecap_t lc ) _PDFIO_PUBLIC
@@ -1687,17 +1591,15 @@ extern bool pdfioContentSetLineCap ( pdfio_stream_t * st , pdfio_linecap_t lc ) 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetLineCap`](../document.lm2#L91425):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetLineCap(st := input_st; lc := input_lc)
+document\pdf\pdfio\pdfioContentSetLineCap(input_st input_lc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:100](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L100)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:100](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L100) · [pdfio-content.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L931) · [pdfio-content.c:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L930)
 
 
 <a id="method-capi_71e76462834d4d55"></a>
@@ -1705,10 +1607,10 @@ document\pdf\pdfio\pdfioContentSetLineCap(st := input_st; lc := input_lc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `lj` | `pdfio_linejoin_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `lj` | `c.pdfio_linejoin_t` | [in] Значение line join. |
 
 ```c
 extern bool pdfioContentSetLineJoin ( pdfio_stream_t * st , pdfio_linejoin_t lj ) _PDFIO_PUBLIC
@@ -1716,17 +1618,15 @@ extern bool pdfioContentSetLineJoin ( pdfio_stream_t * st , pdfio_linejoin_t lj 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetLineJoin`](../document.lm2#L91437):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetLineJoin(st := input_st; lj := input_lj)
+document\pdf\pdfio\pdfioContentSetLineJoin(input_st input_lj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:101](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L101)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:101](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L101) · [pdfio-content.c:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L944) · [pdfio-content.c:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L943)
 
 
 <a id="method-capi_eb2a06a86ad24845"></a>
@@ -1734,10 +1634,10 @@ document\pdf\pdfio\pdfioContentSetLineJoin(st := input_st; lj := input_lj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `width` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `width` | `double` | [in] Ширина линии. |
 
 ```c
 extern bool pdfioContentSetLineWidth ( pdfio_stream_t * st , double width ) _PDFIO_PUBLIC
@@ -1745,17 +1645,15 @@ extern bool pdfioContentSetLineWidth ( pdfio_stream_t * st , double width ) _PDF
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetLineWidth`](../document.lm2#L91591):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetLineWidth(st := input_st; width := input_width)
+document\pdf\pdfio\pdfioContentSetLineWidth(input_st input_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L102)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L102) · [pdfio-content.c:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L956) · [pdfio-content.c:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L957)
 
 
 <a id="method-capi_6dbd35187854ac98"></a>
@@ -1763,10 +1661,10 @@ document\pdf\pdfio\pdfioContentSetLineWidth(st := input_st; width := input_width
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `limit` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `limit` | `double` | [in] Значение miter limit. |
 
 ```c
 extern bool pdfioContentSetMiterLimit ( pdfio_stream_t * st , double limit ) _PDFIO_PUBLIC
@@ -1774,17 +1672,15 @@ extern bool pdfioContentSetMiterLimit ( pdfio_stream_t * st , double limit ) _PD
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetMiterLimit`](../document.lm2#L91541):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetMiterLimit(st := input_st; limit := input_limit)
+document\pdf\pdfio\pdfioContentSetMiterLimit(input_st input_limit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:103](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L103)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:103](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L103) · [pdfio-content.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L970) · [pdfio-content.c:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L969)
 
 
 <a id="method-capi_326b2d5f095e7a9d"></a>
@@ -1792,13 +1688,13 @@ document\pdf\pdfio\pdfioContentSetMiterLimit(st := input_st; limit := input_limi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `m` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
-| `k` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `c` | `double` | [in] Cyan component от 0.0 до 1.0. |
+| `m` | `double` | [in] Значение magenta от 0.0 до 1.0. |
+| `y` | `double` | [in] Значение yellow от 0.0 до 1.0. |
+| `k` | `double` | [in] Black component от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetStrokeColorDeviceCMYK ( pdfio_stream_t * st , double c , double m , double y , double k ) _PDFIO_PUBLIC
@@ -1806,17 +1702,15 @@ extern bool pdfioContentSetStrokeColorDeviceCMYK ( pdfio_stream_t * st , double 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetStrokeColorDeviceCMYK`](../document.lm2#L91752):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(st := input_st; c := input_c; m := input_m; y := input_y; k := input_k)
+document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(input_st input_c input_m input_y input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:104](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L104)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:104](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L104) · [pdfio-content.c:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L983) · [pdfio-content.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L986) · [pdfio-content.c:984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L984) · [pdfio-content.c:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L982) · [pdfio-content.c:985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L985)
 
 
 <a id="method-capi_8edeff5831e9d58b"></a>
@@ -1824,10 +1718,10 @@ document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(st := input_st; c := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `g` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `g` | `double` | [in] Значение gray от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetStrokeColorDeviceGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
@@ -1835,17 +1729,15 @@ extern bool pdfioContentSetStrokeColorDeviceGray ( pdfio_stream_t * st , double 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetStrokeColorDeviceGray`](../document.lm2#L91513):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(st := input_st; g := input_g)
+document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(input_st input_g)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:105](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L105)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:105](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L105) · [pdfio-content.c:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L999) · [pdfio-content.c:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L998)
 
 
 <a id="method-capi_453b81892e90f9cf"></a>
@@ -1853,12 +1745,12 @@ document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(st := input_st; g := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `r` | `double` | Параметр исходного C-объявления. |
-| `g` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `r` | `double` | [in] Значение red от 0.0 до 1.0. |
+| `g` | `double` | [in] Значение green от 0.0 до 1.0. |
+| `b` | `double` | [in] Blue component от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetStrokeColorDeviceRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
@@ -1866,17 +1758,15 @@ extern bool pdfioContentSetStrokeColorDeviceRGB ( pdfio_stream_t * st , double r
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetStrokeColorDeviceRGB`](../document.lm2#L91717):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(st := input_st; r := input_r; g := input_g; b := input_b)
+document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(input_st input_r input_g input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:106](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L106)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:106](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L106) · [pdfio-content.c:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1014) · [pdfio-content.c:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1013) · [pdfio-content.c:1012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1012) · [pdfio-content.c:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1011)
 
 
 <a id="method-capi_8e84516cba91447b"></a>
@@ -1884,10 +1774,10 @@ document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(st := input_st; r := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `g` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `g` | `double` | [in] Значение gray от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetStrokeColorGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
@@ -1895,17 +1785,15 @@ extern bool pdfioContentSetStrokeColorGray ( pdfio_stream_t * st , double g ) _P
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetStrokeColorGray`](../document.lm2#L91519):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetStrokeColorGray(st := input_st; g := input_g)
+document\pdf\pdfio\pdfioContentSetStrokeColorGray(input_st input_g)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:107](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L107)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:107](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L107) · [pdfio-content.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1027) · [pdfio-content.c:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1026)
 
 
 <a id="method-capi_c4ab5b17c9b3613d"></a>
@@ -1913,12 +1801,12 @@ document\pdf\pdfio\pdfioContentSetStrokeColorGray(st := input_st; g := input_g)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `r` | `double` | Параметр исходного C-объявления. |
-| `g` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `r` | `double` | [in] Значение red от 0.0 до 1.0. |
+| `g` | `double` | [in] Значение green от 0.0 до 1.0. |
+| `b` | `double` | [in] Blue component от 0.0 до 1.0. |
 
 ```c
 extern bool pdfioContentSetStrokeColorRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
@@ -1926,17 +1814,15 @@ extern bool pdfioContentSetStrokeColorRGB ( pdfio_stream_t * st , double r , dou
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetStrokeColorRGB`](../document.lm2#L91725):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetStrokeColorRGB(st := input_st; r := input_r; g := input_g; b := input_b)
+document\pdf\pdfio\pdfioContentSetStrokeColorRGB(input_st input_r input_g input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:108](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L108)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:108](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L108) · [pdfio-content.c:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1042) · [pdfio-content.c:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1041) · [pdfio-content.c:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1040) · [pdfio-content.c:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1039)
 
 
 <a id="method-capi_fe6fac3cc55937cb"></a>
@@ -1944,10 +1830,10 @@ document\pdf\pdfio\pdfioContentSetStrokeColorRGB(st := input_st; r := input_r; g
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя color space. |
 
 ```c
 extern bool pdfioContentSetStrokeColorSpace ( pdfio_stream_t * st , const char * name ) _PDFIO_PUBLIC
@@ -1955,17 +1841,15 @@ extern bool pdfioContentSetStrokeColorSpace ( pdfio_stream_t * st , const char *
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetStrokeColorSpace`](../document.lm2#L91374):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetStrokeColorSpace(st := input_st; name := input_name)
+document\pdf\pdfio\pdfioContentSetStrokeColorSpace(input_st input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:109](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L109)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:109](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L109) · [pdfio-content.c:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1055) · [pdfio-content.c:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1054)
 
 
 <a id="method-capi_6401884f7c91839b"></a>
@@ -1973,10 +1857,10 @@ document\pdf\pdfio\pdfioContentSetStrokeColorSpace(st := input_st; name := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `spacing` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `spacing` | `double` | [in] Character spacing. |
 
 ```c
 extern bool pdfioContentSetTextCharacterSpacing ( pdfio_stream_t * st , double spacing ) _PDFIO_PUBLIC
@@ -1984,17 +1868,15 @@ extern bool pdfioContentSetTextCharacterSpacing ( pdfio_stream_t * st , double s
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetTextCharacterSpacing`](../document.lm2#L91574):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(st := input_st; spacing := input_spacing)
+document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(input_st input_spacing)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:110](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L110)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:110](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L110) · [pdfio-content.c:1068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1068) · [pdfio-content.c:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1067)
 
 
 <a id="method-capi_03b7d4f811c0fc36"></a>
@@ -2002,11 +1884,11 @@ document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(st := input_st; spacing :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `size` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя font. |
+| `size` | `double` | [in] Размер font. |
 
 ```c
 extern bool pdfioContentSetTextFont ( pdfio_stream_t * st , const char * name , double size ) _PDFIO_PUBLIC
@@ -2014,17 +1896,15 @@ extern bool pdfioContentSetTextFont ( pdfio_stream_t * st , const char * name , 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetTextFont`](../document.lm2#L91399):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetTextFont(st := input_st; name := input_name; size := input_size)
+document\pdf\pdfio\pdfioContentSetTextFont(input_st input_name input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:111](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L111)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:111](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L111) · [pdfio-content.c:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1081) · [pdfio-content.c:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1082) · [pdfio-content.c:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1080)
 
 
 <a id="method-capi_29f7c0baad9d8d47"></a>
@@ -2032,10 +1912,10 @@ document\pdf\pdfio\pdfioContentSetTextFont(st := input_st; name := input_name; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `leading` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `leading` | `double` | [in] Значение leading — высота строки. |
 
 ```c
 extern bool pdfioContentSetTextLeading ( pdfio_stream_t * st , double leading ) _PDFIO_PUBLIC
@@ -2043,17 +1923,15 @@ extern bool pdfioContentSetTextLeading ( pdfio_stream_t * st , double leading ) 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetTextLeading`](../document.lm2#L91530):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetTextLeading(st := input_st; leading := input_leading)
+document\pdf\pdfio\pdfioContentSetTextLeading(input_st input_leading)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:112](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L112)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:112](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L112) · [pdfio-content.c:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1095) · [pdfio-content.c:1094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1094)
 
 
 <a id="method-capi_4da7e77588c4850a"></a>
@@ -2061,10 +1939,10 @@ document\pdf\pdfio\pdfioContentSetTextLeading(st := input_st; leading := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `m` | `pdfio_matrix_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `m` | `c.pdfio_matrix_t` | [in] Transform matrix. |
 
 ```c
 extern bool pdfioContentSetTextMatrix ( pdfio_stream_t * st , pdfio_matrix_t m ) _PDFIO_PUBLIC
@@ -2072,17 +1950,15 @@ extern bool pdfioContentSetTextMatrix ( pdfio_stream_t * st , pdfio_matrix_t m )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetTextMatrix`](../document.lm2#L91455):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetTextMatrix(st := input_st; m := input_m)
+document\pdf\pdfio\pdfioContentSetTextMatrix(input_st input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:113](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L113)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:113](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L113) · [pdfio-content.c:1108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1108) · [pdfio-content.c:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1107)
 
 
 <a id="method-capi_3f51cac8b6bee61d"></a>
@@ -2090,10 +1966,10 @@ document\pdf\pdfio\pdfioContentSetTextMatrix(st := input_st; m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `mode` | `pdfio_textrendering_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `mode` | `c.pdfio_textrendering_t` | [in] Text rendering mode. |
 
 ```c
 extern bool pdfioContentSetTextRenderingMode ( pdfio_stream_t * st , pdfio_textrendering_t mode ) _PDFIO_PUBLIC
@@ -2101,17 +1977,15 @@ extern bool pdfioContentSetTextRenderingMode ( pdfio_stream_t * st , pdfio_textr
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetTextRenderingMode`](../document.lm2#L91467):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetTextRenderingMode(st := input_st; mode := input_mode)
+document\pdf\pdfio\pdfioContentSetTextRenderingMode(input_st input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:114](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L114)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:114](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L114) · [pdfio-content.c:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1121) · [pdfio-content.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1120)
 
 
 <a id="method-capi_50dd6ba19cf64f1c"></a>
@@ -2119,10 +1993,10 @@ document\pdf\pdfio\pdfioContentSetTextRenderingMode(st := input_st; mode := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `rise` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `rise` | `double` | [in] Y offset. |
 
 ```c
 extern bool pdfioContentSetTextRise ( pdfio_stream_t * st , double rise ) _PDFIO_PUBLIC
@@ -2130,17 +2004,15 @@ extern bool pdfioContentSetTextRise ( pdfio_stream_t * st , double rise ) _PDFIO
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetTextRise`](../document.lm2#L91563):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetTextRise(st := input_st; rise := input_rise)
+document\pdf\pdfio\pdfioContentSetTextRise(input_st input_rise)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:115](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L115)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:115](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L115) · [pdfio-content.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1134) · [pdfio-content.c:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1133)
 
 
 <a id="method-capi_27099eb5337c6964"></a>
@@ -2148,10 +2020,10 @@ document\pdf\pdfio\pdfioContentSetTextRise(st := input_st; rise := input_rise)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `spacing` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `spacing` | `double` | [in] Расстояние между словами. |
 
 ```c
 extern bool pdfioContentSetTextWordSpacing ( pdfio_stream_t * st , double spacing ) _PDFIO_PUBLIC
@@ -2159,17 +2031,15 @@ extern bool pdfioContentSetTextWordSpacing ( pdfio_stream_t * st , double spacin
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetTextWordSpacing`](../document.lm2#L91580):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetTextWordSpacing(st := input_st; spacing := input_spacing)
+document\pdf\pdfio\pdfioContentSetTextWordSpacing(input_st input_spacing)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:116](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L116)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:116](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L116) · [pdfio-content.c:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1147) · [pdfio-content.c:1146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1146)
 
 
 <a id="method-capi_2ba44347923507e0"></a>
@@ -2177,10 +2047,10 @@ document\pdf\pdfio\pdfioContentSetTextWordSpacing(st := input_st; spacing := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `percent` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `percent` | `double` | [in] Горизонтальный scale в процентах. |
 
 ```c
 extern bool pdfioContentSetTextXScaling ( pdfio_stream_t * st , double percent ) _PDFIO_PUBLIC
@@ -2188,17 +2058,15 @@ extern bool pdfioContentSetTextXScaling ( pdfio_stream_t * st , double percent )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentSetTextXScaling`](../document.lm2#L91552):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentSetTextXScaling(st := input_st; percent := input_percent)
+document\pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:117](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L117)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:117](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L117) · [pdfio-content.c:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1160) · [pdfio-content.c:1159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1159)
 
 
 <a id="method-capi_67d88a5d3f4d66eb"></a>
@@ -2206,9 +2074,9 @@ document\pdf\pdfio\pdfioContentSetTextXScaling(st := input_st; percent := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | — |
 
 ```c
 extern bool pdfioContentStroke ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2216,10 +2084,10 @@ extern bool pdfioContentStroke ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentStroke`](../document.lm2#L92239):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentStroke(st := input_st)
+document\pdf\pdfio\pdfioContentStroke(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2234,9 +2102,9 @@ document\pdf\pdfio\pdfioContentStroke(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
 
 ```c
 extern bool pdfioContentTextBegin ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2244,17 +2112,15 @@ extern bool pdfioContentTextBegin ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextBegin`](../document.lm2#L92244):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextBegin(st := input_st)
+document\pdf\pdfio\pdfioContentTextBegin(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:119](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L119)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:119](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L119) · [pdfio-content.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1183)
 
 
 <a id="method-capi_08756c8eda5dfd77"></a>
@@ -2262,9 +2128,9 @@ document\pdf\pdfio\pdfioContentTextBegin(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | — |
 
 ```c
 extern bool pdfioContentTextEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2272,10 +2138,10 @@ extern bool pdfioContentTextEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextEnd`](../document.lm2#L92249):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextEnd(st := input_st)
+document\pdf\pdfio\pdfioContentTextEnd(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2290,11 +2156,11 @@ document\pdf\pdfio\pdfioContentTextEnd(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `size` | `double` | Параметр исходного C-объявления. |
+| `font` | `@c.pdfio_obj_t` | [in] Font object, созданный @link pdfioFileCreateFontObjFromFile@. |
+| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] UTF-8 string. |
+| `size` | `double` | [in] Размер/высота font. |
 
 ```c
 extern double pdfioContentTextMeasure ( pdfio_obj_t * font , const char * s , double size ) _PDFIO_PUBLIC
@@ -2302,17 +2168,15 @@ extern double pdfioContentTextMeasure ( pdfio_obj_t * font , const char * s , do
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextMeasure`](../document.lm2#L91239):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextMeasure(font := input_font; s := input_s; size := input_size)
+document\pdf\pdfio\pdfioContentTextMeasure(input_font input_s input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:121](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L121)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:121](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L121) · [pdfio-content.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1212) · [pdfio-content.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1213) · [pdfio-content.c:1214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1214)
 
 
 <a id="method-capi_2a9729c147729077"></a>
@@ -2320,11 +2184,11 @@ document\pdf\pdfio\pdfioContentTextMeasure(font := input_font; s := input_s; siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `tx` | `double` | Параметр исходного C-объявления. |
-| `ty` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `tx` | `double` | [in] X offset. |
+| `ty` | `double` | [in] Y offset. |
 
 ```c
 extern bool pdfioContentTextMoveLine ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
@@ -2332,17 +2196,15 @@ extern bool pdfioContentTextMoveLine ( pdfio_stream_t * st , double tx , double 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextMoveLine`](../document.lm2#L91625):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextMoveLine(st := input_st; tx := input_tx; ty := input_ty)
+document\pdf\pdfio\pdfioContentTextMoveLine(input_st input_tx input_ty)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:122](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L122)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:122](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L122) · [pdfio-content.c:1340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1340) · [pdfio-content.c:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1341) · [pdfio-content.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1342)
 
 
 <a id="method-capi_103b6013ebcf958c"></a>
@@ -2350,11 +2212,11 @@ document\pdf\pdfio\pdfioContentTextMoveLine(st := input_st; tx := input_tx; ty :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `tx` | `double` | Параметр исходного C-объявления. |
-| `ty` | `double` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `tx` | `double` | [in] X offset. |
+| `ty` | `double` | [in] Y offset. |
 
 ```c
 extern bool pdfioContentTextMoveTo ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
@@ -2362,17 +2224,15 @@ extern bool pdfioContentTextMoveTo ( pdfio_stream_t * st , double tx , double ty
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextMoveTo`](../document.lm2#L91632):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextMoveTo(st := input_st; tx := input_tx; ty := input_ty)
+document\pdf\pdfio\pdfioContentTextMoveTo(input_st input_tx input_ty)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:123](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L123)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:123](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L123) · [pdfio-content.c:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1354) · [pdfio-content.c:1355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1355) · [pdfio-content.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1356)
 
 
 <a id="method-capi_24b7490dcaf81833"></a>
@@ -2380,9 +2240,9 @@ document\pdf\pdfio\pdfioContentTextMoveTo(st := input_st; tx := input_tx; ty := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
 
 ```c
 extern bool pdfioContentTextNewLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2390,17 +2250,15 @@ extern bool pdfioContentTextNewLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextNewLine`](../document.lm2#L92254):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextNewLine(st := input_st)
+document\pdf\pdfio\pdfioContentTextNewLine(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:124](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L124)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:124](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L124) · [pdfio-content.c:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1370)
 
 
 <a id="method-capi_239f77af6a6b69bf"></a>
@@ -2408,13 +2266,13 @@ document\pdf\pdfio\pdfioContentTextNewLine(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `ws` | `double` | Параметр исходного C-объявления. |
-| `cs` | `double` | Параметр исходного C-объявления. |
-| `unicode` | `bool` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `ws` | `double` | [in] Word spacing либо `0.0`, если его нет. |
+| `cs` | `double` | [in] Character spacing; 0.0 отключает дополнительный интервал. |
+| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
+| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String для отображения. |
 
 ```c
 extern bool pdfioContentTextNewLineShow ( pdfio_stream_t * st , double ws , double cs , bool unicode , const char * s ) _PDFIO_PUBLIC
@@ -2422,17 +2280,15 @@ extern bool pdfioContentTextNewLineShow ( pdfio_stream_t * st , double ws , doub
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextNewLineShow`](../document.lm2#L91670):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextNewLineShow(st := input_st; ws := input_ws; cs := input_cs; unicode := input_unicode; s := input_s)
+document\pdf\pdfio\pdfioContentTextNewLineShow(input_st input_ws input_cs input_unicode input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:125](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L125)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:125](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L125) · [pdfio-content.c:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1405) · [pdfio-content.c:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1407) · [pdfio-content.c:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1403) · [pdfio-content.c:1406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1406) · [pdfio-content.c:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1404)
 
 
 <a id="method-capi_5b95c2427c2d51dc"></a>
@@ -2440,16 +2296,16 @@ document\pdf\pdfio\pdfioContentTextNewLineShow(st := input_st; ws := input_ws; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `ws` | `double` | Параметр исходного C-объявления. |
-| `cs` | `double` | Параметр исходного C-объявления. |
-| `unicode` | `bool` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `ws` | `double` | [in] Word spacing либо `0.0`, если его нет. |
+| `cs` | `double` | [in] Character spacing; 0.0 отключает дополнительный интервал. |
+| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
+| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern bool pdfioContentTextNewLineShowf ( pdfio_stream_t * st , double ws , double cs , bool unicode , const char * format , ... ) _PDFIO_PUBLIC
@@ -2457,11 +2313,9 @@ extern bool pdfioContentTextNewLineShowf ( pdfio_stream_t * st , double ws , dou
 
 **Native result:** `bool`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `pdfioContentTextNewLineShowf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [pdfio-content.h:126](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L126)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:126](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L126) · [pdfio-content.c:1455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1455) · [pdfio-content.c:1457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1457) · [pdfio-content.c:1453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1453) · [pdfio-content.c:1456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1456) · [pdfio-content.c:1458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1458) · [pdfio-content.c:1454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1454)
 
 
 <a id="method-capi_75cd13b37193d279"></a>
@@ -2469,9 +2323,9 @@ extern bool pdfioContentTextNewLineShowf ( pdfio_stream_t * st , double ws , dou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
 
 ```c
 extern bool pdfioContentTextNextLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2479,17 +2333,15 @@ extern bool pdfioContentTextNextLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextNextLine`](../document.lm2#L92259):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextNextLine(st := input_st)
+document\pdf\pdfio\pdfioContentTextNextLine(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:127](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L127)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:127](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L127) · [pdfio-content.c:1384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1384)
 
 
 <a id="method-capi_56b6686b30dd04be"></a>
@@ -2497,11 +2349,11 @@ document\pdf\pdfio\pdfioContentTextNextLine(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `unicode` | `bool` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
+| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String для отображения. |
 
 ```c
 extern bool pdfioContentTextShow ( pdfio_stream_t * st , bool unicode , const char * s ) _PDFIO_PUBLIC
@@ -2509,17 +2361,15 @@ extern bool pdfioContentTextShow ( pdfio_stream_t * st , bool unicode , const ch
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextShow`](../document.lm2#L91303):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextShow(st := input_st; unicode := input_unicode; s := input_s)
+document\pdf\pdfio\pdfioContentTextShow(input_st input_unicode input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:128](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L128)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:128](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L128) · [pdfio-content.c:1486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1486) · [pdfio-content.c:1484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1484) · [pdfio-content.c:1485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1485)
 
 
 <a id="method-capi_55c177b6b7717180"></a>
@@ -2527,13 +2377,13 @@ document\pdf\pdfio\pdfioContentTextShow(st := input_st; unicode := input_unicode
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `unicode` | `bool` | Параметр исходного C-объявления. |
-| `num_fragments` | `size_t` | Параметр исходного C-объявления. |
-| `offsets` | `const double *` | Параметр исходного C-объявления. |
-| `fragments` | `const char * const *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
+| `num_fragments` | `size_t` | [in] Число text fragments. |
+| `offsets` | `c.lmx_pdf_extra_pdfio_readonly_double_cefd6b01b1` | [in] Text offsets перед fragments. |
+| `fragments` | `c.lmx_pdf_extra_pdfio_readonly_char_const_b8a26da8ca` | [in] Text fragments. |
 
 ```c
 extern bool pdfioContentTextShowJustified ( pdfio_stream_t * st , bool unicode , size_t num_fragments , const double * offsets , const char * const * fragments ) _PDFIO_PUBLIC
@@ -2541,17 +2391,15 @@ extern bool pdfioContentTextShowJustified ( pdfio_stream_t * st , bool unicode ,
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioContentTextShowJustified`](../document.lm2#L91321):**
 
 ```lm2
-document\pdf\pdfio\pdfioContentTextShowJustified(st := input_st; unicode := input_unicode; num_fragments := input_num_fragments; offsets := input_offsets; fragments := input_fragments)
+document\pdf\pdfio\pdfioContentTextShowJustified(input_st input_unicode input_num_fragments input_offsets input_fragments)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:130](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L130)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:130](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L130) · [pdfio-content.c:1554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1554) · [pdfio-content.c:1552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1552) · [pdfio-content.c:1553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1553) · [pdfio-content.c:1550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1550) · [pdfio-content.c:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1551)
 
 
 <a id="method-capi_65eedb18d8721ca4"></a>
@@ -2559,14 +2407,14 @@ document\pdf\pdfio\pdfioContentTextShowJustified(st := input_st; unicode := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `unicode` | `bool` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `unicode` | `c.bool` | [in] Является ли текст Unicode. |
+| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern bool pdfioContentTextShowf ( pdfio_stream_t * st , bool unicode , const char * format , ... ) _PDFIO_PUBLIC
@@ -2574,11 +2422,9 @@ extern bool pdfioContentTextShowf ( pdfio_stream_t * st , bool unicode , const c
 
 **Native result:** `bool`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `pdfioContentTextShowf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [pdfio-content.h:129](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L129)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:129](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L129) · [pdfio-content.c:1515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1515) · [pdfio-content.c:1513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1513) · [pdfio-content.c:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1514) · [pdfio-content.c:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1516)
 
 
 <a id="method-capi_dcea4bff082ebb68"></a>
@@ -2586,10 +2432,10 @@ extern bool pdfioContentTextShowf ( pdfio_stream_t * st , bool unicode , const c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern bool pdfioDictClear ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2597,17 +2443,15 @@ extern bool pdfioDictClear ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUB
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictClear`](../document.lm2#L90452):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictClear(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictClear(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:156](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L156)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:156](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L156) · [pdfio-dict.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L28) · [pdfio-dict.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L29)
 
 
 <a id="method-capi_28f401304fa125cf"></a>
@@ -2615,10 +2459,10 @@ document\pdf\pdfio\pdfioDictClear(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `dict` | `@c.pdfio_dict_t` | [in] Исходный dictionary. |
 
 ```c
 extern pdfio_dict_t * pdfioDictCopy ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -2626,17 +2470,15 @@ extern pdfio_dict_t * pdfioDictCopy ( pdfio_file_t * pdf , pdfio_dict_t * dict )
 
 **Native result:** `pdfio_dict_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictCopy`](../document.lm2#L91038):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictCopy(pdf := input_pdf; dict := input_dict)
+document\pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:157](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L157)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:157](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L157) · [pdfio-dict.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L72) · [pdfio-dict.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L71)
 
 
 <a id="method-capi_e5966116ce8840a5"></a>
@@ -2644,9 +2486,9 @@ document\pdf\pdfio\pdfioDictCopy(pdf := input_pdf; dict := input_dict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern pdfio_dict_t * pdfioDictCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -2654,10 +2496,10 @@ extern pdfio_dict_t * pdfioDictCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_dict_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictCreate`](../document.lm2#L92086):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictCreate(pdf := input_pdf)
+document\pdf\pdfio\pdfioDictCreate(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2672,10 +2514,10 @@ document\pdf\pdfio\pdfioDictCreate(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern pdfio_array_t * pdfioDictGetArray ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2683,17 +2525,15 @@ extern pdfio_array_t * pdfioDictGetArray ( pdfio_dict_t * dict , const char * ke
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetArray`](../document.lm2#L90525):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetArray(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetArray(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:159](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L159)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:159](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L159) · [pdfio-dict.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L267) · [pdfio-dict.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L268)
 
 
 <a id="method-capi_ff0235f42d6affb6"></a>
@@ -2701,11 +2541,11 @@ document\pdf\pdfio\pdfioDictGetArray(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `length` | `@size_t` | [out] Длина value. |
 
 ```c
 extern unsigned char * pdfioDictGetBinary ( pdfio_dict_t * dict , const char * key , size_t * length ) _PDFIO_PUBLIC
@@ -2713,17 +2553,15 @@ extern unsigned char * pdfioDictGetBinary ( pdfio_dict_t * dict , const char * k
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetBinary`](../document.lm2#L90592):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetBinary(dict := input_dict; key := input_key; length := input_length)
+document\pdf\pdfio\pdfioDictGetBinary(input_dict input_key input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:160](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L160)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:160](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L160) · [pdfio-dict.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L285) · [pdfio-dict.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L286) · [pdfio-dict.c:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L287)
 
 
 <a id="method-capi_9e68e57ff023da41"></a>
@@ -2731,10 +2569,10 @@ document\pdf\pdfio\pdfioDictGetBinary(dict := input_dict; key := input_key; leng
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern bool pdfioDictGetBoolean ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2742,17 +2580,15 @@ extern bool pdfioDictGetBoolean ( pdfio_dict_t * dict , const char * key ) _PDFI
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetBoolean`](../document.lm2#L90458):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetBoolean(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetBoolean(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:161](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L161)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:161](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L161) · [pdfio-dict.c:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L318) · [pdfio-dict.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L319)
 
 
 <a id="method-capi_a413c6aa81077318"></a>
@@ -2760,10 +2596,10 @@ document\pdf\pdfio\pdfioDictGetBoolean(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern time_t pdfioDictGetDate ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2771,17 +2607,15 @@ extern time_t pdfioDictGetDate ( pdfio_dict_t * dict , const char * key ) _PDFIO
 
 **Native result:** `time_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetDate`](../document.lm2#L90503):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetDate(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetDate(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:162](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L162)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:162](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L162) · [pdfio-dict.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L336) · [pdfio-dict.c:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L337)
 
 
 <a id="method-capi_2e2523a00a02bf11"></a>
@@ -2789,10 +2623,10 @@ document\pdf\pdfio\pdfioDictGetDate(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern pdfio_dict_t * pdfioDictGetDict ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2800,17 +2634,15 @@ extern pdfio_dict_t * pdfioDictGetDict ( pdfio_dict_t * dict , const char * key 
 
 **Native result:** `pdfio_dict_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetDict`](../document.lm2#L90441):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetDict(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetDict(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:163](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L163)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:163](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L163) · [pdfio-dict.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L354) · [pdfio-dict.c:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L355)
 
 
 <a id="method-capi_7f28308c4830d8da"></a>
@@ -2818,10 +2650,10 @@ document\pdf\pdfio\pdfioDictGetDict(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `n` | `size_t` | [in] Index пары, начиная с `0`. |
 
 ```c
 extern const char * pdfioDictGetKey ( pdfio_dict_t * dict , size_t n ) _PDFIO_PUBLIC
@@ -2829,17 +2661,15 @@ extern const char * pdfioDictGetKey ( pdfio_dict_t * dict , size_t n ) _PDFIO_PU
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetKey`](../document.lm2#L90757):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetKey(dict := input_dict; n := input_n)
+document\pdf\pdfio\pdfioDictGetKey(input_dict input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:164](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L164)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:164](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L164) · [pdfio-dict.c:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L395) · [pdfio-dict.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L396)
 
 
 <a id="method-capi_33a23cff58521e3b"></a>
@@ -2847,10 +2677,10 @@ document\pdf\pdfio\pdfioDictGetKey(dict := input_dict; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern const char * pdfioDictGetName ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2858,17 +2688,15 @@ extern const char * pdfioDictGetName ( pdfio_dict_t * dict , const char * key ) 
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetName`](../document.lm2#L90475):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetName(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetName(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:165](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L165)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:165](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L165) · [pdfio-dict.c:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L407) · [pdfio-dict.c:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L408)
 
 
 <a id="method-capi_2a874837a6573db7"></a>
@@ -2876,9 +2704,9 @@ document\pdf\pdfio\pdfioDictGetName(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | — |
 
 ```c
 extern size_t pdfioDictGetNumPairs ( pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -2886,10 +2714,10 @@ extern size_t pdfioDictGetNumPairs ( pdfio_dict_t * dict ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetNumPairs`](../document.lm2#L91990):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetNumPairs(dict := input_dict)
+document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2904,10 +2732,10 @@ document\pdf\pdfio\pdfioDictGetNumPairs(dict := input_dict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern double pdfioDictGetNumber ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2915,17 +2743,15 @@ extern double pdfioDictGetNumber ( pdfio_dict_t * dict , const char * key ) _PDF
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetNumber`](../document.lm2#L90514):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetNumber(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetNumber(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:167](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L167)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:167](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L167) · [pdfio-dict.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L438) · [pdfio-dict.c:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L439)
 
 
 <a id="method-capi_8d1da5fc2af4030c"></a>
@@ -2933,10 +2759,10 @@ document\pdf\pdfio\pdfioDictGetNumber(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern pdfio_obj_t * pdfioDictGetObj ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2944,17 +2770,15 @@ extern pdfio_obj_t * pdfioDictGetObj ( pdfio_dict_t * dict , const char * key ) 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetObj`](../document.lm2#L90536):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetObj(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetObj(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:168](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L168)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:168](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L168) · [pdfio-dict.c:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L456) · [pdfio-dict.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L457)
 
 
 <a id="method-capi_01ea15476b91ddce"></a>
@@ -2962,11 +2786,11 @@ document\pdf\pdfio\pdfioDictGetObj(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `rect` | `pdfio_rect_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `rect` | `@c.pdfio_rect_t` | [in] Прямоугольник. |
 
 ```c
 extern pdfio_rect_t * pdfioDictGetRect ( pdfio_dict_t * dict , const char * key , pdfio_rect_t * rect ) _PDFIO_PUBLIC
@@ -2974,17 +2798,15 @@ extern pdfio_rect_t * pdfioDictGetRect ( pdfio_dict_t * dict , const char * key 
 
 **Native result:** `pdfio_rect_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetRect`](../document.lm2#L90719):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetRect(dict := input_dict; key := input_key; rect := input_rect)
+document\pdf\pdfio\pdfioDictGetRect(input_dict input_key input_rect)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:169](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L169)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:169](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L169) · [pdfio-dict.c:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L474) · [pdfio-dict.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L475) · [pdfio-dict.c:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L476)
 
 
 <a id="method-capi_450b4d135b979dfd"></a>
@@ -2992,10 +2814,10 @@ document\pdf\pdfio\pdfioDictGetRect(dict := input_dict; key := input_key; rect :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern const char * pdfioDictGetString ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -3003,17 +2825,15 @@ extern const char * pdfioDictGetString ( pdfio_dict_t * dict , const char * key 
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetString`](../document.lm2#L90481):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetString(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetString(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:170](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L170)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:170](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L170) · [pdfio-dict.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L523) · [pdfio-dict.c:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L524)
 
 
 <a id="method-capi_9495b9dd0e11908c"></a>
@@ -3021,10 +2841,10 @@ document\pdf\pdfio\pdfioDictGetString(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern pdfio_valtype_t pdfioDictGetType ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -3032,17 +2852,15 @@ extern pdfio_valtype_t pdfioDictGetType ( pdfio_dict_t * dict , const char * key
 
 **Native result:** `pdfio_valtype_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictGetType`](../document.lm2#L90492):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictGetType(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictGetType(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:171](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L171)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:171](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L171) · [pdfio-dict.c:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L582) · [pdfio-dict.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L583)
 
 
 <a id="method-capi_a4de7bb3787b64e7"></a>
@@ -3050,11 +2868,11 @@ document\pdf\pdfio\pdfioDictGetType(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `cb` | `pdfio_dict_cb_t` | Параметр исходного C-объявления. |
-| `cb_data` | `void *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `cb` | `c.pdfio_dict_cb_t` | [in] Callback function |
+| `cb_data` | `@` | [in] Callback data. |
 
 ```c
 extern void pdfioDictIterateKeys ( pdfio_dict_t * dict , pdfio_dict_cb_t cb , void * cb_data ) _PDFIO_PUBLIC
@@ -3062,17 +2880,15 @@ extern void pdfioDictIterateKeys ( pdfio_dict_t * dict , pdfio_dict_cb_t cb , vo
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictIterateKeys`](../document.lm2#L90745):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictIterateKeys(dict := input_dict; cb := input_cb; cb_data := input_cb_data)
+document\pdf\pdfio\pdfioDictIterateKeys(input_dict input_cb input_cb_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:172](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L172)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:172](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L172) · [pdfio-dict.c:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L653) · [pdfio-dict.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L654) · [pdfio-dict.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L652)
 
 
 <a id="method-capi_de0f585b6029b62d"></a>
@@ -3080,11 +2896,11 @@ document\pdf\pdfio\pdfioDictIterateKeys(dict := input_dict; cb := input_cb; cb_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `pdfio_array_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `@c.pdfio_array_t` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetArray ( pdfio_dict_t * dict , const char * key , pdfio_array_t * value ) _PDFIO_PUBLIC
@@ -3092,17 +2908,15 @@ extern bool pdfioDictSetArray ( pdfio_dict_t * dict , const char * key , pdfio_a
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetArray`](../document.lm2#L90657):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetArray(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetArray(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:173](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L173)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:173](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L173) · [pdfio-dict.c:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L744) · [pdfio-dict.c:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L745) · [pdfio-dict.c:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L746)
 
 
 <a id="method-capi_abd578f3f8cadc6d"></a>
@@ -3110,12 +2924,12 @@ document\pdf\pdfio\pdfioDictSetArray(dict := input_dict; key := input_key; value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `valuelen` | `size_t` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Значение. |
+| `valuelen` | `size_t` | [in] Длина value. |
 
 ```c
 extern bool pdfioDictSetBinary ( pdfio_dict_t * dict , const char * key , const unsigned char * value , size_t valuelen ) _PDFIO_PUBLIC
@@ -3123,17 +2937,15 @@ extern bool pdfioDictSetBinary ( pdfio_dict_t * dict , const char * key , const 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetBinary`](../document.lm2#L90643):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetBinary(dict := input_dict; key := input_key; value := input_value; valuelen := input_valuelen)
+document\pdf\pdfio\pdfioDictSetBinary(input_dict input_key input_value input_valuelen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:174](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L174)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:174](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L174) · [pdfio-dict.c:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L770) · [pdfio-dict.c:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L771) · [pdfio-dict.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L772) · [pdfio-dict.c:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L773)
 
 
 <a id="method-capi_75c769e441c49f6c"></a>
@@ -3141,11 +2953,11 @@ document\pdf\pdfio\pdfioDictSetBinary(dict := input_dict; key := input_key; valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `bool` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `c.bool` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetBoolean ( pdfio_dict_t * dict , const char * key , bool value ) _PDFIO_PUBLIC
@@ -3153,17 +2965,15 @@ extern bool pdfioDictSetBoolean ( pdfio_dict_t * dict , const char * key , bool 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetBoolean`](../document.lm2#L90550):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetBoolean(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetBoolean(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:175](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L175)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:175](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L175) · [pdfio-dict.c:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L806) · [pdfio-dict.c:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L807) · [pdfio-dict.c:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L808)
 
 
 <a id="method-capi_e794d9a2ffe9cea6"></a>
@@ -3171,11 +2981,11 @@ document\pdf\pdfio\pdfioDictSetBoolean(dict := input_dict; key := input_key; val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `time_t` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `c.time_t` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetDate ( pdfio_dict_t * dict , const char * key , time_t value ) _PDFIO_PUBLIC
@@ -3183,17 +2993,15 @@ extern bool pdfioDictSetDate ( pdfio_dict_t * dict , const char * key , time_t v
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetDate`](../document.lm2#L90564):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetDate(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetDate(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:176](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L176)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:176](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L176) · [pdfio-dict.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L830) · [pdfio-dict.c:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L831) · [pdfio-dict.c:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L832)
 
 
 <a id="method-capi_dc5e5c51091c2976"></a>
@@ -3201,11 +3009,11 @@ document\pdf\pdfio\pdfioDictSetDate(dict := input_dict; key := input_key; value 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `@c.pdfio_dict_t` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetDict ( pdfio_dict_t * dict , const char * key , pdfio_dict_t * value ) _PDFIO_PUBLIC
@@ -3213,17 +3021,15 @@ extern bool pdfioDictSetDict ( pdfio_dict_t * dict , const char * key , pdfio_di
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetDict`](../document.lm2#L90627):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetDict(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetDict(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:177](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L177)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:177](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L177) · [pdfio-dict.c:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L854) · [pdfio-dict.c:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L855) · [pdfio-dict.c:856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L856)
 
 
 <a id="method-capi_d6c7b222bb8f3fab"></a>
@@ -3231,11 +3037,11 @@ document\pdf\pdfio\pdfioDictSetDict(dict := input_dict; key := input_key; value 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetName ( pdfio_dict_t * dict , const char * key , const char * value ) _PDFIO_PUBLIC
@@ -3243,17 +3049,15 @@ extern bool pdfioDictSetName ( pdfio_dict_t * dict , const char * key , const ch
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetName`](../document.lm2#L90606):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetName(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetName(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:178](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L178)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:178](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L178) · [pdfio-dict.c:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L878) · [pdfio-dict.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L879) · [pdfio-dict.c:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L880)
 
 
 <a id="method-capi_33fedf66778837c9"></a>
@@ -3261,10 +3065,10 @@ document\pdf\pdfio\pdfioDictSetName(dict := input_dict; key := input_key; value 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
 
 ```c
 extern bool pdfioDictSetNull ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -3272,17 +3076,15 @@ extern bool pdfioDictSetNull ( pdfio_dict_t * dict , const char * key ) _PDFIO_P
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetNull`](../document.lm2#L90464):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetNull(dict := input_dict; key := input_key)
+document\pdf\pdfio\pdfioDictSetNull(input_dict input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:179](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L179)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:179](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L179) · [pdfio-dict.c:902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L902) · [pdfio-dict.c:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L903)
 
 
 <a id="method-capi_a592f32ef6534d33"></a>
@@ -3290,11 +3092,11 @@ document\pdf\pdfio\pdfioDictSetNull(dict := input_dict; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `double` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `double` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetNumber ( pdfio_dict_t * dict , const char * key , double value ) _PDFIO_PUBLIC
@@ -3302,17 +3104,15 @@ extern bool pdfioDictSetNumber ( pdfio_dict_t * dict , const char * key , double
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetNumber`](../document.lm2#L90578):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetNumber(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetNumber(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:180](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L180)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:180](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L180) · [pdfio-dict.c:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L924) · [pdfio-dict.c:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L925) · [pdfio-dict.c:926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L926)
 
 
 <a id="method-capi_cebb6605eb8c13ba"></a>
@@ -3320,11 +3120,11 @@ document\pdf\pdfio\pdfioDictSetNumber(dict := input_dict; key := input_key; valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `@c.pdfio_obj_t` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetObj ( pdfio_dict_t * dict , const char * key , pdfio_obj_t * value ) _PDFIO_PUBLIC
@@ -3332,17 +3132,15 @@ extern bool pdfioDictSetObj ( pdfio_dict_t * dict , const char * key , pdfio_obj
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetObj`](../document.lm2#L90685):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetObj(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetObj(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:181](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L181)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:181](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L181) · [pdfio-dict.c:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L948) · [pdfio-dict.c:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L949) · [pdfio-dict.c:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L950)
 
 
 <a id="method-capi_6091de99c0c3604e"></a>
@@ -3350,11 +3148,11 @@ document\pdf\pdfio\pdfioDictSetObj(dict := input_dict; key := input_key; value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `pdfio_rect_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `@c.pdfio_rect_t` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetRect ( pdfio_dict_t * dict , const char * key , pdfio_rect_t * value ) _PDFIO_PUBLIC
@@ -3362,17 +3160,15 @@ extern bool pdfioDictSetRect ( pdfio_dict_t * dict , const char * key , pdfio_re
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetRect`](../document.lm2#L90732):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetRect(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetRect(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:182](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L182)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:182](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L182) · [pdfio-dict.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L973) · [pdfio-dict.c:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L974) · [pdfio-dict.c:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L975)
 
 
 <a id="method-capi_0ca0e8a64b666478"></a>
@@ -3380,11 +3176,11 @@ document\pdf\pdfio\pdfioDictSetRect(dict := input_dict; key := input_key; value 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern bool pdfioDictSetString ( pdfio_dict_t * dict , const char * key , const char * value ) _PDFIO_PUBLIC
@@ -3392,17 +3188,15 @@ extern bool pdfioDictSetString ( pdfio_dict_t * dict , const char * key , const 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioDictSetString`](../document.lm2#L90613):**
 
 ```lm2
-document\pdf\pdfio\pdfioDictSetString(dict := input_dict; key := input_key; value := input_value)
+document\pdf\pdfio\pdfioDictSetString(input_dict input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:183](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L183)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:183](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L183) · [pdfio-dict.c:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1002) · [pdfio-dict.c:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1003) · [pdfio-dict.c:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1004)
 
 
 <a id="method-capi_7ded590aebc08b0b"></a>
@@ -3410,14 +3204,14 @@ document\pdf\pdfio\pdfioDictSetString(dict := input_dict; key := input_key; valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary. |
+| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Ключ. |
+| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const char * format , ... ) _PDFIO_PUBLIC
@@ -3425,11 +3219,9 @@ extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const
 
 **Native result:** `bool`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `pdfioDictSetStringf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [pdfio.h:184](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L184)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:184](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L184) · [pdfio-dict.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1027) · [pdfio-dict.c:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1029) · [pdfio-dict.c:1028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1028) · [pdfio-dict.c:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1030)
 
 
 <a id="method-capi_7079aad292a6be4e"></a>
@@ -3437,15 +3229,15 @@ extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `subtype` | `const char *` | Параметр исходного C-объявления. |
-| `condition` | `const char *` | Параметр исходного C-объявления. |
-| `cond_id` | `const char *` | Параметр исходного C-объявления. |
-| `reg_name` | `const char *` | Параметр исходного C-объявления. |
-| `info` | `const char *` | Параметр исходного C-объявления. |
-| `profile` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `subtype` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Подтип intent (стандарт). |
+| `condition` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя condition; NULL означает отсутствие condition. |
+| `cond_id` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Identifier, например registration name, либо `NULL`, если его нет. |
+| `reg_name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Registry URL либо `NULL`, если его нет. |
+| `info` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Описание либо `NULL`, если его нет. |
+| `profile` | `@c.pdfio_obj_t` | [in] Object ICC profile либо `NULL`, если его нет. |
 
 ```c
 extern void pdfioFileAddOutputIntent ( pdfio_file_t * pdf , const char * subtype , const char * condition , const char * cond_id , const char * reg_name , const char * info , pdfio_obj_t * profile ) _PDFIO_PUBLIC
@@ -3455,15 +3247,15 @@ extern void pdfioFileAddOutputIntent ( pdfio_file_t * pdf , const char * subtype
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileAddOutputIntent`](../document.lm2#L90900):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileAddOutputIntent(pdf := input_pdf; subtype := input_subtype; condition := input_condition; cond_id := input_cond_id; reg_name := input_reg_name; info := input_info; profile := input_profile)
+document\pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condition input_cond_id input_reg_name input_info input_profile)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:132](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L132) · [pdfio-content.h:133](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L133)
+Источник: [pdfio-content.h:132](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L132) · [pdfio-content.h:133](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L133) · [pdfio-content.c:1610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1610) · [pdfio-content.c:1609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1609) · [pdfio-content.c:1612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1612) · [pdfio-content.c:1607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1607) · [pdfio-content.c:1613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1613) · [pdfio-content.c:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1611) · [pdfio-content.c:1608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1608)
 
 
 <a id="method-capi_8c7d83320cc8b4b1"></a>
@@ -3471,9 +3263,9 @@ document\pdf\pdfio\pdfioFileAddOutputIntent(pdf := input_pdf; subtype := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern bool pdfioFileClose ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3481,10 +3273,10 @@ extern bool pdfioFileClose ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileClose`](../document.lm2#L92000):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileClose(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileClose(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3499,14 +3291,14 @@ document\pdf\pdfio\pdfioFileClose(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `version` | `const char *` | Параметр исходного C-объявления. |
-| `media_box` | `pdfio_rect_t *` | Параметр исходного C-объявления. |
-| `crop_box` | `pdfio_rect_t *` | Параметр исходного C-объявления. |
-| `error_cb` | `pdfio_error_cb_t` | Параметр исходного C-объявления. |
-| `error_data` | `void *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
+| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
+| `media_box` | `@c.pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
+| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox для pages. |
+| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
+| `error_data` | `@` | [in] Данные для error callback, если есть. |
 
 ```c
 extern pdfio_file_t * pdfioFileCreate ( const char * filename , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
@@ -3514,17 +3306,15 @@ extern pdfio_file_t * pdfioFileCreate ( const char * filename , const char * ver
 
 **Native result:** `pdfio_file_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreate`](../document.lm2#L90147):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreate(filename := input_filename; version := input_version; media_box := input_media_box; crop_box := input_crop_box; error_cb := input_error_cb; error_data := input_error_data)
+document\pdf\pdfio\pdfioFileCreate(input_filename input_version input_media_box input_crop_box input_error_cb input_error_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:187](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L187)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:187](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L187) · [pdfio-file.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L228) · [pdfio-file.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L229) · [pdfio-file.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L230) · [pdfio-file.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L225) · [pdfio-file.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L227) · [pdfio-file.c:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L226)
 
 
 <a id="method-capi_83678cc67e2bdbe3"></a>
@@ -3532,10 +3322,10 @@ document\pdf\pdfio\pdfioFileCreate(filename := input_filename; version := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `array` | `pdfio_array_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `array` | `@c.pdfio_array_t` | [in] Array objects. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateArrayObj ( pdfio_file_t * pdf , pdfio_array_t * array ) _PDFIO_PUBLIC
@@ -3543,17 +3333,15 @@ extern pdfio_obj_t * pdfioFileCreateArrayObj ( pdfio_file_t * pdf , pdfio_array_
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateArrayObj`](../document.lm2#L91026):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateArrayObj(pdf := input_pdf; array := input_array)
+document\pdf\pdfio\pdfioFileCreateArrayObj(input_pdf input_array)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:188](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L188)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:188](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L188) · [pdfio-file.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L275) · [pdfio-file.c:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L274)
 
 
 <a id="method-capi_8970ad8773ffa630"></a>
@@ -3561,10 +3349,10 @@ document\pdf\pdfio\pdfioFileCreateArrayObj(pdf := input_pdf; array := input_arra
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя font. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromBase ( pdfio_file_t * pdf , const char * name ) _PDFIO_PUBLIC
@@ -3572,17 +3360,15 @@ extern pdfio_obj_t * pdfioFileCreateFontObjFromBase ( pdfio_file_t * pdf , const
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateFontObjFromBase`](../document.lm2#L90769):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateFontObjFromBase(pdf := input_pdf; name := input_name)
+document\pdf\pdfio\pdfioFileCreateFontObjFromBase(input_pdf input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L134)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L134) · [pdfio-content.c:1710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1710) · [pdfio-content.c:1709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1709)
 
 
 <a id="method-capi_62d9dbc86026d62f"></a>
@@ -3590,12 +3376,12 @@ document\pdf\pdfio\pdfioFileCreateFontObjFromBase(pdf := input_pdf; name := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `datasize` | `size_t` | Параметр исходного C-объявления. |
-| `unicode` | `bool` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `data` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Данные font в memory. |
+| `datasize` | `size_t` | [in] Размер font в memory. |
+| `unicode` | `c.bool` | [in] Принудительно использовать Unicode. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromData ( pdfio_file_t * pdf , const void * data , size_t datasize , bool unicode ) _PDFIO_PUBLIC
@@ -3603,17 +3389,15 @@ extern pdfio_obj_t * pdfioFileCreateFontObjFromData ( pdfio_file_t * pdf , const
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateFontObjFromData`](../document.lm2#L90956):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateFontObjFromData(pdf := input_pdf; data := input_data; datasize := input_datasize; unicode := input_unicode)
+document\pdf\pdfio\pdfioFileCreateFontObjFromData(input_pdf input_data input_datasize input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L135)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L135) · [pdfio-content.c:1770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1770) · [pdfio-content.c:1771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1771) · [pdfio-content.c:1769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1769) · [pdfio-content.c:1772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1772)
 
 
 <a id="method-capi_541b7818418f4d20"></a>
@@ -3621,11 +3405,11 @@ document\pdf\pdfio\pdfioFileCreateFontObjFromData(pdf := input_pdf; data := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `unicode` | `bool` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
+| `unicode` | `c.bool` | [in] Принудительно использовать Unicode. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromFile ( pdfio_file_t * pdf , const char * filename , bool unicode ) _PDFIO_PUBLIC
@@ -3633,17 +3417,15 @@ extern pdfio_obj_t * pdfioFileCreateFontObjFromFile ( pdfio_file_t * pdf , const
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateFontObjFromFile`](../document.lm2#L90864):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateFontObjFromFile(pdf := input_pdf; filename := input_filename; unicode := input_unicode)
+document\pdf\pdfio\pdfioFileCreateFontObjFromFile(input_pdf input_filename input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L136)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L136) · [pdfio-content.c:1845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1845) · [pdfio-content.c:1844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1844) · [pdfio-content.c:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1846)
 
 
 <a id="method-capi_9660ffe5004b27a6"></a>
@@ -3651,12 +3433,12 @@ document\pdf\pdfio\pdfioFileCreateFontObjFromFile(pdf := input_pdf; filename := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `datalen` | `size_t` | Параметр исходного C-объявления. |
-| `num_colors` | `size_t` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `data` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Buffer с ICC profile. |
+| `datalen` | `size_t` | [in] Длина ICC profile. |
+| `num_colors` | `size_t` | [in] Число color components: 1, 3 или 4. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateICCObjFromData ( pdfio_file_t * pdf , const unsigned char * data , size_t datalen , size_t num_colors ) _PDFIO_PUBLIC
@@ -3664,17 +3446,15 @@ extern pdfio_obj_t * pdfioFileCreateICCObjFromData ( pdfio_file_t * pdf , const 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateICCObjFromData`](../document.lm2#L90940):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateICCObjFromData(pdf := input_pdf; data := input_data; datalen := input_datalen; num_colors := input_num_colors)
+document\pdf\pdfio\pdfioFileCreateICCObjFromData(input_pdf input_data input_datalen input_num_colors)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L137)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L137) · [pdfio-content.c:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1929) · [pdfio-content.c:1930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1930) · [pdfio-content.c:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1931) · [pdfio-content.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1928)
 
 
 <a id="method-capi_732da73ede054eeb"></a>
@@ -3682,11 +3462,11 @@ document\pdf\pdfio\pdfioFileCreateICCObjFromData(pdf := input_pdf; data := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `num_colors` | `size_t` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
+| `num_colors` | `size_t` | [in] Число color components: 1, 3 или 4. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateICCObjFromFile ( pdfio_file_t * pdf , const char * filename , size_t num_colors ) _PDFIO_PUBLIC
@@ -3694,17 +3474,15 @@ extern pdfio_obj_t * pdfioFileCreateICCObjFromFile ( pdfio_file_t * pdf , const 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateICCObjFromFile`](../document.lm2#L90878):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateICCObjFromFile(pdf := input_pdf; filename := input_filename; num_colors := input_num_colors)
+document\pdf\pdfio\pdfioFileCreateICCObjFromFile(input_pdf input_filename input_num_colors)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L138)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L138) · [pdfio-content.c:1983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1983) · [pdfio-content.c:1984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1984) · [pdfio-content.c:1982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1982)
 
 
 <a id="method-capi_bcd8ecace4475d34"></a>
@@ -3712,16 +3490,16 @@ document\pdf\pdfio\pdfioFileCreateICCObjFromFile(pdf := input_pdf; filename := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `width` | `size_t` | Параметр исходного C-объявления. |
-| `height` | `size_t` | Параметр исходного C-объявления. |
-| `num_colors` | `size_t` | Параметр исходного C-объявления. |
-| `color_data` | `pdfio_array_t *` | Параметр исходного C-объявления. |
-| `alpha` | `bool` | Параметр исходного C-объявления. |
-| `interpolate` | `bool` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `data` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Pointer на image data. |
+| `width` | `size_t` | [in] Ширина image. |
+| `height` | `size_t` | [in] Высота image. |
+| `num_colors` | `size_t` | [in] Число colors. |
+| `color_data` | `@c.pdfio_array_t` | [in] Colorspace data; NULL выбирает default. |
+| `alpha` | `c.bool` | [in] `true`, если data содержит alpha channel. |
+| `interpolate` | `c.bool` | [in] Следует ли интерполировать image data. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateImageObjFromData ( pdfio_file_t * pdf , const unsigned char * data , size_t width , size_t height , size_t num_colors , pdfio_array_t * color_data , bool alpha , bool interpolate ) _PDFIO_PUBLIC
@@ -3729,17 +3507,15 @@ extern pdfio_obj_t * pdfioFileCreateImageObjFromData ( pdfio_file_t * pdf , cons
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateImageObjFromData`](../document.lm2#L90924):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateImageObjFromData(pdf := input_pdf; data := input_data; width := input_width; height := input_height; num_colors := input_num_colors; color_data := input_color_data; alpha := input_alpha; interpolate := input_interpolate)
+document\pdf\pdfio\pdfioFileCreateImageObjFromData(input_pdf input_data input_width input_height input_num_colors input_color_data input_alpha input_interpolate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L139)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L139) · [pdfio-content.c:2083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2083) · [pdfio-content.c:2082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2082) · [pdfio-content.c:2078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2078) · [pdfio-content.c:2080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2080) · [pdfio-content.c:2084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2084) · [pdfio-content.c:2081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2081) · [pdfio-content.c:2077](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2077) · [pdfio-content.c:2079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2079)
 
 
 <a id="method-capi_a680ea7c40fe031f"></a>
@@ -3747,11 +3523,11 @@ document\pdf\pdfio\pdfioFileCreateImageObjFromData(pdf := input_pdf; data := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `interpolate` | `bool` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
+| `interpolate` | `c.bool` | [in] Следует ли интерполировать image data. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateImageObjFromFile ( pdfio_file_t * pdf , const char * filename , bool interpolate ) _PDFIO_PUBLIC
@@ -3759,17 +3535,15 @@ extern pdfio_obj_t * pdfioFileCreateImageObjFromFile ( pdfio_file_t * pdf , cons
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateImageObjFromFile`](../document.lm2#L90851):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateImageObjFromFile(pdf := input_pdf; filename := input_filename; interpolate := input_interpolate)
+document\pdf\pdfio\pdfioFileCreateImageObjFromFile(input_pdf input_filename input_interpolate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L140)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L140) · [pdfio-content.c:2143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2143) · [pdfio-content.c:2144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2144) · [pdfio-content.c:2142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2142)
 
 
 <a id="method-capi_b0a89d4f8e4e2c25"></a>
@@ -3777,10 +3551,10 @@ document\pdf\pdfio\pdfioFileCreateImageObjFromFile(pdf := input_pdf; filename :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение name. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateNameObj ( pdfio_file_t * pdf , const char * name ) _PDFIO_PUBLIC
@@ -3788,17 +3562,15 @@ extern pdfio_obj_t * pdfioFileCreateNameObj ( pdfio_file_t * pdf , const char * 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateNameObj`](../document.lm2#L90775):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateNameObj(pdf := input_pdf; name := input_name)
+document\pdf\pdfio\pdfioFileCreateNameObj(input_pdf input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:189](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L189)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:189](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L189) · [pdfio-file.c:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L303) · [pdfio-file.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L302)
 
 
 <a id="method-capi_537d048bcaa53a6a"></a>
@@ -3806,10 +3578,10 @@ document\pdf\pdfio\pdfioFileCreateNameObj(pdf := input_pdf; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `number` | `double` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `number` | `double` | [in] Числовое значение. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateNumberObj ( pdfio_file_t * pdf , double number ) _PDFIO_PUBLIC
@@ -3817,17 +3589,15 @@ extern pdfio_obj_t * pdfioFileCreateNumberObj ( pdfio_file_t * pdf , double numb
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateNumberObj`](../document.lm2#L91003):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateNumberObj(pdf := input_pdf; number := input_number)
+document\pdf\pdfio\pdfioFileCreateNumberObj(input_pdf input_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:190](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L190)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:190](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L190) · [pdfio-file.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L334) · [pdfio-file.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L333)
 
 
 <a id="method-capi_2c92acc93ae015b4"></a>
@@ -3835,10 +3605,10 @@ document\pdf\pdfio\pdfioFileCreateNumberObj(pdf := input_pdf; number := input_nu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary объекта. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateObj ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -3846,17 +3616,15 @@ extern pdfio_obj_t * pdfioFileCreateObj ( pdfio_file_t * pdf , pdfio_dict_t * di
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateObj`](../document.lm2#L91049):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateObj(pdf := input_pdf; dict := input_dict)
+document\pdf\pdfio\pdfioFileCreateObj(input_pdf input_dict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:191](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L191)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:191](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L191) · [pdfio-file.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L357) · [pdfio-file.c:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L356)
 
 
 <a id="method-capi_8bccf6e25ad6ec03"></a>
@@ -3864,15 +3632,15 @@ document\pdf\pdfio\pdfioFileCreateObj(pdf := input_pdf; dict := input_dict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_cb` | `pdfio_output_cb_t` | Параметр исходного C-объявления. |
-| `output_ctx` | `void *` | Параметр исходного C-объявления. |
-| `version` | `const char *` | Параметр исходного C-объявления. |
-| `media_box` | `pdfio_rect_t *` | Параметр исходного C-объявления. |
-| `crop_box` | `pdfio_rect_t *` | Параметр исходного C-объявления. |
-| `error_cb` | `pdfio_error_cb_t` | Параметр исходного C-объявления. |
-| `error_data` | `void *` | Параметр исходного C-объявления. |
+| `output_cb` | `c.pdfio_output_cb_t` | [in] Function output callback. |
+| `output_ctx` | `@` | [in] Данные для output callback. |
+| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
+| `media_box` | `@c.pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
+| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox для pages. |
+| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
+| `error_data` | `@` | [in] Данные для error callback, если есть. |
 
 ```c
 extern pdfio_file_t * pdfioFileCreateOutput ( pdfio_output_cb_t output_cb , void * output_ctx , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
@@ -3880,17 +3648,15 @@ extern pdfio_file_t * pdfioFileCreateOutput ( pdfio_output_cb_t output_cb , void
 
 **Native result:** `pdfio_file_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateOutput`](../document.lm2#L90222):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateOutput(output_cb := input_output_cb; output_ctx := input_output_ctx; version := input_version; media_box := input_media_box; crop_box := input_crop_box; error_cb := input_error_cb; error_data := input_error_data)
+document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_version input_media_box input_crop_box input_error_cb input_error_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:192](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L192)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:192](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L192) · [pdfio-file.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L498) · [pdfio-file.c:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L499) · [pdfio-file.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L500) · [pdfio-file.c:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L497) · [pdfio-file.c:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L494) · [pdfio-file.c:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L495) · [pdfio-file.c:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L496)
 
 
 <a id="method-capi_74341e051cc26654"></a>
@@ -3898,10 +3664,10 @@ document\pdf\pdfio\pdfioFileCreateOutput(output_cb := input_output_cb; output_ct
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary страницы. |
 
 ```c
 extern pdfio_stream_t * pdfioFileCreatePage ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -3911,15 +3677,15 @@ TODO: Добавить номер, array, string и т. д. версии pdfioFi
 
 **Native result:** `pdfio_stream_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreatePage`](../document.lm2#L91061):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreatePage(pdf := input_pdf; dict := input_dict)
+document\pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:193](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L193) · [pdfio.h:194](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L194)
+Источник: [pdfio.h:193](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L193) · [pdfio.h:194](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L194) · [pdfio-file.c:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L514) · [pdfio-file.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L513)
 
 
 <a id="method-capi_abf103b33629f376"></a>
@@ -3927,10 +3693,10 @@ document\pdf\pdfio\pdfioFileCreatePage(pdf := input_pdf; dict := input_dict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String. |
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateStringObj ( pdfio_file_t * pdf , const char * s ) _PDFIO_PUBLIC
@@ -3938,17 +3704,15 @@ extern pdfio_obj_t * pdfioFileCreateStringObj ( pdfio_file_t * pdf , const char 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateStringObj`](../document.lm2#L90786):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateStringObj(pdf := input_pdf; s := input_s)
+document\pdf\pdfio\pdfioFileCreateStringObj(input_pdf input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:195](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L195)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:195](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L195) · [pdfio-file.c:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L593) · [pdfio-file.c:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L594)
 
 
 <a id="method-capi_dca4b105afdc5e09"></a>
@@ -3956,15 +3720,15 @@ document\pdf\pdfio\pdfioFileCreateStringObj(pdf := input_pdf; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `bufsize` | `size_t` | Параметр исходного C-объявления. |
-| `version` | `const char *` | Параметр исходного C-объявления. |
-| `media_box` | `pdfio_rect_t *` | Параметр исходного C-объявления. |
-| `crop_box` | `pdfio_rect_t *` | Параметр исходного C-объявления. |
-| `error_cb` | `pdfio_error_cb_t` | Параметр исходного C-объявления. |
-| `error_data` | `void *` | Параметр исходного C-объявления. |
+| `buffer` | `@char` | [in] Buffer для имени файла. |
+| `bufsize` | `size_t` | [in] Размер buffer для имени файла. |
+| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Номер версии PDF либо `NULL` для версии по умолчанию (2.0). |
+| `media_box` | `@c.pdfio_rect_t` | [in] MediaBox по умолчанию для страниц. |
+| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox для pages. |
+| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
+| `error_data` | `@` | [in] Данные для error callback, если есть. |
 
 ```c
 extern pdfio_file_t * pdfioFileCreateTemporary ( char * buffer , size_t bufsize , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
@@ -3972,17 +3736,15 @@ extern pdfio_file_t * pdfioFileCreateTemporary ( char * buffer , size_t bufsize 
 
 **Native result:** `pdfio_file_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileCreateTemporary`](../document.lm2#L91958):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileCreateTemporary(buffer := input_buffer; bufsize := input_bufsize; version := input_version; media_box := input_media_box; crop_box := input_crop_box; error_cb := input_error_cb; error_data := input_error_data)
+document\pdf\pdfio\pdfioFileCreateTemporary(input_buffer input_bufsize input_version input_media_box input_crop_box input_error_cb input_error_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:196](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L196)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:196](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L196) · [pdfio-file.c:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L646) · [pdfio-file.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L647) · [pdfio-file.c:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L650) · [pdfio-file.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L651) · [pdfio-file.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L652) · [pdfio-file.c:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L649) · [pdfio-file.c:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L648)
 
 
 <a id="method-capi_e47e272a28ab7f2e"></a>
@@ -3990,10 +3752,10 @@ document\pdf\pdfio\pdfioFileCreateTemporary(buffer := input_buffer; bufsize := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `number` | `size_t` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `number` | `size_t` | [in] Номер object от 1 до N. |
 
 ```c
 extern pdfio_obj_t * pdfioFileFindObj ( pdfio_file_t * pdf , size_t number ) _PDFIO_PUBLIC
@@ -4001,17 +3763,15 @@ extern pdfio_obj_t * pdfioFileFindObj ( pdfio_file_t * pdf , size_t number ) _PD
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileFindObj`](../document.lm2#L91137):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileFindObj(pdf := input_pdf; number := input_number)
+document\pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:197](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L197)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:197](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L197) · [pdfio-file.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L772) · [pdfio-file.c:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L771)
 
 
 <a id="method-capi_a617f56ae03191bc"></a>
@@ -4019,9 +3779,9 @@ document\pdf\pdfio\pdfioFileFindObj(pdf := input_pdf; number := input_number)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern const char * pdfioFileGetAuthor ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4029,10 +3789,10 @@ extern const char * pdfioFileGetAuthor ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetAuthor`](../document.lm2#L92009):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetAuthor(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4047,9 +3807,9 @@ document\pdf\pdfio\pdfioFileGetAuthor(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern pdfio_dict_t * pdfioFileGetCatalog ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4057,10 +3817,10 @@ extern pdfio_dict_t * pdfioFileGetCatalog ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_dict_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetCatalog`](../document.lm2#L92091):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetCatalog(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4075,9 +3835,9 @@ document\pdf\pdfio\pdfioFileGetCatalog(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
 
 ```c
 extern time_t pdfioFileGetCreationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4085,17 +3845,15 @@ extern time_t pdfioFileGetCreationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `time_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetCreationDate`](../document.lm2#L92058):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetCreationDate(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:200](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L200)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:200](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L200) · [pdfio-file.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L868)
 
 
 <a id="method-capi_0baacf83b9eef2e2"></a>
@@ -4103,9 +3861,9 @@ document\pdf\pdfio\pdfioFileGetCreationDate(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern const char * pdfioFileGetCreator ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4113,10 +3871,10 @@ extern const char * pdfioFileGetCreator ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetCreator`](../document.lm2#L92014):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetCreator(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4131,9 +3889,9 @@ document\pdf\pdfio\pdfioFileGetCreator(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern pdfio_array_t * pdfioFileGetID ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4141,10 +3899,10 @@ extern pdfio_array_t * pdfioFileGetID ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetID`](../document.lm2#L92077):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetID(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetID(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4159,9 +3917,9 @@ document\pdf\pdfio\pdfioFileGetID(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern const char * pdfioFileGetKeywords ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4169,10 +3927,10 @@ extern const char * pdfioFileGetKeywords ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetKeywords`](../document.lm2#L92019):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetKeywords(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4187,9 +3945,9 @@ document\pdf\pdfio\pdfioFileGetKeywords(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern const char * pdfioFileGetLanguage ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4197,10 +3955,10 @@ extern const char * pdfioFileGetLanguage ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetLanguage`](../document.lm2#L92024):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetLanguage(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4215,9 +3973,9 @@ document\pdf\pdfio\pdfioFileGetLanguage(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
 
 ```c
 extern time_t pdfioFileGetModificationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4225,17 +3983,15 @@ extern time_t pdfioFileGetModificationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `time_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetModificationDate`](../document.lm2#L92063):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetModificationDate(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:205](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L205)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:205](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L205) · [pdfio-file.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L931)
 
 
 <a id="method-capi_d2d1e65c257cc68b"></a>
@@ -4243,9 +3999,9 @@ document\pdf\pdfio\pdfioFileGetModificationDate(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern const char * pdfioFileGetName ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4253,10 +4009,10 @@ extern const char * pdfioFileGetName ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetName`](../document.lm2#L92029):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetName(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetName(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4271,9 +4027,9 @@ document\pdf\pdfio\pdfioFileGetName(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
 
 ```c
 extern size_t pdfioFileGetNumObjs ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4281,17 +4037,15 @@ extern size_t pdfioFileGetNumObjs ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetNumObjs`](../document.lm2#L92100):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetNumObjs(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:207](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L207)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:207](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L207) · [pdfio-file.c:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L954)
 
 
 <a id="method-capi_0f84f2a6e707f7fe"></a>
@@ -4299,9 +4053,9 @@ document\pdf\pdfio\pdfioFileGetNumObjs(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern size_t pdfioFileGetNumPages ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4309,10 +4063,10 @@ extern size_t pdfioFileGetNumPages ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetNumPages`](../document.lm2#L92105):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetNumPages(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4327,10 +4081,10 @@ document\pdf\pdfio\pdfioFileGetNumPages(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `n` | `size_t` | [in] Index object, начиная с 0. |
 
 ```c
 extern pdfio_obj_t * pdfioFileGetObj ( pdfio_file_t * pdf , size_t n ) _PDFIO_PUBLIC
@@ -4338,17 +4092,15 @@ extern pdfio_obj_t * pdfioFileGetObj ( pdfio_file_t * pdf , size_t n ) _PDFIO_PU
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetObj`](../document.lm2#L91120):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetObj(pdf := input_pdf; n := input_n)
+document\pdf\pdfio\pdfioFileGetObj(input_pdf input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:209](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L209)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:209](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L209) · [pdfio-file.c:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L977) · [pdfio-file.c:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L976)
 
 
 <a id="method-capi_2ab1f53e766b754d"></a>
@@ -4356,10 +4108,10 @@ document\pdf\pdfio\pdfioFileGetObj(pdf := input_pdf; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `n` | `size_t` | [in] Index страницы, начиная с 0. |
 
 ```c
 extern pdfio_obj_t * pdfioFileGetPage ( pdfio_file_t * pdf , size_t n ) _PDFIO_PUBLIC
@@ -4367,17 +4119,15 @@ extern pdfio_obj_t * pdfioFileGetPage ( pdfio_file_t * pdf , size_t n ) _PDFIO_P
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetPage`](../document.lm2#L91126):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetPage(pdf := input_pdf; n := input_n)
+document\pdf\pdfio\pdfioFileGetPage(input_pdf input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:210](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L210)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:210](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L210) · [pdfio-file.c:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L992) · [pdfio-file.c:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L991)
 
 
 <a id="method-capi_2cf55b91a7bd2ac7"></a>
@@ -4385,10 +4135,10 @@ document\pdf\pdfio\pdfioFileGetPage(pdf := input_pdf; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `encryption` | `pdfio_encryption_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `encryption` | `@c.pdfio_encryption_t` | [out] Использованный type encryption либо `NULL`, чтобы не получать его. |
 
 ```c
 extern pdfio_permission_t pdfioFileGetPermissions ( pdfio_file_t * pdf , pdfio_encryption_t * encryption ) _PDFIO_PUBLIC
@@ -4396,17 +4146,15 @@ extern pdfio_permission_t pdfioFileGetPermissions ( pdfio_file_t * pdf , pdfio_e
 
 **Native result:** `pdfio_permission_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetPermissions`](../document.lm2#L91073):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetPermissions(pdf := input_pdf; encryption := input_encryption)
+document\pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:211](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L211)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:211](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L211) · [pdfio-file.c:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1011) · [pdfio-file.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1010)
 
 
 <a id="method-capi_f7dd830c197fdd13"></a>
@@ -4414,9 +4162,9 @@ document\pdf\pdfio\pdfioFileGetPermissions(pdf := input_pdf; encryption := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern const char * pdfioFileGetProducer ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4424,10 +4172,10 @@ extern const char * pdfioFileGetProducer ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetProducer`](../document.lm2#L92034):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetProducer(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4442,9 +4190,9 @@ document\pdf\pdfio\pdfioFileGetProducer(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern const char * pdfioFileGetSubject ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4452,10 +4200,10 @@ extern const char * pdfioFileGetSubject ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetSubject`](../document.lm2#L92039):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetSubject(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4470,9 +4218,9 @@ document\pdf\pdfio\pdfioFileGetSubject(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | — |
 
 ```c
 extern const char * pdfioFileGetTitle ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4480,10 +4228,10 @@ extern const char * pdfioFileGetTitle ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetTitle`](../document.lm2#L92044):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetTitle(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4498,9 +4246,9 @@ document\pdf\pdfio\pdfioFileGetTitle(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
 
 ```c
 extern const char * pdfioFileGetVersion ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4508,17 +4256,15 @@ extern const char * pdfioFileGetVersion ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileGetVersion`](../document.lm2#L92049):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileGetVersion(pdf := input_pdf)
+document\pdf\pdfio\pdfioFileGetVersion(input_pdf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:215](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L215)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:215](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L215) · [pdfio-file.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1069)
 
 
 <a id="method-capi_1c0b0a11ed43c41b"></a>
@@ -4526,13 +4272,13 @@ document\pdf\pdfio\pdfioFileGetVersion(pdf := input_pdf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `password_cb` | `pdfio_password_cb_t` | Параметр исходного C-объявления. |
-| `password_data` | `void *` | Параметр исходного C-объявления. |
-| `error_cb` | `pdfio_error_cb_t` | Параметр исходного C-объявления. |
-| `error_data` | `void *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
+| `password_cb` | `c.pdfio_password_cb_t` | [in] Password callback либо `NULL`, если его нет. |
+| `password_data` | `@` | — |
+| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback либо `NULL` для callback по умолчанию. |
+| `error_data` | `@` | [in] Данные для error callback, если есть. |
 
 ```c
 extern pdfio_file_t * pdfioFileOpen ( const char * filename , pdfio_password_cb_t password_cb , void * password_data , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
@@ -4540,17 +4286,15 @@ extern pdfio_file_t * pdfioFileOpen ( const char * filename , pdfio_password_cb_
 
 **Native result:** `pdfio_file_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileOpen`](../document.lm2#L90165):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileOpen(filename := input_filename; password_cb := input_password_cb; password_data := input_password_data; error_cb := input_error_cb; error_data := input_error_data)
+document\pdf\pdfio\pdfioFileOpen(input_filename input_password_cb input_password_data input_error_cb input_error_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:216](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L216)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:216](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L216) · [pdfio-file.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1118) · [pdfio-file.c:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1119) · [pdfio-file.c:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1114) · [pdfio-file.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1115)
 
 
 <a id="method-capi_03fd6e027cc3f3d9"></a>
@@ -4558,10 +4302,10 @@ document\pdf\pdfio\pdfioFileOpen(filename := input_filename; password_cb := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetAuthor ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4569,17 +4313,15 @@ extern void pdfioFileSetAuthor ( pdfio_file_t * pdf , const char * value ) _PDFI
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetAuthor`](../document.lm2#L90807):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetAuthor(pdf := input_pdf; value := input_value)
+document\pdf\pdfio\pdfioFileSetAuthor(input_pdf input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:217](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L217)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:217](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L217) · [pdfio-file.c:1262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1262) · [pdfio-file.c:1263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1263)
 
 
 <a id="method-capi_b5e47a2de78ce8d2"></a>
@@ -4587,10 +4329,10 @@ document\pdf\pdfio\pdfioFileSetAuthor(pdf := input_pdf; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `value` | `time_t` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `value` | `c.time_t` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetCreationDate ( pdfio_file_t * pdf , time_t value ) _PDFIO_PUBLIC
@@ -4598,17 +4340,15 @@ extern void pdfioFileSetCreationDate ( pdfio_file_t * pdf , time_t value ) _PDFI
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetCreationDate`](../document.lm2#L90985):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetCreationDate(pdf := input_pdf; value := input_value)
+document\pdf\pdfio\pdfioFileSetCreationDate(input_pdf input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:218](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L218)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:218](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L218) · [pdfio-file.c:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1276) · [pdfio-file.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1277)
 
 
 <a id="method-capi_f9f77c374fa85ccd"></a>
@@ -4616,10 +4356,10 @@ document\pdf\pdfio\pdfioFileSetCreationDate(pdf := input_pdf; value := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetCreator ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4627,17 +4367,15 @@ extern void pdfioFileSetCreator ( pdfio_file_t * pdf , const char * value ) _PDF
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetCreator`](../document.lm2#L90813):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetCreator(pdf := input_pdf; value := input_value)
+document\pdf\pdfio\pdfioFileSetCreator(input_pdf input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:219](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L219)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:219](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L219) · [pdfio-file.c:1289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1289) · [pdfio-file.c:1290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1290)
 
 
 <a id="method-capi_568f9aab629f302c"></a>
@@ -4645,10 +4383,10 @@ document\pdf\pdfio\pdfioFileSetCreator(pdf := input_pdf; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetKeywords ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4656,17 +4394,15 @@ extern void pdfioFileSetKeywords ( pdfio_file_t * pdf , const char * value ) _PD
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetKeywords`](../document.lm2#L90819):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetKeywords(pdf := input_pdf; value := input_value)
+document\pdf\pdfio\pdfioFileSetKeywords(input_pdf input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:220](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L220)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:220](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L220) · [pdfio-file.c:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1303) · [pdfio-file.c:1304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1304)
 
 
 <a id="method-capi_f3d58a5d9e760e7e"></a>
@@ -4674,10 +4410,10 @@ document\pdf\pdfio\pdfioFileSetKeywords(pdf := input_pdf; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetLanguage ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4685,17 +4421,15 @@ extern void pdfioFileSetLanguage ( pdfio_file_t * pdf , const char * value ) _PD
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetLanguage`](../document.lm2#L90825):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetLanguage(pdf := input_pdf; value := input_value)
+document\pdf\pdfio\pdfioFileSetLanguage(input_pdf input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:221](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L221)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:221](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L221) · [pdfio-file.c:1324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1324) · [pdfio-file.c:1325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1325)
 
 
 <a id="method-capi_e19fdbc3fba785f3"></a>
@@ -4703,10 +4437,10 @@ document\pdf\pdfio\pdfioFileSetLanguage(pdf := input_pdf; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `value` | `time_t` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `value` | `c.time_t` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetModificationDate ( pdfio_file_t * pdf , time_t value ) _PDFIO_PUBLIC
@@ -4714,17 +4448,15 @@ extern void pdfioFileSetModificationDate ( pdfio_file_t * pdf , time_t value ) _
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetModificationDate`](../document.lm2#L90991):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetModificationDate(pdf := input_pdf; value := input_value)
+document\pdf\pdfio\pdfioFileSetModificationDate(input_pdf input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:222](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L222)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:222](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L222) · [pdfio-file.c:1337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1337) · [pdfio-file.c:1338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1338)
 
 
 <a id="method-capi_c8fa7890f1fc5060"></a>
@@ -4732,13 +4464,13 @@ document\pdf\pdfio\pdfioFileSetModificationDate(pdf := input_pdf; value := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `permissions` | `pdfio_permission_t` | Параметр исходного C-объявления. |
-| `encryption` | `pdfio_encryption_t` | Параметр исходного C-объявления. |
-| `owner_password` | `const char *` | Параметр исходного C-объявления. |
-| `user_password` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `permissions` | `c.pdfio_permission_t` | [in] Разрешения использования. |
+| `encryption` | `c.pdfio_encryption_t` | [in] Используемый type encryption. |
+| `owner_password` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Owner password, если есть. |
+| `user_password` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] User password, если есть. |
 
 ```c
 extern bool pdfioFileSetPermissions ( pdfio_file_t * pdf , pdfio_permission_t permissions , pdfio_encryption_t encryption , const char * owner_password , const char * user_password ) _PDFIO_PUBLIC
@@ -4746,17 +4478,15 @@ extern bool pdfioFileSetPermissions ( pdfio_file_t * pdf , pdfio_permission_t pe
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetPermissions`](../document.lm2#L90974):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetPermissions(pdf := input_pdf; permissions := input_permissions; encryption := input_encryption; owner_password := input_owner_password; user_password := input_user_password)
+document\pdf\pdfio\pdfioFileSetPermissions(input_pdf input_permissions input_encryption input_owner_password input_user_password)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:223](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L223)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:223](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L223) · [pdfio-file.c:1361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1361) · [pdfio-file.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1362) · [pdfio-file.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1359) · [pdfio-file.c:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1360) · [pdfio-file.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1363)
 
 
 <a id="method-capi_a83dc8964710e454"></a>
@@ -4764,10 +4494,10 @@ document\pdf\pdfio\pdfioFileSetPermissions(pdf := input_pdf; permissions := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetSubject ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4775,17 +4505,15 @@ extern void pdfioFileSetSubject ( pdfio_file_t * pdf , const char * value ) _PDF
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetSubject`](../document.lm2#L90831):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetSubject(pdf := input_pdf; value := input_value)
+document\pdf\pdfio\pdfioFileSetSubject(input_pdf input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:224](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L224)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:224](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L224) · [pdfio-file.c:1394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1394) · [pdfio-file.c:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1395)
 
 
 <a id="method-capi_e0d9dd90df18127f"></a>
@@ -4793,10 +4521,10 @@ document\pdf\pdfio\pdfioFileSetSubject(pdf := input_pdf; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Значение. |
 
 ```c
 extern void pdfioFileSetTitle ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4804,17 +4532,15 @@ extern void pdfioFileSetTitle ( pdfio_file_t * pdf , const char * value ) _PDFIO
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioFileSetTitle`](../document.lm2#L90837):**
 
 ```lm2
-document\pdf\pdfio\pdfioFileSetTitle(pdf := input_pdf; value := input_value)
+document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:225](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L225)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:225](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L225) · [pdfio-file.c:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1407) · [pdfio-file.c:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1408)
 
 
 <a id="method-capi_663a1ea8da87e7af"></a>
@@ -4822,9 +4548,9 @@ document\pdf\pdfio\pdfioFileSetTitle(pdf := input_pdf; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | [in] Image object. |
 
 ```c
 extern size_t pdfioImageGetBytesPerLine ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4834,15 +4560,15 @@ extern size_t pdfioImageGetBytesPerLine ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioImageGetBytesPerLine`](../document.lm2#L92185):**
 
 ```lm2
-document\pdf\pdfio\pdfioImageGetBytesPerLine(obj := input_obj)
+document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:142](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L142) · [pdfio-content.h:143](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L143)
+Источник: [pdfio-content.h:142](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L142) · [pdfio-content.h:143](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L143) · [pdfio-content.c:2222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2222)
 
 
 <a id="method-capi_e08c9a4261551b90"></a>
@@ -4850,9 +4576,9 @@ document\pdf\pdfio\pdfioImageGetBytesPerLine(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern double pdfioImageGetHeight ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4860,10 +4586,10 @@ extern double pdfioImageGetHeight ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioImageGetHeight`](../document.lm2#L92152):**
 
 ```lm2
-document\pdf\pdfio\pdfioImageGetHeight(obj := input_obj)
+document\pdf\pdfio\pdfioImageGetHeight(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4878,9 +4604,9 @@ document\pdf\pdfio\pdfioImageGetHeight(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern double pdfioImageGetWidth ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4888,10 +4614,10 @@ extern double pdfioImageGetWidth ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioImageGetWidth`](../document.lm2#L92157):**
 
 ```lm2
-document\pdf\pdfio\pdfioImageGetWidth(obj := input_obj)
+document\pdf\pdfio\pdfioImageGetWidth(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4906,9 +4632,9 @@ document\pdf\pdfio\pdfioImageGetWidth(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern bool pdfioObjClose ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4916,10 +4642,10 @@ extern bool pdfioObjClose ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjClose`](../document.lm2#L92115):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjClose(obj := input_obj)
+document\pdf\pdfio\pdfioObjClose(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4934,10 +4660,10 @@ document\pdf\pdfio\pdfioObjClose(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `srcobj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `srcobj` | `@c.pdfio_obj_t` | [in] Object для копирования. |
 
 ```c
 extern pdfio_obj_t * pdfioObjCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcobj ) _PDFIO_PUBLIC
@@ -4945,17 +4671,15 @@ extern pdfio_obj_t * pdfioObjCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcobj ) 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjCopy`](../document.lm2#L91097):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjCopy(pdf := input_pdf; srcobj := input_srcobj)
+document\pdf\pdfio\pdfioObjCopy(input_pdf input_srcobj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:228](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L228)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:228](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L228) · [pdfio-object.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L62) · [pdfio-object.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L63)
 
 
 <a id="method-capi_7a06f2cece8653a8"></a>
@@ -4963,10 +4687,10 @@ document\pdf\pdfio\pdfioObjCopy(pdf := input_pdf; srcobj := input_srcobj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
-| `compression` | `pdfio_filter_t` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | [in] Object. |
+| `compression` | `c.pdfio_filter_t` | [in] Применяемый type compression. |
 
 ```c
 extern pdfio_stream_t * pdfioObjCreateStream ( pdfio_obj_t * obj , pdfio_filter_t compression ) _PDFIO_PUBLIC
@@ -4974,17 +4698,15 @@ extern pdfio_stream_t * pdfioObjCreateStream ( pdfio_obj_t * obj , pdfio_filter_
 
 **Native result:** `pdfio_stream_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjCreateStream`](../document.lm2#L91251):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjCreateStream(obj := input_obj; compression := input_compression)
+document\pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:229](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L229)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:229](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L229) · [pdfio-object.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L160) · [pdfio-object.c:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L159)
 
 
 <a id="method-capi_b1d8f3725e17f6ff"></a>
@@ -4992,9 +4714,9 @@ document\pdf\pdfio\pdfioObjCreateStream(obj := input_obj; compression := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern pdfio_array_t * pdfioObjGetArray ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5002,10 +4724,10 @@ extern pdfio_array_t * pdfioObjGetArray ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_array_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjGetArray`](../document.lm2#L92166):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjGetArray(obj := input_obj)
+document\pdf\pdfio\pdfioObjGetArray(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5020,9 +4742,9 @@ document\pdf\pdfio\pdfioObjGetArray(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern pdfio_dict_t * pdfioObjGetDict ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5030,10 +4752,10 @@ extern pdfio_dict_t * pdfioObjGetDict ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_dict_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjGetDict`](../document.lm2#L92175):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjGetDict(obj := input_obj)
+document\pdf\pdfio\pdfioObjGetDict(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5048,9 +4770,9 @@ document\pdf\pdfio\pdfioObjGetDict(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern unsigned short pdfioObjGetGeneration ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5058,10 +4780,10 @@ extern unsigned short pdfioObjGetGeneration ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `unsigned short`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjGetGeneration`](../document.lm2#L92143):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjGetGeneration(obj := input_obj)
+document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5076,9 +4798,9 @@ document\pdf\pdfio\pdfioObjGetGeneration(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern size_t pdfioObjGetLength ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5086,10 +4808,10 @@ extern size_t pdfioObjGetLength ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjGetLength`](../document.lm2#L92190):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjGetLength(obj := input_obj)
+document\pdf\pdfio\pdfioObjGetLength(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5104,9 +4826,9 @@ document\pdf\pdfio\pdfioObjGetLength(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern const char * pdfioObjGetName ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5114,10 +4836,10 @@ extern const char * pdfioObjGetName ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjGetName`](../document.lm2#L92124):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjGetName(obj := input_obj)
+document\pdf\pdfio\pdfioObjGetName(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5132,9 +4854,9 @@ document\pdf\pdfio\pdfioObjGetName(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern size_t pdfioObjGetNumber ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5142,10 +4864,10 @@ extern size_t pdfioObjGetNumber ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjGetNumber`](../document.lm2#L92195):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjGetNumber(obj := input_obj)
+document\pdf\pdfio\pdfioObjGetNumber(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5160,9 +4882,9 @@ document\pdf\pdfio\pdfioObjGetNumber(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern const char * pdfioObjGetSubtype ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5170,10 +4892,10 @@ extern const char * pdfioObjGetSubtype ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjGetSubtype`](../document.lm2#L92129):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjGetSubtype(obj := input_obj)
+document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5188,9 +4910,9 @@ document\pdf\pdfio\pdfioObjGetSubtype(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | — |
 
 ```c
 extern const char * pdfioObjGetType ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5198,10 +4920,10 @@ extern const char * pdfioObjGetType ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjGetType`](../document.lm2#L92134):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjGetType(obj := input_obj)
+document\pdf\pdfio\pdfioObjGetType(input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5216,10 +4938,10 @@ document\pdf\pdfio\pdfioObjGetType(obj := input_obj)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
-| `decode` | `bool` | Параметр исходного C-объявления. |
+| `obj` | `@c.pdfio_obj_t` | [in] Object. |
+| `decode` | `c.bool` | [in] Нужно ли decode/decompress данные. |
 
 ```c
 extern pdfio_stream_t * pdfioObjOpenStream ( pdfio_obj_t * obj , bool decode ) _PDFIO_PUBLIC
@@ -5227,17 +4949,15 @@ extern pdfio_stream_t * pdfioObjOpenStream ( pdfio_obj_t * obj , bool decode ) _
 
 **Native result:** `pdfio_stream_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioObjOpenStream`](../document.lm2#L91225):**
 
 ```lm2
-document\pdf\pdfio\pdfioObjOpenStream(obj := input_obj; decode := input_decode)
+document\pdf\pdfio\pdfioObjOpenStream(input_obj input_decode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:238](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L238)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:238](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L238) · [pdfio-object.c:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L563) · [pdfio-object.c:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L562)
 
 
 <a id="method-capi_3083fee127addc05"></a>
@@ -5245,10 +4965,10 @@ document\pdf\pdfio\pdfioObjOpenStream(obj := input_obj; decode := input_decode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `srcpage` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `srcpage` | `@c.pdfio_obj_t` | [in] Исходная страница. |
 
 ```c
 extern bool pdfioPageCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcpage ) _PDFIO_PUBLIC
@@ -5256,17 +4976,15 @@ extern bool pdfioPageCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcpage ) _PDFIO_
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioPageCopy`](../document.lm2#L91108):**
 
 ```lm2
-document\pdf\pdfio\pdfioPageCopy(pdf := input_pdf; srcpage := input_srcpage)
+document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:240](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L240)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:240](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L240) · [pdfio-page.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L25) · [pdfio-page.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L26)
 
 
 <a id="method-capi_0636184d04090281"></a>
@@ -5274,11 +4992,11 @@ document\pdf\pdfio\pdfioPageCopy(pdf := input_pdf; srcpage := input_srcpage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `data` | `pdfio_array_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary страницы. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя color space. |
+| `data` | `@c.pdfio_array_t` | [in] Color space array. |
 
 ```c
 extern bool pdfioPageDictAddColorSpace ( pdfio_dict_t * dict , const char * name , pdfio_array_t * data ) _PDFIO_PUBLIC
@@ -5288,15 +5006,15 @@ extern bool pdfioPageDictAddColorSpace ( pdfio_dict_t * dict , const char * name
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioPageDictAddColorSpace`](../document.lm2#L90671):**
 
 ```lm2
-document\pdf\pdfio\pdfioPageDictAddColorSpace(dict := input_dict; name := input_name; data := input_data)
+document\pdf\pdfio\pdfioPageDictAddColorSpace(input_dict input_name input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:147](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L147) · [pdfio-content.h:148](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L148)
+Источник: [pdfio-content.h:147](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L147) · [pdfio-content.h:148](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L148) · [pdfio-content.c:2336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2336) · [pdfio-content.c:2334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2334) · [pdfio-content.c:2335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2335)
 
 
 <a id="method-capi_594e29f8a624b1d9"></a>
@@ -5304,11 +5022,11 @@ document\pdf\pdfio\pdfioPageDictAddColorSpace(dict := input_dict; name := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary страницы. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя font; не должно содержать пробелы. |
+| `obj` | `@c.pdfio_obj_t` | [in] Font object. |
 
 ```c
 extern bool pdfioPageDictAddFont ( pdfio_dict_t * dict , const char * name , pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5316,17 +5034,15 @@ extern bool pdfioPageDictAddFont ( pdfio_dict_t * dict , const char * name , pdf
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioPageDictAddFont`](../document.lm2#L90698):**
 
 ```lm2
-document\pdf\pdfio\pdfioPageDictAddFont(dict := input_dict; name := input_name; obj := input_obj)
+document\pdf\pdfio\pdfioPageDictAddFont(input_dict input_name input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L149)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L149) · [pdfio-content.c:2380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2380) · [pdfio-content.c:2381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2381) · [pdfio-content.c:2382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2382)
 
 
 <a id="method-capi_a7de139d690938e1"></a>
@@ -5334,11 +5050,11 @@ document\pdf\pdfio\pdfioPageDictAddFont(dict := input_dict; name := input_name; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `pdfio_dict_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `obj` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `dict` | `@c.pdfio_dict_t` | [in] Dictionary страницы. |
+| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя image. |
+| `obj` | `@c.pdfio_obj_t` | [in] Image object. |
 
 ```c
 extern bool pdfioPageDictAddImage ( pdfio_dict_t * dict , const char * name , pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5346,17 +5062,15 @@ extern bool pdfioPageDictAddImage ( pdfio_dict_t * dict , const char * name , pd
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioPageDictAddImage`](../document.lm2#L90705):**
 
 ```lm2
-document\pdf\pdfio\pdfioPageDictAddImage(dict := input_dict; name := input_name; obj := input_obj)
+document\pdf\pdfio\pdfioPageDictAddImage(input_dict input_name input_obj)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio-content.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L150)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio-content.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L150) · [pdfio-content.c:2423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2423) · [pdfio-content.c:2424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2424) · [pdfio-content.c:2425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2425)
 
 
 <a id="method-capi_1e072020267469b5"></a>
@@ -5364,9 +5078,9 @@ document\pdf\pdfio\pdfioPageDictAddImage(dict := input_dict; name := input_name;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `page` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
+| `page` | `@c.pdfio_obj_t` | [in] Object страницы. |
 
 ```c
 extern size_t pdfioPageGetNumStreams ( pdfio_obj_t * page ) _PDFIO_PUBLIC
@@ -5374,17 +5088,15 @@ extern size_t pdfioPageGetNumStreams ( pdfio_obj_t * page ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioPageGetNumStreams`](../document.lm2#L92204):**
 
 ```lm2
-document\pdf\pdfio\pdfioPageGetNumStreams(page := input_page)
+document\pdf\pdfio\pdfioPageGetNumStreams(input_page)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:241](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L241)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:241](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L241) · [pdfio-page.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L142)
 
 
 <a id="method-capi_efb75499db865525"></a>
@@ -5392,11 +5104,11 @@ document\pdf\pdfio\pdfioPageGetNumStreams(page := input_page)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `page` | `pdfio_obj_t *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
-| `decode` | `bool` | Параметр исходного C-объявления. |
+| `page` | `@c.pdfio_obj_t` | [in] Object страницы. |
+| `n` | `size_t` | [in] Index stream, начиная с 0. |
+| `decode` | `c.bool` | [in] `true` для decode/decompress stream. |
 
 ```c
 extern pdfio_stream_t * pdfioPageOpenStream ( pdfio_obj_t * page , size_t n , bool decode ) _PDFIO_PUBLIC
@@ -5404,17 +5116,15 @@ extern pdfio_stream_t * pdfioPageOpenStream ( pdfio_obj_t * page , size_t n , bo
 
 **Native result:** `pdfio_stream_t *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioPageOpenStream`](../document.lm2#L91265):**
 
 ```lm2
-document\pdf\pdfio\pdfioPageOpenStream(page := input_page; n := input_n; decode := input_decode)
+document\pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:242](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L242)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:242](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L242) · [pdfio-page.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L165) · [pdfio-page.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L164) · [pdfio-page.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L163)
 
 
 <a id="method-capi_b25329a67df41f71"></a>
@@ -5422,9 +5132,9 @@ document\pdf\pdfio\pdfioPageOpenStream(page := input_page; n := input_n; decode 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | — |
 
 ```c
 extern bool pdfioStreamClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -5432,10 +5142,10 @@ extern bool pdfioStreamClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStreamClose`](../document.lm2#L92264):**
 
 ```lm2
-document\pdf\pdfio\pdfioStreamClose(st := input_st)
+document\pdf\pdfio\pdfioStreamClose(input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5450,10 +5160,10 @@ document\pdf\pdfio\pdfioStreamClose(st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `bytes` | `size_t` | [in] Число bytes для потребления. |
 
 ```c
 extern bool pdfioStreamConsume ( pdfio_stream_t * st , size_t bytes ) _PDFIO_PUBLIC
@@ -5461,17 +5171,15 @@ extern bool pdfioStreamConsume ( pdfio_stream_t * st , size_t bytes ) _PDFIO_PUB
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStreamConsume`](../document.lm2#L91884):**
 
 ```lm2
-document\pdf\pdfio\pdfioStreamConsume(st := input_st; bytes := input_bytes)
+document\pdf\pdfio\pdfioStreamConsume(input_st input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:245](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L245)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:245](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L245) · [pdfio-stream.c:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L348) · [pdfio-stream.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L347)
 
 
 <a id="method-capi_a2721e1c2d10c5d6"></a>
@@ -5479,11 +5187,11 @@ document\pdf\pdfio\pdfioStreamConsume(st := input_st; bytes := input_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `bufsize` | `size_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `buffer` | `@char` | [in] Buffer для string. |
+| `bufsize` | `size_t` | [in] Размер string buffer. |
 
 ```c
 extern bool pdfioStreamGetToken ( pdfio_stream_t * st , char * buffer , size_t bufsize ) _PDFIO_PUBLIC
@@ -5491,17 +5199,15 @@ extern bool pdfioStreamGetToken ( pdfio_stream_t * st , char * buffer , size_t b
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStreamGetToken`](../document.lm2#L91872):**
 
 ```lm2
-document\pdf\pdfio\pdfioStreamGetToken(st := input_st; buffer := input_buffer; bufsize := input_bufsize)
+document\pdf\pdfio\pdfioStreamGetToken(input_st input_buffer input_bufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:246](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L246)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:246](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L246) · [pdfio-stream.c:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L397) · [pdfio-stream.c:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L398) · [pdfio-stream.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L396)
 
 
 <a id="method-capi_f1b50d6a0e77034a"></a>
@@ -5509,11 +5215,11 @@ document\pdf\pdfio\pdfioStreamGetToken(st := input_st; buffer := input_buffer; b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `buffer` | `void *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `buffer` | `@` | [in] Buffer. |
+| `bytes` | `size_t` | [in] Размер buffer. |
 
 ```c
 extern ssize_t pdfioStreamPeek ( pdfio_stream_t * st , void * buffer , size_t bytes ) _PDFIO_PUBLIC
@@ -5521,17 +5227,15 @@ extern ssize_t pdfioStreamPeek ( pdfio_stream_t * st , void * buffer , size_t by
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStreamPeek`](../document.lm2#L91851):**
 
 ```lm2
-document\pdf\pdfio\pdfioStreamPeek(st := input_st; buffer := input_buffer; bytes := input_bytes)
+document\pdf\pdfio\pdfioStreamPeek(input_st input_buffer input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:247](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L247)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:247](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L247) · [pdfio-stream.c:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L662) · [pdfio-stream.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L663) · [pdfio-stream.c:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L661)
 
 
 <a id="method-capi_fe9c9099165e144e"></a>
@@ -5539,13 +5243,13 @@ document\pdf\pdfio\pdfioStreamPeek(st := input_st; buffer := input_buffer; bytes
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern bool pdfioStreamPrintf ( pdfio_stream_t * st , const char * format , ... ) _PDFIO_PUBLIC
@@ -5553,11 +5257,9 @@ extern bool pdfioStreamPrintf ( pdfio_stream_t * st , const char * format , ... 
 
 **Native result:** `bool`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `pdfioStreamPrintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [pdfio.h:248](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L248)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:248](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L248) · [pdfio-stream.c:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L714) · [pdfio-stream.c:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L713) · [pdfio-stream.c:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L715)
 
 
 <a id="method-capi_9577cb75de8d6e2a"></a>
@@ -5565,10 +5267,10 @@ extern bool pdfioStreamPrintf ( pdfio_stream_t * st , const char * format , ... 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `ch` | `int` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `ch` | `int` | [in] Character. |
 
 ```c
 extern bool pdfioStreamPutChar ( pdfio_stream_t * st , int ch ) _PDFIO_PUBLIC
@@ -5576,17 +5278,15 @@ extern bool pdfioStreamPutChar ( pdfio_stream_t * st , int ch ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStreamPutChar`](../document.lm2#L91837):**
 
 ```lm2
-document\pdf\pdfio\pdfioStreamPutChar(st := input_st; ch := input_ch)
+document\pdf\pdfio\pdfioStreamPutChar(input_st input_ch)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:249](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L249)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:249](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L249) · [pdfio-stream.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L741) · [pdfio-stream.c:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L740)
 
 
 <a id="method-capi_be635a34b8fe5100"></a>
@@ -5594,10 +5294,10 @@ document\pdf\pdfio\pdfioStreamPutChar(st := input_st; ch := input_ch)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Literal string. |
 
 ```c
 extern bool pdfioStreamPuts ( pdfio_stream_t * st , const char * s ) _PDFIO_PUBLIC
@@ -5605,17 +5305,15 @@ extern bool pdfioStreamPuts ( pdfio_stream_t * st , const char * s ) _PDFIO_PUBL
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStreamPuts`](../document.lm2#L91385):**
 
 ```lm2
-document\pdf\pdfio\pdfioStreamPuts(st := input_st; s := input_s)
+document\pdf\pdfio\pdfioStreamPuts(input_st input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:250](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L250)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:250](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L250) · [pdfio-stream.c:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L761) · [pdfio-stream.c:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L760)
 
 
 <a id="method-capi_37f9b05a7022d43a"></a>
@@ -5623,11 +5321,11 @@ document\pdf\pdfio\pdfioStreamPuts(st := input_st; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `buffer` | `void *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `buffer` | `@` | [in] Buffer. |
+| `bytes` | `size_t` | [in] Число байтов для чтения. |
 
 ```c
 extern ssize_t pdfioStreamRead ( pdfio_stream_t * st , void * buffer , size_t bytes ) _PDFIO_PUBLIC
@@ -5635,17 +5333,15 @@ extern ssize_t pdfioStreamRead ( pdfio_stream_t * st , void * buffer , size_t by
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStreamRead`](../document.lm2#L91858):**
 
 ```lm2
-document\pdf\pdfio\pdfioStreamRead(st := input_st; buffer := input_buffer; bytes := input_bytes)
+document\pdf\pdfio\pdfioStreamRead(input_st input_buffer input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:251](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L251)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:251](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L251) · [pdfio-stream.c:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L782) · [pdfio-stream.c:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L783) · [pdfio-stream.c:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L781)
 
 
 <a id="method-capi_b62dbe94266a35d7"></a>
@@ -5653,11 +5349,11 @@ document\pdf\pdfio\pdfioStreamRead(st := input_st; buffer := input_buffer; bytes
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `st` | `pdfio_stream_t *` | Параметр исходного C-объявления. |
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `st` | `@c.pdfio_stream_t` | [in] Stream. |
+| `buffer` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Данные для записи. |
+| `bytes` | `size_t` | [in] Число bytes для записи. |
 
 ```c
 extern bool pdfioStreamWrite ( pdfio_stream_t * st , const void * buffer , size_t bytes ) _PDFIO_PUBLIC
@@ -5665,17 +5361,15 @@ extern bool pdfioStreamWrite ( pdfio_stream_t * st , const void * buffer , size_
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStreamWrite`](../document.lm2#L91413):**
 
 ```lm2
-document\pdf\pdfio\pdfioStreamWrite(st := input_st; buffer := input_buffer; bytes := input_bytes)
+document\pdf\pdfio\pdfioStreamWrite(input_st input_buffer input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:252](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L252)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:252](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L252) · [pdfio-stream.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L848) · [pdfio-stream.c:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L849) · [pdfio-stream.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L847)
 
 
 <a id="method-capi_8f39231666704616"></a>
@@ -5683,10 +5377,10 @@ document\pdf\pdfio\pdfioStreamWrite(st := input_st; buffer := input_buffer; byte
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Nul-terminated string. |
 
 ```c
 extern char * pdfioStringCreate ( pdfio_file_t * pdf , const char * s ) _PDFIO_PUBLIC
@@ -5694,17 +5388,15 @@ extern char * pdfioStringCreate ( pdfio_file_t * pdf , const char * s ) _PDFIO_P
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`pdfioStringCreate`](../document.lm2#L90797):**
 
 ```lm2
-document\pdf\pdfio\pdfioStringCreate(pdf := input_pdf; s := input_s)
+document\pdf\pdfio\pdfioStringCreate(input_pdf input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [pdfio.h:254](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L254)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:254](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L254) · [pdfio-string.c:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-string.c#L718) · [pdfio-string.c:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-string.c#L719)
 
 
 <a id="method-capi_c9bc6f4ed40c468d"></a>
@@ -5712,13 +5404,13 @@ document\pdf\pdfio\pdfioStringCreate(pdf := input_pdf; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `pdfio_file_t *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `pdf` | `@c.pdfio_file_t` | [in] PDF file. |
+| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Format string в стиле `printf`. |
+| `varargs` | `[]lmx` | [in] Дополнительные arguments по необходимости. |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ... ) _PDFIO_PUBLIC
@@ -5726,11 +5418,9 @@ extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ..
 
 **Native result:** `char *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `pdfioStringCreatef`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [pdfio.h:255](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L255)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [pdfio.h:255](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L255) · [pdfio-string.c:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-string.c#L795) · [pdfio-string.c:794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-string.c#L794) · [pdfio-string.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-string.c#L796)
 
 
 <a id="method-capi_7cc0b7c7aa248637"></a>
@@ -5738,12 +5428,12 @@ extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ..
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `idx` | `size_t` | Параметр исходного C-объявления. |
-| `err_cb` | `ttf_err_cb_t` | Параметр исходного C-объявления. |
-| `err_data` | `void *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Имя файла. |
+| `idx` | `size_t` | [in] Номер создаваемого font в collection, начиная с 0. |
+| `err_cb` | `c.ttf_err_cb_t` | [in] Error callback либо `NULL` для записи в stderr. |
+| `err_data` | `@` | [in] Данные для error callback. |
 
 ```c
 extern ttf_t * ttfCreate ( const char * filename , size_t idx , ttf_err_cb_t err_cb , void * err_data )
@@ -5753,15 +5443,15 @@ function...
 
 **Native result:** `ttf_t *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfCreate`](../document.lm2#L90182):**
 
 ```lm2
-document\pdf\pdfio\ttfCreate(filename := input_filename; idx := input_idx; err_cb := input_err_cb; err_data := input_err_data)
+document\pdf\pdfio\ttfCreate(input_filename input_idx input_err_cb input_err_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ttf.h:79](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L79) · [ttf.h:83](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L83)
+Источник: [ttf.h:79](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L79) · [ttf.h:83](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L83) · [ttf.c:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L344) · [ttf.c:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L345) · [ttf.c:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L342) · [ttf.c:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L343)
 
 
 <a id="method-capi_ca483cd1b5c50341"></a>
@@ -5769,13 +5459,13 @@ document\pdf\pdfio\ttfCreate(filename := input_filename; idx := input_idx; err_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `idx` | `size_t` | Параметр исходного C-объявления. |
-| `err_cb` | `ttf_err_cb_t` | Параметр исходного C-объявления. |
-| `err_data` | `void *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Buffer. |
+| `data_size` | `size_t` | [in] Размер buffer в bytes. |
+| `idx` | `size_t` | [in] Номер создаваемого font в collection, начиная с 0. |
+| `err_cb` | `c.ttf_err_cb_t` | [in] Error callback либо `NULL` для записи в stderr. |
+| `err_data` | `@` | [in] Данные для error callback. |
 
 ```c
 extern ttf_t * ttfCreateData ( const void * data , size_t data_size , size_t idx , ttf_err_cb_t err_cb , void * err_data )
@@ -5783,17 +5473,15 @@ extern ttf_t * ttfCreateData ( const void * data , size_t data_size , size_t idx
 
 **Native result:** `ttf_t *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfCreateData`](../document.lm2#L90200):**
 
 ```lm2
-document\pdf\pdfio\ttfCreateData(data := input_data; data_size := input_data_size; idx := input_idx; err_cb := input_err_cb; err_data := input_err_data)
+document\pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_cb input_err_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ttf.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L84)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [ttf.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L84) · [ttf.c:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L390) · [ttf.c:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L391) · [ttf.c:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L393) · [ttf.c:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L394) · [ttf.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L392)
 
 
 <a id="method-capi_ebe7fc22008a296f"></a>
@@ -5801,9 +5489,9 @@ document\pdf\pdfio\ttfCreateData(data := input_data; data_size := input_data_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern void ttfDelete ( ttf_t * font )
@@ -5811,10 +5499,10 @@ extern void ttfDelete ( ttf_t * font )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ttfDelete`](../document.lm2#L92385):**
 
 ```lm2
-document\pdf\pdfio\ttfDelete(font := input_font)
+document\pdf\pdfio\ttfDelete(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5829,9 +5517,9 @@ document\pdf\pdfio\ttfDelete(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern int ttfGetAscent ( ttf_t * font )
@@ -5839,10 +5527,10 @@ extern int ttfGetAscent ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetAscent`](../document.lm2#L92343):**
 
 ```lm2
-document\pdf\pdfio\ttfGetAscent(font := input_font)
+document\pdf\pdfio\ttfGetAscent(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5857,10 +5545,10 @@ document\pdf\pdfio\ttfGetAscent(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
-| `bounds` | `ttf_rect_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | [in] Font. |
+| `bounds` | `@c.ttf_rect_t` | [in] Buffer для bounds. |
 
 ```c
 extern ttf_rect_t * ttfGetBounds ( ttf_t * font , ttf_rect_t * bounds )
@@ -5868,17 +5556,15 @@ extern ttf_rect_t * ttfGetBounds ( ttf_t * font , ttf_rect_t * bounds )
 
 **Native result:** `ttf_rect_t *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetBounds`](../document.lm2#L91924):**
 
 ```lm2
-document\pdf\pdfio\ttfGetBounds(font := input_font; bounds := input_bounds)
+document\pdf\pdfio\ttfGetBounds(input_font input_bounds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ttf.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L87)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [ttf.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L87) · [ttf.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L468) · [ttf.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L467)
 
 
 <a id="method-capi_76b2cc8cc8b4439f"></a>
@@ -5886,10 +5572,10 @@ document\pdf\pdfio\ttfGetBounds(font := input_font; bounds := input_bounds)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
-| `num_cmap` | `size_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | [in] Font. |
+| `num_cmap` | `@size_t` | [out] Число entries в table. |
 
 ```c
 extern const int * ttfGetCMap ( ttf_t * font , size_t * num_cmap )
@@ -5897,17 +5583,15 @@ extern const int * ttfGetCMap ( ttf_t * font , size_t * num_cmap )
 
 **Native result:** `const int *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetCMap`](../document.lm2#L91936):**
 
 ```lm2
-document\pdf\pdfio\ttfGetCMap(font := input_font; num_cmap := input_num_cmap)
+document\pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ttf.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L88)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [ttf.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L88) · [ttf.c:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L504) · [ttf.c:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L505)
 
 
 <a id="method-capi_758866442027eea6"></a>
@@ -5915,9 +5599,9 @@ document\pdf\pdfio\ttfGetCMap(font := input_font; num_cmap := input_num_cmap)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern int ttfGetCapHeight ( ttf_t * font )
@@ -5925,10 +5609,10 @@ extern int ttfGetCapHeight ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetCapHeight`](../document.lm2#L92348):**
 
 ```lm2
-document\pdf\pdfio\ttfGetCapHeight(font := input_font)
+document\pdf\pdfio\ttfGetCapHeight(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5943,9 +5627,9 @@ document\pdf\pdfio\ttfGetCapHeight(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern const char * ttfGetCopyright ( ttf_t * font )
@@ -5953,10 +5637,10 @@ extern const char * ttfGetCopyright ( ttf_t * font )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetCopyright`](../document.lm2#L92283):**
 
 ```lm2
-document\pdf\pdfio\ttfGetCopyright(font := input_font)
+document\pdf\pdfio\ttfGetCopyright(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5971,9 +5655,9 @@ document\pdf\pdfio\ttfGetCopyright(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern int ttfGetDescent ( ttf_t * font )
@@ -5981,10 +5665,10 @@ extern int ttfGetDescent ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetDescent`](../document.lm2#L92353):**
 
 ```lm2
-document\pdf\pdfio\ttfGetDescent(font := input_font)
+document\pdf\pdfio\ttfGetDescent(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5999,12 +5683,12 @@ document\pdf\pdfio\ttfGetDescent(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
-| `size` | `float` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `extents` | `ttf_rect_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | [in] Font. |
+| `size` | `float` | [in] Размер font. |
+| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String. |
+| `extents` | `@c.ttf_rect_t` | [out] Границы string. |
 
 ```c
 extern ttf_rect_t * ttfGetExtents ( ttf_t * font , float size , const char * s , ttf_rect_t * extents )
@@ -6012,17 +5696,15 @@ extern ttf_rect_t * ttfGetExtents ( ttf_t * font , float size , const char * s ,
 
 **Native result:** `ttf_rect_t *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetExtents`](../document.lm2#L91900):**
 
 ```lm2
-document\pdf\pdfio\ttfGetExtents(font := input_font; size := input_size; s := input_s; extents := input_extents)
+document\pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ttf.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L92)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [ttf.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L92) · [ttf.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L558) · [ttf.c:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L555) · [ttf.c:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L557) · [ttf.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L556)
 
 
 <a id="method-capi_757474180b249c6d"></a>
@@ -6030,9 +5712,9 @@ document\pdf\pdfio\ttfGetExtents(font := input_font; size := input_size; s := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern const char * ttfGetFamily ( ttf_t * font )
@@ -6040,10 +5722,10 @@ extern const char * ttfGetFamily ( ttf_t * font )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetFamily`](../document.lm2#L92288):**
 
 ```lm2
-document\pdf\pdfio\ttfGetFamily(font := input_font)
+document\pdf\pdfio\ttfGetFamily(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6058,9 +5740,9 @@ document\pdf\pdfio\ttfGetFamily(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern float ttfGetItalicAngle ( ttf_t * font )
@@ -6068,10 +5750,10 @@ extern float ttfGetItalicAngle ( ttf_t * font )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetItalicAngle`](../document.lm2#L92334):**
 
 ```lm2
-document\pdf\pdfio\ttfGetItalicAngle(font := input_font)
+document\pdf\pdfio\ttfGetItalicAngle(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6086,9 +5768,9 @@ document\pdf\pdfio\ttfGetItalicAngle(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern int ttfGetMaxChar ( ttf_t * font )
@@ -6096,10 +5778,10 @@ extern int ttfGetMaxChar ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetMaxChar`](../document.lm2#L92358):**
 
 ```lm2
-document\pdf\pdfio\ttfGetMaxChar(font := input_font)
+document\pdf\pdfio\ttfGetMaxChar(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6114,9 +5796,9 @@ document\pdf\pdfio\ttfGetMaxChar(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern int ttfGetMinChar ( ttf_t * font )
@@ -6124,10 +5806,10 @@ extern int ttfGetMinChar ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetMinChar`](../document.lm2#L92363):**
 
 ```lm2
-document\pdf\pdfio\ttfGetMinChar(font := input_font)
+document\pdf\pdfio\ttfGetMinChar(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6142,9 +5824,9 @@ document\pdf\pdfio\ttfGetMinChar(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern size_t ttfGetNumFonts ( ttf_t * font )
@@ -6152,10 +5834,10 @@ extern size_t ttfGetNumFonts ( ttf_t * font )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetNumFonts`](../document.lm2#L92377):**
 
 ```lm2
-document\pdf\pdfio\ttfGetNumFonts(font := input_font)
+document\pdf\pdfio\ttfGetNumFonts(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6170,9 +5852,9 @@ document\pdf\pdfio\ttfGetNumFonts(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | [in] Font. |
 
 ```c
 extern const char * ttfGetPostScriptName ( ttf_t * font )
@@ -6180,17 +5862,15 @@ extern const char * ttfGetPostScriptName ( ttf_t * font )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetPostScriptName`](../document.lm2#L92293):**
 
 ```lm2
-document\pdf\pdfio\ttfGetPostScriptName(font := input_font)
+document\pdf\pdfio\ttfGetPostScriptName(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ttf.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L98)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [ttf.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L98) · [ttf.c:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L706)
 
 
 <a id="method-capi_5e93d65b5c61f2d6"></a>
@@ -6198,9 +5878,9 @@ document\pdf\pdfio\ttfGetPostScriptName(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern ttf_stretch_t ttfGetStretch ( ttf_t * font )
@@ -6208,10 +5888,10 @@ extern ttf_stretch_t ttfGetStretch ( ttf_t * font )
 
 **Native result:** `ttf_stretch_t`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetStretch`](../document.lm2#L92307):**
 
 ```lm2
-document\pdf\pdfio\ttfGetStretch(font := input_font)
+document\pdf\pdfio\ttfGetStretch(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6226,9 +5906,9 @@ document\pdf\pdfio\ttfGetStretch(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern ttf_style_t ttfGetStyle ( ttf_t * font )
@@ -6236,10 +5916,10 @@ extern ttf_style_t ttfGetStyle ( ttf_t * font )
 
 **Native result:** `ttf_style_t`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetStyle`](../document.lm2#L92316):**
 
 ```lm2
-document\pdf\pdfio\ttfGetStyle(font := input_font)
+document\pdf\pdfio\ttfGetStyle(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6254,9 +5934,9 @@ document\pdf\pdfio\ttfGetStyle(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern const char * ttfGetVersion ( ttf_t * font )
@@ -6264,10 +5944,10 @@ extern const char * ttfGetVersion ( ttf_t * font )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetVersion`](../document.lm2#L92298):**
 
 ```lm2
-document\pdf\pdfio\ttfGetVersion(font := input_font)
+document\pdf\pdfio\ttfGetVersion(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6282,9 +5962,9 @@ document\pdf\pdfio\ttfGetVersion(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern ttf_weight_t ttfGetWeight ( ttf_t * font )
@@ -6292,10 +5972,10 @@ extern ttf_weight_t ttfGetWeight ( ttf_t * font )
 
 **Native result:** `ttf_weight_t`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetWeight`](../document.lm2#L92325):**
 
 ```lm2
-document\pdf\pdfio\ttfGetWeight(font := input_font)
+document\pdf\pdfio\ttfGetWeight(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6310,10 +5990,10 @@ document\pdf\pdfio\ttfGetWeight(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
-| `ch` | `int` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | [in] Font. |
+| `ch` | `int` | [in] Unicode character. |
 
 ```c
 extern int ttfGetWidth ( ttf_t * font , int ch )
@@ -6321,17 +6001,15 @@ extern int ttfGetWidth ( ttf_t * font , int ch )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetWidth`](../document.lm2#L91912):**
 
 ```lm2
-document\pdf\pdfio\ttfGetWidth(font := input_font; ch := input_ch)
+document\pdf\pdfio\ttfGetWidth(input_font input_ch)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [ttf.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L102)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [ttf.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L102) · [ttf.c:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L762) · [ttf.c:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L761)
 
 
 <a id="method-capi_46f241ec40a24c41"></a>
@@ -6339,9 +6017,9 @@ document\pdf\pdfio\ttfGetWidth(font := input_font; ch := input_ch)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern int ttfGetXHeight ( ttf_t * font )
@@ -6349,10 +6027,10 @@ extern int ttfGetXHeight ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ttfGetXHeight`](../document.lm2#L92368):**
 
 ```lm2
-document\pdf\pdfio\ttfGetXHeight(font := input_font)
+document\pdf\pdfio\ttfGetXHeight(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6367,9 +6045,9 @@ document\pdf\pdfio\ttfGetXHeight(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `ttf_t *` | Параметр исходного C-объявления. |
+| `font` | `@c.ttf_t` | — |
 
 ```c
 extern bool ttfIsFixedPitch ( ttf_t * font )
@@ -6377,10 +6055,10 @@ extern bool ttfIsFixedPitch ( ttf_t * font )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ttfIsFixedPitch`](../document.lm2#L92274):**
 
 ```lm2
-document\pdf\pdfio\ttfIsFixedPitch(font := input_font)
+document\pdf\pdfio\ttfIsFixedPitch(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

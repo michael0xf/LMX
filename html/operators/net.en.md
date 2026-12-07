@@ -69,10 +69,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L17418)
 
-  **Call shape:**
+  **Call shape [`netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L17418):**
 
   ```lm2
-  net\lwip\netconn_recv_udp_raw_netbuf(conn := input_conn; new_buf := input_new_buf)
+  net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -83,10 +83,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17382)
 
-  **Call shape:**
+  **Call shape [`netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17382):**
 
   ```lm2
-  net\lwip\netconn_recv_udp_raw_netbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
+  net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,10 +102,10 @@ The following methods operate on the selected family’s state and data.
   - ERR_USE. The specified ipaddr and port are already bound to by
   another UDP PCB.
 
-  **Call shape:**
+  **Call shape [`udp_bind`](../../docs/core_catalog/bindings/net.lm2#L19524):**
 
   ```lm2
-  net\lwip\udp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+  net\lwip\udp_bind(input_pcb input_ipaddr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ The following methods operate on the selected family’s state and data.
 
   The udp pcb is bound to a random local port if not already bound.
 
-  **Call shape:**
+  **Call shape [`udp_connect`](../../docs/core_catalog/bindings/net.lm2#L19533):**
 
   ```lm2
-  net\lwip\udp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+  net\lwip\udp_connect(input_pcb input_ipaddr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,10 +138,10 @@ The following methods operate on the selected family’s state and data.
 
   Print UDP header information for debug purposes.
 
-  **Call shape:**
+  **Call shape [`udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16142):**
 
   ```lm2
-  net\lwip\udp_debug_print(udphdr := input_udphdr)
+  net\lwip\udp_debug_print(input_udphdr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,10 +152,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16162)
 
-  **Call shape:**
+  **Call shape [`udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16162):**
 
   ```lm2
-  net\lwip\udp_disconnect(pcb := input_pcb)
+  net\lwip\udp_disconnect(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,10 +168,10 @@ The following methods operate on the selected family’s state and data.
 
   The following functions are the lower layer interface to UDP.
 
-  **Call shape:**
+  **Call shape [`udp_input`](../../docs/core_catalog/bindings/net.lm2#L18796):**
 
   ```lm2
-  net\lwip\udp_input(p := input_p; inp := input_inp)
+  net\lwip\udp_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,10 +182,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\udp_recv`](../../docs/core_catalog/bindings/net.lm2#L19715)
 
-  **Call shape:**
+  **Call shape [`udp_recv`](../../docs/core_catalog/bindings/net.lm2#L19715):**
 
   ```lm2
-  net\lwip\udp_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_arg)
+  net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,10 +196,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\udp_remove`](../../docs/core_catalog/bindings/net.lm2#L16168)
 
-  **Call shape:**
+  **Call shape [`udp_remove`](../../docs/core_catalog/bindings/net.lm2#L16168):**
 
   ```lm2
-  net\lwip\udp_remove(pcb := input_pcb)
+  net\lwip\udp_remove(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,10 +217,10 @@ The following methods operate on the selected family’s state and data.
   - ERR_VAL. No PCB or PCB is dual-stack
   - More errors could be returned by lower protocol layers.
 
-  **Call shape:**
+  **Call shape [`udp_send`](../../docs/core_catalog/bindings/net.lm2#L19603):**
 
   ```lm2
-  net\lwip\udp_send(pcb := input_pcb; p := input_p)
+  net\lwip\udp_send(input_pcb input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -231,10 +231,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L19587)
 
-  **Call shape:**
+  **Call shape [`udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L19587):**
 
   ```lm2
-  net\lwip\udp_send_chksum(pcb := input_pcb; p := input_p; have_chksum := input_have_chksum; chksum := input_chksum)
+  net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,10 +247,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** lwIP error code (@see udp_send for possible error codes)
 
-  **Call shape:**
+  **Call shape [`udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L19571):**
 
   ```lm2
-  net\lwip\udp_sendto(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port)
+  net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -261,10 +261,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L19634)
 
-  **Call shape:**
+  **Call shape [`udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L19634):**
 
   ```lm2
-  net\lwip\udp_sendto_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; have_chksum := input_have_chksum; chksum := input_chksum)
+  net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,10 +277,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** lwIP error code (@see udp_send for possible error codes)
 
-  **Call shape:**
+  **Call shape [`udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L19553):**
 
   ```lm2
-  net\lwip\udp_sendto_if(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif)
+  net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,10 +293,10 @@ The following methods operate on the selected family’s state and data.
 
   Same as udp_sendto_if(), but with checksum
 
-  **Call shape:**
+  **Call shape [`udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L19657):**
 
   ```lm2
-  net\lwip\udp_sendto_if_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; have_chksum := input_have_chksum; chksum := input_chksum)
+  net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,10 +307,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19677)
 
-  **Call shape:**
+  **Call shape [`udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19677):**
 
   ```lm2
-  net\lwip\udp_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; src_ip := input_src_ip)
+  net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,10 +323,10 @@ The following methods operate on the selected family’s state and data.
 
   Same as udp_sendto_if_src(), but with checksum
 
-  **Call shape:**
+  **Call shape [`udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L19702):**
 
   ```lm2
-  net\lwip\udp_sendto_if_src_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; have_chksum := input_have_chksum; chksum := input_chksum; src_ip := input_src_ip)
+  net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -345,7 +345,7 @@ There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns
 
   Initialize this module.
 
-  **Call shape:**
+  **Call shape [`udp_init`](../../docs/core_catalog/bindings/net.lm2#L20898):**
 
   ```lm2
   net\lwip\udp_init()
@@ -361,7 +361,7 @@ There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns
 
   The following functions is the application layer interface to the UDP code.
 
-  **Call shape:**
+  **Call shape [`udp_new`](../../docs/core_catalog/bindings/net.lm2#L20657):**
 
   ```lm2
   net\lwip\udp_new()
@@ -389,10 +389,10 @@ Group membership determines which multicast messages an interface receives.
 
   Set the Multicast Time to Live (ttl) for a multicast transmission. If the TTL is 0, packets will only be seen by sockets on the local machine, and only when multicast loopback is enabled.
 
-  **Call shape:**
+  **Call shape [`apr_mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L148):**
 
   ```lm2
-  net\apr\mcast_hops(sock := input_sock; ttl := input_ttl)
+  net\apr\mcast_hops(input_sock input_ttl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,10 +405,10 @@ Group membership determines which multicast messages an interface receives.
 
   Set the Interface to be used for outgoing Multicast Transmissions.
 
-  **Call shape:**
+  **Call shape [`apr_mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L334):**
 
   ```lm2
-  net\apr\mcast_interface(sock := input_sock; iface := input_iface)
+  net\apr\mcast_interface(input_sock input_iface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +421,10 @@ Group membership determines which multicast messages an interface receives.
 
   Join a Multicast Group
 
-  **Call shape:**
+  **Call shape [`apr_mcast_join`](../../docs/core_catalog/bindings/net.lm2#L409):**
 
   ```lm2
-  net\apr\mcast_join(sock := input_sock; join := input_join; iface := input_iface; source := input_source)
+  net\apr\mcast_join(input_sock input_join input_iface input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,10 +437,10 @@ Group membership determines which multicast messages an interface receives.
 
   Leave a Multicast Group. All arguments must be the same as apr_mcast_join.
 
-  **Call shape:**
+  **Call shape [`apr_mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L391):**
 
   ```lm2
-  net\apr\mcast_leave(sock := input_sock; addr := input_addr; iface := input_iface; source := input_source)
+  net\apr\mcast_leave(input_sock input_addr input_iface input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,10 +453,10 @@ Group membership determines which multicast messages an interface receives.
 
   Toggle IP Multicast Loopback
 
-  **Call shape:**
+  **Call shape [`apr_mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L135):**
 
   ```lm2
-  net\apr\mcast_loopback(sock := input_sock; opt := input_opt)
+  net\apr\mcast_loopback(input_sock input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,10 +467,10 @@ Group membership determines which multicast messages an interface receives.
 
 - [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L17460)
 
-  **Call shape:**
+  **Call shape [`netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L17460):**
 
   ```lm2
-  net\lwip\netconn_join_leave_group(conn := input_conn; multiaddr := input_multiaddr; netif_addr := input_netif_addr; join_or_leave := input_join_or_leave)
+  net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +481,10 @@ Group membership determines which multicast messages an interface receives.
 
 - [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L17543)
 
-  **Call shape:**
+  **Call shape [`netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L17543):**
 
   ```lm2
-  net\lwip\netconn_join_leave_group_netif(conn := input_conn; multiaddr := input_multiaddr; if_idx := input_if_idx; join_or_leave := input_join_or_leave)
+  net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +513,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   altcp_allocator_t / `altcp_new`. 'arg' must contain a struct altcp_tls_config *.
 
-  **Call shape:**
+  **Call shape [`altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L20448):**
 
   ```lm2
-  net\lwip\altcp_tls_alloc(arg := input_arg; ip_type := input_ip_type)
+  net\lwip\altcp_tls_alloc(input_arg input_ip_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +527,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L16951)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L16951):**
 
   ```lm2
-  net\lwip\altcp_tls_create_config_client(cert := input_cert; cert_len := input_cert_len)
+  net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,10 +541,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L16975)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L16975):**
 
   ```lm2
-  net\lwip\altcp_tls_create_config_client_2wayauth(ca := input_ca; ca_len := input_ca_len; privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+  net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +555,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L16286)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L16286):**
 
   ```lm2
-  net\lwip\altcp_tls_create_config_server(cert_count := input_cert_count)
+  net\lwip\altcp_tls_create_config_server(input_cert_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,10 +571,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   altcp_tls_config_server_add_privkey_cert)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L16996):**
 
   ```lm2
-  net\lwip\altcp_tls_create_config_server_privkey_cert(privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+  net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,10 +585,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L15643)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L15643):**
 
   ```lm2
-  net\lwip\altcp_tls_init_session(dest := input_dest)
+  net\lwip\altcp_tls_init_session(input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,10 +601,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   This standard allocator function creates an altcp pcb for TLS over TCP
 
-  **Call shape:**
+  **Call shape [`altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L17328):**
 
   ```lm2
-  net\lwip\altcp_tls_new(config := input_config; ip_type := input_ip_type)
+  net\lwip\altcp_tls_new(input_config input_ip_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +617,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Initialize a context Just makes the context ready to be used or freed safely.
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L22099):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_init(ctx := input_ctx)
+  net\mbedtls\mbedtls_net_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +642,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L17315)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L17315):**
 
   ```lm2
-  net\lwip\altcp_tls_config_server_add_privkey_cert(config := input_config; privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+  net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -656,10 +656,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L17293)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L17293):**
 
   ```lm2
-  net\lwip\altcp_tls_configure_alpn_protocols(conf := input_conf; protos := input_protos)
+  net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -670,10 +670,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L17107)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L17107):**
 
   ```lm2
-  net\lwip\altcp_tls_set_session(conn := input_conn; from := input_from)
+  net\lwip\altcp_tls_set_session(input_conn input_from)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,10 +688,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or a non-zero error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L22071):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_set_block(ctx := input_ctx)
+  net\mbedtls\mbedtls_net_set_block(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,10 +706,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or a non-zero error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L22078):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_set_nonblock(ctx := input_ctx)
+  net\mbedtls\mbedtls_net_set_nonblock(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,10 +733,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L15597)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L15597):**
 
   ```lm2
-  net\lwip\altcp_tls_context(conn := input_conn)
+  net\lwip\altcp_tls_context(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -747,10 +747,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L17281)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L17281):**
 
   ```lm2
-  net\lwip\altcp_tls_wrap(config := input_config; inner_pcb := input_inner_pcb)
+  net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,7 +763,7 @@ The following methods operate on the selected family’s state and data.
 
   Generates a cryptography key in a cryptographically secure way.
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `cn_crypto_generate_key`:** C99 f() does not establish the argument contract
 
   Source: [cute_net.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L287) · [cute_net.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L290)
 
@@ -773,10 +773,10 @@ The following methods operate on the selected family’s state and data.
 
   Generates a cryptographically secure keypair, used for facilitating connect tokens.
 
-  **Call shape:**
+  **Call shape [`cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3025):**
 
   ```lm2
-  net\cute_net\cn_crypto_sign_keygen(public_key := input_public_key; secret_key := input_secret_key)
+  net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,10 +797,10 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_SSL_WANT_READ if bind_fd was set to
   non-blocking and accept() would block.
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L22059):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_accept(bind_ctx := input_bind_ctx; client_ctx := input_client_ctx; client_ip := input_client_ip; buf_size := input_buf_size; cip_len := input_cip_len)
+  net\mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,10 +819,10 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_NET_BIND_FAILED,
   MBEDTLS_ERR_NET_LISTEN_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L21998):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_bind(ctx := input_ctx; bind_ip := input_bind_ip; port := input_port; proto := input_proto)
+  net\mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +840,10 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_NET_UNKNOWN_HOST,
   MBEDTLS_ERR_NET_CONNECT_FAILED
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L22016):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_connect(ctx := input_ctx; host := input_host; port := input_port; proto := input_proto)
+  net\mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,10 +859,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** Bitmask composed of MBEDTLS_NET_POLL_READ/WRITE
   on success or timeout, or a negative return code otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L22037):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_poll(ctx := input_ctx; rw := input_rw; timeout := input_timeout)
+  net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -879,10 +879,10 @@ The following methods operate on the selected family’s state and data.
   or a non-zero error code; with a non-blocking socket,
   MBEDTLS_ERR_SSL_WANT_READ indicates read() would block.
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L21958):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_recv(ctx := input_ctx; buf := input_buf; len := input_len)
+  net\mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,10 +901,10 @@ The following methods operate on the selected family’s state and data.
   Another negative error code (MBEDTLS_ERR_NET_xxx)
   for other failures.
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L21979):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_recv_timeout(ctx := input_ctx; buf := input_buf; len := input_len; timeout := input_timeout)
+  net\mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,10 +921,10 @@ The following methods operate on the selected family’s state and data.
   or a non-zero error code; with a non-blocking socket,
   MBEDTLS_ERR_SSL_WANT_WRITE indicates write() would block.
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L21941):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_send(ctx := input_ctx; buf := input_buf; len := input_len)
+  net\mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,10 +937,10 @@ The following methods operate on the selected family’s state and data.
 
   Portable usleep helper
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L21924):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_usleep(usec := input_usec)
+  net\mbedtls\mbedtls_net_usleep(input_usec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,10 +957,10 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`net\altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L15629)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L15629):**
 
   ```lm2
-  net\lwip\altcp_tls_free_config(conf := input_conf)
+  net\lwip\altcp_tls_free_config(input_conf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -971,7 +971,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L20721)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L20721):**
 
   ```lm2
   net\lwip\altcp_tls_free_entropy()
@@ -985,10 +985,10 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L15638)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L15638):**
 
   ```lm2
-  net\lwip\altcp_tls_free_session(dest := input_dest)
+  net\lwip\altcp_tls_free_session(input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1001,10 +1001,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Closes down the connection and free associated data
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L22087):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_close(ctx := input_ctx)
+  net\mbedtls\mbedtls_net_close(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1017,10 +1017,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Gracefully shutdown the connection and free associated data
 
-  **Call shape:**
+  **Call shape [`mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L22093):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_free(ctx := input_ctx)
+  net\mbedtls\mbedtls_net_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1040,10 +1040,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L17096)
 
-  **Call shape:**
+  **Call shape [`altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L17096):**
 
   ```lm2
-  net\lwip\altcp_tls_get_session(conn := input_conn; dest := input_dest)
+  net\lwip\altcp_tls_get_session(input_conn input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,10 +1056,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Fills a buffer in a cryptographically secure way (i.e. a slow way).
 
-  **Call shape:**
+  **Call shape [`cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L2919):**
 
   ```lm2
-  net\cute_net\cn_crypto_random_bytes(data := input_data; byte_count := input_byte_count)
+  net\cute_net\cn_crypto_random_bytes(input_data input_byte_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,10 +1083,10 @@ Compression changes the representation of a transmitted block; a check value val
 
 - [`net\enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L6740)
 
-  **Call shape:**
+  **Call shape [`enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L6740):**
 
   ```lm2
-  net\enet\enet_crc32(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_crc32(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,10 +1097,10 @@ Compression changes the representation of a transmitted block; a check value val
 
 - [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L6481)
 
-  **Call shape:**
+  **Call shape [`enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L6481):**
 
   ```lm2
-  net\enet\enet_protocol_command_size(arg1 := input_arg1)
+  net\enet\enet_protocol_command_size(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,10 +1111,10 @@ Compression changes the representation of a transmitted block; a check value val
 
 - [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L6777)
 
-  **Call shape:**
+  **Call shape [`enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L6777):**
 
   ```lm2
-  net\enet\enet_range_coder_compress(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,7 +1125,7 @@ Compression changes the representation of a transmitted block; a check value val
 
 - [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L7167)
 
-  **Call shape:**
+  **Call shape [`enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L7167):**
 
   ```lm2
   net\enet\enet_range_coder_create()
@@ -1139,10 +1139,10 @@ Compression changes the representation of a transmitted block; a check value val
 
 - [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L6795)
 
-  **Call shape:**
+  **Call shape [`enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L6795):**
 
   ```lm2
-  net\enet\enet_range_coder_decompress(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1153,10 +1153,10 @@ Compression changes the representation of a transmitted block; a check value val
 
 - [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L7189)
 
-  **Call shape:**
+  **Call shape [`enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L7189):**
 
   ```lm2
-  net\enet\enet_range_coder_destroy(arg1 := input_arg1)
+  net\enet\enet_range_coder_destroy(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

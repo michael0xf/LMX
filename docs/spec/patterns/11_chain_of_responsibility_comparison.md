@@ -12,7 +12,7 @@ negative обрабатывает отрицательное число и во�
 
 ## Архитектура LMX
 
-Как Python-функция с двумя default-параметрами, DATA LMX задаёт first = negative и second = even. dispatch вызывает first, а при нулевом результате — second. value передаётся обработчикам явным аргументом. Готовые defaults не заменяются одноимёнными локалями: перестановка выполнена явно через dispatch(-2; @even; @negative). Java и C# дают обычную перегрузку для defaults, Go и Rust — короткую функцию-обёртку.
+Как Python-функция с двумя default-параметрами, DATA LMX задаёт first = negative и second = even. dispatch вызывает first, а при нулевом результате — second. value передаётся обработчикам явным аргументом. Готовые defaults не заменяются одноимёнными локалями: перестановка выполнена явно через dispatch(-2, @even, @negative). Java и C# дают обычную перегрузку для defaults, Go и Rust — короткую функцию-обёртку.
 
 Применены согласованные правила: DATA метода — его фактический parent; обычные ссылки хранят выбранные Structure; немаркированные объявления используют собственный или лексический контекст; только принимающий `dynamic` разрешает одноимённый источник caller. Обычные зависимости переданы явными аргументами. `node\` выбирает лексическую связь. Пустая строка завершает корневой блок. [Связывание](../LMX_semantics.en.md#binding-places) · [Импорт](../LMX_semantics.en.md#import-receiver) · [Границы блоков](../LMX_grammar.en.md#levels)
 
@@ -60,7 +60,7 @@ chain:
         int: result dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
-        result += dispatch(-2; @even; @negative)
+        result += dispatch(-2, @even, @negative)
         return: result
 ```
 Внешний вызов: `chain\demo()`. Он не входит в подсчёт.

@@ -14,4 +14,4 @@ Example:
     []int: items
     return: @
     run:
-        return: (copy(Query\run(items; 1)) copy(Query\run(items; 0)))
+        return: (copy(Query\run(items 1)) copy(Query\run(items 0)))

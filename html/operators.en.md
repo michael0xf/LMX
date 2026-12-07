@@ -5,6 +5,7 @@
 Lingvamyxa (LMX) operators and methods, grouped by purpose. Names retain their paths from the project documentation. Large groups have separate subject pages.
 
 - **[Basic operators](operators/basic.en.md)** — assignment, declarations, control forms and links to specialized groups.
+- **[Types and implementations](operators/types.en.md)** — native C99 representations, library-backed types, conversions and implementation code.
 - **[System operators](operators/sys.en.md)** — types, memory, names, compilation and serialization.
 
 The reference includes 33,256 adapter catalog entries, 221 standard-method paths and 24 named matrix operations, together with the basic language forms.

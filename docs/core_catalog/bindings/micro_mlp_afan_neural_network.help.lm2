@@ -48,7 +48,7 @@ C99Help_micro_mlp_afan_neural_network:
             double: expected_output 1.0
             return: double
             run:
-                return: ml\compute_error(output := output; expected_output := expected_output)
+                return: ml\compute_error(output expected_output)
     ---
     Tests:
         []char: file "micro_mlp_afan_neural_network.help.lm2"
@@ -62,12 +62,12 @@ C99Help_micro_mlp_afan_neural_network:
             check:
                 double: input00_00 3.0
                 double: input00_01 1.0
-                double: actual00 C99Help_micro_mlp_afan_neural_network\Examples\usage\run(output := input00_00; expected_output := input00_01)
+                double: actual00 C99Help_micro_mlp_afan_neural_network\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (2.0)
                     return: 0
                 double: input01_00 0.5
                 double: input01_01 0.5
-                double: actual01 C99Help_micro_mlp_afan_neural_network\Examples\usage\run(output := input01_00; expected_output := input01_01)
+                double: actual01 C99Help_micro_mlp_afan_neural_network\Examples\usage\run(input01_00 input01_01)
                 if: actual01 != (0.0)
                     return: 0
                 return: 1

@@ -32,10 +32,10 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   set the window title (only on desktop platforms)
 
-  **Call shape:**
+  **Call shape [`sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L50811):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_window_title(str := input_str)
+  image\gpu\sokol\sapp_set_window_title(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,7 +48,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   toggle fullscreen mode
 
-  **Call shape:**
+  **Call shape [`sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L54535):**
 
   ```lm2
   image\gpu\sokol\sapp_toggle_fullscreen()
@@ -64,7 +64,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   X11: get Window
 
-  **Call shape:**
+  **Call shape [`sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L54044):**
 
   ```lm2
   image\gpu\sokol\sapp_x11_get_window()
@@ -78,7 +78,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
 - [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339)
 
-  **Call shape:**
+  **Call shape [`sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339):**
 
   ```lm2
   image\gpu\sokol\sglue_swapchain()
@@ -103,10 +103,10 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   restore the sapp_mouse_cursor enum entry to it's default system appearance
 
-  **Call shape:**
+  **Call shape [`sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L51306):**
 
   ```lm2
-  image\gpu\sokol\sapp_unbind_mouse_cursor_image(cursor := input_cursor)
+  image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -119,7 +119,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   Win32: get the HWND window handle
 
-  **Call shape:**
+  **Call shape [`sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L54032):**
 
   ```lm2
   image\gpu\sokol\sapp_win32_get_hwnd()
@@ -135,7 +135,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   X11: get Display
 
-  **Call shape:**
+  **Call shape [`sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L54038):**
 
   ```lm2
   image\gpu\sokol\sapp_x11_get_display()
@@ -151,7 +151,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   D3D11: return ID3D11Device
 
-  **Call shape:**
+  **Call shape [`sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L54050):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_device()
@@ -167,7 +167,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   D3D11: return ID3D11DeviceContext
 
-  **Call shape:**
+  **Call shape [`sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L54056):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_device_context()
@@ -183,7 +183,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   WebGPU: return WGPUDevice object
 
-  **Call shape:**
+  **Call shape [`sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L54098):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_device()
@@ -208,10 +208,10 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   set mouse cursor type
 
-  **Call shape:**
+  **Call shape [`sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L51300):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_mouse_cursor(cursor := input_cursor)
+  image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +224,10 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   show or hide the mobile device onscreen keyboard
 
-  **Call shape:**
+  **Call shape [`sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L50721):**
 
   ```lm2
-  image\gpu\sokol\sapp_show_keyboard(show := input_show)
+  image\gpu\sokol\sapp_show_keyboard(input_show)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   show or hide the mouse cursor
 
-  **Call shape:**
+  **Call shape [`sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L50727):**
 
   ```lm2
-  image\gpu\sokol\sapp_show_mouse(show := input_show)
+  image\gpu\sokol\sapp_show_mouse(input_show)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,10 +265,10 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   set the window icon (only on Windows and Linux)
 
-  **Call shape:**
+  **Call shape [`sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L50885):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_icon(icon_desc := input_icon_desc)
+  image\gpu\sokol\sapp_set_icon(input_icon_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -281,7 +281,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   return the userdata pointer optionally provided in sapp_desc
 
-  **Call shape:**
+  **Call shape [`sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L54503):**
 
   ```lm2
   image\gpu\sokol\sapp_userdata()
@@ -297,7 +297,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   returns the current framebuffer width in pixels
 
-  **Call shape:**
+  **Call shape [`sapp_width`](../../docs/core_catalog/bindings/image.lm2#L54465):**
 
   ```lm2
   image\gpu\sokol\sapp_width()
@@ -313,7 +313,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   same as sapp_width(), but returns float
 
-  **Call shape:**
+  **Call shape [`sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L54426):**
 
   ```lm2
   image\gpu\sokol\sapp_widthf()
@@ -338,7 +338,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   Metal: return __bridge-casted MTLDevice
 
-  **Call shape:**
+  **Call shape [`sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L54074):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_device()
@@ -352,7 +352,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
 - [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267)
 
-  **Call shape:**
+  **Call shape [`sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267):**
 
   ```lm2
   image\gpu\sokol\sglue_environment()
@@ -368,10 +368,10 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   this is just a stub so the linker doesn't complain
 
-  **Call shape:**
+  **Call shape [`sokol_main`](../../docs/core_catalog/bindings/image.lm2#L53759):**
 
   ```lm2
-  image\gpu\sokol\sokol_main(argc := input_argc; argv := input_argv)
+  image\gpu\sokol\sokol_main(input_argc input_argv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

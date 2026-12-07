@@ -72,7 +72,7 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@index\throws)
-        return: index(xs; partial(@Above\accepts; (limit)))
+        return: index(xs, partial(@Above\accepts, (limit)))
 ```
 
 [Полный исходник](source/lmx/J15.lm3). 192 непробельных символов; 13 непустых строк. Все объявления и Throws включены.

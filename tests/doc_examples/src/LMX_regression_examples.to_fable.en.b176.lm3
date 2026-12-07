@@ -1,0 +1,25 @@
+Packet:
+    int: payload 0
+    return: int
+    read:
+        return: payload
+    create:
+        return: Packet
+        small:
+            Packet\payload := 6
+            return: (merge(@Packet, ()))
+        large:
+            Packet\payload := 14
+            return: (merge(@Packet, ()))
+
+PacketClient:
+    @: product @Packet
+    return: int
+    consume:
+        return: product\read() + 1
+    demo:
+        import: Packet
+        @: first create\small()
+        @: second create\large()
+        Packet\payload := 99
+        return: consume(first) + consume(second)

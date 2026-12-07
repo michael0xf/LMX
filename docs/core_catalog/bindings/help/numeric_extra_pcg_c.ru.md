@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_a81c2d614052124c"></a>
 ## `pcg32_advance`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `delta` | `uint64_t` | Параметр исходного C-объявления. |
+| `delta` | `c.uint64_t` | — |
 
 ```c
 extern void pcg32_advance ( uint64_t delta )
@@ -19,10 +21,10 @@ extern void pcg32_advance ( uint64_t delta )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg32_advance`](../random.lm2#L1383):**
 
 ```lm2
-random\pcg_c\pcg32_advance(delta := input_delta)
+random\pcg_c\pcg32_advance(input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ random\pcg_c\pcg32_advance(delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 extern uint32_t pcg32_boundedrand ( uint32_t bound )
@@ -47,10 +49,10 @@ extern uint32_t pcg32_boundedrand ( uint32_t bound )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg32_boundedrand`](../random.lm2#L1321):**
 
 ```lm2
-random\pcg_c\pcg32_boundedrand(bound := input_bound)
+random\pcg_c\pcg32_boundedrand(input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -73,7 +75,7 @@ extern uint32_t pcg32_random ( void )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg32_random`](../random.lm2#L2447):**
 
 ```lm2
 random\pcg_c\pcg32_random()
@@ -91,10 +93,10 @@ random\pcg_c\pcg32_random()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `uint64_t` | Параметр исходного C-объявления. |
-| `seq` | `uint64_t` | Параметр исходного C-объявления. |
+| `seed` | `c.uint64_t` | — |
+| `seq` | `c.uint64_t` | — |
 
 ```c
 extern void pcg32_srandom ( uint64_t seed , uint64_t seq )
@@ -102,10 +104,10 @@ extern void pcg32_srandom ( uint64_t seed , uint64_t seq )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg32_srandom`](../random.lm2#L1393):**
 
 ```lm2
-random\pcg_c\pcg32_srandom(seed := input_seed; seq := input_seq)
+random\pcg_c\pcg32_srandom(input_seed input_seq)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,9 +122,9 @@ random\pcg_c\pcg32_srandom(seed := input_seed; seq := input_seq)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `delta` | `pcg128_t` | Параметр исходного C-объявления. |
+| `delta` | `c.pcg128_t` | — |
 
 ```c
 extern void pcg64_advance ( pcg128_t delta )
@@ -130,10 +132,10 @@ extern void pcg64_advance ( pcg128_t delta )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg64_advance`](../random.lm2#L1200):**
 
 ```lm2
-random\pcg_c\pcg64_advance(delta := input_delta)
+random\pcg_c\pcg64_advance(input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -148,9 +150,9 @@ random\pcg_c\pcg64_advance(delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 extern uint64_t pcg64_boundedrand ( uint64_t bound )
@@ -158,10 +160,10 @@ extern uint64_t pcg64_boundedrand ( uint64_t bound )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg64_boundedrand`](../random.lm2#L1375):**
 
 ```lm2
-random\pcg_c\pcg64_boundedrand(bound := input_bound)
+random\pcg_c\pcg64_boundedrand(input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,7 +186,7 @@ extern uint64_t pcg64_random ( void )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg64_random`](../random.lm2#L2455):**
 
 ```lm2
 random\pcg_c\pcg64_random()
@@ -202,10 +204,10 @@ random\pcg_c\pcg64_random()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `pcg128_t` | Параметр исходного C-объявления. |
-| `seq` | `pcg128_t` | Параметр исходного C-объявления. |
+| `seed` | `c.pcg128_t` | — |
+| `seq` | `c.pcg128_t` | — |
 
 ```c
 extern void pcg64_srandom ( pcg128_t seed , pcg128_t seq )
@@ -213,10 +215,10 @@ extern void pcg64_srandom ( pcg128_t seed , pcg128_t seq )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg64_srandom`](../random.lm2#L1210):**
 
 ```lm2
-random\pcg_c\pcg64_srandom(seed := input_seed; seq := input_seq)
+random\pcg_c\pcg64_srandom(input_seed input_seq)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -231,12 +233,12 @@ random\pcg_c\pcg64_srandom(seed := input_seed; seq := input_seq)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | Параметр исходного C-объявления. |
-| `delta` | `pcg128_t` | Параметр исходного C-объявления. |
-| `cur_mult` | `pcg128_t` | Параметр исходного C-объявления. |
-| `cur_plus` | `pcg128_t` | Параметр исходного C-объявления. |
+| `state` | `c.pcg128_t` | — |
+| `delta` | `c.pcg128_t` | — |
+| `cur_mult` | `c.pcg128_t` | — |
+| `cur_plus` | `c.pcg128_t` | — |
 
 ```c
 extern pcg128_t pcg_advance_lcg_128 ( pcg128_t state , pcg128_t delta , pcg128_t cur_mult , pcg128_t cur_plus )
@@ -244,10 +246,10 @@ extern pcg128_t pcg_advance_lcg_128 ( pcg128_t state , pcg128_t delta , pcg128_t
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_advance_lcg_128`](../random.lm2#L1239):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_128(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,12 +264,12 @@ random\pcg_c\pcg_advance_lcg_128(state := input_state; delta := input_delta; cur
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | Параметр исходного C-объявления. |
-| `delta` | `uint16_t` | Параметр исходного C-объявления. |
-| `cur_mult` | `uint16_t` | Параметр исходного C-объявления. |
-| `cur_plus` | `uint16_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint16_t` | — |
+| `delta` | `c.uint16_t` | — |
+| `cur_mult` | `c.uint16_t` | — |
+| `cur_plus` | `c.uint16_t` | — |
 
 ```c
 extern uint16_t pcg_advance_lcg_16 ( uint16_t state , uint16_t delta , uint16_t cur_mult , uint16_t cur_plus )
@@ -281,10 +283,10 @@ extern uint16_t pcg_advance_lcg_16 ( uint16_t state , uint16_t delta , uint16_t 
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_advance_lcg_16`](../random.lm2#L1289):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_16(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -297,12 +299,12 @@ random\pcg_c\pcg_advance_lcg_16(state := input_state; delta := input_delta; cur_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | Параметр исходного C-объявления. |
-| `delta` | `uint32_t` | Параметр исходного C-объявления. |
-| `cur_mult` | `uint32_t` | Параметр исходного C-объявления. |
-| `cur_plus` | `uint32_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint32_t` | — |
+| `delta` | `c.uint32_t` | — |
+| `cur_mult` | `c.uint32_t` | — |
+| `cur_plus` | `c.uint32_t` | — |
 
 ```c
 extern uint32_t pcg_advance_lcg_32 ( uint32_t state , uint32_t delta , uint32_t cur_mult , uint32_t cur_plus )
@@ -316,10 +318,10 @@ extern uint32_t pcg_advance_lcg_32 ( uint32_t state , uint32_t delta , uint32_t 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_advance_lcg_32`](../random.lm2#L1346):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_32(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,12 +334,12 @@ random\pcg_c\pcg_advance_lcg_32(state := input_state; delta := input_delta; cur_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | Параметр исходного C-объявления. |
-| `delta` | `uint64_t` | Параметр исходного C-объявления. |
-| `cur_mult` | `uint64_t` | Параметр исходного C-объявления. |
-| `cur_plus` | `uint64_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint64_t` | — |
+| `delta` | `c.uint64_t` | — |
+| `cur_mult` | `c.uint64_t` | — |
+| `cur_plus` | `c.uint64_t` | — |
 
 ```c
 extern uint64_t pcg_advance_lcg_64 ( uint64_t state , uint64_t delta , uint64_t cur_mult , uint64_t cur_plus )
@@ -351,10 +353,10 @@ extern uint64_t pcg_advance_lcg_64 ( uint64_t state , uint64_t delta , uint64_t 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_advance_lcg_64`](../random.lm2#L1424):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_64(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -367,12 +369,12 @@ random\pcg_c\pcg_advance_lcg_64(state := input_state; delta := input_delta; cur_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint8_t` | Параметр исходного C-объявления. |
-| `delta` | `uint8_t` | Параметр исходного C-объявления. |
-| `cur_mult` | `uint8_t` | Параметр исходного C-объявления. |
-| `cur_plus` | `uint8_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint8_t` | — |
+| `delta` | `c.uint8_t` | — |
+| `cur_mult` | `c.uint8_t` | — |
+| `cur_plus` | `c.uint8_t` | — |
 
 ```c
 extern uint8_t pcg_advance_lcg_8 ( uint8_t state , uint8_t delta , uint8_t cur_mult , uint8_t cur_plus )
@@ -388,10 +390,10 @@ extern uint8_t pcg_advance_lcg_8 ( uint8_t state , uint8_t delta , uint8_t cur_m
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_advance_lcg_8`](../random.lm2#L1476):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_8(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +406,10 @@ random\pcg_c\pcg_advance_lcg_8(state := input_state; delta := input_delta; cur_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `delta` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `delta` | `c.pcg128_t` | — |
 
 ```c
 inline void pcg_mcg_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
@@ -415,10 +417,10 @@ inline void pcg_mcg_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_advance_r`](../random.lm2#L1516):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +435,10 @@ random\pcg_c\pcg_mcg_128_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_mcg_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -444,10 +446,10 @@ inline uint64_t pcg_mcg_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * rng 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../random.lm2#L1562):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -462,9 +464,9 @@ random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_mcg_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
@@ -472,10 +474,10 @@ inline uint64_t pcg_mcg_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_rxs_m_64_random_r`](../random.lm2#L624):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +492,10 @@ random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `initstate` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `initstate` | `c.pcg128_t` | — |
 
 ```c
 inline void pcg_mcg_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
@@ -501,10 +503,10 @@ inline void pcg_mcg_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initst
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_srandom_r`](../random.lm2#L1538):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,9 +521,9 @@ random\pcg_c\pcg_mcg_128_srandom_r(rng := input_rng; initstate := input_initstat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline void pcg_mcg_128_step_r ( struct pcg_state_128 * rng )
@@ -529,10 +531,10 @@ inline void pcg_mcg_128_step_r ( struct pcg_state_128 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_step_r`](../random.lm2#L687):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_step_r(rng := input_rng)
+random\pcg_c\pcg_mcg_128_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +549,10 @@ random\pcg_c\pcg_mcg_128_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_mcg_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -558,10 +560,10 @@ inline uint64_t pcg_mcg_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * rng
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../random.lm2#L1568):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,9 +578,9 @@ random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_mcg_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
@@ -586,10 +588,10 @@ inline uint64_t pcg_mcg_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_xsh_rr_64_random_r`](../random.lm2#L629):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,10 +606,10 @@ random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_mcg_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -615,10 +617,10 @@ inline uint64_t pcg_mcg_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * rng
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../random.lm2#L1574):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -633,9 +635,9 @@ random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_mcg_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
@@ -643,10 +645,10 @@ inline uint64_t pcg_mcg_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_xsh_rs_64_random_r`](../random.lm2#L634):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -661,10 +663,10 @@ random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_mcg_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -672,10 +674,10 @@ inline uint64_t pcg_mcg_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * rng
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../random.lm2#L1580):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,9 +692,9 @@ random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_mcg_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
@@ -700,10 +702,10 @@ inline uint64_t pcg_mcg_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_128_xsl_rr_64_random_r`](../random.lm2#L639):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -718,10 +720,10 @@ random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `delta` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `delta` | `c.uint16_t` | — |
 
 ```c
 inline void pcg_mcg_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
@@ -729,10 +731,10 @@ inline void pcg_mcg_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_advance_r`](../random.lm2#L1656):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -747,10 +749,10 @@ random\pcg_c\pcg_mcg_16_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_mcg_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -758,10 +760,10 @@ inline uint8_t pcg_mcg_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng , ui
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../random.lm2#L1702):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,9 +778,9 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_mcg_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
@@ -786,10 +788,10 @@ inline uint8_t pcg_mcg_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_rxs_m_8_random_r`](../random.lm2#L721):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -804,10 +806,10 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `initstate` | `c.uint16_t` | — |
 
 ```c
 inline void pcg_mcg_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
@@ -815,10 +817,10 @@ inline void pcg_mcg_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstat
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_srandom_r`](../random.lm2#L1678):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,9 +835,9 @@ random\pcg_c\pcg_mcg_16_srandom_r(rng := input_rng; initstate := input_initstate
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline void pcg_mcg_16_step_r ( struct pcg_state_16 * rng )
@@ -843,10 +845,10 @@ inline void pcg_mcg_16_step_r ( struct pcg_state_16 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_step_r`](../random.lm2#L772):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_step_r(rng := input_rng)
+random\pcg_c\pcg_mcg_16_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +863,10 @@ random\pcg_c\pcg_mcg_16_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_mcg_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -872,10 +874,10 @@ inline uint8_t pcg_mcg_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng , u
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1708):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,9 +892,9 @@ random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_mcg_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
@@ -900,10 +902,10 @@ inline uint8_t pcg_mcg_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_xsh_rr_8_random_r`](../random.lm2#L726):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -918,10 +920,10 @@ random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_mcg_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -929,10 +931,10 @@ inline uint8_t pcg_mcg_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng , u
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1714):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,9 +949,9 @@ random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_mcg_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
@@ -957,10 +959,10 @@ inline uint8_t pcg_mcg_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_16_xsh_rs_8_random_r`](../random.lm2#L731):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -975,10 +977,10 @@ random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `delta` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `delta` | `c.uint32_t` | — |
 
 ```c
 inline void pcg_mcg_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
@@ -986,10 +988,10 @@ inline void pcg_mcg_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_advance_r`](../random.lm2#L1838):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1004,10 +1006,10 @@ random\pcg_c\pcg_mcg_32_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_mcg_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -1015,10 +1017,10 @@ inline uint16_t pcg_mcg_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng , 
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../random.lm2#L1762):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,9 +1035,9 @@ random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_mcg_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
@@ -1043,10 +1045,10 @@ inline uint16_t pcg_mcg_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_rxs_m_16_random_r`](../random.lm2#L792):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1063,10 @@ random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `initstate` | `c.uint32_t` | — |
 
 ```c
 inline void pcg_mcg_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
@@ -1072,10 +1074,10 @@ inline void pcg_mcg_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstat
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_srandom_r`](../random.lm2#L1860):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1090,9 +1092,9 @@ random\pcg_c\pcg_mcg_32_srandom_r(rng := input_rng; initstate := input_initstate
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline void pcg_mcg_32_step_r ( struct pcg_state_32 * rng )
@@ -1100,10 +1102,10 @@ inline void pcg_mcg_32_step_r ( struct pcg_state_32 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_step_r`](../random.lm2#L854):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_step_r(rng := input_rng)
+random\pcg_c\pcg_mcg_32_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1118,10 +1120,10 @@ random\pcg_c\pcg_mcg_32_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_mcg_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -1129,10 +1131,10 @@ inline uint16_t pcg_mcg_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rng ,
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1768):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1147,9 +1149,9 @@ random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_mcg_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
@@ -1157,10 +1159,10 @@ inline uint16_t pcg_mcg_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_xsh_rr_16_random_r`](../random.lm2#L797):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1175,10 +1177,10 @@ random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_mcg_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -1186,10 +1188,10 @@ inline uint16_t pcg_mcg_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rng ,
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1774):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1204,9 +1206,9 @@ random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_mcg_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
@@ -1214,10 +1216,10 @@ inline uint16_t pcg_mcg_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_32_xsh_rs_16_random_r`](../random.lm2#L802):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1232,10 +1234,10 @@ random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `delta` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `delta` | `c.uint64_t` | — |
 
 ```c
 inline void pcg_mcg_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
@@ -1243,10 +1245,10 @@ inline void pcg_mcg_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_advance_r`](../random.lm2#L1990):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1261,10 +1263,10 @@ random\pcg_c\pcg_mcg_64_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_mcg_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -1272,10 +1274,10 @@ inline uint32_t pcg_mcg_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng , 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../random.lm2#L1884):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1290,9 +1292,9 @@ random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_mcg_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
@@ -1300,10 +1302,10 @@ inline uint32_t pcg_mcg_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_rxs_m_32_random_r`](../random.lm2#L874):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1318,10 +1320,10 @@ random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `initstate` | `c.uint64_t` | — |
 
 ```c
 inline void pcg_mcg_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
@@ -1329,10 +1331,10 @@ inline void pcg_mcg_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstat
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_srandom_r`](../random.lm2#L2012):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1347,9 +1349,9 @@ random\pcg_c\pcg_mcg_64_srandom_r(rng := input_rng; initstate := input_initstate
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline void pcg_mcg_64_step_r ( struct pcg_state_64 * rng )
@@ -1357,10 +1359,10 @@ inline void pcg_mcg_64_step_r ( struct pcg_state_64 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_step_r`](../random.lm2#L963):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_step_r(rng := input_rng)
+random\pcg_c\pcg_mcg_64_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1375,10 +1377,10 @@ random\pcg_c\pcg_mcg_64_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_mcg_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -1386,10 +1388,10 @@ inline uint32_t pcg_mcg_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rng ,
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1890):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1404,9 +1406,9 @@ random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_mcg_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
@@ -1414,10 +1416,10 @@ inline uint32_t pcg_mcg_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_xsh_rr_32_random_r`](../random.lm2#L879):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1432,10 +1434,10 @@ random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_mcg_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -1443,10 +1445,10 @@ inline uint32_t pcg_mcg_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rng ,
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1896):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1461,9 +1463,9 @@ random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_mcg_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
@@ -1471,10 +1473,10 @@ inline uint32_t pcg_mcg_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_xsh_rs_32_random_r`](../random.lm2#L884):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1489,10 +1491,10 @@ random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_mcg_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -1500,10 +1502,10 @@ inline uint32_t pcg_mcg_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rng ,
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1902):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1518,9 +1520,9 @@ random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_mcg_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
@@ -1528,10 +1530,10 @@ inline uint32_t pcg_mcg_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_64_xsl_rr_32_random_r`](../random.lm2#L889):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(rng := input_rng)
+random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1546,10 +1548,10 @@ random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
-| `delta` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `delta` | `c.uint8_t` | — |
 
 ```c
 inline void pcg_mcg_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
@@ -1557,10 +1559,10 @@ inline void pcg_mcg_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_8_advance_r`](../random.lm2#L2046):**
 
 ```lm2
-random\pcg_c\pcg_mcg_8_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1575,10 +1577,10 @@ random\pcg_c\pcg_mcg_8_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `initstate` | `c.uint8_t` | — |
 
 ```c
 inline void pcg_mcg_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
@@ -1586,10 +1588,10 @@ inline void pcg_mcg_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_8_srandom_r`](../random.lm2#L2068):**
 
 ```lm2
-random\pcg_c\pcg_mcg_8_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1604,9 +1606,9 @@ random\pcg_c\pcg_mcg_8_srandom_r(rng := input_rng; initstate := input_initstate)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
 
 ```c
 inline void pcg_mcg_8_step_r ( struct pcg_state_8 * rng )
@@ -1614,10 +1616,10 @@ inline void pcg_mcg_8_step_r ( struct pcg_state_8 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_mcg_8_step_r`](../random.lm2#L993):**
 
 ```lm2
-random\pcg_c\pcg_mcg_8_step_r(rng := input_rng)
+random\pcg_c\pcg_mcg_8_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1632,10 +1634,10 @@ random\pcg_c\pcg_mcg_8_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `delta` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `delta` | `c.pcg128_t` | — |
 
 ```c
 inline void pcg_oneseq_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
@@ -1643,10 +1645,10 @@ inline void pcg_oneseq_128_advance_r ( struct pcg_state_128 * rng , pcg128_t del
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_advance_r`](../random.lm2#L1522):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1661,10 +1663,10 @@ random\pcg_c\pcg_oneseq_128_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_oneseq_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -1672,10 +1674,10 @@ inline uint64_t pcg_oneseq_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * r
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../random.lm2#L1586):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1690,9 +1692,9 @@ random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_oneseq_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
@@ -1700,10 +1702,10 @@ inline uint64_t pcg_oneseq_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_rxs_m_64_random_r`](../random.lm2#L644):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,10 +1720,10 @@ random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.pcg128_t` | — |
 
 ```c
 inline pcg128_t pcg_oneseq_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_128 * rng , pcg128_t bound )
@@ -1729,10 +1731,10 @@ inline pcg128_t pcg_oneseq_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_128
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L1488):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1747,9 +1749,9 @@ random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline pcg128_t pcg_oneseq_128_rxs_m_xs_128_random_r ( struct pcg_state_128 * rng )
@@ -1757,10 +1759,10 @@ inline pcg128_t pcg_oneseq_128_rxs_m_xs_128_random_r ( struct pcg_state_128 * rn
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../random.lm2#L600):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1775,10 +1777,10 @@ random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `initstate` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `initstate` | `c.pcg128_t` | — |
 
 ```c
 inline void pcg_oneseq_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
@@ -1786,10 +1788,10 @@ inline void pcg_oneseq_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t ini
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_srandom_r`](../random.lm2#L1544):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1804,9 +1806,9 @@ random\pcg_c\pcg_oneseq_128_srandom_r(rng := input_rng; initstate := input_inits
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline void pcg_oneseq_128_step_r ( struct pcg_state_128 * rng )
@@ -1814,10 +1816,10 @@ inline void pcg_oneseq_128_step_r ( struct pcg_state_128 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_step_r`](../random.lm2#L692):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_step_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_128_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1832,10 +1834,10 @@ random\pcg_c\pcg_oneseq_128_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_oneseq_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -1843,10 +1845,10 @@ inline uint64_t pcg_oneseq_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../random.lm2#L1592):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1861,9 +1863,9 @@ random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_oneseq_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
@@ -1871,10 +1873,10 @@ inline uint64_t pcg_oneseq_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_xsh_rr_64_random_r`](../random.lm2#L649):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1889,10 +1891,10 @@ random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_oneseq_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -1900,10 +1902,10 @@ inline uint64_t pcg_oneseq_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../random.lm2#L1598):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1918,9 +1920,9 @@ random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_oneseq_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
@@ -1928,10 +1930,10 @@ inline uint64_t pcg_oneseq_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_xsh_rs_64_random_r`](../random.lm2#L654):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1946,10 +1948,10 @@ random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_oneseq_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -1957,10 +1959,10 @@ inline uint64_t pcg_oneseq_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../random.lm2#L1604):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1975,9 +1977,9 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_oneseq_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
@@ -1985,10 +1987,10 @@ inline uint64_t pcg_oneseq_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_xsl_rr_64_random_r`](../random.lm2#L659):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2003,10 +2005,10 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.pcg128_t` | — |
 
 ```c
 inline pcg128_t pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_128 * rng , pcg128_t bound )
@@ -2014,10 +2016,10 @@ inline pcg128_t pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_12
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L1494):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2032,9 +2034,9 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline pcg128_t pcg_oneseq_128_xsl_rr_rr_128_random_r ( struct pcg_state_128 * rng )
@@ -2042,10 +2044,10 @@ inline pcg128_t pcg_oneseq_128_xsl_rr_rr_128_random_r ( struct pcg_state_128 * r
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../random.lm2#L605):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2060,10 +2062,10 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `delta` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `delta` | `c.uint16_t` | — |
 
 ```c
 inline void pcg_oneseq_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
@@ -2071,10 +2073,10 @@ inline void pcg_oneseq_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_advance_r`](../random.lm2#L1662):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2089,10 +2091,10 @@ random\pcg_c\pcg_oneseq_16_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_oneseq_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -2100,10 +2102,10 @@ inline uint8_t pcg_oneseq_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng ,
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../random.lm2#L1720):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2118,9 +2120,9 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_oneseq_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
@@ -2130,10 +2132,10 @@ function генерации для RXS M
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_rxs_m_8_random_r`](../random.lm2#L737):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2146,10 +2148,10 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_oneseq_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_16 * rng , uint16_t bound )
@@ -2157,10 +2159,10 @@ inline uint16_t pcg_oneseq_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_16 * 
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L1640):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2175,9 +2177,9 @@ random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint16_t pcg_oneseq_16_rxs_m_xs_16_random_r ( struct pcg_state_16 * rng )
@@ -2185,10 +2187,10 @@ inline uint16_t pcg_oneseq_16_rxs_m_xs_16_random_r ( struct pcg_state_16 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../random.lm2#L707):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2203,10 +2205,10 @@ random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `initstate` | `c.uint16_t` | — |
 
 ```c
 inline void pcg_oneseq_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
@@ -2214,10 +2216,10 @@ inline void pcg_oneseq_16_srandom_r ( struct pcg_state_16 * rng , uint16_t inits
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_srandom_r`](../random.lm2#L1684):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2232,9 +2234,9 @@ random\pcg_c\pcg_oneseq_16_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline void pcg_oneseq_16_step_r ( struct pcg_state_16 * rng )
@@ -2242,10 +2244,10 @@ inline void pcg_oneseq_16_step_r ( struct pcg_state_16 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_step_r`](../random.lm2#L777):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_step_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_16_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2260,10 +2262,10 @@ random\pcg_c\pcg_oneseq_16_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -2271,10 +2273,10 @@ inline uint8_t pcg_oneseq_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng 
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1726):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2289,9 +2291,9 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
@@ -2301,10 +2303,10 @@ function генерации для XSH RR
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_xsh_rr_8_random_r`](../random.lm2#L743):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2317,10 +2319,10 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -2328,10 +2330,10 @@ inline uint8_t pcg_oneseq_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng 
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1732):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2346,9 +2348,9 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
@@ -2358,10 +2360,10 @@ function генерации для XSH RS
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_16_xsh_rs_8_random_r`](../random.lm2#L749):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2374,10 +2376,10 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `delta` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `delta` | `c.uint32_t` | — |
 
 ```c
 inline void pcg_oneseq_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
@@ -2385,10 +2387,10 @@ inline void pcg_oneseq_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_advance_r`](../random.lm2#L1844):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2403,10 +2405,10 @@ random\pcg_c\pcg_oneseq_32_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_oneseq_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -2414,10 +2416,10 @@ inline uint16_t pcg_oneseq_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../random.lm2#L1780):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2432,9 +2434,9 @@ random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_oneseq_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
@@ -2442,10 +2444,10 @@ inline uint16_t pcg_oneseq_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_rxs_m_16_random_r`](../random.lm2#L807):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2460,10 +2462,10 @@ random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_oneseq_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_32 * rng , uint32_t bound )
@@ -2471,10 +2473,10 @@ inline uint32_t pcg_oneseq_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_32 * 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1822):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2489,9 +2491,9 @@ random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint32_t pcg_oneseq_32_rxs_m_xs_32_random_r ( struct pcg_state_32 * rng )
@@ -2499,10 +2501,10 @@ inline uint32_t pcg_oneseq_32_rxs_m_xs_32_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../random.lm2#L841):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2517,10 +2519,10 @@ random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `initstate` | `c.uint32_t` | — |
 
 ```c
 inline void pcg_oneseq_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
@@ -2528,10 +2530,10 @@ inline void pcg_oneseq_32_srandom_r ( struct pcg_state_32 * rng , uint32_t inits
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_srandom_r`](../random.lm2#L1866):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2546,9 +2548,9 @@ random\pcg_c\pcg_oneseq_32_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline void pcg_oneseq_32_step_r ( struct pcg_state_32 * rng )
@@ -2556,10 +2558,10 @@ inline void pcg_oneseq_32_step_r ( struct pcg_state_32 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_step_r`](../random.lm2#L859):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_step_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_32_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2574,10 +2576,10 @@ random\pcg_c\pcg_oneseq_32_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_oneseq_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -2585,10 +2587,10 @@ inline uint16_t pcg_oneseq_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rn
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1786):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2603,9 +2605,9 @@ random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_oneseq_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
@@ -2613,10 +2615,10 @@ inline uint16_t pcg_oneseq_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_xsh_rr_16_random_r`](../random.lm2#L812):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2631,10 +2633,10 @@ random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_oneseq_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -2642,10 +2644,10 @@ inline uint16_t pcg_oneseq_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rn
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1792):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2660,9 +2662,9 @@ random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_oneseq_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
@@ -2670,10 +2672,10 @@ inline uint16_t pcg_oneseq_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_32_xsh_rs_16_random_r`](../random.lm2#L817):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2688,10 +2690,10 @@ random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `delta` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `delta` | `c.uint64_t` | — |
 
 ```c
 inline void pcg_oneseq_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
@@ -2699,10 +2701,10 @@ inline void pcg_oneseq_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_advance_r`](../random.lm2#L1996):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2717,10 +2719,10 @@ random\pcg_c\pcg_oneseq_64_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_oneseq_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -2728,10 +2730,10 @@ inline uint32_t pcg_oneseq_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../random.lm2#L1908):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2746,9 +2748,9 @@ random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_oneseq_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
@@ -2756,10 +2758,10 @@ inline uint32_t pcg_oneseq_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_rxs_m_32_random_r`](../random.lm2#L894):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2774,10 +2776,10 @@ random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_oneseq_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_64 * rng , uint64_t bound )
@@ -2785,10 +2787,10 @@ inline uint64_t pcg_oneseq_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_64 * 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1962):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2803,9 +2805,9 @@ random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint64_t pcg_oneseq_64_rxs_m_xs_64_random_r ( struct pcg_state_64 * rng )
@@ -2813,10 +2815,10 @@ inline uint64_t pcg_oneseq_64_rxs_m_xs_64_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../random.lm2#L939):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2831,10 +2833,10 @@ random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `initstate` | `c.uint64_t` | — |
 
 ```c
 inline void pcg_oneseq_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
@@ -2842,10 +2844,10 @@ inline void pcg_oneseq_64_srandom_r ( struct pcg_state_64 * rng , uint64_t inits
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_srandom_r`](../random.lm2#L2018):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2860,9 +2862,9 @@ random\pcg_c\pcg_oneseq_64_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline void pcg_oneseq_64_step_r ( struct pcg_state_64 * rng )
@@ -2870,10 +2872,10 @@ inline void pcg_oneseq_64_step_r ( struct pcg_state_64 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_step_r`](../random.lm2#L968):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_step_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_64_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2888,10 +2890,10 @@ random\pcg_c\pcg_oneseq_64_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_oneseq_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -2899,10 +2901,10 @@ inline uint32_t pcg_oneseq_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rn
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1914):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2917,9 +2919,9 @@ random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_oneseq_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
@@ -2927,10 +2929,10 @@ inline uint32_t pcg_oneseq_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_xsh_rr_32_random_r`](../random.lm2#L899):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2945,10 +2947,10 @@ random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_oneseq_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -2956,10 +2958,10 @@ inline uint32_t pcg_oneseq_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rn
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1920):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2974,9 +2976,9 @@ random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_oneseq_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
@@ -2984,10 +2986,10 @@ inline uint32_t pcg_oneseq_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_xsh_rs_32_random_r`](../random.lm2#L904):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3002,10 +3004,10 @@ random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_oneseq_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -3013,10 +3015,10 @@ inline uint32_t pcg_oneseq_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rn
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1926):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3031,9 +3033,9 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_oneseq_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
@@ -3043,10 +3045,10 @@ function генерации для XSL RR ( определены только д
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_xsl_rr_32_random_r`](../random.lm2#L910):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3059,10 +3061,10 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_64 * rng , uint64_t bound )
@@ -3070,10 +3072,10 @@ inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_64 *
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1968):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3088,9 +3090,9 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng )
@@ -3100,10 +3102,10 @@ function генерации для XSL RR RR ( определены только
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../random.lm2#L945):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3116,10 +3118,10 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
-| `delta` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `delta` | `c.uint8_t` | — |
 
 ```c
 inline void pcg_oneseq_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
@@ -3127,10 +3129,10 @@ inline void pcg_oneseq_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_8_advance_r`](../random.lm2#L2052):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3145,10 +3147,10 @@ random\pcg_c\pcg_oneseq_8_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_oneseq_8_rxs_m_xs_8_boundedrand_r ( struct pcg_state_8 * rng , uint8_t bound )
@@ -3156,10 +3158,10 @@ inline uint8_t pcg_oneseq_8_rxs_m_xs_8_boundedrand_r ( struct pcg_state_8 * rng 
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../random.lm2#L2036):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3174,9 +3176,9 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
 
 ```c
 inline uint8_t pcg_oneseq_8_rxs_m_xs_8_random_r ( struct pcg_state_8 * rng )
@@ -3186,10 +3188,10 @@ function генерации для RXS M XS (нет версий MCG, поско
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../random.lm2#L985):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3202,10 +3204,10 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `initstate` | `c.uint8_t` | — |
 
 ```c
 inline void pcg_oneseq_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
@@ -3215,10 +3217,10 @@ function для заполнения состояния RNG, по одной в�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_8_srandom_r`](../random.lm2#L2076):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3231,9 +3233,9 @@ random\pcg_c\pcg_oneseq_8_srandom_r(rng := input_rng; initstate := input_initsta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
 
 ```c
 inline void pcg_oneseq_8_step_r ( struct pcg_state_8 * rng )
@@ -3243,10 +3245,10 @@ function для развития базового LCG, по одной верс�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_oneseq_8_step_r`](../random.lm2#L1000):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_step_r(rng := input_rng)
+random\pcg_c\pcg_oneseq_8_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3259,9 +3261,9 @@ random\pcg_c\pcg_oneseq_8_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | Параметр исходного C-объявления. |
+| `state` | `c.pcg128_t` | — |
 
 ```c
 inline uint64_t pcg_output_rxs_m_128_64 ( pcg128_t state )
@@ -3269,10 +3271,10 @@ inline uint64_t pcg_output_rxs_m_128_64 ( pcg128_t state )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_128_64`](../random.lm2#L1248):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_128_64(state := input_state)
+random\pcg_c\pcg_output_rxs_m_128_64(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3287,9 +3289,9 @@ random\pcg_c\pcg_output_rxs_m_128_64(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint16_t` | — |
 
 ```c
 inline uint8_t pcg_output_rxs_m_16_8 ( uint16_t state )
@@ -3299,10 +3301,10 @@ RXS М
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_16_8`](../random.lm2#L1299):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_16_8(state := input_state)
+random\pcg_c\pcg_output_rxs_m_16_8(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3315,9 +3317,9 @@ random\pcg_c\pcg_output_rxs_m_16_8(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint32_t` | — |
 
 ```c
 inline uint16_t pcg_output_rxs_m_32_16 ( uint32_t state )
@@ -3325,10 +3327,10 @@ inline uint16_t pcg_output_rxs_m_32_16 ( uint32_t state )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_32_16`](../random.lm2#L1355):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_32_16(state := input_state)
+random\pcg_c\pcg_output_rxs_m_32_16(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3343,9 +3345,9 @@ random\pcg_c\pcg_output_rxs_m_32_16(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint64_t` | — |
 
 ```c
 inline uint32_t pcg_output_rxs_m_64_32 ( uint64_t state )
@@ -3353,10 +3355,10 @@ inline uint32_t pcg_output_rxs_m_64_32 ( uint64_t state )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_64_32`](../random.lm2#L1433):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_64_32(state := input_state)
+random\pcg_c\pcg_output_rxs_m_64_32(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3371,9 +3373,9 @@ random\pcg_c\pcg_output_rxs_m_64_32(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | Параметр исходного C-объявления. |
+| `state` | `c.pcg128_t` | — |
 
 ```c
 inline pcg128_t pcg_output_rxs_m_xs_128_128 ( pcg128_t state )
@@ -3381,10 +3383,10 @@ inline pcg128_t pcg_output_rxs_m_xs_128_128 ( pcg128_t state )
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_xs_128_128`](../random.lm2#L1219):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_128_128(state := input_state)
+random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3399,9 +3401,9 @@ random\pcg_c\pcg_output_rxs_m_xs_128_128(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_output_rxs_m_xs_16_16 ( uint16_t state )
@@ -3409,10 +3411,10 @@ inline uint16_t pcg_output_rxs_m_xs_16_16 ( uint16_t state )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_xs_16_16`](../random.lm2#L1273):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_16_16(state := input_state)
+random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3427,9 +3429,9 @@ random\pcg_c\pcg_output_rxs_m_xs_16_16(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_output_rxs_m_xs_32_32 ( uint32_t state )
@@ -3437,10 +3439,10 @@ inline uint32_t pcg_output_rxs_m_xs_32_32 ( uint32_t state )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_xs_32_32`](../random.lm2#L1330):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_32_32(state := input_state)
+random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3455,9 +3457,9 @@ random\pcg_c\pcg_output_rxs_m_xs_32_32(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_output_rxs_m_xs_64_64 ( uint64_t state )
@@ -3465,10 +3467,10 @@ inline uint64_t pcg_output_rxs_m_xs_64_64 ( uint64_t state )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_xs_64_64`](../random.lm2#L1402):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_64_64(state := input_state)
+random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3483,9 +3485,9 @@ random\pcg_c\pcg_output_rxs_m_xs_64_64(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint8_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_output_rxs_m_xs_8_8 ( uint8_t state )
@@ -3495,10 +3497,10 @@ RXS М XS
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_rxs_m_xs_8_8`](../random.lm2#L1460):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_8_8(state := input_state)
+random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3511,9 +3513,9 @@ random\pcg_c\pcg_output_rxs_m_xs_8_8(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | Параметр исходного C-объявления. |
+| `state` | `c.pcg128_t` | — |
 
 ```c
 inline uint64_t pcg_output_xsh_rr_128_64 ( pcg128_t state )
@@ -3521,10 +3523,10 @@ inline uint64_t pcg_output_xsh_rr_128_64 ( pcg128_t state )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsh_rr_128_64`](../random.lm2#L1253):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rr_128_64(state := input_state)
+random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3539,9 +3541,9 @@ random\pcg_c\pcg_output_xsh_rr_128_64(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint16_t` | — |
 
 ```c
 inline uint8_t pcg_output_xsh_rr_16_8 ( uint16_t state )
@@ -3551,10 +3553,10 @@ XSH RR
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsh_rr_16_8`](../random.lm2#L1305):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rr_16_8(state := input_state)
+random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3567,9 +3569,9 @@ random\pcg_c\pcg_output_xsh_rr_16_8(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint32_t` | — |
 
 ```c
 inline uint16_t pcg_output_xsh_rr_32_16 ( uint32_t state )
@@ -3577,10 +3579,10 @@ inline uint16_t pcg_output_xsh_rr_32_16 ( uint32_t state )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsh_rr_32_16`](../random.lm2#L1360):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rr_32_16(state := input_state)
+random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3595,9 +3597,9 @@ random\pcg_c\pcg_output_xsh_rr_32_16(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint64_t` | — |
 
 ```c
 inline uint32_t pcg_output_xsh_rr_64_32 ( uint64_t state )
@@ -3605,10 +3607,10 @@ inline uint32_t pcg_output_xsh_rr_64_32 ( uint64_t state )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsh_rr_64_32`](../random.lm2#L1438):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rr_64_32(state := input_state)
+random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3623,9 +3625,9 @@ random\pcg_c\pcg_output_xsh_rr_64_32(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | Параметр исходного C-объявления. |
+| `state` | `c.pcg128_t` | — |
 
 ```c
 inline uint64_t pcg_output_xsh_rs_128_64 ( pcg128_t state )
@@ -3633,10 +3635,10 @@ inline uint64_t pcg_output_xsh_rs_128_64 ( pcg128_t state )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsh_rs_128_64`](../random.lm2#L1258):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rs_128_64(state := input_state)
+random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3651,9 +3653,9 @@ random\pcg_c\pcg_output_xsh_rs_128_64(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint16_t` | — |
 
 ```c
 inline uint8_t pcg_output_xsh_rs_16_8 ( uint16_t state )
@@ -3663,10 +3665,10 @@ XSH RS
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsh_rs_16_8`](../random.lm2#L1311):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rs_16_8(state := input_state)
+random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3679,9 +3681,9 @@ random\pcg_c\pcg_output_xsh_rs_16_8(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint32_t` | — |
 
 ```c
 inline uint16_t pcg_output_xsh_rs_32_16 ( uint32_t state )
@@ -3689,10 +3691,10 @@ inline uint16_t pcg_output_xsh_rs_32_16 ( uint32_t state )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsh_rs_32_16`](../random.lm2#L1365):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rs_32_16(state := input_state)
+random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3707,9 +3709,9 @@ random\pcg_c\pcg_output_xsh_rs_32_16(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint64_t` | — |
 
 ```c
 inline uint32_t pcg_output_xsh_rs_64_32 ( uint64_t state )
@@ -3717,10 +3719,10 @@ inline uint32_t pcg_output_xsh_rs_64_32 ( uint64_t state )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsh_rs_64_32`](../random.lm2#L1443):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rs_64_32(state := input_state)
+random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3735,9 +3737,9 @@ random\pcg_c\pcg_output_xsh_rs_64_32(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | Параметр исходного C-объявления. |
+| `state` | `c.pcg128_t` | — |
 
 ```c
 inline uint64_t pcg_output_xsl_rr_128_64 ( pcg128_t state )
@@ -3745,10 +3747,10 @@ inline uint64_t pcg_output_xsl_rr_128_64 ( pcg128_t state )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsl_rr_128_64`](../random.lm2#L1263):**
 
 ```lm2
-random\pcg_c\pcg_output_xsl_rr_128_64(state := input_state)
+random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3763,9 +3765,9 @@ random\pcg_c\pcg_output_xsl_rr_128_64(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint64_t` | — |
 
 ```c
 inline uint32_t pcg_output_xsl_rr_64_32 ( uint64_t state )
@@ -3775,10 +3777,10 @@ XSL RR (определен только для >= bit 64)
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsl_rr_64_32`](../random.lm2#L1449):**
 
 ```lm2
-random\pcg_c\pcg_output_xsl_rr_64_32(state := input_state)
+random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3791,9 +3793,9 @@ random\pcg_c\pcg_output_xsl_rr_64_32(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | Параметр исходного C-объявления. |
+| `state` | `c.pcg128_t` | — |
 
 ```c
 inline pcg128_t pcg_output_xsl_rr_rr_128_128 ( pcg128_t state )
@@ -3801,10 +3803,10 @@ inline pcg128_t pcg_output_xsl_rr_rr_128_128 ( pcg128_t state )
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsl_rr_rr_128_128`](../random.lm2#L1224):**
 
 ```lm2
-random\pcg_c\pcg_output_xsl_rr_rr_128_128(state := input_state)
+random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3819,9 +3821,9 @@ random\pcg_c\pcg_output_xsl_rr_rr_128_128(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | Параметр исходного C-объявления. |
+| `state` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_output_xsl_rr_rr_64_64 ( uint64_t state )
@@ -3831,10 +3833,10 @@ XSL RR RR (определен только для >= bit 64)
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_output_xsl_rr_rr_64_64`](../random.lm2#L1408):**
 
 ```lm2
-random\pcg_c\pcg_output_xsl_rr_rr_64_64(state := input_state)
+random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3847,10 +3849,10 @@ random\pcg_c\pcg_output_xsl_rr_rr_64_64(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `pcg128_t` | Параметр исходного C-объявления. |
-| `rot` | `unsigned int` | Параметр исходного C-объявления. |
+| `value` | `c.pcg128_t` | — |
+| `rot` | `unsigned` | — |
 
 ```c
 inline pcg128_t pcg_rotr_128 ( pcg128_t value , unsigned int rot )
@@ -3858,10 +3860,10 @@ inline pcg128_t pcg_rotr_128 ( pcg128_t value , unsigned int rot )
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_rotr_128`](../random.lm2#L2389):**
 
 ```lm2
-random\pcg_c\pcg_rotr_128(value := input_value; rot := input_rot)
+random\pcg_c\pcg_rotr_128(input_value input_rot)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3876,10 +3878,10 @@ random\pcg_c\pcg_rotr_128(value := input_value; rot := input_rot)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint16_t` | Параметр исходного C-объявления. |
-| `rot` | `unsigned int` | Параметр исходного C-объявления. |
+| `value` | `c.uint16_t` | — |
+| `rot` | `unsigned` | — |
 
 ```c
 inline uint16_t pcg_rotr_16 ( uint16_t value , unsigned int rot )
@@ -3887,10 +3889,10 @@ inline uint16_t pcg_rotr_16 ( uint16_t value , unsigned int rot )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_rotr_16`](../random.lm2#L2401):**
 
 ```lm2
-random\pcg_c\pcg_rotr_16(value := input_value; rot := input_rot)
+random\pcg_c\pcg_rotr_16(input_value input_rot)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3905,10 +3907,10 @@ random\pcg_c\pcg_rotr_16(value := input_value; rot := input_rot)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint32_t` | Параметр исходного C-объявления. |
-| `rot` | `unsigned int` | Параметр исходного C-объявления. |
+| `value` | `c.uint32_t` | — |
+| `rot` | `unsigned` | — |
 
 ```c
 inline uint32_t pcg_rotr_32 ( uint32_t value , unsigned int rot )
@@ -3916,10 +3918,10 @@ inline uint32_t pcg_rotr_32 ( uint32_t value , unsigned int rot )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_rotr_32`](../random.lm2#L2413):**
 
 ```lm2
-random\pcg_c\pcg_rotr_32(value := input_value; rot := input_rot)
+random\pcg_c\pcg_rotr_32(input_value input_rot)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3934,10 +3936,10 @@ random\pcg_c\pcg_rotr_32(value := input_value; rot := input_rot)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
-| `rot` | `unsigned int` | Параметр исходного C-объявления. |
+| `value` | `c.uint64_t` | — |
+| `rot` | `unsigned` | — |
 
 ```c
 inline uint64_t pcg_rotr_64 ( uint64_t value , unsigned int rot )
@@ -3945,10 +3947,10 @@ inline uint64_t pcg_rotr_64 ( uint64_t value , unsigned int rot )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_rotr_64`](../random.lm2#L2425):**
 
 ```lm2
-random\pcg_c\pcg_rotr_64(value := input_value; rot := input_rot)
+random\pcg_c\pcg_rotr_64(input_value input_rot)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3963,10 +3965,10 @@ random\pcg_c\pcg_rotr_64(value := input_value; rot := input_rot)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint8_t` | Параметр исходного C-объявления. |
-| `rot` | `unsigned int` | Параметр исходного C-объявления. |
+| `value` | `c.uint8_t` | — |
+| `rot` | `unsigned` | — |
 
 ```c
 inline uint8_t pcg_rotr_8 ( uint8_t value , unsigned int rot )
@@ -3976,10 +3978,10 @@ inline uint8_t pcg_rotr_8 ( uint8_t value , unsigned int rot )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_rotr_8`](../random.lm2#L2438):**
 
 ```lm2
-random\pcg_c\pcg_rotr_8(value := input_value; rot := input_rot)
+random\pcg_c\pcg_rotr_8(input_value input_rot)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3992,10 +3994,10 @@ random\pcg_c\pcg_rotr_8(value := input_value; rot := input_rot)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
-| `delta` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `delta` | `c.pcg128_t` | — |
 
 ```c
 inline void pcg_setseq_128_advance_r ( struct pcg_state_setseq_128 * rng , pcg128_t delta )
@@ -4003,10 +4005,10 @@ inline void pcg_setseq_128_advance_r ( struct pcg_state_setseq_128 * rng , pcg12
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_advance_r`](../random.lm2#L2110):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4021,10 +4023,10 @@ random\pcg_c\pcg_setseq_128_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_setseq_128_rxs_m_64_boundedrand_r ( struct pcg_state_setseq_128 * rng , uint64_t bound )
@@ -4032,10 +4034,10 @@ inline uint64_t pcg_setseq_128_rxs_m_64_boundedrand_r ( struct pcg_state_setseq_
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../random.lm2#L2122):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4050,9 +4052,9 @@ random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
 
 ```c
 inline uint64_t pcg_setseq_128_rxs_m_64_random_r ( struct pcg_state_setseq_128 * rng )
@@ -4060,10 +4062,10 @@ inline uint64_t pcg_setseq_128_rxs_m_64_random_r ( struct pcg_state_setseq_128 *
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_rxs_m_64_random_r`](../random.lm2#L1029):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4078,10 +4080,10 @@ random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
-| `bound` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `bound` | `c.pcg128_t` | — |
 
 ```c
 inline pcg128_t pcg_setseq_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_setseq_128 * rng , pcg128_t bound )
@@ -4089,10 +4091,10 @@ inline pcg128_t pcg_setseq_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_set
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L2094):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4107,9 +4109,9 @@ random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
 
 ```c
 inline pcg128_t pcg_setseq_128_rxs_m_xs_128_random_r ( struct pcg_state_setseq_128 * rng )
@@ -4117,10 +4119,10 @@ inline pcg128_t pcg_setseq_128_rxs_m_xs_128_random_r ( struct pcg_state_setseq_1
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_rxs_m_xs_128_random_r`](../random.lm2#L1015):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4135,11 +4137,11 @@ random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
-| `initstate` | `pcg128_t` | Параметр исходного C-объявления. |
-| `initseq` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `initstate` | `c.pcg128_t` | — |
+| `initseq` | `c.pcg128_t` | — |
 
 ```c
 inline void pcg_setseq_128_srandom_r ( struct pcg_state_setseq_128 * rng , pcg128_t initstate , pcg128_t initseq )
@@ -4147,10 +4149,10 @@ inline void pcg_setseq_128_srandom_r ( struct pcg_state_setseq_128 * rng , pcg12
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_srandom_r`](../random.lm2#L2153):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4165,9 +4167,9 @@ random\pcg_c\pcg_setseq_128_srandom_r(rng := input_rng; initstate := input_inits
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
 
 ```c
 inline void pcg_setseq_128_step_r ( struct pcg_state_setseq_128 * rng )
@@ -4175,10 +4177,10 @@ inline void pcg_setseq_128_step_r ( struct pcg_state_setseq_128 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_step_r`](../random.lm2#L1052):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_step_r(rng := input_rng)
+random\pcg_c\pcg_setseq_128_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4193,10 +4195,10 @@ random\pcg_c\pcg_setseq_128_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_setseq_128_xsh_rr_64_boundedrand_r ( struct pcg_state_setseq_128 * rng , uint64_t bound )
@@ -4204,10 +4206,10 @@ inline uint64_t pcg_setseq_128_xsh_rr_64_boundedrand_r ( struct pcg_state_setseq
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../random.lm2#L2128):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4222,9 +4224,9 @@ random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
 
 ```c
 inline uint64_t pcg_setseq_128_xsh_rr_64_random_r ( struct pcg_state_setseq_128 * rng )
@@ -4232,10 +4234,10 @@ inline uint64_t pcg_setseq_128_xsh_rr_64_random_r ( struct pcg_state_setseq_128 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_xsh_rr_64_random_r`](../random.lm2#L1034):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4250,10 +4252,10 @@ random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_setseq_128_xsh_rs_64_boundedrand_r ( struct pcg_state_setseq_128 * rng , uint64_t bound )
@@ -4261,10 +4263,10 @@ inline uint64_t pcg_setseq_128_xsh_rs_64_boundedrand_r ( struct pcg_state_setseq
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../random.lm2#L2134):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4279,9 +4281,9 @@ random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
 
 ```c
 inline uint64_t pcg_setseq_128_xsh_rs_64_random_r ( struct pcg_state_setseq_128 * rng )
@@ -4289,10 +4291,10 @@ inline uint64_t pcg_setseq_128_xsh_rs_64_random_r ( struct pcg_state_setseq_128 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_xsh_rs_64_random_r`](../random.lm2#L1039):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4307,10 +4309,10 @@ random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_setseq_128_xsl_rr_64_boundedrand_r ( struct pcg_state_setseq_128 * rng , uint64_t bound )
@@ -4318,10 +4320,10 @@ inline uint64_t pcg_setseq_128_xsl_rr_64_boundedrand_r ( struct pcg_state_setseq
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../random.lm2#L2140):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4336,9 +4338,9 @@ random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
 
 ```c
 inline uint64_t pcg_setseq_128_xsl_rr_64_random_r ( struct pcg_state_setseq_128 * rng )
@@ -4346,10 +4348,10 @@ inline uint64_t pcg_setseq_128_xsl_rr_64_random_r ( struct pcg_state_setseq_128 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_xsl_rr_64_random_r`](../random.lm2#L1044):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4364,10 +4366,10 @@ random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
-| `bound` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `bound` | `c.pcg128_t` | — |
 
 ```c
 inline pcg128_t pcg_setseq_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_setseq_128 * rng , pcg128_t bound )
@@ -4375,10 +4377,10 @@ inline pcg128_t pcg_setseq_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_se
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L2100):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4393,9 +4395,9 @@ random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
 
 ```c
 inline pcg128_t pcg_setseq_128_xsl_rr_rr_128_random_r ( struct pcg_state_setseq_128 * rng )
@@ -4403,10 +4405,10 @@ inline pcg128_t pcg_setseq_128_xsl_rr_rr_128_random_r ( struct pcg_state_setseq_
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../random.lm2#L1020):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4421,10 +4423,10 @@ random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
-| `delta` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `delta` | `c.uint16_t` | — |
 
 ```c
 inline void pcg_setseq_16_advance_r ( struct pcg_state_setseq_16 * rng , uint16_t delta )
@@ -4432,10 +4434,10 @@ inline void pcg_setseq_16_advance_r ( struct pcg_state_setseq_16 * rng , uint16_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_advance_r`](../random.lm2#L2188):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4450,10 +4452,10 @@ random\pcg_c\pcg_setseq_16_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_setseq_16_rxs_m_8_boundedrand_r ( struct pcg_state_setseq_16 * rng , uint8_t bound )
@@ -4461,10 +4463,10 @@ inline uint8_t pcg_setseq_16_rxs_m_8_boundedrand_r ( struct pcg_state_setseq_16 
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../random.lm2#L2200):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4479,9 +4481,9 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
 
 ```c
 inline uint8_t pcg_setseq_16_rxs_m_8_random_r ( struct pcg_state_setseq_16 * rng )
@@ -4489,10 +4491,10 @@ inline uint8_t pcg_setseq_16_rxs_m_8_random_r ( struct pcg_state_setseq_16 * rng
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_rxs_m_8_random_r`](../random.lm2#L1071):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4507,10 +4509,10 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_setseq_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_setseq_16 * rng , uint16_t bound )
@@ -4518,10 +4520,10 @@ inline uint16_t pcg_setseq_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_setse
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L2178):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4536,9 +4538,9 @@ random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
 
 ```c
 inline uint16_t pcg_setseq_16_rxs_m_xs_16_random_r ( struct pcg_state_setseq_16 * rng )
@@ -4546,10 +4548,10 @@ inline uint16_t pcg_setseq_16_rxs_m_xs_16_random_r ( struct pcg_state_setseq_16 
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_rxs_m_xs_16_random_r`](../random.lm2#L1062):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4564,11 +4566,11 @@ random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint16_t` | Параметр исходного C-объявления. |
-| `initseq` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `initstate` | `c.uint16_t` | — |
+| `initseq` | `c.uint16_t` | — |
 
 ```c
 inline void pcg_setseq_16_srandom_r ( struct pcg_state_setseq_16 * rng , uint16_t initstate , uint16_t initseq )
@@ -4576,10 +4578,10 @@ inline void pcg_setseq_16_srandom_r ( struct pcg_state_setseq_16 * rng , uint16_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_srandom_r`](../random.lm2#L2166):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4594,9 +4596,9 @@ random\pcg_c\pcg_setseq_16_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
 
 ```c
 inline void pcg_setseq_16_step_r ( struct pcg_state_setseq_16 * rng )
@@ -4604,10 +4606,10 @@ inline void pcg_setseq_16_step_r ( struct pcg_state_setseq_16 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_step_r`](../random.lm2#L1089):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_step_r(rng := input_rng)
+random\pcg_c\pcg_setseq_16_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4622,10 +4624,10 @@ random\pcg_c\pcg_setseq_16_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_setseq_16_xsh_rr_8_boundedrand_r ( struct pcg_state_setseq_16 * rng , uint8_t bound )
@@ -4633,10 +4635,10 @@ inline uint8_t pcg_setseq_16_xsh_rr_8_boundedrand_r ( struct pcg_state_setseq_16
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../random.lm2#L2206):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4651,9 +4653,9 @@ random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
 
 ```c
 inline uint8_t pcg_setseq_16_xsh_rr_8_random_r ( struct pcg_state_setseq_16 * rng )
@@ -4661,10 +4663,10 @@ inline uint8_t pcg_setseq_16_xsh_rr_8_random_r ( struct pcg_state_setseq_16 * rn
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_xsh_rr_8_random_r`](../random.lm2#L1076):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4679,10 +4681,10 @@ random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_setseq_16_xsh_rs_8_boundedrand_r ( struct pcg_state_setseq_16 * rng , uint8_t bound )
@@ -4690,10 +4692,10 @@ inline uint8_t pcg_setseq_16_xsh_rs_8_boundedrand_r ( struct pcg_state_setseq_16
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../random.lm2#L2212):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4708,9 +4710,9 @@ random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
 
 ```c
 inline uint8_t pcg_setseq_16_xsh_rs_8_random_r ( struct pcg_state_setseq_16 * rng )
@@ -4718,10 +4720,10 @@ inline uint8_t pcg_setseq_16_xsh_rs_8_random_r ( struct pcg_state_setseq_16 * rn
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_16_xsh_rs_8_random_r`](../random.lm2#L1081):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4736,10 +4738,10 @@ random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
-| `delta` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `delta` | `c.uint32_t` | — |
 
 ```c
 inline void pcg_setseq_32_advance_r ( struct pcg_state_setseq_32 * rng , uint32_t delta )
@@ -4747,10 +4749,10 @@ inline void pcg_setseq_32_advance_r ( struct pcg_state_setseq_32 * rng , uint32_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_advance_r`](../random.lm2#L2258):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4765,10 +4767,10 @@ random\pcg_c\pcg_setseq_32_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_setseq_32_rxs_m_16_boundedrand_r ( struct pcg_state_setseq_32 * rng , uint16_t bound )
@@ -4776,10 +4778,10 @@ inline uint16_t pcg_setseq_32_rxs_m_16_boundedrand_r ( struct pcg_state_setseq_3
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../random.lm2#L2224):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4794,9 +4796,9 @@ random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
 
 ```c
 inline uint16_t pcg_setseq_32_rxs_m_16_random_r ( struct pcg_state_setseq_32 * rng )
@@ -4804,10 +4806,10 @@ inline uint16_t pcg_setseq_32_rxs_m_16_random_r ( struct pcg_state_setseq_32 * r
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_rxs_m_16_random_r`](../random.lm2#L1099):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4822,10 +4824,10 @@ random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_setseq_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_setseq_32 * rng , uint32_t bound )
@@ -4833,10 +4835,10 @@ inline uint32_t pcg_setseq_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_setse
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L2248):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4851,9 +4853,9 @@ random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
 
 ```c
 inline uint32_t pcg_setseq_32_rxs_m_xs_32_random_r ( struct pcg_state_setseq_32 * rng )
@@ -4861,10 +4863,10 @@ inline uint32_t pcg_setseq_32_rxs_m_xs_32_random_r ( struct pcg_state_setseq_32 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_rxs_m_xs_32_random_r`](../random.lm2#L1118):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4879,11 +4881,11 @@ random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint32_t` | Параметр исходного C-объявления. |
-| `initseq` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `initstate` | `c.uint32_t` | — |
+| `initseq` | `c.uint32_t` | — |
 
 ```c
 inline void pcg_setseq_32_srandom_r ( struct pcg_state_setseq_32 * rng , uint32_t initstate , uint32_t initseq )
@@ -4891,10 +4893,10 @@ inline void pcg_setseq_32_srandom_r ( struct pcg_state_setseq_32 * rng , uint32_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_srandom_r`](../random.lm2#L2271):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4909,9 +4911,9 @@ random\pcg_c\pcg_setseq_32_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
 
 ```c
 inline void pcg_setseq_32_step_r ( struct pcg_state_setseq_32 * rng )
@@ -4919,10 +4921,10 @@ inline void pcg_setseq_32_step_r ( struct pcg_state_setseq_32 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_step_r`](../random.lm2#L1126):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_step_r(rng := input_rng)
+random\pcg_c\pcg_setseq_32_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4937,10 +4939,10 @@ random\pcg_c\pcg_setseq_32_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_setseq_32_xsh_rr_16_boundedrand_r ( struct pcg_state_setseq_32 * rng , uint16_t bound )
@@ -4948,10 +4950,10 @@ inline uint16_t pcg_setseq_32_xsh_rr_16_boundedrand_r ( struct pcg_state_setseq_
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../random.lm2#L2230):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4966,9 +4968,9 @@ random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
 
 ```c
 inline uint16_t pcg_setseq_32_xsh_rr_16_random_r ( struct pcg_state_setseq_32 * rng )
@@ -4976,10 +4978,10 @@ inline uint16_t pcg_setseq_32_xsh_rr_16_random_r ( struct pcg_state_setseq_32 * 
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_xsh_rr_16_random_r`](../random.lm2#L1104):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4994,10 +4996,10 @@ random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_setseq_32_xsh_rs_16_boundedrand_r ( struct pcg_state_setseq_32 * rng , uint16_t bound )
@@ -5005,10 +5007,10 @@ inline uint16_t pcg_setseq_32_xsh_rs_16_boundedrand_r ( struct pcg_state_setseq_
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../random.lm2#L2236):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5023,9 +5025,9 @@ random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
 
 ```c
 inline uint16_t pcg_setseq_32_xsh_rs_16_random_r ( struct pcg_state_setseq_32 * rng )
@@ -5033,10 +5035,10 @@ inline uint16_t pcg_setseq_32_xsh_rs_16_random_r ( struct pcg_state_setseq_32 * 
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_32_xsh_rs_16_random_r`](../random.lm2#L1109):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5051,10 +5053,10 @@ random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
-| `delta` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `delta` | `c.uint64_t` | — |
 
 ```c
 inline void pcg_setseq_64_advance_r ( struct pcg_state_setseq_64 * rng , uint64_t delta )
@@ -5062,10 +5064,10 @@ inline void pcg_setseq_64_advance_r ( struct pcg_state_setseq_64 * rng , uint64_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_advance_r`](../random.lm2#L2329):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5080,10 +5082,10 @@ random\pcg_c\pcg_setseq_64_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_setseq_64_rxs_m_32_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint32_t bound )
@@ -5091,10 +5093,10 @@ inline uint32_t pcg_setseq_64_rxs_m_32_boundedrand_r ( struct pcg_state_setseq_6
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../random.lm2#L2283):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5109,9 +5111,9 @@ random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
 
 ```c
 inline uint32_t pcg_setseq_64_rxs_m_32_random_r ( struct pcg_state_setseq_64 * rng )
@@ -5119,10 +5121,10 @@ inline uint32_t pcg_setseq_64_rxs_m_32_random_r ( struct pcg_state_setseq_64 * r
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_rxs_m_32_random_r`](../random.lm2#L1136):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5137,10 +5139,10 @@ random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_setseq_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint64_t bound )
@@ -5148,10 +5150,10 @@ inline uint64_t pcg_setseq_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_setse
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L2313):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5166,9 +5168,9 @@ random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
 
 ```c
 inline uint64_t pcg_setseq_64_rxs_m_xs_64_random_r ( struct pcg_state_setseq_64 * rng )
@@ -5176,10 +5178,10 @@ inline uint64_t pcg_setseq_64_rxs_m_xs_64_random_r ( struct pcg_state_setseq_64 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_rxs_m_xs_64_random_r`](../random.lm2#L1160):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5194,11 +5196,11 @@ random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint64_t` | Параметр исходного C-объявления. |
-| `initseq` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `initstate` | `c.uint64_t` | — |
+| `initseq` | `c.uint64_t` | — |
 
 ```c
 inline void pcg_setseq_64_srandom_r ( struct pcg_state_setseq_64 * rng , uint64_t initstate , uint64_t initseq )
@@ -5206,10 +5208,10 @@ inline void pcg_setseq_64_srandom_r ( struct pcg_state_setseq_64 * rng , uint64_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_srandom_r`](../random.lm2#L2342):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5224,9 +5226,9 @@ random\pcg_c\pcg_setseq_64_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
 
 ```c
 inline void pcg_setseq_64_step_r ( struct pcg_state_setseq_64 * rng )
@@ -5234,10 +5236,10 @@ inline void pcg_setseq_64_step_r ( struct pcg_state_setseq_64 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_step_r`](../random.lm2#L1173):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_step_r(rng := input_rng)
+random\pcg_c\pcg_setseq_64_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5252,10 +5254,10 @@ random\pcg_c\pcg_setseq_64_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_setseq_64_xsh_rr_32_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint32_t bound )
@@ -5263,10 +5265,10 @@ inline uint32_t pcg_setseq_64_xsh_rr_32_boundedrand_r ( struct pcg_state_setseq_
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../random.lm2#L2289):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5281,9 +5283,9 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
 
 ```c
 inline uint32_t pcg_setseq_64_xsh_rr_32_random_r ( struct pcg_state_setseq_64 * rng )
@@ -5291,10 +5293,10 @@ inline uint32_t pcg_setseq_64_xsh_rr_32_random_r ( struct pcg_state_setseq_64 * 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_xsh_rr_32_random_r`](../random.lm2#L1141):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5309,10 +5311,10 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_setseq_64_xsh_rs_32_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint32_t bound )
@@ -5320,10 +5322,10 @@ inline uint32_t pcg_setseq_64_xsh_rs_32_boundedrand_r ( struct pcg_state_setseq_
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../random.lm2#L2295):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5338,9 +5340,9 @@ random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
 
 ```c
 inline uint32_t pcg_setseq_64_xsh_rs_32_random_r ( struct pcg_state_setseq_64 * rng )
@@ -5348,10 +5350,10 @@ inline uint32_t pcg_setseq_64_xsh_rs_32_random_r ( struct pcg_state_setseq_64 * 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_xsh_rs_32_random_r`](../random.lm2#L1146):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5366,10 +5368,10 @@ random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_setseq_64_xsl_rr_32_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint32_t bound )
@@ -5377,10 +5379,10 @@ inline uint32_t pcg_setseq_64_xsl_rr_32_boundedrand_r ( struct pcg_state_setseq_
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../random.lm2#L2301):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5395,9 +5397,9 @@ random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
 
 ```c
 inline uint32_t pcg_setseq_64_xsl_rr_32_random_r ( struct pcg_state_setseq_64 * rng )
@@ -5405,10 +5407,10 @@ inline uint32_t pcg_setseq_64_xsl_rr_32_random_r ( struct pcg_state_setseq_64 * 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_xsl_rr_32_random_r`](../random.lm2#L1151):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5423,10 +5425,10 @@ random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_setseq_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint64_t bound )
@@ -5434,10 +5436,10 @@ inline uint64_t pcg_setseq_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_sets
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L2319):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5452,9 +5454,9 @@ random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
 
 ```c
 inline uint64_t pcg_setseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_setseq_64 * rng )
@@ -5462,10 +5464,10 @@ inline uint64_t pcg_setseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_setseq_64
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../random.lm2#L1165):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5480,10 +5482,10 @@ random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_8 *` | Параметр исходного C-объявления. |
-| `delta` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
+| `delta` | `c.uint8_t` | — |
 
 ```c
 inline void pcg_setseq_8_advance_r ( struct pcg_state_setseq_8 * rng , uint8_t delta )
@@ -5491,10 +5493,10 @@ inline void pcg_setseq_8_advance_r ( struct pcg_state_setseq_8 * rng , uint8_t d
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_8_advance_r`](../random.lm2#L2364):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5509,10 +5511,10 @@ random\pcg_c\pcg_setseq_8_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_8 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_setseq_8_rxs_m_xs_8_boundedrand_r ( struct pcg_state_setseq_8 * rng , uint8_t bound )
@@ -5520,10 +5522,10 @@ inline uint8_t pcg_setseq_8_rxs_m_xs_8_boundedrand_r ( struct pcg_state_setseq_8
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../random.lm2#L2354):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5538,9 +5540,9 @@ random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_8 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
 
 ```c
 inline uint8_t pcg_setseq_8_rxs_m_xs_8_random_r ( struct pcg_state_setseq_8 * rng )
@@ -5548,10 +5550,10 @@ inline uint8_t pcg_setseq_8_rxs_m_xs_8_random_r ( struct pcg_state_setseq_8 * rn
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_8_rxs_m_xs_8_random_r`](../random.lm2#L1183):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(rng := input_rng)
+random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5566,11 +5568,11 @@ random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_8 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint8_t` | Параметр исходного C-объявления. |
-| `initseq` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
+| `initstate` | `c.uint8_t` | — |
+| `initseq` | `c.uint8_t` | — |
 
 ```c
 inline void pcg_setseq_8_srandom_r ( struct pcg_state_setseq_8 * rng , uint8_t initstate , uint8_t initseq )
@@ -5578,10 +5580,10 @@ inline void pcg_setseq_8_srandom_r ( struct pcg_state_setseq_8 * rng , uint8_t i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_8_srandom_r`](../random.lm2#L2377):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5596,9 +5598,9 @@ random\pcg_c\pcg_setseq_8_srandom_r(rng := input_rng; initstate := input_initsta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_setseq_8 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
 
 ```c
 inline void pcg_setseq_8_step_r ( struct pcg_state_setseq_8 * rng )
@@ -5606,10 +5608,10 @@ inline void pcg_setseq_8_step_r ( struct pcg_state_setseq_8 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_setseq_8_step_r`](../random.lm2#L1191):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_step_r(rng := input_rng)
+random\pcg_c\pcg_setseq_8_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5624,10 +5626,10 @@ random\pcg_c\pcg_setseq_8_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `delta` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `delta` | `c.pcg128_t` | — |
 
 ```c
 inline void pcg_unique_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
@@ -5635,10 +5637,10 @@ inline void pcg_unique_128_advance_r ( struct pcg_state_128 * rng , pcg128_t del
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_advance_r`](../random.lm2#L1528):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5653,10 +5655,10 @@ random\pcg_c\pcg_unique_128_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_unique_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -5664,10 +5666,10 @@ inline uint64_t pcg_unique_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * r
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_rxs_m_64_boundedrand_r`](../random.lm2#L1610):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5682,9 +5684,9 @@ random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_unique_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
@@ -5692,10 +5694,10 @@ inline uint64_t pcg_unique_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_rxs_m_64_random_r`](../random.lm2#L664):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_rxs_m_64_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5710,10 +5712,10 @@ random\pcg_c\pcg_unique_128_rxs_m_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.pcg128_t` | — |
 
 ```c
 inline pcg128_t pcg_unique_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_128 * rng , pcg128_t bound )
@@ -5721,10 +5723,10 @@ inline pcg128_t pcg_unique_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_128
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L1500):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5739,9 +5741,9 @@ random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline pcg128_t pcg_unique_128_rxs_m_xs_128_random_r ( struct pcg_state_128 * rng )
@@ -5749,10 +5751,10 @@ inline pcg128_t pcg_unique_128_rxs_m_xs_128_random_r ( struct pcg_state_128 * rn
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_rxs_m_xs_128_random_r`](../random.lm2#L610):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5767,10 +5769,10 @@ random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `initstate` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `initstate` | `c.pcg128_t` | — |
 
 ```c
 inline void pcg_unique_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
@@ -5778,10 +5780,10 @@ inline void pcg_unique_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t ini
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_srandom_r`](../random.lm2#L1550):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5796,9 +5798,9 @@ random\pcg_c\pcg_unique_128_srandom_r(rng := input_rng; initstate := input_inits
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline void pcg_unique_128_step_r ( struct pcg_state_128 * rng )
@@ -5806,10 +5808,10 @@ inline void pcg_unique_128_step_r ( struct pcg_state_128 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_step_r`](../random.lm2#L697):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_step_r(rng := input_rng)
+random\pcg_c\pcg_unique_128_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5824,10 +5826,10 @@ random\pcg_c\pcg_unique_128_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_unique_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -5835,10 +5837,10 @@ inline uint64_t pcg_unique_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../random.lm2#L1616):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5853,9 +5855,9 @@ random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_unique_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
@@ -5863,10 +5865,10 @@ inline uint64_t pcg_unique_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_xsh_rr_64_random_r`](../random.lm2#L669):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5881,10 +5883,10 @@ random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_unique_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -5892,10 +5894,10 @@ inline uint64_t pcg_unique_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../random.lm2#L1622):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5910,9 +5912,9 @@ random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_unique_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
@@ -5920,10 +5922,10 @@ inline uint64_t pcg_unique_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_xsh_rs_64_random_r`](../random.lm2#L674):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5938,10 +5940,10 @@ random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_unique_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
@@ -5949,10 +5951,10 @@ inline uint64_t pcg_unique_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../random.lm2#L1628):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5967,9 +5969,9 @@ random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline uint64_t pcg_unique_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
@@ -5977,10 +5979,10 @@ inline uint64_t pcg_unique_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_xsl_rr_64_random_r`](../random.lm2#L679):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5995,10 +5997,10 @@ random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
-| `bound` | `pcg128_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `bound` | `c.pcg128_t` | — |
 
 ```c
 inline pcg128_t pcg_unique_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_128 * rng , pcg128_t bound )
@@ -6006,10 +6008,10 @@ inline pcg128_t pcg_unique_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_12
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L1506):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6024,9 +6026,9 @@ random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_128 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
 
 ```c
 inline pcg128_t pcg_unique_128_xsl_rr_rr_128_random_r ( struct pcg_state_128 * rng )
@@ -6034,10 +6036,10 @@ inline pcg128_t pcg_unique_128_xsl_rr_rr_128_random_r ( struct pcg_state_128 * r
 
 **Native result:** `pcg128_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_128_xsl_rr_rr_128_random_r`](../random.lm2#L615):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6052,10 +6054,10 @@ random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `delta` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `delta` | `c.uint16_t` | — |
 
 ```c
 inline void pcg_unique_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
@@ -6063,10 +6065,10 @@ inline void pcg_unique_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_advance_r`](../random.lm2#L1668):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6081,10 +6083,10 @@ random\pcg_c\pcg_unique_16_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_unique_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -6092,10 +6094,10 @@ inline uint8_t pcg_unique_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng ,
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_rxs_m_8_boundedrand_r`](../random.lm2#L1738):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6110,9 +6112,9 @@ random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_unique_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
@@ -6120,10 +6122,10 @@ inline uint8_t pcg_unique_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_rxs_m_8_random_r`](../random.lm2#L754):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6138,10 +6140,10 @@ random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_unique_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_16 * rng , uint16_t bound )
@@ -6149,10 +6151,10 @@ inline uint16_t pcg_unique_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_16 * 
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L1646):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6167,9 +6169,9 @@ random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint16_t pcg_unique_16_rxs_m_xs_16_random_r ( struct pcg_state_16 * rng )
@@ -6177,10 +6179,10 @@ inline uint16_t pcg_unique_16_rxs_m_xs_16_random_r ( struct pcg_state_16 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_rxs_m_xs_16_random_r`](../random.lm2#L712):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6195,10 +6197,10 @@ random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `initstate` | `c.uint16_t` | — |
 
 ```c
 inline void pcg_unique_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
@@ -6206,10 +6208,10 @@ inline void pcg_unique_16_srandom_r ( struct pcg_state_16 * rng , uint16_t inits
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_srandom_r`](../random.lm2#L1690):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6224,9 +6226,9 @@ random\pcg_c\pcg_unique_16_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline void pcg_unique_16_step_r ( struct pcg_state_16 * rng )
@@ -6234,10 +6236,10 @@ inline void pcg_unique_16_step_r ( struct pcg_state_16 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_step_r`](../random.lm2#L782):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_step_r(rng := input_rng)
+random\pcg_c\pcg_unique_16_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6252,10 +6254,10 @@ random\pcg_c\pcg_unique_16_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_unique_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -6263,10 +6265,10 @@ inline uint8_t pcg_unique_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng 
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1744):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6281,9 +6283,9 @@ random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_unique_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
@@ -6291,10 +6293,10 @@ inline uint8_t pcg_unique_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_xsh_rr_8_random_r`](../random.lm2#L759):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6309,10 +6311,10 @@ random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
-| `bound` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `bound` | `c.uint8_t` | — |
 
 ```c
 inline uint8_t pcg_unique_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
@@ -6320,10 +6322,10 @@ inline uint8_t pcg_unique_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng 
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1750):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6338,9 +6340,9 @@ random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_16 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
 
 ```c
 inline uint8_t pcg_unique_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
@@ -6348,10 +6350,10 @@ inline uint8_t pcg_unique_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_16_xsh_rs_8_random_r`](../random.lm2#L764):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6366,10 +6368,10 @@ random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `delta` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `delta` | `c.uint32_t` | — |
 
 ```c
 inline void pcg_unique_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
@@ -6377,10 +6379,10 @@ inline void pcg_unique_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_advance_r`](../random.lm2#L1850):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6395,10 +6397,10 @@ random\pcg_c\pcg_unique_32_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_unique_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -6406,10 +6408,10 @@ inline uint16_t pcg_unique_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_rxs_m_16_boundedrand_r`](../random.lm2#L1798):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6424,9 +6426,9 @@ random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_unique_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
@@ -6434,10 +6436,10 @@ inline uint16_t pcg_unique_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_rxs_m_16_random_r`](../random.lm2#L822):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_rxs_m_16_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6452,10 +6454,10 @@ random\pcg_c\pcg_unique_32_rxs_m_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_unique_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_32 * rng , uint32_t bound )
@@ -6463,10 +6465,10 @@ inline uint32_t pcg_unique_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_32 * 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1828):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6481,9 +6483,9 @@ random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint32_t pcg_unique_32_rxs_m_xs_32_random_r ( struct pcg_state_32 * rng )
@@ -6491,10 +6493,10 @@ inline uint32_t pcg_unique_32_rxs_m_xs_32_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_rxs_m_xs_32_random_r`](../random.lm2#L846):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6509,10 +6511,10 @@ random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `initstate` | `c.uint32_t` | — |
 
 ```c
 inline void pcg_unique_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
@@ -6520,10 +6522,10 @@ inline void pcg_unique_32_srandom_r ( struct pcg_state_32 * rng , uint32_t inits
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_srandom_r`](../random.lm2#L1872):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6538,9 +6540,9 @@ random\pcg_c\pcg_unique_32_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline void pcg_unique_32_step_r ( struct pcg_state_32 * rng )
@@ -6548,10 +6550,10 @@ inline void pcg_unique_32_step_r ( struct pcg_state_32 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_step_r`](../random.lm2#L864):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_step_r(rng := input_rng)
+random\pcg_c\pcg_unique_32_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6566,10 +6568,10 @@ random\pcg_c\pcg_unique_32_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_unique_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -6577,10 +6579,10 @@ inline uint16_t pcg_unique_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rn
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1804):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6595,9 +6597,9 @@ random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_unique_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
@@ -6605,10 +6607,10 @@ inline uint16_t pcg_unique_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_xsh_rr_16_random_r`](../random.lm2#L827):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6623,10 +6625,10 @@ random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
-| `bound` | `uint16_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `bound` | `c.uint16_t` | — |
 
 ```c
 inline uint16_t pcg_unique_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
@@ -6634,10 +6636,10 @@ inline uint16_t pcg_unique_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rn
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1810):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6652,9 +6654,9 @@ random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_32 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
 
 ```c
 inline uint16_t pcg_unique_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
@@ -6662,10 +6664,10 @@ inline uint16_t pcg_unique_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_32_xsh_rs_16_random_r`](../random.lm2#L832):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6680,10 +6682,10 @@ random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `delta` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `delta` | `c.uint64_t` | — |
 
 ```c
 inline void pcg_unique_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
@@ -6691,10 +6693,10 @@ inline void pcg_unique_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_advance_r`](../random.lm2#L2002):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6709,10 +6711,10 @@ random\pcg_c\pcg_unique_64_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_unique_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -6720,10 +6722,10 @@ inline uint32_t pcg_unique_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_rxs_m_32_boundedrand_r`](../random.lm2#L1932):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6738,9 +6740,9 @@ random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_unique_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
@@ -6748,10 +6750,10 @@ inline uint32_t pcg_unique_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_rxs_m_32_random_r`](../random.lm2#L915):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_rxs_m_32_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6766,10 +6768,10 @@ random\pcg_c\pcg_unique_64_rxs_m_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_unique_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_64 * rng , uint64_t bound )
@@ -6777,10 +6779,10 @@ inline uint64_t pcg_unique_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_64 * 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1974):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6795,9 +6797,9 @@ random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint64_t pcg_unique_64_rxs_m_xs_64_random_r ( struct pcg_state_64 * rng )
@@ -6805,10 +6807,10 @@ inline uint64_t pcg_unique_64_rxs_m_xs_64_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_rxs_m_xs_64_random_r`](../random.lm2#L950):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6823,10 +6825,10 @@ random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `initstate` | `c.uint64_t` | — |
 
 ```c
 inline void pcg_unique_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
@@ -6834,10 +6836,10 @@ inline void pcg_unique_64_srandom_r ( struct pcg_state_64 * rng , uint64_t inits
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_srandom_r`](../random.lm2#L2024):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6852,9 +6854,9 @@ random\pcg_c\pcg_unique_64_srandom_r(rng := input_rng; initstate := input_initst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline void pcg_unique_64_step_r ( struct pcg_state_64 * rng )
@@ -6862,10 +6864,10 @@ inline void pcg_unique_64_step_r ( struct pcg_state_64 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_step_r`](../random.lm2#L973):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_step_r(rng := input_rng)
+random\pcg_c\pcg_unique_64_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6880,10 +6882,10 @@ random\pcg_c\pcg_unique_64_step_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_unique_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -6891,10 +6893,10 @@ inline uint32_t pcg_unique_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rn
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1938):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6909,9 +6911,9 @@ random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_unique_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
@@ -6919,10 +6921,10 @@ inline uint32_t pcg_unique_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_xsh_rr_32_random_r`](../random.lm2#L920):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6937,10 +6939,10 @@ random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_unique_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -6948,10 +6950,10 @@ inline uint32_t pcg_unique_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rn
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1944):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6966,9 +6968,9 @@ random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_unique_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
@@ -6976,10 +6978,10 @@ inline uint32_t pcg_unique_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_xsh_rs_32_random_r`](../random.lm2#L925):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6994,10 +6996,10 @@ random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint32_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint32_t` | — |
 
 ```c
 inline uint32_t pcg_unique_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
@@ -7005,10 +7007,10 @@ inline uint32_t pcg_unique_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rn
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1950):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7023,9 +7025,9 @@ random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint32_t pcg_unique_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
@@ -7033,10 +7035,10 @@ inline uint32_t pcg_unique_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_xsl_rr_32_random_r`](../random.lm2#L930):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7051,10 +7053,10 @@ random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
-| `bound` | `uint64_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `bound` | `c.uint64_t` | — |
 
 ```c
 inline uint64_t pcg_unique_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_64 * rng , uint64_t bound )
@@ -7062,10 +7064,10 @@ inline uint64_t pcg_unique_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_64 *
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1980):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7080,9 +7082,9 @@ random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_64 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
 
 ```c
 inline uint64_t pcg_unique_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng )
@@ -7090,10 +7092,10 @@ inline uint64_t pcg_unique_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_64_xsl_rr_rr_64_random_r`](../random.lm2#L955):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(rng := input_rng)
+random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7108,10 +7110,10 @@ random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(rng := input_rng)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
-| `delta` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `delta` | `c.uint8_t` | — |
 
 ```c
 inline void pcg_unique_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
@@ -7119,10 +7121,10 @@ inline void pcg_unique_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_8_advance_r`](../random.lm2#L2058):**
 
 ```lm2
-random\pcg_c\pcg_unique_8_advance_r(rng := input_rng; delta := input_delta)
+random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7137,10 +7139,10 @@ random\pcg_c\pcg_unique_8_advance_r(rng := input_rng; delta := input_delta)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
-| `initstate` | `uint8_t` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `initstate` | `c.uint8_t` | — |
 
 ```c
 inline void pcg_unique_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
@@ -7148,10 +7150,10 @@ inline void pcg_unique_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstat
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_8_srandom_r`](../random.lm2#L2082):**
 
 ```lm2
-random\pcg_c\pcg_unique_8_srandom_r(rng := input_rng; initstate := input_initstate)
+random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7166,9 +7168,9 @@ random\pcg_c\pcg_unique_8_srandom_r(rng := input_rng; initstate := input_initsta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `struct pcg_state_8 *` | Параметр исходного C-объявления. |
+| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
 
 ```c
 inline void pcg_unique_8_step_r ( struct pcg_state_8 * rng )
@@ -7176,10 +7178,10 @@ inline void pcg_unique_8_step_r ( struct pcg_state_8 * rng )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pcg_unique_8_step_r`](../random.lm2#L1005):**
 
 ```lm2
-random\pcg_c\pcg_unique_8_step_r(rng := input_rng)
+random\pcg_c\pcg_unique_8_step_r(input_rng)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

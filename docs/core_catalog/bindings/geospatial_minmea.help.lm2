@@ -43,7 +43,7 @@ C99Help_geospatial_minmea:
             c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: f
             return: float
             run:
-                return: geo\minmea_tofloat(f := f)
+                return: geo\minmea_tofloat(f)
     ---
     Tests:
         []char: file "geospatial_minmea.help.lm2"
@@ -57,7 +57,7 @@ C99Help_geospatial_minmea:
             return: int
             check:
                 c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: input00_00 f
-                float: actual00 C99Help_geospatial_minmea\Examples\usage\run(f := input00_00)
+                float: actual00 C99Help_geospatial_minmea\Examples\usage\run(input00_00)
                 if: actual00 != (2.5)
                     return: 0
                 return: 1

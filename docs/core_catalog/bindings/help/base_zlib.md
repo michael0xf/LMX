@@ -4,16 +4,18 @@ Pinned source version: `1.4`. License: zlib; LICENSE retained.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_8a8201965bb8d0b4"></a>
 ## `adler32`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `uLong` | Parameter of the source C declaration. |
-| `buf` | `const Bytef *` | Parameter of the source C declaration. |
-| `len` | `uInt` | Parameter of the source C declaration. |
+| `adler` | `c.uLong` | — |
+| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `len` | `c.uInt` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
@@ -23,10 +25,10 @@ These functions are not related to compression but are exported anyway because t
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`adler32`](../archive.lm2#L10412):**
 
 ```lm2
-archive\zlib\adler32(adler := input_adler; buf := input_buf; len := input_len)
+archive\zlib\adler32(input_adler input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,11 +41,11 @@ Source: [zlib.h:1813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uLong` | Parameter of the source C declaration. |
-| `arg2` | `uLong` | Parameter of the source C declaration. |
-| `arg3` | `z_off_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uLong` | — |
+| `arg2` | `c.uLong` | — |
+| `arg3` | `c.z_off_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
@@ -51,10 +53,10 @@ ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`adler32_combine`](../archive.lm2#L10495):**
 
 ```lm2
-archive\zlib\adler32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,11 +71,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uLong` | Parameter of the source C declaration. |
-| `arg2` | `uLong` | Parameter of the source C declaration. |
-| `arg3` | `z_off64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uLong` | — |
+| `arg2` | `c.uLong` | — |
+| `arg3` | `c.z_off64_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
@@ -81,10 +83,10 @@ ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`adler32_combine64`](../archive.lm2#L10474):**
 
 ```lm2
-archive\zlib\adler32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,11 +101,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `uLong` | Parameter of the source C declaration. |
-| `buf` | `const Bytef *` | Parameter of the source C declaration. |
-| `len` | `z_size_t` | Parameter of the source C declaration. |
+| `adler` | `c.uLong` | — |
+| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `len` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_z ( uLong adler , const Bytef * buf , z_size_t len )
@@ -125,10 +127,10 @@ if (adler != original_adler) error();
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`adler32_z`](../archive.lm2#L10443):**
 
 ```lm2
-archive\zlib\adler32_z(adler := input_adler; buf := input_buf; len := input_len)
+archive\zlib\adler32_z(input_adler input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -141,12 +143,12 @@ Source: [zlib.h:1820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `Bytef *` | Parameter of the source C declaration. |
-| `destLen` | `uLongf *` | Parameter of the source C declaration. |
-| `source` | `const Bytef *` | Parameter of the source C declaration. |
-| `sourceLen` | `uLong` | Parameter of the source C declaration. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.uLongf` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.uLong` | — |
 
 ```c
 ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
@@ -156,10 +158,10 @@ The following utility functions are implemented on top of the basic stream-orien
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`compress`](../archive.lm2#L10970):**
 
 ```lm2
-archive\zlib\compress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -172,13 +174,13 @@ Source: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `Bytef *` | Parameter of the source C declaration. |
-| `destLen` | `uLongf *` | Parameter of the source C declaration. |
-| `source` | `const Bytef *` | Parameter of the source C declaration. |
-| `sourceLen` | `uLong` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.uLongf` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.uLong` | — |
+| `level` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen , int level )
@@ -192,10 +194,10 @@ buffer.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`compress2`](../archive.lm2#L11002):**
 
 ```lm2
-archive\zlib\compress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
+archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,13 +210,13 @@ Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `Bytef *` | Parameter of the source C declaration. |
-| `destLen` | `z_size_t *` | Parameter of the source C declaration. |
-| `source` | `const Bytef *` | Parameter of the source C declaration. |
-| `sourceLen` | `z_size_t` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.z_size_t` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.z_size_t` | — |
+| `level` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT compress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen , int level )
@@ -230,10 +232,10 @@ The _z versions of the functions take size_t length arguments.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`compress2_z`](../archive.lm2#L11062):**
 
 ```lm2
-archive\zlib\compress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
+archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,9 +248,9 @@ Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sourceLen` | `uLong` | Parameter of the source C declaration. |
+| `sourceLen` | `c.uLong` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )
@@ -262,10 +264,10 @@ Z_STREAM_ERROR if the level parameter is invalid.
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`compressBound`](../archive.lm2#L10030):**
 
 ```lm2
-archive\zlib\compressBound(sourceLen := input_sourceLen)
+archive\zlib\compressBound(input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,9 +280,9 @@ Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sourceLen` | `z_size_t` | Parameter of the source C declaration. |
+| `sourceLen` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
@@ -290,10 +292,10 @@ ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
 
 **Native result:** `z_size_t`.
 
-**Call shape:**
+**Call shape [`compressBound_z`](../archive.lm2#L10062):**
 
 ```lm2
-archive\zlib\compressBound_z(sourceLen := input_sourceLen)
+archive\zlib\compressBound_z(input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,12 +308,12 @@ Source: [compress.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `Bytef *` | Parameter of the source C declaration. |
-| `destLen` | `z_size_t *` | Parameter of the source C declaration. |
-| `source` | `const Bytef *` | Parameter of the source C declaration. |
-| `sourceLen` | `z_size_t` | Parameter of the source C declaration. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.z_size_t` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )
@@ -319,10 +321,10 @@ ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`compress_z`](../archive.lm2#L11078):**
 
 ```lm2
-archive\zlib\compress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,11 +339,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `uLong` | Parameter of the source C declaration. |
-| `buf` | `const Bytef *` | Parameter of the source C declaration. |
-| `len` | `uInt` | Parameter of the source C declaration. |
+| `crc` | `c.uLong` | — |
+| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `len` | `c.uInt` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32 ( uLong crc , const Bytef * buf , uInt len )
@@ -358,10 +360,10 @@ negative, the result has no meaning or utility.
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`crc32`](../archive.lm2#L10426):**
 
 ```lm2
-archive\zlib\crc32(crc := input_crc; buf := input_buf; len := input_len)
+archive\zlib\crc32(input_crc input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,11 +376,11 @@ Source: [zlib.h:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uLong` | Parameter of the source C declaration. |
-| `arg2` | `uLong` | Parameter of the source C declaration. |
-| `arg3` | `z_off_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uLong` | — |
+| `arg2` | `c.uLong` | — |
+| `arg3` | `c.z_off_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
@@ -386,10 +388,10 @@ ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`crc32_combine`](../archive.lm2#L10502):**
 
 ```lm2
-archive\zlib\crc32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -404,11 +406,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uLong` | Parameter of the source C declaration. |
-| `arg2` | `uLong` | Parameter of the source C declaration. |
-| `arg3` | `z_off64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uLong` | — |
+| `arg2` | `c.uLong` | — |
+| `arg3` | `c.z_off64_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
@@ -416,10 +418,10 @@ ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`crc32_combine64`](../archive.lm2#L10481):**
 
 ```lm2
-archive\zlib\crc32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,9 +436,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_off_t` | Parameter of the source C declaration. |
+| `arg1` | `c.z_off_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
@@ -444,10 +446,10 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`crc32_combine_gen`](../archive.lm2#L10050):**
 
 ```lm2
-archive\zlib\crc32_combine_gen(arg1 := input_arg1)
+archive\zlib\crc32_combine_gen(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -462,9 +464,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_off64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.z_off64_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
@@ -472,10 +474,10 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`crc32_combine_gen64`](../archive.lm2#L10040):**
 
 ```lm2
-archive\zlib\crc32_combine_gen64(arg1 := input_arg1)
+archive\zlib\crc32_combine_gen64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,11 +492,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `crc1` | `uLong` | Parameter of the source C declaration. |
-| `crc2` | `uLong` | Parameter of the source C declaration. |
-| `op` | `uLong` | Parameter of the source C declaration. |
+| `crc1` | `c.uLong` | — |
+| `crc2` | `c.uLong` | — |
+| `op` | `c.uLong` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_op ( uLong crc1 , uLong crc2 , uLong op )
@@ -507,10 +509,10 @@ crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`crc32_combine_op`](../archive.lm2#L10017):**
 
 ```lm2
-archive\zlib\crc32_combine_op(crc1 := input_crc1; crc2 := input_crc2; op := input_op)
+archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,11 +525,11 @@ Source: [zlib.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `uLong` | Parameter of the source C declaration. |
-| `buf` | `const Bytef *` | Parameter of the source C declaration. |
-| `len` | `z_size_t` | Parameter of the source C declaration. |
+| `crc` | `c.uLong` | — |
+| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `len` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_z ( uLong crc , const Bytef * buf , z_size_t len )
@@ -546,10 +548,10 @@ if (crc != original_crc) error();
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`crc32_z`](../archive.lm2#L10460):**
 
 ```lm2
-archive\zlib\crc32_z(crc := input_crc; buf := input_buf; len := input_len)
+archive\zlib\crc32_z(input_crc input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,10 +564,10 @@ Source: [zlib.h:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `flush` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `flush` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflate ( z_streamp strm , int flush )
@@ -593,10 +595,10 @@ this will be done by deflate().
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflate`](../archive.lm2#L10684):**
 
 ```lm2
-archive\zlib\deflate(strm := input_strm; flush := input_flush)
+archive\zlib\deflate(input_strm input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,10 +611,10 @@ Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `sourceLen` | `uLong` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `sourceLen` | `c.uLong` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )
@@ -625,10 +627,10 @@ returns Z_OK on success, or Z_STREAM_ERROR for an invalid deflate stream.
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`deflateBound`](../archive.lm2#L10639):**
 
 ```lm2
-archive\zlib\deflateBound(strm := input_strm; sourceLen := input_sourceLen)
+archive\zlib\deflateBound(input_strm input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -641,10 +643,10 @@ Source: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `sourceLen` | `z_size_t` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `sourceLen` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
@@ -673,10 +675,10 @@ Shifts are used to approximate divisions, for speed.
 
 **Native result:** `z_size_t`.
 
-**Call shape:**
+**Call shape [`deflateBound_z`](../archive.lm2#L10654):**
 
 ```lm2
-archive\zlib\deflateBound_z(strm := input_strm; sourceLen := input_sourceLen)
+archive\zlib\deflateBound_z(input_strm input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -689,10 +691,10 @@ Source: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `z_streamp` | Parameter of the source C declaration. |
-| `source` | `z_streamp` | Parameter of the source C declaration. |
+| `dest` | `c.z_streamp` | — |
+| `source` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateCopy ( z_streamp dest , z_streamp source )
@@ -717,10 +719,10 @@ doesn't have enough memory anyway to duplicate compression states).
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateCopy`](../archive.lm2#L10110):**
 
 ```lm2
-archive\zlib\deflateCopy(dest := input_dest; source := input_source)
+archive\zlib\deflateCopy(input_dest input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,9 +735,9 @@ Source: [deflate.c:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateEnd ( z_streamp strm )
@@ -849,10 +851,10 @@ continue compressing.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateEnd`](../archive.lm2#L10143):**
 
 ```lm2
-archive\zlib\deflateEnd(strm := input_strm)
+archive\zlib\deflateEnd(input_strm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,11 +867,11 @@ Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `dictionary` | `Bytef *` | Parameter of the source C declaration. |
-| `dictLength` | `uInt *` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `dictionary` | `@c.Bytef` | — |
+| `dictLength` | `@c.uInt` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
@@ -907,10 +909,10 @@ not perform any compression: this will be done by deflate().
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateGetDictionary`](../archive.lm2#L10879):**
 
 ```lm2
-archive\zlib\deflateGetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -923,16 +925,16 @@ Source: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `windowBits` | `int` | Parameter of the source C declaration. |
-| `memLevel` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
-| `version` | `const char *` | Parameter of the source C declaration. |
-| `stream_size` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `level` | `int` | — |
+| `method` | `int` | — |
+| `windowBits` | `int` | — |
+| `memLevel` | `int` | — |
+| `strategy` | `int` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , int windowBits , int memLevel , int strategy , const char * version , int stream_size )
@@ -940,10 +942,10 @@ ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , in
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateInit2_`](../archive.lm2#L10861):**
 
 ```lm2
-archive\zlib\deflateInit2_(strm := input_strm; level := input_level; method := input_method; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; version := input_version; stream_size := input_stream_size)
+archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,12 +960,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `version` | `const char *` | Parameter of the source C declaration. |
-| `stream_size` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `level` | `int` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * version , int stream_size )
@@ -973,10 +975,10 @@ deflateInit and inflateInit are macros to allow checking the zlib version and th
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateInit_`](../archive.lm2#L10737):**
 
 ```lm2
-archive\zlib\deflateInit_(strm := input_strm; level := input_level; version := input_version; stream_size := input_stream_size)
+archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,11 +991,11 @@ Source: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `level` | `int` | — |
+| `strategy` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )
@@ -1006,10 +1008,10 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateParams`](../archive.lm2#L10815):**
 
 ```lm2
-archive\zlib\deflateParams(strm := input_strm; level := input_level; strategy := input_strategy)
+archive\zlib\deflateParams(input_strm input_level input_strategy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1022,11 +1024,11 @@ Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `pending` | `unsigned *` | Parameter of the source C declaration. |
-| `bits` | `int *` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `pending` | `@unsigned` | — |
+| `bits` | `@int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflatePending ( z_streamp strm , unsigned * pending , int * bits )
@@ -1039,10 +1041,10 @@ that a long is 32 bits on Windows.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflatePending`](../archive.lm2#L10922):**
 
 ```lm2
-archive\zlib\deflatePending(strm := input_strm; pending := input_pending; bits := input_bits)
+archive\zlib\deflatePending(input_strm input_pending input_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1055,11 +1057,11 @@ Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `bits` | `int` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `bits` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflatePrime ( z_streamp strm , int bits , int value )
@@ -1072,10 +1074,10 @@ stream state was inconsistent.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflatePrime`](../archive.lm2#L10789):**
 
 ```lm2
-archive\zlib\deflatePrime(strm := input_strm; bits := input_bits; value := input_value)
+archive\zlib\deflatePrime(input_strm input_bits input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1088,9 +1090,9 @@ Source: [zlib.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )
@@ -1114,10 +1116,10 @@ be called safely, though dest is not a usable stream.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateReset`](../archive.lm2#L10149):**
 
 ```lm2
-archive\zlib\deflateReset(strm := input_strm)
+archive\zlib\deflateReset(input_strm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1130,9 +1132,9 @@ Source: [zlib.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_streamp` | Parameter of the source C declaration. |
+| `arg1` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
@@ -1140,10 +1142,10 @@ ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateResetKeep`](../archive.lm2#L10081):**
 
 ```lm2
-archive\zlib\deflateResetKeep(arg1 := input_arg1)
+archive\zlib\deflateResetKeep(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,11 +1160,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `dictionary` | `const Bytef *` | Parameter of the source C declaration. |
-| `dictLength` | `uInt` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `dictionary` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `dictLength` | `c.uInt` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
@@ -1239,10 +1241,10 @@ compression: this will be done by deflate().
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateSetDictionary`](../archive.lm2#L10601):**
 
 ```lm2
-archive\zlib\deflateSetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1255,10 +1257,10 @@ Source: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `head` | `gz_headerp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `head` | `c.gz_headerp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateSetHeader ( z_streamp strm , gz_headerp head )
@@ -1272,10 +1274,10 @@ source stream state was inconsistent.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateSetHeader`](../archive.lm2#L10555):**
 
 ```lm2
-archive\zlib\deflateSetHeader(strm := input_strm; head := input_head)
+archive\zlib\deflateSetHeader(input_strm input_head)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,13 +1290,13 @@ Source: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `good_length` | `int` | Parameter of the source C declaration. |
-| `max_lazy` | `int` | Parameter of the source C declaration. |
-| `nice_length` | `int` | Parameter of the source C declaration. |
-| `max_chain` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `good_length` | `int` | — |
+| `max_lazy` | `int` | — |
+| `nice_length` | `int` | — |
+| `max_chain` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_lazy , int nice_length , int max_chain )
@@ -1325,10 +1327,10 @@ retried with more output space.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateTune`](../archive.lm2#L10837):**
 
 ```lm2
-archive\zlib\deflateTune(strm := input_strm; good_length := input_good_length; max_lazy := input_max_lazy; nice_length := input_nice_length; max_chain := input_max_chain)
+archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1341,10 +1343,10 @@ Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `bits` | `int *` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `bits` | `@int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateUsed ( z_streamp strm , int * bits )
@@ -1360,10 +1362,10 @@ of an unsigned.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateUsed`](../archive.lm2#L10905):**
 
 ```lm2
-archive\zlib\deflateUsed(strm := input_strm; bits := input_bits)
+archive\zlib\deflateUsed(input_strm input_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1386,7 +1388,7 @@ ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 
 **Native result:** `const z_crc_t FAR *`.
 
-**Call shape:**
+**Call shape [`get_crc_table`](../archive.lm2#L11106):**
 
 ```lm2
 archive\zlib\get_crc_table()
@@ -1402,10 +1404,10 @@ Source: [crc32.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `size` | `unsigned` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `size` | `unsigned` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzbuffer ( gzFile file , unsigned size )
@@ -1433,10 +1435,10 @@ will not detect if fd is invalid (unless fd is -1).
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzbuffer`](../archive.lm2#L10383):**
 
 ```lm2
-archive\zlib\gzbuffer(file := input_file; size := input_size)
+archive\zlib\gzbuffer(input_file input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1449,9 +1451,9 @@ Source: [gzlib.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN void ZEXPORT gzclearerr ( gzFile file )
@@ -1471,10 +1473,10 @@ functions above that do not distinguish those cases in their return values.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gzclearerr`](../archive.lm2#L9980):**
 
 ```lm2
-archive\zlib\gzclearerr(file := input_file)
+archive\zlib\gzclearerr(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1487,9 +1489,9 @@ Source: [gzlib.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzclose ( gzFile file )
@@ -1521,10 +1523,10 @@ unneeded compression or decompression routines.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzclose`](../archive.lm2#L9920):**
 
 ```lm2
-archive\zlib\gzclose(file := input_file)
+archive\zlib\gzclose(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1537,9 +1539,9 @@ Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzclose_r ( gzFile file )
@@ -1555,10 +1557,10 @@ last read ended in the middle of a gzip stream, or Z_OK on success.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzclose_r`](../archive.lm2#L9928):**
 
 ```lm2
-archive\zlib\gzclose_r(file := input_file)
+archive\zlib\gzclose_r(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1571,9 +1573,9 @@ Source: [gzread.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
@@ -1583,10 +1585,10 @@ ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzclose_w`](../archive.lm2#L9934):**
 
 ```lm2
-archive\zlib\gzclose_w(file := input_file)
+archive\zlib\gzclose_w(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1599,9 +1601,9 @@ Source: [gzwrite.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzdirect ( gzFile file )
@@ -1617,10 +1619,10 @@ has grown since the previous end of file was detected.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzdirect`](../archive.lm2#L9943):**
 
 ```lm2
-archive\zlib\gzdirect(file := input_file)
+archive\zlib\gzdirect(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1633,10 +1635,10 @@ Source: [gzread.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | Parameter of the source C declaration. |
-| `mode` | `const char *` | Parameter of the source C declaration. |
+| `fd` | `int` | — |
+| `mode` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN gzFile ZEXPORT gzdopen ( int fd , const char * mode )
@@ -1692,10 +1694,10 @@ blocking.
 
 **Native result:** `gzFile`.
 
-**Call shape:**
+**Call shape [`gzdopen`](../archive.lm2#L10950):**
 
 ```lm2
-archive\zlib\gzdopen(fd := input_fd; mode := input_mode)
+archive\zlib\gzdopen(input_fd input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1708,9 +1710,9 @@ Source: [gzlib.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzeof ( gzFile file )
@@ -1728,10 +1730,10 @@ be used for a progress indicator.  On error, gzoffset() returns -1.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzeof`](../archive.lm2#L9949):**
 
 ```lm2
-archive\zlib\gzeof(file := input_file)
+archive\zlib\gzeof(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1744,10 +1746,10 @@ Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `errnum` | `int *` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `errnum` | `@int` | — |
 
 ```c
 ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
@@ -1759,10 +1761,10 @@ Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w()
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`gzerror`](../archive.lm2#L10367):**
 
 ```lm2
-archive\zlib\gzerror(file := input_file; errnum := input_errnum)
+archive\zlib\gzerror(input_file input_errnum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1775,10 +1777,10 @@ Source: [gzlib.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `flush` | `int` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `flush` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzflush ( gzFile file , int flush )
@@ -1795,10 +1797,10 @@ file without having to read it into a buffer.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzflush`](../archive.lm2#L10318):**
 
 ```lm2
-archive\zlib\gzflush(file := input_file; flush := input_flush)
+archive\zlib\gzflush(input_file input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,12 +1813,12 @@ Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `voidp` | Parameter of the source C declaration. |
-| `size` | `z_size_t` | Parameter of the source C declaration. |
-| `nitems` | `z_size_t` | Parameter of the source C declaration. |
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `buf` | `c.voidp` | — |
+| `size` | `c.z_size_t` | — |
+| `nitems` | `c.z_size_t` | — |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_size_t ZEXPORT gzfread ( voidp buf , z_size_t size , z_size_t nitems , gzFile file )
@@ -1857,10 +1859,10 @@ returned until exhausted, after which the next call will signal the error.
 
 **Native result:** `z_size_t`.
 
-**Call shape:**
+**Call shape [`gzfread`](../archive.lm2#L10520):**
 
 ```lm2
-archive\zlib\gzfread(buf := input_buf; size := input_size; nitems := input_nitems; file := input_file)
+archive\zlib\gzfread(input_buf input_size input_nitems input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1873,12 +1875,12 @@ Source: [gzread.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `voidpc` | Parameter of the source C declaration. |
-| `size` | `z_size_t` | Parameter of the source C declaration. |
-| `nitems` | `z_size_t` | Parameter of the source C declaration. |
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `buf` | `c.voidpc` | — |
+| `size` | `c.z_size_t` | — |
+| `nitems` | `c.z_size_t` | — |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems , gzFile file )
@@ -1892,10 +1894,10 @@ If len does not fit in an int, then 0 is returned and nothing is written.
 
 **Native result:** `z_size_t`.
 
-**Call shape:**
+**Call shape [`gzfwrite`](../archive.lm2#L10539):**
 
 ```lm2
-archive\zlib\gzfwrite(buf := input_buf; size := input_size; nitems := input_nitems; file := input_file)
+archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1908,9 +1910,9 @@ Source: [gzwrite.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzgetc ( gzFile file )
@@ -1922,10 +1924,10 @@ Compress and write c, converted to an unsigned char, into file. gzputc returns t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzgetc`](../archive.lm2#L9956):**
 
 ```lm2
-archive\zlib\gzgetc(file := input_file)
+archive\zlib\gzgetc(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1938,9 +1940,9 @@ Source: [gzread.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
@@ -1950,10 +1952,10 @@ backward compatibility
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzgetc_`](../archive.lm2#L9962):**
 
 ```lm2
-archive\zlib\gzgetc_(file := input_file)
+archive\zlib\gzgetc_(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1966,11 +1968,11 @@ Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `buf` | `@char` | — |
+| `len` | `int` | — |
 
 ```c
 ZEXTERN char * ZEXPORT gzgets ( gzFile file , char * buf , int len )
@@ -1989,10 +1991,10 @@ and nothing is written.
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`gzgets`](../archive.lm2#L10351):**
 
 ```lm2
-archive\zlib\gzgets(file := input_file; buf := input_buf; len := input_len)
+archive\zlib\gzgets(input_file input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2005,9 +2007,9 @@ Source: [gzread.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `gzFile` | Parameter of the source C declaration. |
+| `arg1` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
@@ -2017,10 +2019,10 @@ ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
 
 **Native result:** `z_off_t`.
 
-**Call shape:**
+**Call shape [`gzoffset`](../archive.lm2#L9903):**
 
 ```lm2
-archive\zlib\gzoffset(arg1 := input_arg1)
+archive\zlib\gzoffset(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2033,9 +2035,9 @@ Source: [gzlib.c:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `gzFile` | Parameter of the source C declaration. |
+| `arg1` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
@@ -2045,10 +2047,10 @@ ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
 
 **Native result:** `z_off64_t`.
 
-**Call shape:**
+**Call shape [`gzoffset64`](../archive.lm2#L9887):**
 
 ```lm2
-archive\zlib\gzoffset64(arg1 := input_arg1)
+archive\zlib\gzoffset64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2061,10 +2063,10 @@ Source: [gzlib.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const char *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `arg2` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
@@ -2074,10 +2076,10 @@ ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
 
 **Native result:** `gzFile`.
 
-**Call shape:**
+**Call shape [`gzopen`](../archive.lm2#L9993):**
 
 ```lm2
-archive\zlib\gzopen(arg1 := input_arg1; arg2 := input_arg2)
+archive\zlib\gzopen(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2090,10 +2092,10 @@ Source: [gzlib.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const char *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `arg2` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
@@ -2105,10 +2107,10 @@ provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change th
 
 **Native result:** `gzFile`.
 
-**Call shape:**
+**Call shape [`gzopen64`](../archive.lm2#L10002):**
 
 ```lm2
-archive\zlib\gzopen64(arg1 := input_arg1; arg2 := input_arg2)
+archive\zlib\gzopen64(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2121,10 +2123,10 @@ Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const wchar_t *` | Parameter of the source C declaration. |
-| `mode` | `const char *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_base_zlib_readonly_wchar_t_98fd424209` | — |
+| `mode` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
@@ -2134,10 +2136,10 @@ ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
 
 **Native result:** `gzFile`.
 
-**Call shape:**
+**Call shape [`gzopen_w`](../archive.lm2#L10396):**
 
 ```lm2
-archive\zlib\gzopen_w(path := input_path; mode := input_mode)
+archive\zlib\gzopen_w(input_path input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2150,13 +2152,13 @@ Source: [gzlib.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `format` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 ZEXTERN int ZEXPORTVA gzprintf ( gzFile file , const char * format , ... )
@@ -2176,7 +2178,7 @@ gzwrite() instead.
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `gzprintf`:** variadic arguments require a finite typed specialization
 
 Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1538) · [zlib.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1556)
 
@@ -2186,10 +2188,10 @@ Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `c` | `int` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `c` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzputc ( gzFile file , int c )
@@ -2210,10 +2212,10 @@ middle, leaving it up to the application to reassemble them as needed.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzputc`](../archive.lm2#L10303):**
 
 ```lm2
-archive\zlib\gzputc(file := input_file; c := input_c)
+archive\zlib\gzputc(input_file input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2226,10 +2228,10 @@ Source: [gzwrite.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `s` | `const char *` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `s` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
@@ -2253,10 +2255,10 @@ the non-blocking write destination. The operation can be retried.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzputs`](../archive.lm2#L10208):**
 
 ```lm2
-archive\zlib\gzputs(file := input_file; s := input_s)
+archive\zlib\gzputs(input_file input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2269,11 +2271,11 @@ Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `buf` | `voidp` | Parameter of the source C declaration. |
-| `len` | `unsigned` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `buf` | `c.voidp` | — |
+| `len` | `unsigned` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzread ( gzFile file , voidp buf , unsigned len )
@@ -2289,10 +2291,10 @@ or Z_MEM_ERROR if there is a memory allocation error.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzread`](../archive.lm2#L10239):**
 
 ```lm2
-archive\zlib\gzread(file := input_file; buf := input_buf; len := input_len)
+archive\zlib\gzread(input_file input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2305,9 +2307,9 @@ Source: [gzread.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzrewind ( gzFile file )
@@ -2337,10 +2339,10 @@ position is unchanged.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzrewind`](../archive.lm2#L9968):**
 
 ```lm2
-archive\zlib\gzrewind(file := input_file)
+archive\zlib\gzrewind(input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2353,11 +2355,11 @@ Source: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `gzFile` | Parameter of the source C declaration. |
-| `arg2` | `z_off_t` | Parameter of the source C declaration. |
-| `arg3` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.gzFile` | — |
+| `arg2` | `c.z_off_t` | — |
+| `arg3` | `int` | — |
 
 ```c
 ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
@@ -2367,10 +2369,10 @@ ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
 
 **Native result:** `z_off_t`.
 
-**Call shape:**
+**Call shape [`gzseek`](../archive.lm2#L10287):**
 
 ```lm2
-archive\zlib\gzseek(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2383,11 +2385,11 @@ Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `gzFile` | Parameter of the source C declaration. |
-| `arg2` | `z_off64_t` | Parameter of the source C declaration. |
-| `arg3` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.gzFile` | — |
+| `arg2` | `c.z_off64_t` | — |
+| `arg3` | `int` | — |
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
@@ -2397,10 +2399,10 @@ ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
 
 **Native result:** `z_off64_t`.
 
-**Call shape:**
+**Call shape [`gzseek64`](../archive.lm2#L10272):**
 
 ```lm2
-archive\zlib\gzseek64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2413,11 +2415,11 @@ Source: [gzlib.c:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `level` | `int` | — |
+| `strategy` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzsetparams ( gzFile file , int level , int strategy )
@@ -2434,10 +2436,10 @@ too late.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzsetparams`](../archive.lm2#L10336):**
 
 ```lm2
-archive\zlib\gzsetparams(file := input_file; level := input_level; strategy := input_strategy)
+archive\zlib\gzsetparams(input_file input_level input_strategy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2450,9 +2452,9 @@ Source: [gzwrite.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `gzFile` | Parameter of the source C declaration. |
+| `arg1` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
@@ -2462,10 +2464,10 @@ ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
 
 **Native result:** `z_off_t`.
 
-**Call shape:**
+**Call shape [`gztell`](../archive.lm2#L9909):**
 
 ```lm2
-archive\zlib\gztell(arg1 := input_arg1)
+archive\zlib\gztell(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2478,9 +2480,9 @@ Source: [gzlib.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `gzFile` | Parameter of the source C declaration. |
+| `arg1` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
@@ -2490,10 +2492,10 @@ ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
 
 **Native result:** `z_off64_t`.
 
-**Call shape:**
+**Call shape [`gztell64`](../archive.lm2#L9893):**
 
 ```lm2
-archive\zlib\gztell64(arg1 := input_arg1)
+archive\zlib\gztell64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2506,10 +2508,10 @@ Source: [gzlib.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | Parameter of the source C declaration. |
-| `file` | `gzFile` | Parameter of the source C declaration. |
+| `c` | `int` | — |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzungetc ( int c , gzFile file )
@@ -2530,10 +2532,10 @@ called again.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzungetc`](../archive.lm2#L10937):**
 
 ```lm2
-archive\zlib\gzungetc(c := input_c; file := input_file)
+archive\zlib\gzungetc(input_c input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2546,11 +2548,11 @@ Source: [gzread.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `format` | `const char *` | Parameter of the source C declaration. |
-| `va` | `va_list` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `format` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va )
@@ -2560,10 +2562,10 @@ ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzvprintf`](../archive.lm2#L10223):**
 
 ```lm2
-archive\zlib\gzvprintf(file := input_file; format := input_format; va := input_va)
+archive\zlib\gzvprintf(input_file input_format input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2576,11 +2578,11 @@ Source: [gzwrite.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `gzFile` | Parameter of the source C declaration. |
-| `buf` | `voidpc` | Parameter of the source C declaration. |
-| `len` | `unsigned` | Parameter of the source C declaration. |
+| `file` | `c.gzFile` | — |
+| `buf` | `c.voidpc` | — |
+| `len` | `unsigned` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzwrite ( gzFile file , voidpc buf , unsigned len )
@@ -2612,10 +2614,10 @@ instead.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gzwrite`](../archive.lm2#L10257):**
 
 ```lm2
-archive\zlib\gzwrite(file := input_file; buf := input_buf; len := input_len)
+archive\zlib\gzwrite(input_file input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2628,10 +2630,10 @@ Source: [gzwrite.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `flush` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `flush` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflate ( z_streamp strm , int flush )
@@ -2737,10 +2739,10 @@ stream available.  So the only thing the flush parameter actually does is:
 when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
 will return Z_BUF_ERROR if it has not reached the end of the stream.
 
-**Call shape:**
+**Call shape [`inflate`](../archive.lm2#L10706):**
 
 ```lm2
-archive\zlib\inflate(strm := input_strm; flush := input_flush)
+archive\zlib\inflate(input_strm input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2753,13 +2755,13 @@ Source: [inflate.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `in` | `in_func` | Parameter of the source C declaration. |
-| `in_desc` | `void FAR *` | Parameter of the source C declaration. |
-| `out` | `out_func` | Parameter of the source C declaration. |
-| `out_desc` | `void FAR *` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `in` | `c.in_func` | — |
+| `in_desc` | `c.lmx_base_zlib_void_FAR_99a1b728b1` | — |
+| `out` | `c.out_func` | — |
+| `out_desc` | `c.lmx_base_zlib_void_FAR_99a1b728b1` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateBack ( z_streamp strm , in_func in , void FAR * in_desc , out_func out , void FAR * out_desc )
@@ -2791,10 +2793,10 @@ are not correct, i.e. strm is Z_NULL or the state was not initialized.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateBack`](../archive.lm2#L10585):**
 
 ```lm2
-archive\zlib\inflateBack(strm := input_strm; in := input_in; in_desc := input_in_desc; out := input_out; out_desc := input_out_desc)
+archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2807,9 +2809,9 @@ Source: [infback.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateBackEnd ( z_streamp strm )
@@ -2876,10 +2878,10 @@ cannot return Z_OK.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateBackEnd`](../archive.lm2#L10158):**
 
 ```lm2
-archive\zlib\inflateBackEnd(strm := input_strm)
+archive\zlib\inflateBackEnd(input_strm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2892,13 +2894,13 @@ Source: [zlib.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `windowBits` | `int` | Parameter of the source C declaration. |
-| `window` | `unsigned char FAR *` | Parameter of the source C declaration. |
-| `version` | `const char *` | Parameter of the source C declaration. |
-| `stream_size` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `windowBits` | `int` | — |
+| `window` | `c.lmx_base_zlib_unsigned_char_FAR_60d0990e2d` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateBackInit_ ( z_streamp strm , int windowBits , unsigned char FAR * window , const char * version , int stream_size )
@@ -2911,10 +2913,10 @@ window and output buffer that is 2**windowBits bytes.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateBackInit_`](../archive.lm2#L10772):**
 
 ```lm2
-archive\zlib\inflateBackInit_(strm := input_strm; windowBits := input_windowBits; window := input_window; version := input_version; stream_size := input_stream_size)
+archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2927,9 +2929,9 @@ Source: [infback.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_streamp` | Parameter of the source C declaration. |
+| `arg1` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
@@ -2937,10 +2939,10 @@ ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
 
 **Native result:** `unsigned long`.
 
-**Call shape:**
+**Call shape [`inflateCodesUsed`](../archive.lm2#L10072):**
 
 ```lm2
-archive\zlib\inflateCodesUsed(arg1 := input_arg1)
+archive\zlib\inflateCodesUsed(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2955,10 +2957,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `z_streamp` | Parameter of the source C declaration. |
-| `source` | `z_streamp` | Parameter of the source C declaration. |
+| `dest` | `c.z_streamp` | — |
+| `source` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateCopy ( z_streamp dest , z_streamp source )
@@ -2980,10 +2982,10 @@ time, until success or end of the input data.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateCopy`](../archive.lm2#L10118):**
 
 ```lm2
-archive\zlib\inflateCopy(dest := input_dest; source := input_source)
+archive\zlib\inflateCopy(input_dest input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2996,9 +2998,9 @@ Source: [zlib.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateEnd ( z_streamp strm )
@@ -3119,10 +3121,10 @@ recovery of the data is to be attempted.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateEnd`](../archive.lm2#L10166):**
 
 ```lm2
-archive\zlib\inflateEnd(strm := input_strm)
+archive\zlib\inflateEnd(input_strm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3135,11 +3137,11 @@ Source: [zlib.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `dictionary` | `Bytef *` | Parameter of the source C declaration. |
-| `dictLength` | `uInt *` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `dictionary` | `@c.Bytef` | — |
+| `dictLength` | `@c.uInt` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
@@ -3156,10 +3158,10 @@ inflate().
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateGetDictionary`](../archive.lm2#L10889):**
 
 ```lm2
-archive\zlib\inflateGetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3172,10 +3174,10 @@ Source: [zlib.h:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `head` | `gz_headerp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `head` | `c.gz_headerp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateGetHeader ( z_streamp strm , gz_headerp head )
@@ -3198,10 +3200,10 @@ source stream state was inconsistent.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateGetHeader`](../archive.lm2#L10565):**
 
 ```lm2
-archive\zlib\inflateGetHeader(strm := input_strm; head := input_head)
+archive\zlib\inflateGetHeader(input_strm input_head)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3214,12 +3216,12 @@ Source: [zlib.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `windowBits` | `int` | Parameter of the source C declaration. |
-| `version` | `const char *` | Parameter of the source C declaration. |
-| `stream_size` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `windowBits` | `int` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char * version , int stream_size )
@@ -3227,10 +3229,10 @@ ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateInit2_`](../archive.lm2#L10752):**
 
 ```lm2
-archive\zlib\inflateInit2_(strm := input_strm; windowBits := input_windowBits; version := input_version; stream_size := input_stream_size)
+archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3245,11 +3247,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `version` | `const char *` | Parameter of the source C declaration. |
-| `stream_size` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int stream_size )
@@ -3257,10 +3259,10 @@ ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int s
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateInit_`](../archive.lm2#L10623):**
 
 ```lm2
-archive\zlib\inflateInit_(strm := input_strm; version := input_version; stream_size := input_stream_size)
+archive\zlib\inflateInit_(input_strm input_version input_stream_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3275,9 +3277,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )
@@ -3303,10 +3305,10 @@ data_type with the new number of bits in buffer.
 
 **Native result:** `long`.
 
-**Call shape:**
+**Call shape [`inflateMark`](../archive.lm2#L10131):**
 
 ```lm2
-archive\zlib\inflateMark(strm := input_strm)
+archive\zlib\inflateMark(input_strm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3319,11 +3321,11 @@ Source: [zlib.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `bits` | `int` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `bits` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )
@@ -3337,10 +3339,10 @@ the windowBits parameter is invalid.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflatePrime`](../archive.lm2#L10799):**
 
 ```lm2
-archive\zlib\inflatePrime(strm := input_strm; bits := input_bits; value := input_value)
+archive\zlib\inflatePrime(input_strm input_bits input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3353,9 +3355,9 @@ Source: [zlib.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )
@@ -3377,10 +3379,10 @@ be called safely, though dest is not a usable stream.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateReset`](../archive.lm2#L10172):**
 
 ```lm2
-archive\zlib\inflateReset(strm := input_strm)
+archive\zlib\inflateReset(input_strm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3393,10 +3395,10 @@ Source: [zlib.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `windowBits` | `int` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `windowBits` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )
@@ -3409,10 +3411,10 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateReset2`](../archive.lm2#L10720):**
 
 ```lm2
-archive\zlib\inflateReset2(strm := input_strm; windowBits := input_windowBits)
+archive\zlib\inflateReset2(input_strm input_windowBits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3425,9 +3427,9 @@ Source: [zlib.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_streamp` | Parameter of the source C declaration. |
+| `arg1` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
@@ -3435,10 +3437,10 @@ ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateResetKeep`](../archive.lm2#L10086):**
 
 ```lm2
-archive\zlib\inflateResetKeep(arg1 := input_arg1)
+archive\zlib\inflateResetKeep(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3453,11 +3455,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
-| `dictionary` | `const Bytef *` | Parameter of the source C declaration. |
-| `dictLength` | `uInt` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
+| `dictionary` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `dictLength` | `c.uInt` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
@@ -3516,10 +3518,10 @@ deferred until inflate() is called.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateSetDictionary`](../archive.lm2#L10609):**
 
 ```lm2
-archive\zlib\inflateSetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3532,9 +3534,9 @@ Source: [zlib.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `z_streamp` | Parameter of the source C declaration. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )
@@ -3547,10 +3549,10 @@ stream state is inconsistent.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateSync`](../archive.lm2#L10181):**
 
 ```lm2
-archive\zlib\inflateSync(strm := input_strm)
+archive\zlib\inflateSync(input_strm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3563,9 +3565,9 @@ Source: [zlib.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_streamp` | Parameter of the source C declaration. |
+| `arg1` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
@@ -3575,10 +3577,10 @@ Returns true if inflate is currently at the end of a block generated by Z_SYNC_F
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateSyncPoint`](../archive.lm2#L10095):**
 
 ```lm2
-archive\zlib\inflateSyncPoint(arg1 := input_arg1)
+archive\zlib\inflateSyncPoint(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3591,10 +3593,10 @@ Source: [inflate.c:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_streamp` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.z_streamp` | — |
+| `arg2` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
@@ -3602,10 +3604,10 @@ ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateUndermine`](../archive.lm2#L10666):**
 
 ```lm2
-archive\zlib\inflateUndermine(arg1 := input_arg1; arg2 := input_arg2)
+archive\zlib\inflateUndermine(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3620,10 +3622,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `z_streamp` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.z_streamp` | — |
+| `arg2` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
@@ -3631,10 +3633,10 @@ ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateValidate`](../archive.lm2#L10672):**
 
 ```lm2
-archive\zlib\inflateValidate(arg1 := input_arg1; arg2 := input_arg2)
+archive\zlib\inflateValidate(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3649,12 +3651,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `Bytef *` | Parameter of the source C declaration. |
-| `destLen` | `uLongf *` | Parameter of the source C declaration. |
-| `source` | `const Bytef *` | Parameter of the source C declaration. |
-| `sourceLen` | `uLong` | Parameter of the source C declaration. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.uLongf` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.uLong` | — |
 
 ```c
 ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
@@ -3664,10 +3666,10 @@ compressBound() returns an upper bound on the compressed size after compress() o
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`uncompress`](../archive.lm2#L10980):**
 
 ```lm2
-archive\zlib\uncompress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3680,12 +3682,12 @@ Source: [zlib.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `Bytef *` | Parameter of the source C declaration. |
-| `destLen` | `uLongf *` | Parameter of the source C declaration. |
-| `source` | `const Bytef *` | Parameter of the source C declaration. |
-| `sourceLen` | `uLong *` | Parameter of the source C declaration. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.uLongf` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `@c.uLong` | — |
 
 ```c
 ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong * sourceLen )
@@ -3701,10 +3703,10 @@ buffer with the uncompressed data up to that point.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`uncompress2`](../archive.lm2#L11021):**
 
 ```lm2
-archive\zlib\uncompress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3717,12 +3719,12 @@ Source: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `Bytef *` | Parameter of the source C declaration. |
-| `destLen` | `z_size_t *` | Parameter of the source C declaration. |
-| `source` | `const Bytef *` | Parameter of the source C declaration. |
-| `sourceLen` | `z_size_t *` | Parameter of the source C declaration. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.z_size_t` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `@c.z_size_t` | — |
 
 ```c
 ZEXTERN int ZEXPORT uncompress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t * sourceLen )
@@ -3739,10 +3741,10 @@ The _z versions of the functions take size_t length arguments.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`uncompress2_z`](../archive.lm2#L11041):**
 
 ```lm2
-archive\zlib\uncompress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3755,12 +3757,12 @@ Source: [uncompr.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `Bytef *` | Parameter of the source C declaration. |
-| `destLen` | `z_size_t *` | Parameter of the source C declaration. |
-| `source` | `const Bytef *` | Parameter of the source C declaration. |
-| `sourceLen` | `z_size_t` | Parameter of the source C declaration. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.z_size_t` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )
@@ -3768,10 +3770,10 @@ ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Byt
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`uncompress_z`](../archive.lm2#L11086):**
 
 ```lm2
-archive\zlib\uncompress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3786,9 +3788,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | Parameter of the source C declaration. |
+| `arg1` | `int` | — |
 
 ```c
 ZEXTERN const char * ZEXPORT zError ( int )
@@ -3801,10 +3803,10 @@ uncompress()
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`zError`](../archive.lm2#L10192):**
 
 ```lm2
-archive\zlib\zError(arg1 := input_arg1)
+archive\zlib\zError(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3830,7 +3832,7 @@ state was inconsistent.
 
 **Native result:** `uLong`.
 
-**Call shape:**
+**Call shape [`zlibCompileFlags`](../archive.lm2#L11115):**
 
 ```lm2
 archive\zlib\zlibCompileFlags()
@@ -3856,7 +3858,7 @@ basic functions
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`zlibVersion`](../archive.lm2#L11096):**
 
 ```lm2
 archive\zlib\zlibVersion()

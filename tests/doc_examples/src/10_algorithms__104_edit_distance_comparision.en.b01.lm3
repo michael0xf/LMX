@@ -1,0 +1,39 @@
+EditState:
+    @: left 0
+    @: right 0
+    @: same 0
+    @: previous 0
+    @: current 0
+    int: i 0
+
+EditPrepare:
+    @: left
+    @: right
+    @: same
+    return: @
+    make:
+        @: state (@: left 0; @: right 0; @: same 0; @: previous 0; @: current 0; int: i 0)
+        state\left := left
+        state\right := right
+        state\same := same
+        return: state
+
+EditCell:
+    @: state
+    int: west
+    int: j
+    return: int
+    value:
+        throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
+        @: first FxSeqRead\read(state\left, state\i - 1)
+        @: second FxSeqRead\read(state\right, j - 1)
+        @: flag FxApply\apply(state\same, FxTwo\make(first second))
+        int: cost 1
+        if: FxSeqPredicate\truth(flag) != 0
+            cost := 0
+        int: best state\previous[j] + 1
+        if: west + 1 < best
+            best := west + 1
+        if: state\previous[j - 1] + cost < best
+            best := state\previous[j - 1] + cost
+        return: best

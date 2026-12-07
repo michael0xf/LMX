@@ -12,9 +12,9 @@ Choose length, direction and real or complex format before transforming data. Re
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| KISS FFT | [Help](../../docs/core_catalog/bindings/base_kissfft.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37359) | Small mixed-radix Fourier transforms. |
-| wavelib | [Help](../../docs/core_catalog/bindings/base_wavelib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L38243) | Discrete, packet and continuous wavelet transforms. |
-| PFFFT | [Help](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37607) | Single- and double-precision FFT support with aligned buffers and transform-specific size restrictions. |
+| KISS FFT | [Help](../../docs/core_catalog/bindings/base_kissfft.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37405) | Small mixed-radix Fourier transforms. |
+| wavelib | [Help](../../docs/core_catalog/bindings/base_wavelib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L38289) | Discrete, packet and continuous wavelet transforms. |
+| PFFFT | [Help](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37653) | Single- and double-precision FFT support with aligned buffers and transform-specific size restrictions. |
 
 ## Contents
 
@@ -36,14 +36,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 | `dft_a`, `dft_b`, `dft_ab`, `scaling` | Two input spectra, destination for their convolution spectrum and scaling factor. |
 | `mem`, `lenmem` | Preallocated plan storage and its byte size; a size query allows advance allocation. |
 
-- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L38383)
+- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L38429)
 
   hsfft.c
 
-  **Call shape:**
+  **Call shape [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L38429):**
 
   ```lm2
-  math\transform\wavelib\fft_init(N := input_N; sgn := input_sgn)
+  math\transform\wavelib\fft_init(input_N input_sgn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -52,14 +52,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_f17cead4809255ae).
 
-- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L38395)
+- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L38441)
 
   real.c
 
-  **Call shape:**
+  **Call shape [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L38441):**
 
   ```lm2
-  math\transform\wavelib\fft_real_init(N := input_N; sgn := input_sgn)
+  math\transform\wavelib\fft_real_init(input_N input_sgn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,14 +68,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_f9816f5992956126).
 
-- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L37518)
+- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L37564)
 
   forward complex FFT
 
-  **Call shape:**
+  **Call shape [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L37564):**
 
   ```lm2
-  math\transform\kissfft\kfc_fft(nfft := input_nfft; fin := input_fin; fout := input_fout)
+  math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -84,14 +84,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_efbe456a765fdfa1).
 
-- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L37526)
+- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L37572)
 
   reverse complex FFT
 
-  **Call shape:**
+  **Call shape [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L37572):**
 
   ```lm2
-  math\transform\kissfft\kfc_ifft(nfft := input_nfft; fin := input_fin; fout := input_fout)
+  math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -100,14 +100,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4d486dcd91cde067).
 
-- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L37382)
+- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L37428)
 
   kiss_fft(cfg,in_out_buf)
 
-  **Call shape:**
+  **Call shape [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L37428):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft(cfg := input_cfg; fin := input_fin; fout := input_fout)
+  math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -116,14 +116,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_fe71bec71a4ba0fb).
 
-- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L37543)
+- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L37589)
 
   kiss_fft_alloc
 
-  **Call shape:**
+  **Call shape [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L37589):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_alloc(nfft := input_nfft; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+  math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -132,11 +132,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_8318dc5908d4364d).
 
-- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37574)
+- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37620)
 
   Cleans up some memory that gets managed internally. Not necessary to call, but it might clean up your compiler output to call this before you exit.
 
-  **Call shape:**
+  **Call shape [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37620):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_cleanup()
@@ -148,7 +148,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_6b5e51bf4cb6ae9f).
 
-- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L37368)
+- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L37414)
 
   Returns the smallest integer k, such that k>=n and k has only "fast" factors (2,3,5)
 
@@ -160,18 +160,26 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   Source-grounded example from the component help. Expected result: 18. Execution: NOT_RUN.
 
+  **Call shape [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L37414):**
+
+  ```lm2
+  math\transform\kissfft\kiss_fft_next_fast_size(input_n)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [kiss_fft.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L147) · [kiss_fft.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4488a19c73e22051).
 
-- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L37398)
+- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L37444)
 
   A more generic version of the above function. It reads its input from every Nth sample.
 
-  **Call shape:**
+  **Call shape [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L37444):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_stride(cfg := input_cfg; fin := input_fin; fout := input_fout; fin_stride := input_fin_stride)
+  math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,14 +188,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_55a4d7c587d73fca).
 
-- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L37412)
+- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L37458)
 
   This works by tackling one dimension at a time.
 
-  **Call shape:**
+  **Call shape [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L37458):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftnd(cfg := input_cfg; fin := input_fin; fout := input_fout)
+  math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,12 +204,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_c4861bb39d1b570d).
 
-- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L37487)
+- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L37533)
 
-  **Call shape:**
+  **Call shape [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L37533):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftnd_alloc(dims := input_dims; ndims := input_ndims; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+  math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,14 +218,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_e00b29335be3d451).
 
-- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L37441)
+- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L37487)
 
   dims[0] must be even
 
-  **Call shape:**
+  **Call shape [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L37487):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndr(cfg := input_cfg; timedata := input_timedata; freqdata := input_freqdata)
+  math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,12 +234,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4ca8e1bfccf3006f).
 
-- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37504)
+- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37550)
 
-  **Call shape:**
+  **Call shape [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37550):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndr_alloc(dims := input_dims; ndims := input_ndims; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+  math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,14 +248,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_853c2de1df470a8e).
 
-- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L37427)
+- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L37473)
 
   input timedata has dims[0] X dims[1] X ... X dims[ndims-1] scalar points output freqdata has dims[0] X dims[1] X ... X dims[ndims-1]/2+1 complex points
 
-  **Call shape:**
+  **Call shape [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L37473):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndri(cfg := input_cfg; freqdata := input_freqdata; timedata := input_timedata)
+  math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,14 +264,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4214401cc8fa50ce).
 
-- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L37469)
+- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L37515)
 
   nfft must be even
 
-  **Call shape:**
+  **Call shape [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L37515):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftr(cfg := input_cfg; timedata := input_timedata; freqdata := input_freqdata)
+  math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,12 +280,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_a3e765d3dfc10e81).
 
-- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37558)
+- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37604)
 
-  **Call shape:**
+  **Call shape [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37604):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftr_alloc(nfft := input_nfft; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+  math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -286,14 +294,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_1bd7eeaf6e1b9b01).
 
-- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L37455)
+- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L37501)
 
   input timedata has nfft scalar points output freqdata has nfft/2+1 complex points
 
-  **Call shape:**
+  **Call shape [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L37501):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftri(cfg := input_cfg; freqdata := input_freqdata; timedata := input_timedata)
+  math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,14 +310,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_f184bbf783bbdf1e).
 
-- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L38078)
+- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L38124)
 
   Perform the fast convolution.
 
-  **Call shape:**
+  **Call shape [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L38124):**
 
   ```lm2
-  math\transform\pffft\pffastconv_apply(s := input_s; input := input_input; inputLen := input_inputLen; output := input_output; applyFlush := input_applyFlush)
+  math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,12 +326,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_8e7e537cd920f1cf).
 
-- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38125)
+- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38171)
 
-  **Call shape:**
+  **Call shape [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38171):**
 
   ```lm2
-  math\transform\pffft\pffastconv_destroy_setup(arg1 := input_arg1)
+  math\transform\pffft\pffastconv_destroy_setup(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,12 +340,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_afff1c9f7173eae8).
 
-- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L38106)
+- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L38152)
 
-  **Call shape:**
+  **Call shape [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L38152):**
 
   ```lm2
-  math\transform\pffft\pffastconv_free(arg1 := input_arg1)
+  math\transform\pffft\pffastconv_free(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,14 +354,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_23848ec2258efce2).
 
-- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L38154)
+- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L38200)
 
   detect compiler flavour
 
-  **Call shape:**
+  **Call shape [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L38200):**
 
   ```lm2
-  math\transform\pffft\pffastconv_malloc(nb_bytes := input_nb_bytes)
+  math\transform\pffft\pffastconv_malloc(input_nb_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,14 +370,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_096bbfdadcade5ba).
 
-- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L37987)
+- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38033)
 
   prepare for performing fast convolution(s) of 'filterLen' with input 'blockLen'. The output 'blockLen' might be bigger to allow the fast convolution.
 
-  **Call shape:**
+  **Call shape [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38033):**
 
   ```lm2
-  math\transform\pffft\pffastconv_new_setup(filterCoeffs := input_filterCoeffs; filterLen := input_filterLen; blockLen := input_blockLen; flags := input_flags)
+  math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,18 +390,18 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   return 4 or 1 wether support SSE/Altivec instructions was enabled when building pffft.c
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `pffastconv_simd_size`:** C99 f() does not establish the argument contract
 
   Source: [pffastconv.h:179](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L179) · [pffastconv.h:180](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9c5dbab43042a659).
 
-- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38111)
+- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38157)
 
-  **Call shape:**
+  **Call shape [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38157):**
 
   ```lm2
-  math\transform\pffft\pffft_aligned_free(arg1 := input_arg1)
+  math\transform\pffft\pffft_aligned_free(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,14 +410,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_625135b660c577ff).
 
-- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38161)
+- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38207)
 
   the float buffers must have the correct alignment (16-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
 
-  **Call shape:**
+  **Call shape [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38207):**
 
   ```lm2
-  math\transform\pffft\pffft_aligned_malloc(nb_bytes := input_nb_bytes)
+  math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,12 +426,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_3c43fd9c8cec40c2).
 
-- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38143)
+- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38189)
 
-  **Call shape:**
+  **Call shape [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38189):**
 
   ```lm2
-  math\transform\pffft\pffft_destroy_setup(arg1 := input_arg1)
+  math\transform\pffft\pffft_destroy_setup(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -432,14 +440,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_bb07286e208ce8a1).
 
-- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37633)
+- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37679)
 
   simple helper to determine if power of 2 - returns bool
 
-  **Call shape:**
+  **Call shape [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37679):**
 
   ```lm2
-  math\transform\pffft\pffft_is_power_of_two(N := input_N)
+  math\transform\pffft\pffft_is_power_of_two(input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,14 +456,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_188a6ab40bb54de2).
 
-- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38001)
+- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38047)
 
   simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5 returns bool
 
-  **Call shape:**
+  **Call shape [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38047):**
 
   ```lm2
-  math\transform\pffft\pffft_is_valid_size(N := input_N; cplx := input_cplx)
+  math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,14 +472,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_a3e174b4f11c18dc).
 
-- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37616)
+- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37662)
 
   simple helper to get minimum possible fft size
 
-  **Call shape:**
+  **Call shape [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37662):**
 
   ```lm2
-  math\transform\pffft\pffft_min_fft_size(transform := input_transform)
+  math\transform\pffft\pffft_min_fft_size(input_transform)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,14 +488,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9e60a93b1dd3493c).
 
-- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38050)
+- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38096)
 
   determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
 
-  **Call shape:**
+  **Call shape [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38096):**
 
   ```lm2
-  math\transform\pffft\pffft_nearest_transform_size(N := input_N; cplx := input_cplx; higher := input_higher)
+  math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,14 +504,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_f1cd2a169f04671b).
 
-- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38034)
+- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38080)
 
   prepare for performing transforms of size N -- the returned PFFFT_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
 
-  **Call shape:**
+  **Call shape [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38080):**
 
   ```lm2
-  math\transform\pffft\pffft_new_setup(N := input_N; transform := input_transform)
+  math\transform\pffft\pffft_new_setup(input_N input_transform)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,14 +520,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_c3302ee56493b5a8).
 
-- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37639)
+- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37685)
 
   simple helper to determine next power of 2 - without inexact/rounding floating point operations
 
-  **Call shape:**
+  **Call shape [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37685):**
 
   ```lm2
-  math\transform\pffft\pffft_next_power_of_two(N := input_N)
+  math\transform\pffft\pffft_next_power_of_two(input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,11 +536,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_59749e9a3e6b7a49).
 
-- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L38088)
+- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L38134)
 
   return string identifier of used architecture (SSE/NEON/Altivec/..)
 
-  **Call shape:**
+  **Call shape [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L38134):**
 
   ```lm2
   math\transform\pffft\pffft_simd_arch()
@@ -544,11 +552,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_ac88ada43f30995a).
 
-- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L38097)
+- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L38143)
 
   return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when building pffft.c
 
-  **Call shape:**
+  **Call shape [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L38143):**
 
   ```lm2
   math\transform\pffft\pffft_simd_size()
@@ -560,14 +568,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_e894367463387d6e).
 
-- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L37831)
+- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L37877)
 
   Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
 
-  **Call shape:**
+  **Call shape [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L37877):**
 
   ```lm2
-  math\transform\pffft\pffft_transform(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+  math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,14 +584,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_33ae0ce19380a7d3).
 
-- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37842)
+- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37888)
 
   Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
 
-  **Call shape:**
+  **Call shape [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37888):**
 
   ```lm2
-  math\transform\pffft\pffft_transform_ordered(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+  math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -592,14 +600,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_b49ad375cea68ddd).
 
-- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37931)
+- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37977)
 
   Convert an unordered PFFFT_REAL forward-transform result (as produced by pffft_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
 
-  **Call shape:**
+  **Call shape [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37977):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvert_zp(setup := input_setup; in := input_in; out := input_out; scaling := input_scaling)
+  math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,14 +616,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_7a606ef8e29c59c0).
 
-- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37950)
+- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37996)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape:**
+  **Call shape [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37996):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab)
+  math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,14 +632,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_db5b7a515f1cb600).
 
-- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37898)
+- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37944)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape:**
+  **Call shape [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37944):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_accumulate(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+  math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,14 +648,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_b4aee48f806e89dc).
 
-- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37878)
+- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37924)
 
   deprecated synonym for pffft_zconvolve_scale()
 
-  **Call shape:**
+  **Call shape [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37924):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_no_accu(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+  math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -656,14 +664,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_0e75a16e23f8f315).
 
-- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37911)
+- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37957)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape:**
+  **Call shape [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37957):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_scale(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+  math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -672,14 +680,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9a3fe418ccbf59b2).
 
-- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L37969)
+- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L38015)
 
   Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
 
-  **Call shape:**
+  **Call shape [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L38015):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_zp(setup := input_setup; dft_x := input_dft_x; dft_hzp := input_dft_hzp; dft_ab := input_dft_ab)
+  math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,14 +696,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_dad96c7b27d27536).
 
-- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37859)
+- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37905)
 
   call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
 
-  **Call shape:**
+  **Call shape [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37905):**
 
   ```lm2
-  math\transform\pffft\pffft_zreorder(setup := input_setup; input := input_input; output := input_output; direction := input_direction)
+  math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,12 +712,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_83cd2482efaad04e).
 
-- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38116)
+- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38162)
 
-  **Call shape:**
+  **Call shape [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38162):**
 
   ```lm2
-  math\transform\pffft\pffftd_aligned_free(arg1 := input_arg1)
+  math\transform\pffft\pffftd_aligned_free(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,14 +726,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_00bd0b300b25ffa7).
 
-- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38168)
+- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38214)
 
   the double buffers must have the correct alignment (32-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
 
-  **Call shape:**
+  **Call shape [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38214):**
 
   ```lm2
-  math\transform\pffft\pffftd_aligned_malloc(nb_bytes := input_nb_bytes)
+  math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -734,12 +742,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_ba4a1fea26e1dd13).
 
-- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38134)
+- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38180)
 
-  **Call shape:**
+  **Call shape [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38180):**
 
   ```lm2
-  math\transform\pffft\pffftd_destroy_setup(arg1 := input_arg1)
+  math\transform\pffft\pffftd_destroy_setup(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,14 +756,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_111168c5ab8ee2d3).
 
-- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37645)
+- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37691)
 
   simple helper to determine if power of 2 - returns bool
 
-  **Call shape:**
+  **Call shape [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37691):**
 
   ```lm2
-  math\transform\pffft\pffftd_is_power_of_two(N := input_N)
+  math\transform\pffft\pffftd_is_power_of_two(input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,14 +772,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_a99734d03a6e4910).
 
-- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38008)
+- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38054)
 
   simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5
 
-  **Call shape:**
+  **Call shape [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38054):**
 
   ```lm2
-  math\transform\pffft\pffftd_is_valid_size(N := input_N; cplx := input_cplx)
+  math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,14 +788,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_4829caf128e34c20).
 
-- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37622)
+- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37668)
 
   simple helper to get minimum possible fft size
 
-  **Call shape:**
+  **Call shape [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37668):**
 
   ```lm2
-  math\transform\pffft\pffftd_min_fft_size(transform := input_transform)
+  math\transform\pffft\pffftd_min_fft_size(input_transform)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -796,14 +804,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_cf0de83186bac8aa).
 
-- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38059)
+- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38105)
 
   determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
 
-  **Call shape:**
+  **Call shape [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38105):**
 
   ```lm2
-  math\transform\pffft\pffftd_nearest_transform_size(N := input_N; cplx := input_cplx; higher := input_higher)
+  math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,14 +820,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_584b5da861efd983).
 
-- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38021)
+- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38067)
 
   prepare for performing transforms of size N -- the returned PFFFTD_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
 
-  **Call shape:**
+  **Call shape [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38067):**
 
   ```lm2
-  math\transform\pffft\pffftd_new_setup(N := input_N; transform := input_transform)
+  math\transform\pffft\pffftd_new_setup(input_N input_transform)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,14 +836,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_ea58aafe997c0eef).
 
-- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37651)
+- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37697)
 
   simple helper to determine next power of 2 - without inexact/rounding floating point operations
 
-  **Call shape:**
+  **Call shape [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37697):**
 
   ```lm2
-  math\transform\pffft\pffftd_next_power_of_two(N := input_N)
+  math\transform\pffft\pffftd_next_power_of_two(input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -848,7 +856,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   return string identifier of used architecture (AVX/..)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `pffftd_simd_arch`:** C99 f() does not establish the argument contract
 
   Source: [pffft_double.h:277](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L277) · [pffft_double.h:278](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L278)
 
@@ -858,20 +866,20 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   return 4 or 1 wether support AVX instructions was enabled when building pffft-double.c
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `pffftd_simd_size`:** C99 f() does not establish the argument contract
 
   Source: [pffft_double.h:274](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L274) · [pffft_double.h:275](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L275)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_08308df63450de47).
 
-- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L37692)
+- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L37738)
 
   Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
 
-  **Call shape:**
+  **Call shape [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L37738):**
 
   ```lm2
-  math\transform\pffft\pffftd_transform(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+  math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -880,14 +888,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_5362253430a56a22).
 
-- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37703)
+- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37749)
 
   Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
 
-  **Call shape:**
+  **Call shape [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37749):**
 
   ```lm2
-  math\transform\pffft\pffftd_transform_ordered(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+  math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -896,14 +904,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_a8d6ae5f8030bab3).
 
-- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37671)
+- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37717)
 
   Convert an unordered PFFFT_REAL forward-transform result (as produced by pffftd_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
 
-  **Call shape:**
+  **Call shape [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37717):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvert_zp(setup := input_setup; in := input_in; out := input_out; scaling := input_scaling)
+  math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -912,14 +920,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_cfd896b40ad5fd76).
 
-- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37722)
+- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37768)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape:**
+  **Call shape [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37768):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab)
+  math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -928,14 +936,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_5da5784b4b91239c).
 
-- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37780)
+- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37826)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape:**
+  **Call shape [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37826):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_accumulate(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+  math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -944,14 +952,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_d6952572548f3dd4).
 
-- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37760)
+- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37806)
 
   deprecated synonym for pffftd_zconvolve_scale()
 
-  **Call shape:**
+  **Call shape [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37806):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_no_accu(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+  math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -960,14 +968,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_cf0edb3ec8e6e267).
 
-- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37793)
+- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37839)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape:**
+  **Call shape [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37839):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_scale(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+  math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -976,14 +984,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_abc7542406b96db3).
 
-- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L37741)
+- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L37787)
 
   Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
 
-  **Call shape:**
+  **Call shape [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L37787):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_zp(setup := input_setup; dft_x := input_dft_x; dft_hzp := input_dft_hzp; dft_ab := input_dft_ab)
+  math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -992,14 +1000,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_a1632329012c18dc).
 
-- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37810)
+- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37856)
 
   call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
 
-  **Call shape:**
+  **Call shape [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37856):**
 
   ```lm2
-  math\transform\pffft\pffftd_zreorder(setup := input_setup; input := input_input; output := input_output; direction := input_direction)
+  math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1019,7 +1027,7 @@ Examples:
         int: n 17
         return: int
         run:
-            return: math\transform\kiss_fft_next_fast_size(n := n)
+            return: math\transform\kiss_fft_next_fast_size(n)
 ```
 
 With these initialized values, the call in CODE is:
@@ -1038,8 +1046,8 @@ The source checks cover these cases:
 
 | Arguments | Result |
 | --- | --- |
-| `n := 17` | `18` |
-| `n := 30` | `30` |
+| `17` | `18` |
+| `30` | `30` |
 
 <a id="example-capi_59749e9a3e6b7a49"></a>
 ### Call template: `math\transform\pffft_next_power_of_two`
@@ -1054,7 +1062,7 @@ Examples:
         int: N
         return: int
         run:
-            return: math\transform\pffft_next_power_of_two(N := N)
+            return: math\transform\pffft_next_power_of_two(N)
 ```
 
 Native inputs of this example:
@@ -1084,12 +1092,12 @@ Test execution status: `NOT_RUN`.
 | `ext`, `extension`, `dwtop` | Boundary extension and DWT computation variant. |
 | `dt`, `s0`, `dj` | Input-signal spacing, initial scale and CWT scale increment. |
 
-- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L38406)
+- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L38452)
 
-  **Call shape:**
+  **Call shape [`cwt`](../../docs/core_catalog/bindings/math.lm2#L38452):**
 
   ```lm2
-  math\transform\wavelib\cwt(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\cwt(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1098,12 +1106,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d675fb6f8a0a8996).
 
-- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L38250)
+- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L38296)
 
-  **Call shape:**
+  **Call shape [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L38296):**
 
   ```lm2
-  math\transform\wavelib\cwt_free(object := input_object)
+  math\transform\wavelib\cwt_free(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1112,12 +1120,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_bc0457d07f3f13ac).
 
-- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L38480)
+- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L38526)
 
-  **Call shape:**
+  **Call shape [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L38526):**
 
   ```lm2
-  math\transform\wavelib\cwt_init(wave := input_wave; param := input_param; siglength := input_siglength; dt := input_dt; J := input_J)
+  math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,12 +1134,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_de5b76bbc2a5a5df).
 
-- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L38258)
+- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L38304)
 
-  **Call shape:**
+  **Call shape [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L38304):**
 
   ```lm2
-  math\transform\wavelib\cwt_summary(wt := input_wt)
+  math\transform\wavelib\cwt_summary(input_wt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,12 +1148,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a89e9ec527fed634).
 
-- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L38735)
+- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L38781)
 
-  **Call shape:**
+  **Call shape [`dwt`](../../docs/core_catalog/bindings/math.lm2#L38781):**
 
   ```lm2
-  math\transform\wavelib\dwt(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\dwt(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,12 +1162,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_895eada2929b4390).
 
-- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L38639)
+- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L38685)
 
-  **Call shape:**
+  **Call shape [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L38685):**
 
   ```lm2
-  math\transform\wavelib\dwt2(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\dwt2(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1168,7 +1176,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_91055192f2ec3460).
 
-- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L38360)
+- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L38406)
 
   **LMX example:**
 
@@ -1178,24 +1186,32 @@ Test execution status: `NOT_RUN`.
 
   Source-grounded example from the component help. Expected result: 4. Execution: NOT_RUN.
 
+  **Call shape [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L38406):**
+
+  ```lm2
+  math\transform\wavelib\getCWTScaleLength(input_N)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [wavelib.h:269](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_083f8084ae837c48).
 
 - [`math\transform\getDWTRecCoeff`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_0c1d0e18a62c03e8)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `getDWTRecCoeff`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:49](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_0c1d0e18a62c03e8).
 
-- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L38462)
+- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L38508)
 
-  **Call shape:**
+  **Call shape [`icwt`](../../docs/core_catalog/bindings/math.lm2#L38508):**
 
   ```lm2
-  math\transform\wavelib\icwt(wt := input_wt; cwtop := input_cwtop)
+  math\transform\wavelib\icwt(input_wt input_cwtop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1204,12 +1220,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d6cd8b2ded2a6820).
 
-- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L38758)
+- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L38804)
 
-  **Call shape:**
+  **Call shape [`idwt`](../../docs/core_catalog/bindings/math.lm2#L38804):**
 
   ```lm2
-  math\transform\wavelib\idwt(wt := input_wt; dwtop := input_dwtop)
+  math\transform\wavelib\idwt(input_wt input_dwtop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1218,12 +1234,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_5279029d14eeb6b2).
 
-- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L38684)
+- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L38730)
 
-  **Call shape:**
+  **Call shape [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L38730):**
 
   ```lm2
-  math\transform\wavelib\idwt2(wt := input_wt; wavecoeff := input_wavecoeff; oup := input_oup)
+  math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,12 +1248,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_f4b9fc531a026ab8).
 
-- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L38764)
+- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L38810)
 
-  **Call shape:**
+  **Call shape [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L38810):**
 
   ```lm2
-  math\transform\wavelib\imodwt(wt := input_wt; dwtop := input_dwtop)
+  math\transform\wavelib\imodwt(input_wt input_dwtop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,12 +1262,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a8e56604ba74221f).
 
-- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L38691)
+- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L38737)
 
-  **Call shape:**
+  **Call shape [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L38737):**
 
   ```lm2
-  math\transform\wavelib\imodwt2(wt := input_wt; wavecoeff := input_wavecoeff; oup := input_oup)
+  math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1260,12 +1276,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_eb8b5adcab67359f).
 
-- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L38741)
+- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L38787)
 
-  **Call shape:**
+  **Call shape [`modwt`](../../docs/core_catalog/bindings/math.lm2#L38787):**
 
   ```lm2
-  math\transform\wavelib\modwt(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\modwt(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,12 +1290,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4cbfdb077a9212a6).
 
-- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L38645)
+- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L38691)
 
-  **Call shape:**
+  **Call shape [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L38691):**
 
   ```lm2
-  math\transform\wavelib\modwt2(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\modwt2(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1290,18 +1306,18 @@ Test execution status: `NOT_RUN`.
 
 - [`math\transform\modwtshrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b0e045fa22c4dbad)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `modwtshrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:35](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b0e045fa22c4dbad).
 
-- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L38451)
+- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L38497)
 
-  **Call shape:**
+  **Call shape [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L38497):**
 
   ```lm2
-  math\transform\wavelib\setCWTPadding(wt := input_wt; pad := input_pad)
+  math\transform\wavelib\setCWTPadding(input_wt input_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1310,12 +1326,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_6480121d76a261bc).
 
-- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L38423)
+- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L38469)
 
-  **Call shape:**
+  **Call shape [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L38469):**
 
   ```lm2
-  math\transform\wavelib\setCWTScaleVector(wt := input_wt; scale := input_scale; J := input_J; s0 := input_s0; dj := input_dj)
+  math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1324,12 +1340,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_2b8053aa691877ca).
 
-- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L38440)
+- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L38486)
 
-  **Call shape:**
+  **Call shape [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L38486):**
 
   ```lm2
-  math\transform\wavelib\setCWTScales(wt := input_wt; s0 := input_s0; dj := input_dj; type := input_type; power := input_power)
+  math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1338,12 +1354,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4fc875d5f0ca72b6).
 
-- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L38627)
+- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L38673)
 
-  **Call shape:**
+  **Call shape [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L38673):**
 
   ```lm2
-  math\transform\wavelib\setDWT2Extension(wt := input_wt; extension := input_extension)
+  math\transform\wavelib\setDWT2Extension(input_wt input_extension)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1352,12 +1368,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a96fe56d3993c3d2).
 
-- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L38724)
+- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L38770)
 
-  **Call shape:**
+  **Call shape [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L38770):**
 
   ```lm2
-  math\transform\wavelib\setDWTExtension(wt := input_wt; extension := input_extension)
+  math\transform\wavelib\setDWTExtension(input_wt input_extension)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,7 +1393,7 @@ Examples:
         int: N 8
         return: int
         run:
-            return: math\transform\getCWTScaleLength(N := N)
+            return: math\transform\getCWTScaleLength(N)
 ```
 
 With these initialized values, the call in CODE is:
@@ -1404,12 +1420,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 | `inp`, `signal`, `X`, `Y`, `wavecoeffs`, `coeffs`, `rows` | Input signal/matrix and coefficients; `rows` specifies the row count for 2D processing. |
 | `denoised`, `thresh`, `level` | Denoised output signal, threshold method and selected level. |
 
-- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L38371)
+- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L38417)
 
-  **Call shape:**
+  **Call shape [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L38417):**
 
   ```lm2
-  math\transform\wavelib\conv_init(N := input_N; L := input_L)
+  math\transform\wavelib\conv_init(input_N input_L)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,7 +1436,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\denoise`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d610d69a996555e0)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `denoise`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:37](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L37)
 
@@ -1428,7 +1444,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\denoise_free`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_9642732f986c3705)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `denoise_free`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:47](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L47)
 
@@ -1436,18 +1452,18 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\denoise_init`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_db1209f59b05c66c)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `denoise_init`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:15](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_db1209f59b05c66c).
 
-- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38861)
+- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38907)
 
-  **Call shape:**
+  **Call shape [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38907):**
 
   ```lm2
-  math\transform\wavelib\dispWT2Coeffs(A := input_A; row := input_row; col := input_col)
+  math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1456,12 +1472,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_f6555ebbfb3adab5).
 
-- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L38576)
+- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L38622)
 
-  **Call shape:**
+  **Call shape [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L38622):**
 
   ```lm2
-  math\transform\wavelib\dwpt(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\dwpt(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1470,12 +1486,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_43f032a6b968a7fa).
 
-- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L38605)
+- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L38651)
 
-  **Call shape:**
+  **Call shape [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L38651):**
 
   ```lm2
-  math\transform\wavelib\getDWPTCoeffs(wt := input_wt; X := input_X; Y := input_Y; coeffs := input_coeffs; N := input_N)
+  math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1484,12 +1500,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_e570752fc1ab069e).
 
-- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L38588)
+- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L38634)
 
-  **Call shape:**
+  **Call shape [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L38634):**
 
   ```lm2
-  math\transform\wavelib\getDWPTNodelength(wt := input_wt; X := input_X)
+  math\transform\wavelib\getDWPTNodelength(input_wt input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1498,12 +1514,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4a1f3d25be4691a1).
 
-- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L38785)
+- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L38831)
 
-  **Call shape:**
+  **Call shape [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L38831):**
 
   ```lm2
-  math\transform\wavelib\getDWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+  math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1512,12 +1528,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_868cb5a788edd286).
 
-- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L38791)
+- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L38837)
 
-  **Call shape:**
+  **Call shape [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L38837):**
 
   ```lm2
-  math\transform\wavelib\getMODWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+  math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1526,12 +1542,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4e368fa64c89e437).
 
-- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L38797)
+- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L38843)
 
-  **Call shape:**
+  **Call shape [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L38843):**
 
   ```lm2
-  math\transform\wavelib\getSWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+  math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1540,12 +1556,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b2f5e120252935c9).
 
-- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38671)
+- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38717)
 
-  **Call shape:**
+  **Call shape [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38717):**
 
   ```lm2
-  math\transform\wavelib\getWT2Coeffs(wt := input_wt; wcoeffs := input_wcoeffs; level := input_level; type := input_type; rows := input_rows; cols := input_cols)
+  math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1554,12 +1570,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_7decb97f79f1ddb0).
 
-- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L38848)
+- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L38894)
 
-  **Call shape:**
+  **Call shape [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L38894):**
 
   ```lm2
-  math\transform\wavelib\getWTREECoeffs(wt := input_wt; X := input_X; Y := input_Y; coeffs := input_coeffs; N := input_N)
+  math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1568,12 +1584,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_60ebd134b37cc450).
 
-- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L38831)
+- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L38877)
 
-  **Call shape:**
+  **Call shape [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L38877):**
 
   ```lm2
-  math\transform\wavelib\getWTREENodelength(wt := input_wt; X := input_X)
+  math\transform\wavelib\getWTREENodelength(input_wt input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1582,12 +1598,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_beeaeb65e382cfa3).
 
-- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L38616)
+- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L38662)
 
-  **Call shape:**
+  **Call shape [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L38662):**
 
   ```lm2
-  math\transform\wavelib\idwpt(wt := input_wt; dwtop := input_dwtop)
+  math\transform\wavelib\idwpt(input_wt input_dwtop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,12 +1612,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_9db07e5a0b125fec).
 
-- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L38774)
+- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L38820)
 
-  **Call shape:**
+  **Call shape [`iswt`](../../docs/core_catalog/bindings/math.lm2#L38820):**
 
   ```lm2
-  math\transform\wavelib\iswt(wt := input_wt; swtop := input_swtop)
+  math\transform\wavelib\iswt(input_wt input_swtop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1610,12 +1626,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d5e7efd9b40849da).
 
-- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L38703)
+- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L38749)
 
-  **Call shape:**
+  **Call shape [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L38749):**
 
   ```lm2
-  math\transform\wavelib\iswt2(wt := input_wt; wavecoeffs := input_wavecoeffs; oup := input_oup)
+  math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1624,11 +1640,11 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_5f9fa70e79c28176).
 
-- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37567)
+- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37613)
 
   free all cached objects
 
-  **Call shape:**
+  **Call shape [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37613):**
 
   ```lm2
   math\transform\kissfft\kfc_cleanup()
@@ -1642,18 +1658,18 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\mad`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_953e0b2b1aed8f89)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `mad`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:52](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_953e0b2b1aed8f89).
 
-- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L38565)
+- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L38611)
 
-  **Call shape:**
+  **Call shape [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L38611):**
 
   ```lm2
-  math\transform\wavelib\setDWPTEntropy(wt := input_wt; entropy := input_entropy; eparam := input_eparam)
+  math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1662,12 +1678,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a065b04b72bbe16a).
 
-- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L38552)
+- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L38598)
 
-  **Call shape:**
+  **Call shape [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L38598):**
 
   ```lm2
-  math\transform\wavelib\setDWPTExtension(wt := input_wt; extension := input_extension)
+  math\transform\wavelib\setDWPTExtension(input_wt input_extension)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1678,7 +1694,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\setDenoiseMethod`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_48c76368f5cc260a)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `setDenoiseMethod`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:39](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L39)
 
@@ -1686,7 +1702,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\setDenoiseParameters`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_91b5dfa30ee38f07)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `setDenoiseParameters`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:45](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L45)
 
@@ -1694,7 +1710,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\setDenoiseWTExtension`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4c3dca67b4a11b16)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `setDenoiseWTExtension`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:43](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L43)
 
@@ -1702,18 +1718,18 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\setDenoiseWTMethod`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4590f3bda001078f)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `setDenoiseWTMethod`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:41](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4590f3bda001078f).
 
-- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L38714)
+- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L38760)
 
-  **Call shape:**
+  **Call shape [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L38760):**
 
   ```lm2
-  math\transform\wavelib\setWTConv(wt := input_wt; cmethod := input_cmethod)
+  math\transform\wavelib\setWTConv(input_wt input_cmethod)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1722,12 +1738,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_e417438a54aed4ef).
 
-- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L38808)
+- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L38854)
 
-  **Call shape:**
+  **Call shape [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L38854):**
 
   ```lm2
-  math\transform\wavelib\setWTREEExtension(wt := input_wt; extension := input_extension)
+  math\transform\wavelib\setWTREEExtension(input_wt input_extension)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1738,18 +1754,18 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\sureshrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b628ba5f93808aad)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `sureshrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:33](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b628ba5f93808aad).
 
-- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L38747)
+- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L38793)
 
-  **Call shape:**
+  **Call shape [`swt`](../../docs/core_catalog/bindings/math.lm2#L38793):**
 
   ```lm2
-  math\transform\wavelib\swt(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\swt(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1758,12 +1774,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b772e5a05fcfeb27).
 
-- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L38651)
+- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L38697)
 
-  **Call shape:**
+  **Call shape [`swt2`](../../docs/core_catalog/bindings/math.lm2#L38697):**
 
   ```lm2
-  math\transform\wavelib\swt2(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\swt2(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1774,18 +1790,18 @@ Plans and work buffers are created for a selected size and format. Check the per
 
 - [`math\transform\visushrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_70adcb569b4fe9bf)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `visushrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [wauxlib.h:31](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_70adcb569b4fe9bf).
 
-- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L38285)
+- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L38331)
 
-  **Call shape:**
+  **Call shape [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L38331):**
 
   ```lm2
-  math\transform\wavelib\wave_free(object := input_object)
+  math\transform\wavelib\wave_free(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1794,12 +1810,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a03d2a1a7379fb65).
 
-- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L38268)
+- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L38314)
 
-  **Call shape:**
+  **Call shape [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L38314):**
 
   ```lm2
-  math\transform\wavelib\wave_init(wname := input_wname)
+  math\transform\wavelib\wave_init(input_wname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1808,12 +1824,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_32b928228bb44578).
 
-- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L38277)
+- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L38323)
 
-  **Call shape:**
+  **Call shape [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L38323):**
 
   ```lm2
-  math\transform\wavelib\wave_summary(obj := input_obj)
+  math\transform\wavelib\wave_summary(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1822,12 +1838,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_8769c93ac9a85ba3).
 
-- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L38294)
+- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L38340)
 
-  **Call shape:**
+  **Call shape [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L38340):**
 
   ```lm2
-  math\transform\wavelib\wpt_free(object := input_object)
+  math\transform\wavelib\wpt_free(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1836,12 +1852,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_163639cb77e47a2a).
 
-- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L38528)
+- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L38574)
 
-  **Call shape:**
+  **Call shape [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L38574):**
 
   ```lm2
-  math\transform\wavelib\wpt_init(wave := input_wave; siglength := input_siglength; J := input_J)
+  math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1850,12 +1866,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_6b5751ec676b5fc7).
 
-- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L38302)
+- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L38348)
 
-  **Call shape:**
+  **Call shape [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L38348):**
 
   ```lm2
-  math\transform\wavelib\wpt_summary(wt := input_wt)
+  math\transform\wavelib\wpt_summary(input_wt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1864,12 +1880,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_acd1d5ad4a3e735e).
 
-- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L38311)
+- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L38357)
 
-  **Call shape:**
+  **Call shape [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L38357):**
 
   ```lm2
-  math\transform\wavelib\wt2_free(wt := input_wt)
+  math\transform\wavelib\wt2_free(input_wt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1878,12 +1894,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_496716d982e9e6dc).
 
-- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L38514)
+- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L38560)
 
-  **Call shape:**
+  **Call shape [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L38560):**
 
   ```lm2
-  math\transform\wavelib\wt2_init(wave := input_wave; method := input_method; rows := input_rows; cols := input_cols; J := input_J)
+  math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1892,12 +1908,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_e417b9633363c89d).
 
-- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L38316)
+- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L38362)
 
-  **Call shape:**
+  **Call shape [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L38362):**
 
   ```lm2
-  math\transform\wavelib\wt2_summary(wt := input_wt)
+  math\transform\wavelib\wt2_summary(input_wt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1906,12 +1922,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_21eee4040705c64e).
 
-- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L38325)
+- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L38371)
 
-  **Call shape:**
+  **Call shape [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L38371):**
 
   ```lm2
-  math\transform\wavelib\wt_free(object := input_object)
+  math\transform\wavelib\wt_free(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1920,12 +1936,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b2b384b494bafc16).
 
-- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L38496)
+- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L38542)
 
-  **Call shape:**
+  **Call shape [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L38542):**
 
   ```lm2
-  math\transform\wavelib\wt_init(wave := input_wave; method := input_method; siglength := input_siglength; J := input_J)
+  math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1934,12 +1950,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_5376050f6d67c1a1).
 
-- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L38333)
+- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L38379)
 
-  **Call shape:**
+  **Call shape [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L38379):**
 
   ```lm2
-  math\transform\wavelib\wt_summary(wt := input_wt)
+  math\transform\wavelib\wt_summary(input_wt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1948,12 +1964,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_32fcd698d8ec8ca5).
 
-- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L38819)
+- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L38865)
 
-  **Call shape:**
+  **Call shape [`wtree`](../../docs/core_catalog/bindings/math.lm2#L38865):**
 
   ```lm2
-  math\transform\wavelib\wtree(wt := input_wt; inp := input_inp)
+  math\transform\wavelib\wtree(input_wt input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1962,12 +1978,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_1728cff4783058d9).
 
-- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L38342)
+- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L38388)
 
-  **Call shape:**
+  **Call shape [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L38388):**
 
   ```lm2
-  math\transform\wavelib\wtree_free(object := input_object)
+  math\transform\wavelib\wtree_free(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1976,12 +1992,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4c69c8588e95ea15).
 
-- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L38541)
+- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L38587)
 
-  **Call shape:**
+  **Call shape [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L38587):**
 
   ```lm2
-  math\transform\wavelib\wtree_init(wave := input_wave; siglength := input_siglength; J := input_J)
+  math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1990,12 +2006,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_3cdd0875904a0ed8).
 
-- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L38350)
+- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L38396)
 
-  **Call shape:**
+  **Call shape [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L38396):**
 
   ```lm2
-  math\transform\wavelib\wtree_summary(wt := input_wt)
+  math\transform\wavelib\wtree_summary(input_wt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

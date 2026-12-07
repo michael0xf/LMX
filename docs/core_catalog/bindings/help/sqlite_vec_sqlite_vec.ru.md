@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_ed587c8c4b279f1f"></a>
 ## `sqlite3_vec_init`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `pzErrMsg` | `char * *` | Параметр исходного C-объявления. |
-| `pApi` | `const sqlite3_api_routines *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `pzErrMsg` | `@@char` | — |
+| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
@@ -21,10 +23,10 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vec_init`](../db.lm2#L26082):**
 
 ```lm2
-db\sql\vector\sqlite_vec\sqlite3_vec_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,11 +41,11 @@ db\sql\vector\sqlite_vec\sqlite3_vec_init(db := input_db; pzErrMsg := input_pzEr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `pzErrMsg` | `char * *` | Параметр исходного C-объявления. |
-| `pApi` | `const sqlite3_api_routines *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `pzErrMsg` | `@@char` | — |
+| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
@@ -51,10 +53,10 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L26089):**
 
 ```lm2
-db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,11 +71,11 @@ db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(db := input_db; pzErrMsg := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `sqlite3 *` | Параметр исходного C-объявления. |
-| `pzErrMsg` | `char * *` | Параметр исходного C-объявления. |
-| `pApi` | `const sqlite3_api_routines *` | Параметр исходного C-объявления. |
+| `db` | `@c.sqlite3` | — |
+| `pzErrMsg` | `@@char` | — |
+| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
@@ -81,10 +83,10 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L26096):**
 
 ```lm2
-db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

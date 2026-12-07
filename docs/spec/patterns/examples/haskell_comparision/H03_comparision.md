@@ -16,14 +16,14 @@ CapturePrototype:
         int: second
         return: int
         apply:
-            return: node\binary(node\saved; second)
+            return: node\binary(node\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance (merge(@CapturePrototype; ()))
+        @: instance (merge(@CapturePrototype, ()))
         @: owner parent(@instance\inputs)
         owner\saved := first
         owner\binary := binary
@@ -39,13 +39,13 @@ Addition:
 ClosureProbe:
     return: int
     run:
-        @: add5 Curry\capture(@Addition\add; 5)
-        @: add100 Curry\capture(@Addition\add; 100)
+        @: add5 Curry\capture(@Addition\add, 5)
+        @: add100 Curry\capture(@Addition\add, 100)
         int: saved 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](source/lmx/procedural/H03.lm3). 504 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/H03.lm3). 503 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -61,8 +61,8 @@ ClosureProbe:
     return: int
     run:
         throws: copy(@partial\throws)
-        @: add5 partial(@Addition\add; (5))
-        @: add100 partial(@Addition\add; (100))
+        @: add5 partial(@Addition\add, (5))
+        @: add100 partial(@Addition\add, (100))
         int: saved 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
@@ -109,6 +109,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 504 | 31 |
+| LMX — процедурный | 503 | 31 |
 | LMX — функциональный | 242 | 14 |
 | Haskell | 137 | 7 |

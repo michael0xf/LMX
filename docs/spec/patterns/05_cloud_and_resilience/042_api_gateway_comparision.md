@@ -19,9 +19,9 @@ GatewayMessage:
     return: int
     dispatch:
         if: route = 1
-            return: http\post("https://orders.example"; "/orders/get")
+            return: http\post("https://orders.example" "/orders/get")
         if: route = 2
-            return: http\post("https://stock.example"; "/stock/get")
+            return: http\post("https://stock.example" "/stock/get")
         return: 404
 ```
 
@@ -79,7 +79,7 @@ LMX: структура с суффиксом Message — шаблон отде�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 189 | 10 |
+| LMX | 187 | 10 |
 | Go | 227 | 9 |
 | C# | 175 | 7 |
 

@@ -191,7 +191,7 @@ test('operator precedence, assignment and conditional associativity are retained
 });
 
 test('named actuals, whole groups and separate argument positions stay distinct', () => {
-  const named = expression(String.raw`math\sum(b := 2; a := c.strlen("x"))`);
+  const named = expression(String.raw`math\sum(b := 2, a := c.strlen("x"))`);
   assert.equal(named.args[0].kind, 'path');
   assert.deepEqual(named.args.slice(1).map((arg) => arg.value), ['b', 'a']);
   assert.equal(named.args[2].args[0].args[0].value, 'c.strlen');
@@ -204,8 +204,14 @@ test('named actuals, whole groups and separate argument positions stay distinct'
   assert.equal(group.args[1].args.length, 2);
   assert.equal(expression('f()').args.length, 1);
   assert.equal(expression('f(())').args.length, 2);
-  rejects(() => expression('f(a := 1, b := 2)'), /comma does not close/);
+  for (const source of ['f(a := 1, b := 2)', 'f(a := 1 b := 2)', 'f(a := 1; b := 2)']) {
+    const fields = expression(source).args.slice(1);
+    assert.deepEqual(fields.map((arg) => arg.kind), ['named', 'named']);
+    assert.deepEqual(fields.map((arg) => arg.value), ['a', 'b']);
+    assert.deepEqual(fields.map((arg) => arg.args[0].value), ['1', '2']);
+  }
   rejects(() => expression('f(a; b c)'), /multi-field semicolon/);
+  rejects(() => expression('f(a := 1 b := 2; c := 3)'), /multi-field semicolon/);
 });
 
 test('whitespace separates adjacent groups and arrays without inventing calls or indices', () => {
@@ -219,6 +225,15 @@ test('whitespace separates adjacent groups and arrays without inventing calls or
   rejects(() => expression('(a) [1]'), /unexpected token/);
   const rows = expression('[1 2; 3 4]');
   assert.deepEqual(rows.args.map((arg) => arg.value), ['segment', 'segment']);
+});
+
+test('a trailing semicolon keeps its anonymous Structure boundary', () => {
+  for (const source of ['f(a b;)', 'f(a := 1 b := 2;)']) {
+    rejects(() => expression(source), /multi-field semicolon/);
+  }
+  for (const [trailing, plain] of [['f(a;)', 'f(a)'], ['f(a := 1;)', 'f(a := 1)']]) {
+    assert.deepEqual(expression(trailing), expression(plain));
+  }
 });
 
 test('address, dereference, index and cast retain their own syntax nodes', () => {

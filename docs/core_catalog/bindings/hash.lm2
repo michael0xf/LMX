@@ -19,7 +19,7 @@ hash:
                 # back to a...
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_6a8a5d9888e0f0ac
                 password_validate:
-                    return: c.apr_password_validate(passwd; hash)
+                    return: c.apr_password_validate(passwd hash)
         ---
         mixed_c_lmx_platform_extra_apr_util_readonly_char_3892ea95aa_c_lmx_p_d1297cbd1519:
             password_salt_result_nbytes_to_c_apr_status_t:
@@ -36,7 +36,7 @@ hash:
                 # Encode a password using an MD5 algorithm
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_1675876de42f295f
                 md5_encode:
-                    return: c.apr_md5_encode(password; salt; result; nbytes)
+                    return: c.apr_md5_encode(password salt result nbytes)
         ---
         mixed_c_lmx_platform_extra_apr_util_readonly_char_3892ea95aa_int_ref_char:
             clear_len_out_to_void:
@@ -51,7 +51,7 @@ hash:
                 # those commonly use in netscape web and ldap installations.
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_2aaf8354e842b63b
                 sha1_base64:
-                    c.apr_sha1_base64(clear; len; out)
+                    c.apr_sha1_base64(clear len out)
         ---
         mixed_c_lmx_platform_extra_apr_util_readonly_char_3892ea95aa_unsigne_c81c50f20883:
             pw_count_salt_salt_len_out_out_len_to_c_apr_status_t:
@@ -72,7 +72,7 @@ hash:
                 # Encode a password using the bcrypt algorithm
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_5046a88d088390b0
                 bcrypt_encode:
-                    return: c.apr_bcrypt_encode(pw; count; salt; salt_len; out; out_len)
+                    return: c.apr_bcrypt_encode(pw count salt salt_len out out_len)
         ---
         mixed_c_lmx_platform_extra_apr_util_readonly_void_ea86e81ccc_c_apr_s_1f4a5266a706:
             src_len_key_to_c_apr_uint64_t:
@@ -89,7 +89,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_8188a964af2c756b
                 siphash24:
-                    return: c.apr_siphash24(src; len; key)
+                    return: c.apr_siphash24(src len key)
                 # Arguments:
                 #   src (const void *): The message
                 #   len (apr_size_t): The length of the message
@@ -99,7 +99,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_5a5eeb223edae854
                 siphash48:
-                    return: c.apr_siphash48(src; len; key)
+                    return: c.apr_siphash48(src len key)
         ---
         mixed_c_lmx_platform_extra_apr_util_readonly_void_ea86e81ccc_c_apr_s_754fce30ade4:
             src_len_key_c_d_to_c_apr_uint64_t:
@@ -120,7 +120,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_f68c5b92d62ea62e
                 siphash:
-                    return: c.apr_siphash(src; len; key; c; d)
+                    return: c.apr_siphash(src len key c d)
         ---
         mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_594e6a262053:
             digest_context_to_c_apr_status_t:
@@ -133,7 +133,7 @@ hash:
                 # MD4 finalization. Ends an MD4 message-digest operation, writing the message digest and zeroing the context
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_14fdb0e8c57c6028
                 md4_final:
-                    return: c.apr_md4_final(digest; context)
+                    return: c.apr_md4_final(digest context)
         ---
         mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_a225ac00604c:
             digest_input_inputLen_to_c_apr_status_t:
@@ -148,7 +148,7 @@ hash:
                 # MD4 digest computation
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_2e62a922beaef536
                 md4:
-                    return: c.apr_md4(digest; input; inputLen)
+                    return: c.apr_md4(digest input inputLen)
         ---
         mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_MD5_DIGESTSIZE_5ba92fc8e3a8:
             digest_context_to_c_apr_status_t:
@@ -161,7 +161,7 @@ hash:
                 # MD5 finalization. Ends an MD5 message-digest operation, writing the message digest and zeroing the context
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_a44d7ef737ab2cb6
                 md5_final:
-                    return: c.apr_md5_final(digest; context)
+                    return: c.apr_md5_final(digest context)
         ---
         mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_MD5_DIGESTSIZE_5cc7e5e8badc:
             digest_input_inputLen_to_c_apr_status_t:
@@ -176,7 +176,7 @@ hash:
                 # MD5 in one step
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_1ab1e4ac11333a53
                 md5:
-                    return: c.apr_md5(digest; input; inputLen)
+                    return: c.apr_md5(digest input inputLen)
         ---
         mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_SHA1_DIGESTSIZ_f0963252e6a5:
             digest_context_to_void:
@@ -188,7 +188,7 @@ hash:
                 # Finish computing the SHA digest
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_b728ed9a844c0ca4
                 sha1_final:
-                    c.apr_sha1_final(digest; context)
+                    c.apr_sha1_final(digest context)
         ---
         mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_0ae8b94e89ae:
             out_src_len_key_c_d_to_void:
@@ -211,7 +211,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_e9ac09439bcd11b0
                 siphash_auth:
-                    c.apr_siphash_auth(out; src; len; key; c; d)
+                    c.apr_siphash_auth(out src len key c d)
         ---
         mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_65a886d5b3eb:
             out_src_len_key_to_void:
@@ -230,7 +230,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_f7bcfdebf05b8cca
                 siphash24_auth:
-                    c.apr_siphash24_auth(out; src; len; key)
+                    c.apr_siphash24_auth(out src len key)
                 # Arguments:
                 #   out (unsigned char [ APR_SIPHASH_DSIZE ]): The output buffer (or MAC)
                 #   src (const void *): The message
@@ -242,7 +242,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_806be4195b2a6f08
                 siphash48_auth:
-                    c.apr_siphash48_auth(out; src; len; key)
+                    c.apr_siphash48_auth(out src len key)
         ---
         mixed_ref_c_apr_md4_ctx_t_c_lmx_platform_extra_apr_util_readonly_uns_47fe00e0c482:
             context_input_inputLen_to_c_apr_status_t:
@@ -258,7 +258,7 @@ hash:
                 # updating the context.
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_55407dfe1f9da87b
                 md4_update:
-                    return: c.apr_md4_update(context; input; inputLen)
+                    return: c.apr_md4_update(context input inputLen)
         ---
         mixed_ref_c_apr_md4_ctx_t_ref_c_apr_xlate_t:
             context_xlate_to_c_apr_status_t:
@@ -272,7 +272,7 @@ hash:
                 # calculating the digest.
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_3b3cf4cec83b1962
                 md4_set_xlate:
-                    return: c.apr_md4_set_xlate(context; xlate)
+                    return: c.apr_md4_set_xlate(context xlate)
         ---
         mixed_ref_c_apr_md5_ctx_t_c_lmx_platform_extra_apr_util_readonly_voi_57aa2e50124c:
             context_input_inputLen_to_c_apr_status_t:
@@ -288,7 +288,7 @@ hash:
                 # updating the context.
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_f3ad172afc5d1165
                 md5_update:
-                    return: c.apr_md5_update(context; input; inputLen)
+                    return: c.apr_md5_update(context input inputLen)
         ---
         mixed_ref_c_apr_md5_ctx_t_ref_c_apr_xlate_t:
             context_xlate_to_c_apr_status_t:
@@ -302,7 +302,7 @@ hash:
                 # calculating the digest.
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_234d00a809100534
                 md5_set_xlate:
-                    return: c.apr_md5_set_xlate(context; xlate)
+                    return: c.apr_md5_set_xlate(context xlate)
         ---
         mixed_ref_c_apr_sha1_ctx_t_c_lmx_platform_extra_apr_util_readonly_ch_573dcd02a818:
             context_input_inputLen_to_void:
@@ -316,7 +316,7 @@ hash:
                 # Update the SHA digest
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_f2de77e29514fb87
                 sha1_update:
-                    c.apr_sha1_update(context; input; inputLen)
+                    c.apr_sha1_update(context input inputLen)
         ---
         mixed_ref_c_apr_sha1_ctx_t_c_lmx_platform_extra_apr_util_readonly_un_cd24ae40527d:
             context_input_inputLen_to_void:
@@ -330,7 +330,7 @@ hash:
                 # Update the SHA digest with binary data
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_f73327a5e4540cbf
                 sha1_update_binary:
-                    c.apr_sha1_update_binary(context; input; inputLen)
+                    c.apr_sha1_update_binary(context input inputLen)
         ---
         ref_c_apr_md4_ctx_t:
             context_to_c_apr_status_t:
@@ -422,32 +422,32 @@ hash:
                 # /////////////////////////////////////////////////////////////
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_dc9af2074fe5918f
                 adler32:
-                    return: c.gb_adler32(data; len)
+                    return: c.gb_adler32(data len)
                 # Arguments:
                 #   data (void const *)
                 #   len (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_291ed1376352032b
                 crc32:
-                    return: c.gb_crc32(data; len)
+                    return: c.gb_crc32(data len)
                 # Arguments:
                 #   data (void const *)
                 #   len (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_cd6818a6f3f6d087
                 fnv32:
-                    return: c.gb_fnv32(data; len)
+                    return: c.gb_fnv32(data len)
                 # Arguments:
                 #   data (void const *)
                 #   len (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_93e8ba0de736fdd8
                 fnv32a:
-                    return: c.gb_fnv32a(data; len)
+                    return: c.gb_fnv32a(data len)
                 # Arguments:
                 #   data (void const *)
                 #   len (isize)
                 # Default seed of 0x9747b28c NOTE(bill): I prefer using murmur64 for most hashes
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_ea445baed02fcc86
                 murmur32:
-                    return: c.gb_murmur32(data; len)
+                    return: c.gb_murmur32(data len)
             ---
             data_len_to_c_u64:
                 c.lmx_bundles_extra_gb_void_const_63c13dfe5e: data
@@ -458,25 +458,25 @@ hash:
                 #   len (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_b4cb6090b5de4c12
                 crc64:
-                    return: c.gb_crc64(data; len)
+                    return: c.gb_crc64(data len)
                 # Arguments:
                 #   data (void const *)
                 #   len (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_fe81db9404371a7f
                 fnv64:
-                    return: c.gb_fnv64(data; len)
+                    return: c.gb_fnv64(data len)
                 # Arguments:
                 #   data (void const *)
                 #   len (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_d219db477de9dadc
                 fnv64a:
-                    return: c.gb_fnv64a(data; len)
+                    return: c.gb_fnv64a(data len)
                 # Arguments:
                 #   data (void const *)
                 #   len (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_64d25dae16efa046
                 murmur64:
-                    return: c.gb_murmur64(data; len)
+                    return: c.gb_murmur64(data len)
         ---
         mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_u32:
             data_len_seed_to_c_u32:
@@ -490,7 +490,7 @@ hash:
                 #   seed (u32)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_ffec062d3029a113
                 murmur32_seed:
-                    return: c.gb_murmur32_seed(data; len; seed)
+                    return: c.gb_murmur32_seed(data len seed)
         ---
         mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_u64:
             data_len_seed_to_c_u64:
@@ -504,7 +504,7 @@ hash:
                 #   seed (u64)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_02a24b418363c8e0
                 murmur64_seed:
-                    return: c.gb_murmur64_seed(data; len; seed)
+                    return: c.gb_murmur64_seed(data len seed)
         ---
         gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_u32_0c82656b94a5 :: hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_u32\data_len_seed_to_c_u32
         gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_u64_e0404e2d8849 :: hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_u64\data_len_seed_to_c_u64
@@ -536,7 +536,7 @@ hash:
                 # Result: a CRC-16 checksum value of all blocks in the data set.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_e67165b01fdd7123
                 crc16:
-                    return: c.SDL_crc16(crc; data; len)
+                    return: c.SDL_crc16(crc data len)
         ---
         mixed_c_Uint32_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t:
             crc_data_len:
@@ -552,7 +552,7 @@ hash:
                 # Result: a CRC-32 checksum value of all blocks in the data set.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_3c67f571e9728a59
                 crc32:
-                    return: c.SDL_crc32(crc; data; len)
+                    return: c.SDL_crc32(crc data len)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t_c_Uint32:
             data_len_seed_to_c_Uint32:
@@ -568,7 +568,7 @@ hash:
                 # Result: a Murmur3 32-bit hash value.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_43cd7e28c7b3963c
                 murmur3_32:
-                    return: c.SDL_murmur3_32(data; len; seed)
+                    return: c.SDL_murmur3_32(data len seed)
         ---
         SDL_mixed_c_Uint16_c_lmx_platform_extra_sdl3_readonly_void_5af3955e7_ff06838568d7 :: hash\sdl\mixed_c_Uint16_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t\crc_data_len
         SDL_mixed_c_Uint32_c_lmx_platform_extra_sdl3_readonly_void_5af3955e7_0646b2683703 :: hash\sdl\mixed_c_Uint32_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t\crc_data_len
@@ -589,7 +589,7 @@ hash:
                 # Result: `1` if `h1` and `h2` are equal. `0` if they are not.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_b00a50d9054b3b6e
                 XXH128_isEqual:
-                    return: c.LMXC99_XXH_XXH128_isEqual(h1; h2)
+                    return: c.LMXC99_XXH_XXH128_isEqual(h1 h2)
         ---
         c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c:
             statePtr_to_c_XXH_errorcode:
@@ -681,7 +681,7 @@ hash:
                 # Result: >0 if `h128_1` > `h128_2` =0 if `h128_1` == `h128_2` <0 if `h128_1` < `h128_2`
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_82050e4386a73973
                 XXH128_cmp:
-                    return: c.LMXC99_XXH_XXH128_cmp(h128_1; h128_2)
+                    return: c.LMXC99_XXH_XXH128_cmp(h128_1 h128_2)
         ---
         c_lmx_text_hash_extra_xxhash_modern_readonly_XXH32_canonical_t_eb204a1660:
             src_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766:
@@ -791,14 +791,14 @@ hash:
                 #   b (xxh_u32x4)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_cc39d506f9a17030
                 XXH_vec_mule:
-                    return: c.LMXC99_XXH_XXH_vec_mule(a; b)
+                    return: c.LMXC99_XXH_XXH_vec_mule(a b)
                 # Arguments:
                 #   a (xxh_u32x4)
                 #   b (xxh_u32x4)
                 # Adapted from https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_dd9e7909556c6d06
                 XXH_vec_mulo:
-                    return: c.LMXC99_XXH_XXH_vec_mulo(a; b)
+                    return: c.LMXC99_XXH_XXH_vec_mulo(a b)
         ---
         c_xxh_u64:
             lhs_rhs_acc:
@@ -814,7 +814,7 @@ hash:
                 # 64-bit multiply-add (MADD X-form).
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_afa73e02fa14ab14
                 XXH_mult32to64_add64:
-                    return: c.LMXC99_XXH_XXH_mult32to64_add64(lhs; rhs; acc)
+                    return: c.LMXC99_XXH_XXH_mult32to64_add64(lhs rhs acc)
             ---
             xy:
                 c.xxh_u64: x
@@ -827,7 +827,7 @@ hash:
                 # Result: 64-bit product of the low 32 bits of `x` and `y.`
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_fc3a42549028395c
                 XXH_mult32to64:
-                    return: c.LMXC99_XXH_XXH_mult32to64(x; y)
+                    return: c.LMXC99_XXH_XXH_mult32to64(x y)
         ---
         c_xxh_u64x2:
             val:
@@ -857,7 +857,7 @@ hash:
                 # A bit slower than XXH3_mix16B, but handles multiply by zero better.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_53d980204113a47b
                 XXH128_mix32B:
-                    return: c.LMXC99_XXH_XXH128_mix32B(acc; input_1; input_2; secret; seed)
+                    return: c.LMXC99_XXH_XXH128_mix32B(acc input_1 input_2 secret seed)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH3_state_t_XXH_RESTRICT_1280015ac891:
             state_input_len_f_acc_f_scramble_to_c_XXH_errorcode:
@@ -878,7 +878,7 @@ hash:
                 # different intrinsics.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7e40c7143c800e01
                 XXH3_update:
-                    return: c.LMXC99_XXH_XXH3_update(state; input; len; f_acc; f_scramble)
+                    return: c.LMXC99_XXH_XXH3_update(state input len f_acc f_scramble)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH128_canoni_9b05d9b131a7:
             dst_hash_to_void:
@@ -890,7 +890,7 @@ hash:
                 # Converts an `XXH128_hash_t` to a big endian `XXH128_canonical_t`.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_a977de4c77947022
                 XXH128_canonicalFromHash:
-                    c.LMXC99_XXH_XXH128_canonicalFromHash(dst; hash)
+                    c.LMXC99_XXH_XXH128_canonicalFromHash(dst hash)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_22a5405acd5a:
             dst_state_src_state_to_void:
@@ -902,7 +902,7 @@ hash:
                 # Copies one `XXH3_state_t` to another.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4653973ef0bd52e4
                 XXH3_copyState:
-                    c.LMXC99_XXH_XXH3_copyState(dst_state; src_state)
+                    c.LMXC99_XXH_XXH3_copyState(dst_state src_state)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_2e914770bc9f:
             statePtr_secret_secretSize_seed64_to_c_XXH_errorcode:
@@ -920,7 +920,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_beda811d0ec6b580
                 XXH3_128bits_reset_withSecretandSeed:
-                    return: c.LMXC99_XXH_XXH3_128bits_reset_withSecretandSeed(statePtr; secret; secretSize; seed64)
+                    return: c.LMXC99_XXH_XXH3_128bits_reset_withSecretandSeed(statePtr secret secretSize seed64)
                 # Arguments:
                 #   statePtr (XXH_NOESCAPE XXH3_state_t *): A pointer to an `XXH3_state_t` allocated with `XXH3_createState`().
                 #   secret (XXH_NOESCAPE const void *): The secret data.
@@ -930,7 +930,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_9ee0059ba486dbb0
                 XXH3_64bits_reset_withSecretandSeed:
-                    return: c.LMXC99_XXH_XXH3_64bits_reset_withSecretandSeed(statePtr; secret; secretSize; seed64)
+                    return: c.LMXC99_XXH_XXH3_64bits_reset_withSecretandSeed(statePtr secret secretSize seed64)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_540f1fba9ea8:
             statePtr_seed_to_c_XXH_errorcode:
@@ -944,7 +944,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_c950430659a45a49
                 XXH3_128bits_reset_withSeed:
-                    return: c.LMXC99_XXH_XXH3_128bits_reset_withSeed(statePtr; seed)
+                    return: c.LMXC99_XXH_XXH3_128bits_reset_withSeed(statePtr seed)
                 # Arguments:
                 #   statePtr (XXH_NOESCAPE XXH3_state_t *): The state struct to reset.
                 #   seed (XXH64_hash_t): The 64-bit seed to alter the hash result predictably.
@@ -952,7 +952,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7275c9571c507885
                 XXH3_64bits_reset_withSeed:
-                    return: c.LMXC99_XXH_XXH3_64bits_reset_withSeed(statePtr; seed)
+                    return: c.LMXC99_XXH_XXH3_64bits_reset_withSeed(statePtr seed)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_ef11fb2047f6:
             statePtr_input_length_to_c_XXH_errorcode:
@@ -968,7 +968,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4eda636f720c2859
                 XXH3_128bits_update:
-                    return: c.LMXC99_XXH_XXH3_128bits_update(statePtr; input; length)
+                    return: c.LMXC99_XXH_XXH3_128bits_update(statePtr input length)
                 # Arguments:
                 #   statePtr (XXH_NOESCAPE XXH3_state_t *): The state struct to update.
                 #   input (XXH_NOESCAPE const void *): The block of data to be hashed, at least `length` bytes in size.
@@ -977,7 +977,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_9e4f9a416fc81057
                 XXH3_64bits_update:
-                    return: c.LMXC99_XXH_XXH3_64bits_update(statePtr; input; length)
+                    return: c.LMXC99_XXH_XXH3_64bits_update(statePtr input length)
             ---
             statePtr_secret_secretSize_to_c_XXH_errorcode:
                 c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c: statePtr
@@ -996,7 +996,7 @@ hash:
                 # (see below).
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_32669b2540cba4e5
                 XXH3_128bits_reset_withSecret:
-                    return: c.LMXC99_XXH_XXH3_128bits_reset_withSecret(statePtr; secret; secretSize)
+                    return: c.LMXC99_XXH_XXH3_128bits_reset_withSecret(statePtr secret secretSize)
                 # Arguments:
                 #   statePtr (XXH_NOESCAPE XXH3_state_t *): The state struct to reset.
                 #   secret (XXH_NOESCAPE const void *): The secret data.
@@ -1005,7 +1005,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_9d193616e3617606
                 XXH3_64bits_reset_withSecret:
-                    return: c.LMXC99_XXH_XXH3_64bits_reset_withSecret(statePtr; secret; secretSize)
+                    return: c.LMXC99_XXH_XXH3_64bits_reset_withSecret(statePtr secret secretSize)
             ---
             state_input_len_to_c_XXH_errorcode:
                 c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c: state
@@ -1019,7 +1019,7 @@ hash:
                 # Both XXH3_64bits_update and XXH3_128bits_update use this routine.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_91f925b5ad5e4c93
                 XXH3_update_regular:
-                    return: c.LMXC99_XXH_XXH3_update_regular(state; input; len)
+                    return: c.LMXC99_XXH_XXH3_update_regular(state input len)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_canonic_e4394a322b1e:
             dst_hash_to_void:
@@ -1031,7 +1031,7 @@ hash:
                 # Converts an `XXH64_hash_t` to a big endian `XXH64_canonical_t`.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_500862020779b3c2
                 XXH64_canonicalFromHash:
-                    c.LMXC99_XXH_XXH64_canonicalFromHash(dst; hash)
+                    c.LMXC99_XXH_XXH64_canonicalFromHash(dst hash)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_4fbb7eb5ce5c:
             statePtr_seed_to_c_XXH_errorcode:
@@ -1045,7 +1045,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_e70bc7022925e138
                 XXH64_reset:
-                    return: c.LMXC99_XXH_XXH64_reset(statePtr; seed)
+                    return: c.LMXC99_XXH_XXH64_reset(statePtr seed)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_9c57c7bbdbb4:
             statePtr_input_length_to_c_XXH_errorcode:
@@ -1061,7 +1061,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_33d0039e2448633a
                 XXH64_update:
-                    return: c.LMXC99_XXH_XXH64_update(statePtr; input; length)
+                    return: c.LMXC99_XXH_XXH64_update(statePtr input length)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_f785dc24b20e:
             dst_state_src_state_to_void:
@@ -1073,7 +1073,7 @@ hash:
                 # Copies one `XXH64_state_t` to another.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_f50f353f7d790d74
                 XXH64_copyState:
-                    c.LMXC99_XXH_XXH64_copyState(dst_state; src_state)
+                    c.LMXC99_XXH_XXH64_copyState(dst_state src_state)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_09a481ccbb22:
             data_len_secret_secretSize_seed_to_c_lmx_text_hash_extra_xxhash_mode_4e9b44a47e54:
@@ -1105,7 +1105,7 @@ hash:
                 # Calculates 64/128-bit seeded variant of XXH3 hash of `data.`
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_310372fd73f87f1f
                 XXH3_64bits_withSecretandSeed:
-                    return: c.LMXC99_XXH_XXH3_64bits_withSecretandSeed(data; len; secret; secretSize; seed)
+                    return: c.LMXC99_XXH_XXH3_64bits_withSecretandSeed(data len secret secretSize seed)
             ---
             input_length_secret_secretSize_seed64_to_c_lmx_text_hash_extra_xxhas_c77cf6ab195e:
                 c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443: input
@@ -1124,7 +1124,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_25f409cf9aed049c
                 XXH3_128bits_withSecretandSeed:
-                    return: c.LMXC99_XXH_XXH3_128bits_withSecretandSeed(input; length; secret; secretSize; seed64)
+                    return: c.LMXC99_XXH_XXH3_128bits_withSecretandSeed(input length secret secretSize seed64)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_5f94e8d2c642:
             data_len_secret_secretSize_to_c_lmx_text_hash_extra_xxhash_modern_XX_90b6ce94af54:
@@ -1142,7 +1142,7 @@ hash:
                 # Result: The calculated 64-bit XXH3 hash value.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_31b006cbd328e87a
                 XXH3_64bits_withSecret:
-                    return: c.LMXC99_XXH_XXH3_64bits_withSecret(data; len; secret; secretSize)
+                    return: c.LMXC99_XXH_XXH3_64bits_withSecret(data len secret secretSize)
             ---
             data_len_secret_secretSize_to_c_lmx_text_hash_extra_xxhash_modern_XX_922d4c728222:
                 c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443: data
@@ -1168,7 +1168,7 @@ hash:
                 # _small_ inputs, only a portion of the secret is employed.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4795460fc2bc5511
                 XXH3_128bits_withSecret:
-                    return: c.LMXC99_XXH_XXH3_128bits_withSecret(data; len; secret; secretSize)
+                    return: c.LMXC99_XXH_XXH3_128bits_withSecret(data len secret secretSize)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_69fb4f719ae4:
             data_len_seed_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624:
@@ -1184,7 +1184,7 @@ hash:
                 # Result: The calculated 128-bit XXH3 value.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7da40c924800d3bd
                 XXH128:
-                    return: c.LMXC99_XXH_XXH128(data; len; seed)
+                    return: c.LMXC99_XXH_XXH128(data len seed)
                 # Arguments:
                 #   data (XXH_NOESCAPE const void *): The block of data to be hashed, at least `length` bytes in size.
                 #   len (size_t): The length of `data`, in bytes.
@@ -1193,7 +1193,7 @@ hash:
                 # Result: The calculated 128-bit variant of XXH3 value.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_c6ef21c21ae38a99
                 XXH3_128bits_withSeed:
-                    return: c.LMXC99_XXH_XXH3_128bits_withSeed(data; len; seed)
+                    return: c.LMXC99_XXH_XXH3_128bits_withSeed(data len seed)
             ---
             input_length_seed_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUREF_X_9779bce18a1e:
                 c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443: input
@@ -1208,7 +1208,7 @@ hash:
                 # Result: The calculated 64-bit XXH3 hash value.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_01157d8d3937b2a3
                 XXH3_64bits_withSeed:
-                    return: c.LMXC99_XXH_XXH3_64bits_withSeed(input; length; seed)
+                    return: c.LMXC99_XXH_XXH3_64bits_withSeed(input length seed)
                 # Arguments:
                 #   input (XXH_NOESCAPE const void *): The block of data to be hashed, at least `length` bytes in size.
                 #   length (size_t): The length of `input`, in bytes.
@@ -1217,7 +1217,7 @@ hash:
                 # Result: The calculated 64-bit xxHash64 value.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_9414e22b0fb42608
                 XXH64:
-                    return: c.LMXC99_XXH_XXH64(input; length; seed)
+                    return: c.LMXC99_XXH_XXH64(input length seed)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443_size_t:
             data_len_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH128_hash_t_b8e7497624:
@@ -1233,7 +1233,7 @@ hash:
                 # however it may have slightly better performance due to constant propagation of the defaults.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_43c05cb1f434a727
                 XXH3_128bits:
-                    return: c.LMXC99_XXH_XXH3_128bits(data; len)
+                    return: c.LMXC99_XXH_XXH3_128bits(data len)
             ---
             input_length_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH64_hash_t_721f563975:
                 c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443: input
@@ -1246,7 +1246,7 @@ hash:
                 # Result: The calculated 64-bit XXH3 hash value.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ef396c0b182c0973
                 XXH3_64bits:
-                    return: c.LMXC99_XXH_XXH3_64bits(input; length)
+                    return: c.LMXC99_XXH_XXH3_64bits(input length)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539_670a245bee81:
             secretBuffer_secretSize_customSeed_customSeedSize_to_c_XXH_errorcode:
@@ -1270,7 +1270,7 @@ hash:
                 # `XXH3_64bits_withSecret`(),
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_8cc758caf46133f6
                 XXH3_generateSecret:
-                    return: c.LMXC99_XXH_XXH3_generateSecret(secretBuffer; secretSize; customSeed; customSeedSize)
+                    return: c.LMXC99_XXH_XXH3_generateSecret(secretBuffer secretSize customSeed customSeedSize)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9_c_XXH64_hash_t:
             secretBuffer_seed_to_void:
@@ -1283,7 +1283,7 @@ hash:
                 # Generate the same secret as the _withSeed() variants.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_5022c866a9fdd82d
                 XXH3_generateSecret_fromSeed:
-                    c.LMXC99_XXH_XXH3_generateSecret_fromSeed(secretBuffer; seed)
+                    c.LMXC99_XXH_XXH3_generateSecret_fromSeed(secretBuffer seed)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_706ace10c2cd:
             input_len_seed64_secret_secretLen_f_hashLong_to_c_XXH64_hash_t:
@@ -1303,7 +1303,7 @@ hash:
                 #   f_hashLong (XXH3_hashLong64_f)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_e9ee42fa35beceed
                 XXH3_64bits_internal:
-                    return: c.LMXC99_XXH_XXH3_64bits_internal(input; len; seed64; secret; secretLen; f_hashLong)
+                    return: c.LMXC99_XXH_XXH3_64bits_internal(input len seed64 secret secretLen f_hashLong)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_80925479e4f7:
             input_len_seed64_secret_secretLen_to_c_XXH128_hash_t:
@@ -1323,7 +1323,7 @@ hash:
                 # optimize the vectorized loop.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7f263453e6c959d1
                 XXH3_hashLong_128b_withSecret:
-                    return: c.LMXC99_XXH_XXH3_hashLong_128b_withSecret(input; len; seed64; secret; secretLen)
+                    return: c.LMXC99_XXH_XXH3_hashLong_128b_withSecret(input len seed64 secret secretLen)
             ---
             input_len_seed64_secret_secretLen_to_c_lmx_text_hash_extra_xxhash_mo_d51c32dbb6d4:
                 c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a: input
@@ -1341,7 +1341,7 @@ hash:
                 # It's important for performance that XXH3_hashLong() is not inlined.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_02d8281e49532d2b
                 XXH3_hashLong_128b_default:
-                    return: c.LMXC99_XXH_XXH3_hashLong_128b_default(input; len; seed64; secret; secretLen)
+                    return: c.LMXC99_XXH_XXH3_hashLong_128b_default(input len seed64 secret secretLen)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_8ebd272c9dfc:
             input_len_seed64_secret_secretLen_to_c_XXH64_hash_t:
@@ -1363,7 +1363,7 @@ hash:
                 # breaks...
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_76e4fd68840a20c2
                 XXH3_hashLong_64b_withSecret:
-                    return: c.LMXC99_XXH_XXH3_hashLong_64b_withSecret(input; len; seed64; secret; secretLen)
+                    return: c.LMXC99_XXH_XXH3_hashLong_64b_withSecret(input len seed64 secret secretLen)
             ---
             input_len_seed64_secret_secretLen_to_c_lmx_text_hash_extra_xxhash_mo_a93f7b1bd4ba:
                 c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a: input
@@ -1383,7 +1383,7 @@ hash:
                 # and provide a statically defined secret size to allow optimization of vector loop.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_0846ae7fdf1b4dcf
                 XXH3_hashLong_64b_default:
-                    return: c.LMXC99_XXH_XXH3_hashLong_64b_default(input; len; seed64; secret; secretLen)
+                    return: c.LMXC99_XXH_XXH3_hashLong_64b_default(input len seed64 secret secretLen)
             ---
             input_len_seed_secret_secretLen_to_c_XXH64_hash_t:
                 c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a: input
@@ -1401,7 +1401,7 @@ hash:
                 # It's important for performance that XXH3_hashLong is not inlined.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4dde472568b38433
                 XXH3_hashLong_64b_withSeed:
-                    return: c.LMXC99_XXH_XXH3_hashLong_64b_withSeed(input; len; seed; secret; secretLen)
+                    return: c.LMXC99_XXH_XXH3_hashLong_64b_withSeed(input len seed secret secretLen)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_c37e8a5c819c:
             input_len_secret_secretSize_f_acc_f_scramble_to_c_XXH64_hash_t:
@@ -1421,7 +1421,7 @@ hash:
                 #   f_scramble (XXH3_f_scrambleAcc)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_19518f19c39acde7
                 XXH3_hashLong_64b_internal:
-                    return: c.LMXC99_XXH_XXH3_hashLong_64b_internal(input; len; secret; secretSize; f_acc; f_scramble)
+                    return: c.LMXC99_XXH_XXH3_hashLong_64b_internal(input len secret secretSize f_acc f_scramble)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_e3979c216a5c:
             input_len_secret_secretSize_f_acc_f_scramble_to_c_XXH128_hash_t:
@@ -1441,7 +1441,7 @@ hash:
                 #   f_scramble (XXH3_f_scrambleAcc)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_fcd11e7c70ed856a
                 XXH3_hashLong_128b_internal:
-                    return: c.LMXC99_XXH_XXH3_hashLong_128b_internal(input; len; secret; secretSize; f_acc; f_scramble)
+                    return: c.LMXC99_XXH_XXH3_hashLong_128b_internal(input len secret secretSize f_acc f_scramble)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_f943e00a4adf:
             input_len_seed64_f_acc_f_scramble_f_initSec_to_c_XXH128_hash_t:
@@ -1461,7 +1461,7 @@ hash:
                 #   f_initSec (XXH3_f_initCustomSecret)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4ea75fb72662fd0d
                 XXH3_hashLong_128b_withSeed_internal:
-                    return: c.LMXC99_XXH_XXH3_hashLong_128b_withSeed_internal(input; len; seed64; f_acc; f_scramble; f_initSec)
+                    return: c.LMXC99_XXH_XXH3_hashLong_128b_withSeed_internal(input len seed64 f_acc f_scramble f_initSec)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e_c_XXH_alignment:
             ptr_align_to_c_xxh_u32:
@@ -1473,7 +1473,7 @@ hash:
                 #   align (XXH_alignment)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_804afe076de25b07
                 XXH_readLE32_align:
-                    return: c.LMXC99_XXH_XXH_readLE32_align(ptr; align)
+                    return: c.LMXC99_XXH_XXH_readLE32_align(ptr align)
             ---
             ptr_align_to_c_xxh_u64:
                 c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: ptr
@@ -1484,7 +1484,7 @@ hash:
                 #   align (XXH_alignment)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_2f93d7b29162ead5
                 XXH_readLE64_align:
-                    return: c.LMXC99_XXH_XXH_readLE64_align(ptr; align)
+                    return: c.LMXC99_XXH_XXH_readLE64_align(ptr align)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e_s_09abcfcefe84:
             input_len_seed64_secret_secretLen_to_c_XXH128_hash_t:
@@ -1503,7 +1503,7 @@ hash:
                 # It's important for performance that XXH3_hashLong is not inlined.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_3fb5303517e81f0f
                 XXH3_hashLong_128b_withSeed:
-                    return: c.LMXC99_XXH_XXH3_hashLong_128b_withSeed(input; len; seed64; secret; secretLen)
+                    return: c.LMXC99_XXH_XXH3_hashLong_128b_withSeed(input len seed64 secret secretLen)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e_s_d22ce48a9021:
             input_len_seed_f_acc_f_scramble_f_initSec_to_c_XXH64_hash_t:
@@ -1525,7 +1525,7 @@ hash:
                 # mode hashing.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7f1d4dd4cfe24ed5
                 XXH3_hashLong_64b_withSeed_internal:
-                    return: c.LMXC99_XXH_XXH3_hashLong_64b_withSeed_internal(input; len; seed; f_acc; f_scramble; f_initSec)
+                    return: c.LMXC99_XXH_XXH3_hashLong_64b_withSeed_internal(input len seed f_acc f_scramble f_initSec)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e_s_dadb5833f9ab:
             input_len_seed64_secret_secretLen_f_hl128_to_c_XXH128_hash_t:
@@ -1545,7 +1545,7 @@ hash:
                 #   f_hl128 (XXH3_hashLong128_f)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_20769341237e24ab
                 XXH3_128bits_internal:
-                    return: c.LMXC99_XXH_XXH3_128bits_internal(input; len; seed64; secret; secretLen; f_hl128)
+                    return: c.LMXC99_XXH_XXH3_128bits_internal(input len seed64 secret secretLen f_hl128)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e_size_t_c_XXH32_hash_t:
             input_length_seed_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUREF_X_c6aec837c627:
@@ -1561,7 +1561,7 @@ hash:
                 # Result: The calculated 32-bit xxHash32 value.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_327485432ae5d732
                 XXH32:
-                    return: c.LMXC99_XXH_XXH32(input; length; seed)
+                    return: c.LMXC99_XXH_XXH32(input length seed)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_XXH_RESTR_0abc6b7f1d82:
             acc_secret_to_c_xxh_u64:
@@ -1573,7 +1573,7 @@ hash:
                 #   secret (const xxh_u8 * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_c77c83efa63e8677
                 XXH3_mix2Accs:
-                    return: c.LMXC99_XXH_XXH3_mix2Accs(acc; secret)
+                    return: c.LMXC99_XXH_XXH3_mix2Accs(acc secret)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRI_c0bddea44c1f:
             input_secret_seed64_to_c_xxh_u64:
@@ -1591,7 +1591,7 @@ hash:
                 # nonetheless...
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_0c5cf4aec90544bc
                 XXH3_mix16B:
-                    return: c.LMXC99_XXH_XXH3_mix16B(input; secret; seed64)
+                    return: c.LMXC99_XXH_XXH3_mix16B(input secret seed64)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRI_dfad9cfc44c7:
             input_len_secret_secretSize_seed_to_c_lmx_text_hash_extra_xxhash_mod_65bc107da53f:
@@ -1609,7 +1609,7 @@ hash:
                 #   seed (XXH64_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_83f58f6ceabf9915
                 XXH3_len_129to240_64b:
-                    return: c.LMXC99_XXH_XXH3_len_129to240_64b(input; len; secret; secretSize; seed)
+                    return: c.LMXC99_XXH_XXH3_len_129to240_64b(input len secret secretSize seed)
                 # Arguments:
                 #   input (const xxh_u8 * XXH_RESTRICT)
                 #   len (size_t)
@@ -1619,7 +1619,7 @@ hash:
                 # For mid range keys, XXH3 uses a Mum-hash variant.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_678646b6106d5e10
                 XXH3_len_17to128_64b:
-                    return: c.LMXC99_XXH_XXH3_len_17to128_64b(input; len; secret; secretSize; seed)
+                    return: c.LMXC99_XXH_XXH3_len_17to128_64b(input len secret secretSize seed)
             ---
             input_len_secret_secretSize_seed_to_c_lmx_text_hash_extra_xxhash_mod_7513fa07e114:
                 c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e: input
@@ -1636,7 +1636,7 @@ hash:
                 #   seed (XXH64_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ee8fec7c4c35458e
                 XXH3_len_129to240_128b:
-                    return: c.LMXC99_XXH_XXH3_len_129to240_128b(input; len; secret; secretSize; seed)
+                    return: c.LMXC99_XXH_XXH3_len_129to240_128b(input len secret secretSize seed)
                 # Arguments:
                 #   input (const xxh_u8 * XXH_RESTRICT)
                 #   len (size_t)
@@ -1645,7 +1645,7 @@ hash:
                 #   seed (XXH64_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_14073a38494508fb
                 XXH3_len_17to128_128b:
-                    return: c.LMXC99_XXH_XXH3_len_17to128_128b(input; len; secret; secretSize; seed)
+                    return: c.LMXC99_XXH_XXH3_len_17to128_128b(input len secret secretSize seed)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa_0ed40390cf88:
             input_len_seed_align_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUREF_xxh_u64_c8c2e57280:
@@ -1663,7 +1663,7 @@ hash:
                 # Result: The calculated hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_d215c06bd00a4190
                 XXH64_endian_align:
-                    return: c.LMXC99_XXH_XXH64_endian_align(input; len; seed; align)
+                    return: c.LMXC99_XXH_XXH64_endian_align(input len seed align)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa_6d4cad835879:
             input_len_seed_align_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUREF_xxh_u32_5cc6054d5b:
@@ -1679,7 +1679,7 @@ hash:
                 #   align (XXH_alignment)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4857118e968f6b43
                 XXH32_endian_align:
-                    return: c.LMXC99_XXH_XXH32_endian_align(input; len; seed; align)
+                    return: c.LMXC99_XXH_XXH32_endian_align(input len seed align)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa_c9746c9bd28b:
             input_len_secret_seed_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUR_2c7dd52626f1:
@@ -1696,7 +1696,7 @@ hash:
                 # Assumption: `secret` size is >= XXH3_SECRET_SIZE_MIN
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7dd0123d5a75a41e
                 XXH3_len_0to16_128b:
-                    return: c.LMXC99_XXH_XXH3_len_0to16_128b(input; len; secret; seed)
+                    return: c.LMXC99_XXH_XXH3_len_0to16_128b(input len secret seed)
                 # Arguments:
                 #   input (const xxh_u8 *)
                 #   len (size_t)
@@ -1707,7 +1707,7 @@ hash:
                 # variant, even without counting the significantly larger output size.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_88193e53ee1f0912
                 XXH3_len_1to3_128b:
-                    return: c.LMXC99_XXH_XXH3_len_1to3_128b(input; len; secret; seed)
+                    return: c.LMXC99_XXH_XXH3_len_1to3_128b(input len secret seed)
                 # Arguments:
                 #   input (const xxh_u8 *)
                 #   len (size_t)
@@ -1715,7 +1715,7 @@ hash:
                 #   seed (XXH64_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_437281d0da59dca0
                 XXH3_len_4to8_128b:
-                    return: c.LMXC99_XXH_XXH3_len_4to8_128b(input; len; secret; seed)
+                    return: c.LMXC99_XXH_XXH3_len_4to8_128b(input len secret seed)
                 # Arguments:
                 #   input (const xxh_u8 *)
                 #   len (size_t)
@@ -1723,7 +1723,7 @@ hash:
                 #   seed (XXH64_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_70ecacebdba8189f
                 XXH3_len_9to16_128b:
-                    return: c.LMXC99_XXH_XXH3_len_9to16_128b(input; len; secret; seed)
+                    return: c.LMXC99_XXH_XXH3_len_9to16_128b(input len secret seed)
             ---
             input_len_secret_seed_to_c_lmx_text_hash_extra_xxhash_modern_XXH_PUR_5e558c7f1204:
                 c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa: input
@@ -1738,7 +1738,7 @@ hash:
                 #   seed (XXH64_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_1bb641face33291c
                 XXH3_len_0to16_64b:
-                    return: c.LMXC99_XXH_XXH3_len_0to16_64b(input; len; secret; seed)
+                    return: c.LMXC99_XXH_XXH3_len_0to16_64b(input len secret seed)
                 # Arguments:
                 #   input (const xxh_u8 *)
                 #   len (size_t)
@@ -1747,7 +1747,7 @@ hash:
                 # At very short lengths, there isn't enough input to fully hide secrets, or use the entire secret.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_cde1f4dee991ba72
                 XXH3_len_1to3_64b:
-                    return: c.LMXC99_XXH_XXH3_len_1to3_64b(input; len; secret; seed)
+                    return: c.LMXC99_XXH_XXH3_len_1to3_64b(input len secret seed)
                 # Arguments:
                 #   input (const xxh_u8 *)
                 #   len (size_t)
@@ -1755,7 +1755,7 @@ hash:
                 #   seed (XXH64_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_561892d5a185d67b
                 XXH3_len_4to8_64b:
-                    return: c.LMXC99_XXH_XXH3_len_4to8_64b(input; len; secret; seed)
+                    return: c.LMXC99_XXH_XXH3_len_4to8_64b(input len secret seed)
                 # Arguments:
                 #   input (const xxh_u8 *)
                 #   len (size_t)
@@ -1763,7 +1763,7 @@ hash:
                 #   seed (XXH64_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_5c48a76a328d1805
                 XXH3_len_9to16_64b:
-                    return: c.LMXC99_XXH_XXH3_len_9to16_64b(input; len; secret; seed)
+                    return: c.LMXC99_XXH_XXH3_len_9to16_64b(input len secret seed)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012_c_xxh_u64:
             customSecret_seed64_to_c_lmx_text_hash_extra_xxhash_modern_XXH_TARGE_04dcef1cca69:
@@ -1775,7 +1775,7 @@ hash:
                 #   seed64 (xxh_u64)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ff8234e5a59128ac
                 XXH3_initCustomSecret_sse2:
-                    return: c.LMXC99_XXH_XXH3_initCustomSecret_sse2(customSecret; seed64)
+                    return: c.LMXC99_XXH_XXH3_initCustomSecret_sse2(customSecret seed64)
             ---
             customSecret_seed64_to_c_lmx_text_hash_extra_xxhash_modern_XXH_TARGE_104b61e0bb1e:
                 c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012: customSecret
@@ -1786,7 +1786,7 @@ hash:
                 #   seed64 (xxh_u64)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_2c812dbc84f99651
                 XXH3_initCustomSecret_avx2:
-                    return: c.LMXC99_XXH_XXH3_initCustomSecret_avx2(customSecret; seed64)
+                    return: c.LMXC99_XXH_XXH3_initCustomSecret_avx2(customSecret seed64)
             ---
             customSecret_seed64_to_c_lmx_text_hash_extra_xxhash_modern_XXH_TARGE_70320906adad:
                 c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012: customSecret
@@ -1797,7 +1797,7 @@ hash:
                 #   seed64 (xxh_u64)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_1033cd4bc5d1d922
                 XXH3_initCustomSecret_avx512:
-                    return: c.LMXC99_XXH_XXH3_initCustomSecret_avx512(customSecret; seed64)
+                    return: c.LMXC99_XXH_XXH3_initCustomSecret_avx512(customSecret seed64)
             ---
             customSecret_seed64_to_void:
                 c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012: customSecret
@@ -1807,13 +1807,13 @@ hash:
                 #   seed64 (xxh_u64)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_77b97ff98d564099
                 XXH3_initCustomSecret_rvv:
-                    c.LMXC99_XXH_XXH3_initCustomSecret_rvv(customSecret; seed64)
+                    c.LMXC99_XXH_XXH3_initCustomSecret_rvv(customSecret seed64)
                 # Arguments:
                 #   customSecret (void * XXH_RESTRICT)
                 #   seed64 (xxh_u64)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_44822593dd8f2a21
                 XXH3_initCustomSecret_scalar:
-                    c.LMXC99_XXH_XXH3_initCustomSecret_scalar(customSecret; seed64)
+                    c.LMXC99_XXH_XXH3_initCustomSecret_scalar(customSecret seed64)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d0_55f4f971b099:
             acc_secret_lane_to_void:
@@ -1826,7 +1826,7 @@ hash:
                 #   lane (size_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_98ac6c434c155476
                 XXH3_scalarScrambleRound:
-                    c.LMXC99_XXH_XXH3_scalarScrambleRound(acc; secret; lane)
+                    c.LMXC99_XXH_XXH3_scalarScrambleRound(acc secret lane)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d0_ba230397cef8:
             acc_input_secret_lane_to_void:
@@ -1842,7 +1842,7 @@ hash:
                 # Scalar round for `XXH3_accumulate_512_scalar`().
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_6448734258aaab42
                 XXH3_scalarRound:
-                    c.LMXC99_XXH_XXH3_scalarRound(acc; input; secret; lane)
+                    c.LMXC99_XXH_XXH3_scalarRound(acc input secret lane)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d0_bf3de76faff1:
             acc_input_secret_to_c_lmx_text_hash_extra_xxhash_modern_XXH_TARGET_AVX2_void_8c6c4e2324:
@@ -1856,7 +1856,7 @@ hash:
                 #   secret (const void * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_009908897a03fa16
                 XXH3_accumulate_512_avx2:
-                    return: c.LMXC99_XXH_XXH3_accumulate_512_avx2(acc; input; secret)
+                    return: c.LMXC99_XXH_XXH3_accumulate_512_avx2(acc input secret)
             ---
             acc_input_secret_to_c_lmx_text_hash_extra_xxhash_modern_XXH_TARGET_A_fe93f94113a3:
                 c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012: acc
@@ -1869,7 +1869,7 @@ hash:
                 #   secret (const void * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ff23e62f65cba257
                 XXH3_accumulate_512_avx512:
-                    return: c.LMXC99_XXH_XXH3_accumulate_512_avx512(acc; input; secret)
+                    return: c.LMXC99_XXH_XXH3_accumulate_512_avx512(acc input secret)
             ---
             acc_input_secret_to_c_lmx_text_hash_extra_xxhash_modern_XXH_TARGET_SSE2_void_7adf480893:
                 c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012: acc
@@ -1882,7 +1882,7 @@ hash:
                 #   secret (const void * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ee446b46233021e8
                 XXH3_accumulate_512_sse2:
-                    return: c.LMXC99_XXH_XXH3_accumulate_512_sse2(acc; input; secret)
+                    return: c.LMXC99_XXH_XXH3_accumulate_512_sse2(acc input secret)
             ---
             acc_input_secret_to_void:
                 c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012: acc
@@ -1894,14 +1894,14 @@ hash:
                 #   secret (const void * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_84074c1a3f10fcbd
                 XXH3_accumulate_512_lasx:
-                    c.LMXC99_XXH_XXH3_accumulate_512_lasx(acc; input; secret)
+                    c.LMXC99_XXH_XXH3_accumulate_512_lasx(acc input secret)
                 # Arguments:
                 #   acc (void * XXH_RESTRICT)
                 #   input (const void * XXH_RESTRICT)
                 #   secret (const void * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_b3990102f9dfc80d
                 XXH3_accumulate_512_lsx:
-                    c.LMXC99_XXH_XXH3_accumulate_512_lsx(acc; input; secret)
+                    c.LMXC99_XXH_XXH3_accumulate_512_lsx(acc input secret)
                 # Arguments:
                 #   acc (void * XXH_RESTRICT)
                 #   input (const void * XXH_RESTRICT)
@@ -1909,14 +1909,14 @@ hash:
                 # The bulk processing loop for NEON and WASM SIMD128.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_b90b02e689959003
                 XXH3_accumulate_512_neon:
-                    c.LMXC99_XXH_XXH3_accumulate_512_neon(acc; input; secret)
+                    c.LMXC99_XXH_XXH3_accumulate_512_neon(acc input secret)
                 # Arguments:
                 #   acc (void * XXH_RESTRICT)
                 #   input (const void * XXH_RESTRICT)
                 #   secret (const void * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_16f86657219c14ca
                 XXH3_accumulate_512_rvv:
-                    c.LMXC99_XXH_XXH3_accumulate_512_rvv(acc; input; secret)
+                    c.LMXC99_XXH_XXH3_accumulate_512_rvv(acc input secret)
                 # Arguments:
                 #   acc (void * XXH_RESTRICT)
                 #   input (const void * XXH_RESTRICT)
@@ -1924,21 +1924,21 @@ hash:
                 # Processes a 64 byte block of data using the scalar path.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_69c5d7cbfa131357
                 XXH3_accumulate_512_scalar:
-                    c.LMXC99_XXH_XXH3_accumulate_512_scalar(acc; input; secret)
+                    c.LMXC99_XXH_XXH3_accumulate_512_scalar(acc input secret)
                 # Arguments:
                 #   acc (void * XXH_RESTRICT)
                 #   input (const void * XXH_RESTRICT)
                 #   secret (const void * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_486603fd17bff0c3
                 XXH3_accumulate_512_sve:
-                    c.LMXC99_XXH_XXH3_accumulate_512_sve(acc; input; secret)
+                    c.LMXC99_XXH_XXH3_accumulate_512_sve(acc input secret)
                 # Arguments:
                 #   acc (void * XXH_RESTRICT)
                 #   input (const void * XXH_RESTRICT)
                 #   secret (const void * XXH_RESTRICT)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_3316b566f7ea1fc2
                 XXH3_accumulate_512_vsx:
-                    c.LMXC99_XXH_XXH3_accumulate_512_vsx(acc; input; secret)
+                    c.LMXC99_XXH_XXH3_accumulate_512_vsx(acc input secret)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d0_c635b32c423e:
             acc_secret_to_void:
@@ -1950,7 +1950,7 @@ hash:
                 # Scrambles the accumulators after a large chunk has been read
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_31f0167e709bb7ef
                 XXH3_scrambleAcc_scalar:
-                    c.LMXC99_XXH_XXH3_scrambleAcc_scalar(acc; secret)
+                    c.LMXC99_XXH_XXH3_scrambleAcc_scalar(acc secret)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_xxh_u32_XXH_RESTRICT_7bbe9_94a56b53f654:
             acc_input_len_align_to_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_cbc1fdb207:
@@ -1968,7 +1968,7 @@ hash:
                 # Result: the end input pointer.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_5218d1d4ff9231ce
                 XXH32_consumeLong:
-                    return: c.LMXC99_XXH_XXH32_consumeLong(acc; input; len; align)
+                    return: c.LMXC99_XXH_XXH32_consumeLong(acc input len align)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034_2271c9e78d54:
             acc_input_len_align_to_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_cbc1fdb207:
@@ -1986,7 +1986,7 @@ hash:
                 # Result: the end input pointer.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_6eb37a2d22285302
                 XXH64_consumeLong:
-                    return: c.LMXC99_XXH_XXH64_consumeLong(acc; input; len; align)
+                    return: c.LMXC99_XXH_XXH64_consumeLong(acc input len align)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034_9e25d2dab942:
             acc_nbStripesSoFarPtr_nbStripesPerBlock_input_nbStripes_secret_secre_547d968d5432:
@@ -2014,7 +2014,7 @@ hash:
                 # Result: Pointer past the end of `input` after processing
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_e7984b148d43d0c5
                 XXH3_consumeStripes:
-                    return: c.LMXC99_XXH_XXH3_consumeStripes(acc; nbStripesSoFarPtr; nbStripesPerBlock; input; nbStripes; secret; secretLimit; f_acc; f_scramble)
+                    return: c.LMXC99_XXH_XXH3_consumeStripes(acc nbStripesSoFarPtr nbStripesPerBlock input nbStripes secret secretLimit f_acc f_scramble)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034_aff986a83eaf:
             acc_input_secret_nbStripes_to_void:
@@ -2029,7 +2029,7 @@ hash:
                 #   nbStripes (size_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_fdb288837f209c2b
                 XXH3_accumulate_sve:
-                    c.LMXC99_XXH_XXH3_accumulate_sve(acc; input; secret; nbStripes)
+                    c.LMXC99_XXH_XXH3_accumulate_sve(acc input secret nbStripes)
         ---
         mixed_c_lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034_d1c3bca49f26:
             acc_input_len_secret_secretSize_f_acc_f_scramble_to_void:
@@ -2050,7 +2050,7 @@ hash:
                 #   f_scramble (XXH3_f_scrambleAcc)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_524586ba69016a24
                 XXH3_hashLong_internal_loop:
-                    c.LMXC99_XXH_XXH3_hashLong_internal_loop(acc; input; len; secret; secretSize; f_acc; f_scramble)
+                    c.LMXC99_XXH_XXH3_hashLong_internal_loop(acc input len secret secretSize f_acc f_scramble)
         ---
         mixed_c_uint64x2_t_c_uint32x4_t_c_uint32x4_t:
             acc_lhs_rhs:
@@ -2065,7 +2065,7 @@ hash:
                 # XXH_vmlal_low_u32 Assume the compiler converts this to vmlal_high_u32 on aarch64
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_0c78c5dff01fe1c6
                 XXH_vmlal_high_u32:
-                    return: c.LMXC99_XXH_XXH_vmlal_high_u32(acc; lhs; rhs)
+                    return: c.LMXC99_XXH_XXH_vmlal_high_u32(acc lhs rhs)
                 # Arguments:
                 #   acc (uint64x2_t)
                 #   lhs (uint32x4_t)
@@ -2073,7 +2073,7 @@ hash:
                 # `vmlal_u32` on low and high halves of a vector.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_d326d9fed76989a1
                 XXH_vmlal_low_u32:
-                    return: c.LMXC99_XXH_XXH_vmlal_low_u32(acc; lhs; rhs)
+                    return: c.LMXC99_XXH_XXH_vmlal_low_u32(acc lhs rhs)
         ---
         mixed_c_xxh_u64_c_lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_79f85c754d5c:
             hash_ptr_len_align_to_c_lmx_text_hash_extra_xxhash_modern_XXH_STATIC_ce50afb10079:
@@ -2091,7 +2091,7 @@ hash:
                 # Result: The finalized hash
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_6466829dba2afc95
                 XXH64_finalize:
-                    return: c.LMXC99_XXH_XXH64_finalize(hash; ptr; len; align)
+                    return: c.LMXC99_XXH_XXH64_finalize(hash ptr len align)
         ---
         mixed_c_xxh_u64_int:
             v64_shift_to_c_lmx_text_hash_extra_xxhash_modern_XXH_CONSTF_xxh_u64_1ac3e0da84:
@@ -2104,7 +2104,7 @@ hash:
                 # Seems to produce slightly better code on GCC for some reason.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_158afc6641faedb2
                 XXH_xorshift64:
-                    return: c.LMXC99_XXH_XXH_xorshift64(v64; shift)
+                    return: c.LMXC99_XXH_XXH_xorshift64(v64 shift)
         ---
         mixed_ref__c_XXH128_hash_t:
             dst_h128_to_void:
@@ -2115,7 +2115,7 @@ hash:
                 #   h128 (XXH128_hash_t)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_27070425e19cfa8f
                 XXH3_combine16:
-                    c.LMXC99_XXH_XXH3_combine16(dst; h128)
+                    c.LMXC99_XXH_XXH3_combine16(dst h128)
         ---
         mixed_ref__c_xxh_u64:
             dst_v64_to_void:
@@ -2126,7 +2126,7 @@ hash:
                 #   v64 (xxh_u64)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ae623d17919ef79c
                 XXH_writeLE64:
-                    c.LMXC99_XXH_XXH_writeLE64(dst; v64)
+                    c.LMXC99_XXH_XXH_writeLE64(dst v64)
         ---
         mixed_ref_c_XXH32_canonical_t_c_XXH32_hash_t:
             dst_hash_to_void:
@@ -2138,7 +2138,7 @@ hash:
                 # Converts an `XXH32_hash_t` to a big endian `XXH32_canonical_t`.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_f930caf481ee0e13
                 XXH32_canonicalFromHash:
-                    c.LMXC99_XXH_XXH32_canonicalFromHash(dst; hash)
+                    c.LMXC99_XXH_XXH32_canonicalFromHash(dst hash)
         ---
         mixed_ref_c_XXH32_state_t_c_XXH32_hash_t:
             statePtr_seed_to_c_XXH_errorcode:
@@ -2152,7 +2152,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7ed9c99e4054dc25
                 XXH32_reset:
-                    return: c.LMXC99_XXH_XXH32_reset(statePtr; seed)
+                    return: c.LMXC99_XXH_XXH32_reset(statePtr seed)
         ---
         mixed_ref_c_XXH32_state_t_c_lmx_text_hash_extra_xxhash_modern_readon_82ebd85007d0:
             statePtr_input_length_to_c_XXH_errorcode:
@@ -2168,7 +2168,7 @@ hash:
                 # Result: `XXH_OK` on success. `XXH_ERROR` on failure.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_afd807ac54ad629a
                 XXH32_update:
-                    return: c.LMXC99_XXH_XXH32_update(statePtr; input; length)
+                    return: c.LMXC99_XXH_XXH32_update(statePtr input length)
         ---
         mixed_ref_c_XXH32_state_t_c_lmx_text_hash_extra_xxhash_modern_readon_b858df545cca:
             dst_state_src_state_to_void:
@@ -2180,7 +2180,7 @@ hash:
                 # Copies one `XXH32_state_t` to another.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_f0ff099a1bef78b9
                 XXH32_copyState:
-                    c.LMXC99_XXH_XXH32_copyState(dst_state; src_state)
+                    c.LMXC99_XXH_XXH32_copyState(dst_state src_state)
         ---
         mixed_ref_c_XXH64_hash_t_c_lmx_text_hash_extra_xxhash_modern_readonl_6eb980de9091:
             acc_state_secret_to_void:
@@ -2193,7 +2193,7 @@ hash:
                 #   secret (const unsigned char *)
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_3a591be4f0b84629
                 XXH3_digest_long:
-                    c.LMXC99_XXH_XXH3_digest_long(acc; state; secret)
+                    c.LMXC99_XXH_XXH3_digest_long(acc state secret)
         ---
         mixed_ref_c_xxh_u32_c_xxh_u32:
             acc_seed_to_void:
@@ -2205,7 +2205,7 @@ hash:
                 # Sets up the initial accumulator state for XXH32().
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_2ee85297ab4566e6
                 XXH32_initAccs:
-                    c.LMXC99_XXH_XXH32_initAccs(acc; seed)
+                    c.LMXC99_XXH_XXH32_initAccs(acc seed)
         ---
         mixed_ref_c_xxh_u64_c_xxh_u64:
             acc_seed_to_void:
@@ -2217,7 +2217,7 @@ hash:
                 # Sets up the initial accumulator state for XXH64().
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7ed2d2c8ea97a947
                 XXH64_initAccs:
-                    c.LMXC99_XXH_XXH64_initAccs(acc; seed)
+                    c.LMXC99_XXH_XXH64_initAccs(acc seed)
         ---
         none:
             empty_to_c_lmx_text_hash_extra_xxhash_modern_XXH_CONSTF_unsigned_78c468deff:
@@ -2650,12 +2650,13 @@ hash:
     @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u32: adler32 hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u32\adler32
     @hash\apr_util\apr_util_mixed_c_lmx_platform_extra_apr_util_readonly_char_3892ea95a_9c0bb77f921a: bcrypt_encode hash\apr_util\mixed_c_lmx_platform_extra_apr_util_readonly_char_3892ea95aa_unsigne_c81c50f20883\pw_count_salt_salt_len_out_out_len_to_c_apr_status_t\bcrypt_encode
     @hash\sdl\SDL_mixed_c_Uint16_c_lmx_platform_extra_sdl3_readonly_void_5af3955e7_ff06838568d7: crc16 hash\sdl\mixed_c_Uint16_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t\crc_data_len\crc16
-    @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u32: crc32 hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u32\crc32
+    @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u32: crc32 hash\gb_crc32
     @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u64: crc64 hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u64\crc64
     @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u32: fnv32 hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u32\fnv32
     @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u32: fnv32a hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u32\fnv32a
     @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u64: fnv64 hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u64\fnv64
     @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u64: fnv64a hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u64\fnv64a
+    @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u32: gb_crc32 hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u32\crc32
     @hash\apr_util\apr_util_mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_MD4_D_87ccf06dd43a: md4 hash\apr_util\mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_a225ac00604c\digest_input_inputLen_to_c_apr_status_t\md4
     @hash\apr_util\apr_util_mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_MD4_D_707372c9344c: md4_final hash\apr_util\mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_594e6a262053\digest_context_to_c_apr_status_t\md4_final
     @hash\apr_util\apr_util_ref_c_apr_md4_ctx_t_context_to_c_apr_status_t: md4_init hash\apr_util\ref_c_apr_md4_ctx_t\context_to_c_apr_status_t\md4_init
@@ -2673,6 +2674,7 @@ hash:
     @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_data_len_to_c_u64: murmur64 hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\data_len_to_c_u64\murmur64
     @hash\gb\gb_mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_u64_e0404e2d8849: murmur64_seed hash\gb\mixed_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_u64\data_len_seed_to_c_u64\murmur64_seed
     @hash\apr_util\apr_util_c_lmx_platform_extra_apr_util_readonly_char_3892ea95aa_pass_c45e574eeddd: password_validate hash\apr_util\c_lmx_platform_extra_apr_util_readonly_char_3892ea95aa\passwd_hash_to_c_apr_status_t\password_validate
+    @hash\sdl\SDL_mixed_c_Uint32_c_lmx_platform_extra_sdl3_readonly_void_5af3955e7_0646b2683703: sdl_crc32 hash\sdl\mixed_c_Uint32_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t\crc_data_len\crc32
     @hash\apr_util\apr_util_mixed_c_lmx_platform_extra_apr_util_readonly_char_3892ea95a_1c3a6896e6eb: sha1_base64 hash\apr_util\mixed_c_lmx_platform_extra_apr_util_readonly_char_3892ea95aa_int_ref_char\clear_len_out_to_void\sha1_base64
     @hash\apr_util\apr_util_mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_SHA1_068ac93ddb57: sha1_final hash\apr_util\mixed_c_lmx_platform_extra_apr_util_unsigned_char_APR_SHA1_DIGESTSIZ_f0963252e6a5\digest_context_to_void\sha1_final
     @hash\apr_util\apr_util_ref_c_apr_sha1_ctx_t_context_to_void: sha1_init hash\apr_util\ref_c_apr_sha1_ctx_t\context_to_void\sha1_init

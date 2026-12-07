@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_ceb94e7caef29233"></a>
 ## `MP_ALLOC`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `mp_int` | Параметр исходного C-объявления. |
+| `Z` | `c.mp_int` | — |
 
 ```c
 static inline mp_size MP_ALLOC ( mp_int Z )
@@ -19,10 +21,10 @@ static inline mp_size MP_ALLOC ( mp_int Z )
 
 **Native result:** `mp_size`.
 
-**Форма вызова:**
+**Форма вызова [`MP_ALLOC`](../number.lm2#L30):**
 
 ```lm2
-number\bigint\imath\MP_ALLOC(Z := input_Z)
+number\bigint\imath\MP_ALLOC(input_Z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ number\bigint\imath\MP_ALLOC(Z := input_Z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `mp_rat` | Параметр исходного C-объявления. |
+| `Q` | `c.mp_rat` | — |
 
 ```c
 static inline mp_int MP_DENOM_P ( mp_rat Q )
@@ -49,10 +51,10 @@ static inline mp_int MP_DENOM_P ( mp_rat Q )
 
 **Native result:** `mp_int`.
 
-**Форма вызова:**
+**Форма вызова [`MP_DENOM_P`](../number.lm2#L390):**
 
 ```lm2
-number\bigint\imath\MP_DENOM_P(Q := input_Q)
+number\bigint\imath\MP_DENOM_P(input_Q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,9 +67,9 @@ number\bigint\imath\MP_DENOM_P(Q := input_Q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `mp_int` | Параметр исходного C-объявления. |
+| `Z` | `c.mp_int` | — |
 
 ```c
 static inline mp_digit * MP_DIGITS ( mp_int Z )
@@ -75,10 +77,10 @@ static inline mp_digit * MP_DIGITS ( mp_int Z )
 
 **Native result:** `mp_digit *`.
 
-**Форма вызова:**
+**Форма вызова [`MP_DIGITS`](../number.lm2#L44):**
 
 ```lm2
-number\bigint\imath\MP_DIGITS(Z := input_Z)
+number\bigint\imath\MP_DIGITS(input_Z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,9 +95,9 @@ number\bigint\imath\MP_DIGITS(Z := input_Z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `mp_rat` | Параметр исходного C-объявления. |
+| `Q` | `c.mp_rat` | — |
 
 ```c
 static inline mp_int MP_NUMER_P ( mp_rat Q )
@@ -105,10 +107,10 @@ static inline mp_int MP_NUMER_P ( mp_rat Q )
 
 **Native result:** `mp_int`.
 
-**Форма вызова:**
+**Форма вызова [`MP_NUMER_P`](../number.lm2#L396):**
 
 ```lm2
-number\bigint\imath\MP_NUMER_P(Q := input_Q)
+number\bigint\imath\MP_NUMER_P(input_Q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,9 +123,9 @@ number\bigint\imath\MP_NUMER_P(Q := input_Q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `mp_int` | Параметр исходного C-объявления. |
+| `Z` | `c.mp_int` | — |
 
 ```c
 static inline mp_sign MP_SIGN ( mp_int Z )
@@ -131,10 +133,10 @@ static inline mp_sign MP_SIGN ( mp_int Z )
 
 **Native result:** `mp_sign`.
 
-**Форма вызова:**
+**Форма вызова [`MP_SIGN`](../number.lm2#L21):**
 
 ```lm2
-number\bigint\imath\MP_SIGN(Z := input_Z)
+number\bigint\imath\MP_SIGN(input_Z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,9 +151,9 @@ number\bigint\imath\MP_SIGN(Z := input_Z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `mp_int` | Параметр исходного C-объявления. |
+| `Z` | `c.mp_int` | — |
 
 ```c
 static inline mp_size MP_USED ( mp_int Z )
@@ -159,10 +161,10 @@ static inline mp_size MP_USED ( mp_int Z )
 
 **Native result:** `mp_size`.
 
-**Форма вызова:**
+**Форма вызова [`MP_USED`](../number.lm2#L35):**
 
 ```lm2
-number\bigint\imath\MP_USED(Z := input_Z)
+number\bigint\imath\MP_USED(input_Z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,9 +179,9 @@ number\bigint\imath\MP_USED(Z := input_Z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `mp_result` | Параметр исходного C-объявления. |
+| `res` | `c.mp_result` | — |
 
 ```c
 const char * mp_error_string ( mp_result res )
@@ -189,10 +191,10 @@ const char * mp_error_string ( mp_result res )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`mp_error_string`](../number.lm2#L597):**
 
 ```lm2
-number\bigint\imath\mp_error_string(res := input_res)
+number\bigint\imath\mp_error_string(input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +207,10 @@ number\bigint\imath\mp_error_string(res := input_res)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_abs ( mp_int a , mp_int c )
@@ -218,10 +220,10 @@ mp_result mp_int_abs ( mp_int a , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_abs`](../number.lm2#L202):**
 
 ```lm2
-number\bigint\imath\mp_int_abs(a := input_a; c := input_c)
+number\bigint\imath\mp_int_abs(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,11 +236,11 @@ number\bigint\imath\mp_int_abs(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )
@@ -248,10 +250,10 @@ mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_add`](../number.lm2#L97):**
 
 ```lm2
-number\bigint\imath\mp_int_add(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_add(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,11 +266,11 @@ number\bigint\imath\mp_int_add(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `value` | `mp_small` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )
@@ -278,10 +280,10 @@ mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_add_value`](../number.lm2#L822):**
 
 ```lm2
-number\bigint\imath\mp_int_add_value(a := input_a; value := input_value; c := input_c)
+number\bigint\imath\mp_int_add_value(input_a input_value input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -304,7 +306,7 @@ mp_int mp_int_alloc ( void )
 
 **Native result:** `mp_int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_alloc`](../number.lm2#L1353):**
 
 ```lm2
 number\bigint\imath\mp_int_alloc()
@@ -320,9 +322,9 @@ number\bigint\imath\mp_int_alloc()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_size mp_int_binary_len ( mp_int z )
@@ -332,10 +334,10 @@ mp_size mp_int_binary_len ( mp_int z )
 
 **Native result:** `mp_size`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_binary_len`](../number.lm2#L329):**
 
 ```lm2
-number\bigint\imath\mp_int_binary_len(z := input_z)
+number\bigint\imath\mp_int_binary_len(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,9 +350,9 @@ number\bigint\imath\mp_int_binary_len(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 void mp_int_clear ( mp_int z )
@@ -360,10 +362,10 @@ void mp_int_clear ( mp_int z )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_clear`](../number.lm2#L366):**
 
 ```lm2
-number\bigint\imath\mp_int_clear(z := input_z)
+number\bigint\imath\mp_int_clear(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,10 +378,10 @@ number\bigint\imath\mp_int_clear(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
 
 ```c
 int mp_int_compare ( mp_int a , mp_int b )
@@ -389,10 +391,10 @@ int mp_int_compare ( mp_int a , mp_int b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_compare`](../number.lm2#L75):**
 
 ```lm2
-number\bigint\imath\mp_int_compare(a := input_a; b := input_b)
+number\bigint\imath\mp_int_compare(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +407,10 @@ number\bigint\imath\mp_int_compare(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
 
 ```c
 int mp_int_compare_unsigned ( mp_int a , mp_int b )
@@ -418,10 +420,10 @@ int mp_int_compare_unsigned ( mp_int a , mp_int b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_compare_unsigned`](../number.lm2#L83):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_unsigned(a := input_a; b := input_b)
+number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,10 +436,10 @@ number\bigint\imath\mp_int_compare_unsigned(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `uv` | `mp_usmall` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `uv` | `c.mp_usmall` | — |
 
 ```c
 int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )
@@ -447,10 +449,10 @@ int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_compare_uvalue`](../number.lm2#L943):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_uvalue(z := input_z; uv := input_uv)
+number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,10 +465,10 @@ number\bigint\imath\mp_int_compare_uvalue(z := input_z; uv := input_uv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `v` | `mp_small` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `v` | `c.mp_small` | — |
 
 ```c
 int mp_int_compare_value ( mp_int z , mp_small v )
@@ -476,10 +478,10 @@ int mp_int_compare_value ( mp_int z , mp_small v )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_compare_value`](../number.lm2#L793):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_value(z := input_z; v := input_v)
+number\bigint\imath\mp_int_compare_value(input_z input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -492,9 +494,9 @@ number\bigint\imath\mp_int_compare_value(z := input_z; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 int mp_int_compare_zero ( mp_int z )
@@ -504,10 +506,10 @@ int mp_int_compare_zero ( mp_int z )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_compare_zero`](../number.lm2#L351):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_zero(z := input_z)
+number\bigint\imath\mp_int_compare_zero(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,10 +522,10 @@ number\bigint\imath\mp_int_compare_zero(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_copy ( mp_int a , mp_int c )
@@ -533,10 +535,10 @@ mp_result mp_int_copy ( mp_int a , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_copy`](../number.lm2#L210):**
 
 ```lm2
-number\bigint\imath\mp_int_copy(a := input_a; c := input_c)
+number\bigint\imath\mp_int_copy(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -549,9 +551,9 @@ number\bigint\imath\mp_int_copy(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_size mp_int_count_bits ( mp_int z )
@@ -561,10 +563,10 @@ mp_size mp_int_count_bits ( mp_int z )
 
 **Native result:** `mp_size`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_count_bits`](../number.lm2#L335):**
 
 ```lm2
-number\bigint\imath\mp_int_count_bits(z := input_z)
+number\bigint\imath\mp_int_count_bits(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -577,9 +579,9 @@ number\bigint\imath\mp_int_count_bits(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ndigits` | `mp_size` | Параметр исходного C-объявления. |
+| `ndigits` | `c.mp_size` | — |
 
 ```c
 void mp_int_default_precision ( mp_size ndigits )
@@ -589,10 +591,10 @@ void mp_int_default_precision ( mp_size ndigits )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_default_precision`](../number.lm2#L609):**
 
 ```lm2
-number\bigint\imath\mp_int_default_precision(ndigits := input_ndigits)
+number\bigint\imath\mp_int_default_precision(input_ndigits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -605,12 +607,12 @@ number\bigint\imath\mp_int_default_precision(ndigits := input_ndigits)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `q` | `mp_int` | Параметр исходного C-объявления. |
-| `r` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `q` | `c.mp_int` | — |
+| `r` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
@@ -622,10 +624,10 @@ mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_div`](../number.lm2#L190):**
 
 ```lm2
-number\bigint\imath\mp_int_div(a := input_a; b := input_b; q := input_q; r := input_r)
+number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,12 +640,12 @@ number\bigint\imath\mp_int_div(a := input_a; b := input_b; q := input_q; r := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `p2` | `mp_small` | Параметр исходного C-объявления. |
-| `q` | `mp_int` | Параметр исходного C-объявления. |
-| `r` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `p2` | `c.mp_small` | — |
+| `q` | `c.mp_int` | — |
+| `r` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )
@@ -653,10 +655,10 @@ mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_div_pow2`](../number.lm2#L880):**
 
 ```lm2
-number\bigint\imath\mp_int_div_pow2(a := input_a; p2 := input_p2; q := input_q; r := input_r)
+number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,12 +671,12 @@ number\bigint\imath\mp_int_div_pow2(a := input_a; p2 := input_p2; q := input_q; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `value` | `mp_small` | Параметр исходного C-объявления. |
-| `q` | `mp_int` | Параметр исходного C-объявления. |
-| `r` | `mp_small *` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `q` | `c.mp_int` | — |
+| `r` | `@c.mp_small` | — |
 
 ```c
 mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r )
@@ -684,10 +686,10 @@ mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_div_value`](../number.lm2#L915):**
 
 ```lm2
-number\bigint\imath\mp_int_div_value(a := input_a; value := input_value; q := input_q; r := input_r)
+number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -700,10 +702,10 @@ number\bigint\imath\mp_int_div_value(a := input_a; value := input_value; q := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `v` | `mp_small` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `v` | `c.mp_small` | — |
 
 ```c
 bool mp_int_divisible_value ( mp_int a , mp_small v )
@@ -713,10 +715,10 @@ bool mp_int_divisible_value ( mp_int a , mp_small v )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_divisible_value`](../number.lm2#L762):**
 
 ```lm2
-number\bigint\imath\mp_int_divisible_value(a := input_a; v := input_v)
+number\bigint\imath\mp_int_divisible_value(input_a input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -729,13 +731,13 @@ number\bigint\imath\mp_int_divisible_value(a := input_a; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
-| `x` | `mp_int` | Параметр исходного C-объявления. |
-| `y` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
+| `x` | `c.mp_int` | — |
+| `y` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
@@ -749,10 +751,10 @@ mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_egcd`](../number.lm2#L156):**
 
 ```lm2
-number\bigint\imath\mp_int_egcd(a := input_a; b := input_b; c := input_c; x := input_x; y := input_y)
+number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -765,11 +767,11 @@ number\bigint\imath\mp_int_egcd(a := input_a; b := input_b; c := input_c; x := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_small` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )
@@ -779,10 +781,10 @@ mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_expt`](../number.lm2#L852):**
 
 ```lm2
-number\bigint\imath\mp_int_expt(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_expt(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -795,11 +797,11 @@ number\bigint\imath\mp_int_expt(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )
@@ -809,10 +811,10 @@ mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_expt_full`](../number.lm2#L105):**
 
 ```lm2
-number\bigint\imath\mp_int_expt_full(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -825,11 +827,11 @@ number\bigint\imath\mp_int_expt_full(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_small` | Параметр исходного C-объявления. |
-| `b` | `mp_small` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_small` | — |
+| `b` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )
@@ -839,10 +841,10 @@ mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_expt_value`](../number.lm2#L1342):**
 
 ```lm2
-number\bigint\imath\mp_int_expt_value(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -855,12 +857,12 @@ number\bigint\imath\mp_int_expt_value(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `m` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )
@@ -870,10 +872,10 @@ mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_exptmod`](../number.lm2#L173):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod(a := input_a; b := input_b; m := input_m; c := input_c)
+number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,12 +888,12 @@ number\bigint\imath\mp_int_exptmod(a := input_a; b := input_b; m := input_m; c :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `mp_small` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `m` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `value` | `c.mp_small` | — |
+| `b` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int c )
@@ -901,10 +903,10 @@ mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int 
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_exptmod_bvalue`](../number.lm2#L1327):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_bvalue(value := input_value; b := input_b; m := input_m; c := input_c)
+number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,12 +919,12 @@ number\bigint\imath\mp_int_exptmod_bvalue(value := input_value; b := input_b; m 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `value` | `mp_small` | Параметр исходного C-объявления. |
-| `m` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int c )
@@ -932,10 +934,10 @@ mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int 
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_exptmod_evalue`](../number.lm2#L897):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_evalue(a := input_a; value := input_value; m := input_m; c := input_c)
+number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -948,13 +950,13 @@ number\bigint\imath\mp_int_exptmod_evalue(a := input_a; value := input_value; m 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `m` | `mp_int` | Параметр исходного C-объявления. |
-| `mu` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `mu` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp_int c )
@@ -966,10 +968,10 @@ mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_exptmod_known`](../number.lm2#L63):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_known(a := input_a; b := input_b; m := input_m; mu := input_mu; c := input_c)
+number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,9 +984,9 @@ number\bigint\imath\mp_int_exptmod_known(a := input_a; b := input_b; m := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 void mp_int_free ( mp_int z )
@@ -994,10 +996,10 @@ void mp_int_free ( mp_int z )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_free`](../number.lm2#L373):**
 
 ```lm2
-number\bigint\imath\mp_int_free(z := input_z)
+number\bigint\imath\mp_int_free(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1010,11 +1012,11 @@ number\bigint\imath\mp_int_free(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
@@ -1028,10 +1030,10 @@ mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_gcd`](../number.lm2#L113):**
 
 ```lm2
-number\bigint\imath\mp_int_gcd(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1044,9 +1046,9 @@ number\bigint\imath\mp_int_gcd(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_init ( mp_int z )
@@ -1056,10 +1058,10 @@ mp_result mp_int_init ( mp_int z )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_init`](../number.lm2#L319):**
 
 ```lm2
-number\bigint\imath\mp_int_init(z := input_z)
+number\bigint\imath\mp_int_init(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1072,10 +1074,10 @@ number\bigint\imath\mp_int_init(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `old` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `old` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_init_copy ( mp_int z , mp_int old )
@@ -1085,10 +1087,10 @@ mp_result mp_int_init_copy ( mp_int z , mp_int old )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_init_copy`](../number.lm2#L293):**
 
 ```lm2
-number\bigint\imath\mp_int_init_copy(z := input_z; old := input_old)
+number\bigint\imath\mp_int_init_copy(input_z input_old)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1101,10 +1103,10 @@ number\bigint\imath\mp_int_init_copy(z := input_z; old := input_old)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `prec` | `mp_size` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `prec` | `c.mp_size` | — |
 
 ```c
 mp_result mp_int_init_size ( mp_int z , mp_size prec )
@@ -1114,10 +1116,10 @@ mp_result mp_int_init_size ( mp_int z , mp_size prec )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_init_size`](../number.lm2#L682):**
 
 ```lm2
-number\bigint\imath\mp_int_init_size(z := input_z; prec := input_prec)
+number\bigint\imath\mp_int_init_size(input_z input_prec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1132,10 @@ number\bigint\imath\mp_int_init_size(z := input_z; prec := input_prec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `uvalue` | `mp_usmall` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `uvalue` | `c.mp_usmall` | — |
 
 ```c
 mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )
@@ -1143,10 +1145,10 @@ mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_init_uvalue`](../number.lm2#L955):**
 
 ```lm2
-number\bigint\imath\mp_int_init_uvalue(z := input_z; uvalue := input_uvalue)
+number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,10 +1161,10 @@ number\bigint\imath\mp_int_init_uvalue(z := input_z; uvalue := input_uvalue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `value` | `mp_small` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
 
 ```c
 mp_result mp_int_init_value ( mp_int z , mp_small value )
@@ -1172,10 +1174,10 @@ mp_result mp_int_init_value ( mp_int z , mp_small value )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_init_value`](../number.lm2#L774):**
 
 ```lm2
-number\bigint\imath\mp_int_init_value(z := input_z; value := input_value)
+number\bigint\imath\mp_int_init_value(input_z input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1188,11 +1190,11 @@ number\bigint\imath\mp_int_init_value(z := input_z; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `m` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
@@ -1204,10 +1206,10 @@ mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_invmod`](../number.lm2#L258):**
 
 ```lm2
-number\bigint\imath\mp_int_invmod(a := input_a; m := input_m; c := input_c)
+number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1220,9 +1222,9 @@ number\bigint\imath\mp_int_invmod(a := input_a; m := input_m; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 static inline bool mp_int_is_even ( mp_int z )
@@ -1232,10 +1234,10 @@ static inline bool mp_int_is_even ( mp_int z )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_is_even`](../number.lm2#L303):**
 
 ```lm2
-number\bigint\imath\mp_int_is_even(z := input_z)
+number\bigint\imath\mp_int_is_even(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1248,9 +1250,9 @@ number\bigint\imath\mp_int_is_even(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 static inline bool mp_int_is_odd ( mp_int z )
@@ -1260,10 +1262,10 @@ static inline bool mp_int_is_odd ( mp_int z )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_is_odd`](../number.lm2#L309):**
 
 ```lm2
-number\bigint\imath\mp_int_is_odd(z := input_z)
+number\bigint\imath\mp_int_is_odd(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,9 +1278,9 @@ number\bigint\imath\mp_int_is_odd(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 int mp_int_is_pow2 ( mp_int z )
@@ -1288,10 +1290,10 @@ int mp_int_is_pow2 ( mp_int z )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_is_pow2`](../number.lm2#L357):**
 
 ```lm2
-number\bigint\imath\mp_int_is_pow2(z := input_z)
+number\bigint\imath\mp_int_is_pow2(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1304,11 +1306,11 @@ number\bigint\imath\mp_int_is_pow2(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
@@ -1320,10 +1322,10 @@ mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_lcm`](../number.lm2#L121):**
 
 ```lm2
-number\bigint\imath\mp_int_lcm(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1336,11 +1338,11 @@ number\bigint\imath\mp_int_lcm(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `m` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )
@@ -1350,10 +1352,10 @@ mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_mod`](../number.lm2#L267):**
 
 ```lm2
-number\bigint\imath\mp_int_mod(a := input_a; m := input_m; c := input_c)
+number\bigint\imath\mp_int_mod(input_a input_m input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,11 +1368,11 @@ number\bigint\imath\mp_int_mod(a := input_a; m := input_m; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `value` | `mp_small` | Параметр исходного C-объявления. |
-| `r` | `mp_small *` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `r` | `@c.mp_small` | — |
 
 ```c
 static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small * r )
@@ -1380,10 +1382,10 @@ static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small 
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_mod_value`](../number.lm2#L930):**
 
 ```lm2
-number\bigint\imath\mp_int_mod_value(a := input_a; value := input_value; r := input_r)
+number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1396,11 +1398,11 @@ number\bigint\imath\mp_int_mod_value(a := input_a; value := input_value; r := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )
@@ -1410,10 +1412,10 @@ mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_mul`](../number.lm2#L129):**
 
 ```lm2
-number\bigint\imath\mp_int_mul(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_mul(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1426,11 +1428,11 @@ number\bigint\imath\mp_int_mul(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `p2` | `mp_small` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `p2` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )
@@ -1440,10 +1442,10 @@ mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_mul_pow2`](../number.lm2#L808):**
 
 ```lm2
-number\bigint\imath\mp_int_mul_pow2(a := input_a; p2 := input_p2; c := input_c)
+number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1456,11 +1458,11 @@ number\bigint\imath\mp_int_mul_pow2(a := input_a; p2 := input_p2; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `value` | `mp_small` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )
@@ -1470,10 +1472,10 @@ mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_mul_value`](../number.lm2#L830):**
 
 ```lm2
-number\bigint\imath\mp_int_mul_value(a := input_a; value := input_value; c := input_c)
+number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1486,9 +1488,9 @@ number\bigint\imath\mp_int_mul_value(a := input_a; value := input_value; c := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ndigits` | `mp_size` | Параметр исходного C-объявления. |
+| `ndigits` | `c.mp_size` | — |
 
 ```c
 void mp_int_multiply_threshold ( mp_size ndigits )
@@ -1498,10 +1500,10 @@ void mp_int_multiply_threshold ( mp_size ndigits )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_multiply_threshold`](../number.lm2#L616):**
 
 ```lm2
-number\bigint\imath\mp_int_multiply_threshold(ndigits := input_ndigits)
+number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1514,10 +1516,10 @@ number\bigint\imath\mp_int_multiply_threshold(ndigits := input_ndigits)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_neg ( mp_int a , mp_int c )
@@ -1527,10 +1529,10 @@ mp_result mp_int_neg ( mp_int a , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_neg`](../number.lm2#L217):**
 
 ```lm2
-number\bigint\imath\mp_int_neg(a := input_a; c := input_c)
+number\bigint\imath\mp_int_neg(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1543,11 +1545,11 @@ number\bigint\imath\mp_int_neg(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `buf` | `unsigned char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `len` | `int` | — |
 
 ```c
 mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )
@@ -1557,10 +1559,10 @@ mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_read_binary`](../number.lm2#L632):**
 
 ```lm2
-number\bigint\imath\mp_int_read_binary(z := input_z; buf := input_buf; len := input_len)
+number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1573,12 +1575,12 @@ number\bigint\imath\mp_int_read_binary(z := input_z; buf := input_buf; len := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `char * *` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `end` | `@@char` | — |
 
 ```c
 mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , char * * end )
@@ -1594,10 +1596,10 @@ mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , ch
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_read_cstring`](../number.lm2#L731):**
 
 ```lm2
-number\bigint\imath\mp_int_read_cstring(z := input_z; radix := input_radix; str := input_str; end := input_end)
+number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1610,11 +1612,11 @@ number\bigint\imath\mp_int_read_cstring(z := input_z; radix := input_radix; str 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
 
 ```c
 mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
@@ -1632,10 +1634,10 @@ mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_read_string`](../number.lm2#L712):**
 
 ```lm2
-number\bigint\imath\mp_int_read_string(z := input_z; radix := input_radix; str := input_str)
+number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1648,11 +1650,11 @@ number\bigint\imath\mp_int_read_string(z := input_z; radix := input_radix; str :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `buf` | `unsigned char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `len` | `int` | — |
 
 ```c
 mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )
@@ -1662,10 +1664,10 @@ mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_read_unsigned`](../number.lm2#L641):**
 
 ```lm2
-number\bigint\imath\mp_int_read_unsigned(z := input_z; buf := input_buf; len := input_len)
+number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1678,10 +1680,10 @@ number\bigint\imath\mp_int_read_unsigned(z := input_z; buf := input_buf; len := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_redux_const ( mp_int m , mp_int c )
@@ -1691,10 +1693,10 @@ mp_result mp_int_redux_const ( mp_int m , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_redux_const`](../number.lm2#L280):**
 
 ```lm2
-number\bigint\imath\mp_int_redux_const(m := input_m; c := input_c)
+number\bigint\imath\mp_int_redux_const(input_m input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,11 +1709,11 @@ number\bigint\imath\mp_int_redux_const(m := input_m; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_small` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
@@ -1723,10 +1725,10 @@ mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_root`](../number.lm2#L861):**
 
 ```lm2
-number\bigint\imath\mp_int_root(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_root(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,10 +1741,10 @@ number\bigint\imath\mp_int_root(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `uvalue` | `mp_usmall` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `uvalue` | `c.mp_usmall` | — |
 
 ```c
 mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )
@@ -1752,10 +1754,10 @@ mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_set_uvalue`](../number.lm2#L962):**
 
 ```lm2
-number\bigint\imath\mp_int_set_uvalue(z := input_z; uvalue := input_uvalue)
+number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1768,10 +1770,10 @@ number\bigint\imath\mp_int_set_uvalue(z := input_z; uvalue := input_uvalue)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `value` | `mp_small` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
 
 ```c
 mp_result mp_int_set_value ( mp_int z , mp_small value )
@@ -1781,10 +1783,10 @@ mp_result mp_int_set_value ( mp_int z , mp_small value )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_set_value`](../number.lm2#L781):**
 
 ```lm2
-number\bigint\imath\mp_int_set_value(z := input_z; value := input_value)
+number\bigint\imath\mp_int_set_value(input_z input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1799,10 @@ number\bigint\imath\mp_int_set_value(z := input_z; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_sqr ( mp_int a , mp_int c )
@@ -1810,10 +1812,10 @@ mp_result mp_int_sqr ( mp_int a , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_sqr`](../number.lm2#L224):**
 
 ```lm2
-number\bigint\imath\mp_int_sqr(a := input_a; c := input_c)
+number\bigint\imath\mp_int_sqr(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1826,10 +1828,10 @@ number\bigint\imath\mp_int_sqr(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )
@@ -1839,10 +1841,10 @@ static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_sqrt`](../number.lm2#L232):**
 
 ```lm2
-number\bigint\imath\mp_int_sqrt(a := input_a; c := input_c)
+number\bigint\imath\mp_int_sqrt(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1855,10 +1857,10 @@ number\bigint\imath\mp_int_sqrt(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `radix` | `c.mp_size` | — |
 
 ```c
 mp_size mp_int_string_len ( mp_int z , mp_size radix )
@@ -1868,10 +1870,10 @@ mp_size mp_int_string_len ( mp_int z , mp_size radix )
 
 **Native result:** `mp_size`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_string_len`](../number.lm2#L695):**
 
 ```lm2
-number\bigint\imath\mp_int_string_len(z := input_z; radix := input_radix)
+number\bigint\imath\mp_int_string_len(input_z input_radix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1884,11 +1886,11 @@ number\bigint\imath\mp_int_string_len(z := input_z; radix := input_radix)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )
@@ -1898,10 +1900,10 @@ mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_sub`](../number.lm2#L137):**
 
 ```lm2
-number\bigint\imath\mp_int_sub(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_sub(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1914,11 +1916,11 @@ number\bigint\imath\mp_int_sub(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `value` | `mp_small` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )
@@ -1928,10 +1930,10 @@ mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_sub_value`](../number.lm2#L838):**
 
 ```lm2
-number\bigint\imath\mp_int_sub_value(a := input_a; value := input_value; c := input_c)
+number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1944,10 +1946,10 @@ number\bigint\imath\mp_int_sub_value(a := input_a; value := input_value; c := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_int` | Параметр исходного C-объявления. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 void mp_int_swap ( mp_int a , mp_int c )
@@ -1957,10 +1959,10 @@ void mp_int_swap ( mp_int a , mp_int c )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_swap`](../number.lm2#L243):**
 
 ```lm2
-number\bigint\imath\mp_int_swap(a := input_a; c := input_c)
+number\bigint\imath\mp_int_swap(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,11 +1975,11 @@ number\bigint\imath\mp_int_swap(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `buf` | `unsigned char *` | Параметр исходного C-объявления. |
-| `limit` | `int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
@@ -1991,10 +1993,10 @@ mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_to_binary`](../number.lm2#L657):**
 
 ```lm2
-number\bigint\imath\mp_int_to_binary(z := input_z; buf := input_buf; limit := input_limit)
+number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2007,10 +2009,10 @@ number\bigint\imath\mp_int_to_binary(z := input_z; buf := input_buf; limit := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `out` | `mp_small *` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `out` | `@c.mp_small` | — |
 
 ```c
 mp_result mp_int_to_int ( mp_int z , mp_small * out )
@@ -2020,10 +2022,10 @@ mp_result mp_int_to_int ( mp_int z , mp_small * out )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_to_int`](../number.lm2#L976):**
 
 ```lm2
-number\bigint\imath\mp_int_to_int(z := input_z; out := input_out)
+number\bigint\imath\mp_int_to_int(input_z input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2036,12 +2038,12 @@ number\bigint\imath\mp_int_to_int(z := input_z; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `limit` | `int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `@char` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
@@ -2054,10 +2056,10 @@ mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_to_string`](../number.lm2#L749):**
 
 ```lm2
-number\bigint\imath\mp_int_to_string(z := input_z; radix := input_radix; str := input_str; limit := input_limit)
+number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,10 +2072,10 @@ number\bigint\imath\mp_int_to_string(z := input_z; radix := input_radix; str := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `out` | `mp_usmall *` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `out` | `@c.mp_usmall` | — |
 
 ```c
 mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )
@@ -2083,10 +2085,10 @@ mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_to_uint`](../number.lm2#L990):**
 
 ```lm2
-number\bigint\imath\mp_int_to_uint(z := input_z; out := input_out)
+number\bigint\imath\mp_int_to_uint(input_z input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2099,11 +2101,11 @@ number\bigint\imath\mp_int_to_uint(z := input_z; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
-| `buf` | `unsigned char *` | Параметр исходного C-объявления. |
-| `limit` | `int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
+| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
@@ -2115,10 +2117,10 @@ mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_to_unsigned`](../number.lm2#L668):**
 
 ```lm2
-number\bigint\imath\mp_int_to_unsigned(z := input_z; buf := input_buf; limit := input_limit)
+number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2131,9 +2133,9 @@ number\bigint\imath\mp_int_to_unsigned(z := input_z; buf := input_buf; limit := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_size mp_int_unsigned_len ( mp_int z )
@@ -2143,10 +2145,10 @@ mp_size mp_int_unsigned_len ( mp_int z )
 
 **Native result:** `mp_size`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_unsigned_len`](../number.lm2#L341):**
 
 ```lm2
-number\bigint\imath\mp_int_unsigned_len(z := input_z)
+number\bigint\imath\mp_int_unsigned_len(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2159,9 +2161,9 @@ number\bigint\imath\mp_int_unsigned_len(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `z` | `c.mp_int` | — |
 
 ```c
 void mp_int_zero ( mp_int z )
@@ -2171,10 +2173,10 @@ void mp_int_zero ( mp_int z )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_int_zero`](../number.lm2#L379):**
 
 ```lm2
-number\bigint\imath\mp_int_zero(z := input_z)
+number\bigint\imath\mp_int_zero(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2187,10 +2189,10 @@ number\bigint\imath\mp_int_zero(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_abs ( mp_rat a , mp_rat c )
@@ -2200,10 +2202,10 @@ mp_result mp_rat_abs ( mp_rat a , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_abs`](../number.lm2#L466):**
 
 ```lm2
-number\bigint\imath\mp_rat_abs(a := input_a; c := input_c)
+number\bigint\imath\mp_rat_abs(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2216,11 +2218,11 @@ number\bigint\imath\mp_rat_abs(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_rat` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )
@@ -2230,10 +2232,10 @@ mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_add`](../number.lm2#L430):**
 
 ```lm2
-number\bigint\imath\mp_rat_add(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_add(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2246,11 +2248,11 @@ number\bigint\imath\mp_rat_add(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2260,10 +2262,10 @@ mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_add_int`](../number.lm2#L1041):**
 
 ```lm2
-number\bigint\imath\mp_rat_add_int(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2286,7 +2288,7 @@ mp_rat mp_rat_alloc ( void )
 
 **Native result:** `mp_rat`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_alloc`](../number.lm2#L1363):**
 
 ```lm2
 number\bigint\imath\mp_rat_alloc()
@@ -2302,9 +2304,9 @@ number\bigint\imath\mp_rat_alloc()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 void mp_rat_clear ( mp_rat r )
@@ -2314,10 +2316,10 @@ void mp_rat_clear ( mp_rat r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_clear`](../number.lm2#L572):**
 
 ```lm2
-number\bigint\imath\mp_rat_clear(r := input_r)
+number\bigint\imath\mp_rat_clear(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2330,10 +2332,10 @@ number\bigint\imath\mp_rat_clear(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
 
 ```c
 int mp_rat_compare ( mp_rat a , mp_rat b )
@@ -2343,10 +2345,10 @@ int mp_rat_compare ( mp_rat a , mp_rat b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_compare`](../number.lm2#L408):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare(a := input_a; b := input_b)
+number\bigint\imath\mp_rat_compare(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2359,10 +2361,10 @@ number\bigint\imath\mp_rat_compare(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
 
 ```c
 int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )
@@ -2372,10 +2374,10 @@ int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_compare_unsigned`](../number.lm2#L416):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_unsigned(a := input_a; b := input_b)
+number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2388,11 +2390,11 @@ number\bigint\imath\mp_rat_compare_unsigned(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `n` | `mp_small` | Параметр исходного C-объявления. |
-| `d` | `mp_small` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `n` | `c.mp_small` | — |
+| `d` | `c.mp_small` | — |
 
 ```c
 int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )
@@ -2402,10 +2404,10 @@ int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_compare_value`](../number.lm2#L1277):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_value(r := input_r; n := input_n; d := input_d)
+number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2418,9 +2420,9 @@ number\bigint\imath\mp_rat_compare_value(r := input_r; n := input_n; d := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 int mp_rat_compare_zero ( mp_rat r )
@@ -2430,10 +2432,10 @@ int mp_rat_compare_zero ( mp_rat r )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_compare_zero`](../number.lm2#L563):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_zero(r := input_r)
+number\bigint\imath\mp_rat_compare_zero(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2446,10 +2448,10 @@ number\bigint\imath\mp_rat_compare_zero(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_copy ( mp_rat a , mp_rat c )
@@ -2459,10 +2461,10 @@ mp_result mp_rat_copy ( mp_rat a , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_copy`](../number.lm2#L474):**
 
 ```lm2
-number\bigint\imath\mp_rat_copy(a := input_a; c := input_c)
+number\bigint\imath\mp_rat_copy(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2475,11 +2477,11 @@ number\bigint\imath\mp_rat_copy(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `prec` | `mp_size` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `prec` | `c.mp_size` | — |
 
 ```c
 mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )
@@ -2489,10 +2491,10 @@ mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )
 
 **Native result:** `mp_size`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_decimal_len`](../number.lm2#L1190):**
 
 ```lm2
-number\bigint\imath\mp_rat_decimal_len(r := input_r; radix := input_radix; prec := input_prec)
+number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2505,11 +2507,11 @@ number\bigint\imath\mp_rat_decimal_len(r := input_r; radix := input_radix; prec 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `ipart` | `mp_int` | Параметр исходного C-объявления. |
-| `fpart` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `ipart` | `c.mp_int` | — |
+| `fpart` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
@@ -2523,10 +2525,10 @@ mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_decompose`](../number.lm2#L1080):**
 
 ```lm2
-number\bigint\imath\mp_rat_decompose(r := input_r; ipart := input_ipart; fpart := input_fpart)
+number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2539,10 +2541,10 @@ number\bigint\imath\mp_rat_decompose(r := input_r; ipart := input_ipart; fpart :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_result mp_rat_denom ( mp_rat r , mp_int z )
@@ -2552,10 +2554,10 @@ mp_result mp_rat_denom ( mp_rat r , mp_int z )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_denom`](../number.lm2#L1003):**
 
 ```lm2
-number\bigint\imath\mp_rat_denom(r := input_r; z := input_z)
+number\bigint\imath\mp_rat_denom(input_r input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2568,9 +2570,9 @@ number\bigint\imath\mp_rat_denom(r := input_r; z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_int mp_rat_denom_ref ( mp_rat r )
@@ -2580,10 +2582,10 @@ mp_int mp_rat_denom_ref ( mp_rat r )
 
 **Native result:** `mp_int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_denom_ref`](../number.lm2#L521):**
 
 ```lm2
-number\bigint\imath\mp_rat_denom_ref(r := input_r)
+number\bigint\imath\mp_rat_denom_ref(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2596,11 +2598,11 @@ number\bigint\imath\mp_rat_denom_ref(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_rat` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )
@@ -2610,10 +2612,10 @@ mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_div`](../number.lm2#L438):**
 
 ```lm2
-number\bigint\imath\mp_rat_div(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_div(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2626,11 +2628,11 @@ number\bigint\imath\mp_rat_div(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2640,10 +2642,10 @@ mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_div_int`](../number.lm2#L1049):**
 
 ```lm2
-number\bigint\imath\mp_rat_div_int(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2656,11 +2658,11 @@ number\bigint\imath\mp_rat_div_int(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_small` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_small` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )
@@ -2670,10 +2672,10 @@ mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_expt`](../number.lm2#L1247):**
 
 ```lm2
-number\bigint\imath\mp_rat_expt(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2686,9 +2688,9 @@ number\bigint\imath\mp_rat_expt(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 void mp_rat_free ( mp_rat r )
@@ -2698,10 +2700,10 @@ void mp_rat_free ( mp_rat r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_free`](../number.lm2#L579):**
 
 ```lm2
-number\bigint\imath\mp_rat_free(r := input_r)
+number\bigint\imath\mp_rat_free(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2714,9 +2716,9 @@ number\bigint\imath\mp_rat_free(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_init ( mp_rat r )
@@ -2726,10 +2728,10 @@ mp_result mp_rat_init ( mp_rat r )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_init`](../number.lm2#L537):**
 
 ```lm2
-number\bigint\imath\mp_rat_init(r := input_r)
+number\bigint\imath\mp_rat_init(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2742,10 +2744,10 @@ number\bigint\imath\mp_rat_init(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `old` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `old` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )
@@ -2755,10 +2757,10 @@ mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_init_copy`](../number.lm2#L501):**
 
 ```lm2
-number\bigint\imath\mp_rat_init_copy(r := input_r; old := input_old)
+number\bigint\imath\mp_rat_init_copy(input_r input_old)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2771,11 +2773,11 @@ number\bigint\imath\mp_rat_init_copy(r := input_r; old := input_old)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `n_prec` | `mp_size` | Параметр исходного C-объявления. |
-| `d_prec` | `mp_size` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `n_prec` | `c.mp_size` | — |
+| `d_prec` | `c.mp_size` | — |
 
 ```c
 mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )
@@ -2787,10 +2789,10 @@ mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_init_size`](../number.lm2#L1175):**
 
 ```lm2
-number\bigint\imath\mp_rat_init_size(r := input_r; n_prec := input_n_prec; d_prec := input_d_prec)
+number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2803,9 +2805,9 @@ number\bigint\imath\mp_rat_init_size(r := input_r; n_prec := input_n_prec; d_pre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 bool mp_rat_is_integer ( mp_rat r )
@@ -2815,10 +2817,10 @@ bool mp_rat_is_integer ( mp_rat r )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_is_integer`](../number.lm2#L511):**
 
 ```lm2
-number\bigint\imath\mp_rat_is_integer(r := input_r)
+number\bigint\imath\mp_rat_is_integer(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2831,11 +2833,11 @@ number\bigint\imath\mp_rat_is_integer(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_rat` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )
@@ -2845,10 +2847,10 @@ mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_mul`](../number.lm2#L446):**
 
 ```lm2
-number\bigint\imath\mp_rat_mul(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2861,11 +2863,11 @@ number\bigint\imath\mp_rat_mul(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2875,10 +2877,10 @@ mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_mul_int`](../number.lm2#L1057):**
 
 ```lm2
-number\bigint\imath\mp_rat_mul_int(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2891,10 +2893,10 @@ number\bigint\imath\mp_rat_mul_int(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_neg ( mp_rat a , mp_rat c )
@@ -2904,10 +2906,10 @@ mp_result mp_rat_neg ( mp_rat a , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_neg`](../number.lm2#L481):**
 
 ```lm2
-number\bigint\imath\mp_rat_neg(a := input_a; c := input_c)
+number\bigint\imath\mp_rat_neg(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2920,10 +2922,10 @@ number\bigint\imath\mp_rat_neg(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `z` | `mp_int` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_result mp_rat_numer ( mp_rat r , mp_int z )
@@ -2933,10 +2935,10 @@ mp_result mp_rat_numer ( mp_rat r , mp_int z )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_numer`](../number.lm2#L1010):**
 
 ```lm2
-number\bigint\imath\mp_rat_numer(r := input_r; z := input_z)
+number\bigint\imath\mp_rat_numer(input_r input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2949,9 +2951,9 @@ number\bigint\imath\mp_rat_numer(r := input_r; z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_int mp_rat_numer_ref ( mp_rat r )
@@ -2961,10 +2963,10 @@ mp_int mp_rat_numer_ref ( mp_rat r )
 
 **Native result:** `mp_int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_numer_ref`](../number.lm2#L527):**
 
 ```lm2
-number\bigint\imath\mp_rat_numer_ref(r := input_r)
+number\bigint\imath\mp_rat_numer_ref(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2977,12 +2979,12 @@ number\bigint\imath\mp_rat_numer_ref(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `char * *` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `end` | `@@char` | — |
 
 ```c
 mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -2992,10 +2994,10 @@ mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , c
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_read_cdecimal`](../number.lm2#L1138):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_cdecimal(r := input_r; radix := input_radix; str := input_str; end := input_end)
+number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3008,12 +3010,12 @@ number\bigint\imath\mp_rat_read_cdecimal(r := input_r; radix := input_radix; str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `char * *` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `end` | `@@char` | — |
 
 ```c
 mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -3023,10 +3025,10 @@ mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , ch
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_read_cstring`](../number.lm2#L1149):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_cstring(r := input_r; radix := input_radix; str := input_str; end := input_end)
+number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3039,11 +3041,11 @@ number\bigint\imath\mp_rat_read_cstring(r := input_r; radix := input_radix; str 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
 
 ```c
 mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )
@@ -3053,10 +3055,10 @@ mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_read_decimal`](../number.lm2#L1110):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_decimal(r := input_r; radix := input_radix; str := input_str)
+number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3069,11 +3071,11 @@ number\bigint\imath\mp_rat_read_decimal(r := input_r; radix := input_radix; str 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
 
 ```c
 mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )
@@ -3083,10 +3085,10 @@ mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_read_string`](../number.lm2#L1119):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_string(r := input_r; radix := input_radix; str := input_str)
+number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3099,12 +3101,12 @@ number\bigint\imath\mp_rat_read_string(r := input_r; radix := input_radix; str :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `end` | `char * *` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `end` | `@@char` | — |
 
 ```c
 mp_result mp_rat_read_ustring ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -3122,10 +3124,10 @@ n : integer format, например. "123" n/d : format соотношения,
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_read_ustring`](../number.lm2#L1159):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_ustring(r := input_r; radix := input_radix; str := input_str; end := input_end)
+number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3138,10 +3140,10 @@ number\bigint\imath\mp_rat_read_ustring(r := input_r; radix := input_radix; str 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_recip ( mp_rat a , mp_rat c )
@@ -3151,10 +3153,10 @@ mp_result mp_rat_recip ( mp_rat a , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_recip`](../number.lm2#L488):**
 
 ```lm2
-number\bigint\imath\mp_rat_recip(a := input_a; c := input_c)
+number\bigint\imath\mp_rat_recip(input_a input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3167,9 +3169,9 @@ number\bigint\imath\mp_rat_recip(a := input_a; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_reduce ( mp_rat r )
@@ -3181,10 +3183,10 @@ mp_result mp_rat_reduce ( mp_rat r )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_reduce`](../number.lm2#L543):**
 
 ```lm2
-number\bigint\imath\mp_rat_reduce(r := input_r)
+number\bigint\imath\mp_rat_reduce(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3197,11 +3199,11 @@ number\bigint\imath\mp_rat_reduce(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `numer` | `mp_int` | Параметр исходного C-объявления. |
-| `denom` | `mp_int` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `numer` | `c.mp_int` | — |
+| `denom` | `c.mp_int` | — |
 
 ```c
 mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
@@ -3215,10 +3217,10 @@ mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_set`](../number.lm2#L1026):**
 
 ```lm2
-number\bigint\imath\mp_rat_set(r := input_r; numer := input_numer; denom := input_denom)
+number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3231,11 +3233,11 @@ number\bigint\imath\mp_rat_set(r := input_r; numer := input_numer; denom := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `numer` | `mp_usmall` | Параметр исходного C-объявления. |
-| `denom` | `mp_usmall` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `numer` | `c.mp_usmall` | — |
+| `denom` | `c.mp_usmall` | — |
 
 ```c
 mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )
@@ -3245,10 +3247,10 @@ mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_set_uvalue`](../number.lm2#L1293):**
 
 ```lm2
-number\bigint\imath\mp_rat_set_uvalue(r := input_r; numer := input_numer; denom := input_denom)
+number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3261,11 +3263,11 @@ number\bigint\imath\mp_rat_set_uvalue(r := input_r; numer := input_numer; denom 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `numer` | `mp_small` | Параметр исходного C-объявления. |
-| `denom` | `mp_small` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `numer` | `c.mp_small` | — |
+| `denom` | `c.mp_small` | — |
 
 ```c
 mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )
@@ -3275,10 +3277,10 @@ mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_set_value`](../number.lm2#L1263):**
 
 ```lm2
-number\bigint\imath\mp_rat_set_value(r := input_r; numer := input_numer; denom := input_denom)
+number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3291,9 +3293,9 @@ number\bigint\imath\mp_rat_set_value(r := input_r; numer := input_numer; denom :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_sign mp_rat_sign ( mp_rat r )
@@ -3303,10 +3305,10 @@ mp_sign mp_rat_sign ( mp_rat r )
 
 **Native result:** `mp_sign`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_sign`](../number.lm2#L553):**
 
 ```lm2
-number\bigint\imath\mp_rat_sign(r := input_r)
+number\bigint\imath\mp_rat_sign(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3319,10 +3321,10 @@ number\bigint\imath\mp_rat_sign(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
 
 ```c
 mp_size mp_rat_string_len ( mp_rat r , mp_size radix )
@@ -3332,10 +3334,10 @@ mp_size mp_rat_string_len ( mp_rat r , mp_size radix )
 
 **Native result:** `mp_size`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_string_len`](../number.lm2#L1094):**
 
 ```lm2
-number\bigint\imath\mp_rat_string_len(r := input_r; radix := input_radix)
+number\bigint\imath\mp_rat_string_len(input_r input_radix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3348,11 +3350,11 @@ number\bigint\imath\mp_rat_string_len(r := input_r; radix := input_radix)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_rat` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )
@@ -3362,10 +3364,10 @@ mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_sub`](../number.lm2#L454):**
 
 ```lm2
-number\bigint\imath\mp_rat_sub(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3378,11 +3380,11 @@ number\bigint\imath\mp_rat_sub(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | Параметр исходного C-объявления. |
-| `b` | `mp_int` | Параметр исходного C-объявления. |
-| `c` | `mp_rat` | Параметр исходного C-объявления. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )
@@ -3392,10 +3394,10 @@ mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_sub_int`](../number.lm2#L1065):**
 
 ```lm2
-number\bigint\imath\mp_rat_sub_int(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3408,14 +3410,14 @@ number\bigint\imath\mp_rat_sub_int(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `prec` | `mp_size` | Параметр исходного C-объявления. |
-| `round` | `mp_round_mode` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `limit` | `int` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `prec` | `c.mp_size` | — |
+| `round` | `c.mp_round_mode` | — |
+| `str` | `@char` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_rat_to_decimal ( mp_rat r , mp_size radix , mp_size prec , mp_round_mode round , char * str , int limit )
@@ -3442,10 +3444,10 @@ MP_ROUND_HALF_UP
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_to_decimal`](../number.lm2#L1213):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_decimal(r := input_r; radix := input_radix; prec := input_prec; round := input_round; str := input_str; limit := input_limit)
+number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3458,11 +3460,11 @@ number\bigint\imath\mp_rat_to_decimal(r := input_r; radix := input_radix; prec :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `num` | `mp_small *` | Параметр исходного C-объявления. |
-| `den` | `mp_small *` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `num` | `@c.mp_small` | — |
+| `den` | `@c.mp_small` | — |
 
 ```c
 mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )
@@ -3472,10 +3474,10 @@ mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_to_ints`](../number.lm2#L1309):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_ints(r := input_r; num := input_num; den := input_den)
+number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3488,12 +3490,12 @@ number\bigint\imath\mp_rat_to_ints(r := input_r; num := input_num; den := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
-| `radix` | `mp_size` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `limit` | `int` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `@char` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )
@@ -3503,10 +3505,10 @@ mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )
 
 **Native result:** `mp_result`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_to_string`](../number.lm2#L1232):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_string(r := input_r; radix := input_radix; str := input_str; limit := input_limit)
+number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3519,9 +3521,9 @@ number\bigint\imath\mp_rat_to_string(r := input_r; radix := input_radix; str := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | Параметр исходного C-объявления. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 void mp_rat_zero ( mp_rat r )
@@ -3531,10 +3533,10 @@ void mp_rat_zero ( mp_rat r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rat_zero`](../number.lm2#L585):**
 
 ```lm2
-number\bigint\imath\mp_rat_zero(r := input_r)
+number\bigint\imath\mp_rat_zero(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

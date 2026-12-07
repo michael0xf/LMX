@@ -190,7 +190,7 @@
       "id": "007_code_local_isolation",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/007_code_local_isolation.lm3",
-      "source_sha256": "b2d29d038b8c510d2a6a738018633b6d23e53eb4cd9d4f8a5c7f329fe34688f9",
+      "source_sha256": "631bf472c3109395096b39db57da622b0a2faf91f1c897fd573694fd2adb3a76",
       "source_bytes": 553,
       "parser_source": "tests/parser/current/data_frames/007_code_local_isolation.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/007_code_local_isolation.lm3",
@@ -311,8 +311,8 @@
       "id": "011_repeated_argument_binding",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/011_repeated_argument_binding.lm3",
-      "source_sha256": "1ca1237a5cb93e898bcf2a11a551755bc92840f26b0d665bcff176ccf4d985e6",
-      "source_bytes": 432,
+      "source_sha256": "b4c936ffa710b57d8ef2e4a29c1b49db6aded327ebcce0a9ef5c6050568c31da",
+      "source_bytes": 430,
       "parser_source": "tests/parser/current/data_frames/011_repeated_argument_binding.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/011_repeated_argument_binding.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3",
@@ -325,7 +325,7 @@
           "ordinary_call": "SharedArguments\\positional()",
           "kind": "value",
           "expected": 2323,
-          "note_ru": "inspect(2;3) получает и сохраняет общий x=2,y=3; оба чтения в вызываемом и после возврата дают 23."
+          "note_ru": "inspect(2 3) получает и сохраняет общий x=2,y=3; оба чтения в вызываемом и после возврата дают 23."
         },
         {
           "id": "repeat-named",

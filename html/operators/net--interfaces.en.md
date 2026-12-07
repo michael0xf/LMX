@@ -29,10 +29,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\acd_add`](../../docs/core_catalog/bindings/net.lm2#L17722)
 
-  **Call shape:**
+  **Call shape [`acd_add`](../../docs/core_catalog/bindings/net.lm2#L17722):**
 
   ```lm2
-  net\lwip\acd_add(netif := input_netif; acd := input_acd; acd_conflict_callback := input_acd_conflict_callback)
+  net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -43,10 +43,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15797)
 
-  **Call shape:**
+  **Call shape [`acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15797):**
 
   ```lm2
-  net\lwip\acd_network_changed_link_down(netif := input_netif)
+  net\lwip\acd_network_changed_link_down(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,10 +57,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\acd_remove`](../../docs/core_catalog/bindings/net.lm2#L17883)
 
-  **Call shape:**
+  **Call shape [`acd_remove`](../../docs/core_catalog/bindings/net.lm2#L17883):**
 
   ```lm2
-  net\lwip\acd_remove(netif := input_netif; acd := input_acd)
+  net\lwip\acd_remove(input_netif input_acd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,10 +71,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\acd_start`](../../docs/core_catalog/bindings/net.lm2#L17708)
 
-  **Call shape:**
+  **Call shape [`acd_start`](../../docs/core_catalog/bindings/net.lm2#L17708):**
 
   ```lm2
-  net\lwip\acd_start(netif := input_netif; acd := input_acd; ipaddr := input_ipaddr)
+  net\lwip\acd_start(input_netif input_acd input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,10 +85,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\acd_stop`](../../docs/core_catalog/bindings/net.lm2#L15527)
 
-  **Call shape:**
+  **Call shape [`acd_stop`](../../docs/core_catalog/bindings/net.lm2#L15527):**
 
   ```lm2
-  net\lwip\acd_stop(acd := input_acd)
+  net\lwip\acd_stop(input_acd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,7 +101,7 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   Has to be called in loop every ACD_TMR_INTERVAL milliseconds
 
-  **Call shape:**
+  **Call shape [`acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L20716):**
 
   ```lm2
   net\lwip\acd_tmr()
@@ -117,10 +117,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   for lwIP internal use by ip4.c
 
-  **Call shape:**
+  **Call shape [`autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L17943):**
 
   ```lm2
-  net\lwip\autoip_accept_packet(netif := input_netif; addr := input_addr)
+  net\lwip\autoip_accept_packet(input_netif input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +133,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   Handle a possible change in the network configuration: link down
 
-  **Call shape:**
+  **Call shape [`autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15803):**
 
   ```lm2
-  net\lwip\autoip_network_changed_link_down(netif := input_netif)
+  net\lwip\autoip_network_changed_link_down(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   Handle a possible change in the network configuration: link up
 
-  **Call shape:**
+  **Call shape [`autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L15809):**
 
   ```lm2
-  net\lwip\autoip_network_changed_link_up(netif := input_netif)
+  net\lwip\autoip_network_changed_link_up(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L15814)
 
-  **Call shape:**
+  **Call shape [`autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L15814):**
 
   ```lm2
-  net\lwip\autoip_remove_struct(netif := input_netif)
+  net\lwip\autoip_remove_struct(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,10 +177,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17894)
 
-  **Call shape:**
+  **Call shape [`autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17894):**
 
   ```lm2
-  net\lwip\autoip_set_struct(netif := input_netif; autoip := input_autoip)
+  net\lwip\autoip_set_struct(input_netif input_autoip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,10 +191,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\autoip_start`](../../docs/core_catalog/bindings/net.lm2#L15729)
 
-  **Call shape:**
+  **Call shape [`autoip_start`](../../docs/core_catalog/bindings/net.lm2#L15729):**
 
   ```lm2
-  net\lwip\autoip_start(netif := input_netif)
+  net\lwip\autoip_start(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,10 +205,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L15734)
 
-  **Call shape:**
+  **Call shape [`autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L15734):**
 
   ```lm2
-  net\lwip\autoip_stop(netif := input_netif)
+  net\lwip\autoip_stop(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +221,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   Remove a struct dhcp6 previously set to the netif using dhcp6_set_struct()
 
-  **Call shape:**
+  **Call shape [`dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L15820):**
 
   ```lm2
-  net\lwip\dhcp6_cleanup(netif := input_netif)
+  net\lwip\dhcp6_cleanup(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,10 +235,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L15825)
 
-  **Call shape:**
+  **Call shape [`dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L15825):**
 
   ```lm2
-  net\lwip\dhcp6_disable(netif := input_netif)
+  net\lwip\dhcp6_disable(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -249,10 +249,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L15739)
 
-  **Call shape:**
+  **Call shape [`dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L15739):**
 
   ```lm2
-  net\lwip\dhcp6_enable_stateful(netif := input_netif)
+  net\lwip\dhcp6_enable_stateful(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,10 +263,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L15744)
 
-  **Call shape:**
+  **Call shape [`dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L15744):**
 
   ```lm2
-  net\lwip\dhcp6_enable_stateless(netif := input_netif)
+  net\lwip\dhcp6_enable_stateless(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +279,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   This function must exist, in other to add offered NTP servers to the NTP (or SNTP) engine. See LWIP_DHCP6_MAX_NTP_SERVERS
 
-  **Call shape:**
+  **Call shape [`dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L19997):**
 
   ```lm2
-  net\lwip\dhcp6_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_server_addrs := input_ntp_server_addrs)
+  net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,10 +293,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L18035)
 
-  **Call shape:**
+  **Call shape [`dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L18035):**
 
   ```lm2
-  net\lwip\dhcp6_set_struct(netif := input_netif; dhcp6 := input_dhcp6)
+  net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,7 +309,7 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   DHCPv6 timeout handling (this function must be called every 500ms, see `DHCP6_TIMER_MSECS`).
 
-  **Call shape:**
+  **Call shape [`dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20727):**
 
   ```lm2
   net\lwip\dhcp6_tmr()
@@ -325,10 +325,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   Remove a struct dhcp previously set to the netif using dhcp_set_struct()
 
-  **Call shape:**
+  **Call shape [`dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L15831):**
 
   ```lm2
-  net\lwip\dhcp_cleanup(netif := input_netif)
+  net\lwip\dhcp_cleanup(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -341,7 +341,7 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   to be called every minute
 
-  **Call shape:**
+  **Call shape [`dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L20733):**
 
   ```lm2
   net\lwip\dhcp_coarse_tmr()
@@ -357,7 +357,7 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   to be called every half second
 
-  **Call shape:**
+  **Call shape [`dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L20739):**
 
   ```lm2
   net\lwip\dhcp_fine_tmr()
@@ -371,10 +371,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L15836)
 
-  **Call shape:**
+  **Call shape [`dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L15836):**
 
   ```lm2
-  net\lwip\dhcp_inform(netif := input_netif)
+  net\lwip\dhcp_inform(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -387,10 +387,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   Handle a possible change in the network configuration.
 
-  **Call shape:**
+  **Call shape [`dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L15842):**
 
   ```lm2
-  net\lwip\dhcp_network_changed_link_up(netif := input_netif)
+  net\lwip\dhcp_network_changed_link_up(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,10 +401,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L15749)
 
-  **Call shape:**
+  **Call shape [`dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L15749):**
 
   ```lm2
-  net\lwip\dhcp_release(netif := input_netif)
+  net\lwip\dhcp_release(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,10 +415,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L15847)
 
-  **Call shape:**
+  **Call shape [`dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L15847):**
 
   ```lm2
-  net\lwip\dhcp_release_and_stop(netif := input_netif)
+  net\lwip\dhcp_release_and_stop(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,10 +429,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L15754)
 
-  **Call shape:**
+  **Call shape [`dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L15754):**
 
   ```lm2
-  net\lwip\dhcp_renew(netif := input_netif)
+  net\lwip\dhcp_renew(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,10 +445,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   This function must exist, in other to add offered NTP servers to the NTP (or SNTP) engine. See LWIP_DHCP_MAX_NTP_SERVERS
 
-  **Call shape:**
+  **Call shape [`dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L19984):**
 
   ```lm2
-  net\lwip\dhcp_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_server_addrs := input_ntp_server_addrs)
+  net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -459,10 +459,10 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17858)
 
-  **Call shape:**
+  **Call shape [`dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17858):**
 
   ```lm2
-  net\lwip\dhcp_set_struct(netif := input_netif; dhcp := input_dhcp)
+  net\lwip\dhcp_set_struct(input_netif input_dhcp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,10 +477,10 @@ Configuration and conflict detection coordinate an interface address with its ne
   - ERR_OK - No error
   - ERR_MEM - Out of memory
 
-  **Call shape:**
+  **Call shape [`dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L15760):**
 
   ```lm2
-  net\lwip\dhcp_start(netif := input_netif)
+  net\lwip\dhcp_start(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,15 +491,15 @@ Configuration and conflict detection coordinate an interface address with its ne
 
 - [`net\dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L15852)
 
-  **Call shape:**
+  **Call shape [`dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L15852):**
 
   ```lm2
-  net\lwip\dhcp_stop(netif := input_netif)
+  net\lwip\dhcp_stop(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L129)
+  Source: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L129) · [dhcp.c:1413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/dhcp.c#L1413)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bcf8de7c1f1bd33e).
 
@@ -518,10 +518,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Handles every incoming ARP Packet, called by etharp_input().
 
-  **Call shape:**
+  **Call shape [`acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L18047):**
 
   ```lm2
-  net\lwip\acd_arp_reply(netif := input_netif; hdr := input_hdr)
+  net\lwip\acd_arp_reply(input_netif input_hdr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,10 +534,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   This function is called from nd6 module when an RA message is received It triggers DHCPv6 requests (if enabled).
 
-  **Call shape:**
+  **Call shape [`dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L18224):**
 
   ```lm2
-  net\lwip\dhcp6_nd6_ra_trigger(netif := input_netif; managed_addr_config := input_managed_addr_config; other_config := input_other_config)
+  net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,10 +554,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
   ERR_MEM if the ARP packet couldn't be allocated
   any other err_t on failure
 
-  **Call shape:**
+  **Call shape [`etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L17986):**
 
   ```lm2
-  net\lwip\etharp_acd_announce(netif := input_netif; ipaddr := input_ipaddr)
+  net\lwip\etharp_acd_announce(input_netif input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,10 +574,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
   ERR_MEM if the ARP packet couldn't be allocated
   any other err_t on failure
 
-  **Call shape:**
+  **Call shape [`etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L17995):**
 
   ```lm2
-  net\lwip\etharp_acd_probe(netif := input_netif; ipaddr := input_ipaddr)
+  net\lwip\etharp_acd_probe(input_netif input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -592,10 +592,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   **Result:** See return values of etharp_add_static_entry
 
-  **Call shape:**
+  **Call shape [`etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L16723):**
 
   ```lm2
-  net\lwip\etharp_add_static_entry(ipaddr := input_ipaddr; ethaddr := input_ethaddr)
+  net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,10 +608,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   For Ethernet network interfaces, we might want to send "gratuitous ARP"; this is an ARP packet sent by a node in order to spontaneously cause other nodes to update an entry in their ARP cache. From RFC 3220 "IP Mobility Support for IPv4" section 4.6.
 
-  **Call shape:**
+  **Call shape [`etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L15860):**
 
   ```lm2
-  net\lwip\etharp_cleanup_netif(netif := input_netif)
+  net\lwip\etharp_cleanup_netif(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +626,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   **Result:** 1 on valid index, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L20600):**
 
   ```lm2
-  net\lwip\etharp_get_entry(i := input_i; ipaddr := input_ipaddr; netif := input_netif; eth_ret := input_eth_ret)
+  net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +642,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Responds to ARP requests to us. Upon ARP replies to us, add entry to cache send out queued IP packets. Updates cache with snooped address pairs.
 
-  **Call shape:**
+  **Call shape [`etharp_input`](../../docs/core_catalog/bindings/net.lm2#L18808):**
 
   ```lm2
-  net\lwip\etharp_input(p := input_p; netif := input_netif)
+  net\lwip\etharp_input(input_p input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,10 +661,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Result:** - ERR_RTE No route to destination (no gateway to external networks),
   or the return type of either etharp_query() or ethernet_output().
 
-  **Call shape:**
+  **Call shape [`etharp_output`](../../docs/core_catalog/bindings/net.lm2#L17681):**
 
   ```lm2
-  net\lwip\etharp_output(netif := input_netif; q := input_q; ipaddr := input_ipaddr)
+  net\lwip\etharp_output(input_netif input_q input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -684,10 +684,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
   - ERR_RTE No route to destination (no gateway to external networks).
   - ERR_ARG Non-unicast address given, those will not appear in ARP cache.
 
-  **Call shape:**
+  **Call shape [`etharp_query`](../../docs/core_catalog/bindings/net.lm2#L17742):**
 
   ```lm2
-  net\lwip\etharp_query(netif := input_netif; ipaddr := input_ipaddr; q := input_q)
+  net\lwip\etharp_query(input_netif input_ipaddr input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,10 +704,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
   ERR_MEM: entry wasn't found
   ERR_ARG: entry wasn't a static entry but a dynamic one
 
-  **Call shape:**
+  **Call shape [`etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L15386):**
 
   ```lm2
-  net\lwip\etharp_remove_static_entry(ipaddr := input_ipaddr)
+  net\lwip\etharp_remove_static_entry(input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +724,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
   ERR_MEM if the ARP packet couldn't be allocated
   any other err_t on failure
 
-  **Call shape:**
+  **Call shape [`etharp_request`](../../docs/core_catalog/bindings/net.lm2#L18004):**
 
   ```lm2
-  net\lwip\etharp_request(netif := input_netif; ipaddr := input_ipaddr)
+  net\lwip\etharp_request(input_netif input_ipaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,7 +740,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Clears expired entries in the ARP table.
 
-  **Call shape:**
+  **Call shape [`etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L20758):**
 
   ```lm2
   net\lwip\etharp_tmr()
@@ -756,10 +756,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   ARP (for atTable and ipNetToMediaTable)
 
-  **Call shape:**
+  **Call shape [`mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18252):**
 
   ```lm2
-  net\lwip\mib2_add_arp_entry(ni := input_ni; ip := input_ip)
+  net\lwip\mib2_add_arp_entry(input_ni input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +770,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
 - [`net\mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18258)
 
-  **Call shape:**
+  **Call shape [`mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18258):**
 
   ```lm2
-  net\lwip\mib2_remove_arp_entry(ni := input_ni; ip := input_ip)
+  net\lwip\mib2_remove_arp_entry(input_ni input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,10 +786,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   The state of a local IPv6 address entry is about to change. If needed, join or leave the solicited-node multicast group for the address.
 
-  **Call shape:**
+  **Call shape [`nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L18186):**
 
   ```lm2
-  net\lwip\nd6_adjust_mld_membership(netif := input_netif; addr_idx := input_addr_idx; new_state := input_new_state)
+  net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,10 +802,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Remove all prefix, neighbor_cache and router entries of the specified netif.
 
-  **Call shape:**
+  **Call shape [`nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L15878):**
 
   ```lm2
-  net\lwip\nd6_cleanup_netif(netif := input_netif)
+  net\lwip\nd6_cleanup_netif(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,7 +818,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Clear the destination cache.
 
-  **Call shape:**
+  **Call shape [`nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L20828):**
 
   ```lm2
   net\lwip\nd6_clear_destination_cache()
@@ -836,10 +836,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   **Result:** the netif to use for the destination, or NULL if none found
 
-  **Call shape:**
+  **Call shape [`nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L15423):**
 
   ```lm2
-  net\lwip\nd6_find_route(ip6addr := input_ip6addr)
+  net\lwip\nd6_find_route(input_ip6addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +854,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   **Result:** the Path MTU, if known, or the netif default MTU
 
-  **Call shape:**
+  **Call shape [`nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L16779):**
 
   ```lm2
-  net\lwip\nd6_get_destination_mtu(ip6addr := input_ip6addr; netif := input_netif)
+  net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Process an incoming neighbor discovery message
 
-  **Call shape:**
+  **Call shape [`nd6_input`](../../docs/core_catalog/bindings/net.lm2#L18789):**
 
   ```lm2
-  net\lwip\nd6_input(p := input_p; inp := input_inp)
+  net\lwip\nd6_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +886,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Provide the Neighbor discovery process with a hint that a destination is reachable. Called by tcp_receive when ACKs are received or sent (as per RFC). This is useful to avoid sending NS messages every 30 seconds.
 
-  **Call shape:**
+  **Call shape [`nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L15434):**
 
   ```lm2
-  net\lwip\nd6_reachability_hint(ip6addr := input_ip6addr)
+  net\lwip\nd6_reachability_hint(input_ip6addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,10 +902,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Netif was added, set up, or reconnected (link up)
 
-  **Call shape:**
+  **Call shape [`nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L15884):**
 
   ```lm2
-  net\lwip\nd6_restart_netif(netif := input_netif)
+  net\lwip\nd6_restart_netif(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -918,7 +918,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   Periodic timer for Neighbor discovery functions:
 
-  **Call shape:**
+  **Call shape [`nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20834):**
 
   ```lm2
   net\lwip\nd6_tmr()
@@ -932,10 +932,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
 - [`net\netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L16749)
 
-  **Call shape:**
+  **Call shape [`netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L16749):**
 
   ```lm2
-  net\lwip\netifapi_arp_add(ipaddr := input_ipaddr; ethaddr := input_ethaddr; type := input_type)
+  net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +946,10 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
 - [`net\netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L16735)
 
-  **Call shape:**
+  **Call shape [`netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L16735):**
 
   ```lm2
-  net\lwip\netifapi_arp_remove(ipaddr := input_ipaddr; type := input_type)
+  net\lwip\netifapi_arp_remove(input_ipaddr input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -976,10 +976,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   **Result:** - ERR_OK or the return value of `nd6_get_next_hop_addr_or_queue`.
 
-  **Call shape:**
+  **Call shape [`ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L17758):**
 
   ```lm2
-  net\lwip\ethip6_output(netif := input_netif; q := input_q; ip6addr := input_ip6addr)
+  net\lwip\ethip6_output(input_netif input_q input_ip6addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -994,10 +994,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   **Result:** the netif on which to send to reach dest
 
-  **Call shape:**
+  **Call shape [`ip4_route`](../../docs/core_catalog/bindings/net.lm2#L15356):**
 
   ```lm2
-  net\lwip\ip4_route(dest := input_dest)
+  net\lwip\ip4_route(input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,10 +1010,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   Source based IPv4 routing must be fully implemented in LWIP_HOOK_IP4_ROUTE_SRC(). This function only provides the parameters.
 
-  **Call shape:**
+  **Call shape [`ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L15399):**
 
   ```lm2
-  net\lwip\ip4_route_src(src := input_src; dest := input_dest)
+  net\lwip\ip4_route_src(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1024,10 +1024,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L15720)
 
-  **Call shape:**
+  **Call shape [`ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L15720):**
 
   ```lm2
-  net\lwip\ip4_set_default_multicast_netif(default_multicast_netif := input_default_multicast_netif)
+  net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1042,10 +1042,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   **Result:** the netif on which to send to reach dest
 
-  **Call shape:**
+  **Call shape [`ip6_route`](../../docs/core_catalog/bindings/net.lm2#L15450):**
 
   ```lm2
-  net\lwip\ip6_route(src := input_src; dest := input_dest)
+  net\lwip\ip6_route(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1058,10 +1058,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   IP
 
-  **Call shape:**
+  **Call shape [`mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L15931):**
 
   ```lm2
-  net\lwip\mib2_add_ip4(ni := input_ni)
+  net\lwip\mib2_add_ip4(input_ni)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1072,10 +1072,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20018)
 
-  **Call shape:**
+  **Call shape [`mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20018):**
 
   ```lm2
-  net\lwip\mib2_add_route_ip4(dflt := input_dflt; ni := input_ni)
+  net\lwip\mib2_add_route_ip4(input_dflt input_ni)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1088,10 +1088,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   network interface
 
-  **Call shape:**
+  **Call shape [`mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L15937):**
 
   ```lm2
-  net\lwip\mib2_netif_added(ni := input_ni)
+  net\lwip\mib2_netif_added(input_ni)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1102,10 +1102,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L15942)
 
-  **Call shape:**
+  **Call shape [`mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L15942):**
 
   ```lm2
-  net\lwip\mib2_netif_removed(ni := input_ni)
+  net\lwip\mib2_netif_removed(input_ni)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1116,10 +1116,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L15947)
 
-  **Call shape:**
+  **Call shape [`mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L15947):**
 
   ```lm2
-  net\lwip\mib2_remove_ip4(ni := input_ni)
+  net\lwip\mib2_remove_ip4(input_ni)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1130,10 +1130,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20024)
 
-  **Call shape:**
+  **Call shape [`mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20024):**
 
   ```lm2
-  net\lwip\mib2_remove_route_ip4(dflt := input_dflt; ni := input_ni)
+  net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1146,10 +1146,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   UDP
 
-  **Call shape:**
+  **Call shape [`mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L16152):**
 
   ```lm2
-  net\lwip\mib2_udp_bind(pcb := input_pcb)
+  net\lwip\mib2_udp_bind(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,10 +1160,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L16157)
 
-  **Call shape:**
+  **Call shape [`mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L16157):**
 
   ```lm2
-  net\lwip\mib2_udp_unbind(pcb := input_pcb)
+  net\lwip\mib2_udp_unbind(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1174,10 +1174,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_add`](../../docs/core_catalog/bindings/net.lm2#L17664)
 
-  **Call shape:**
+  **Call shape [`netif_add`](../../docs/core_catalog/bindings/net.lm2#L17664):**
 
   ```lm2
-  net\lwip\netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw; state := input_state; init := input_init; input := input_input)
+  net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1188,10 +1188,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20472)
 
-  **Call shape:**
+  **Call shape [`netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20472):**
 
   ```lm2
-  net\lwip\netif_add_ext_callback(callback := input_callback; fn := input_fn)
+  net\lwip\netif_add_ext_callback(input_callback input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1202,7 +1202,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L20694)
 
-  **Call shape:**
+  **Call shape [`netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L20694):**
 
   ```lm2
   net\lwip\netif_alloc_client_data_id()
@@ -1218,10 +1218,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   Returns a network interface given its name. The name is of the form "et0", where the first two letters are the "name" field in the netif structure, and the digit is in the num field in the same structure.
 
-  **Call shape:**
+  **Call shape [`netif_find`](../../docs/core_catalog/bindings/net.lm2#L15310):**
 
   ```lm2
-  net\lwip\netif_find(name := input_name)
+  net\lwip\netif_find(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,10 +1232,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L16306)
 
-  **Call shape:**
+  **Call shape [`netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L16306):**
 
   ```lm2
-  net\lwip\netif_get_by_index(idx := input_idx)
+  net\lwip\netif_get_by_index(input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,7 +1246,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L20630)
 
-  **Call shape:**
+  **Call shape [`netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L20630):**
 
   ```lm2
   net\lwip\netif_get_loopif()
@@ -1260,10 +1260,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20048)
 
-  **Call shape:**
+  **Call shape [`netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20048):**
 
   ```lm2
-  net\lwip\netif_index_to_name(idx := input_idx; name := input_name)
+  net\lwip\netif_index_to_name(input_idx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,7 +1274,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_init`](../../docs/core_catalog/bindings/net.lm2#L20849)
 
-  **Call shape:**
+  **Call shape [`netif_init`](../../docs/core_catalog/bindings/net.lm2#L20849):**
 
   ```lm2
   net\lwip\netif_init()
@@ -1288,10 +1288,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_input`](../../docs/core_catalog/bindings/net.lm2#L18751)
 
-  **Call shape:**
+  **Call shape [`netif_input`](../../docs/core_catalog/bindings/net.lm2#L18751):**
 
   ```lm2
-  net\lwip\netif_input(p := input_p; inp := input_inp)
+  net\lwip\netif_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,10 +1304,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   Invoke extended netif status event
 
-  **Call shape:**
+  **Call shape [`netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L18092):**
 
   ```lm2
-  net\lwip\netif_invoke_ext_callback(netif := input_netif; reason := input_reason; args := input_args)
+  net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1321,10 +1321,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   **Result:** ERR_OK if the packet has been sent
   ERR_MEM if the pbuf used to copy the packet couldn't be allocated
 
-  **Call shape:**
+  **Call shape [`netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L18060):**
 
   ```lm2
-  net\lwip\netif_loop_output(netif := input_netif; p := input_p)
+  net\lwip\netif_loop_output(input_netif input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1335,10 +1335,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L15319)
 
-  **Call shape:**
+  **Call shape [`netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L15319):**
 
   ```lm2
-  net\lwip\netif_name_to_index(name := input_name)
+  net\lwip\netif_name_to_index(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1351,10 +1351,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   Call netif_poll() in the main loop of your application. This is to prevent reentering non-reentrant functions like tcp_input(). Packets passed to netif_loop_output() are put on a list that is passed to netif->input() by netif_poll().
 
-  **Call shape:**
+  **Call shape [`netif_poll`](../../docs/core_catalog/bindings/net.lm2#L15892):**
 
   ```lm2
-  net\lwip\netif_poll(netif := input_netif)
+  net\lwip\netif_poll(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1367,7 +1367,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   Calls netif_poll() for every netif on the netif_list.
 
-  **Call shape:**
+  **Call shape [`netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L20855):**
 
   ```lm2
   net\lwip\netif_poll_all()
@@ -1381,10 +1381,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_remove`](../../docs/core_catalog/bindings/net.lm2#L15897)
 
-  **Call shape:**
+  **Call shape [`netif_remove`](../../docs/core_catalog/bindings/net.lm2#L15897):**
 
   ```lm2
-  net\lwip\netif_remove(netif := input_netif)
+  net\lwip\netif_remove(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,10 +1395,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20949)
 
-  **Call shape:**
+  **Call shape [`netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20949):**
 
   ```lm2
-  net\lwip\netif_remove_ext_callback(callback := input_callback)
+  net\lwip\netif_remove_ext_callback(input_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,10 +1409,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L15902)
 
-  **Call shape:**
+  **Call shape [`netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L15902):**
 
   ```lm2
-  net\lwip\netif_set_default(netif := input_netif)
+  net\lwip\netif_set_default(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,10 +1423,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L15907)
 
-  **Call shape:**
+  **Call shape [`netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L15907):**
 
   ```lm2
-  net\lwip\netif_set_down(netif := input_netif)
+  net\lwip\netif_set_down(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1437,10 +1437,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L17972)
 
-  **Call shape:**
+  **Call shape [`netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L17972):**
 
   ```lm2
-  net\lwip\netif_set_gw(netif := input_netif; gw := input_gw)
+  net\lwip\netif_set_gw(input_netif input_gw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1453,10 +1453,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   Ask if a link is up
 
-  **Call shape:**
+  **Call shape [`netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L18104):**
 
   ```lm2
-  net\lwip\netif_set_link_callback(netif := input_netif; link_callback := input_link_callback)
+  net\lwip\netif_set_link_callback(input_netif input_link_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,10 +1467,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L15912)
 
-  **Call shape:**
+  **Call shape [`netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L15912):**
 
   ```lm2
-  net\lwip\netif_set_link_down(netif := input_netif)
+  net\lwip\netif_set_link_down(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1481,10 +1481,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L15917)
 
-  **Call shape:**
+  **Call shape [`netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L15917):**
 
   ```lm2
-  net\lwip\netif_set_link_up(netif := input_netif)
+  net\lwip\netif_set_link_up(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1495,10 +1495,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L18024)
 
-  **Call shape:**
+  **Call shape [`netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L18024):**
 
   ```lm2
-  net\lwip\netif_set_netmask(netif := input_netif; netmask := input_netmask)
+  net\lwip\netif_set_netmask(input_netif input_netmask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1509,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L18114)
 
-  **Call shape:**
+  **Call shape [`netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L18114):**
 
   ```lm2
-  net\lwip\netif_set_remove_callback(netif := input_netif; remove_callback := input_remove_callback)
+  net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,10 +1523,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L18124)
 
-  **Call shape:**
+  **Call shape [`netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L18124):**
 
   ```lm2
-  net\lwip\netif_set_status_callback(netif := input_netif; status_callback := input_status_callback)
+  net\lwip\netif_set_status_callback(input_netif input_status_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1537,10 +1537,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L15922)
 
-  **Call shape:**
+  **Call shape [`netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L15922):**
 
   ```lm2
-  net\lwip\netif_set_up(netif := input_netif)
+  net\lwip\netif_set_up(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1551,10 +1551,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L17643)
 
-  **Call shape:**
+  **Call shape [`netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L17643):**
 
   ```lm2
-  net\lwip\netifapi_netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw; state := input_state; init := input_init; input := input_input)
+  net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1565,10 +1565,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L18138)
 
-  **Call shape:**
+  **Call shape [`netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L18138):**
 
   ```lm2
-  net\lwip\netifapi_netif_common(netif := input_netif; voidfunc := input_voidfunc; errtfunc := input_errtfunc)
+  net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1579,10 +1579,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20059)
 
-  **Call shape:**
+  **Call shape [`netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20059):**
 
   ```lm2
-  net\lwip\netifapi_netif_index_to_name(index := input_index; name := input_name)
+  net\lwip\netifapi_netif_index_to_name(input_index input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1593,10 +1593,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L16708)
 
-  **Call shape:**
+  **Call shape [`netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L16708):**
 
   ```lm2
-  net\lwip\netifapi_netif_name_to_index(name := input_name; index := input_index)
+  net\lwip\netifapi_netif_name_to_index(input_name input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1607,10 +1607,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19196)
 
-  **Call shape:**
+  **Call shape [`raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19196):**
 
   ```lm2
-  net\lwip\raw_bind_netif(pcb := input_pcb; netif := input_netif)
+  net\lwip\raw_bind_netif(input_pcb input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1621,10 +1621,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19276)
 
-  **Call shape:**
+  **Call shape [`tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19276):**
 
   ```lm2
-  net\lwip\tcp_bind_netif(pcb := input_pcb; netif := input_netif)
+  net\lwip\tcp_bind_netif(input_pcb input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1635,10 +1635,10 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
 - [`net\udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19614)
 
-  **Call shape:**
+  **Call shape [`udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19614):**
 
   ```lm2
-  net\lwip\udp_bind_netif(pcb := input_pcb; netif := input_netif)
+  net\lwip\udp_bind_netif(input_pcb input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1661,7 +1661,7 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Prototypes
 
-  **Call shape:**
+  **Call shape [`igmp_init`](../../docs/core_catalog/bindings/net.lm2#L20764):**
 
   ```lm2
   net\lwip\igmp_init()
@@ -1677,10 +1677,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Called from ip_input() if a new IGMP packet is received.
 
-  **Call shape:**
+  **Call shape [`igmp_input`](../../docs/core_catalog/bindings/net.lm2#L18272):**
 
   ```lm2
-  net\lwip\igmp_input(p := input_p; inp := input_inp; dest := input_dest)
+  net\lwip\igmp_input(input_p input_inp input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,10 +1693,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   **Result:** ERR_OK if group was joined on the netif(s), an err_t otherwise
 
-  **Call shape:**
+  **Call shape [`igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L15368):**
 
   ```lm2
-  net\lwip\igmp_joingroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
+  net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1709,10 +1709,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   **Result:** ERR_OK if group was joined on the netif, an err_t otherwise
 
-  **Call shape:**
+  **Call shape [`igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17955):**
 
   ```lm2
-  net\lwip\igmp_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+  net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1725,10 +1725,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   **Result:** ERR_OK if group was left on the netif(s), an err_t otherwise
 
-  **Call shape:**
+  **Call shape [`igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L15375):**
 
   ```lm2
-  net\lwip\igmp_leavegroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
+  net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1741,10 +1741,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   **Result:** ERR_OK if group was left on the netif, an err_t otherwise
 
-  **Call shape:**
+  **Call shape [`igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17962):**
 
   ```lm2
-  net\lwip\igmp_leavegroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+  net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1760,10 +1760,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
   **Result:** a struct igmp_group* if the group has been found,
   NULL if the group wasn't found.
 
-  **Call shape:**
+  **Call shape [`igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L17931):**
 
   ```lm2
-  net\lwip\igmp_lookfor_group(ifp := input_ifp; addr := input_addr)
+  net\lwip\igmp_lookfor_group(input_ifp input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1776,10 +1776,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Report IGMP memberships for this interface
 
-  **Call shape:**
+  **Call shape [`igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L15866):**
 
   ```lm2
-  net\lwip\igmp_report_groups(netif := input_netif)
+  net\lwip\igmp_report_groups(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1792,10 +1792,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Start IGMP processing on interface
 
-  **Call shape:**
+  **Call shape [`igmp_start`](../../docs/core_catalog/bindings/net.lm2#L15766):**
 
   ```lm2
-  net\lwip\igmp_start(netif := input_netif)
+  net\lwip\igmp_start(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1808,10 +1808,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Stop IGMP processing on interface
 
-  **Call shape:**
+  **Call shape [`igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L15772):**
 
   ```lm2
-  net\lwip\igmp_stop(netif := input_netif)
+  net\lwip\igmp_stop(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1824,7 +1824,7 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   The igmp timer function (both for NO_SYS=1 and =0) Should be called every IGMP_TMR_INTERVAL milliseconds (100 ms is default).
 
-  **Call shape:**
+  **Call shape [`igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L20771):**
 
   ```lm2
   net\lwip\igmp_tmr()
@@ -1840,10 +1840,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Process an input MLD message. Called by icmp6_input.
 
-  **Call shape:**
+  **Call shape [`mld6_input`](../../docs/core_catalog/bindings/net.lm2#L18782):**
 
   ```lm2
-  net\lwip\mld6_input(p := input_p; inp := input_inp)
+  net\lwip\mld6_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1856,10 +1856,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   **Result:** ERR_OK if group was joined on the netif(s), an err_t otherwise
 
-  **Call shape:**
+  **Call shape [`mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L15463):**
 
   ```lm2
-  net\lwip\mld6_joingroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
+  net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1872,10 +1872,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   **Result:** ERR_OK if group was joined on the netif, an err_t otherwise
 
-  **Call shape:**
+  **Call shape [`mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17826):**
 
   ```lm2
-  net\lwip\mld6_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+  net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1888,10 +1888,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   **Result:** ERR_OK if group was left on the netif(s), an err_t otherwise
 
-  **Call shape:**
+  **Call shape [`mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L15471):**
 
   ```lm2
-  net\lwip\mld6_leavegroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
+  net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1904,10 +1904,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   **Result:** ERR_OK if group was left on the netif, an err_t otherwise
 
-  **Call shape:**
+  **Call shape [`mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17833):**
 
   ```lm2
-  net\lwip\mld6_leavegroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+  net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1923,10 +1923,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
   **Result:** a struct mld_group* if the group has been found,
   NULL if the group wasn't found.
 
-  **Call shape:**
+  **Call shape [`mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L17802):**
 
   ```lm2
-  net\lwip\mld6_lookfor_group(ifp := input_ifp; addr := input_addr)
+  net\lwip\mld6_lookfor_group(input_ifp input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1939,10 +1939,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Report MLD memberships for this interface
 
-  **Call shape:**
+  **Call shape [`mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L15872):**
 
   ```lm2
-  net\lwip\mld6_report_groups(netif := input_netif)
+  net\lwip\mld6_report_groups(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,10 +1955,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Stop MLD processing on interface
 
-  **Call shape:**
+  **Call shape [`mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L15778):**
 
   ```lm2
-  net\lwip\mld6_stop(netif := input_netif)
+  net\lwip\mld6_stop(input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,7 +1971,7 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   Periodic timer for mld processing. Must be called every MLD6_TMR_INTERVAL milliseconds (100).
 
-  **Call shape:**
+  **Call shape [`mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20822):**
 
   ```lm2
   net\lwip\mld6_tmr()
@@ -1985,10 +1985,10 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
 - [`net\stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L19232)
 
-  **Call shape:**
+  **Call shape [`stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L19232):**
 
   ```lm2
-  net\lwip\stats_display_igmp(igmp := input_igmp; name := input_name)
+  net\lwip\stats_display_igmp(input_igmp input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

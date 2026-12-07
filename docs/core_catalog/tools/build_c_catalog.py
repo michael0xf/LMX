@@ -88,7 +88,7 @@ def arg_model(param, primary):
     if param.get("callback") or "(*" in t.replace(" ", ""):
         return "@BridgeData\\Callback", "callback_trampoline", "callback_contract_required"
     if param.get("variadic") or name == "..." or t == "...":
-        return "[]@", "finite_typed_varargs", "specialize_before_publication"
+        return "[]lmx", "finite_typed_varargs", "specialize_before_publication"
     if param.get("semantic_role") in ("native_resource_id", "native_resource_output"):
         return "@BridgeData\\Resource", param["semantic_role"], "owner_bound_" + param.get("resource_backend", "native") + "_" + param.get("resource_kind", "handle")
     if param.get("semantic_role") == "native_resource_vector":

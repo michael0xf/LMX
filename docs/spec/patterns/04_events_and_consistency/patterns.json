@@ -98,14 +98,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "EventMessage:\n    @: store\n    int: expected\n    int: delta\n    return: int\n    balance:\n        @: events node\\store\\read()\n        int: result 0\n        int: i 0\n        while: i < length(events)\n            result += events[i]\n            i += 1\n        return: result\n    append:\n        throws: Conflict\n        if: !node\\store\\append(expected; delta)\n            throw: Conflict()\n        return: balance()\n",
+          "code": "EventMessage:\n    @: store\n    int: expected\n    int: delta\n    return: int\n    balance:\n        @: events node\\store\\read()\n        int: result 0\n        int: i 0\n        while: i < length(events)\n            result += events[i]\n            i += 1\n        return: result\n    append:\n        throws: Conflict\n        if: !node\\store\\append(expected delta)\n            throw: Conflict()\n        return: balance()\n",
           "notes_ru": "EventMessage владеет обработкой команд. store.read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.",
           "notes_en": "EventMessage owns command handling. store.read returns ordered int deltas; append atomically checks version and durably appends. This explicit event-store contract is not an arena property.",
           "metrics": {
-            "characters": 248,
+            "characters": 247,
             "nonblank_lines": 18,
-            "utf8_bytes": 413,
-            "sha256": "ce4490105071fab8a7479fbe14dfd1e07d41fec56c620868123d1bf6d95bb432"
+            "utf8_bytes": 412,
+            "sha256": "0f64969f2cc99b662b5c99d8ab97f3077501769499c2d56d99ff85ae64d87cfa"
           }
         },
         {
@@ -230,14 +230,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "OutboxMessage:\n    @: db\n    int: accountId\n    int: cents\n    int: eventId\n    write:\n        db\\updateAccount(accountId; cents)\n        db\\insertOutbox(eventId; accountId; cents)\n    execute:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@write; (db; accountId; cents; eventId)))\n\nRelayMessage:\n    @: db\n    @: transport\n    relay:\n        @: batch node\\db\\pending()\n        int: i 0\n        while: i < length(batch)\n            @: event batch[i]\n            node\\transport\\publish(event := event)\n            node\\db\\markSent(event\\id)\n            i += 1\n",
+          "code": "OutboxMessage:\n    @: db\n    int: accountId\n    int: cents\n    int: eventId\n    write:\n        db\\updateAccount(accountId cents)\n        db\\insertOutbox(eventId accountId cents)\n    execute:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@write, (db; accountId; cents; eventId)))\n\nRelayMessage:\n    @: db\n    @: transport\n    relay:\n        @: batch node\\db\\pending()\n        int: i 0\n        while: i < length(batch)\n            @: event batch[i]\n            node\\transport\\publish(event := event)\n            node\\db\\markSent(event\\id)\n            i += 1\n",
           "notes_ru": "OutboxMessage и RelayMessage — отдельные владельцы. db.atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport.publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "OutboxMessage and RelayMessage are separate owners. db.atomic invokes write synchronously; both rows share a transaction. The transport port uses Message/post or HTTP; successful publish means the chosen broker acknowledgement, not consumer execution. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 393,
+            "characters": 390,
             "nonblank_lines": 22,
-            "utf8_bytes": 585,
-            "sha256": "da9049199924ca089c9634531e4b5f03b82589193fde836b4621a3ba0af53308"
+            "utf8_bytes": 582,
+            "sha256": "806211788a1f297edf2127a078145de4b001661a8551064f947c9c61768ceafe"
           }
         },
         {
@@ -364,14 +364,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "RouterMessage:\n    []@: targets\n    @: transport\n    int: id\n    return: @\n    get:\n        throws: Shard\n        if: id < 0 || length(targets) = 0\n            throw: Shard()\n        int: index id % length(targets)\n        return: transport\\get(targets[index]; id)\n",
+          "code": "RouterMessage:\n    []@: targets\n    @: transport\n    int: id\n    return: @\n    get:\n        throws: Shard\n        if: id < 0 || length(targets) = 0\n            throw: Shard()\n        int: index id % length(targets)\n        return: transport\\get(targets[index], id)\n",
           "notes_ru": "RouterMessage владеет таблицей targets и получает запросы. transport.get(target,id) — синхронный профиль документированного HTTP транспорта: target содержит endpoint+route, результат получен после Message intake/исполнения на шарде. Это отдельный явно переданный адаптер, не builtin HTTP singleton.",
           "notes_en": "RouterMessage owns targets. transport.get(target,id) is an explicitly supplied synchronous adapter to the documented HTTP profile; target contains endpoint and route, and the result follows remote Message execution.",
           "metrics": {
             "characters": 171,
             "nonblank_lines": 11,
             "utf8_bytes": 265,
-            "sha256": "d45a68402eaa544a698db01e3adb0c07892c05b63d0dc4ae32583fd1bd23a9f1"
+            "sha256": "42b9c2893177f2bf76947af45032b1a51257a2dff9cab2509e997c4158200535"
           }
         },
         {
@@ -430,14 +430,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "CandidateMessage:\n    @: coordinator\n    @: resource\n    int: id\n    return: int\n    attempt:\n        int: token coordinator\\acquire(id)\n        if: token = 0\n            return: 0\n        int: result resource\\writeIfCurrent(token; id)\n        coordinator\\release(id; token)\n        return: result\n",
+          "code": "CandidateMessage:\n    @: coordinator\n    @: resource\n    int: id\n    return: int\n    attempt:\n        int: token coordinator\\acquire(id)\n        if: token = 0\n            return: 0\n        int: result resource\\writeIfCurrent(token id)\n        coordinator\\release(id token)\n        return: result\n",
           "notes_ru": "CandidateMessage — участник. coordinator.acquire(id) и resource.writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.",
           "notes_en": "CandidateMessage is one participant. Coordinator and protected-resource operations are explicit distributed ports. The resource atomically validates current ownership and fencing; a local Message or HTTP timeout cannot establish that an old leader stopped.",
           "metrics": {
-            "characters": 199,
+            "characters": 197,
             "nonblank_lines": 12,
-            "utf8_bytes": 298,
-            "sha256": "78385f69fd5dcbbbc7e6909bbdc8f3757314c5a77e5cf4fc96dabc5b4c2b32c5"
+            "utf8_bytes": 296,
+            "sha256": "696c3fa804e97b93674045825da5a8e96395497789e4b0b44fbaf2d3ec1618f9"
           }
         },
         {
@@ -568,14 +568,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "InboxMessage:\n    @: db\n    @: broker\n    int: subscriber\n    int: eventId\n    int: delta\n    apply:\n        if: db\\tryInsert(subscriber; eventId)\n            db\\addBalance(delta)\n    ---\n    receiveEvent:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@apply; (db; broker; subscriber; eventId; delta)))\n        broker\\ack(eventId)\n",
+          "code": "InboxMessage:\n    @: db\n    @: broker\n    int: subscriber\n    int: eventId\n    int: delta\n    apply:\n        if: db\\tryInsert(subscriber eventId)\n            db\\addBalance(delta)\n    ---\n    receiveEvent:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@apply, (db; broker; subscriber; eventId; delta)))\n        broker\\ack(eventId)\n",
           "notes_ru": "InboxMessage — единственный владелец обработчика, но дедупликация хранится в БД. tryInsert(subscriber,event) использует unique key и возвращает false при уже committed записи; изменение баланса и вставка входят в один db.atomic. ack — явный broker-порт после commit. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "InboxMessage owns the handler, while deduplication lives in the database. tryInsert uses a unique key and reports a committed duplicate; marker and balance update share db.atomic. Broker ACK happens after commit. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 252,
+            "characters": 251,
             "nonblank_lines": 14,
-            "utf8_bytes": 357,
-            "sha256": "4c1bca722081124d90c1a13d7f263bd703c1cc9cc0100a05ecd0705b40094bff"
+            "utf8_bytes": 356,
+            "sha256": "986357e91d9ebeea0840ccaafd59d29a197fdd942cc606f4de936053268245d2"
           }
         },
         {

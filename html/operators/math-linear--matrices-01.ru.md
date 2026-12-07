@@ -36,10 +36,10 @@
 
   Скопируйте mat2 (mat) в mat2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10282):**
 
   ```lm2
-  math\linear\cglm\mat2_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat2_copy(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,10 +54,10 @@
 
   **Результат:** [out] определитель mat2 (float)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10210):**
 
   ```lm2
-  math\linear\cglm\mat2_det(m := input_m)
+  math\linear\cglm\mat2_det(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,6 +81,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10241):**
+
+  ```lm2
+  math\linear\cglm\mat2_identity(input_m)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat2.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2.h#L86) · [mat2.h:104](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2.h#L104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9c3f3e38929f839a).
@@ -89,10 +97,10 @@
 
   Учитывая array mat2 (матов), сделайте каждую матрицу единичной матрицей.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17943):**
 
   ```lm2
-  math\linear\cglm\mat2_identity_array(mats := input_mats; count := input_count)
+  math\linear\cglm\mat2_identity_array(input_mats input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -105,10 +113,10 @@
 
   Инвертируйте mat2 (mat) и сохраните в mat2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10289):**
 
   ```lm2
-  math\linear\cglm\mat2_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat2_inv(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,10 +129,10 @@
 
   Создайте mat2 (dest) из pointer (src).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18063):**
 
   ```lm2
-  math\linear\cglm\mat2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -146,6 +154,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10189):**
+
+  ```lm2
+  math\linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat2.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2.h#L138) · [mat2.h:154](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2.h#L154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4a8802fe7ec36935).
@@ -154,10 +170,10 @@
 
   Умножьте mat2 (m) на vec2 (v) и сохраните в vec2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19127):**
 
   ```lm2
-  math\linear\cglm\mat2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat2_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,10 +184,10 @@
 
 - [`math\linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L19106)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_print`](../../docs/core_catalog/bindings/math.lm2#L19106):**
 
   ```lm2
-  math\linear\cglm\mat2_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\mat2_print(input_matrix input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -186,10 +202,10 @@
 
   **Результат:** [out] Скалярное значение (float, 1x1)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22990):**
 
   ```lm2
-  math\linear\cglm\mat2_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\mat2_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +218,10 @@
 
   Умножьте mat2 (m) на скалярную константу (s).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19145):**
 
   ```lm2
-  math\linear\cglm\mat2_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat2_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +234,10 @@
 
   Поменяйте местами два столбца в mat2 (mat) и сохраните в той же матрице.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19166):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,10 +250,10 @@
 
   Поменяйте местами две строки в mat2 (mat) и сохраните в той же матрице.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19186):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -252,10 +268,10 @@
 
   **Результат:** [out] трассировка mat2 (float)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10217):**
 
   ```lm2
-  math\linear\cglm\mat2_trace(m := input_m)
+  math\linear\cglm\mat2_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,10 +284,10 @@
 
   Транспонируйте mat2 (m) и сохраните результат в той же матрице.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10247):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose(m := input_m)
+  math\linear\cglm\mat2_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,10 +300,10 @@
 
   Транспонируйте mat2 (mat) и сохраните в mat2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10296):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose_to(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat2_transpose_to(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,10 +316,10 @@
 
   Обнулите mat2 (м).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10253):**
 
   ```lm2
-  math\linear\cglm\mat2_zero(m := input_m)
+  math\linear\cglm\mat2_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,225 +330,225 @@
 
 - [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10263)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10263):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat2_copy(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L22)
+  Источник: [mat2.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L22) · [mat2.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b7bd561aa40736ac).
 
 - [`math\linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10198)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10198):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_det(m := input_m)
+  math\linear\cglm\glmc_mat2_det(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L74)
+  Источник: [mat2.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L74) · [mat2.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L91)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_af4afefffc387157).
 
 - [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10225)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10225):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity(m := input_m)
+  math\linear\cglm\glmc_mat2_identity(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L26)
+  Источник: [mat2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L26) · [mat2.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_adeac3dd48300e22).
 
 - [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17936)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17936):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity_array(mats := input_mats; count := input_count)
+  math\linear\cglm\glmc_mat2_identity_array(input_mats input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L30)
+  Источник: [mat2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L30) · [mat2.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_83f9238c645af402).
 
 - [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10269)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10269):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat2_inv(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L58)
+  Источник: [mat2.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L58) · [mat2.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_874ac504dc20b2d7).
 
 - [`math\linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18056)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18056):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L18)
+  Источник: [mat2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L18) · [mat2.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a3a5e692150c5595).
 
 - [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10181)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10181):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L38)
+  Источник: [mat2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L38) · [mat2.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_438a6c54540ced63).
 
 - [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19119)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19119):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L42)
+  Источник: [mat2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L42) · [mat2.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_93990afef9a656a3).
 
 - [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22981)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22981):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L78)
+  Источник: [mat2.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L78) · [mat2.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9be60d9dea4dafb3).
 
 - [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19138)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19138):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat2_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L54)
+  Источник: [mat2.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L54) · [mat2.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0eaec5229288133e).
 
 - [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19158)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19158):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L62)
+  Источник: [mat2.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L62) · [mat2.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L79)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_36b586c2af6f5616).
 
 - [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19178)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19178):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L66)
+  Источник: [mat2.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L66) · [mat2.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L85)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a52d6324415fd947).
 
 - [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10203)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10203):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_trace(m := input_m)
+  math\linear\cglm\glmc_mat2_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L70)
+  Источник: [mat2.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L70) · [mat2.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L97)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9aefa6e6f419d2bf).
 
 - [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10230)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10230):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose(m := input_m)
+  math\linear\cglm\glmc_mat2_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L50)
+  Источник: [mat2.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L50) · [mat2.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0494805f5214cfd3).
 
 - [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10275)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10275):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose_to(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L46)
+  Источник: [mat2.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L46) · [mat2.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8d1a203f86ec8e9d).
 
 - [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10235)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10235):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_zero(m := input_m)
+  math\linear\cglm\glmc_mat2_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L34)
+  Источник: [mat2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2.h#L34) · [mat2.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_25fefc31a227158f).
 
@@ -542,10 +558,10 @@
 
   **Результат:** [out] r — mat2s, созданный из raw pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L10168):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat2_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -556,10 +572,10 @@
 
 - [`math\linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10331)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10331):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_det(m := input_m)
+  math\linear\cglm\glms_mat2_det(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -570,7 +586,7 @@
 
 - [`math\linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L27678)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L27678):**
 
   ```lm2
   math\linear\cglm\glms_mat2_identity()
@@ -584,10 +600,10 @@
 
 - [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17954)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17954):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_identity_array(mats := input_mats; count := input_count)
+  math\linear\cglm\glms_mat2_identity_array(input_mats input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -598,10 +614,10 @@
 
 - [`math\linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10306)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10306):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_inv(m := input_m)
+  math\linear\cglm\glms_mat2_inv(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -612,10 +628,10 @@
 
 - [`math\linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L9550)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L9550):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_make(src := input_src)
+  math\linear\cglm\glms_mat2_make(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -626,10 +642,10 @@
 
 - [`math\linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10322)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10322):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat2_mul(input_m1 input_m2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,10 +656,10 @@
 
 - [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19198)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19198):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat2_mulv(input_m input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -654,10 +670,10 @@
 
 - [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L23356)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L23356):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glms_mat2_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -668,10 +684,10 @@
 
 - [`math\linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19210)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19210):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat2_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +698,10 @@
 
 - [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19224)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19224):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,10 +712,10 @@
 
 - [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19237)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19237):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +726,10 @@
 
 - [`math\linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10336)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10336):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_trace(m := input_m)
+  math\linear\cglm\glms_mat2_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -724,10 +740,10 @@
 
 - [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10311)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10311):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_transpose(m := input_m)
+  math\linear\cglm\glms_mat2_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -738,7 +754,7 @@
 
 - [`math\linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L27683)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L27683):**
 
   ```lm2
   math\linear\cglm\glms_mat2_zero()
@@ -763,10 +779,10 @@
 
   Скопируйте mat2x3 (src) в mat2x3 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10368):**
 
   ```lm2
-  math\linear\cglm\mat2x3_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x3_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -779,10 +795,10 @@
 
   Создайте mat2x3 (dest) из pointer (src).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18081):**
 
   ```lm2
-  math\linear\cglm\mat2x3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x3_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,6 +819,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19276):**
+
+  ```lm2
+  math\linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat2x3.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2x3.h#L76) · [mat2x3.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2x3.h#L89)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0fab656baeaa16c6).
@@ -811,10 +835,10 @@
 
   Умножьте mat2x3 (m) на vec2 (v) и сохраните в vec3 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19297):**
 
   ```lm2
-  math\linear\cglm\mat2x3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat2x3_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -827,10 +851,10 @@
 
   Умножьте mat2x3 (m) на скалярную константу (s).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19315):**
 
   ```lm2
-  math\linear\cglm\mat2x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat2x3_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -843,10 +867,10 @@
 
   Транспонируйте mat2x3 (src) и сохраните в mat3x2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19255):**
 
   ```lm2
-  math\linear\cglm\mat2x3_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x3_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -859,10 +883,10 @@
 
   Обнулить mat2x3 (m).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10351):**
 
   ```lm2
-  math\linear\cglm\mat2x3_zero(m := input_m)
+  math\linear\cglm\mat2x3_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -875,10 +899,10 @@
 
   Скопируйте mat2x4 (src) в mat2x4 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10410):**
 
   ```lm2
-  math\linear\cglm\mat2x4_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x4_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,10 +915,10 @@
 
   Создайте mat2x4 (dest) из pointer (src).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18099):**
 
   ```lm2
-  math\linear\cglm\mat2x4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x4_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -915,6 +939,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19390):**
+
+  ```lm2
+  math\linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat2x4.h:79](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2x4.h#L79) · [mat2x4.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat2x4.h#L92)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1cef7bab150ea43c).
@@ -923,10 +955,10 @@
 
   Умножьте mat2x4 (m) на vec2 (v) и сохраните в vec4 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19411):**
 
   ```lm2
-  math\linear\cglm\mat2x4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat2x4_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -939,10 +971,10 @@
 
   Умножьте mat2x4 (m) на скалярную константу (s).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19429):**
 
   ```lm2
-  math\linear\cglm\mat2x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat2x4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -955,10 +987,10 @@
 
   Транспонируйте mat2x4 (src) и сохраните в mat4x2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19369):**
 
   ```lm2
-  math\linear\cglm\mat2x4_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat2x4_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,10 +1003,10 @@
 
   Обнулить mat2x4 (m).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10393):**
 
   ```lm2
-  math\linear\cglm\mat2x4_zero(m := input_m)
+  math\linear\cglm\mat2x4_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +1019,10 @@
 
   Скопируйте mat3x2 (src) в mat3x2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10665):**
 
   ```lm2
-  math\linear\cglm\mat3x2_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x2_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,10 +1035,10 @@
 
   Создайте mat3x2 (dest) из pointer (src).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18135):**
 
   ```lm2
-  math\linear\cglm\mat3x2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x2_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1027,6 +1059,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20046):**
+
+  ```lm2
+  math\linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat3x2.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3x2.h#L78) · [mat3x2.h:91](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3x2.h#L91)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4e42a53e227ec464).
@@ -1035,10 +1075,10 @@
 
   Умножьте mat3x2 (m) на vec3 (v) и сохраните в vec2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20067):**
 
   ```lm2
-  math\linear\cglm\mat3x2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat3x2_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,10 +1091,10 @@
 
   Умножьте mat3x2 (m) на скалярную константу (s).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20085):**
 
   ```lm2
-  math\linear\cglm\mat3x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat3x2_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,10 +1107,10 @@
 
   Транспонируйте mat3x2 (src) и сохраните в mat2x3 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20025):**
 
   ```lm2
-  math\linear\cglm\mat3x2_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x2_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1083,10 +1123,10 @@
 
   Обнулите mat3x2 (м).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10648):**
 
   ```lm2
-  math\linear\cglm\mat3x2_zero(m := input_m)
+  math\linear\cglm\mat3x2_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1139,10 @@
 
   Скопируйте mat3x4 (src) в mat3x4 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10707):**
 
   ```lm2
-  math\linear\cglm\mat3x4_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x4_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1115,10 +1155,10 @@
 
   Создайте mat3x4 (dest) из pointer (src).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18153):**
 
   ```lm2
-  math\linear\cglm\mat3x4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x4_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1139,6 +1179,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20160):**
+
+  ```lm2
+  math\linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat3x4.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3x4.h#L86) · [mat3x4.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3x4.h#L99)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_758ee3a8a1f096e3).
@@ -1147,10 +1195,10 @@
 
   Умножьте mat3x4 (m) на vec3 (v) и сохраните в vec4 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20181):**
 
   ```lm2
-  math\linear\cglm\mat3x4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat3x4_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1163,10 +1211,10 @@
 
   Умножьте mat3x4 (m) на скалярную константу (s).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20199):**
 
   ```lm2
-  math\linear\cglm\mat3x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat3x4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1179,10 +1227,10 @@
 
   Транспонируйте mat3x4 (src) и сохраните в mat4x3 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20139):**
 
   ```lm2
-  math\linear\cglm\mat3x4_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3x4_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1195,10 +1243,10 @@
 
   Обнулите mat3x4 (m).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10690):**
 
   ```lm2
-  math\linear\cglm\mat3x4_zero(m := input_m)
+  math\linear\cglm\mat3x4_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1211,10 +1259,10 @@
 
   Скопируйте mat4x2 (src) в mat4x2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11334):**
 
   ```lm2
-  math\linear\cglm\mat4x2_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x2_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1227,10 +1275,10 @@
 
   Создайте mat4x2 (dest) из pointer (src).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18189):**
 
   ```lm2
-  math\linear\cglm\mat4x2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x2_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,6 +1299,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22767):**
+
+  ```lm2
+  math\linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat4x2.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4x2.h#L82) · [mat4x2.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4x2.h#L95)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_291e523f41d01abf).
@@ -1259,10 +1315,10 @@
 
   Умножьте mat4x2 (m) на vec4 (v) и сохраните в vec2 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22788):**
 
   ```lm2
-  math\linear\cglm\mat4x2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat4x2_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,10 +1331,10 @@
 
   Умножьте mat4x2 (m) на скалярную константу (s).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22806):**
 
   ```lm2
-  math\linear\cglm\mat4x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat4x2_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1291,10 +1347,10 @@
 
   Транспонируйте mat4x2 (src) и сохраните в mat2x4 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22736):**
 
   ```lm2
-  math\linear\cglm\mat4x2_transpose(m := input_m; dest := input_dest)
+  math\linear\cglm\mat4x2_transpose(input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1307,10 +1363,10 @@
 
   Обнулите mat4x2 (м).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11317):**
 
   ```lm2
-  math\linear\cglm\mat4x2_zero(m := input_m)
+  math\linear\cglm\mat4x2_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1323,10 +1379,10 @@
 
   Скопируйте mat4x3 (src) в mat4x3 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11376):**
 
   ```lm2
-  math\linear\cglm\mat4x3_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x3_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1339,10 +1395,10 @@
 
   Создайте mat4x3 (dest) из pointer (src).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18207):**
 
   ```lm2
-  math\linear\cglm\mat4x3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x3_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1363,6 +1419,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22881):**
+
+  ```lm2
+  math\linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat4x3.h:87](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4x3.h#L87) · [mat4x3.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4x3.h#L100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ed22010a4e210767).
@@ -1371,10 +1435,10 @@
 
   Умножьте mat4x3 (m) на vec4 (v) и сохраните в vec3 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22902):**
 
   ```lm2
-  math\linear\cglm\mat4x3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat4x3_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1387,10 +1451,10 @@
 
   Умножьте mat4x3 (m) на скалярную константу (s).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22920):**
 
   ```lm2
-  math\linear\cglm\mat4x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat4x3_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1403,10 +1467,10 @@
 
   Транспонируйте mat4x3 (src) и сохраните в mat3x4 (dest).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22860):**
 
   ```lm2
-  math\linear\cglm\mat4x3_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4x3_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1419,10 +1483,10 @@
 
   Обнулите mat4x3 (м).
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11359):**
 
   ```lm2
-  math\linear\cglm\mat4x3_zero(m := input_m)
+  math\linear\cglm\mat4x3_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1433,94 +1497,94 @@
 
 - [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10361)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10361):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x3.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L18)
+  Источник: [mat2x3.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L18) · [mat2x3.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_671769b4484fe302).
 
 - [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18074)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18074):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x3.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L26)
+  Источник: [mat2x3.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L26) · [mat2x3.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_91512155a8df7e99).
 
 - [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19268)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19268):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x3.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L30)
+  Источник: [mat2x3.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L30) · [mat2x3.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e746da63cc56c528).
 
 - [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19289)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19289):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x3.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L34)
+  Источник: [mat2x3.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L34) · [mat2x3.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dcec8ccb272f8df4).
 
 - [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19308)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19308):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat2x3_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x3.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L42)
+  Источник: [mat2x3.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L42) · [mat2x3.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d4880231784e246e).
 
 - [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19248)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19248):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x3.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L38)
+  Источник: [mat2x3.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x3.h#L38) · [mat2x3.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x3.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8c965d24fddeb85e).
 
 - [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10345)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10345):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_zero(m := input_m)
+  math\linear\cglm\glmc_mat2x3_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1531,94 +1595,94 @@
 
 - [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10403)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10403):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x4.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L18)
+  Источник: [mat2x4.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L18) · [mat2x4.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aa5ebbcaa355c663).
 
 - [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18092)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18092):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L26)
+  Источник: [mat2x4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L26) · [mat2x4.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2e4523752bef6a3c).
 
 - [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19382)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19382):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L30)
+  Источник: [mat2x4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L30) · [mat2x4.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5e5d6bb7d84f4cc6).
 
 - [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19403)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19403):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L34)
+  Источник: [mat2x4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L34) · [mat2x4.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a9cf2a3b7153ef35).
 
 - [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19422)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19422):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat2x4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L42)
+  Источник: [mat2x4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L42) · [mat2x4.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_26f0c13ff2cb0419).
 
 - [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19362)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19362):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat2x4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L38)
+  Источник: [mat2x4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat2x4.h#L38) · [mat2x4.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat2x4.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d55d065dede6b89b).
 
 - [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10387)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10387):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_zero(m := input_m)
+  math\linear\cglm\glmc_mat2x4_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1629,94 +1693,94 @@
 
 - [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10658)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10658):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L18)
+  Источник: [mat3x2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L18) · [mat3x2.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b2ac8bef7b055f18).
 
 - [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18128)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18128):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L26)
+  Источник: [mat3x2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L26) · [mat3x2.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d011905d742796c6).
 
 - [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20038)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20038):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L30)
+  Источник: [mat3x2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L30) · [mat3x2.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e471ed098ed32b06).
 
 - [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20059)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20059):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L34)
+  Источник: [mat3x2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L34) · [mat3x2.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f6bc94be61280169).
 
 - [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20078)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20078):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat3x2_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L42)
+  Источник: [mat3x2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L42) · [mat3x2.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_27bb171056f57dae).
 
 - [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20018)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20018):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L38)
+  Источник: [mat3x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x2.h#L38) · [mat3x2.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x2.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b1ff72f0b4bc9f37).
 
 - [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10642)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10642):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_zero(m := input_m)
+  math\linear\cglm\glmc_mat3x2_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1727,94 +1791,94 @@
 
 - [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10700)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10700):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x4.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L18)
+  Источник: [mat3x4.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L18) · [mat3x4.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0c5ccd630d095aec).
 
 - [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18146)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18146):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L26)
+  Источник: [mat3x4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L26) · [mat3x4.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_addf70237b710827).
 
 - [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20152)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20152):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L30)
+  Источник: [mat3x4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L30) · [mat3x4.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2fb7ecc1b0d45f51).
 
 - [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20173)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20173):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L34)
+  Источник: [mat3x4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L34) · [mat3x4.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a5c2885b99079cc7).
 
 - [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20192)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20192):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat3x4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L42)
+  Источник: [mat3x4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L42) · [mat3x4.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_add4aca5f17ab9c1).
 
 - [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20132)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20132):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3x4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L38)
+  Источник: [mat3x4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3x4.h#L38) · [mat3x4.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3x4.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4ecd1f023ffcff76).
 
 - [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10684)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10684):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_zero(m := input_m)
+  math\linear\cglm\glmc_mat3x4_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1825,94 +1889,94 @@
 
 - [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11327)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11327):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L18)
+  Источник: [mat4x2.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L18) · [mat4x2.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_256c6bc471282264).
 
 - [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18182)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18182):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L26)
+  Источник: [mat4x2.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L26) · [mat4x2.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b4b06746283ae183).
 
 - [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22759)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22759):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L30)
+  Источник: [mat4x2.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L30) · [mat4x2.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fb841791ecfc10af).
 
 - [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22780)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22780):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L34)
+  Источник: [mat4x2.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L34) · [mat4x2.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8c6e854fe796cf6f).
 
 - [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22799)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22799):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat4x2_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L42)
+  Источник: [mat4x2.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L42) · [mat4x2.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_760b770845e3bd8f).
 
 - [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22746)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22746):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L38)
+  Источник: [mat4x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x2.h#L38) · [mat4x2.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x2.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_04511c863dd9bd21).
 
 - [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11311)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11311):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_zero(m := input_m)
+  math\linear\cglm\glmc_mat4x2_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1923,94 +1987,94 @@
 
 - [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11369)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11369):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_copy(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_copy(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L18)
+  Источник: [mat4x3.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L18) · [mat4x3.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_baadb54ca976da8e).
 
 - [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18200)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18200):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L26)
+  Источник: [mat4x3.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L26) · [mat4x3.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9fd873cba96338ef).
 
 - [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22873)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22873):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L30)
+  Источник: [mat4x3.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L30) · [mat4x3.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6dc8596a9fdbc404).
 
 - [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22894)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22894):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L34)
+  Источник: [mat4x3.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L34) · [mat4x3.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5f18bce21b2bd967).
 
 - [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22913)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22913):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat4x3_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L42)
+  Источник: [mat4x3.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L42) · [mat4x3.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ba4caad737f6e512).
 
 - [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22853)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22853):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_transpose(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4x3.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L38)
+  Источник: [mat4x3.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4x3.h#L38) · [mat4x3.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4x3.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b157181eec73afb1).
 
 - [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11353)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11353):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_zero(m := input_m)
+  math\linear\cglm\glmc_mat4x3_zero(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2025,10 +2089,10 @@
 
   **Результат:** [out] dest — mat2x3s, построенная из raw pointer
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L15661):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat2x3_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2039,10 +2103,10 @@
 
 - [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L9559)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L9559):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_make(src := input_src)
+  math\linear\cglm\glms_mat2x3_make(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,10 +2117,10 @@
 
 - [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19327)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19327):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2067,10 +2131,10 @@
 
 - [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19339)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19339):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat2x3_mulv(input_m input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2081,10 +2145,10 @@
 
 - [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19351)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19351):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat2x3_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2095,10 +2159,10 @@
 
 - [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10378)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10378):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_transpose(m := input_m)
+  math\linear\cglm\glms_mat2x3_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2109,7 +2173,7 @@
 
 - [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L27691)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L27691):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_zero()
@@ -2127,10 +2191,10 @@
 
   **Результат:** [out] dest построил mat2x4s из необработанного pointer
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L15672):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat2x4_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2141,10 +2205,10 @@
 
 - [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L9568)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L9568):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_make(src := input_src)
+  math\linear\cglm\glms_mat2x4_make(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2155,10 +2219,10 @@
 
 - [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19441)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19441):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2169,10 +2233,10 @@
 
 - [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19453)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19453):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat2x4_mulv(input_m input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2183,10 +2247,10 @@
 
 - [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19465)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19465):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat2x4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2197,10 +2261,10 @@
 
 - [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10420)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10420):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_transpose(m := input_m)
+  math\linear\cglm\glms_mat2x4_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2211,7 +2275,7 @@
 
 - [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27699)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27699):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_zero()
@@ -2229,10 +2293,10 @@
 
   **Результат:** [out] dest — mat3x2s, созданный из raw pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L15683):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat3x2_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2243,10 +2307,10 @@
 
 - [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L9586)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L9586):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_make(src := input_src)
+  math\linear\cglm\glms_mat3x2_make(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2257,10 +2321,10 @@
 
 - [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20097)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20097):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2271,10 +2335,10 @@
 
 - [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20109)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20109):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat3x2_mulv(input_m input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2285,10 +2349,10 @@
 
 - [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20121)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20121):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat3x2_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2299,10 +2363,10 @@
 
 - [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10675)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10675):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_transpose(m := input_m)
+  math\linear\cglm\glms_mat3x2_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2313,7 +2377,7 @@
 
 - [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L27720)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L27720):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_zero()
@@ -2331,10 +2395,10 @@
 
   **Результат:** [out] dest — mat3x4s, построенная из raw pointer
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L15694):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat3x4_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2345,10 +2409,10 @@
 
 - [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L9595)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L9595):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_make(src := input_src)
+  math\linear\cglm\glms_mat3x4_make(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2359,10 +2423,10 @@
 
 - [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20211)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20211):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2373,10 +2437,10 @@
 
 - [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20223)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20223):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat3x4_mulv(input_m input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2387,10 +2451,10 @@
 
 - [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20235)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20235):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat3x4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2401,10 +2465,10 @@
 
 - [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10717)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10717):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_transpose(m := input_m)
+  math\linear\cglm\glms_mat3x4_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2415,7 +2479,7 @@
 
 - [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27728)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27728):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_zero()
@@ -2445,10 +2509,10 @@
 
   **Результат:** simd_float3x3
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L10469):**
 
   ```lm2
-  math\linear\cglm\mat3_applesimd(m := input_m)
+  math\linear\cglm\mat3_applesimd(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2461,10 +2525,10 @@
 
   скопировать все member [mat] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10522):**
 
   ```lm2
-  math\linear\cglm\mat3_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat3_copy(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2479,10 +2543,10 @@
 
   **Результат:** определитель
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10545):**
 
   ```lm2
-  math\linear\cglm\mat3_det(mat := input_mat)
+  math\linear\cglm\mat3_det(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2506,6 +2570,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10565):**
+
+  ```lm2
+  math\linear\cglm\mat3_identity(input_mat)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat3.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L88) · [mat3.h:104](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bf24e4ec330d3006).
@@ -2514,10 +2586,10 @@
 
   создать единичную матрицу каждого элемента данного матричного array
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17972):**
 
   ```lm2
-  math\linear\cglm\mat3_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\mat3_identity_array(input_mat input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2530,10 +2602,10 @@
 
   инвертировать mat3 и сохранить в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10529):**
 
   ```lm2
-  math\linear\cglm\mat3_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat3_inv(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2546,10 +2618,10 @@
 
   Создать матрицу mat3 из pointer
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18117):**
 
   ```lm2
-  math\linear\cglm\mat3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat3_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2571,6 +2643,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10441):**
+
+  ```lm2
+  math\linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat3.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L140) · [mat3.h:156](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat3.h#L156)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_efef3286a4e91ac1).
@@ -2579,10 +2659,10 @@
 
   умножьте mat3 на vec3 (вектор-столбец) и сохраните в векторе назначения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19635):**
 
   ```lm2
-  math\linear\cglm\mat3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat3_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2593,10 +2673,10 @@
 
 - [`math\linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19482)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19482):**
 
   ```lm2
-  math\linear\cglm\mat3_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\mat3_print(input_matrix input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2611,10 +2691,10 @@
 
   **Результат:** скалярное значение, например Matrix1x1
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23589):**
 
   ```lm2
-  math\linear\cglm\mat3_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\mat3_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2627,10 +2707,10 @@
 
   масштабная (умножить на скалярную) матрицу
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19738):**
 
   ```lm2
-  math\linear\cglm\mat3_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat3_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2643,10 +2723,10 @@
 
   поменять местами два столбца матрицы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19830):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2659,10 +2739,10 @@
 
   поменять местами две строки матрицы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19850):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2675,10 +2755,10 @@
 
   Создайте матрицу mat3 из parameter преобразования texture.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27360):**
 
   ```lm2
-  math\linear\cglm\mat3_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty; dest := input_dest)
+  math\linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2691,10 +2771,10 @@
 
   след матрицы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10484):**
 
   ```lm2
-  math\linear\cglm\mat3_trace(m := input_m)
+  math\linear\cglm\mat3_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2707,10 +2787,10 @@
 
   транспонировать mat3 и сохранить результат в той же матрице
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10498):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose(m := input_m)
+  math\linear\cglm\mat3_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2723,10 +2803,10 @@
 
   транспонировать mat3 и сохранить в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10458):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose_to(m := input_m; dest := input_dest)
+  math\linear\cglm\mat3_transpose_to(input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2739,10 +2819,10 @@
 
   сделать данную матрицу нулевой.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10571):**
 
   ```lm2
-  math\linear\cglm\mat3_zero(mat := input_mat)
+  math\linear\cglm\mat3_zero(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2755,10 +2835,10 @@
 
   устарел! используйте версии _copy, _ucopy
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10509):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat3_copy(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2769,108 +2849,108 @@
 
 - [`math\linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10538)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10538):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_det(mat := input_mat)
+  math\linear\cglm\glmc_mat3_det(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L65)
+  Источник: [mat3.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L65) · [mat3.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L79)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_33b9866f3eedd53d).
 
 - [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10553)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10553):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity(mat := input_mat)
+  math\linear\cglm\glmc_mat3_identity(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L25)
+  Источник: [mat3.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L25) · [mat3.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_29915ee3524ca1a1).
 
 - [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17965)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17965):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\glmc_mat3_identity_array(input_mat input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L33)
+  Источник: [mat3.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L33) · [mat3.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d7c19a0846022f58).
 
 - [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10515)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10515):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat3_inv(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L69)
+  Источник: [mat3.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L69) · [mat3.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L85)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e0aed49bfad3207d).
 
 - [`math\linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18110)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18110):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat3_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:85](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L85)
+  Источник: [mat3.h:85](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L85) · [mat3.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_227a28c1a0345835).
 
 - [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10433)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10433):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L37)
+  Источник: [mat3.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L37) · [mat3.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0e36b6d451fbfa3f).
 
 - [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19620)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19620):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L49)
+  Источник: [mat3.h:49](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L49) · [mat3.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3a6bb55efb4e1ce0).
 
 - [`math\linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19476)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19476):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\glmc_mat3_print(input_matrix input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2881,136 +2961,136 @@
 
 - [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23580)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23580):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L81)
+  Источник: [mat3.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L81) · [mat3.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8aea5f5cb894f095).
 
 - [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19725)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19725):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat3_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L61)
+  Источник: [mat3.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L61) · [mat3.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4deb030113f99327).
 
 - [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19822)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19822):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L73)
+  Источник: [mat3.h:73](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L73) · [mat3.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L91)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_36e921260a161123).
 
 - [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19842)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19842):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L77)
+  Источник: [mat3.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L77) · [mat3.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L97)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ed714067a123c365).
 
 - [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27349)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27349):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty; dest := input_dest)
+  math\linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L89)
+  Источник: [mat3.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L89) · [mat3.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_22b0ba1d4c8f828d).
 
 - [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10478)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10478):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_trace(m := input_m)
+  math\linear\cglm\glmc_mat3_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L53)
+  Источник: [mat3.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L53) · [mat3.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_384399c82e553aa3).
 
 - [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10492)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10492):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose(m := input_m)
+  math\linear\cglm\glmc_mat3_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L45)
+  Источник: [mat3.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L45) · [mat3.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_473e366fb18751b6).
 
 - [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10451)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10451):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose_to(m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L41)
+  Источник: [mat3.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L41) · [mat3.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_11be9ec591e502a8).
 
 - [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10558)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10558):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_zero(mat := input_mat)
+  math\linear\cglm\glmc_mat3_zero(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L29)
+  Источник: [mat3.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat3.h#L29) · [mat3.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat3.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ba907eaecc72ee1b).
 
 - [`math\linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L7769)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L7769):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat3_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3021,10 +3101,10 @@
 
 - [`math\linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10619)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10619):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_copy(mat := input_mat)
+  math\linear\cglm\glms_mat3_copy(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3035,10 +3115,10 @@
 
 - [`math\linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10633)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10633):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_det(mat := input_mat)
+  math\linear\cglm\glms_mat3_det(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3049,7 +3129,7 @@
 
 - [`math\linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L27707)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L27707):**
 
   ```lm2
   math\linear\cglm\glms_mat3_identity()
@@ -3063,10 +3143,10 @@
 
 - [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17983)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17983):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\glms_mat3_identity_array(input_mat input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3077,10 +3157,10 @@
 
 - [`math\linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10624)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10624):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_inv(mat := input_mat)
+  math\linear\cglm\glms_mat3_inv(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3091,10 +3171,10 @@
 
 - [`math\linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L9577)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L9577):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_make(src := input_src)
+  math\linear\cglm\glms_mat3_make(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3105,10 +3185,10 @@
 
 - [`math\linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10592)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10592):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat3_mul(input_m1 input_m2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3119,10 +3199,10 @@
 
 - [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19907)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19907):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat3_mulv(input_m input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3133,10 +3213,10 @@
 
 - [`math\linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19861)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19861):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\glms_mat3_print(input_matrix input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3147,10 +3227,10 @@
 
 - [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L25008)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L25008):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glms_mat3_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3161,10 +3241,10 @@
 
 - [`math\linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19946)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19946):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat3_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3175,10 +3255,10 @@
 
 - [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19994)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19994):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3189,10 +3269,10 @@
 
 - [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L20007)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L20007):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3203,10 +3283,10 @@
 
 - [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L16306)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L16306):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty)
+  math\linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3217,10 +3297,10 @@
 
 - [`math\linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10610)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10610):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_trace(m := input_m)
+  math\linear\cglm\glms_mat3_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3231,10 +3311,10 @@
 
 - [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10581)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10581):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_transpose(m := input_m)
+  math\linear\cglm\glms_mat3_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3245,7 +3325,7 @@
 
 - [`math\linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L27712)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L27712):**
 
   ```lm2
   math\linear\cglm\glms_mat3_zero()
@@ -3275,10 +3355,10 @@
 
   **Результат:** simd_float4x4
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L10817):**
 
   ```lm2
-  math\linear\cglm\mat4_applesimd(m := input_m)
+  math\linear\cglm\mat4_applesimd(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3291,10 +3371,10 @@
 
   скопировать все member [mat] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10899):**
 
   ```lm2
-  math\linear\cglm\mat4_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_copy(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3309,10 +3389,10 @@
 
   **Результат:** определитель
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10936):**
 
   ```lm2
-  math\linear\cglm\mat4_det(mat := input_mat)
+  math\linear\cglm\mat4_det(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3336,6 +3416,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10967):**
+
+  ```lm2
+  math\linear\cglm\mat4_identity(input_mat)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat4.h:153](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L153) · [mat4.h:169](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_355bd679d6a80ea4).
@@ -3344,10 +3432,10 @@
 
   создать единичную матрицу каждого элемента данного матричного array
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18001):**
 
   ```lm2
-  math\linear\cglm\mat4_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\mat4_identity_array(input_mat input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3360,10 +3448,10 @@
 
   скопируйте mat3 в верхний левый угол mat4
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19500):**
 
   ```lm2
-  math\linear\cglm\mat4_ins3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_ins3(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3376,10 +3464,10 @@
 
   инвертировать mat4 и сохранить в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10906):**
 
   ```lm2
-  math\linear\cglm\mat4_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_inv(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3392,10 +3480,10 @@
 
   инвертировать mat4 и сохранить в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10913):**
 
   ```lm2
-  math\linear\cglm\mat4_inv_fast(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_inv_fast(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3408,10 +3496,10 @@
 
   Создать матрицу mat4 из pointer
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18171):**
 
   ```lm2
-  math\linear\cglm\mat4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\mat4_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3433,6 +3521,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10753):**
+
+  ```lm2
+  math\linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat4.h:301](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L301) · [mat4.h:317](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a4cc7e27221a3f88).
@@ -3451,6 +3547,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`glm_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18022):**
+
+  ```lm2
+  math\linear\cglm\mat4_mulN(input_matrices input_len input_dest)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat4.h:356](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L356) · [mat4.h:377](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h#L377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_86f17b27f15a4441).
@@ -3459,10 +3563,10 @@
 
   умножьте mat4 на vec4 (вектор-столбец) и сохраните в векторе назначения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21240):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\mat4_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3475,10 +3579,10 @@
 
   умножить вектор с помощью mat4
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21195):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv3(m := input_m; v := input_v; last := input_last; dest := input_dest)
+  math\linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3491,10 +3595,10 @@
 
   скопировать верхний левый угол mat4 в mat3
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20909):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_pick3(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3507,10 +3611,10 @@
 
   скопировать верхний левый угол mat4 в mat3 (транспонированный)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20916):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3t(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_pick3t(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3521,10 +3625,10 @@
 
 - [`math\linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20252)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20252):**
 
   ```lm2
-  math\linear\cglm\mat4_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\mat4_print(input_matrix input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3539,10 +3643,10 @@
 
   **Результат:** скалярное значение, например Б(ы)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25445):**
 
   ```lm2
-  math\linear\cglm\mat4_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\mat4_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3555,10 +3659,10 @@
 
   масштабная (умножить на скалярную) матрицу
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21372):**
 
   ```lm2
-  math\linear\cglm\mat4_scale(m := input_m; s := input_s)
+  math\linear\cglm\mat4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3571,10 +3675,10 @@
 
   масштабировать (умножать на скалярную) матрицу без оптимизации SIMD
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21379):**
 
   ```lm2
-  math\linear\cglm\mat4_scale_p(m := input_m; s := input_s)
+  math\linear\cglm\mat4_scale_p(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3587,10 +3691,10 @@
 
   поменять местами два столбца матрицы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21819):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3603,10 +3707,10 @@
 
   поменять местами две строки матрицы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21839):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3619,10 +3723,10 @@
 
   Создайте матрицу mat4 из parameter преобразования texture.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27390):**
 
   ```lm2
-  math\linear\cglm\mat4_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty; dest := input_dest)
+  math\linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3635,10 +3739,10 @@
 
   след матрицы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10837):**
 
   ```lm2
-  math\linear\cglm\mat4_trace(m := input_m)
+  math\linear\cglm\mat4_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3651,10 +3755,10 @@
 
   след матрицы (часть вращения)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10843):**
 
   ```lm2
-  math\linear\cglm\mat4_trace3(m := input_m)
+  math\linear\cglm\mat4_trace3(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3667,10 +3771,10 @@
 
   транспонировать mat4 и сохранить результат в той же матрице
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10857):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose(m := input_m)
+  math\linear\cglm\mat4_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3683,10 +3787,10 @@
 
   транспонировать mat4 и сохранить в dest
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10786):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose_to(m := input_m; dest := input_dest)
+  math\linear\cglm\mat4_transpose_to(input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3699,10 +3803,10 @@
 
   скопировать все member [mat] в [dest]
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L10920):**
 
   ```lm2
-  math\linear\cglm\mat4_ucopy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\mat4_ucopy(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3715,10 +3819,10 @@
 
   сделать данную матрицу нулевой.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10973):**
 
   ```lm2
-  math\linear\cglm\mat4_zero(mat := input_mat)
+  math\linear\cglm\mat4_zero(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3731,10 +3835,10 @@
 
   определить регион комплектования
 
-  **Форма вызова:**
+  **Форма вызова [`glm_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23014):**
 
   ```lm2
-  math\linear\cglm\pickmatrix(center := input_center; size := input_size; vp := input_vp; dest := input_dest)
+  math\linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3745,108 +3849,108 @@
 
 - [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10867)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10867):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_copy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_copy(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L26)
+  Источник: [mat4.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L26) · [mat4.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3213789def1336b3).
 
 - [`math\linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10929)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10929):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_det(mat := input_mat)
+  math\linear\cglm\glmc_mat4_det(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L98)
+  Источник: [mat4.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L98) · [mat4.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bdabbf5d261364c6).
 
 - [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10949)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10949):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity(mat := input_mat)
+  math\linear\cglm\glmc_mat4_identity(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L30)
+  Источник: [mat4.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L30) · [mat4.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6a30d7bdaa044b41).
 
 - [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17994)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17994):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\glmc_mat4_identity_array(input_mat input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L34)
+  Источник: [mat4.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L34) · [mat4.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2c896128b3ac1588).
 
 - [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19493)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19493):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ins3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_ins3(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L50)
+  Источник: [mat4.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L50) · [mat4.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d96d2043e94ead5b).
 
 - [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10873)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10873):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_inv(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L102)
+  Источник: [mat4.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L102) · [mat4.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a73f0eddbc6b3015).
 
 - [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10879)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10879):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_fast(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:110](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L110)
+  Источник: [mat4.h:110](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L110) · [mat4.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L145)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_80c9827f779ecbd5).
 
 - [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L10885)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L10885):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_precise(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3857,108 +3961,108 @@
 
 - [`math\linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18164)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18164):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_make(src := input_src; dest := input_dest)
+  math\linear\cglm\glmc_mat4_make(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L126)
+  Источник: [mat4.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L126) · [mat4.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6498661a64de2cfe).
 
 - [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10730)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10730):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mul(m1 := input_m1; m2 := input_m2; dest := input_dest)
+  math\linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L54)
+  Источник: [mat4.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L54) · [mat4.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9a2f5f2d3ef418d1).
 
 - [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18014)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18014):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulN(matrices := input_matrices; len := input_len; dest := input_dest)
+  math\linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L58)
+  Источник: [mat4.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L58) · [mat4.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4cacc0a6447e835d).
 
 - [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21232)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21232):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv(m := input_m; v := input_v; dest := input_dest)
+  math\linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L62)
+  Источник: [mat4.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L62) · [mat4.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_db52befa28de7620).
 
 - [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21186)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21186):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv3(m := input_m; v := input_v; last := input_last; dest := input_dest)
+  math\linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L66)
+  Источник: [mat4.h:66](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L66) · [mat4.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L79)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d682f19e481a33ca).
 
 - [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20896)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20896):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_pick3(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L42)
+  Источник: [mat4.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L42) · [mat4.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a5699a557d462ccc).
 
 - [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20902)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20902):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3t(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L46)
+  Источник: [mat4.h:46](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L46) · [mat4.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f3efd4daa396ab53).
 
 - [`math\linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20246)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20246):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\glmc_mat4_print(input_matrix input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3969,141 +4073,141 @@
 
 - [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25436)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25436):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L122)
+  Источник: [mat4.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L122) · [mat4.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a10cc9eb078f1c4e).
 
 - [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21353)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21353):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L94)
+  Источник: [mat4.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L94) · [mat4.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L121)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_428e2320b986de07).
 
 - [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21359)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21359):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale_p(m := input_m; s := input_s)
+  math\linear\cglm\glmc_mat4_scale_p(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L90)
+  Источник: [mat4.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L90) · [mat4.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aa6bdb924b2f1511).
 
 - [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21811)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21811):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L114)
+  Источник: [mat4.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L114) · [mat4.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_33321eeebb3119f4).
 
 - [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21831)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21831):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L118)
+  Источник: [mat4.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L118) · [mat4.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d8acca9b7a7a1e82).
 
 - [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27379)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27379):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty; dest := input_dest)
+  math\linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L130)
+  Источник: [mat4.h:130](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L130) · [mat4.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f3047d557bed9743).
 
 - [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10826)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10826):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace(m := input_m)
+  math\linear\cglm\glmc_mat4_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L70)
+  Источник: [mat4.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L70) · [mat4.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L85)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aedf7fd8481f08bb).
 
 - [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10831)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10831):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace3(m := input_m)
+  math\linear\cglm\glmc_mat4_trace3(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L74)
+  Источник: [mat4.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L74) · [mat4.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L91)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_90d3ea895843d49a).
 
 - [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10851)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10851):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose(m := input_m)
+  math\linear\cglm\glmc_mat4_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L86)
+  Источник: [mat4.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L86) · [mat4.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6ab2824c086d3789).
 
 - [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10779)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10779):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose_to(m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L82)
+  Источник: [mat4.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L82) · [mat4.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9eeb2a24b86b8ffb).
 
@@ -4111,10 +4215,10 @@
 
   устарел! используйте версии _copy, _ucopy
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L10892):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ucopy(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4125,38 +4229,38 @@
 
 - [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10954)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10954):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_zero(mat := input_mat)
+  math\linear\cglm\glmc_mat4_zero(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L38)
+  Источник: [mat4.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/mat4.h#L38) · [mat4.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/mat4.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_01c42f042c6e41b3).
 
 - [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23005)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23005):**
 
   ```lm2
-  math\linear\cglm\glmc_pickmatrix(center := input_center; size := input_size; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L34)
+  Источник: [project.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L34) · [project.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/project.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_249d66d86f0357b2).
 
 - [`math\linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L7787)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L7787):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_(arg1 := input_arg1)
+  math\linear\cglm\glms_mat4_(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4167,10 +4271,10 @@
 
 - [`math\linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L11196)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L11196):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_copy(mat := input_mat)
+  math\linear\cglm\glms_mat4_copy(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4181,10 +4285,10 @@
 
 - [`math\linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L11234)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L11234):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_det(mat := input_mat)
+  math\linear\cglm\glms_mat4_det(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4195,7 +4299,7 @@
 
 - [`math\linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L27736)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L27736):**
 
   ```lm2
   math\linear\cglm\glms_mat4_identity()
@@ -4209,10 +4313,10 @@
 
 - [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18033)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18033):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_identity_array(mat := input_mat; count := input_count)
+  math\linear\cglm\glms_mat4_identity_array(input_mat input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4223,10 +4327,10 @@
 
 - [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19873)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19873):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ins3(mat := input_mat; dest := input_dest)
+  math\linear\cglm\glms_mat4_ins3(input_mat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4237,10 +4341,10 @@
 
 - [`math\linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L11201)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L11201):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv(mat := input_mat)
+  math\linear\cglm\glms_mat4_inv(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4251,10 +4355,10 @@
 
 - [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L11206)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L11206):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv_fast(mat := input_mat)
+  math\linear\cglm\glms_mat4_inv_fast(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4265,10 +4369,10 @@
 
 - [`math\linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L9604)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L9604):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_make(src := input_src)
+  math\linear\cglm\glms_mat4_make(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4279,10 +4383,10 @@
 
 - [`math\linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L11119)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L11119):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mul(m1 := input_m1; m2 := input_m2)
+  math\linear\cglm\glms_mat4_mul(input_m1 input_m2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4293,10 +4397,10 @@
 
 - [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18045)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18045):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulN(matrices := input_matrices; len := input_len)
+  math\linear\cglm\glms_mat4_mulN(input_matrices input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4307,10 +4411,10 @@
 
 - [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L22348)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L22348):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv(m := input_m; v := input_v)
+  math\linear\cglm\glms_mat4_mulv(input_m input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4321,10 +4425,10 @@
 
 - [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L22308)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L22308):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv3(m := input_m; v := input_v; last := input_last)
+  math\linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4335,10 +4439,10 @@
 
 - [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L11220)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L11220):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3(mat := input_mat)
+  math\linear\cglm\glms_mat4_pick3(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4349,10 +4453,10 @@
 
 - [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L11225)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L11225):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3t(mat := input_mat)
+  math\linear\cglm\glms_mat4_pick3t(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4365,10 +4469,10 @@
 
   function: матрица CGLM_INLINE void glms_mat4_print(mat4s, FILE *ostream); Матрица CGLM_INLINE void glms_mat3_print(mat3s, FILE *ostream); CGLM_INLINE void glms_vec4_print(vec4s vec, FILE *ostream); CGLM_INLINE void glms_ivec4_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec3_print(vec3s vec, FILE *ostream); CGLM_INLINE void glms_ivec3_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec2_print(vec2s vec, FILE *ostream); CGLM_INLINE void glms_ivec2_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_versor_print(версия vec, FILE *ostream); CGLM_INLINE void glms_aabb_print(vec3s bbox[2], const char *tag, FILE *ostream);
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L21854):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_print(matrix := input_matrix; ostream := input_ostream)
+  math\linear\cglm\glms_mat4_print(input_matrix input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4379,10 +4483,10 @@
 
 - [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25955)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25955):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_rmc(r := input_r; m := input_m; c := input_c)
+  math\linear\cglm\glms_mat4_rmc(input_r input_m input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4393,10 +4497,10 @@
 
 - [`math\linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L22439)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L22439):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat4_scale(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4407,10 +4511,10 @@
 
 - [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L22445)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L22445):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale_p(m := input_m; s := input_s)
+  math\linear\cglm\glms_mat4_scale_p(input_m input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4421,10 +4525,10 @@
 
 - [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L22711)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L22711):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_col(mat := input_mat; col1 := input_col1; col2 := input_col2)
+  math\linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4435,10 +4539,10 @@
 
 - [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L22724)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L22724):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_row(mat := input_mat; row1 := input_row1; row2 := input_row2)
+  math\linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4449,10 +4553,10 @@
 
 - [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L16323)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L16323):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_textrans(sx := input_sx; sy := input_sy; rot := input_rot; tx := input_tx; ty := input_ty)
+  math\linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4463,10 +4567,10 @@
 
 - [`math\linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L11182)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L11182):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace(m := input_m)
+  math\linear\cglm\glms_mat4_trace(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4477,10 +4581,10 @@
 
 - [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L11187)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L11187):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace3(m := input_m)
+  math\linear\cglm\glms_mat4_trace3(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4491,10 +4595,10 @@
 
 - [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11108)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11108):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_transpose(m := input_m)
+  math\linear\cglm\glms_mat4_transpose(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4505,10 +4609,10 @@
 
 - [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L11211)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L11211):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ucopy(mat := input_mat)
+  math\linear\cglm\glms_mat4_ucopy(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4519,7 +4623,7 @@
 
 - [`math\linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L27741)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L27741):**
 
   ```lm2
   math\linear\cglm\glms_mat4_zero()

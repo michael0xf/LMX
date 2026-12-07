@@ -43,7 +43,7 @@ C99Help_documents_cgltf:
             c.cgltf_type: type
             return: c.cgltf_size
             run:
-                return: image\scene\cgltf_num_components(type := type)
+                return: image\scene\cgltf_num_components(type)
     ---
     Tests:
         []char: file "documents_cgltf.help.lm2"
@@ -57,7 +57,7 @@ C99Help_documents_cgltf:
             return: int
             check:
                 c.cgltf_type: input00_00 type
-                c.cgltf_size: actual00 C99Help_documents_cgltf\Examples\usage\run(type := input00_00)
+                c.cgltf_size: actual00 C99Help_documents_cgltf\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

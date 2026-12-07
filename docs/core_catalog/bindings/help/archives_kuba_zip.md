@@ -4,14 +4,16 @@ Pinned source version: `v0.3.15+miniz.3.1.2`. License: MIT; bundled miniz retain
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_8ac385023df4bdf0"></a>
 ## `zip_close`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT void zip_close ( struct zip_t * zip )
@@ -41,10 +43,10 @@ for (i = file_start; i < argc; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_close`](../archive.lm2#L309):**
 
 ```lm2
-archive\kuba_zip\zip_close(zip := input_zip)
+archive\kuba_zip\zip_close(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,10 +59,10 @@ Source: [zip.h:211](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `const char *` | zip archive file. |
-| `filenames` | `const char * [ ]` | input files. |
+| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file. |
+| `filenames` | `c.lmx_archives_kuba_zip_readonly_char_59dff5457b` | input files. |
 | `len` | `size_t` | : number of input files. |
 
 ```c
@@ -71,10 +73,10 @@ Creates a new archive and puts files into a single zip archive.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_create`](../archive.lm2#L349):**
 
 ```lm2
-archive\kuba_zip\zip_create(zipname := input_zipname; filenames := input_filenames; len := input_len)
+archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,9 +89,9 @@ Source: [zip.h:690](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
@@ -99,10 +101,10 @@ Closes the zip archive, releases resources - always finalize. This function is a
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`zip_cstream_close`](../archive.lm2#L315):**
 
 ```lm2
-archive\kuba_zip\zip_cstream_close(zip := input_zip)
+archive\kuba_zip\zip_cstream_close(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,9 +117,9 @@ Source: [zip.h:680](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `FILE *` | C FILE stream. |
+| `stream` | `@c.FILE` | C FILE stream. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. This mode should be equivalent to the mode provided when opening the file. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'a': appends to an existing archive. |
 
@@ -129,10 +131,10 @@ Opens zip archive from existing FILE stream with compression level using the giv
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape:**
+**Call shape [`zip_cstream_open`](../archive.lm2#L742):**
 
 ```lm2
-archive\kuba_zip\zip_cstream_open(stream := input_stream; level := input_level; mode := input_mode)
+archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -145,12 +147,12 @@ Source: [zip.h:645](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `FILE *` | C FILE stream. |
+| `stream` | `@c.FILE` | C FILE stream. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'a': appends to an existing archive. |
-| `errnum` | `int *` | 0 on success, negative number (< 0) on error. |
+| `errnum` | `@int` | 0 on success, negative number (< 0) on error. |
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int level , char mode , int * errnum )
@@ -160,10 +162,10 @@ Opens zip archive from existing FILE stream with compression level using the giv
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape:**
+**Call shape [`zip_cstream_openwitherror`](../archive.lm2#L762):**
 
 ```lm2
-archive\kuba_zip\zip_cstream_openwitherror(stream := input_stream; level := input_level; mode := input_mode; errnum := input_errnum)
+archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +178,10 @@ Source: [zip.h:662](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `entries` | `char * const [ ]` | array of zip archive entries to be deleted. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `entries` | `c.lmx_archives_kuba_zip_char_const_cff3b202eb` | array of zip archive entries to be deleted. |
 | `len` | `size_t` | the number of entries to be deleted. |
 
 ```c
@@ -190,10 +192,10 @@ Deletes zip archive entries.
 
 **Result:** the number of deleted entries, or negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_entries_delete`](../archive.lm2#L541):**
 
 ```lm2
-archive\kuba_zip\zip_entries_delete(zip := input_zip; entries := input_entries; len := input_len)
+archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,10 +208,10 @@ Source: [zip.h:518](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `entries` | `size_t [ ]` | array of zip archive entries indices to be deleted. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `entries` | `c.lmx_archives_kuba_zip_size_t_2eed2dac93` | array of zip archive entries indices to be deleted. |
 | `len` | `size_t` | the number of entries to be deleted. |
 
 ```c
@@ -220,10 +222,10 @@ Deletes zip archive entries.
 
 **Result:** the number of deleted entries, or negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_entries_deletebyindex`](../archive.lm2#L633):**
 
 ```lm2
-archive\kuba_zip\zip_entries_deletebyindex(zip := input_zip; entries := input_entries; len := input_len)
+archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,9 +238,9 @@ Source: [zip.h:529](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_total ( struct zip_t * zip )
@@ -269,10 +271,10 @@ static int list_archive(struct zip_t *zip, char *const *entries, int nentries) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entries_total`](../archive.lm2#L250):**
 
 ```lm2
-archive\kuba_zip\zip_entries_total(zip := input_zip)
+archive\kuba_zip\zip_entries_total(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,9 +287,9 @@ Source: [zip.h:505](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
@@ -317,10 +319,10 @@ Closes a zip entry, flushes buffer and releases resources.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_close`](../archive.lm2#L268):**
 
 ```lm2
-archive\kuba_zip\zip_entry_close(zip := input_zip)
+archive\kuba_zip\zip_entry_close(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,9 +335,9 @@ Source: [zip.h:280](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_comp_size ( struct zip_t * zip )
@@ -365,10 +367,10 @@ printf(" %11s", sbuf);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_comp_size`](../archive.lm2#L210):**
 
 ```lm2
-archive\kuba_zip\zip_entry_comp_size(zip := input_zip)
+archive\kuba_zip\zip_entry_comp_size(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -381,9 +383,9 @@ Source: [zip.h:353](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT unsigned int zip_entry_crc32 ( struct zip_t * zip )
@@ -413,10 +415,10 @@ printf(" %08x", crc);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_crc32`](../archive.lm2#L300):**
 
 ```lm2
-archive\kuba_zip\zip_entry_crc32(zip := input_zip)
+archive\kuba_zip\zip_entry_crc32(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,9 +431,9 @@ Source: [zip.h:362](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
@@ -441,10 +443,10 @@ Returns byte offset of the current zip entry in the archive's central directory.
 
 **Result:** the offset in bytes.
 
-**Call shape:**
+**Call shape [`zip_entry_dir_offset`](../archive.lm2#L217):**
 
 ```lm2
-archive\kuba_zip\zip_entry_dir_offset(zip := input_zip)
+archive\kuba_zip\zip_entry_dir_offset(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,11 +459,11 @@ Source: [zip.h:371](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `on_extract` | `size_t ( * ) ( void * arg , uint64_t offset , const void * data , size_t size )` | callback function. |
-| `arg` | `void *` | opaque pointer (optional argument, which you can pass to the on_extract callback) |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `on_extract` | `c.lmx_archives_kuba_zip_size_t_void_arg_uint64_t_offset_readonly_void_da_9b842f1337` | callback function. |
+| `arg` | `@` | opaque pointer (optional argument, which you can pass to the on_extract callback) |
 
 ```c
 extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_extract ) ( void * arg , uint64_t offset , const void * data , size_t size ) , void * arg )
@@ -471,10 +473,10 @@ Extracts the current zip entry using a callback function (on_extract).
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_entry_extract`](../archive.lm2#L601):**
 
 ```lm2
-archive\kuba_zip\zip_entry_extract(zip := input_zip; on_extract := input_on_extract; arg := input_arg)
+archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -487,10 +489,10 @@ Source: [zip.h:487](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `filename` | `const char *` | output file. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `filename` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | output file. |
 
 ```c
 extern ZIP_EXPORT int zip_entry_fread ( struct zip_t * zip , const char * filename )
@@ -520,10 +522,10 @@ unsigned long long sz = zip_entry_size(zip);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_fread`](../archive.lm2#L576):**
 
 ```lm2
-archive\kuba_zip\zip_entry_fread(zip := input_zip; filename := input_filename)
+archive\kuba_zip\zip_entry_fread(input_zip input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +538,10 @@ Source: [zip.h:477](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `filename` | `const char *` | input file. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `filename` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | input file. |
 
 ```c
 extern ZIP_EXPORT int zip_entry_fwrite ( struct zip_t * zip , const char * filename )
@@ -569,10 +571,10 @@ zip_entry_close(zip);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_fwrite`](../archive.lm2#L584):**
 
 ```lm2
-archive\kuba_zip\zip_entry_fwrite(zip := input_zip; filename := input_filename)
+archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,9 +587,9 @@ Source: [zip.h:404](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zip )
@@ -597,10 +599,10 @@ Returns the current zip entry's local header file offset in bytes.
 
 **Result:** the entry's local header file offset in bytes.
 
-**Call shape:**
+**Call shape [`zip_entry_header_offset`](../archive.lm2#L224):**
 
 ```lm2
-archive\kuba_zip\zip_entry_header_offset(zip := input_zip)
+archive\kuba_zip\zip_entry_header_offset(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,9 +615,9 @@ Source: [zip.h:381](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
@@ -625,10 +627,10 @@ Returns an index of the current zip entry.
 
 **Result:** the index on success, negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_entry_index`](../archive.lm2#L257):**
 
 ```lm2
-archive\kuba_zip\zip_entry_index(zip := input_zip)
+archive\kuba_zip\zip_entry_index(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -641,9 +643,9 @@ Source: [zip.h:305](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT int zip_entry_isdir ( struct zip_t * zip )
@@ -674,10 +676,10 @@ printf("  %s%s\n", name, isdir ? "/" : "");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_isdir`](../archive.lm2#L275):**
 
 ```lm2
-archive\kuba_zip\zip_entry_isdir(zip := input_zip)
+archive\kuba_zip\zip_entry_isdir(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,9 +692,9 @@ Source: [zip.h:314](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
@@ -703,10 +705,10 @@ Determines if the current zip entry is a symlink.
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
 
-**Call shape:**
+**Call shape [`zip_entry_issymlink`](../archive.lm2#L282):**
 
 ```lm2
-archive\kuba_zip\zip_entry_issymlink(zip := input_zip)
+archive\kuba_zip\zip_entry_issymlink(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,9 +721,9 @@ Source: [zip.h:324](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | : zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | : zip archive handler. |
 
 ```c
 extern ZIP_EXPORT const char * zip_entry_name ( struct zip_t * zip )
@@ -758,10 +760,10 @@ for (i = 0; i < total; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_name`](../archive.lm2#L199):**
 
 ```lm2
-archive\kuba_zip\zip_entry_name(zip := input_zip)
+archive\kuba_zip\zip_entry_name(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,10 +776,10 @@ Source: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `buf` | `void *` | preallocated output buffer. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `buf` | `@` | preallocated output buffer. |
 | `bufsize` | `size_t` | output buffer size (in bytes). |
 
 ```c
@@ -795,10 +797,10 @@ zip_entry_size function (returns uncompressed size for the current
 entry) can be handy to estimate how big buffer is needed.
 For large entries, please take a look at zip_entry_extract function.
 
-**Call shape:**
+**Call shape [`zip_entry_noallocread`](../archive.lm2#L650):**
 
 ```lm2
-archive\kuba_zip\zip_entry_noallocread(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -811,12 +813,12 @@ Source: [zip.h:436](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 | `offset` | `size_t` | the offset of the entry (in bytes). |
 | `size` | `size_t` | requested number of bytes (in bytes). |
-| `buf` | `void *` | preallocated output buffer. |
+| `buf` | `@` | preallocated output buffer. |
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip , size_t offset , size_t size , void * buf )
@@ -831,10 +833,10 @@ large).
 note: the iterator api uses an allocation to create its state
 note: each call will iterate from the start of the entry
 
-**Call shape:**
+**Call shape [`zip_entry_noallocreadwithoffset`](../archive.lm2#L723):**
 
 ```lm2
-archive\kuba_zip\zip_entry_noallocreadwithoffset(zip := input_zip; offset := input_offset; size := input_size; buf := input_buf)
+archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,10 +849,10 @@ Source: [zip.h:456](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `entryname` | `const char *` | an entry name in local dictionary. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `entryname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | an entry name in local dictionary. |
 
 ```c
 extern ZIP_EXPORT int zip_entry_open ( struct zip_t * zip , const char * entryname )
@@ -884,10 +886,10 @@ for (i = file_start; i < argc; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_open`](../archive.lm2#L555):**
 
 ```lm2
-archive\kuba_zip\zip_entry_open(zip := input_zip; entryname := input_entryname)
+archive\kuba_zip\zip_entry_open(input_zip input_entryname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,9 +902,9 @@ Source: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 | `index` | `size_t` | index in local dictionary. |
 
 ```c
@@ -936,10 +938,10 @@ for (i = 0; i < total; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_openbyindex`](../archive.lm2#L704):**
 
 ```lm2
-archive\kuba_zip\zip_entry_openbyindex(zip := input_zip; index := input_index)
+archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -952,10 +954,10 @@ Source: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `entryname` | `const char *` | an entry name in local dictionary (case sensitive). |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `entryname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | an entry name in local dictionary (case sensitive). |
 
 ```c
 extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const char * entryname )
@@ -969,10 +971,10 @@ in global dictionary (case sensitive).
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_entry_opencasesensitive`](../archive.lm2#L563):**
 
 ```lm2
-archive\kuba_zip\zip_entry_opencasesensitive(zip := input_zip; entryname := input_entryname)
+archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,11 +987,11 @@ Source: [zip.h:252](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `buf` | `void * *` | output buffer. |
-| `bufsize` | `size_t *` | output buffer size (in bytes). |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `buf` | `@@` | output buffer. |
+| `bufsize` | `@size_t` | output buffer size (in bytes). |
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_read ( struct zip_t * zip , void * * buf , size_t * bufsize )
@@ -1025,10 +1027,10 @@ if (password) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_read`](../archive.lm2#L681):**
 
 ```lm2
-archive\kuba_zip\zip_entry_read(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1041,9 +1043,9 @@ Source: [zip.h:418](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_size ( struct zip_t * zip )
@@ -1073,10 +1075,10 @@ size_human(comp, sbuf, sizeof(sbuf));
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_entry_size`](../archive.lm2#L232):**
 
 ```lm2
-archive\kuba_zip\zip_entry_size(zip := input_zip)
+archive\kuba_zip\zip_entry_size(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,9 +1091,9 @@ Source: [zip.h:334](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip )
@@ -1101,10 +1103,10 @@ Returns the uncompressed size of the current zip entry.
 
 **Result:** the uncompressed size in bytes.
 
-**Call shape:**
+**Call shape [`zip_entry_uncomp_size`](../archive.lm2#L239):**
 
 ```lm2
-archive\kuba_zip\zip_entry_uncomp_size(zip := input_zip)
+archive\kuba_zip\zip_entry_uncomp_size(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,10 +1119,10 @@ Source: [zip.h:344](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `buf` | `const void *` | input buffer. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `buf` | `c.lmx_archives_kuba_zip_readonly_void_8e87888ee3` | input buffer. |
 | `bufsize` | `size_t` | input buffer size (in bytes). |
 
 ```c
@@ -1131,10 +1133,10 @@ Compresses an input buffer for the current zip entry.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_entry_write`](../archive.lm2#L617):**
 
 ```lm2
-archive\kuba_zip\zip_entry_write(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1147,12 +1149,12 @@ Source: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `const char *` | zip archive file. |
-| `dir` | `const char *` | output directory. |
-| `on_extract_entry` | `int ( * ) ( const char * filename , void * arg )` | on extract callback. |
-| `arg` | `void *` | opaque pointer. |
+| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file. |
+| `dir` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | output directory. |
+| `on_extract_entry` | `c.lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c` | on extract callback. |
+| `arg` | `@` | opaque pointer. |
 
 ```c
 extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , int ( * on_extract_entry ) ( const char * filename , void * arg ) , void * arg )
@@ -1168,10 +1170,10 @@ data to the on_extract_entry callback.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_extract`](../archive.lm2#L367):**
 
 ```lm2
-archive\kuba_zip\zip_extract(zipname := input_zipname; dir := input_dir; on_extract_entry := input_on_extract_entry; arg := input_arg)
+archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1184,9 +1186,9 @@ Source: [zip.h:706](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
@@ -1197,10 +1199,10 @@ Determines if the archive has a zip64 end of central directory headers.
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
 
-**Call shape:**
+**Call shape [`zip_is64`](../archive.lm2#L289):**
 
 ```lm2
-archive\kuba_zip\zip_is64(zip := input_zip)
+archive\kuba_zip\zip_is64(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,10 +1215,10 @@ Source: [zip.h:218](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `offset` | `uint64_t *` | zip header offset. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `offset` | `@c.uint64_t` | zip header offset. |
 
 ```c
 extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
@@ -1226,10 +1228,10 @@ Returns the offset in the stream where the zip header is located.
 
 **Result:** the return code - 0 if successful, negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_offset`](../archive.lm2#L664):**
 
 ```lm2
-archive\kuba_zip\zip_offset(zip := input_zip; offset := input_offset)
+archive\kuba_zip\zip_offset(input_zip input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,9 +1244,9 @@ Source: [zip.h:228](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `const char *` | zip archive file name. |
+| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file name. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'a': appends to an existing archive. |
 
@@ -1276,10 +1278,10 @@ printf("Archive:  %s\n", archive);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_open`](../archive.lm2#L384):**
 
 ```lm2
-archive\kuba_zip\zip_open(zipname := input_zipname; level := input_level; mode := input_mode)
+archive\kuba_zip\zip_open(input_zipname input_level input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1292,12 +1294,12 @@ Source: [zip.h:147](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `const char *` | zip archive file name. |
+| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file name. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode ('r', 'w', 'a'). |
-| `password` | `const char *` | the password for encryption (write) or decryption (read). Pass NULL for no encryption. |
+| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | the password for encryption (write) or decryption (read). Pass NULL for no encryption. |
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open_with_password ( const char * zipname , int level , char mode , const char * password )
@@ -1327,10 +1329,10 @@ if (!zip) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_open_with_password`](../archive.lm2#L424):**
 
 ```lm2
-archive\kuba_zip\zip_open_with_password(zipname := input_zipname; level := input_level; mode := input_mode; password := input_password)
+archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,13 +1345,13 @@ Source: [zip.h:179](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `const char *` | zip archive file name. |
+| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file name. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode ('r', 'w', 'a'). |
-| `password` | `const char *` | the password for encryption (write) or decryption (read). Pass NULL for no encryption. |
-| `errnum` | `int *` | 0 on success, negative number (< 0) on error. |
+| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | the password for encryption (write) or decryption (read). Pass NULL for no encryption. |
+| `errnum` | `@int` | 0 on success, negative number (< 0) on error. |
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open_with_password_and_error ( const char * zipname , int level , char mode , const char * password , int * errnum )
@@ -1379,10 +1381,10 @@ if (!zip) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_open_with_password_and_error`](../archive.lm2#L405):**
 
 ```lm2
-archive\kuba_zip\zip_open_with_password_and_error(zipname := input_zipname; level := input_level; mode := input_mode; password := input_password; errnum := input_errnum)
+archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,12 +1397,12 @@ Source: [zip.h:195](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `const char *` | zip archive file name. |
+| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file name. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'a': appends to an existing archive. |
-| `errnum` | `int *` | 0 on success, negative number (< 0) on error. |
+| `errnum` | `@int` | 0 on success, negative number (< 0) on error. |
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_openwitherror ( const char * zipname , int level , char mode , int * errnum )
@@ -1430,10 +1432,10 @@ if (!zip) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_openwitherror`](../archive.lm2#L443):**
 
 ```lm2
-archive\kuba_zip\zip_openwitherror(zipname := input_zipname; level := input_level; mode := input_mode; errnum := input_errnum)
+archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1446,9 +1448,9 @@ Source: [zip.h:162](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
@@ -1458,10 +1460,10 @@ Close zip archive releases resources.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`zip_stream_close`](../archive.lm2#L321):**
 
 ```lm2
-archive\kuba_zip\zip_stream_close(zip := input_zip)
+archive\kuba_zip\zip_stream_close(input_zip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,11 +1476,11 @@ Source: [zip.h:636](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `struct zip_t *` | zip archive handler. |
-| `buf` | `void * *` | output buffer. User should free buf. |
-| `bufsize` | `size_t *` | output buffer size (in bytes). |
+| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `buf` | `@@` | output buffer. User should free buf. |
+| `bufsize` | `@size_t` | output buffer size (in bytes). |
 
 ```c
 extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , size_t * bufsize )
@@ -1488,10 +1490,10 @@ Copy zip archive stream output buffer.
 
 **Result:** copy size
 
-**Call shape:**
+**Call shape [`zip_stream_copy`](../archive.lm2#L690):**
 
 ```lm2
-archive\kuba_zip\zip_stream_copy(zip := input_zip; buf := input_buf; bufsize := input_bufsize)
+archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1504,13 +1506,13 @@ Source: [zip.h:624](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `const char *` | zip archive stream. |
+| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive stream. |
 | `size` | `size_t` | stream size. |
-| `dir` | `const char *` | output directory. |
-| `on_extract` | `int ( * ) ( const char * filename , void * arg )` | on extract callback. |
-| `arg` | `void *` | opaque pointer. |
+| `dir` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | output directory. |
+| `on_extract` | `c.lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c` | on extract callback. |
+| `arg` | `@` | opaque pointer. |
 
 ```c
 extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , const char * dir , int ( * on_extract ) ( const char * filename , void * arg ) , void * arg )
@@ -1526,10 +1528,10 @@ data to the on_extract callback.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape:**
+**Call shape [`zip_stream_extract`](../archive.lm2#L463):**
 
 ```lm2
-archive\kuba_zip\zip_stream_extract(stream := input_stream; size := input_size; dir := input_dir; on_extract := input_on_extract; arg := input_arg)
+archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1542,9 +1544,9 @@ Source: [zip.h:545](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `const char *` | zip archive stream. |
+| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive stream. |
 | `size` | `size_t` | stream size. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'd': deletes entries from an existing archive. The caller retains ownership of the stream buffer. Use zip_stream_copy() to obtain the modified archive. |
@@ -1557,10 +1559,10 @@ Opens zip archive stream into memory.
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape:**
+**Call shape [`zip_stream_open`](../archive.lm2#L503):**
 
 ```lm2
-archive\kuba_zip\zip_stream_open(stream := input_stream; size := input_size; level := input_level; mode := input_mode)
+archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1573,13 +1575,13 @@ Source: [zip.h:569](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `const char *` | zip archive stream. |
+| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive stream. |
 | `size` | `size_t` | stream size. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode ('r', 'w', 'd'). |
-| `password` | `const char *` | the password for encryption/decryption. Pass NULL for none. |
+| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | the password for encryption/decryption. Pass NULL for none. |
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * stream , size_t size , int level , char mode , const char * password )
@@ -1589,10 +1591,10 @@ Opens zip archive stream into memory with a password.
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape:**
+**Call shape [`zip_stream_open_with_password`](../archive.lm2#L483):**
 
 ```lm2
-archive\kuba_zip\zip_stream_open_with_password(stream := input_stream; size := input_size; level := input_level; mode := input_mode; password := input_password)
+archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,13 +1607,13 @@ Source: [zip.h:587](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `const char *` | zip archive stream. |
+| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive stream. |
 | `size` | `size_t` | stream size.* |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'd': deletes entries from an existing archive. The caller retains ownership of the stream buffer. Use zip_stream_copy() to obtain the modified archive. |
-| `errnum` | `int *` | 0 on success, negative number (< 0) on error. |
+| `errnum` | `@int` | 0 on success, negative number (< 0) on error. |
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream , size_t size , int level , char mode , int * errnum )
@@ -1621,10 +1623,10 @@ Opens zip archive stream into memory. The function additionally returns @param e
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape:**
+**Call shape [`zip_stream_openwitherror`](../archive.lm2#L525):**
 
 ```lm2
-archive\kuba_zip\zip_stream_openwitherror(stream := input_stream; size := input_size; level := input_level; mode := input_mode; errnum := input_errnum)
+archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,7 +1639,7 @@ Source: [zip.h:602](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `errnum` | `int` | error number |
 
@@ -1670,10 +1672,10 @@ for (i = file_start; i < argc; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape:**
+**Call shape [`zip_strerror`](../archive.lm2#L333):**
 
 ```lm2
-archive\kuba_zip\zip_strerror(errnum := input_errnum)
+archive\kuba_zip\zip_strerror(input_errnum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

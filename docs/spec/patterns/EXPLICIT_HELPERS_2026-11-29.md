@@ -10,7 +10,7 @@
 сохраняет предложенную пользователем организацию методов:
 `Trampoline`, `lib\f`, `evenStep`, `oddStep`, `Example`.
 После последнего уточнения связывания `lib` объявляет `x`, `n` и `next`;
-шаги вызывают `lib\f(1; n; @oddStep)` и `lib\f(0; n; @evenStep)`.
+шаги вызывают `lib\f(1, n, @oddStep)` и `lib\f(0, n, @evenStep)`.
 Отдельные caller-local `x` и `next` только ради передачи больше не нужны.
 
 В LMX общие методы естественно располагаются в контексте их применения.
@@ -28,7 +28,7 @@
 и [P24](examples/perl_comparison/P24_comparision.md) обнаружен тот же
 временный `x`, созданный только для передачи номера события в общий helper.
 В обоих стилях общие методы собраны в `Trace\lib` с явными входами `x` и
-`failureMode`: acquire вызывает `lib\code(1; 2)`, action — `lib\code(2; 1)`,
+`failureMode`: acquire вызывает `lib\code(1 2)`, action — `lib\code(2 1)`,
 release — `lib\eval(3)`. Запись журнала внутри `code` также получает `x`
 явно; обращение к общему состоянию записано как `Trace\events`.
 

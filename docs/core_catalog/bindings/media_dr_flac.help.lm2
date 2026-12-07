@@ -54,7 +54,7 @@ C99Help_media_dr_flac:
             c.drflac_uint64: pcmFrameIndex
             return: c.drflac_bool32
             run:
-                return: audio\drflac_seek_to_pcm_frame(pFlac := pFlac; pcmFrameIndex := pcmFrameIndex)
+                return: audio\drflac_seek_to_pcm_frame(pFlac pcmFrameIndex)
     ---
     Tests:
         []char: file "media_dr_flac.help.lm2"
@@ -78,10 +78,10 @@ C99Help_media_dr_flac:
                 @C99Help_media_dr_flac\Contracts\ObserveCurrentFrame: savedCurrentFrame observeCurrentFrame
                 @c.drflac: input00_00 pFlac
                 c.drflac_uint64: input00_01 pcmFrameIndex
-                c.drflac_bool32: actual00 C99Help_media_dr_flac\Examples\usage\run(pFlac := input00_00; pcmFrameIndex := input00_01)
+                c.drflac_bool32: actual00 C99Help_media_dr_flac\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
-                u64: observed0CurrentFrame savedCurrentFrame(input0 := input00_00; input1 := input00_01; nativeResult := actual00)
+                u64: observed0CurrentFrame savedCurrentFrame(input00_00 input00_01 actual00)
                 if: observed0CurrentFrame != (0)
                     return: 0
                 return: 1

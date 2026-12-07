@@ -64,7 +64,7 @@ C99Help_text_paths_cwalk:
             size_t: buffer_size
             return: size_t
             run:
-                return: os\path\cwk_path_normalize(path := path; buffer := buffer; buffer_size := buffer_size)
+                return: os\path\cwk_path_normalize(path buffer buffer_size)
     ---
     Tests:
         []char: file "text_paths_cwalk.help.lm2"
@@ -90,10 +90,10 @@ C99Help_text_paths_cwalk:
                 c.lmx_text_paths_cwalk_readonly_char_32b77d4d53: input00_00 path
                 @char: input00_01 buffer
                 size_t: input00_02 buffer_size
-                size_t: actual00 C99Help_text_paths_cwalk\Examples\usage\run(path := input00_00; buffer := input00_01; buffer_size := input00_02)
+                size_t: actual00 C99Help_text_paths_cwalk\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (4)
                     return: 0
-                []u8: observed0Buffer savedBuffer(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                []u8: observed0Buffer savedBuffer(input00_00 input00_01 input00_02 actual00)
                 if: length(observed0Buffer) != 5
                     return: 0
                 if: observed0Buffer[0] != 47

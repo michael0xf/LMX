@@ -44,10 +44,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте указанное изображение в растр format ABGR. По умолчанию используйте нижнее левое начало координат для растра.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L71781):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAImage(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -60,10 +60,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте указанное изображение в растр format ABGR с учетом указанной ориентации.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L71819):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAImageOriented(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,10 +76,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте все данные из файла и преобразуйте их в форму RGBA. Если это последняя полоса, то она будет содержать только ту часть полосы, которая фактически находится в пространстве изображения. Результат организован снизу вверх.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L72002):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAStrip(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -90,10 +90,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L72018)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L72018):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAStripExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; stop_on_error := input_stop_on_error)
+  image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,10 +106,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте данные из файла целиком и преобразуйте их в форму RGBA. Возвращенные данные RGBA организованы снизу вверх по плитке и могут включать обнуленные области, если плитка выходит за пределы изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L71762):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBATile(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L71798)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L71798):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBATileExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; stop_on_error := input_stop_on_error)
+  image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,10 +147,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает ненулевое значение, если файл организован в виде плиток; ноль, если они организованы в виде полос.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L72619):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsTiled(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsTiled(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте фрагмент данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L71925):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEncodedTile(tif := input_tif; tile := input_tile; buf := input_buf; size := input_size)
+  image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте фрагмент данных из файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L71934):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRawTile(tif := input_tif; tile := input_tile; buf := input_buf; size := input_size)
+  image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Прочитайте и распакуйте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L72185):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadTile(tif := input_tif; buf := input_buf; x := input_x; y := input_y; z := input_z; s := input_s)
+  image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -222,10 +222,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте полосу данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L71875):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEncodedStrip(tif := input_tif; strip := input_strip; buf := input_buf; size := input_size)
+  image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,10 +238,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Прочитайте полосу данных из файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L71884):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRawStrip(tif := input_tif; strip := input_strip; buf := input_buf; size := input_size)
+  image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,10 +266,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает pointer на method чтения файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L72415):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetReadProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetReadProc(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -280,10 +280,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72680)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72680):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRasterScanlineSize(tif := input_tif)
+  image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,10 +296,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает количество byte, необходимое для хранения полной декодированной и упакованной растровой строки (в отличие от размера ввода-вывода, возвращаемого TIFFScanlineSize, который может быть меньше, если данные хранятся в отдельных плоскостях).
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L72726):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRasterScanlineSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,10 +312,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Настройте buffer необработанных данных для подготовки к чтению полосы необработанных данных. Если buffer указан как ноль, то библиотека выделяет buffer соответствующего размера. В противном случае клиент должен гарантировать, что buffer достаточно велик для хранения любой отдельной полосы необработанных данных.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L72132):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadBufferSetup(tif := input_tif; bp := input_bp; size := input_size)
+  image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -328,10 +328,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Используйте предоставленный input buffer (inbuf, insize) и распакуйте его в (outbuf, outsize). Эта function заменяет использование TIFFReadEncodedStrip()/TIFFReadEncodedTile(), когда пользователь может предоставить buffer для входных данных, например, когда он хочет избежать чтения libtiff значений offset/счета строк из array [Strip|Tile][Offsets/ByteCounts]. Содержимое inbuf должно быть доступно для записи (если требуется перестановка bit). Возвращает 1 в случае успеха, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L71985):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadFromUserBuffer(tif := input_tif; strile := input_strile; inbuf := input_inbuf; insize := input_insize; outbuf := input_outbuf; outsize := input_outsize)
+  image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -342,10 +342,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L72156)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L72156):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadScanline(tif := input_tif; buf := input_buf; row := input_row; sample := input_sample)
+  image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -369,10 +369,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте пользовательский каталог по произвольному offset. Код очень похож на TIFFReadDirectory().
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71563):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadCustomDirectory(tif := input_tif; diroff := input_diroff; infoarray := input_infoarray)
+  image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,10 +385,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Считайте следующий каталог TIFF из файла и преобразуйте его во внутренний format. Читаем каталоги последовательно.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L72776):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadDirectory(tif := input_tif)
+  image\tiff\libtiff\TIFFReadDirectory(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,10 +401,10 @@ TIFF можно читать построчно, полосами или пли�
 
   EXIF — это важный частный случай пользовательского IFD, поэтому у нас есть специальная function для его чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L71529):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEXIFDirectory(tif := input_tif; diroff := input_diroff)
+  image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -417,10 +417,10 @@ TIFF можно читать построчно, полосами или пли�
 
   --: EXIF-GPS Чтение пользовательского каталога как еще один частный случай пользовательского IFD.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L71536):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadGPSDirectory(tif := input_tif; diroff := input_diroff)
+  image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,10 +441,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\uv_decode`](../../docs/core_catalog/bindings/image.lm2#L72316)
 
-  **Форма вызова:**
+  **Форма вызова [`uv_decode`](../../docs/core_catalog/bindings/image.lm2#L72316):**
 
   ```lm2
-  image\tiff\libtiff\uv_decode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -473,10 +473,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Закодируйте предоставленные данные и запишите их в указанную плитку. Должно быть место для данных. function ограничивает отдельные записи в плитку размером плитки, но не проверяет (и не может) проверить, что множественные записи в одну и ту же плитку не записывают больше данных, чем размер плитки.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L71952):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteEncodedTile(tif := input_tif; tile := input_tile; data := input_data; cc := input_cc)
+  image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,10 +489,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Запишите предоставленные данные в указанную полосу. Должно быть место для данных; мы не проверяем, перекрываются ли полосы!
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L71962):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteRawTile(tif := input_tif; tile := input_tile; data := input_data; cc := input_cc)
+  image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,10 +505,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Запишите и сжимайте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L72196):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteTile(tif := input_tif; buf := input_buf; x := input_x; y := input_y; z := input_z; s := input_s)
+  image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,10 +532,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Закодируйте предоставленные данные и запишите их в указанную полосу.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L71900):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteEncodedStrip(tif := input_tif; strip := input_strip; data := input_data; cc := input_cc)
+  image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,10 +548,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Запишите предоставленные данные в указанную полосу.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L71909):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteRawStrip(tif := input_tif; strip := input_strip; data := input_data; cc := input_cc)
+  image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,10 +575,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает pointer на method записи файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L72421):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetWriteProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -591,10 +591,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Настройте buffer необработанных данных, используемый для кодирования.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L72140):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteBufferSetup(tif := input_tif; bp := input_bp; size := input_size)
+  image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -605,10 +605,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L72164)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L72164):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteScanline(tif := input_tif; buf := input_buf; row := input_row; sample := input_sample)
+  image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,10 +631,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Аналогично TIFFWriteDirectory(), но если каталог уже был записан один раз, он перемещается в конец файла, если его размер изменился. Обратите внимание, что это приведет к потере ранее использованного пространства каталога.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L72639):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRewriteDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,10 +645,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L72237)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L72237):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteCustomDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -661,10 +661,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Записать содержимое текущего каталога в указанный файл. Эта процедура не обрабатывает перезапись каталога с измененной дополнительной памятью.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L72651):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -688,10 +688,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Библиотека TIFF.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L72763):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFlush(tif := input_tif)
+  image\tiff\libtiff\TIFFFlush(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -704,10 +704,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Сбросить буферизованные данные в файл.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L72769):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFlushData(tif := input_tif)
+  image\tiff\libtiff\TIFFFlushData(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,10 +720,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Установите текущее offset записи. Это следует использовать только для установки offset к известному предыдущему местоположению (очень осторожно) или к 0, чтобы следующая запись добавлялась в конец файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L71548):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWriteOffset(tif := input_tif; off := input_off)
+  image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -736,10 +736,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Убедитесь, что файл доступен для записи и что информация о каталоге настроена правильно. При выполнении последнего мы также "freeze" состояние каталога, чтобы важная информация не менялась.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L72102):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteCheck(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,10 +760,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\uv_encode`](../../docs/core_catalog/bindings/image.lm2#L71170)
 
-  **Форма вызова:**
+  **Форма вызова [`uv_encode`](../../docs/core_catalog/bindings/image.lm2#L71170):**
 
   ```lm2
-  image\tiff\libtiff\uv_encode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -798,10 +798,10 @@ TIFF можно читать построчно, полосами или пли�
 
   * Это обеспечивает доступ для чтения/записи к TIFFTagMethods в structure TIFF * для кода приложения без предоставления доступа к частной * structure TIFF.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L72662):**
 
   ```lm2
-  image\tiff\libtiff\TIFFAccessTagMethods(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,10 +812,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L70911)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L70911):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldDataType(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldDataType(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,10 +826,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L70938)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L70938):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldIsAnonymous(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,10 +840,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L70920)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L70920):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldName(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldName(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -854,10 +854,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L70943)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L70943):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldPassCount(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -870,10 +870,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает размер parameter count функций TIFFSetField() и TIFFGetField(), а также, если это необходимо: 0=none, 2=uint16_t, 4=uint32_t
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L70955):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldSetGetCountSize(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,10 +886,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает размер внутренней памяти TIFFSetGetFieldType в byte. TIFFSetField() и TIFFGetField() должны предоставить соответствующий parameter. Заменяет внутренние function _TIFFDataSize() и _TIFFSetGetFieldSize() на доступную теперь внешнюю function TIFFFieldSetGetSize().
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L70963):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldSetGetSize(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,10 +900,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L70929)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L70929):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldTag(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldTag(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,10 +914,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L71459)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L71459):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWithName(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -928,10 +928,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L71575)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L71575):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWithTag(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -942,10 +942,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L71692)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L71692):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFindField(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -956,7 +956,7 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFGetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFGetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L388)
 
@@ -964,7 +964,7 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFGetFieldDefaulted`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFGetFieldDefaulted`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L390)
 
@@ -974,10 +974,10 @@ TIFF можно читать построчно, полосами или пли�
 
   * Материалы, связанные с обработкой тегов и созданием пользовательских тегов.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L72589):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetTagListCount(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -988,10 +988,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L72086)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L72086):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetTagListEntry(arg1 := input_arg1; tag_index := input_tag_index)
+  image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,10 +1002,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L71447)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L71447):**
 
   ```lm2
-  image\tiff\libtiff\TIFFMergeFieldInfo(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1018,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Должно ли выдаваться предупреждение при обнаружении неизвестного тега. По умолчанию — FALSE, поскольку libtiff 4.7.1.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L71341):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(opts := input_opts; warn_about_unknown_tags := input_warn_about_unknown_tags)
+  image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,7 +1032,7 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFSetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L453)
 
@@ -1040,10 +1040,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L70901)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L70901):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetTagExtender(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1056,10 +1056,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Очистите содержимое field во внутренней structure.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L71587):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnsetField(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1072,10 +1072,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Как TIFFGetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L71850):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVGetField(tif := input_tif; tag := input_tag; ap := input_ap)
+  image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1088,10 +1088,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Аналогично TIFFGetField, но возвращает любое значение по умолчанию, если тег отсутствует в каталоге.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L71858):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVGetFieldDefaulted(tif := input_tif; tag := input_tag; ap := input_ap)
+  image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1104,10 +1104,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Подобно TIFFSetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L71835):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVSetField(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1118,10 +1118,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L70948)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L70948):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldReadCount(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1132,10 +1132,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L70968)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L70968):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWriteCount(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,10 +1162,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Подобно TIFFWriteDirectory(), записывает каталог, но оставляет все structure данных в memory, чтобы их можно было записать снова. Это сделает частично записанный файл TIFF доступным для чтения до его успешного завершения/закрытия.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L72537):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCheckpointDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1176,10 +1176,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71433)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71433):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateCustomDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1192,10 +1192,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Настройка нового каталога. Должны ли мы автоматически вызывать TIFFWriteDirectory(), если текущий грязный?
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L72543):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1206,10 +1206,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L72548)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L72548):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateEXIFDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1222,10 +1222,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Создает каталог EXIF GPS custom.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L72554):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateGPSDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1238,10 +1238,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает offset файла текущего каталога.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L72525):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentDirOffset(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1254,10 +1254,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает index текущего каталога.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L72471):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1270,10 +1270,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Освободите storage, связанное с каталогом.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L72671):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFreeDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1286,10 +1286,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L71655):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileOffset(tif := input_tif; strile := input_strile)
+  image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1302,10 +1302,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L72041):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileOffsetWithErr(tif := input_tif; strile := input_strile; pbErr := input_pbErr)
+  image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1318,10 +1318,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает указание того, находимся ли мы в последнем каталоге файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L72631):**
 
   ```lm2
-  image\tiff\libtiff\TIFFLastDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFLastDirectory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1334,10 +1334,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Распечатайте содержимое текущего каталога в указанный файловый stream stdio.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L72210):**
 
   ```lm2
-  image\tiff\libtiff\TIFFPrintDirectory(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1350,10 +1350,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Установите n-й каталог в качестве текущего каталога. NB: Номера каталогов начинаются с 0.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L71495):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,10 +1366,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Установите текущий каталог как каталог, расположенный по указанному offset файла. Этот интерфейс используется в основном для доступа к каталогам, связанным с тегом SubIFD (например, миниатюрам изображений).
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L72055):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetSubDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,10 +1382,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Отсоедините указанный каталог от цепочки каталогов. Примечание. Первый каталог начинается с номера dirn=1. Это отличается от TIFFSetDirectory(), где первый каталог начинается с нуля.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L71503):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnlinkDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1408,10 +1408,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Это расширенная function записи, которую необходимо использовать в определенной последовательности и обычно вместе с TIFFForceStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — изменить расположение array [Strip/Tile][Offsets/ByteCounts] в файле. Точнее, при вызове TIFFWriteCheck() записи тегов для этих array будут записаны с type = count = offset = 0 в качестве временного значения.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L72563):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDeferStrileArrayWriting(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1424,10 +1424,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Это расширенная function записи, которую необходимо использовать в определенной последовательности и вместе с TIFFDeferStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — принудительно записать array [Strip/Tile][Offsets/ByteCounts] в конец файла, когда они еще не были перезаписаны.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L72577):**
 
   ```lm2
-  image\tiff\libtiff\TIFFForceStrileArrayWriting(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1440,10 +1440,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L71648):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileByteCount(tif := input_tif; strile := input_strile)
+  image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1456,10 +1456,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L72033):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileByteCountWithErr(tif := input_tif; strile := input_strile; pbErr := input_pbErr)
+  image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1487,10 +1487,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Проверьте координату (x,y,z,s) по границам изображения.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L71744):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCheckTile(tif := input_tif; x := input_x; y := input_y; z := input_z; s := input_s)
+  image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1503,10 +1503,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите, в какой полосе находится значение (строка, выборка).
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L71707):**
 
   ```lm2
-  image\tiff\libtiff\TIFFComputeStrip(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1519,10 +1519,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите, в какой плитке находится значение (x,y,z,s).
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L71726):**
 
   ```lm2
-  image\tiff\libtiff\TIFFComputeTile(tif := input_tif; x := input_x; y := input_y; z := input_z; s := input_s)
+  image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1535,10 +1535,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает текущую строку, читаемую/записываемую.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L72497):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentRow(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCurrentRow(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1551,10 +1551,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвратная токовая полоса.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L72503):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentStrip(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1567,10 +1567,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вернуть текущую плитку.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L72710):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentTile(tif := input_tif)
+  image\tiff\libtiff\TIFFCurrentTile(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1583,10 +1583,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите размер полосы по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то размер полосы выбираем согласно определенной эвристике.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L71636):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDefaultStripSize(tif := input_tif; request := input_request)
+  image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1599,10 +1599,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите размер плитки по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то мы выбираем размер согласно определенной эвристике.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L72225):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDefaultTileSize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1615,10 +1615,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает pointer на method запроса размера файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L72441):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetSizeProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1631,10 +1631,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Подсчитайте количество каталогов в файле.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L72477):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfDirectories(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1647,10 +1647,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите, сколько полосок в изображении.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L72509):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfStrips(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1663,10 +1663,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите, сколько плиток в изображении.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L72515):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfTiles(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1677,10 +1677,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L71666)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L71666):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRawStripSize(tif := input_tif; strip := input_strip)
+  image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1693,10 +1693,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите # byte в необработанной полосе.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L71678):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRawStripSize64(tif := input_tif; strip := input_strip)
+  image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,10 +1707,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72685)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72685):**
 
   ```lm2
-  image\tiff\libtiff\TIFFScanlineSize(tif := input_tif)
+  image\tiff\libtiff\TIFFScanlineSize(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1723,10 +1723,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Возвращает количество byte для чтения/записи при вызове одной из процедур ввода-вывода, ориентированных на строку сканирования. Обратите внимание, что это число может быть 1/выборок на пиксель, если данные хранятся в виде отдельных плоскостей. ScanlineSize в случае YCbCrSubsampling определяется как размер полосы, разделенный на высоту полосы, т. е. размер пакета вертикальных строк подвыборки, разделенный на вертикальную подвыборку. Таким образом, это должно иметь смысл при умножении на кратное значение вертикальной подвыборки.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L72735):**
 
   ```lm2
-  image\tiff\libtiff\TIFFScanlineSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFScanlineSize64(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1737,10 +1737,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L72644)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L72644):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetupStrips(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetupStrips(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1751,10 +1751,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L72690)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L72690):**
 
   ```lm2
-  image\tiff\libtiff\TIFFStripSize(tif := input_tif)
+  image\tiff\libtiff\TIFFStripSize(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1767,10 +1767,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите # byte в полосе (выровненной по строкам).
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L72741):**
 
   ```lm2
-  image\tiff\libtiff\TIFFStripSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFStripSize64(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1781,10 +1781,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L72695)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L72695):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileRowSize(tif := input_tif)
+  image\tiff\libtiff\TIFFTileRowSize(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1797,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите # byte в каждой строке плитки.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L72747):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileRowSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFTileRowSize64(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1811,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L72700)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L72700):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileSize(tif := input_tif)
+  image\tiff\libtiff\TIFFTileSize(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1827,10 +1827,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите # byte в плитке, выровненной по строкам.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L72753):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFTileSize64(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1841,10 +1841,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L71598)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L71598):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVStripSize(tif := input_tif; nrows := input_nrows)
+  image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1857,10 +1857,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите # byte в полосе переменной высоты с выравниванием по строкам.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L71616):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVStripSize64(tif := input_tif; nrows := input_nrows)
+  image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1871,10 +1871,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L71604)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L71604):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVTileSize(tif := input_tif; nrows := input_nrows)
+  image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1887,10 +1887,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Вычислите # byte в плитке переменной длины с выравниванием по строкам.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L71623):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVTileSize64(tif := input_tif; nrows := input_nrows)
+  image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1924,10 +1924,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Выделите structure состояний преобразования и создайте таблицы look_up для преобразований Yr,Yb,Yg <=> r,g,b.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L71233):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCIELabToRGBInit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1940,10 +1940,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Преобразование значения цвета из пространства CIE L*a*b* 1976 в CIE XYZ..
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L71255):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCIELabToXYZ(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1954,10 +1954,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L71357)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L71357):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageBegin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1968,10 +1968,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L72820)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L72820):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageEnd(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1982,10 +1982,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L71373)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L71373):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageGet(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1996,10 +1996,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L71421)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L71421):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageOK(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2010,10 +2010,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L72281)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L72281):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReverseBits(cp := input_cp; n := input_n)
+  image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2024,10 +2024,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L72302)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L72302):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfDouble(dp := input_dp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2038,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L72327)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L72327):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfFloat(fp := input_fp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2052,10 +2052,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L72259)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L72259):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfLong(lp := input_lp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2066,10 +2066,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L72270)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L72270):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfLong8(lp := input_lp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2080,10 +2080,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L72248)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L72248):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfShort(wp := input_wp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2094,10 +2094,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L72291)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L72291):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfTriples(tp := input_tp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2108,10 +2108,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L72857)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L72857):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabDouble(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabDouble(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2122,10 +2122,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L72866)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L72866):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabFloat(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabFloat(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2136,10 +2136,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L72839)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L72839):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabLong(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabLong(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2150,10 +2150,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L72848)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L72848):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabLong8(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabLong8(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2166,10 +2166,10 @@ TIFF можно читать построчно, полосами или пли�
 
   TIFF Поддержка замены bit и byte библиотеки.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L72830):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabShort(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabShort(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2182,10 +2182,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Преобразуйте значение цвета из пространства XYZ в RGB.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L71277):**
 
   ```lm2
-  image\tiff\libtiff\TIFFXYZToRGB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2198,10 +2198,10 @@ TIFF можно читать построчно, полосами или пли�
 
   Инициализируйте таблицы преобразования YCbCr->RGB. Преобразование производится согласно спецификации 6.0:
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L71409):**
 
   ```lm2
-  image\tiff\libtiff\TIFFYCbCrToRGBInit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2212,10 +2212,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L71394)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L71394):**
 
   ```lm2
-  image\tiff\libtiff\TIFFYCbCrtoRGB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2226,10 +2226,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L72356)
 
-  **Форма вызова:**
+  **Форма вызова [`XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L72356):**
 
   ```lm2
-  image\tiff\libtiff\XYZtoRGB24(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2240,10 +2240,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L71182)
 
-  **Форма вызова:**
+  **Форма вызова [`LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L71182):**
 
   ```lm2
-  image\tiff\libtiff\LogL10fromY(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2262,16 +2262,24 @@ TIFF можно читать построчно, полосами или пли�
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L71021):**
+
+  ```lm2
+  image\tiff\libtiff\LogL10toY(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tiffio.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_a5bc24f63861b7ce).
 
 - [`image\tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L71188)
 
-  **Форма вызова:**
+  **Форма вызова [`LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L71188):**
 
   ```lm2
-  image\tiff\libtiff\LogL16fromY(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2282,10 +2290,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L71026)
 
-  **Форма вызова:**
+  **Форма вызова [`LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L71026):**
 
   ```lm2
-  image\tiff\libtiff\LogL16toY(arg1 := input_arg1)
+  image\tiff\libtiff\LogL16toY(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2296,10 +2304,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72339)
 
-  **Форма вызова:**
+  **Форма вызова [`LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72339):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv24fromXYZ(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2310,10 +2318,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71150)
 
-  **Форма вызова:**
+  **Форма вызова [`LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71150):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv24toXYZ(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2324,10 +2332,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72345)
 
-  **Форма вызова:**
+  **Форма вызова [`LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72345):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv32fromXYZ(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2338,10 +2346,10 @@ TIFF можно читать построчно, полосами или пли�
 
 - [`image\tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71156)
 
-  **Форма вызова:**
+  **Форма вызова [`LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71156):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv32toXYZ(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2361,7 +2369,7 @@ Examples:
         int: arg1 0
         return: double
         run:
-            return: image\tiff\LogL10toY(arg1 := arg1)
+            return: image\tiff\LogL10toY(arg1)
 ```
 
 С этими начальными значениями вызов в CODE:
@@ -2411,10 +2419,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Вспомогательная function для освобождения structure TIFF. Данная structure будет полностью освобождена, поэтому вам следует сохранить handle открытого файла и pointer на процедуру закрытия во внешних переменных перед вызовом _TIFFCleanup(), если они вам понадобятся для закрытия файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L72787):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCleanup(tif := input_tif)
+  image\tiff\libtiff\TIFFCleanup(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2425,10 +2433,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L71054)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L71054):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientOpen(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10)
+  image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2439,10 +2447,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71084)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71084):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientOpenExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; opts := input_opts)
+  image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2455,10 +2463,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Вернуть клиентские данные открытого файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L72487):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientdata(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFClientdata(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2471,10 +2479,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Закройте ранее открытый файл TIFF.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L72793):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClose(tif := input_tif)
+  image\tiff\libtiff\TIFFClose(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2485,10 +2493,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L71202)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L71202):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFdOpen(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2499,10 +2507,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71218)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71218):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFdOpenExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; opts := input_opts)
+  image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2515,10 +2523,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Вернуть имя открытого файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L72461):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFileName(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFileName(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2531,10 +2539,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращает descriptor ввода-вывода открытого файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L72569):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFileno(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFileno(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2545,10 +2553,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L71482)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L71482):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetClientInfo(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2561,10 +2569,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращает pointer на method закрытия файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L72395):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetCloseProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2577,10 +2585,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Вернитесь в режим чтения/записи.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L72583):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMode(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetMode(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2593,10 +2601,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Откройте файл TIFF для чтения/записи.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L70981):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpen(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2607,10 +2615,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71098)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71098):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenExt(arg1 := input_arg1; arg2 := input_arg2; opts := input_opts)
+  image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2621,7 +2629,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L72384)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L72384):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsAlloc()
@@ -2635,10 +2643,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L72811)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L72811):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsFree(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2649,10 +2657,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71290)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71290):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(opts := input_opts; handler := input_handler; errorhandler_user_data := input_errorhandler_user_data)
+  image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2665,10 +2673,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Определите ограничение в byte для совокупного выделения memory, выполняемого libtiff для данного handle TIFF. Если для max_cumulated_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxSingleMemAlloc() не будут применяться.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L71316):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(opts := input_opts; max_cumulated_mem_alloc := input_max_cumulated_mem_alloc)
+  image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2681,10 +2689,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Определите ограничение в byte для одного memory allocation, выполняемого libtiff. Если для max_single_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxCumulatedMemAlloc() применяться не будут.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L71329):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(opts := input_opts; max_single_mem_alloc := input_max_single_mem_alloc)
+  image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2695,10 +2703,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71302)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71302):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(opts := input_opts; handler := input_handler; warnhandler_user_data := input_warnhandler_user_data)
+  image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2711,10 +2719,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Откройте файл TIFF с именем файла в Юникоде для чтения/записи.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L71111):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenW(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2725,10 +2733,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L71125)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L71125):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenWExt(arg1 := input_arg1; arg2 := input_arg2; opts := input_opts)
+  image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2739,10 +2747,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L72115)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L72115):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetClientInfo(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2755,10 +2763,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Установите клиентские данные открытого файла и верните предыдущее значение.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L71516):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetClientdata(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2771,10 +2779,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Установите имя файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L71471):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetFileName(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2787,10 +2795,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Установите descriptor ввода-вывода открытого файла и верните предыдущее значение.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L72068):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetFileno(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2803,10 +2811,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Вернитесь в режим чтения/записи.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L72075):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetMode(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2830,7 +2838,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFError`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e592f8646a758913)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L498)
 
@@ -2838,7 +2846,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFErrorExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFErrorExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L500)
 
@@ -2846,7 +2854,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFErrorExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFErrorExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L513)
 
@@ -2854,10 +2862,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L70991)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L70991):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFindCODEC(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFindCODEC(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2872,7 +2880,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   **Результат:** возвращает array record TIFFCodec (последняя record должна быть NULL) или NULL, если function не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L72376):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetConfiguredCODECs()
@@ -2886,7 +2894,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L72365)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L72365):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetVersion()
@@ -2904,10 +2912,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   **Результат:** возвращает 1, если кодек настроен и работает. В противном случае будет возвращен 0.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L71002):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsCODECConfigured(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2918,10 +2926,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L71139)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L71139):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRegisterCODEC(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2932,10 +2940,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L70871)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L70871):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetErrorHandler(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2946,10 +2954,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70886)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70886):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetErrorHandlerExt(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2960,10 +2968,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L70876)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L70876):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWarningHandler(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2974,10 +2982,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70891)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70891):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWarningHandlerExt(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2988,10 +2996,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L72802)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L72802):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnRegisterCODEC(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3002,7 +3010,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFWarning`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFWarning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L502)
 
@@ -3010,7 +3018,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFWarningExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFWarningExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L504)
 
@@ -3018,7 +3026,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFWarningExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `TIFFWarningExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L511)
 
@@ -3039,10 +3047,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   таблица ширины datatype тегов в файле TIFF.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L70861):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDataWidth(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFDataWidth(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3053,10 +3061,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L71012)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L71012):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetBitRevTable(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3067,10 +3075,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 - [`image\tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L72719)
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L72719):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMaxCompressionRatio(tif := input_tif)
+  image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3083,10 +3091,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращает ненулевое значение, если данный файл был записан в порядке обратного байта.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L72595):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsBigEndian(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3099,10 +3107,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращает ненулевое значение, если данный файл имеет стиль BigTIFF.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L72601):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsBigTIFF(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3115,10 +3123,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращайте ненулевое значение, если в файле есть данные с перестановкой byte.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L72607):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsByteSwapped(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3131,10 +3139,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращает ненулевое значение, если данные возвращаются в порядке bit от MSB до LSB.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L72613):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsMSB2LSB(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3147,10 +3155,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращайте ненулевое значение, если данные возвращаются с повышенной выборкой.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L72625):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsUpSampled(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3172,10 +3180,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращает pointer на method отображения memory.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L72405):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMapFileProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3188,10 +3196,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращает pointer на method поиска файла.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L72431):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetSeekProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3204,10 +3212,10 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   Возвращает pointer на method разображения memory.
 
-  **Форма вызова:**
+  **Форма вызова [`TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L72451):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetUnmapFileProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -4,14 +4,16 @@ Pinned source version: `snapshot b7271d046214`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_ceb94e7caef29233"></a>
 ## `MP_ALLOC`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Z` | `mp_int` | Parameter of the source C declaration. |
+| `Z` | `c.mp_int` | — |
 
 ```c
 static inline mp_size MP_ALLOC ( mp_int Z )
@@ -19,10 +21,10 @@ static inline mp_size MP_ALLOC ( mp_int Z )
 
 **Native result:** `mp_size`.
 
-**Call shape:**
+**Call shape [`MP_ALLOC`](../number.lm2#L30):**
 
 ```lm2
-number\bigint\imath\MP_ALLOC(Z := input_Z)
+number\bigint\imath\MP_ALLOC(input_Z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Q` | `mp_rat` | Parameter of the source C declaration. |
+| `Q` | `c.mp_rat` | — |
 
 ```c
 static inline mp_int MP_DENOM_P ( mp_rat Q )
@@ -49,10 +51,10 @@ Return a pointer to the denominator.
 
 **Native result:** `mp_int`.
 
-**Call shape:**
+**Call shape [`MP_DENOM_P`](../number.lm2#L390):**
 
 ```lm2
-number\bigint\imath\MP_DENOM_P(Q := input_Q)
+number\bigint\imath\MP_DENOM_P(input_Q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,9 +67,9 @@ Source: [imrat.h:46](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Z` | `mp_int` | Parameter of the source C declaration. |
+| `Z` | `c.mp_int` | — |
 
 ```c
 static inline mp_digit * MP_DIGITS ( mp_int Z )
@@ -75,10 +77,10 @@ static inline mp_digit * MP_DIGITS ( mp_int Z )
 
 **Native result:** `mp_digit *`.
 
-**Call shape:**
+**Call shape [`MP_DIGITS`](../number.lm2#L44):**
 
 ```lm2
-number\bigint\imath\MP_DIGITS(Z := input_Z)
+number\bigint\imath\MP_DIGITS(input_Z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,9 +95,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Q` | `mp_rat` | Parameter of the source C declaration. |
+| `Q` | `c.mp_rat` | — |
 
 ```c
 static inline mp_int MP_NUMER_P ( mp_rat Q )
@@ -105,10 +107,10 @@ Return a pointer to the numerator.
 
 **Native result:** `mp_int`.
 
-**Call shape:**
+**Call shape [`MP_NUMER_P`](../number.lm2#L396):**
 
 ```lm2
-number\bigint\imath\MP_NUMER_P(Q := input_Q)
+number\bigint\imath\MP_NUMER_P(input_Q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,9 +123,9 @@ Source: [imrat.h:43](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Z` | `mp_int` | Parameter of the source C declaration. |
+| `Z` | `c.mp_int` | — |
 
 ```c
 static inline mp_sign MP_SIGN ( mp_int Z )
@@ -131,10 +133,10 @@ static inline mp_sign MP_SIGN ( mp_int Z )
 
 **Native result:** `mp_sign`.
 
-**Call shape:**
+**Call shape [`MP_SIGN`](../number.lm2#L21):**
 
 ```lm2
-number\bigint\imath\MP_SIGN(Z := input_Z)
+number\bigint\imath\MP_SIGN(input_Z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,9 +151,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `Z` | `mp_int` | Parameter of the source C declaration. |
+| `Z` | `c.mp_int` | — |
 
 ```c
 static inline mp_size MP_USED ( mp_int Z )
@@ -159,10 +161,10 @@ static inline mp_size MP_USED ( mp_int Z )
 
 **Native result:** `mp_size`.
 
-**Call shape:**
+**Call shape [`MP_USED`](../number.lm2#L35):**
 
 ```lm2
-number\bigint\imath\MP_USED(Z := input_Z)
+number\bigint\imath\MP_USED(input_Z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,9 +179,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `mp_result` | Parameter of the source C declaration. |
+| `res` | `c.mp_result` | — |
 
 ```c
 const char * mp_error_string ( mp_result res )
@@ -189,10 +191,10 @@ Returns a pointer to a brief, human-readable, zero-terminated string describing 
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`mp_error_string`](../number.lm2#L597):**
 
 ```lm2
-number\bigint\imath\mp_error_string(res := input_res)
+number\bigint\imath\mp_error_string(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,10 +207,10 @@ Source: [imath.h:414](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_abs ( mp_int a , mp_int c )
@@ -218,10 +220,10 @@ Sets `c` to the absolute value of `a`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_abs`](../number.lm2#L202):**
 
 ```lm2
-number\bigint\imath\mp_int_abs(a := input_a; c := input_c)
+number\bigint\imath\mp_int_abs(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,11 +236,11 @@ Source: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )
@@ -248,10 +250,10 @@ Sets `c` to the sum of `a` and `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_add`](../number.lm2#L97):**
 
 ```lm2
-number\bigint\imath\mp_int_add(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_add(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,11 +266,11 @@ Source: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `value` | `mp_small` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )
@@ -278,10 +280,10 @@ Sets `c` to the sum of `a` and `value`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_add_value`](../number.lm2#L822):**
 
 ```lm2
-number\bigint\imath\mp_int_add_value(a := input_a; value := input_value; c := input_c)
+number\bigint\imath\mp_int_add_value(input_a input_value input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,7 +306,7 @@ Allocates a fresh zero-valued `mpz_t` on the heap, returning NULL in case of err
 
 **Native result:** `mp_int`.
 
-**Call shape:**
+**Call shape [`mp_int_alloc`](../number.lm2#L1353):**
 
 ```lm2
 number\bigint\imath\mp_int_alloc()
@@ -320,9 +322,9 @@ Source: [imath.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_size mp_int_binary_len ( mp_int z )
@@ -332,10 +334,10 @@ Returns the number of bytes to represent `z` in 2's complement binary.
 
 **Native result:** `mp_size`.
 
-**Call shape:**
+**Call shape [`mp_int_binary_len`](../number.lm2#L329):**
 
 ```lm2
-number\bigint\imath\mp_int_binary_len(z := input_z)
+number\bigint\imath\mp_int_binary_len(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -348,9 +350,9 @@ Source: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 void mp_int_clear ( mp_int z )
@@ -360,10 +362,10 @@ Releases the storage used by `z`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_int_clear`](../number.lm2#L366):**
 
 ```lm2
-number\bigint\imath\mp_int_clear(z := input_z)
+number\bigint\imath\mp_int_clear(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -376,10 +378,10 @@ Source: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
 
 ```c
 int mp_int_compare ( mp_int a , mp_int b )
@@ -389,10 +391,10 @@ Returns the comparator of `a` and `b`.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_int_compare`](../number.lm2#L75):**
 
 ```lm2
-number\bigint\imath\mp_int_compare(a := input_a; b := input_b)
+number\bigint\imath\mp_int_compare(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,10 +407,10 @@ Source: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
 
 ```c
 int mp_int_compare_unsigned ( mp_int a , mp_int b )
@@ -418,10 +420,10 @@ Returns the comparator of the magnitudes of `a` and `b`, disregarding their sign
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_int_compare_unsigned`](../number.lm2#L83):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_unsigned(a := input_a; b := input_b)
+number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +436,10 @@ Source: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `uv` | `mp_usmall` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `uv` | `c.mp_usmall` | — |
 
 ```c
 int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )
@@ -447,10 +449,10 @@ Returns the comparator of `z` and the unsigned value `uv`.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_int_compare_uvalue`](../number.lm2#L943):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_uvalue(z := input_z; uv := input_uv)
+number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,10 +465,10 @@ Source: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `v` | `mp_small` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `v` | `c.mp_small` | — |
 
 ```c
 int mp_int_compare_value ( mp_int z , mp_small v )
@@ -476,10 +478,10 @@ Returns the comparator of `z` and the signed value `v`.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_int_compare_value`](../number.lm2#L793):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_value(z := input_z; v := input_v)
+number\bigint\imath\mp_int_compare_value(input_z input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,9 +494,9 @@ Source: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 int mp_int_compare_zero ( mp_int z )
@@ -504,10 +506,10 @@ Returns the comparator of `z` and zero.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_int_compare_zero`](../number.lm2#L351):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_zero(z := input_z)
+number\bigint\imath\mp_int_compare_zero(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,10 +522,10 @@ Source: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_copy ( mp_int a , mp_int c )
@@ -533,10 +535,10 @@ Replaces the value of `c` with a copy of the value of `a`. No new memory is allo
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_copy`](../number.lm2#L210):**
 
 ```lm2
-number\bigint\imath\mp_int_copy(a := input_a; c := input_c)
+number\bigint\imath\mp_int_copy(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,9 +551,9 @@ Source: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_size mp_int_count_bits ( mp_int z )
@@ -561,10 +563,10 @@ Returns the number of significant bits in `z`.
 
 **Native result:** `mp_size`.
 
-**Call shape:**
+**Call shape [`mp_int_count_bits`](../number.lm2#L335):**
 
 ```lm2
-number\bigint\imath\mp_int_count_bits(z := input_z)
+number\bigint\imath\mp_int_count_bits(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,9 +579,9 @@ Source: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndigits` | `mp_size` | Parameter of the source C declaration. |
+| `ndigits` | `c.mp_size` | — |
 
 ```c
 void mp_int_default_precision ( mp_size ndigits )
@@ -589,10 +591,10 @@ Sets the default number of digits allocated to an `mp_int` constructed by `mp_in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_int_default_precision`](../number.lm2#L609):**
 
 ```lm2
-number\bigint\imath\mp_int_default_precision(ndigits := input_ndigits)
+number\bigint\imath\mp_int_default_precision(input_ndigits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -605,12 +607,12 @@ Source: [imath.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `q` | `mp_int` | Parameter of the source C declaration. |
-| `r` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `q` | `c.mp_int` | — |
+| `r` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
@@ -623,10 +625,10 @@ point to the same value.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_div`](../number.lm2#L190):**
 
 ```lm2
-number\bigint\imath\mp_int_div(a := input_a; b := input_b; q := input_q; r := input_r)
+number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,12 +641,12 @@ Source: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `p2` | `mp_small` | Parameter of the source C declaration. |
-| `q` | `mp_int` | Parameter of the source C declaration. |
-| `r` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `p2` | `c.mp_small` | — |
+| `q` | `c.mp_int` | — |
+| `r` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )
@@ -654,10 +656,10 @@ Sets `q` and `r` to the quotient and remainder of `a / 2^p2`. This is a special 
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_div_pow2`](../number.lm2#L880):**
 
 ```lm2
-number\bigint\imath\mp_int_div_pow2(a := input_a; p2 := input_p2; q := input_q; r := input_r)
+number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -670,12 +672,12 @@ Source: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `value` | `mp_small` | Parameter of the source C declaration. |
-| `q` | `mp_int` | Parameter of the source C declaration. |
-| `r` | `mp_small *` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `q` | `c.mp_int` | — |
+| `r` | `@c.mp_small` | — |
 
 ```c
 mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r )
@@ -685,10 +687,10 @@ Sets `q` and `*r` to the quotient and remainder of `a / value`. Division by powe
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_div_value`](../number.lm2#L915):**
 
 ```lm2
-number\bigint\imath\mp_int_div_value(a := input_a; value := input_value; q := input_q; r := input_r)
+number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +703,10 @@ Source: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `v` | `mp_small` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `v` | `c.mp_small` | — |
 
 ```c
 bool mp_int_divisible_value ( mp_int a , mp_small v )
@@ -714,10 +716,10 @@ Reports whether `a` is divisible by `v`.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`mp_int_divisible_value`](../number.lm2#L762):**
 
 ```lm2
-number\bigint\imath\mp_int_divisible_value(a := input_a; v := input_v)
+number\bigint\imath\mp_int_divisible_value(input_a input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,13 +732,13 @@ Source: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
-| `x` | `mp_int` | Parameter of the source C declaration. |
-| `y` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
+| `x` | `c.mp_int` | — |
+| `y` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
@@ -753,10 +755,10 @@ satisfying c = ax + by.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_egcd`](../number.lm2#L156):**
 
 ```lm2
-number\bigint\imath\mp_int_egcd(a := input_a; b := input_b; c := input_c; x := input_x; y := input_y)
+number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -769,11 +771,11 @@ Source: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_small` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )
@@ -783,10 +785,10 @@ Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_expt`](../number.lm2#L852):**
 
 ```lm2
-number\bigint\imath\mp_int_expt(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_expt(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,11 +801,11 @@ Source: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )
@@ -813,10 +815,10 @@ Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE`) if 
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_expt_full`](../number.lm2#L105):**
 
 ```lm2
-number\bigint\imath\mp_int_expt_full(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,11 +831,11 @@ Source: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_small` | Parameter of the source C declaration. |
-| `b` | `mp_small` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_small` | — |
+| `b` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )
@@ -843,10 +845,10 @@ Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_expt_value`](../number.lm2#L1342):**
 
 ```lm2
-number\bigint\imath\mp_int_expt_value(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,12 +861,12 @@ Source: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `m` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )
@@ -874,10 +876,10 @@ Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`. It ret
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_exptmod`](../number.lm2#L173):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod(a := input_a; b := input_b; m := input_m; c := input_c)
+number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,12 +892,12 @@ Source: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `mp_small` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `m` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `value` | `c.mp_small` | — |
+| `b` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int c )
@@ -905,10 +907,10 @@ Sets `c` to the value of `value` raised to the `b` power, modulo `m`. It returns
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_exptmod_bvalue`](../number.lm2#L1327):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_bvalue(value := input_value; b := input_b; m := input_m; c := input_c)
+number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,12 +923,12 @@ Source: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `value` | `mp_small` | Parameter of the source C declaration. |
-| `m` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int c )
@@ -936,10 +938,10 @@ Sets `c` to the value of `a` raised to the `value` power, modulo `m`. It returns
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_exptmod_evalue`](../number.lm2#L897):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_evalue(a := input_a; value := input_value; m := input_m; c := input_c)
+number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -952,13 +954,13 @@ Source: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `m` | `mp_int` | Parameter of the source C declaration. |
-| `mu` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `mu` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp_int c )
@@ -970,10 +972,10 @@ It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_exptmod_known`](../number.lm2#L63):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_known(a := input_a; b := input_b; m := input_m; mu := input_mu; c := input_c)
+number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,9 +988,9 @@ Source: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 void mp_int_free ( mp_int z )
@@ -998,10 +1000,10 @@ Releases the storage used by `z` and also `z` itself. This should only be used f
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_int_free`](../number.lm2#L373):**
 
 ```lm2
-number\bigint\imath\mp_int_free(z := input_z)
+number\bigint\imath\mp_int_free(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,11 +1016,11 @@ Source: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
@@ -1033,10 +1035,10 @@ Binary GCD algorithm due to Josef Stein, 1961
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_gcd`](../number.lm2#L113):**
 
 ```lm2
-number\bigint\imath\mp_int_gcd(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,9 +1051,9 @@ Source: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_init ( mp_int z )
@@ -1061,10 +1063,10 @@ Initializes `z` with 1-digit precision and sets it to zero. This function cannot
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_init`](../number.lm2#L319):**
 
 ```lm2
-number\bigint\imath\mp_int_init(z := input_z)
+number\bigint\imath\mp_int_init(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,10 +1079,10 @@ Source: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `old` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `old` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_init_copy ( mp_int z , mp_int old )
@@ -1090,10 +1092,10 @@ Initializes `z` to be a copy of an already-initialized value in `old`. The new c
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_init_copy`](../number.lm2#L293):**
 
 ```lm2
-number\bigint\imath\mp_int_init_copy(z := input_z; old := input_old)
+number\bigint\imath\mp_int_init_copy(input_z input_old)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1106,10 +1108,10 @@ Source: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `prec` | `mp_size` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `prec` | `c.mp_size` | — |
 
 ```c
 mp_result mp_int_init_size ( mp_int z , mp_size prec )
@@ -1119,10 +1121,10 @@ Initializes `z` with at least `prec` digits of storage, and sets it to zero. If 
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_init_size`](../number.lm2#L682):**
 
 ```lm2
-number\bigint\imath\mp_int_init_size(z := input_z; prec := input_prec)
+number\bigint\imath\mp_int_init_size(input_z input_prec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1135,10 +1137,10 @@ Source: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `uvalue` | `mp_usmall` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `uvalue` | `c.mp_usmall` | — |
 
 ```c
 mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )
@@ -1148,10 +1150,10 @@ Initializes `z` to the specified unsigned `value` at default precision.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_init_uvalue`](../number.lm2#L955):**
 
 ```lm2
-number\bigint\imath\mp_int_init_uvalue(z := input_z; uvalue := input_uvalue)
+number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1164,10 +1166,10 @@ Source: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `value` | `mp_small` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
 
 ```c
 mp_result mp_int_init_value ( mp_int z , mp_small value )
@@ -1177,10 +1179,10 @@ Initializes `z` to the specified signed `value` at default precision.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_init_value`](../number.lm2#L774):**
 
 ```lm2
-number\bigint\imath\mp_int_init_value(z := input_z; value := input_value)
+number\bigint\imath\mp_int_init_value(input_z input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1193,11 +1195,11 @@ Source: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `m` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
@@ -1210,10 +1212,10 @@ It returns `MP_UNDEF` if the inverse does not exist, or `MP_RANGE` if `a ==
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_invmod`](../number.lm2#L258):**
 
 ```lm2
-number\bigint\imath\mp_int_invmod(a := input_a; m := input_m; c := input_c)
+number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1226,9 +1228,9 @@ Source: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 static inline bool mp_int_is_even ( mp_int z )
@@ -1238,10 +1240,10 @@ Reports whether `z` is even, having remainder 0 when divided by 2.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`mp_int_is_even`](../number.lm2#L303):**
 
 ```lm2
-number\bigint\imath\mp_int_is_even(z := input_z)
+number\bigint\imath\mp_int_is_even(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1254,9 +1256,9 @@ Source: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 static inline bool mp_int_is_odd ( mp_int z )
@@ -1266,10 +1268,10 @@ Reports whether `z` is odd, having remainder 1 when divided by 2.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`mp_int_is_odd`](../number.lm2#L309):**
 
 ```lm2
-number\bigint\imath\mp_int_is_odd(z := input_z)
+number\bigint\imath\mp_int_is_odd(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1282,9 +1284,9 @@ Source: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 int mp_int_is_pow2 ( mp_int z )
@@ -1294,10 +1296,10 @@ Returns `k >= 0` such that `z` is `2^k`, if such a `k` exists. If no such `k` ex
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_int_is_pow2`](../number.lm2#L357):**
 
 ```lm2
-number\bigint\imath\mp_int_is_pow2(z := input_z)
+number\bigint\imath\mp_int_is_pow2(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1310,11 +1312,11 @@ Source: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
@@ -1327,10 +1329,10 @@ and `b` are both zero.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_lcm`](../number.lm2#L121):**
 
 ```lm2
-number\bigint\imath\mp_int_lcm(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,11 +1345,11 @@ Source: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `m` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )
@@ -1357,10 +1359,10 @@ Sets `c` to the remainder of `a / m`. It returns `MP_UNDEF` if `m == 0`, or `MP_
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_mod`](../number.lm2#L267):**
 
 ```lm2
-number\bigint\imath\mp_int_mod(a := input_a; m := input_m; c := input_c)
+number\bigint\imath\mp_int_mod(input_a input_m input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1373,11 +1375,11 @@ Source: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `value` | `mp_small` | Parameter of the source C declaration. |
-| `r` | `mp_small *` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `r` | `@c.mp_small` | — |
 
 ```c
 static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small * r )
@@ -1387,10 +1389,10 @@ Sets `*r` to the remainder of `a / value`. The remainder is pinned to `0 <= r < 
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_mod_value`](../number.lm2#L930):**
 
 ```lm2
-number\bigint\imath\mp_int_mod_value(a := input_a; value := input_value; r := input_r)
+number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1403,11 +1405,11 @@ Source: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )
@@ -1417,10 +1419,10 @@ Sets `c` to the product of `a` and `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_mul`](../number.lm2#L129):**
 
 ```lm2
-number\bigint\imath\mp_int_mul(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_mul(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,11 +1435,11 @@ Source: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `p2` | `mp_small` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `p2` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )
@@ -1447,10 +1449,10 @@ Sets `c` to the product of `a` and `2^p2`. Requires `p2 >= 0`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_mul_pow2`](../number.lm2#L808):**
 
 ```lm2
-number\bigint\imath\mp_int_mul_pow2(a := input_a; p2 := input_p2; c := input_c)
+number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,11 +1465,11 @@ Source: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `value` | `mp_small` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )
@@ -1477,10 +1479,10 @@ Sets `c` to the product of `a` and `value`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_mul_value`](../number.lm2#L830):**
 
 ```lm2
-number\bigint\imath\mp_int_mul_value(a := input_a; value := input_value; c := input_c)
+number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1493,9 +1495,9 @@ Source: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndigits` | `mp_size` | Parameter of the source C declaration. |
+| `ndigits` | `c.mp_size` | — |
 
 ```c
 void mp_int_multiply_threshold ( mp_size ndigits )
@@ -1505,10 +1507,10 @@ Sets the number of digits below which multiplication will use the standard quadr
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_int_multiply_threshold`](../number.lm2#L616):**
 
 ```lm2
-number\bigint\imath\mp_int_multiply_threshold(ndigits := input_ndigits)
+number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1521,10 +1523,10 @@ Source: [imath.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_neg ( mp_int a , mp_int c )
@@ -1534,10 +1536,10 @@ Sets `c` to the additive inverse (negation) of `a`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_neg`](../number.lm2#L217):**
 
 ```lm2
-number\bigint\imath\mp_int_neg(a := input_a; c := input_c)
+number\bigint\imath\mp_int_neg(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1550,11 +1552,11 @@ Source: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `buf` | `unsigned char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `len` | `int` | — |
 
 ```c
 mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )
@@ -1564,10 +1566,10 @@ Reads a 2's complement binary value from `buf` into `z`, where `len` is the leng
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_read_binary`](../number.lm2#L632):**
 
 ```lm2
-number\bigint\imath\mp_int_read_binary(z := input_z; buf := input_buf; len := input_len)
+number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1580,12 +1582,12 @@ Source: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `end` | `char * *` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `end` | `@@char` | — |
 
 ```c
 mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , char * * end )
@@ -1607,10 +1609,10 @@ Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_read_cstring`](../number.lm2#L731):**
 
 ```lm2
-number\bigint\imath\mp_int_read_cstring(z := input_z; radix := input_radix; str := input_str; end := input_end)
+number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1623,11 +1625,11 @@ Source: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
 
 ```c
 mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
@@ -1648,10 +1650,10 @@ Read zero-terminated string into z
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_read_string`](../number.lm2#L712):**
 
 ```lm2
-number\bigint\imath\mp_int_read_string(z := input_z; radix := input_radix; str := input_str)
+number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1664,11 +1666,11 @@ Source: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `buf` | `unsigned char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `len` | `int` | — |
 
 ```c
 mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )
@@ -1678,10 +1680,10 @@ Reads an unsigned binary value from `buf` into `z`, where `len` is the length of
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_read_unsigned`](../number.lm2#L641):**
 
 ```lm2
-number\bigint\imath\mp_int_read_unsigned(z := input_z; buf := input_buf; len := input_len)
+number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1694,10 +1696,10 @@ Source: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `m` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_redux_const ( mp_int m , mp_int c )
@@ -1707,10 +1709,10 @@ Sets `c` to the reduction constant for Barrett reduction by modulus `m`. Require
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_redux_const`](../number.lm2#L280):**
 
 ```lm2
-number\bigint\imath\mp_int_redux_const(m := input_m; c := input_c)
+number\bigint\imath\mp_int_redux_const(input_m input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,11 +1725,11 @@ Source: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_small` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
@@ -1741,10 +1743,10 @@ modified by M. J. Fromberger.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_root`](../number.lm2#L861):**
 
 ```lm2
-number\bigint\imath\mp_int_root(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_root(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1757,10 +1759,10 @@ Source: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `uvalue` | `mp_usmall` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `uvalue` | `c.mp_usmall` | — |
 
 ```c
 mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )
@@ -1770,10 +1772,10 @@ Sets `z` to the value of the specified unsigned `value`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_set_uvalue`](../number.lm2#L962):**
 
 ```lm2
-number\bigint\imath\mp_int_set_uvalue(z := input_z; uvalue := input_uvalue)
+number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1786,10 +1788,10 @@ Source: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `value` | `mp_small` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
 
 ```c
 mp_result mp_int_set_value ( mp_int z , mp_small value )
@@ -1799,10 +1801,10 @@ Sets `z` to the value of the specified signed `value`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_set_value`](../number.lm2#L781):**
 
 ```lm2
-number\bigint\imath\mp_int_set_value(z := input_z; value := input_value)
+number\bigint\imath\mp_int_set_value(input_z input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1815,10 +1817,10 @@ Source: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_sqr ( mp_int a , mp_int c )
@@ -1828,10 +1830,10 @@ Sets `c` to the square of `a`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_sqr`](../number.lm2#L224):**
 
 ```lm2
-number\bigint\imath\mp_int_sqr(a := input_a; c := input_c)
+number\bigint\imath\mp_int_sqr(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1844,10 +1846,10 @@ Source: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )
@@ -1857,10 +1859,10 @@ Sets `c` to the greatest integer not less than the square root of `a`. This is a
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_sqrt`](../number.lm2#L232):**
 
 ```lm2
-number\bigint\imath\mp_int_sqrt(a := input_a; c := input_c)
+number\bigint\imath\mp_int_sqrt(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1873,10 +1875,10 @@ Source: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `radix` | `c.mp_size` | — |
 
 ```c
 mp_size mp_int_string_len ( mp_int z , mp_size radix )
@@ -1886,10 +1888,10 @@ Reports the minimum number of characters required to represent `z` as a zero-ter
 
 **Native result:** `mp_size`.
 
-**Call shape:**
+**Call shape [`mp_int_string_len`](../number.lm2#L695):**
 
 ```lm2
-number\bigint\imath\mp_int_string_len(z := input_z; radix := input_radix)
+number\bigint\imath\mp_int_string_len(input_z input_radix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1902,11 +1904,11 @@ Source: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )
@@ -1916,10 +1918,10 @@ Sets `c` to the difference of `a` less `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_sub`](../number.lm2#L137):**
 
 ```lm2
-number\bigint\imath\mp_int_sub(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_int_sub(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1932,11 +1934,11 @@ Source: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `value` | `mp_small` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `value` | `c.mp_small` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )
@@ -1946,10 +1948,10 @@ Sets `c` to the difference of `a` less `value`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_sub_value`](../number.lm2#L838):**
 
 ```lm2
-number\bigint\imath\mp_int_sub_value(a := input_a; value := input_value; c := input_c)
+number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1962,10 +1964,10 @@ Source: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_int` | Parameter of the source C declaration. |
+| `a` | `c.mp_int` | — |
+| `c` | `c.mp_int` | — |
 
 ```c
 void mp_int_swap ( mp_int a , mp_int c )
@@ -1975,10 +1977,10 @@ Swaps the values and storage between `a` and `c`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_int_swap`](../number.lm2#L243):**
 
 ```lm2
-number\bigint\imath\mp_int_swap(a := input_a; c := input_c)
+number\bigint\imath\mp_int_swap(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1991,11 +1993,11 @@ Source: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `buf` | `unsigned char *` | Parameter of the source C declaration. |
-| `limit` | `int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
@@ -2014,10 +2016,10 @@ accounted for by the `mp_int_binary_len()` function.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_to_binary`](../number.lm2#L657):**
 
 ```lm2
-number\bigint\imath\mp_int_to_binary(z := input_z; buf := input_buf; limit := input_limit)
+number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2030,10 +2032,10 @@ Source: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `out` | `mp_small *` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `out` | `@c.mp_small` | — |
 
 ```c
 mp_result mp_int_to_int ( mp_int z , mp_small * out )
@@ -2043,10 +2045,10 @@ Returns `MP_OK` if `z` is representable as `mp_small`, else `MP_RANGE`. If `out`
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_to_int`](../number.lm2#L976):**
 
 ```lm2
-number\bigint\imath\mp_int_to_int(z := input_z; out := input_out)
+number\bigint\imath\mp_int_to_int(input_z input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2059,12 +2061,12 @@ Source: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `char *` | Parameter of the source C declaration. |
-| `limit` | `int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `@char` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
@@ -2077,10 +2079,10 @@ Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_to_string`](../number.lm2#L749):**
 
 ```lm2
-number\bigint\imath\mp_int_to_string(z := input_z; radix := input_radix; str := input_str; limit := input_limit)
+number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2093,10 +2095,10 @@ Source: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `out` | `mp_usmall *` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `out` | `@c.mp_usmall` | — |
 
 ```c
 mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )
@@ -2106,10 +2108,10 @@ Returns `MP_OK` if `z` is representable as `mp_usmall`, or `MP_RANGE`. If `out` 
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_to_uint`](../number.lm2#L990):**
 
 ```lm2
-number\bigint\imath\mp_int_to_uint(z := input_z; out := input_out)
+number\bigint\imath\mp_int_to_uint(input_z input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2122,11 +2124,11 @@ Source: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
-| `buf` | `unsigned char *` | Parameter of the source C declaration. |
-| `limit` | `int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
+| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
@@ -2139,10 +2141,10 @@ most significant to least significant (network byte ordering).
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_int_to_unsigned`](../number.lm2#L668):**
 
 ```lm2
-number\bigint\imath\mp_int_to_unsigned(z := input_z; buf := input_buf; limit := input_limit)
+number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2155,9 +2157,9 @@ Source: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_size mp_int_unsigned_len ( mp_int z )
@@ -2167,10 +2169,10 @@ Returns the number of bytes required to represent `z` as an unsigned binary valu
 
 **Native result:** `mp_size`.
 
-**Call shape:**
+**Call shape [`mp_int_unsigned_len`](../number.lm2#L341):**
 
 ```lm2
-number\bigint\imath\mp_int_unsigned_len(z := input_z)
+number\bigint\imath\mp_int_unsigned_len(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2183,9 +2185,9 @@ Source: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `z` | `c.mp_int` | — |
 
 ```c
 void mp_int_zero ( mp_int z )
@@ -2195,10 +2197,10 @@ Sets `z` to zero. The allocated storage of `z` is not changed.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_int_zero`](../number.lm2#L379):**
 
 ```lm2
-number\bigint\imath\mp_int_zero(z := input_z)
+number\bigint\imath\mp_int_zero(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2211,10 +2213,10 @@ Source: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_abs ( mp_rat a , mp_rat c )
@@ -2224,10 +2226,10 @@ Sets `c` to the absolute value of `a`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_abs`](../number.lm2#L466):**
 
 ```lm2
-number\bigint\imath\mp_rat_abs(a := input_a; c := input_c)
+number\bigint\imath\mp_rat_abs(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2240,11 +2242,11 @@ Source: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_rat` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )
@@ -2254,10 +2256,10 @@ Sets `c` to the sum of `a` and `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_add`](../number.lm2#L430):**
 
 ```lm2
-number\bigint\imath\mp_rat_add(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_add(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2270,11 +2272,11 @@ Source: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2284,10 +2286,10 @@ Sets `c` to the sum of `a` and integer `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_add_int`](../number.lm2#L1041):**
 
 ```lm2
-number\bigint\imath\mp_rat_add_int(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2310,7 +2312,7 @@ Allocates a fresh zero-valued `mpq_t` on the heap, returning NULL in case of err
 
 **Native result:** `mp_rat`.
 
-**Call shape:**
+**Call shape [`mp_rat_alloc`](../number.lm2#L1363):**
 
 ```lm2
 number\bigint\imath\mp_rat_alloc()
@@ -2326,9 +2328,9 @@ Source: [imrat.h:61](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 void mp_rat_clear ( mp_rat r )
@@ -2338,10 +2340,10 @@ Releases the storage used by `r`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_rat_clear`](../number.lm2#L572):**
 
 ```lm2
-number\bigint\imath\mp_rat_clear(r := input_r)
+number\bigint\imath\mp_rat_clear(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2354,10 +2356,10 @@ Source: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
 
 ```c
 int mp_rat_compare ( mp_rat a , mp_rat b )
@@ -2367,10 +2369,10 @@ Returns the comparator of `a` and `b`.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_rat_compare`](../number.lm2#L408):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare(a := input_a; b := input_b)
+number\bigint\imath\mp_rat_compare(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2383,10 +2385,10 @@ Source: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
 
 ```c
 int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )
@@ -2396,10 +2398,10 @@ Returns the comparator of the magnitudes of `a` and `b`, disregarding their sign
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_rat_compare_unsigned`](../number.lm2#L416):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_unsigned(a := input_a; b := input_b)
+number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2412,11 +2414,11 @@ Source: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `n` | `mp_small` | Parameter of the source C declaration. |
-| `d` | `mp_small` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `n` | `c.mp_small` | — |
+| `d` | `c.mp_small` | — |
 
 ```c
 int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )
@@ -2426,10 +2428,10 @@ Returns the comparator of `r` and the signed ratio `n / d`. It returns `MP_UNDEF
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_rat_compare_value`](../number.lm2#L1277):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_value(r := input_r; n := input_n; d := input_d)
+number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2442,9 +2444,9 @@ Source: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 int mp_rat_compare_zero ( mp_rat r )
@@ -2454,10 +2456,10 @@ Returns the comparator of `r` and zero.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp_rat_compare_zero`](../number.lm2#L563):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_zero(r := input_r)
+number\bigint\imath\mp_rat_compare_zero(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2470,10 +2472,10 @@ Source: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_copy ( mp_rat a , mp_rat c )
@@ -2483,10 +2485,10 @@ Sets `c` to a copy of the value of `a`. No new memory is allocated unless a term
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_copy`](../number.lm2#L474):**
 
 ```lm2
-number\bigint\imath\mp_rat_copy(a := input_a; c := input_c)
+number\bigint\imath\mp_rat_copy(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2499,11 +2501,11 @@ Source: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `prec` | `mp_size` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `prec` | `c.mp_size` | — |
 
 ```c
 mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )
@@ -2513,10 +2515,10 @@ Reports the length in bytes of the buffer needed to convert `r` using the `mp_ra
 
 **Native result:** `mp_size`.
 
-**Call shape:**
+**Call shape [`mp_rat_decimal_len`](../number.lm2#L1190):**
 
 ```lm2
-number\bigint\imath\mp_rat_decimal_len(r := input_r; radix := input_radix; prec := input_prec)
+number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2529,11 +2531,11 @@ Source: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `ipart` | `mp_int` | Parameter of the source C declaration. |
-| `fpart` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `ipart` | `c.mp_int` | — |
+| `fpart` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
@@ -2547,10 +2549,10 @@ If `fpart` is NULL, the fractional part is discarded.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_decompose`](../number.lm2#L1080):**
 
 ```lm2
-number\bigint\imath\mp_rat_decompose(r := input_r; ipart := input_ipart; fpart := input_fpart)
+number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2563,10 +2565,10 @@ Source: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_result mp_rat_denom ( mp_rat r , mp_int z )
@@ -2576,10 +2578,10 @@ Sets `z` to a copy of the denominator of `r`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_denom`](../number.lm2#L1003):**
 
 ```lm2
-number\bigint\imath\mp_rat_denom(r := input_r; z := input_z)
+number\bigint\imath\mp_rat_denom(input_r input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2592,9 +2594,9 @@ Source: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_int mp_rat_denom_ref ( mp_rat r )
@@ -2604,10 +2606,10 @@ Returns a pointer to the denominator of `r`.
 
 **Native result:** `mp_int`.
 
-**Call shape:**
+**Call shape [`mp_rat_denom_ref`](../number.lm2#L521):**
 
 ```lm2
-number\bigint\imath\mp_rat_denom_ref(r := input_r)
+number\bigint\imath\mp_rat_denom_ref(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2620,11 +2622,11 @@ Source: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_rat` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )
@@ -2634,10 +2636,10 @@ Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_div`](../number.lm2#L438):**
 
 ```lm2
-number\bigint\imath\mp_rat_div(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_div(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2650,11 +2652,11 @@ Source: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2664,10 +2666,10 @@ Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_div_int`](../number.lm2#L1049):**
 
 ```lm2
-number\bigint\imath\mp_rat_div_int(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2680,11 +2682,11 @@ Source: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_small` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_small` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )
@@ -2694,10 +2696,10 @@ Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_expt`](../number.lm2#L1247):**
 
 ```lm2
-number\bigint\imath\mp_rat_expt(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2710,9 +2712,9 @@ Source: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 void mp_rat_free ( mp_rat r )
@@ -2722,10 +2724,10 @@ Releases the storage used by `r` and also `r` itself. This should only be used f
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_rat_free`](../number.lm2#L579):**
 
 ```lm2
-number\bigint\imath\mp_rat_free(r := input_r)
+number\bigint\imath\mp_rat_free(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2738,9 +2740,9 @@ Source: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_init ( mp_rat r )
@@ -2750,10 +2752,10 @@ Initializes `r` with 1-digit precision and sets it to zero. This function cannot
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_init`](../number.lm2#L537):**
 
 ```lm2
-number\bigint\imath\mp_rat_init(r := input_r)
+number\bigint\imath\mp_rat_init(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2766,10 +2768,10 @@ Source: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `old` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `old` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )
@@ -2779,10 +2781,10 @@ Initializes `r` to be a copy of an already-initialized value in `old`. The new c
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_init_copy`](../number.lm2#L501):**
 
 ```lm2
-number\bigint\imath\mp_rat_init_copy(r := input_r; old := input_old)
+number\bigint\imath\mp_rat_init_copy(input_r input_old)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2795,11 +2797,11 @@ Source: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `n_prec` | `mp_size` | Parameter of the source C declaration. |
-| `d_prec` | `mp_size` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `n_prec` | `c.mp_size` | — |
+| `d_prec` | `c.mp_size` | — |
 
 ```c
 mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )
@@ -2812,10 +2814,10 @@ the nearest word size.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_init_size`](../number.lm2#L1175):**
 
 ```lm2
-number\bigint\imath\mp_rat_init_size(r := input_r; n_prec := input_n_prec; d_prec := input_d_prec)
+number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2828,9 +2830,9 @@ Source: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 bool mp_rat_is_integer ( mp_rat r )
@@ -2840,10 +2842,10 @@ Reports whether `r` is an integer, having canonical denominator 1.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`mp_rat_is_integer`](../number.lm2#L511):**
 
 ```lm2
-number\bigint\imath\mp_rat_is_integer(r := input_r)
+number\bigint\imath\mp_rat_is_integer(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2856,11 +2858,11 @@ Source: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_rat` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )
@@ -2870,10 +2872,10 @@ Sets `c` to the product of `a` and `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_mul`](../number.lm2#L446):**
 
 ```lm2
-number\bigint\imath\mp_rat_mul(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2886,11 +2888,11 @@ Source: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2900,10 +2902,10 @@ Sets `c` to the product of `a` and integer `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_mul_int`](../number.lm2#L1057):**
 
 ```lm2
-number\bigint\imath\mp_rat_mul_int(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2916,10 +2918,10 @@ Source: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_neg ( mp_rat a , mp_rat c )
@@ -2929,10 +2931,10 @@ Sets `c` to the absolute value of `a`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_neg`](../number.lm2#L481):**
 
 ```lm2
-number\bigint\imath\mp_rat_neg(a := input_a; c := input_c)
+number\bigint\imath\mp_rat_neg(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2945,10 +2947,10 @@ Source: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `z` | `mp_int` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `z` | `c.mp_int` | — |
 
 ```c
 mp_result mp_rat_numer ( mp_rat r , mp_int z )
@@ -2958,10 +2960,10 @@ Sets `z` to a copy of the numerator of `r`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_numer`](../number.lm2#L1010):**
 
 ```lm2
-number\bigint\imath\mp_rat_numer(r := input_r; z := input_z)
+number\bigint\imath\mp_rat_numer(input_r input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2974,9 +2976,9 @@ Source: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_int mp_rat_numer_ref ( mp_rat r )
@@ -2986,10 +2988,10 @@ Returns a pointer to the numerator of `r`.
 
 **Native result:** `mp_int`.
 
-**Call shape:**
+**Call shape [`mp_rat_numer_ref`](../number.lm2#L527):**
 
 ```lm2
-number\bigint\imath\mp_rat_numer_ref(r := input_r)
+number\bigint\imath\mp_rat_numer_ref(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3002,12 +3004,12 @@ Source: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `end` | `char * *` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `end` | `@@char` | — |
 
 ```c
 mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -3017,10 +3019,10 @@ Sets `r` to the value represented by a zero-terminated string `str` in the forma
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_read_cdecimal`](../number.lm2#L1138):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_cdecimal(r := input_r; radix := input_radix; str := input_str; end := input_end)
+number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3033,12 +3035,12 @@ Source: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `end` | `char * *` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `end` | `@@char` | — |
 
 ```c
 mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -3048,10 +3050,10 @@ Sets `r` to the value represented by a zero-terminated string `str` in the forma
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_read_cstring`](../number.lm2#L1149):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_cstring(r := input_r; radix := input_radix; str := input_str; end := input_end)
+number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3064,11 +3066,11 @@ Source: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
 
 ```c
 mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )
@@ -3078,10 +3080,10 @@ Sets `r` to the value represented by a zero-terminated string `str` in the forma
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_read_decimal`](../number.lm2#L1110):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_decimal(r := input_r; radix := input_radix; str := input_str)
+number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3094,11 +3096,11 @@ Source: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
 
 ```c
 mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )
@@ -3108,10 +3110,10 @@ Sets `r` to the value represented by a zero-terminated string `str` in the forma
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_read_string`](../number.lm2#L1119):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_string(r := input_r; radix := input_radix; str := input_str)
+number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3124,12 +3126,12 @@ Source: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `end` | `char * *` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `end` | `@@char` | — |
 
 ```c
 mp_result mp_rat_read_ustring ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -3152,10 +3154,10 @@ This function will accept either a/b notation or decimal notation.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_read_ustring`](../number.lm2#L1159):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_ustring(r := input_r; radix := input_radix; str := input_str; end := input_end)
+number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3168,10 +3170,10 @@ Source: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_recip ( mp_rat a , mp_rat c )
@@ -3181,10 +3183,10 @@ Sets `c` to the reciprocal of `a` if the reciprocal is defined. It returns `MP_U
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_recip`](../number.lm2#L488):**
 
 ```lm2
-number\bigint\imath\mp_rat_recip(a := input_a; c := input_c)
+number\bigint\imath\mp_rat_recip(input_a input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3197,9 +3199,9 @@ Source: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_reduce ( mp_rat r )
@@ -3212,10 +3214,10 @@ sign of the value is carried by the numerator.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_reduce`](../number.lm2#L543):**
 
 ```lm2
-number\bigint\imath\mp_rat_reduce(r := input_r)
+number\bigint\imath\mp_rat_reduce(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3228,11 +3230,11 @@ Source: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `numer` | `mp_int` | Parameter of the source C declaration. |
-| `denom` | `mp_int` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `numer` | `c.mp_int` | — |
+| `denom` | `c.mp_int` | — |
 
 ```c
 mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
@@ -3246,10 +3248,10 @@ If `denom` is NULL, the value of `r` is set to `numer` / 1.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_set`](../number.lm2#L1026):**
 
 ```lm2
-number\bigint\imath\mp_rat_set(r := input_r; numer := input_numer; denom := input_denom)
+number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3262,11 +3264,11 @@ Source: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `numer` | `mp_usmall` | Parameter of the source C declaration. |
-| `denom` | `mp_usmall` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `numer` | `c.mp_usmall` | — |
+| `denom` | `c.mp_usmall` | — |
 
 ```c
 mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )
@@ -3276,10 +3278,10 @@ Sets the value of `r` to the ratio of unsigned `numer` to unsigned `denom`. It r
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_set_uvalue`](../number.lm2#L1293):**
 
 ```lm2
-number\bigint\imath\mp_rat_set_uvalue(r := input_r; numer := input_numer; denom := input_denom)
+number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3292,11 +3294,11 @@ Source: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `numer` | `mp_small` | Parameter of the source C declaration. |
-| `denom` | `mp_small` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `numer` | `c.mp_small` | — |
+| `denom` | `c.mp_small` | — |
 
 ```c
 mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )
@@ -3306,10 +3308,10 @@ Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It retur
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_set_value`](../number.lm2#L1263):**
 
 ```lm2
-number\bigint\imath\mp_rat_set_value(r := input_r; numer := input_numer; denom := input_denom)
+number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3322,9 +3324,9 @@ Source: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 mp_sign mp_rat_sign ( mp_rat r )
@@ -3334,10 +3336,10 @@ Reports the sign of `r`.
 
 **Native result:** `mp_sign`.
 
-**Call shape:**
+**Call shape [`mp_rat_sign`](../number.lm2#L553):**
 
 ```lm2
-number\bigint\imath\mp_rat_sign(r := input_r)
+number\bigint\imath\mp_rat_sign(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3350,10 +3352,10 @@ Source: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
 
 ```c
 mp_size mp_rat_string_len ( mp_rat r , mp_size radix )
@@ -3363,10 +3365,10 @@ Reports the minimum number of characters required to represent `r` as a zero-ter
 
 **Native result:** `mp_size`.
 
-**Call shape:**
+**Call shape [`mp_rat_string_len`](../number.lm2#L1094):**
 
 ```lm2
-number\bigint\imath\mp_rat_string_len(r := input_r; radix := input_radix)
+number\bigint\imath\mp_rat_string_len(input_r input_radix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3379,11 +3381,11 @@ Source: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_rat` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_rat` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )
@@ -3393,10 +3395,10 @@ Sets `c` to the difference of `a` less `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_sub`](../number.lm2#L454):**
 
 ```lm2
-number\bigint\imath\mp_rat_sub(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3409,11 +3411,11 @@ Source: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | Parameter of the source C declaration. |
-| `b` | `mp_int` | Parameter of the source C declaration. |
-| `c` | `mp_rat` | Parameter of the source C declaration. |
+| `a` | `c.mp_rat` | — |
+| `b` | `c.mp_int` | — |
+| `c` | `c.mp_rat` | — |
 
 ```c
 mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )
@@ -3423,10 +3425,10 @@ Sets `c` to the difference of `a` less integer `b`.
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_sub_int`](../number.lm2#L1065):**
 
 ```lm2
-number\bigint\imath\mp_rat_sub_int(a := input_a; b := input_b; c := input_c)
+number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3439,14 +3441,14 @@ Source: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `prec` | `mp_size` | Parameter of the source C declaration. |
-| `round` | `mp_round_mode` | Parameter of the source C declaration. |
-| `str` | `char *` | Parameter of the source C declaration. |
-| `limit` | `int` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `prec` | `c.mp_size` | — |
+| `round` | `c.mp_round_mode` | — |
+| `str` | `@char` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_rat_to_decimal ( mp_rat r , mp_size radix , mp_size prec , mp_round_mode round , char * str , int limit )
@@ -3478,10 +3480,10 @@ Example:  12.005 to 2dp becomes 12.01, but
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_to_decimal`](../number.lm2#L1213):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_decimal(r := input_r; radix := input_radix; prec := input_prec; round := input_round; str := input_str; limit := input_limit)
+number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3494,11 +3496,11 @@ Source: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `num` | `mp_small *` | Parameter of the source C declaration. |
-| `den` | `mp_small *` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `num` | `@c.mp_small` | — |
+| `den` | `@c.mp_small` | — |
 
 ```c
 mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )
@@ -3508,10 +3510,10 @@ Reports whether the numerator and denominator of `r` can be represented as small
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_to_ints`](../number.lm2#L1309):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_ints(r := input_r; num := input_num; den := input_den)
+number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3524,12 +3526,12 @@ Source: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
-| `radix` | `mp_size` | Parameter of the source C declaration. |
-| `str` | `char *` | Parameter of the source C declaration. |
-| `limit` | `int` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
+| `radix` | `c.mp_size` | — |
+| `str` | `@char` | — |
+| `limit` | `int` | — |
 
 ```c
 mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )
@@ -3539,10 +3541,10 @@ Converts `r` to a zero-terminated string of the format `"n/d"` with `n` and `d` 
 
 **Native result:** `mp_result`.
 
-**Call shape:**
+**Call shape [`mp_rat_to_string`](../number.lm2#L1232):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_string(r := input_r; radix := input_radix; str := input_str; limit := input_limit)
+number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3555,9 +3557,9 @@ Source: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | Parameter of the source C declaration. |
+| `r` | `c.mp_rat` | — |
 
 ```c
 void mp_rat_zero ( mp_rat r )
@@ -3567,10 +3569,10 @@ Sets `r` to zero. The allocated storage of `r` is not changed.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp_rat_zero`](../number.lm2#L585):**
 
 ```lm2
-number\bigint\imath\mp_rat_zero(r := input_r)
+number\bigint\imath\mp_rat_zero(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

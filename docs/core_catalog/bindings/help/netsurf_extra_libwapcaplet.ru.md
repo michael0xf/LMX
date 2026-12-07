@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_6ed903f5d6d05d4f"></a>
 ## `lwc_intern_string`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | pointer на начало string для стажировки. |
+| `s` | `c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e` | pointer на начало string для стажировки. |
 | `slen` | `size_t` | Длина string в символах. (без учета терминаторов) |
-| `ret` | `lwc_string * *` | pointer на pointer ::lwc_string для заполнения. |
+| `ret` | `@@c.lwc_string` | pointer на pointer ::lwc_string для заполнения. |
 
 ```c
 extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )
@@ -30,10 +32,10 @@ extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string *
 
 примечание: возвращаемая string в настоящее время завершается NULL, но это не обязательно будет иметь место в будущем.  Постарайтесь не полагаться на это.
 
-**Форма вызова:**
+**Форма вызова [`lwc_intern_string`](../text.lm2#L3516):**
 
 ```lm2
-text\libwapcaplet\lwc_intern_string(s := input_s; slen := input_slen; ret := input_ret)
+text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -46,12 +48,12 @@ text\libwapcaplet\lwc_intern_string(s := input_s; slen := input_slen; ret := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `lwc_string *` | string, из которой извлекается подстрока. |
+| `str` | `@c.lwc_string` | string, из которой извлекается подстрока. |
 | `ssoffset` | `size_t` | offset подстроки в `str.` |
 | `sslen` | `size_t` | Длина подстроки. |
-| `ret` | `lwc_string * *` | pointer на pointer на ::lwc_string для заполнения. |
+| `ret` | `@@c.lwc_string` | pointer на pointer на ::lwc_string для заполнения. |
 
 ```c
 extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , size_t sslen , lwc_string * * ret )
@@ -63,10 +65,10 @@ extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , siz
 
 **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-**Форма вызова:**
+**Форма вызова [`lwc_intern_substring`](../text.lm2#L3590):**
 
 ```lm2
-text\libwapcaplet\lwc_intern_substring(str := input_str; ssoffset := input_ssoffset; sslen := input_sslen; ret := input_ret)
+text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,10 +81,10 @@ text\libwapcaplet\lwc_intern_substring(str := input_str; ssoffset := input_ssoff
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cb` | `lwc_iteration_callback_fn` | callback, которому передается string. |
-| `pw` | `void *` | Личное слово для callback. |
+| `cb` | `c.lwc_iteration_callback_fn` | callback, которому передается string. |
+| `pw` | `@` | Личное слово для callback. |
 
 ```c
 extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
@@ -96,10 +98,10 @@ extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lwc_iterate_strings`](../text.lm2#L3528):**
 
 ```lm2
-text\libwapcaplet\lwc_iterate_strings(cb := input_cb; pw := input_pw)
+text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,10 +114,10 @@ text\libwapcaplet\lwc_iterate_strings(cb := input_cb; pw := input_pw)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `lwc_string *` | string, для которой нужно получить безрегистровое хеш-значение. |
-| `hash` | `lwc_hash *` | pointer на значение хеш-функции, которое будет заполнено результатом. |
+| `str` | `@c.lwc_string` | string, для которой нужно получить безрегистровое хеш-значение. |
+| `hash` | `@c.lwc_hash` | pointer на значение хеш-функции, которое будет заполнено результатом. |
 
 ```c
 static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_hash * hash )
@@ -125,10 +127,10 @@ static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_
 
 **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-**Форма вызова:**
+**Форма вызова [`lwc_string_caseless_hash_value`](../text.lm2#L3542):**
 
 ```lm2
-text\libwapcaplet\lwc_string_caseless_hash_value(str := input_str; hash := input_hash)
+text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -141,11 +143,11 @@ text\libwapcaplet\lwc_string_caseless_hash_value(str := input_str; hash := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `lwc_string *` | Первая string в сравнении. |
-| `str2` | `lwc_string *` | Вторая string в сравнении. |
-| `ret` | `bool *` | pointer на boolean значение, которое будет заполнено результатом. |
+| `str1` | `@c.lwc_string` | Первая string в сравнении. |
+| `str2` | `@c.lwc_string` | Вторая string в сравнении. |
+| `ret` | `@c.bool` | pointer на boolean значение, которое будет заполнено результатом. |
 
 ```c
 static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_string * str2 , bool * ret )
@@ -155,10 +157,10 @@ static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_st
 
 **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-**Форма вызова:**
+**Форма вызова [`lwc_string_caseless_isequal`](../text.lm2#L3558):**
 
 ```lm2
-text\libwapcaplet\lwc_string_caseless_isequal(str1 := input_str1; str2 := input_str2; ret := input_ret)
+text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -171,9 +173,9 @@ text\libwapcaplet\lwc_string_caseless_isequal(str1 := input_str1; str2 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `lwc_string *` | string, ссылку на которую нужно отменить. |
+| `str` | `@c.lwc_string` | string, ссылку на которую нужно отменить. |
 
 ```c
 extern void lwc_string_destroy ( lwc_string * str )
@@ -185,10 +187,10 @@ extern void lwc_string_destroy ( lwc_string * str )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lwc_string_destroy`](../text.lm2#L3611):**
 
 ```lm2
-text\libwapcaplet\lwc_string_destroy(str := input_str)
+text\libwapcaplet\lwc_string_destroy(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,9 +203,9 @@ text\libwapcaplet\lwc_string_destroy(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `lwc_string *` | string, на которую нужно создать еще одну ссылку. |
+| `str` | `@c.lwc_string` | string, на которую нужно создать еще одну ссылку. |
 
 ```c
 static inline lwc_string * lwc_string_ref ( lwc_string * str )
@@ -225,10 +227,10 @@ static inline lwc_string * lwc_string_ref ( lwc_string * str )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`lwc_string_ref`](../text.lm2#L3602):**
 
 ```lm2
-text\libwapcaplet\lwc_string_ref(str := input_str)
+text\libwapcaplet\lwc_string_ref(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -241,10 +243,10 @@ text\libwapcaplet\lwc_string_ref(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `lwc_string *` | string, из которой создается строчная string. |
-| `ret` | `lwc_string * *` | pointer на pointer ::lwc_string для заполнения. |
+| `str` | `@c.lwc_string` | string, из которой создается строчная string. |
+| `ret` | `@@c.lwc_string` | pointer на pointer ::lwc_string для заполнения. |
 
 ```c
 extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
@@ -254,10 +256,10 @@ extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
 
 **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-**Форма вызова:**
+**Форма вызова [`lwc_string_tolower`](../text.lm2#L3572):**
 
 ```lm2
-text\libwapcaplet\lwc_string_tolower(str := input_str; ret := input_ret)
+text\libwapcaplet\lwc_string_tolower(input_str input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

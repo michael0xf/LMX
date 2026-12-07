@@ -1,0 +1,33 @@
+# PREPARED REENTRY OBSERVATIONS; P0/compiler/runtime NOT_RUN.
+# FxReentryMapCase\run() returns the actual []@ result of the outer map.
+# Read its typed-record elements by ordinary dereference: 31, then 32.
+
+FxReentryMapJournal:
+    int: outerCalls 0
+    int: innerCalls 0
+
+FxReentryMapIdentity:
+    int: value
+    return: int
+    apply:
+        FxReentryMapJournal\innerCalls += 1
+        return: value
+
+FxReentryMapTransform:
+    int: value
+    return: int
+    apply:
+        throws: copy(@FxThrows\traversal)
+        int: outerValue value
+        FxReentryMapJournal\outerCalls += 1
+        @: nested FxMap\map((10; 20), @FxReentryMapIdentity\apply)
+        return: outerValue + \nested[0] + \nested[1]
+
+FxReentryMapCase:
+    return: @
+    run:
+        throws: copy(@FxThrows\traversal)
+        FxReentryMapJournal\outerCalls := 0
+        FxReentryMapJournal\innerCalls := 0
+        @: result FxMap\map((1; 2), @FxReentryMapTransform\apply)
+        return: result

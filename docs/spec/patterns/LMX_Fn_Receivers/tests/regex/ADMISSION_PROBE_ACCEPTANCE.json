@@ -1,6 +1,6 @@
 {
   "gate": "AR01",
-  "bridge": "FxKernel.acceptsRequirement(candidate; requirement; consumer=0) -> int",
+  "bridge": "FxKernel.acceptsRequirement(candidate, requirement, consumer=0) -> int",
   "edition": "2026-11-23",
   "status": "NOT_RUN; kernel provider implementation and integration verification are required",
   "scope": "Common existing interface checking only; not a new public receiver, not a Boolean ABI for satisfies, not a regex engine or a second validator.",
@@ -43,7 +43,7 @@
       "id": "AR01-01",
       "title": "Ready Pattern interface",
       "setup": "Use a candidate with the full Pattern positional contract; its body increments a fixture counter.",
-      "action": "acceptsRequirement(candidate; Pattern)",
+      "action": "acceptsRequirement(candidate Pattern)",
       "expected": {
         "result": 1,
         "body_calls": 0,

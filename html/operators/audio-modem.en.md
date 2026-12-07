@@ -36,10 +36,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984)
 
-  **Call shape:**
+  **Call shape [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984):**
 
   ```lm2
-  audio\modem\quiet\constrained_write(src := input_src; src_len := input_src_len; dst := input_dst; dest_len := input_dest_len)
+  audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340)
 
-  **Call shape:**
+  **Call shape [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340):**
 
   ```lm2
-  audio\modem\quiet\demodulator_create(opt := input_opt)
+  audio\modem\quiet\demodulator_create(input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003)
 
-  **Call shape:**
+  **Call shape [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003):**
 
   ```lm2
-  audio\modem\quiet\demodulator_destroy(d := input_d)
+  audio\modem\quiet\demodulator_destroy(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,10 +78,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631)
 
-  **Call shape:**
+  **Call shape [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631):**
 
   ```lm2
-  audio\modem\quiet\demodulator_flush(d := input_d; symbols := input_symbols)
+  audio\modem\quiet\demodulator_flush(input_d input_symbols)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,10 +92,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330)
 
-  **Call shape:**
+  **Call shape [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330):**
 
   ```lm2
-  audio\modem\quiet\demodulator_flush_symbol_len(d := input_d)
+  audio\modem\quiet\demodulator_flush_symbol_len(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647)
 
-  **Call shape:**
+  **Call shape [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647):**
 
   ```lm2
-  audio\modem\quiet\demodulator_recv(d := input_d; samples := input_samples; sample_len := input_sample_len; symbols := input_symbols)
+  audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -120,10 +120,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659)
 
-  **Call shape:**
+  **Call shape [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659):**
 
   ```lm2
-  audio\modem\quiet\encoder_fillsymbols(e := input_e; requested_length := input_requested_length)
+  audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,10 +134,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013)
 
-  **Call shape:**
+  **Call shape [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013):**
 
   ```lm2
-  audio\modem\quiet\encoder_is_assembled(e := input_e)
+  audio\modem\quiet\encoder_is_assembled(input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +148,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455)
 
-  **Call shape:**
+  **Call shape [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455):**
 
   ```lm2
-  audio\modem\quiet\encoder_modem_create(opt := input_opt; e := input_e)
+  audio\modem\quiet\encoder_modem_create(input_opt input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461)
 
-  **Call shape:**
+  **Call shape [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461):**
 
   ```lm2
-  audio\modem\quiet\encoder_ofdm_create(opt := input_opt; e := input_e)
+  audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350)
 
-  **Call shape:**
+  **Call shape [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350):**
 
   ```lm2
-  audio\modem\quiet\modulator_create(opt := input_opt)
+  audio\modem\quiet\modulator_create(input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,10 +190,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031)
 
-  **Call shape:**
+  **Call shape [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031):**
 
   ```lm2
-  audio\modem\quiet\modulator_destroy(m := input_m)
+  audio\modem\quiet\modulator_destroy(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,10 +206,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   modulator_emit assumes that samples is large enough to store symbol_len * samples_per_symbol samples returns number of samples written to *samples
 
-  **Call shape:**
+  **Call shape [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L50677):**
 
   ```lm2
-  audio\modem\quiet\modulator_emit(m := input_m; symbols := input_symbols; symbol_len := input_symbol_len; samples := input_samples)
+  audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,10 +220,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689)
 
-  **Call shape:**
+  **Call shape [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689):**
 
   ```lm2
-  audio\modem\quiet\modulator_flush(m := input_m; samples := input_samples)
+  audio\modem\quiet\modulator_flush(input_m input_samples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023)
 
-  **Call shape:**
+  **Call shape [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023):**
 
   ```lm2
-  audio\modem\quiet\modulator_flush_sample_len(m := input_m)
+  audio\modem\quiet\modulator_flush_sample_len(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,10 +248,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036)
 
-  **Call shape:**
+  **Call shape [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036):**
 
   ```lm2
-  audio\modem\quiet\modulator_reset(m := input_m)
+  audio\modem\quiet\modulator_reset(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -262,10 +262,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484)
 
-  **Call shape:**
+  **Call shape [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484):**
 
   ```lm2
-  audio\modem\quiet\modulator_sample_len(m := input_m; symbol_len := input_symbol_len)
+  audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,10 +276,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473)
 
-  **Call shape:**
+  **Call shape [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473):**
 
   ```lm2
-  audio\modem\quiet\modulator_symbol_len(m := input_m; sample_len := input_sample_len)
+  audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,10 +294,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   **Result:** the new frame length
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50885):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_clamp_frame_len(e := input_e; sample_len := input_sample_len)
+  audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,10 +310,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   Close encoder
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51133):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_close(e := input_e)
+  audio\modem\quiet\quiet_encoder_close(input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,10 +328,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   **Result:** pointer to a new encoder object, or NULL if creation failed
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50516):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_create(opt := input_opt; sample_rate := input_sample_rate)
+  audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,10 +344,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   Destroy encoder
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51141):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_destroy(e := input_e)
+  audio\modem\quiet\quiet_encoder_destroy(input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +372,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   open. If and only if the queue is *closed* and has been completely read,
   quiet_encoder_emit will return 0 to signal EOF.
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L50853):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_emit(e := input_e; samplebuf := input_samplebuf; samplebuf_len := input_samplebuf_len)
+  audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,10 +391,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Result:** encoder's maximum frame length, e.g. the largest length that can
   be passed to quiet_encoder_send
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50385):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_get_frame_len(e := input_e)
+  audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Result:** a pointer to an initialized quiet_encoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50602):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_file(f := input_f; profilename := input_profilename)
+  audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,10 +429,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Result:** a pointer to an initialized quiet_encoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50290):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_filename(fname := input_fname; profilename := input_profilename)
+  audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Result:** a pointer to an initialized quiet_encoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50320):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_str(input := input_input; profilename := input_profilename)
+  audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -462,10 +462,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865)
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_sample_len(e := input_e; data_len := input_data_len)
+  audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +481,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Result:** the number of bytes copied from the buffer, 0 if the queue
   is closed, or -1 if sending failed
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L50804):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_send(e := input_e; buf := input_buf; len := input_len)
+  audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,10 +497,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   Set blocking mode of quiet_encoder_send
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50822):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_set_blocking(e := input_e; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,7 +513,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   Set blocking mode of quiet_encoder_emit
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `quiet_encoder_set_emit_blocking`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L788) · [quiet.h:809](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L809)
 
@@ -523,7 +523,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   Set nonblocking mode of quiet_encoder_emit
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `quiet_encoder_set_emit_nonblocking`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L811) · [quiet.h:820](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L820)
 
@@ -533,10 +533,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   Set nonblocking mode of quiet_encoder_send
 
-  **Call shape:**
+  **Call shape [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51149):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_set_nonblocking(e := input_e)
+  audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,10 +549,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50929):**
 
   ```lm2
-  audio\modem\quiet\ring_set_writer_blocking(r := input_r; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,10 +565,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51207):**
 
   ```lm2
-  audio\modem\quiet\ring_set_writer_nonblocking(r := input_r)
+  audio\modem\quiet\ring_set_writer_nonblocking(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,10 +581,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L50900):**
 
   ```lm2
-  audio\modem\quiet\ring_write(r := input_r; buf := input_buf; len := input_len)
+  audio\modem\quiet\ring_write(input_r input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -595,10 +595,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907)
 
-  **Call shape:**
+  **Call shape [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial(r := input_r; buf := input_buf; len := input_len)
+  audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,10 +609,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169)
 
-  **Call shape:**
+  **Call shape [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial_commit(r := input_r)
+  audio\modem\quiet\ring_write_partial_commit(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,10 +625,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L50957):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial_init(r := input_r; len := input_len)
+  audio\modem\quiet\ring_write_partial_init(input_r input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -641,10 +641,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   lock functions ring_atomic supports one reader and one writer simultaneously without any locking if there will be more than 1 simultaneous writers, then every writer must use ring_writer_lock/ring_writer_unlock if there will be more than 1 simultaneous readers, then every reader must use ring_reader_lock/ring_reader_unlock
 
-  **Call shape:**
+  **Call shape [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L51215):**
 
   ```lm2
-  audio\modem\quiet\ring_writer_lock(r := input_r)
+  audio\modem\quiet\ring_writer_lock(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,10 +655,10 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
 - [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220)
 
-  **Call shape:**
+  **Call shape [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220):**
 
   ```lm2
-  audio\modem\quiet\ring_writer_unlock(r := input_r)
+  audio\modem\quiet\ring_writer_unlock(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,7 +680,7 @@ Examples:
         c.lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a: e
         return: size_t
         run:
-            return: audio\modem\quiet_encoder_get_frame_len(e := e)
+            return: audio\modem\quiet_encoder_get_frame_len(e)
 ```
 
 Native inputs of this example:
@@ -714,10 +714,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994)
 
-  **Call shape:**
+  **Call shape [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994):**
 
   ```lm2
-  audio\modem\quiet\decoder_max_len(d := input_d)
+  audio\modem\quiet\decoder_max_len(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -728,10 +728,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438)
 
-  **Call shape:**
+  **Call shape [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438):**
 
   ```lm2
-  audio\modem\quiet\decoder_modem_create(opt := input_opt; d := input_d)
+  audio\modem\quiet\decoder_modem_create(input_opt input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,10 +742,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444)
 
-  **Call shape:**
+  **Call shape [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444):**
 
   ```lm2
-  audio\modem\quiet\decoder_ofdm_create(opt := input_opt; d := input_d)
+  audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +756,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566)
 
-  **Call shape:**
+  **Call shape [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566):**
 
   ```lm2
-  audio\modem\quiet\decoder_on_decode(header := input_header; header_valid := input_header_valid; payload := input_payload; payload_len := input_payload_len; payload_valid := input_payload_valid; stats := input_stats; dvoid := input_dvoid)
+  audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,10 +774,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   **Result:** Total number of frames received with failed checksums
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L50373):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_checksum_fails(d := input_d)
+  audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +790,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   Close decoder
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51075):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_close(d := input_d)
+  audio\modem\quiet\quiet_decoder_close(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -808,10 +808,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   **Result:** number of samples consumed, or 0 if the decoder is closed
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L50709):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_consume(d := input_d; samplebuf := input_samplebuf; sample_len := input_sample_len)
+  audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,10 +827,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Result:** quiet_decoder_frame_stats which is an array of structs containing
   stats info, num_frames long
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L50779):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_consume_stats(d := input_d; num_frames := input_num_frames)
+  audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,10 +845,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   **Result:** pointer to new decoder object, or NULL if creation failed.
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50500):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_create(opt := input_opt; sample_rate := input_sample_rate)
+  audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +861,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   Destroy decoder
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51083):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_destroy(d := input_d)
+  audio\modem\quiet\quiet_decoder_destroy(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,10 +877,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   Disable stats collection
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51090):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_disable_stats(d := input_d)
+  audio\modem\quiet\quiet_decoder_disable_stats(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,10 +893,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   Enable stats collection
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51099):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_enable_stats(d := input_d)
+  audio\modem\quiet\quiet_decoder_enable_stats(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -909,10 +909,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   Flush existing state through decoder
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L51108):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_flush(d := input_d)
+  audio\modem\quiet\quiet_decoder_flush(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,10 +927,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   **Result:** true if a frame is likely being received
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L51053):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_frame_in_progress(d := input_d)
+  audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +946,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Result:** a pointer to an initialized quiet_decoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50587):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_file(f := input_f; profilename := input_profilename)
+  audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -965,10 +965,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Result:** a pointer to an initialized quiet_decoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50273):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_filename(fname := input_fname; profilename := input_profilename)
+  audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,10 +984,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Result:** a pointer to an initialized quiet_decoder_options or NULL if
   decoding failed. must be freed by caller (with free()).
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50305):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_str(input := input_input; profilename := input_profilename)
+  audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,10 +1003,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Result:** number of bytes written to buffer, 0 at EOF, or -1 if no frames
   available
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L50760):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_recv(d := input_d; data := input_data; len := input_len)
+  audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1017,10 +1017,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062)
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_recv_stats(d := input_d)
+  audio\modem\quiet\quiet_decoder_recv_stats(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1033,10 +1033,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   Set blocking mode of quiet_decoder_recv
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50727):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_blocking(d := input_d; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,10 +1049,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   Set nonblocking mode of quiet_decoder_recv
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51116):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_nonblocking(d := input_d)
+  audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,10 +1063,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734)
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_stats_blocking(d := input_d; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,10 +1077,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121)
 
-  **Call shape:**
+  **Call shape [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_stats_nonblocking(d := input_d)
+  audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1093,10 +1093,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L50968):**
 
   ```lm2
-  audio\modem\quiet\ring_advance_reader(r := input_r; len := input_len)
+  audio\modem\quiet\ring_advance_reader(input_r input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1109,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L50944):**
 
   ```lm2
-  audio\modem\quiet\ring_read(r := input_r; dst := input_dst; len := input_len)
+  audio\modem\quiet\ring_read(input_r input_dst input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,10 +1125,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   there's only one mutex here, but this api allows us to mimic atomic ring
 
-  **Call shape:**
+  **Call shape [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L51190):**
 
   ```lm2
-  audio\modem\quiet\ring_reader_lock(r := input_r)
+  audio\modem\quiet\ring_reader_lock(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,10 +1139,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195)
 
-  **Call shape:**
+  **Call shape [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195):**
 
   ```lm2
-  audio\modem\quiet\ring_reader_unlock(r := input_r)
+  audio\modem\quiet\ring_reader_unlock(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,10 +1155,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50921):**
 
   ```lm2
-  audio\modem\quiet\ring_set_reader_blocking(r := input_r; sec := input_sec; nano := input_nano)
+  audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,10 +1171,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51201):**
 
   ```lm2
-  audio\modem\quiet\ring_set_reader_nonblocking(r := input_r)
+  audio\modem\quiet\ring_set_reader_nonblocking(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,7 +1192,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   Get last error set by libquiet
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `quiet_get_last_error`:** C99 f() does not establish the argument contract
 
   Source: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L32) · [quiet.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L39)
 
@@ -1200,10 +1200,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394)
 
-  **Call shape:**
+  **Call shape [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394):**
 
   ```lm2
-  audio\modem\quiet\quiet_set_last_error(err := input_err)
+  audio\modem\quiet\quiet_set_last_error(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1223,10 +1223,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360)
 
-  **Call shape:**
+  **Call shape [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360):**
 
   ```lm2
-  audio\modem\quiet\ofdm_subcarriers_create(opt := input_opt)
+  audio\modem\quiet\ofdm_subcarriers_create(input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1243,10 +1243,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   must be freed by caller (with free()). the length of this array will be
   written to numkeys.
 
-  **Call shape:**
+  **Call shape [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L50619):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_file(f := input_f; numkeys := input_numkeys)
+  audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1263,10 +1263,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   must be freed by caller (with free()). the length of this array will be
   written to numkeys.
 
-  **Call shape:**
+  **Call shape [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L50411):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_filename(fname := input_fname; numkeys := input_numkeys)
+  audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1283,10 +1283,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   must be freed by caller (with free()). the length of this array will be
   written to numkeys.
 
-  **Call shape:**
+  **Call shape [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L50427):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_str(input := input_input; numkeys := input_numkeys)
+  audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1297,10 +1297,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544)
 
-  **Call shape:**
+  **Call shape [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544):**
 
   ```lm2
-  audio\modem\quiet\ring_calculate_advance(r := input_r; p := input_p; adv := input_adv)
+  audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1311,10 +1311,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530)
 
-  **Call shape:**
+  **Call shape [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530):**
 
   ```lm2
-  audio\modem\quiet\ring_calculate_distance(r := input_r; src := input_src; dst := input_dst)
+  audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,10 +1327,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L51178):**
 
   ```lm2
-  audio\modem\quiet\ring_close(r := input_r)
+  audio\modem\quiet\ring_close(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1341,10 +1341,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 - [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230)
 
-  **Call shape:**
+  **Call shape [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230):**
 
   ```lm2
-  audio\modem\quiet\ring_create(length := input_length)
+  audio\modem\quiet\ring_create(input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1357,10 +1357,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   pointers equal -- can write all, read none write == read - 1 -- can read all, write none
 
-  **Call shape:**
+  **Call shape [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51184):**
 
   ```lm2
-  audio\modem\quiet\ring_destroy(r := input_r)
+  audio\modem\quiet\ring_destroy(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1373,10 +1373,10 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   must be called with lock held
 
-  **Call shape:**
+  **Call shape [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L51160):**
 
   ```lm2
-  audio\modem\quiet\ring_is_closed(r := input_r)
+  audio\modem\quiet\ring_is_closed(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

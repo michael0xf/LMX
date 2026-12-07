@@ -8,19 +8,19 @@ TopoProcedural:
             @: row state\graph[i]
             int: j 0
             while: j < length(row)
-                TopoCount\run(state; 0; row[j])
+                TopoCount\run(state, 0, row[j])
                 j += 1
             i += 1
         i := 0
         while: i < state\n
-            TopoEnqueue\run(state; i)
+            TopoEnqueue\run(state i)
             i += 1
         while: state\head < state\tail
             @: row state\graph[state\queue[state\head]]
             state\head += 1
             int: j 0
             while: j < length(row)
-                state\tail := TopoRemove\run(state; state\tail; row[j])
+                state\tail := TopoRemove\run(state, state\tail, row[j])
                 j += 1
         ---
         return: 0

@@ -54,7 +54,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 709 | 1165 | 34 |
+| LMX процедурный | 702 | 1158 | 34 |
 | LMX функциональный | 363 | 495 | 19 |
 | Perl | <span style="color:#176233"><u>242</u></span> | 301 | 10 |
 
@@ -70,20 +70,20 @@ Example:
     run:
         throws: copy(@sys\resize\throws) copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
         @: info FxSeqInfo\get(items)
-        @: out FxSeqAllocate\make(info\arrayType; length(items))
+        @: out FxSeqAllocate\make(info\arrayType, length(items))
         int: i 0
         while: i < length(items)
-            @: held FxSeqRead\read(items; i)
+            @: held FxSeqRead\read(items i)
             @: value \held
             int: j i
             while: j > 0
-                @: previous FxSeqRead\read(out; j - 1)
+                @: previous FxSeqRead\read(out, j - 1)
                 @: item \previous
                 if: (item\priority > value\priority) - (item\priority < value\priority) <= 0
                     break
-                FxSeqStore\write(out; j; previous)
+                FxSeqStore\write(out j previous)
                 j -= 1
-            FxSeqStore\write(out; j; held)
+            FxSeqStore\write(out j held)
             i += 1
         int: count length(out)
         if: limit < count
@@ -91,15 +91,15 @@ Example:
         int: total 0
         i := 0
         while: i < count
-            @: record FxSeqRead\read(out; i)
+            @: record FxSeqRead\read(out i)
             @: item \record
             total += item\width
             i += 1
-        sys\resize(out; count)
+        sys\resize(out count)
         return: (out; total)
 ```
 
-[Полный исходник](source/lmx/procedural/P08.lm3). 709 непробельных символов; 34 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P08.lm3). 702 непробельных символов; 34 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -123,8 +123,8 @@ Example:
     return: @
     run:
         throws: copy(@sort\throws) copy(@take\throws) copy(@map\throws) copy(@sum\throws)
-        @: selected take(sort(items; @Order\compare); limit)
-        return: (selected; \sum(map(selected; @Width\get)))
+        @: selected take(sort(items, @Order\compare), limit)
+        return: (selected; \sum(map(selected, @Width\get)))
 ```
 
 [Полный исходник](source/lmx/P08.lm3). 363 непробельных символов; 19 непустых строк. Все объявления и Throws включены.

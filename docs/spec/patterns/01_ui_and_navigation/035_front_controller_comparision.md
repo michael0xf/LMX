@@ -24,7 +24,7 @@ Front:
             return: 200
         return: 404
     demo:
-        return: handle(1; 1)
+        return: handle(1 1)
 ```
 
 Вызов Front\demo(). Это принимающее ядро HTTP-профиля: провайдер декодирует application/lmx в Message, нормализует endpoint/route и выполняет admission до вызова handle. Числа — результаты выбранного тестового response-mapping.
@@ -79,7 +79,7 @@ static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 120 | 12 |
+| LMX | 119 | 12 |
 | TypeScript | 147 | 6 |
 | C# | 153 | 8 |
 

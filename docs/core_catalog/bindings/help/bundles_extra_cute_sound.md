@@ -4,14 +4,16 @@ Pinned source version: `3.00`. License: zlib (selected alternative; public-domai
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_1202d70e8bc15d9d"></a>
 ## `cs_error_as_string`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `cs_error_t` | Parameter of the source C declaration. |
+| `error` | `c.cs_error_t` | — |
 
 ```c
 const char * cs_error_as_string ( cs_error_t error )
@@ -19,10 +21,10 @@ const char * cs_error_as_string ( cs_error_t error )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`cs_error_as_string`](../audio.lm2#L760):**
 
 ```lm2
-audio\cute_sound\cs_error_as_string(error := input_error)
+audio\cute_sound\cs_error_as_string(input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `cs_audio_source_t *` | Parameter of the source C declaration. |
+| `audio` | `@c.cs_audio_source_t` | — |
 
 ```c
 void cs_free_audio_source ( cs_audio_source_t * audio )
@@ -47,10 +49,10 @@ void cs_free_audio_source ( cs_audio_source_t * audio )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_free_audio_source`](../audio.lm2#L1148):**
 
 ```lm2
-audio\cute_sound\cs_free_audio_source(audio := input_audio)
+audio\cute_sound\cs_free_audio_source(input_audio)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,9 +67,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `const cs_audio_source_t *` | Parameter of the source C declaration. |
+| `audio` | `c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11` | — |
 
 ```c
 int cs_get_channel_count ( const cs_audio_source_t * audio )
@@ -75,10 +77,10 @@ int cs_get_channel_count ( const cs_audio_source_t * audio )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cs_get_channel_count`](../audio.lm2#L826):**
 
 ```lm2
-audio\cute_sound\cs_get_channel_count(audio := input_audio)
+audio\cute_sound\cs_get_channel_count(input_audio)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,7 +105,7 @@ Sometimes useful for dynamic library shenanigans.
 
 **Native result:** `void *`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_get_context_ptr`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L215) · [cute_sound.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L218)
 
@@ -121,7 +123,7 @@ void * cs_get_global_context ( )
 
 **Native result:** `void *`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_get_global_context`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L344)
 
@@ -141,7 +143,7 @@ void * cs_get_global_user_allocator_context ( )
 
 **Native result:** `void *`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_get_global_user_allocator_context`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L347)
 
@@ -153,9 +155,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `const cs_audio_source_t *` | Parameter of the source C declaration. |
+| `audio` | `c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11` | — |
 
 ```c
 int cs_get_sample_count ( const cs_audio_source_t * audio )
@@ -163,10 +165,10 @@ int cs_get_sample_count ( const cs_audio_source_t * audio )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cs_get_sample_count`](../audio.lm2#L831):**
 
 ```lm2
-audio\cute_sound\cs_get_sample_count(audio := input_audio)
+audio\cute_sound\cs_get_sample_count(input_audio)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,9 +183,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `const cs_audio_source_t *` | Parameter of the source C declaration. |
+| `audio` | `c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11` | — |
 
 ```c
 int cs_get_sample_rate ( const cs_audio_source_t * audio )
@@ -191,10 +193,10 @@ int cs_get_sample_rate ( const cs_audio_source_t * audio )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cs_get_sample_rate`](../audio.lm2#L836):**
 
 ```lm2
-audio\cute_sound\cs_get_sample_rate(audio := input_audio)
+audio\cute_sound\cs_get_sample_rate(input_audio)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -209,10 +211,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `play_frequency_in_Hz` | `unsigned` | Parameter of the source C declaration. |
-| `user_allocator_context` | `void *` | Parameter of the source C declaration. |
+| `play_frequency_in_Hz` | `unsigned` | — |
+| `user_allocator_context` | `@` | — |
 
 ```c
 cs_error_t cs_init ( unsigned play_frequency_in_Hz , void * user_allocator_context )
@@ -222,10 +224,10 @@ play_frequency_in_Hz depends on your audio files, 44100 is typical.
 
 **Native result:** `cs_error_t`.
 
-**Call shape:**
+**Call shape [`cs_init`](../audio.lm2#L1114):**
 
 ```lm2
-audio\cute_sound\cs_init(play_frequency_in_Hz := input_play_frequency_in_Hz; user_allocator_context := input_user_allocator_context)
+audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,10 +240,10 @@ Source: [cute_sound.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `err` | `cs_error_t *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_bundles_extra_cute_sound_readonly_char_c49aef2e7b` | — |
+| `err` | `@c.cs_error_t` | — |
 
 ```c
 cs_audio_source_t * cs_load_ogg ( const char * path , cs_error_t * err )
@@ -251,10 +253,10 @@ If stb_vorbis was included *before* cute_sound go ahead and create some function
 
 **Native result:** `cs_audio_source_t *`.
 
-**Call shape:**
+**Call shape [`cs_load_ogg`](../audio.lm2#L975):**
 
 ```lm2
-audio\cute_sound\cs_load_ogg(path := input_path; err := input_err)
+audio\cute_sound\cs_load_ogg(input_path input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -267,10 +269,10 @@ Source: [cute_sound.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `SDL_RWops *` | Parameter of the source C declaration. |
-| `err` | `cs_error_t *` | Parameter of the source C declaration. |
+| `rw` | `@c.SDL_RWops` | — |
+| `err` | `@c.cs_error_t` | — |
 
 ```c
 cs_audio_source_t * cs_load_ogg_rw ( SDL_RWops * rw , cs_error_t * err )
@@ -280,10 +282,10 @@ Provides the ability to use cs_load_ogg with an SDL_RWops object.
 
 **Native result:** `cs_audio_source_t *`.
 
-**Call shape:**
+**Call shape [`cs_load_ogg_rw`](../audio.lm2#L1055):**
 
 ```lm2
-audio\cute_sound\cs_load_ogg_rw(rw := input_rw; err := input_err)
+audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,10 +298,10 @@ Source: [cute_sound.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `err` | `cs_error_t *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_bundles_extra_cute_sound_readonly_char_c49aef2e7b` | — |
+| `err` | `@c.cs_error_t` | — |
 
 ```c
 cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
@@ -319,10 +321,10 @@ Only mono and stereo channel configurations are supported.
 
 **Native result:** `cs_audio_source_t *`.
 
-**Call shape:**
+**Call shape [`cs_load_wav`](../audio.lm2#L982):**
 
 ```lm2
-audio\cute_sound\cs_load_wav(path := input_path; err := input_err)
+audio\cute_sound\cs_load_wav(input_path input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +337,10 @@ Source: [cute_sound.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `SDL_RWops *` | Parameter of the source C declaration. |
-| `err` | `cs_error_t *` | Parameter of the source C declaration. |
+| `context` | `@c.SDL_RWops` | — |
+| `err` | `@c.cs_error_t` | — |
 
 ```c
 cs_audio_source_t * cs_load_wav_rw ( SDL_RWops * context , cs_error_t * err )
@@ -348,10 +350,10 @@ Provides the ability to use cs_load_wav with an SDL_RWops object.
 
 **Native result:** `cs_audio_source_t *`.
 
-**Call shape:**
+**Call shape [`cs_load_wav_rw`](../audio.lm2#L1043):**
 
 ```lm2
-audio\cute_sound\cs_load_wav_rw(context := input_context; err := input_err)
+audio\cute_sound\cs_load_wav_rw(input_context input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -364,10 +366,10 @@ Source: [cute_sound.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `cs_audio_source_t *` | Parameter of the source C declaration. |
-| `cross_fade_time` | `float` | Parameter of the source C declaration. |
+| `audio` | `@c.cs_audio_source_t` | — |
+| `cross_fade_time` | `float` | — |
 
 ```c
 void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
@@ -375,10 +377,10 @@ void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_music_crossfade`](../audio.lm2#L1078):**
 
 ```lm2
-audio\cute_sound\cs_music_crossfade(audio := input_audio; cross_fade_time := input_cross_fade_time)
+audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,7 +403,7 @@ double cs_music_get_time ( )
 
 **Native result:** `double`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_music_get_time`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L286)
 
@@ -421,7 +423,7 @@ void cs_music_pause ( )
 
 **Native result:** `void`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_music_pause`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L279)
 
@@ -433,10 +435,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `cs_audio_source_t *` | Parameter of the source C declaration. |
-| `fade_in_time` | `float` | Parameter of the source C declaration. |
+| `audio` | `@c.cs_audio_source_t` | — |
+| `fade_in_time` | `float` | — |
 
 ```c
 void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
@@ -444,10 +446,10 @@ void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_music_play`](../audio.lm2#L1088):**
 
 ```lm2
-audio\cute_sound\cs_music_play(audio := input_audio; fade_in_time := input_fade_in_time)
+audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,7 +472,7 @@ void cs_music_resume ( )
 
 **Native result:** `void`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_music_resume`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L280)
 
@@ -482,9 +484,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `true_to_loop` | `bool` | Parameter of the source C declaration. |
+| `true_to_loop` | `c.bool` | — |
 
 ```c
 void cs_music_set_loop ( bool true_to_loop )
@@ -492,10 +494,10 @@ void cs_music_set_loop ( bool true_to_loop )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_music_set_loop`](../audio.lm2#L750):**
 
 ```lm2
-audio\cute_sound\cs_music_set_loop(true_to_loop := input_true_to_loop)
+audio\cute_sound\cs_music_set_loop(input_true_to_loop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -510,9 +512,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pitch` | `float` | Parameter of the source C declaration. |
+| `pitch` | `float` | — |
 
 ```c
 void cs_music_set_pitch ( float pitch )
@@ -520,10 +522,10 @@ void cs_music_set_pitch ( float pitch )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_music_set_pitch`](../audio.lm2#L880):**
 
 ```lm2
-audio\cute_sound\cs_music_set_pitch(pitch := input_pitch)
+audio\cute_sound\cs_music_set_pitch(input_pitch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,9 +540,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `time_in_seconds` | `double` | Parameter of the source C declaration. |
+| `time_in_seconds` | `double` | — |
 
 ```c
 cs_error_t cs_music_set_time ( double time_in_seconds )
@@ -548,10 +550,10 @@ cs_error_t cs_music_set_time ( double time_in_seconds )
 
 **Native result:** `cs_error_t`.
 
-**Call shape:**
+**Call shape [`cs_music_set_time`](../audio.lm2#L846):**
 
 ```lm2
-audio\cute_sound\cs_music_set_time(time_in_seconds := input_time_in_seconds)
+audio\cute_sound\cs_music_set_time(input_time_in_seconds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -566,9 +568,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `volume_0_to_1` | `float` | Parameter of the source C declaration. |
+| `volume_0_to_1` | `float` | — |
 
 ```c
 void cs_music_set_volume ( float volume_0_to_1 )
@@ -576,10 +578,10 @@ void cs_music_set_volume ( float volume_0_to_1 )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_music_set_volume`](../audio.lm2#L888):**
 
 ```lm2
-audio\cute_sound\cs_music_set_volume(volume_0_to_1 := input_volume_0_to_1)
+audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,9 +596,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fade_out_time` | `float` | Parameter of the source C declaration. |
+| `fade_out_time` | `float` | — |
 
 ```c
 void cs_music_stop ( float fade_out_time )
@@ -604,10 +606,10 @@ void cs_music_stop ( float fade_out_time )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_music_stop`](../audio.lm2#L864):**
 
 ```lm2
-audio\cute_sound\cs_music_stop(fade_out_time := input_fade_out_time)
+audio\cute_sound\cs_music_stop(input_fade_out_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,11 +624,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `cs_audio_source_t *` | Parameter of the source C declaration. |
-| `fade_out_time` | `float` | Parameter of the source C declaration. |
-| `fade_in_time` | `float` | Parameter of the source C declaration. |
+| `audio` | `@c.cs_audio_source_t` | — |
+| `fade_out_time` | `float` | — |
+| `fade_in_time` | `float` | — |
 
 ```c
 void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , float fade_in_time )
@@ -634,10 +636,10 @@ void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , floa
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_music_switch_to`](../audio.lm2#L1101):**
 
 ```lm2
-audio\cute_sound\cs_music_switch_to(audio := input_audio; fade_out_time := input_fade_out_time; fade_in_time := input_fade_in_time)
+audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,10 +654,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `on_finish` | `void ( * ) ( void * )` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `on_finish` | `c.lmx_bundles_extra_cute_sound_void_void_d90dfaf04b` | — |
+| `udata` | `@` | — |
 
 ```c
 void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * udata )
@@ -665,10 +667,10 @@ Setup a callback for whenever the current song finishes playing. This will get c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_on_music_finished_callback`](../audio.lm2#L1030):**
 
 ```lm2
-audio\cute_sound\cs_on_music_finished_callback(on_finish := input_on_finish; udata := input_udata)
+audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -681,10 +683,10 @@ Source: [cute_sound.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `on_finish` | `void ( * ) ( cs_playing_sound_t , void * )` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `on_finish` | `c.lmx_bundles_extra_cute_sound_void_cs_playing_sound_t_void_acdde46711` | — |
+| `udata` | `@` | — |
 
 ```c
 void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t , void * ) , void * udata )
@@ -694,10 +696,10 @@ Setup a callback for whenever a sound finishes playing. This will get called fro
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_on_sound_finished_callback`](../audio.lm2#L1017):**
 
 ```lm2
-audio\cute_sound\cs_on_sound_finished_callback(on_finish := input_on_finish; udata := input_udata)
+audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,10 +712,10 @@ Source: [cute_sound.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `audio` | `cs_audio_source_t *` | Parameter of the source C declaration. |
-| `params` | `cs_sound_params_t` | Parameter of the source C declaration. |
+| `audio` | `@c.cs_audio_source_t` | — |
+| `params` | `c.cs_sound_params_t` | — |
 
 ```c
 cs_playing_sound_t cs_play_sound ( cs_audio_source_t * audio , cs_sound_params_t params )
@@ -721,10 +723,10 @@ cs_playing_sound_t cs_play_sound ( cs_audio_source_t * audio , cs_sound_params_t
 
 **Native result:** `cs_playing_sound_t`.
 
-**Call shape:**
+**Call shape [`cs_play_sound`](../audio.lm2#L1067):**
 
 ```lm2
-audio\cute_sound\cs_play_sound(audio := input_audio; params := input_params)
+audio\cute_sound\cs_play_sound(input_audio input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,11 +741,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `err` | `cs_error_t *` | Parameter of the source C declaration. |
+| `memory` | `c.lmx_bundles_extra_cute_sound_readonly_void_b65f214c75` | — |
+| `size` | `size_t` | — |
+| `err` | `@c.cs_error_t` | — |
 
 ```c
 cs_audio_source_t * cs_read_mem_ogg ( const void * memory , size_t size , cs_error_t * err )
@@ -753,10 +755,10 @@ If stb_vorbis was included *before* cute_sound go ahead and create some function
 
 **Native result:** `cs_audio_source_t *`.
 
-**Call shape:**
+**Call shape [`cs_read_mem_ogg`](../audio.lm2#L997):**
 
 ```lm2
-audio\cute_sound\cs_read_mem_ogg(memory := input_memory; size := input_size; err := input_err)
+audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -769,11 +771,11 @@ Source: [cute_sound.h:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `err` | `cs_error_t *` | Parameter of the source C declaration. |
+| `memory` | `c.lmx_bundles_extra_cute_sound_readonly_void_b65f214c75` | — |
+| `size` | `size_t` | — |
+| `err` | `@c.cs_error_t` | — |
 
 ```c
 cs_audio_source_t * cs_read_mem_wav ( const void * memory , size_t size , cs_error_t * err )
@@ -781,10 +783,10 @@ cs_audio_source_t * cs_read_mem_wav ( const void * memory , size_t size , cs_err
 
 **Native result:** `cs_audio_source_t *`.
 
-**Call shape:**
+**Call shape [`cs_read_mem_wav`](../audio.lm2#L1004):**
 
 ```lm2
-audio\cute_sound\cs_read_mem_wav(memory := input_memory; size := input_size; err := input_err)
+audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,9 +801,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@` | — |
 
 ```c
 void cs_set_context_ptr ( void * ctx )
@@ -809,10 +811,10 @@ void cs_set_context_ptr ( void * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_set_context_ptr`](../audio.lm2#L1131):**
 
 ```lm2
-audio\cute_sound\cs_set_context_ptr(ctx := input_ctx)
+audio\cute_sound\cs_set_context_ptr(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,9 +829,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `void *` | Parameter of the source C declaration. |
+| `context` | `@` | — |
 
 ```c
 void cs_set_global_context ( void * context )
@@ -837,10 +839,10 @@ void cs_set_global_context ( void * context )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_set_global_context`](../audio.lm2#L1123):**
 
 ```lm2
-audio\cute_sound\cs_set_global_context(context := input_context)
+audio\cute_sound\cs_set_global_context(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -855,9 +857,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pan_0_to_1` | `float` | Parameter of the source C declaration. |
+| `pan_0_to_1` | `float` | — |
 
 ```c
 void cs_set_global_pan ( float pan_0_to_1 )
@@ -865,10 +867,10 @@ void cs_set_global_pan ( float pan_0_to_1 )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_set_global_pan`](../audio.lm2#L872):**
 
 ```lm2
-audio\cute_sound\cs_set_global_pan(pan_0_to_1 := input_pan_0_to_1)
+audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,9 +885,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `true_for_paused` | `bool` | Parameter of the source C declaration. |
+| `true_for_paused` | `c.bool` | — |
 
 ```c
 void cs_set_global_pause ( bool true_for_paused )
@@ -893,10 +895,10 @@ void cs_set_global_pause ( bool true_for_paused )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_set_global_pause`](../audio.lm2#L742):**
 
 ```lm2
-audio\cute_sound\cs_set_global_pause(true_for_paused := input_true_for_paused)
+audio\cute_sound\cs_set_global_pause(input_true_for_paused)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -911,9 +913,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `user_allocator_context` | `void *` | Parameter of the source C declaration. |
+| `user_allocator_context` | `@` | — |
 
 ```c
 void cs_set_global_user_allocator_context ( void * user_allocator_context )
@@ -921,10 +923,10 @@ void cs_set_global_user_allocator_context ( void * user_allocator_context )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_set_global_user_allocator_context`](../audio.lm2#L1139):**
 
 ```lm2
-audio\cute_sound\cs_set_global_user_allocator_context(user_allocator_context := input_user_allocator_context)
+audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,9 +941,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `volume_0_to_1` | `float` | Parameter of the source C declaration. |
+| `volume_0_to_1` | `float` | — |
 
 ```c
 void cs_set_global_volume ( float volume_0_to_1 )
@@ -949,10 +951,10 @@ void cs_set_global_volume ( float volume_0_to_1 )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_set_global_volume`](../audio.lm2#L893):**
 
 ```lm2
-audio\cute_sound\cs_set_global_volume(volume_0_to_1 := input_volume_0_to_1)
+audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,9 +969,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `volume_0_to_1` | `float` | Parameter of the source C declaration. |
+| `volume_0_to_1` | `float` | — |
 
 ```c
 void cs_set_playing_sounds_volume ( float volume_0_to_1 )
@@ -977,10 +979,10 @@ void cs_set_playing_sounds_volume ( float volume_0_to_1 )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_set_playing_sounds_volume`](../audio.lm2#L898):**
 
 ```lm2
-audio\cute_sound\cs_set_playing_sounds_volume(volume_0_to_1 := input_volume_0_to_1)
+audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,7 +1005,7 @@ void cs_shutdown ( )
 
 **Native result:** `void`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_shutdown`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L205)
 
@@ -1015,9 +1017,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
 
 ```c
 bool cs_sound_get_is_looped ( cs_playing_sound_t sound )
@@ -1025,10 +1027,10 @@ bool cs_sound_get_is_looped ( cs_playing_sound_t sound )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cs_sound_get_is_looped`](../audio.lm2#L770):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_is_looped(sound := input_sound)
+audio\cute_sound\cs_sound_get_is_looped(input_sound)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1043,9 +1045,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
 
 ```c
 bool cs_sound_get_is_paused ( cs_playing_sound_t sound )
@@ -1053,10 +1055,10 @@ bool cs_sound_get_is_paused ( cs_playing_sound_t sound )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cs_sound_get_is_paused`](../audio.lm2#L775):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_is_paused(sound := input_sound)
+audio\cute_sound\cs_sound_get_is_paused(input_sound)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1071,9 +1073,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
 
 ```c
 float cs_sound_get_pan ( cs_playing_sound_t sound )
@@ -1081,10 +1083,10 @@ float cs_sound_get_pan ( cs_playing_sound_t sound )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cs_sound_get_pan`](../audio.lm2#L798):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_pan(sound := input_sound)
+audio\cute_sound\cs_sound_get_pan(input_sound)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1099,9 +1101,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
 
 ```c
 float cs_sound_get_pitch ( cs_playing_sound_t sound )
@@ -1109,10 +1111,10 @@ float cs_sound_get_pitch ( cs_playing_sound_t sound )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cs_sound_get_pitch`](../audio.lm2#L803):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_pitch(sound := input_sound)
+audio\cute_sound\cs_sound_get_pitch(input_sound)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1127,9 +1129,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
 
 ```c
 double cs_sound_get_time ( cs_playing_sound_t sound )
@@ -1137,10 +1139,10 @@ double cs_sound_get_time ( cs_playing_sound_t sound )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`cs_sound_get_time`](../audio.lm2#L789):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_time(sound := input_sound)
+audio\cute_sound\cs_sound_get_time(input_sound)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,9 +1157,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
 
 ```c
 float cs_sound_get_volume ( cs_playing_sound_t sound )
@@ -1165,10 +1167,10 @@ float cs_sound_get_volume ( cs_playing_sound_t sound )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cs_sound_get_volume`](../audio.lm2#L808):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_volume(sound := input_sound)
+audio\cute_sound\cs_sound_get_volume(input_sound)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1183,9 +1185,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
 
 ```c
 bool cs_sound_is_active ( cs_playing_sound_t sound )
@@ -1193,10 +1195,10 @@ bool cs_sound_is_active ( cs_playing_sound_t sound )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cs_sound_is_active`](../audio.lm2#L780):**
 
 ```lm2
-audio\cute_sound\cs_sound_is_active(sound := input_sound)
+audio\cute_sound\cs_sound_is_active(input_sound)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,7 +1221,7 @@ cs_sound_params_t cs_sound_params_default ( )
 
 **Native result:** `cs_sound_params_t`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_sound_params_default`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L305)
 
@@ -1231,10 +1233,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
-| `true_for_looped` | `bool` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
+| `true_for_looped` | `c.bool` | — |
 
 ```c
 void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
@@ -1242,10 +1244,10 @@ void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_sound_set_is_looped`](../audio.lm2#L909):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_is_looped(sound := input_sound; true_for_looped := input_true_for_looped)
+audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1260,10 +1262,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
-| `true_for_paused` | `bool` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
+| `true_for_paused` | `c.bool` | — |
 
 ```c
 void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
@@ -1271,10 +1273,10 @@ void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_sound_set_is_paused`](../audio.lm2#L919):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_is_paused(sound := input_sound; true_for_paused := input_true_for_paused)
+audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1289,10 +1291,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
-| `pan_0_to_1` | `float` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
+| `pan_0_to_1` | `float` | — |
 
 ```c
 void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
@@ -1300,10 +1302,10 @@ void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_sound_set_pan`](../audio.lm2#L942):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_pan(sound := input_sound; pan_0_to_1 := input_pan_0_to_1)
+audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1318,10 +1320,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
-| `pitch` | `float` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
+| `pitch` | `float` | — |
 
 ```c
 void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
@@ -1329,10 +1331,10 @@ void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_sound_set_pitch`](../audio.lm2#L952):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_pitch(sound := input_sound; pitch := input_pitch)
+audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1347,10 +1349,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
-| `time_in_seconds` | `double` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
+| `time_in_seconds` | `double` | — |
 
 ```c
 cs_error_t cs_sound_set_time ( cs_playing_sound_t sound , double time_in_seconds )
@@ -1358,10 +1360,10 @@ cs_error_t cs_sound_set_time ( cs_playing_sound_t sound , double time_in_seconds
 
 **Native result:** `cs_error_t`.
 
-**Call shape:**
+**Call shape [`cs_sound_set_time`](../audio.lm2#L931):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_time(sound := input_sound; time_in_seconds := input_time_in_seconds)
+audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1376,10 +1378,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
-| `volume_0_to_1` | `float` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
+| `volume_0_to_1` | `float` | — |
 
 ```c
 void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
@@ -1387,10 +1389,10 @@ void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_sound_set_volume`](../audio.lm2#L962):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_volume(sound := input_sound; volume_0_to_1 := input_volume_0_to_1)
+audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,9 +1407,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sound` | `cs_playing_sound_t` | Parameter of the source C declaration. |
+| `sound` | `c.cs_playing_sound_t` | — |
 
 ```c
 void cs_sound_stop ( cs_playing_sound_t sound )
@@ -1415,10 +1417,10 @@ void cs_sound_stop ( cs_playing_sound_t sound )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_sound_stop`](../audio.lm2#L816):**
 
 ```lm2
-audio\cute_sound\cs_sound_stop(sound := input_sound)
+audio\cute_sound\cs_sound_stop(input_sound)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1441,7 +1443,7 @@ void cs_stop_all_playing_sounds ( )
 
 **Native result:** `void`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cs_stop_all_playing_sounds`:** C99 f() does not establish the argument contract
 
 Source: [cute_sound.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L339)
 
@@ -1453,9 +1455,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dt` | `float` | Parameter of the source C declaration. |
+| `dt` | `float` | — |
 
 ```c
 void cs_update ( float dt )
@@ -1465,10 +1467,10 @@ Call this function once per game-tick.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cs_update`](../audio.lm2#L856):**
 
 ```lm2
-audio\cute_sound\cs_update(dt := input_dt)
+audio\cute_sound\cs_update(input_dt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

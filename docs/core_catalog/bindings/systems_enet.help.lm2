@@ -45,7 +45,7 @@ C99Help_systems_enet:
             @c.ENetList: arg1
             return: size_t
             run:
-                return: net\enet_list_size(arg1 := arg1)
+                return: net\enet_list_size(arg1)
     ---
     Tests:
         []char: file "systems_enet.help.lm2"
@@ -59,7 +59,7 @@ C99Help_systems_enet:
             return: int
             check:
                 @c.ENetList: input00_00 arg1
-                size_t: actual00 C99Help_systems_enet\Examples\usage\run(arg1 := input00_00)
+                size_t: actual00 C99Help_systems_enet\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

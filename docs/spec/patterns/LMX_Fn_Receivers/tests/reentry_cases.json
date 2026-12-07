@@ -58,7 +58,7 @@
       "source_role": "DATA_FRAGMENT",
       "receiving_profile": "L3",
       "ordinary_call": "FxReentryMapCase\\run()",
-      "scenario": "Each outer map callback invokes map((10;20);identity), then adds the saved outer primitive value.",
+      "scenario": "Each outer map callback invokes map((10;20), identity), then adds the saved outer primitive value.",
       "expected": {
         "return_kind": "actual []@ of typed value records",
         "return_unboxed_values": [

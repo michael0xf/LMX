@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_eeec952f04222238"></a>
 ## `LogL10fromY`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `double` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `double` | — |
+| `arg2` | `int` | — |
 
 ```c
 extern int LogL10fromY ( double , int )
@@ -20,10 +22,10 @@ extern int LogL10fromY ( double , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LogL10fromY`](../image.lm2#L71182):**
 
 ```lm2
-image\tiff\libtiff\LogL10fromY(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,9 +40,9 @@ image\tiff\libtiff\LogL10fromY(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 extern double LogL10toY ( int )
@@ -56,10 +58,10 @@ image\tiff\libtiff\LogL10toY(0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`LogL10toY`](../image.lm2#L71021):**
 
 ```lm2
-image\tiff\libtiff\LogL10toY(arg1 := input_arg1)
+image\tiff\libtiff\LogL10toY(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,10 +76,10 @@ image\tiff\libtiff\LogL10toY(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `double` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `double` | — |
+| `arg2` | `int` | — |
 
 ```c
 extern int LogL16fromY ( double , int )
@@ -85,10 +87,10 @@ extern int LogL16fromY ( double , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LogL16fromY`](../image.lm2#L71188):**
 
 ```lm2
-image\tiff\libtiff\LogL16fromY(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -103,9 +105,9 @@ image\tiff\libtiff\LogL16fromY(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 extern double LogL16toY ( int )
@@ -113,10 +115,10 @@ extern double LogL16toY ( int )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`LogL16toY`](../image.lm2#L71026):**
 
 ```lm2
-image\tiff\libtiff\LogL16toY(arg1 := input_arg1)
+image\tiff\libtiff\LogL16toY(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -131,10 +133,10 @@ image\tiff\libtiff\LogL16toY(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `float *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@float` | — |
+| `arg2` | `int` | — |
 
 ```c
 extern uint32_t LogLuv24fromXYZ ( float * , int )
@@ -142,10 +144,10 @@ extern uint32_t LogLuv24fromXYZ ( float * , int )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`LogLuv24fromXYZ`](../image.lm2#L72339):**
 
 ```lm2
-image\tiff\libtiff\LogLuv24fromXYZ(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -160,10 +162,10 @@ image\tiff\libtiff\LogLuv24fromXYZ(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg2` | `float *` | Параметр исходного C-объявления. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@float` | — |
 
 ```c
 extern void LogLuv24toXYZ ( uint32_t , float * )
@@ -171,10 +173,10 @@ extern void LogLuv24toXYZ ( uint32_t , float * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LogLuv24toXYZ`](../image.lm2#L71150):**
 
 ```lm2
-image\tiff\libtiff\LogLuv24toXYZ(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -189,10 +191,10 @@ image\tiff\libtiff\LogLuv24toXYZ(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `float *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@float` | — |
+| `arg2` | `int` | — |
 
 ```c
 extern uint32_t LogLuv32fromXYZ ( float * , int )
@@ -200,10 +202,10 @@ extern uint32_t LogLuv32fromXYZ ( float * , int )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`LogLuv32fromXYZ`](../image.lm2#L72345):**
 
 ```lm2
-image\tiff\libtiff\LogLuv32fromXYZ(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +220,10 @@ image\tiff\libtiff\LogLuv32fromXYZ(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg2` | `float *` | Параметр исходного C-объявления. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@float` | — |
 
 ```c
 extern void LogLuv32toXYZ ( uint32_t , float * )
@@ -229,10 +231,10 @@ extern void LogLuv32toXYZ ( uint32_t , float * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LogLuv32toXYZ`](../image.lm2#L71156):**
 
 ```lm2
-image\tiff\libtiff\LogLuv32toXYZ(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -247,9 +249,9 @@ image\tiff\libtiff\LogLuv32toXYZ(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
@@ -259,10 +261,10 @@ extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
 
 **Native result:** `TIFFTagMethods *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFAccessTagMethods`](../image.lm2#L72662):**
 
 ```lm2
-image\tiff\libtiff\TIFFAccessTagMethods(arg1 := input_arg1)
+image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,11 +277,11 @@ image\tiff\libtiff\TIFFAccessTagMethods(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFCIELabToRGB *` | Параметр исходного C-объявления. |
-| `arg2` | `const TIFFDisplay *` | Параметр исходного C-объявления. |
-| `arg3` | `float *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFCIELabToRGB` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFDisplay_dba51d2b66` | — |
+| `arg3` | `@float` | — |
 
 ```c
 extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float * )
@@ -289,10 +291,10 @@ extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCIELabToRGBInit`](../image.lm2#L71233):**
 
 ```lm2
-image\tiff\libtiff\TIFFCIELabToRGBInit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -305,15 +307,15 @@ image\tiff\libtiff\TIFFCIELabToRGBInit(arg1 := input_arg1; arg2 := input_arg2; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFCIELabToRGB *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `int32_t` | Параметр исходного C-объявления. |
-| `arg4` | `int32_t` | Параметр исходного C-объявления. |
-| `arg5` | `float *` | Параметр исходного C-объявления. |
-| `arg6` | `float *` | Параметр исходного C-объявления. |
-| `arg7` | `float *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFCIELabToRGB` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.int32_t` | — |
+| `arg4` | `c.int32_t` | — |
+| `arg5` | `@float` | — |
+| `arg6` | `@float` | — |
+| `arg7` | `@float` | — |
 
 ```c
 extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t , float * , float * , float * )
@@ -323,10 +325,10 @@ extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCIELabToXYZ`](../image.lm2#L71255):**
 
 ```lm2
-image\tiff\libtiff\TIFFCIELabToXYZ(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,13 +341,13 @@ image\tiff\libtiff\TIFFCIELabToXYZ(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `x` | `uint32_t` | Параметр исходного C-объявления. |
-| `y` | `uint32_t` | Параметр исходного C-объявления. |
-| `z` | `uint32_t` | Параметр исходного C-объявления. |
-| `s` | `uint16_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `x` | `c.uint32_t` | — |
+| `y` | `c.uint32_t` | — |
+| `z` | `c.uint32_t` | — |
+| `s` | `c.uint16_t` | — |
 
 ```c
 extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -355,10 +357,10 @@ extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , u
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCheckTile`](../image.lm2#L71744):**
 
 ```lm2
-image\tiff\libtiff\TIFFCheckTile(tif := input_tif; x := input_x; y := input_y; z := input_z; s := input_s)
+image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,9 +373,9 @@ image\tiff\libtiff\TIFFCheckTile(tif := input_tif; x := input_x; y := input_y; z
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFCheckpointDirectory ( TIFF * )
@@ -383,10 +385,10 @@ extern int TIFFCheckpointDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCheckpointDirectory`](../image.lm2#L72537):**
 
 ```lm2
-image\tiff\libtiff\TIFFCheckpointDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -399,9 +401,9 @@ image\tiff\libtiff\TIFFCheckpointDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | pointer TIFF. |
+| `tif` | `@c.TIFF` | pointer TIFF. |
 
 ```c
 extern void TIFFCleanup ( TIFF * tif )
@@ -411,10 +413,10 @@ extern void TIFFCleanup ( TIFF * tif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCleanup`](../image.lm2#L72787):**
 
 ```lm2
-image\tiff\libtiff\TIFFCleanup(tif := input_tif)
+image\tiff\libtiff\TIFFCleanup(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,18 +429,18 @@ image\tiff\libtiff\TIFFCleanup(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `thandle_t` | Параметр исходного C-объявления. |
-| `arg4` | `TIFFReadWriteProc` | Параметр исходного C-объявления. |
-| `arg5` | `TIFFReadWriteProc` | Параметр исходного C-объявления. |
-| `arg6` | `TIFFSeekProc` | Параметр исходного C-объявления. |
-| `arg7` | `TIFFCloseProc` | Параметр исходного C-объявления. |
-| `arg8` | `TIFFSizeProc` | Параметр исходного C-объявления. |
-| `arg9` | `TIFFMapFileProc` | Параметр исходного C-объявления. |
-| `arg10` | `TIFFUnmapFileProc` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.thandle_t` | — |
+| `arg4` | `c.TIFFReadWriteProc` | — |
+| `arg5` | `c.TIFFReadWriteProc` | — |
+| `arg6` | `c.TIFFSeekProc` | — |
+| `arg7` | `c.TIFFCloseProc` | — |
+| `arg8` | `c.TIFFSizeProc` | — |
+| `arg9` | `c.TIFFMapFileProc` | — |
+| `arg10` | `c.TIFFUnmapFileProc` | — |
 
 ```c
 extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFReadWriteProc , TIFFReadWriteProc , TIFFSeekProc , TIFFCloseProc , TIFFSizeProc , TIFFMapFileProc , TIFFUnmapFileProc )
@@ -446,10 +448,10 @@ extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFRea
 
 **Native result:** `TIFF *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFClientOpen`](../image.lm2#L71054):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientOpen(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10)
+image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,19 +466,19 @@ image\tiff\libtiff\TIFFClientOpen(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `thandle_t` | Параметр исходного C-объявления. |
-| `arg4` | `TIFFReadWriteProc` | Параметр исходного C-объявления. |
-| `arg5` | `TIFFReadWriteProc` | Параметр исходного C-объявления. |
-| `arg6` | `TIFFSeekProc` | Параметр исходного C-объявления. |
-| `arg7` | `TIFFCloseProc` | Параметр исходного C-объявления. |
-| `arg8` | `TIFFSizeProc` | Параметр исходного C-объявления. |
-| `arg9` | `TIFFMapFileProc` | Параметр исходного C-объявления. |
-| `arg10` | `TIFFUnmapFileProc` | Параметр исходного C-объявления. |
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.thandle_t` | — |
+| `arg4` | `c.TIFFReadWriteProc` | — |
+| `arg5` | `c.TIFFReadWriteProc` | — |
+| `arg6` | `c.TIFFSeekProc` | — |
+| `arg7` | `c.TIFFCloseProc` | — |
+| `arg8` | `c.TIFFSizeProc` | — |
+| `arg9` | `c.TIFFMapFileProc` | — |
+| `arg10` | `c.TIFFUnmapFileProc` | — |
+| `opts` | `@c.TIFFOpenOptions` | — |
 
 ```c
 extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFFReadWriteProc , TIFFReadWriteProc , TIFFSeekProc , TIFFCloseProc , TIFFSizeProc , TIFFMapFileProc , TIFFUnmapFileProc , TIFFOpenOptions * opts )
@@ -484,10 +486,10 @@ extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFF
 
 **Native result:** `TIFF *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFClientOpenExt`](../image.lm2#L71084):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientOpenExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; opts := input_opts)
+image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -502,9 +504,9 @@ image\tiff\libtiff\TIFFClientOpenExt(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern thandle_t TIFFClientdata ( TIFF * )
@@ -514,10 +516,10 @@ extern thandle_t TIFFClientdata ( TIFF * )
 
 **Native result:** `thandle_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFClientdata`](../image.lm2#L72487):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientdata(arg1 := input_arg1)
+image\tiff\libtiff\TIFFClientdata(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,9 +532,9 @@ image\tiff\libtiff\TIFFClientdata(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | pointer TIFF. |
+| `tif` | `@c.TIFF` | pointer TIFF. |
 
 ```c
 extern void TIFFClose ( TIFF * tif )
@@ -545,10 +547,10 @@ TIFFClose закрывает файл, который ранее был откр
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFClose`](../image.lm2#L72793):**
 
 ```lm2
-image\tiff\libtiff\TIFFClose(tif := input_tif)
+image\tiff\libtiff\TIFFClose(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -561,11 +563,11 @@ image\tiff\libtiff\TIFFClose(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `uint16_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.uint16_t` | — |
 
 ```c
 extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
@@ -575,10 +577,10 @@ extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFComputeStrip`](../image.lm2#L71707):**
 
 ```lm2
-image\tiff\libtiff\TIFFComputeStrip(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -591,13 +593,13 @@ image\tiff\libtiff\TIFFComputeStrip(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `x` | `uint32_t` | Параметр исходного C-объявления. |
-| `y` | `uint32_t` | Параметр исходного C-объявления. |
-| `z` | `uint32_t` | Параметр исходного C-объявления. |
-| `s` | `uint16_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `x` | `c.uint32_t` | — |
+| `y` | `c.uint32_t` | — |
+| `z` | `c.uint32_t` | — |
+| `s` | `c.uint16_t` | — |
 
 ```c
 extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -607,10 +609,10 @@ extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFComputeTile`](../image.lm2#L71726):**
 
 ```lm2
-image\tiff\libtiff\TIFFComputeTile(tif := input_tif; x := input_x; y := input_y; z := input_z; s := input_s)
+image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +625,10 @@ image\tiff\libtiff\TIFFComputeTile(tif := input_tif; x := input_x; y := input_y;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `const TIFFFieldArray *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c` | — |
 
 ```c
 extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )
@@ -634,10 +636,10 @@ extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCreateCustomDirectory`](../image.lm2#L71433):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateCustomDirectory(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,9 +654,9 @@ image\tiff\libtiff\TIFFCreateCustomDirectory(arg1 := input_arg1; arg2 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFCreateDirectory ( TIFF * )
@@ -666,10 +668,10 @@ extern int TIFFCreateDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCreateDirectory`](../image.lm2#L72543):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,9 +684,9 @@ image\tiff\libtiff\TIFFCreateDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFCreateEXIFDirectory ( TIFF * )
@@ -692,10 +694,10 @@ extern int TIFFCreateEXIFDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCreateEXIFDirectory`](../image.lm2#L72548):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateEXIFDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,9 +712,9 @@ image\tiff\libtiff\TIFFCreateEXIFDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFCreateGPSDirectory ( TIFF * )
@@ -722,10 +724,10 @@ extern int TIFFCreateGPSDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCreateGPSDirectory`](../image.lm2#L72554):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateGPSDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -738,9 +740,9 @@ image\tiff\libtiff\TIFFCreateGPSDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern uint64_t TIFFCurrentDirOffset ( TIFF * )
@@ -750,10 +752,10 @@ extern uint64_t TIFFCurrentDirOffset ( TIFF * )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCurrentDirOffset`](../image.lm2#L72525):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentDirOffset(arg1 := input_arg1)
+image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -766,9 +768,9 @@ image\tiff\libtiff\TIFFCurrentDirOffset(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern tdir_t TIFFCurrentDirectory ( TIFF * )
@@ -778,10 +780,10 @@ extern tdir_t TIFFCurrentDirectory ( TIFF * )
 
 **Native result:** `tdir_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCurrentDirectory`](../image.lm2#L72471):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,9 +796,9 @@ image\tiff\libtiff\TIFFCurrentDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern uint32_t TIFFCurrentRow ( TIFF * )
@@ -806,10 +808,10 @@ extern uint32_t TIFFCurrentRow ( TIFF * )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCurrentRow`](../image.lm2#L72497):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentRow(arg1 := input_arg1)
+image\tiff\libtiff\TIFFCurrentRow(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,9 +824,9 @@ image\tiff\libtiff\TIFFCurrentRow(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern uint32_t TIFFCurrentStrip ( TIFF * )
@@ -834,10 +836,10 @@ extern uint32_t TIFFCurrentStrip ( TIFF * )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCurrentStrip`](../image.lm2#L72503):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentStrip(arg1 := input_arg1)
+image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -850,9 +852,9 @@ image\tiff\libtiff\TIFFCurrentStrip(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern uint32_t TIFFCurrentTile ( TIFF * tif )
@@ -862,10 +864,10 @@ extern uint32_t TIFFCurrentTile ( TIFF * tif )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFCurrentTile`](../image.lm2#L72710):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentTile(tif := input_tif)
+image\tiff\libtiff\TIFFCurrentTile(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -878,9 +880,9 @@ image\tiff\libtiff\TIFFCurrentTile(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFDataType` | Параметр исходного C-объявления. |
+| `arg1` | `c.TIFFDataType` | — |
 
 ```c
 extern int TIFFDataWidth ( TIFFDataType )
@@ -892,10 +894,10 @@ extern int TIFFDataWidth ( TIFFDataType )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFDataWidth`](../image.lm2#L70861):**
 
 ```lm2
-image\tiff\libtiff\TIFFDataWidth(arg1 := input_arg1)
+image\tiff\libtiff\TIFFDataWidth(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,10 +910,10 @@ image\tiff\libtiff\TIFFDataWidth(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `request` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `request` | `c.uint32_t` | — |
 
 ```c
 extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
@@ -921,10 +923,10 @@ extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFDefaultStripSize`](../image.lm2#L71636):**
 
 ```lm2
-image\tiff\libtiff\TIFFDefaultStripSize(tif := input_tif; request := input_request)
+image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -937,11 +939,11 @@ image\tiff\libtiff\TIFFDefaultStripSize(tif := input_tif; request := input_reque
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t *` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `@c.uint32_t` | — |
+| `arg3` | `@c.uint32_t` | — |
 
 ```c
 extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
@@ -951,10 +953,10 @@ extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFDefaultTileSize`](../image.lm2#L72225):**
 
 ```lm2
-image\tiff\libtiff\TIFFDefaultTileSize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,9 +969,9 @@ image\tiff\libtiff\TIFFDefaultTileSize(arg1 := input_arg1; arg2 := input_arg2; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFDeferStrileArrayWriting ( TIFF * )
@@ -986,10 +988,10 @@ TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызов
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFDeferStrileArrayWriting`](../image.lm2#L72563):**
 
 ```lm2
-image\tiff\libtiff\TIFFDeferStrileArrayWriting(arg1 := input_arg1)
+image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,13 +1004,13 @@ image\tiff\libtiff\TIFFDeferStrileArrayWriting(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 2 , 3 ) ) )
@@ -1016,7 +1018,7 @@ extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( _
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L498)
 
@@ -1028,14 +1030,14 @@ extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( _
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `thandle_t` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.thandle_t` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )
@@ -1043,7 +1045,7 @@ extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFErrorExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L500)
 
@@ -1055,14 +1057,14 @@ extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )
@@ -1070,7 +1072,7 @@ extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_AT
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFErrorExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L513)
 
@@ -1082,11 +1084,11 @@ extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_AT
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
 
 ```c
 extern TIFF * TIFFFdOpen ( int , const char * , const char * )
@@ -1094,10 +1096,10 @@ extern TIFF * TIFFFdOpen ( int , const char * , const char * )
 
 **Native result:** `TIFF *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFdOpen`](../image.lm2#L71202):**
 
 ```lm2
-image\tiff\libtiff\TIFFFdOpen(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1112,12 +1114,12 @@ image\tiff\libtiff\TIFFFdOpen(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `opts` | `@c.TIFFOpenOptions` | — |
 
 ```c
 extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOptions * opts )
@@ -1125,10 +1127,10 @@ extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOption
 
 **Native result:** `TIFF *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFdOpenExt`](../image.lm2#L71218):**
 
 ```lm2
-image\tiff\libtiff\TIFFFdOpenExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; opts := input_opts)
+image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1143,9 +1145,9 @@ image\tiff\libtiff\TIFFFdOpenExt(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern TIFFDataType TIFFFieldDataType ( const TIFFField * )
@@ -1153,10 +1155,10 @@ extern TIFFDataType TIFFFieldDataType ( const TIFFField * )
 
 **Native result:** `TIFFDataType`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldDataType`](../image.lm2#L70911):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldDataType(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldDataType(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,9 +1173,9 @@ image\tiff\libtiff\TIFFFieldDataType(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern int TIFFFieldIsAnonymous ( const TIFFField * )
@@ -1181,10 +1183,10 @@ extern int TIFFFieldIsAnonymous ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldIsAnonymous`](../image.lm2#L70938):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldIsAnonymous(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1199,9 +1201,9 @@ image\tiff\libtiff\TIFFFieldIsAnonymous(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern const char * TIFFFieldName ( const TIFFField * )
@@ -1209,10 +1211,10 @@ extern const char * TIFFFieldName ( const TIFFField * )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldName`](../image.lm2#L70920):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldName(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldName(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1227,9 +1229,9 @@ image\tiff\libtiff\TIFFFieldName(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern int TIFFFieldPassCount ( const TIFFField * )
@@ -1237,10 +1239,10 @@ extern int TIFFFieldPassCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldPassCount`](../image.lm2#L70943):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldPassCount(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1255,9 +1257,9 @@ image\tiff\libtiff\TIFFFieldPassCount(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern int TIFFFieldReadCount ( const TIFFField * )
@@ -1265,10 +1267,10 @@ extern int TIFFFieldReadCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldReadCount`](../image.lm2#L70948):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldReadCount(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1283,9 +1285,9 @@ image\tiff\libtiff\TIFFFieldReadCount(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern int TIFFFieldSetGetCountSize ( const TIFFField * )
@@ -1295,10 +1297,10 @@ extern int TIFFFieldSetGetCountSize ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldSetGetCountSize`](../image.lm2#L70955):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldSetGetCountSize(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,9 +1313,9 @@ image\tiff\libtiff\TIFFFieldSetGetCountSize(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern int TIFFFieldSetGetSize ( const TIFFField * )
@@ -1323,10 +1325,10 @@ extern int TIFFFieldSetGetSize ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldSetGetSize`](../image.lm2#L70963):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldSetGetSize(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1339,9 +1341,9 @@ image\tiff\libtiff\TIFFFieldSetGetSize(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern uint32_t TIFFFieldTag ( const TIFFField * )
@@ -1349,10 +1351,10 @@ extern uint32_t TIFFFieldTag ( const TIFFField * )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldTag`](../image.lm2#L70929):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldTag(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldTag(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1367,10 +1369,10 @@ image\tiff\libtiff\TIFFFieldTag(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
 
 ```c
 extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )
@@ -1378,10 +1380,10 @@ extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )
 
 **Native result:** `const TIFFField *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldWithName`](../image.lm2#L71459):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWithName(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1396,10 +1398,10 @@ image\tiff\libtiff\TIFFFieldWithName(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )
@@ -1407,10 +1409,10 @@ extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )
 
 **Native result:** `const TIFFField *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldWithTag`](../image.lm2#L71575):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWithTag(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,9 +1427,9 @@ image\tiff\libtiff\TIFFFieldWithTag(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const TIFFField *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFField_024041e2d8` | — |
 
 ```c
 extern int TIFFFieldWriteCount ( const TIFFField * )
@@ -1435,10 +1437,10 @@ extern int TIFFFieldWriteCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFieldWriteCount`](../image.lm2#L70968):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWriteCount(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1453,9 +1455,9 @@ image\tiff\libtiff\TIFFFieldWriteCount(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern const char * TIFFFileName ( TIFF * )
@@ -1465,10 +1467,10 @@ extern const char * TIFFFileName ( TIFF * )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFileName`](../image.lm2#L72461):**
 
 ```lm2
-image\tiff\libtiff\TIFFFileName(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFileName(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1481,9 +1483,9 @@ image\tiff\libtiff\TIFFFileName(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFFileno ( TIFF * )
@@ -1493,10 +1495,10 @@ extern int TIFFFileno ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFileno`](../image.lm2#L72569):**
 
 ```lm2
-image\tiff\libtiff\TIFFFileno(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFileno(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1509,9 +1511,9 @@ image\tiff\libtiff\TIFFFileno(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint16_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.uint16_t` | — |
 
 ```c
 extern const TIFFCodec * TIFFFindCODEC ( uint16_t )
@@ -1519,10 +1521,10 @@ extern const TIFFCodec * TIFFFindCODEC ( uint16_t )
 
 **Native result:** `const TIFFCodec *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFindCODEC`](../image.lm2#L70991):**
 
 ```lm2
-image\tiff\libtiff\TIFFFindCODEC(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFindCODEC(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1537,11 +1539,11 @@ image\tiff\libtiff\TIFFFindCODEC(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `TIFFDataType` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.TIFFDataType` | — |
 
 ```c
 extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )
@@ -1549,10 +1551,10 @@ extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )
 
 **Native result:** `const TIFFField *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFindField`](../image.lm2#L71692):**
 
 ```lm2
-image\tiff\libtiff\TIFFFindField(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1567,9 +1569,9 @@ image\tiff\libtiff\TIFFFindField(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFFlush ( TIFF * tif )
@@ -1579,10 +1581,10 @@ extern int TIFFFlush ( TIFF * tif )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFlush`](../image.lm2#L72763):**
 
 ```lm2
-image\tiff\libtiff\TIFFFlush(tif := input_tif)
+image\tiff\libtiff\TIFFFlush(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1595,9 +1597,9 @@ image\tiff\libtiff\TIFFFlush(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFFlushData ( TIFF * tif )
@@ -1610,10 +1612,10 @@ extern int TIFFFlushData ( TIFF * tif )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFlushData`](../image.lm2#L72769):**
 
 ```lm2
-image\tiff\libtiff\TIFFFlushData(tif := input_tif)
+image\tiff\libtiff\TIFFFlushData(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1626,9 +1628,9 @@ image\tiff\libtiff\TIFFFlushData(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFForceStrileArrayWriting ( TIFF * )
@@ -1643,10 +1645,10 @@ TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызов
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFForceStrileArrayWriting`](../image.lm2#L72577):**
 
 ```lm2
-image\tiff\libtiff\TIFFForceStrileArrayWriting(arg1 := input_arg1)
+image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1659,9 +1661,9 @@ image\tiff\libtiff\TIFFForceStrileArrayWriting(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern void TIFFFreeDirectory ( TIFF * )
@@ -1671,10 +1673,10 @@ extern void TIFFFreeDirectory ( TIFF * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFFreeDirectory`](../image.lm2#L72671):**
 
 ```lm2
-image\tiff\libtiff\TIFFFreeDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1687,9 +1689,9 @@ image\tiff\libtiff\TIFFFreeDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 extern const unsigned char * TIFFGetBitRevTable ( int )
@@ -1697,10 +1699,10 @@ extern const unsigned char * TIFFGetBitRevTable ( int )
 
 **Native result:** `const unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetBitRevTable`](../image.lm2#L71012):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetBitRevTable(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1715,10 +1717,10 @@ image\tiff\libtiff\TIFFGetBitRevTable(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
 
 ```c
 extern void * TIFFGetClientInfo ( TIFF * , const char * )
@@ -1726,10 +1728,10 @@ extern void * TIFFGetClientInfo ( TIFF * , const char * )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetClientInfo`](../image.lm2#L71482):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetClientInfo(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1744,9 +1746,9 @@ image\tiff\libtiff\TIFFGetClientInfo(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
@@ -1756,10 +1758,10 @@ extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
 
 **Native result:** `TIFFCloseProc`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetCloseProc`](../image.lm2#L72395):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetCloseProc(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1782,7 +1784,7 @@ extern TIFFCodec * TIFFGetConfiguredCODECs ( void )
 
 **Результат:** возвращает array record TIFFCodec (последняя record должна быть NULL) или NULL, если function не удалась.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetConfiguredCODECs`](../image.lm2#L72376):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetConfiguredCODECs()
@@ -1798,13 +1800,13 @@ image\tiff\libtiff\TIFFGetConfiguredCODECs()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `tag` | `uint32_t` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `tag` | `c.uint32_t` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )
@@ -1812,7 +1814,7 @@ extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFGetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L388)
 
@@ -1824,13 +1826,13 @@ extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `tag` | `uint32_t` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `tag` | `c.uint32_t` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
@@ -1838,7 +1840,7 @@ extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFGetFieldDefaulted`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L390)
 
@@ -1850,9 +1852,9 @@ extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
@@ -1862,10 +1864,10 @@ extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
 
 **Native result:** `TIFFMapFileProc`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetMapFileProc`](../image.lm2#L72405):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMapFileProc(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1878,9 +1880,9 @@ image\tiff\libtiff\TIFFGetMapFileProc(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )
@@ -1888,10 +1890,10 @@ extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetMaxCompressionRatio`](../image.lm2#L72719):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMaxCompressionRatio(tif := input_tif)
+image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,9 +1908,9 @@ image\tiff\libtiff\TIFFGetMaxCompressionRatio(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFGetMode ( TIFF * )
@@ -1918,10 +1920,10 @@ extern int TIFFGetMode ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetMode`](../image.lm2#L72583):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMode(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetMode(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1934,9 +1936,9 @@ image\tiff\libtiff\TIFFGetMode(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
@@ -1946,10 +1948,10 @@ extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
 
 **Native result:** `TIFFReadWriteProc`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetReadProc`](../image.lm2#L72415):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetReadProc(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetReadProc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1962,9 +1964,9 @@ image\tiff\libtiff\TIFFGetReadProc(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
@@ -1974,10 +1976,10 @@ extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
 
 **Native result:** `TIFFSeekProc`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetSeekProc`](../image.lm2#L72431):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetSeekProc(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1990,9 +1992,9 @@ image\tiff\libtiff\TIFFGetSeekProc(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
@@ -2002,10 +2004,10 @@ extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
 
 **Native result:** `TIFFSizeProc`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetSizeProc`](../image.lm2#L72441):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetSizeProc(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2018,10 +2020,10 @@ image\tiff\libtiff\TIFFGetSizeProc(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strile` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strile` | `c.uint32_t` | — |
 
 ```c
 extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
@@ -2031,10 +2033,10 @@ extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetStrileByteCount`](../image.lm2#L71648):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileByteCount(tif := input_tif; strile := input_strile)
+image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2047,11 +2049,11 @@ image\tiff\libtiff\TIFFGetStrileByteCount(tif := input_tif; strile := input_stri
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strile` | `uint32_t` | Параметр исходного C-объявления. |
-| `pbErr` | `int *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strile` | `c.uint32_t` | — |
+| `pbErr` | `@int` | — |
 
 ```c
 extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
@@ -2061,10 +2063,10 @@ extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , i
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetStrileByteCountWithErr`](../image.lm2#L72033):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileByteCountWithErr(tif := input_tif; strile := input_strile; pbErr := input_pbErr)
+image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2077,10 +2079,10 @@ image\tiff\libtiff\TIFFGetStrileByteCountWithErr(tif := input_tif; strile := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strile` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strile` | `c.uint32_t` | — |
 
 ```c
 extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
@@ -2090,10 +2092,10 @@ extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetStrileOffset`](../image.lm2#L71655):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileOffset(tif := input_tif; strile := input_strile)
+image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2106,11 +2108,11 @@ image\tiff\libtiff\TIFFGetStrileOffset(tif := input_tif; strile := input_strile)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strile` | `uint32_t` | Параметр исходного C-объявления. |
-| `pbErr` | `int *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strile` | `c.uint32_t` | — |
+| `pbErr` | `@int` | — |
 
 ```c
 extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
@@ -2120,10 +2122,10 @@ extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetStrileOffsetWithErr`](../image.lm2#L72041):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileOffsetWithErr(tif := input_tif; strile := input_strile; pbErr := input_pbErr)
+image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2136,9 +2138,9 @@ image\tiff\libtiff\TIFFGetStrileOffsetWithErr(tif := input_tif; strile := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFGetTagListCount ( TIFF * )
@@ -2152,10 +2154,10 @@ extern int TIFFGetTagListCount ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetTagListCount`](../image.lm2#L72589):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetTagListCount(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2168,10 +2170,10 @@ image\tiff\libtiff\TIFFGetTagListCount(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `tag_index` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `tag_index` | `int` | — |
 
 ```c
 extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )
@@ -2179,10 +2181,10 @@ extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetTagListEntry`](../image.lm2#L72086):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetTagListEntry(arg1 := input_arg1; tag_index := input_tag_index)
+image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2197,9 +2199,9 @@ image\tiff\libtiff\TIFFGetTagListEntry(arg1 := input_arg1; tag_index := input_ta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
@@ -2209,10 +2211,10 @@ extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
 
 **Native result:** `TIFFUnmapFileProc`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetUnmapFileProc`](../image.lm2#L72451):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetUnmapFileProc(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2233,7 +2235,7 @@ extern const char * TIFFGetVersion ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetVersion`](../image.lm2#L72365):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetVersion()
@@ -2251,9 +2253,9 @@ image\tiff\libtiff\TIFFGetVersion()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
@@ -2263,10 +2265,10 @@ extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
 
 **Native result:** `TIFFReadWriteProc`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFGetWriteProc`](../image.lm2#L72421):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetWriteProc(arg1 := input_arg1)
+image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2279,9 +2281,9 @@ image\tiff\libtiff\TIFFGetWriteProc(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFIsBigEndian ( TIFF * )
@@ -2291,10 +2293,10 @@ extern int TIFFIsBigEndian ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFIsBigEndian`](../image.lm2#L72595):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsBigEndian(arg1 := input_arg1)
+image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2307,9 +2309,9 @@ image\tiff\libtiff\TIFFIsBigEndian(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFIsBigTIFF ( TIFF * )
@@ -2319,10 +2321,10 @@ extern int TIFFIsBigTIFF ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFIsBigTIFF`](../image.lm2#L72601):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsBigTIFF(arg1 := input_arg1)
+image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2335,9 +2337,9 @@ image\tiff\libtiff\TIFFIsBigTIFF(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFIsByteSwapped ( TIFF * )
@@ -2347,10 +2349,10 @@ extern int TIFFIsByteSwapped ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFIsByteSwapped`](../image.lm2#L72607):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsByteSwapped(arg1 := input_arg1)
+image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2363,9 +2365,9 @@ image\tiff\libtiff\TIFFIsByteSwapped(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint16_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.uint16_t` | — |
 
 ```c
 extern int TIFFIsCODECConfigured ( uint16_t )
@@ -2375,10 +2377,10 @@ extern int TIFFIsCODECConfigured ( uint16_t )
 
 **Результат:** возвращает 1, если кодек настроен и работает. В противном случае будет возвращен 0.
 
-**Форма вызова:**
+**Форма вызова [`TIFFIsCODECConfigured`](../image.lm2#L71002):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsCODECConfigured(arg1 := input_arg1)
+image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2391,9 +2393,9 @@ image\tiff\libtiff\TIFFIsCODECConfigured(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFIsMSB2LSB ( TIFF * )
@@ -2403,10 +2405,10 @@ extern int TIFFIsMSB2LSB ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFIsMSB2LSB`](../image.lm2#L72613):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsMSB2LSB(arg1 := input_arg1)
+image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2419,9 +2421,9 @@ image\tiff\libtiff\TIFFIsMSB2LSB(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFIsTiled ( TIFF * )
@@ -2431,10 +2433,10 @@ extern int TIFFIsTiled ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFIsTiled`](../image.lm2#L72619):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsTiled(arg1 := input_arg1)
+image\tiff\libtiff\TIFFIsTiled(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2447,9 +2449,9 @@ image\tiff\libtiff\TIFFIsTiled(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFIsUpSampled ( TIFF * )
@@ -2459,10 +2461,10 @@ extern int TIFFIsUpSampled ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFIsUpSampled`](../image.lm2#L72625):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsUpSampled(arg1 := input_arg1)
+image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2475,9 +2477,9 @@ image\tiff\libtiff\TIFFIsUpSampled(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFLastDirectory ( TIFF * )
@@ -2487,10 +2489,10 @@ extern int TIFFLastDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFLastDirectory`](../image.lm2#L72631):**
 
 ```lm2
-image\tiff\libtiff\TIFFLastDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFLastDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2503,11 +2505,11 @@ image\tiff\libtiff\TIFFLastDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `const TIFFFieldInfo [ ]` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldInfo_1f27288140` | — |
+| `arg3` | `c.uint32_t` | — |
 
 ```c
 extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )
@@ -2515,10 +2517,10 @@ extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFMergeFieldInfo`](../image.lm2#L71447):**
 
 ```lm2
-image\tiff\libtiff\TIFFMergeFieldInfo(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2533,9 +2535,9 @@ image\tiff\libtiff\TIFFMergeFieldInfo(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern tdir_t TIFFNumberOfDirectories ( TIFF * )
@@ -2545,10 +2547,10 @@ extern tdir_t TIFFNumberOfDirectories ( TIFF * )
 
 **Native result:** `tdir_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFNumberOfDirectories`](../image.lm2#L72477):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfDirectories(arg1 := input_arg1)
+image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2561,9 +2563,9 @@ image\tiff\libtiff\TIFFNumberOfDirectories(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern uint32_t TIFFNumberOfStrips ( TIFF * )
@@ -2573,10 +2575,10 @@ extern uint32_t TIFFNumberOfStrips ( TIFF * )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFNumberOfStrips`](../image.lm2#L72509):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfStrips(arg1 := input_arg1)
+image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2589,9 +2591,9 @@ image\tiff\libtiff\TIFFNumberOfStrips(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern uint32_t TIFFNumberOfTiles ( TIFF * )
@@ -2601,10 +2603,10 @@ extern uint32_t TIFFNumberOfTiles ( TIFF * )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFNumberOfTiles`](../image.lm2#L72515):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfTiles(arg1 := input_arg1)
+image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2617,10 +2619,10 @@ image\tiff\libtiff\TIFFNumberOfTiles(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
 
 ```c
 extern TIFF * TIFFOpen ( const char * , const char * )
@@ -2630,10 +2632,10 @@ extern TIFF * TIFFOpen ( const char * , const char * )
 
 **Native result:** `TIFF *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpen`](../image.lm2#L70981):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpen(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2646,11 +2648,11 @@ image\tiff\libtiff\TIFFOpen(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `opts` | `@c.TIFFOpenOptions` | — |
 
 ```c
 extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts )
@@ -2658,10 +2660,10 @@ extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts
 
 **Native result:** `TIFF *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenExt`](../image.lm2#L71098):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenExt(arg1 := input_arg1; arg2 := input_arg2; opts := input_opts)
+image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2684,7 +2686,7 @@ extern TIFFOpenOptions * TIFFOpenOptionsAlloc ( void )
 
 **Native result:** `TIFFOpenOptions *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenOptionsAlloc`](../image.lm2#L72384):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsAlloc()
@@ -2702,9 +2704,9 @@ image\tiff\libtiff\TIFFOpenOptionsAlloc()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFOpenOptions` | — |
 
 ```c
 extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )
@@ -2712,10 +2714,10 @@ extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenOptionsFree`](../image.lm2#L72811):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsFree(arg1 := input_arg1)
+image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2730,11 +2732,11 @@ image\tiff\libtiff\TIFFOpenOptionsFree(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
-| `handler` | `TIFFErrorHandlerExtR` | Параметр исходного C-объявления. |
-| `errorhandler_user_data` | `void *` | Параметр исходного C-объявления. |
+| `opts` | `@c.TIFFOpenOptions` | — |
+| `handler` | `c.TIFFErrorHandlerExtR` | — |
+| `errorhandler_user_data` | `@` | — |
 
 ```c
 extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * errorhandler_user_data )
@@ -2742,10 +2744,10 @@ extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFEr
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L71290):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(opts := input_opts; handler := input_handler; errorhandler_user_data := input_errorhandler_user_data)
+image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2760,10 +2762,10 @@ image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(opts := input_opts; handle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
-| `max_cumulated_mem_alloc` | `tmsize_t` | Параметр исходного C-объявления. |
+| `opts` | `@c.TIFFOpenOptions` | — |
+| `max_cumulated_mem_alloc` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_cumulated_mem_alloc )
@@ -2773,10 +2775,10 @@ extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tm
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L71316):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(opts := input_opts; max_cumulated_mem_alloc := input_max_cumulated_mem_alloc)
+image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2789,10 +2791,10 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(opts := input_opts; ma
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
-| `max_single_mem_alloc` | `tmsize_t` | Параметр исходного C-объявления. |
+| `opts` | `@c.TIFFOpenOptions` | — |
+| `max_single_mem_alloc` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_single_mem_alloc )
@@ -2802,10 +2804,10 @@ extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsiz
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L71329):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(opts := input_opts; max_single_mem_alloc := input_max_single_mem_alloc)
+image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2818,10 +2820,10 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(opts := input_opts; max_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
-| `warn_about_unknown_tags` | `int` | Параметр исходного C-объявления. |
+| `opts` | `@c.TIFFOpenOptions` | — |
+| `warn_about_unknown_tags` | `int` | — |
 
 ```c
 extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , int warn_about_unknown_tags )
@@ -2831,10 +2833,10 @@ extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , in
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L71341):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(opts := input_opts; warn_about_unknown_tags := input_warn_about_unknown_tags)
+image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2847,11 +2849,11 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(opts := input_opts; wa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
-| `handler` | `TIFFErrorHandlerExtR` | Параметр исходного C-объявления. |
-| `warnhandler_user_data` | `void *` | Параметр исходного C-объявления. |
+| `opts` | `@c.TIFFOpenOptions` | — |
+| `handler` | `c.TIFFErrorHandlerExtR` | — |
+| `warnhandler_user_data` | `@` | — |
 
 ```c
 extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFFErrorHandlerExtR handler , void * warnhandler_user_data )
@@ -2859,10 +2861,10 @@ extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFF
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L71302):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(opts := input_opts; handler := input_handler; warnhandler_user_data := input_warnhandler_user_data)
+image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2877,10 +2879,10 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(opts := input_opts; hand
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
 
 ```c
 extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
@@ -2890,10 +2892,10 @@ extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
 
 **Native result:** `TIFF *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenW`](../image.lm2#L71111):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenW(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2906,11 +2908,11 @@ image\tiff\libtiff\TIFFOpenW(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `opts` | `TIFFOpenOptions *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_wchar_t_4dd29b6e23` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `opts` | `@c.TIFFOpenOptions` | — |
 
 ```c
 extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * opts )
@@ -2918,10 +2920,10 @@ extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * 
 
 **Native result:** `TIFF *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFOpenWExt`](../image.lm2#L71125):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenWExt(arg1 := input_arg1; arg2 := input_arg2; opts := input_opts)
+image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2936,11 +2938,11 @@ image\tiff\libtiff\TIFFOpenWExt(arg1 := input_arg1; arg2 := input_arg2; opts := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `FILE *` | Параметр исходного C-объявления. |
-| `arg3` | `long` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `@c.FILE` | — |
+| `arg3` | `c.long` | — |
 
 ```c
 extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
@@ -2950,10 +2952,10 @@ extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFPrintDirectory`](../image.lm2#L72210):**
 
 ```lm2
-image\tiff\libtiff\TIFFPrintDirectory(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2966,12 +2968,12 @@ image\tiff\libtiff\TIFFPrintDirectory(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFRGBAImage *` | Параметр исходного C-объявления. |
-| `arg2` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `char [ 1024 ]` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFRGBAImage` | — |
+| `arg2` | `@c.TIFF` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_knowledge_extra_libtiff_char_1024_2c57204fe6` | — |
 
 ```c
 extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )
@@ -2979,10 +2981,10 @@ extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRGBAImageBegin`](../image.lm2#L71357):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageBegin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2997,9 +2999,9 @@ image\tiff\libtiff\TIFFRGBAImageBegin(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFRGBAImage *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFRGBAImage` | — |
 
 ```c
 extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
@@ -3007,10 +3009,10 @@ extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRGBAImageEnd`](../image.lm2#L72820):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageEnd(arg1 := input_arg1)
+image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3025,12 +3027,12 @@ image\tiff\libtiff\TIFFRGBAImageEnd(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFRGBAImage *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t *` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg4` | `uint32_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFRGBAImage` | — |
+| `arg2` | `@c.uint32_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `c.uint32_t` | — |
 
 ```c
 extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t )
@@ -3038,10 +3040,10 @@ extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRGBAImageGet`](../image.lm2#L71373):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageGet(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3056,10 +3058,10 @@ image\tiff\libtiff\TIFFRGBAImageGet(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `char [ 1024 ]` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_char_1024_2c57204fe6` | — |
 
 ```c
 extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )
@@ -3067,10 +3069,10 @@ extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRGBAImageOK`](../image.lm2#L71421):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageOK(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3085,9 +3087,9 @@ image\tiff\libtiff\TIFFRGBAImageOK(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )
@@ -3095,10 +3097,10 @@ extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRasterScanlineSize`](../image.lm2#L72680):**
 
 ```lm2
-image\tiff\libtiff\TIFFRasterScanlineSize(tif := input_tif)
+image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3113,9 +3115,9 @@ image\tiff\libtiff\TIFFRasterScanlineSize(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
@@ -3125,10 +3127,10 @@ extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRasterScanlineSize64`](../image.lm2#L72726):**
 
 ```lm2
-image\tiff\libtiff\TIFFRasterScanlineSize64(tif := input_tif)
+image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3141,10 +3143,10 @@ image\tiff\libtiff\TIFFRasterScanlineSize64(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strip` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strip` | `c.uint32_t` | — |
 
 ```c
 extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )
@@ -3152,10 +3154,10 @@ extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRawStripSize`](../image.lm2#L71666):**
 
 ```lm2
-image\tiff\libtiff\TIFFRawStripSize(tif := input_tif; strip := input_strip)
+image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3170,10 +3172,10 @@ image\tiff\libtiff\TIFFRawStripSize(tif := input_tif; strip := input_strip)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strip` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strip` | `c.uint32_t` | — |
 
 ```c
 extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
@@ -3183,10 +3185,10 @@ extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRawStripSize64`](../image.lm2#L71678):**
 
 ```lm2
-image\tiff\libtiff\TIFFRawStripSize64(tif := input_tif; strip := input_strip)
+image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3199,11 +3201,11 @@ image\tiff\libtiff\TIFFRawStripSize64(tif := input_tif; strip := input_strip)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `bp` | `void *` | Параметр исходного C-объявления. |
-| `size` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `bp` | `@` | — |
+| `size` | `c.tmsize_t` | — |
 
 ```c
 extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
@@ -3213,10 +3215,10 @@ extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadBufferSetup`](../image.lm2#L72132):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadBufferSetup(tif := input_tif; bp := input_bp; size := input_size)
+image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3229,11 +3231,11 @@ image\tiff\libtiff\TIFFReadBufferSetup(tif := input_tif; bp := input_bp; size :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `diroff` | `toff_t` | Параметр исходного C-объявления. |
-| `infoarray` | `const TIFFFieldArray *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `diroff` | `c.toff_t` | — |
+| `infoarray` | `c.lmx_knowledge_extra_libtiff_readonly_TIFFFieldArray_f60bcc592c` | — |
 
 ```c
 extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFieldArray * infoarray )
@@ -3243,10 +3245,10 @@ extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFiel
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadCustomDirectory`](../image.lm2#L71563):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadCustomDirectory(tif := input_tif; diroff := input_diroff; infoarray := input_infoarray)
+image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3259,9 +3261,9 @@ image\tiff\libtiff\TIFFReadCustomDirectory(tif := input_tif; diroff := input_dir
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFReadDirectory ( TIFF * tif )
@@ -3271,10 +3273,10 @@ extern int TIFFReadDirectory ( TIFF * tif )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadDirectory`](../image.lm2#L72776):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadDirectory(tif := input_tif)
+image\tiff\libtiff\TIFFReadDirectory(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3287,10 +3289,10 @@ image\tiff\libtiff\TIFFReadDirectory(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `diroff` | `toff_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `diroff` | `c.toff_t` | — |
 
 ```c
 extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
@@ -3300,10 +3302,10 @@ EXIF — это важный частный случай пользовател�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadEXIFDirectory`](../image.lm2#L71529):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEXIFDirectory(tif := input_tif; diroff := input_diroff)
+image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3316,12 +3318,12 @@ image\tiff\libtiff\TIFFReadEXIFDirectory(tif := input_tif; diroff := input_dirof
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strip` | `uint32_t` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `size` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strip` | `c.uint32_t` | — |
+| `buf` | `@` | — |
+| `size` | `c.tmsize_t` | — |
 
 ```c
 extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
@@ -3331,10 +3333,10 @@ extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf 
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadEncodedStrip`](../image.lm2#L71875):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEncodedStrip(tif := input_tif; strip := input_strip; buf := input_buf; size := input_size)
+image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3347,12 +3349,12 @@ image\tiff\libtiff\TIFFReadEncodedStrip(tif := input_tif; strip := input_strip; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `tile` | `uint32_t` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `size` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `tile` | `c.uint32_t` | — |
+| `buf` | `@` | — |
+| `size` | `c.tmsize_t` | — |
 
 ```c
 extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
@@ -3362,10 +3364,10 @@ extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , 
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadEncodedTile`](../image.lm2#L71925):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEncodedTile(tif := input_tif; tile := input_tile; buf := input_buf; size := input_size)
+image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3378,14 +3380,14 @@ image\tiff\libtiff\TIFFReadEncodedTile(tif := input_tif; tile := input_tile; buf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strile` | `uint32_t` | Параметр исходного C-объявления. |
-| `inbuf` | `void *` | Параметр исходного C-объявления. |
-| `insize` | `tmsize_t` | Параметр исходного C-объявления. |
-| `outbuf` | `void *` | Параметр исходного C-объявления. |
-| `outsize` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strile` | `c.uint32_t` | — |
+| `inbuf` | `@` | — |
+| `insize` | `c.tmsize_t` | — |
+| `outbuf` | `@` | — |
+| `outsize` | `c.tmsize_t` | — |
 
 ```c
 extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf , tmsize_t insize , void * outbuf , tmsize_t outsize )
@@ -3395,10 +3397,10 @@ extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadFromUserBuffer`](../image.lm2#L71985):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadFromUserBuffer(tif := input_tif; strile := input_strile; inbuf := input_inbuf; insize := input_insize; outbuf := input_outbuf; outsize := input_outsize)
+image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3411,10 +3413,10 @@ image\tiff\libtiff\TIFFReadFromUserBuffer(tif := input_tif; strile := input_stri
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `diroff` | `toff_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `diroff` | `c.toff_t` | — |
 
 ```c
 extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
@@ -3424,10 +3426,10 @@ extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadGPSDirectory`](../image.lm2#L71536):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadGPSDirectory(tif := input_tif; diroff := input_diroff)
+image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3440,13 +3442,13 @@ image\tiff\libtiff\TIFFReadGPSDirectory(tif := input_tif; diroff := input_diroff
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg4` | `uint32_t *` | Параметр исходного C-объявления. |
-| `arg5` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@c.uint32_t` | — |
+| `arg5` | `int` | — |
 
 ```c
 extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
@@ -3456,10 +3458,10 @@ extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadRGBAImage`](../image.lm2#L71781):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAImage(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3472,14 +3474,14 @@ image\tiff\libtiff\TIFFReadRGBAImage(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg4` | `uint32_t *` | Параметр исходного C-объявления. |
-| `arg5` | `int` | Параметр исходного C-объявления. |
-| `arg6` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@c.uint32_t` | — |
+| `arg5` | `int` | — |
+| `arg6` | `int` | — |
 
 ```c
 extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t * , int , int )
@@ -3489,10 +3491,10 @@ extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadRGBAImageOriented`](../image.lm2#L71819):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAImageOriented(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3505,11 +3507,11 @@ image\tiff\libtiff\TIFFReadRGBAImageOriented(arg1 := input_arg1; arg2 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@c.uint32_t` | — |
 
 ```c
 extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
@@ -3519,10 +3521,10 @@ extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadRGBAStrip`](../image.lm2#L72002):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAStrip(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3535,12 +3537,12 @@ image\tiff\libtiff\TIFFReadRGBAStrip(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t *` | Параметр исходного C-объявления. |
-| `stop_on_error` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@c.uint32_t` | — |
+| `stop_on_error` | `int` | — |
 
 ```c
 extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_error )
@@ -3548,10 +3550,10 @@ extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_e
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadRGBAStripExt`](../image.lm2#L72018):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAStripExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; stop_on_error := input_stop_on_error)
+image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3566,12 +3568,12 @@ image\tiff\libtiff\TIFFReadRGBAStripExt(arg1 := input_arg1; arg2 := input_arg2; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg4` | `uint32_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@c.uint32_t` | — |
 
 ```c
 extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
@@ -3581,10 +3583,10 @@ extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadRGBATile`](../image.lm2#L71762):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBATile(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3597,13 +3599,13 @@ image\tiff\libtiff\TIFFReadRGBATile(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg4` | `uint32_t *` | Параметр исходного C-объявления. |
-| `stop_on_error` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@c.uint32_t` | — |
+| `stop_on_error` | `int` | — |
 
 ```c
 extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int stop_on_error )
@@ -3611,10 +3613,10 @@ extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadRGBATileExt`](../image.lm2#L71798):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBATileExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; stop_on_error := input_stop_on_error)
+image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3629,12 +3631,12 @@ image\tiff\libtiff\TIFFReadRGBATileExt(arg1 := input_arg1; arg2 := input_arg2; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strip` | `uint32_t` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `size` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strip` | `c.uint32_t` | — |
+| `buf` | `@` | — |
+| `size` | `c.tmsize_t` | — |
 
 ```c
 extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
@@ -3644,10 +3646,10 @@ extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tm
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadRawStrip`](../image.lm2#L71884):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRawStrip(tif := input_tif; strip := input_strip; buf := input_buf; size := input_size)
+image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3660,12 +3662,12 @@ image\tiff\libtiff\TIFFReadRawStrip(tif := input_tif; strip := input_strip; buf 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `tile` | `uint32_t` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `size` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `tile` | `c.uint32_t` | — |
+| `buf` | `@` | — |
+| `size` | `c.tmsize_t` | — |
 
 ```c
 extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
@@ -3675,10 +3677,10 @@ extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsi
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadRawTile`](../image.lm2#L71934):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRawTile(tif := input_tif; tile := input_tile; buf := input_buf; size := input_size)
+image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3691,12 +3693,12 @@ image\tiff\libtiff\TIFFReadRawTile(tif := input_tif; tile := input_tile; buf := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `row` | `uint32_t` | Параметр исходного C-объявления. |
-| `sample` | `uint16_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `buf` | `@` | — |
+| `row` | `c.uint32_t` | — |
+| `sample` | `c.uint16_t` | — |
 
 ```c
 extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t sample )
@@ -3704,10 +3706,10 @@ extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadScanline`](../image.lm2#L72156):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadScanline(tif := input_tif; buf := input_buf; row := input_row; sample := input_sample)
+image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3722,14 +3724,14 @@ image\tiff\libtiff\TIFFReadScanline(tif := input_tif; buf := input_buf; row := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `x` | `uint32_t` | Параметр исходного C-объявления. |
-| `y` | `uint32_t` | Параметр исходного C-объявления. |
-| `z` | `uint32_t` | Параметр исходного C-объявления. |
-| `s` | `uint16_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `buf` | `@` | — |
+| `x` | `c.uint32_t` | — |
+| `y` | `c.uint32_t` | — |
+| `z` | `c.uint32_t` | — |
+| `s` | `c.uint16_t` | — |
 
 ```c
 extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -3739,10 +3741,10 @@ extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReadTile`](../image.lm2#L72185):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadTile(tif := input_tif; buf := input_buf; x := input_x; y := input_y; z := input_z; s := input_s)
+image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3755,11 +3757,11 @@ image\tiff\libtiff\TIFFReadTile(tif := input_tif; buf := input_buf; x := input_x
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint16_t` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `TIFFInitMethod` | Параметр исходного C-объявления. |
+| `arg1` | `c.uint16_t` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.TIFFInitMethod` | — |
 
 ```c
 extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod )
@@ -3767,10 +3769,10 @@ extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod 
 
 **Native result:** `TIFFCodec *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRegisterCODEC`](../image.lm2#L71139):**
 
 ```lm2
-image\tiff\libtiff\TIFFRegisterCODEC(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3785,10 +3787,10 @@ image\tiff\libtiff\TIFFRegisterCODEC(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `uint8_t *` | Параметр исходного C-объявления. |
-| `n` | `tmsize_t` | Параметр исходного C-объявления. |
+| `cp` | `@c.uint8_t` | — |
+| `n` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
@@ -3796,10 +3798,10 @@ extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFReverseBits`](../image.lm2#L72281):**
 
 ```lm2
-image\tiff\libtiff\TIFFReverseBits(cp := input_cp; n := input_n)
+image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3814,9 +3816,9 @@ image\tiff\libtiff\TIFFReverseBits(cp := input_cp; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFRewriteDirectory ( TIFF * )
@@ -3826,10 +3828,10 @@ extern int TIFFRewriteDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFRewriteDirectory`](../image.lm2#L72639):**
 
 ```lm2
-image\tiff\libtiff\TIFFRewriteDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3842,9 +3844,9 @@ image\tiff\libtiff\TIFFRewriteDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern tmsize_t TIFFScanlineSize ( TIFF * tif )
@@ -3852,10 +3854,10 @@ extern tmsize_t TIFFScanlineSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFScanlineSize`](../image.lm2#L72685):**
 
 ```lm2
-image\tiff\libtiff\TIFFScanlineSize(tif := input_tif)
+image\tiff\libtiff\TIFFScanlineSize(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3870,9 +3872,9 @@ image\tiff\libtiff\TIFFScanlineSize(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
@@ -3882,10 +3884,10 @@ extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFScanlineSize64`](../image.lm2#L72735):**
 
 ```lm2
-image\tiff\libtiff\TIFFScanlineSize64(tif := input_tif)
+image\tiff\libtiff\TIFFScanlineSize64(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3898,11 +3900,11 @@ image\tiff\libtiff\TIFFScanlineSize64(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `void *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `@` | — |
+| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
 
 ```c
 extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
@@ -3910,10 +3912,10 @@ extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetClientInfo`](../image.lm2#L72115):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetClientInfo(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3928,10 +3930,10 @@ image\tiff\libtiff\TIFFSetClientInfo(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `thandle_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.thandle_t` | — |
 
 ```c
 extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
@@ -3941,10 +3943,10 @@ extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
 
 **Native result:** `thandle_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetClientdata`](../image.lm2#L71516):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetClientdata(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3957,10 +3959,10 @@ image\tiff\libtiff\TIFFSetClientdata(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `tdir_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.tdir_t` | — |
 
 ```c
 extern int TIFFSetDirectory ( TIFF * , tdir_t )
@@ -3970,10 +3972,10 @@ extern int TIFFSetDirectory ( TIFF * , tdir_t )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetDirectory`](../image.lm2#L71495):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetDirectory(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3986,9 +3988,9 @@ image\tiff\libtiff\TIFFSetDirectory(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFErrorHandler` | Параметр исходного C-объявления. |
+| `arg1` | `c.TIFFErrorHandler` | — |
 
 ```c
 extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )
@@ -3996,10 +3998,10 @@ extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )
 
 **Native result:** `TIFFErrorHandler`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetErrorHandler`](../image.lm2#L70871):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetErrorHandler(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4014,9 +4016,9 @@ image\tiff\libtiff\TIFFSetErrorHandler(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFErrorHandlerExt` | Параметр исходного C-объявления. |
+| `arg1` | `c.TIFFErrorHandlerExt` | — |
 
 ```c
 extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )
@@ -4024,10 +4026,10 @@ extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )
 
 **Native result:** `TIFFErrorHandlerExt`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetErrorHandlerExt`](../image.lm2#L70886):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetErrorHandlerExt(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4042,13 +4044,13 @@ image\tiff\libtiff\TIFFSetErrorHandlerExt(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern int TIFFSetField ( TIFF * , uint32_t , ... )
@@ -4056,7 +4058,7 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFSetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L453)
 
@@ -4068,10 +4070,10 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
 
 ```c
 extern const char * TIFFSetFileName ( TIFF * , const char * )
@@ -4081,10 +4083,10 @@ extern const char * TIFFSetFileName ( TIFF * , const char * )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetFileName`](../image.lm2#L71471):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetFileName(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4097,10 +4099,10 @@ image\tiff\libtiff\TIFFSetFileName(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `int` | — |
 
 ```c
 extern int TIFFSetFileno ( TIFF * , int )
@@ -4110,10 +4112,10 @@ extern int TIFFSetFileno ( TIFF * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetFileno`](../image.lm2#L72068):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetFileno(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4126,10 +4128,10 @@ image\tiff\libtiff\TIFFSetFileno(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `int` | — |
 
 ```c
 extern int TIFFSetMode ( TIFF * , int )
@@ -4139,10 +4141,10 @@ extern int TIFFSetMode ( TIFF * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetMode`](../image.lm2#L72075):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetMode(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4155,10 +4157,10 @@ image\tiff\libtiff\TIFFSetMode(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint64_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint64_t` | — |
 
 ```c
 extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
@@ -4168,10 +4170,10 @@ extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetSubDirectory`](../image.lm2#L72055):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetSubDirectory(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4184,9 +4186,9 @@ image\tiff\libtiff\TIFFSetSubDirectory(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFExtendProc` | Параметр исходного C-объявления. |
+| `arg1` | `c.TIFFExtendProc` | — |
 
 ```c
 extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )
@@ -4194,10 +4196,10 @@ extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )
 
 **Native result:** `TIFFExtendProc`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetTagExtender`](../image.lm2#L70901):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetTagExtender(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4212,9 +4214,9 @@ image\tiff\libtiff\TIFFSetTagExtender(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFErrorHandler` | Параметр исходного C-объявления. |
+| `arg1` | `c.TIFFErrorHandler` | — |
 
 ```c
 extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )
@@ -4222,10 +4224,10 @@ extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )
 
 **Native result:** `TIFFErrorHandler`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetWarningHandler`](../image.lm2#L70876):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWarningHandler(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4240,9 +4242,9 @@ image\tiff\libtiff\TIFFSetWarningHandler(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFErrorHandlerExt` | Параметр исходного C-объявления. |
+| `arg1` | `c.TIFFErrorHandlerExt` | — |
 
 ```c
 extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )
@@ -4250,10 +4252,10 @@ extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )
 
 **Native result:** `TIFFErrorHandlerExt`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetWarningHandlerExt`](../image.lm2#L70891):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWarningHandlerExt(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4268,10 +4270,10 @@ image\tiff\libtiff\TIFFSetWarningHandlerExt(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `off` | `toff_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `off` | `c.toff_t` | — |
 
 ```c
 extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
@@ -4281,10 +4283,10 @@ extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetWriteOffset`](../image.lm2#L71548):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWriteOffset(tif := input_tif; off := input_off)
+image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4297,9 +4299,9 @@ image\tiff\libtiff\TIFFSetWriteOffset(tif := input_tif; off := input_off)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFSetupStrips ( TIFF * )
@@ -4307,10 +4309,10 @@ extern int TIFFSetupStrips ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSetupStrips`](../image.lm2#L72644):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetupStrips(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSetupStrips(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4325,9 +4327,9 @@ image\tiff\libtiff\TIFFSetupStrips(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern tmsize_t TIFFStripSize ( TIFF * tif )
@@ -4335,10 +4337,10 @@ extern tmsize_t TIFFStripSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFStripSize`](../image.lm2#L72690):**
 
 ```lm2
-image\tiff\libtiff\TIFFStripSize(tif := input_tif)
+image\tiff\libtiff\TIFFStripSize(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4353,9 +4355,9 @@ image\tiff\libtiff\TIFFStripSize(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern uint64_t TIFFStripSize64 ( TIFF * tif )
@@ -4367,10 +4369,10 @@ extern uint64_t TIFFStripSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFStripSize64`](../image.lm2#L72741):**
 
 ```lm2
-image\tiff\libtiff\TIFFStripSize64(tif := input_tif)
+image\tiff\libtiff\TIFFStripSize64(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4383,10 +4385,10 @@ image\tiff\libtiff\TIFFStripSize64(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dp` | `double *` | Параметр исходного C-объявления. |
-| `n` | `tmsize_t` | Параметр исходного C-объявления. |
+| `dp` | `@double` | — |
+| `n` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
@@ -4394,10 +4396,10 @@ extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabArrayOfDouble`](../image.lm2#L72302):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfDouble(dp := input_dp; n := input_n)
+image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4412,10 +4414,10 @@ image\tiff\libtiff\TIFFSwabArrayOfDouble(dp := input_dp; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `float *` | Параметр исходного C-объявления. |
-| `n` | `tmsize_t` | Параметр исходного C-объявления. |
+| `fp` | `@float` | — |
+| `n` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
@@ -4423,10 +4425,10 @@ extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabArrayOfFloat`](../image.lm2#L72327):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfFloat(fp := input_fp; n := input_n)
+image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4441,10 +4443,10 @@ image\tiff\libtiff\TIFFSwabArrayOfFloat(fp := input_fp; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lp` | `uint32_t *` | Параметр исходного C-объявления. |
-| `n` | `tmsize_t` | Параметр исходного C-объявления. |
+| `lp` | `@c.uint32_t` | — |
+| `n` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
@@ -4452,10 +4454,10 @@ extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabArrayOfLong`](../image.lm2#L72259):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfLong(lp := input_lp; n := input_n)
+image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4470,10 +4472,10 @@ image\tiff\libtiff\TIFFSwabArrayOfLong(lp := input_lp; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lp` | `uint64_t *` | Параметр исходного C-объявления. |
-| `n` | `tmsize_t` | Параметр исходного C-объявления. |
+| `lp` | `@c.uint64_t` | — |
+| `n` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
@@ -4481,10 +4483,10 @@ extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabArrayOfLong8`](../image.lm2#L72270):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfLong8(lp := input_lp; n := input_n)
+image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4499,10 +4501,10 @@ image\tiff\libtiff\TIFFSwabArrayOfLong8(lp := input_lp; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wp` | `uint16_t *` | Параметр исходного C-объявления. |
-| `n` | `tmsize_t` | Параметр исходного C-объявления. |
+| `wp` | `@c.uint16_t` | — |
+| `n` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
@@ -4510,10 +4512,10 @@ extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabArrayOfShort`](../image.lm2#L72248):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfShort(wp := input_wp; n := input_n)
+image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4528,10 +4530,10 @@ image\tiff\libtiff\TIFFSwabArrayOfShort(wp := input_wp; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tp` | `uint8_t *` | Параметр исходного C-объявления. |
-| `n` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tp` | `@c.uint8_t` | — |
+| `n` | `c.tmsize_t` | — |
 
 ```c
 extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
@@ -4539,10 +4541,10 @@ extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabArrayOfTriples`](../image.lm2#L72291):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfTriples(tp := input_tp; n := input_n)
+image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4557,9 +4559,9 @@ image\tiff\libtiff\TIFFSwabArrayOfTriples(tp := input_tp; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `double *` | Параметр исходного C-объявления. |
+| `arg1` | `@double` | — |
 
 ```c
 extern void TIFFSwabDouble ( double * )
@@ -4567,10 +4569,10 @@ extern void TIFFSwabDouble ( double * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabDouble`](../image.lm2#L72857):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabDouble(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSwabDouble(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4585,9 +4587,9 @@ image\tiff\libtiff\TIFFSwabDouble(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `float *` | Параметр исходного C-объявления. |
+| `arg1` | `@float` | — |
 
 ```c
 extern void TIFFSwabFloat ( float * )
@@ -4595,10 +4597,10 @@ extern void TIFFSwabFloat ( float * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabFloat`](../image.lm2#L72866):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabFloat(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSwabFloat(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4613,9 +4615,9 @@ image\tiff\libtiff\TIFFSwabFloat(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint32_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.uint32_t` | — |
 
 ```c
 extern void TIFFSwabLong ( uint32_t * )
@@ -4623,10 +4625,10 @@ extern void TIFFSwabLong ( uint32_t * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabLong`](../image.lm2#L72839):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabLong(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSwabLong(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4641,9 +4643,9 @@ image\tiff\libtiff\TIFFSwabLong(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint64_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.uint64_t` | — |
 
 ```c
 extern void TIFFSwabLong8 ( uint64_t * )
@@ -4651,10 +4653,10 @@ extern void TIFFSwabLong8 ( uint64_t * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabLong8`](../image.lm2#L72848):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabLong8(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSwabLong8(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4669,9 +4671,9 @@ image\tiff\libtiff\TIFFSwabLong8(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uint16_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.uint16_t` | — |
 
 ```c
 extern void TIFFSwabShort ( uint16_t * )
@@ -4683,10 +4685,10 @@ XXX Предположим, короткие = 16-bit и длинные = 32-bit
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFSwabShort`](../image.lm2#L72830):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabShort(arg1 := input_arg1)
+image\tiff\libtiff\TIFFSwabShort(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4699,9 +4701,9 @@ image\tiff\libtiff\TIFFSwabShort(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern tmsize_t TIFFTileRowSize ( TIFF * tif )
@@ -4709,10 +4711,10 @@ extern tmsize_t TIFFTileRowSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFTileRowSize`](../image.lm2#L72695):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileRowSize(tif := input_tif)
+image\tiff\libtiff\TIFFTileRowSize(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4727,9 +4729,9 @@ image\tiff\libtiff\TIFFTileRowSize(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
@@ -4739,10 +4741,10 @@ extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFTileRowSize64`](../image.lm2#L72747):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileRowSize64(tif := input_tif)
+image\tiff\libtiff\TIFFTileRowSize64(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4755,9 +4757,9 @@ image\tiff\libtiff\TIFFTileRowSize64(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern tmsize_t TIFFTileSize ( TIFF * tif )
@@ -4765,10 +4767,10 @@ extern tmsize_t TIFFTileSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFTileSize`](../image.lm2#L72700):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileSize(tif := input_tif)
+image\tiff\libtiff\TIFFTileSize(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4783,9 +4785,9 @@ image\tiff\libtiff\TIFFTileSize(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
 
 ```c
 extern uint64_t TIFFTileSize64 ( TIFF * tif )
@@ -4795,10 +4797,10 @@ extern uint64_t TIFFTileSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFTileSize64`](../image.lm2#L72753):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileSize64(tif := input_tif)
+image\tiff\libtiff\TIFFTileSize64(input_tif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4811,9 +4813,9 @@ image\tiff\libtiff\TIFFTileSize64(tif := input_tif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFCodec *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFCodec` | — |
 
 ```c
 extern void TIFFUnRegisterCODEC ( TIFFCodec * )
@@ -4821,10 +4823,10 @@ extern void TIFFUnRegisterCODEC ( TIFFCodec * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFUnRegisterCODEC`](../image.lm2#L72802):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnRegisterCODEC(arg1 := input_arg1)
+image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4839,10 +4841,10 @@ image\tiff\libtiff\TIFFUnRegisterCODEC(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `tdir_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.tdir_t` | — |
 
 ```c
 extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
@@ -4852,10 +4854,10 @@ extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFUnlinkDirectory`](../image.lm2#L71503):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnlinkDirectory(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4868,10 +4870,10 @@ image\tiff\libtiff\TIFFUnlinkDirectory(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int TIFFUnsetField ( TIFF * , uint32_t )
@@ -4881,10 +4883,10 @@ extern int TIFFUnsetField ( TIFF * , uint32_t )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFUnsetField`](../image.lm2#L71587):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnsetField(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4897,11 +4899,11 @@ image\tiff\libtiff\TIFFUnsetField(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `tag` | `uint32_t` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `tag` | `c.uint32_t` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
@@ -4911,10 +4913,10 @@ extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFVGetField`](../image.lm2#L71850):**
 
 ```lm2
-image\tiff\libtiff\TIFFVGetField(tif := input_tif; tag := input_tag; ap := input_ap)
+image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4927,11 +4929,11 @@ image\tiff\libtiff\TIFFVGetField(tif := input_tif; tag := input_tag; ap := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `tag` | `uint32_t` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `tag` | `c.uint32_t` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
@@ -4943,10 +4945,10 @@ NB: Мы используем значение в каталоге, а не яв
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFVGetFieldDefaulted`](../image.lm2#L71858):**
 
 ```lm2
-image\tiff\libtiff\TIFFVGetFieldDefaulted(tif := input_tif; tag := input_tag; ap := input_ap)
+image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4959,11 +4961,11 @@ image\tiff\libtiff\TIFFVGetFieldDefaulted(tif := input_tif; tag := input_tag; ap
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.va_list` | — |
 
 ```c
 extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
@@ -4973,10 +4975,10 @@ extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFVSetField`](../image.lm2#L71835):**
 
 ```lm2
-image\tiff\libtiff\TIFFVSetField(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4989,10 +4991,10 @@ image\tiff\libtiff\TIFFVSetField(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `nrows` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `nrows` | `c.uint32_t` | — |
 
 ```c
 extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )
@@ -5000,10 +5002,10 @@ extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFVStripSize`](../image.lm2#L71598):**
 
 ```lm2
-image\tiff\libtiff\TIFFVStripSize(tif := input_tif; nrows := input_nrows)
+image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5018,10 +5020,10 @@ image\tiff\libtiff\TIFFVStripSize(tif := input_tif; nrows := input_nrows)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `nrows` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `nrows` | `c.uint32_t` | — |
 
 ```c
 extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
@@ -5031,10 +5033,10 @@ extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFVStripSize64`](../image.lm2#L71616):**
 
 ```lm2
-image\tiff\libtiff\TIFFVStripSize64(tif := input_tif; nrows := input_nrows)
+image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5047,10 +5049,10 @@ image\tiff\libtiff\TIFFVStripSize64(tif := input_tif; nrows := input_nrows)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `nrows` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `nrows` | `c.uint32_t` | — |
 
 ```c
 extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )
@@ -5058,10 +5060,10 @@ extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFVTileSize`](../image.lm2#L71604):**
 
 ```lm2
-image\tiff\libtiff\TIFFVTileSize(tif := input_tif; nrows := input_nrows)
+image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5076,10 +5078,10 @@ image\tiff\libtiff\TIFFVTileSize(tif := input_tif; nrows := input_nrows)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `nrows` | `uint32_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `nrows` | `c.uint32_t` | — |
 
 ```c
 extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
@@ -5089,10 +5091,10 @@ extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFVTileSize64`](../image.lm2#L71623):**
 
 ```lm2
-image\tiff\libtiff\TIFFVTileSize64(tif := input_tif; nrows := input_nrows)
+image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5105,13 +5107,13 @@ image\tiff\libtiff\TIFFVTileSize64(tif := input_tif; nrows := input_nrows)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 2 , 3 ) ) )
@@ -5119,7 +5121,7 @@ extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( (
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFWarning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L502)
 
@@ -5131,14 +5133,14 @@ extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( (
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `thandle_t` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.thandle_t` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )
@@ -5146,7 +5148,7 @@ extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIF
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFWarningExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L504)
 
@@ -5158,14 +5160,14 @@ extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIF
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( __format__ ( __printf__ , 3 , 4 ) ) )
@@ -5173,7 +5175,7 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `TIFFWarningExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L511)
 
@@ -5185,11 +5187,11 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `bp` | `void *` | Параметр исходного C-объявления. |
-| `size` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `bp` | `@` | — |
+| `size` | `c.tmsize_t` | — |
 
 ```c
 extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
@@ -5199,10 +5201,10 @@ extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteBufferSetup`](../image.lm2#L72140):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteBufferSetup(tif := input_tif; bp := input_bp; size := input_size)
+image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5215,11 +5217,11 @@ image\tiff\libtiff\TIFFWriteBufferSetup(tif := input_tif; bp := input_bp; size :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_knowledge_extra_libtiff_readonly_char_7f02d765d0` | — |
 
 ```c
 extern int TIFFWriteCheck ( TIFF * , int , const char * )
@@ -5229,10 +5231,10 @@ extern int TIFFWriteCheck ( TIFF * , int , const char * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteCheck`](../image.lm2#L72102):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteCheck(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5245,10 +5247,10 @@ image\tiff\libtiff\TIFFWriteCheck(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
-| `arg2` | `uint64_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
+| `arg2` | `@c.uint64_t` | — |
 
 ```c
 extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )
@@ -5256,10 +5258,10 @@ extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteCustomDirectory`](../image.lm2#L72237):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteCustomDirectory(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5274,9 +5276,9 @@ image\tiff\libtiff\TIFFWriteCustomDirectory(arg1 := input_arg1; arg2 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFF *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFF` | — |
 
 ```c
 extern int TIFFWriteDirectory ( TIFF * )
@@ -5286,10 +5288,10 @@ extern int TIFFWriteDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteDirectory`](../image.lm2#L72651):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteDirectory(arg1 := input_arg1)
+image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5302,12 +5304,12 @@ image\tiff\libtiff\TIFFWriteDirectory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strip` | `uint32_t` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `cc` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strip` | `c.uint32_t` | — |
+| `data` | `@` | — |
+| `cc` | `c.tmsize_t` | — |
 
 ```c
 extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
@@ -5319,10 +5321,10 @@ NB: длину изображения необходимо настроить п
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteEncodedStrip`](../image.lm2#L71900):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteEncodedStrip(tif := input_tif; strip := input_strip; data := input_data; cc := input_cc)
+image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5335,12 +5337,12 @@ image\tiff\libtiff\TIFFWriteEncodedStrip(tif := input_tif; strip := input_strip;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `tile` | `uint32_t` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `cc` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `tile` | `c.uint32_t` | — |
+| `data` | `@` | — |
+| `cc` | `c.tmsize_t` | — |
 
 ```c
 extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
@@ -5352,10 +5354,10 @@ NB: длина изображения должна быть установлен
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteEncodedTile`](../image.lm2#L71952):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteEncodedTile(tif := input_tif; tile := input_tile; data := input_data; cc := input_cc)
+image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5368,12 +5370,12 @@ image\tiff\libtiff\TIFFWriteEncodedTile(tif := input_tif; tile := input_tile; da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `strip` | `uint32_t` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `cc` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `strip` | `c.uint32_t` | — |
+| `data` | `@` | — |
+| `cc` | `c.tmsize_t` | — |
 
 ```c
 extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
@@ -5385,10 +5387,10 @@ NB: длину изображения необходимо настроить п
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteRawStrip`](../image.lm2#L71909):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteRawStrip(tif := input_tif; strip := input_strip; data := input_data; cc := input_cc)
+image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5401,12 +5403,12 @@ image\tiff\libtiff\TIFFWriteRawStrip(tif := input_tif; strip := input_strip; dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `tile` | `uint32_t` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `cc` | `tmsize_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `tile` | `c.uint32_t` | — |
+| `data` | `@` | — |
+| `cc` | `c.tmsize_t` | — |
 
 ```c
 extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
@@ -5418,10 +5420,10 @@ NB: длина изображения должна быть установлен
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteRawTile`](../image.lm2#L71962):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteRawTile(tif := input_tif; tile := input_tile; data := input_data; cc := input_cc)
+image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5434,12 +5436,12 @@ image\tiff\libtiff\TIFFWriteRawTile(tif := input_tif; tile := input_tile; data :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `row` | `uint32_t` | Параметр исходного C-объявления. |
-| `sample` | `uint16_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `buf` | `@` | — |
+| `row` | `c.uint32_t` | — |
+| `sample` | `c.uint16_t` | — |
 
 ```c
 extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t sample )
@@ -5447,10 +5449,10 @@ extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteScanline`](../image.lm2#L72164):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteScanline(tif := input_tif; buf := input_buf; row := input_row; sample := input_sample)
+image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5465,14 +5467,14 @@ image\tiff\libtiff\TIFFWriteScanline(tif := input_tif; buf := input_buf; row := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tif` | `TIFF *` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `x` | `uint32_t` | Параметр исходного C-объявления. |
-| `y` | `uint32_t` | Параметр исходного C-объявления. |
-| `z` | `uint32_t` | Параметр исходного C-объявления. |
-| `s` | `uint16_t` | Параметр исходного C-объявления. |
+| `tif` | `@c.TIFF` | — |
+| `buf` | `@` | — |
+| `x` | `c.uint32_t` | — |
+| `y` | `c.uint32_t` | — |
+| `z` | `c.uint32_t` | — |
+| `s` | `c.uint16_t` | — |
 
 ```c
 extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
@@ -5482,10 +5484,10 @@ extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t 
 
 **Native result:** `tmsize_t`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFWriteTile`](../image.lm2#L72196):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteTile(tif := input_tif; buf := input_buf; x := input_x; y := input_y; z := input_z; s := input_s)
+image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5498,15 +5500,15 @@ image\tiff\libtiff\TIFFWriteTile(tif := input_tif; buf := input_buf; x := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFCIELabToRGB *` | Параметр исходного C-объявления. |
-| `arg2` | `float` | Параметр исходного C-объявления. |
-| `arg3` | `float` | Параметр исходного C-объявления. |
-| `arg4` | `float` | Параметр исходного C-объявления. |
-| `arg5` | `uint32_t *` | Параметр исходного C-объявления. |
-| `arg6` | `uint32_t *` | Параметр исходного C-объявления. |
-| `arg7` | `uint32_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFCIELabToRGB` | — |
+| `arg2` | `float` | — |
+| `arg3` | `float` | — |
+| `arg4` | `float` | — |
+| `arg5` | `@c.uint32_t` | — |
+| `arg6` | `@c.uint32_t` | — |
+| `arg7` | `@c.uint32_t` | — |
 
 ```c
 extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t * , uint32_t * , uint32_t * )
@@ -5516,10 +5518,10 @@ extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFXYZToRGB`](../image.lm2#L71277):**
 
 ```lm2
-image\tiff\libtiff\TIFFXYZToRGB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5532,11 +5534,11 @@ image\tiff\libtiff\TIFFXYZToRGB(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFYCbCrToRGB *` | Параметр исходного C-объявления. |
-| `arg2` | `float *` | Параметр исходного C-объявления. |
-| `arg3` | `float *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFYCbCrToRGB` | — |
+| `arg2` | `@float` | — |
+| `arg3` | `@float` | — |
 
 ```c
 extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )
@@ -5552,10 +5554,10 @@ R = Y + Cr*(2 - 2*LumaRed) B = Y + Cb*(2 - 2*LumaBlue) G = Y
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFYCbCrToRGBInit`](../image.lm2#L71409):**
 
 ```lm2
-image\tiff\libtiff\TIFFYCbCrToRGBInit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5568,15 +5570,15 @@ image\tiff\libtiff\TIFFYCbCrToRGBInit(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `TIFFYCbCrToRGB *` | Параметр исходного C-объявления. |
-| `arg2` | `uint32_t` | Параметр исходного C-объявления. |
-| `arg3` | `int32_t` | Параметр исходного C-объявления. |
-| `arg4` | `int32_t` | Параметр исходного C-объявления. |
-| `arg5` | `uint32_t *` | Параметр исходного C-объявления. |
-| `arg6` | `uint32_t *` | Параметр исходного C-объявления. |
-| `arg7` | `uint32_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.TIFFYCbCrToRGB` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.int32_t` | — |
+| `arg4` | `c.int32_t` | — |
+| `arg5` | `@c.uint32_t` | — |
+| `arg6` | `@c.uint32_t` | — |
+| `arg7` | `@c.uint32_t` | — |
 
 ```c
 extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , uint32_t * , uint32_t * , uint32_t * )
@@ -5584,10 +5586,10 @@ extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , u
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`TIFFYCbCrtoRGB`](../image.lm2#L71394):**
 
 ```lm2
-image\tiff\libtiff\TIFFYCbCrtoRGB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5602,10 +5604,10 @@ image\tiff\libtiff\TIFFYCbCrtoRGB(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `float *` | Параметр исходного C-объявления. |
-| `arg2` | `uint8_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@float` | — |
+| `arg2` | `@c.uint8_t` | — |
 
 ```c
 extern void XYZtoRGB24 ( float * , uint8_t * )
@@ -5613,10 +5615,10 @@ extern void XYZtoRGB24 ( float * , uint8_t * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XYZtoRGB24`](../image.lm2#L72356):**
 
 ```lm2
-image\tiff\libtiff\XYZtoRGB24(arg1 := input_arg1; arg2 := input_arg2)
+image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5631,11 +5633,11 @@ image\tiff\libtiff\XYZtoRGB24(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `double *` | Параметр исходного C-объявления. |
-| `arg2` | `double *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `@double` | — |
+| `arg2` | `@double` | — |
+| `arg3` | `int` | — |
 
 ```c
 extern int uv_decode ( double * , double * , int )
@@ -5643,10 +5645,10 @@ extern int uv_decode ( double * , double * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`uv_decode`](../image.lm2#L72316):**
 
 ```lm2
-image\tiff\libtiff\uv_decode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5661,11 +5663,11 @@ image\tiff\libtiff\uv_decode(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `double` | Параметр исходного C-объявления. |
-| `arg2` | `double` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `double` | — |
+| `arg2` | `double` | — |
+| `arg3` | `int` | — |
 
 ```c
 extern int uv_encode ( double , double , int )
@@ -5673,10 +5675,10 @@ extern int uv_encode ( double , double , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`uv_encode`](../image.lm2#L71170):**
 
 ```lm2
-image\tiff\libtiff\uv_encode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

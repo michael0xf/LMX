@@ -22,7 +22,7 @@ RxPrimitiveMake:
         @: config (@: probe 0; @: payload 0)
         config\probe := probe
         config\payload := payload
-        return: RxPatternFactory\make(@RxPrimitiveOpen\open; config)
+        return: RxPatternFactory\make(@RxPrimitiveOpen\open, config)
 
 RxPrimitiveOpen:
     @: config
@@ -37,7 +37,7 @@ RxPrimitiveOpen:
         state\captures := captures
         state\probe := config\probe
         state\payload := config\payload
-        return: RxCursorFactory\make(@RxPrimitiveStep\step; state)
+        return: RxCursorFactory\make(@RxPrimitiveStep\step, state)
 
 RxPrimitiveStep:
     @: state
@@ -48,16 +48,16 @@ RxPrimitiveStep:
             return: FxNone\none()
         heldState\finished := 1
         @: probe heldState\probe
-        int: end probe(payload := heldState\payload; source := heldState\source; position := heldState\position; captures := heldState\captures)
+        int: end probe(payload := heldState\payload, source := heldState\source, position := heldState\position, captures := heldState\captures)
         if: end < 0
             return: FxNone\none()
-        return: FxSome\some(value := RxCandidateMake\make(end; heldState\captures))
+        return: FxSome\some(value := RxCandidateMake\make(end heldState\captures))
 
 RxLiteral:
     @: value
     return: @
     literal:
-        return: RxPrimitiveMake\make(@RxLiteralProbe\probe; value)
+        return: RxPrimitiveMake\make(@RxLiteralProbe\probe, value)
 
 RxLiteralProbe:
     @: payload
@@ -72,11 +72,11 @@ RxLiteralProbe:
         int: heldPosition position
         @: heldCaptures captures
         @: prepare heldSource\domain\literalUnits
-        @: part prepare(value := heldPayload; profile := heldSource\profile)
+        @: part prepare(value := heldPayload, profile := heldSource\profile)
         int: count length(part)
         if: count > length(heldSource\units) - heldPosition
             return: -1
-        if: FxSequenceDifference\find(heldSource\units; part; 0; heldPosition; count) >= 0
+        if: FxSequenceDifference\find(heldSource\units part 0 heldPosition count) >= 0
             return: -1
         return: heldPosition + count
 
@@ -92,15 +92,15 @@ RxClassMake:
         @: config (@: values 0; int: inverted 0)
         config\values := values
         config\inverted := inverted
-        return: RxPrimitiveMake\make(@RxClassProbe\probe; config)
+        return: RxPrimitiveMake\make(@RxClassProbe\probe, config)
 
 RxMembers:
     @: values
     return: @
     oneOf:
-        return: RxClassMake\make(values; 0)
+        return: RxClassMake\make(values 0)
     noneOf:
-        return: RxClassMake\make(values; 1)
+        return: RxClassMake\make(values 1)
 
 RxClassProbe:
     @RxClassConfig: payload
@@ -115,11 +115,11 @@ RxClassProbe:
         int: heldPosition position
         @: heldCaptures captures
         @: prepare heldSource\domain\literalUnits
-        @: values prepare(value := heldPayload\values; profile := heldSource\profile)
+        @: values prepare(value := heldPayload\values, profile := heldSource\profile)
         if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(heldSource\units; heldPosition)
-        int: found FxKeyIndex\find(values; item) >= 0
+        @: item FxSeqRead\read(heldSource\units heldPosition)
+        int: found FxKeyIndex\find(values item) >= 0
         if: found = heldPayload\inverted
             return: -1
         return: heldPosition + 1
@@ -139,7 +139,7 @@ RxWithin:
         payload\first := first
         payload\last := last
         payload\order := order
-        return: RxPrimitiveMake\make(@RxWithinProbe\probe; payload)
+        return: RxPrimitiveMake\make(@RxWithinProbe\probe, payload)
 
 RxWithinProbe:
     @RxWithinConfig: payload
@@ -154,14 +154,14 @@ RxWithinProbe:
         int: heldPosition position
         @: heldCaptures captures
         @: bound heldSource\domain\rangeUnit
-        @: first bound(value := heldPayload\first; profile := heldSource\profile)
-        @: last bound(value := heldPayload\last; profile := heldSource\profile)
-        if: FxValueOrder\compare(first; last; heldPayload\order) > 0
+        @: first bound(value := heldPayload\first, profile := heldSource\profile)
+        @: last bound(value := heldPayload\last, profile := heldSource\profile)
+        if: FxValueOrder\compare(first last heldPayload\order) > 0
             throw: PatternArgument()
         if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(heldSource\units; heldPosition)
-        if: FxValueOrder\compare(item; first; heldPayload\order) < 0 || FxValueOrder\compare(item; last; heldPayload\order) > 0
+        @: item FxSeqRead\read(heldSource\units heldPosition)
+        if: FxValueOrder\compare(item first heldPayload\order) < 0 || FxValueOrder\compare(item last heldPayload\order) > 0
             return: -1
         return: heldPosition + 1
 
@@ -174,7 +174,7 @@ RxSatisfy:
     satisfy:
         throws: copy(@FxThrows\pattern)
         return: RxPrimitiveMake\make(
-            @RxPredicateProbe\probe;
+            @RxPredicateProbe\probe,
             FxUnaryPredicate\check(predicate)
         )
 
@@ -192,8 +192,8 @@ RxPredicateProbe:
         @: heldCaptures captures
         if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(heldSource\units; heldPosition)
-        @: accepted FxApply\apply(heldPayload; FxOne\make(item))
+        @: item FxSeqRead\read(heldSource\units heldPosition)
+        @: accepted FxApply\apply(heldPayload, FxOne\make(item))
         if: FxSeqPredicate\truth(accepted) = 0
             return: -1
         return: heldPosition + 1
@@ -203,7 +203,7 @@ RxBoundaryOf:
     return: @
     boundaryOf:
         throws: copy(@FxThrows\pattern)
-        return: RxPrimitiveMake\make(@RxBoundaryProbe\probe; FxUnaryPredicate\check(predicate))
+        return: RxPrimitiveMake\make(@RxBoundaryProbe\probe, FxUnaryPredicate\check(predicate))
 
 RxBoundaryProbe:
     @: payload
@@ -220,9 +220,9 @@ RxBoundaryProbe:
         int: before 0
         int: after 0
         if: heldPosition > 0
-            before := FxSeqPredicate\truth(FxApply\apply(heldPayload; FxOne\make(FxSeqRead\read(heldSource\units; heldPosition - 1))))
+            before := FxSeqPredicate\truth(FxApply\apply(heldPayload, FxOne\make(FxSeqRead\read(heldSource\units, heldPosition - 1))))
         if: heldPosition < length(heldSource\units)
-            after := FxSeqPredicate\truth(FxApply\apply(heldPayload; FxOne\make(FxSeqRead\read(heldSource\units; heldPosition))))
+            after := FxSeqPredicate\truth(FxApply\apply(heldPayload, FxOne\make(FxSeqRead\read(heldSource\units heldPosition))))
         if: before != after
             return: heldPosition
         return: -1
@@ -235,9 +235,9 @@ RxSameAs:
     return: @
     sameAs:
         @: payload ([]char: name "")
-        sys\resize(payload\name; length(name))
+        sys\resize(payload\name, length(name))
         payload\name := name
-        return: RxPrimitiveMake\make(@RxSameAsProbe\probe; payload)
+        return: RxPrimitiveMake\make(@RxSameAsProbe\probe, payload)
 
 RxSameAsProbe:
     @RxNameConfig: payload
@@ -247,14 +247,14 @@ RxSameAsProbe:
     return: int
     probe:
         throws: copy(@FxThrows\pattern)
-        @: found RxCaptureLatest\find(captures; payload\name)
+        @: found RxCaptureLatest\find(captures payload\name)
         if: found\present = 0
             return: -1
         @: capture found\value
         int: count capture\end - capture\begin
         if: count > length(source\units) - position
             return: -1
-        if: FxSequenceDifference\find(source\units; source\units; 0; position; count; capture\begin) >= 0
+        if: FxSequenceDifference\find(source\units source\units 0 position count capture\begin) >= 0
             return: -1
         return: position + count
 
@@ -420,7 +420,7 @@ RxElement:
     @: value
     return: @
     element:
-        return: RxPrimitiveMake\make(@RxElementProbe\probe; value)
+        return: RxPrimitiveMake\make(@RxElementProbe\probe, value)
 
 RxElementProbe:
     @: payload
@@ -436,6 +436,6 @@ RxElementProbe:
         @: heldCaptures captures
         if: heldPosition = length(heldSource\units)
             return: -1
-        if: FxValueSame\test(FxSeqRead\read(heldSource\units; heldPosition); heldPayload) = 0
+        if: FxValueSame\test(FxSeqRead\read(heldSource\units heldPosition), heldPayload) = 0
             return: -1
         return: heldPosition + 1

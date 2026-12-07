@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_4de055fe79192dc9"></a>
 ## `gd_close_gif`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `gd_GIF *` | Параметр исходного C-объявления. |
+| `gif` | `@c.gd_GIF` | — |
 
 ```c
 void gd_close_gif ( gd_GIF * gif )
@@ -19,10 +21,10 @@ void gd_close_gif ( gd_GIF * gif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`gd_close_gif`](../image.lm2#L2257):**
 
 ```lm2
-image\gifdec\gd_close_gif(gif := input_gif)
+image\gifdec\gd_close_gif(input_gif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ image\gifdec\gd_close_gif(gif := input_gif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `gd_GIF *` | Параметр исходного C-объявления. |
+| `gif` | `@c.gd_GIF` | — |
 
 ```c
 int gd_get_frame ( gd_GIF * gif )
@@ -49,10 +51,10 @@ int gd_get_frame ( gd_GIF * gif )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gd_get_frame`](../image.lm2#L2249):**
 
 ```lm2
-image\gifdec\gd_get_frame(gif := input_gif)
+image\gifdec\gd_get_frame(input_gif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,10 +67,10 @@ image\gifdec\gd_get_frame(gif := input_gif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `gd_GIF *` | Параметр исходного C-объявления. |
-| `color` | `uint8_t [ 3 ]` | Параметр исходного C-объявления. |
+| `gif` | `@c.gd_GIF` | — |
+| `color` | `c.lmx_graphics_gifdec_uint8_t_3_e57197659a` | — |
 
 ```c
 int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
@@ -76,10 +78,10 @@ int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gd_is_bgcolor`](../image.lm2#L2227):**
 
 ```lm2
-image\gifdec\gd_is_bgcolor(gif := input_gif; color := input_color)
+image\gifdec\gd_is_bgcolor(input_gif input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,9 +96,9 @@ image\gifdec\gd_is_bgcolor(gif := input_gif; color := input_color)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `const char *` | Параметр исходного C-объявления. |
+| `fname` | `c.lmx_graphics_gifdec_readonly_char_f527171bd6` | — |
 
 ```c
 gd_GIF * gd_open_gif ( const char * fname )
@@ -104,10 +106,10 @@ gd_GIF * gd_open_gif ( const char * fname )
 
 **Native result:** `gd_GIF *`.
 
-**Форма вызова:**
+**Форма вызова [`gd_open_gif`](../image.lm2#L2215):**
 
 ```lm2
-image\gifdec\gd_open_gif(fname := input_fname)
+image\gifdec\gd_open_gif(input_fname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +124,10 @@ image\gifdec\gd_open_gif(fname := input_fname)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `gd_GIF *` | Параметр исходного C-объявления. |
-| `buffer` | `uint8_t *` | Параметр исходного C-объявления. |
+| `gif` | `@c.gd_GIF` | — |
+| `buffer` | `@c.uint8_t` | — |
 
 ```c
 void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
@@ -133,10 +135,10 @@ void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`gd_render_frame`](../image.lm2#L2238):**
 
 ```lm2
-image\gifdec\gd_render_frame(gif := input_gif; buffer := input_buffer)
+image\gifdec\gd_render_frame(input_gif input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,9 +153,9 @@ image\gifdec\gd_render_frame(gif := input_gif; buffer := input_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `gd_GIF *` | Параметр исходного C-объявления. |
+| `gif` | `@c.gd_GIF` | — |
 
 ```c
 void gd_rewind ( gd_GIF * gif )
@@ -161,10 +163,10 @@ void gd_rewind ( gd_GIF * gif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`gd_rewind`](../image.lm2#L2262):**
 
 ```lm2
-image\gifdec\gd_rewind(gif := input_gif)
+image\gifdec\gd_rewind(input_gif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

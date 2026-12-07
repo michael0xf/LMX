@@ -7,4 +7,4 @@ Example:
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws) copy(@`>=`\throws) copy(@compress\throws)
         @: calibrated fuse(gain * xs + bias)
-        return: compress(calibrated; calibrated >= limit)
+        return: compress(calibrated, calibrated >= limit)

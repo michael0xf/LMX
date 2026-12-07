@@ -30,7 +30,7 @@
 
 - [`image\gpu\sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54307)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54307):**
 
   ```lm2
   image\gpu\sokol\sg_alloc_pipeline()
@@ -44,10 +44,10 @@
 
 - [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51807)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51807):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_apply_pipeline(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -58,10 +58,10 @@
 
 - [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51812)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51812):**
 
   ```lm2
-  image\gpu\sokol\sg_dealloc_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_dealloc_pipeline(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -72,10 +72,10 @@
 
 - [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51817)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51817):**
 
   ```lm2
-  image\gpu\sokol\sg_destroy_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_destroy_pipeline(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -86,10 +86,10 @@
 
 - [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51822)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51822):**
 
   ```lm2
-  image\gpu\sokol\sg_fail_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_fail_pipeline(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -100,10 +100,10 @@
 
 - [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53313)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53313):**
 
   ```lm2
-  image\gpu\sokol\sg_init_pipeline(pip := input_pip; desc := input_desc)
+  image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@
 
 - [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51085)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51085):**
 
   ```lm2
-  image\gpu\sokol\sg_make_pipeline(desc := input_desc)
+  image\gpu\sokol\sg_make_pipeline(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +128,10 @@
 
 - [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51827)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51827):**
 
   ```lm2
-  image\gpu\sokol\sg_uninit_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_uninit_pipeline(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -142,10 +142,10 @@
 
 - [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53399)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53399):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_make_pipeline(ctx := input_ctx; desc := input_desc)
+  image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +156,10 @@
 
 - [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52164)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52164):**
 
   ```lm2
-  image\gpu\sokol\sgl_destroy_pipeline(pip := input_pip)
+  image\gpu\sokol\sgl_destroy_pipeline(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -172,7 +172,7 @@
 
   function stack конвейера
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54687):**
 
   ```lm2
   image\gpu\sokol\sgl_load_default_pipeline()
@@ -186,10 +186,10 @@
 
 - [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52169)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52169):**
 
   ```lm2
-  image\gpu\sokol\sgl_load_pipeline(pip := input_pip)
+  image\gpu\sokol\sgl_load_pipeline(input_pip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +202,10 @@
 
   создавать и уничтожать object конвейера
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51104):**
 
   ```lm2
-  image\gpu\sokol\sgl_make_pipeline(desc := input_desc)
+  image\gpu\sokol\sgl_make_pipeline(input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -216,7 +216,7 @@
 
 - [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54718)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54718):**
 
   ```lm2
   image\gpu\sokol\sgl_pop_pipeline()
@@ -230,7 +230,7 @@
 
 - [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54728)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54728):**
 
   ```lm2
   image\gpu\sokol\sgl_push_pipeline()
@@ -254,10 +254,10 @@
 
 - [`image\gpu\sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L52937)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L52937):**
 
   ```lm2
-  image\gpu\sokol\sg_dispatch(num_groups_x := input_num_groups_x; num_groups_y := input_num_groups_y; num_groups_z := input_num_groups_z)
+  image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,10 +268,10 @@
 
 - [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53285)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53285):**
 
   ```lm2
-  image\gpu\sokol\sg_dispatch_indirect(buf := input_buf; offset := input_offset)
+  image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +291,10 @@
 
 - [`image\gpu\sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53291)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53291):**
 
   ```lm2
-  image\gpu\sokol\sg_draw_indirect(buf := input_buf; offset := input_offset)
+  image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,10 +317,10 @@
 
 - [`image\gpu\sg_draw`](../../docs/core_catalog/bindings/image.lm2#L52860)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_draw`](../../docs/core_catalog/bindings/image.lm2#L52860):**
 
   ```lm2
-  image\gpu\sokol\sg_draw(base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances)
+  image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,10 +331,10 @@
 
 - [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L52848)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L52848):**
 
   ```lm2
-  image\gpu\sokol\sg_draw_ex(base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances; base_vertex := input_base_vertex; base_instance := input_base_instance)
+  image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -347,7 +347,7 @@
 
   Metal: возвращает преобразованный __bridge MTLRenderCommandEncoder при внутреннем проходе рендеринга (в противном случае — ноль)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54080):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_render_command_encoder()
@@ -361,7 +361,7 @@
 
 - [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L54628)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L54628):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_line_strip()
@@ -375,7 +375,7 @@
 
 - [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L54633)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L54633):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_lines()
@@ -391,7 +391,7 @@
 
   определить примитивы, каждое начало/конец — это одна команда рисования
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L54639):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_points()
@@ -405,7 +405,7 @@
 
 - [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L54644)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L54644):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_quads()
@@ -419,7 +419,7 @@
 
 - [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L54649)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L54649):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_triangle_strip()
@@ -433,7 +433,7 @@
 
 - [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L54654)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L54654):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_triangles()
@@ -447,10 +447,10 @@
 
 - [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L52145)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L52145):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_draw(ctx := input_ctx)
+  image\gpu\sokol\sgl_context_draw(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,10 +461,10 @@
 
 - [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53410)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53410):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_draw_layer(ctx := input_ctx; layer_id := input_layer_id)
+  image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -477,7 +477,7 @@
 
   рисовать записанные команды (вызов внутри прохода рендеринга sokol-gfx)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L54671):**
 
   ```lm2
   image\gpu\sokol\sgl_draw()
@@ -491,10 +491,10 @@
 
 - [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52920)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52920):**
 
   ```lm2
-  image\gpu\sokol\sgl_draw_layer(layer_id := input_layer_id)
+  image\gpu\sokol\sgl_draw_layer(input_layer_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -505,10 +505,10 @@
 
 - [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L52553)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L52553):**
 
   ```lm2
-  image\gpu\sokol\sgl_point_size(s := input_s)
+  image\gpu\sokol\sgl_point_size(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,10 +529,10 @@
 
 - [`image\gpu\sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53827)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53827):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_scissor_rect(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+  image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -543,10 +543,10 @@
 
 - [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53609)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53609):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_scissor_rectf(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+  image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -557,10 +557,10 @@
 
 - [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51589)
 
-  **Форма вызова:**
+  **Форма вызова [`sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51589):**
 
   ```lm2
-  image\gpu\sokol\sg_remove_commit_listener(listener := input_listener)
+  image\gpu\sokol\sg_remove_commit_listener(input_listener)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -571,10 +571,10 @@
 
 - [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53802)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53802):**
 
   ```lm2
-  image\gpu\sokol\sgl_scissor_rect(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+  image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -585,10 +585,10 @@
 
 - [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53584)
 
-  **Форма вызова:**
+  **Форма вызова [`sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53584):**
 
   ```lm2
-  image\gpu\sokol\sgl_scissor_rectf(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+  image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

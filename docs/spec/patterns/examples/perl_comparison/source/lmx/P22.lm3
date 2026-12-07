@@ -12,6 +12,6 @@ Example:
     int: initial
     return: @
     run:
-        @: first (merge(@Counter; (int: value initial)))
-        @: second (merge(@Counter; (int: value 100)))
+        @: first (merge(@Counter, (int: value initial)))
+        @: second (merge(@Counter, (int: value 100)))
         return: (first\Add\add(1); first\Add\add(3); second\Add\add(2); first\Add\add(-2))

@@ -91,11 +91,11 @@ Light:
     int: theme 1
     return: @
     button:
-        return: derive(@Button; (int: value theme))
+        return: derive(@Button, (int: value theme))
     frame:
-        return: derive(@Frame; (int: value theme * 10))
+        return: derive(@Frame, (int: value theme * 10))
 
-Dark: merge(@Light; (int: theme 2))
+Dark: merge(@Light, (int: theme 2))
 
 Client:
     @: factory
@@ -141,16 +141,16 @@ Frame:
 Light:
     return: @
     button:
-        return: (merge(@Button; (int: value 1)))
+        return: (merge(@Button, (int: value 1)))
     frame:
-        return: (merge(@Frame; (int: value 10)))
+        return: (merge(@Frame, (int: value 10)))
 
 Dark:
     return: @
     button:
-        return: (merge(@Button; (int: value 2)))
+        return: (merge(@Button, (int: value 2)))
     frame:
-        return: (merge(@Frame; (int: value 20)))
+        return: (merge(@Frame, (int: value 20)))
 
 Client:
     @: factory
@@ -256,7 +256,7 @@ Room:
 Demo:
     return: int
     run:
-        @: room (merge(@Room; ()))
+        @: room (merge(@Room, ()))
         room\control\toggle()
         int: first room\fan\running
         room\fan\stop()

@@ -44,7 +44,7 @@ C99Help_geospatial_shapelib:
             c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: psDBF
             return: int
             run:
-                return: geo\DBFGetFieldCount(psDBF := psDBF)
+                return: geo\DBFGetFieldCount(psDBF)
     ---
     Tests:
         []char: file "geospatial_shapelib.help.lm2"
@@ -58,7 +58,7 @@ C99Help_geospatial_shapelib:
             return: int
             check:
                 c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: input00_00 psDBF
-                int: actual00 C99Help_geospatial_shapelib\Examples\usage\run(psDBF := input00_00)
+                int: actual00 C99Help_geospatial_shapelib\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1

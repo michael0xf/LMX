@@ -34,7 +34,7 @@ ScopeMessage:
             node\total += value
         node\remaining -= 1
         if: node\remaining = 0
-            result\finish(1 - node\failed; node\total)
+            result\finish(1 - node\failed, node\total)
 ```
 
 LMX uses separate executable Message instances, each with its own arena and sequential turns. The host explicitly launches the templates; addressed calls use the common post mechanism, and the remote profile uses the described HTTP transport. The complete integration contract is in MESSAGE_HTTP_PROFILE.md. This is an author-provided protocol/core example, not a runtime fixture checked by the parser. The host launches exactly two direct children of ScopeMessage; stopped(childId:0|1,ok:0|1,value:int) arrives only after cleanup and safe child termination. lifecycle.requestStopChildren():void sends stop through the standard Thread.children without a second registry. result.finish(ok:int,total:int):void closes the scope after the barrier; when ok=0, total is not a successful result. November 23 shortening: The two child IDs 0 and 1 select one shared duplicate-notification branch; lifecycle and result barrier are unchanged.

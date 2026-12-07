@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_a91b25f97bef8e88"></a>
 ## `mat4x4_add`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `a` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `b` | `mat4x4 const` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `b` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
 
 ```c
 static inline void mat4x4_add ( mat4x4 M , mat4x4 const a , mat4x4 const b )
@@ -21,10 +23,10 @@ static inline void mat4x4_add ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_add`](../math.lm2#L31732):**
 
 ```lm2
-math\linear\linmath\mat4x4_add(M := input_M; a := input_a; b := input_b)
+math\linear\linmath\mat4x4_add(input_M input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,13 +41,13 @@ math\linear\linmath\mat4x4_add(M := input_M; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `R` | `mat4x4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `_a` | `vec2 const` | Параметр исходного C-объявления. |
-| `_b` | `vec2 const` | Параметр исходного C-объявления. |
-| `s` | `float` | Параметр исходного C-объявления. |
+| `R` | `c.mat4x4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `_a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `_b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `s` | `float` | — |
 
 ```c
 static inline void mat4x4_arcball ( mat4x4 R , mat4x4 const M , vec2 const _a , vec2 const _b , float s )
@@ -53,10 +55,10 @@ static inline void mat4x4_arcball ( mat4x4 R , mat4x4 const M , vec2 const _a , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_arcball`](../math.lm2#L31776):**
 
 ```lm2
-math\linear\linmath\mat4x4_arcball(R := input_R; M := input_M; _a := input__a; _b := input__b; s := input_s)
+math\linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -71,11 +73,11 @@ math\linear\linmath\mat4x4_arcball(R := input_R; M := input_M; _a := input__a; _
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `i` | `int` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `i` | `int` | — |
 
 ```c
 static inline void mat4x4_col ( vec4 r , mat4x4 const M , int i )
@@ -83,10 +85,10 @@ static inline void mat4x4_col ( vec4 r , mat4x4 const M , int i )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_col`](../math.lm2#L32210):**
 
 ```lm2
-math\linear\linmath\mat4x4_col(r := input_r; M := input_M; i := input_i)
+math\linear\linmath\mat4x4_col(input_r input_M input_i)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +103,10 @@ math\linear\linmath\mat4x4_col(r := input_r; M := input_M; i := input_i)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `N` | `mat4x4 const` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `N` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
 
 ```c
 static inline void mat4x4_dup ( mat4x4 M , mat4x4 const N )
@@ -112,10 +114,10 @@ static inline void mat4x4_dup ( mat4x4 M , mat4x4 const N )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_dup`](../math.lm2#L31693):**
 
 ```lm2
-math\linear\linmath\mat4x4_dup(M := input_M; N := input_N)
+math\linear\linmath\mat4x4_dup(input_M input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -130,10 +132,10 @@ math\linear\linmath\mat4x4_dup(M := input_M; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `q` | `quat const` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
 
 ```c
 static inline void mat4x4_from_quat ( mat4x4 M , quat const q )
@@ -141,10 +143,10 @@ static inline void mat4x4_from_quat ( mat4x4 M , quat const q )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_from_quat`](../math.lm2#L31862):**
 
 ```lm2
-math\linear\linmath\mat4x4_from_quat(M := input_M; q := input_q)
+math\linear\linmath\mat4x4_from_quat(input_M input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,11 +161,11 @@ math\linear\linmath\mat4x4_from_quat(M := input_M; q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `a` | `vec3 const` | Параметр исходного C-объявления. |
-| `b` | `vec3 const` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void mat4x4_from_vec3_mul_outer ( mat4x4 M , vec3 const a , vec3 const b )
@@ -171,10 +173,10 @@ static inline void mat4x4_from_vec3_mul_outer ( mat4x4 M , vec3 const a , vec3 c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_from_vec3_mul_outer`](../math.lm2#L31875):**
 
 ```lm2
-math\linear\linmath\mat4x4_from_vec3_mul_outer(M := input_M; a := input_a; b := input_b)
+math\linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -189,15 +191,15 @@ math\linear\linmath\mat4x4_from_vec3_mul_outer(M := input_M; a := input_a; b := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `l` | `float` | Параметр исходного C-объявления. |
-| `r` | `float` | Параметр исходного C-объявления. |
-| `b` | `float` | Параметр исходного C-объявления. |
-| `t` | `float` | Параметр исходного C-объявления. |
-| `n` | `float` | Параметр исходного C-объявления. |
-| `f` | `float` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `l` | `float` | — |
+| `r` | `float` | — |
+| `b` | `float` | — |
+| `t` | `float` | — |
+| `n` | `float` | — |
+| `f` | `float` | — |
 
 ```c
 static inline void mat4x4_frustum ( mat4x4 M , float l , float r , float b , float t , float n , float f )
@@ -205,10 +207,10 @@ static inline void mat4x4_frustum ( mat4x4 M , float l , float r , float b , flo
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_frustum`](../math.lm2#L31957):**
 
 ```lm2
-math\linear\linmath\mat4x4_frustum(M := input_M; l := input_l; r := input_r; b := input_b; t := input_t; n := input_n; f := input_f)
+math\linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -223,9 +225,9 @@ math\linear\linmath\mat4x4_frustum(M := input_M; l := input_l; r := input_r; b :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
 
 ```c
 static inline void mat4x4_identity ( mat4x4 M )
@@ -233,10 +235,10 @@ static inline void mat4x4_identity ( mat4x4 M )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_identity`](../math.lm2#L31673):**
 
 ```lm2
-math\linear\linmath\mat4x4_identity(M := input_M)
+math\linear\linmath\mat4x4_identity(input_M)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,10 +253,10 @@ math\linear\linmath\mat4x4_identity(M := input_M)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `mat4x4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
+| `T` | `c.mat4x4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
 
 ```c
 static inline void mat4x4_invert ( mat4x4 T , mat4x4 const M )
@@ -262,10 +264,10 @@ static inline void mat4x4_invert ( mat4x4 T , mat4x4 const M )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_invert`](../math.lm2#L31719):**
 
 ```lm2
-math\linear\linmath\mat4x4_invert(T := input_T; M := input_M)
+math\linear\linmath\mat4x4_invert(input_T input_M)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -280,12 +282,12 @@ math\linear\linmath\mat4x4_invert(T := input_T; M := input_M)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `mat4x4` | Параметр исходного C-объявления. |
-| `eye` | `vec3 const` | Параметр исходного C-объявления. |
-| `center` | `vec3 const` | Параметр исходного C-объявления. |
-| `up` | `vec3 const` | Параметр исходного C-объявления. |
+| `m` | `c.mat4x4` | — |
+| `eye` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `center` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `up` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void mat4x4_look_at ( mat4x4 m , vec3 const eye , vec3 const center , vec3 const up )
@@ -293,10 +295,10 @@ static inline void mat4x4_look_at ( mat4x4 m , vec3 const eye , vec3 const cente
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_look_at`](../math.lm2#L31890):**
 
 ```lm2
-math\linear\linmath\mat4x4_look_at(m := input_m; eye := input_eye; center := input_center; up := input_up)
+math\linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -311,11 +313,11 @@ math\linear\linmath\mat4x4_look_at(m := input_m; eye := input_eye; center := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `a` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `b` | `mat4x4 const` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `b` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
 
 ```c
 static inline void mat4x4_mul ( mat4x4 M , mat4x4 const a , mat4x4 const b )
@@ -323,10 +325,10 @@ static inline void mat4x4_mul ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_mul`](../math.lm2#L31739):**
 
 ```lm2
-math\linear\linmath\mat4x4_mul(M := input_M; a := input_a; b := input_b)
+math\linear\linmath\mat4x4_mul(input_M input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -341,11 +343,11 @@ math\linear\linmath\mat4x4_mul(M := input_M; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `v` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void mat4x4_mul_vec4 ( vec4 r , mat4x4 const M , vec4 const v )
@@ -353,10 +355,10 @@ static inline void mat4x4_mul_vec4 ( vec4 r , mat4x4 const M , vec4 const v )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_mul_vec4`](../math.lm2#L32197):**
 
 ```lm2
-math\linear\linmath\mat4x4_mul_vec4(r := input_r; M := input_M; v := input_v)
+math\linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,15 +373,15 @@ math\linear\linmath\mat4x4_mul_vec4(r := input_r; M := input_M; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `l` | `float` | Параметр исходного C-объявления. |
-| `r` | `float` | Параметр исходного C-объявления. |
-| `b` | `float` | Параметр исходного C-объявления. |
-| `t` | `float` | Параметр исходного C-объявления. |
-| `n` | `float` | Параметр исходного C-объявления. |
-| `f` | `float` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `l` | `float` | — |
+| `r` | `float` | — |
+| `b` | `float` | — |
+| `t` | `float` | — |
+| `n` | `float` | — |
+| `f` | `float` | — |
 
 ```c
 static inline void mat4x4_ortho ( mat4x4 M , float l , float r , float b , float t , float n , float f )
@@ -387,10 +389,10 @@ static inline void mat4x4_ortho ( mat4x4 M , float l , float r , float b , float
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_ortho`](../math.lm2#L31968):**
 
 ```lm2
-math\linear\linmath\mat4x4_ortho(M := input_M; l := input_l; r := input_r; b := input_b; t := input_t; n := input_n; f := input_f)
+math\linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +407,10 @@ math\linear\linmath\mat4x4_ortho(M := input_M; l := input_l; r := input_r; b := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `R` | `mat4x4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
+| `R` | `c.mat4x4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
 
 ```c
 static inline void mat4x4_orthonormalize ( mat4x4 R , mat4x4 const M )
@@ -416,10 +418,10 @@ static inline void mat4x4_orthonormalize ( mat4x4 R , mat4x4 const M )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_orthonormalize`](../math.lm2#L31709):**
 
 ```lm2
-math\linear\linmath\mat4x4_orthonormalize(R := input_R; M := input_M)
+math\linear\linmath\mat4x4_orthonormalize(input_R input_M)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,13 +436,13 @@ math\linear\linmath\mat4x4_orthonormalize(R := input_R; M := input_M)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `mat4x4` | Параметр исходного C-объявления. |
-| `y_fov` | `float` | Параметр исходного C-объявления. |
-| `aspect` | `float` | Параметр исходного C-объявления. |
-| `n` | `float` | Параметр исходного C-объявления. |
-| `f` | `float` | Параметр исходного C-объявления. |
+| `m` | `c.mat4x4` | — |
+| `y_fov` | `float` | — |
+| `aspect` | `float` | — |
+| `n` | `float` | — |
+| `f` | `float` | — |
 
 ```c
 static inline void mat4x4_perspective ( mat4x4 m , float y_fov , float aspect , float n , float f )
@@ -448,10 +450,10 @@ static inline void mat4x4_perspective ( mat4x4 m , float y_fov , float aspect , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_perspective`](../math.lm2#L31936):**
 
 ```lm2
-math\linear\linmath\mat4x4_perspective(m := input_m; y_fov := input_y_fov; aspect := input_aspect; n := input_n; f := input_f)
+math\linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,14 +468,14 @@ math\linear\linmath\mat4x4_perspective(m := input_m; y_fov := input_y_fov; aspec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `R` | `mat4x4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
-| `angle` | `float` | Параметр исходного C-объявления. |
+| `R` | `c.mat4x4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `angle` | `float` | — |
 
 ```c
 static inline void mat4x4_rotate ( mat4x4 R , mat4x4 const M , float x , float y , float z , float angle )
@@ -481,10 +483,10 @@ static inline void mat4x4_rotate ( mat4x4 R , mat4x4 const M , float x , float y
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_rotate`](../math.lm2#L31851):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate(R := input_R; M := input_M; x := input_x; y := input_y; z := input_z; angle := input_angle)
+math\linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,11 +501,11 @@ math\linear\linmath\mat4x4_rotate(R := input_R; M := input_M; x := input_x; y :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `mat4x4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `angle` | `float` | Параметр исходного C-объявления. |
+| `Q` | `c.mat4x4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `angle` | `float` | — |
 
 ```c
 static inline void mat4x4_rotate_X ( mat4x4 Q , mat4x4 const M , float angle )
@@ -511,10 +513,10 @@ static inline void mat4x4_rotate_X ( mat4x4 Q , mat4x4 const M , float angle )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_rotate_X`](../math.lm2#L31801):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_X(Q := input_Q; M := input_M; angle := input_angle)
+math\linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,11 +531,11 @@ math\linear\linmath\mat4x4_rotate_X(Q := input_Q; M := input_M; angle := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `mat4x4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `angle` | `float` | Параметр исходного C-объявления. |
+| `Q` | `c.mat4x4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `angle` | `float` | — |
 
 ```c
 static inline void mat4x4_rotate_Y ( mat4x4 Q , mat4x4 const M , float angle )
@@ -541,10 +543,10 @@ static inline void mat4x4_rotate_Y ( mat4x4 Q , mat4x4 const M , float angle )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_rotate_Y`](../math.lm2#L31808):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_Y(Q := input_Q; M := input_M; angle := input_angle)
+math\linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,11 +561,11 @@ math\linear\linmath\mat4x4_rotate_Y(Q := input_Q; M := input_M; angle := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `mat4x4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `angle` | `float` | Параметр исходного C-объявления. |
+| `Q` | `c.mat4x4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `angle` | `float` | — |
 
 ```c
 static inline void mat4x4_rotate_Z ( mat4x4 Q , mat4x4 const M , float angle )
@@ -571,10 +573,10 @@ static inline void mat4x4_rotate_Z ( mat4x4 Q , mat4x4 const M , float angle )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_rotate_Z`](../math.lm2#L31815):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_Z(Q := input_Q; M := input_M; angle := input_angle)
+math\linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -589,11 +591,11 @@ math\linear\linmath\mat4x4_rotate_Z(Q := input_Q; M := input_M; angle := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `i` | `int` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `i` | `int` | — |
 
 ```c
 static inline void mat4x4_row ( vec4 r , mat4x4 const M , int i )
@@ -601,10 +603,10 @@ static inline void mat4x4_row ( vec4 r , mat4x4 const M , int i )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_row`](../math.lm2#L32217):**
 
 ```lm2
-math\linear\linmath\mat4x4_row(r := input_r; M := input_M; i := input_i)
+math\linear\linmath\mat4x4_row(input_r input_M input_i)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,11 +621,11 @@ math\linear\linmath\mat4x4_row(r := input_r; M := input_M; i := input_i)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `a` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `k` | `float` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `k` | `float` | — |
 
 ```c
 static inline void mat4x4_scale ( mat4x4 M , mat4x4 const a , float k )
@@ -631,10 +633,10 @@ static inline void mat4x4_scale ( mat4x4 M , mat4x4 const a , float k )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_scale`](../math.lm2#L31789):**
 
 ```lm2
-math\linear\linmath\mat4x4_scale(M := input_M; a := input_a; k := input_k)
+math\linear\linmath\mat4x4_scale(input_M input_a input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,13 +651,13 @@ math\linear\linmath\mat4x4_scale(M := input_M; a := input_a; k := input_k)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `a` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
 
 ```c
 static inline void mat4x4_scale_aniso ( mat4x4 M , mat4x4 const a , float x , float y , float z )
@@ -663,10 +665,10 @@ static inline void mat4x4_scale_aniso ( mat4x4 M , mat4x4 const a , float x , fl
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_scale_aniso`](../math.lm2#L31832):**
 
 ```lm2
-math\linear\linmath\mat4x4_scale_aniso(M := input_M; a := input_a; x := input_x; y := input_y; z := input_z)
+math\linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,11 +683,11 @@ math\linear\linmath\mat4x4_scale_aniso(M := input_M; a := input_a; x := input_x;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `a` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `b` | `mat4x4 const` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `b` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
 
 ```c
 static inline void mat4x4_sub ( mat4x4 M , mat4x4 const a , mat4x4 const b )
@@ -693,10 +695,10 @@ static inline void mat4x4_sub ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_sub`](../math.lm2#L31746):**
 
 ```lm2
-math\linear\linmath\mat4x4_sub(M := input_M; a := input_a; b := input_b)
+math\linear\linmath\mat4x4_sub(input_M input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,12 +713,12 @@ math\linear\linmath\mat4x4_sub(M := input_M; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `mat4x4` | Параметр исходного C-объявления. |
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
+| `T` | `c.mat4x4` | — |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
 
 ```c
 static inline void mat4x4_translate ( mat4x4 T , float x , float y , float z )
@@ -724,10 +726,10 @@ static inline void mat4x4_translate ( mat4x4 T , float x , float y , float z )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_translate`](../math.lm2#L31919):**
 
 ```lm2
-math\linear\linmath\mat4x4_translate(T := input_T; x := input_x; y := input_y; z := input_z)
+math\linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,12 +744,12 @@ math\linear\linmath\mat4x4_translate(T := input_T; x := input_x; y := input_y; z
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
 
 ```c
 static inline void mat4x4_translate_in_place ( mat4x4 M , float x , float y , float z )
@@ -755,10 +757,10 @@ static inline void mat4x4_translate_in_place ( mat4x4 M , float x , float y , fl
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_translate_in_place`](../math.lm2#L31905):**
 
 ```lm2
-math\linear\linmath\mat4x4_translate_in_place(M := input_M; x := input_x; y := input_y; z := input_z)
+math\linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -773,10 +775,10 @@ math\linear\linmath\mat4x4_translate_in_place(M := input_M; x := input_x; y := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `mat4x4` | Параметр исходного C-объявления. |
-| `N` | `mat4x4 const` | Параметр исходного C-объявления. |
+| `M` | `c.mat4x4` | — |
+| `N` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
 
 ```c
 static inline void mat4x4_transpose ( mat4x4 M , mat4x4 const N )
@@ -784,10 +786,10 @@ static inline void mat4x4_transpose ( mat4x4 M , mat4x4 const N )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4_transpose`](../math.lm2#L31699):**
 
 ```lm2
-math\linear\linmath\mat4x4_transpose(M := input_M; N := input_N)
+math\linear\linmath\mat4x4_transpose(input_M input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -802,11 +804,11 @@ math\linear\linmath\mat4x4_transpose(M := input_M; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `R` | `mat4x4` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
-| `q` | `quat const` | Параметр исходного C-объявления. |
+| `R` | `c.mat4x4` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
 
 ```c
 static inline void mat4x4o_mul_quat ( mat4x4 R , mat4x4 const M , quat const q )
@@ -814,10 +816,10 @@ static inline void mat4x4o_mul_quat ( mat4x4 R , mat4x4 const M , quat const q )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mat4x4o_mul_quat`](../math.lm2#L31759):**
 
 ```lm2
-math\linear\linmath\mat4x4o_mul_quat(R := input_R; M := input_M; q := input_q)
+math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -832,10 +834,10 @@ math\linear\linmath\mat4x4o_mul_quat(R := input_R; M := input_M; q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `quat` | Параметр исходного C-объявления. |
-| `q` | `quat const` | Параметр исходного C-объявления. |
+| `r` | `c.quat` | — |
+| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
 
 ```c
 static inline void quat_conj ( quat r , quat const q )
@@ -843,10 +845,10 @@ static inline void quat_conj ( quat r , quat const q )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quat_conj`](../math.lm2#L31990):**
 
 ```lm2
-math\linear\linmath\quat_conj(r := input_r; q := input_q)
+math\linear\linmath\quat_conj(input_r input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +863,10 @@ math\linear\linmath\quat_conj(r := input_r; q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `quat` | Параметр исходного C-объявления. |
-| `M` | `mat4x4 const` | Параметр исходного C-объявления. |
+| `q` | `c.quat` | — |
+| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
 
 ```c
 static inline void quat_from_mat4x4 ( quat q , mat4x4 const M )
@@ -872,10 +874,10 @@ static inline void quat_from_mat4x4 ( quat q , mat4x4 const M )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quat_from_mat4x4`](../math.lm2#L31979):**
 
 ```lm2
-math\linear\linmath\quat_from_mat4x4(q := input_q; M := input_M)
+math\linear\linmath\quat_from_mat4x4(input_q input_M)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,9 +892,9 @@ math\linear\linmath\quat_from_mat4x4(q := input_q; M := input_M)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `quat` | Параметр исходного C-объявления. |
+| `q` | `c.quat` | — |
 
 ```c
 static inline void quat_identity ( quat q )
@@ -900,10 +902,10 @@ static inline void quat_identity ( quat q )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quat_identity`](../math.lm2#L31682):**
 
 ```lm2
-math\linear\linmath\quat_identity(q := input_q)
+math\linear\linmath\quat_identity(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -918,11 +920,11 @@ math\linear\linmath\quat_identity(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `quat` | Параметр исходного C-объявления. |
-| `p` | `quat const` | Параметр исходного C-объявления. |
-| `q` | `quat const` | Параметр исходного C-объявления. |
+| `r` | `c.quat` | — |
+| `p` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
+| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
 
 ```c
 static inline void quat_mul ( quat r , quat const p , quat const q )
@@ -930,10 +932,10 @@ static inline void quat_mul ( quat r , quat const p , quat const q )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quat_mul`](../math.lm2#L32003):**
 
 ```lm2
-math\linear\linmath\quat_mul(r := input_r; p := input_p; q := input_q)
+math\linear\linmath\quat_mul(input_r input_p input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -948,11 +950,11 @@ math\linear\linmath\quat_mul(r := input_r; p := input_p; q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `q` | `quat const` | Параметр исходного C-объявления. |
-| `v` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
+| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void quat_mul_vec3 ( vec3 r , quat const q , vec3 const v )
@@ -960,10 +962,10 @@ static inline void quat_mul_vec3 ( vec3 r , quat const q , vec3 const v )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quat_mul_vec3`](../math.lm2#L32097):**
 
 ```lm2
-math\linear\linmath\quat_mul_vec3(r := input_r; q := input_q; v := input_v)
+math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -978,11 +980,11 @@ math\linear\linmath\quat_mul_vec3(r := input_r; q := input_q; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `quat` | Параметр исходного C-объявления. |
-| `angle` | `float` | Параметр исходного C-объявления. |
-| `axis` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.quat` | — |
+| `angle` | `float` | — |
+| `axis` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void quat_rotate ( quat r , float angle , vec3 const axis )
@@ -990,10 +992,10 @@ static inline void quat_rotate ( quat r , float angle , vec3 const axis )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`quat_rotate`](../math.lm2#L32016):**
 
 ```lm2
-math\linear\linmath\quat_rotate(r := input_r; angle := input_angle; axis := input_axis)
+math\linear\linmath\quat_rotate(input_r input_angle input_axis)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1008,11 +1010,11 @@ math\linear\linmath\quat_rotate(r := input_r; angle := input_angle; axis := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec2` | Параметр исходного C-объявления. |
-| `a` | `vec2 const` | Параметр исходного C-объявления. |
-| `b` | `vec2 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec2` | — |
+| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
 
 ```c
 static inline void vec2_add ( vec2 r , vec2 const a , vec2 const b )
@@ -1020,10 +1022,10 @@ static inline void vec2_add ( vec2 r , vec2 const a , vec2 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_add`](../math.lm2#L32063):**
 
 ```lm2
-math\linear\linmath\vec2_add(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec2_add(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1038,10 +1040,10 @@ math\linear\linmath\vec2_add(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec2` | Параметр исходного C-объявления. |
-| `src` | `vec2 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec2` | — |
+| `src` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
 
 ```c
 static inline void vec2_dup ( vec2 r , vec2 const src )
@@ -1049,10 +1051,10 @@ static inline void vec2_dup ( vec2 r , vec2 const src )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_dup`](../math.lm2#L32027):**
 
 ```lm2
-math\linear\linmath\vec2_dup(r := input_r; src := input_src)
+math\linear\linmath\vec2_dup(input_r input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,9 +1069,9 @@ math\linear\linmath\vec2_dup(r := input_r; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `vec2 const` | Параметр исходного C-объявления. |
+| `v` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
 
 ```c
 static inline float vec2_len ( vec2 const v )
@@ -1077,10 +1079,10 @@ static inline float vec2_len ( vec2 const v )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_len`](../math.lm2#L31622):**
 
 ```lm2
-math\linear\linmath\vec2_len(v := input_v)
+math\linear\linmath\vec2_len(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,11 +1097,11 @@ math\linear\linmath\vec2_len(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec2` | Параметр исходного C-объявления. |
-| `a` | `vec2 const` | Параметр исходного C-объявления. |
-| `b` | `vec2 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec2` | — |
+| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
 
 ```c
 static inline void vec2_max ( vec2 r , vec2 const a , vec2 const b )
@@ -1107,10 +1109,10 @@ static inline void vec2_max ( vec2 r , vec2 const a , vec2 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_max`](../math.lm2#L32070):**
 
 ```lm2
-math\linear\linmath\vec2_max(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec2_max(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,11 +1127,11 @@ math\linear\linmath\vec2_max(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec2` | Параметр исходного C-объявления. |
-| `a` | `vec2 const` | Параметр исходного C-объявления. |
-| `b` | `vec2 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec2` | — |
+| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
 
 ```c
 static inline void vec2_min ( vec2 r , vec2 const a , vec2 const b )
@@ -1137,10 +1139,10 @@ static inline void vec2_min ( vec2 r , vec2 const a , vec2 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_min`](../math.lm2#L32077):**
 
 ```lm2
-math\linear\linmath\vec2_min(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec2_min(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1155,10 +1157,10 @@ math\linear\linmath\vec2_min(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `vec2 const` | Параметр исходного C-объявления. |
-| `b` | `vec2 const` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
 
 ```c
 static inline float vec2_mul_inner ( vec2 const a , vec2 const b )
@@ -1166,10 +1168,10 @@ static inline float vec2_mul_inner ( vec2 const a , vec2 const b )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_mul_inner`](../math.lm2#L31613):**
 
 ```lm2
-math\linear\linmath\vec2_mul_inner(a := input_a; b := input_b)
+math\linear\linmath\vec2_mul_inner(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1184,10 +1186,10 @@ math\linear\linmath\vec2_mul_inner(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec2` | Параметр исходного C-объявления. |
-| `v` | `vec2 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec2` | — |
+| `v` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
 
 ```c
 static inline void vec2_norm ( vec2 r , vec2 const v )
@@ -1195,10 +1197,10 @@ static inline void vec2_norm ( vec2 r , vec2 const v )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_norm`](../math.lm2#L32037):**
 
 ```lm2
-math\linear\linmath\vec2_norm(r := input_r; v := input_v)
+math\linear\linmath\vec2_norm(input_r input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1213,11 +1215,11 @@ math\linear\linmath\vec2_norm(r := input_r; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec2` | Параметр исходного C-объявления. |
-| `v` | `vec2 const` | Параметр исходного C-объявления. |
-| `s` | `float const` | Параметр исходного C-объявления. |
+| `r` | `c.vec2` | — |
+| `v` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `s` | `c.lmx_base_linmath_float_const_7b1604574b` | — |
 
 ```c
 static inline void vec2_scale ( vec2 r , vec2 const v , float const s )
@@ -1225,10 +1227,10 @@ static inline void vec2_scale ( vec2 r , vec2 const v , float const s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_scale`](../math.lm2#L32050):**
 
 ```lm2
-math\linear\linmath\vec2_scale(r := input_r; v := input_v; s := input_s)
+math\linear\linmath\vec2_scale(input_r input_v input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1243,11 +1245,11 @@ math\linear\linmath\vec2_scale(r := input_r; v := input_v; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec2` | Параметр исходного C-объявления. |
-| `a` | `vec2 const` | Параметр исходного C-объявления. |
-| `b` | `vec2 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec2` | — |
+| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
 
 ```c
 static inline void vec2_sub ( vec2 r , vec2 const a , vec2 const b )
@@ -1255,10 +1257,10 @@ static inline void vec2_sub ( vec2 r , vec2 const a , vec2 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec2_sub`](../math.lm2#L32084):**
 
 ```lm2
-math\linear\linmath\vec2_sub(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec2_sub(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1273,11 +1275,11 @@ math\linear\linmath\vec2_sub(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `a` | `vec3 const` | Параметр исходного C-объявления. |
-| `b` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void vec3_add ( vec3 r , vec3 const a , vec3 const b )
@@ -1285,10 +1287,10 @@ static inline void vec3_add ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_add`](../math.lm2#L32131):**
 
 ```lm2
-math\linear\linmath\vec3_add(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec3_add(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1303,10 +1305,10 @@ math\linear\linmath\vec3_add(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `src` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `src` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void vec3_dup ( vec3 r , vec3 const src )
@@ -1314,10 +1316,10 @@ static inline void vec3_dup ( vec3 r , vec3 const src )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_dup`](../math.lm2#L32108):**
 
 ```lm2
-math\linear\linmath\vec3_dup(r := input_r; src := input_src)
+math\linear\linmath\vec3_dup(input_r input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1332,9 +1334,9 @@ math\linear\linmath\vec3_dup(r := input_r; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `vec3 const` | Параметр исходного C-объявления. |
+| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline float vec3_len ( vec3 const v )
@@ -1342,10 +1344,10 @@ static inline float vec3_len ( vec3 const v )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_len`](../math.lm2#L31643):**
 
 ```lm2
-math\linear\linmath\vec3_len(v := input_v)
+math\linear\linmath\vec3_len(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,11 +1362,11 @@ math\linear\linmath\vec3_len(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `a` | `vec3 const` | Параметр исходного C-объявления. |
-| `b` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void vec3_max ( vec3 r , vec3 const a , vec3 const b )
@@ -1372,10 +1374,10 @@ static inline void vec3_max ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_max`](../math.lm2#L32138):**
 
 ```lm2
-math\linear\linmath\vec3_max(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec3_max(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1390,11 +1392,11 @@ math\linear\linmath\vec3_max(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `a` | `vec3 const` | Параметр исходного C-объявления. |
-| `b` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void vec3_min ( vec3 r , vec3 const a , vec3 const b )
@@ -1402,10 +1404,10 @@ static inline void vec3_min ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_min`](../math.lm2#L32145):**
 
 ```lm2
-math\linear\linmath\vec3_min(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec3_min(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1420,11 +1422,11 @@ math\linear\linmath\vec3_min(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `a` | `vec3 const` | Параметр исходного C-объявления. |
-| `b` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void vec3_mul_cross ( vec3 r , vec3 const a , vec3 const b )
@@ -1432,10 +1434,10 @@ static inline void vec3_mul_cross ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_mul_cross`](../math.lm2#L32152):**
 
 ```lm2
-math\linear\linmath\vec3_mul_cross(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec3_mul_cross(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1450,10 +1452,10 @@ math\linear\linmath\vec3_mul_cross(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `vec3 const` | Параметр исходного C-объявления. |
-| `b` | `vec3 const` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline float vec3_mul_inner ( vec3 const a , vec3 const b )
@@ -1461,10 +1463,10 @@ static inline float vec3_mul_inner ( vec3 const a , vec3 const b )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_mul_inner`](../math.lm2#L31634):**
 
 ```lm2
-math\linear\linmath\vec3_mul_inner(a := input_a; b := input_b)
+math\linear\linmath\vec3_mul_inner(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,10 +1481,10 @@ math\linear\linmath\vec3_mul_inner(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `v` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void vec3_norm ( vec3 r , vec3 const v )
@@ -1490,10 +1492,10 @@ static inline void vec3_norm ( vec3 r , vec3 const v )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_norm`](../math.lm2#L32118):**
 
 ```lm2
-math\linear\linmath\vec3_norm(r := input_r; v := input_v)
+math\linear\linmath\vec3_norm(input_r input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1508,11 +1510,11 @@ math\linear\linmath\vec3_norm(r := input_r; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `v` | `vec3 const` | Параметр исходного C-объявления. |
-| `n` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `n` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void vec3_reflect ( vec3 r , vec3 const v , vec3 const n )
@@ -1520,10 +1522,10 @@ static inline void vec3_reflect ( vec3 r , vec3 const v , vec3 const n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_reflect`](../math.lm2#L32171):**
 
 ```lm2
-math\linear\linmath\vec3_reflect(r := input_r; v := input_v; n := input_n)
+math\linear\linmath\vec3_reflect(input_r input_v input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1538,11 +1540,11 @@ math\linear\linmath\vec3_reflect(r := input_r; v := input_v; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `v` | `vec3 const` | Параметр исходного C-объявления. |
-| `s` | `float const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `s` | `c.lmx_base_linmath_float_const_7b1604574b` | — |
 
 ```c
 static inline void vec3_scale ( vec3 r , vec3 const v , float const s )
@@ -1550,10 +1552,10 @@ static inline void vec3_scale ( vec3 r , vec3 const v , float const s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_scale`](../math.lm2#L32184):**
 
 ```lm2
-math\linear\linmath\vec3_scale(r := input_r; v := input_v; s := input_s)
+math\linear\linmath\vec3_scale(input_r input_v input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,11 +1570,11 @@ math\linear\linmath\vec3_scale(r := input_r; v := input_v; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec3` | Параметр исходного C-объявления. |
-| `a` | `vec3 const` | Параметр исходного C-объявления. |
-| `b` | `vec3 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec3` | — |
+| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
 
 ```c
 static inline void vec3_sub ( vec3 r , vec3 const a , vec3 const b )
@@ -1580,10 +1582,10 @@ static inline void vec3_sub ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec3_sub`](../math.lm2#L32159):**
 
 ```lm2
-math\linear\linmath\vec3_sub(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec3_sub(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1598,11 +1600,11 @@ math\linear\linmath\vec3_sub(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `a` | `vec4 const` | Параметр исходного C-объявления. |
-| `b` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void vec4_add ( vec4 r , vec4 const a , vec4 const b )
@@ -1610,10 +1612,10 @@ static inline void vec4_add ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_add`](../math.lm2#L32251):**
 
 ```lm2
-math\linear\linmath\vec4_add(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec4_add(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1628,10 +1630,10 @@ math\linear\linmath\vec4_add(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `src` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `src` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void vec4_dup ( vec4 r , vec4 const src )
@@ -1639,10 +1641,10 @@ static inline void vec4_dup ( vec4 r , vec4 const src )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_dup`](../math.lm2#L32228):**
 
 ```lm2
-math\linear\linmath\vec4_dup(r := input_r; src := input_src)
+math\linear\linmath\vec4_dup(input_r input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1657,9 +1659,9 @@ math\linear\linmath\vec4_dup(r := input_r; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `vec4 const` | Параметр исходного C-объявления. |
+| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline float vec4_len ( vec4 const v )
@@ -1667,10 +1669,10 @@ static inline float vec4_len ( vec4 const v )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_len`](../math.lm2#L31664):**
 
 ```lm2
-math\linear\linmath\vec4_len(v := input_v)
+math\linear\linmath\vec4_len(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1685,11 +1687,11 @@ math\linear\linmath\vec4_len(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `a` | `vec4 const` | Параметр исходного C-объявления. |
-| `b` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void vec4_max ( vec4 r , vec4 const a , vec4 const b )
@@ -1697,10 +1699,10 @@ static inline void vec4_max ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_max`](../math.lm2#L32258):**
 
 ```lm2
-math\linear\linmath\vec4_max(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec4_max(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1715,11 +1717,11 @@ math\linear\linmath\vec4_max(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `a` | `vec4 const` | Параметр исходного C-объявления. |
-| `b` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void vec4_min ( vec4 r , vec4 const a , vec4 const b )
@@ -1727,10 +1729,10 @@ static inline void vec4_min ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_min`](../math.lm2#L32265):**
 
 ```lm2
-math\linear\linmath\vec4_min(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec4_min(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1745,11 +1747,11 @@ math\linear\linmath\vec4_min(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `a` | `vec4 const` | Параметр исходного C-объявления. |
-| `b` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void vec4_mul_cross ( vec4 r , vec4 const a , vec4 const b )
@@ -1757,10 +1759,10 @@ static inline void vec4_mul_cross ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_mul_cross`](../math.lm2#L32272):**
 
 ```lm2
-math\linear\linmath\vec4_mul_cross(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec4_mul_cross(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1775,10 +1777,10 @@ math\linear\linmath\vec4_mul_cross(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `vec4 const` | Параметр исходного C-объявления. |
-| `b` | `vec4 const` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline float vec4_mul_inner ( vec4 const a , vec4 const b )
@@ -1786,10 +1788,10 @@ static inline float vec4_mul_inner ( vec4 const a , vec4 const b )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_mul_inner`](../math.lm2#L31655):**
 
 ```lm2
-math\linear\linmath\vec4_mul_inner(a := input_a; b := input_b)
+math\linear\linmath\vec4_mul_inner(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1804,10 +1806,10 @@ math\linear\linmath\vec4_mul_inner(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `v` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void vec4_norm ( vec4 r , vec4 const v )
@@ -1815,10 +1817,10 @@ static inline void vec4_norm ( vec4 r , vec4 const v )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_norm`](../math.lm2#L32238):**
 
 ```lm2
-math\linear\linmath\vec4_norm(r := input_r; v := input_v)
+math\linear\linmath\vec4_norm(input_r input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1833,11 +1835,11 @@ math\linear\linmath\vec4_norm(r := input_r; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `v` | `vec4 const` | Параметр исходного C-объявления. |
-| `n` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `n` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void vec4_reflect ( vec4 r , vec4 const v , vec4 const n )
@@ -1845,10 +1847,10 @@ static inline void vec4_reflect ( vec4 r , vec4 const v , vec4 const n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_reflect`](../math.lm2#L32291):**
 
 ```lm2
-math\linear\linmath\vec4_reflect(r := input_r; v := input_v; n := input_n)
+math\linear\linmath\vec4_reflect(input_r input_v input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1863,11 +1865,11 @@ math\linear\linmath\vec4_reflect(r := input_r; v := input_v; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `v` | `vec4 const` | Параметр исходного C-объявления. |
-| `s` | `float const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `s` | `c.lmx_base_linmath_float_const_7b1604574b` | — |
 
 ```c
 static inline void vec4_scale ( vec4 r , vec4 const v , float const s )
@@ -1875,10 +1877,10 @@ static inline void vec4_scale ( vec4 r , vec4 const v , float const s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_scale`](../math.lm2#L32304):**
 
 ```lm2
-math\linear\linmath\vec4_scale(r := input_r; v := input_v; s := input_s)
+math\linear\linmath\vec4_scale(input_r input_v input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,11 +1895,11 @@ math\linear\linmath\vec4_scale(r := input_r; v := input_v; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `vec4` | Параметр исходного C-объявления. |
-| `a` | `vec4 const` | Параметр исходного C-объявления. |
-| `b` | `vec4 const` | Параметр исходного C-объявления. |
+| `r` | `c.vec4` | — |
+| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
 
 ```c
 static inline void vec4_sub ( vec4 r , vec4 const a , vec4 const b )
@@ -1905,10 +1907,10 @@ static inline void vec4_sub ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vec4_sub`](../math.lm2#L32279):**
 
 ```lm2
-math\linear\linmath\vec4_sub(r := input_r; a := input_a; b := input_b)
+math\linear\linmath\vec4_sub(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

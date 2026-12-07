@@ -4,18 +4,20 @@ Pinned source version: `7b2893e35891`. License: zlib.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_26d5e7736706b048"></a>
 ## `lodepng_add_itext`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
-| `key` | `const char *` | Parameter of the source C declaration. |
-| `langtag` | `const char *` | Parameter of the source C declaration. |
-| `transkey` | `const char *` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
+| `key` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `langtag` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `transkey` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `str` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char * langtag , const char * transkey , const char * str )
@@ -25,10 +27,10 @@ push back the 4 texts of 1 chunk at once
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_add_itext`](../image.lm2#L64229):**
 
 ```lm2
-image\lodepng\lodepng_add_itext(info := input_info; key := input_key; langtag := input_langtag; transkey := input_transkey; str := input_str)
+image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -41,11 +43,11 @@ Source: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
-| `key` | `const char *` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
+| `key` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `str` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char * str )
@@ -55,10 +57,10 @@ push back both texts at once
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_add_text`](../image.lm2#L64244):**
 
 ```lm2
-image\lodepng\lodepng_add_text(info := input_info; key := input_key; str := input_str)
+image\lodepng\lodepng_add_text(input_info input_key input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,9 +73,9 @@ Source: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
@@ -83,10 +85,10 @@ Check if the given color info indicates the possibility of having non-opaque pix
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_can_have_alpha`](../image.lm2#L63525):**
 
 ```lm2
-image\lodepng\lodepng_can_have_alpha(info := input_info)
+image\lodepng\lodepng_can_have_alpha(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,9 +101,9 @@ Source: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
@@ -111,10 +113,10 @@ unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
 
 **Native result:** `unsigned char`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_ancillary`](../image.lm2#L63594):**
 
 ```lm2
-image\lodepng\lodepng_chunk_ancillary(chunk := input_chunk)
+image\lodepng\lodepng_chunk_ancillary(input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,11 +129,11 @@ Source: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const unsigned char * chunk )
@@ -141,10 +143,10 @@ Appends chunk to the data in out. The given chunk should already have its chunk 
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_append`](../image.lm2#L63938):**
 
 ```lm2
-image\lodepng\lodepng_chunk_append(out := input_out; outsize := input_outsize; chunk := input_chunk)
+image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,9 +159,9 @@ Source: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
@@ -169,10 +171,10 @@ returns 0 if the crc is correct, 1 if it's incorrect (0 for OK as usual!)
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_check_crc`](../image.lm2#L63616):**
 
 ```lm2
-image\lodepng\lodepng_chunk_check_crc(chunk := input_chunk)
+image\lodepng\lodepng_chunk_check_crc(input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,13 +187,13 @@ Source: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
-| `type` | `const char *` | Parameter of the source C declaration. |
-| `data` | `const unsigned char *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `length` | `size_t` | — |
+| `type` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `data` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_t length , const char * type , const unsigned char * data )
@@ -201,10 +203,10 @@ Appends new chunk to out. The chunk to append is given by giving its length, typ
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_create`](../image.lm2#L64019):**
 
 ```lm2
-image\lodepng\lodepng_chunk_create(out := input_out; outsize := input_outsize; length := input_length; type := input_type; data := input_data)
+image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,9 +219,9 @@ Source: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
 
 ```c
 unsigned char * lodepng_chunk_data ( unsigned char * chunk )
@@ -229,10 +231,10 @@ get pointer to the data of the chunk, where the input points to the header of th
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_data`](../image.lm2#L63649):**
 
 ```lm2
-image\lodepng\lodepng_chunk_data(chunk := input_chunk)
+image\lodepng\lodepng_chunk_data(input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,9 +247,9 @@ Source: [lodepng.h:1066](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
@@ -255,10 +257,10 @@ const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
 
 **Native result:** `const unsigned char *`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_data_const`](../image.lm2#L63584):**
 
 ```lm2
-image\lodepng\lodepng_chunk_data_const(chunk := input_chunk)
+image\lodepng\lodepng_chunk_data_const(input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,11 +275,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `unsigned char *` | Parameter of the source C declaration. |
-| `end` | `unsigned char *` | Parameter of the source C declaration. |
-| `type` | `const char [ 5 ]` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `end` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `type` | `c.lmx_graphics_lodepng_readonly_char_5_a00c0eb4df` | — |
 
 ```c
 unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end , const char type [ 5 ] )
@@ -287,10 +289,10 @@ Finds the first chunk with the given type in the range [chunk, end), or returns 
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_find`](../image.lm2#L63803):**
 
 ```lm2
-image\lodepng\lodepng_chunk_find(chunk := input_chunk; end := input_end; type := input_type)
+image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,11 +305,11 @@ Source: [lodepng.h:1090](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
-| `end` | `const unsigned char *` | Parameter of the source C declaration. |
-| `type` | `const char [ 5 ]` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `end` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `type` | `c.lmx_graphics_lodepng_readonly_char_5_a00c0eb4df` | — |
 
 ```c
 const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , const unsigned char * end , const char type [ 5 ] )
@@ -315,10 +317,10 @@ const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , c
 
 **Native result:** `const unsigned char *`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_find_const`](../image.lm2#L63758):**
 
 ```lm2
-image\lodepng\lodepng_chunk_find_const(chunk := input_chunk; end := input_end; type := input_type)
+image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,9 +335,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
 
 ```c
 void lodepng_chunk_generate_crc ( unsigned char * chunk )
@@ -345,10 +347,10 @@ generates the correct CRC from the data and puts it in the last 4 bytes of the c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_generate_crc`](../image.lm2#L63658):**
 
 ```lm2
-image\lodepng\lodepng_chunk_generate_crc(chunk := input_chunk)
+image\lodepng\lodepng_chunk_generate_crc(input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,9 +363,9 @@ Source: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned lodepng_chunk_length ( const unsigned char * chunk )
@@ -373,10 +375,10 @@ Gets the length of the data of the chunk. Total chunk length has 12 bytes more. 
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_length`](../image.lm2#L63623):**
 
 ```lm2
-image\lodepng\lodepng_chunk_length(chunk := input_chunk)
+image\lodepng\lodepng_chunk_length(input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +391,10 @@ Source: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `unsigned char *` | Parameter of the source C declaration. |
-| `end` | `unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `end` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
 
 ```c
 unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end )
@@ -402,10 +404,10 @@ Iterate to next chunks, allows iterating through all chunks of the PNG file. Inp
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_next`](../image.lm2#L63639):**
 
 ```lm2
-image\lodepng\lodepng_chunk_next(chunk := input_chunk; end := input_end)
+image\lodepng\lodepng_chunk_next(input_chunk input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +420,10 @@ Source: [lodepng.h:1076](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
-| `end` | `const unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `end` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , const unsigned char * end )
@@ -429,10 +431,10 @@ const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , c
 
 **Native result:** `const unsigned char *`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_next_const`](../image.lm2#L63575):**
 
 ```lm2
-image\lodepng\lodepng_chunk_next_const(chunk := input_chunk; end := input_end)
+image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,9 +449,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned char lodepng_chunk_private ( const unsigned char * chunk )
@@ -459,10 +461,10 @@ unsigned char lodepng_chunk_private ( const unsigned char * chunk )
 
 **Native result:** `unsigned char`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_private`](../image.lm2#L63600):**
 
 ```lm2
-image\lodepng\lodepng_chunk_private(chunk := input_chunk)
+image\lodepng\lodepng_chunk_private(input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,9 +477,9 @@ Source: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
@@ -487,10 +489,10 @@ unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
 
 **Native result:** `unsigned char`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_safetocopy`](../image.lm2#L63606):**
 
 ```lm2
-image\lodepng\lodepng_chunk_safetocopy(chunk := input_chunk)
+image\lodepng\lodepng_chunk_safetocopy(input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,10 +505,10 @@ Source: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `char [ 5 ]` | Parameter of the source C declaration. |
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
+| `type` | `c.lmx_graphics_lodepng_char_5_772ae93192` | — |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
@@ -516,10 +518,10 @@ puts the 4-byte type in null terminated string
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_type`](../image.lm2#L63683):**
 
 ```lm2
-image\lodepng\lodepng_chunk_type(type := input_type; chunk := input_chunk)
+image\lodepng\lodepng_chunk_type(input_type input_chunk)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,10 +534,10 @@ Source: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Parameter of the source C declaration. |
-| `type` | `const char *` | Parameter of the source C declaration. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `type` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const char * type )
@@ -545,10 +547,10 @@ check if the type is the given type
 
 **Native result:** `unsigned char`.
 
-**Call shape:**
+**Call shape [`lodepng_chunk_type_equals`](../image.lm2#L63744):**
 
 ```lm2
-image\lodepng\lodepng_chunk_type_equals(chunk := input_chunk; type := input_type)
+image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -561,9 +563,9 @@ Source: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_exif ( LodePNGInfo * info )
@@ -573,10 +575,10 @@ use this to clear the exif metadata again after you filled it in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_clear_exif`](../image.lm2#L64436):**
 
 ```lm2
-image\lodepng\lodepng_clear_exif(info := input_info)
+image\lodepng\lodepng_clear_exif(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,9 +591,9 @@ Source: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_icc ( LodePNGInfo * info )
@@ -601,10 +603,10 @@ use this to clear the profile again after you filled it in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_clear_icc`](../image.lm2#L64442):**
 
 ```lm2
-image\lodepng\lodepng_clear_icc(info := input_info)
+image\lodepng\lodepng_clear_icc(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,9 +619,9 @@ Source: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_itext ( LodePNGInfo * info )
@@ -629,10 +631,10 @@ use this to clear the itexts again after you filled them in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_clear_itext`](../image.lm2#L64448):**
 
 ```lm2
-image\lodepng\lodepng_clear_itext(info := input_info)
+image\lodepng\lodepng_clear_itext(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,9 +647,9 @@ Source: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_text ( LodePNGInfo * info )
@@ -657,10 +659,10 @@ use this to clear the texts again after you filled them in
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_clear_text`](../image.lm2#L64454):**
 
 ```lm2
-image\lodepng\lodepng_clear_text(info := input_info)
+image\lodepng\lodepng_clear_text(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,9 +675,9 @@ Source: [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGColorMode` | — |
 
 ```c
 void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
@@ -683,10 +685,10 @@ void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_color_mode_cleanup`](../image.lm2#L64370):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_cleanup(info := input_info)
+image\lodepng\lodepng_color_mode_cleanup(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +703,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `LodePNGColorMode *` | Parameter of the source C declaration. |
-| `source` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `dest` | `@c.LodePNGColorMode` | — |
+| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorMode * source )
@@ -714,10 +716,10 @@ return value is error code (0 means no error)
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_color_mode_copy`](../image.lm2#L64158):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_copy(dest := input_dest; source := input_source)
+image\lodepng\lodepng_color_mode_copy(input_dest input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,9 +732,9 @@ Source: [lodepng.h:429](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGColorMode` | — |
 
 ```c
 void lodepng_color_mode_init ( LodePNGColorMode * info )
@@ -742,10 +744,10 @@ init, cleanup and copy functions to use with this struct
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_color_mode_init`](../image.lm2#L64376):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_init(info := input_info)
+image\lodepng\lodepng_color_mode_init(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -758,10 +760,10 @@ Source: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `colortype` | `LodePNGColorType` | Parameter of the source C declaration. |
-| `bitdepth` | `unsigned` | Parameter of the source C declaration. |
+| `colortype` | `c.LodePNGColorType` | — |
+| `bitdepth` | `unsigned` | — |
 
 ```c
 LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned bitdepth )
@@ -771,10 +773,10 @@ Makes a temporary LodePNGColorMode that does not need cleanup (no palette)
 
 **Native result:** `LodePNGColorMode`.
 
-**Call shape:**
+**Call shape [`lodepng_color_mode_make`](../image.lm2#L63671):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_make(colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,9 +789,9 @@ Source: [lodepng.h:431](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stats` | `LodePNGColorStats *` | Parameter of the source C declaration. |
+| `stats` | `@c.LodePNGColorStats` | — |
 
 ```c
 void lodepng_color_stats_init ( LodePNGColorStats * stats )
@@ -797,10 +799,10 @@ void lodepng_color_stats_init ( LodePNGColorStats * stats )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_color_stats_init`](../image.lm2#L64390):**
 
 ```lm2
-image\lodepng\lodepng_color_stats_init(stats := input_stats)
+image\lodepng\lodepng_color_stats_init(input_stats)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -815,9 +817,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `LodePNGCompressSettings *` | Parameter of the source C declaration. |
+| `settings` | `@c.LodePNGCompressSettings` | — |
 
 ```c
 void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
@@ -825,10 +827,10 @@ void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_compress_settings_init`](../image.lm2#L64399):**
 
 ```lm2
-image\lodepng\lodepng_compress_settings_init(settings := input_settings)
+image\lodepng\lodepng_compress_settings_init(input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -843,13 +845,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stats` | `LodePNGColorStats *` | Parameter of the source C declaration. |
-| `image` | `const unsigned char *` | Parameter of the source C declaration. |
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
-| `mode_in` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `stats` | `@c.LodePNGColorStats` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
+| `mode_in` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigned char * image , unsigned w , unsigned h , const LodePNGColorMode * mode_in )
@@ -859,10 +861,10 @@ Get a LodePNGColorStats of the image. The stats must already have been inited. R
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_compute_color_stats`](../image.lm2#L64197):**
 
 ```lm2
-image\lodepng\lodepng_compute_color_stats(stats := input_stats; image := input_image; w := input_w; h := input_h; mode_in := input_mode_in)
+image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,14 +877,14 @@ Source: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `mode_out` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
-| `mode_in` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `mode_out` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `mode_in` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , const LodePNGColorMode * mode_out , const LodePNGColorMode * mode_in , unsigned w , unsigned h )
@@ -892,10 +894,10 @@ Converts raw buffer from one color type to another color type, based on LodePNGC
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_convert`](../image.lm2#L63827):**
 
 ```lm2
-image\lodepng\lodepng_convert(out := input_out; in := input_in; mode_out := input_mode_out; mode_in := input_mode_in; w := input_w; h := input_h)
+image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -908,10 +910,10 @@ Source: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const unsigned char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `len` | `size_t` | — |
 
 ```c
 unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
@@ -921,10 +923,10 @@ Calculate CRC32 of buffer
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_crc32`](../image.lm2#L63788):**
 
 ```lm2
-image\lodepng\lodepng_crc32(buf := input_buf; len := input_len)
+image\lodepng\lodepng_crc32(input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,14 +939,14 @@ Source: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `w` | `unsigned *` | Parameter of the source C declaration. |
-| `h` | `unsigned *` | Parameter of the source C declaration. |
-| `state` | `LodePNGState *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `state` | `@c.LodePNGState` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_decode ( unsigned char * * out , unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )
@@ -974,10 +976,10 @@ free(png);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_decode`](../image.lm2#L64097):**
 
 ```lm2
-image\lodepng\lodepng_decode(out := input_out; w := input_w; h := input_h; state := input_state; in := input_in; insize := input_insize)
+image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -990,13 +992,13 @@ Source: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `w` | `unsigned *` | Parameter of the source C declaration. |
-| `h` | `unsigned *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )
@@ -1006,10 +1008,10 @@ Same as lodepng_decode_memory, but always decodes to 24-bit RGB raw image
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_decode24`](../image.lm2#L64065):**
 
 ```lm2
-image\lodepng\lodepng_decode24(out := input_out; w := input_w; h := input_h; in := input_in; insize := input_insize)
+image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1022,12 +1024,12 @@ Source: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `w` | `unsigned *` | Parameter of the source C declaration. |
-| `h` | `unsigned *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )
@@ -1040,10 +1042,10 @@ to handle such files and decode in-memory.
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_decode24_file`](../image.lm2#L64136):**
 
 ```lm2
-image\lodepng\lodepng_decode24_file(out := input_out; w := input_w; h := input_h; filename := input_filename)
+image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,13 +1058,13 @@ Source: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `w` | `unsigned *` | Parameter of the source C declaration. |
-| `h` | `unsigned *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_decode32 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )
@@ -1092,10 +1094,10 @@ free(image);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_decode32`](../image.lm2#L64075):**
 
 ```lm2
-image\lodepng\lodepng_decode32(out := input_out; w := input_w; h := input_h; in := input_in; insize := input_insize)
+image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1108,12 +1110,12 @@ Source: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `w` | `unsigned *` | Parameter of the source C declaration. |
-| `h` | `unsigned *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned lodepng_decode32_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )
@@ -1146,10 +1148,10 @@ void decodeOneStep(const char* filename) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_decode32_file`](../image.lm2#L64145):**
 
 ```lm2
-image\lodepng\lodepng_decode32_file(out := input_out; w := input_w; h := input_h; filename := input_filename)
+image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1162,14 +1164,14 @@ Source: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `w` | `unsigned *` | Parameter of the source C declaration. |
-| `h` | `unsigned *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `colortype` | `LodePNGColorType` | Parameter of the source C declaration. |
-| `bitdepth` | `unsigned` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `colortype` | `c.LodePNGColorType` | — |
+| `bitdepth` | `unsigned` | — |
 
 ```c
 unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename , LodePNGColorType colortype , unsigned bitdepth )
@@ -1182,10 +1184,10 @@ to handle such files and decode in-memory.
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_decode_file`](../image.lm2#L64119):**
 
 ```lm2
-image\lodepng\lodepng_decode_file(out := input_out; w := input_w; h := input_h; filename := input_filename; colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,14 +1200,14 @@ Source: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Output parameter. Pointer to buffer that will contain the raw pixel data. |
-| `w` | `unsigned *` | Output parameter. Pointer to width of pixel data. |
-| `h` | `unsigned *` | Output parameter. Pointer to height of pixel data. |
-| `in` | `const unsigned char *` | Memory buffer with the PNG file. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | Output parameter. Pointer to buffer that will contain the raw pixel data. |
+| `w` | `@unsigned` | Output parameter. Pointer to width of pixel data. |
+| `h` | `@unsigned` | Output parameter. Pointer to height of pixel data. |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | Memory buffer with the PNG file. |
 | `insize` | `size_t` | size of the in buffer. |
-| `colortype` | `LodePNGColorType` | the desired color type for the raw output image. See explanation on PNG color types. |
+| `colortype` | `c.LodePNGColorType` | the desired color type for the raw output image. See explanation on PNG color types. |
 | `bitdepth` | `unsigned` | the desired bit depth for the raw output image. See explanation on PNG color types. |
 
 ```c
@@ -1216,10 +1218,10 @@ Converts PNG data in memory to raw pixel data. After decoding, its size is w * h
 
 **Result:** LodePNG error code (0 means no error).
 
-**Call shape:**
+**Call shape [`lodepng_decode_memory`](../image.lm2#L64046):**
 
 ```lm2
-image\lodepng\lodepng_decode_memory(out := input_out; w := input_w; h := input_h; in := input_in; insize := input_insize; colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,9 +1234,9 @@ Source: [lodepng.h:136](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `LodePNGDecoderSettings *` | Parameter of the source C declaration. |
+| `settings` | `@c.LodePNGDecoderSettings` | — |
 
 ```c
 void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
@@ -1242,10 +1244,10 @@ void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_decoder_settings_init`](../image.lm2#L64408):**
 
 ```lm2
-image\lodepng\lodepng_decoder_settings_init(settings := input_settings)
+image\lodepng\lodepng_decoder_settings_init(input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1260,9 +1262,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `LodePNGDecompressSettings *` | Parameter of the source C declaration. |
+| `settings` | `@c.LodePNGDecompressSettings` | — |
 
 ```c
 void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
@@ -1270,10 +1272,10 @@ void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_decompress_settings_init`](../image.lm2#L64417):**
 
 ```lm2
-image\lodepng\lodepng_decompress_settings_init(settings := input_settings)
+image\lodepng\lodepng_decompress_settings_init(input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,13 +1290,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
-| `settings` | `const LodePNGCompressSettings *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
+| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949` | — |
 
 ```c
 unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )
@@ -1304,10 +1306,10 @@ Compress a buffer with deflate. See RFC 1951. Out buffer must be freed after use
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_deflate`](../image.lm2#L63957):**
 
 ```lm2
-image\lodepng\lodepng_deflate(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,14 +1322,14 @@ Source: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `image` | `const unsigned char *` | Parameter of the source C declaration. |
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
-| `state` | `LodePNGState *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
+| `state` | `@c.LodePNGState` | — |
 
 ```c
 unsigned lodepng_encode ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h , LodePNGState * state )
@@ -1357,10 +1359,10 @@ free(png);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_encode`](../image.lm2#L63848):**
 
 ```lm2
-image\lodepng\lodepng_encode(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h; state := input_state)
+image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1373,13 +1375,13 @@ Source: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `image` | `const unsigned char *` | Parameter of the source C declaration. |
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )
@@ -1389,10 +1391,10 @@ Same as lodepng_encode_memory, but always encodes from 24-bit RGB raw image.
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_encode24`](../image.lm2#L63988):**
 
 ```lm2
-image\lodepng\lodepng_encode24(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h)
+image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,12 +1407,12 @@ Source: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `image` | `const unsigned char *` | Parameter of the source C declaration. |
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode24_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )
@@ -1423,10 +1425,10 @@ to handle such files and encode in-memory.
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_encode24_file`](../image.lm2#L63722):**
 
 ```lm2
-image\lodepng\lodepng_encode24_file(filename := input_filename; image := input_image; w := input_w; h := input_h)
+image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1439,13 +1441,13 @@ Source: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `image` | `const unsigned char *` | Parameter of the source C declaration. |
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode32 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )
@@ -1475,10 +1477,10 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_encode32`](../image.lm2#L63998):**
 
 ```lm2
-image\lodepng\lodepng_encode32(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h)
+image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1491,12 +1493,12 @@ Source: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `image` | `const unsigned char *` | Parameter of the source C declaration. |
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode32_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )
@@ -1529,10 +1531,10 @@ Example 2
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_encode32_file`](../image.lm2#L63731):**
 
 ```lm2
-image\lodepng\lodepng_encode32_file(filename := input_filename; image := input_image; w := input_w; h := input_h)
+image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1545,14 +1547,14 @@ Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `image` | `const unsigned char *` | Parameter of the source C declaration. |
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
-| `colortype` | `LodePNGColorType` | Parameter of the source C declaration. |
-| `bitdepth` | `unsigned` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
+| `colortype` | `c.LodePNGColorType` | — |
+| `bitdepth` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h , LodePNGColorType colortype , unsigned bitdepth )
@@ -1567,10 +1569,10 @@ to handle such files and encode in-memory.
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_encode_file`](../image.lm2#L63705):**
 
 ```lm2
-image\lodepng\lodepng_encode_file(filename := input_filename; image := input_image; w := input_w; h := input_h; colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,14 +1585,14 @@ Source: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Output parameter. Pointer to buffer that will contain the PNG image data. |
-| `outsize` | `size_t *` | Output parameter. Pointer to the size in bytes of the out buffer. |
-| `image` | `const unsigned char *` | The raw pixel data to encode. The size of this buffer should be |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | Output parameter. Pointer to buffer that will contain the PNG image data. |
+| `outsize` | `@size_t` | Output parameter. Pointer to the size in bytes of the out buffer. |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | The raw pixel data to encode. The size of this buffer should be |
 | `w` | `unsigned` | width of the raw pixel data in pixels. |
 | `h` | `unsigned` | height of the raw pixel data in pixels. |
-| `colortype` | `LodePNGColorType` | the color type of the raw input image. See explanation on PNG color types. |
+| `colortype` | `c.LodePNGColorType` | the color type of the raw input image. See explanation on PNG color types. |
 | `bitdepth` | `unsigned` | the bit depth of the raw input image. See explanation on PNG color types. |
 
 ```c
@@ -1601,10 +1603,10 @@ Converts raw pixel data into a PNG image in memory. The colortype and bitdepth o
 
 **Result:** LodePNG error code (0 means no error).
 
-**Call shape:**
+**Call shape [`lodepng_encode_memory`](../image.lm2#L63905):**
 
 ```lm2
-image\lodepng\lodepng_encode_memory(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h; colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1617,9 +1619,9 @@ Source: [lodepng.h:192](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `LodePNGEncoderSettings *` | Parameter of the source C declaration. |
+| `settings` | `@c.LodePNGEncoderSettings` | — |
 
 ```c
 void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
@@ -1627,10 +1629,10 @@ void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_encoder_settings_init`](../image.lm2#L64426):**
 
 ```lm2
-image\lodepng\lodepng_encoder_settings_init(settings := input_settings)
+image\lodepng\lodepng_encoder_settings_init(input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1645,9 +1647,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `unsigned` | Parameter of the source C declaration. |
+| `code` | `unsigned` | — |
 
 ```c
 const char * lodepng_error_text ( unsigned code )
@@ -1677,10 +1679,10 @@ Returns an English description of the numerical error code.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_error_text`](../image.lm2#L64493):**
 
 ```lm2
-image\lodepng\lodepng_error_text(code := input_code)
+image\lodepng\lodepng_error_text(input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,9 +1695,9 @@ Source: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
@@ -1705,10 +1707,10 @@ get the total amount of bits per pixel, based on colortype and bitdepth in the s
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_get_bpp`](../image.lm2#L63531):**
 
 ```lm2
-image\lodepng\lodepng_get_bpp(info := input_info)
+image\lodepng\lodepng_get_bpp(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1721,9 +1723,9 @@ Source: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_get_channels ( const LodePNGColorMode * info )
@@ -1733,10 +1735,10 @@ get the amount of color channels used, based on colortype in the struct. If a pa
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_get_channels`](../image.lm2#L63538):**
 
 ```lm2
-image\lodepng\lodepng_get_channels(info := input_info)
+image\lodepng\lodepng_get_channels(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,11 +1751,11 @@ Source: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `unsigned` | Parameter of the source C declaration. |
-| `h` | `unsigned` | Parameter of the source C declaration. |
-| `color` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
+| `color` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode * color )
@@ -1763,10 +1765,10 @@ Returns the byte size of a raw image buffer with given width, height and color m
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`lodepng_get_raw_size`](../image.lm2#L64361):**
 
 ```lm2
-image\lodepng\lodepng_get_raw_size(w := input_w; h := input_h; color := input_color)
+image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1779,9 +1781,9 @@ Source: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
@@ -1791,10 +1793,10 @@ only returns true if there is a palette and there is a value in the palette with
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_has_palette_alpha`](../image.lm2#L63545):**
 
 ```lm2
-image\lodepng\lodepng_has_palette_alpha(info := input_info)
+image\lodepng\lodepng_has_palette_alpha(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1807,12 +1809,12 @@ Source: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lengths` | `unsigned *` | Parameter of the source C declaration. |
-| `frequencies` | `const unsigned *` | Parameter of the source C declaration. |
-| `numcodes` | `size_t` | Parameter of the source C declaration. |
-| `maxbitlen` | `unsigned` | Parameter of the source C declaration. |
+| `lengths` | `@unsigned` | — |
+| `frequencies` | `c.lmx_graphics_lodepng_readonly_unsigned_ebbc2ecefa` | — |
+| `numcodes` | `size_t` | — |
+| `maxbitlen` | `unsigned` | — |
 
 ```c
 unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * frequencies , size_t numcodes , unsigned maxbitlen )
@@ -1822,10 +1824,10 @@ Find length-limited Huffman code for given frequencies. This function is in the 
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_huffman_code_lengths`](../image.lm2#L64326):**
 
 ```lm2
-image\lodepng\lodepng_huffman_code_lengths(lengths := input_lengths; frequencies := input_frequencies; numcodes := input_numcodes; maxbitlen := input_maxbitlen)
+image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1838,13 +1840,13 @@ Source: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
-| `settings` | `const LodePNGDecompressSettings *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
+| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774` | — |
 
 ```c
 unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )
@@ -1854,10 +1856,10 @@ Inflate a buffer. Inflate is the decompression step of deflate. Out buffer must 
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_inflate`](../image.lm2#L63867):**
 
 ```lm2
-image\lodepng\lodepng_inflate(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1870,9 +1872,9 @@ Source: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_info_cleanup ( LodePNGInfo * info )
@@ -1882,10 +1884,10 @@ destructs the LodePNGInfo and brings it to invalid state, requiring lodepng_info
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_info_cleanup`](../image.lm2#L64460):**
 
 ```lm2
-image\lodepng\lodepng_info_cleanup(info := input_info)
+image\lodepng\lodepng_info_cleanup(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1898,10 +1900,10 @@ Source: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `LodePNGInfo *` | Parameter of the source C declaration. |
-| `source` | `const LodePNGInfo *` | Parameter of the source C declaration. |
+| `dest` | `@c.LodePNGInfo` | — |
+| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGInfo_fe27752eca` | — |
 
 ```c
 unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )
@@ -1911,10 +1913,10 @@ return value is error code (0 means no error)
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_info_copy`](../image.lm2#L64210):**
 
 ```lm2
-image\lodepng\lodepng_info_copy(dest := input_dest; source := input_source)
+image\lodepng\lodepng_info_copy(input_dest input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1927,9 +1929,9 @@ Source: [lodepng.h:776](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_info_init ( LodePNGInfo * info )
@@ -1939,10 +1941,10 @@ init, cleanup and copy functions to use with this struct
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_info_init`](../image.lm2#L64466):**
 
 ```lm2
-image\lodepng\lodepng_info_init(info := input_info)
+image\lodepng\lodepng_info_init(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,13 +1957,13 @@ Source: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `unsigned *` | Parameter of the source C declaration. |
-| `h` | `unsigned *` | Parameter of the source C declaration. |
-| `state` | `LodePNGState *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `state` | `@c.LodePNGState` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )
@@ -1971,10 +1973,10 @@ Read the PNG header, but not the actual data. This returns only the information 
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_inspect`](../image.lm2#L64346):**
 
 ```lm2
-image\lodepng\lodepng_inspect(w := input_w; h := input_h; state := input_state; in := input_in; insize := input_insize)
+image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,12 +1989,12 @@ Source: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `LodePNGState *` | Parameter of the source C declaration. |
-| `pos` | `size_t` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
+| `state` | `@c.LodePNGState` | — |
+| `pos` | `size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsigned char * in , size_t insize )
@@ -2002,10 +2004,10 @@ Reads one metadata chunk (other than IHDR, which is handled by lodepng_inspect) 
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_inspect_chunk`](../image.lm2#L64308):**
 
 ```lm2
-image\lodepng\lodepng_inspect_chunk(state := input_state; pos := input_pos; in := input_in; insize := input_insize)
+image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2018,9 +2020,9 @@ Source: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
@@ -2030,10 +2032,10 @@ has it got an alpha channel? (only colortype 2 or 6)
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_is_alpha_type`](../image.lm2#L63551):**
 
 ```lm2
-image\lodepng\lodepng_is_alpha_type(info := input_info)
+image\lodepng\lodepng_is_alpha_type(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2046,9 +2048,9 @@ Source: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
@@ -2058,10 +2060,10 @@ is it a grayscale type? (only colortype 0 or 4)
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_is_greyscale_type`](../image.lm2#L63557):**
 
 ```lm2
-image\lodepng\lodepng_is_greyscale_type(info := input_info)
+image\lodepng\lodepng_is_greyscale_type(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2074,9 +2076,9 @@ Source: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
@@ -2086,10 +2088,10 @@ has it got a palette? (only colortype 3)
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_is_palette_type`](../image.lm2#L63563):**
 
 ```lm2
-image\lodepng\lodepng_is_palette_type(info := input_info)
+image\lodepng\lodepng_is_palette_type(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2102,11 +2104,11 @@ Source: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | output parameter, contains pointer to loaded buffer. |
-| `outsize` | `size_t *` | output parameter, size of the allocated out buffer |
-| `filename` | `const char *` | the path to the file to load |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | output parameter, contains pointer to loaded buffer. |
+| `outsize` | `@size_t` | output parameter, size of the allocated out buffer |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | the path to the file to load |
 
 ```c
 unsigned lodepng_load_file ( unsigned char * * out , size_t * outsize , const char * filename )
@@ -2139,10 +2141,10 @@ free(png);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_load_file`](../image.lm2#L63922):**
 
 ```lm2
-image\lodepng\lodepng_load_file(out := input_out; outsize := input_outsize; filename := input_filename)
+image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2155,13 +2157,13 @@ Source: [lodepng.h:1168](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGColorMode *` | Parameter of the source C declaration. |
-| `r` | `unsigned char` | Parameter of the source C declaration. |
-| `g` | `unsigned char` | Parameter of the source C declaration. |
-| `b` | `unsigned char` | Parameter of the source C declaration. |
-| `a` | `unsigned char` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGColorMode` | — |
+| `r` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
+| `g` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
+| `b` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
+| `a` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
 
 ```c
 unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsigned char g , unsigned char b , unsigned char a )
@@ -2171,10 +2173,10 @@ add 1 color to the palette
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_palette_add`](../image.lm2#L64177):**
 
 ```lm2
-image\lodepng\lodepng_palette_add(info := input_info; r := input_r; g := input_g; b := input_b; a := input_a)
+image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2187,9 +2189,9 @@ Source: [lodepng.h:435](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGColorMode *` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGColorMode` | — |
 
 ```c
 void lodepng_palette_clear ( LodePNGColorMode * info )
@@ -2197,10 +2199,10 @@ void lodepng_palette_clear ( LodePNGColorMode * info )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lodepng_palette_clear`](../image.lm2#L64381):**
 
 ```lm2
-image\lodepng\lodepng_palette_clear(info := input_info)
+image\lodepng\lodepng_palette_clear(input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2215,11 +2217,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const unsigned char *` | the buffer to write |
+| `buffer` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | the buffer to write |
 | `buffersize` | `size_t` | size of the buffer to write |
-| `filename` | `const char *` | the path to the file to save to |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | the path to the file to save to |
 
 ```c
 unsigned lodepng_save_file ( const unsigned char * buffer , size_t buffersize , const char * filename )
@@ -2252,10 +2254,10 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_save_file`](../image.lm2#L63775):**
 
 ```lm2
-image\lodepng\lodepng_save_file(buffer := input_buffer; buffersize := input_buffersize; filename := input_filename)
+image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2268,11 +2270,11 @@ Source: [lodepng.h:1181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
-| `exif` | `const unsigned char *` | Parameter of the source C declaration. |
-| `exif_size` | `unsigned` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
+| `exif` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `exif_size` | `unsigned` | — |
 
 ```c
 unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , unsigned exif_size )
@@ -2282,10 +2284,10 @@ replaces if exists
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_set_exif`](../image.lm2#L64276):**
 
 ```lm2
-image\lodepng\lodepng_set_exif(info := input_info; exif := input_exif; exif_size := input_exif_size)
+image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2298,12 +2300,12 @@ Source: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `profile` | `const unsigned char *` | Parameter of the source C declaration. |
-| `profile_size` | `unsigned` | Parameter of the source C declaration. |
+| `info` | `@c.LodePNGInfo` | — |
+| `name` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `profile` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `profile_size` | `unsigned` | — |
 
 ```c
 unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsigned char * profile , unsigned profile_size )
@@ -2313,10 +2315,10 @@ replaces if exists
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_set_icc`](../image.lm2#L64261):**
 
 ```lm2
-image\lodepng\lodepng_set_icc(info := input_info; name := input_name; profile := input_profile; profile_size := input_profile_size)
+image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2329,9 +2331,9 @@ Source: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `LodePNGState *` | Parameter of the source C declaration. |
+| `state` | `@c.LodePNGState` | — |
 
 ```c
 void lodepng_state_cleanup ( LodePNGState * state )
@@ -2361,10 +2363,10 @@ int main(int argc, char *argv[]) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_state_cleanup`](../image.lm2#L64476):**
 
 ```lm2
-image\lodepng\lodepng_state_cleanup(state := input_state)
+image\lodepng\lodepng_state_cleanup(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2377,10 +2379,10 @@ Source: [lodepng.h:973](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `LodePNGState *` | Parameter of the source C declaration. |
-| `source` | `const LodePNGState *` | Parameter of the source C declaration. |
+| `dest` | `@c.LodePNGState` | — |
+| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGState_d5d6807cbc` | — |
 
 ```c
 unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source )
@@ -2390,10 +2392,10 @@ return value is error code (0 means no error)
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_state_copy`](../image.lm2#L64289):**
 
 ```lm2
-image\lodepng\lodepng_state_copy(dest := input_dest; source := input_source)
+image\lodepng\lodepng_state_copy(input_dest input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2406,9 +2408,9 @@ Source: [lodepng.h:975](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `LodePNGState *` | Parameter of the source C declaration. |
+| `state` | `@c.LodePNGState` | — |
 
 ```c
 void lodepng_state_init ( LodePNGState * state )
@@ -2438,10 +2440,10 @@ free(png);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-**Call shape:**
+**Call shape [`lodepng_state_init`](../image.lm2#L64482):**
 
 ```lm2
-image\lodepng\lodepng_state_init(state := input_state)
+image\lodepng\lodepng_state_init(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2454,13 +2456,13 @@ Source: [lodepng.h:971](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
-| `settings` | `const LodePNGCompressSettings *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
+| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949` | — |
 
 ```c
 unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )
@@ -2470,10 +2472,10 @@ Compresses data with Zlib. Reallocates the out buffer and appends the data. Zlib
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_zlib_compress`](../image.lm2#L63969):**
 
 ```lm2
-image\lodepng\lodepng_zlib_compress(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2486,13 +2488,13 @@ Source: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Parameter of the source C declaration. |
-| `outsize` | `size_t *` | Parameter of the source C declaration. |
-| `in` | `const unsigned char *` | Parameter of the source C declaration. |
-| `insize` | `size_t` | Parameter of the source C declaration. |
-| `settings` | `const LodePNGDecompressSettings *` | Parameter of the source C declaration. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
+| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774` | — |
 
 ```c
 unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )
@@ -2502,10 +2504,10 @@ Decompresses Zlib data. Reallocates the out buffer and appends the data. The dat
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`lodepng_zlib_decompress`](../image.lm2#L63879):**
 
 ```lm2
-image\lodepng\lodepng_zlib_decompress(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -19,7 +19,7 @@ probe:
         \count += 4
         probe\Seen\value := header\length
         probe\Seen\address := (cast: (uintptr_t) count) = (cast: (uintptr_t) header) + sys\offsetof(BootstrapHeader length)
-        probe\Seen\offsets := sys\offsetof(BootstrapHeader parent) = 0 && sys\offsetof(BootstrapHeader; storage) > sys\offsetof(BootstrapHeader length) && sys\alignof(BootstrapHeader) = sys\offsetof(BootstrapHeaderAlignment value) && sys\alignof(@) = sys\alignof(@BootstrapHeader) && sys\alignof(char) = 1
+        probe\Seen\offsets := sys\offsetof(BootstrapHeader parent) = 0 && sys\offsetof(BootstrapHeader storage) > sys\offsetof(BootstrapHeader length) && sys\alignof(BootstrapHeader) = sys\offsetof(BootstrapHeaderAlignment value) && sys\alignof(@) = sys\alignof(@BootstrapHeader) && sys\alignof(char) = 1
         @BootstrapLink: link c.malloc(sizeof(BootstrapLink))
         link\next := link
         link\value := 9.5

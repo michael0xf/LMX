@@ -12,7 +12,7 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L34917) | Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback. |
+| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L34963) | Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback. |
 
 <a id="purpose-operations"></a>
 ## Minimization and optimization
@@ -25,7 +25,7 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 | `param`, `ptr_fx` | Stopping/line-search parameters and final objective-value destination. |
 | `err` | Completion code to obtain its textual description. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L34973)
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L35019)
 
   Start a L-BFGS optimization.
 
@@ -33,10 +33,10 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   minimization process terminates without an error. A
   non-zero value indicates an error.
 
-  **Call shape:**
+  **Call shape [`lbfgs`](../../docs/core_catalog/bindings/math.lm2#L35019):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs(n := input_n; x := input_x; ptr_fx := input_ptr_fx; proc_evaluate := input_proc_evaluate; proc_progress := input_proc_progress; instance := input_instance; param := input_param)
+  math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -45,14 +45,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab).
 
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L34993)
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L35039)
 
   Free an array of variables.
 
-  **Call shape:**
+  **Call shape [`lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L35039):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_free(x := input_x)
+  math\optimize\liblbfgs\lbfgs_free(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -61,14 +61,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_1dc3cc24d811870c).
 
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34936)
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34982)
 
   Allocate an array for variables.
 
-  **Call shape:**
+  **Call shape [`lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34982):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_malloc(n := input_n)
+  math\optimize\liblbfgs\lbfgs_malloc(input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,14 +77,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_8e3faacc08ad183c).
 
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L34983)
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L35029)
 
   Initialize L-BFGS parameters to the default values.
 
-  **Call shape:**
+  **Call shape [`lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L35029):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_parameter_init(param := input_param)
+  math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,14 +93,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e3835af35a545eca).
 
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34926)
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34972)
 
   Get string description of an lbfgs() return code.
 
-  **Call shape:**
+  **Call shape [`lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34972):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_strerror(err := input_err)
+  math\optimize\liblbfgs\lbfgs_strerror(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,7 +128,7 @@ Examples:
         @c.lbfgs_parameter_t: param
         return: int
         run:
-            return: math\optimize\lbfgs(n := n; x := x; ptr_fx := ptr_fx; proc_evaluate := proc_evaluate; proc_progress := proc_progress; instance := instance; param := param)
+            return: math\optimize\lbfgs(n x ptr_fx proc_evaluate proc_progress instance param)
 ```
 
 Native inputs of this example:

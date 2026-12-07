@@ -37,10 +37,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create pre-demod synchronizer from external sequence
 
-  **Call shape:**
+  **Call shape [`bpresync_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_create(_v := input__v; _n := input__n; _dphi_max := input__dphi_max; _m := input__m)
+  audio\dsp\liquid_dsp\bpresync_cccf_create(input__v input__n input__dphi_max input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,10 +53,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy pre-demod synchronizer, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`bpresync_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4350):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bpresync_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +69,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Correlate original sequence with internal input buffer
 
-  **Call shape:**
+  **Call shape [`bpresync_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_execute(_q := input__q; _rxy := input__rxy; _dphi_hat := input__dphi_hat)
+  audio\dsp\liquid_dsp\bpresync_cccf_execute(input__q input__rxy input__dphi_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,10 +85,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print pre-demod synchronizer internal state
 
-  **Call shape:**
+  **Call shape [`bpresync_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\bpresync_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,10 +101,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push input sample into pre-demod synchronizer
 
-  **Call shape:**
+  **Call shape [`bpresync_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12706):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\bpresync_cccf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -117,10 +117,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset pre-demod synchronizer internal state
 
-  **Call shape:**
+  **Call shape [`bpresync_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\bpresync_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +133,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Correlate input signal against internal sequence
 
-  **Call shape:**
+  **Call shape [`bsync_cccf_correlate`](../../docs/core_catalog/bindings/audio.lm2#L12787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_correlate(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\bsync_cccf_correlate(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create bsync object given an input correlation sequence
 
-  **Call shape:**
+  **Call shape [`bsync_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_create(_n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\bsync_cccf_create(input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,10 +165,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create binary synchronizer from m-sequence
 
-  **Call shape:**
+  **Call shape [`bsync_cccf_create_msequence`](../../docs/core_catalog/bindings/audio.lm2#L29913):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_create_msequence(_g := input__g; _k := input__k)
+  audio\dsp\liquid_dsp\bsync_cccf_create_msequence(input__g input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,10 +181,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy binary synchronizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`bsync_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,10 +197,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print object internals to stdout
 
-  **Call shape:**
+  **Call shape [`bsync_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4470):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,10 +213,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Correlate input signal against internal sequence
 
-  **Call shape:**
+  **Call shape [`bsync_crcf_correlate`](../../docs/core_catalog/bindings/audio.lm2#L12802):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_correlate(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\bsync_crcf_correlate(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -229,10 +229,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create bsync object given an input correlation sequence
 
-  **Call shape:**
+  **Call shape [`bsync_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_create(_n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\bsync_crcf_create(input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +245,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create binary synchronizer from m-sequence
 
-  **Call shape:**
+  **Call shape [`bsync_crcf_create_msequence`](../../docs/core_catalog/bindings/audio.lm2#L29925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_create_msequence(_g := input__g; _k := input__k)
+  audio\dsp\liquid_dsp\bsync_crcf_create_msequence(input__g input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -261,10 +261,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy binary synchronizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`bsync_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,10 +277,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print object internals to stdout
 
-  **Call shape:**
+  **Call shape [`bsync_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,10 +293,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Correlate input signal against internal sequence
 
-  **Call shape:**
+  **Call shape [`bsync_rrrf_correlate`](../../docs/core_catalog/bindings/audio.lm2#L12817):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_correlate(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\bsync_rrrf_correlate(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,10 +309,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create bsync object given an input correlation sequence
 
-  **Call shape:**
+  **Call shape [`bsync_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28305):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_create(_n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\bsync_rrrf_create(input__n input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,10 +325,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create binary synchronizer from m-sequence
 
-  **Call shape:**
+  **Call shape [`bsync_rrrf_create_msequence`](../../docs/core_catalog/bindings/audio.lm2#L29937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_create_msequence(_g := input__g; _k := input__k)
+  audio\dsp\liquid_dsp\bsync_rrrf_create_msequence(input__g input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -341,10 +341,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy binary synchronizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`bsync_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4498):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,10 +357,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print object internals to stdout
 
-  **Call shape:**
+  **Call shape [`bsync_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -373,10 +373,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Run sample through pre-demod detector's correlator. Returns '1' if signal was detected, '0' otherwise
 
-  **Call shape:**
+  **Call shape [`detector_cccf_correlate`](../../docs/core_catalog/bindings/audio.lm2#L13345):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_correlate(_q := input__q; _x := input__x; _tau_hat := input__tau_hat; _dphi_hat := input__dphi_hat; _gamma_hat := input__gamma_hat)
+  audio\dsp\liquid_dsp\detector_cccf_correlate(input__q input__x input__tau_hat input__dphi_hat input__gamma_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +389,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   create pre-demod detector
 
-  **Call shape:**
+  **Call shape [`detector_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24725):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_create(_s := input__s; _n := input__n; _threshold := input__threshold; _dphi_max := input__dphi_max)
+  audio\dsp\liquid_dsp\detector_cccf_create(input__s input__n input__threshold input__dphi_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,10 +405,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   destroy pre-demod detector object
 
-  **Call shape:**
+  **Call shape [`detector_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5001):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\detector_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +421,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   print pre-demod detector internal state
 
-  **Call shape:**
+  **Call shape [`detector_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5007):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\detector_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,10 +437,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   reset pre-demod detector internal state
 
-  **Call shape:**
+  **Call shape [`detector_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5013):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\detector_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,10 +453,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create pre-demod synchronizer from external sequence
 
-  **Call shape:**
+  **Call shape [`presync_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24775):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_create(_v := input__v; _n := input__n; _dphi_max := input__dphi_max; _m := input__m)
+  audio\dsp\liquid_dsp\presync_cccf_create(input__v input__n input__dphi_max input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +469,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy pre-demod synchronizer, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`presync_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\presync_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -485,10 +485,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Correlate original sequence with internal input buffer
 
-  **Call shape:**
+  **Call shape [`presync_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_execute(_q := input__q; _rxy := input__rxy; _dphi_hat := input__dphi_hat)
+  audio\dsp\liquid_dsp\presync_cccf_execute(input__q input__rxy input__dphi_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -501,10 +501,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print pre-demod synchronizer internal state
 
-  **Call shape:**
+  **Call shape [`presync_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9042):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\presync_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -517,10 +517,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push input sample into pre-demod synchronizer
 
-  **Call shape:**
+  **Call shape [`presync_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L19853):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\presync_cccf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,10 +533,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset pre-demod synchronizer internal state
 
-  **Call shape:**
+  **Call shape [`presync_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\presync_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,10 +549,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,10 +565,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create detector with generic sequence
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24581):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create(_s := input__s; _s_len := input__s_len)
+  audio\dsp\liquid_dsp\qdetector_cccf_create(input__s input__s_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,10 +581,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create detector from sequence of symbols using internal linear interpolator
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L24821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_linear(_sequence := input__sequence; _sequence_len := input__sequence_len; _ftype := input__ftype; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\qdetector_cccf_create_linear(input__sequence input__sequence_len input__ftype input__k input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +597,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy synchronizer object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,10 +613,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   run detector, looking for sequence; return pointer to aligned, buffered samples
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_execute(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\qdetector_cccf_execute(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,10 +629,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get length of output buffer once detection occurs
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_buf_len`](../../docs/core_catalog/bindings/audio.lm2#L9147):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_buf_len(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_buf_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +645,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get carrier frequency offset estimate of detected frame
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_dphi`](../../docs/core_catalog/bindings/audio.lm2#L9079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_dphi(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_dphi(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,10 +661,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get channel gain of detected frame
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_gamma`](../../docs/core_catalog/bindings/audio.lm2#L9085):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_gamma(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_gamma(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,10 +677,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get carrier phase offset estimate of detected frame
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_phi`](../../docs/core_catalog/bindings/audio.lm2#L9091):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_phi(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_phi(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -693,10 +693,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get carrier offset search range
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_range`](../../docs/core_catalog/bindings/audio.lm2#L9097):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_range(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_range(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,10 +709,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get correlator output of detected frame
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_rxy`](../../docs/core_catalog/bindings/audio.lm2#L9103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_rxy(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_rxy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -725,10 +725,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get length of original sequence
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_seq_len`](../../docs/core_catalog/bindings/audio.lm2#L9153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_seq_len(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_seq_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -741,10 +741,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get pointer to original sequence
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_sequence`](../../docs/core_catalog/bindings/audio.lm2#L9069):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_sequence(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_sequence(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -757,10 +757,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get fractional timing offset estimate of detected frame
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_tau`](../../docs/core_catalog/bindings/audio.lm2#L9109):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_tau(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_tau(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -773,10 +773,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   get detection threshold
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9115):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_threshold(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_threshold(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,10 +789,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print synchronizer object information to stdout
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9131):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -805,10 +805,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset synchronizer object's internal buffer
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9137):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -821,10 +821,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set carrier offset search range; note that the larger this value is, the more clock cycles execute() will require. This value is actually a percentage of the input sample rate: fmax = 2 * pi * _dphi_max/Fs relative to sample rate [radians/sample]
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_set_range`](../../docs/core_catalog/bindings/audio.lm2#L19896):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_set_range(_q := input__q; _dphi_max := input__dphi_max)
+  audio\dsp\liquid_dsp\qdetector_cccf_set_range(input__q input__dphi_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -837,10 +837,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set carrier offset search range based on the FFT offset index 0 <= _index_max < sequence_len
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_set_range_index`](../../docs/core_catalog/bindings/audio.lm2#L19921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_set_range_index(_q := input__q; _index_max := input__index_max)
+  audio\dsp\liquid_dsp\qdetector_cccf_set_range_index(input__q input__index_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -853,10 +853,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set detection threshold (should be between 0 and 1, good starting point is 0.5)
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L19908):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_set_threshold(_q := input__q; _threshold := input__threshold)
+  audio\dsp\liquid_dsp\qdetector_cccf_set_threshold(input__q input__threshold)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -869,10 +869,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object recursively including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -885,10 +885,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   create detector with generic sequence
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L24800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_create_linear(_s := input__s; _s_len := input__s_len; _ftype := input__ftype; _k := input__k; _m := input__m; _beta := input__beta; _callback := input__callback; _context := input__context)
+  audio\dsp\liquid_dsp\qdsync_cccf_create_linear(input__s input__s_len input__ftype input__k input__m input__beta input__callback input__context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,10 +901,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy synchronizer object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,10 +917,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   execute block of samples
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_execute(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\qdsync_cccf_execute(input__q input__buf input__buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,10 +933,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer frequency offset estimate after frame was detected
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_dphi`](../../docs/core_catalog/bindings/audio.lm2#L9184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_dphi(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_dphi(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +949,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer channel gain after frame was detected
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_gamma`](../../docs/core_catalog/bindings/audio.lm2#L9190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_gamma(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_gamma(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -965,10 +965,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer phase offset estimate after frame was detected
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_phi`](../../docs/core_catalog/bindings/audio.lm2#L9196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_phi(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_phi(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,10 +981,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get carrier offset search range
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_range`](../../docs/core_catalog/bindings/audio.lm2#L9202):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_range(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_range(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -997,10 +997,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer correlator output after frame was detected
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_rxy`](../../docs/core_catalog/bindings/audio.lm2#L9208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_rxy(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_rxy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1013,10 +1013,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get length of original sequence
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_seq_len`](../../docs/core_catalog/bindings/audio.lm2#L9264):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1029,10 +1029,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get pointer to original sequence
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_sequence`](../../docs/core_catalog/bindings/audio.lm2#L9174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_sequence(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_sequence(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1045,10 +1045,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer fractional timing offset after frame was detected
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_tau`](../../docs/core_catalog/bindings/audio.lm2#L9214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_tau(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_tau(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1061,10 +1061,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get detection threshold
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9220):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_threshold(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_threshold(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,10 +1077,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Return flag indicating if sequence has been detected or not
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_is_detected`](../../docs/core_catalog/bindings/audio.lm2#L9236):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_is_detected(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_is_detected(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1093,10 +1093,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Return flag indicating if synchronizer actively running.
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_is_open`](../../docs/core_catalog/bindings/audio.lm2#L9242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_is_open(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_is_open(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1109,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print synchronizer object information to stdout
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9248):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,10 +1125,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset synchronizer object's internal buffer
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1141,10 +1141,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set callback buffer size (the number of symbol provided to the callback whenever it is invoked).
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_set_buf_len`](../../docs/core_catalog/bindings/audio.lm2#L20000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_buf_len(_q := input__q; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_buf_len(input__q input__buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1157,10 +1157,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set user-defined callback method
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L19934):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_callback(_q := input__q; _callback := input__callback)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_callback(input__q input__callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,10 +1173,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set user-defined context value
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_set_context`](../../docs/core_catalog/bindings/audio.lm2#L19972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_context(_q := input__q; _context := input__context)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_context(input__q input__context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1189,10 +1189,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set carrier offset search range
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_set_range`](../../docs/core_catalog/bindings/audio.lm2#L19947):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_range(_q := input__q; _dphi_max := input__dphi_max)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_range(input__q input__dphi_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1205,10 +1205,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set detection threshold
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L19959):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_threshold(_q := input__q; _threshold := input__threshold)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_threshold(input__q input__threshold)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1233,10 +1233,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Include carrier offset impairment
 
-  **Call shape:**
+  **Call shape [`channel_cccf_add_carrier_offset`](../../docs/core_catalog/bindings/audio.lm2#L12991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_carrier_offset(_q := input__q; _frequency := input__frequency; _phase := input__phase)
+  audio\dsp\liquid_dsp\channel_cccf_add_carrier_offset(input__q input__frequency input__phase)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,10 +1249,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Include multi-path channel impairment
 
-  **Call shape:**
+  **Call shape [`channel_cccf_add_multipath`](../../docs/core_catalog/bindings/audio.lm2#L13034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_multipath(_q := input__q; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\channel_cccf_add_multipath(input__q input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1265,10 +1265,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Include slowly-varying shadowing impairment
 
-  **Call shape:**
+  **Call shape [`channel_cccf_add_shadowing`](../../docs/core_catalog/bindings/audio.lm2#L13019):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_shadowing(_q := input__q; _sigma := input__sigma; _fd := input__fd)
+  audio\dsp\liquid_dsp\channel_cccf_add_shadowing(input__q input__sigma input__fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1281,10 +1281,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`channel_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4661):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\channel_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1297,7 +1297,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create channel object with default parameters
 
-  **Call shape:**
+  **Call shape [`channel_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L29507):**
 
   ```lm2
   audio\dsp\liquid_dsp\channel_cccf_create()
@@ -1313,10 +1313,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy channel object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`channel_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\channel_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1329,10 +1329,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Apply channel impairments on single input sample
 
-  **Call shape:**
+  **Call shape [`channel_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12976):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\channel_cccf_execute(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1345,10 +1345,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Apply channel impairments on block of samples
 
-  **Call shape:**
+  **Call shape [`channel_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\channel_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1361,10 +1361,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print channel object internals to standard output
 
-  **Call shape:**
+  **Call shape [`channel_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4677):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\channel_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,10 +1377,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11182):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\tvmpch_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1393,10 +1393,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create time-varying multi-path channel emulator object, specifying the number of coefficients, the standard deviation of coefficients, and the coherence time. The larger the standard deviation, the more dramatic the frequency response of the channel. The shorter the coherent time, the faster the channel effects.
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_create(_n := input__n; _std := input__std; _tau := input__tau)
+  audio\dsp\liquid_dsp\tvmpch_cccf_create(input__n input__std input__tau)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,10 +1409,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy channel object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\tvmpch_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1425,10 +1425,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Compute output sample
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\tvmpch_cccf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1441,10 +1441,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Apply channel impairments on a block of samples
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22463):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\tvmpch_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1457,10 +1457,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute filter on one sample, equivalent to push() and execute()
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L22433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\tvmpch_cccf_execute_one(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1473,10 +1473,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print channel object internals to standard output
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L11198):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\tvmpch_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1489,10 +1489,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push sample into emulator
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L22418):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\tvmpch_cccf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1505,10 +1505,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset channel object's state, clearing internal buffers
 
-  **Call shape:**
+  **Call shape [`tvmpch_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11204):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\tvmpch_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,10 +1533,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1549,10 +1549,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy internal coefficients to external buffer
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L13794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_copy_coefficients(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqlms_cccf_copy_coefficients(input__q input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1565,10 +1565,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create LMS EQ initialized with external coefficients
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_cccf_create(input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1581,10 +1581,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create LMS EQ initialized with low-pass filter
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_create_lowpass(_n := input__n; _fc := input__fc)
+  audio\dsp\liquid_dsp\eqlms_cccf_create_lowpass(input__n input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1597,10 +1597,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create LMS EQ initialized with square-root Nyquist prototype filter as initial set of coefficients. This is useful for applications where the baseline matched filter is a good starting point, but where equalization is needed to properly remove inter-symbol interference. The filter length is \(2 k m + 1\)
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\eqlms_cccf_create_rnyquist(input__type input__k input__m input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1613,10 +1613,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy equalizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5320):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,10 +1629,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute internal dot product and return result
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13816):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\eqlms_cccf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1645,10 +1645,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute equalizer with block of samples using constant modulus algorithm, operating on a decimation rate of _k samples.
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13900):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_execute_block(_q := input__q; _k := input__k; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\eqlms_cccf_execute_block(input__q input__k input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1661,10 +1661,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get equalizer learning rate
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L5310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_get_bw(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1677,10 +1677,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get pointer to coefficients array
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L5300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_get_coefficients(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,10 +1693,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get length of equalizer object (number of internal coefficients)
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5342):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,10 +1707,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
 - [`audio\dsp\eqlms_cccf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L13804)
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L13804):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_get_weights(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqlms_cccf_get_weights(input__q input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,10 +1723,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print equalizer internal state
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1739,10 +1739,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push sample into equalizer internal buffer
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L13753):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\eqlms_cccf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1755,10 +1755,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push block of samples into internal buffer of equalizer object
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_push_block`](../../docs/core_catalog/bindings/audio.lm2#L13880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_push_block(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_cccf_push_block(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,10 +1771,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Recreate LMS EQ initialized with external coefficients
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13866):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_cccf_recreate(input__q input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1787,10 +1787,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset equalizer object, clearing internal state
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5332):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1803,10 +1803,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set equalizer learning rate
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_set_bw`](../../docs/core_catalog/bindings/audio.lm2#L13781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_set_bw(_q := input__q; _lambda := input__lambda)
+  audio\dsp\liquid_dsp\eqlms_cccf_set_bw(input__q input__lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,10 +1819,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Step through one cycle of equalizer training
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_step`](../../docs/core_catalog/bindings/audio.lm2#L13768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_step(_q := input__q; _d := input__d; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqlms_cccf_step(input__q input__d input__d_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1835,10 +1835,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Step through one cycle of equalizer training (blind)
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_step_blind`](../../docs/core_catalog/bindings/audio.lm2#L13741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_step_blind(_q := input__q; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqlms_cccf_step_blind(input__q input__d_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1849,10 +1849,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
 - [`audio\dsp\eqlms_cccf_train`](../../docs/core_catalog/bindings/audio.lm2#L13834)
 
-  **Call shape:**
+  **Call shape [`eqlms_cccf_train`](../../docs/core_catalog/bindings/audio.lm2#L13834):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_train(_q := input__q; _w := input__w; _x := input__x; _d := input__d; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_cccf_train(input__q input__w input__x input__d input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1865,10 +1865,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1881,10 +1881,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy internal coefficients to external buffer
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L13965):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_copy_coefficients(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqlms_rrrf_copy_coefficients(input__q input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1897,10 +1897,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create LMS EQ initialized with external coefficients
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_rrrf_create(input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1913,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create LMS EQ initialized with low-pass filter
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27428):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_create_lowpass(_n := input__n; _fc := input__fc)
+  audio\dsp\liquid_dsp\eqlms_rrrf_create_lowpass(input__n input__fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1929,10 +1929,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create LMS EQ initialized with square-root Nyquist prototype filter as initial set of coefficients. This is useful for applications where the baseline matched filter is a good starting point, but where equalization is needed to properly remove inter-symbol interference. The filter length is \(2 k m + 1\)
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23173):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\eqlms_rrrf_create_rnyquist(input__type input__k input__m input__beta input__dt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1945,10 +1945,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy equalizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1961,10 +1961,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute internal dot product and return result
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\eqlms_rrrf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1977,10 +1977,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute equalizer with block of samples using constant modulus algorithm, operating on a decimation rate of _k samples.
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_execute_block(_q := input__q; _k := input__k; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\eqlms_rrrf_execute_block(input__q input__k input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1993,10 +1993,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get equalizer learning rate
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L5373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_get_bw(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2009,10 +2009,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get pointer to coefficients array
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L5363):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_get_coefficients(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2025,10 +2025,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get length of equalizer object (number of internal coefficients)
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2039,10 +2039,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
 - [`audio\dsp\eqlms_rrrf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L13975)
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L13975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_get_weights(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqlms_rrrf_get_weights(input__q input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2055,10 +2055,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print equalizer internal state
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5389):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2071,10 +2071,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push sample into equalizer internal buffer
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L13937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\eqlms_rrrf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2087,10 +2087,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push block of samples into internal buffer of equalizer object
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_push_block`](../../docs/core_catalog/bindings/audio.lm2#L14051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_push_block(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_rrrf_push_block(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2103,10 +2103,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Recreate LMS EQ initialized with external coefficients
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14037):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_rrrf_recreate(input__q input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2119,10 +2119,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset equalizer object, clearing internal state
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5395):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2135,10 +2135,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set equalizer learning rate
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_set_bw`](../../docs/core_catalog/bindings/audio.lm2#L13925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_set_bw(_q := input__q; _lambda := input__lambda)
+  audio\dsp\liquid_dsp\eqlms_rrrf_set_bw(input__q input__lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2151,10 +2151,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Step through one cycle of equalizer training
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_step`](../../docs/core_catalog/bindings/audio.lm2#L13952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_step(_q := input__q; _d := input__d; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqlms_rrrf_step(input__q input__d input__d_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2167,10 +2167,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Step through one cycle of equalizer training (blind)
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_step_blind`](../../docs/core_catalog/bindings/audio.lm2#L13913):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_step_blind(_q := input__q; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqlms_rrrf_step_blind(input__q input__d_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2181,10 +2181,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
 - [`audio\dsp\eqlms_rrrf_train`](../../docs/core_catalog/bindings/audio.lm2#L14005)
 
-  **Call shape:**
+  **Call shape [`eqlms_rrrf_train`](../../docs/core_catalog/bindings/audio.lm2#L14005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_train(_q := input__q; _w := input__w; _x := input__x; _d := input__d; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_rrrf_train(input__q input__w input__x input__d input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2197,10 +2197,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2213,10 +2213,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create RLS EQ initialized with external coefficients
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_cccf_create(input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2229,10 +2229,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy equalizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5436):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2245,10 +2245,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute internal dot product and return result
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14137):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\eqrls_cccf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2261,10 +2261,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get equalizer learning rate
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L5426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_get_bw(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2277,10 +2277,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get equalizer's internal coefficients
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L14125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_get_weights(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqrls_cccf_get_weights(input__q input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2293,10 +2293,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print equalizer internal state
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2309,10 +2309,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push sample into equalizer internal buffer
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L14084):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\eqrls_cccf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2325,10 +2325,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Re-create EQ initialized with external coefficients
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_cccf_recreate(input__q input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2341,10 +2341,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset equalizer object, clearing internal state
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5448):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2357,10 +2357,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set equalizer learning rate
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_set_bw`](../../docs/core_catalog/bindings/audio.lm2#L14112):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_set_bw(_q := input__q; _mu := input__mu)
+  audio\dsp\liquid_dsp\eqrls_cccf_set_bw(input__q input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2373,10 +2373,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Step through one cycle of equalizer training
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_step`](../../docs/core_catalog/bindings/audio.lm2#L14099):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_step(_q := input__q; _d := input__d; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqrls_cccf_step(input__q input__d input__d_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2389,10 +2389,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Train equalizer object on group of samples
 
-  **Call shape:**
+  **Call shape [`eqrls_cccf_train`](../../docs/core_catalog/bindings/audio.lm2#L14156):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_train(_q := input__q; _w := input__w; _x := input__x; _d := input__d; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_cccf_train(input__q input__w input__x input__d input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2405,10 +2405,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5459):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2421,10 +2421,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create RLS EQ initialized with external coefficients
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_rrrf_create(input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2437,10 +2437,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy equalizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2453,10 +2453,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute internal dot product and return result
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14236):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\eqrls_rrrf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2469,10 +2469,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get equalizer learning rate
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L5469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_get_bw(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2485,10 +2485,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get equalizer's internal coefficients
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L14224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_get_weights(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqrls_rrrf_get_weights(input__q input__w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2501,10 +2501,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print equalizer internal state
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5485):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2517,10 +2517,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Push sample into equalizer internal buffer
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L14196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\eqrls_rrrf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2533,10 +2533,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Re-create EQ initialized with external coefficients
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14270):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_rrrf_recreate(input__q input__h input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2549,10 +2549,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset equalizer object, clearing internal state
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5491):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2565,10 +2565,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set equalizer learning rate
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_set_bw`](../../docs/core_catalog/bindings/audio.lm2#L14184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_set_bw(_q := input__q; _mu := input__mu)
+  audio\dsp\liquid_dsp\eqrls_rrrf_set_bw(input__q input__mu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2581,10 +2581,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Step through one cycle of equalizer training
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_step`](../../docs/core_catalog/bindings/audio.lm2#L14211):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_step(_q := input__q; _d := input__d; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqrls_rrrf_step(input__q input__d input__d_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2597,10 +2597,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Train equalizer object on group of samples
 
-  **Call shape:**
+  **Call shape [`eqrls_rrrf_train`](../../docs/core_catalog/bindings/audio.lm2#L14255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_train(_q := input__q; _w := input__w; _x := input__x; _d := input__d; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_rrrf_train(input__q input__w input__x input__d input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2622,10 +2622,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   pilot generator/synchronizer for packet burst recovery
 
-  **Call shape:**
+  **Call shape [`qpilot_num_pilots`](../../docs/core_catalog/bindings/audio.lm2#L30656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilot_num_pilots(_payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilot_num_pilots(input__payload_len input__pilot_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2638,10 +2638,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`qpilotgen_copy`](../../docs/core_catalog/bindings/audio.lm2#L9393):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2654,10 +2654,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create packet encoder object
 
-  **Call shape:**
+  **Call shape [`qpilotgen_create`](../../docs/core_catalog/bindings/audio.lm2#L30668):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_create(_payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilotgen_create(input__payload_len input__pilot_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2670,10 +2670,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`qpilotgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2686,10 +2686,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Insert pilot symbols on input sequence
 
-  **Call shape:**
+  **Call shape [`qpilotgen_execute`](../../docs/core_catalog/bindings/audio.lm2#L20164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_execute(_q := input__q; _payload := input__payload; _frame := input__frame)
+  audio\dsp\liquid_dsp\qpilotgen_execute(input__q input__payload input__frame)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2702,10 +2702,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print packet generator to stdout
 
-  **Call shape:**
+  **Call shape [`qpilotgen_print`](../../docs/core_catalog/bindings/audio.lm2#L9409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_print(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2718,10 +2718,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Re-create packet encoder object
 
-  **Call shape:**
+  **Call shape [`qpilotgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L20179):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_recreate(_q := input__q; _payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilotgen_recreate(input__q input__payload_len input__pilot_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2734,10 +2734,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset packet generator to original state
 
-  **Call shape:**
+  **Call shape [`qpilotgen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9415):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2750,10 +2750,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`qpilotsync_copy`](../../docs/core_catalog/bindings/audio.lm2#L9436):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2766,10 +2766,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create packet synchronizer
 
-  **Call shape:**
+  **Call shape [`qpilotsync_create`](../../docs/core_catalog/bindings/audio.lm2#L30680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_create(_payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilotsync_create(input__payload_len input__pilot_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2782,10 +2782,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`qpilotsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9474):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2798,10 +2798,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Recover frame symbols from received frame
 
-  **Call shape:**
+  **Call shape [`qpilotsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L20194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_execute(_q := input__q; _frame := input__frame; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpilotsync_execute(input__q input__frame input__payload)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2814,10 +2814,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get estimate of carrier frequency offset [radians/sample]
 
-  **Call shape:**
+  **Call shape [`qpilotsync_get_dphi`](../../docs/core_catalog/bindings/audio.lm2#L9446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_dphi(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_dphi(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2830,10 +2830,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   get estimate of error vector magnitude [dB]
 
-  **Call shape:**
+  **Call shape [`qpilotsync_get_evm`](../../docs/core_catalog/bindings/audio.lm2#L9452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_evm(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_evm(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2846,10 +2846,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   get estimate of signal gain (linear)
 
-  **Call shape:**
+  **Call shape [`qpilotsync_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L9458):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_gain(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_gain(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2862,10 +2862,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get estimate of carrier phase offset [radians]
 
-  **Call shape:**
+  **Call shape [`qpilotsync_get_phi`](../../docs/core_catalog/bindings/audio.lm2#L9464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_phi(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_phi(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2878,10 +2878,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print packet generator to stdout
 
-  **Call shape:**
+  **Call shape [`qpilotsync_print`](../../docs/core_catalog/bindings/audio.lm2#L9480):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_print(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2894,10 +2894,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Re-create packet synchronizer
 
-  **Call shape:**
+  **Call shape [`qpilotsync_recreate`](../../docs/core_catalog/bindings/audio.lm2#L20209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_recreate(_q := input__q; _payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilotsync_recreate(input__q input__payload_len input__pilot_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2910,10 +2910,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset packet synchronizer to original state
 
-  **Call shape:**
+  **Call shape [`qpilotsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2938,10 +2938,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10887):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2954,10 +2954,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create synchronizer object from external coefficients
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29234):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_create(_k := input__k; _M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\symsync_crcf_create(input__k input__M input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2970,10 +2970,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create symsync using Kaiser filter interpolator. This is useful when the input signal has its matched filter applied already.
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_create_kaiser(_k := input__k; _m := input__m; _beta := input__beta; _M := input__M)
+  audio\dsp\liquid_dsp\symsync_crcf_create_kaiser(input__k input__m input__beta input__M)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2986,10 +2986,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create square-root Nyquist symbol synchronizer from prototype
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _M := input__M)
+  audio\dsp\liquid_dsp\symsync_crcf_create_rnyquist(input__type input__k input__m input__beta input__M)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3002,10 +3002,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy symsync object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3018,10 +3018,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute synchronizer on input data array
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_execute(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\symsync_crcf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3034,10 +3034,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer internal delta step size
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_get_del`](../../docs/core_catalog/bindings/audio.lm2#L10897):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_get_del(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_get_del(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3050,10 +3050,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer internal resampling rate
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L10903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_get_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3066,10 +3066,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Return instantaneous fractional timing offset estimate
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_get_tau`](../../docs/core_catalog/bindings/audio.lm2#L10909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_get_tau(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_get_tau(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3082,10 +3082,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Check the lock state of the symbol synchronizer's loop control, returning 1 if the object is locked, 0 if unlocked.
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L10926):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_is_locked(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_is_locked(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3098,10 +3098,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Lock the symbol synchronizer's loop control
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L10932):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_lock(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_lock(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3114,10 +3114,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print symsync object's parameters to stdout
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10938):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3130,10 +3130,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset symsync internal state
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3146,10 +3146,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set synchronizer internal delta step size
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_set_del`](../../docs/core_catalog/bindings/audio.lm2#L22064):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_set_del(_q := input__q; _del := input__del)
+  audio\dsp\liquid_dsp\symsync_crcf_set_del(input__q input__del)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3162,10 +3162,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set loop-filter bandwidth
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_set_lf_bw`](../../docs/core_catalog/bindings/audio.lm2#L22052):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_set_lf_bw(_q := input__q; _bt := input__bt)
+  audio\dsp\liquid_dsp\symsync_crcf_set_lf_bw(input__q input__bt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3178,10 +3178,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set synchronizer output rate (samples/symbol)
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_set_output_rate`](../../docs/core_catalog/bindings/audio.lm2#L22108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_set_output_rate(_q := input__q; _k_out := input__k_out)
+  audio\dsp\liquid_dsp\symsync_crcf_set_output_rate(input__q input__k_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3194,10 +3194,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set synchronizer internal resampling rate
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22076):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\symsync_crcf_set_rate(input__q input__rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3210,10 +3210,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Unlock the symbol synchronizer's loop control
 
-  **Call shape:**
+  **Call shape [`symsync_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L10950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_unlock(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_unlock(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3226,10 +3226,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3242,10 +3242,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create synchronizer object from external coefficients
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29250):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_create(_k := input__k; _M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\symsync_rrrf_create(input__k input__M input__h input__h_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3258,10 +3258,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create symsync using Kaiser filter interpolator. This is useful when the input signal has its matched filter applied already.
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_create_kaiser(_k := input__k; _m := input__m; _beta := input__beta; _M := input__M)
+  audio\dsp\liquid_dsp\symsync_rrrf_create_kaiser(input__k input__m input__beta input__M)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3274,10 +3274,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create square-root Nyquist symbol synchronizer from prototype
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _M := input__M)
+  audio\dsp\liquid_dsp\symsync_rrrf_create_rnyquist(input__type input__k input__m input__beta input__M)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3290,10 +3290,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy symsync object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3306,10 +3306,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute synchronizer on input data array
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_execute(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\symsync_rrrf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3322,10 +3322,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer internal delta step size
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_get_del`](../../docs/core_catalog/bindings/audio.lm2#L10971):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_get_del(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_get_del(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3338,10 +3338,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get synchronizer internal resampling rate
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L10977):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_get_rate(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3354,10 +3354,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Return instantaneous fractional timing offset estimate
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_get_tau`](../../docs/core_catalog/bindings/audio.lm2#L10983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_get_tau(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_get_tau(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3370,10 +3370,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Check the lock state of the symbol synchronizer's loop control, returning 1 if the object is locked, 0 if unlocked.
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L11000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_is_locked(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_is_locked(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3386,10 +3386,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Lock the symbol synchronizer's loop control
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L11006):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_lock(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_lock(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3402,10 +3402,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print symsync object's parameters to stdout
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L11012):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3418,10 +3418,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset symsync internal state
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3434,10 +3434,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set synchronizer internal delta step size
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_set_del`](../../docs/core_catalog/bindings/audio.lm2#L22133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_set_del(_q := input__q; _del := input__del)
+  audio\dsp\liquid_dsp\symsync_rrrf_set_del(input__q input__del)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3450,10 +3450,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set loop-filter bandwidth
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_set_lf_bw`](../../docs/core_catalog/bindings/audio.lm2#L22121):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_set_lf_bw(_q := input__q; _bt := input__bt)
+  audio\dsp\liquid_dsp\symsync_rrrf_set_lf_bw(input__q input__bt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3466,10 +3466,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set synchronizer output rate (samples/symbol)
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_set_output_rate`](../../docs/core_catalog/bindings/audio.lm2#L22177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_set_output_rate(_q := input__q; _k_out := input__k_out)
+  audio\dsp\liquid_dsp\symsync_rrrf_set_output_rate(input__q input__k_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3482,10 +3482,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set synchronizer internal resampling rate
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\symsync_rrrf_set_rate(input__q input__rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3498,10 +3498,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Unlock the symbol synchronizer's loop control
 
-  **Call shape:**
+  **Call shape [`symsync_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L11024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_unlock(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_unlock(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3525,10 +3525,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Adjust internal NCO by requested frequency
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22219):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_adjust_frequency(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\symtrack_cccf_adjust_frequency(input__q input__dphi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3541,10 +3541,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Adjust internal NCO by requested phase
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22231):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_adjust_phase(_q := input__q; _phi := input__phi)
+  audio\dsp\liquid_dsp\symtrack_cccf_adjust_phase(input__q input__phi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3557,10 +3557,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create symtrack object, specifying parameters for operation
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L23267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_create(_ftype := input__ftype; _k := input__k; _m := input__m; _beta := input__beta; _ms := input__ms)
+  audio\dsp\liquid_dsp\symtrack_cccf_create(input__ftype input__k input__m input__beta input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3571,7 +3571,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
 - [`audio\dsp\symtrack_cccf_create_default`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b7992053410e7438)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `symtrack_cccf_create_default`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:7792](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7792)
 
@@ -3581,10 +3581,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy symtrack object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3597,10 +3597,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute synchronizer on single input sample
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_execute(_q := input__q; _x := input__x; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\symtrack_cccf_execute(input__q input__x input__y input__ny)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3613,10 +3613,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   execute synchronizer on input data array
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22263):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_execute_block(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\symtrack_cccf_execute_block(input__q input__x input__nx input__y input__ny)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3629,10 +3629,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack internal bandwidth
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L11035):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3645,10 +3645,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack filter excess bandwidth factor
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L11041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_beta(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3661,10 +3661,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack filter type
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L11057):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_ftype(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_ftype(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3677,10 +3677,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack samples per symbol
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L11103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_k(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_k(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3693,10 +3693,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack filter semi-length [symbols]
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L11109):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_m(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3709,10 +3709,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack modulation scheme
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L11063):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_modscheme(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_modscheme(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3725,10 +3725,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print symtrack object's parameters
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L11069):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3741,10 +3741,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset symtrack internal state
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11075):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3757,10 +3757,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set symtrack internal bandwidth
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L22207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_bandwidth(_q := input__q; _bw := input__bw)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_bandwidth(input__q input__bw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3773,10 +3773,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set symtrack equalization strategy to constant modulus (default)
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_set_eq_cm`](../../docs/core_catalog/bindings/audio.lm2#L11081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_cm(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_cm(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3789,10 +3789,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set symtrack equalization strategy to decision directed
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_set_eq_dd`](../../docs/core_catalog/bindings/audio.lm2#L11087):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_dd(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_dd(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3805,10 +3805,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Disable symtrack equalization
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_set_eq_off`](../../docs/core_catalog/bindings/audio.lm2#L11093):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_off(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_off(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3821,10 +3821,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set symtrack modulation scheme
 
-  **Call shape:**
+  **Call shape [`symtrack_cccf_set_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L22244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_modscheme(_q := input__q; _ms := input__ms)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_modscheme(input__q input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3837,7 +3837,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Adjust internal NCO by requested frequency
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_adjust_frequency`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7743](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7743) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3847,7 +3847,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Adjust internal NCO by requested phase
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_adjust_phase`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7749](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7749) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3857,7 +3857,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Create symtrack object, specifying parameters for operation
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_create`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7683](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7683) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3865,7 +3865,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
 - [`audio\dsp\symtrack_rrrf_create_default`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f190add9301b3fa2)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build; C99 f() does not establish the argument contract
+  **Call form `symtrack_rrrf_create_default`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build; C99 f() does not establish the argument contract
 
   Source: [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3875,7 +3875,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Destroy symtrack object, freeing all internal memory
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_destroy`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7704](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7704) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3885,7 +3885,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Execute synchronizer on single input sample
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_execute`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7764](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7764) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3895,7 +3895,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   execute synchronizer on input data array
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_execute_block`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7774](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7774) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3905,7 +3905,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack internal bandwidth
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_get_bandwidth`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7734](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7734) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3915,7 +3915,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack filter excess bandwidth factor
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_get_beta`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7722](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7722) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3925,7 +3925,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack filter type
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_get_ftype`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7713](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7713) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3935,7 +3935,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack samples per symbol
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_get_k`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7716](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7716) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3945,7 +3945,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack filter semi-length [symbols]
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_get_m`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7719](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7719) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3955,7 +3955,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Get symtrack modulation scheme
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_get_modscheme`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7725](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7725) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3965,7 +3965,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Print symtrack object's parameters
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_print`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7707](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7707) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3975,7 +3975,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Reset symtrack internal state
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_reset`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7710](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7710) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3985,7 +3985,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set symtrack internal bandwidth
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_set_bandwidth`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7737](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7737) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3995,7 +3995,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set symtrack equalization strategy to constant modulus (default)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_set_eq_cm`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7755](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7755) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -4005,7 +4005,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set symtrack equalization strategy to decision directed
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_set_eq_dd`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7758](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7758) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -4015,7 +4015,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Disable symtrack equalization
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_set_eq_off`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7761](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7761) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -4025,7 +4025,7 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   Set symtrack modulation scheme
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `symtrack_rrrf_set_modscheme`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:7728](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7728) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 

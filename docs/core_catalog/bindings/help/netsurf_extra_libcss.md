@@ -4,15 +4,17 @@ Pinned source version: `0.9.2`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_315cb96c839b6e83"></a>
 ## `css_add_fixed`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const css_fixed` | Parameter of the source C declaration. |
-| `y` | `const css_fixed` | Parameter of the source C declaration. |
+| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
 
 ```c
 static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
@@ -20,10 +22,10 @@ static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 
 **Native result:** `css_fixed`.
 
-**Call shape:**
+**Call shape [`css_add_fixed`](../document.lm2#L22858):**
 
 ```lm2
-document\css\libcss\css_add_fixed(x := input_x; y := input_y)
+document\css\libcss\css_add_fixed(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,9 +40,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_align_content ( const css_computed_style * style )
@@ -48,10 +50,10 @@ uint8_t css_computed_align_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_align_content`](../document.lm2#L22595):**
 
 ```lm2
-document\css\libcss\css_computed_align_content(style := input_style)
+document\css\libcss\css_computed_align_content(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,9 +68,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_align_items ( const css_computed_style * style )
@@ -76,10 +78,10 @@ uint8_t css_computed_align_items ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_align_items`](../document.lm2#L22600):**
 
 ```lm2
-document\css\libcss\css_computed_align_items(style := input_style)
+document\css\libcss\css_computed_align_items(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,9 +96,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_align_self ( const css_computed_style * style )
@@ -104,10 +106,10 @@ uint8_t css_computed_align_self ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_align_self`](../document.lm2#L22605):**
 
 ```lm2
-document\css\libcss\css_computed_align_self(style := input_style)
+document\css\libcss\css_computed_align_self(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,9 +124,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_background_attachment ( const css_computed_style * style )
@@ -132,10 +134,10 @@ uint8_t css_computed_background_attachment ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_background_attachment`](../document.lm2#L22610):**
 
 ```lm2
-document\css\libcss\css_computed_background_attachment(style := input_style)
+document\css\libcss\css_computed_background_attachment(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,10 +152,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `color` | `css_color *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `color` | `@c.css_color` | — |
 
 ```c
 uint8_t css_computed_background_color ( const css_computed_style * style , css_color * color )
@@ -161,10 +163,10 @@ uint8_t css_computed_background_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_background_color`](../document.lm2#L23407):**
 
 ```lm2
-document\css\libcss\css_computed_background_color(style := input_style; color := input_color)
+document\css\libcss\css_computed_background_color(input_style input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +181,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `url` | `lwc_string * *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `url` | `@@c.lwc_string` | — |
 
 ```c
 uint8_t css_computed_background_image ( const css_computed_style * style , lwc_string * * url )
@@ -190,10 +192,10 @@ uint8_t css_computed_background_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_background_image`](../document.lm2#L23248):**
 
 ```lm2
-document\css\libcss\css_computed_background_image(style := input_style; url := input_url)
+document\css\libcss\css_computed_background_image(input_style input_url)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,13 +210,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `hlength` | `css_fixed *` | Parameter of the source C declaration. |
-| `hunit` | `css_unit *` | Parameter of the source C declaration. |
-| `vlength` | `css_fixed *` | Parameter of the source C declaration. |
-| `vunit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `hlength` | `@c.css_fixed` | — |
+| `hunit` | `@c.css_unit` | — |
+| `vlength` | `@c.css_fixed` | — |
+| `vunit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_background_position ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )
@@ -222,10 +224,10 @@ uint8_t css_computed_background_position ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_background_position`](../document.lm2#L23284):**
 
 ```lm2
-document\css\libcss\css_computed_background_position(style := input_style; hlength := input_hlength; hunit := input_hunit; vlength := input_vlength; vunit := input_vunit)
+document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,9 +242,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_background_repeat ( const css_computed_style * style )
@@ -250,10 +252,10 @@ uint8_t css_computed_background_repeat ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_background_repeat`](../document.lm2#L22615):**
 
 ```lm2
-document\css\libcss\css_computed_background_repeat(style := input_style)
+document\css\libcss\css_computed_background_repeat(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -268,10 +270,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `color` | `css_color *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `color` | `@c.css_color` | — |
 
 ```c
 uint8_t css_computed_border_bottom_color ( const css_computed_style * style , css_color * color )
@@ -279,10 +281,10 @@ uint8_t css_computed_border_bottom_color ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_bottom_color`](../document.lm2#L23413):**
 
 ```lm2
-document\css\libcss\css_computed_border_bottom_color(style := input_style; color := input_color)
+document\css\libcss\css_computed_border_bottom_color(input_style input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -297,9 +299,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
@@ -307,10 +309,10 @@ uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_bottom_style`](../document.lm2#L22620):**
 
 ```lm2
-document\css\libcss\css_computed_border_bottom_style(style := input_style)
+document\css\libcss\css_computed_border_bottom_style(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,11 +327,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_border_bottom_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -337,10 +339,10 @@ uint8_t css_computed_border_bottom_width ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_bottom_width`](../document.lm2#L23003):**
 
 ```lm2
-document\css\libcss\css_computed_border_bottom_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -355,9 +357,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_border_collapse ( const css_computed_style * style )
@@ -365,10 +367,10 @@ uint8_t css_computed_border_collapse ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_collapse`](../document.lm2#L22625):**
 
 ```lm2
-document\css\libcss\css_computed_border_collapse(style := input_style)
+document\css\libcss\css_computed_border_collapse(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,10 +385,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `color` | `css_color *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `color` | `@c.css_color` | — |
 
 ```c
 uint8_t css_computed_border_left_color ( const css_computed_style * style , css_color * color )
@@ -394,10 +396,10 @@ uint8_t css_computed_border_left_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_left_color`](../document.lm2#L23419):**
 
 ```lm2
-document\css\libcss\css_computed_border_left_color(style := input_style; color := input_color)
+document\css\libcss\css_computed_border_left_color(input_style input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -412,9 +414,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_border_left_style ( const css_computed_style * style )
@@ -422,10 +424,10 @@ uint8_t css_computed_border_left_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_left_style`](../document.lm2#L22630):**
 
 ```lm2
-document\css\libcss\css_computed_border_left_style(style := input_style)
+document\css\libcss\css_computed_border_left_style(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,11 +442,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_border_left_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -452,10 +454,10 @@ uint8_t css_computed_border_left_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_left_width`](../document.lm2#L23010):**
 
 ```lm2
-document\css\libcss\css_computed_border_left_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,10 +472,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `color` | `css_color *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `color` | `@c.css_color` | — |
 
 ```c
 uint8_t css_computed_border_right_color ( const css_computed_style * style , css_color * color )
@@ -481,10 +483,10 @@ uint8_t css_computed_border_right_color ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_right_color`](../document.lm2#L23425):**
 
 ```lm2
-document\css\libcss\css_computed_border_right_color(style := input_style; color := input_color)
+document\css\libcss\css_computed_border_right_color(input_style input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,9 +501,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_border_right_style ( const css_computed_style * style )
@@ -509,10 +511,10 @@ uint8_t css_computed_border_right_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_right_style`](../document.lm2#L22635):**
 
 ```lm2
-document\css\libcss\css_computed_border_right_style(style := input_style)
+document\css\libcss\css_computed_border_right_style(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,11 +529,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_border_right_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -539,10 +541,10 @@ uint8_t css_computed_border_right_width ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_right_width`](../document.lm2#L23017):**
 
 ```lm2
-document\css\libcss\css_computed_border_right_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,13 +559,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `hlength` | `css_fixed *` | Parameter of the source C declaration. |
-| `hunit` | `css_unit *` | Parameter of the source C declaration. |
-| `vlength` | `css_fixed *` | Parameter of the source C declaration. |
-| `vunit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `hlength` | `@c.css_fixed` | — |
+| `hunit` | `@c.css_unit` | — |
+| `vlength` | `@c.css_fixed` | — |
+| `vunit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )
@@ -571,10 +573,10 @@ uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_spacing`](../document.lm2#L23293):**
 
 ```lm2
-document\css\libcss\css_computed_border_spacing(style := input_style; hlength := input_hlength; hunit := input_hunit; vlength := input_vlength; vunit := input_vunit)
+document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +591,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `color` | `css_color *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `color` | `@c.css_color` | — |
 
 ```c
 uint8_t css_computed_border_top_color ( const css_computed_style * style , css_color * color )
@@ -600,10 +602,10 @@ uint8_t css_computed_border_top_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_top_color`](../document.lm2#L23431):**
 
 ```lm2
-document\css\libcss\css_computed_border_top_color(style := input_style; color := input_color)
+document\css\libcss\css_computed_border_top_color(input_style input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,9 +620,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_border_top_style ( const css_computed_style * style )
@@ -628,10 +630,10 @@ uint8_t css_computed_border_top_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_top_style`](../document.lm2#L22640):**
 
 ```lm2
-document\css\libcss\css_computed_border_top_style(style := input_style)
+document\css\libcss\css_computed_border_top_style(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,11 +648,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_border_top_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -658,10 +660,10 @@ uint8_t css_computed_border_top_width ( const css_computed_style * style , css_f
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_border_top_width`](../document.lm2#L23024):**
 
 ```lm2
-document\css\libcss\css_computed_border_top_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -676,11 +678,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -688,10 +690,10 @@ uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_bottom`](../document.lm2#L23031):**
 
 ```lm2
-document\css\libcss\css_computed_bottom(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_bottom(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,9 +708,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_box_sizing ( const css_computed_style * style )
@@ -716,10 +718,10 @@ uint8_t css_computed_box_sizing ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_box_sizing`](../document.lm2#L22645):**
 
 ```lm2
-document\css\libcss\css_computed_box_sizing(style := input_style)
+document\css\libcss\css_computed_box_sizing(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -734,9 +736,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_break_after ( const css_computed_style * style )
@@ -744,10 +746,10 @@ uint8_t css_computed_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_break_after`](../document.lm2#L22650):**
 
 ```lm2
-document\css\libcss\css_computed_break_after(style := input_style)
+document\css\libcss\css_computed_break_after(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,9 +764,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_break_before ( const css_computed_style * style )
@@ -772,10 +774,10 @@ uint8_t css_computed_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_break_before`](../document.lm2#L22655):**
 
 ```lm2
-document\css\libcss\css_computed_break_before(style := input_style)
+document\css\libcss\css_computed_break_before(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,9 +792,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_break_inside ( const css_computed_style * style )
@@ -800,10 +802,10 @@ uint8_t css_computed_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_break_inside`](../document.lm2#L22660):**
 
 ```lm2
-document\css\libcss\css_computed_break_inside(style := input_style)
+document\css\libcss\css_computed_break_inside(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,9 +820,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_caption_side ( const css_computed_style * style )
@@ -828,10 +830,10 @@ uint8_t css_computed_caption_side ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_caption_side`](../document.lm2#L22665):**
 
 ```lm2
-document\css\libcss\css_computed_caption_side(style := input_style)
+document\css\libcss\css_computed_caption_side(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,9 +848,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_clear ( const css_computed_style * style )
@@ -856,10 +858,10 @@ uint8_t css_computed_clear ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_clear`](../document.lm2#L22670):**
 
 ```lm2
-document\css\libcss\css_computed_clear(style := input_style)
+document\css\libcss\css_computed_clear(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -874,10 +876,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `rect` | `css_computed_clip_rect *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `rect` | `@c.css_computed_clip_rect` | — |
 
 ```c
 uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip_rect * rect )
@@ -885,10 +887,10 @@ uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_clip`](../document.lm2#L22950):**
 
 ```lm2
-document\css\libcss\css_computed_clip(style := input_style; rect := input_rect)
+document\css\libcss\css_computed_clip(input_style input_rect)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -903,10 +905,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `color` | `css_color *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `color` | `@c.css_color` | — |
 
 ```c
 uint8_t css_computed_color ( const css_computed_style * style , css_color * color )
@@ -914,10 +916,10 @@ uint8_t css_computed_color ( const css_computed_style * style , css_color * colo
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_color`](../document.lm2#L23437):**
 
 ```lm2
-document\css\libcss\css_computed_color(style := input_style; color := input_color)
+document\css\libcss\css_computed_color(input_style input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -932,10 +934,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `column_count` | `int32_t *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `column_count` | `@c.int32_t` | — |
 
 ```c
 uint8_t css_computed_column_count ( const css_computed_style * style , int32_t * column_count )
@@ -943,10 +945,10 @@ uint8_t css_computed_column_count ( const css_computed_style * style , int32_t *
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_column_count`](../document.lm2#L23512):**
 
 ```lm2
-document\css\libcss\css_computed_column_count(style := input_style; column_count := input_column_count)
+document\css\libcss\css_computed_column_count(input_style input_column_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -961,9 +963,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_column_fill ( const css_computed_style * style )
@@ -971,10 +973,10 @@ uint8_t css_computed_column_fill ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_column_fill`](../document.lm2#L22675):**
 
 ```lm2
-document\css\libcss\css_computed_column_fill(style := input_style)
+document\css\libcss\css_computed_column_fill(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,11 +991,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1001,10 +1003,10 @@ uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_column_gap`](../document.lm2#L23038):**
 
 ```lm2
-document\css\libcss\css_computed_column_gap(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1019,10 +1021,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `color` | `css_color *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `color` | `@c.css_color` | — |
 
 ```c
 uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_color * color )
@@ -1030,10 +1032,10 @@ uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_column_rule_color`](../document.lm2#L23443):**
 
 ```lm2
-document\css\libcss\css_computed_column_rule_color(style := input_style; color := input_color)
+document\css\libcss\css_computed_column_rule_color(input_style input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1048,9 +1050,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_column_rule_style ( const css_computed_style * style )
@@ -1058,10 +1060,10 @@ uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_column_rule_style`](../document.lm2#L22680):**
 
 ```lm2
-document\css\libcss\css_computed_column_rule_style(style := input_style)
+document\css\libcss\css_computed_column_rule_style(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,11 +1078,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1088,10 +1090,10 @@ uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_column_rule_width`](../document.lm2#L23045):**
 
 ```lm2
-document\css\libcss\css_computed_column_rule_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1106,9 +1108,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_column_span ( const css_computed_style * style )
@@ -1116,10 +1118,10 @@ uint8_t css_computed_column_span ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_column_span`](../document.lm2#L22685):**
 
 ```lm2
-document\css\libcss\css_computed_column_span(style := input_style)
+document\css\libcss\css_computed_column_span(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1134,11 +1136,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1146,10 +1148,10 @@ uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_column_width`](../document.lm2#L23052):**
 
 ```lm2
-document\css\libcss\css_computed_column_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_column_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1164,10 +1166,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `content` | `const css_computed_content_item * *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `content` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_content_item_283f6986a2` | — |
 
 ```c
 uint8_t css_computed_content ( const css_computed_style * style , const css_computed_content_item * * content )
@@ -1175,10 +1177,10 @@ uint8_t css_computed_content ( const css_computed_style * style , const css_comp
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_content`](../document.lm2#L23266):**
 
 ```lm2
-document\css\libcss\css_computed_content(style := input_style; content := input_content)
+document\css\libcss\css_computed_content(input_style input_content)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1193,10 +1195,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `counters` | `const css_computed_counter * *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `counters` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85` | — |
 
 ```c
 uint8_t css_computed_counter_increment ( const css_computed_style * style , const css_computed_counter * * counters )
@@ -1204,10 +1206,10 @@ uint8_t css_computed_counter_increment ( const css_computed_style * style , cons
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_counter_increment`](../document.lm2#L23305):**
 
 ```lm2
-document\css\libcss\css_computed_counter_increment(style := input_style; counters := input_counters)
+document\css\libcss\css_computed_counter_increment(input_style input_counters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1222,10 +1224,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `counters` | `const css_computed_counter * *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `counters` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85` | — |
 
 ```c
 uint8_t css_computed_counter_reset ( const css_computed_style * style , const css_computed_counter * * counters )
@@ -1233,10 +1235,10 @@ uint8_t css_computed_counter_reset ( const css_computed_style * style , const cs
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_counter_reset`](../document.lm2#L23311):**
 
 ```lm2
-document\css\libcss\css_computed_counter_reset(style := input_style; counters := input_counters)
+document\css\libcss\css_computed_counter_reset(input_style input_counters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1251,10 +1253,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `urls` | `lwc_string * * *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `urls` | `@@@c.lwc_string` | — |
 
 ```c
 uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * * urls )
@@ -1262,10 +1264,10 @@ uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_cursor`](../document.lm2#L23345):**
 
 ```lm2
-document\css\libcss\css_computed_cursor(style := input_style; urls := input_urls)
+document\css\libcss\css_computed_cursor(input_style input_urls)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1280,9 +1282,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_direction ( const css_computed_style * style )
@@ -1290,10 +1292,10 @@ uint8_t css_computed_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_direction`](../document.lm2#L22690):**
 
 ```lm2
-document\css\libcss\css_computed_direction(style := input_style)
+document\css\libcss\css_computed_direction(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1308,10 +1310,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `root` | `bool` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `root` | `c.bool` | — |
 
 ```c
 uint8_t css_computed_display ( const css_computed_style * style , bool root )
@@ -1319,10 +1321,10 @@ uint8_t css_computed_display ( const css_computed_style * style , bool root )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_display`](../document.lm2#L23395):**
 
 ```lm2
-document\css\libcss\css_computed_display(style := input_style; root := input_root)
+document\css\libcss\css_computed_display(input_style input_root)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1337,9 +1339,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_display_static ( const css_computed_style * style )
@@ -1347,10 +1349,10 @@ uint8_t css_computed_display_static ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_display_static`](../document.lm2#L22695):**
 
 ```lm2
-document\css\libcss\css_computed_display_static(style := input_style)
+document\css\libcss\css_computed_display_static(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1365,9 +1367,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_empty_cells ( const css_computed_style * style )
@@ -1375,10 +1377,10 @@ uint8_t css_computed_empty_cells ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_empty_cells`](../document.lm2#L22700):**
 
 ```lm2
-document\css\libcss\css_computed_empty_cells(style := input_style)
+document\css\libcss\css_computed_empty_cells(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1393,10 +1395,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `fill_opacity` | `css_fixed *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `fill_opacity` | `@c.css_fixed` | — |
 
 ```c
 uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed * fill_opacity )
@@ -1404,10 +1406,10 @@ uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_fill_opacity`](../document.lm2#L23461):**
 
 ```lm2
-document\css\libcss\css_computed_fill_opacity(style := input_style; fill_opacity := input_fill_opacity)
+document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1422,11 +1424,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1434,10 +1436,10 @@ uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_flex_basis`](../document.lm2#L23059):**
 
 ```lm2
-document\css\libcss\css_computed_flex_basis(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1452,9 +1454,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_flex_direction ( const css_computed_style * style )
@@ -1462,10 +1464,10 @@ uint8_t css_computed_flex_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_flex_direction`](../document.lm2#L22705):**
 
 ```lm2
-document\css\libcss\css_computed_flex_direction(style := input_style)
+document\css\libcss\css_computed_flex_direction(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1480,10 +1482,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `number` | `css_fixed *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `number` | `@c.css_fixed` | — |
 
 ```c
 uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * number )
@@ -1491,10 +1493,10 @@ uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_flex_grow`](../document.lm2#L23472):**
 
 ```lm2
-document\css\libcss\css_computed_flex_grow(style := input_style; number := input_number)
+document\css\libcss\css_computed_flex_grow(input_style input_number)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1511,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `number` | `css_fixed *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `number` | `@c.css_fixed` | — |
 
 ```c
 uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed * number )
@@ -1520,10 +1522,10 @@ uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_flex_shrink`](../document.lm2#L23478):**
 
 ```lm2
-document\css\libcss\css_computed_flex_shrink(style := input_style; number := input_number)
+document\css\libcss\css_computed_flex_shrink(input_style input_number)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,9 +1540,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_flex_wrap ( const css_computed_style * style )
@@ -1548,10 +1550,10 @@ uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_flex_wrap`](../document.lm2#L22710):**
 
 ```lm2
-document\css\libcss\css_computed_flex_wrap(style := input_style)
+document\css\libcss\css_computed_flex_wrap(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1566,9 +1568,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_float ( const css_computed_style * style )
@@ -1576,10 +1578,10 @@ uint8_t css_computed_float ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_float`](../document.lm2#L22715):**
 
 ```lm2
-document\css\libcss\css_computed_float(style := input_style)
+document\css\libcss\css_computed_float(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1594,10 +1596,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `names` | `lwc_string * * *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `names` | `@@@c.lwc_string` | — |
 
 ```c
 uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string * * * names )
@@ -1605,10 +1607,10 @@ uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_font_family`](../document.lm2#L23323):**
 
 ```lm2
-document\css\libcss\css_computed_font_family(style := input_style; names := input_names)
+document\css\libcss\css_computed_font_family(input_style input_names)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1623,11 +1625,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1635,10 +1637,10 @@ uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_font_size`](../document.lm2#L23066):**
 
 ```lm2
-document\css\libcss\css_computed_font_size(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_font_size(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1653,9 +1655,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_font_style ( const css_computed_style * style )
@@ -1663,10 +1665,10 @@ uint8_t css_computed_font_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_font_style`](../document.lm2#L22720):**
 
 ```lm2
-document\css\libcss\css_computed_font_style(style := input_style)
+document\css\libcss\css_computed_font_style(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1681,9 +1683,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_font_variant ( const css_computed_style * style )
@@ -1691,10 +1693,10 @@ uint8_t css_computed_font_variant ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_font_variant`](../document.lm2#L22725):**
 
 ```lm2
-document\css\libcss\css_computed_font_variant(style := input_style)
+document\css\libcss\css_computed_font_variant(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1709,9 +1711,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_font_weight ( const css_computed_style * style )
@@ -1719,10 +1721,10 @@ uint8_t css_computed_font_weight ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_font_weight`](../document.lm2#L22730):**
 
 ```lm2
-document\css\libcss\css_computed_font_weight(style := input_style)
+document\css\libcss\css_computed_font_weight(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1737,13 +1739,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | [in] The computed style to use for formatting |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] The computed style to use for formatting |
 | `value` | `int` | [in] The value to format |
-| `buffer` | `char *` | [out] The buffer to recive the formatted result |
+| `buffer` | `@char` | [out] The buffer to recive the formatted result |
 | `buffer_length` | `size_t` | [in] The length of the buffer |
-| `format_length` | `size_t *` | [out] The complete length of the formatted result which may exceed buffer_length in which case the buffer data will not be complete. |
+| `format_length` | `@size_t` | [out] The complete length of the formatted result which may exceed buffer_length in which case the buffer data will not be complete. |
 
 ```c
 css_error css_computed_format_list_style ( const css_computed_style * style , int value , char * buffer , size_t buffer_length , size_t * format_length )
@@ -1755,10 +1757,10 @@ exported interface defined in select.h
 
 **Result:** CSS_OK on success and the buffer and format_length updated
 
-**Call shape:**
+**Call shape [`css_computed_format_list_style`](../document.lm2#L22989):**
 
 ```lm2
-document\css\libcss\css_computed_format_list_style(style := input_style; value := input_value; buffer := input_buffer; buffer_length := input_buffer_length; format_length := input_format_length)
+document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,11 +1773,11 @@ Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1783,10 +1785,10 @@ uint8_t css_computed_height ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_height`](../document.lm2#L23073):**
 
 ```lm2
-document\css\libcss\css_computed_height(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_height(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1801,9 +1803,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_justify_content ( const css_computed_style * style )
@@ -1811,10 +1813,10 @@ uint8_t css_computed_justify_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_justify_content`](../document.lm2#L22735):**
 
 ```lm2
-document\css\libcss\css_computed_justify_content(style := input_style)
+document\css\libcss\css_computed_justify_content(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,11 +1831,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1841,10 +1843,10 @@ uint8_t css_computed_left ( const css_computed_style * style , css_fixed * lengt
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_left`](../document.lm2#L23080):**
 
 ```lm2
-document\css\libcss\css_computed_left(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_left(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1859,11 +1861,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1873,10 +1875,10 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_letter_spacing`](../document.lm2#L23089):**
 
 ```lm2
-document\css\libcss\css_computed_letter_spacing(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1889,11 +1891,11 @@ Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1901,10 +1903,10 @@ uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_line_height`](../document.lm2#L23096):**
 
 ```lm2
-document\css\libcss\css_computed_line_height(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_line_height(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1919,10 +1921,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `url` | `lwc_string * *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `url` | `@@c.lwc_string` | — |
 
 ```c
 uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_string * * url )
@@ -1930,10 +1932,10 @@ uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_list_style_image`](../document.lm2#L23254):**
 
 ```lm2
-document\css\libcss\css_computed_list_style_image(style := input_style; url := input_url)
+document\css\libcss\css_computed_list_style_image(input_style input_url)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1948,9 +1950,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_list_style_position ( const css_computed_style * style )
@@ -1958,10 +1960,10 @@ uint8_t css_computed_list_style_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_list_style_position`](../document.lm2#L22740):**
 
 ```lm2
-document\css\libcss\css_computed_list_style_position(style := input_style)
+document\css\libcss\css_computed_list_style_position(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1976,9 +1978,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_list_style_type ( const css_computed_style * style )
@@ -1986,10 +1988,10 @@ uint8_t css_computed_list_style_type ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_list_style_type`](../document.lm2#L22745):**
 
 ```lm2
-document\css\libcss\css_computed_list_style_type(style := input_style)
+document\css\libcss\css_computed_list_style_type(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,11 +2006,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2016,10 +2018,10 @@ uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_margin_bottom`](../document.lm2#L23103):**
 
 ```lm2
-document\css\libcss\css_computed_margin_bottom(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2034,11 +2036,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2046,10 +2048,10 @@ uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_margin_left`](../document.lm2#L23110):**
 
 ```lm2
-document\css\libcss\css_computed_margin_left(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2064,11 +2066,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2076,10 +2078,10 @@ uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_margin_right`](../document.lm2#L23117):**
 
 ```lm2
-document\css\libcss\css_computed_margin_right(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2094,11 +2096,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2106,10 +2108,10 @@ uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_margin_top`](../document.lm2#L23124):**
 
 ```lm2
-document\css\libcss\css_computed_margin_top(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2124,11 +2126,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2136,10 +2138,10 @@ uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_max_height`](../document.lm2#L23131):**
 
 ```lm2
-document\css\libcss\css_computed_max_height(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_max_height(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,11 +2156,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2166,10 +2168,10 @@ uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_max_width`](../document.lm2#L23138):**
 
 ```lm2
-document\css\libcss\css_computed_max_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_max_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2184,11 +2186,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2196,10 +2198,10 @@ uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_min_height`](../document.lm2#L23145):**
 
 ```lm2
-document\css\libcss\css_computed_min_height(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_min_height(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2214,11 +2216,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2226,10 +2228,10 @@ uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_min_width`](../document.lm2#L23152):**
 
 ```lm2
-document\css\libcss\css_computed_min_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_min_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2244,10 +2246,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `opacity` | `css_fixed *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `opacity` | `@c.css_fixed` | — |
 
 ```c
 uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * opacity )
@@ -2255,10 +2257,10 @@ uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * op
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_opacity`](../document.lm2#L23489):**
 
 ```lm2
-document\css\libcss\css_computed_opacity(style := input_style; opacity := input_opacity)
+document\css\libcss\css_computed_opacity(input_style input_opacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2273,10 +2275,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `order` | `int32_t *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `order` | `@c.int32_t` | — |
 
 ```c
 uint8_t css_computed_order ( const css_computed_style * style , int32_t * order )
@@ -2284,10 +2286,10 @@ uint8_t css_computed_order ( const css_computed_style * style , int32_t * order 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_order`](../document.lm2#L23523):**
 
 ```lm2
-document\css\libcss\css_computed_order(style := input_style; order := input_order)
+document\css\libcss\css_computed_order(input_style input_order)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2302,10 +2304,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `orphans` | `int32_t *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `orphans` | `@c.int32_t` | — |
 
 ```c
 uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orphans )
@@ -2313,10 +2315,10 @@ uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orph
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_orphans`](../document.lm2#L23534):**
 
 ```lm2
-document\css\libcss\css_computed_orphans(style := input_style; orphans := input_orphans)
+document\css\libcss\css_computed_orphans(input_style input_orphans)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2331,10 +2333,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `color` | `css_color *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `color` | `@c.css_color` | — |
 
 ```c
 uint8_t css_computed_outline_color ( const css_computed_style * style , css_color * color )
@@ -2342,10 +2344,10 @@ uint8_t css_computed_outline_color ( const css_computed_style * style , css_colo
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_outline_color`](../document.lm2#L23449):**
 
 ```lm2
-document\css\libcss\css_computed_outline_color(style := input_style; color := input_color)
+document\css\libcss\css_computed_outline_color(input_style input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2360,9 +2362,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_outline_style ( const css_computed_style * style )
@@ -2370,10 +2372,10 @@ uint8_t css_computed_outline_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_outline_style`](../document.lm2#L22750):**
 
 ```lm2
-document\css\libcss\css_computed_outline_style(style := input_style)
+document\css\libcss\css_computed_outline_style(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2388,11 +2390,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2400,10 +2402,10 @@ uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_outline_width`](../document.lm2#L23159):**
 
 ```lm2
-document\css\libcss\css_computed_outline_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2418,9 +2420,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_overflow_x ( const css_computed_style * style )
@@ -2428,10 +2430,10 @@ uint8_t css_computed_overflow_x ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_overflow_x`](../document.lm2#L22755):**
 
 ```lm2
-document\css\libcss\css_computed_overflow_x(style := input_style)
+document\css\libcss\css_computed_overflow_x(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2446,9 +2448,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_overflow_y ( const css_computed_style * style )
@@ -2456,10 +2458,10 @@ uint8_t css_computed_overflow_y ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_overflow_y`](../document.lm2#L22760):**
 
 ```lm2
-document\css\libcss\css_computed_overflow_y(style := input_style)
+document\css\libcss\css_computed_overflow_y(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2474,11 +2476,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2486,10 +2488,10 @@ uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_padding_bottom`](../document.lm2#L23166):**
 
 ```lm2
-document\css\libcss\css_computed_padding_bottom(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2504,11 +2506,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2516,10 +2518,10 @@ uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_padding_left`](../document.lm2#L23173):**
 
 ```lm2
-document\css\libcss\css_computed_padding_left(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2534,11 +2536,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2546,10 +2548,10 @@ uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_padding_right`](../document.lm2#L23180):**
 
 ```lm2
-document\css\libcss\css_computed_padding_right(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2564,11 +2566,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2576,10 +2578,10 @@ uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_padding_top`](../document.lm2#L23187):**
 
 ```lm2
-document\css\libcss\css_computed_padding_top(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2594,9 +2596,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_page_break_after ( const css_computed_style * style )
@@ -2604,10 +2606,10 @@ uint8_t css_computed_page_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_page_break_after`](../document.lm2#L22765):**
 
 ```lm2
-document\css\libcss\css_computed_page_break_after(style := input_style)
+document\css\libcss\css_computed_page_break_after(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2622,9 +2624,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_page_break_before ( const css_computed_style * style )
@@ -2632,10 +2634,10 @@ uint8_t css_computed_page_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_page_break_before`](../document.lm2#L22770):**
 
 ```lm2
-document\css\libcss\css_computed_page_break_before(style := input_style)
+document\css\libcss\css_computed_page_break_before(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2650,9 +2652,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_page_break_inside ( const css_computed_style * style )
@@ -2660,10 +2662,10 @@ uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_page_break_inside`](../document.lm2#L22775):**
 
 ```lm2
-document\css\libcss\css_computed_page_break_inside(style := input_style)
+document\css\libcss\css_computed_page_break_inside(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2678,9 +2680,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_position ( const css_computed_style * style )
@@ -2688,10 +2690,10 @@ uint8_t css_computed_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_position`](../document.lm2#L22780):**
 
 ```lm2
-document\css\libcss\css_computed_position(style := input_style)
+document\css\libcss\css_computed_position(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2706,10 +2708,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `quotes` | `lwc_string * * *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `quotes` | `@@@c.lwc_string` | — |
 
 ```c
 uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * * quotes )
@@ -2717,10 +2719,10 @@ uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_quotes`](../document.lm2#L23334):**
 
 ```lm2
-document\css\libcss\css_computed_quotes(style := input_style; quotes := input_quotes)
+document\css\libcss\css_computed_quotes(input_style input_quotes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2735,11 +2737,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2747,10 +2749,10 @@ uint8_t css_computed_right ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_right`](../document.lm2#L23194):**
 
 ```lm2
-document\css\libcss\css_computed_right(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_right(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2765,11 +2767,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2777,10 +2779,10 @@ uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * le
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_row_gap`](../document.lm2#L23201):**
 
 ```lm2
-document\css\libcss\css_computed_row_gap(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2795,10 +2797,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `stroke_opacity` | `css_fixed *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `stroke_opacity` | `@c.css_fixed` | — |
 
 ```c
 uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fixed * stroke_opacity )
@@ -2806,10 +2808,10 @@ uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_stroke_opacity`](../document.lm2#L23500):**
 
 ```lm2
-document\css\libcss\css_computed_stroke_opacity(style := input_style; stroke_opacity := input_stroke_opacity)
+document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2824,12 +2826,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `const css_computed_style * restrict` | Parent style |
-| `child` | `const css_computed_style * restrict` | Child style |
-| `unit_ctx` | `const css_unit_ctx *` | Parameter of the source C declaration. |
-| `result` | `css_computed_style * * restrict` | Updated to point to new composed style Ownership passed to client. |
+| `parent` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_restrict_79c859de7b` | Parent style |
+| `child` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_restrict_79c859de7b` | Child style |
+| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | — |
+| `result` | `c.lmx_netsurf_extra_libcss_css_computed_style_restrict_5c84c69a5c` | Updated to point to new composed style Ownership passed to client. |
 
 ```c
 css_error css_computed_style_compose ( const css_computed_style * restrict parent , const css_computed_style * restrict child , const css_unit_ctx * unit_ctx , css_computed_style * * restrict result )
@@ -2841,10 +2843,10 @@ Compose two computed styles
 
 pre: `parent` is a fully composed style (thus has no inherited properties)
 
-**Call shape:**
+**Call shape [`css_computed_style_compose`](../document.lm2#L23574):**
 
 ```lm2
-document\css\libcss\css_computed_style_compose(parent := input_parent; child := input_child; unit_ctx := input_unit_ctx; result := input_result)
+document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2857,9 +2859,9 @@ Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `css_computed_style *` | Style to destroy |
+| `style` | `@c.css_computed_style` | Style to destroy |
 
 ```c
 css_error css_computed_style_destroy ( css_computed_style * style )
@@ -2869,10 +2871,10 @@ Destroy a computed style
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_computed_style_destroy`](../document.lm2#L23976):**
 
 ```lm2
-document\css\libcss\css_computed_style_destroy(style := input_style)
+document\css\libcss\css_computed_style_destroy(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2885,9 +2887,9 @@ Source: [computed.c:101](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_table_layout ( const css_computed_style * style )
@@ -2895,10 +2897,10 @@ uint8_t css_computed_table_layout ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_table_layout`](../document.lm2#L22785):**
 
 ```lm2
-document\css\libcss\css_computed_table_layout(style := input_style)
+document\css\libcss\css_computed_table_layout(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2913,9 +2915,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_text_align ( const css_computed_style * style )
@@ -2923,10 +2925,10 @@ uint8_t css_computed_text_align ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_text_align`](../document.lm2#L22790):**
 
 ```lm2
-document\css\libcss\css_computed_text_align(style := input_style)
+document\css\libcss\css_computed_text_align(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2941,9 +2943,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_text_decoration ( const css_computed_style * style )
@@ -2951,10 +2953,10 @@ uint8_t css_computed_text_decoration ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_text_decoration`](../document.lm2#L22795):**
 
 ```lm2
-document\css\libcss\css_computed_text_decoration(style := input_style)
+document\css\libcss\css_computed_text_decoration(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2969,11 +2971,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2981,10 +2983,10 @@ uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_text_indent`](../document.lm2#L23208):**
 
 ```lm2
-document\css\libcss\css_computed_text_indent(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2999,9 +3001,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_text_transform ( const css_computed_style * style )
@@ -3009,10 +3011,10 @@ uint8_t css_computed_text_transform ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_text_transform`](../document.lm2#L22800):**
 
 ```lm2
-document\css\libcss\css_computed_text_transform(style := input_style)
+document\css\libcss\css_computed_text_transform(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3027,11 +3029,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -3039,10 +3041,10 @@ uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_top`](../document.lm2#L23215):**
 
 ```lm2
-document\css\libcss\css_computed_top(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_top(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3057,9 +3059,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
@@ -3067,10 +3069,10 @@ uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_unicode_bidi`](../document.lm2#L22805):**
 
 ```lm2
-document\css\libcss\css_computed_unicode_bidi(style := input_style)
+document\css\libcss\css_computed_unicode_bidi(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3085,11 +3087,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -3097,10 +3099,10 @@ uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_vertical_align`](../document.lm2#L23222):**
 
 ```lm2
-document\css\libcss\css_computed_vertical_align(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3115,9 +3117,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_visibility ( const css_computed_style * style )
@@ -3125,10 +3127,10 @@ uint8_t css_computed_visibility ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_visibility`](../document.lm2#L22810):**
 
 ```lm2
-document\css\libcss\css_computed_visibility(style := input_style)
+document\css\libcss\css_computed_visibility(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3143,9 +3145,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_white_space ( const css_computed_style * style )
@@ -3153,10 +3155,10 @@ uint8_t css_computed_white_space ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_white_space`](../document.lm2#L22815):**
 
 ```lm2
-document\css\libcss\css_computed_white_space(style := input_style)
+document\css\libcss\css_computed_white_space(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3171,10 +3173,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `widows` | `int32_t *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `widows` | `@c.int32_t` | — |
 
 ```c
 uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widows )
@@ -3182,10 +3184,10 @@ uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widow
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_widows`](../document.lm2#L23545):**
 
 ```lm2
-document\css\libcss\css_computed_widows(style := input_style; widows := input_widows)
+document\css\libcss\css_computed_widows(input_style input_widows)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3200,11 +3202,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -3212,10 +3214,10 @@ uint8_t css_computed_width ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_width`](../document.lm2#L23229):**
 
 ```lm2
-document\css\libcss\css_computed_width(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_width(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3230,12 +3232,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | [in] A computed style. |
-| `unit_ctx` | `const css_unit_ctx *` | [in] Unit conversion context. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] A computed style. |
+| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] Unit conversion context. |
 | `available_px` | `int` | [in] The available width in pixels. |
-| `px_out` | `int *` | [out] Returns width in pixels if and only if the call returns CSS_WIDTH_SET. |
+| `px_out` | `@int` | [out] Returns width in pixels if and only if the call returns CSS_WIDTH_SET. |
 
 ```c
 uint8_t css_computed_width_px ( const css_computed_style * style , const css_unit_ctx * unit_ctx , int available_px , int * px_out )
@@ -3251,10 +3253,10 @@ width, it will return CSS_WIDTH_AUTO.
 
 This will resolve `calc()` expressions to used values.
 
-**Call shape:**
+**Call shape [`css_computed_width_px`](../document.lm2#L22968):**
 
 ```lm2
-document\css\libcss\css_computed_width_px(style := input_style; unit_ctx := input_unit_ctx; available_px := input_available_px; px_out := input_px_out)
+document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3267,11 +3269,11 @@ Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `length` | `css_fixed *` | Parameter of the source C declaration. |
-| `unit` | `css_unit *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `length` | `@c.css_fixed` | — |
+| `unit` | `@c.css_unit` | — |
 
 ```c
 uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -3279,10 +3281,10 @@ uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_word_spacing`](../document.lm2#L23236):**
 
 ```lm2
-document\css\libcss\css_computed_word_spacing(style := input_style; length := input_length; unit := input_unit)
+document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3297,9 +3299,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
 
 ```c
 uint8_t css_computed_writing_mode ( const css_computed_style * style )
@@ -3307,10 +3309,10 @@ uint8_t css_computed_writing_mode ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_writing_mode`](../document.lm2#L22820):**
 
 ```lm2
-document\css\libcss\css_computed_writing_mode(style := input_style)
+document\css\libcss\css_computed_writing_mode(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3325,10 +3327,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | Parameter of the source C declaration. |
-| `z_index` | `int32_t *` | Parameter of the source C declaration. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `z_index` | `@c.int32_t` | — |
 
 ```c
 uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_index )
@@ -3336,10 +3338,10 @@ uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_in
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`css_computed_z_index`](../document.lm2#L23556):**
 
 ```lm2
-document\css\libcss\css_computed_z_index(style := input_style; z_index := input_z_index)
+document\css\libcss\css_computed_z_index(input_style input_z_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3354,10 +3356,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const css_fixed` | Parameter of the source C declaration. |
-| `y` | `const css_fixed` | Parameter of the source C declaration. |
+| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
 
 ```c
 static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y )
@@ -3365,10 +3367,10 @@ static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y
 
 **Native result:** `css_fixed`.
 
-**Call shape:**
+**Call shape [`css_divide_fixed`](../document.lm2#L22864):**
 
 ```lm2
-document\css\libcss\css_divide_fixed(x := input_x; y := input_y)
+document\css\libcss\css_divide_fixed(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3383,9 +3385,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `css_error` | The error code to convert |
+| `error` | `c.css_error` | The error code to convert |
 
 ```c
 const char * css_error_to_string ( css_error error )
@@ -3397,10 +3399,10 @@ Convert a LibCSS error code to a string
 
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
-**Call shape:**
+**Call shape [`css_error_to_string`](../document.lm2#L22573):**
 
 ```lm2
-document\css\libcss\css_error_to_string(error := input_error)
+document\css\libcss\css_error_to_string(input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3413,9 +3415,9 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const float` | Parameter of the source C declaration. |
+| `a` | `c.lmx_netsurf_extra_libcss_readonly_float_6bd86abe1c` | — |
 
 ```c
 static inline css_fixed css_float_to_fixed ( const float a )
@@ -3423,10 +3425,10 @@ static inline css_fixed css_float_to_fixed ( const float a )
 
 **Native result:** `css_fixed`.
 
-**Call shape:**
+**Call shape [`css_float_to_fixed`](../document.lm2#L22928):**
 
 ```lm2
-document\css\libcss\css_float_to_fixed(a := input_a)
+document\css\libcss\css_float_to_fixed(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3441,10 +3443,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `const css_font_face *` | The font-face |
-| `count` | `uint32_t *` | Pointer to location to receive result |
+| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | The font-face |
+| `count` | `@c.uint32_t` | Pointer to location to receive result |
 
 ```c
 css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t * count )
@@ -3455,10 +3457,10 @@ Get the number of potential src locations for a font-face
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape:**
+**Call shape [`css_font_face_count_srcs`](../document.lm2#L23604):**
 
 ```lm2
-document\css\libcss\css_font_face_count_srcs(font_face := input_font_face; count := input_count)
+document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3471,9 +3473,9 @@ Source: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `const css_font_face *` | Parameter of the source C declaration. |
+| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | — |
 
 ```c
 uint8_t css_font_face_font_style ( const css_font_face * font_face )
@@ -3483,10 +3485,10 @@ Get the style of font for a font-face.
 
 **Result:** The style, as a css_font_style_e
 
-**Call shape:**
+**Call shape [`css_font_face_font_style`](../document.lm2#L22888):**
 
 ```lm2
-document\css\libcss\css_font_face_font_style(font_face := input_font_face)
+document\css\libcss\css_font_face_font_style(input_font_face)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3499,9 +3501,9 @@ Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `const css_font_face *` | Parameter of the source C declaration. |
+| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | — |
 
 ```c
 uint8_t css_font_face_font_weight ( const css_font_face * font_face )
@@ -3511,10 +3513,10 @@ Get the weight of font for a font-face.
 
 **Result:** The style, as a css_font_weight_e
 
-**Call shape:**
+**Call shape [`css_font_face_font_weight`](../document.lm2#L22895):**
 
 ```lm2
-document\css\libcss\css_font_face_font_weight(font_face := input_font_face)
+document\css\libcss\css_font_face_font_weight(input_font_face)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3527,10 +3529,10 @@ Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `const css_font_face *` | The font-face |
-| `font_family` | `lwc_string * *` | Parameter of the source C declaration. |
+| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | The font-face |
+| `font_family` | `@@c.lwc_string` | — |
 
 ```c
 css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_string * * font_family )
@@ -3541,10 +3543,10 @@ Get a font-face's font-family name
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape:**
+**Call shape [`css_font_face_get_font_family`](../document.lm2#L23618):**
 
 ```lm2
-document\css\libcss\css_font_face_get_font_family(font_face := input_font_face; font_family := input_font_family)
+document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3557,11 +3559,11 @@ Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `const css_font_face *` | The font-face |
-| `index` | `uint32_t` | The index for the wanted src. |
-| `src` | `const css_font_face_src * *` | Parameter of the source C declaration. |
+| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | The font-face |
+| `index` | `c.uint32_t` | The index for the wanted src. |
+| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_5db814b1de` | — |
 
 ```c
 css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t index , const css_font_face_src * * src )
@@ -3572,10 +3574,10 @@ Get a specific src location from a font-face
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape:**
+**Call shape [`css_font_face_get_src`](../document.lm2#L23590):**
 
 ```lm2
-document\css\libcss\css_font_face_get_src(font_face := input_font_face; index := input_index; src := input_src)
+document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3588,9 +3590,9 @@ Source: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const css_font_face_src *` | The font-face src |
+| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | The font-face src |
 
 ```c
 css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
@@ -3600,10 +3602,10 @@ Get the format of font for a font-face src.
 
 **Result:** The format, if specified
 
-**Call shape:**
+**Call shape [`css_font_face_src_format`](../document.lm2#L22907):**
 
 ```lm2
-document\css\libcss\css_font_face_src_format(src := input_src)
+document\css\libcss\css_font_face_src_format(input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3616,10 +3618,10 @@ Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const css_font_face_src *` | Parameter of the source C declaration. |
-| `location` | `lwc_string * *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | — |
+| `location` | `@@c.lwc_string` | — |
 
 ```c
 css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_string * * location )
@@ -3634,10 +3636,10 @@ note: The type of location (local or URL) can be gathered from
 css_font_face_src_location_type, and the format of font (if specified)
 from css_font_face_src_format.
 
-**Call shape:**
+**Call shape [`css_font_face_src_get_location`](../document.lm2#L23632):**
 
 ```lm2
-document\css\libcss\css_font_face_src_get_location(src := input_src; location := input_location)
+document\css\libcss\css_font_face_src_get_location(input_src input_location)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3650,9 +3652,9 @@ Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const css_font_face_src *` | The font-face src |
+| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | The font-face src |
 
 ```c
 css_font_face_location_type css_font_face_src_location_type ( const css_font_face_src * src )
@@ -3662,10 +3664,10 @@ Get the location type for a font-face src.
 
 **Result:** The location type
 
-**Call shape:**
+**Call shape [`css_font_face_src_location_type`](../document.lm2#L22918):**
 
 ```lm2
-document\css\libcss\css_font_face_src_location_type(src := input_src)
+document\css\libcss\css_font_face_src_location_type(input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3678,9 +3680,9 @@ Source: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const int` | Parameter of the source C declaration. |
+| `a` | `c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f` | — |
 
 ```c
 static inline css_fixed css_int_to_fixed ( const int a )
@@ -3688,10 +3690,10 @@ static inline css_fixed css_int_to_fixed ( const int a )
 
 **Native result:** `css_fixed`.
 
-**Call shape:**
+**Call shape [`css_int_to_fixed`](../document.lm2#L22938):**
 
 ```lm2
-document\css\libcss\css_int_to_fixed(a := input_a)
+document\css\libcss\css_int_to_fixed(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3706,14 +3708,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `css_select_handler *` | Selection handler vtable |
-| `action` | `css_node_data_action` | Type of node action. |
-| `pw` | `void *` | Client data |
-| `node` | `void *` | DOM node to get data from |
-| `clone_node` | `void *` | Clone node, or NULL |
-| `libcss_node_data` | `void *` | Node data (non-NULL) |
+| `handler` | `@c.css_select_handler` | Selection handler vtable |
+| `action` | `c.css_node_data_action` | Type of node action. |
+| `pw` | `@` | Client data |
+| `node` | `@` | DOM node to get data from |
+| `clone_node` | `@` | Clone node, or NULL |
+| `libcss_node_data` | `@` | Node data (non-NULL) |
 
 ```c
 css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node_data_action action , void * pw , void * node , void * clone_node , void * libcss_node_data )
@@ -3741,10 +3743,10 @@ Exported function documented in public select.h header.
 
 **Result:** CSS_OK on success, or appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_libcss_node_data_handler`](../document.lm2#L23818):**
 
 ```lm2
-document\css\libcss\css_libcss_node_data_handler(handler := input_handler; action := input_action; pw := input_pw; node := input_node; clone_node := input_clone_node; libcss_node_data := input_libcss_node_data)
+document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3757,10 +3759,10 @@ Source: [select.c:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const css_fixed` | Parameter of the source C declaration. |
-| `y` | `const css_fixed` | Parameter of the source C declaration. |
+| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
 
 ```c
 static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed y )
@@ -3768,10 +3770,10 @@ static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape:**
+**Call shape [`css_multiply_fixed`](../document.lm2#L22870):**
 
 ```lm2
-document\css\libcss\css_multiply_fixed(x := input_x; y := input_y)
+document\css\libcss\css_multiply_fixed(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3786,9 +3788,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `css_fixed` | [in] Value to be rounded. |
+| `value` | `c.css_fixed` | [in] Value to be rounded. |
 
 ```c
 static inline css_fixed css_round_fixed ( css_fixed value )
@@ -3800,10 +3802,10 @@ Values within 0.5 of F_MAX are rounded down to avoid overflow.
 
 **Result:** The value rounded to a whole number.
 
-**Call shape:**
+**Call shape [`css_round_fixed`](../document.lm2#L22585):**
 
 ```lm2
-document\css\libcss\css_round_fixed(value := input_value)
+document\css\libcss\css_round_fixed(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3816,12 +3818,12 @@ Source: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | The context to append to |
-| `sheet` | `const css_stylesheet *` | The sheet to append |
-| `origin` | `css_origin` | Origin of the sheet |
-| `media` | `const char *` | Media string for the stylesheet |
+| `ctx` | `@c.css_select_ctx` | The context to append to |
+| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | The sheet to append |
+| `origin` | `c.css_origin` | Origin of the sheet |
+| `media` | `c.lmx_netsurf_extra_libcss_readonly_char_bf6e16c899` | Media string for the stylesheet |
 
 ```c
 css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , css_origin origin , const char * media )
@@ -3831,10 +3833,10 @@ Append a stylesheet to a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L23684):**
 
 ```lm2
-document\css\libcss\css_select_ctx_append_sheet(ctx := input_ctx; sheet := input_sheet; origin := input_origin; media := input_media)
+document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3847,10 +3849,10 @@ Source: [select.c:300](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | Context to consider |
-| `count` | `uint32_t *` | Pointer to location to receive count of sheets |
+| `ctx` | `@c.css_select_ctx` | Context to consider |
+| `count` | `@c.uint32_t` | Pointer to location to receive count of sheets |
 
 ```c
 css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count )
@@ -3860,10 +3862,10 @@ Count the number of top-level sheets in a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L23796):**
 
 ```lm2
-document\css\libcss\css_select_ctx_count_sheets(ctx := input_ctx; count := input_count)
+document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3876,9 +3878,9 @@ Source: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `css_select_ctx * *` | Pointer to location to receive created context |
+| `result` | `@@c.css_select_ctx` | Pointer to location to receive created context |
 
 ```c
 css_error css_select_ctx_create ( css_select_ctx * * result )
@@ -3888,10 +3890,10 @@ Create a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`css_select_ctx_create`](../document.lm2#L24057):**
 
 ```lm2
-document\css\libcss\css_select_ctx_create(result := input_result)
+document\css\libcss\css_select_ctx_create(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3904,9 +3906,9 @@ Source: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | The context to destroy |
+| `ctx` | `@c.css_select_ctx` | The context to destroy |
 
 ```c
 css_error css_select_ctx_destroy ( css_select_ctx * ctx )
@@ -3916,10 +3918,10 @@ Destroy a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_select_ctx_destroy`](../document.lm2#L23988):**
 
 ```lm2
-document\css\libcss\css_select_ctx_destroy(ctx := input_ctx)
+document\css\libcss\css_select_ctx_destroy(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3932,11 +3934,11 @@ Source: [select.c:270](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | Context to look in |
-| `index` | `uint32_t` | Index in context to look |
-| `sheet` | `const css_stylesheet * *` | Pointer to location to receive sheet |
+| `ctx` | `@c.css_select_ctx` | Context to look in |
+| `index` | `c.uint32_t` | Index in context to look |
+| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_247197d1d1` | Pointer to location to receive sheet |
 
 ```c
 css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , const css_stylesheet * * sheet )
@@ -3946,10 +3948,10 @@ Retrieve a sheet from a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L23734):**
 
 ```lm2
-document\css\libcss\css_select_ctx_get_sheet(ctx := input_ctx; index := input_index; sheet := input_sheet)
+document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3962,13 +3964,13 @@ Source: [select.c:438](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | The context to insert into |
-| `sheet` | `const css_stylesheet *` | Sheet to insert |
-| `index` | `uint32_t` | Index in context to insert sheet |
-| `origin` | `css_origin` | Origin of the sheet |
-| `media` | `const char *` | Media string for the stylesheet |
+| `ctx` | `@c.css_select_ctx` | The context to insert into |
+| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Sheet to insert |
+| `index` | `c.uint32_t` | Index in context to insert sheet |
+| `origin` | `c.css_origin` | Origin of the sheet |
+| `media` | `c.lmx_netsurf_extra_libcss_readonly_char_bf6e16c899` | Media string for the stylesheet |
 
 ```c
 css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , uint32_t index , css_origin origin , const char * media )
@@ -3978,10 +3980,10 @@ Insert a stylesheet into a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L23704):**
 
 ```lm2
-document\css\libcss\css_select_ctx_insert_sheet(ctx := input_ctx; sheet := input_sheet; index := input_index; origin := input_origin; media := input_media)
+document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3994,10 +3996,10 @@ Source: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | The context to remove from |
-| `sheet` | `const css_stylesheet *` | Sheet to remove |
+| `ctx` | `@c.css_select_ctx` | The context to remove from |
+| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Sheet to remove |
 
 ```c
 css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet )
@@ -4007,10 +4009,10 @@ Remove a sheet from a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L23718):**
 
 ```lm2
-document\css\libcss\css_select_ctx_remove_sheet(ctx := input_ctx; sheet := input_sheet)
+document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4023,12 +4025,12 @@ Source: [select.c:387](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | Selection context (used to avoid recreating default) |
-| `handler` | `css_select_handler *` | Dispatch table of handler functions |
-| `pw` | `void *` | Client-specific private data for handler functions |
-| `style` | `css_computed_style * *` | Pointer to location to receive default style |
+| `ctx` | `@c.css_select_ctx` | Selection context (used to avoid recreating default) |
+| `handler` | `@c.css_select_handler` | Dispatch table of handler functions |
+| `pw` | `@` | Client-specific private data for handler functions |
+| `style` | `@@c.css_computed_style` | Pointer to location to receive default style |
 
 ```c
 css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler * handler , void * pw , css_computed_style * * style )
@@ -4038,10 +4040,10 @@ Get a default style, e.g. for an implied element's anonymous box
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`css_select_default_style`](../document.lm2#L23782):**
 
 ```lm2
-document\css\libcss\css_select_default_style(ctx := input_ctx; handler := input_handler; pw := input_pw; style := input_style)
+document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4054,13 +4056,13 @@ Source: [select.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | Selection context |
-| `media` | `const css_media *` | Currently active media spec |
-| `unit_ctx` | `const css_unit_ctx *` | Current unit conversion context. |
-| `font_family` | `lwc_string *` | Font family to search for |
-| `result` | `css_select_font_faces_results * *` | Pointer to location to receive result |
+| `ctx` | `@c.css_select_ctx` | Selection context |
+| `media` | `c.lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea` | Currently active media spec |
+| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | Current unit conversion context. |
+| `font_family` | `@c.lwc_string` | Font family to search for |
+| `result` | `@@c.css_select_font_faces_results` | Pointer to location to receive result |
 
 ```c
 css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media , const css_unit_ctx * unit_ctx , lwc_string * font_family , css_select_font_faces_results * * result )
@@ -4070,10 +4072,10 @@ Search a selection context for defined font faces
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`css_select_font_faces`](../document.lm2#L23666):**
 
 ```lm2
-document\css\libcss\css_select_font_faces(ctx := input_ctx; media := input_media; unit_ctx := input_unit_ctx; font_family := input_font_family; result := input_result)
+document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4086,9 +4088,9 @@ Source: [select.c:1557](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `results` | `css_select_font_faces_results *` | Result set to destroy |
+| `results` | `@c.css_select_font_faces_results` | Result set to destroy |
 
 ```c
 css_error css_select_font_faces_results_destroy ( css_select_font_faces_results * results )
@@ -4098,10 +4100,10 @@ Destroy a font-face result set
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L24000):**
 
 ```lm2
-document\css\libcss\css_select_font_faces_results_destroy(results := input_results)
+document\css\libcss\css_select_font_faces_results_destroy(input_results)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4114,9 +4116,9 @@ Source: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `results` | `css_select_results *` | Result set to destroy |
+| `results` | `@c.css_select_results` | Result set to destroy |
 
 ```c
 css_error css_select_results_destroy ( css_select_results * results )
@@ -4126,10 +4128,10 @@ Destroy a selection result set
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_select_results_destroy`](../document.lm2#L24012):**
 
 ```lm2
-document\css\libcss\css_select_results_destroy(results := input_results)
+document\css\libcss\css_select_results_destroy(input_results)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4142,16 +4144,16 @@ Source: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `css_select_ctx *` | Selection context to use |
-| `node` | `void *` | Node to select style for |
-| `unit_ctx` | `const css_unit_ctx *` | Context for length unit conversions. |
-| `media` | `const css_media *` | Currently active media specification |
-| `inline_style` | `const css_stylesheet *` | Corresponding inline style for node, or NULL |
-| `handler` | `css_select_handler *` | Dispatch table of handler functions |
-| `pw` | `void *` | Client-specific private data for handler functions |
-| `result` | `css_select_results * *` | Pointer to location to receive result set |
+| `ctx` | `@c.css_select_ctx` | Selection context to use |
+| `node` | `@` | Node to select style for |
+| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | Context for length unit conversions. |
+| `media` | `c.lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea` | Currently active media specification |
+| `inline_style` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Corresponding inline style for node, or NULL |
+| `handler` | `@c.css_select_handler` | Dispatch table of handler functions |
+| `pw` | `@` | Client-specific private data for handler functions |
+| `result` | `@@c.css_select_results` | Pointer to location to receive result set |
 
 ```c
 css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit_ctx * unit_ctx , const css_media * media , const css_stylesheet * inline_style , css_select_handler * handler , void * pw , css_select_results * * result )
@@ -4170,10 +4172,10 @@ This two-step approach to style computation is designed to allow
 the client to store the partially computed style and efficiently
 update the fully computed style for a node when layout changes.
 
-**Call shape:**
+**Call shape [`css_select_style`](../document.lm2#L23764):**
 
 ```lm2
-document\css\libcss\css_select_style(ctx := input_ctx; node := input_node; unit_ctx := input_unit_ctx; media := input_media; inline_style := input_inline_style; handler := input_handler; pw := input_pw; result := input_result)
+document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4186,10 +4188,10 @@ Source: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to append data to |
-| `data` | `const uint8_t *` | Pointer to data to append |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to append data to |
+| `data` | `c.lmx_netsurf_extra_libcss_readonly_uint8_t_c8fbfd3d5a` | Pointer to data to append |
 | `len` | `size_t` | Length, in bytes, of data to append |
 
 ```c
@@ -4200,10 +4202,10 @@ Append source data to a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_append_data`](../document.lm2#L23875):**
 
 ```lm2
-document\css\libcss\css_stylesheet_append_data(sheet := input_sheet; data := input_data; len := input_len)
+document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4216,10 +4218,10 @@ Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `const css_stylesheet_params *` | Stylesheet parameters |
-| `stylesheet` | `css_stylesheet * *` | Pointer to location to receive stylesheet |
+| `params` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_params_be3517c9ed` | Stylesheet parameters |
+| `stylesheet` | `@@c.css_stylesheet` | Pointer to location to receive stylesheet |
 
 ```c
 css_error css_stylesheet_create ( const css_stylesheet_params * params , css_stylesheet * * stylesheet )
@@ -4231,10 +4233,10 @@ Create a stylesheet
 CSS_BADPARM on bad parameters,
 CSS_NOMEM on memory exhaustion
 
-**Call shape:**
+**Call shape [`css_stylesheet_create`](../document.lm2#L23646):**
 
 ```lm2
-document\css\libcss\css_stylesheet_create(params := input_params; stylesheet := input_stylesheet)
+document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4247,9 +4249,9 @@ Source: [stylesheet.c:119](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet in question |
+| `sheet` | `@c.css_stylesheet` | The stylesheet in question |
 
 ```c
 css_error css_stylesheet_data_done ( css_stylesheet * sheet )
@@ -4261,10 +4263,10 @@ Flag that the last of a stylesheet's data has been seen
 CSS_IMPORTS_PENDING if there are imports pending,
 appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_data_done`](../document.lm2#L24038):**
 
 ```lm2
-document\css\libcss\css_stylesheet_data_done(sheet := input_sheet)
+document\css\libcss\css_stylesheet_data_done(input_sheet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4277,9 +4279,9 @@ Source: [stylesheet.c:326](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to destroy |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to destroy |
 
 ```c
 css_error css_stylesheet_destroy ( css_stylesheet * sheet )
@@ -4289,10 +4291,10 @@ Destroy a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_destroy`](../document.lm2#L24045):**
 
 ```lm2
-document\css\libcss\css_stylesheet_destroy(sheet := input_sheet)
+document\css\libcss\css_stylesheet_destroy(input_sheet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4305,10 +4307,10 @@ Source: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to consider |
-| `disabled` | `bool *` | Pointer to location to receive disabled state |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to consider |
+| `disabled` | `@c.bool` | Pointer to location to receive disabled state |
 
 ```c
 css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled )
@@ -4318,10 +4320,10 @@ Get disabled status of a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L23902):**
 
 ```lm2
-document\css\libcss\css_stylesheet_get_disabled(sheet := input_sheet; disabled := input_disabled)
+document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4334,10 +4336,10 @@ Source: [stylesheet.c:550](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to retrieve the language level of |
-| `level` | `css_language_level *` | Pointer to location to receive language level |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to retrieve the language level of |
+| `level` | `@c.css_language_level` | Pointer to location to receive language level |
 
 ```c
 css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_language_level * level )
@@ -4347,10 +4349,10 @@ Retrieve the language level of a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L23929):**
 
 ```lm2
-document\css\libcss\css_stylesheet_get_language_level(sheet := input_sheet; level := input_level)
+document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4363,10 +4365,10 @@ Source: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to retrieve the title from |
-| `title` | `const char * *` | Pointer to location to receive pointer to title |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to retrieve the title from |
+| `title` | `c.lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf` | Pointer to location to receive pointer to title |
 
 ```c
 css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * title )
@@ -4376,10 +4378,10 @@ Retrieve the title associated with a stylesheet
 
 **Result:** CSS_Ok on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_get_title`](../document.lm2#L23846):**
 
 ```lm2
-document\css\libcss\css_stylesheet_get_title(sheet := input_sheet; title := input_title)
+document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4392,10 +4394,10 @@ Source: [stylesheet.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to retrieve the URL from |
-| `url` | `const char * *` | Pointer to location to receive pointer to URL |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to retrieve the URL from |
+| `url` | `c.lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf` | Pointer to location to receive pointer to URL |
 
 ```c
 css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
@@ -4405,10 +4407,10 @@ Retrieve the URL associated with a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_get_url`](../document.lm2#L23859):**
 
 ```lm2
-document\css\libcss\css_stylesheet_get_url(sheet := input_sheet; url := input_url)
+document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4421,10 +4423,10 @@ Source: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `css_stylesheet *` | Parent stylesheet |
-| `url` | `lwc_string * *` | Pointer to object to be populated with details of URL of imported stylesheet (potentially relative) |
+| `parent` | `@c.css_stylesheet` | Parent stylesheet |
+| `url` | `@@c.lwc_string` | Pointer to object to be populated with details of URL of imported stylesheet (potentially relative) |
 
 ```c
 css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_string * * url )
@@ -4448,10 +4450,10 @@ process them as described above.
 If the client is unable to fetch an imported stylesheet, it must
 register an empty stylesheet with the parent in its place.
 
-**Call shape:**
+**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L23950):**
 
 ```lm2
-document\css\libcss\css_stylesheet_next_pending_import(parent := input_parent; url := input_url)
+document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4464,10 +4466,10 @@ Source: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to consider |
-| `allowed` | `bool *` | Parameter of the source C declaration. |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to consider |
+| `allowed` | `@c.bool` | — |
 
 ```c
 css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowed )
@@ -4477,10 +4479,10 @@ Determine whether quirky parsing was permitted on a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L23889):**
 
 ```lm2
-document\css\libcss\css_stylesheet_quirks_allowed(sheet := input_sheet; allowed := input_allowed)
+document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4493,10 +4495,10 @@ Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `css_stylesheet *` | Parent stylesheet |
-| `child` | `css_stylesheet *` | Imported sheet |
+| `parent` | `@c.css_stylesheet` | Parent stylesheet |
+| `child` | `@c.css_stylesheet` | Imported sheet |
 
 ```c
 css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesheet * child )
@@ -4510,10 +4512,10 @@ appropriate error otherwise.
 
 Ownership of the imported stylesheet is retained by the client.
 
-**Call shape:**
+**Call shape [`css_stylesheet_register_import`](../document.lm2#L24027):**
 
 ```lm2
-document\css\libcss\css_stylesheet_register_import(parent := input_parent; child := input_child)
+document\css\libcss\css_stylesheet_register_import(input_parent input_child)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4526,10 +4528,10 @@ Source: [stylesheet.c:426](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to modify |
-| `disabled` | `bool` | The new disabled state |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to modify |
+| `disabled` | `c.bool` | The new disabled state |
 
 ```c
 css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
@@ -4539,10 +4541,10 @@ Set a stylesheet's disabled state
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L23832):**
 
 ```lm2
-document\css\libcss\css_stylesheet_set_disabled(sheet := input_sheet; disabled := input_disabled)
+document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4555,10 +4557,10 @@ Source: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | Sheet to consider |
-| `size` | `size_t *` | Pointer to location to receive byte count |
+| `sheet` | `@c.css_stylesheet` | Sheet to consider |
+| `size` | `@size_t` | Pointer to location to receive byte count |
 
 ```c
 css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
@@ -4571,10 +4573,10 @@ Determine the memory-resident size of a stylesheet
 note: The returned size will not include the size of interned strings
 or imported stylesheets.
 
-**Call shape:**
+**Call shape [`css_stylesheet_size`](../document.lm2#L23964):**
 
 ```lm2
-document\css\libcss\css_stylesheet_size(sheet := input_sheet; size := input_size)
+document\css\libcss\css_stylesheet_size(input_sheet input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4587,10 +4589,10 @@ Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `css_stylesheet *` | The stylesheet to consider |
-| `quirks` | `bool *` | Pointer to location to receive quirkyness |
+| `sheet` | `@c.css_stylesheet` | The stylesheet to consider |
+| `quirks` | `@c.bool` | Pointer to location to receive quirkyness |
 
 ```c
 css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
@@ -4600,10 +4602,10 @@ Determine whether quirky parsing was used on a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L23915):**
 
 ```lm2
-document\css\libcss\css_stylesheet_used_quirks(sheet := input_sheet; quirks := input_quirks)
+document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4616,10 +4618,10 @@ Source: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const css_fixed` | Parameter of the source C declaration. |
-| `y` | `const css_fixed` | Parameter of the source C declaration. |
+| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
 
 ```c
 static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed y )
@@ -4627,10 +4629,10 @@ static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape:**
+**Call shape [`css_subtract_fixed`](../document.lm2#L22876):**
 
 ```lm2
-document\css\libcss\css_subtract_fixed(x := input_x; y := input_y)
+document\css\libcss\css_subtract_fixed(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4645,10 +4647,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `css_pixels` | `const css_fixed` | [in] Length in css pixels. |
-| `device_dpi` | `const css_fixed` | [in] Device dots per inch. |
+| `css_pixels` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length in css pixels. |
+| `device_dpi` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Device dots per inch. |
 
 ```c
 static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , const css_fixed device_dpi )
@@ -4658,10 +4660,10 @@ Convert css pixels to physical pixels.
 
 **Result:** Length in device pixels.
 
-**Call shape:**
+**Call shape [`css_unit_css2device_px`](../document.lm2#L22834):**
 
 ```lm2
-document\css\libcss\css_unit_css2device_px(css_pixels := input_css_pixels; device_dpi := input_device_dpi)
+document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4674,10 +4676,10 @@ Source: [unit.h:78](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `device_pixels` | `const css_fixed` | [in] Length in physical pixels. |
-| `device_dpi` | `const css_fixed` | [in] Device dots per inch. |
+| `device_pixels` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length in physical pixels. |
+| `device_dpi` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Device dots per inch. |
 
 ```c
 static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels , const css_fixed device_dpi )
@@ -4687,10 +4689,10 @@ Convert device pixels to css pixels.
 
 **Result:** Length in css pixels.
 
-**Call shape:**
+**Call shape [`css_unit_device2css_px`](../document.lm2#L22847):**
 
 ```lm2
-document\css\libcss\css_unit_device2css_px(device_pixels := input_device_pixels; device_dpi := input_device_dpi)
+document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4703,12 +4705,12 @@ Source: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `const css_unit_ctx *` | [in] Length unit conversion context. |
-| `length` | `const css_fixed` | [in] Length to convert. |
-| `unit` | `const css_unit` | [in] Current unit of length. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] Length unit conversion context. |
+| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length to convert. |
+| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Current unit of length. |
 
 ```c
 css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4720,10 +4722,10 @@ Exported function, documented in libcss/unit.h.
 
 **Result:** A length in points.
 
-**Call shape:**
+**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L23363):**
 
 ```lm2
-document\css\libcss\css_unit_font_size_len2pt(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4736,12 +4738,12 @@ Source: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a15
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `const css_unit_ctx *` | [in] Length unit conversion context. |
-| `length` | `const css_fixed` | [in] Length to convert. |
-| `unit` | `const css_unit` | [in] Current unit of length. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] Length unit conversion context. |
+| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length to convert. |
+| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Current unit of length. |
 
 ```c
 css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4753,10 +4755,10 @@ Exported function, documented in libcss/unit.h.
 
 **Result:** A length in CSS pixels.
 
-**Call shape:**
+**Call shape [`css_unit_len2css_px`](../document.lm2#L23373):**
 
 ```lm2
-document\css\libcss\css_unit_len2css_px(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4769,12 +4771,12 @@ Source: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a15
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `const css_computed_style *` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `const css_unit_ctx *` | [in] Length unit conversion context. |
-| `length` | `const css_fixed` | [in] Length to convert. |
-| `unit` | `const css_unit` | [in] Current unit of length. |
+| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] Length unit conversion context. |
+| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length to convert. |
+| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Current unit of length. |
 
 ```c
 css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4786,10 +4788,10 @@ Exported function, documented in libcss/unit.h.
 
 **Result:** A length in device pixels.
 
-**Call shape:**
+**Call shape [`css_unit_len2device_px`](../document.lm2#L23383):**
 
 ```lm2
-document\css\libcss\css_unit_len2device_px(style := input_style; ctx := input_ctx; length := input_length; unit := input_unit)
+document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

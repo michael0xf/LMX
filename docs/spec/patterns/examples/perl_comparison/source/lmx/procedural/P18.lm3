@@ -19,7 +19,7 @@ Example:
                 changed += 1
                 j := 0
                 while: j < length(replacement)
-                    FxSeqPush\append(out; (replacement[j] record))
+                    FxSeqPush\append(out, (replacement[j] record))
                     j += 1
                 if: length(needle) != 0
                     i += length(needle)
@@ -27,5 +27,5 @@ Example:
             ---
             if: i = length(text)
                 return: (out; changed)
-            FxSeqPush\append(out; (text[i] record))
+            FxSeqPush\append(out, (text[i] record))
             i += 1

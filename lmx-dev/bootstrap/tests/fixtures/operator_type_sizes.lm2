@@ -14,7 +14,7 @@ probe:
         [sys\offsetof(KernelLinkFields next)]char: prefix
         probe\Seen\sizes := length(link) = sizeof(KernelLinkFields) && length(words) = 2 && length(text) = sizeof(("abc"))
         probe\Seen\alignments := length(word) = sys\alignof: @
-        probe\Seen\offsets := length(prefix) = sys\offsetof(KernelLinkFields; next)
+        probe\Seen\offsets := length(prefix) = sys\offsetof(KernelLinkFields next)
         int: x 1
         size_t: counted sizeof: x++
         size_t: assigned sizeof(x := 3)

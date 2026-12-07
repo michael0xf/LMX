@@ -12,7 +12,7 @@ A synchronous example with two fixed components and two events. The event unique
 
 ## LMX architecture
 
-In Python, Room passes its notify to two components as a callback. In LMX, control and fan are nested in Room and access the lexically visible notify. The components do not name each other. Their methods change their own stored flags through node\; node here denotes the component's lexical space. Only the mediator contains the rules for mutual field changes. `(merge(@Room; ()))` creates an independent set of components: `merge` maintains a shared copy map and redirects internal lexical relationships, while the explicit group collects one Structure for `room`. [Field streams and grouping][S]
+In Python, Room passes its notify to two components as a callback. In LMX, control and fan are nested in Room and access the lexically visible notify. The components do not name each other. Their methods change their own stored flags through node\; node here denotes the component's lexical space. Only the mediator contains the rules for mutual field changes. `(merge(@Room, ()))` creates an independent set of components: `merge` maintains a shared copy map and redirects internal lexical relationships, while the explicit group collects one Structure for `room`. [Field streams and grouping][S]
 
 The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
 
@@ -61,7 +61,7 @@ Room:
 Demo:
     return: int
     run:
-        @: room (merge(@Room; ()))
+        @: room (merge(@Room, ()))
         room\control\toggle()
         int: first room\fan\running
         room\fan\stop()

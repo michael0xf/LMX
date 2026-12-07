@@ -1,0 +1,23 @@
+Audio:
+    int: level
+    @: output
+    return: int
+    radio:
+        return: level * 2
+    speaker:
+        return: level * 3
+    basic:
+        return: output(level)
+    boost:
+        level += 1
+        return: output(level)
+    demo:
+        @: control @basic
+        @: output @radio
+        int: total control(2 output)
+        output := @speaker
+        total += control(2 output)
+        control := @boost
+        total += control(2 output)
+        output := @radio
+        return: total + control(2 output)

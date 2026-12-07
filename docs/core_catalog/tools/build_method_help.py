@@ -16,6 +16,7 @@ from pathlib import Path
 import tempfile
 
 import method_help
+import argument_help
 
 
 REPORT = "bindings/verification/help_translations.json"
@@ -27,9 +28,9 @@ def digest(content):
 
 
 def json_bytes(value, *, pretty=False):
-    options = {"ensure_ascii": False}
+    options = {"ensure_ascii": False, "sort_keys": True}
     if pretty:
-        options.update(indent=2, sort_keys=True)
+        options.update(indent=2)
     else:
         options.update(separators=(",", ":"))
     text = json.dumps(value, **options)
@@ -42,7 +43,9 @@ def semantic_digest(value):
 
 
 def prepared_outputs(root):
-    """Validate all inputs and English invariance before preparing any writes."""
+    """Validate retained contracts before rendering either language edition."""
+    from build_adapter_drafts import source_locations
+
     root = Path(root).resolve()
     project = root.parents[1]
     paths = {
@@ -51,14 +54,37 @@ def prepared_outputs(root):
         "project:third_party/lmx_c99_compact/SOURCES.json": project / "third_party/lmx_c99_compact/SOURCES.json",
         "tools/method_help.py": Path(method_help.__file__).resolve(),
         "tools/build_method_help.py": Path(__file__).resolve(),
+        "tools/build_adapter_drafts.py": Path(__file__).with_name("build_adapter_drafts.py").resolve(),
+        "tools/argument_help.py": Path(argument_help.__file__).resolve(),
     }
+    supplement_name = argument_help.SUPPLEMENT.as_posix()
+    if (root / argument_help.SUPPLEMENT).is_file():
+        paths[supplement_name] = root / argument_help.SUPPLEMENT
     inputs = {name: path.read_bytes() for name, path in paths.items()}
     binding_bytes = (root / INDEX).read_bytes()
     binding = json.loads(gzip.decompress(binding_bytes))
     help_index = json.loads(gzip.decompress(inputs["bindings/help/index.json.gz"]))
     components = {row["id"]: row for row in json.loads(
         inputs["project:third_party/lmx_c99_compact/SOURCES.json"])["components"]}
-    records = help_index["entries"]
+    records = method_help.enrich_binding_contracts(help_index["entries"], binding)
+    supplement = (json.loads(gzip.decompress(inputs[supplement_name])) if supplement_name in inputs else
+                  {"format": argument_help.FORMAT, "sources": {}, "entries": {}})
+    records = argument_help.enrich_argument_meanings(records, supplement)
+    previous_files = binding["generated_files"]
+    locations = {}
+    for record in records.values():
+        if not record["available"]:
+            continue
+        location = record["adapter_source"]
+        name = location["path"]
+        if name not in locations:
+            paths[name] = root / name
+            inputs[name] = paths[name].read_bytes()
+            if previous_files.get(name) != digest(inputs[name]):
+                raise ValueError("Native adapter differs from its recorded hash: " + name)
+            locations[name] = source_locations(inputs[name].decode("utf-8"))
+        if locations[name].get(location["body_path"]) != location["line"]:
+            raise ValueError("Binding index does not locate the first adapter body: " + record["id"])
     used_components = {record["component"] for record in records.values()}
     if missing := used_components - components.keys():
         raise ValueError("Method-help components missing from SOURCES.json: " + ", ".join(sorted(missing)))
@@ -77,42 +103,45 @@ def prepared_outputs(root):
              method_help.render_help_pages(records, components, translations=translations).items()}
     hashes = {name: digest(content) for name, content in pages.items()}
     english = {name: value for name, value in hashes.items() if not name.endswith(".ru.md")}
-    previous_files = binding["generated_files"]
-    changed_english = [name for name, value in english.items() if previous_files.get(name) != value]
-    if changed_english:
-        raise ValueError("English method help differs from its recorded generation; "
-                         "reconcile the retained index before translating:\n  " + "\n  ".join(changed_english[:20]))
-    projected = dict(binding, generated_files=dict(previous_files, **hashes))
+    generated_hashes = dict(hashes, **{
+        "bindings/help/index.json.gz": digest(inputs["bindings/help/index.json.gz"]),
+    })
+    projected = dict(binding, generated_files=dict(previous_files, **generated_hashes))
     index_bytes = gzip.compress(json_bytes(projected), mtime=0)
     outputs = dict(pages, **{INDEX: index_bytes})
     preserved_index = {key: value for key, value in binding.items() if key != "generated_files"}
-    preserved_files = {name: value for name, value in previous_files.items() if name not in hashes}
+    preserved_files = {name: value for name, value in previous_files.items() if name not in generated_hashes}
     native_report = root / "bindings/verification/generation.json"
     native_bytes = native_report.read_bytes() if native_report.is_file() else None
     report = {
-        "format": "lmx.method-help-translations-report.v1",
-        "status": "HELP_OUTPUTS_MATCH_RETAINED_INDEX",
+        "format": "lmx.method-help-translations-report.v2",
+        "status": "HELP_OUTPUTS_MATCH_RETAINED_INPUTS",
         "languages": ["en", "ru"],
-        "inputs": {name: digest(content) for name, content in inputs.items()},
+        "inputs": {**{name: digest(content) for name, content in inputs.items()},
+                   "bindings/index.json.gz:contracts": semantic_digest(preserved_index)},
         "coverage": {
             "components": len(used_components), "methods": len(records),
             "pages": {"en": len(english), "ru": len(pages) - len(english)},
             "required_source_texts": len(required),
             "translated_source_texts": len(required),
             "unused_catalogue_entries": len(translations.translations.keys() - required),
+            "arguments_with_local_russian_meaning": sum(bool(argument.get("description_ru"))
+                for record in records.values() for argument in record["arguments"]),
         },
-        "english_invariance": {
-            "status": "MATCHES_PREVIOUS_GENERATED_HASHES",
-            "baseline": "bindings/index.json.gz:generated_files",
-            "pages": len(english),
+        "bilingual_generation": {
+            "status": "RENDERED_FROM_RETAINED_HELP_AND_BINDING_CONTRACTS",
+            "pages": len(pages),
+            "argument_types": "EXACT_NATIVE_ADAPTER_DATA",
+            "adapter_links": "FIRST_BODY_DECLARATION",
         },
         "preserved": {
             "bindings_index_except_generated_files_sha256": semantic_digest(preserved_index),
-            "generated_hashes_except_help_markdown_sha256": semantic_digest(preserved_files),
+            "generated_hashes_except_help_markdown_and_index_sha256": semantic_digest(preserved_files),
             "native_generation_report_sha256": digest(native_bytes) if native_bytes is not None else None,
         },
         "scope": {
             "header_extraction": "NOT_RUN", "adapter_sources": "UNCHANGED",
+            "retained_help_index": "UNCHANGED_INPUT",
             "native_generation_report": "UNCHANGED", "native_compilation": "NOT_RUN",
             "runtime": "NOT_RUN",
         },
@@ -173,7 +202,7 @@ def main():
         parser.exit(1, str(error) + "\n")
     coverage = report["coverage"]
     print(f"PASS: {coverage['methods']} methods, {coverage['components']} components, "
-          f"{sum(coverage['pages'].values())} English/Russian pages; English hashes unchanged")
+          f"{sum(coverage['pages'].values())} English/Russian pages; exact adapter DATA and body links")
     if args.generate:
         print(f"Updated {changed} help/index/report files; no header scan, adapter regeneration or native execution")
 

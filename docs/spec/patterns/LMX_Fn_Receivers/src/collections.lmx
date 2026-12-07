@@ -15,14 +15,14 @@ FxMap:
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
-        @: result FxSeqAllocate\make([]@; count)
+        @: result FxSeqAllocate\make([]@, count)
         if: count = 0
             return: result
         @: callback transform
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            result[i] := FxApply\apply(callback; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems i)
+            result[i] := FxApply\apply(callback, FxOne\make(item))
             i += 1
         return: result
 
@@ -35,22 +35,22 @@ FxFilter:
         @: sourceItems items
         @: info FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
-        @: result FxSeqAllocate\make(info\arrayType; count)
+        @: result FxSeqAllocate\make(info\arrayType count)
         int: used 0
         if: count = 0
             return: result
         @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            @: flagRecord FxApply\apply(callback; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems i)
+            @: flagRecord FxApply\apply(callback, FxOne\make(item))
             # Keep filter's established ordinary int-result admission channel.
             int: flag \flagRecord
             if: flag != 0
-                FxKernel\arrayWrite(target := result; index := used; value := item)
+                FxKernel\arrayWrite(target := result, index := used, value := item)
                 used += 1
             i += 1
-        sys\resize(result; used)
+        sys\resize(result used)
         return: result
 
 FxFold:
@@ -69,8 +69,8 @@ FxFold:
         @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems i)
+            accumulator := FxApply\apply(callback, FxTwo\make(accumulator item))
             i += 1
         return: accumulator
 
@@ -89,12 +89,12 @@ FxZip:
         int: count length(first)
         if: length(second) < count
             count := length(second)
-        @: result FxSeqAllocate\make([]@; count)
+        @: result FxSeqAllocate\make([]@, count)
         int: i 0
         while: i < count
             @: pair (@: first 0; @: second 0)
-            pair\first := FxSeqRead\read(first; i)
-            pair\second := FxSeqRead\read(second; i)
+            pair\first := FxSeqRead\read(first i)
+            pair\second := FxSeqRead\read(second i)
             result[i] := pair
             i += 1
         return: result
@@ -113,15 +113,15 @@ FxZipWith:
         int: count length(leftItems)
         if: length(rightItems) < count
             count := length(rightItems)
-        @: result FxSeqAllocate\make([]@; count)
+        @: result FxSeqAllocate\make([]@, count)
         if: count = 0
             return: result
         @: callback combine
         int: i 0
         while: i < count
-            @: leftValue FxSeqRead\read(leftItems; i)
-            @: rightValue FxSeqRead\read(rightItems; i)
-            result[i] := FxApply\apply(callback; FxTwo\make(leftValue; rightValue))
+            @: leftValue FxSeqRead\read(leftItems i)
+            @: rightValue FxSeqRead\read(rightItems i)
+            result[i] := FxApply\apply(callback, FxTwo\make(leftValue rightValue))
             i += 1
         return: result
 
@@ -135,10 +135,10 @@ FxScan:
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
-        @: result FxSeqAllocate\make([]@; 0)
+        @: result FxSeqAllocate\make([]@, 0)
         @: info FxSeqInfo\get(result)
-        int: total FxSeqSize\sum(count; 1; info\maxLength)
-        sys\resize(result; total)
+        int: total FxSeqSize\sum(count 1 info\maxLength)
+        sys\resize(result total)
         @: accumulator seed
         result[0] := accumulator
         if: count = 0
@@ -146,8 +146,8 @@ FxScan:
         @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems i)
+            accumulator := FxApply\apply(callback, FxTwo\make(accumulator item))
             result[i + 1] := accumulator
             i += 1
         return: result
@@ -161,14 +161,14 @@ FxTraverse:
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
-        @: result FxSeqAllocate\make([]@; count)
+        @: result FxSeqAllocate\make([]@, count)
         if: count = 0
             return: FxSome\some(value := result)
         @: callback next
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            @: record FxApply\apply(callback; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems i)
+            @: record FxApply\apply(callback, FxOne\make(item))
             @FxMaybe: answer record
             if: answer\present = 0
                 return: answer
@@ -185,29 +185,29 @@ FxTranspose:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceSize
         FxSeqInfo\get(rows)
         int: height length(rows)
-        @: result FxSeqAllocate\make([]@; 0)
+        @: result FxSeqAllocate\make([]@, 0)
         if: height = 0
             return: result
-        @: first FxSeqRead\read(rows; 0)
+        @: first FxSeqRead\read(rows 0)
         FxSeqInfo\get(first)
         int: width length(first)
         int: i 0
         while: i < height
-            @: row FxSeqRead\read(rows; i)
+            @: row FxSeqRead\read(rows i)
             FxSeqInfo\get(row)
             if: length(row) != width
                 throw: FxShape()
             i += 1
         @: resultInfo FxSeqInfo\get(result)
-        FxSeqSize\sum(0; width; resultInfo\maxLength)
-        sys\resize(result; width)
+        FxSeqSize\sum(0 width resultInfo\maxLength)
+        sys\resize(result width)
         int: j 0
         while: j < width
-            @: column FxSeqAllocate\make([]@; height)
+            @: column FxSeqAllocate\make([]@, height)
             i := 0
             while: i < height
-                @: row FxSeqRead\read(rows; i)
-                column[i] := FxSeqRead\read(row; j)
+                @: row FxSeqRead\read(rows i)
+                column[i] := FxSeqRead\read(row j)
                 i += 1
             result[j] := column
             j += 1
@@ -227,7 +227,7 @@ FxGroupBy:
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
-        @: result FxSeqAllocate\make([]@; 0)
+        @: result FxSeqAllocate\make([]@, 0)
         if: count = 0
             return: result
         @: projectKey keyOf
@@ -236,13 +236,13 @@ FxGroupBy:
             equalKey := sameKey
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            @: key FxProjectValue\get(item; projectKey)
+            @: item FxSeqRead\read(sourceItems i)
+            @: key FxProjectValue\get(item projectKey)
             @: group 0
             int: j 0
             while: j < length(result)
                 @FxGroup: candidate result[j]
-                int: flag FxValueSame\test(candidate\key; key; equalKey)
+                int: flag FxValueSame\test(candidate\key key equalKey)
                 if: flag != 0
                     group := candidate
                     break
@@ -251,8 +251,8 @@ FxGroupBy:
                 @: freshGroup (@: key 0; @: items 0)
                 group := freshGroup
                 group\key := key
-                group\items := FxSeqAllocate\make([]@; 0)
-                FxSeqPush\append(result; group)
-            FxSeqPush\append(group\items; item)
+                group\items := FxSeqAllocate\make([]@, 0)
+                FxSeqPush\append(result group)
+            FxSeqPush\append(group\items item)
             i += 1
         return: result

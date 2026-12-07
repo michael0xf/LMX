@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96313) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-catalogs"></a>
 ## Каталоги и внешние ресурсы
@@ -24,16 +24,16 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `catal`, `pubID`, `sysID`, `catalogs`, `filename`, `URI`, `type`, `orig` | Каталог и запись сопоставления: исходный идентификатор и заменяющий URI. Prefer/allow управляют выбором и разрешёнными источниками каталогов. |
 
-- [`document\xml\xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L100782)
+- [`document\xml\xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L100786)
 
   Добавьте запись в каталог, она может перезаписать существующие, но разные записи.
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L100786):**
 
   ```lm2
-  document\xml\libxml2\xmlACatalogAdd(catal := input_catal; type := input_type; orig := input_orig; replace := input_replace)
+  document\xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -42,14 +42,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_89339c5fffdbdea8).
 
-- [`document\xml\xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L100795)
+- [`document\xml\xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L100799)
 
   Дамп данного каталога в данный файл.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L100799):**
 
   ```lm2
-  document\xml\libxml2\xmlACatalogDump(catal := input_catal; out := input_out)
+  document\xml\libxml2\xmlACatalogDump(input_catal input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -58,16 +58,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a291925821a19bd7).
 
-- [`document\xml\xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L100748)
+- [`document\xml\xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L100752)
 
   Удалить запись из каталога
 
   **Результат:** количество удаленных записей в случае успеха, в противном случае -1
 
-  **Форма вызова:**
+  **Форма вызова [`xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L100752):**
 
   ```lm2
-  document\xml\libxml2\xmlACatalogRemove(catal := input_catal; value := input_value)
+  document\xml\libxml2\xmlACatalogRemove(input_catal input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,16 +76,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2186d97afb4a6ad).
 
-- [`document\xml\xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L100764)
+- [`document\xml\xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L100768)
 
   Выполните полный поиск разрешения внешнего идентификатора.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L100768):**
 
   ```lm2
-  document\xml\libxml2\xmlACatalogResolve(catal := input_catal; pubID := input_pubID; sysID := input_sysID)
+  document\xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,16 +94,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6093bc361447d843).
 
-- [`document\xml\xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L100722)
+- [`document\xml\xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L100726)
 
   Попробуйте найти локальную ссылку каталога, связанную с общедоступным ID в этом каталоге.
 
   **Результат:** локальный ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L100726):**
 
   ```lm2
-  document\xml\libxml2\xmlACatalogResolvePublic(catal := input_catal; pubID := input_pubID)
+  document\xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,16 +112,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ce7ddaa55eb2fcf).
 
-- [`document\xml\xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L100735)
+- [`document\xml\xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L100739)
 
   Попробуйте найти ресурс каталога для системы ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L100739):**
 
   ```lm2
-  document\xml\libxml2\xmlACatalogResolveSystem(catal := input_catal; sysID := input_sysID)
+  document\xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -130,16 +130,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b22186e1071b20e7).
 
-- [`document\xml\xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L100709)
+- [`document\xml\xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L100713)
 
   Выполните полный поиск разрешения URI.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L100713):**
 
   ```lm2
-  document\xml\libxml2\xmlACatalogResolveURI(catal := input_catal; URI := input_URI)
+  document\xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -148,16 +148,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ffaa5a3de6188426).
 
-- [`document\xml\xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L97030)
+- [`document\xml\xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L97034)
 
   Добавьте запись в каталог, она может перезаписать существующие, но разные записи. Если вызывается перед любой другой процедурой каталогизации, позволяет переопределить общий каталог по умолчанию, установленный #xmlInitializeCatalog;
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L97034):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogAdd(type := input_type; orig := input_orig; replace := input_replace)
+  document\xml\libxml2\xmlCatalogAdd(input_type input_orig input_replace)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,16 +166,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ee7074fe1f03c41).
 
-- [`document\xml\xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L99572)
+- [`document\xml\xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L99576)
 
   Добавить новую запись в список каталога
 
   **Результат:** обновленный список
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L99576):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogAddLocal(catalogs := input_catalogs; URL := input_URL)
+  document\xml\libxml2\xmlCatalogAddLocal(input_catalogs input_URL)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,11 +184,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0751473ea7883196).
 
-- [`document\xml\xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L106579)
+- [`document\xml\xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L106583)
 
   Освободите всю memory, связанную с каталогами.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L106583):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogCleanup()
@@ -200,13 +200,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff09a2c23b6b00d8).
 
-- [`document\xml\xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L106259)
+- [`document\xml\xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L106263)
 
   Преобразуйте все записи каталога SGML в записи XML.
 
   **Результат:** количество записей, преобразованных в случае успеха, -1 в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L106263):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogConvert()
@@ -218,14 +218,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e6ec5a301f6defcf).
 
-- [`document\xml\xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L106837)
+- [`document\xml\xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L106841)
 
   Сохраните все содержимое глобального каталога в указанный файл.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L106841):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogDump(out := input_out)
+  document\xml\libxml2\xmlCatalogDump(input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,13 +234,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fb9dcf17c60ded8).
 
-- [`document\xml\xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L106441)
+- [`document\xml\xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L106445)
 
   Дамп всего содержимого глобального каталога как xmlDoc. Эта function предназначена только для целей тестирования/отладки.
 
   **Результат:** Каталог как xmlDoc или NULL, в случае неудачи он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L106445):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogDumpDoc()
@@ -252,14 +252,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_446a23928b7a74e5).
 
-- [`document\xml\xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L106649)
+- [`document\xml\xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L106653)
 
   Строго минимальные интерфейсы для каталогов отдельных документов, используемых анализатором.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L106653):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogFreeLocal(catalogs := input_catalogs)
+  document\xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,13 +268,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d27a69df2917383).
 
-- [`document\xml\xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L106431)
+- [`document\xml\xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L106435)
 
   Используется для получения предпочтений пользователя относительно к каким каталогам следует принимать
 
   **Результат:** текущее значение xmlCatalogAllow
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L106435):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogGetDefaults()
@@ -286,16 +286,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b2e2321241bf0809).
 
-- [`document\xml\xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L96857)
+- [`document\xml\xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L96861)
 
   Попробуйте найти ссылку на каталог, связанную с общедоступным ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L96861):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogGetPublic(pubID := input_pubID)
+  document\xml\libxml2\xmlCatalogGetPublic(input_pubID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -304,16 +304,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5984e74a3143a625).
 
-- [`document\xml\xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L96990)
+- [`document\xml\xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L96994)
 
   устаревшие интерфейсы
 
   **Результат:** ресурс, если он найден, или NULL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L96994):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogGetSystem(sysID := input_sysID)
+  document\xml\libxml2\xmlCatalogGetSystem(input_sysID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -322,16 +322,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9b5903ca30ba19ea).
 
-- [`document\xml\xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L107010)
+- [`document\xml\xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L107014)
 
   Проверьте, каталог пуст
 
   **Результат:** 1, если каталог пуст, 0, если нет, amd -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L107014):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogIsEmpty(catal := input_catal)
+  document\xml\libxml2\xmlCatalogIsEmpty(input_catal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -340,16 +340,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7ae570e58ffe3839).
 
-- [`document\xml\xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L99369)
+- [`document\xml\xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L99373)
 
   Выполните полный поиск разрешения внешнего идентификатора, используя список частного каталога документа.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L99373):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogLocalResolve(catalogs := input_catalogs; pubID := input_pubID; sysID := input_sysID)
+  document\xml\libxml2\xmlCatalogLocalResolve(input_catalogs input_pubID input_sysID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,16 +358,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e91805d5395923f4).
 
-- [`document\xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L99559)
+- [`document\xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L99563)
 
   Выполните полный поиск разрешения URI, используя список частного каталога документа.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L99563):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogLocalResolveURI(catalogs := input_catalogs; URI := input_URI)
+  document\xml\libxml2\xmlCatalogLocalResolveURI(input_catalogs input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,16 +376,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_165c3fdaf22992d1).
 
-- [`document\xml\xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L97085)
+- [`document\xml\xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L97089)
 
   Удалить запись из каталога
 
   **Результат:** количество удаленных записей в случае успеха, в противном случае -1
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L97089):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogRemove(value := input_value)
+  document\xml\libxml2\xmlCatalogRemove(input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,16 +394,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1d399b087a8b1892).
 
-- [`document\xml\xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L96846)
+- [`document\xml\xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L96850)
 
   Выполните полный поиск разрешения внешнего идентификатора.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L96850):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogResolve(pubID := input_pubID; sysID := input_sysID)
+  document\xml\libxml2\xmlCatalogResolve(input_pubID input_sysID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -412,16 +412,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8dd20d3e65733f2d).
 
-- [`document\xml\xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L96868)
+- [`document\xml\xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L96872)
 
   Попробуйте найти ссылку на каталог, связанную с общедоступным ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L96872):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogResolvePublic(pubID := input_pubID)
+  document\xml\libxml2\xmlCatalogResolvePublic(input_pubID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -430,16 +430,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_04695c0c4711e518).
 
-- [`document\xml\xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L97001)
+- [`document\xml\xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L97005)
 
   Попробуйте найти ресурс каталога для системы ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L97005):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogResolveSystem(sysID := input_sysID)
+  document\xml\libxml2\xmlCatalogResolveSystem(input_sysID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,16 +448,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_938a52faaa1a5527).
 
-- [`document\xml\xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L96664)
+- [`document\xml\xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L96668)
 
   Выполните полный поиск разрешения URI.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L96668):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogResolveURI(URI := input_URI)
+  document\xml\libxml2\xmlCatalogResolveURI(input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,16 +466,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e61c7ccbb16b9419).
 
-- [`document\xml\xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L97488)
+- [`document\xml\xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L97492)
 
   Настройки предпочтений.
 
   **Результат:** предыдущее значение уровня отладки каталога
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L97492):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogSetDebug(level := input_level)
+  document\xml\libxml2\xmlCatalogSetDebug(input_level)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,16 +484,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fafced785fc0b10a).
 
-- [`document\xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L97302)
+- [`document\xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L97306)
 
   Позволяет установить предпочтение между общедоступным и системным для удаления в разрешении каталога XML. Ср. раздел 4.1.1  спецификации. Допустимые значения: XML_CATA_PREFER_PUBLIC или XML_CATA_PREFER_SYSTEM.
 
   **Результат:** предыдущее значение настройки по умолчанию для делегирования
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L97306):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogSetDefaultPrefer(prefer := input_prefer)
+  document\xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -502,14 +502,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f1fe395804babca).
 
-- [`document\xml\xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L97289)
+- [`document\xml\xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L97293)
 
   Используется для установки предпочтений пользователя относительно к каким каталогам следует принимать
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L97293):**
 
   ```lm2
-  document\xml\libxml2\xmlCatalogSetDefaults(allow := input_allow)
+  document\xml\libxml2\xmlCatalogSetDefaults(input_allow)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -518,16 +518,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9f245c9379398ff8).
 
-- [`document\xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L107017)
+- [`document\xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L107021)
 
   Преобразуйте все записи каталога SGML в записи XML.
 
   **Результат:** количество записей, преобразованных в случае успеха, -1 в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L107021):**
 
   ```lm2
-  document\xml\libxml2\xmlConvertSGMLCatalog(catal := input_catal)
+  document\xml\libxml2\xmlConvertSGMLCatalog(input_catal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,14 +536,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbd45aa7d8e4695e).
 
-- [`document\xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108151)
+- [`document\xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108155)
 
   **Результат:** местные каталоги.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108155):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetCatalogs(ctxt := input_ctxt)
+  document\xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,14 +552,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5920d2834aa6f6f4).
 
-- [`document\xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L103659)
+- [`document\xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L103663)
 
   Установите локальные каталоги.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L103663):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetCatalogs(ctxt := input_ctxt; catalogs := input_catalogs)
+  document\xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -568,14 +568,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1affcae3b4b1add4).
 
-- [`document\xml\xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L107027)
+- [`document\xml\xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L107031)
 
   Освободить memory, выделенную для каталога
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L107031):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeCatalog(catal := input_catal)
+  document\xml\libxml2\xmlFreeCatalog(input_catal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -584,11 +584,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5fde0302a428e77f).
 
-- [`document\xml\xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L106609)
+- [`document\xml\xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L106613)
 
   Глобальные операции.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L106613):**
 
   ```lm2
   document\xml\libxml2\xmlInitializeCatalog()
@@ -600,16 +600,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_004e3a0f8c120c85).
 
-- [`document\xml\xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L96407)
+- [`document\xml\xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L96411)
 
   Загрузите каталог и постройте связанные structure данных. Это может быть либо каталог XML, либо каталог SGML. Он будет повторяться в SGML CATALOG entries. С другой стороны, каталоги XML не обрабатываются рекурсивно.
 
   **Результат:** каталог разобран или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L96411):**
 
   ```lm2
-  document\xml\libxml2\xmlLoadACatalog(filename := input_filename)
+  document\xml\libxml2\xmlLoadACatalog(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,16 +618,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad1d31b887bd4559).
 
-- [`document\xml\xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L96455)
+- [`document\xml\xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L96459)
 
   Загрузите каталог и сделайте его определения эффективными для loader внешних объектов по умолчанию. Это будет повторяться в SGML CATALOG entries. эта function не является thread-safe, инициализацию каталога желательно выполнять один раз при запуске
 
   **Результат:** 0 в случае успеха -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L96459):**
 
   ```lm2
-  document\xml\libxml2\xmlLoadCatalog(filename := input_filename)
+  document\xml\libxml2\xmlLoadCatalog(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,14 +636,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_79949bad6fcf4061).
 
-- [`document\xml\xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L96546)
+- [`document\xml\xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L96550)
 
   Загрузите каталоги и сделайте их определения эффективными для внешнего loader объектов по умолчанию. эта function не является thread-safe, инициализацию каталога желательно выполнять один раз при запуске
 
-  **Форма вызова:**
+  **Форма вызова [`xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L96550):**
 
   ```lm2
-  document\xml\libxml2\xmlLoadCatalogs(paths := input_paths)
+  document\xml\libxml2\xmlLoadCatalogs(input_paths)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,16 +652,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_70a71a2cd5a64975).
 
-- [`document\xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L96415)
+- [`document\xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L96419)
 
   Загрузите суперкаталог SGML. Он не будет расширять ссылки CATALOG или DELEGATE. Это необходимо только для управления суперкаталогами SGML, например для добавления и удаления записей CATALOG или DELEGATE.
 
   **Результат:** каталог разобран или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L96419):**
 
   ```lm2
-  document\xml\libxml2\xmlLoadSGMLSuperCatalog(filename := input_filename)
+  document\xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -670,16 +670,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1d8f948e88831d2).
 
-- [`document\xml\xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L97509)
+- [`document\xml\xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L97513)
 
   Операции над заданным каталогом.
 
   **Результат:** xmlCatalog или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L97513):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCatalog(sgml := input_sgml)
+  document\xml\libxml2\xmlNewCatalog(input_sgml)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -688,16 +688,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_097fa967d21168a9).
 
-- [`document\xml\xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L96426)
+- [`document\xml\xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L96430)
 
   проанализировать файл XML и построить дерево. Это похоже на #xmlParseFile, за исключением того, что он обходит все поиски по каталогу.
 
   **Результат:** результирующее дерево документа или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L96430):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCatalogFile(filename := input_filename)
+  document\xml\libxml2\xmlParseCatalogFile(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -713,16 +713,16 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt`, `doc`, `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `publicId`, `systemId`, `URL`, `ID`, `content`, `type`, `entity` | Имя сущности, публичный/системный идентификатор и содержимое либо базовый URI для загрузки внешней сущности. |
 
-- [`document\xml\xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L101194)
+- [`document\xml\xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L101198)
 
   Добавьте новую сущность во внутреннее подмножество документа.
 
   **Результат:** pointer на сущность или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L101198):**
 
   ```lm2
-  document\xml\libxml2\xmlAddDocEntity(doc := input_doc; name := input_name; type := input_type; publicId := input_publicId; systemId := input_systemId; content := input_content)
+  document\xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,16 +731,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbde31efbc5d0b9a).
 
-- [`document\xml\xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L101401)
+- [`document\xml\xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L101405)
 
   Зарегистрируйте новую сущность для этого документа.
 
   **Результат:** error code xmlParserErrors.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L101405):**
 
   ```lm2
-  document\xml\libxml2\xmlAddEntity(doc := input_doc; extSubset := input_extSubset; name := input_name; type := input_type; publicId := input_publicId; systemId := input_systemId; content := input_content; out := input_out)
+  document\xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,16 +749,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c57a4a4765df68f0).
 
-- [`document\xml\xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107263)
+- [`document\xml\xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107267)
 
   Создайте копию таблицы сущностей.
 
   **Результат:** новый xmlEntitiesTable или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107267):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyEntitiesTable(table := input_table)
+  document\xml\libxml2\xmlCopyEntitiesTable(input_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -767,13 +767,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5e8043a2db11b06c).
 
-- [`document\xml\xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L106411)
+- [`document\xml\xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L106415)
 
   Создайте и инициализируйте пустую hash table объектов.
 
   **Результат:** только что созданный xmlEntitiesTable или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L106415):**
 
   ```lm2
   document\xml\libxml2\xmlCreateEntitiesTable()
@@ -785,16 +785,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c0e51e5b3092e85).
 
-- [`document\xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96680)
+- [`document\xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96684)
 
   Создание context анализатора для внешнего объекта. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции.
 
   **Результат:** новый context parser или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96684):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateEntityParserCtxt(URL := input_URL; ID := input_ID; base := input_base)
+  document\xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,14 +803,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d44b45075a1ef2ea).
 
-- [`document\xml\xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L99975)
+- [`document\xml\xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L99979)
 
   Выводит отладочную информацию для всех объектов, используемых документом.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L99979):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpEntities(output := input_output; doc := input_doc)
+  document\xml\libxml2\xmlDebugDumpEntities(input_output input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,14 +819,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eee96d4ac2a97c89).
 
-- [`document\xml\xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L100622)
+- [`document\xml\xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L100626)
 
   При этом содержимое таблицы сущностей будет выгружено как определение XML DTD .
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L100626):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpEntitiesTable(buf := input_buf; table := input_table)
+  document\xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,14 +835,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e11269afd4d8ddad).
 
-- [`document\xml\xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L100635)
+- [`document\xml\xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L100639)
 
   При этом содержимое таблицы сущностей будет выгружено как определение XML DTD .
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L100639):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpEntityDecl(buf := input_buf; ent := input_ent)
+  document\xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,16 +851,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb79e9f89fdcace0).
 
-- [`document\xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L101099)
+- [`document\xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L101103)
 
   Замените специальные символы предопределенными объектами или цифровыми ссылками на символы.
 
   **Результат:** вновь выделенная string с заменами.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L101103):**
 
   ```lm2
-  document\xml\libxml2\xmlEncodeEntitiesReentrant(doc := input_doc; input := input_input)
+  document\xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -869,14 +869,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af3562d1b1ee7e3).
 
-- [`document\xml\xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107252)
+- [`document\xml\xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107256)
 
   Освободите memory, используемую hash table объектов.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L107256):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeEntitiesTable(table := input_table)
+  document\xml\libxml2\xmlFreeEntitiesTable(input_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -885,14 +885,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c92929dd081cade6).
 
-- [`document\xml\xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L107273)
+- [`document\xml\xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L107277)
 
   Освобождает сущность.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L107277):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeEntity(entity := input_entity)
+  document\xml\libxml2\xmlFreeEntity(input_entity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -901,16 +901,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d69dfdac84890da4).
 
-- [`document\xml\xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L98748)
+- [`document\xml\xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L98752)
 
   Найдите общую сущность во внутреннем и внешнем подмножестве `doc`. Также проверяет наличие предопределенных объектов.
 
   **Результат:** pointer на сущность или NULL, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L98752):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDocEntity(doc := input_doc; name := input_name)
+  document\xml\libxml2\xmlGetDocEntity(input_doc input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,13 +919,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_843d83d1883a3f67).
 
-- [`document\xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L106451)
+- [`document\xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L106455)
 
   Получите function разрешения внешних объектов по умолчанию для приложения.
 
   **Результат:** pointer function #xmlExternalEntityLoader
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L106455):**
 
   ```lm2
   document\xml\libxml2\xmlGetExternalEntityLoader()
@@ -937,16 +937,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f9a83d01ca80b58a).
 
-- [`document\xml\xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L101134)
+- [`document\xml\xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L101138)
 
   Найдите объект параметра во внутреннем и внешнем подмножестве `doc`.
 
   **Результат:** pointer на сущность или NULL, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L101138):**
 
   ```lm2
-  document\xml\libxml2\xmlGetParameterEntity(doc := input_doc; name := input_name)
+  document\xml\libxml2\xmlGetParameterEntity(input_doc input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -955,16 +955,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_796c59e50a6db516).
 
-- [`document\xml\xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L96788)
+- [`document\xml\xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L96792)
 
   Найдите предопределенную сущность.
 
   **Результат:** сущность или NULL, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L96792):**
 
   ```lm2
-  document\xml\libxml2\xmlGetPredefinedEntity(name := input_name)
+  document\xml\libxml2\xmlGetPredefinedEntity(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,16 +973,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60f6e7f179fb840f).
 
-- [`document\xml\xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L97672)
+- [`document\xml\xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L97676)
 
   `URL` — имя файла или URL. Если if содержит подстроку "://", предполагается, что это устаревший расширенный IRI. В противном случае он рассматривается как путь к файловой системе.
 
   **Результат:** xmlParserInput или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L97676):**
 
   ```lm2
-  document\xml\libxml2\xmlLoadExternalEntity(URL := input_URL; ID := input_ID; ctxt := input_ctxt)
+  document\xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -991,16 +991,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_55a646d247e9f701).
 
-- [`document\xml\xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L101218)
+- [`document\xml\xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L101222)
 
   Создайте новую сущность.
 
   **Результат:** pointer на сущность или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L101222):**
 
   ```lm2
-  document\xml\libxml2\xmlNewEntity(doc := input_doc; name := input_name; type := input_type; publicId := input_publicId; systemId := input_systemId; content := input_content)
+  document\xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1009,16 +1009,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8288f2312938b35).
 
-- [`document\xml\xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L103740)
+- [`document\xml\xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L103744)
 
   Создайте новый input stream на основе xmlEntity.
 
   **Результат:** новый input stream или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L103744):**
 
   ```lm2
-  document\xml\libxml2\xmlNewEntityInputStream(ctxt := input_ctxt; entity := input_entity)
+  document\xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1027,16 +1027,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25c2ec0b3d246763).
 
-- [`document\xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97656)
+- [`document\xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97660)
 
   Определенный loader объектов, отключающий доступ к сети, но по-прежнему разрешающий доступ к локальному каталогу для разрешения.
 
   **Результат:** новый выделенный xmlParserInput или NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97660):**
 
   ```lm2
-  document\xml\libxml2\xmlNoNetExternalEntityLoader(URL := input_URL; ID := input_ID; ctxt := input_ctxt)
+  document\xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1045,16 +1045,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3d8ca4d26d8c24f2).
 
-- [`document\xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L103179)
+- [`document\xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L103183)
 
   Анализ внешнего общего объекта в существующем context анализа. Внешний общий анализируемый объект считается правильно сформированным, если он соответствует продукту, помеченному extParsedEnt.
 
   **Результат:** 0, если объект правильно сформирован, -1 в случае проблемы с аргументами и error code синтаксического анализатора в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L103183):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCtxtExternalEntity(ctx := input_ctx; URL := input_URL; ID := input_ID; lst := input_lst)
+  document\xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,16 +1063,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7005b4344002d76f).
 
-- [`document\xml\xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L96433)
+- [`document\xml\xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L96437)
 
   Разберите внешний объект XML вне context и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L96437):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEntity(filename := input_filename)
+  document\xml\libxml2\xmlParseEntity(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1081,14 +1081,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fa7c4468f174e5e).
 
-- [`document\xml\xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107914)
+- [`document\xml\xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107918)
 
   Разобрать объявление сущности. Всегда потребляет '<!'.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107918):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEntityDecl(ctxt := input_ctxt)
+  document\xml\libxml2\xmlParseEntityDecl(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1097,14 +1097,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2b4ead08016bf2).
 
-- [`document\xml\xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L108044)
+- [`document\xml\xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L108048)
 
   **Результат:** xmlEntity, если он найден, или NULL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L108048):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEntityRef(ctxt := input_ctxt)
+  document\xml\libxml2\xmlParseEntityRef(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,16 +1113,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd9a566aff0f77f6).
 
-- [`document\xml\xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L103914)
+- [`document\xml\xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L103918)
 
   Анализ значения для объявлений ENTITY
 
   **Результат:** EntityValue, проанализированный с заменой ссылки или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L103918):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEntityValue(ctxt := input_ctxt; orig := input_orig)
+  document\xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1131,16 +1131,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25173f0af46ddca3).
 
-- [`document\xml\xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L101811)
+- [`document\xml\xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L101815)
 
   Анализ внешнего общего объекта. Внешний общий анализируемый объект считается правильно сформированным, если он соответствует продукту с меткой extParsedEnt.
 
   **Результат:** 0, если объект правильно сформирован, -1 в случае проблемы с аргументами и error code синтаксического анализатора в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L101815):**
 
   ```lm2
-  document\xml\libxml2\xmlParseExternalEntity(doc := input_doc; sax := input_sax; user_data := input_user_data; depth := input_depth; URL := input_URL; ID := input_ID; lst := input_lst)
+  document\xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,14 +1149,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f385bdecab13f9a).
 
-- [`document\xml\xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99444)
+- [`document\xml\xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99448)
 
   Определение сущности было проанализировано
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99448):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2EntityDecl(ctx := input_ctx; name := input_name; type := input_type; publicId := input_publicId; systemId := input_systemId; content := input_content)
+  document\xml\libxml2\xmlSAX2EntityDecl(input_ctx input_name input_type input_publicId input_systemId input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1165,16 +1165,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f41acc9cb9c62fc).
 
-- [`document\xml\xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L99596)
+- [`document\xml\xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L99600)
 
   Получить сущность по имени
 
   **Результат:** xmlEntity, если найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L99600):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetEntity(ctx := input_ctx; name := input_name)
+  document\xml\libxml2\xmlSAX2GetEntity(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1183,16 +1183,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_57ec6985ef5a6228).
 
-- [`document\xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L99604)
+- [`document\xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L99608)
 
   Получить объект parameter по имени
 
   **Результат:** xmlEntity, если найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L99608):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetParameterEntity(ctx := input_ctx; name := input_name)
+  document\xml\libxml2\xmlSAX2GetParameterEntity(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1201,16 +1201,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c9353fee3578c16).
 
-- [`document\xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L99384)
+- [`document\xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L99388)
 
   Это используется только для загрузки DTD. Предпочтительный способ установки пользовательских преобразователей — #xmlCtxtSetResourceLoader.
 
   **Результат:** вход parser.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L99388):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2ResolveEntity(ctx := input_ctx; publicId := input_publicId; systemId := input_systemId)
+  document\xml\libxml2\xmlSAX2ResolveEntity(input_ctx input_publicId input_systemId)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1219,14 +1219,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_051e20c268cda768).
 
-- [`document\xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99353)
+- [`document\xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99357)
 
   Что делать, если анализируется неразобранное объявление объекта
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L99357):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2UnparsedEntityDecl(ctx := input_ctx; name := input_name; publicId := input_publicId; systemId := input_systemId; notationName := input_notationName)
+  document\xml\libxml2\xmlSAX2UnparsedEntityDecl(input_ctx input_name input_publicId input_systemId input_notationName)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,16 +1235,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1b34fa161afb3f9).
 
-- [`document\xml\xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L104344)
+- [`document\xml\xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L104348)
 
   Разберите внешний объект XML вне context и постройте дерево. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L104348):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseEntity(sax := input_sax; filename := input_filename)
+  document\xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,14 +1253,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_081fb6d8c61f1944).
 
-- [`document\xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97365)
+- [`document\xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97369)
 
   Обработка внешних сущностей фактически реализована в xmlIO.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L97369):**
 
   ```lm2
-  document\xml\libxml2\xmlSetExternalEntityLoader(f := input_f)
+  document\xml\libxml2\xmlSetExternalEntityLoader(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1269,12 +1269,12 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2496e55456346fad).
 
-- [`document\xml\xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103384)
+- [`document\xml\xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103388)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103388):**
 
   ```lm2
-  document\xml\libxml2\xmlStringDecodeEntities(ctxt := input_ctxt; str := input_str; what := input_what; end := input_end; end2 := input_end2; end3 := input_end3)
+  document\xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what input_end input_end2 input_end3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1283,12 +1283,12 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_963e1e2115358ba5).
 
-- [`document\xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103422)
+- [`document\xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103426)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L103426):**
 
   ```lm2
-  document\xml\libxml2\xmlStringLenDecodeEntities(ctxt := input_ctxt; str := input_str; len := input_len; what := input_what; end := input_end; end2 := input_end2; end3 := input_end3)
+  document\xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len input_what input_end input_end2 input_end3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1297,16 +1297,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1ff2af3a272d8f4).
 
-- [`document\xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L97619)
+- [`document\xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L97623)
 
   Установите и верните предыдущее значение для поддержки сущностей по умолчанию.
 
   **Результат:** последнее значение 0 для отсутствия замены, 1 для замены.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L97623):**
 
   ```lm2
-  document\xml\libxml2\xmlSubstituteEntitiesDefault(val := input_val)
+  document\xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1315,16 +1315,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0000c583b0508da9).
 
-- [`document\xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97585)
+- [`document\xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97589)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97589):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(v := input_v)
+  document\xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1340,13 +1340,13 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt`, `doc`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `doc`, `flags`, `tree`, `data`, `handler`, `node`, `func`, `loader` | Документ/поддерево для XInclude, флаги обработки и загрузчик с пользовательскими данными. Loader возвращает вход внешнего документа. |
 
-- [`document\xml\xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L106381)
+- [`document\xml\xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L106385)
 
   Подпрограмму обнаружения по умолчанию можно переопределить, они вызывают callback обнаружения по умолчанию.
 
   **Результат:** текущая function или NULL;
 
-  **Форма вызова:**
+  **Форма вызова [`xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L106385):**
 
   ```lm2
   document\xml\libxml2\xlinkGetDefaultDetect()
@@ -1358,13 +1358,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2276a243e749ca88).
 
-- [`document\xml\xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106371)
+- [`document\xml\xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106375)
 
   Подпрограммы для установки/получения обработчиков по умолчанию.
 
   **Результат:** текущее значение xlinkHandler.
 
-  **Форма вызова:**
+  **Форма вызова [`xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106375):**
 
   ```lm2
   document\xml\libxml2\xlinkGetDefaultHandler()
@@ -1376,16 +1376,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f13928b393602cf7).
 
-- [`document\xml\xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L101485)
+- [`document\xml\xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L101489)
 
   Сам модуль обнаружения ссылок.
 
   **Результат:** xlinkType узла (XLINK_TYPE_NONE, если ссылка не обнаружена.
 
-  **Форма вызова:**
+  **Форма вызова [`xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L101489):**
 
   ```lm2
-  document\xml\libxml2\xlinkIsLink(doc := input_doc; node := input_node)
+  document\xml\libxml2\xlinkIsLink(input_doc input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1394,14 +1394,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6fb82afcdc6cd20c).
 
-- [`document\xml\xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L97268)
+- [`document\xml\xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L97272)
 
   Установите процедуру обнаружения xlink по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L97272):**
 
   ```lm2
-  document\xml\libxml2\xlinkSetDefaultDetect(func := input_func)
+  document\xml\libxml2\xlinkSetDefaultDetect(input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1410,14 +1410,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_474f7490d29d38f2).
 
-- [`document\xml\xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106848)
+- [`document\xml\xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106852)
 
   Установите обработчики xlink по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L106852):**
 
   ```lm2
-  document\xml\libxml2\xlinkSetDefaultHandler(handler := input_handler)
+  document\xml\libxml2\xlinkSetDefaultHandler(input_handler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1426,12 +1426,12 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36d9fc72e660c58d).
 
-- [`document\xml\xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L98735)
+- [`document\xml\xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L98739)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L98739):**
 
   ```lm2
-  document\xml\libxml2\xmlEncodeSpecialChars(doc := input_doc; input := input_input)
+  document\xml\libxml2\xmlEncodeSpecialChars(input_doc input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1440,14 +1440,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_33d3379b2bfc2fb2).
 
-- [`document\xml\xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L109081)
+- [`document\xml\xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L109085)
 
   Освободите context XInclude
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L109085):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeFreeContext(ctxt := input_ctxt)
+  document\xml\libxml2\xmlXIncludeFreeContext(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1456,14 +1456,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7afb7be9afdb3b06).
 
-- [`document\xml\xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L109072)
+- [`document\xml\xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L109076)
 
   **Результат:** последний error code.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L109076):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeGetLastError(ctxt := input_ctxt)
+  document\xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1472,16 +1472,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64ba0307348ee735).
 
-- [`document\xml\xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L107175)
+- [`document\xml\xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L107179)
 
   контекстная обработка
 
   **Результат:** новый набор
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L107179):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeNewContext(doc := input_doc)
+  document\xml\libxml2\xmlXIncludeNewContext(input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1490,16 +1490,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b1f76d10f91fca44).
 
-- [`document\xml\xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L107142)
+- [`document\xml\xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L107146)
 
   автономная обработка
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L107146):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeProcess(doc := input_doc)
+  document\xml\libxml2\xmlXIncludeProcess(input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1508,16 +1508,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fe3a5f8bf493eb1d).
 
-- [`document\xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L101351)
+- [`document\xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L101355)
 
   Реализуйте замену XInclude в документе XML `doc`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L101355):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeProcessFlags(doc := input_doc; flags := input_flags)
+  document\xml\libxml2\xmlXIncludeProcessFlags(input_doc input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1526,16 +1526,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_54f835528add937a).
 
-- [`document\xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L101418)
+- [`document\xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L101422)
 
   Реализуйте замену XInclude в документе XML `doc`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L101422):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeProcessFlagsData(doc := input_doc; flags := input_flags; data := input_data)
+  document\xml\libxml2\xmlXIncludeProcessFlagsData(input_doc input_flags input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1544,16 +1544,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_804314a11c15a16a).
 
-- [`document\xml\xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L106168)
+- [`document\xml\xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L106172)
 
   Реализуйте замену XInclude для данного поддерева, повторно используя информацию и данные, поступающие из данного context.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L106172):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeProcessNode(ctxt := input_ctxt; tree := input_tree)
+  document\xml\libxml2\xmlXIncludeProcessNode(input_ctxt input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1562,16 +1562,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ca24df80b2efd99).
 
-- [`document\xml\xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L107659)
+- [`document\xml\xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L107663)
 
   Реализуйте замену XInclude для данного поддерева.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L107663):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeProcessTree(tree := input_tree)
+  document\xml\libxml2\xmlXIncludeProcessTree(input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1580,16 +1580,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_09be2b1e7c486444).
 
-- [`document\xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L102787)
+- [`document\xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L102791)
 
   Реализуйте замену XInclude для данного поддерева.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L102791):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeProcessTreeFlags(tree := input_tree; flags := input_flags)
+  document\xml\libxml2\xmlXIncludeProcessTreeFlags(input_tree input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1598,16 +1598,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb00ba9e08a6f1dd).
 
-- [`document\xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L102804)
+- [`document\xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L102808)
 
   Реализуйте замену XInclude на узле XML `tree`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L102808):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeProcessTreeFlagsData(tree := input_tree; flags := input_flags; data := input_data)
+  document\xml\libxml2\xmlXIncludeProcessTreeFlagsData(input_tree input_flags input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1616,14 +1616,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3cde7367f71fb5ab).
 
-- [`document\xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L106139)
+- [`document\xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L106143)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях. Если обработчик — NULL, обработчик ошибок будет деактивирован.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L106143):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeSetErrorHandler(ctxt := input_ctxt; handler := input_handler; data := input_data)
+  document\xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1632,16 +1632,16 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25211cfa64b2d51d).
 
-- [`document\xml\xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L106153)
+- [`document\xml\xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L106157)
 
   Установите flag, используемые для дальнейшей обработки ресурсов XML.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L106157):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeSetFlags(ctxt := input_ctxt; flags := input_flags)
+  document\xml\libxml2\xmlXIncludeSetFlags(input_ctxt input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1650,14 +1650,14 @@ XML Catalog сопоставляет публичные или системны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad6a8e4b00b6af49).
 
-- [`document\xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L106124)
+- [`document\xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L106128)
 
   Зарегистрируйте callback, которая будет вызываться для загрузки включенных документов.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L106128):**
 
   ```lm2
-  document\xml\libxml2\xmlXIncludeSetResourceLoader(ctxt := input_ctxt; loader := input_loader; data := input_data)
+  document\xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

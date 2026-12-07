@@ -37,7 +37,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 673 | 1029 | 32 |
+| LMX процедурный | 670 | 1026 | 32 |
 | LMX функциональный | 361 | 462 | 13 |
 | Perl | <span style="color:#176233"><u>154</u></span> | 191 | 7 |
 
@@ -72,17 +72,17 @@ Example:
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqPush\append\throws)
         @: info FxSeqInfo\get(items)
-        @: out FxSeqAllocate\make(info\arrayType; 0)
+        @: out FxSeqAllocate\make(info\arrayType 0)
         int: i 0
         while: i < length(items)
-            @: value FxSeqRead\read(items; i)
+            @: value FxSeqRead\read(items i)
             if: Identifier\test(\value) != 0
-                FxSeqPush\append(out; value)
+                FxSeqPush\append(out value)
             i += 1
         return: (out; length(items) - length(out))
 ```
 
-Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P15.lm3](source/lmx/procedural/P15.lm3). 673 непробельных символов; 32 непустых строк. Все объявления и Throws включены.
+Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P15.lm3](source/lmx/procedural/P15.lm3). 670 непробельных символов; 32 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -92,14 +92,14 @@ Identifier:
     return: int
     test:
         throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@RxThenOperand\then\throws) copy(@matches\throws)
-        return: matches(byteText(text); then(patterns := (asciiLetter (asciiWord atLeast 0))))
+        return: matches(byteText(text), then(patterns := (asciiLetter (asciiWord atLeast 0))))
 
 Example:
     @: items
     return: @
     run:
         throws: copy(@filter\throws)
-        @: accepted filter(items; @Identifier\test)
+        @: accepted filter(items, @Identifier\test)
         return: (accepted; length(items) - length(accepted))
 ```
 

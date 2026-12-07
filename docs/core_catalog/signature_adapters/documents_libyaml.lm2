@@ -9,7 +9,7 @@ C99CallbackAdapters_documents_libyaml:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_libyaml\Callbacks\yaml_read_handler_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_libyaml\capi_19fdb4c57adbe6f0; sourceId := "capi_19fdb4c57adbe6f0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_documents_libyaml\Callbacks\yaml_read_handler_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_documents_libyaml\capi_19fdb4c57adbe6f0, sourceId := "capi_19fdb4c57adbe6f0", context := context, owner := owner, lifetime := lifetime)
         ---
         yaml_write_handler_t:
             @C99Signatures_documents_libyaml\Callbacks\yaml_write_handler_t: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_documents_libyaml:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_libyaml\Callbacks\yaml_write_handler_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_libyaml\capi_bd2b802def2eaaad; sourceId := "capi_bd2b802def2eaaad"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_documents_libyaml\Callbacks\yaml_write_handler_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_documents_libyaml\capi_bd2b802def2eaaad, sourceId := "capi_bd2b802def2eaaad", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_documents_libyaml:
     Callbacks:

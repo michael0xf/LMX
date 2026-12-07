@@ -64,10 +64,10 @@ Assertion-report, default-handler and platform-name queries take no arguments.
 
   **Result:** the SDL_AssertionHandler that is called when an assert triggers.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9637):**
 
   ```lm2
-  ui\sdl\GetAssertionHandler(puserdata := input_puserdata)
+  ui\sdl\GetAssertionHandler(input_puserdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,7 +85,7 @@ Assertion-report, default-handler and platform-name queries take no arguments.
   pointer remains valid until the next call to SDL_Quit() or
   SDL_ResetAssertionReport().
 
-  **Call shape:**
+  **Call shape [`SDL_GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9459):**
 
   ```lm2
   ui\sdl\GetAssertionReport()
@@ -104,7 +104,7 @@ Assertion-report, default-handler and platform-name queries take no arguments.
   **Result:** the default SDL_AssertionHandler that is called when an assert
   triggers.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9423):**
 
   ```lm2
   ui\sdl\GetDefaultAssertionHandler()
@@ -123,7 +123,7 @@ Assertion-report, default-handler and platform-name queries take no arguments.
   **Result:** the name of the platform. If the correct platform name is not
   available, returns a string beginning with the text "Unknown".
 
-  **Call shape:**
+  **Call shape [`SDL_GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L9470):**
 
   ```lm2
   ui\sdl\GetPlatform()
@@ -137,10 +137,10 @@ Assertion-report, default-handler and platform-name queries take no arguments.
 
 - [`ui\mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L214)
 
-  **Call shape:**
+  **Call shape [`mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L214):**
 
   ```lm2
-  ui\microui\mu_get_id(ctx := input_ctx; data := input_data; size := input_size)
+  ui\microui\mu_get_id(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,10 +151,10 @@ Assertion-report, default-handler and platform-name queries take no arguments.
 
 - [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527)
 
-  **Call shape:**
+  **Call shape [`mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527):**
 
   ```lm2
-  ui\microui\mu_pool_get(ctx := input_ctx; items := input_items; len := input_len; id := input_id)
+  ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,10 +190,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L9098):**
 
   ```lm2
-  ui\sdl\OpenURL(url := input_url)
+  ui\sdl\OpenURL(input_url)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** assert state.
 
-  **Call shape:**
+  **Call shape [`SDL_ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L9290):**
 
   ```lm2
-  ui\sdl\ReportAssertion(data := input_data; func := input_func; file := input_file; line := input_line)
+  ui\sdl\ReportAssertion(input_data input_func input_file input_line)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,10 +222,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L625)
 
-  **Call shape:**
+  **Call shape [`mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L625):**
 
   ```lm2
-  ui\microui\mu_next_command(ctx := input_ctx; cmd := input_cmd)
+  ui\microui\mu_next_command(input_ctx input_cmd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,10 +236,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511)
 
-  **Call shape:**
+  **Call shape [`mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511):**
 
   ```lm2
-  ui\microui\mu_pool_update(ctx := input_ctx; items := input_items; idx := input_idx)
+  ui\microui\mu_pool_update(input_ctx input_items input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +250,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707)
 
-  **Call shape:**
+  **Call shape [`mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707):**
 
   ```lm2
-  ui\microui\mu_pop_id(ctx := input_ctx)
+  ui\microui\mu_pop_id(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ The following methods operate on the selected family’s state and data.
 
   ============================================================================ * commandlist *============================================================================
 
-  **Call shape:**
+  **Call shape [`mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L443):**
 
   ```lm2
-  ui\microui\mu_push_command(ctx := input_ctx; type := input_type; size := input_size)
+  ui\microui\mu_push_command(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -280,10 +280,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L226)
 
-  **Call shape:**
+  **Call shape [`mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L226):**
 
   ```lm2
-  ui\microui\mu_push_id(ctx := input_ctx; data := input_data; size := input_size)
+  ui\microui\mu_push_id(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,10 +294,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L34)
 
-  **Call shape:**
+  **Call shape [`mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L34):**
 
   ```lm2
-  ui\microui\mu_vec2(x := input_x; y := input_y)
+  ui\microui\mu_vec2(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -312,10 +312,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** draw command pointer pointing to the next command inside the draw command list
 
-  **Call shape:**
+  **Call shape [`nk__next`](../../docs/core_catalog/bindings/ui.lm2#L4488):**
 
   ```lm2
-  ui\nuklear\nk__next(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk__next(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -326,10 +326,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329):**
 
   ```lm2
-  ui\nuklear\nk_buffer_clear(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_clear(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -340,10 +340,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213):**
 
   ```lm2
-  ui\nuklear\nk_buffer_info(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_buffer_info(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +354,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757):**
 
   ```lm2
-  ui\nuklear\nk_buffer_mark(arg1 := input_arg1; type := input_type)
+  ui\nuklear\nk_buffer_mark(input_arg1 input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -368,10 +368,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321):**
 
   ```lm2
-  ui\nuklear\nk_buffer_memory(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_memory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,10 +382,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036):**
 
   ```lm2
-  ui\nuklear\nk_buffer_memory_const(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_memory_const(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -396,10 +396,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746):**
 
   ```lm2
-  ui\nuklear\nk_buffer_push(arg1 := input_arg1; type := input_type; memory := input_memory; size := input_size; align := input_align)
+  ui\nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045):**
 
   ```lm2
-  ui\nuklear\nk_buffer_total(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_total(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,10 +426,10 @@ The following methods operate on the selected family’s state and data.
 
   Resets the context state at the end of the frame.
 
-  **Call shape:**
+  **Call shape [`nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L1447):**
 
   ```lm2
-  ui\nuklear\nk_clear(arg1 := input_arg1)
+  ui\nuklear\nk_clear(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,10 +452,10 @@ The following methods operate on the selected family’s state and data.
   NK_CONVERT_VERTEX_BUFFER_FULL   | The provided buffer for storing vertices is full or failed to allocate more memory
   NK_CONVERT_ELEMENT_BUFFER_FULL  | The provided buffer for storing indices is full or failed to allocate more memory
 
-  **Call shape:**
+  **Call shape [`nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L5751):**
 
   ```lm2
-  ui\nuklear\nk_convert(arg1 := input_arg1; cmds := input_cmds; vertices := input_vertices; elements := input_elements; arg5 := input_arg5)
+  ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -466,10 +466,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950)
 
-  **Call shape:**
+  **Call shape [`nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950):**
 
   ```lm2
-  ui\nuklear\nk_handle_id(arg1 := input_arg1)
+  ui\nuklear\nk_handle_id(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +480,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065)
 
-  **Call shape:**
+  **Call shape [`nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065):**
 
   ```lm2
-  ui\nuklear\nk_handle_ptr(arg1 := input_arg1)
+  ui\nuklear\nk_handle_ptr(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +494,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716)
 
-  **Call shape:**
+  **Call shape [`nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716):**
 
   ```lm2
-  ui\nuklear\nk_murmur_hash(key := input_key; len := input_len; seed := input_seed)
+  ui\nuklear\nk_murmur_hash(input_key input_len input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,16 +528,24 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1916):**
+
+  ```lm2
+  ui\nuklear\nk_vec2(input_x input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4050](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4050) · [canvas.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b428487a7d4e1d0f).
 
 - [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017)
 
-  **Call shape:**
+  **Call shape [`nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017):**
 
   ```lm2
-  ui\nuklear\nk_vec2i(x := input_x; y := input_y)
+  ui\nuklear\nk_vec2i(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,10 +556,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980)
 
-  **Call shape:**
+  **Call shape [`nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980):**
 
   ```lm2
-  ui\nuklear\nk_vec2iv(xy := input_xy)
+  ui\nuklear\nk_vec2iv(input_xy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,10 +570,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925)
 
-  **Call shape:**
+  **Call shape [`nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925):**
 
   ```lm2
-  ui\nuklear\nk_vec2v(xy := input_xy)
+  ui\nuklear\nk_vec2v(input_xy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,7 +602,7 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   Clear the list of all assertion failures.
 
-  **Call shape:**
+  **Call shape [`SDL_ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9497):**
 
   ```lm2
   ui\sdl\ResetAssertionReport()
@@ -608,10 +616,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
 - [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687)
 
-  **Call shape:**
+  **Call shape [`mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687):**
 
   ```lm2
-  ui\microui\mu_init(ctx := input_ctx)
+  ui\microui\mu_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,10 +632,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   ============================================================================ * pool *============================================================================
 
-  **Call shape:**
+  **Call shape [`mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L537):**
 
   ```lm2
-  ui\microui\mu_pool_init(ctx := input_ctx; items := input_items; len := input_len; id := input_id)
+  ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,10 +646,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
 - [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+  ui\nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,10 +660,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
 - [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init_default(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_init_default(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +674,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
 - [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
+  ui\nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,10 +688,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
 - [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763):**
 
   ```lm2
-  ui\nuklear\nk_buffer_reset(arg1 := input_arg1; type := input_type)
+  ui\nuklear\nk_buffer_reset(input_arg1 input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,10 +706,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   **Result:** either `false(0)` on failure or `true(1)` on success.
 
-  **Call shape:**
+  **Call shape [`nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5041):**
 
   ```lm2
-  ui\nuklear\nk_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -716,10 +724,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   **Result:** either `false(0)` on failure or `true(1)` on success.
 
-  **Call shape:**
+  **Call shape [`nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L3693):**
 
   ```lm2
-  ui\nuklear\nk_init_custom(arg1 := input_arg1; cmds := input_cmds; pool := input_pool; arg4 := input_arg4)
+  ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -734,10 +742,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   **Result:** either `false(0)` on failure or `true(1)` on success.
 
-  **Call shape:**
+  **Call shape [`nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L4917):**
 
   ```lm2
-  ui\nuklear\nk_init_default(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_init_default(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -752,10 +760,10 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   **Result:** either `false(0)` on failure or `true(1)` on success.
 
-  **Call shape:**
+  **Call shape [`nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6614):**
 
   ```lm2
-  ui\nuklear\nk_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size; arg4 := input_arg4)
+  ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,10 +785,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set an application-defined assertion handler.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9111):**
 
   ```lm2
-  ui\sdl\SetAssertionHandler(handler := input_handler; userdata := input_userdata)
+  ui\sdl\SetAssertionHandler(input_handler input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -793,10 +801,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Sets the currently passed userdata passed down into each draw command.
 
-  **Call shape:**
+  **Call shape [`nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6241):**
 
   ```lm2
-  ui\nuklear\nk_set_user_data(arg1 := input_arg1; handle := input_handle)
+  ui\nuklear\nk_set_user_data(input_arg1 input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,10 +821,10 @@ Arg1 is buffer b for nk_buffer_free or context ctx for nk_free. The correspondin
 
 - [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L1334)
 
-  **Call shape:**
+  **Call shape [`nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L1334):**
 
   ```lm2
-  ui\nuklear\nk_buffer_free(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_free(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,10 +837,10 @@ Arg1 is buffer b for nk_buffer_free or context ctx for nk_free. The correspondin
 
   Frees all memory allocated by nuklear; Not needed if context was initialized with `nk_init_fixed`.
 
-  **Call shape:**
+  **Call shape [`nk_free`](../../docs/core_catalog/bindings/ui.lm2#L1478):**
 
   ```lm2
-  ui\nuklear\nk_free(arg1 := input_arg1)
+  ui\nuklear\nk_free(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +869,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L657)
 
-  **Call shape:**
+  **Call shape [`mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L657):**
 
   ```lm2
-  ui\microui\mu_begin(ctx := input_ctx)
+  ui\microui\mu_begin(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +883,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L61)
 
-  **Call shape:**
+  **Call shape [`mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L61):**
 
   ```lm2
-  ui\microui\mu_begin_popup(ctx := input_ctx; name := input_name)
+  ui\microui\mu_begin_popup(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,10 +897,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120)
 
-  **Call shape:**
+  **Call shape [`mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120):**
 
   ```lm2
-  ui\microui\mu_begin_window_ex(ctx := input_ctx; title := input_title; rect := input_rect; opt := input_opt)
+  ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -903,10 +911,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498)
 
-  **Call shape:**
+  **Call shape [`mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498):**
 
   ```lm2
-  ui\microui\mu_bring_to_front(ctx := input_ctx; cnt := input_cnt)
+  ui\microui\mu_bring_to_front(input_ctx input_cnt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,10 +925,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662)
 
-  **Call shape:**
+  **Call shape [`mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662):**
 
   ```lm2
-  ui\microui\mu_end(ctx := input_ctx)
+  ui\microui\mu_end(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +939,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672)
 
-  **Call shape:**
+  **Call shape [`mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672):**
 
   ```lm2
-  ui\microui\mu_end_popup(ctx := input_ctx)
+  ui\microui\mu_end_popup(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,10 +953,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682)
 
-  **Call shape:**
+  **Call shape [`mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682):**
 
   ```lm2
-  ui\microui\mu_end_window(ctx := input_ctx)
+  ui\microui\mu_end_window(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,10 +967,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L82)
 
-  **Call shape:**
+  **Call shape [`mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L82):**
 
   ```lm2
-  ui\microui\mu_open_popup(ctx := input_ctx; name := input_name)
+  ui\microui\mu_open_popup(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -977,10 +985,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** draw command pointer pointing to the first command inside the draw command list
 
-  **Call shape:**
+  **Call shape [`nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L1394):**
 
   ```lm2
-  ui\nuklear\nk__begin(arg1 := input_arg1)
+  ui\nuklear\nk__begin(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1015,6 +1023,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L5488):**
+
+  ```lm2
+  ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1539) · [nuklear.h:1559](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1559)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1781e192a863ac77).
@@ -1026,10 +1042,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** `true(1)` if the window can be filled up with widgets from this point
   until `nk_end` or `false(0)` otherwise for example if minimized
 
-  **Call shape:**
+  **Call shape [`nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L4213):**
 
   ```lm2
-  ui\nuklear\nk_begin_titled(ctx := input_ctx; name := input_name; title := input_title; bounds := input_bounds; flags := input_flags)
+  ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,6 +1072,14 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_end`](../../docs/core_catalog/bindings/ui.lm2#L1615):**
+
+  ```lm2
+  ui\nuklear\nk_end(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:1584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1584) · [nuklear.h:1598](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1598)
 
@@ -1087,6 +1111,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L5210):**
+
+  ```lm2
+  ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2889) · [nuklear.h:2903](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2903)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cb04848447116e60).
@@ -1097,10 +1129,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape:**
+  **Call shape [`nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3853):**
 
   ```lm2
-  ui\nuklear\nk_group_begin_titled(arg1 := input_arg1; name := input_name; title := input_title; arg4 := input_arg4)
+  ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,6 +1165,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L1484):**
+
+  ```lm2
+  ui\nuklear\nk_group_end(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2920) · [nuklear.h:2931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2931)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e72ff9a24cc37db1).
@@ -1141,10 +1181,10 @@ The following methods operate on the selected family’s state and data.
 
   Begins the input mirroring process by resetting text, scroll mouse, previous mouse position and movement as well as key state transitions.
 
-  **Call shape:**
+  **Call shape [`nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L1498):**
 
   ```lm2
-  ui\nuklear\nk_input_begin(arg1 := input_arg1)
+  ui\nuklear\nk_input_begin(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1157,10 +1197,10 @@ The following methods operate on the selected family’s state and data.
 
   End the input mirroring process by resetting mouse grabbing state to ensure the mouse cursor is not grabbed indefinitely.
 
-  **Call shape:**
+  **Call shape [`nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L1505):**
 
   ```lm2
-  ui\nuklear\nk_input_end(arg1 := input_arg1)
+  ui\nuklear\nk_input_end(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,10 +1211,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753)
 
-  **Call shape:**
+  **Call shape [`nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753):**
 
   ```lm2
-  ui\nuklear\nk_list_view_begin(arg1 := input_arg1; out := input_out; id := input_id; arg4 := input_arg4; row_height := input_row_height; row_count := input_row_count)
+  ui\nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1185,10 +1225,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695)
 
-  **Call shape:**
+  **Call shape [`nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695):**
 
   ```lm2
-  ui\nuklear\nk_list_view_end(arg1 := input_arg1)
+  ui\nuklear\nk_list_view_end(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,6 +1259,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L3531):**
+
+  ```lm2
+  ui\nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3780](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3780) · [overview.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cb19a20e33be4fe6).
@@ -1245,16 +1293,24 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L1568):**
+
+  ```lm2
+  ui\nuklear\nk_popup_end(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3782](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3782) · [overview.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ac5885985bc8ee3e).
 
 - [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578)
 
-  **Call shape:**
+  **Call shape [`nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578):**
 
   ```lm2
-  ui\nuklear\nk_style_hide_cursor(arg1 := input_arg1)
+  ui\nuklear\nk_style_hide_cursor(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1265,7 +1321,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046)
 
-  **Call shape:**
+  **Call shape [`nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046):**
 
   ```lm2
   ui\nuklear\nk_style_item_hide()
@@ -1279,10 +1335,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583)
 
-  **Call shape:**
+  **Call shape [`nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583):**
 
   ```lm2
-  ui\nuklear\nk_style_show_cursor(arg1 := input_arg1)
+  ui\nuklear\nk_style_show_cursor(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1295,10 +1351,10 @@ The following methods operate on the selected family’s state and data.
 
   # # nk_window_collapse Updates collapse state of a window with given name ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L4948):**
 
   ```lm2
-  ui\nuklear\nk_window_collapse(ctx := input_ctx; name := input_name; state := input_state)
+  ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1311,10 +1367,10 @@ The following methods operate on the selected family’s state and data.
 
   # # nk_window_collapse_if Updates collapse state of a window with given name if given condition is met ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3995):**
 
   ```lm2
-  ui\nuklear\nk_window_collapse_if(ctx := input_ctx; name := input_name; state := input_state; cond := input_cond)
+  ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,10 +1386,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** a `nk_window` struct pointing to the identified window or NULL if
   no window with the given name was found
 
-  **Call shape:**
+  **Call shape [`nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2253):**
 
   ```lm2
-  ui\nuklear\nk_window_find(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_find(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1346,10 +1402,10 @@ The following methods operate on the selected family’s state and data.
 
   # # nk_window_show updates visibility state of a window with given name ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L4516):**
 
   ```lm2
-  ui\nuklear\nk_window_show(ctx := input_ctx; name := input_name; state := input_state)
+  ui\nuklear\nk_window_show(input_ctx input_name input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1362,10 +1418,10 @@ The following methods operate on the selected family’s state and data.
 
   # # nk_window_show_if Updates visibility state of a window with given name if a given condition is met ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3276):**
 
   ```lm2
-  ui\nuklear\nk_window_show_if(ctx := input_ctx; name := input_name; state := input_state; cond := input_cond)
+  ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1385,10 +1441,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L72)
 
-  **Call shape:**
+  **Call shape [`mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L72):**
 
   ```lm2
-  ui\microui\mu_get_container(ctx := input_ctx; name := input_name)
+  ui\microui\mu_get_container(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1399,10 +1455,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649)
 
-  **Call shape:**
+  **Call shape [`mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649):**
 
   ```lm2
-  ui\microui\mu_get_current_container(ctx := input_ctx)
+  ui\microui\mu_get_current_container(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1426,10 +1482,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ------------|-----------------------------------------------------------
   `true(1)` if any window is hovered or any item is active or `false(0)` otherwise
 
-  **Call shape:**
+  **Call shape [`nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L1215):**
 
   ```lm2
-  ui\nuklear\nk_item_is_any_active(ctx := input_ctx)
+  ui\nuklear\nk_item_is_any_active(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1468,6 +1524,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L1154):**
+
+  ```lm2
+  ui\nuklear\nk_window_get_content_region(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1733) · [nuklear.h:1752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1752)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2ff381b020e1590f).
@@ -1482,10 +1546,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `nk_vec2` struct with lower right screen position (no scrollbar offset)
   of the visible space inside the current window
 
-  **Call shape:**
+  **Call shape [`nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L1167):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_max(ctx := input_ctx)
+  ui\nuklear\nk_window_get_content_region_max(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1501,10 +1565,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the upper left position of the currently visible and non-clipped
   space inside the currently processed window.
 
-  **Call shape:**
+  **Call shape [`nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L1177):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_min(ctx := input_ctx)
+  ui\nuklear\nk_window_get_content_region_min(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1521,10 +1585,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   the current window height
 
-  **Call shape:**
+  **Call shape [`nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L1250):**
 
   ```lm2
-  ui\nuklear\nk_window_get_height(ctx := input_ctx)
+  ui\nuklear\nk_window_get_height(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1541,10 +1605,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   the current window width
 
-  **Call shape:**
+  **Call shape [`nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L1257):**
 
   ```lm2
-  ui\nuklear\nk_window_get_width(ctx := input_ctx)
+  ui\nuklear\nk_window_get_width(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1560,10 +1624,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** if the currently processed window is currently active
   `false(0)` if current window is not active or `true(1)` if it is
 
-  **Call shape:**
+  **Call shape [`nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L1223):**
 
   ```lm2
-  ui\nuklear\nk_window_has_focus(ctx := input_ctx)
+  ui\nuklear\nk_window_has_focus(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1642,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** `true(1)` if current window is active or `false(0)` window not found or not active
 
-  **Call shape:**
+  **Call shape [`nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2267):**
 
   ```lm2
-  ui\nuklear\nk_window_is_active(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_is_active(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1603,10 +1667,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ------------|-----------------------------------------------------------
   `true(1)` if any window is hovered or `false(0)` otherwise
 
-  **Call shape:**
+  **Call shape [`nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1232):**
 
   ```lm2
-  ui\nuklear\nk_window_is_any_hovered(ctx := input_ctx)
+  ui\nuklear\nk_window_is_any_hovered(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,10 +1693,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `true(1)` if current window is minimized and `false(0)` if window not
   found or is not minimized
 
-  **Call shape:**
+  **Call shape [`nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2289):**
 
   ```lm2
-  ui\nuklear\nk_window_is_collapsed(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1654,10 +1718,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ------------|-----------------------------------------------------------
   `true(1)` if current window is hidden or `false(0)` window not found or visible
 
-  **Call shape:**
+  **Call shape [`nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2300):**
 
   ```lm2
-  ui\nuklear\nk_window_is_hidden(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_is_hidden(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1672,10 +1736,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** `true(1)` if current window is hovered or `false(0)` otherwise
 
-  **Call shape:**
+  **Call shape [`nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1239):**
 
   ```lm2
-  ui\nuklear\nk_window_is_hovered(ctx := input_ctx)
+  ui\nuklear\nk_window_is_hovered(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1695,10 +1759,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L256)
 
-  **Call shape:**
+  **Call shape [`mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L256):**
 
   ```lm2
-  ui\microui\mu_set_focus(ctx := input_ctx; id := input_id)
+  ui\microui\mu_set_focus(input_ctx input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1711,10 +1775,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   # # nk_window_set_focus Sets the window with given name as active ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L5996):**
 
   ```lm2
-  ui\nuklear\nk_window_set_focus(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_set_focus(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1754,6 +1818,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L1563):**
+
+  ```lm2
+  ui\nuklear\nk_popup_close(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3781](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3781) · [overview.c:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L867)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f25c3740b48aa74f).
@@ -1762,10 +1834,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   # # nk_window_close Closes a window and marks it for being freed at the end of the frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
 
-  **Call shape:**
+  **Call shape [`nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L5988):**
 
   ```lm2
-  ui\nuklear\nk_window_close(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_close(input_ctx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,6 +1874,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2278):**
+
+  ```lm2
+  ui\nuklear\nk_window_is_closed(input_ctx input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:1907](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1907) · [nuklear.h:1922](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1922)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_76a3eaa3ba1ebda7).
@@ -1825,10 +1905,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L381)
 
-  **Call shape:**
+  **Call shape [`mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L381):**
 
   ```lm2
-  ui\microui\mu_input_keydown(ctx := input_ctx; key := input_key)
+  ui\microui\mu_input_keydown(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1839,10 +1919,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387)
 
-  **Call shape:**
+  **Call shape [`mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387):**
 
   ```lm2
-  ui\microui\mu_input_keyup(ctx := input_ctx; key := input_key)
+  ui\microui\mu_input_keyup(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1853,10 +1933,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479)
 
-  **Call shape:**
+  **Call shape [`mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479):**
 
   ```lm2
-  ui\microui\mu_input_mousedown(ctx := input_ctx; x := input_x; y := input_y; btn := input_btn)
+  ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1869,10 +1949,10 @@ The following methods operate on the selected family’s state and data.
 
   ============================================================================ * input handlers *============================================================================
 
-  **Call shape:**
+  **Call shape [`mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L457):**
 
   ```lm2
-  ui\microui\mu_input_mousemove(ctx := input_ctx; x := input_x; y := input_y)
+  ui\microui\mu_input_mousemove(input_ctx input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1883,10 +1963,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487)
 
-  **Call shape:**
+  **Call shape [`mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487):**
 
   ```lm2
-  ui\microui\mu_input_mouseup(ctx := input_ctx; x := input_x; y := input_y; btn := input_btn)
+  ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1897,10 +1977,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311)
 
-  **Call shape:**
+  **Call shape [`mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311):**
 
   ```lm2
-  ui\microui\mu_mouse_over(ctx := input_ctx; rect := input_rect)
+  ui\microui\mu_mouse_over(input_ctx input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1993,10 @@ The following methods operate on the selected family’s state and data.
 
   Copies a single ASCII character into an internal text buffer
 
-  **Call shape:**
+  **Call shape [`nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L6307):**
 
   ```lm2
-  ui\nuklear\nk_input_char(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_char(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1929,10 +2009,10 @@ The following methods operate on the selected family’s state and data.
 
   Mirrors the state of a specific key to nuklear
 
-  **Call shape:**
+  **Call shape [`nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4009):**
 
   ```lm2
-  ui\nuklear\nk_input_key(arg1 := input_arg1; arg2 := input_arg2; down := input_down)
+  ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1945,10 +2025,10 @@ The following methods operate on the selected family’s state and data.
 
   Mirrors current mouse position to nuklear
 
-  **Call shape:**
+  **Call shape [`nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L6535):**
 
   ```lm2
-  ui\nuklear\nk_input_motion(arg1 := input_arg1; x := input_x; y := input_y)
+  ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1979,6 +2059,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2584):**
+
+  ```lm2
+  ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4974](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4974) · [node_editor.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c75069b08a92e28c).
@@ -1987,10 +2075,10 @@ The following methods operate on the selected family’s state and data.
 
   Converts a unicode rune into UTF-8 and copies the result into an internal text buffer.
 
-  **Call shape:**
+  **Call shape [`nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6253):**
 
   ```lm2
-  ui\nuklear\nk_input_unicode(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2010,10 +2098,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2476)
 
-  **Call shape:**
+  **Call shape [`nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2476):**
 
   ```lm2
-  ui\nuklear\nk_input_has_mouse_click(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2024,10 +2112,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_down(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_is_key_down(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2038,10 +2126,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_pressed(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2052,10 +2140,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_released(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_is_key_released(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2086,16 +2174,24 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2482):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4975](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4975) · [node_editor.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_74362c17943e7200).
 
 - [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_moved(arg1 := input_arg1)
+  ui\nuklear\nk_input_is_mouse_moved(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2126,6 +2222,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2488):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4976](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4976) · [overview.c:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_68c2fd4c63cab2fa).
@@ -2151,6 +2255,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2494):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:4977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4977) · [node_editor.c:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L259)
 
@@ -2179,10 +2291,10 @@ The following methods operate on the selected family’s state and data.
 
   Create and launch a file dialog with the specified properties.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L9224):**
 
   ```lm2
-  ui\sdl\ShowFileDialogWithProperties(type := input_type; callback := input_callback; userdata := input_userdata; props := input_props)
+  ui\sdl\ShowFileDialogWithProperties(input_type input_callback input_userdata input_props)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2198,10 +2310,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9257):**
 
   ```lm2
-  ui\sdl\ShowMessageBox(messageboxdata := input_messageboxdata; buttonid := input_buttonid)
+  ui\sdl\ShowMessageBox(input_messageboxdata input_buttonid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2214,10 +2326,10 @@ The following methods operate on the selected family’s state and data.
 
   Displays a dialog that lets the user select a file on their filesystem.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9207):**
 
   ```lm2
-  ui\sdl\ShowOpenFileDialog(callback := input_callback; userdata := input_userdata; window := input_window; filters := input_filters; nfilters := input_nfilters; default_location := input_default_location; allow_many := input_allow_many)
+  ui\sdl\ShowOpenFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location input_allow_many)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2230,10 +2342,10 @@ The following methods operate on the selected family’s state and data.
 
   Displays a dialog that lets the user select a folder on their filesystem.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L9153):**
 
   ```lm2
-  ui\sdl\ShowOpenFolderDialog(callback := input_callback; userdata := input_userdata; window := input_window; default_location := input_default_location; allow_many := input_allow_many)
+  ui\sdl\ShowOpenFolderDialog(input_callback input_userdata input_window input_default_location input_allow_many)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2246,10 +2358,10 @@ The following methods operate on the selected family’s state and data.
 
   Displays a dialog that lets the user choose a new or existing file on their filesystem.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9178):**
 
   ```lm2
-  ui\sdl\ShowSaveFileDialog(callback := input_callback; userdata := input_userdata; window := input_window; filters := input_filters; nfilters := input_nfilters; default_location := input_default_location)
+  ui\sdl\ShowSaveFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2265,10 +2377,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9242):**
 
   ```lm2
-  ui\sdl\ShowSimpleMessageBox(flags := input_flags; title := input_title; message := input_message; window := input_window)
+  ui\sdl\ShowSimpleMessageBox(input_flags input_title input_message input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2301,6 +2413,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
+  **Call shape [`tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L12145):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_beep()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [tinyfiledialogs.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L120) · [tinyfiledialogs.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_b0dfe54c34813926).
@@ -2328,6 +2448,14 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+
+  **Call shape [`tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L12044):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L175) · [tinyfiledialogs.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L177)
 
@@ -2357,6 +2485,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
+  **Call shape [`tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L12133):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L239) · [tinyfiledialogs.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_21a08e64e3f97f8b).
@@ -2384,6 +2520,14 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+
+  **Call shape [`tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L11880):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L146) · [tinyfiledialogs.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L148)
 
@@ -2413,35 +2557,43 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
+  **Call shape [`tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L11940):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinyfiledialogs.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L207) · [tinyfiledialogs.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_4353dd9aa618a7a4).
 
 - [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845)
 
-  **Call shape:**
+  **Call shape [`tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_mbcsTo16(aMbcsString := input_aMbcsString)
+  ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L81)
+  Source: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L81) · [tinyfiledialogs.c:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_20fbeff760ac15fe).
 
 - [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854)
 
-  **Call shape:**
+  **Call shape [`tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_mbcsTo8(aMbcsString := input_aMbcsString)
+  ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L82)
+  Source: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L82) · [tinyfiledialogs.c:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L730)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_2c675eb71d39ace1).
 
@@ -2468,6 +2620,14 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+
+  **Call shape [`tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L12006):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L138) · [tinyfiledialogs.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L140)
 
@@ -2497,6 +2657,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
+  **Call shape [`tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L12076):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L198) · [tinyfiledialogs.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_f5ec86f33f5034dc).
@@ -2524,6 +2692,14 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+
+  **Call shape [`tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L11894):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134) · [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134)
 
@@ -2553,6 +2729,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
+  **Call shape [`tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L11954):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L192) · [tinyfiledialogs.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_d760b37f9c1e3d0a).
@@ -2580,6 +2764,14 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+
+  **Call shape [`tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L12027):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L160) · [tinyfiledialogs.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L162)
 
@@ -2609,6 +2801,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
+  **Call shape [`tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12116):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L222) · [tinyfiledialogs.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_333133fe17df35b0).
@@ -2636,6 +2836,14 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+
+  **Call shape [`tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11987):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L152) · [tinyfiledialogs.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L154)
 
@@ -2665,6 +2873,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
+  **Call shape [`tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12095):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L213) · [tinyfiledialogs.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_29af67c2bc7f1e25).
@@ -2692,6 +2908,14 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
+
+  **Call shape [`tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L11866):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L170) · [tinyfiledialogs.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L172)
 
@@ -2721,35 +2945,43 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
+  **Call shape [`tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L11926):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L233) · [tinyfiledialogs.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_36a58701e7a7ff56).
 
 - [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963)
 
-  **Call shape:**
+  **Call shape [`tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf16to8(aUtf16string := input_aUtf16string)
+  ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L84)
+  Source: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L84) · [tinyfiledialogs.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L712)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_9747372ede1a9e45).
 
 - [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968)
 
-  **Call shape:**
+  **Call shape [`tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf16toMbcs(aUtf16string := input_aUtf16string)
+  ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L80)
+  Source: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L80) · [tinyfiledialogs.c:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L686)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_fc4e34a691923208).
 
@@ -2775,6 +3007,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
+  **Call shape [`tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L11903):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L83) · [hello.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_a20e1a759424b96a).
@@ -2783,10 +3023,10 @@ The following methods operate on the selected family’s state and data.
 
   Here are some functions to help you convert between UTF-16 UTF-8 MBSC
 
-  **Call shape:**
+  **Call shape [`tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11913):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf8toMbcs(aUtf8string := input_aUtf8string)
+  ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2805,10 +3045,10 @@ ACharVariableName or aIntVariableName names the tinyfiledialogs string or intege
 
   ********** 3 funtions for C# (you don't need this in C or C++) :
 
-  **Call shape:**
+  **Call shape [`tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L11826):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName := input_aCharVariableName)
+  ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2821,10 +3061,10 @@ ACharVariableName or aIntVariableName names the tinyfiledialogs string or intege
 
   returns -1 on error
 
-  **Call shape:**
+  **Call shape [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L11836):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_getGlobalInt(aIntVariableName := input_aIntVariableName)
+  ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2846,7 +3086,7 @@ Examples:
         c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: aIntVariableName
         return: int
         run:
-            return: ui\tinyfd_getGlobalInt(aIntVariableName := aIntVariableName)
+            return: ui\tinyfd_getGlobalInt(aIntVariableName)
 ```
 
 Native inputs of this example:
@@ -2871,10 +3111,10 @@ AIntVariableName names a tinyfiledialogs integer global; aValue is the new value
 
   returns -1 on error
 
-  **Call shape:**
+  **Call shape [`tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L12057):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName := input_aIntVariableName; aValue := input_aValue)
+  ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2902,7 +3142,7 @@ Operations transfer data between the application and the system clipboard.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9433):**
 
   ```lm2
   ui\sdl\ClearClipboardData()
@@ -2922,10 +3162,10 @@ Operations transfer data between the application and the system clipboard.
   for more information. This should be freed with SDL_free() when it
   is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9272):**
 
   ```lm2
-  ui\sdl\GetClipboardData(mime_type := input_mime_type; size := input_size)
+  ui\sdl\GetClipboardData(input_mime_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2942,10 +3182,10 @@ Operations transfer data between the application and the system clipboard.
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L9650):**
 
   ```lm2
-  ui\sdl\GetClipboardMimeTypes(num_mime_types := input_num_mime_types)
+  ui\sdl\GetClipboardMimeTypes(input_num_mime_types)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2962,7 +3202,7 @@ Operations transfer data between the application and the system clipboard.
   SDL_GetError() for more information. This should be freed with
   SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9481):**
 
   ```lm2
   ui\sdl\GetClipboardText()
@@ -2982,7 +3222,7 @@ Operations transfer data between the application and the system clipboard.
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9489):**
 
   ```lm2
   ui\sdl\GetPrimarySelectionText()
@@ -3001,10 +3241,10 @@ Operations transfer data between the application and the system clipboard.
   **Result:** true if data exists in the clipboard for the provided mime type,
   false if it does not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9069):**
 
   ```lm2
-  ui\sdl\HasClipboardData(mime_type := input_mime_type)
+  ui\sdl\HasClipboardData(input_mime_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3019,7 +3259,7 @@ Operations transfer data between the application and the system clipboard.
 
   **Result:** true if the clipboard has text, or false if it does not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9440):**
 
   ```lm2
   ui\sdl\HasClipboardText()
@@ -3037,7 +3277,7 @@ Operations transfer data between the application and the system clipboard.
 
   **Result:** true if the primary selection has text, or false if it does not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9447):**
 
   ```lm2
   ui\sdl\HasPrimarySelectionText()
@@ -3056,10 +3296,10 @@ Operations transfer data between the application and the system clipboard.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9131):**
 
   ```lm2
-  ui\sdl\SetClipboardData(callback := input_callback; cleanup := input_cleanup; userdata := input_userdata; mime_types := input_mime_types; num_mime_types := input_num_mime_types)
+  ui\sdl\SetClipboardData(input_callback input_cleanup input_userdata input_mime_types input_num_mime_types)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3075,10 +3315,10 @@ Operations transfer data between the application and the system clipboard.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9080):**
 
   ```lm2
-  ui\sdl\SetClipboardText(text := input_text)
+  ui\sdl\SetClipboardText(input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3094,10 +3334,10 @@ Operations transfer data between the application and the system clipboard.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9087):**
 
   ```lm2
-  ui\sdl\SetPrimarySelectionText(text := input_text)
+  ui\sdl\SetPrimarySelectionText(input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3124,10 +3364,10 @@ The following methods operate on the selected family’s state and data.
 
   Simulate a click on a tray entry.
 
-  **Call shape:**
+  **Call shape [`SDL_ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9595):**
 
   ```lm2
-  ui\sdl\ClickTrayEntry(entry := input_entry)
+  ui\sdl\ClickTrayEntry(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3142,10 +3382,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** the newly created entry, or NULL if pos is out of bounds.
 
-  **Call shape:**
+  **Call shape [`SDL_InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L9373):**
 
   ```lm2
-  ui\sdl\InsertTrayEntryAt(menu := input_menu; pos := input_pos; label := input_label; flags := input_flags)
+  ui\sdl\InsertTrayEntryAt(input_menu input_pos input_label input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3158,10 +3398,10 @@ The following methods operate on the selected family’s state and data.
 
   Removes a tray entry.
 
-  **Call shape:**
+  **Call shape [`SDL_RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9601):**
 
   ```lm2
-  ui\sdl\RemoveTrayEntry(entry := input_entry)
+  ui\sdl\RemoveTrayEntry(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3174,7 +3414,7 @@ The following methods operate on the selected family’s state and data.
 
   Update the trays.
 
-  **Call shape:**
+  **Call shape [`SDL_UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L9503):**
 
   ```lm2
   ui\sdl\UpdateTrays()
@@ -3201,10 +3441,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **Result:** The newly created system tray icon.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L9305):**
 
   ```lm2
-  ui\sdl\CreateTray(icon := input_icon; tooltip := input_tooltip)
+  ui\sdl\CreateTray(input_icon input_tooltip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3219,10 +3459,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **Result:** the newly created menu.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9515):**
 
   ```lm2
-  ui\sdl\CreateTrayMenu(tray := input_tray)
+  ui\sdl\CreateTrayMenu(input_tray)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3237,10 +3477,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **Result:** the newly created menu.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9572):**
 
   ```lm2
-  ui\sdl\CreateTraySubmenu(entry := input_entry)
+  ui\sdl\CreateTraySubmenu(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3259,10 +3499,10 @@ Tray is the system-tray icon; DestroyTray releases it together with its menus an
 
   Destroys a tray object.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L9531):**
 
   ```lm2
-  ui\sdl\DestroyTray(tray := input_tray)
+  ui\sdl\DestroyTray(input_tray)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3288,10 +3528,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   pointer becomes invalid when any function that inserts or deletes
   entries in the menu is called.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L9388):**
 
   ```lm2
-  ui\sdl\GetTrayEntries(menu := input_menu; count := input_count)
+  ui\sdl\GetTrayEntries(input_menu input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3306,10 +3546,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** true if the entry is checked; false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9543):**
 
   ```lm2
-  ui\sdl\GetTrayEntryChecked(entry := input_entry)
+  ui\sdl\GetTrayEntryChecked(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3324,10 +3564,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** true if the entry is enabled; false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9550):**
 
   ```lm2
-  ui\sdl\GetTrayEntryEnabled(entry := input_entry)
+  ui\sdl\GetTrayEntryEnabled(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3342,10 +3582,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the label of the entry in UTF-8 encoding.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9561):**
 
   ```lm2
-  ui\sdl\GetTrayEntryLabel(entry := input_entry)
+  ui\sdl\GetTrayEntryLabel(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3360,10 +3600,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the parent menu.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L9579):**
 
   ```lm2
-  ui\sdl\GetTrayEntryParent(entry := input_entry)
+  ui\sdl\GetTrayEntryParent(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3378,10 +3618,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the newly created menu.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9522):**
 
   ```lm2
-  ui\sdl\GetTrayMenu(tray := input_tray)
+  ui\sdl\GetTrayMenu(input_tray)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3396,10 +3636,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the parent entry, or NULL if this menu is not a submenu.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L9624):**
 
   ```lm2
-  ui\sdl\GetTrayMenuParentEntry(menu := input_menu)
+  ui\sdl\GetTrayMenuParentEntry(input_menu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3414,10 +3654,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the parent tray, or NULL if this menu is a submenu.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L9613):**
 
   ```lm2
-  ui\sdl\GetTrayMenuParentTray(menu := input_menu)
+  ui\sdl\GetTrayMenuParentTray(input_menu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3432,10 +3672,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the newly created menu.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9586):**
 
   ```lm2
-  ui\sdl\GetTraySubmenu(entry := input_entry)
+  ui\sdl\GetTraySubmenu(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3458,10 +3698,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Sets a callback to be invoked when the entry is selected.
 
-  **Call shape:**
+  **Call shape [`SDL_SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L9319):**
 
   ```lm2
-  ui\sdl\SetTrayEntryCallback(entry := input_entry; callback := input_callback; userdata := input_userdata)
+  ui\sdl\SetTrayEntryCallback(input_entry input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3474,10 +3714,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Sets whether or not an entry is checked.
 
-  **Call shape:**
+  **Call shape [`SDL_SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9331):**
 
   ```lm2
-  ui\sdl\SetTrayEntryChecked(entry := input_entry; checked := input_checked)
+  ui\sdl\SetTrayEntryChecked(input_entry input_checked)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3490,10 +3730,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Sets whether or not an entry is enabled.
 
-  **Call shape:**
+  **Call shape [`SDL_SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9342):**
 
   ```lm2
-  ui\sdl\SetTrayEntryEnabled(entry := input_entry; enabled := input_enabled)
+  ui\sdl\SetTrayEntryEnabled(input_entry input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3506,10 +3746,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Sets the label of an entry.
 
-  **Call shape:**
+  **Call shape [`SDL_SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9354):**
 
   ```lm2
-  ui\sdl\SetTrayEntryLabel(entry := input_entry; label := input_label)
+  ui\sdl\SetTrayEntryLabel(input_entry input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3522,10 +3762,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Updates the system tray icon's icon.
 
-  **Call shape:**
+  **Call shape [`SDL_SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L9412):**
 
   ```lm2
-  ui\sdl\SetTrayIcon(tray := input_tray; icon := input_icon)
+  ui\sdl\SetTrayIcon(input_tray input_icon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3538,10 +3778,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Updates the system tray icon's tooltip.
 
-  **Call shape:**
+  **Call shape [`SDL_SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L9400):**
 
   ```lm2
-  ui\sdl\SetTrayTooltip(tray := input_tray; tooltip := input_tooltip)
+  ui\sdl\SetTrayTooltip(input_tray input_tooltip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

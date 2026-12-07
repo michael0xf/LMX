@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_26bdbde06744c159"></a>
 ## `cgltf_accessor_index`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_accessor *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
 
 ```c
 cgltf_size cgltf_accessor_index ( const cgltf_data * data , const cgltf_accessor * object )
@@ -20,10 +22,10 @@ cgltf_size cgltf_accessor_index ( const cgltf_data * data , const cgltf_accessor
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_accessor_index`](../image.lm2#L65731):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_accessor_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,12 +40,12 @@ image\scene\cgltf\cgltf_accessor_index(data := input_data; object := input_objec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `const cgltf_accessor *` | Параметр исходного C-объявления. |
-| `index` | `cgltf_size` | Параметр исходного C-объявления. |
-| `out` | `cgltf_float *` | Параметр исходного C-объявления. |
-| `element_size` | `cgltf_size` | Параметр исходного C-объявления. |
+| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
+| `index` | `c.cgltf_size` | — |
+| `out` | `@c.cgltf_float` | — |
+| `element_size` | `c.cgltf_size` | — |
 
 ```c
 cgltf_bool cgltf_accessor_read_float ( const cgltf_accessor * accessor , cgltf_size index , cgltf_float * out , cgltf_size element_size )
@@ -51,10 +53,10 @@ cgltf_bool cgltf_accessor_read_float ( const cgltf_accessor * accessor , cgltf_s
 
 **Native result:** `cgltf_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_accessor_read_float`](../image.lm2#L65492):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_read_float(accessor := input_accessor; index := input_index; out := input_out; element_size := input_element_size)
+image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +71,10 @@ image\scene\cgltf\cgltf_accessor_read_float(accessor := input_accessor; index :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `const cgltf_accessor *` | Параметр исходного C-объявления. |
-| `index` | `cgltf_size` | Параметр исходного C-объявления. |
+| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
+| `index` | `c.cgltf_size` | — |
 
 ```c
 cgltf_size cgltf_accessor_read_index ( const cgltf_accessor * accessor , cgltf_size index )
@@ -80,10 +82,10 @@ cgltf_size cgltf_accessor_read_index ( const cgltf_accessor * accessor , cgltf_s
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_accessor_read_index`](../image.lm2#L65504):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_read_index(accessor := input_accessor; index := input_index)
+image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,12 +100,12 @@ image\scene\cgltf\cgltf_accessor_read_index(accessor := input_accessor; index :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `const cgltf_accessor *` | Параметр исходного C-объявления. |
-| `index` | `cgltf_size` | Параметр исходного C-объявления. |
-| `out` | `cgltf_uint *` | Параметр исходного C-объявления. |
-| `element_size` | `cgltf_size` | Параметр исходного C-объявления. |
+| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
+| `index` | `c.cgltf_size` | — |
+| `out` | `@c.cgltf_uint` | — |
+| `element_size` | `c.cgltf_size` | — |
 
 ```c
 cgltf_bool cgltf_accessor_read_uint ( const cgltf_accessor * accessor , cgltf_size index , cgltf_uint * out , cgltf_size element_size )
@@ -111,10 +113,10 @@ cgltf_bool cgltf_accessor_read_uint ( const cgltf_accessor * accessor , cgltf_si
 
 **Native result:** `cgltf_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_accessor_read_uint`](../image.lm2#L65476):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_read_uint(accessor := input_accessor; index := input_index; out := input_out; element_size := input_element_size)
+image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,11 +131,11 @@ image\scene\cgltf\cgltf_accessor_read_uint(accessor := input_accessor; index := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `const cgltf_accessor *` | Параметр исходного C-объявления. |
-| `out` | `cgltf_float *` | Параметр исходного C-объявления. |
-| `float_count` | `cgltf_size` | Параметр исходного C-объявления. |
+| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
+| `out` | `@c.cgltf_float` | — |
+| `float_count` | `c.cgltf_size` | — |
 
 ```c
 cgltf_size cgltf_accessor_unpack_floats ( const cgltf_accessor * accessor , cgltf_float * out , cgltf_size float_count )
@@ -141,10 +143,10 @@ cgltf_size cgltf_accessor_unpack_floats ( const cgltf_accessor * accessor , cglt
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_accessor_unpack_floats`](../image.lm2#L65534):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_unpack_floats(accessor := input_accessor; out := input_out; float_count := input_float_count)
+image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,12 +161,12 @@ image\scene\cgltf\cgltf_accessor_unpack_floats(accessor := input_accessor; out :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accessor` | `const cgltf_accessor *` | Параметр исходного C-объявления. |
-| `out` | `void *` | Параметр исходного C-объявления. |
-| `out_component_size` | `cgltf_size` | Параметр исходного C-объявления. |
-| `index_count` | `cgltf_size` | Параметр исходного C-объявления. |
+| `accessor` | `c.lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42` | — |
+| `out` | `@` | — |
+| `out_component_size` | `c.cgltf_size` | — |
+| `index_count` | `c.cgltf_size` | — |
 
 ```c
 cgltf_size cgltf_accessor_unpack_indices ( const cgltf_accessor * accessor , void * out , cgltf_size out_component_size , cgltf_size index_count )
@@ -172,10 +174,10 @@ cgltf_size cgltf_accessor_unpack_indices ( const cgltf_accessor * accessor , voi
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_accessor_unpack_indices`](../image.lm2#L65520):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_unpack_indices(accessor := input_accessor; out := input_out; out_component_size := input_out_component_size; index_count := input_index_count)
+image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +192,10 @@ image\scene\cgltf\cgltf_accessor_unpack_indices(accessor := input_accessor; out 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `animation` | `const cgltf_animation *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_animation_channel *` | Параметр исходного C-объявления. |
+| `animation` | `c.lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_animation_channel_f1a9adde69` | — |
 
 ```c
 cgltf_size cgltf_animation_channel_index ( const cgltf_animation * animation , const cgltf_animation_channel * object )
@@ -201,10 +203,10 @@ cgltf_size cgltf_animation_channel_index ( const cgltf_animation * animation , c
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_animation_channel_index`](../image.lm2#L65546):**
 
 ```lm2
-image\scene\cgltf\cgltf_animation_channel_index(animation := input_animation; object := input_object)
+image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -219,10 +221,10 @@ image\scene\cgltf\cgltf_animation_channel_index(animation := input_animation; ob
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_animation *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba` | — |
 
 ```c
 cgltf_size cgltf_animation_index ( const cgltf_data * data , const cgltf_animation * object )
@@ -230,10 +232,10 @@ cgltf_size cgltf_animation_index ( const cgltf_data * data , const cgltf_animati
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_animation_index`](../image.lm2#L65719):**
 
 ```lm2
-image\scene\cgltf\cgltf_animation_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_animation_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -248,10 +250,10 @@ image\scene\cgltf\cgltf_animation_index(data := input_data; object := input_obje
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `animation` | `const cgltf_animation *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_animation_sampler *` | Параметр исходного C-объявления. |
+| `animation` | `c.lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_animation_sampler_c724c71477` | — |
 
 ```c
 cgltf_size cgltf_animation_sampler_index ( const cgltf_animation * animation , const cgltf_animation_sampler * object )
@@ -259,10 +261,10 @@ cgltf_size cgltf_animation_sampler_index ( const cgltf_animation * animation , c
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_animation_sampler_index`](../image.lm2#L65558):**
 
 ```lm2
-image\scene\cgltf\cgltf_animation_sampler_index(animation := input_animation; object := input_object)
+image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,10 +279,10 @@ image\scene\cgltf\cgltf_animation_sampler_index(animation := input_animation; ob
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_buffer *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_buffer_dfae081829` | — |
 
 ```c
 cgltf_size cgltf_buffer_index ( const cgltf_data * data , const cgltf_buffer * object )
@@ -288,10 +290,10 @@ cgltf_size cgltf_buffer_index ( const cgltf_data * data , const cgltf_buffer * o
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_buffer_index`](../image.lm2#L65683):**
 
 ```lm2
-image\scene\cgltf\cgltf_buffer_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_buffer_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,9 +308,9 @@ image\scene\cgltf\cgltf_buffer_index(data := input_data; object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `view` | `const cgltf_buffer_view *` | Параметр исходного C-объявления. |
+| `view` | `c.lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065` | — |
 
 ```c
 const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )
@@ -316,10 +318,10 @@ const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )
 
 **Native result:** `const uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_buffer_view_data`](../image.lm2#L65448):**
 
 ```lm2
-image\scene\cgltf\cgltf_buffer_view_data(view := input_view)
+image\scene\cgltf\cgltf_buffer_view_data(input_view)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,10 +336,10 @@ image\scene\cgltf\cgltf_buffer_view_data(view := input_view)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_buffer_view *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065` | — |
 
 ```c
 cgltf_size cgltf_buffer_view_index ( const cgltf_data * data , const cgltf_buffer_view * object )
@@ -345,10 +347,10 @@ cgltf_size cgltf_buffer_view_index ( const cgltf_data * data , const cgltf_buffe
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_buffer_view_index`](../image.lm2#L65659):**
 
 ```lm2
-image\scene\cgltf\cgltf_buffer_view_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,10 +365,10 @@ image\scene\cgltf\cgltf_buffer_view_index(data := input_data; object := input_ob
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `cgltf_type` | Параметр исходного C-объявления. |
-| `component_type` | `cgltf_component_type` | Параметр исходного C-объявления. |
+| `type` | `c.cgltf_type` | — |
+| `component_type` | `c.cgltf_component_type` | — |
 
 ```c
 cgltf_size cgltf_calc_size ( cgltf_type type , cgltf_component_type component_type )
@@ -374,10 +376,10 @@ cgltf_size cgltf_calc_size ( cgltf_type type , cgltf_component_type component_ty
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_calc_size`](../image.lm2#L65460):**
 
 ```lm2
-image\scene\cgltf\cgltf_calc_size(type := input_type; component_type := input_component_type)
+image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,10 +394,10 @@ image\scene\cgltf\cgltf_calc_size(type := input_type; component_type := input_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_camera *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_camera_39bc243d07` | — |
 
 ```c
 cgltf_size cgltf_camera_index ( const cgltf_data * data , const cgltf_camera * object )
@@ -403,10 +405,10 @@ cgltf_size cgltf_camera_index ( const cgltf_data * data , const cgltf_camera * o
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_camera_index`](../image.lm2#L65695):**
 
 ```lm2
-image\scene\cgltf\cgltf_camera_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_camera_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -421,9 +423,9 @@ image\scene\cgltf\cgltf_camera_index(data := input_data; object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `component_type` | `cgltf_component_type` | Параметр исходного C-объявления. |
+| `component_type` | `c.cgltf_component_type` | — |
 
 ```c
 cgltf_size cgltf_component_size ( cgltf_component_type component_type )
@@ -431,10 +433,10 @@ cgltf_size cgltf_component_size ( cgltf_component_type component_type )
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_component_size`](../image.lm2#L65428):**
 
 ```lm2
-image\scene\cgltf\cgltf_component_size(component_type := input_component_type)
+image\scene\cgltf\cgltf_component_size(input_component_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,12 +451,12 @@ image\scene\cgltf\cgltf_component_size(component_type := input_component_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `extras` | `const cgltf_extras *` | Параметр исходного C-объявления. |
-| `dest` | `char *` | Параметр исходного C-объявления. |
-| `dest_size` | `cgltf_size *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `extras` | `c.lmx_documents_cgltf_readonly_cgltf_extras_7a3447b305` | — |
+| `dest` | `@char` | — |
+| `dest_size` | `@c.cgltf_size` | — |
 
 ```c
 cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extras * extras , char * dest , cgltf_size * dest_size )
@@ -464,10 +466,10 @@ cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extr
 
 **Native result:** `cgltf_result`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_copy_extras_json`](../image.lm2#L65599):**
 
 ```lm2
-image\scene\cgltf\cgltf_copy_extras_json(data := input_data; extras := input_extras; dest := input_dest; dest_size := input_dest_size)
+image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,9 +482,9 @@ image\scene\cgltf\cgltf_copy_extras_json(data := input_data; extras := input_ext
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `char *` | Параметр исходного C-объявления. |
+| `string` | `@char` | — |
 
 ```c
 cgltf_size cgltf_decode_string ( char * string )
@@ -490,10 +492,10 @@ cgltf_size cgltf_decode_string ( char * string )
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_decode_string`](../image.lm2#L65892):**
 
 ```lm2
-image\scene\cgltf\cgltf_decode_string(string := input_string)
+image\scene\cgltf\cgltf_decode_string(input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -508,9 +510,9 @@ image\scene\cgltf\cgltf_decode_string(string := input_string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri` | `char *` | Параметр исходного C-объявления. |
+| `uri` | `@char` | — |
 
 ```c
 cgltf_size cgltf_decode_uri ( char * uri )
@@ -518,10 +520,10 @@ cgltf_size cgltf_decode_uri ( char * uri )
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_decode_uri`](../image.lm2#L65901):**
 
 ```lm2
-image\scene\cgltf\cgltf_decode_uri(uri := input_uri)
+image\scene\cgltf\cgltf_decode_uri(input_uri)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,11 +538,11 @@ image\scene\cgltf\cgltf_decode_uri(uri := input_uri)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prim` | `const cgltf_primitive *` | Параметр исходного C-объявления. |
-| `type` | `cgltf_attribute_type` | Параметр исходного C-объявления. |
-| `index` | `cgltf_int` | Параметр исходного C-объявления. |
+| `prim` | `c.lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091` | — |
+| `type` | `c.cgltf_attribute_type` | — |
+| `index` | `c.cgltf_int` | — |
 
 ```c
 const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cgltf_attribute_type type , cgltf_int index )
@@ -548,10 +550,10 @@ const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cglt
 
 **Native result:** `const cgltf_accessor *`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_find_accessor`](../image.lm2#L65864):**
 
 ```lm2
-image\scene\cgltf\cgltf_find_accessor(prim := input_prim; type := input_type; index := input_index)
+image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,9 +568,9 @@ image\scene\cgltf\cgltf_find_accessor(prim := input_prim; type := input_type; in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `cgltf_data *` | Параметр исходного C-объявления. |
+| `data` | `@c.cgltf_data` | — |
 
 ```c
 void cgltf_free ( cgltf_data * data )
@@ -576,10 +578,10 @@ void cgltf_free ( cgltf_data * data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_free`](../image.lm2#L65882):**
 
 ```lm2
-image\scene\cgltf\cgltf_free(data := input_data)
+image\scene\cgltf\cgltf_free(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,10 +596,10 @@ image\scene\cgltf\cgltf_free(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_image *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_image_045ff9e694` | — |
 
 ```c
 cgltf_size cgltf_image_index ( const cgltf_data * data , const cgltf_image * object )
@@ -605,10 +607,10 @@ cgltf_size cgltf_image_index ( const cgltf_data * data , const cgltf_image * obj
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_image_index`](../image.lm2#L65635):**
 
 ```lm2
-image\scene\cgltf\cgltf_image_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_image_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +625,10 @@ image\scene\cgltf\cgltf_image_index(data := input_data; object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_light *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_light_fd1038aa19` | — |
 
 ```c
 cgltf_size cgltf_light_index ( const cgltf_data * data , const cgltf_light * object )
@@ -634,10 +636,10 @@ cgltf_size cgltf_light_index ( const cgltf_data * data , const cgltf_light * obj
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_light_index`](../image.lm2#L65707):**
 
 ```lm2
-image\scene\cgltf\cgltf_light_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_light_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,12 +654,12 @@ image\scene\cgltf\cgltf_light_index(data := input_data; object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `const cgltf_options *` | Параметр исходного C-объявления. |
-| `size` | `cgltf_size` | Параметр исходного C-объявления. |
-| `base64` | `const char *` | Параметр исходного C-объявления. |
-| `out_data` | `void * *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
+| `size` | `c.cgltf_size` | — |
+| `base64` | `c.lmx_documents_cgltf_readonly_char_7f4ccf108b` | — |
+| `out_data` | `@@` | — |
 
 ```c
 cgltf_result cgltf_load_buffer_base64 ( const cgltf_options * options , cgltf_size size , const char * base64 , void * * out_data )
@@ -665,10 +667,10 @@ cgltf_result cgltf_load_buffer_base64 ( const cgltf_options * options , cgltf_si
 
 **Native result:** `cgltf_result`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_load_buffer_base64`](../image.lm2#L65776):**
 
 ```lm2
-image\scene\cgltf\cgltf_load_buffer_base64(options := input_options; size := input_size; base64 := input_base64; out_data := input_out_data)
+image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -683,11 +685,11 @@ image\scene\cgltf\cgltf_load_buffer_base64(options := input_options; size := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `const cgltf_options *` | Параметр исходного C-объявления. |
-| `data` | `cgltf_data *` | Параметр исходного C-объявления. |
-| `gltf_path` | `const char *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
+| `data` | `@c.cgltf_data` | — |
+| `gltf_path` | `c.lmx_documents_cgltf_readonly_char_7f4ccf108b` | — |
 
 ```c
 cgltf_result cgltf_load_buffers ( const cgltf_options * options , cgltf_data * data , const char * gltf_path )
@@ -695,10 +697,10 @@ cgltf_result cgltf_load_buffers ( const cgltf_options * options , cgltf_data * d
 
 **Native result:** `cgltf_result`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_load_buffers`](../image.lm2#L65834):**
 
 ```lm2
-image\scene\cgltf\cgltf_load_buffers(options := input_options; data := input_data; gltf_path := input_gltf_path)
+image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -713,10 +715,10 @@ image\scene\cgltf\cgltf_load_buffers(options := input_options; data := input_dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_material *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_material_627716442e` | — |
 
 ```c
 cgltf_size cgltf_material_index ( const cgltf_data * data , const cgltf_material * object )
@@ -724,10 +726,10 @@ cgltf_size cgltf_material_index ( const cgltf_data * data , const cgltf_material
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_material_index`](../image.lm2#L65671):**
 
 ```lm2
-image\scene\cgltf\cgltf_material_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_material_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,10 +744,10 @@ image\scene\cgltf\cgltf_material_index(data := input_data; object := input_objec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_mesh *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_mesh_3ce60b4296` | — |
 
 ```c
 cgltf_size cgltf_mesh_index ( const cgltf_data * data , const cgltf_mesh * object )
@@ -753,10 +755,10 @@ cgltf_size cgltf_mesh_index ( const cgltf_data * data , const cgltf_mesh * objec
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_mesh_index`](../image.lm2#L65582):**
 
 ```lm2
-image\scene\cgltf\cgltf_mesh_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_mesh_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -771,10 +773,10 @@ image\scene\cgltf\cgltf_mesh_index(data := input_data; object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_node *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_node_21a1443267` | — |
 
 ```c
 cgltf_size cgltf_node_index ( const cgltf_data * data , const cgltf_node * object )
@@ -782,10 +784,10 @@ cgltf_size cgltf_node_index ( const cgltf_data * data , const cgltf_node * objec
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_node_index`](../image.lm2#L65623):**
 
 ```lm2
-image\scene\cgltf\cgltf_node_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_node_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,10 +802,10 @@ image\scene\cgltf\cgltf_node_index(data := input_data; object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `const cgltf_node *` | Параметр исходного C-объявления. |
-| `out_matrix` | `cgltf_float *` | Параметр исходного C-объявления. |
+| `node` | `c.lmx_documents_cgltf_readonly_cgltf_node_21a1443267` | — |
+| `out_matrix` | `@c.cgltf_float` | — |
 
 ```c
 void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_matrix )
@@ -811,10 +813,10 @@ void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_ma
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_node_transform_local`](../image.lm2#L65754):**
 
 ```lm2
-image\scene\cgltf\cgltf_node_transform_local(node := input_node; out_matrix := input_out_matrix)
+image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,10 +831,10 @@ image\scene\cgltf\cgltf_node_transform_local(node := input_node; out_matrix := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `const cgltf_node *` | Параметр исходного C-объявления. |
-| `out_matrix` | `cgltf_float *` | Параметр исходного C-объявления. |
+| `node` | `c.lmx_documents_cgltf_readonly_cgltf_node_21a1443267` | — |
+| `out_matrix` | `@c.cgltf_float` | — |
 
 ```c
 void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_matrix )
@@ -840,10 +842,10 @@ void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_ma
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_node_transform_world`](../image.lm2#L65760):**
 
 ```lm2
-image\scene\cgltf\cgltf_node_transform_world(node := input_node; out_matrix := input_out_matrix)
+image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,9 +860,9 @@ image\scene\cgltf\cgltf_node_transform_world(node := input_node; out_matrix := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `cgltf_type` | Параметр исходного C-объявления. |
+| `type` | `c.cgltf_type` | — |
 
 ```c
 cgltf_size cgltf_num_components ( cgltf_type type )
@@ -868,10 +870,10 @@ cgltf_size cgltf_num_components ( cgltf_type type )
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_num_components`](../image.lm2#L65438):**
 
 ```lm2
-image\scene\cgltf\cgltf_num_components(type := input_type)
+image\scene\cgltf\cgltf_num_components(input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,12 +888,12 @@ image\scene\cgltf\cgltf_num_components(type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `const cgltf_options *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `cgltf_size` | Параметр исходного C-объявления. |
-| `out_data` | `cgltf_data * *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
+| `data` | `c.lmx_documents_cgltf_readonly_void_1a5545e8fd` | — |
+| `size` | `c.cgltf_size` | — |
+| `out_data` | `@@c.cgltf_data` | — |
 
 ```c
 cgltf_result cgltf_parse ( const cgltf_options * options , const void * data , cgltf_size size , cgltf_data * * out_data )
@@ -899,10 +901,10 @@ cgltf_result cgltf_parse ( const cgltf_options * options , const void * data , c
 
 **Native result:** `cgltf_result`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_parse`](../image.lm2#L65792):**
 
 ```lm2
-image\scene\cgltf\cgltf_parse(options := input_options; data := input_data; size := input_size; out_data := input_out_data)
+image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,11 +919,11 @@ image\scene\cgltf\cgltf_parse(options := input_options; data := input_data; size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `const cgltf_options *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `out_data` | `cgltf_data * *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
+| `path` | `c.lmx_documents_cgltf_readonly_char_7f4ccf108b` | — |
+| `out_data` | `@@c.cgltf_data` | — |
 
 ```c
 cgltf_result cgltf_parse_file ( const cgltf_options * options , const char * path , cgltf_data * * out_data )
@@ -929,10 +931,10 @@ cgltf_result cgltf_parse_file ( const cgltf_options * options , const char * pat
 
 **Native result:** `cgltf_result`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_parse_file`](../image.lm2#L65806):**
 
 ```lm2
-image\scene\cgltf\cgltf_parse_file(options := input_options; path := input_path; out_data := input_out_data)
+image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,10 +949,10 @@ image\scene\cgltf\cgltf_parse_file(options := input_options; path := input_path;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_sampler *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_sampler_c34a9a2aa9` | — |
 
 ```c
 cgltf_size cgltf_sampler_index ( const cgltf_data * data , const cgltf_sampler * object )
@@ -958,10 +960,10 @@ cgltf_size cgltf_sampler_index ( const cgltf_data * data , const cgltf_sampler *
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_sampler_index`](../image.lm2#L65570):**
 
 ```lm2
-image\scene\cgltf\cgltf_sampler_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_sampler_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -976,10 +978,10 @@ image\scene\cgltf\cgltf_sampler_index(data := input_data; object := input_object
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_scene *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_scene_d9593fc15a` | — |
 
 ```c
 cgltf_size cgltf_scene_index ( const cgltf_data * data , const cgltf_scene * object )
@@ -987,10 +989,10 @@ cgltf_size cgltf_scene_index ( const cgltf_data * data , const cgltf_scene * obj
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_scene_index`](../image.lm2#L65743):**
 
 ```lm2
-image\scene\cgltf\cgltf_scene_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_scene_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,10 +1007,10 @@ image\scene\cgltf\cgltf_scene_index(data := input_data; object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_skin *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_skin_5d399cedaa` | — |
 
 ```c
 cgltf_size cgltf_skin_index ( const cgltf_data * data , const cgltf_skin * object )
@@ -1016,10 +1018,10 @@ cgltf_size cgltf_skin_index ( const cgltf_data * data , const cgltf_skin * objec
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_skin_index`](../image.lm2#L65647):**
 
 ```lm2
-image\scene\cgltf\cgltf_skin_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_skin_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,10 +1036,10 @@ image\scene\cgltf\cgltf_skin_index(data := input_data; object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
-| `object` | `const cgltf_texture *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
+| `object` | `c.lmx_documents_cgltf_readonly_cgltf_texture_126a6d3999` | — |
 
 ```c
 cgltf_size cgltf_texture_index ( const cgltf_data * data , const cgltf_texture * object )
@@ -1045,10 +1047,10 @@ cgltf_size cgltf_texture_index ( const cgltf_data * data , const cgltf_texture *
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_texture_index`](../image.lm2#L65611):**
 
 ```lm2
-image\scene\cgltf\cgltf_texture_index(data := input_data; object := input_object)
+image\scene\cgltf\cgltf_texture_index(input_data input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,9 +1065,9 @@ image\scene\cgltf\cgltf_texture_index(data := input_data; object := input_object
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `cgltf_data *` | Параметр исходного C-объявления. |
+| `data` | `@c.cgltf_data` | — |
 
 ```c
 cgltf_result cgltf_validate ( cgltf_data * data )
@@ -1073,10 +1075,10 @@ cgltf_result cgltf_validate ( cgltf_data * data )
 
 **Native result:** `cgltf_result`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_validate`](../image.lm2#L65874):**
 
 ```lm2
-image\scene\cgltf\cgltf_validate(data := input_data)
+image\scene\cgltf\cgltf_validate(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,12 +1093,12 @@ image\scene\cgltf\cgltf_validate(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `const cgltf_options *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `size` | `cgltf_size` | Параметр исходного C-объявления. |
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
+| `buffer` | `@char` | — |
+| `size` | `c.cgltf_size` | — |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
 
 ```c
 cgltf_size cgltf_write ( const cgltf_options * options , char * buffer , cgltf_size size , const cgltf_data * data )
@@ -1104,10 +1106,10 @@ cgltf_size cgltf_write ( const cgltf_options * options , char * buffer , cgltf_s
 
 **Native result:** `cgltf_size`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_write`](../image.lm2#L65850):**
 
 ```lm2
-image\scene\cgltf\cgltf_write(options := input_options; buffer := input_buffer; size := input_size; data := input_data)
+image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1122,11 +1124,11 @@ image\scene\cgltf\cgltf_write(options := input_options; buffer := input_buffer; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `const cgltf_options *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `data` | `const cgltf_data *` | Параметр исходного C-объявления. |
+| `options` | `c.lmx_documents_cgltf_readonly_cgltf_options_1a79f93886` | — |
+| `path` | `c.lmx_documents_cgltf_readonly_char_7f4ccf108b` | — |
+| `data` | `c.lmx_documents_cgltf_readonly_cgltf_data_52c867423e` | — |
 
 ```c
 cgltf_result cgltf_write_file ( const cgltf_options * options , const char * path , const cgltf_data * data )
@@ -1134,10 +1136,10 @@ cgltf_result cgltf_write_file ( const cgltf_options * options , const char * pat
 
 **Native result:** `cgltf_result`.
 
-**Форма вызова:**
+**Форма вызова [`cgltf_write_file`](../image.lm2#L65820):**
 
 ```lm2
-image\scene\cgltf\cgltf_write_file(options := input_options; path := input_path; data := input_data)
+image\scene\cgltf\cgltf_write_file(input_options input_path input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

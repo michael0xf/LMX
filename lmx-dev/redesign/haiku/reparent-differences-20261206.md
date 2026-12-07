@@ -43,7 +43,7 @@
 
 Новый путь (`staged\publish` 371–387 внутри `preparation:perform`, 388–412):
 1. `GraphTransfer\repair\pointers(transfer)` (342) — до присоединения, в стадии; адреса стабильны, присоединение их не меняет (прежний комментарий, строка 1137: «Attach moved the physical storage without changing its address»).
-2. `Ownership\pair\attach(destination; arena)` (376).
+2. `Ownership\pair\attach(destination arena)` (376).
 3. Рёбра (`edges`) пишут `\after` в места перенесённого графа (381–386): значения — копии из стадии, не объекты стадии.
 4. `Ownership\arena\release(arena)` (411) — стадия освобождается; `Ownership\arena\release(scratch)` (443) — после публикации.
 
@@ -56,8 +56,8 @@
 ## 3. Сбой до присоединения
 
 Что пишет код до `Ownership\pair\attach` (376):
-- `preparation:perform`: открытие стадии (399), корень и `owner` в стадии (402–403), сессия переноса в `scratch` (404). Сессия (`GraphTransfer\session` `create`, `graph_transfer.lm2:43–63`) пишет только в `scratch` (`RuntimeRecords…make(scratch; …)`).
-- `staged\build` (331–370): `record:copy` пишет в `into`/`copied`, то есть в стадию, и в поля сессии в `scratch` (`graph_transfer.lm2` строки 111–223, записи `\after`, `into[index]`, `copied\parent`); `repair\pointers` перебирает пары сессии и правит значения копий (`graph_transfer.lm2:275–290`), исходный граф не трогает; `Retention\qualified\keep` (`retention.lm2:267–300`) вызывает `publication\keep(arena; …)` с переданной стадией и использует временную арену, которую освобождает; проверки рёбер `current != before` (368) — только чтение.
+- `preparation:perform`: открытие стадии (399), корень и `owner` в стадии (402–403), сессия переноса в `scratch` (404). Сессия (`GraphTransfer\session` `create`, `graph_transfer.lm2:43–63`) пишет только в `scratch` (`RuntimeRecords…make(scratch, …)`).
+- `staged\build` (331–370): `record:copy` пишет в `into`/`copied`, то есть в стадию, и в поля сессии в `scratch` (`graph_transfer.lm2` строки 111–223, записи `\after`, `into[index]`, `copied\parent`); `repair\pointers` перебирает пары сессии и правит значения копий (`graph_transfer.lm2:275–290`), исходный граф не трогает; `Retention\qualified\keep` (`retention.lm2:267–300`) вызывает `publication\keep(arena, …)` с переданной стадией и использует временную арену, которую освобождает; проверки рёбер `current != before` (368) — только чтение.
 - Исходный граф и целевая арена до присоединения не меняются. Рёбра пишутся только после присоединения (381–386).
 - Все ранние выходы из `build` (340, 343, 350, 360, 364, 368) уходят в `publish` (372: `status\invalid`), затем `preparation:perform` освобождает стадию (411) и возвращает результат; `scratch` освобождается в `operation:run` (443). Утечки стадии на этих путях нет.
 - Сбой присоединения (`preflight` возвращает `invalid` или `refused`, `attach` 376–378) происходит до изменений.

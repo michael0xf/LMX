@@ -4,15 +4,17 @@ Pinned source version: `2.11 (LFS_VERSION 0x0002000b; disk 2.1)`. License: BSD-3
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_c67498f5d593b974"></a>
 ## `lfs_aligndown`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `alignment` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
+| `alignment` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
@@ -22,10 +24,10 @@ Align to nearest multiple of a size
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_aligndown`](../fs.lm2#L2093):**
 
 ```lm2
-fs\littlefs\lfs_aligndown(a := input_a; alignment := input_alignment)
+fs\littlefs\lfs_aligndown(input_a input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ Source: [lfs_util.h:134](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `alignment` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
+| `alignment` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )
@@ -49,10 +51,10 @@ static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_alignup`](../fs.lm2#L2099):**
 
 ```lm2
-fs\littlefs\lfs_alignup(a := input_a; alignment := input_alignment)
+fs\littlefs\lfs_alignup(input_a input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,11 +69,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `uint32_t` | Parameter of the source C declaration. |
-| `buffer` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `crc` | `c.uint32_t` | — |
+| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
+| `size` | `size_t` | — |
 
 ```c
 uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
@@ -81,10 +83,10 @@ Software CRC implementation with small lookup table
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_crc`](../fs.lm2#L2145):**
 
 ```lm2
-fs\littlefs\lfs_crc(crc := input_crc; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_crc(input_crc input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,9 +99,9 @@ Source: [lfs_util.c:16](https://github.com/littlefs-project/littlefs/blob/6cb4e8
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_ctz ( uint32_t a )
@@ -109,10 +111,10 @@ Count the number of trailing binary zeros in a lfs_ctz(0) may be undefined
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_ctz`](../fs.lm2#L2047):**
 
 ```lm2
-fs\littlefs\lfs_ctz(a := input_a)
+fs\littlefs\lfs_ctz(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +127,10 @@ Source: [lfs_util.h:159](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `dir` | `lfs_dir_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
 
 ```c
 int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
@@ -141,10 +143,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_dir_close`](../fs.lm2#L2346):**
 
 ```lm2
-fs\littlefs\lfs_dir_close(lfs := input_lfs; dir := input_dir)
+fs\littlefs\lfs_dir_close(input_lfs input_dir)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,11 +159,11 @@ Source: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `dir` | `lfs_dir_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
 
 ```c
 int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
@@ -174,10 +176,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_dir_open`](../fs.lm2#L2383):**
 
 ```lm2
-fs\littlefs\lfs_dir_open(lfs := input_lfs; dir := input_dir; path := input_path)
+fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,11 +192,11 @@ Source: [lfs.h:670](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `dir` | `lfs_dir_t *` | Parameter of the source C declaration. |
-| `info` | `struct lfs_info *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
+| `info` | `c.lmx_storage_extra_littlefs_struct_lfs_info_69926301f2` | — |
 
 ```c
 int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
@@ -208,10 +210,10 @@ or a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_dir_read`](../fs.lm2#L2398):**
 
 ```lm2
-fs\littlefs\lfs_dir_read(lfs := input_lfs; dir := input_dir; info := input_info)
+fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +226,10 @@ Source: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `dir` | `lfs_dir_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
 
 ```c
 int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
@@ -239,10 +241,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_dir_rewind`](../fs.lm2#L2353):**
 
 ```lm2
-fs\littlefs\lfs_dir_rewind(lfs := input_lfs; dir := input_dir)
+fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,11 +257,11 @@ Source: [lfs.h:705](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `dir` | `lfs_dir_t *` | Parameter of the source C declaration. |
-| `off` | `lfs_off_t` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
+| `off` | `c.lfs_off_t` | — |
 
 ```c
 int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
@@ -274,10 +276,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_dir_seek`](../fs.lm2#L2368):**
 
 ```lm2
-fs\littlefs\lfs_dir_seek(lfs := input_lfs; dir := input_dir; off := input_off)
+fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,10 +292,10 @@ Source: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `dir` | `lfs_dir_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
 
 ```c
 lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
@@ -308,10 +310,10 @@ Returns the position of the directory, or a negative error code on failure.
 
 **Native result:** `lfs_soff_t`.
 
-**Call shape:**
+**Call shape [`lfs_dir_tell`](../fs.lm2#L2334):**
 
 ```lm2
-fs\littlefs\lfs_dir_tell(lfs := input_lfs; dir := input_dir)
+fs\littlefs\lfs_dir_tell(input_lfs input_dir)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,10 +326,10 @@ Source: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
@@ -342,10 +344,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_file_close`](../fs.lm2#L2430):**
 
 ```lm2
-fs\littlefs\lfs_file_close(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_close(input_lfs input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,12 +360,12 @@ Source: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `flags` | `int` | — |
 
 ```c
 int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags )
@@ -378,10 +380,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_file_open`](../fs.lm2#L2510):**
 
 ```lm2
-fs\littlefs\lfs_file_open(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags)
+fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,13 +396,13 @@ Source: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
-| `config` | `const struct lfs_file_config *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `flags` | `int` | — |
+| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_file_config_033578541a` | — |
 
 ```c
 int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags , const struct lfs_file_config * config )
@@ -419,10 +421,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_file_opencfg`](../fs.lm2#L2529):**
 
 ```lm2
-fs\littlefs\lfs_file_opencfg(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags; config := input_config)
+fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -435,12 +437,12 @@ Source: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
-| `buffer` | `void *` | Parameter of the source C declaration. |
-| `size` | `lfs_size_t` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `buffer` | `@` | — |
+| `size` | `c.lfs_size_t` | — |
 
 ```c
 lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lfs_size_t size )
@@ -453,10 +455,10 @@ Returns the number of bytes read, or a negative error code on failure.
 
 **Native result:** `lfs_ssize_t`.
 
-**Call shape:**
+**Call shape [`lfs_file_read`](../fs.lm2#L2546):**
 
 ```lm2
-fs\littlefs\lfs_file_read(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +471,10 @@ Source: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
@@ -485,10 +487,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_file_rewind`](../fs.lm2#L2437):**
 
 ```lm2
-fs\littlefs\lfs_file_rewind(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_rewind(input_lfs input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -501,12 +503,12 @@ Source: [lfs.h:648](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
-| `off` | `lfs_soff_t` | Parameter of the source C declaration. |
-| `whence` | `int` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `off` | `c.lfs_soff_t` | — |
+| `whence` | `int` | — |
 
 ```c
 lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , int whence )
@@ -519,10 +521,10 @@ Returns the new position of the file, or a negative error code on failure.
 
 **Native result:** `lfs_soff_t`.
 
-**Call shape:**
+**Call shape [`lfs_file_seek`](../fs.lm2#L2476):**
 
 ```lm2
-fs\littlefs\lfs_file_seek(lfs := input_lfs; file := input_file; off := input_off; whence := input_whence)
+fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +537,10 @@ Source: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
@@ -551,10 +553,10 @@ Returns the size of the file, or a negative error code on failure.
 
 **Native result:** `lfs_soff_t`.
 
-**Call shape:**
+**Call shape [`lfs_file_size`](../fs.lm2#L2411):**
 
 ```lm2
-fs\littlefs\lfs_file_size(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_size(input_lfs input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -567,10 +569,10 @@ Source: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
@@ -583,10 +585,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_file_sync`](../fs.lm2#L2444):**
 
 ```lm2
-fs\littlefs\lfs_file_sync(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_sync(input_lfs input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -599,10 +601,10 @@ Source: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
@@ -615,10 +617,10 @@ Returns the position of the file, or a negative error code on failure.
 
 **Native result:** `lfs_soff_t`.
 
-**Call shape:**
+**Call shape [`lfs_file_tell`](../fs.lm2#L2418):**
 
 ```lm2
-fs\littlefs\lfs_file_tell(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_tell(input_lfs input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,11 +633,11 @@ Source: [lfs.h:642](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
-| `size` | `lfs_off_t` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `size` | `c.lfs_off_t` | — |
 
 ```c
 int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
@@ -647,10 +649,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_file_truncate`](../fs.lm2#L2459):**
 
 ```lm2
-fs\littlefs\lfs_file_truncate(lfs := input_lfs; file := input_file; size := input_size)
+fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -663,12 +665,12 @@ Source: [lfs.h:636](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `file` | `lfs_file_t *` | Parameter of the source C declaration. |
-| `buffer` | `const void *` | Parameter of the source C declaration. |
-| `size` | `lfs_size_t` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
+| `size` | `c.lfs_size_t` | — |
 
 ```c
 lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buffer , lfs_size_t size )
@@ -683,10 +685,10 @@ Returns the number of bytes written, or a negative error code on failure.
 
 **Native result:** `lfs_ssize_t`.
 
-**Call shape:**
+**Call shape [`lfs_file_write`](../fs.lm2#L2493):**
 
 ```lm2
-fs\littlefs\lfs_file_write(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,10 +701,10 @@ Source: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `config` | `const struct lfs_config *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
 
 ```c
 int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
@@ -720,10 +722,10 @@ Public API
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_format`](../fs.lm2#L2301):**
 
 ```lm2
-fs\littlefs\lfs_format(lfs := input_lfs; config := input_config)
+fs\littlefs\lfs_format(input_lfs input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -736,9 +738,9 @@ Source: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e8654
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `void *` | Parameter of the source C declaration. |
+| `p` | `@` | — |
 
 ```c
 static inline void lfs_free ( void * p )
@@ -748,10 +750,10 @@ Deallocate memory, only used if buffers are not provided to littlefs
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lfs_free`](../fs.lm2#L2556):**
 
 ```lm2
-fs\littlefs\lfs_free(p := input_p)
+fs\littlefs\lfs_free(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,9 +766,9 @@ Source: [lfs_util.h:256](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_frombe32 ( uint32_t a )
@@ -776,10 +778,10 @@ Convert between 32-bit big-endian and native order
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_frombe32`](../fs.lm2#L2053):**
 
 ```lm2
-fs\littlefs\lfs_frombe32(a := input_a)
+fs\littlefs\lfs_frombe32(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,9 +794,9 @@ Source: [lfs_util.h:209](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_fromle32 ( uint32_t a )
@@ -804,10 +806,10 @@ Convert between 32-bit little-endian and native order
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_fromle32`](../fs.lm2#L2059):**
 
 ```lm2
-fs\littlefs\lfs_fromle32(a := input_a)
+fs\littlefs\lfs_fromle32(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -820,9 +822,9 @@ Source: [lfs_util.h:186](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
 
 ```c
 int lfs_fs_gc ( lfs_t * lfs )
@@ -845,10 +847,10 @@ an error.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_fs_gc`](../fs.lm2#L2577):**
 
 ```lm2
-fs\littlefs\lfs_fs_gc(lfs := input_lfs)
+fs\littlefs\lfs_fs_gc(input_lfs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +863,10 @@ Source: [lfs.h:749](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `block_count` | `lfs_size_t` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `block_count` | `c.lfs_size_t` | — |
 
 ```c
 int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
@@ -882,10 +884,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_fs_grow`](../fs.lm2#L2158):**
 
 ```lm2
-fs\littlefs\lfs_fs_grow(lfs := input_lfs; block_count := input_block_count)
+fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,9 +900,9 @@ Source: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
 
 ```c
 int lfs_fs_mkconsistent ( lfs_t * lfs )
@@ -917,10 +919,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_fs_mkconsistent`](../fs.lm2#L2583):**
 
 ```lm2
-fs\littlefs\lfs_fs_mkconsistent(lfs := input_lfs)
+fs\littlefs\lfs_fs_mkconsistent(input_lfs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,9 +935,9 @@ Source: [lfs.h:737](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
 
 ```c
 lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
@@ -950,10 +952,10 @@ Returns the number of allocated blocks, or a negative error code on failure.
 
 **Native result:** `lfs_ssize_t`.
 
-**Call shape:**
+**Call shape [`lfs_fs_size`](../fs.lm2#L2567):**
 
 ```lm2
-fs\littlefs\lfs_fs_size(lfs := input_lfs)
+fs\littlefs\lfs_fs_size(input_lfs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +968,10 @@ Source: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `fsinfo` | `struct lfs_fsinfo *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `fsinfo` | `c.lmx_storage_extra_littlefs_struct_lfs_fsinfo_5344da3e63` | — |
 
 ```c
 int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
@@ -984,10 +986,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_fs_stat`](../fs.lm2#L2321):**
 
 ```lm2
-fs\littlefs\lfs_fs_stat(lfs := input_lfs; fsinfo := input_fsinfo)
+fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1000,11 +1002,11 @@ Source: [lfs.h:711](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `cb` | `int ( * ) ( void * , lfs_block_t )` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `cb` | `c.lmx_storage_extra_littlefs_int_void_lfs_block_t_f99ffe4bac` | — |
+| `data` | `@` | — |
 
 ```c
 int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void * data )
@@ -1020,10 +1022,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_fs_traverse`](../fs.lm2#L2173):**
 
 ```lm2
-fs\littlefs\lfs_fs_traverse(lfs := input_lfs; cb := input_cb; data := input_data)
+fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,13 +1038,13 @@ Source: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `type` | `uint8_t` | Parameter of the source C declaration. |
-| `buffer` | `void *` | Parameter of the source C declaration. |
-| `size` | `lfs_size_t` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `type` | `c.uint8_t` | — |
+| `buffer` | `@` | — |
+| `size` | `c.lfs_size_t` | — |
 
 ```c
 lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void * buffer , lfs_size_t size )
@@ -1063,10 +1065,10 @@ or check for existence.
 
 **Native result:** `lfs_ssize_t`.
 
-**Call shape:**
+**Call shape [`lfs_getattr`](../fs.lm2#L2257):**
 
 ```lm2
-fs\littlefs\lfs_getattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,9 +1081,9 @@ Source: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `size` | `size_t` | — |
 
 ```c
 static inline void * lfs_malloc ( size_t size )
@@ -1094,10 +1096,10 @@ byte-level buffers.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`lfs_malloc`](../fs.lm2#L2600):**
 
 ```lm2
-fs\littlefs\lfs_malloc(size := input_size)
+fs\littlefs\lfs_malloc(input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1110,10 +1112,10 @@ Source: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
+| `b` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_max ( uint32_t a , uint32_t b )
@@ -1125,10 +1127,10 @@ Min/max functions for unsigned 32-bit numbers
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_max`](../fs.lm2#L2112):**
 
 ```lm2
-fs\littlefs\lfs_max(a := input_a; b := input_b)
+fs\littlefs\lfs_max(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1141,10 +1143,10 @@ Source: [lfs_util.h:121](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `cfg` | `const struct lfs_config *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `cfg` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
 
 ```c
 int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
@@ -1164,10 +1166,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_migrate`](../fs.lm2#L2289):**
 
 ```lm2
-fs\littlefs\lfs_migrate(lfs := input_lfs; cfg := input_cfg)
+fs\littlefs\lfs_migrate(input_lfs input_cfg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1180,10 +1182,10 @@ Source: [lfs.h:782](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
+| `b` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_min ( uint32_t a , uint32_t b )
@@ -1191,10 +1193,10 @@ static inline uint32_t lfs_min ( uint32_t a , uint32_t b )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_min`](../fs.lm2#L2118):**
 
 ```lm2
-fs\littlefs\lfs_min(a := input_a; b := input_b)
+fs\littlefs\lfs_min(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1209,10 +1211,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
 
 ```c
 int lfs_mkdir ( lfs_t * lfs , const char * path )
@@ -1224,10 +1226,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_mkdir`](../fs.lm2#L2186):**
 
 ```lm2
-fs\littlefs\lfs_mkdir(lfs := input_lfs; path := input_path)
+fs\littlefs\lfs_mkdir(input_lfs input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,10 +1242,10 @@ Source: [lfs.h:664](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `config` | `const struct lfs_config *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
 
 ```c
 int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
@@ -1260,10 +1262,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_mount`](../fs.lm2#L2308):**
 
 ```lm2
-fs\littlefs\lfs_mount(lfs := input_lfs; config := input_config)
+fs\littlefs\lfs_mount(input_lfs input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1276,9 +1278,9 @@ Source: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_npw2 ( uint32_t a )
@@ -1288,10 +1290,10 @@ Find the smallest power of 2 greater than or equal to a
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_npw2`](../fs.lm2#L2065):**
 
 ```lm2
-fs\littlefs\lfs_npw2(a := input_a)
+fs\littlefs\lfs_npw2(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,9 +1306,9 @@ Source: [lfs_util.h:143](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_popc ( uint32_t a )
@@ -1316,10 +1318,10 @@ Count the number of binary ones in a
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_popc`](../fs.lm2#L2071):**
 
 ```lm2
-fs\littlefs\lfs_popc(a := input_a)
+fs\littlefs\lfs_popc(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1332,10 +1334,10 @@ Source: [lfs_util.h:169](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
 
 ```c
 int lfs_remove ( lfs_t * lfs , const char * path )
@@ -1348,10 +1350,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_remove`](../fs.lm2#L2193):**
 
 ```lm2
-fs\littlefs\lfs_remove(lfs := input_lfs; path := input_path)
+fs\littlefs\lfs_remove(input_lfs input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1364,11 +1366,11 @@ Source: [lfs.h:506](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `type` | `uint8_t` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `type` | `c.uint8_t` | — |
 
 ```c
 int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
@@ -1382,10 +1384,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_removeattr`](../fs.lm2#L2208):**
 
 ```lm2
-fs\littlefs\lfs_removeattr(lfs := input_lfs; path := input_path; type := input_type)
+fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1398,11 +1400,11 @@ Source: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `oldpath` | `const char *` | Parameter of the source C declaration. |
-| `newpath` | `const char *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `oldpath` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `newpath` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
 
 ```c
 int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
@@ -1417,10 +1419,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_rename`](../fs.lm2#L2223):**
 
 ```lm2
-fs\littlefs\lfs_rename(lfs := input_lfs; oldpath := input_oldpath; newpath := input_newpath)
+fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,10 +1435,10 @@ Source: [lfs.h:514](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
+| `b` | `c.uint32_t` | — |
 
 ```c
 static inline int lfs_scmp ( uint32_t a , uint32_t b )
@@ -1446,10 +1448,10 @@ Find the sequence comparison of a and b, this is the distance between a and b ig
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_scmp`](../fs.lm2#L2130):**
 
 ```lm2
-fs\littlefs\lfs_scmp(a := input_a; b := input_b)
+fs\littlefs\lfs_scmp(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1462,13 +1464,13 @@ Source: [lfs_util.h:180](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `type` | `uint8_t` | Parameter of the source C declaration. |
-| `buffer` | `const void *` | Parameter of the source C declaration. |
-| `size` | `lfs_size_t` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `type` | `c.uint8_t` | — |
+| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
+| `size` | `c.lfs_size_t` | — |
 
 ```c
 int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * buffer , lfs_size_t size )
@@ -1484,10 +1486,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_setattr`](../fs.lm2#L2276):**
 
 ```lm2
-fs\littlefs\lfs_setattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1500,11 +1502,11 @@ Source: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `info` | `struct lfs_info *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `info` | `c.lmx_storage_extra_littlefs_struct_lfs_info_69926301f2` | — |
 
 ```c
 int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
@@ -1517,10 +1519,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_stat`](../fs.lm2#L2238):**
 
 ```lm2
-fs\littlefs\lfs_stat(lfs := input_lfs; path := input_path; info := input_info)
+fs\littlefs\lfs_stat(input_lfs input_path input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,9 +1535,9 @@ Source: [lfs.h:523](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_tobe32 ( uint32_t a )
@@ -1543,10 +1545,10 @@ static inline uint32_t lfs_tobe32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_tobe32`](../fs.lm2#L2076):**
 
 ```lm2
-fs\littlefs\lfs_tobe32(a := input_a)
+fs\littlefs\lfs_tobe32(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,9 +1563,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_tole32 ( uint32_t a )
@@ -1571,10 +1573,10 @@ static inline uint32_t lfs_tole32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`lfs_tole32`](../fs.lm2#L2081):**
 
 ```lm2
-fs\littlefs\lfs_tole32(a := input_a)
+fs\littlefs\lfs_tole32(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,9 +1591,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `lfs_t *` | Parameter of the source C declaration. |
+| `lfs` | `@c.lfs_t` | — |
 
 ```c
 int lfs_unmount ( lfs_t * lfs )
@@ -1604,10 +1606,10 @@ Returns a negative error code on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lfs_unmount`](../fs.lm2#L2589):**
 
 ```lm2
-fs\littlefs\lfs_unmount(lfs := input_lfs)
+fs\littlefs\lfs_unmount(input_lfs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

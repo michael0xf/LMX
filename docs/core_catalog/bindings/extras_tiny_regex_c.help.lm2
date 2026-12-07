@@ -57,7 +57,7 @@ C99Help_extras_tiny_regex_c:
             @int: matchlength
             return: int
             run:
-                return: text\re_match(pattern := pattern; text := text; matchlength := matchlength)
+                return: text\re_match(pattern text matchlength)
     ---
     Tests:
         []char: file "extras_tiny_regex_c.help.lm2"
@@ -83,10 +83,10 @@ C99Help_extras_tiny_regex_c:
                 c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: input00_00 pattern
                 c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: input00_01 text
                 @int: input00_02 matchlength
-                int: actual00 C99Help_extras_tiny_regex_c\Examples\usage\run(pattern := input00_00; text := input00_01; matchlength := input00_02)
+                int: actual00 C99Help_extras_tiny_regex_c\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1)
                     return: 0
-                int: observed0MatchLength savedMatchLength(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                int: observed0MatchLength savedMatchLength(input00_00 input00_01 input00_02 actual00)
                 if: observed0MatchLength != (3)
                     return: 0
                 return: 1

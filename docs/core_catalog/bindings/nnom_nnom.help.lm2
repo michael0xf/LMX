@@ -45,7 +45,7 @@ C99Help_nnom_nnom:
             @c.nnom_3d_shape_t: s
             return: size_t
             run:
-                return: ml\shape_size(s := s)
+                return: ml\shape_size(s)
     ---
     Tests:
         []char: file "nnom_nnom.help.lm2"
@@ -59,7 +59,7 @@ C99Help_nnom_nnom:
             return: int
             check:
                 @c.nnom_3d_shape_t: input00_00 s
-                size_t: actual00 C99Help_nnom_nnom\Examples\usage\run(s := input00_00)
+                size_t: actual00 C99Help_nnom_nnom\Examples\usage\run(input00_00)
                 if: actual00 != (24)
                     return: 0
                 return: 1

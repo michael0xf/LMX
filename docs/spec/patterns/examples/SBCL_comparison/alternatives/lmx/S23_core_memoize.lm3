@@ -21,6 +21,6 @@ Example:
     run:
         throws: copy(@FxThrows\sequencefixture)
         State\calls := 0
-        @: cached memoize(@Square\run; @Keys\same)
-        @: result map(items; cached)
+        @: cached memoize(@Square\run, @Keys\same)
+        @: result map(items cached)
         return: (result; State\calls)

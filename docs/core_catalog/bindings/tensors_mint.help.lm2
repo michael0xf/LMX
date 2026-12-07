@@ -48,7 +48,7 @@ C99Help_tensors_mint:
             @c.mt_tensor: t
             return: int
             run:
-                return: tensor\mt_tensor_count_element(t := t)
+                return: tensor\mt_tensor_count_element(t)
     ---
     Tests:
         []char: file "tensors_mint.help.lm2"
@@ -62,7 +62,7 @@ C99Help_tensors_mint:
             return: int
             check:
                 @c.mt_tensor: input00_00 t
-                int: actual00 C99Help_tensors_mint\Examples\usage\run(t := input00_00)
+                int: actual00 C99Help_tensors_mint\Examples\usage\run(input00_00)
                 if: actual00 != (24)
                     return: 0
                 return: 1

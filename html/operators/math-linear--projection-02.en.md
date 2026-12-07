@@ -34,10 +34,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13850):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_lh_zo(eye := input_eye; dir := input_dir)
+  math\linear\cglm\glms_look_anyup_lh_zo(input_eye input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -52,10 +52,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13858):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_rh_no(eye := input_eye; dir := input_dir)
+  math\linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +70,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13866):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_rh_zo(eye := input_eye; dir := input_dir)
+  math\linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -88,10 +88,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13890):**
 
   ```lm2
-  math\linear\cglm\glms_look_lh_no(eye := input_eye; dir := input_dir; up := input_up)
+  math\linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13899):**
 
   ```lm2
-  math\linear\cglm\glms_look_lh_zo(eye := input_eye; dir := input_dir; up := input_up)
+  math\linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,10 +124,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13908):**
 
   ```lm2
-  math\linear\cglm\glms_look_rh_no(eye := input_eye; dir := input_dir; up := input_up)
+  math\linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -142,10 +142,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13917):**
 
   ```lm2
-  math\linear\cglm\glms_look_rh_zo(eye := input_eye; dir := input_dir; up := input_up)
+  math\linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,10 +160,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L13785):**
 
   ```lm2
-  math\linear\cglm\glms_lookat(eye := input_eye; center := input_center; up := input_up)
+  math\linear\cglm\glms_lookat(input_eye input_center input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13794):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_lh_no(eye := input_eye; center := input_center; up := input_up)
+  math\linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,10 +196,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13803):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_lh_zo(eye := input_eye; center := input_center; up := input_up)
+  math\linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,10 +214,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13812):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_rh_no(eye := input_eye; center := input_center; up := input_up)
+  math\linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,10 +232,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13821):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_rh_zo(eye := input_eye; center := input_center; up := input_up)
+  math\linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L16138):**
 
   ```lm2
-  math\linear\cglm\glms_ortho(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,10 +277,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L10081):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb(box := input_box)
+  math\linear\cglm\glms_ortho_aabb(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,10 +295,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L10089):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_lh_no(box := input_box)
+  math\linear\cglm\glms_ortho_aabb_lh_no(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,10 +313,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L10097):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_lh_zo(box := input_box)
+  math\linear\cglm\glms_ortho_aabb_lh_zo(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,10 +331,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L18854):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_p(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,10 +349,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18863):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_lh_no(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -367,10 +367,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18872):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_lh_zo(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,10 +385,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18881):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_rh_no(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +403,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18890):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_rh_zo(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +421,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L18898):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,10 +439,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18907):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_lh_no(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,10 +457,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18916):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_lh_zo(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,10 +475,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18925):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_rh_no(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -493,10 +493,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18934):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_rh_zo(box := input_box; padding := input_padding)
+  math\linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,10 +511,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L10105):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_rh_no(box := input_box)
+  math\linear\cglm\glms_ortho_aabb_rh_no(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -529,10 +529,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L10113):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_rh_zo(box := input_box)
+  math\linear\cglm\glms_ortho_aabb_rh_zo(input_box)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -547,10 +547,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L15836):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default(aspect := input_aspect)
+  math\linear\cglm\glms_ortho_default(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,10 +565,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15843):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_lh_no(aspect := input_aspect)
+  math\linear\cglm\glms_ortho_default_lh_no(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,10 +583,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15850):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_lh_zo(aspect := input_aspect)
+  math\linear\cglm\glms_ortho_default_lh_zo(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,10 +601,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15857):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_rh_no(aspect := input_aspect)
+  math\linear\cglm\glms_ortho_default_rh_no(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -619,10 +619,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15864):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_rh_zo(aspect := input_aspect)
+  math\linear\cglm\glms_ortho_default_rh_zo(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -637,10 +637,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L15789):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s(aspect := input_aspect; size := input_size)
+  math\linear\cglm\glms_ortho_default_s(input_aspect input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,10 +655,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15798):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_lh_no(aspect := input_aspect; size := input_size)
+  math\linear\cglm\glms_ortho_default_s_lh_no(input_aspect input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,10 +673,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15807):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_lh_zo(aspect := input_aspect; size := input_size)
+  math\linear\cglm\glms_ortho_default_s_lh_zo(input_aspect input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,10 +691,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15816):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_rh_no(aspect := input_aspect; size := input_size)
+  math\linear\cglm\glms_ortho_default_s_rh_no(input_aspect input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,10 +709,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15825):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_rh_zo(aspect := input_aspect; size := input_size)
+  math\linear\cglm\glms_ortho_default_s_rh_zo(input_aspect input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -727,10 +727,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16150):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,10 +745,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16162):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,10 +763,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16174):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,10 +781,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16186):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -806,10 +806,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns aspect ratio of perspective projection
 
-  **Call shape:**
+  **Call shape [`glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L11244):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect(proj := input_proj)
+  math\linear\cglm\glms_persp_aspect(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,10 +822,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11250):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_lh_no(proj := input_proj)
+  math\linear\cglm\glms_persp_aspect_lh_no(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,10 +838,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11256):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_lh_zo(proj := input_proj)
+  math\linear\cglm\glms_persp_aspect_lh_zo(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +854,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11262):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_rh_no(proj := input_proj)
+  math\linear\cglm\glms_persp_aspect_rh_no(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11268):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_rh_zo(proj := input_proj)
+  math\linear\cglm\glms_persp_aspect_rh_zo(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +886,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection.
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L21999):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,10 +902,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes far value of perspective projection.
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L21910):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_far(input_proj input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -918,10 +918,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21917):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_lh_no(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_far_lh_no(input_proj input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -934,10 +934,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21924):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_lh_zo(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_far_lh_zo(input_proj input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +950,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21931):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_rh_no(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_far_rh_no(input_proj input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +966,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21938):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_rh_zo(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_far_rh_zo(input_proj input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -982,10 +982,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. with a left-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22012):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,10 +998,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. with a left-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22025):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,10 +1014,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near value of perspective projection.
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L21949):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glms_persp_decomp_near(input_proj input_nearZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,10 +1030,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21956):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_lh_no(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glms_persp_decomp_near_lh_no(input_proj input_nearZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1046,10 +1046,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near value of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21963):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_lh_zo(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glms_persp_decomp_near_lh_zo(input_proj input_nearZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1062,10 +1062,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21970):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_rh_no(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glms_persp_decomp_near_rh_no(input_proj input_nearZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1078,10 +1078,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near value of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21977):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_rh_zo(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glms_persp_decomp_near_rh_zo(input_proj input_nearZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,10 +1094,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. with a right-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22038):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1110,10 +1110,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. with a right-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22051):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,10 +1126,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes left and right values of perspective projection. x stands for x axis (left / right axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L22065):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_x(input_proj input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1142,10 +1142,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes left and right values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22074):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_lh_no(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_x_lh_no(input_proj input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,10 +1158,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes left and right values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. x stands for x axis (left / right axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22083):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_lh_zo(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_x_lh_zo(input_proj input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1174,10 +1174,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes left and right values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22092):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_rh_no(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_x_rh_no(input_proj input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1190,10 +1190,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes left and right values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. x stands for x axis (left / right axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22101):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_rh_zo(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glms_persp_decomp_x_rh_zo(input_proj input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1206,10 +1206,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes top and bottom values of perspective projection. y stands for y axis (top / bottom axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L22163):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glms_persp_decomp_y(input_proj input_top input_bottom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1222,10 +1222,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes top and bottom values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22172):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_lh_no(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glms_persp_decomp_y_lh_no(input_proj input_top input_bottom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1238,10 +1238,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes top and bottom values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22181):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_lh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glms_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1254,10 +1254,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes top and bottom values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22190):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_rh_no(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glms_persp_decomp_y_rh_no(input_proj input_top input_bottom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1270,10 +1270,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes top and bottom values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22199):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_rh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glms_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1286,10 +1286,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near and far values of perspective projection. z stands for z axis (near / far axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L22114):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_z(input_proj input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,10 +1302,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near and far values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22123):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1318,10 +1318,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near and far values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22132):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1334,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near and far values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22141):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,10 +1350,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes near and far values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
 
-  **Call shape:**
+  **Call shape [`glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22150):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,10 +1366,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once
 
-  **Call shape:**
+  **Call shape [`glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L21866):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glms_persp_decompv(input_proj input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,10 +1382,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a left-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21874):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_lh_no(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glms_persp_decompv_lh_no(input_proj input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1398,10 +1398,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a left-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21882):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_lh_zo(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glms_persp_decompv_lh_zo(input_proj input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1414,10 +1414,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a right-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21890):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_rh_no(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glms_persp_decompv_rh_no(input_proj input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1430,10 +1430,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a right-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21898):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_rh_zo(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glms_persp_decompv_rh_zo(input_proj input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1446,10 +1446,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns field of view angle along the Y-axis (in radians)
 
-  **Call shape:**
+  **Call shape [`glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L11274):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy(proj := input_proj)
+  math\linear\cglm\glms_persp_fovy(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1462,10 +1462,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11281):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_lh_no(proj := input_proj)
+  math\linear\cglm\glms_persp_fovy_lh_no(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1478,10 +1478,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11288):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_lh_zo(proj := input_proj)
+  math\linear\cglm\glms_persp_fovy_lh_zo(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1494,10 +1494,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11295):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_rh_no(proj := input_proj)
+  math\linear\cglm\glms_persp_fovy_rh_no(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1510,10 +1510,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11302):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_rh_zo(proj := input_proj)
+  math\linear\cglm\glms_persp_fovy_rh_zo(input_proj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1528,10 +1528,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** sizes as vector, sizes order: [Wnear, Hnear, Wfar, Hfar]
 
-  **Call shape:**
+  **Call shape [`glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L22618):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes(proj := input_proj; fovy := input_fovy)
+  math\linear\cglm\glms_persp_sizes(input_proj input_fovy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1546,10 +1546,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** sizes as vector, sizes order: [Wnear, Hnear, Wfar, Hfar]
 
-  **Call shape:**
+  **Call shape [`glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22627):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_lh_no(proj := input_proj; fovy := input_fovy)
+  math\linear\cglm\glms_persp_sizes_lh_no(input_proj input_fovy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,10 +1564,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** sizes as vector, sizes order: [Wnear, Hnear, Wfar, Hfar]
 
-  **Call shape:**
+  **Call shape [`glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22636):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_lh_zo(proj := input_proj; fovy := input_fovy)
+  math\linear\cglm\glms_persp_sizes_lh_zo(input_proj input_fovy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1582,10 +1582,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** sizes as vector, sizes order: [Wnear, Hnear, Wfar, Hfar]
 
-  **Call shape:**
+  **Call shape [`glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22645):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_rh_no(proj := input_proj; fovy := input_fovy)
+  math\linear\cglm\glms_persp_sizes_rh_no(input_proj input_fovy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1600,10 +1600,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** sizes as vector, sizes order: [Wnear, Hnear, Wfar, Hfar]
 
-  **Call shape:**
+  **Call shape [`glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22654):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_rh_zo(proj := input_proj; fovy := input_fovy)
+  math\linear\cglm\glms_persp_sizes_rh_zo(input_proj input_fovy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,10 +1625,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   extend perspective projection matrix's far distance
 
-  **Call shape:**
+  **Call shape [`glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L22573):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,10 +1641,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22581):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_lh_no(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1657,10 +1657,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22589):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_lh_zo(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1673,10 +1673,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22597):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_rh_no(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1689,10 +1689,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22605):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_rh_zo(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,10 +1707,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L15957):**
 
   ```lm2
-  math\linear\cglm\glms_perspective(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_perspective(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1725,10 +1725,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L15871):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default(aspect := input_aspect)
+  math\linear\cglm\glms_perspective_default(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1743,10 +1743,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15879):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_lh_no(aspect := input_aspect)
+  math\linear\cglm\glms_perspective_default_lh_no(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1761,10 +1761,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15887):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_lh_zo(aspect := input_aspect)
+  math\linear\cglm\glms_perspective_default_lh_zo(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1779,10 +1779,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15895):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_rh_no(aspect := input_aspect)
+  math\linear\cglm\glms_perspective_default_rh_no(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,10 +1797,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15903):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_rh_zo(aspect := input_aspect)
+  math\linear\cglm\glms_perspective_default_rh_zo(input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1815,10 +1815,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L15967):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_lh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,10 +1833,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L15977):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_lh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1849,10 +1849,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized
 
-  **Call shape:**
+  **Call shape [`glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L22529):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize(proj := input_proj; aspect := input_aspect)
+  math\linear\cglm\glms_perspective_resize(input_proj input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1865,10 +1865,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a left-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22537):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_lh_no(proj := input_proj; aspect := input_aspect)
+  math\linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1881,10 +1881,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a left-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22545):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_lh_zo(proj := input_proj; aspect := input_aspect)
+  math\linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1897,10 +1897,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a right-hand coordinate system and a clip-space of [-1, 1].
 
-  **Call shape:**
+  **Call shape [`glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22553):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_rh_no(proj := input_proj; aspect := input_aspect)
+  math\linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1913,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a right-hand coordinate system and a clip-space of [0, 1].
 
-  **Call shape:**
+  **Call shape [`glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22561):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_rh_zo(proj := input_proj; aspect := input_aspect)
+  math\linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1931,10 +1931,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L15987):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_rh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1949,10 +1949,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** result matrix
 
-  **Call shape:**
+  **Call shape [`glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L15997):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_rh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1976,10 +1976,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** projected coordinates
 
-  **Call shape:**
+  **Call shape [`glms_project`](../../docs/core_catalog/bindings/math.lm2#L25087):**
 
   ```lm2
-  math\linear\cglm\glms_project(pos := input_pos; m := input_m; vp := input_vp)
+  math\linear\cglm\glms_project(input_pos input_m input_vp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1994,10 +1994,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** projected coordinates
 
-  **Call shape:**
+  **Call shape [`glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L25096):**
 
   ```lm2
-  math\linear\cglm\glms_project_no(pos := input_pos; m := input_m; vp := input_vp)
+  math\linear\cglm\glms_project_no(input_pos input_m input_vp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2012,10 +2012,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** projected z coordinate
 
-  **Call shape:**
+  **Call shape [`glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L25022):**
 
   ```lm2
-  math\linear\cglm\glms_project_z(v := input_v; m := input_m)
+  math\linear\cglm\glms_project_z(input_v input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2030,10 +2030,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** projected z coordinate
 
-  **Call shape:**
+  **Call shape [`glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L25030):**
 
   ```lm2
-  math\linear\cglm\glms_project_z_no(v := input_v; m := input_m)
+  math\linear\cglm\glms_project_z_no(input_v input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2048,10 +2048,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** projected z coordinate
 
-  **Call shape:**
+  **Call shape [`glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L25038):**
 
   ```lm2
-  math\linear\cglm\glms_project_z_zo(v := input_v; m := input_m)
+  math\linear\cglm\glms_project_z_zo(input_v input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2066,10 +2066,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** projected coordinates
 
-  **Call shape:**
+  **Call shape [`glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L25105):**
 
   ```lm2
-  math\linear\cglm\glms_project_zo(pos := input_pos; m := input_m; vp := input_vp)
+  math\linear\cglm\glms_project_zo(input_pos input_m input_vp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2084,10 +2084,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** unprojected coordinates
 
-  **Call shape:**
+  **Call shape [`glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L25114):**
 
   ```lm2
-  math\linear\cglm\glms_unproject(pos := input_pos; m := input_m; vp := input_vp)
+  math\linear\cglm\glms_unproject(input_pos input_m input_vp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2102,10 +2102,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** unprojected coordinates
 
-  **Call shape:**
+  **Call shape [`glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L25054):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti(pos := input_pos; invMat := input_invMat; vp := input_vp)
+  math\linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2120,10 +2120,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** unprojected coordinates
 
-  **Call shape:**
+  **Call shape [`glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L25063):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti_no(pos := input_pos; invMat := input_invMat; vp := input_vp)
+  math\linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,10 +2138,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Result:** unprojected coordinates
 
-  **Call shape:**
+  **Call shape [`glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L25072):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti_zo(pos := input_pos; invMat := input_invMat; vp := input_vp)
+  math\linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

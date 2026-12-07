@@ -10,7 +10,7 @@ Group: `document\dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24447) | Build and inspect DOM objects with reference-counted strings and nodes. |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24451) | Build and inspect DOM objects with reference-counted strings and nodes. |
 
 ## Operations by purpose
 
@@ -40,16 +40,16 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 | `data` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `parser`, `data`, `params`, `len`, `source`, `length`, `fragment`, `pause` | The parser and an input-text chunk with its byte length; params/enc sets options and encoding, and fragment selects document-fragment construction. |
 
-- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33257)
+- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33261)
 
   Create a Hubbub parser instance for a document fragment
 
   **Result:** Error code
 
-  **Call shape:**
+  **Call shape [`dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33261):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_fragment_parser_create(params := input_params; document := input_document; parser := input_parser; fragment := input_fragment)
+  document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -58,7 +58,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3c8fe2ca89d9eb33).
 
-- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33695)
+- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33699)
 
   Notify parser that datastream is empty
 
@@ -66,10 +66,10 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on underlaying parser failure
   DOMHUBBUB_UNKNOWN | <lwc_error>        on libwapcaplet failure
 
-  **Call shape:**
+  **Call shape [`dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33699):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_completed(parser := input_parser)
+  document\dom\libdom\dom_hubbub_parser_completed(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,16 +78,16 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ab9d6a0f807683ea).
 
-- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33273)
+- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33277)
 
   Create a Hubbub parser instance
 
   **Result:** Error code
 
-  **Call shape:**
+  **Call shape [`dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33277):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_create(params := input_params; parser := input_parser; document := input_document)
+  document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,14 +96,14 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_22dd82d4acca2ccb).
 
-- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33704)
+- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33708)
 
   Destroy a Hubbub parser instance
 
-  **Call shape:**
+  **Call shape [`dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33708):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_destroy(parser := input_parser)
+  document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,16 +112,16 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0df3eae5fc69d9d3).
 
-- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33287)
+- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33291)
 
   Retrieve the document's encoding
 
   **Result:** the encoding name
 
-  **Call shape:**
+  **Call shape [`dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33291):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_get_encoding(parser := input_parser; source := input_source)
+  document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -130,14 +130,14 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bf9fbe7b242b8392).
 
-- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33239)
+- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33243)
 
   insert data into the parse stream but do not parse it
 
-  **Call shape:**
+  **Call shape [`dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33243):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_insert_chunk(parser := input_parser; data := input_data; length := input_length)
+  document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,17 +146,17 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c371a6fadd00e001).
 
-- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33225)
+- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33229)
 
   Parse a chunk of data
 
   **Result:** DOM_HUBBUB_OK on success,
   DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
 
-  **Call shape:**
+  **Call shape [`dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33229):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+  document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,17 +165,17 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b50c667beada9fea).
 
-- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33209)
+- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33213)
 
   Set the Parse pause state.
 
   **Result:** DOM_HUBBUB_OK on success,
   DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
 
-  **Call shape:**
+  **Call shape [`dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33213):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_pause(parser := input_parser; pause := input_pause)
+  document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,7 +184,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_20f78fe091e31cbc).
 
-- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33789)
+- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33793)
 
   Notify parser that datastream is empty
 
@@ -192,10 +192,10 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   This will force any remaining data through the parser
 
-  **Call shape:**
+  **Call shape [`dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33793):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_completed(parser := input_parser)
+  document\dom\libdom\dom_xml_parser_completed(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -204,7 +204,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_76fc9df448c63c6b).
 
-- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24644)
+- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24648)
 
   Create an XML parser instance
 
@@ -212,10 +212,10 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   int_enc is ignored due to it being made of bees.
 
-  **Call shape:**
+  **Call shape [`dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24648):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_create(enc := input_enc; int_enc := input_int_enc; msg := input_msg; mctx := input_mctx; document := input_document)
+  document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,14 +224,14 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0540ac296697a9b0).
 
-- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33798)
+- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33802)
 
   Destroy an XML parser instance
 
-  **Call shape:**
+  **Call shape [`dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33802):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_destroy(parser := input_parser)
+  document\dom\libdom\dom_xml_parser_destroy(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,16 +240,16 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0b769c88be061e49).
 
-- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33464)
+- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33468)
 
   Parse a chunk of data
 
   **Result:** DOM_XML_OK on success, DOM_XML_EXTERNAL_ERR | expat error on failure
 
-  **Call shape:**
+  **Call shape [`dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33468):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+  document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -268,7 +268,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 | `a`, `attr` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
 | `value`, `result` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 
-- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26451)
+- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26455)
 
   Get the bool value of this attribute
 
@@ -276,10 +276,10 @@ An attribute has a name, value and owning element. Namespace and type queries de
   DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a bool
   attribute
 
-  **Call shape:**
+  **Call shape [`dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26455):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_bool(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_get_bool(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,7 +288,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_26eda91c0dfe246a).
 
-- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26465)
+- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26469)
 
   Get the integer value of this attribute
 
@@ -296,10 +296,10 @@ An attribute has a name, value and owning element. Namespace and type queries de
   DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a integer
   attribute
 
-  **Call shape:**
+  **Call shape [`dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26469):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_integer(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_get_integer(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,12 +308,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3d8a68f74dfa1983).
 
-- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24820)
+- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24824)
 
-  **Call shape:**
+  **Call shape [`dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24824):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_name(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_get_name(input_attr input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,12 +322,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e566f430eee3ffd6).
 
-- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24778)
+- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24782)
 
-  **Call shape:**
+  **Call shape [`dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24782):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_schema_type_info(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,7 +336,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_95c13a912ab02a0f).
 
-- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26407)
+- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26411)
 
   Get the short value of this attribute
 
@@ -344,10 +344,10 @@ An attribute has a name, value and owning element. Namespace and type queries de
   DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a short
   attribute
 
-  **Call shape:**
+  **Call shape [`dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26411):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_short(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_get_short(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -356,12 +356,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3c5182171d499ee1).
 
-- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24790)
+- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24794)
 
-  **Call shape:**
+  **Call shape [`dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24794):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_specified(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_get_specified(input_attr input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,16 +370,16 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6862d2f09e1f662a).
 
-- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33487)
+- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33491)
 
   Following are our implementation specific APIs.
 
   **Result:** the type
 
-  **Call shape:**
+  **Call shape [`dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33491):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_type(a := input_a)
+  document\dom\libdom\dom_attr_get_type(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,12 +388,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_122ba09db486eb7e).
 
-- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24826)
+- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24830)
 
-  **Call shape:**
+  **Call shape [`dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24830):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_value(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_get_value(input_attr input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,12 +402,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_db536aeacf2af203).
 
-- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24796)
+- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24800)
 
-  **Call shape:**
+  **Call shape [`dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24800):**
 
   ```lm2
-  document\dom\libdom\dom_attr_is_id(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_is_id(input_attr input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -416,14 +416,14 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_091c9d78e3d5f3a2).
 
-- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33496)
+- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33500)
 
   Make a attribute node readonly
 
-  **Call shape:**
+  **Call shape [`dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33500):**
 
   ```lm2
-  document\dom\libdom\dom_attr_mark_readonly(a := input_a)
+  document\dom\libdom\dom_attr_mark_readonly(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -432,7 +432,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1845c03f8e4e9029).
 
-- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26393)
+- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26397)
 
   Set the bool value of this attribute
 
@@ -441,10 +441,10 @@ An attribute has a name, value and owning element. Namespace and type queries de
   attribute,
   DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 
-  **Call shape:**
+  **Call shape [`dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26397):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_bool(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_set_bool(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,7 +453,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9769bedb3c881030).
 
-- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26437)
+- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26441)
 
   Set the integer value of this attribute
 
@@ -462,10 +462,10 @@ An attribute has a name, value and owning element. Namespace and type queries de
   attribute,
   DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 
-  **Call shape:**
+  **Call shape [`dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26441):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_integer(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_set_integer(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,7 +474,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_492120e30e7467f5).
 
-- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26422)
+- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26426)
 
   Set the short value of this attribute
 
@@ -483,10 +483,10 @@ An attribute has a name, value and owning element. Namespace and type queries de
   attribute,
   DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 
-  **Call shape:**
+  **Call shape [`dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26426):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_short(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_set_short(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,12 +495,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_06a654ef9aee50c1).
 
-- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24808)
+- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24812)
 
-  **Call shape:**
+  **Call shape [`dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24812):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_value(attr := input_attr; value := input_value)
+  document\dom\libdom\dom_attr_set_value(input_attr input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,13 +509,13 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c632eba367b2900d).
 
-- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33475)
+- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33479)
 
   Optional client-callable namespace cleanup function
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33479):**
 
   ```lm2
   document\dom\libdom\dom_namespace_finalise()
@@ -539,16 +539,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 | `str`, `s1`, `s2`, `source`, `len`, `ptr`, `chr`, `i1` | DOM strings and comparison/copy ranges. UTF-8 and substring operations use the units specified by each string method; ascii_only restricts case conversion to ASCII. |
 | `list`, `col`, `index`, `name`, `length` | A collection, item index/name and length-result storage. Classes with n_classes is an array of the element’s class names. |
 
-- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27817)
+- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27821)
 
   Get the length of this dom_html_collection
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27821):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_get_length(col := input_col; len := input_len)
+  document\dom\libdom\dom_html_collection_get_length(input_col input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,16 +557,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e5ac8d8709e7ed8b).
 
-- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27787)
+- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27791)
 
   Get the node with certain index
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27791):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_item(col := input_col; index := input_index; node := input_node)
+  document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -575,16 +575,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8b80a3f693bf0f14).
 
-- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27803)
+- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27807)
 
   Get the node in the collection according name
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27807):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_named_item(col := input_col; name := input_name; node := input_node)
+  document\dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,14 +593,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5771697c4bcef093).
 
-- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33541)
+- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33545)
 
   Claim a reference on this collection
 
-  **Call shape:**
+  **Call shape [`dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33545):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_ref(col := input_col)
+  document\dom\libdom\dom_html_collection_ref(input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,14 +609,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a7deca7081003c9e).
 
-- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33547)
+- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33551)
 
   Relese a reference on this collection
 
-  **Call shape:**
+  **Call shape [`dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33551):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_unref(col := input_col)
+  document\dom\libdom\dom_html_collection_unref(input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,16 +625,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_be6f5ab1bcc698e1).
 
-- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33390)
+- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33394)
 
   Get the UCS-4 character at position index, the index should be in [0, length), and length can be get by calling dom_string_length
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33394):**
 
   ```lm2
-  document\dom\libdom\dom_string_at(str := input_str; index := input_index; ch := input_ch)
+  document\dom\libdom\dom_string_at(input_str input_index input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,14 +643,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d1441c5225c1e03f).
 
-- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24488)
+- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24492)
 
   Get the byte length of this dom_string
 
-  **Call shape:**
+  **Call shape [`dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24492):**
 
   ```lm2
-  document\dom\libdom\dom_string_byte_length(str := input_str)
+  document\dom\libdom\dom_string_byte_length(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,16 +659,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_faf6f2a2f9a6c60e).
 
-- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24459)
+- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24463)
 
   Case insensitively compare two DOM strings
 
   **Result:** true if strings match, false otherwise
 
-  **Call shape:**
+  **Call shape [`dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24463):**
 
   ```lm2
-  document\dom\libdom\dom_string_caseless_isequal(s1 := input_s1; s2 := input_s2)
+  document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,7 +677,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f84968ec22e590a1).
 
-- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24691)
+- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24695)
 
   Case insensitively compare DOM string and lwc_string
 
@@ -685,10 +685,10 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   Returns false if either are NULL.
 
-  **Call shape:**
+  **Call shape [`dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24695):**
 
   ```lm2
-  document\dom\libdom\dom_string_caseless_lwc_isequal(s1 := input_s1; s2 := input_s2)
+  document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,7 +697,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d6c081f872517652).
 
-- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33448)
+- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33452)
 
   Concatenate two dom strings
 
@@ -706,10 +706,10 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   The returned string will be referenced. The client
   should dereference it once it has finished with it.
 
-  **Call shape:**
+  **Call shape [`dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33452):**
 
   ```lm2
-  document\dom\libdom\dom_string_concat(s1 := input_s1; s2 := input_s2; result := input_result)
+  document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,7 +718,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_af30744b5e0f119f).
 
-- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24743)
+- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24747)
 
   Create a DOM string from a string of characters
 
@@ -730,10 +730,10 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   The string of characters passed in will be copied for use by the
   returned DOM string.
 
-  **Call shape:**
+  **Call shape [`dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24747):**
 
   ```lm2
-  document\dom\libdom\dom_string_create(ptr := input_ptr; len := input_len; str := input_str)
+  document\dom\libdom\dom_string_create(input_ptr input_len input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,7 +742,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cc2e0c17fd035f7c).
 
-- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24754)
+- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24758)
 
   Create an interned DOM string from a string of characters
 
@@ -754,10 +754,10 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   The string of characters passed in will be copied for use by the
   returned DOM string.
 
-  **Call shape:**
+  **Call shape [`dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24758):**
 
   ```lm2
-  document\dom\libdom\dom_string_create_interned(ptr := input_ptr; len := input_len; str := input_str)
+  document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -766,16 +766,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cdab38d0e4071443).
 
-- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24478)
+- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24482)
 
   Get the raw character data of the dom_string.
 
   **Result:** The C string pointer
 
-  **Call shape:**
+  **Call shape [`dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24482):**
 
   ```lm2
-  document\dom\libdom\dom_string_data(str := input_str)
+  document\dom\libdom\dom_string_data(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -784,14 +784,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e3d8eec69efbb889).
 
-- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33770)
+- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33774)
 
   Destroy a DOM string
 
-  **Call shape:**
+  **Call shape [`dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33774):**
 
   ```lm2
-  document\dom\libdom\dom_string_destroy(str := input_str)
+  document\dom\libdom\dom_string_destroy(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,16 +800,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bc4cc39fb54a9833).
 
-- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33754)
+- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33758)
 
   Calculate a hash value from a dom string
 
   **Result:** The hash value associated with the string
 
-  **Call shape:**
+  **Call shape [`dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33758):**
 
   ```lm2
-  document\dom\libdom\dom_string_hash(str := input_str)
+  document\dom\libdom\dom_string_hash(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,16 +818,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d7c906152f506317).
 
-- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33346)
+- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33350)
 
   Get the index of the first occurrence of a character in a dom string
 
   **Result:** Character index of found character, or -1 if none found
 
-  **Call shape:**
+  **Call shape [`dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33350):**
 
   ```lm2
-  document\dom\libdom\dom_string_index(str := input_str; chr := input_chr)
+  document\dom\libdom\dom_string_index(input_str input_chr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -836,7 +836,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_07ca2307c14f2321).
 
-- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33431)
+- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33435)
 
   Insert data into a dom string at the given location
 
@@ -847,10 +847,10 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   The returned string will have its reference count increased. The client
   should dereference it once it has finished with it.
 
-  **Call shape:**
+  **Call shape [`dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33435):**
 
   ```lm2
-  document\dom\libdom\dom_string_insert(target := input_target; source := input_source; offset := input_offset; result := input_result)
+  document\dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,16 +859,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_113604229fad01e0).
 
-- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33332)
+- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33336)
 
   Obtain an interned representation of a dom string
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33336):**
 
   ```lm2
-  document\dom\libdom\dom_string_intern(str := input_str; lwcstr := input_lwcstr)
+  document\dom\libdom\dom_string_intern(input_str input_lwcstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,16 +877,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_95246c1e7b569256).
 
-- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24467)
+- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24471)
 
   Case sensitively compare two DOM strings
 
   **Result:** true if strings match, false otherwise
 
-  **Call shape:**
+  **Call shape [`dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24471):**
 
   ```lm2
-  document\dom\libdom\dom_string_isequal(s1 := input_s1; s2 := input_s2)
+  document\dom\libdom\dom_string_isequal(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,16 +895,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_456e4765f59dd6fd).
 
-- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33761)
+- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33765)
 
   Get the length, in characters, of a dom string
 
   **Result:** The length of the string, in characters
 
-  **Call shape:**
+  **Call shape [`dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33765):**
 
   ```lm2
-  document\dom\libdom\dom_string_length(str := input_str)
+  document\dom\libdom\dom_string_length(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,7 +913,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5d0f532024de640c).
 
-- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24699)
+- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24703)
 
   Case sensitively compare DOM string and lwc_string
 
@@ -921,10 +921,10 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   Returns false if either are NULL.
 
-  **Call shape:**
+  **Call shape [`dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24703):**
 
   ```lm2
-  document\dom\libdom\dom_string_lwc_isequal(s1 := input_s1; s2 := input_s2)
+  document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,14 +933,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f696c731d25c8f1e).
 
-- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33743)
+- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33747)
 
   Claim a reference on a DOM string
 
-  **Call shape:**
+  **Call shape [`dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33747):**
 
   ```lm2
-  document\dom\libdom\dom_string_ref(str := input_str)
+  document\dom\libdom\dom_string_ref(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,7 +949,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_00e39f5757f8ffa0).
 
-- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33411)
+- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33415)
 
   Replace a section of a dom string
 
@@ -958,10 +958,10 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   The returned string will have its reference count increased. The client
   should dereference it once it has finished with it.
 
-  **Call shape:**
+  **Call shape [`dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33415):**
 
   ```lm2
-  document\dom\libdom\dom_string_replace(target := input_target; source := input_source; i1 := input_i1; i2 := input_i2; result := input_result)
+  document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -970,16 +970,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e879e4f0e423a822).
 
-- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33354)
+- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33358)
 
   Get the index of the last occurrence of a character in a dom string
 
   **Result:** Character index of found character, or -1 if none found
 
-  **Call shape:**
+  **Call shape [`dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33358):**
 
   ```lm2
-  document\dom\libdom\dom_string_rindex(str := input_str; chr := input_chr)
+  document\dom\libdom\dom_string_rindex(input_str input_chr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -988,7 +988,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2777e29a91c328b2).
 
-- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33373)
+- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33377)
 
   Extract a substring from a dom string
 
@@ -997,10 +997,10 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   The returned string will have its reference count increased. The client
   should dereference it once it has finished with it.
 
-  **Call shape:**
+  **Call shape [`dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33377):**
 
   ```lm2
-  document\dom\libdom\dom_string_substr(str := input_str; i1 := input_i1; i2 := input_i2; result := input_result)
+  document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1009,16 +1009,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_02a86612b8add1fc).
 
-- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33303)
+- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33307)
 
   Generate an lowercase version of the given string
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33307):**
 
   ```lm2
-  document\dom\libdom\dom_string_tolower(source := input_source; ascii_only := input_ascii_only; lower := input_lower)
+  document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,16 +1027,16 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0f06760317d0337b).
 
-- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33318)
+- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33322)
 
   Generate an uppercase version of the given string
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33322):**
 
   ```lm2
-  document\dom\libdom\dom_string_toupper(source := input_source; ascii_only := input_ascii_only; upper := input_upper)
+  document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1045,14 +1045,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_48bd23621b97dfda).
 
-- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33776)
+- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33780)
 
   Release a reference on a DOM string
 
-  **Call shape:**
+  **Call shape [`dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33780):**
 
   ```lm2
-  document\dom\libdom\dom_string_unref(str := input_str)
+  document\dom\libdom\dom_string_unref(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1061,12 +1061,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_fa4f38dd0dab1857).
 
-- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26323)
+- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26327)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26327):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_add(list := input_list; value := input_value)
+  document\dom\libdom\dom_tokenlist_add(input_list input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1075,12 +1075,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f3345fb6d84dfe3b).
 
-- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26311)
+- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26315)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26315):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_contains(list := input_list; value := input_value; contains := input_contains)
+  document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,12 +1089,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3e428d7161f9f2d4).
 
-- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25367)
+- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25371)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25371):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_create(ele := input_ele; attr := input_attr; list := input_list)
+  document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1103,12 +1103,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9686a29f5088d874).
 
-- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26347)
+- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26351)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26351):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_get_length(list := input_list; length := input_length)
+  document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,12 +1117,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_83bfb8584b05765b).
 
-- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26297)
+- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26301)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26301):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_get_value(list := input_list; value := input_value)
+  document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,12 +1131,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b730f70316d7ff2d).
 
-- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24564)
+- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24568)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24568):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_ref(list := input_list)
+  document\dom\libdom\dom_tokenlist_ref(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1145,12 +1145,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_530eef5206da1e52).
 
-- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26329)
+- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26333)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26333):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_remove(list := input_list; value := input_value)
+  document\dom\libdom\dom_tokenlist_remove(input_list input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1159,12 +1159,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ac9ab0a116bb9364).
 
-- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26335)
+- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26339)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26339):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_set_value(list := input_list; value := input_value)
+  document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,12 +1173,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d5388a42dd20bc23).
 
-- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24569)
+- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24573)
 
-  **Call shape:**
+  **Call shape [`dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24573):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_unref(list := input_list)
+  document\dom\libdom\dom_tokenlist_unref(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1200,7 +1200,7 @@ Examples:
         c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: str
         return: size_t
         run:
-            return: document\dom\dom_string_byte_length(str := str)
+            return: document\dom\dom_string_byte_length(str)
 ```
 
 Native inputs of this example:
@@ -1230,16 +1230,16 @@ A listener holds an event handler. Register it on a target for an event type and
 | `namespace` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `listener`, `et`, `type`, `capture`, `event`, `namespace`, `evt`, `handler` | An event target, listener and event type. Capture selects the phase; handler receives the event and pw, while success receives dispatch’s result. |
 
-- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24585)
+- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24589)
 
   Create an EventListener
 
   **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion.
 
-  **Call shape:**
+  **Call shape [`dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24589):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_create(handler := input_handler; pw := input_pw; listener := input_listener)
+  document\dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,14 +1248,14 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_536dc7fd13111ce2).
 
-- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33506)
+- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33510)
 
   Claim a new reference on the listener object
 
-  **Call shape:**
+  **Call shape [`dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33510):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_ref(listener := input_listener)
+  document\dom\libdom\dom_event_listener_ref(input_listener)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1264,14 +1264,14 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c9fc7253b6267b89).
 
-- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33512)
+- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33516)
 
   Release a reference on the listener object
 
-  **Call shape:**
+  **Call shape [`dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33516):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_unref(listener := input_listener)
+  document\dom\libdom\dom_event_listener_unref(input_listener)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1280,12 +1280,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_37f3be83ffb6c985).
 
-- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26566)
+- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26570)
 
-  **Call shape:**
+  **Call shape [`dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26570):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_add_event_listener(et := input_et; type := input_type; listener := input_listener; capture := input_capture)
+  document\dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1294,12 +1294,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cd975816a48092a8).
 
-- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26592)
+- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26596)
 
-  **Call shape:**
+  **Call shape [`dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26596):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_add_event_listener_ns(et := input_et; namespace := input_namespace; type := input_type; listener := input_listener; capture := input_capture)
+  document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1308,12 +1308,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e055b1cdb3d84e96).
 
-- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26550)
+- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26554)
 
-  **Call shape:**
+  **Call shape [`dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26554):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_dispatch_event(et := input_et; evt := input_evt; success := input_success)
+  document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1322,12 +1322,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_96ff3a9d04ae7e04).
 
-- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26574)
+- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26578)
 
-  **Call shape:**
+  **Call shape [`dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26578):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_remove_event_listener(et := input_et; type := input_type; listener := input_listener; capture := input_capture)
+  document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1336,12 +1336,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_292c257040ea58cb).
 
-- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26601)
+- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26605)
 
-  **Call shape:**
+  **Call shape [`dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26605):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_remove_event_listener_ns(et := input_et; namespace := input_namespace; type := input_type; listener := input_listener; capture := input_capture)
+  document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,12 +1350,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_34c6d13115e62a69).
 
-- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31306)
+- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31310)
 
-  **Call shape:**
+  **Call shape [`dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31310):**
 
   ```lm2
-  document\dom\libdom\dom_html_script_element_get_event(element := input_element; event := input_event)
+  document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1364,12 +1364,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_50e8ebaebb4186e0).
 
-- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31215)
+- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31219)
 
-  **Call shape:**
+  **Call shape [`dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31219):**
 
   ```lm2
-  document\dom\libdom\dom_html_script_element_set_event(ele := input_ele; event := input_event)
+  document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

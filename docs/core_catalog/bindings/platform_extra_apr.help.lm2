@@ -45,7 +45,7 @@ C99Help_platform_extra_apr:
             @c.apr_hash_t: ht
             return: unsigned
             run:
-                return: seq\hash_count(ht := ht)
+                return: seq\hash_count(ht)
     ---
     Tests:
         []char: file "platform_extra_apr.help.lm2"
@@ -59,7 +59,7 @@ C99Help_platform_extra_apr:
             return: int
             check:
                 @c.apr_hash_t: input00_00 ht
-                unsigned: actual00 C99Help_platform_extra_apr\Examples\usage\run(ht := input00_00)
+                unsigned: actual00 C99Help_platform_extra_apr\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1

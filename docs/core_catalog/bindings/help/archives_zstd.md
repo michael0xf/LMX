@@ -4,19 +4,21 @@ Pinned source version: `v1.6.0`. License: BSD-3-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_cef05ddcb09d3baa"></a>
 ## `ZDICT_addEntropyTablesFromBuffer`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `void *` | Parameter of the source C declaration. |
-| `dictContentSize` | `size_t` | Parameter of the source C declaration. |
-| `dictBufferCapacity` | `size_t` | Parameter of the source C declaration. |
-| `samplesBuffer` | `const void *` | Parameter of the source C declaration. |
-| `samplesSizes` | `const size_t *` | Parameter of the source C declaration. |
-| `nbSamples` | `unsigned` | Parameter of the source C declaration. |
+| `dictBuffer` | `@` | — |
+| `dictContentSize` | `size_t` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
 
 ```c
 ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_API size_t ZDICT_addEntropyTablesFromBuffer ( void * dictBuffer , size_t dictContentSize , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
@@ -24,7 +26,7 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 
 **Native result:** `ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZDICT_addEntropyTablesFromBuffer`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zdict.h:474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L474)
 
@@ -36,16 +38,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dstDictBuffer` | `void *` | Parameter of the source C declaration. |
-| `maxDictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictContent` | `const void *` | Parameter of the source C declaration. |
-| `dictContentSize` | `size_t` | Parameter of the source C declaration. |
-| `samplesBuffer` | `const void *` | Parameter of the source C declaration. |
-| `samplesSizes` | `const size_t *` | Parameter of the source C declaration. |
-| `nbSamples` | `unsigned` | Parameter of the source C declaration. |
-| `parameters` | `ZDICT_params_t` | Parameter of the source C declaration. |
+| `dstDictBuffer` | `@` | — |
+| `maxDictSize` | `size_t` | — |
+| `dictContent` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictContentSize` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `c.ZDICT_params_t` | — |
 
 ```c
 ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t maxDictSize , const void * dictContent , size_t dictContentSize , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_params_t parameters )
@@ -76,10 +78,10 @@ since that is the cheapest to reference.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZDICT_finalizeDictionary`](../archive.lm2#L12110):**
 
 ```lm2
-archive\zstd\ZDICT_finalizeDictionary(dstDictBuffer := input_dstDictBuffer; maxDictSize := input_maxDictSize; dictContent := input_dictContent; dictContentSize := input_dictContentSize; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,10 +94,10 @@ Source: [zdict.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t dictSize )
@@ -105,10 +107,10 @@ returns dict header size; returns a ZSTD error code on failure
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZDICT_getDictHeaderSize`](../archive.lm2#L11634):**
 
 ```lm2
-archive\zstd\ZDICT_getDictHeaderSize(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +123,10 @@ Source: [zdict.h:270](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSize )
@@ -134,10 +136,10 @@ ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSiz
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`ZDICT_getDictID`](../archive.lm2#L11646):**
 
 ```lm2
-archive\zstd\ZDICT_getDictID(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,9 +152,9 @@ Source: [zdict.h:269](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `errorCode` | `size_t` | Parameter of the source C declaration. |
+| `errorCode` | `size_t` | — |
 
 ```c
 ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
@@ -160,10 +162,10 @@ ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`ZDICT_getErrorName`](../archive.lm2#L13502):**
 
 ```lm2
-archive\zstd\ZDICT_getErrorName(errorCode := input_errorCode)
+archive\zstd\ZDICT_getErrorName(input_errorCode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,9 +180,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `errorCode` | `size_t` | Parameter of the source C declaration. |
+| `errorCode` | `size_t` | — |
 
 ```c
 ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
@@ -188,10 +190,10 @@ ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`ZDICT_isError`](../archive.lm2#L13511):**
 
 ```lm2
-archive\zstd\ZDICT_isError(errorCode := input_errorCode)
+archive\zstd\ZDICT_isError(input_errorCode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,14 +208,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `void *` | Parameter of the source C declaration. |
-| `dictBufferCapacity` | `size_t` | Parameter of the source C declaration. |
-| `samplesBuffer` | `const void *` | Parameter of the source C declaration. |
-| `samplesSizes` | `const size_t *` | Parameter of the source C declaration. |
-| `nbSamples` | `unsigned` | Parameter of the source C declaration. |
-| `parameters` | `ZDICT_cover_params_t *` | Parameter of the source C declaration. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `@c.ZDICT_cover_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t * parameters )
@@ -228,10 +230,10 @@ If k is non-zero then we don't check multiple values of k, otherwise we check st
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L12038):**
 
 ```lm2
-archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,14 +246,14 @@ Source: [zdict.h:357](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `void *` | Parameter of the source C declaration. |
-| `dictBufferCapacity` | `size_t` | Parameter of the source C declaration. |
-| `samplesBuffer` | `const void *` | Parameter of the source C declaration. |
-| `samplesSizes` | `const size_t *` | Parameter of the source C declaration. |
-| `nbSamples` | `unsigned` | Parameter of the source C declaration. |
-| `parameters` | `ZDICT_fastCover_params_t *` | Parameter of the source C declaration. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `@c.ZDICT_fastCover_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t * parameters )
@@ -261,10 +263,10 @@ The same requirements as above hold for all the parameters except `parameters`. 
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L12084):**
 
 ```lm2
-archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,13 +279,13 @@ Source: [zdict.h:400](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `void *` | Parameter of the source C declaration. |
-| `dictBufferCapacity` | `size_t` | Parameter of the source C declaration. |
-| `samplesBuffer` | `const void *` | Parameter of the source C declaration. |
-| `samplesSizes` | `const size_t *` | Parameter of the source C declaration. |
-| `nbSamples` | `unsigned` | Parameter of the source C declaration. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
 
 ```c
 ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
@@ -293,10 +295,10 @@ Train a dictionary from an array of samples. Redirect towards ZDICT_optimizeTrai
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZDICT_trainFromBuffer`](../archive.lm2#L12060):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples)
+archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,14 +311,14 @@ Source: [zdict.h:190](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `void *` | Parameter of the source C declaration. |
-| `dictBufferCapacity` | `size_t` | Parameter of the source C declaration. |
-| `samplesBuffer` | `const void *` | Parameter of the source C declaration. |
-| `samplesSizes` | `const size_t *` | Parameter of the source C declaration. |
-| `nbSamples` | `unsigned` | Parameter of the source C declaration. |
-| `parameters` | `ZDICT_cover_params_t` | Parameter of the source C declaration. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `c.ZDICT_cover_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t parameters )
@@ -326,10 +328,10 @@ Train a dictionary from an array of samples using the COVER algorithm. Samples m
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L12015):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -342,14 +344,14 @@ Source: [zdict.h:338](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `void *` | Parameter of the source C declaration. |
-| `dictBufferCapacity` | `size_t` | Parameter of the source C declaration. |
-| `samplesBuffer` | `const void *` | Parameter of the source C declaration. |
-| `samplesSizes` | `const size_t *` | Parameter of the source C declaration. |
-| `nbSamples` | `unsigned` | Parameter of the source C declaration. |
-| `parameters` | `ZDICT_fastCover_params_t` | Parameter of the source C declaration. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `c.ZDICT_fastCover_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t parameters )
@@ -359,10 +361,10 @@ Train a dictionary from an array of samples using a modified version of COVER al
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L11968):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,14 +377,14 @@ Source: [zdict.h:379](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `void *` | Parameter of the source C declaration. |
-| `dictBufferCapacity` | `size_t` | Parameter of the source C declaration. |
-| `samplesBuffer` | `const void *` | Parameter of the source C declaration. |
-| `samplesSizes` | `const size_t *` | Parameter of the source C declaration. |
-| `nbSamples` | `unsigned` | Parameter of the source C declaration. |
-| `parameters` | `ZDICT_legacy_params_t` | Parameter of the source C declaration. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `c.ZDICT_legacy_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_legacy_params_t parameters )
@@ -392,10 +394,10 @@ Train a dictionary from an array of samples. Samples must be stored concatenated
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L11992):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_legacy(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,11 +410,11 @@ Source: [zdict.h:428](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `const ZSTD_CCtx_params *` | Parameter of the source C declaration. |
-| `param` | `ZSTD_cParameter` | Parameter of the source C declaration. |
-| `value` | `int *` | Parameter of the source C declaration. |
+| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `param` | `c.ZSTD_cParameter` | — |
+| `value` | `@int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params * params , ZSTD_cParameter param , int * value )
@@ -422,10 +424,10 @@ Similar to ZSTD_CCtx_getParameter. Get the requested value of one compression pa
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L11578):**
 
 ```lm2
-archive\zstd\CCtxParams_getParameter(params := input_params; param := input_param; value := input_value)
+archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +440,10 @@ Source: [zstd.h:2484](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctxParams` | `ZSTD_CCtx_params *` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `cctxParams` | `@c.ZSTD_CCtx_params` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams , int compressionLevel )
@@ -451,10 +453,10 @@ Initializes the compression parameters of cctxParams according to compression le
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtxParams_init`](../archive.lm2#L12519):**
 
 ```lm2
-archive\zstd\CCtxParams_init(cctxParams := input_cctxParams; compressionLevel := input_compressionLevel)
+archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,10 +469,10 @@ Source: [zstd.h:2462](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctxParams` | `ZSTD_CCtx_params *` | An existing parameter object, for example one returned by ZSTD_createCCtxParams. This call updates it; release it with ZSTD_freeCCtxParams when no longer needed. |
-| `params` | `ZSTD_parameters` | A ZSTD_parameters value carrying the selected compression and frame settings, passed by value. ZSTD_getParams can produce a starting value. |
+| `cctxParams` | `@c.ZSTD_CCtx_params` | An existing parameter object, for example one returned by ZSTD_createCCtxParams. This call updates it; release it with ZSTD_freeCCtxParams when no longer needed. |
+| `params` | `c.ZSTD_parameters` | A ZSTD_parameters value carrying the selected compression and frame settings, passed by value. ZSTD_getParams can produce a starting value. |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init_advanced ( ZSTD_CCtx_params * cctxParams , ZSTD_parameters params )
@@ -491,18 +493,18 @@ Example:
         @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
         if: options = 0
             return: 0
-        c.ZSTD_parameters: parameters c.ZSTD_getParams(3; 0U; 0U)
-        size_t: status archive\zstd\CCtxParams_init_advanced(options; parameters)
+        c.ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+        size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
         c.ZSTD_freeCCtxParams(options)
         return: c.ZSTD_isError(status) = 0
 ```
 
 Written LMX example: creates and releases its own native parameter object and checks the native status. Load the zstd binding with its advanced-API native header profile. This configures parameters only; it does not compress data. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L12505):**
 
 ```lm2
-archive\zstd\CCtxParams_init_advanced(cctxParams := input_cctxParams; params := input_params)
+archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,11 +517,11 @@ Source: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `ZSTD_CCtx_params *` | Parameter of the source C declaration. |
-| `sequenceProducerState` | `void *` | Parameter of the source C declaration. |
-| `sequenceProducer` | `ZSTD_sequenceProducer_F` | Parameter of the source C declaration. |
+| `params` | `@c.ZSTD_CCtx_params` | — |
+| `sequenceProducerState` | `@` | — |
+| `sequenceProducer` | `c.ZSTD_sequenceProducer_F` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_params * params , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -534,10 +536,10 @@ See tests/zstreamtest.c for example usage.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L12535):**
 
 ```lm2
-archive\zstd\CCtxParams_registerSequenceProducer(params := input_params; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
+archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -550,9 +552,9 @@ Source: [zstd.h:3038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `ZSTD_CCtx_params *` | Parameter of the source C declaration. |
+| `params` | `@c.ZSTD_CCtx_params` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
@@ -562,10 +564,10 @@ Reset params to default values.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtxParams_reset`](../archive.lm2#L13391):**
 
 ```lm2
-archive\zstd\CCtxParams_reset(params := input_params)
+archive\zstd\CCtxParams_reset(input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -578,11 +580,11 @@ Source: [zstd.h:2457](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `ZSTD_CCtx_params *` | Parameter of the source C declaration. |
-| `param` | `ZSTD_cParameter` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `params` | `@c.ZSTD_CCtx_params` | — |
+| `param` | `c.ZSTD_cParameter` | — |
+| `value` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * params , ZSTD_cParameter param , int value )
@@ -593,10 +595,10 @@ Requires v1.4.0+ Similar to ZSTD_CCtx_setParameter. Set one compression paramete
 **Result:** : a code representing success or failure (which can be tested with
 ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L12486):**
 
 ```lm2
-archive\zstd\CCtxParams_setParameter(params := input_params; param := input_param; value := input_value)
+archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,11 +611,11 @@ Source: [zstd.h:2474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `const ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `param` | `ZSTD_cParameter` | Parameter of the source C declaration. |
-| `value` | `int *` | Parameter of the source C declaration. |
+| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
+| `param` | `c.ZSTD_cParameter` | — |
+| `value` | `@int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD_cParameter param , int * value )
@@ -623,10 +625,10 @@ Get the requested compression parameter value, selected by enum ZSTD_cParameter,
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_getParameter`](../archive.lm2#L11561):**
 
 ```lm2
-archive\zstd\CCtx_getParameter(cctx := input_cctx; param := input_param; value := input_value)
+archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,11 +641,11 @@ Source: [zstd.h:2429](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
@@ -670,10 +672,10 @@ Note 5 : This method does not benefit from LDM (long distance mode).
 If you want to employ LDM on some large dictionary content,
 prefer employing ZSTD_CCtx_refPrefix() described below.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L12414):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -686,13 +688,13 @@ Source: [zstd.h:1131](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -702,10 +704,10 @@ Requires v1.6.0+ Same as ZSTD_CCtx_loadDictionary(), but gives finer control ove
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L12370):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary_advanced(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,11 +720,11 @@ Source: [zstd.h:1166](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
@@ -732,10 +734,10 @@ Same as ZSTD_CCtx_loadDictionary(), but dictionary content is referenced, instea
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L12423):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary_byReference(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,10 +750,10 @@ Source: [zstd.h:2086](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `cdict` | `const ZSTD_CDict *` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -765,10 +767,10 @@ Note 1 : Currently, only one dictionary can be managed.
 Referencing a new dictionary effectively "discards" any previous one.
 Note 2 : CDict is just referenced, its lifetime must outlive its usage within CCtx.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_refCDict`](../archive.lm2#L12350):**
 
 ```lm2
-archive\zstd\CCtx_refCDict(cctx := input_cctx; cdict := input_cdict)
+archive\zstd\CCtx_refCDict(input_cctx input_cdict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,11 +783,11 @@ Source: [zstd.h:1172](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `prefix` | `const void *` | Parameter of the source C declaration. |
-| `prefixSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `prefixSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize )
@@ -806,10 +808,10 @@ If there is a need to use the same prefix multiple times, consider loadDictionar
 Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent).
 Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_refPrefix`](../archive.lm2#L12448):**
 
 ```lm2
-archive\zstd\CCtx_refPrefix(cctx := input_cctx; prefix := input_prefix; prefixSize := input_prefixSize)
+archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,12 +824,12 @@ Source: [zstd.h:1186](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `prefix` | `const void *` | Parameter of the source C declaration. |
-| `prefixSize` | `size_t` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `prefixSize` | `size_t` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
@@ -837,10 +839,10 @@ Same as ZSTD_CCtx_refPrefix(), but gives finer control over how to interpret pre
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L12388):**
 
 ```lm2
-archive\zstd\CCtx_refPrefix_advanced(cctx := input_cctx; prefix := input_prefix; prefixSize := input_prefixSize; dictContentType := input_dictContentType)
+archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -853,10 +855,10 @@ Source: [zstd.h:2091](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `pool` | `ZSTD_threadPool *` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `pool` | `@c.ZSTD_threadPool` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_threadPool * pool )
@@ -864,10 +866,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_thre
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L12762):**
 
 ```lm2
-archive\zstd\CCtx_refThreadPool(cctx := input_cctx; pool := input_pool)
+archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -882,10 +884,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `reset` | `ZSTD_ResetDirective` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `reset` | `c.ZSTD_ResetDirective` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective reset )
@@ -895,10 +897,10 @@ There are 2 different things that can be reset, independently or jointly : - The
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_reset`](../archive.lm2#L12253):**
 
 ```lm2
-archive\zstd\CCtx_reset(cctx := input_cctx; reset := input_reset)
+archive\zstd\CCtx_reset(input_cctx input_reset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -911,10 +913,10 @@ Source: [zstd.h:620](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `cparams` | `ZSTD_compressionParameters` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cparams` | `c.ZSTD_compressionParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compressionParameters cparams )
@@ -925,10 +927,10 @@ Set all parameters provided within `cparams` into the working `cctx.` Note : if 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 On failure, no parameters are updated.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_setCParams`](../archive.lm2#L12287):**
 
 ```lm2
-archive\zstd\CCtx_setCParams(cctx := input_cctx; cparams := input_cparams)
+archive\zstd\CCtx_setCParams(input_cctx input_cparams)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,10 +943,10 @@ Source: [zstd.h:2040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `fparams` | `ZSTD_frameParameters` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `fparams` | `c.ZSTD_frameParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_frameParameters fparams )
@@ -954,10 +956,10 @@ Set all parameters provided within `fparams` into the working `cctx.`
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_setFParams`](../archive.lm2#L12301):**
 
 ```lm2
-archive\zstd\CCtx_setFParams(cctx := input_cctx; fparams := input_fparams)
+archive\zstd\CCtx_setFParams(input_cctx input_fparams)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -970,11 +972,11 @@ Source: [zstd.h:2049](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `param` | `ZSTD_cParameter` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `param` | `c.ZSTD_cParameter` | — |
+| `value` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setParameter ( ZSTD_CCtx * cctx , ZSTD_cParameter param , int value )
@@ -1004,10 +1006,10 @@ if (nbThreads > 1) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_setParameter`](../archive.lm2#L12271):**
 
 ```lm2
-archive\zstd\CCtx_setParameter(cctx := input_cctx; param := input_param; value := input_value)
+archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,10 +1022,10 @@ Source: [zstd.h:584](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `params` | `const ZSTD_CCtx_params *` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * cctx , const ZSTD_CCtx_params * params )
@@ -1033,10 +1035,10 @@ Apply a set of ZSTD_CCtx_params to the compression context. This can be done eve
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L12330):**
 
 ```lm2
-archive\zstd\CCtx_setParametersUsingCCtxParams(cctx := input_cctx; params := input_params)
+archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,10 +1051,10 @@ Source: [zstd.h:2491](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `params` | `ZSTD_parameters` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `params` | `c.ZSTD_parameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_parameters params )
@@ -1062,10 +1064,10 @@ Set all parameters provided within `params` into the working `cctx.`
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_setParams`](../archive.lm2#L12315):**
 
 ```lm2
-archive\zstd\CCtx_setParams(cctx := input_cctx; params := input_params)
+archive\zstd\CCtx_setParams(input_cctx input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1078,10 +1080,10 @@ Source: [zstd.h:2055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `pledgedSrcSize` | `unsigned long long` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setPledgedSrcSize ( ZSTD_CCtx * cctx , unsigned long long pledgedSrcSize )
@@ -1100,10 +1102,10 @@ for example with ZSTD_compress2(),
 or invoking immediately ZSTD_compressStream2(,,,ZSTD_e_end),
 this value is automatically overridden by srcSize instead.
 
-**Call shape:**
+**Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L12469):**
 
 ```lm2
-archive\zstd\CCtx_setPledgedSrcSize(cctx := input_cctx; pledgedSrcSize := input_pledgedSrcSize)
+archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,7 +1156,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_CStreamInSize`](../archive.lm2#L13325):**
 
 ```lm2
 archive\zstd\CStreamInSize()
@@ -1200,7 +1202,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_CStreamOutSize`](../archive.lm2#L13331):**
 
 ```lm2
 archive\zstd\CStreamOutSize()
@@ -1216,11 +1218,11 @@ Source: [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `param` | `ZSTD_dParameter` | Parameter of the source C declaration. |
-| `value` | `int *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `param` | `c.ZSTD_dParameter` | — |
+| `value` | `@int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int * value )
@@ -1230,10 +1232,10 @@ Get the requested decompression parameter value, selected by enum ZSTD_dParamete
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_getParameter`](../archive.lm2#L12863):**
 
 ```lm2
-archive\zstd\DCtx_getParameter(dctx := input_dctx; param := input_param; value := input_value)
+archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,11 +1248,11 @@ Source: [zstd.h:2548](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -1271,10 +1273,10 @@ Use ZSTD_DCtx_loadDictionary_byReference() to reference dictionary content inste
 Note 3 : Use ZSTD_DCtx_loadDictionary_advanced() to take control of
 how dictionary content is loaded and interpreted.
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L12949):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1287,13 +1289,13 @@ Source: [zstd.h:1208](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -1303,10 +1305,10 @@ Requires v1.6.0+ Same as ZSTD_DCtx_loadDictionary(), but gives direct control ov
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L12925):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary_advanced(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1319,11 +1321,11 @@ Source: [zstd.h:1227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -1333,10 +1335,10 @@ Same as ZSTD_DCtx_loadDictionary(), but references `dict` content instead of cop
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L12959):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary_byReference(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1349,10 +1351,10 @@ Source: [zstd.h:2525](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `ddict` | `const ZSTD_DDict *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
@@ -1379,10 +1381,10 @@ will be managed, and referencing a dictionary effectively "discards" any previou
 Special: referencing a NULL DDict means "return to no-dictionary mode".
 Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx.
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_refDDict`](../archive.lm2#L12880):**
 
 ```lm2
-archive\zstd\DCtx_refDDict(dctx := input_dctx; ddict := input_ddict)
+archive\zstd\DCtx_refDDict(input_dctx input_ddict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,11 +1397,11 @@ Source: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `prefix` | `const void *` | Parameter of the source C declaration. |
-| `prefixSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `prefixSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_refPrefix ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize )
@@ -1431,10 +1433,10 @@ Use ZSTD_DCtx_refPrefix_advanced() to alter dictMode (Experimental section)
 Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost.
 A full dictionary is more costly, as it requires building tables.
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_refPrefix`](../archive.lm2#L12991):**
 
 ```lm2
-archive\zstd\DCtx_refPrefix(dctx := input_dctx; prefix := input_prefix; prefixSize := input_prefixSize)
+archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1447,12 +1449,12 @@ Source: [zstd.h:1260](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `prefix` | `const void *` | Parameter of the source C declaration. |
-| `prefixSize` | `size_t` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `prefixSize` | `size_t` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
@@ -1462,10 +1464,10 @@ Same as ZSTD_DCtx_refPrefix(), but gives finer control over how to interpret pre
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L12905):**
 
 ```lm2
-archive\zstd\DCtx_refPrefix_advanced(dctx := input_dctx; prefix := input_prefix; prefixSize := input_prefixSize; dictContentType := input_dictContentType)
+archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1478,10 +1480,10 @@ Source: [zstd.h:2532](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `reset` | `ZSTD_ResetDirective` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `reset` | `c.ZSTD_ResetDirective` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective reset )
@@ -1491,10 +1493,10 @@ Return a DCtx to clean state. Session and parameters can be reset jointly or sep
 
 **Result:** : 0, or an error code, which can be tested with ZSTD_isError()
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_reset`](../archive.lm2#L12829):**
 
 ```lm2
-archive\zstd\DCtx_reset(dctx := input_dctx; reset := input_reset)
+archive\zstd\DCtx_reset(input_dctx input_reset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1507,10 +1509,10 @@ Source: [zstd.h:714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `format` | `ZSTD_format_e` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `format` | `c.ZSTD_format_e` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setFormat ( ZSTD_DCtx * dctx , ZSTD_format_e format )
@@ -1518,7 +1520,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API si
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_DCtx_setFormat`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2677](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2677)
 
@@ -1530,10 +1532,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `maxWindowSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `maxWindowSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t maxWindowSize )
@@ -1543,10 +1545,10 @@ Refuses allocating internal buffers for frames requiring a window size larger th
 
 **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L13112):**
 
 ```lm2
-archive\zstd\DCtx_setMaxWindowSize(dctx := input_dctx; maxWindowSize := input_maxWindowSize)
+archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,11 +1561,11 @@ Source: [zstd.h:2539](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `param` | `ZSTD_dParameter` | Parameter of the source C declaration. |
-| `value` | `int` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `param` | `c.ZSTD_dParameter` | — |
+| `value` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int value )
@@ -1573,10 +1575,10 @@ Set one compression parameter, selected by enum ZSTD_dParameter. All parameters 
 
 **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_DCtx_setParameter`](../archive.lm2#L12847):**
 
 ```lm2
-archive\zstd\DCtx_setParameter(dctx := input_dctx; param := input_param; value := input_value)
+archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1619,7 +1621,7 @@ static void decompressFile_orDie(const char* fname)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_DStreamInSize`](../archive.lm2#L13337):**
 
 ```lm2
 archive\zstd\DStreamInSize()
@@ -1665,7 +1667,7 @@ ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_DStreamOutSize`](../archive.lm2#L13344):**
 
 ```lm2
 archive\zstd\DStreamOutSize()
@@ -1681,11 +1683,11 @@ Source: [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cPar` | `ZSTD_compressionParameters` | Parameter of the source C declaration. |
-| `srcSize` | `unsigned long long` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `cPar` | `c.ZSTD_compressionParameters` | — |
+| `srcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compressionParameters cPar , unsigned long long srcSize , size_t dictSize )
@@ -1695,10 +1697,10 @@ optimize params for a given `srcSize` and `dictSize`. `srcSize` can be unknown, 
 
 **Native result:** `ZSTD_compressionParameters`.
 
-**Call shape:**
+**Call shape [`ZSTD_adjustCParams`](../archive.lm2#L11545):**
 
 ```lm2
-archive\zstd\adjustCParams(cPar := input_cPar; srcSize := input_srcSize; dictSize := input_dictSize)
+archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1711,9 +1713,9 @@ Source: [zstd.h:2032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cParam` | `ZSTD_cParameter` | Parameter of the source C declaration. |
+| `cParam` | `c.ZSTD_cParameter` | — |
 
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
@@ -1725,10 +1727,10 @@ All parameters must belong to an interval with lower and upper bounds, otherwise
 - an error status field, which must be tested using ZSTD_isError()
 - lower and upper bounds, both inclusive
 
-**Call shape:**
+**Call shape [`ZSTD_cParam_getBounds`](../archive.lm2#L11303):**
 
 ```lm2
-archive\zstd\cParam_getBounds(cParam := input_cParam)
+archive\zstd\cParam_getBounds(input_cParam)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1741,9 +1743,9 @@ Source: [zstd.h:575](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `ZSTD_compressionParameters` | Parameter of the source C declaration. |
+| `params` | `c.ZSTD_compressionParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params )
@@ -1753,10 +1755,10 @@ Ensure param values remain within authorized range.
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError())
 
-**Call shape:**
+**Call shape [`ZSTD_checkCParams`](../archive.lm2#L11329):**
 
 ```lm2
-archive\zstd\checkCParams(params := input_params)
+archive\zstd\checkCParams(input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1769,13 +1771,13 @@ Source: [zstd.h:2027](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
@@ -1806,10 +1808,10 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_compress`](../archive.lm2#L12197):**
 
 ```lm2
-archive\zstd\compress(dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; compressionLevel := input_compressionLevel)
+archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1822,13 +1824,13 @@ Source: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -1839,10 +1841,10 @@ Behave the same as ZSTD_compressCCtx(), but compression parameters are set using
 **Result:** : compressed size written into `dst` (<= `dstCapacity),
 or an error code if it fails (which can be tested using ZSTD_isError()).
 
-**Call shape:**
+**Call shape [`ZSTD_compress2`](../archive.lm2#L12704):**
 
 ```lm2
-archive\zstd\compress2(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1855,10 +1857,10 @@ Source: [zstd.h:637](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin ( ZSTD_CCtx * cctx , int compressionLevel )
@@ -1866,7 +1868,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compressBegin`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
 
@@ -1878,13 +1880,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `params` | `ZSTD_parameters` | Parameter of the source C declaration. |
-| `pledgedSrcSize` | `unsigned long long` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `params` | `c.ZSTD_parameters` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -1894,7 +1896,7 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 **Native result:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compressBegin_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114) · [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
 
@@ -1904,10 +1906,10 @@ Source: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `cdict` | `const ZSTD_CDict *` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -1917,7 +1919,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compressBegin_usingCDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104) · [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
 
@@ -1927,12 +1929,12 @@ Source: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx * const` | Parameter of the source C declaration. |
-| `cdict` | `const ZSTD_CDict * const` | Parameter of the source C declaration. |
-| `fParams` | `ZSTD_frameParameters const` | Parameter of the source C declaration. |
-| `pledgedSrcSize` | `unsigned long long const` | Parameter of the source C declaration. |
+| `cctx` | `c.lmx_archives_zstd_ZSTD_CCtx_const_0561fc1a9c` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_const_1e298ba293` | — |
+| `fParams` | `c.lmx_archives_zstd_ZSTD_frameParameters_const_88d9896050` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_const_06b6ef316a` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )
@@ -1942,7 +1944,7 @@ compression parameters are already set within cdict. pledgedSrcSize must be corr
 
 **Native result:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compressBegin_usingCDict_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117) · [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
 
@@ -1952,12 +1954,12 @@ Source: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingDict ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , int compressionLevel )
@@ -1965,7 +1967,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compressBegin_usingDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3102](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
 
@@ -1977,13 +1979,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBlock ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -1991,7 +1993,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compressBlock`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
 
@@ -2003,9 +2005,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressBound ( size_t srcSize )
@@ -2035,10 +2037,10 @@ static void compress_orDie(const char* fname, const char* oname)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_compressBound`](../archive.lm2#L13570):**
 
 ```lm2
-archive\zstd\compressBound(srcSize := input_srcSize)
+archive\zstd\compressBound(input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,14 +2053,14 @@ Source: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
@@ -2068,10 +2070,10 @@ Same as ZSTD_compress(), using an explicit ZSTD_CCtx. Important : in order to mi
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_compressCCtx`](../archive.lm2#L12630):**
 
 ```lm2
-archive\zstd\compressCCtx(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; compressionLevel := input_compressionLevel)
+archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2084,13 +2086,13 @@ Source: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressContinue ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -2098,7 +2100,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compressContinue`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3107](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
 
@@ -2110,13 +2112,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressEnd ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -2124,7 +2126,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compressEnd`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
 
@@ -2136,15 +2138,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `inSeqs` | `const ZSTD_Sequence *` | Parameter of the source C declaration. |
-| `inSeqsSize` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `inSeqs` | `c.lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57` | — |
+| `inSeqsSize` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t inSeqsSize , const void * src , size_t srcSize )
@@ -2182,10 +2184,10 @@ and cannot emit an RLE block that disagrees with the repcode history.
 
 **Result:** : final compressed size, or a ZSTD error code.
 
-**Call shape:**
+**Call shape [`ZSTD_compressSequences`](../archive.lm2#L12576):**
 
 ```lm2
-archive\zstd\compressSequences(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; inSeqsSize := input_inSeqsSize; src := input_src; srcSize := input_srcSize)
+archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2198,17 +2200,17 @@ Source: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `inSeqs` | `const ZSTD_Sequence *` | Parameter of the source C declaration. |
-| `nbSequences` | `size_t` | Parameter of the source C declaration. |
-| `literals` | `const void *` | Parameter of the source C declaration. |
-| `litSize` | `size_t` | Parameter of the source C declaration. |
-| `litBufCapacity` | `size_t` | Parameter of the source C declaration. |
-| `decompressedSize` | `size_t` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `inSeqs` | `c.lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57` | — |
+| `nbSequences` | `size_t` | — |
+| `literals` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `litSize` | `size_t` | — |
+| `litBufCapacity` | `size_t` | — |
+| `decompressedSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t nbSequences , const void * literals , size_t litSize , size_t litBufCapacity , size_t decompressedSize )
@@ -2218,10 +2220,10 @@ This is a variant of ZSTD_compressSequences() which, instead of receiving (src,s
 
 **Result:** : final compressed size, or a ZSTD error code.
 
-**Call shape:**
+**Call shape [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L12607):**
 
 ```lm2
-archive\zstd\compressSequencesAndLiterals(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; nbSequences := input_nbSequences; literals := input_literals; litSize := input_litSize; litBufCapacity := input_litBufCapacity; decompressedSize := input_decompressedSize)
+archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2234,11 +2236,11 @@ Source: [zstd.h:1755](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `output` | `ZSTD_outBuffer *` | Parameter of the source C declaration. |
-| `input` | `ZSTD_inBuffer *` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
+| `input` | `@c.ZSTD_inBuffer` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
@@ -2248,10 +2250,10 @@ Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue). NOTE:
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_compressStream`](../archive.lm2#L12812):**
 
 ```lm2
-archive\zstd\compressStream(zcs := input_zcs; output := input_output; input := input_input)
+archive\zstd\compressStream(input_zcs input_output input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2264,12 +2266,12 @@ Source: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `output` | `ZSTD_outBuffer *` | Parameter of the source C declaration. |
-| `input` | `ZSTD_inBuffer *` | Parameter of the source C declaration. |
-| `endOp` | `ZSTD_EndDirective` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
+| `input` | `@c.ZSTD_inBuffer` | — |
+| `endOp` | `c.ZSTD_EndDirective` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream2 ( ZSTD_CCtx * cctx , ZSTD_outBuffer * output , ZSTD_inBuffer * input , ZSTD_EndDirective endOp )
@@ -2299,10 +2301,10 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_compressStream2`](../archive.lm2#L12750):**
 
 ```lm2
-archive\zstd\compressStream2(cctx := input_cctx; output := input_output; input := input_input; endOp := input_endOp)
+archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2315,16 +2317,16 @@ Source: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `dstPos` | `size_t *` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `srcPos` | `size_t *` | Parameter of the source C declaration. |
-| `endOp` | `ZSTD_EndDirective` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `dstPos` | `@size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `srcPos` | `@size_t` | — |
+| `endOp` | `c.ZSTD_EndDirective` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos , ZSTD_EndDirective endOp )
@@ -2334,10 +2336,10 @@ Same as ZSTD_compressStream2(), but using only integral types as arguments. This
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L12730):**
 
 ```lm2
-archive\zstd\compressStream2_simpleArgs(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; dstPos := input_dstPos; src := input_src; srcSize := input_srcSize; srcPos := input_srcPos; endOp := input_endOp)
+archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2350,16 +2352,16 @@ Source: [zstd.h:2501](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `params` | `ZSTD_parameters` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `params` | `c.ZSTD_parameters` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , ZSTD_parameters params )
@@ -2367,7 +2369,7 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_compress2" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compress_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
 
@@ -2379,14 +2381,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `cdict` | `const ZSTD_CDict *` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingCDict ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict )
@@ -2416,10 +2418,10 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_compress_usingCDict`](../archive.lm2#L12681):**
 
 ```lm2
-archive\zstd\compress_usingCDict(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; cdict := input_cdict)
+archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2432,15 +2434,15 @@ Source: [zstd.h:1042](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `cdict` | `const ZSTD_CDict *` | Parameter of the source C declaration. |
-| `fParams` | `ZSTD_frameParameters` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `fParams` | `c.ZSTD_frameParameters` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_usingCDict_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams )
@@ -2448,7 +2450,7 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_S
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_compress_usingCDict_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
 
@@ -2460,16 +2462,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , int compressionLevel )
@@ -2479,10 +2481,10 @@ Compression at an explicit compression level using a Dictionary. A dictionary ca
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_compress_usingDict`](../archive.lm2#L12658):**
 
 ```lm2
-archive\zstd\compress_usingDict(ctx := input_ctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; dict := input_dict; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2523,7 +2525,7 @@ saveFile_orDie(oname, cBuff, cSize);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_createCCtx`](../archive.lm2#L13277):**
 
 ```lm2
 archive\zstd\createCCtx()
@@ -2554,7 +2556,7 @@ for static allocation of CCtx for single-threaded compression.
 
 **Native result:** `ZSTD_CCtx_params *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createCCtxParams`](../archive.lm2#L13289):**
 
 ```lm2
 archive\zstd\createCCtxParams()
@@ -2570,9 +2572,9 @@ Source: [zstd.h:2437](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `ZSTD_customMem` | Parameter of the source C declaration. |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customMem )
@@ -2580,10 +2582,10 @@ ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customM
 
 **Native result:** `ZSTD_CCtx *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createCCtx_advanced`](../archive.lm2#L11339):**
 
 ```lm2
-archive\zstd\createCCtx_advanced(customMem := input_customMem)
+archive\zstd\createCCtx_advanced(input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2598,11 +2600,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API ZSTD_CDict * ZSTD_createCDict ( const void * dictBuffer , size_t dictSize , int compressionLevel )
@@ -2632,10 +2634,10 @@ static void compress(const char* fname, const char* oname, const ZSTD_CDict* cdi
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_createCDict`](../archive.lm2#L11844):**
 
 ```lm2
-archive\zstd\createCDict(dictBuffer := input_dictBuffer; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2648,14 +2650,14 @@ Source: [zstd.h:1022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
-| `cParams` | `ZSTD_compressionParameters` | Parameter of the source C declaration. |
-| `customMem` | `ZSTD_customMem` | Parameter of the source C declaration. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `cParams` | `c.ZSTD_compressionParameters` | — |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams , ZSTD_customMem customMem )
@@ -2663,10 +2665,10 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , 
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createCDict_advanced`](../archive.lm2#L11805):**
 
 ```lm2
-archive\zstd\createCDict_advanced(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cParams := input_cParams; customMem := input_customMem)
+archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2681,14 +2683,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
-| `cctxParams` | `const ZSTD_CCtx_params *` | Parameter of the source C declaration. |
-| `customMem` | `ZSTD_customMem` | Parameter of the source C declaration. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `cctxParams` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , const ZSTD_CCtx_params * cctxParams , ZSTD_customMem customMem )
@@ -2698,10 +2700,10 @@ This API is temporary and is expected to change or disappear in the future!
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createCDict_advanced2`](../archive.lm2#L11826):**
 
 ```lm2
-archive\zstd\createCDict_advanced2(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cctxParams := input_cctxParams; customMem := input_customMem)
+archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2714,11 +2716,11 @@ Source: [zstd.h:1988](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dictBuffer , size_t dictSize , int compressionLevel )
@@ -2728,10 +2730,10 @@ Create a digested dictionary for compression Dictionary content is just referenc
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createCDict_byReference`](../archive.lm2#L11854):**
 
 ```lm2
-archive\zstd\createCDict_byReference(dictBuffer := input_dictBuffer; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2752,7 +2754,7 @@ ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createCStream`](../archive.lm2#L13297):**
 
 ```lm2
 archive\zstd\createCStream()
@@ -2770,9 +2772,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `ZSTD_customMem` | Parameter of the source C declaration. |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem customMem )
@@ -2780,10 +2782,10 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem c
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createCStream_advanced`](../archive.lm2#L11348):**
 
 ```lm2
-archive\zstd\createCStream_advanced(customMem := input_customMem)
+archive\zstd\createCStream_advanced(input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2826,7 +2828,7 @@ CHECK(dSize == rSize, "Impossible because zstd will check this condition!");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_createDCtx`](../archive.lm2#L13305):**
 
 ```lm2
 archive\zstd\createDCtx()
@@ -2844,9 +2846,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `ZSTD_customMem` | Parameter of the source C declaration. |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customMem )
@@ -2854,10 +2856,10 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customM
 
 **Native result:** `ZSTD_DCtx *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createDCtx_advanced`](../archive.lm2#L11357):**
 
 ```lm2
-archive\zstd\createDCtx_advanced(customMem := input_customMem)
+archive\zstd\createDCtx_advanced(input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2872,10 +2874,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict ( const void * dictBuffer , size_t dictSize )
@@ -2905,10 +2907,10 @@ static void decompress(const char* fname, const ZSTD_DDict* ddict)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_createDDict`](../archive.lm2#L11613):**
 
 ```lm2
-archive\zstd\createDDict(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\zstd\createDDict(input_dictBuffer input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2921,13 +2923,13 @@ Source: [zstd.h:1055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
-| `customMem` | `ZSTD_customMem` | Parameter of the source C declaration. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_customMem customMem )
@@ -2935,10 +2937,10 @@ ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , 
 
 **Native result:** `ZSTD_DDict *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createDDict_advanced`](../archive.lm2#L11785):**
 
 ```lm2
-archive\zstd\createDDict_advanced(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; customMem := input_customMem)
+archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2953,10 +2955,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer , size_t dictSize )
@@ -2966,10 +2968,10 @@ Requires v1.6.0+ Create a digested dictionary, ready to start decompression oper
 
 **Native result:** `ZSTD_DDict *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createDDict_byReference`](../archive.lm2#L11622):**
 
 ```lm2
-archive\zstd\createDDict_byReference(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2990,7 +2992,7 @@ ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createDStream`](../archive.lm2#L13313):**
 
 ```lm2
 archive\zstd\createDStream()
@@ -3008,9 +3010,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `ZSTD_customMem` | Parameter of the source C declaration. |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem customMem )
@@ -3018,10 +3020,10 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem c
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createDStream_advanced`](../archive.lm2#L11366):**
 
 ```lm2
-archive\zstd\createDStream_advanced(customMem := input_customMem)
+archive\zstd\createDStream_advanced(input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3036,9 +3038,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `numThreads` | `size_t` | Parameter of the source C declaration. |
+| `numThreads` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
@@ -3046,10 +3048,10 @@ ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
 
 **Native result:** `ZSTD_threadPool *`.
 
-**Call shape:**
+**Call shape [`ZSTD_createThreadPool`](../archive.lm2#L13539):**
 
 ```lm2
-archive\zstd\createThreadPool(numThreads := input_numThreads)
+archive\zstd\createThreadPool(input_numThreads)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3064,9 +3066,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dParam` | `ZSTD_dParameter` | Parameter of the source C declaration. |
+| `dParam` | `c.ZSTD_dParameter` | — |
 
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
@@ -3078,10 +3080,10 @@ All parameters must belong to an interval with lower and upper bounds, otherwise
 - an error status field, which must be tested using ZSTD_isError()
 - both lower and upper bounds, inclusive
 
-**Call shape:**
+**Call shape [`ZSTD_dParam_getBounds`](../archive.lm2#L11380):**
 
 ```lm2
-archive\zstd\dParam_getBounds(dParam := input_dParam)
+archive\zstd\dParam_getBounds(input_dParam)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3094,10 +3096,10 @@ Source: [zstd.h:696](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `windowSize` | `unsigned long long` | Parameter of the source C declaration. |
-| `frameContentSize` | `unsigned long long` | Parameter of the source C declaration. |
+| `windowSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `frameContentSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windowSize , unsigned long long frameContentSize )
@@ -3107,10 +3109,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windo
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_decodingBufferSize_min`](../archive.lm2#L11506):**
 
 ```lm2
-archive\zstd\decodingBufferSize_min(windowSize := input_windowSize; frameContentSize := input_frameContentSize)
+archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3123,12 +3125,12 @@ Source: [zstd.h:3197](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `compressedSize` | `size_t` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `compressedSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress ( void * dst , size_t dstCapacity , const void * src , size_t compressedSize )
@@ -3159,10 +3161,10 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_decompress`](../archive.lm2#L12174):**
 
 ```lm2
-archive\zstd\decompress(dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; compressedSize := input_compressedSize)
+archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3175,9 +3177,9 @@ Source: [zstd.h:164](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
@@ -3187,10 +3189,10 @@ Initialize the bufferless decoder to start a new frame without a dictionary. Dec
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_decompressBegin`](../archive.lm2#L13442):**
 
 ```lm2
-archive\zstd\decompressBegin(dctx := input_dctx)
+archive\zstd\decompressBegin(input_dctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3203,10 +3205,10 @@ Source: [zstd.h:3199](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `ddict` | `const ZSTD_DDict *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
@@ -3214,10 +3216,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , c
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L12886):**
 
 ```lm2
-archive\zstd\decompressBegin_usingDDict(dctx := input_dctx; ddict := input_ddict)
+archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3232,11 +3234,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -3244,10 +3246,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , co
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L12966):**
 
 ```lm2
-archive\zstd\decompressBegin_usingDict(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3262,13 +3264,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_decompressBlock ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3276,7 +3278,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_decompressBlock`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3287](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3287)
 
@@ -3288,10 +3290,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_decompressBound ( const void * src , size_t srcSize )
@@ -3309,10 +3311,10 @@ When this exact size is representable, `ZSTD_findDecompressedSize` and `ZSTD_dec
 note 3  : when the decompressed size field isn't available, the upper-bound for that frame is calculated by:
 upper-bound = # blocks * min(128 KB, Window_Size)
 
-**Call shape:**
+**Call shape [`ZSTD_decompressBound`](../archive.lm2#L11679):**
 
 ```lm2
-archive\zstd\decompressBound(src := input_src; srcSize := input_srcSize)
+archive\zstd\decompressBound(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3325,13 +3327,13 @@ Source: [zstd.h:1578](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | must be the exact nb of bytes expected (see ZSTD_nextSrcSizeToDecompress()) |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3341,15 +3343,15 @@ Decode the next part of a frame initialized with ZSTD_decompressBegin() or one o
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_decompressContinue`](../archive.lm2#L13037):**
 
 ```lm2
-archive\zstd\decompressContinue(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3212) · [zstd.h:3218](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3218)
+Source: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3212) · [zstd.h:3218](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3218) · [zstd.c:44444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L44444)
 
 
 <a id="method-capi_bfaccc708e5dbecf"></a>
@@ -3357,13 +3359,13 @@ Source: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3373,10 +3375,10 @@ Same as ZSTD_decompress(), requires an allocated ZSTD_DCtx. Compatible with stic
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_decompressDCtx`](../archive.lm2#L13049):**
 
 ```lm2
-archive\zstd\decompressDCtx(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3389,11 +3391,11 @@ Source: [zstd.h:329](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Parameter of the source C declaration. |
-| `output` | `ZSTD_outBuffer *` | Parameter of the source C declaration. |
-| `input` | `ZSTD_inBuffer *` | Parameter of the source C declaration. |
+| `zds` | `@c.ZSTD_DStream` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
+| `input` | `@c.ZSTD_inBuffer` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompressStream ( ZSTD_DStream * zds , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
@@ -3434,10 +3436,10 @@ if (isEmpty) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_decompressStream`](../archive.lm2#L13138):**
 
 ```lm2
-archive\zstd\decompressStream(zds := input_zds; output := input_output; input := input_input)
+archive\zstd\decompressStream(input_zds input_output input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3450,15 +3452,15 @@ Source: [zstd.h:956](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `dstPos` | `size_t *` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `srcPos` | `size_t *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `dstPos` | `@size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `srcPos` | `@size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos )
@@ -3468,10 +3470,10 @@ Same as ZSTD_decompressStream(), but using only integral types as arguments. Thi
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L13096):**
 
 ```lm2
-archive\zstd\decompressStream_simpleArgs(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; dstPos := input_dstPos; src := input_src; srcSize := input_srcSize; srcPos := input_srcPos)
+archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3484,14 +3486,14 @@ Source: [zstd.h:2679](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `ddict` | `const ZSTD_DDict *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_DDict * ddict )
@@ -3521,10 +3523,10 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_decompress_usingDDict`](../archive.lm2#L13072):**
 
 ```lm2
-archive\zstd\decompress_usingDDict(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; ddict := input_ddict)
+archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3537,15 +3539,15 @@ Source: [zstd.h:1072](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize )
@@ -3555,10 +3557,10 @@ Decompression using a known Dictionary. Dictionary must be identical to the one 
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_decompress_usingDict`](../archive.lm2#L13016):**
 
 ```lm2
-archive\zstd\decompress_usingDict(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3571,9 +3573,9 @@ Source: [zstd.h:1003](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | The compressed frame(s) |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | The compressed frame(s) |
 | `srcSize` | `size_t` | The size of the compressed frame(s) |
 
 ```c
@@ -3598,10 +3600,10 @@ NOTE: This function supports multi-frame input.
 
 **Result:** The decompression margin or an error that can be checked with ZSTD_isError().
 
-**Call shape:**
+**Call shape [`ZSTD_decompressionMargin`](../archive.lm2#L11725):**
 
 ```lm2
-archive\zstd\decompressionMargin(src := input_src; srcSize := input_srcSize)
+archive\zstd\decompressionMargin(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3624,7 +3626,7 @@ ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ZSTD_defaultCLevel`](../archive.lm2#L13248):**
 
 ```lm2
 archive\zstd\defaultCLevel()
@@ -3640,10 +3642,10 @@ Source: [zstd.h:286](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `output` | `ZSTD_outBuffer *` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
@@ -3653,10 +3655,10 @@ Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_end).
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_endStream`](../archive.lm2#L12788):**
 
 ```lm2
-archive\zstd\endStream(zcs := input_zcs; output := input_output)
+archive\zstd\endStream(input_zcs input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3669,9 +3671,9 @@ Source: [zstd.h:902](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `maxCompressionLevel` | `int` | Parameter of the source C declaration. |
+| `maxCompressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
@@ -3702,10 +3704,10 @@ ZSTD_estimateCCtxSize_usingCCtxParams() will return an error code if ZSTD_c_nbWo
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateCCtxSize`](../archive.lm2#L11519):**
 
 ```lm2
-archive\zstd\estimateCCtxSize(maxCompressionLevel := input_maxCompressionLevel)
+archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3718,9 +3720,9 @@ Source: [zstd.h:1826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `const ZSTD_CCtx_params *` | Parameter of the source C declaration. |
+| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCtx_params * params )
@@ -3728,10 +3730,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCt
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L11414):**
 
 ```lm2
-archive\zstd\estimateCCtxSize_usingCCtxParams(params := input_params)
+archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3746,9 +3748,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cParams` | `ZSTD_compressionParameters` | Parameter of the source C declaration. |
+| `cParams` | `c.ZSTD_compressionParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionParameters cParams )
@@ -3756,10 +3758,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionP
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L11313):**
 
 ```lm2
-archive\zstd\estimateCCtxSize_usingCParams(cParams := input_cParams)
+archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3774,10 +3776,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compressionLevel )
@@ -3787,10 +3789,10 @@ ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() will bet that src size is re
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateCDictSize`](../archive.lm2#L13229):**
 
 ```lm2
-archive\zstd\estimateCDictSize(dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3803,11 +3805,11 @@ Source: [zstd.h:1884](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `cParams` | `ZSTD_compressionParameters` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
+| `dictSize` | `size_t` | — |
+| `cParams` | `c.ZSTD_compressionParameters` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZSTD_compressionParameters cParams , ZSTD_dictLoadMethod_e dictLoadMethod )
@@ -3815,10 +3817,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZS
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L13201):**
 
 ```lm2
-archive\zstd\estimateCDictSize_advanced(dictSize := input_dictSize; cParams := input_cParams; dictLoadMethod := input_dictLoadMethod)
+archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3833,9 +3835,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `maxCompressionLevel` | `int` | Parameter of the source C declaration. |
+| `maxCompressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
@@ -3853,10 +3855,10 @@ In this case, get total size by adding ZSTD_estimate?DictSize
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateCStreamSize`](../archive.lm2#L11528):**
 
 ```lm2
-archive\zstd\estimateCStreamSize(maxCompressionLevel := input_maxCompressionLevel)
+archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3869,9 +3871,9 @@ Source: [zstd.h:1858](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `const ZSTD_CCtx_params *` | Parameter of the source C declaration. |
+| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_CCtx_params * params )
@@ -3879,10 +3881,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L11419):**
 
 ```lm2
-archive\zstd\estimateCStreamSize_usingCCtxParams(params := input_params)
+archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3897,9 +3899,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cParams` | `ZSTD_compressionParameters` | Parameter of the source C declaration. |
+| `cParams` | `c.ZSTD_compressionParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressionParameters cParams )
@@ -3907,10 +3909,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressi
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L11318):**
 
 ```lm2
-archive\zstd\estimateCStreamSize_usingCParams(cParams := input_cParams)
+archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3933,7 +3935,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateDCtxSize`](../archive.lm2#L13349):**
 
 ```lm2
 archive\zstd\estimateDCtxSize()
@@ -3951,10 +3953,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod )
@@ -3962,10 +3964,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLo
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateDDictSize`](../archive.lm2#L13213):**
 
 ```lm2
-archive\zstd\estimateDDictSize(dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod)
+archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3980,9 +3982,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `maxWindowSize` | `size_t` | Parameter of the source C declaration. |
+| `maxWindowSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
@@ -3990,10 +3992,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateDStreamSize`](../archive.lm2#L13530):**
 
 ```lm2
-archive\zstd\estimateDStreamSize(maxWindowSize := input_maxWindowSize)
+archive\zstd\estimateDStreamSize(input_maxWindowSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4008,10 +4010,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src , size_t srcSize )
@@ -4019,10 +4021,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src 
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L11731):**
 
 ```lm2
-archive\zstd\estimateDStreamSize_fromFrame(src := input_src; srcSize := input_srcSize)
+archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4037,10 +4039,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_findDecompressedSize ( const void * src , size_t srcSize )
@@ -4066,10 +4068,10 @@ note 5 : ZSTD_findDecompressedSize handles multiple frames, and so it must trave
 read each contained frame header.  This is fast as most of the data is skipped,
 however it does mean that all frame data must be present and valid.
 
-**Call shape:**
+**Call shape [`ZSTD_findDecompressedSize`](../archive.lm2#L11699):**
 
 ```lm2
-archive\zstd\findDecompressedSize(src := input_src; srcSize := input_srcSize)
+archive\zstd\findDecompressedSize(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4082,10 +4084,10 @@ Source: [zstd.h:1555](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcSize )
@@ -4102,10 +4104,10 @@ Note 2: this method also works with Skippable Frames. In which case,
 it returns the size of the complete skippable frame,
 which is always equal to its content size + 8 bytes for headers.
 
-**Call shape:**
+**Call shape [`ZSTD_findFrameCompressedSize`](../archive.lm2#L11744):**
 
 ```lm2
-archive\zstd\findFrameCompressedSize(src := input_src; srcSize := input_srcSize)
+archive\zstd\findFrameCompressedSize(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4118,10 +4120,10 @@ Source: [zstd.h:216](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `output` | `ZSTD_outBuffer *` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
@@ -4131,10 +4133,10 @@ Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_flush).
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_flushStream`](../archive.lm2#L12795):**
 
 ```lm2
-archive\zstd\flushStream(zcs := input_zcs; output := input_output)
+archive\zstd\flushStream(input_zcs input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4147,10 +4149,10 @@ Source: [zstd.h:900](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSize )
@@ -4161,10 +4163,10 @@ srcSize must be large enough, aka >= ZSTD_FRAMEHEADERSIZE_PREFIX.
 **Result:** : size of the Frame Header,
 or an error code (if srcSize is too small)
 
-**Call shape:**
+**Call shape [`ZSTD_frameHeaderSize`](../archive.lm2#L11752):**
 
 ```lm2
-archive\zstd\frameHeaderSize(src := input_src; srcSize := input_srcSize)
+archive\zstd\frameHeaderSize(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4177,9 +4179,9 @@ Source: [zstd.h:1594](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCCtx ( ZSTD_CCtx * cctx )
@@ -4209,10 +4211,10 @@ static char* createOutFilename_orDie(const char* filename)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_freeCCtx`](../archive.lm2#L13369):**
 
 ```lm2
-archive\zstd\freeCCtx(cctx := input_cctx)
+archive\zstd\freeCCtx(input_cctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4225,9 +4227,9 @@ Source: [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `ZSTD_CCtx_params *` | Parameter of the source C declaration. |
+| `params` | `@c.ZSTD_CCtx_params` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
@@ -4237,10 +4239,10 @@ accept NULL pointer
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_freeCCtxParams`](../archive.lm2#L13397):**
 
 ```lm2
-archive\zstd\freeCCtxParams(params := input_params)
+archive\zstd\freeCCtxParams(input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4253,9 +4255,9 @@ Source: [zstd.h:2455](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `CDict` | `ZSTD_CDict *` | Parameter of the source C declaration. |
+| `CDict` | `@c.ZSTD_CDict` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
@@ -4281,10 +4283,10 @@ Function frees memory allocated by ZSTD_createCDict(). If a NULL pointer is pass
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_freeCDict`](../archive.lm2#L13408):**
 
 ```lm2
-archive\zstd\freeCDict(CDict := input_CDict)
+archive\zstd\freeCDict(input_CDict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4297,9 +4299,9 @@ Source: [zstd.h:1037](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
@@ -4309,10 +4311,10 @@ accept NULL pointer
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_freeCStream`](../archive.lm2#L13419):**
 
 ```lm2
-archive\zstd\freeCStream(zcs := input_zcs)
+archive\zstd\freeCStream(input_zcs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4325,9 +4327,9 @@ Source: [zstd.h:810](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDCtx ( ZSTD_DCtx * dctx )
@@ -4357,10 +4359,10 @@ int main(int argc, const char** argv)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_freeDCtx`](../archive.lm2#L13448):**
 
 ```lm2
-archive\zstd\freeDCtx(dctx := input_dctx)
+archive\zstd\freeDCtx(input_dctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4373,9 +4375,9 @@ Source: [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ddict` | `ZSTD_DDict *` | Parameter of the source C declaration. |
+| `ddict` | `@c.ZSTD_DDict` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
@@ -4401,10 +4403,10 @@ Function frees memory allocated with ZSTD_createDDict() If a NULL pointer is pas
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_freeDDict`](../archive.lm2#L13464):**
 
 ```lm2
-archive\zstd\freeDDict(ddict := input_ddict)
+archive\zstd\freeDDict(input_ddict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4417,9 +4419,9 @@ Source: [zstd.h:1067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Parameter of the source C declaration. |
+| `zds` | `@c.ZSTD_DStream` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
@@ -4429,10 +4431,10 @@ accept NULL pointer
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_freeDStream`](../archive.lm2#L13475):**
 
 ```lm2
-archive\zstd\freeDStream(zds := input_zds)
+archive\zstd\freeDStream(input_zds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4445,9 +4447,9 @@ Source: [zstd.h:942](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `ZSTD_threadPool *` | Parameter of the source C declaration. |
+| `pool` | `@c.ZSTD_threadPool` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
@@ -4457,10 +4459,10 @@ accept NULL pointer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ZSTD_freeThreadPool`](../archive.lm2#L13492):**
 
 ```lm2
-archive\zstd\freeThreadPool(pool := input_pool)
+archive\zstd\freeThreadPool(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4473,13 +4475,13 @@ Source: [zstd.h:1984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zc` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `outSeqs` | `ZSTD_Sequence *` | Parameter of the source C declaration. |
-| `outSeqsCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `zc` | `@c.ZSTD_CCtx` | The compression context to be used for ZSTD_compress2(). Set any compression parameters you need on this context. |
+| `outSeqs` | `@c.ZSTD_Sequence` | The output sequences buffer of size `outSeqsSize` |
+| `outSeqsCapacity` | `size_t` | The size of the output sequences buffer. ZSTD_sequenceBound(srcSize) is an upper bound on the number of sequences that can be generated. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | The source buffer to generate sequences from of size `srcSize.` |
+| `srcSize` | `size_t` | The size of the source buffer. |
 
 ```c
 ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences()" ) ZSTDLIB_STATIC_API size_t ZSTD_generateSequences ( ZSTD_CCtx * zc , ZSTD_Sequence * outSeqs , size_t outSeqsCapacity , const void * src , size_t srcSize )
@@ -4487,11 +4489,9 @@ ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences
 
 **Native result:** `ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences()" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_generateSequences`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
-Source: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695) · [zstd.c:6089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6089) · [zstd.c:6090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6090) · [zstd.c:6093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6093) · [zstd.c:6094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6094) · [zstd.c:6087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6087)
 
 
 <a id="method-capi_6d220f0cceac8118"></a>
@@ -4499,9 +4499,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `const ZSTD_CCtx *` | Parameter of the source C declaration. |
+| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_getBlockSize ( const ZSTD_CCtx * cctx )
@@ -4509,7 +4509,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_getBlockSize`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3283)
 
@@ -4521,11 +4521,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
-| `estimatedSrcSize` | `unsigned long long` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `compressionLevel` | `int` | — |
+| `estimatedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
@@ -4534,10 +4534,10 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionL
 **Result:** ZSTD_compressionParameters structure for a selected compression level and estimated srcSize.
 `estimatedSrcSize` value is optional, select 0 if not known
 
-**Call shape:**
+**Call shape [`ZSTD_getCParams`](../archive.lm2#L11870):**
 
 ```lm2
-archive\zstd\getCParams(compressionLevel := input_compressionLevel; estimatedSrcSize := input_estimatedSrcSize; dictSize := input_dictSize)
+archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4550,10 +4550,10 @@ Source: [zstd.h:2017](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned long long ZSTD_getDecompressedSize ( const void * src , size_t srcSize )
@@ -4561,7 +4561,7 @@ ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned 
 
 **Native result:** `ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) unsigned long long`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_getDecompressedSize`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:214](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L214)
 
@@ -4573,9 +4573,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdict` | `const ZSTD_CDict *` | Parameter of the source C declaration. |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
@@ -4585,10 +4585,10 @@ Requires v1.5.0+ Provides the dictID of the dictionary loaded into `cdict`. If @
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`ZSTD_getDictID_fromCDict`](../archive.lm2#L11441):**
 
 ```lm2
-archive\zstd\getDictID_fromCDict(cdict := input_cdict)
+archive\zstd\getDictID_fromCDict(input_cdict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4601,9 +4601,9 @@ Source: [zstd.h:1094](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ddict` | `const ZSTD_DDict *` | Parameter of the source C declaration. |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDDict ( const ZSTD_DDict * ddict )
@@ -4633,10 +4633,10 @@ CHECK(actualDictID == expectedDictID,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_getDictID_fromDDict`](../archive.lm2#L11483):**
 
 ```lm2
-archive\zstd\getDictID_fromDDict(ddict := input_ddict)
+archive\zstd\getDictID_fromDDict(input_ddict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4649,10 +4649,10 @@ Source: [zstd.h:1100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSize )
@@ -4662,10 +4662,10 @@ Requires v1.4.0+ Provides the dictID stored within dictionary. if @return == 0, 
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`ZSTD_getDictID_fromDict`](../archive.lm2#L11659):**
 
 ```lm2
-archive\zstd\getDictID_fromDict(dict := input_dict; dictSize := input_dictSize)
+archive\zstd\getDictID_fromDict(input_dict input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4678,10 +4678,10 @@ Source: [zstd.h:1088](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromFrame ( const void * src , size_t srcSize )
@@ -4711,10 +4711,10 @@ CHECK(actualDictID == expectedDictID,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_getDictID_fromFrame`](../archive.lm2#L11767):**
 
 ```lm2
-archive\zstd\getDictID_fromFrame(src := input_src; srcSize := input_srcSize)
+archive\zstd\getDictID_fromFrame(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4727,9 +4727,9 @@ Source: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `functionResult` | `size_t` | Parameter of the source C declaration. |
+| `functionResult` | `size_t` | — |
 
 ```c
 ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
@@ -4739,10 +4739,10 @@ convert a result into an error code, which can be compared to error enum list
 
 **Native result:** `ZSTD_ErrorCode`.
 
-**Call shape:**
+**Call shape [`ZSTD_getErrorCode`](../archive.lm2#L13521):**
 
 ```lm2
-archive\zstd\getErrorCode(functionResult := input_functionResult)
+archive\zstd\getErrorCode(input_functionResult)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4755,9 +4755,9 @@ Source: [zstd.h:282](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `size_t` | Parameter of the source C declaration. |
+| `result` | `size_t` | — |
 
 ```c
 ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
@@ -4767,10 +4767,10 @@ ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`ZSTD_getErrorName`](../archive.lm2#L13549):**
 
 ```lm2
-archive\zstd\getErrorName(result := input_result)
+archive\zstd\getErrorName(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4783,9 +4783,9 @@ Source: [zstd.h:283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `ZSTD_ErrorCode` | Parameter of the source C declaration. |
+| `code` | `c.ZSTD_ErrorCode` | — |
 
 ```c
 ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
@@ -4795,10 +4795,10 @@ ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`ZSTD_getErrorString`](../archive.lm2#L11289):**
 
 ```lm2
-archive\zstd\getErrorString(code := input_code)
+archive\zstd\getErrorString(input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4811,9 +4811,9 @@ Source: [zstd_errors.h:100](https://github.com/facebook/zstd/blob/916e8e70b33317
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Pointer to the beginning of a ZSTD encoded frame. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | Pointer to the beginning of a ZSTD encoded frame. |
 | `srcSize` | `size_t` | Size of the buffer pointed to by `src.` It must be at least as large as the frame header. Any value greater than or equal to `ZSTD_frameHeaderSize_max` is sufficient. |
 
 ```c
@@ -4861,10 +4861,10 @@ void* const rBuff = malloc_orDie((size_t)rSize);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_getFrameContentSize`](../archive.lm2#L11710):**
 
 ```lm2
-archive\zstd\getFrameContentSize(src := input_src; srcSize := input_srcSize)
+archive\zstd\getFrameContentSize(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4877,11 +4877,11 @@ Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zfhPtr` | `ZSTD_FrameHeader *` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `zfhPtr` | `@c.ZSTD_FrameHeader` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize )
@@ -4893,10 +4893,10 @@ Requires v1.6.0+ decode Frame Header into `zfhPtr`, or requires larger `srcSize`
 >0 => `srcSize` is too small, @return value is the wanted `srcSize` amount, `zfhPtr` is not filled,
 or an error code, which can be tested using ZSTD_isError()
 
-**Call shape:**
+**Call shape [`ZSTD_getFrameHeader`](../archive.lm2#L13155):**
 
 ```lm2
-archive\zstd\getFrameHeader(zfhPtr := input_zfhPtr; src := input_src; srcSize := input_srcSize)
+archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4909,12 +4909,12 @@ Source: [zstd.h:244](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zfhPtr` | `ZSTD_FrameHeader *` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `format` | `ZSTD_format_e` | Parameter of the source C declaration. |
+| `zfhPtr` | `@c.ZSTD_FrameHeader` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `format` | `c.ZSTD_format_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize , ZSTD_format_e format )
@@ -4924,10 +4924,10 @@ same as ZSTD_getFrameHeader(), with added capability to select a format (like ZS
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L13172):**
 
 ```lm2
-archive\zstd\getFrameHeader_advanced(zfhPtr := input_zfhPtr; src := input_src; srcSize := input_srcSize; format := input_format)
+archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4940,9 +4940,9 @@ Source: [zstd.h:1600](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `const ZSTD_CCtx *` | Parameter of the source C declaration. |
+| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_CCtx * cctx )
@@ -4952,10 +4952,10 @@ tells how much data has been ingested (read from input) consumed (input actually
 
 **Native result:** `ZSTD_frameProgression`.
 
-**Call shape:**
+**Call shape [`ZSTD_getFrameProgression`](../archive.lm2#L11393):**
 
 ```lm2
-archive\zstd\getFrameProgression(cctx := input_cctx)
+archive\zstd\getFrameProgression(input_cctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4968,11 +4968,11 @@ Source: [zstd.h:2818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
-| `estimatedSrcSize` | `unsigned long long` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `compressionLevel` | `int` | — |
+| `estimatedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
@@ -4982,10 +4982,10 @@ same as ZSTD_getCParams(), but @return a full `ZSTD_parameters` object instead o
 
 **Native result:** `ZSTD_parameters`.
 
-**Call shape:**
+**Call shape [`ZSTD_getParams`](../archive.lm2#L11886):**
 
 ```lm2
-archive\zstd\getParams(compressionLevel := input_compressionLevel; estimatedSrcSize := input_estimatedSrcSize; dictSize := input_dictSize)
+archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4998,10 +4998,10 @@ Source: [zstd.h:2022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel )
@@ -5018,10 +5018,10 @@ to compress with a dictionary.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_initCStream`](../archive.lm2#L12775):**
 
 ```lm2
-archive\zstd\initCStream(zcs := input_zcs; compressionLevel := input_compressionLevel)
+archive\zstd\initCStream(input_zcs input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5034,13 +5034,13 @@ Source: [zstd.h:882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `params` | `ZSTD_parameters` | Parameter of the source C declaration. |
-| `pledgedSrcSize` | `unsigned long long` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `params` | `c.ZSTD_parameters` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_advanced ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -5048,7 +5048,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_initCStream_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2750](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2750)
 
@@ -5060,11 +5060,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
-| `pledgedSrcSize` | `unsigned long long` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `compressionLevel` | `int` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_srcSize ( ZSTD_CStream * zcs , int compressionLevel , unsigned long long pledgedSrcSize )
@@ -5072,7 +5072,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_initCStream_srcSize`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2714)
 
@@ -5084,10 +5084,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `cdict` | `const ZSTD_CDict *` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict )
@@ -5095,7 +5095,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_initCStream_usingCDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2765](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2765)
 
@@ -5107,12 +5107,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `cdict` | `const ZSTD_CDict *` | Parameter of the source C declaration. |
-| `fParams` | `ZSTD_frameParameters` | Parameter of the source C declaration. |
-| `pledgedSrcSize` | `unsigned long long` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `fParams` | `c.ZSTD_frameParameters` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict_advanced ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams , unsigned long long pledgedSrcSize )
@@ -5120,7 +5120,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_initCStream_usingCDict_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2781](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2781)
 
@@ -5132,12 +5132,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingDict ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , int compressionLevel )
@@ -5145,7 +5145,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_initCStream_usingDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2732](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2732)
 
@@ -5157,9 +5157,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Parameter of the source C declaration. |
+| `zds` | `@c.ZSTD_DStream` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
@@ -5173,10 +5173,10 @@ ZSTD_DCtx_refDDict(zds, NULL);
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_initDStream`](../archive.lm2#L13482):**
 
 ```lm2
-archive\zstd\initDStream(zds := input_zds)
+archive\zstd\initDStream(input_zds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5189,10 +5189,10 @@ Source: [zstd.h:946](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Parameter of the source C declaration. |
-| `ddict` | `const ZSTD_DDict *` | Parameter of the source C declaration. |
+| `zds` | `@c.ZSTD_DStream` | — |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDDict ( ZSTD_DStream * zds , const ZSTD_DDict * ddict )
@@ -5200,7 +5200,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for deta
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_initDStream_usingDDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2864](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2864)
 
@@ -5212,11 +5212,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `zds` | `@c.ZSTD_DStream` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDict ( ZSTD_DStream * zds , const void * dict , size_t dictSize )
@@ -5224,7 +5224,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h fo
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_initDStream_usingDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2853)
 
@@ -5236,9 +5236,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `void *` | The memory area to emplace the object into. |
+| `workspace` | `@` | The memory area to emplace the object into. |
 | `workspaceSize` | `size_t` | Use ZSTD_estimate*Size() to determine |
 
 ```c
@@ -5264,10 +5264,10 @@ Otherwise, use ZSTD_initStaticDDict() + ZSTD_DCtx_refDDict().
 Limitation 2 : static cctx currently not compatible with multi-threading.
 Limitation 3 : static dctx is incompatible with legacy support.
 
-**Call shape:**
+**Call shape [`ZSTD_initStaticCCtx`](../archive.lm2#L11910):**
 
 ```lm2
-archive\zstd\initStaticCCtx(workspace := input_workspace; workspaceSize := input_workspaceSize)
+archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5280,15 +5280,15 @@ Source: [zstd.h:1895](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `void *` | Parameter of the source C declaration. |
-| `workspaceSize` | `size_t` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
-| `cParams` | `ZSTD_compressionParameters` | Parameter of the source C declaration. |
+| `workspace` | `@` | The memory area to emplace the dictionary into. Provided pointer must 8-bytes aligned. It must outlive dictionary usage. |
+| `workspaceSize` | `size_t` | Use ZSTD_estimateCDictSize() to determine how large workspace must be. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `cParams` | `c.ZSTD_compressionParameters` | use ZSTD_getCParams() to transform a compression level into its relevant cParams. |
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams )
@@ -5296,17 +5296,15 @@ ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , 
 
 **Native result:** `const ZSTD_CDict *`.
 
-**Call shape:**
+**Call shape [`ZSTD_initStaticCDict`](../archive.lm2#L12132):**
 
 ```lm2
-archive\zstd\initStaticCDict(workspace := input_workspace; workspaceSize := input_workspaceSize; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cParams := input_cParams)
+archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925) · [zstd.c:29349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29349) · [zstd.c:29344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29344) · [zstd.c:29347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29347)
 
 
 <a id="method-capi_bcd3b262c5c0ff73"></a>
@@ -5314,10 +5312,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `void *` | Parameter of the source C declaration. |
-| `workspaceSize` | `size_t` | Parameter of the source C declaration. |
+| `workspace` | `@` | The memory area to emplace the object into. |
+| `workspaceSize` | `size_t` | Use ZSTD_estimate*Size() to determine |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , size_t workspaceSize )
@@ -5327,15 +5325,15 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , si
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape:**
+**Call shape [`ZSTD_initStaticCStream`](../archive.lm2#L11922):**
 
 ```lm2
-archive\zstd\initStaticCStream(workspace := input_workspace; workspaceSize := input_workspaceSize)
+archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920) · [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920)
+Source: [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920) · [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920) · [zstd.c:29525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29525) · [zstd.h:1895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h#L1895)
 
 
 <a id="method-capi_eb12b2fe87c7e12e"></a>
@@ -5343,10 +5341,10 @@ Source: [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `void *` | Parameter of the source C declaration. |
-| `workspaceSize` | `size_t` | Parameter of the source C declaration. |
+| `workspace` | `@` | — |
+| `workspaceSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t workspaceSize )
@@ -5354,10 +5352,10 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t w
 
 **Native result:** `ZSTD_DCtx *`.
 
-**Call shape:**
+**Call shape [`ZSTD_initStaticDCtx`](../archive.lm2#L11933):**
 
 ```lm2
-archive\zstd\initStaticDCtx(workspace := input_workspace; workspaceSize := input_workspaceSize)
+archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5372,14 +5370,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `void *` | Parameter of the source C declaration. |
-| `workspaceSize` | `size_t` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Parameter of the source C declaration. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Parameter of the source C declaration. |
+| `workspace` | `@` | — |
+| `workspaceSize` | `size_t` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -5387,10 +5385,10 @@ ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , 
 
 **Native result:** `const ZSTD_DDict *`.
 
-**Call shape:**
+**Call shape [`ZSTD_initStaticDDict`](../archive.lm2#L12152):**
 
 ```lm2
-archive\zstd\initStaticDDict(workspace := input_workspace; workspaceSize := input_workspaceSize; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5405,10 +5403,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `workspace` | `void *` | Parameter of the source C declaration. |
-| `workspaceSize` | `size_t` | Parameter of the source C declaration. |
+| `workspace` | `@` | — |
+| `workspaceSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , size_t workspaceSize )
@@ -5418,10 +5416,10 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , si
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape:**
+**Call shape [`ZSTD_initStaticDStream`](../archive.lm2#L11945):**
 
 ```lm2
-archive\zstd\initStaticDStream(workspace := input_workspace; workspaceSize := input_workspaceSize)
+archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5434,11 +5432,11 @@ Source: [zstd.h:1923](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
-| `blockStart` | `const void *` | Parameter of the source C declaration. |
-| `blockSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `blockStart` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `blockSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_insertBlock ( ZSTD_DCtx * dctx , const void * blockStart , size_t blockSize )
@@ -5448,7 +5446,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_insertBlock`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289) · [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289)
 
@@ -5468,7 +5466,7 @@ Returns 1 if the library is built using standard compilation flags, and particip
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ZSTD_isDeterministicBuild`](../archive.lm2#L13257):**
 
 ```lm2
 archive\zstd\isDeterministicBuild()
@@ -5484,9 +5482,9 @@ Source: [zstd.h:3226](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `size_t` | Parameter of the source C declaration. |
+| `result` | `size_t` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_isError ( size_t result )
@@ -5516,10 +5514,10 @@ if (nbThreads > 1) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape:**
+**Call shape [`ZSTD_isError`](../archive.lm2#L13560):**
 
 ```lm2
-archive\zstd\isError(result := input_result)
+archive\zstd\isError(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5532,10 +5530,10 @@ Source: [zstd.h:276](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `size` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
@@ -5545,10 +5543,10 @@ Tells if the content of `buffer` starts with a valid Frame Identifier. Note : Fr
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`ZSTD_isFrame`](../archive.lm2#L11593):**
 
 ```lm2
-archive\zstd\isFrame(buffer := input_buffer; size := input_size)
+archive\zstd\isFrame(input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5561,10 +5559,10 @@ Source: [zstd.h:2518](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `size` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t size )
@@ -5574,10 +5572,10 @@ Tells if the content of `buffer` starts with a valid Frame Identifier for a skip
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`ZSTD_isSkippableFrame`](../archive.lm2#L11600):**
 
 ```lm2
-archive\zstd\isSkippableFrame(buffer := input_buffer; size := input_size)
+archive\zstd\isSkippableFrame(input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5600,7 +5598,7 @@ ZSTDLIB_API int ZSTD_maxCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ZSTD_maxCLevel`](../archive.lm2#L13263):**
 
 ```lm2
 archive\zstd\maxCLevel()
@@ -5616,10 +5614,10 @@ Source: [zstd.h:285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sequences` | `ZSTD_Sequence *` | Parameter of the source C declaration. |
-| `seqsSize` | `size_t` | Parameter of the source C declaration. |
+| `sequences` | `@c.ZSTD_Sequence` | — |
+| `seqsSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences , size_t seqsSize )
@@ -5635,10 +5633,10 @@ setting of ZSTD_c_blockDelimiters as ZSTD_sf_noBlockDelimiters
 
 **Result:** : number of sequences left after merging
 
-**Call shape:**
+**Call shape [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L13187):**
 
 ```lm2
-archive\zstd\mergeBlockDelimiters(sequences := input_sequences; seqsSize := input_seqsSize)
+archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5661,7 +5659,7 @@ ZSTDLIB_API int ZSTD_minCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ZSTD_minCLevel`](../archive.lm2#L13269):**
 
 ```lm2
 archive\zstd\minCLevel()
@@ -5677,9 +5675,9 @@ Source: [zstd.h:284](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
@@ -5687,10 +5685,10 @@ ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
 
 **Native result:** `ZSTD_nextInputType_e`.
 
-**Call shape:**
+**Call shape [`ZSTD_nextInputType`](../archive.lm2#L13429):**
 
 ```lm2
-archive\zstd\nextInputType(dctx := input_dctx)
+archive\zstd\nextInputType(input_dctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5705,9 +5703,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Parameter of the source C declaration. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
@@ -5715,10 +5713,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L13453):**
 
 ```lm2
-archive\zstd\nextSrcSizeToDecompress(dctx := input_dctx)
+archive\zstd\nextSrcSizeToDecompress(input_dctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5733,13 +5731,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `magicVariant` | `unsigned *` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `magicVariant` | `@unsigned` | will receive the magicVariant that was supplied when the frame was written, i.e. magicNumber - ZSTD_MAGIC_SKIPPABLE_START. This can be NULL if the caller is not interested in the magicVariant. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapacity , unsigned * magicVariant , const void * src , size_t srcSize )
@@ -5755,15 +5753,15 @@ Returns an error if destination buffer is not large enough, or if the frame is n
 
 **Result:** : number of bytes written or a ZSTD error.
 
-**Call shape:**
+**Call shape [`ZSTD_readSkippableFrame`](../archive.lm2#L12237):**
 
 ```lm2
-archive\zstd\readSkippableFrame(dst := input_dst; dstCapacity := input_dstCapacity; magicVariant := input_magicVariant; src := input_src; srcSize := input_srcSize)
+archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1800) · [zstd.h:1811](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1811)
+Source: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1800) · [zstd.h:1811](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1811) · [zstd.c:43749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L43749)
 
 
 <a id="method-capi_0204a01127fc15e3"></a>
@@ -5771,11 +5769,11 @@ Source: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
-| `sequenceProducerState` | `void *` | Parameter of the source C declaration. |
-| `sequenceProducer` | `ZSTD_sequenceProducer_F` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `sequenceProducerState` | `@` | — |
+| `sequenceProducer` | `c.ZSTD_sequenceProducer_F` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -5802,10 +5800,10 @@ calling this function.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ZSTD_registerSequenceProducer`](../archive.lm2#L12549):**
 
 ```lm2
-archive\zstd\registerSequenceProducer(cctx := input_cctx; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
+archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5818,10 +5816,10 @@ Source: [zstd.h:3012](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Parameter of the source C declaration. |
-| `pledgedSrcSize` | `unsigned long long` | Parameter of the source C declaration. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetCStream ( ZSTD_CStream * zcs , unsigned long long pledgedSrcSize )
@@ -5829,7 +5827,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_resetCStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2806](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2806)
 
@@ -5841,9 +5839,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Parameter of the source C declaration. |
+| `zds` | `@c.ZSTD_DStream` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetDStream ( ZSTD_DStream * zds )
@@ -5851,7 +5849,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `ZSTD_resetDStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [zstd.h:2874](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2874)
 
@@ -5863,9 +5861,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
@@ -5878,10 +5876,10 @@ from a buffer of srcSize bytes
 
 note : returns number of sequences - to get bytes, multiply by sizeof(ZSTD_Sequence).
 
-**Call shape:**
+**Call shape [`ZSTD_sequenceBound`](../archive.lm2#L13578):**
 
 ```lm2
-archive\zstd\sequenceBound(srcSize := input_srcSize)
+archive\zstd\sequenceBound(input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5894,9 +5892,9 @@ Source: [zstd.h:1656](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `const ZSTD_CCtx *` | Parameter of the source C declaration. |
+| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
@@ -5906,10 +5904,10 @@ ZSTD_sizeof_*() : Requires v1.4.0+ These functions give the _current_ memory usa
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_sizeof_CCtx`](../archive.lm2#L11404):**
 
 ```lm2
-archive\zstd\sizeof_CCtx(cctx := input_cctx)
+archive\zstd\sizeof_CCtx(input_cctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5922,9 +5920,9 @@ Source: [zstd.h:1303](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdict` | `const ZSTD_CDict *` | Parameter of the source C declaration. |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
@@ -5932,10 +5930,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_sizeof_CDict`](../archive.lm2#L11429):**
 
 ```lm2
-archive\zstd\sizeof_CDict(cdict := input_cdict)
+archive\zstd\sizeof_CDict(input_cdict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5950,9 +5948,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `const ZSTD_CStream *` | Parameter of the source C declaration. |
+| `zcs` | `c.lmx_archives_zstd_readonly_ZSTD_CStream_f2e7b957a3` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
@@ -5960,10 +5958,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_sizeof_CStream`](../archive.lm2#L11451):**
 
 ```lm2
-archive\zstd\sizeof_CStream(zcs := input_zcs)
+archive\zstd\sizeof_CStream(input_zcs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5978,9 +5976,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `const ZSTD_DCtx *` | Parameter of the source C declaration. |
+| `dctx` | `c.lmx_archives_zstd_readonly_ZSTD_DCtx_e9fe7ee755` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
@@ -5988,10 +5986,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_sizeof_DCtx`](../archive.lm2#L11461):**
 
 ```lm2
-archive\zstd\sizeof_DCtx(dctx := input_dctx)
+archive\zstd\sizeof_DCtx(input_dctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6006,9 +6004,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ddict` | `const ZSTD_DDict *` | Parameter of the source C declaration. |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
@@ -6016,10 +6014,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_sizeof_DDict`](../archive.lm2#L11471):**
 
 ```lm2
-archive\zstd\sizeof_DDict(ddict := input_ddict)
+archive\zstd\sizeof_DDict(input_ddict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6034,9 +6032,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `const ZSTD_DStream *` | Parameter of the source C declaration. |
+| `zds` | `c.lmx_archives_zstd_readonly_ZSTD_DStream_9517e6b9ee` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
@@ -6044,10 +6042,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ZSTD_sizeof_DStream`](../archive.lm2#L11493):**
 
 ```lm2
-archive\zstd\sizeof_DStream(zds := input_zds)
+archive\zstd\sizeof_DStream(input_zds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6062,9 +6060,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Parameter of the source C declaration. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
@@ -6080,10 +6078,10 @@ but everything it has produced has also been flushed so far,
 therefore flush speed is limited by production speed of oldest job
 irrespective of the speed of concurrent (and newer) jobs.
 
-**Call shape:**
+**Call shape [`ZSTD_toFlushNow`](../archive.lm2#L13380):**
 
 ```lm2
-archive\zstd\toFlushNow(cctx := input_cctx)
+archive\zstd\toFlushNow(input_cctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6114,7 +6112,7 @@ archive\zstd\versionNumber()
 
 Source-grounded example from the component help. Expected result: 10600. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`ZSTD_versionNumber`](../archive.lm2#L13358):**
 
 ```lm2
 archive\zstd\versionNumber()
@@ -6140,7 +6138,7 @@ Return runtime library version, like "1.4.5". Requires v1.3.0+.
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`ZSTD_versionString`](../archive.lm2#L13239):**
 
 ```lm2
 archive\zstd\versionString()
@@ -6156,13 +6154,13 @@ Source: [zstd.h:126](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `magicVariant` | `unsigned` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `magicVariant` | `unsigned` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , unsigned magicVariant )
@@ -6180,10 +6178,10 @@ with a 4-byte unsigned int, or if the parameter magicVariant is greater than 15 
 
 **Result:** : number of bytes written or a ZSTD error.
 
-**Call shape:**
+**Call shape [`ZSTD_writeSkippableFrame`](../archive.lm2#L12217):**
 
 ```lm2
-archive\zstd\writeSkippableFrame(dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; magicVariant := input_magicVariant)
+archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

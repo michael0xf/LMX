@@ -4,19 +4,21 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_9686327f68b1fc15"></a>
 ## `cp_default_save_atlas`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_path_image` | `const char *` | Параметр исходного C-объявления. |
-| `out_path_atlas_txt` | `const char *` | Параметр исходного C-объявления. |
-| `atlas` | `const cp_image_t *` | Параметр исходного C-объявления. |
-| `imgs` | `const cp_atlas_image_t *` | Параметр исходного C-объявления. |
-| `img_count` | `int` | Параметр исходного C-объявления. |
-| `names` | `const char * *` | Параметр исходного C-объявления. |
+| `out_path_image` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `out_path_atlas_txt` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `atlas` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `imgs` | `c.lmx_bundles_extra_cute_png_readonly_cp_atlas_image_t_8eb6a894fe` | — |
+| `img_count` | `int` | — |
+| `names` | `c.lmx_bundles_extra_cute_png_readonly_char_2693f862b6` | — |
 
 ```c
 int cp_default_save_atlas ( const char * out_path_image , const char * out_path_atlas_txt , const cp_image_t * atlas , const cp_atlas_image_t * imgs , int img_count , const char * * names )
@@ -26,10 +28,10 @@ int cp_default_save_atlas ( const char * out_path_image , const char * out_path_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cp_default_save_atlas`](../image.lm2#L2056):**
 
 ```lm2
-image\cute_png\cp_default_save_atlas(out_path_image := input_out_path_image; out_path_atlas_txt := input_out_path_atlas_txt; atlas := input_atlas; imgs := input_imgs; img_count := input_img_count; names := input_names)
+image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -42,9 +44,9 @@ image\cute_png\cp_default_save_atlas(out_path_image := input_out_path_image; out
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `cp_indexed_image_t *` | Параметр исходного C-объявления. |
+| `img` | `@c.cp_indexed_image_t` | — |
 
 ```c
 cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
@@ -54,10 +56,10 @@ cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
 
 **Native result:** `cp_image_t`.
 
-**Форма вызова:**
+**Форма вызова [`cp_depallete_indexed_image`](../image.lm2#L2166):**
 
 ```lm2
-image\cute_png\cp_depallete_indexed_image(img := input_img)
+image\cute_png\cp_depallete_indexed_image(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,9 +72,9 @@ image\cute_png\cp_depallete_indexed_image(img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `cp_image_t *` | Параметр исходного C-объявления. |
+| `img` | `@c.cp_image_t` | — |
 
 ```c
 void cp_flip_image_horizontal ( cp_image_t * img )
@@ -80,10 +82,10 @@ void cp_flip_image_horizontal ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cp_flip_image_horizontal`](../image.lm2#L2143):**
 
 ```lm2
-image\cute_png\cp_flip_image_horizontal(img := input_img)
+image\cute_png\cp_flip_image_horizontal(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,9 +100,9 @@ image\cute_png\cp_flip_image_horizontal(img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `cp_indexed_image_t *` | Параметр исходного C-объявления. |
+| `img` | `@c.cp_indexed_image_t` | — |
 
 ```c
 void cp_free_indexed_png ( cp_indexed_image_t * img )
@@ -108,10 +110,10 @@ void cp_free_indexed_png ( cp_indexed_image_t * img )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cp_free_indexed_png`](../image.lm2#L2174):**
 
 ```lm2
-image\cute_png\cp_free_indexed_png(img := input_img)
+image\cute_png\cp_free_indexed_png(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,9 +128,9 @@ image\cute_png\cp_free_indexed_png(img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `cp_image_t *` | Параметр исходного C-объявления. |
+| `img` | `@c.cp_image_t` | — |
 
 ```c
 void cp_free_png ( cp_image_t * img )
@@ -136,10 +138,10 @@ void cp_free_png ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cp_free_png`](../image.lm2#L2148):**
 
 ```lm2
-image\cute_png\cp_free_png(img := input_img)
+image\cute_png\cp_free_png(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,12 +156,12 @@ image\cute_png\cp_free_png(img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `void *` | Параметр исходного C-объявления. |
-| `in_bytes` | `int` | Параметр исходного C-объявления. |
-| `out` | `void *` | Параметр исходного C-объявления. |
-| `out_bytes` | `int` | Параметр исходного C-объявления. |
+| `in` | `@` | — |
+| `in_bytes` | `int` | — |
+| `out` | `@` | — |
+| `out_bytes` | `int` | — |
 
 ```c
 int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
@@ -169,10 +171,10 @@ int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cp_inflate`](../image.lm2#L2134):**
 
 ```lm2
-image\cute_png\cp_inflate(in := input_in; in_bytes := input_in_bytes; out := input_out; out_bytes := input_out_bytes)
+image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,10 +187,10 @@ image\cute_png\cp_inflate(in := input_in; in_bytes := input_in_bytes; out := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 cp_image_t cp_load_blank ( int w , int h )
@@ -196,10 +198,10 @@ cp_image_t cp_load_blank ( int w , int h )
 
 **Native result:** `cp_image_t`.
 
-**Форма вызова:**
+**Форма вызова [`cp_load_blank`](../image.lm2#L2022):**
 
 ```lm2
-image\cute_png\cp_load_blank(w := input_w; h := input_h)
+image\cute_png\cp_load_blank(input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,9 +216,9 @@ image\cute_png\cp_load_blank(w := input_w; h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const char *` | Параметр исходного C-объявления. |
+| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
 
 ```c
 cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
@@ -226,10 +228,10 @@ cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
 
 **Native result:** `cp_indexed_image_t`.
 
-**Форма вызова:**
+**Форма вызова [`cp_load_indexed_png`](../image.lm2#L1999):**
 
 ```lm2
-image\cute_png\cp_load_indexed_png(file_name := input_file_name)
+image\cute_png\cp_load_indexed_png(input_file_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,10 +244,10 @@ image\cute_png\cp_load_indexed_png(file_name := input_file_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const void *` | Параметр исходного C-объявления. |
-| `png_length` | `int` | Параметр исходного C-объявления. |
+| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_length` | `int` | — |
 
 ```c
 cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_length )
@@ -253,10 +255,10 @@ cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_len
 
 **Native result:** `cp_indexed_image_t`.
 
-**Форма вызова:**
+**Форма вызова [`cp_load_indexed_png_mem`](../image.lm2#L2079):**
 
 ```lm2
-image\cute_png\cp_load_indexed_png_mem(png_data := input_png_data; png_length := input_png_length)
+image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -271,9 +273,9 @@ image\cute_png\cp_load_indexed_png_mem(png_data := input_png_data; png_length :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const char *` | Параметр исходного C-объявления. |
+| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
 
 ```c
 cp_image_t cp_load_png ( const char * file_name )
@@ -283,10 +285,10 @@ cp_image_t cp_load_png ( const char * file_name )
 
 **Native result:** `cp_image_t`.
 
-**Форма вызова:**
+**Форма вызова [`cp_load_png`](../image.lm2#L1987):**
 
 ```lm2
-image\cute_png\cp_load_png(file_name := input_file_name)
+image\cute_png\cp_load_png(input_file_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +301,10 @@ image\cute_png\cp_load_png(file_name := input_file_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const void *` | Параметр исходного C-объявления. |
-| `png_length` | `int` | Параметр исходного C-объявления. |
+| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_length` | `int` | — |
 
 ```c
 cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
@@ -310,10 +312,10 @@ cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
 
 **Native result:** `cp_image_t`.
 
-**Форма вызова:**
+**Форма вызова [`cp_load_png_mem`](../image.lm2#L2068):**
 
 ```lm2
-image\cute_png\cp_load_png_mem(png_data := input_png_data; png_length := input_png_length)
+image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -328,12 +330,12 @@ image\cute_png\cp_load_png_mem(png_data := input_png_data; png_length := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const void *` | Параметр исходного C-объявления. |
-| `png_length` | `int` | Параметр исходного C-объявления. |
-| `w` | `int *` | Параметр исходного C-объявления. |
-| `h` | `int *` | Параметр исходного C-объявления. |
+| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_length` | `int` | — |
+| `w` | `@int` | — |
+| `h` | `@int` | — |
 
 ```c
 void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h )
@@ -343,10 +345,10 @@ void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cp_load_png_wh`](../image.lm2#L2095):**
 
 ```lm2
-image\cute_png\cp_load_png_wh(png_data := input_png_data; png_length := input_png_length; w := input_w; h := input_h)
+image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -359,13 +361,13 @@ image\cute_png\cp_load_png_wh(png_data := input_png_data; png_length := input_pn
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atlasWidth` | `int` | Параметр исходного C-объявления. |
-| `atlasHeight` | `int` | Параметр исходного C-объявления. |
-| `pngs` | `const cp_image_t *` | Параметр исходного C-объявления. |
-| `png_count` | `int` | Параметр исходного C-объявления. |
-| `imgs_out` | `cp_atlas_image_t *` | Параметр исходного C-объявления. |
+| `atlasWidth` | `int` | — |
+| `atlasHeight` | `int` | — |
+| `pngs` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `png_count` | `int` | — |
+| `imgs_out` | `@c.cp_atlas_image_t` | — |
 
 ```c
 cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t * pngs , int png_count , cp_atlas_image_t * imgs_out )
@@ -375,10 +377,10 @@ cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t *
 
 **Native result:** `cp_image_t`.
 
-**Форма вызова:**
+**Форма вызова [`cp_make_atlas`](../image.lm2#L2117):**
 
 ```lm2
-image\cute_png\cp_make_atlas(atlasWidth := input_atlasWidth; atlasHeight := input_atlasHeight; pngs := input_pngs; png_count := input_png_count; imgs_out := input_imgs_out)
+image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,9 +393,9 @@ image\cute_png\cp_make_atlas(atlasWidth := input_atlasWidth; atlasHeight := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `cp_image_t *` | Параметр исходного C-объявления. |
+| `img` | `@c.cp_image_t` | — |
 
 ```c
 void cp_premultiply ( cp_image_t * img )
@@ -403,10 +405,10 @@ void cp_premultiply ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cp_premultiply`](../image.lm2#L2155):**
 
 ```lm2
-image\cute_png\cp_premultiply(img := input_img)
+image\cute_png\cp_premultiply(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +421,10 @@ image\cute_png\cp_premultiply(img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const char *` | Параметр исходного C-объявления. |
-| `img` | `const cp_image_t *` | Параметр исходного C-объявления. |
+| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `img` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
 
 ```c
 int cp_save_png ( const char * file_name , const cp_image_t * img )
@@ -430,10 +432,10 @@ int cp_save_png ( const char * file_name , const cp_image_t * img )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cp_save_png`](../image.lm2#L2034):**
 
 ```lm2
-image\cute_png\cp_save_png(file_name := input_file_name; img := input_img)
+image\cute_png\cp_save_png(input_file_name input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,9 +450,9 @@ image\cute_png\cp_save_png(file_name := input_file_name; img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `const cp_image_t *` | Параметр исходного C-объявления. |
+| `img` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
 
 ```c
 cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
@@ -460,10 +462,10 @@ cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
 
 **Native result:** `cp_saved_png_t`.
 
-**Форма вызова:**
+**Форма вызова [`cp_save_png_to_memory`](../image.lm2#L2010):**
 
 ```lm2
-image\cute_png\cp_save_png_to_memory(img := input_img)
+image\cute_png\cp_save_png_to_memory(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -37,10 +37,10 @@
 
   Создать синхронизатор перед демодуляцией из внешней последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`bpresync_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_create(_v := input__v; _n := input__n; _dphi_max := input__dphi_max; _m := input__m)
+  audio\dsp\liquid_dsp\bpresync_cccf_create(input__v input__n input__dphi_max input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -53,10 +53,10 @@
 
   Уничтожить преддемодирующий синхронизатор, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`bpresync_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4350):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bpresync_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +69,10 @@
 
   Сопоставьте исходную последовательность с внутренним input buffer
 
-  **Форма вызова:**
+  **Форма вызова [`bpresync_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_execute(_q := input__q; _rxy := input__rxy; _dphi_hat := input__dphi_hat)
+  audio\dsp\liquid_dsp\bpresync_cccf_execute(input__q input__rxy input__dphi_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -85,10 +85,10 @@
 
   Распечатать внутреннее состояние синхронизатора перед демодуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`bpresync_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\bpresync_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +101,10 @@
 
   Вставьте входной образец в синхронизатор перед демодуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`bpresync_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12706):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\bpresync_cccf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -117,10 +117,10 @@
 
   Сброс внутреннего состояния синхронизатора перед демодуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`bpresync_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpresync_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\bpresync_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
 
   Коррелируйте входной сигнал с внутренней последовательностью
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_cccf_correlate`](../../docs/core_catalog/bindings/audio.lm2#L12787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_correlate(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\bsync_cccf_correlate(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,10 +149,10 @@
 
   Создайте object bsync с учетом входной корреляционной последовательности.
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_create(_n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\bsync_cccf_create(input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,10 +165,10 @@
 
   Создать двоичный синхронизатор из m-последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_cccf_create_msequence`](../../docs/core_catalog/bindings/audio.lm2#L29913):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_create_msequence(_g := input__g; _k := input__k)
+  audio\dsp\liquid_dsp\bsync_cccf_create_msequence(input__g input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,10 +181,10 @@
 
   Уничтожить object двоичного синхронизатора, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,10 +197,10 @@
 
   Распечатать внутренние данные object на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4470):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,10 +213,10 @@
 
   Коррелируйте входной сигнал с внутренней последовательностью
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_crcf_correlate`](../../docs/core_catalog/bindings/audio.lm2#L12802):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_correlate(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\bsync_crcf_correlate(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -229,10 +229,10 @@
 
   Создайте object bsync с учетом входной корреляционной последовательности.
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_create(_n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\bsync_crcf_create(input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,10 +245,10 @@
 
   Создать двоичный синхронизатор из m-последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_crcf_create_msequence`](../../docs/core_catalog/bindings/audio.lm2#L29925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_create_msequence(_g := input__g; _k := input__k)
+  audio\dsp\liquid_dsp\bsync_crcf_create_msequence(input__g input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -261,10 +261,10 @@
 
   Уничтожить object двоичного синхронизатора, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,10 +277,10 @@
 
   Распечатать внутренние данные object на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,10 +293,10 @@
 
   Коррелируйте входной сигнал с внутренней последовательностью
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_rrrf_correlate`](../../docs/core_catalog/bindings/audio.lm2#L12817):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_correlate(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\bsync_rrrf_correlate(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -309,10 +309,10 @@
 
   Создайте object bsync с учетом входной корреляционной последовательности.
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28305):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_create(_n := input__n; _v := input__v)
+  audio\dsp\liquid_dsp\bsync_rrrf_create(input__n input__v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,10 +325,10 @@
 
   Создать двоичный синхронизатор из m-последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_rrrf_create_msequence`](../../docs/core_catalog/bindings/audio.lm2#L29937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_create_msequence(_g := input__g; _k := input__k)
+  audio\dsp\liquid_dsp\bsync_rrrf_create_msequence(input__g input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -341,10 +341,10 @@
 
   Уничтожить object двоичного синхронизатора, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4498):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,10 +357,10 @@
 
   Распечатать внутренние данные object на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`bsync_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsync_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\bsync_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -373,10 +373,10 @@
 
   Пропустите образец через коррелятор преддемодулирующего детектора. Возвращает '1', если сигнал был обнаружен, '0' в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`detector_cccf_correlate`](../../docs/core_catalog/bindings/audio.lm2#L13345):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_correlate(_q := input__q; _x := input__x; _tau_hat := input__tau_hat; _dphi_hat := input__dphi_hat; _gamma_hat := input__gamma_hat)
+  audio\dsp\liquid_dsp\detector_cccf_correlate(input__q input__x input__tau_hat input__dphi_hat input__gamma_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@
 
   создать преддемодный детектор
 
-  **Форма вызова:**
+  **Форма вызова [`detector_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24725):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_create(_s := input__s; _n := input__n; _threshold := input__threshold; _dphi_max := input__dphi_max)
+  audio\dsp\liquid_dsp\detector_cccf_create(input__s input__n input__threshold input__dphi_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +405,10 @@
 
   уничтожить object детектора перед демодификацией
 
-  **Форма вызова:**
+  **Форма вызова [`detector_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5001):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\detector_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -421,10 +421,10 @@
 
   распечатать внутреннее состояние детектора перед демодуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`detector_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5007):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\detector_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -437,10 +437,10 @@
 
   сброс внутреннего состояния детектора перед демодуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`detector_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5013):**
 
   ```lm2
-  audio\dsp\liquid_dsp\detector_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\detector_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,10 +453,10 @@
 
   Создать синхронизатор перед демодуляцией из внешней последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`presync_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24775):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_create(_v := input__v; _n := input__n; _dphi_max := input__dphi_max; _m := input__m)
+  audio\dsp\liquid_dsp\presync_cccf_create(input__v input__n input__dphi_max input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,10 +469,10 @@
 
   Уничтожить преддемодирующий синхронизатор, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`presync_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\presync_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -485,10 +485,10 @@
 
   Сопоставьте исходную последовательность с внутренним input buffer
 
-  **Форма вызова:**
+  **Форма вызова [`presync_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_execute(_q := input__q; _rxy := input__rxy; _dphi_hat := input__dphi_hat)
+  audio\dsp\liquid_dsp\presync_cccf_execute(input__q input__rxy input__dphi_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -501,10 +501,10 @@
 
   Распечатать внутреннее состояние синхронизатора перед демодуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`presync_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9042):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\presync_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -517,10 +517,10 @@
 
   Вставьте входной образец в синхронизатор перед демодуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`presync_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L19853):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\presync_cccf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -533,10 +533,10 @@
 
   Сброс внутреннего состояния синхронизатора перед демодуляцией
 
-  **Форма вызова:**
+  **Форма вызова [`presync_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\presync_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\presync_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -549,10 +549,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -565,10 +565,10 @@
 
   Создайте детектор с общей последовательностью
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24581):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create(_s := input__s; _s_len := input__s_len)
+  audio\dsp\liquid_dsp\qdetector_cccf_create(input__s input__s_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -581,10 +581,10 @@
 
   Создайте детектор из последовательности символов с помощью внутреннего линейного интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L24821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_linear(_sequence := input__sequence; _sequence_len := input__sequence_len; _ftype := input__ftype; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\qdetector_cccf_create_linear(input__sequence input__sequence_len input__ftype input__k input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,10 +597,10 @@
 
   Уничтожить object синхронизатора и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,10 +613,10 @@
 
   запустить детектор, ища последовательность; вернуть pointer на выровненные буферизованные образцы
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_execute(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\qdetector_cccf_execute(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -629,10 +629,10 @@
 
   Получить длину output buffer после обнаружения
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_buf_len`](../../docs/core_catalog/bindings/audio.lm2#L9147):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_buf_len(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_buf_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,10 +645,10 @@
 
   Получите оценку offset несущей частоты обнаруженного frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_dphi`](../../docs/core_catalog/bindings/audio.lm2#L9079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_dphi(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_dphi(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -661,10 +661,10 @@
 
   Получить усиление канала обнаруженного frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_gamma`](../../docs/core_catalog/bindings/audio.lm2#L9085):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_gamma(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_gamma(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -677,10 +677,10 @@
 
   Получите оценку offset фазы несущей обнаруженного frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_phi`](../../docs/core_catalog/bindings/audio.lm2#L9091):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_phi(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_phi(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -693,10 +693,10 @@
 
   Получить диапазон поиска offset несущей
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_range`](../../docs/core_catalog/bindings/audio.lm2#L9097):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_range(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_range(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -709,10 +709,10 @@
 
   Получите вывод коррелятора обнаруженного frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_rxy`](../../docs/core_catalog/bindings/audio.lm2#L9103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_rxy(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_rxy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,10 +725,10 @@
 
   Получить длину исходной последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_seq_len`](../../docs/core_catalog/bindings/audio.lm2#L9153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_seq_len(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_seq_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,10 +741,10 @@
 
   Получить pointer на исходную последовательность
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_sequence`](../../docs/core_catalog/bindings/audio.lm2#L9069):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_sequence(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_sequence(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,10 +757,10 @@
 
   Получите оценку дробного временного offset обнаруженного frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_tau`](../../docs/core_catalog/bindings/audio.lm2#L9109):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_tau(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_tau(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -773,10 +773,10 @@
 
   получить порог обнаружения
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9115):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_get_threshold(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_get_threshold(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,10 +789,10 @@
 
   Вывести информацию об object синхронизатора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9131):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -805,10 +805,10 @@
 
   Сбросить внутренний buffer object синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9137):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qdetector_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -821,10 +821,10 @@
 
   Установить диапазон поиска offset несущей; обратите внимание, что чем больше это значение, тем больше тактов потребуется для выполнения(). Фактически это значение представляет собой процент от входной частоты дискретизации: fmax = 2 * pi * _dphi_max/Fs относительно частоты дискретизации [радианы/выборка]
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_set_range`](../../docs/core_catalog/bindings/audio.lm2#L19896):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_set_range(_q := input__q; _dphi_max := input__dphi_max)
+  audio\dsp\liquid_dsp\qdetector_cccf_set_range(input__q input__dphi_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -837,10 +837,10 @@
 
   Установите диапазон поиска offset несущей на основе index offset FFT 0 <= _index_max < sequence_len.
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_set_range_index`](../../docs/core_catalog/bindings/audio.lm2#L19921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_set_range_index(_q := input__q; _index_max := input__index_max)
+  audio\dsp\liquid_dsp\qdetector_cccf_set_range_index(input__q input__index_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -853,10 +853,10 @@
 
   Установите порог обнаружения (должен находиться в диапазоне от 0 до 1, хорошей отправной точкой является 0.5)
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L19908):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_set_threshold(_q := input__q; _threshold := input__threshold)
+  audio\dsp\liquid_dsp\qdetector_cccf_set_threshold(input__q input__threshold)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -869,10 +869,10 @@
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -885,10 +885,10 @@
 
   создать детектор с общей последовательностью
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L24800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_create_linear(_s := input__s; _s_len := input__s_len; _ftype := input__ftype; _k := input__k; _m := input__m; _beta := input__beta; _callback := input__callback; _context := input__context)
+  audio\dsp\liquid_dsp\qdsync_cccf_create_linear(input__s input__s_len input__ftype input__k input__m input__beta input__callback input__context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -901,10 +901,10 @@
 
   Уничтожить object синхронизатора и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,10 +917,10 @@
 
   выполнить блок образцов
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_execute(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\qdsync_cccf_execute(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,10 +933,10 @@
 
   Получите оценку offset частоты синхронизатора после обнаружения frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_dphi`](../../docs/core_catalog/bindings/audio.lm2#L9184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_dphi(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_dphi(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,10 +949,10 @@
 
   Получить усиление канала синхронизатора после обнаружения frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_gamma`](../../docs/core_catalog/bindings/audio.lm2#L9190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_gamma(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_gamma(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -965,10 +965,10 @@
 
   Получите оценку offset фазы синхронизатора после обнаружения frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_phi`](../../docs/core_catalog/bindings/audio.lm2#L9196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_phi(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_phi(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -981,10 +981,10 @@
 
   Получить диапазон поиска offset несущей
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_range`](../../docs/core_catalog/bindings/audio.lm2#L9202):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_range(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_range(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -997,10 +997,10 @@
 
   Получите выходные данные коррелятора синхронизатора после обнаружения frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_rxy`](../../docs/core_catalog/bindings/audio.lm2#L9208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_rxy(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_rxy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,10 +1013,10 @@
 
   Получить длину исходной последовательности
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_seq_len`](../../docs/core_catalog/bindings/audio.lm2#L9264):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1029,10 +1029,10 @@
 
   Получить pointer на исходную последовательность
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_sequence`](../../docs/core_catalog/bindings/audio.lm2#L9174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_sequence(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_sequence(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1045,10 +1045,10 @@
 
   Получить дробное offset синхронизации синхронизатора после обнаружения frame
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_tau`](../../docs/core_catalog/bindings/audio.lm2#L9214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_tau(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_tau(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1061,10 @@
 
   Получить порог обнаружения
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9220):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_get_threshold(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_get_threshold(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,10 +1077,10 @@
 
   flag возврата, указывающий, обнаружена ли последовательность или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_is_detected`](../../docs/core_catalog/bindings/audio.lm2#L9236):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_is_detected(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_is_detected(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1093,10 +1093,10 @@
 
   Возвращаемый flag, указывающий, активен ли синхронизатор.
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_is_open`](../../docs/core_catalog/bindings/audio.lm2#L9242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_is_open(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_is_open(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1109,10 +1109,10 @@
 
   Вывести информацию об object синхронизатора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9248):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,10 +1125,10 @@
 
   Сбросить внутренний buffer object синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qdsync_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,10 +1141,10 @@
 
   Установите размер buffer callback (количество символов, предоставляемых callback при каждом его вызове).
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_set_buf_len`](../../docs/core_catalog/bindings/audio.lm2#L20000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_buf_len(_q := input__q; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_buf_len(input__q input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1157,10 @@
 
   Установить пользовательский method callback
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L19934):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_callback(_q := input__q; _callback := input__callback)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_callback(input__q input__callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1173,10 @@
 
   Установить пользовательское значение context
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_set_context`](../../docs/core_catalog/bindings/audio.lm2#L19972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_context(_q := input__q; _context := input__context)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_context(input__q input__context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,10 +1189,10 @@
 
   Установить диапазон поиска offset несущей
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_set_range`](../../docs/core_catalog/bindings/audio.lm2#L19947):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_range(_q := input__q; _dphi_max := input__dphi_max)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_range(input__q input__dphi_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1205,10 @@
 
   Установить порог обнаружения
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L19959):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_set_threshold(_q := input__q; _threshold := input__threshold)
+  audio\dsp\liquid_dsp\qdsync_cccf_set_threshold(input__q input__threshold)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1233,10 +1233,10 @@
 
   Включить ухудшение offset несущей
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_add_carrier_offset`](../../docs/core_catalog/bindings/audio.lm2#L12991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_carrier_offset(_q := input__q; _frequency := input__frequency; _phase := input__phase)
+  audio\dsp\liquid_dsp\channel_cccf_add_carrier_offset(input__q input__frequency input__phase)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1249,10 +1249,10 @@
 
   Включить ухудшение многолучевого канала
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_add_multipath`](../../docs/core_catalog/bindings/audio.lm2#L13034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_multipath(_q := input__q; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\channel_cccf_add_multipath(input__q input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1265,10 +1265,10 @@
 
   Включить медленно меняющееся ухудшение затенения
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_add_shadowing`](../../docs/core_catalog/bindings/audio.lm2#L13019):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_shadowing(_q := input__q; _sigma := input__sigma; _fd := input__fd)
+  audio\dsp\liquid_dsp\channel_cccf_add_shadowing(input__q input__sigma input__fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,10 +1281,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4661):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\channel_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1297,7 +1297,7 @@
 
   Создайте object канала с parameter по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L29507):**
 
   ```lm2
   audio\dsp\liquid_dsp\channel_cccf_create()
@@ -1313,10 +1313,10 @@
 
   Уничтожить object канала, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\channel_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1329,10 +1329,10 @@
 
   Примените искажения канала к одной входной выборке
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12976):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\channel_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1345,10 +1345,10 @@
 
   Примените искажения канала к блоку выборок
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\channel_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1361,10 +1361,10 @@
 
   Вывести внутренние данные object канала на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`channel_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4677):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\channel_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1377,10 +1377,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11182):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\tvmpch_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,10 +1393,10 @@
 
   Создайте изменяющийся во времени object эмулятора многопутевого канала, задав количество коэффициентов, стандартное отклонение коэффициентов и время когерентности. Чем больше стандартное отклонение, тем драматичнее частотная характеристика канала. Чем короче время когерентности, тем быстрее эффект канала.
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_create(_n := input__n; _std := input__std; _tau := input__tau)
+  audio\dsp\liquid_dsp\tvmpch_cccf_create(input__n input__std input__tau)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1409,10 +1409,10 @@
 
   Уничтожить object канала, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\tvmpch_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,10 +1425,10 @@
 
   Вычислить выходной образец
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\tvmpch_cccf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1441,10 +1441,10 @@
 
   Примените искажения канала к блоку выборок
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22463):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\tvmpch_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1457,10 +1457,10 @@
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L22433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\tvmpch_cccf_execute_one(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1473,10 +1473,10 @@
 
   Вывести внутренние данные object канала на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L11198):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\tvmpch_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1489,10 +1489,10 @@
 
   Загрузить образец в эмулятор
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L22418):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\tvmpch_cccf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1505,10 +1505,10 @@
 
   Сброс состояния object канала, очистка внутренних buffer
 
-  **Форма вызова:**
+  **Форма вызова [`tvmpch_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11204):**
 
   ```lm2
-  audio\dsp\liquid_dsp\tvmpch_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\tvmpch_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1533,10 +1533,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1549,10 +1549,10 @@
 
   Копирование внутренних коэффициентов во внешний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L13794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_copy_coefficients(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqlms_cccf_copy_coefficients(input__q input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1565,10 @@
 
   Создайте LMS EQ , инициализированный внешними коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_cccf_create(input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1581,10 +1581,10 @@
 
   Создайте LMS EQ , инициализированный с помощью фильтра нижних частот.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_create_lowpass(_n := input__n; _fc := input__fc)
+  audio\dsp\liquid_dsp\eqlms_cccf_create_lowpass(input__n input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1597,10 +1597,10 @@
 
   Создайте LMS EQ initialized с фильтром-прототипом Найквиста с квадратным корнем в качестве начального набора коэффициентов. Это полезно для приложений, где фильтр, согласованный с базовой линией, является хорошей отправной точкой, но где необходима коррекция для правильного устранения межсимвольных помех. Длина фильтра \(2 k m + 1\)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\eqlms_cccf_create_rnyquist(input__type input__k input__m input__beta input__dt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1613,10 +1613,10 @@
 
   Уничтожить object эквалайзера, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5320):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1629,10 +1629,10 @@
 
   Выполнить внутреннее скалярное произведение и вернуть результат
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13816):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\eqlms_cccf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1645,10 +1645,10 @@
 
   Выполните эквалайзер с блоком выборок с использованием алгоритма постоянного модуля, работающего со скоростью прореживания _k выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13900):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_execute_block(_q := input__q; _k := input__k; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\eqlms_cccf_execute_block(input__q input__k input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1661,10 +1661,10 @@
 
   Получить скорость обучения эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L5310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_get_bw(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1677,10 +1677,10 @@
 
   Получить pointer на array коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L5300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_get_coefficients(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1693,10 +1693,10 @@
 
   Получить длину object эквалайзера (количество внутренних коэффициентов)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5342):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,10 +1707,10 @@
 
 - [`audio\dsp\eqlms_cccf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L13804)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L13804):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_get_weights(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqlms_cccf_get_weights(input__q input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1723,10 +1723,10 @@
 
   Распечатать внутреннее состояние эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,10 +1739,10 @@
 
   Поместите сэмпл во внутренний buffer эквалайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L13753):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\eqlms_cccf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1755,10 +1755,10 @@
 
   Поместите блок семплов во внутренний buffer object эквалайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_push_block`](../../docs/core_catalog/bindings/audio.lm2#L13880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_push_block(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_cccf_push_block(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1771,10 +1771,10 @@
 
   Воссоздать LMS EQ , инициализированный внешними коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13866):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_cccf_recreate(input__q input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1787,10 +1787,10 @@
 
   Сброс object эквалайзера, очистка внутреннего состояния
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5332):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1803,10 +1803,10 @@
 
   Установить скорость обучения эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_set_bw`](../../docs/core_catalog/bindings/audio.lm2#L13781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_set_bw(_q := input__q; _lambda := input__lambda)
+  audio\dsp\liquid_dsp\eqlms_cccf_set_bw(input__q input__lambda)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1819,10 +1819,10 @@
 
   Пройдите один цикл тренировки эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_step`](../../docs/core_catalog/bindings/audio.lm2#L13768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_step(_q := input__q; _d := input__d; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqlms_cccf_step(input__q input__d input__d_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1835,10 +1835,10 @@
 
   Шаг через один цикл тренировки эквалайзера (вслепую)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_step_blind`](../../docs/core_catalog/bindings/audio.lm2#L13741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_step_blind(_q := input__q; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqlms_cccf_step_blind(input__q input__d_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1849,10 +1849,10 @@
 
 - [`audio\dsp\eqlms_cccf_train`](../../docs/core_catalog/bindings/audio.lm2#L13834)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_train`](../../docs/core_catalog/bindings/audio.lm2#L13834):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_train(_q := input__q; _w := input__w; _x := input__x; _d := input__d; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_cccf_train(input__q input__w input__x input__d input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1865,10 +1865,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1881,10 +1881,10 @@
 
   Копирование внутренних коэффициентов во внешний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L13965):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_copy_coefficients(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqlms_rrrf_copy_coefficients(input__q input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1897,10 +1897,10 @@
 
   Создайте LMS EQ , инициализированный внешними коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_rrrf_create(input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1913,10 +1913,10 @@
 
   Создайте LMS EQ , инициализированный с помощью фильтра нижних частот.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27428):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_create_lowpass(_n := input__n; _fc := input__fc)
+  audio\dsp\liquid_dsp\eqlms_rrrf_create_lowpass(input__n input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1929,10 +1929,10 @@
 
   Создайте LMS EQ initialized с фильтром-прототипом Найквиста с квадратным корнем в качестве начального набора коэффициентов. Это полезно для приложений, где фильтр, согласованный с базовой линией, является хорошей отправной точкой, но где необходима коррекция для правильного устранения межсимвольных помех. Длина фильтра \(2 k m + 1\)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23173):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt)
+  audio\dsp\liquid_dsp\eqlms_rrrf_create_rnyquist(input__type input__k input__m input__beta input__dt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1945,10 +1945,10 @@
 
   Уничтожить object эквалайзера, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1961,10 +1961,10 @@
 
   Выполнить внутреннее скалярное произведение и вернуть результат
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\eqlms_rrrf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1977,10 +1977,10 @@
 
   Выполните эквалайзер с блоком выборок с использованием алгоритма постоянного модуля, работающего со скоростью прореживания _k выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_execute_block(_q := input__q; _k := input__k; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\eqlms_rrrf_execute_block(input__q input__k input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1993,10 +1993,10 @@
 
   Получить скорость обучения эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L5373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_get_bw(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2009,10 +2009,10 @@
 
   Получить pointer на array коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L5363):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_get_coefficients(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_get_coefficients(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2025,10 +2025,10 @@
 
   Получить длину object эквалайзера (количество внутренних коэффициентов)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2039,10 +2039,10 @@
 
 - [`audio\dsp\eqlms_rrrf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L13975)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L13975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_get_weights(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqlms_rrrf_get_weights(input__q input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2055,10 +2055,10 @@
 
   Распечатать внутреннее состояние эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5389):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2071,10 +2071,10 @@
 
   Поместите сэмпл во внутренний buffer эквалайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L13937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\eqlms_rrrf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2087,10 +2087,10 @@
 
   Поместите блок семплов во внутренний buffer object эквалайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_push_block`](../../docs/core_catalog/bindings/audio.lm2#L14051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_push_block(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_rrrf_push_block(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2103,10 +2103,10 @@
 
   Воссоздать LMS EQ , инициализированный внешними коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14037):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_rrrf_recreate(input__q input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2119,10 +2119,10 @@
 
   Сброс object эквалайзера, очистка внутреннего состояния
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5395):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\eqlms_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2135,10 +2135,10 @@
 
   Установить скорость обучения эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_set_bw`](../../docs/core_catalog/bindings/audio.lm2#L13925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_set_bw(_q := input__q; _lambda := input__lambda)
+  audio\dsp\liquid_dsp\eqlms_rrrf_set_bw(input__q input__lambda)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2151,10 +2151,10 @@
 
   Пройдите один цикл тренировки эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_step`](../../docs/core_catalog/bindings/audio.lm2#L13952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_step(_q := input__q; _d := input__d; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqlms_rrrf_step(input__q input__d input__d_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2167,10 +2167,10 @@
 
   Шаг через один цикл тренировки эквалайзера (вслепую)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_step_blind`](../../docs/core_catalog/bindings/audio.lm2#L13913):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_step_blind(_q := input__q; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqlms_rrrf_step_blind(input__q input__d_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2181,10 +2181,10 @@
 
 - [`audio\dsp\eqlms_rrrf_train`](../../docs/core_catalog/bindings/audio.lm2#L14005)
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_train`](../../docs/core_catalog/bindings/audio.lm2#L14005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_train(_q := input__q; _w := input__w; _x := input__x; _d := input__d; _n := input__n)
+  audio\dsp\liquid_dsp\eqlms_rrrf_train(input__q input__w input__x input__d input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2197,10 +2197,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2213,10 +2213,10 @@
 
   Создайте RLS EQ , инициализированный внешними коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_cccf_create(input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2229,10 +2229,10 @@
 
   Уничтожить object эквалайзера, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5436):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2245,10 +2245,10 @@
 
   Выполнить внутреннее скалярное произведение и вернуть результат
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14137):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\eqrls_cccf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2261,10 +2261,10 @@
 
   Получить скорость обучения эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L5426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_get_bw(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2277,10 +2277,10 @@
 
   Получить внутренние коэффициенты эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L14125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_get_weights(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqrls_cccf_get_weights(input__q input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2293,10 +2293,10 @@
 
   Распечатать внутреннее состояние эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2309,10 +2309,10 @@
 
   Поместите сэмпл во внутренний buffer эквалайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L14084):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\eqrls_cccf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2325,10 +2325,10 @@
 
   Воссоздать EQ, инициализированный с внешними коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_cccf_recreate(input__q input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2341,10 +2341,10 @@
 
   Сброс object эквалайзера, очистка внутреннего состояния
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5448):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2357,10 +2357,10 @@
 
   Установить скорость обучения эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_set_bw`](../../docs/core_catalog/bindings/audio.lm2#L14112):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_set_bw(_q := input__q; _mu := input__mu)
+  audio\dsp\liquid_dsp\eqrls_cccf_set_bw(input__q input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2373,10 +2373,10 @@
 
   Пройдите один цикл тренировки эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_step`](../../docs/core_catalog/bindings/audio.lm2#L14099):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_step(_q := input__q; _d := input__d; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqrls_cccf_step(input__q input__d input__d_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2389,10 +2389,10 @@
 
   Обучите object эквалайзера на группе семплов
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_cccf_train`](../../docs/core_catalog/bindings/audio.lm2#L14156):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_cccf_train(_q := input__q; _w := input__w; _x := input__x; _d := input__d; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_cccf_train(input__q input__w input__x input__d input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2405,10 +2405,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5459):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2421,10 +2421,10 @@
 
   Создайте RLS EQ , инициализированный внешними коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_create(_h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_rrrf_create(input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2437,10 +2437,10 @@
 
   Уничтожить object эквалайзера, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2453,10 +2453,10 @@
 
   Выполнить внутреннее скалярное произведение и вернуть результат
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14236):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\eqrls_rrrf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2469,10 +2469,10 @@
 
   Получить скорость обучения эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L5469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_get_bw(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2485,10 +2485,10 @@
 
   Получить внутренние коэффициенты эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_get_weights`](../../docs/core_catalog/bindings/audio.lm2#L14224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_get_weights(_q := input__q; _w := input__w)
+  audio\dsp\liquid_dsp\eqrls_rrrf_get_weights(input__q input__w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2501,10 +2501,10 @@
 
   Распечатать внутреннее состояние эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5485):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2517,10 +2517,10 @@
 
   Поместите сэмпл во внутренний buffer эквалайзера.
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L14196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\eqrls_rrrf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2533,10 +2533,10 @@
 
   Воссоздать EQ, инициализированный с внешними коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14270):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_recreate(_q := input__q; _h := input__h; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_rrrf_recreate(input__q input__h input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2549,10 +2549,10 @@
 
   Сброс object эквалайзера, очистка внутреннего состояния
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5491):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\eqrls_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2565,10 +2565,10 @@
 
   Установить скорость обучения эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_set_bw`](../../docs/core_catalog/bindings/audio.lm2#L14184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_set_bw(_q := input__q; _mu := input__mu)
+  audio\dsp\liquid_dsp\eqrls_rrrf_set_bw(input__q input__mu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2581,10 +2581,10 @@
 
   Пройдите один цикл тренировки эквалайзера
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_step`](../../docs/core_catalog/bindings/audio.lm2#L14211):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_step(_q := input__q; _d := input__d; _d_hat := input__d_hat)
+  audio\dsp\liquid_dsp\eqrls_rrrf_step(input__q input__d input__d_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2597,10 +2597,10 @@
 
   Обучите object эквалайзера на группе семплов
 
-  **Форма вызова:**
+  **Форма вызова [`eqrls_rrrf_train`](../../docs/core_catalog/bindings/audio.lm2#L14255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqrls_rrrf_train(_q := input__q; _w := input__w; _x := input__x; _d := input__d; _n := input__n)
+  audio\dsp\liquid_dsp\eqrls_rrrf_train(input__q input__w input__x input__d input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2622,10 +2622,10 @@
 
   пилот-генератор/синхронизатор для восстановления packet
 
-  **Форма вызова:**
+  **Форма вызова [`qpilot_num_pilots`](../../docs/core_catalog/bindings/audio.lm2#L30656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilot_num_pilots(_payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilot_num_pilots(input__payload_len input__pilot_spacing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2638,10 +2638,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotgen_copy`](../../docs/core_catalog/bindings/audio.lm2#L9393):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2654,10 +2654,10 @@
 
   Создать object кодировщика packet
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotgen_create`](../../docs/core_catalog/bindings/audio.lm2#L30668):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_create(_payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilotgen_create(input__payload_len input__pilot_spacing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2670,10 +2670,10 @@
 
   Уничтожить object, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2686,10 +2686,10 @@
 
   Вставьте пилотные символы во входную последовательность
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotgen_execute`](../../docs/core_catalog/bindings/audio.lm2#L20164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_execute(_q := input__q; _payload := input__payload; _frame := input__frame)
+  audio\dsp\liquid_dsp\qpilotgen_execute(input__q input__payload input__frame)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2702,10 +2702,10 @@
 
   Распечатать генератор packet на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotgen_print`](../../docs/core_catalog/bindings/audio.lm2#L9409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_print(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2718,10 +2718,10 @@
 
   Воссоздать object кодировщика packet.
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L20179):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_recreate(_q := input__q; _payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilotgen_recreate(input__q input__payload_len input__pilot_spacing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2734,10 +2734,10 @@
 
   Сбросить генератор packet в исходное состояние
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotgen_reset`](../../docs/core_catalog/bindings/audio.lm2#L9415):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotgen_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2750,10 +2750,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_copy`](../../docs/core_catalog/bindings/audio.lm2#L9436):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2766,10 +2766,10 @@
 
   Создать синхронизатор packet
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_create`](../../docs/core_catalog/bindings/audio.lm2#L30680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_create(_payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilotsync_create(input__payload_len input__pilot_spacing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2782,10 +2782,10 @@
 
   Уничтожить object, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9474):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2798,10 +2798,10 @@
 
   Восстановить символы frame из полученного frame
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L20194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_execute(_q := input__q; _frame := input__frame; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpilotsync_execute(input__q input__frame input__payload)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2814,10 +2814,10 @@
 
   Получить оценку offset несущей частоты [радианы/выборка]
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_get_dphi`](../../docs/core_catalog/bindings/audio.lm2#L9446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_dphi(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_dphi(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2830,10 +2830,10 @@
 
   получить оценку величины вектора ошибки [dB]
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_get_evm`](../../docs/core_catalog/bindings/audio.lm2#L9452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_evm(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_evm(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2846,10 +2846,10 @@
 
   получить оценку усиления сигнала (линейную)
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L9458):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_gain(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_gain(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2862,10 +2862,10 @@
 
   Получить оценку offset фазы несущей [радианы]
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_get_phi`](../../docs/core_catalog/bindings/audio.lm2#L9464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_phi(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_get_phi(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2878,10 +2878,10 @@
 
   Распечатать генератор packet на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_print`](../../docs/core_catalog/bindings/audio.lm2#L9480):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_print(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2894,10 +2894,10 @@
 
   Воссоздать синхронизатор packet
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_recreate`](../../docs/core_catalog/bindings/audio.lm2#L20209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_recreate(_q := input__q; _payload_len := input__payload_len; _pilot_spacing := input__pilot_spacing)
+  audio\dsp\liquid_dsp\qpilotsync_recreate(input__q input__payload_len input__pilot_spacing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2910,10 +2910,10 @@
 
   Сбросьте синхронизатор packet в исходное состояние
 
-  **Форма вызова:**
+  **Форма вызова [`qpilotsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L9486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qpilotsync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2938,10 +2938,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10887):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2954,10 +2954,10 @@
 
   Создайте object синхронизатора из внешних коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29234):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_create(_k := input__k; _M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\symsync_crcf_create(input__k input__M input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2970,10 +2970,10 @@
 
   Создайте symsync с помощью интерполятора фильтра Кайзера. Это полезно, когда к входному сигналу уже применен согласованный фильтр.
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_create_kaiser(_k := input__k; _m := input__m; _beta := input__beta; _M := input__M)
+  audio\dsp\liquid_dsp\symsync_crcf_create_kaiser(input__k input__m input__beta input__M)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2986,10 +2986,10 @@
 
   Создайте синхронизатор символов Найквиста с квадратным корнем из прототипа
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _M := input__M)
+  audio\dsp\liquid_dsp\symsync_crcf_create_rnyquist(input__type input__k input__m input__beta input__M)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3002,10 +3002,10 @@
 
   Уничтожить object symsync, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3018,10 +3018,10 @@
 
   Выполнить синхронизатор в array входных данных
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_execute(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\symsync_crcf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3034,10 +3034,10 @@
 
   Получить размер внутреннего дельта-шага синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_get_del`](../../docs/core_catalog/bindings/audio.lm2#L10897):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_get_del(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_get_del(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3050,10 +3050,10 @@
 
   Получить внутреннюю частоту передискретизации синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L10903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3066,10 +3066,10 @@
 
   Возвратите мгновенную оценку offset дробного времени
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_get_tau`](../../docs/core_catalog/bindings/audio.lm2#L10909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_get_tau(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_get_tau(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3082,10 +3082,10 @@
 
   Проверьте состояние lock контурного управления синхронизатора символов, возвращая 1, если object заблокирован, и 0, если разблокирован.
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L10926):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_is_locked(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_is_locked(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3098,10 +3098,10 @@
 
   lock управления контуром синхронизатора символов
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L10932):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_lock(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_lock(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3114,10 +3114,10 @@
 
   Распечатать parameter object symsync на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10938):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3130,10 +3130,10 @@
 
   Сбросить внутреннее состояние symsync
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3146,10 +3146,10 @@
 
   Установить размер шага внутренней разницы синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_set_del`](../../docs/core_catalog/bindings/audio.lm2#L22064):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_set_del(_q := input__q; _del := input__del)
+  audio\dsp\liquid_dsp\symsync_crcf_set_del(input__q input__del)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3162,10 +3162,10 @@
 
   Установите полосу пропускания контурного фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_set_lf_bw`](../../docs/core_catalog/bindings/audio.lm2#L22052):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_set_lf_bw(_q := input__q; _bt := input__bt)
+  audio\dsp\liquid_dsp\symsync_crcf_set_lf_bw(input__q input__bt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3178,10 +3178,10 @@
 
   Установите выходную скорость синхронизатора (выборок/символ)
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_set_output_rate`](../../docs/core_catalog/bindings/audio.lm2#L22108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_set_output_rate(_q := input__q; _k_out := input__k_out)
+  audio\dsp\liquid_dsp\symsync_crcf_set_output_rate(input__q input__k_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3194,10 +3194,10 @@
 
   Установить внутреннюю частоту передискретизации синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22076):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\symsync_crcf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3210,10 +3210,10 @@
 
   Разблокируйте управление циклом синхронизатора символов
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L10950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_crcf_unlock(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_crcf_unlock(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3226,10 +3226,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3242,10 +3242,10 @@
 
   Создайте object синхронизатора из внешних коэффициентов
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29250):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_create(_k := input__k; _M := input__M; _h := input__h; _h_len := input__h_len)
+  audio\dsp\liquid_dsp\symsync_rrrf_create(input__k input__M input__h input__h_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3258,10 +3258,10 @@
 
   Создайте symsync с помощью интерполятора фильтра Кайзера. Это полезно, когда к входному сигналу уже применен согласованный фильтр.
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_create_kaiser(_k := input__k; _m := input__m; _beta := input__beta; _M := input__M)
+  audio\dsp\liquid_dsp\symsync_rrrf_create_kaiser(input__k input__m input__beta input__M)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3274,10 +3274,10 @@
 
   Создайте синхронизатор символов Найквиста с квадратным корнем из прототипа
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L23340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_create_rnyquist(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _M := input__M)
+  audio\dsp\liquid_dsp\symsync_rrrf_create_rnyquist(input__type input__k input__m input__beta input__M)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3290,10 +3290,10 @@
 
   Уничтожить object symsync, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3306,10 +3306,10 @@
 
   Выполнить синхронизатор в array входных данных
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_execute(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\symsync_rrrf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3322,10 +3322,10 @@
 
   Получить размер внутреннего дельта-шага синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_get_del`](../../docs/core_catalog/bindings/audio.lm2#L10971):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_get_del(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_get_del(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3338,10 +3338,10 @@
 
   Получить внутреннюю частоту передискретизации синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L10977):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3354,10 +3354,10 @@
 
   Возвратите мгновенную оценку offset дробного времени
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_get_tau`](../../docs/core_catalog/bindings/audio.lm2#L10983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_get_tau(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_get_tau(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3370,10 +3370,10 @@
 
   Проверьте состояние lock контурного управления синхронизатора символов, возвращая 1, если object заблокирован, и 0, если разблокирован.
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L11000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_is_locked(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_is_locked(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3386,10 +3386,10 @@
 
   lock управления контуром синхронизатора символов
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L11006):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_lock(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_lock(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3402,10 +3402,10 @@
 
   Распечатать parameter object symsync на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L11012):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3418,10 +3418,10 @@
 
   Сбросить внутреннее состояние symsync
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3434,10 +3434,10 @@
 
   Установить размер шага внутренней разницы синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_set_del`](../../docs/core_catalog/bindings/audio.lm2#L22133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_set_del(_q := input__q; _del := input__del)
+  audio\dsp\liquid_dsp\symsync_rrrf_set_del(input__q input__del)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3450,10 +3450,10 @@
 
   Установите полосу пропускания контурного фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_set_lf_bw`](../../docs/core_catalog/bindings/audio.lm2#L22121):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_set_lf_bw(_q := input__q; _bt := input__bt)
+  audio\dsp\liquid_dsp\symsync_rrrf_set_lf_bw(input__q input__bt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3466,10 +3466,10 @@
 
   Установите выходную скорость синхронизатора (выборок/символ)
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_set_output_rate`](../../docs/core_catalog/bindings/audio.lm2#L22177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_set_output_rate(_q := input__q; _k_out := input__k_out)
+  audio\dsp\liquid_dsp\symsync_rrrf_set_output_rate(input__q input__k_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3482,10 +3482,10 @@
 
   Установить внутреннюю частоту передискретизации синхронизатора
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\symsync_rrrf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3498,10 +3498,10 @@
 
   Разблокируйте управление циклом синхронизатора символов
 
-  **Форма вызова:**
+  **Форма вызова [`symsync_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L11024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symsync_rrrf_unlock(_q := input__q)
+  audio\dsp\liquid_dsp\symsync_rrrf_unlock(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3525,10 +3525,10 @@
 
   Отрегулируйте внутренний NCO по запрошенной частоте.
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22219):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_adjust_frequency(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\symtrack_cccf_adjust_frequency(input__q input__dphi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3541,10 +3541,10 @@
 
   Отрегулируйте внутренний NCO по запрошенной фазе.
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22231):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_adjust_phase(_q := input__q; _phi := input__phi)
+  audio\dsp\liquid_dsp\symtrack_cccf_adjust_phase(input__q input__phi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3557,10 +3557,10 @@
 
   Создайте object symtrack, указав parameter для работы.
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L23267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_create(_ftype := input__ftype; _k := input__k; _m := input__m; _beta := input__beta; _ms := input__ms)
+  audio\dsp\liquid_dsp\symtrack_cccf_create(input__ftype input__k input__m input__beta input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3571,7 +3571,7 @@
 
 - [`audio\dsp\symtrack_cccf_create_default`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b7992053410e7438)
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `symtrack_cccf_create_default`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:7792](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7792)
 
@@ -3581,10 +3581,10 @@
 
   Уничтожить object symtrack, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3597,10 +3597,10 @@
 
   Выполнить синхронизатор на одной входной выборке
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_execute(_q := input__q; _x := input__x; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\symtrack_cccf_execute(input__q input__x input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3613,10 +3613,10 @@
 
   выполнить синхронизатор для array входных данных
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22263):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_execute_block(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\symtrack_cccf_execute_block(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3629,10 +3629,10 @@
 
   Получить внутреннюю пропускную способность Symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L11035):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3645,10 +3645,10 @@
 
   Получите коэффициент избыточной пропускной способности фильтра Symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L11041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_beta(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3661,10 +3661,10 @@
 
   Получить type фильтра symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L11057):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_ftype(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_ftype(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3677,10 +3677,10 @@
 
   Получите образцы симтрека для каждого символа
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L11103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_k(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_k(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3693,10 +3693,10 @@
 
   Получить полудлину фильтра symtrack [символы]
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L11109):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_m(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3709,10 +3709,10 @@
 
   Получить схему модуляции symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L11063):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_get_modscheme(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_get_modscheme(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3725,10 +3725,10 @@
 
   Распечатать parameter object symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L11069):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3741,10 +3741,10 @@
 
   Сброс внутреннего состояния Symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11075):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3757,10 +3757,10 @@
 
   Установить внутреннюю пропускную способность Symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L22207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_bandwidth(_q := input__q; _bw := input__bw)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_bandwidth(input__q input__bw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3773,10 +3773,10 @@
 
   Установите стратегию выравнивания symtrack на постоянный модуль (по умолчанию)
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_set_eq_cm`](../../docs/core_catalog/bindings/audio.lm2#L11081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_cm(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_cm(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3789,10 +3789,10 @@
 
   Установите стратегию выравнивания Symtrack в соответствии с решением.
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_set_eq_dd`](../../docs/core_catalog/bindings/audio.lm2#L11087):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_dd(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_dd(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3805,10 +3805,10 @@
 
   Отключить эквализацию Symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_set_eq_off`](../../docs/core_catalog/bindings/audio.lm2#L11093):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_off(_q := input__q)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_eq_off(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3821,10 +3821,10 @@
 
   Установить схему модуляции symtrack
 
-  **Форма вызова:**
+  **Форма вызова [`symtrack_cccf_set_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L22244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symtrack_cccf_set_modscheme(_q := input__q; _ms := input__ms)
+  audio\dsp\liquid_dsp\symtrack_cccf_set_modscheme(input__q input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3837,7 +3837,7 @@
 
   Отрегулируйте внутренний NCO по запрошенной частоте.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_adjust_frequency`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7743](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7743) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3847,7 +3847,7 @@
 
   Отрегулируйте внутренний NCO по запрошенной фазе.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_adjust_phase`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7749](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7749) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3857,7 +3857,7 @@
 
   Создайте object symtrack, указав parameter для работы.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_create`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7683](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7683) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3865,7 +3865,7 @@
 
 - [`audio\dsp\symtrack_rrrf_create_default`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f190add9301b3fa2)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке; Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `symtrack_rrrf_create_default`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке; Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3875,7 +3875,7 @@
 
   Уничтожить object symtrack, освободив всю внутреннюю memory.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_destroy`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7704](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7704) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3885,7 +3885,7 @@
 
   Выполнить синхронизатор на одной входной выборке
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_execute`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7764](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7764) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3895,7 +3895,7 @@
 
   выполнить синхронизатор для array входных данных
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_execute_block`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7774](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7774) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3905,7 +3905,7 @@
 
   Получить внутреннюю пропускную способность Symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_get_bandwidth`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7734](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7734) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3915,7 +3915,7 @@
 
   Получите коэффициент избыточной пропускной способности фильтра Symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_get_beta`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7722](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7722) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3925,7 +3925,7 @@
 
   Получить type фильтра symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_get_ftype`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7713](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7713) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3935,7 +3935,7 @@
 
   Получите образцы симтрека для каждого символа
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_get_k`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7716](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7716) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3945,7 +3945,7 @@
 
   Получить полудлину фильтра symtrack [символы]
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_get_m`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7719](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7719) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3955,7 +3955,7 @@
 
   Получить схему модуляции symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_get_modscheme`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7725](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7725) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3965,7 +3965,7 @@
 
   Распечатать parameter object symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_print`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7707](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7707) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3975,7 +3975,7 @@
 
   Сброс внутреннего состояния Symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_reset`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7710](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7710) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3985,7 +3985,7 @@
 
   Установить внутреннюю пропускную способность Symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_set_bandwidth`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7737](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7737) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -3995,7 +3995,7 @@
 
   Установите стратегию выравнивания symtrack на постоянный модуль (по умолчанию)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_set_eq_cm`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7755](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7755) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -4005,7 +4005,7 @@
 
   Установите стратегию выравнивания Symtrack в соответствии с решением.
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_set_eq_dd`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7758](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7758) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -4015,7 +4015,7 @@
 
   Отключить эквализацию Symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_set_eq_off`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7761](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7761) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 
@@ -4025,7 +4025,7 @@
 
   Установить схему модуляции symtrack
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `symtrack_rrrf_set_modscheme`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:7728](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7728) · [liquid.h:7786](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7786)
 

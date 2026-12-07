@@ -57,11 +57,11 @@ Example:
     return: @
     run:
         throws: copy(@Squares\Next\next\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
-        @: source (merge(@Squares; (int: limit limit)))
+        @: source (merge(@Squares, (int: limit limit)))
         []@: out []
         while: 1
             int: value source\Next\next()
-            FxSeqPush\append(out; (value record))
+            FxSeqPush\append(out, (value record))
         catch:
             Stop:
                 return: out
@@ -90,7 +90,7 @@ Example:
     return: @
     run:
         throws: copy(@collect\throws)
-        @: source (merge(@Squares; (int: limit limit)))
+        @: source (merge(@Squares, (int: limit limit)))
         return: collect(source\Next\next)
 ```
 

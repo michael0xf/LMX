@@ -1,0 +1,650 @@
+{
+  "accepted": 20555,
+  "already_documented": 0,
+  "distinct_missing_translations": 0,
+  "format": "lmx.native-argument-help-refresh.v1",
+  "methods": 6112,
+  "overlaps": [
+    {
+      "id": "capi_00f17b2dec580ede",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_00f17b2dec580ede",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_00f17b2dec580ede",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_02ea26d88014973f",
+      "parameter": "aDialogType"
+    },
+    {
+      "id": "capi_02ea26d88014973f",
+      "parameter": "aIconType"
+    },
+    {
+      "id": "capi_02ea26d88014973f",
+      "parameter": "aMessage"
+    },
+    {
+      "id": "capi_02ea26d88014973f",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_0e65af8e3e8bb5d8",
+      "parameter": "indexp"
+    },
+    {
+      "id": "capi_0e65af8e3e8bb5d8",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_0e65af8e3e8bb5d8",
+      "parameter": "op"
+    },
+    {
+      "id": "capi_0e65af8e3e8bb5d8",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_0fbac260f3f9b604",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_0fbac260f3f9b604",
+      "parameter": "ndimsp"
+    },
+    {
+      "id": "capi_0fbac260f3f9b604",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_12b108fcce8b74a9",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_12b108fcce8b74a9",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_12b108fcce8b74a9",
+      "parameter": "xtypep"
+    },
+    {
+      "id": "capi_160e8c675ce5e75d",
+      "parameter": "filename"
+    },
+    {
+      "id": "capi_160e8c675ce5e75d",
+      "parameter": "info"
+    },
+    {
+      "id": "capi_186b0da8a461c7ac",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_186b0da8a461c7ac",
+      "parameter": "value"
+    },
+    {
+      "id": "capi_21a08e64e3f97f8b",
+      "parameter": "aDefaultHexRGB"
+    },
+    {
+      "id": "capi_21a08e64e3f97f8b",
+      "parameter": "aDefaultRGB"
+    },
+    {
+      "id": "capi_21a08e64e3f97f8b",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_2322ba7e06ba27df",
+      "parameter": "array_of_requests"
+    },
+    {
+      "id": "capi_2322ba7e06ba27df",
+      "parameter": "count"
+    },
+    {
+      "id": "capi_29af67c2bc7f1e25",
+      "parameter": "aDefaultPathAndOrFile"
+    },
+    {
+      "id": "capi_29af67c2bc7f1e25",
+      "parameter": "aFilterPatterns"
+    },
+    {
+      "id": "capi_29af67c2bc7f1e25",
+      "parameter": "aNumOfFilterPatterns"
+    },
+    {
+      "id": "capi_29af67c2bc7f1e25",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_2bce5e1237e23352",
+      "parameter": "fill_value"
+    },
+    {
+      "id": "capi_2bce5e1237e23352",
+      "parameter": "no_fill"
+    },
+    {
+      "id": "capi_333133fe17df35b0",
+      "parameter": "aDefaultPathAndOrFile"
+    },
+    {
+      "id": "capi_333133fe17df35b0",
+      "parameter": "aFilterPatterns"
+    },
+    {
+      "id": "capi_333133fe17df35b0",
+      "parameter": "aNumOfFilterPatterns"
+    },
+    {
+      "id": "capi_333133fe17df35b0",
+      "parameter": "aSingleFilterDescription"
+    },
+    {
+      "id": "capi_333133fe17df35b0",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_3331d2877bd62314",
+      "parameter": "countp"
+    },
+    {
+      "id": "capi_3331d2877bd62314",
+      "parameter": "ip"
+    },
+    {
+      "id": "capi_3331d2877bd62314",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_3331d2877bd62314",
+      "parameter": "startp"
+    },
+    {
+      "id": "capi_3331d2877bd62314",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_36a58701e7a7ff56",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_38c63cb5ea014fc3",
+      "parameter": "pathlen"
+    },
+    {
+      "id": "capi_41c6386fe1198ce8",
+      "parameter": "aDefaultPathAndOrFile"
+    },
+    {
+      "id": "capi_41c6386fe1198ce8",
+      "parameter": "aFilterPatterns"
+    },
+    {
+      "id": "capi_41c6386fe1198ce8",
+      "parameter": "aNumOfFilterPatterns"
+    },
+    {
+      "id": "capi_41c6386fe1198ce8",
+      "parameter": "aSingleFilterDescription"
+    },
+    {
+      "id": "capi_41c6386fe1198ce8",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_4353dd9aa618a7a4",
+      "parameter": "aMessage"
+    },
+    {
+      "id": "capi_4353dd9aa618a7a4",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_4458c297146ec4d4",
+      "parameter": "countp"
+    },
+    {
+      "id": "capi_4458c297146ec4d4",
+      "parameter": "imapp"
+    },
+    {
+      "id": "capi_4458c297146ec4d4",
+      "parameter": "ip"
+    },
+    {
+      "id": "capi_4458c297146ec4d4",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_4458c297146ec4d4",
+      "parameter": "startp"
+    },
+    {
+      "id": "capi_4458c297146ec4d4",
+      "parameter": "stridep"
+    },
+    {
+      "id": "capi_4458c297146ec4d4",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_4d005fc3566de7cf",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_58cbecb9e00a8ee3",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_58cbecb9e00a8ee3",
+      "parameter": "offset"
+    },
+    {
+      "id": "capi_58cbecb9e00a8ee3",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_6d48329350e69b9e",
+      "parameter": "countp"
+    },
+    {
+      "id": "capi_6d48329350e69b9e",
+      "parameter": "imapp"
+    },
+    {
+      "id": "capi_6d48329350e69b9e",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_6d48329350e69b9e",
+      "parameter": "op"
+    },
+    {
+      "id": "capi_6d48329350e69b9e",
+      "parameter": "startp"
+    },
+    {
+      "id": "capi_6d48329350e69b9e",
+      "parameter": "stridep"
+    },
+    {
+      "id": "capi_6d48329350e69b9e",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_80ad593fed319566",
+      "parameter": "ip"
+    },
+    {
+      "id": "capi_80ad593fed319566",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_80ad593fed319566",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_85dd51e689f17e90",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_85dd51e689f17e90",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_85dd51e689f17e90",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_8896a1fa5c62cfff",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_8896a1fa5c62cfff",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_8896a1fa5c62cfff",
+      "parameter": "varidp"
+    },
+    {
+      "id": "capi_91542b5e0e96406b",
+      "parameter": "array_of_requests"
+    },
+    {
+      "id": "capi_91542b5e0e96406b",
+      "parameter": "count"
+    },
+    {
+      "id": "capi_98a0a6e0c507d8c0",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_98a0a6e0c507d8c0",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_98a0a6e0c507d8c0",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_98ad0ab0d042adb2",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_9c1ea272f2a3f1ec",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_9c4267a96b0062c6",
+      "parameter": "idp"
+    },
+    {
+      "id": "capi_9c4267a96b0062c6",
+      "parameter": "len"
+    },
+    {
+      "id": "capi_9c4267a96b0062c6",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_9c4267a96b0062c6",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_a471243a43cccbbb",
+      "parameter": "indexp"
+    },
+    {
+      "id": "capi_a471243a43cccbbb",
+      "parameter": "ip"
+    },
+    {
+      "id": "capi_a471243a43cccbbb",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_a471243a43cccbbb",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_a6567e217ce48677",
+      "parameter": "nattsp"
+    },
+    {
+      "id": "capi_a6567e217ce48677",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_a6567e217ce48677",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_a9c22d12ff2728bb",
+      "parameter": "dimid"
+    },
+    {
+      "id": "capi_a9c22d12ff2728bb",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_a9c22d12ff2728bb",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_b64f9f1d81d3e561",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_bac128a63afcf374",
+      "parameter": "dimid"
+    },
+    {
+      "id": "capi_bac128a63afcf374",
+      "parameter": "lenp"
+    },
+    {
+      "id": "capi_bac128a63afcf374",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_bac128a63afcf374",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_bcc1bd1be52c7ed5",
+      "parameter": "aMessage"
+    },
+    {
+      "id": "capi_bcc1bd1be52c7ed5",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_bf81029f20c0b446",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_c1c31924966645fd",
+      "parameter": "arg1"
+    },
+    {
+      "id": "capi_c58778f897da3b90",
+      "parameter": "num"
+    },
+    {
+      "id": "capi_c839cd27849faf59",
+      "parameter": "countp"
+    },
+    {
+      "id": "capi_c839cd27849faf59",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_c839cd27849faf59",
+      "parameter": "op"
+    },
+    {
+      "id": "capi_c839cd27849faf59",
+      "parameter": "startp"
+    },
+    {
+      "id": "capi_c839cd27849faf59",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_cbe044c35f1a5049",
+      "parameter": "countp"
+    },
+    {
+      "id": "capi_cbe044c35f1a5049",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_cbe044c35f1a5049",
+      "parameter": "op"
+    },
+    {
+      "id": "capi_cbe044c35f1a5049",
+      "parameter": "startp"
+    },
+    {
+      "id": "capi_cbe044c35f1a5049",
+      "parameter": "stridep"
+    },
+    {
+      "id": "capi_cbe044c35f1a5049",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_d14f76aa6740801d",
+      "parameter": "dimid"
+    },
+    {
+      "id": "capi_d14f76aa6740801d",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_d14f76aa6740801d",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_d2045b7890a80e19",
+      "parameter": "idp"
+    },
+    {
+      "id": "capi_d2045b7890a80e19",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_d2045b7890a80e19",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_d760b37f9c1e3d0a",
+      "parameter": "aMessage"
+    },
+    {
+      "id": "capi_d760b37f9c1e3d0a",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_dd0247853a9ed5b4",
+      "parameter": "arg1"
+    },
+    {
+      "id": "capi_ddb1e0d510fe79c9",
+      "parameter": "name"
+    },
+    {
+      "id": "capi_ddb1e0d510fe79c9",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_ddd257379617587d",
+      "parameter": "fillmode"
+    },
+    {
+      "id": "capi_e012504a5eed87b3",
+      "parameter": "aMessage"
+    },
+    {
+      "id": "capi_e012504a5eed87b3",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_e09d422fd0a1f36f",
+      "parameter": "aDefaultHexRGB"
+    },
+    {
+      "id": "capi_e09d422fd0a1f36f",
+      "parameter": "aDefaultRGB"
+    },
+    {
+      "id": "capi_e09d422fd0a1f36f",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_e20e409a0e200ba2",
+      "parameter": "aDefaultPathAndOrFile"
+    },
+    {
+      "id": "capi_e20e409a0e200ba2",
+      "parameter": "aFilterPatterns"
+    },
+    {
+      "id": "capi_e20e409a0e200ba2",
+      "parameter": "aNumOfFilterPatterns"
+    },
+    {
+      "id": "capi_e20e409a0e200ba2",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_e8141bdc3075ef89",
+      "parameter": "countp"
+    },
+    {
+      "id": "capi_e8141bdc3075ef89",
+      "parameter": "ip"
+    },
+    {
+      "id": "capi_e8141bdc3075ef89",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_e8141bdc3075ef89",
+      "parameter": "startp"
+    },
+    {
+      "id": "capi_e8141bdc3075ef89",
+      "parameter": "stridep"
+    },
+    {
+      "id": "capi_e8141bdc3075ef89",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_eaea77c5039271de",
+      "parameter": "arg1"
+    },
+    {
+      "id": "capi_ed6b17b4bb4922af",
+      "parameter": "dimidsp"
+    },
+    {
+      "id": "capi_ed6b17b4bb4922af",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_ed6b17b4bb4922af",
+      "parameter": "varid"
+    },
+    {
+      "id": "capi_f5ec86f33f5034dc",
+      "parameter": "aDialogType"
+    },
+    {
+      "id": "capi_f5ec86f33f5034dc",
+      "parameter": "aIconType"
+    },
+    {
+      "id": "capi_f5ec86f33f5034dc",
+      "parameter": "aMessage"
+    },
+    {
+      "id": "capi_f5ec86f33f5034dc",
+      "parameter": "aTitle"
+    },
+    {
+      "id": "capi_f638c16274b8b2ca",
+      "parameter": "num"
+    },
+    {
+      "id": "capi_f638c16274b8b2ca",
+      "parameter": "reqs"
+    },
+    {
+      "id": "capi_fbb74916c051a8c7",
+      "parameter": "ncid"
+    },
+    {
+      "id": "capi_fbb74916c051a8c7",
+      "parameter": "op"
+    },
+    {
+      "id": "capi_fbb74916c051a8c7",
+      "parameter": "varid"
+    }
+  ],
+  "untranslated": []
+}

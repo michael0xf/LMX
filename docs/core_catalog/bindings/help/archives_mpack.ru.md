@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_fc6b05a21c9a44cf"></a>
 ## `mpack_assert_fail`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `message` | `const char *` | Параметр исходного C-объявления. |
+| `message` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 void mpack_assert_fail ( const char * message )
@@ -27,10 +29,10 @@ void mpack_assert_fail ( const char * message )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_assert_fail`](../document.lm2#L2535):**
 
 ```lm2
-document\binary\mpack\mpack_assert_fail(message := input_message)
+document\binary\mpack\mpack_assert_fail(input_message)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -43,9 +45,9 @@ document\binary\mpack\mpack_assert_fail(message := input_message)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `message` | `const char *` | Параметр исходного C-объявления. |
+| `message` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 void mpack_break_hit ( const char * message )
@@ -57,10 +59,10 @@ MPACK_CUSTOM_BREAK доступен для определения отдельн
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_break_hit`](../document.lm2#L2542):**
 
 ```lm2
-document\binary\mpack\mpack_break_hit(message := input_message)
+document\binary\mpack\mpack_break_hit(input_message)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -73,12 +75,12 @@ document\binary\mpack\mpack_break_hit(message := input_message)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 void mpack_break_hit_format ( const char * format , ... )
@@ -86,7 +88,7 @@ void mpack_break_hit_format ( const char * format , ... )
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `mpack_break_hit_format`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [mpack-platform.h:1701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1701)
 
@@ -98,9 +100,9 @@ void mpack_break_hit_format ( const char * format , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `struct mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
 
 ```c
 void mpack_build_array ( struct mpack_writer_t * writer )
@@ -120,10 +122,10 @@ void mpack_build_array ( struct mpack_writer_t * writer )
 см.: mpack_start_array(), если вы уже знаете размер array.
 подробности реализации см. в mpack_build_map().
 
-**Форма вызова:**
+**Форма вызова [`mpack_build_array`](../document.lm2#L2653):**
 
 ```lm2
-document\binary\mpack\mpack_build_array(writer := input_writer)
+document\binary\mpack\mpack_build_array(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -136,9 +138,9 @@ document\binary\mpack\mpack_build_array(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `struct mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
 
 ```c
 void mpack_build_map ( struct mpack_writer_t * writer )
@@ -166,10 +168,10 @@ void mpack_build_map ( struct mpack_writer_t * writer )
 см.: mpack_complete_map(), чтобы завершить эту карту.
 см.: mpack_start_map(), если вы уже знаете размер карты.
 
-**Форма вызова:**
+**Форма вызова [`mpack_build_map`](../document.lm2#L2659):**
 
 ```lm2
-document\binary\mpack\mpack_build_map(writer := input_writer)
+document\binary\mpack\mpack_build_map(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -182,9 +184,9 @@ document\binary\mpack\mpack_build_map(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_builder_compound_pop ( mpack_writer_t * writer )
@@ -192,10 +194,10 @@ MPACK_INLINE void mpack_builder_compound_pop ( mpack_writer_t * writer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_builder_compound_pop`](../document.lm2#L6513):**
 
 ```lm2
-document\binary\mpack\mpack_builder_compound_pop(writer := input_writer)
+document\binary\mpack\mpack_builder_compound_pop(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,9 +212,9 @@ document\binary\mpack\mpack_builder_compound_pop(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_builder_compound_push ( mpack_writer_t * writer )
@@ -220,10 +222,10 @@ MPACK_INLINE void mpack_builder_compound_push ( mpack_writer_t * writer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_builder_compound_push`](../document.lm2#L6518):**
 
 ```lm2
-document\binary\mpack\mpack_builder_compound_push(writer := input_writer)
+document\binary\mpack\mpack_builder_compound_push(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,9 +240,9 @@ document\binary\mpack\mpack_builder_compound_push(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `struct mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
 
 ```c
 void mpack_complete_array ( struct mpack_writer_t * writer )
@@ -252,10 +254,10 @@ void mpack_complete_array ( struct mpack_writer_t * writer )
 
 см.: mpack_build_array()
 
-**Форма вызова:**
+**Форма вызова [`mpack_complete_array`](../document.lm2#L2665):**
 
 ```lm2
-document\binary\mpack\mpack_complete_array(writer := input_writer)
+document\binary\mpack\mpack_complete_array(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,9 +270,9 @@ document\binary\mpack\mpack_complete_array(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `struct mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
 
 ```c
 void mpack_complete_map ( struct mpack_writer_t * writer )
@@ -282,10 +284,10 @@ void mpack_complete_map ( struct mpack_writer_t * writer )
 
 см.: mpack_build_map()
 
-**Форма вызова:**
+**Форма вызова [`mpack_complete_map`](../document.lm2#L2671):**
 
 ```lm2
-document\binary\mpack\mpack_complete_map(writer := input_writer)
+document\binary\mpack\mpack_complete_map(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,9 +300,9 @@ document\binary\mpack\mpack_complete_map(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 void mpack_discard ( mpack_reader_t * reader )
@@ -310,10 +312,10 @@ void mpack_discard ( mpack_reader_t * reader )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_discard`](../document.lm2#L6215):**
 
 ```lm2
-document\binary\mpack\mpack_discard(reader := input_reader)
+document\binary\mpack\mpack_discard(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -326,9 +328,9 @@ document\binary\mpack\mpack_discard(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_array ( mpack_reader_t * reader )
@@ -340,10 +342,10 @@ MPACK_INLINE void mpack_done_array ( mpack_reader_t * reader )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_done_array`](../document.lm2#L6221):**
 
 ```lm2
-document\binary\mpack\mpack_done_array(reader := input_reader)
+document\binary\mpack\mpack_done_array(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,9 +358,9 @@ document\binary\mpack\mpack_done_array(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_bin ( mpack_reader_t * reader )
@@ -372,10 +374,10 @@ mpack_done_bin(mpack_reader_t* читатель)
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_done_bin`](../document.lm2#L6227):**
 
 ```lm2
-document\binary\mpack\mpack_done_bin(reader := input_reader)
+document\binary\mpack\mpack_done_bin(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -388,9 +390,9 @@ document\binary\mpack\mpack_done_bin(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_ext ( mpack_reader_t * reader )
@@ -406,10 +408,10 @@ mpack_done_ext(mpack_reader_t* читатель)
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_done_ext`](../document.lm2#L6233):**
 
 ```lm2
-document\binary\mpack\mpack_done_ext(reader := input_reader)
+document\binary\mpack\mpack_done_ext(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,9 +424,9 @@ document\binary\mpack\mpack_done_ext(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_map ( mpack_reader_t * reader )
@@ -438,10 +440,10 @@ mpack_done_map(mpack_reader_t* читатель)
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_done_map`](../document.lm2#L6239):**
 
 ```lm2
-document\binary\mpack\mpack_done_map(reader := input_reader)
+document\binary\mpack\mpack_done_map(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,9 +456,9 @@ document\binary\mpack\mpack_done_map(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_str ( mpack_reader_t * reader )
@@ -470,10 +472,10 @@ mpack_done_str(mpack_reader_t* читатель)
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_done_str`](../document.lm2#L6245):**
 
 ```lm2
-document\binary\mpack\mpack_done_str(reader := input_reader)
+document\binary\mpack\mpack_done_str(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,10 +488,10 @@ document\binary\mpack\mpack_done_str(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
@@ -501,10 +503,10 @@ void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_done_type`](../document.lm2#L4130):**
 
 ```lm2
-document\binary\mpack\mpack_done_type(reader := input_reader; type := input_type)
+document\binary\mpack\mpack_done_type(input_reader input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -517,9 +519,9 @@ document\binary\mpack\mpack_done_type(reader := input_reader; type := input_type
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 const char * mpack_error_to_string ( mpack_error_t error )
@@ -529,10 +531,10 @@ const char * mpack_error_to_string ( mpack_error_t error )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_error_to_string`](../document.lm2#L2682):**
 
 ```lm2
-document\binary\mpack\mpack_error_to_string(error := input_error)
+document\binary\mpack\mpack_error_to_string(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -545,9 +547,9 @@ document\binary\mpack\mpack_error_to_string(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint32_t mpack_expect_array ( mpack_reader_t * reader )
@@ -562,10 +564,10 @@ mpack_done_array() должен быть вызван после того, ка�
 
 предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого array вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее array из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_array_max() с безопасным максимальным размером.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_array`](../document.lm2#L6083):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array(reader := input_reader)
+document\binary\mpack\mpack_expect_array(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,13 +580,13 @@ document\binary\mpack\mpack_expect_array(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `element_size` | `size_t` | Параметр исходного C-объявления. |
-| `max_count` | `uint32_t` | Параметр исходного C-объявления. |
-| `out_count` | `uint32_t *` | Параметр исходного C-объявления. |
-| `allow_nil` | `bool` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `element_size` | `size_t` | — |
+| `max_count` | `c.uint32_t` | — |
+| `out_count` | `@c.uint32_t` | — |
+| `allow_nil` | `c.bool` | — |
 
 ```c
 void * mpack_expect_array_alloc_impl ( mpack_reader_t * reader , size_t element_size , uint32_t max_count , uint32_t * out_count , bool allow_nil )
@@ -592,10 +594,10 @@ void * mpack_expect_array_alloc_impl ( mpack_reader_t * reader , size_t element_
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_array_alloc_impl`](../document.lm2#L4882):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_alloc_impl(reader := input_reader; element_size := input_element_size; max_count := input_max_count; out_count := input_out_count; allow_nil := input_allow_nil)
+document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,10 +612,10 @@ document\binary\mpack\mpack_expect_array_alloc_impl(reader := input_reader; elem
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_expect_array_match ( mpack_reader_t * reader , uint32_t count )
@@ -628,10 +630,10 @@ mpack_error_type, если значение не является array или �
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_array_match`](../document.lm2#L4170):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_match(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_expect_array_match(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,10 +646,10 @@ document\binary\mpack\mpack_expect_array_match(reader := input_reader; count := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_count` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_array_max ( mpack_reader_t * reader , uint32_t max_count )
@@ -664,10 +666,10 @@ mpack_error_type, если значение не является array или �
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_array_max`](../document.lm2#L4204):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_max(reader := input_reader; max_count := input_max_count)
+document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -680,11 +682,11 @@ document\binary\mpack\mpack_expect_array_max(reader := input_reader; max_count :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_count` | `uint32_t` | Параметр исходного C-объявления. |
-| `count` | `uint32_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_count` | `c.uint32_t` | — |
+| `count` | `@c.uint32_t` | — |
 
 ```c
 bool mpack_expect_array_max_or_nil ( mpack_reader_t * reader , uint32_t max_count , uint32_t * count )
@@ -698,10 +700,10 @@ mpack_error_type, если значение не равно нулю или arra
 
 **Результат:** `true`, если array прочитан успешно; `false`, если было прочитано ноль или произошла ошибка.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_array_max_or_nil`](../document.lm2#L4297):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_max_or_nil(reader := input_reader; max_count := input_max_count; count := input_count)
+document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -714,10 +716,10 @@ document\binary\mpack\mpack_expect_array_max_or_nil(reader := input_reader; max_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `@c.uint32_t` | — |
 
 ```c
 bool mpack_expect_array_or_nil ( mpack_reader_t * reader , uint32_t * count )
@@ -733,10 +735,10 @@ mpack_error_type, если значение не равно нулю или arra
 
 предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого array вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее array из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_array_max_or_nil() с безопасным максимальным размером.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_array_or_nil`](../document.lm2#L4555):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_or_nil(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,11 +751,11 @@ document\binary\mpack\mpack_expect_array_or_nil(reader := input_reader; count :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_count` | `uint32_t` | Параметр исходного C-объявления. |
-| `max_count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_count` | `c.uint32_t` | — |
+| `max_count` | `c.uint32_t` | — |
 
 ```c
 uint32_t mpack_expect_array_range ( mpack_reader_t * reader , uint32_t min_count , uint32_t max_count )
@@ -770,10 +772,10 @@ mpack_error_type, если значение не является array или �
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_array_range`](../document.lm2#L4258):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_range(reader := input_reader; min_count := input_min_count; max_count := input_max_count)
+document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,9 +788,9 @@ document\binary\mpack\mpack_expect_array_range(reader := input_reader; min_count
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint32_t mpack_expect_bin ( mpack_reader_t * reader )
@@ -802,10 +804,10 @@ mpack_error_type возникает, если значение не являет
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_bin`](../document.lm2#L6089):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin(reader := input_reader)
+document\binary\mpack\mpack_expect_bin(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,11 +820,11 @@ document\binary\mpack\mpack_expect_bin(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `maxsize` | `size_t` | Параметр исходного C-объявления. |
-| `size` | `size_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `maxsize` | `size_t` | — |
+| `size` | `@size_t` | — |
 
 ```c
 char * mpack_expect_bin_alloc ( mpack_reader_t * reader , size_t maxsize , size_t * size )
@@ -832,10 +834,10 @@ char * mpack_expect_bin_alloc ( mpack_reader_t * reader , size_t maxsize , size_
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_bin_alloc`](../document.lm2#L4897):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_alloc(reader := input_reader; maxsize := input_maxsize; size := input_size)
+document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -848,11 +850,11 @@ document\binary\mpack\mpack_expect_bin_alloc(reader := input_reader; maxsize := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `buf` | `@char` | — |
+| `size` | `size_t` | — |
 
 ```c
 size_t mpack_expect_bin_buf ( mpack_reader_t * reader , char * buf , size_t size )
@@ -864,10 +866,10 @@ size_t mpack_expect_bin_buf ( mpack_reader_t * reader , char * buf , size_t size
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_bin_buf`](../document.lm2#L4615):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_buf(reader := input_reader; buf := input_buf; size := input_size)
+document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,10 +882,10 @@ document\binary\mpack\mpack_expect_bin_buf(reader := input_reader; buf := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `maxsize` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `maxsize` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_bin_max ( mpack_reader_t * reader , uint32_t maxsize )
@@ -897,10 +899,10 @@ mpack_error_type возникает, если значение не являет
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_bin_max`](../document.lm2#L4235):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_max(reader := input_reader; maxsize := input_maxsize)
+document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -913,10 +915,10 @@ document\binary\mpack\mpack_expect_bin_max(reader := input_reader; maxsize := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_bin_size ( mpack_reader_t * reader , uint32_t count )
@@ -930,10 +932,10 @@ mpack_error_type, если значение не является двоичны
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_bin_size`](../document.lm2#L4177):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_size(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,11 +948,11 @@ document\binary\mpack\mpack_expect_bin_size(reader := input_reader; count := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `buf` | `@char` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void mpack_expect_bin_size_buf ( mpack_reader_t * reader , char * buf , uint32_t size )
@@ -964,10 +966,10 @@ mpack_error_type , если значение не является двоичн�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_bin_size_buf`](../document.lm2#L4578):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_size_buf(reader := input_reader; buf := input_buf; size := input_size)
+document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -980,9 +982,9 @@ document\binary\mpack\mpack_expect_bin_size_buf(reader := input_reader; buf := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 bool mpack_expect_bool ( mpack_reader_t * reader )
@@ -994,10 +996,10 @@ bool mpack_expect_bool ( mpack_reader_t * reader )
 
 примечание: integer повышают mpack_error_type; значение должно быть строго boolean.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_bool`](../document.lm2#L5964):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bool(reader := input_reader)
+document\binary\mpack\mpack_expect_bool(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1010,11 +1012,11 @@ document\binary\mpack\mpack_expect_bool(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `buf` | `@char` | — |
+| `size` | `size_t` | — |
 
 ```c
 void mpack_expect_cstr ( mpack_reader_t * reader , char * buf , size_t size )
@@ -1027,10 +1029,10 @@ void mpack_expect_cstr ( mpack_reader_t * reader , char * buf , size_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_cstr`](../document.lm2#L4628):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr(reader := input_reader; buf := input_buf; size := input_size)
+document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1043,10 +1045,10 @@ document\binary\mpack\mpack_expect_cstr(reader := input_reader; buf := input_buf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `maxsize` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `maxsize` | `size_t` | — |
 
 ```c
 char * mpack_expect_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
@@ -1061,10 +1063,10 @@ mpack_error_type Если значение не является string или �
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_cstr_alloc`](../document.lm2#L4827):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr_alloc(reader := input_reader; maxsize := input_maxsize)
+document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,10 +1079,10 @@ document\binary\mpack\mpack_expect_cstr_alloc(reader := input_reader; maxsize :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_cstr_match ( mpack_reader_t * reader , const char * cstr )
@@ -1092,10 +1094,10 @@ MPACK_INLINE void mpack_expect_cstr_match ( mpack_reader_t * reader , const char
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_cstr_match`](../document.lm2#L3935):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr_match(reader := input_reader; cstr := input_cstr)
+document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1108,9 +1110,9 @@ document\binary\mpack\mpack_expect_cstr_match(reader := input_reader; cstr := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 double mpack_expect_double ( mpack_reader_t * reader )
@@ -1124,10 +1126,10 @@ mpack_error_type, если базовое значение не является
 
 Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_double`](../document.lm2#L6150):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double(reader := input_reader)
+document\binary\mpack\mpack_expect_double(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1140,11 +1142,11 @@ document\binary\mpack\mpack_expect_double(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `double` | Параметр исходного C-объявления. |
-| `max_value` | `double` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `double` | — |
+| `max_value` | `double` | — |
 
 ```c
 double mpack_expect_double_range ( mpack_reader_t * reader , double min_value , double max_value )
@@ -1158,10 +1160,10 @@ mpack_error_type, если базовое значение не является
 
 Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_double_range`](../document.lm2#L4390):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,9 +1176,9 @@ document\binary\mpack\mpack_expect_double_range(reader := input_reader; min_valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 double mpack_expect_double_strict ( mpack_reader_t * reader )
@@ -1188,10 +1190,10 @@ mpack_error_type, если базовое значение не является
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_double_strict`](../document.lm2#L6157):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double_strict(reader := input_reader)
+document\binary\mpack\mpack_expect_double_strict(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1204,10 +1206,10 @@ document\binary\mpack\mpack_expect_double_strict(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель |
-| `strings` | `const char * [ ]` | array ожидаемых string длины |
+| `reader` | `@c.mpack_reader_t` | Читатель |
+| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых string длины |
 | `count` | `size_t` | Количество string |
 
 ```c
@@ -1239,10 +1241,10 @@ fruit_t fruit = (fruit_t)mpack_expect_enum(reader, fruits, COUNT);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_enum`](../document.lm2#L4015):**
 
 ```lm2
-document\binary\mpack\mpack_expect_enum(reader := input_reader; strings := input_strings; count := input_count)
+document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1255,10 +1257,10 @@ document\binary\mpack\mpack_expect_enum(reader := input_reader; strings := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель |
-| `strings` | `const char * [ ]` | array ожидаемых string длины |
+| `reader` | `@c.mpack_reader_t` | Читатель |
+| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых string длины |
 | `count` | `size_t` | Количество string |
 
 ```c
@@ -1290,10 +1292,10 @@ fruit_t fruit = (fruit_t)mpack_expect_enum_optional(reader, fruits, COUNT);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_enum_optional`](../document.lm2#L4025):**
 
 ```lm2
-document\binary\mpack\mpack_expect_enum_optional(reader := input_reader; strings := input_strings; count := input_count)
+document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,10 +1308,10 @@ document\binary\mpack\mpack_expect_enum_optional(reader := input_reader; strings
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `type` | `int8_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `type` | `@c.int8_t` | — |
 
 ```c
 uint32_t mpack_expect_ext ( mpack_reader_t * reader , int8_t * type )
@@ -1331,10 +1333,10 @@ mpack_error_type ). Возникает, если значение не явля�
 
 предупреждение: будьте осторожны при использовании зарезервированных type. В будущем они могут перестать быть type ext, а ранее допустимые данные, содержащие зарезервированные type, могут стать недействительными в будущем.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_ext`](../document.lm2#L4475):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext(reader := input_reader; type := input_type)
+document\binary\mpack\mpack_expect_ext(input_reader input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1347,12 +1349,12 @@ document\binary\mpack\mpack_expect_ext(reader := input_reader; type := input_typ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `type` | `int8_t *` | Параметр исходного C-объявления. |
-| `maxsize` | `size_t` | Параметр исходного C-объявления. |
-| `size` | `size_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `type` | `@c.int8_t` | — |
+| `maxsize` | `size_t` | — |
+| `size` | `@size_t` | — |
 
 ```c
 char * mpack_expect_ext_alloc ( mpack_reader_t * reader , int8_t * type , size_t maxsize , size_t * size )
@@ -1374,10 +1376,10 @@ type будет определяемым пользователем type в ди
 
 см.: mpack_expect_ext()
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_ext_alloc`](../document.lm2#L4540):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_alloc(reader := input_reader; type := input_type; maxsize := input_maxsize; size := input_size)
+document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1390,12 +1392,12 @@ document\binary\mpack\mpack_expect_ext_alloc(reader := input_reader; type := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `type` | `int8_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `type` | `@c.int8_t` | — |
+| `buf` | `@char` | — |
+| `size` | `size_t` | — |
 
 ```c
 size_t mpack_expect_ext_buf ( mpack_reader_t * reader , int8_t * type , char * buf , size_t size )
@@ -1417,10 +1419,10 @@ type будет определяемым пользователем type в ди
 
 см.: mpack_expect_ext()
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_ext_buf`](../document.lm2#L4522):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_buf(reader := input_reader; type := input_type; buf := input_buf; size := input_size)
+document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1433,11 +1435,11 @@ document\binary\mpack\mpack_expect_ext_buf(reader := input_reader; type := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `type` | `int8_t *` | Параметр исходного C-объявления. |
-| `maxsize` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `type` | `@c.int8_t` | — |
+| `maxsize` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_ext_max ( mpack_reader_t * reader , int8_t * type , uint32_t maxsize )
@@ -1461,10 +1463,10 @@ type будет определяемым пользователем type в ди
 
 см.: mpack_expect_ext()
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_ext_max`](../document.lm2#L4505):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_max(reader := input_reader; type := input_type; maxsize := input_maxsize)
+document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1477,11 +1479,11 @@ document\binary\mpack\mpack_expect_ext_max(reader := input_reader; type := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `type` | `int8_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `type` | `@c.int8_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_ext_size ( mpack_reader_t * reader , int8_t * type , uint32_t count )
@@ -1505,10 +1507,10 @@ type будет определяемым пользователем type в ди
 
 см.: mpack_expect_ext()
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_ext_size`](../document.lm2#L4490):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_size(reader := input_reader; type := input_type; count := input_count)
+document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1521,9 +1523,9 @@ document\binary\mpack\mpack_expect_ext_size(reader := input_reader; type := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 void mpack_expect_false ( mpack_reader_t * reader )
@@ -1533,10 +1535,10 @@ void mpack_expect_false ( mpack_reader_t * reader )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_false`](../document.lm2#L6251):**
 
 ```lm2
-document\binary\mpack\mpack_expect_false(reader := input_reader)
+document\binary\mpack\mpack_expect_false(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1549,9 +1551,9 @@ document\binary\mpack\mpack_expect_false(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 float mpack_expect_float ( mpack_reader_t * reader )
@@ -1565,10 +1567,10 @@ mpack_error_type, если базовое значение не является
 
 Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_float`](../document.lm2#L6168):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float(reader := input_reader)
+document\binary\mpack\mpack_expect_float(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1581,11 +1583,11 @@ document\binary\mpack\mpack_expect_float(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `float` | Параметр исходного C-объявления. |
-| `max_value` | `float` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `float` | — |
+| `max_value` | `float` | — |
 
 ```c
 float mpack_expect_float_range ( mpack_reader_t * reader , float min_value , float max_value )
@@ -1599,10 +1601,10 @@ mpack_error_type, если базовое значение не является
 
 Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_float_range`](../document.lm2#L4406):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1615,9 +1617,9 @@ document\binary\mpack\mpack_expect_float_range(reader := input_reader; min_value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 float mpack_expect_float_strict ( mpack_reader_t * reader )
@@ -1629,10 +1631,10 @@ mpack_error_type, если базовое значение не float.
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_float_strict`](../document.lm2#L6175):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float_strict(reader := input_reader)
+document\binary\mpack\mpack_expect_float_strict(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1645,9 +1647,9 @@ document\binary\mpack\mpack_expect_float_strict(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 int16_t mpack_expect_i16 ( mpack_reader_t * reader )
@@ -1661,10 +1663,10 @@ int16_t mpack_expect_i16 ( mpack_reader_t * reader )
 
 **Native result:** `int16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i16`](../document.lm2#L5974):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16(reader := input_reader)
+document\binary\mpack\mpack_expect_i16(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1677,10 +1679,10 @@ document\binary\mpack\mpack_expect_i16(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `int16_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `c.int16_t` | — |
 
 ```c
 MPACK_INLINE int16_t mpack_expect_i16_max ( mpack_reader_t * reader , int16_t max_value )
@@ -1694,10 +1696,10 @@ MPACK_INLINE int16_t mpack_expect_i16_max ( mpack_reader_t * reader , int16_t ma
 
 **Native result:** `int16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i16_max`](../document.lm2#L3783):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1710,11 +1712,11 @@ document\binary\mpack\mpack_expect_i16_max(reader := input_reader; max_value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `int16_t` | Параметр исходного C-объявления. |
-| `max_value` | `int16_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `c.int16_t` | — |
+| `max_value` | `c.int16_t` | — |
 
 ```c
 int16_t mpack_expect_i16_range ( mpack_reader_t * reader , int16_t min_value , int16_t max_value )
@@ -1728,10 +1730,10 @@ int16_t mpack_expect_i16_range ( mpack_reader_t * reader , int16_t min_value , i
 
 **Native result:** `int16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i16_range`](../document.lm2#L3798):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1744,9 +1746,9 @@ document\binary\mpack\mpack_expect_i16_range(reader := input_reader; min_value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 int32_t mpack_expect_i32 ( mpack_reader_t * reader )
@@ -1760,10 +1762,10 @@ int32_t mpack_expect_i32 ( mpack_reader_t * reader )
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i32`](../document.lm2#L5984):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32(reader := input_reader)
+document\binary\mpack\mpack_expect_i32(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1776,10 +1778,10 @@ document\binary\mpack\mpack_expect_i32(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `int32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `c.int32_t` | — |
 
 ```c
 MPACK_INLINE int32_t mpack_expect_i32_max ( mpack_reader_t * reader , int32_t max_value )
@@ -1793,10 +1795,10 @@ MPACK_INLINE int32_t mpack_expect_i32_max ( mpack_reader_t * reader , int32_t ma
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i32_max`](../document.lm2#L3811):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1809,11 +1811,11 @@ document\binary\mpack\mpack_expect_i32_max(reader := input_reader; max_value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `int32_t` | Параметр исходного C-объявления. |
-| `max_value` | `int32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `c.int32_t` | — |
+| `max_value` | `c.int32_t` | — |
 
 ```c
 int32_t mpack_expect_i32_range ( mpack_reader_t * reader , int32_t min_value , int32_t max_value )
@@ -1827,10 +1829,10 @@ int32_t mpack_expect_i32_range ( mpack_reader_t * reader , int32_t min_value , i
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i32_range`](../document.lm2#L3826):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1843,9 +1845,9 @@ document\binary\mpack\mpack_expect_i32_range(reader := input_reader; min_value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 int64_t mpack_expect_i64 ( mpack_reader_t * reader )
@@ -1859,10 +1861,10 @@ int64_t mpack_expect_i64 ( mpack_reader_t * reader )
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i64`](../document.lm2#L5994):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64(reader := input_reader)
+document\binary\mpack\mpack_expect_i64(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1875,10 +1877,10 @@ document\binary\mpack\mpack_expect_i64(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `int64_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `c.int64_t` | — |
 
 ```c
 MPACK_INLINE int64_t mpack_expect_i64_max ( mpack_reader_t * reader , int64_t max_value )
@@ -1892,10 +1894,10 @@ MPACK_INLINE int64_t mpack_expect_i64_max ( mpack_reader_t * reader , int64_t ma
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i64_max`](../document.lm2#L3839):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1908,11 +1910,11 @@ document\binary\mpack\mpack_expect_i64_max(reader := input_reader; max_value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `int64_t` | Параметр исходного C-объявления. |
-| `max_value` | `int64_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `c.int64_t` | — |
+| `max_value` | `c.int64_t` | — |
 
 ```c
 int64_t mpack_expect_i64_range ( mpack_reader_t * reader , int64_t min_value , int64_t max_value )
@@ -1926,10 +1928,10 @@ int64_t mpack_expect_i64_range ( mpack_reader_t * reader , int64_t min_value , i
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i64_range`](../document.lm2#L3865):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1942,9 +1944,9 @@ document\binary\mpack\mpack_expect_i64_range(reader := input_reader; min_value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 int8_t mpack_expect_i8 ( mpack_reader_t * reader )
@@ -1958,10 +1960,10 @@ int8_t mpack_expect_i8 ( mpack_reader_t * reader )
 
 **Native result:** `int8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i8`](../document.lm2#L6010):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8(reader := input_reader)
+document\binary\mpack\mpack_expect_i8(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1974,10 +1976,10 @@ document\binary\mpack\mpack_expect_i8(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `int8_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `c.int8_t` | — |
 
 ```c
 MPACK_INLINE int8_t mpack_expect_i8_max ( mpack_reader_t * reader , int8_t max_value )
@@ -1991,10 +1993,10 @@ MPACK_INLINE int8_t mpack_expect_i8_max ( mpack_reader_t * reader , int8_t max_v
 
 **Native result:** `int8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i8_max`](../document.lm2#L3878):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2007,11 +2009,11 @@ document\binary\mpack\mpack_expect_i8_max(reader := input_reader; max_value := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `int8_t` | Параметр исходного C-объявления. |
-| `max_value` | `int8_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `c.int8_t` | — |
+| `max_value` | `c.int8_t` | — |
 
 ```c
 int8_t mpack_expect_i8_range ( mpack_reader_t * reader , int8_t min_value , int8_t max_value )
@@ -2025,10 +2027,10 @@ int8_t mpack_expect_i8_range ( mpack_reader_t * reader , int8_t min_value , int8
 
 **Native result:** `int8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_i8_range`](../document.lm2#L3893):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2041,9 +2043,9 @@ document\binary\mpack\mpack_expect_i8_range(reader := input_reader; min_value :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE int mpack_expect_int ( mpack_reader_t * reader )
@@ -2057,10 +2059,10 @@ MPACK_INLINE int mpack_expect_int ( mpack_reader_t * reader )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_int`](../document.lm2#L6185):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int(reader := input_reader)
+document\binary\mpack\mpack_expect_int(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2073,10 +2075,10 @@ document\binary\mpack\mpack_expect_int(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `value` | `int64_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `value` | `c.int64_t` | — |
 
 ```c
 void mpack_expect_int_match ( mpack_reader_t * reader , int64_t value )
@@ -2088,10 +2090,10 @@ mpack_error_type возникает, если значение не может �
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_int_match`](../document.lm2#L3850):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_match(reader := input_reader; value := input_value)
+document\binary\mpack\mpack_expect_int_match(input_reader input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2104,10 +2106,10 @@ document\binary\mpack\mpack_expect_int_match(reader := input_reader; value := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `int` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `int` | — |
 
 ```c
 MPACK_INLINE int mpack_expect_int_max ( mpack_reader_t * reader , int max_value )
@@ -2121,10 +2123,10 @@ MPACK_INLINE int mpack_expect_int_max ( mpack_reader_t * reader , int max_value 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_int_max`](../document.lm2#L4419):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2137,11 +2139,11 @@ document\binary\mpack\mpack_expect_int_max(reader := input_reader; max_value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `int` | Параметр исходного C-объявления. |
-| `max_value` | `int` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `int` | — |
+| `max_value` | `int` | — |
 
 ```c
 MPACK_INLINE int mpack_expect_int_range ( mpack_reader_t * reader , int min_value , int max_value )
@@ -2155,10 +2157,10 @@ MPACK_INLINE int mpack_expect_int_range ( mpack_reader_t * reader , int min_valu
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_int_range`](../document.lm2#L4434):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2171,11 +2173,11 @@ document\binary\mpack\mpack_expect_int_range(reader := input_reader; min_value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель |
-| `keys` | `const char * [ ]` | array ожидаемых строковых ключей определенной длины. |
-| `found` | `bool [ ]` | array flag подсчета длины bool. |
+| `reader` | `@c.mpack_reader_t` | Читатель |
+| `keys` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых строковых ключей определенной длины. |
+| `found` | `c.lmx_archives_mpack_bool_efe5c426d6` | array flag подсчета длины bool. |
 | `count` | `size_t` | Количество значений в ключах и найденных array |
 
 ```c
@@ -2196,10 +2198,10 @@ size_t mpack_expect_key_cstr ( mpack_reader_t * reader , const char * keys [ ] ,
 
 см.: `docs`/expect.md
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_key_cstr`](../document.lm2#L3999):**
 
 ```lm2
-document\binary\mpack\mpack_expect_key_cstr(reader := input_reader; keys := input_keys; found := input_found; count := input_count)
+document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2212,10 +2214,10 @@ document\binary\mpack\mpack_expect_key_cstr(reader := input_reader; keys := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель |
-| `found` | `bool [ ]` | array flag подсчета длины bool. |
+| `reader` | `@c.mpack_reader_t` | Читатель |
+| `found` | `c.lmx_archives_mpack_bool_efe5c426d6` | array flag подсчета длины bool. |
 | `count` | `size_t` | Количество значений в найденном array и на одно больше, чем максимально допустимый ключ. |
 
 ```c
@@ -2234,10 +2236,10 @@ size_t mpack_expect_key_uint ( mpack_reader_t * reader , bool found [ ] , size_t
 
 см.: `docs`/expect.md
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_key_uint`](../document.lm2#L3909):**
 
 ```lm2
-document\binary\mpack\mpack_expect_key_uint(reader := input_reader; found := input_found; count := input_count)
+document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2250,9 +2252,9 @@ document\binary\mpack\mpack_expect_key_uint(reader := input_reader; found := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint32_t mpack_expect_map ( mpack_reader_t * reader )
@@ -2272,10 +2274,10 @@ type соединений
 
 предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого карты вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее карту из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_map_max() с безопасным максимальным размером.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_map`](../document.lm2#L6095):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map(reader := input_reader)
+document\binary\mpack\mpack_expect_map(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2288,10 +2290,10 @@ document\binary\mpack\mpack_expect_map(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_expect_map_match ( mpack_reader_t * reader , uint32_t count )
@@ -2307,10 +2309,10 @@ mpack_error_type, если значение не является картой �
 
 Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_map_match`](../document.lm2#L4184):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_match(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_expect_map_match(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2323,10 +2325,10 @@ document\binary\mpack\mpack_expect_map_match(reader := input_reader; count := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_count` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_map_max ( mpack_reader_t * reader , uint32_t max_count )
@@ -2344,10 +2346,10 @@ mpack_error_type, если значение не является картой �
 
 Ноль возвращается в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_map_max`](../document.lm2#L4211):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_max(reader := input_reader; max_count := input_max_count)
+document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2360,11 +2362,11 @@ document\binary\mpack\mpack_expect_map_max(reader := input_reader; max_count := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_count` | `uint32_t` | Параметр исходного C-объявления. |
-| `count` | `uint32_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_count` | `c.uint32_t` | — |
+| `count` | `@c.uint32_t` | — |
 
 ```c
 bool mpack_expect_map_max_or_nil ( mpack_reader_t * reader , uint32_t max_count , uint32_t * count )
@@ -2380,10 +2382,10 @@ mpack_error_type, если значение не равно нулю или ка
 
 Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него. Рассмотрите возможность использования mpack_expect_key_cstr() или mpack_expect_key_uint() для включения ключа; примеры см. в `docs`/expect.md.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_map_max_or_nil`](../document.lm2#L4307):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_max_or_nil(reader := input_reader; max_count := input_max_count; count := input_count)
+document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2396,10 +2398,10 @@ document\binary\mpack\mpack_expect_map_max_or_nil(reader := input_reader; max_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `@c.uint32_t` | — |
 
 ```c
 bool mpack_expect_map_or_nil ( mpack_reader_t * reader , uint32_t * count )
@@ -2417,10 +2419,10 @@ mpack_error_type, если значение не равно нулю или ка
 
 предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого карты вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее карту из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_map_max_or_nil() с безопасным максимальным размером.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_map_or_nil`](../document.lm2#L4564):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_or_nil(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2433,11 +2435,11 @@ document\binary\mpack\mpack_expect_map_or_nil(reader := input_reader; count := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_count` | `uint32_t` | Параметр исходного C-объявления. |
-| `max_count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_count` | `c.uint32_t` | — |
+| `max_count` | `c.uint32_t` | — |
 
 ```c
 uint32_t mpack_expect_map_range ( mpack_reader_t * reader , uint32_t min_count , uint32_t max_count )
@@ -2455,10 +2457,10 @@ mpack_error_type, если значение не является картой �
 
 min_count  возвращается в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_map_range`](../document.lm2#L4266):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_range(reader := input_reader; min_count := input_min_count; max_count := input_max_count)
+document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2471,9 +2473,9 @@ document\binary\mpack\mpack_expect_map_range(reader := input_reader; min_count :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 void mpack_expect_nil ( mpack_reader_t * reader )
@@ -2485,10 +2487,10 @@ void mpack_expect_nil ( mpack_reader_t * reader )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_nil`](../document.lm2#L6257):**
 
 ```lm2
-document\binary\mpack\mpack_expect_nil(reader := input_reader)
+document\binary\mpack\mpack_expect_nil(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2501,9 +2503,9 @@ document\binary\mpack\mpack_expect_nil(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint64_t mpack_expect_raw_double ( mpack_reader_t * reader )
@@ -2515,10 +2517,10 @@ mpack_error_type, если базовое значение не double.
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_raw_double`](../document.lm2#L6123):**
 
 ```lm2
-document\binary\mpack\mpack_expect_raw_double(reader := input_reader)
+document\binary\mpack\mpack_expect_raw_double(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2531,9 +2533,9 @@ document\binary\mpack\mpack_expect_raw_double(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint32_t mpack_expect_raw_float ( mpack_reader_t * reader )
@@ -2545,10 +2547,10 @@ mpack_error_type, если базовое значение не float.
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_raw_float`](../document.lm2#L6101):**
 
 ```lm2
-document\binary\mpack\mpack_expect_raw_float(reader := input_reader)
+document\binary\mpack\mpack_expect_raw_float(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2561,9 +2563,9 @@ document\binary\mpack\mpack_expect_raw_float(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint32_t mpack_expect_str ( mpack_reader_t * reader )
@@ -2581,10 +2583,10 @@ function Str, Bin и Ext
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_str`](../document.lm2#L6107):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str(reader := input_reader)
+document\binary\mpack\mpack_expect_str(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2597,11 +2599,11 @@ document\binary\mpack\mpack_expect_str(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `bufsize` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `buf` | `@char` | — |
+| `bufsize` | `size_t` | — |
 
 ```c
 size_t mpack_expect_str_buf ( mpack_reader_t * reader , char * buf , size_t bufsize )
@@ -2615,10 +2617,10 @@ size_t mpack_expect_str_buf ( mpack_reader_t * reader , char * buf , size_t bufs
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_str_buf`](../document.lm2#L4593):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_buf(reader := input_reader; buf := input_buf; bufsize := input_bufsize)
+document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2631,10 +2633,10 @@ document\binary\mpack\mpack_expect_str_buf(reader := input_reader; buf := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_str_length ( mpack_reader_t * reader , uint32_t count )
@@ -2648,10 +2650,10 @@ mpack_error_type возникает, если значение не являет
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_str_length`](../document.lm2#L4192):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_length(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_expect_str_length(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2664,11 +2666,11 @@ document\binary\mpack\mpack_expect_str_length(reader := input_reader; count := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `size_t` | — |
 
 ```c
 void mpack_expect_str_match ( mpack_reader_t * reader , const char * str , size_t length )
@@ -2680,10 +2682,10 @@ void mpack_expect_str_match ( mpack_reader_t * reader , const char * str , size_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_str_match`](../document.lm2#L3981):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_match(reader := input_reader; str := input_str; length := input_length)
+document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2696,10 +2698,10 @@ document\binary\mpack\mpack_expect_str_match(reader := input_reader; str := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `maxsize` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `maxsize` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_str_max ( mpack_reader_t * reader , uint32_t maxsize )
@@ -2714,10 +2716,10 @@ mpack_error_too_big Если длина string в byte превышает зад
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_str_max`](../document.lm2#L4243):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_max(reader := input_reader; maxsize := input_maxsize)
+document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2730,10 +2732,10 @@ document\binary\mpack\mpack_expect_str_max(reader := input_reader; maxsize := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `tag` | `mpack_tag_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `tag` | `c.mpack_tag_t` | — |
 
 ```c
 void mpack_expect_tag ( mpack_reader_t * reader , mpack_tag_t tag )
@@ -2754,10 +2756,10 @@ mpack_error_type, если тег не соответствует
 см.: mpack_done_bin()
 см.: mpack_done_ext()
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_tag`](../document.lm2#L4118):**
 
 ```lm2
-document\binary\mpack\mpack_expect_tag(reader := input_reader; tag := input_tag)
+document\binary\mpack\mpack_expect_tag(input_reader input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2770,9 +2772,9 @@ document\binary\mpack\mpack_expect_tag(reader := input_reader; tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 mpack_timestamp_t mpack_expect_timestamp ( mpack_reader_t * reader )
@@ -2784,10 +2786,10 @@ mpack_timestamp_t mpack_expect_timestamp ( mpack_reader_t * reader )
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_timestamp`](../document.lm2#L6063):**
 
 ```lm2
-document\binary\mpack\mpack_expect_timestamp(reader := input_reader)
+document\binary\mpack\mpack_expect_timestamp(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2800,9 +2802,9 @@ document\binary\mpack\mpack_expect_timestamp(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 int64_t mpack_expect_timestamp_truncate ( mpack_reader_t * reader )
@@ -2814,10 +2816,10 @@ int64_t mpack_expect_timestamp_truncate ( mpack_reader_t * reader )
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_timestamp_truncate`](../document.lm2#L6000):**
 
 ```lm2
-document\binary\mpack\mpack_expect_timestamp_truncate(reader := input_reader)
+document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2830,9 +2832,9 @@ document\binary\mpack\mpack_expect_timestamp_truncate(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 void mpack_expect_true ( mpack_reader_t * reader )
@@ -2842,10 +2844,10 @@ void mpack_expect_true ( mpack_reader_t * reader )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_true`](../document.lm2#L6263):**
 
 ```lm2
-document\binary\mpack\mpack_expect_true(reader := input_reader)
+document\binary\mpack\mpack_expect_true(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2858,9 +2860,9 @@ document\binary\mpack\mpack_expect_true(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint16_t mpack_expect_u16 ( mpack_reader_t * reader )
@@ -2874,10 +2876,10 @@ uint16_t mpack_expect_u16 ( mpack_reader_t * reader )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u16`](../document.lm2#L6073):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16(reader := input_reader)
+document\binary\mpack\mpack_expect_u16(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2890,10 +2892,10 @@ document\binary\mpack\mpack_expect_u16(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `uint16_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `c.uint16_t` | — |
 
 ```c
 MPACK_INLINE uint16_t mpack_expect_u16_max ( mpack_reader_t * reader , uint16_t max_value )
@@ -2907,10 +2909,10 @@ MPACK_INLINE uint16_t mpack_expect_u16_max ( mpack_reader_t * reader , uint16_t 
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u16_max`](../document.lm2#L4143):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2923,11 +2925,11 @@ document\binary\mpack\mpack_expect_u16_max(reader := input_reader; max_value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `uint16_t` | Параметр исходного C-объявления. |
-| `max_value` | `uint16_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `c.uint16_t` | — |
+| `max_value` | `c.uint16_t` | — |
 
 ```c
 uint16_t mpack_expect_u16_range ( mpack_reader_t * reader , uint16_t min_value , uint16_t max_value )
@@ -2941,10 +2943,10 @@ uint16_t mpack_expect_u16_range ( mpack_reader_t * reader , uint16_t min_value ,
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u16_range`](../document.lm2#L4158):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2957,9 +2959,9 @@ document\binary\mpack\mpack_expect_u16_range(reader := input_reader; min_value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint32_t mpack_expect_u32 ( mpack_reader_t * reader )
@@ -2973,10 +2975,10 @@ uint32_t mpack_expect_u32 ( mpack_reader_t * reader )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u32`](../document.lm2#L6113):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32(reader := input_reader)
+document\binary\mpack\mpack_expect_u32(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2989,10 +2991,10 @@ document\binary\mpack\mpack_expect_u32(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_u32_max ( mpack_reader_t * reader , uint32_t max_value )
@@ -3006,10 +3008,10 @@ MPACK_INLINE uint32_t mpack_expect_u32_max ( mpack_reader_t * reader , uint32_t 
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u32_max`](../document.lm2#L4223):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3022,11 +3024,11 @@ document\binary\mpack\mpack_expect_u32_max(reader := input_reader; max_value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `uint32_t` | Параметр исходного C-объявления. |
-| `max_value` | `uint32_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `c.uint32_t` | — |
+| `max_value` | `c.uint32_t` | — |
 
 ```c
 uint32_t mpack_expect_u32_range ( mpack_reader_t * reader , uint32_t min_value , uint32_t max_value )
@@ -3040,10 +3042,10 @@ uint32_t mpack_expect_u32_range ( mpack_reader_t * reader , uint32_t min_value ,
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u32_range`](../document.lm2#L4280):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3056,9 +3058,9 @@ document\binary\mpack\mpack_expect_u32_range(reader := input_reader; min_value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 uint64_t mpack_expect_u64 ( mpack_reader_t * reader )
@@ -3072,10 +3074,10 @@ uint64_t mpack_expect_u64 ( mpack_reader_t * reader )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u64`](../document.lm2#L6129):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64(reader := input_reader)
+document\binary\mpack\mpack_expect_u64(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3088,10 +3090,10 @@ document\binary\mpack\mpack_expect_u64(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `uint64_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `c.uint64_t` | — |
 
 ```c
 MPACK_INLINE uint64_t mpack_expect_u64_max ( mpack_reader_t * reader , uint64_t max_value )
@@ -3105,10 +3107,10 @@ MPACK_INLINE uint64_t mpack_expect_u64_max ( mpack_reader_t * reader , uint64_t 
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u64_max`](../document.lm2#L4320):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3121,11 +3123,11 @@ document\binary\mpack\mpack_expect_u64_max(reader := input_reader; max_value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `uint64_t` | Параметр исходного C-объявления. |
-| `max_value` | `uint64_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `c.uint64_t` | — |
+| `max_value` | `c.uint64_t` | — |
 
 ```c
 uint64_t mpack_expect_u64_range ( mpack_reader_t * reader , uint64_t min_value , uint64_t max_value )
@@ -3139,10 +3141,10 @@ uint64_t mpack_expect_u64_range ( mpack_reader_t * reader , uint64_t min_value ,
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u64_range`](../document.lm2#L4346):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3155,9 +3157,9 @@ document\binary\mpack\mpack_expect_u64_range(reader := input_reader; min_value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_SILENCE_WARNINGS_BEGIN MPACK_EXTERN_C_BEGIN uint8_t mpack_expect_u8 ( mpack_reader_t * reader )
@@ -3173,10 +3175,10 @@ MPACK_SILENCE_WARNINGS_BEGIN MPACK_EXTERN_C_BEGIN uint8_t mpack_expect_u8 ( mpac
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u8`](../document.lm2#L6139):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8(reader := input_reader)
+document\binary\mpack\mpack_expect_u8(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3189,10 +3191,10 @@ document\binary\mpack\mpack_expect_u8(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `uint8_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `c.uint8_t` | — |
 
 ```c
 MPACK_INLINE uint8_t mpack_expect_u8_max ( mpack_reader_t * reader , uint8_t max_value )
@@ -3206,10 +3208,10 @@ MPACK_INLINE uint8_t mpack_expect_u8_max ( mpack_reader_t * reader , uint8_t max
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u8_max`](../document.lm2#L4359):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3222,11 +3224,11 @@ document\binary\mpack\mpack_expect_u8_max(reader := input_reader; max_value := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `uint8_t` | Параметр исходного C-объявления. |
-| `max_value` | `uint8_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `c.uint8_t` | — |
+| `max_value` | `c.uint8_t` | — |
 
 ```c
 uint8_t mpack_expect_u8_range ( mpack_reader_t * reader , uint8_t min_value , uint8_t max_value )
@@ -3240,10 +3242,10 @@ uint8_t mpack_expect_u8_range ( mpack_reader_t * reader , uint8_t min_value , ui
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_u8_range`](../document.lm2#L4374):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3256,9 +3258,9 @@ document\binary\mpack\mpack_expect_u8_range(reader := input_reader; min_value :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint ( mpack_reader_t * reader )
@@ -3272,10 +3274,10 @@ MPACK_INLINE unsigned int mpack_expect_uint ( mpack_reader_t * reader )
 
 **Native result:** `unsigned int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_uint`](../document.lm2#L6205):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint(reader := input_reader)
+document\binary\mpack\mpack_expect_uint(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3288,10 +3290,10 @@ document\binary\mpack\mpack_expect_uint(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `value` | `c.uint64_t` | — |
 
 ```c
 void mpack_expect_uint_match ( mpack_reader_t * reader , uint64_t value )
@@ -3305,10 +3307,10 @@ function сопоставления чисел
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_uint_match`](../document.lm2#L4331):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_match(reader := input_reader; value := input_value)
+document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3321,10 +3323,10 @@ document\binary\mpack\mpack_expect_uint_match(reader := input_reader; value := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `max_value` | `unsigned int` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `max_value` | `unsigned` | — |
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint_max ( mpack_reader_t * reader , unsigned int max_value )
@@ -3338,10 +3340,10 @@ MPACK_INLINE unsigned int mpack_expect_uint_max ( mpack_reader_t * reader , unsi
 
 **Native result:** `unsigned int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_uint_max`](../document.lm2#L4910):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_max(reader := input_reader; max_value := input_max_value)
+document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3354,11 +3356,11 @@ document\binary\mpack\mpack_expect_uint_max(reader := input_reader; max_value :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `min_value` | `unsigned int` | Параметр исходного C-объявления. |
-| `max_value` | `unsigned int` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `min_value` | `unsigned` | — |
+| `max_value` | `unsigned` | — |
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint_range ( mpack_reader_t * reader , unsigned int min_value , unsigned int max_value )
@@ -3372,10 +3374,10 @@ MPACK_INLINE unsigned int mpack_expect_uint_range ( mpack_reader_t * reader , un
 
 **Native result:** `unsigned int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_uint_range`](../document.lm2#L4925):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3388,11 +3390,11 @@ document\binary\mpack\mpack_expect_uint_range(reader := input_reader; min_value 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `bufsize` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `buf` | `@char` | — |
+| `bufsize` | `size_t` | — |
 
 ```c
 size_t mpack_expect_utf8 ( mpack_reader_t * reader , char * buf , size_t bufsize )
@@ -3411,10 +3413,10 @@ size_t mpack_expect_utf8 ( mpack_reader_t * reader , char * buf , size_t bufsize
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_utf8`](../document.lm2#L4601):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8(reader := input_reader; buf := input_buf; bufsize := input_bufsize)
+document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3427,11 +3429,11 @@ document\binary\mpack\mpack_expect_utf8(reader := input_reader; buf := input_buf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `buf` | `@char` | — |
+| `size` | `size_t` | — |
 
 ```c
 void mpack_expect_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t size )
@@ -3446,10 +3448,10 @@ void mpack_expect_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t size
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_utf8_cstr`](../document.lm2#L4637):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8_cstr(reader := input_reader; buf := input_buf; size := input_size)
+document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3462,10 +3464,10 @@ document\binary\mpack\mpack_expect_utf8_cstr(reader := input_reader; buf := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `maxsize` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `maxsize` | `size_t` | — |
 
 ```c
 char * mpack_expect_utf8_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
@@ -3484,10 +3486,10 @@ mpack_error_type Если значение не является string или �
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_expect_utf8_cstr_alloc`](../document.lm2#L4836):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8_cstr_alloc(reader := input_reader; maxsize := input_maxsize)
+document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3500,9 +3502,9 @@ document\binary\mpack\mpack_expect_utf8_cstr_alloc(reader := input_reader; maxsi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_array ( mpack_writer_t * writer )
@@ -3518,10 +3520,10 @@ MPACK_INLINE void mpack_finish_array ( mpack_writer_t * writer )
 
 см.: mpack_start_array()
 
-**Форма вызова:**
+**Форма вызова [`mpack_finish_array`](../document.lm2#L6524):**
 
 ```lm2
-document\binary\mpack\mpack_finish_array(writer := input_writer)
+document\binary\mpack\mpack_finish_array(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3534,9 +3536,9 @@ document\binary\mpack\mpack_finish_array(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_bin ( mpack_writer_t * writer )
@@ -3553,10 +3555,10 @@ MPACK_INLINE void mpack_finish_bin ( mpack_writer_t * writer )
 см.: mpack_start_bin()
 см.: mpack_write_bytes()
 
-**Форма вызова:**
+**Форма вызова [`mpack_finish_bin`](../document.lm2#L6530):**
 
 ```lm2
-document\binary\mpack\mpack_finish_bin(writer := input_writer)
+document\binary\mpack\mpack_finish_bin(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3569,9 +3571,9 @@ document\binary\mpack\mpack_finish_bin(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_ext ( mpack_writer_t * writer )
@@ -3590,10 +3592,10 @@ MPACK_INLINE void mpack_finish_ext ( mpack_writer_t * writer )
 см.: mpack_start_ext()
 см.: mpack_write_bytes()
 
-**Форма вызова:**
+**Форма вызова [`mpack_finish_ext`](../document.lm2#L6536):**
 
 ```lm2
-document\binary\mpack\mpack_finish_ext(writer := input_writer)
+document\binary\mpack\mpack_finish_ext(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3606,9 +3608,9 @@ document\binary\mpack\mpack_finish_ext(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_map ( mpack_writer_t * writer )
@@ -3624,10 +3626,10 @@ MPACK_INLINE void mpack_finish_map ( mpack_writer_t * writer )
 
 см.: mpack_start_map()
 
-**Форма вызова:**
+**Форма вызова [`mpack_finish_map`](../document.lm2#L6542):**
 
 ```lm2
-document\binary\mpack\mpack_finish_map(writer := input_writer)
+document\binary\mpack\mpack_finish_map(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3640,9 +3642,9 @@ document\binary\mpack\mpack_finish_map(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_str ( mpack_writer_t * writer )
@@ -3659,10 +3661,10 @@ MPACK_INLINE void mpack_finish_str ( mpack_writer_t * writer )
 см.: mpack_start_str()
 см.: mpack_write_bytes()
 
-**Форма вызова:**
+**Форма вызова [`mpack_finish_str`](../document.lm2#L6548):**
 
 ```lm2
-document\binary\mpack\mpack_finish_str(writer := input_writer)
+document\binary\mpack\mpack_finish_str(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3675,10 +3677,10 @@ document\binary\mpack\mpack_finish_str(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t type )
@@ -3692,10 +3694,10 @@ MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t typ
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_finish_type`](../document.lm2#L5516):**
 
 ```lm2
-document\binary\mpack\mpack_finish_type(writer := input_writer; type := input_type)
+document\binary\mpack\mpack_finish_type(input_writer input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3708,9 +3710,9 @@ document\binary\mpack\mpack_finish_type(writer := input_writer; type := input_ty
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE double mpack_load_double ( const char * p )
@@ -3718,10 +3720,10 @@ MPACK_INLINE double mpack_load_double ( const char * p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_double`](../document.lm2#L2625):**
 
 ```lm2
-document\binary\mpack\mpack_load_double(p := input_p)
+document\binary\mpack\mpack_load_double(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3736,9 +3738,9 @@ document\binary\mpack\mpack_load_double(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE float mpack_load_float ( const char * p )
@@ -3746,10 +3748,10 @@ MPACK_INLINE float mpack_load_float ( const char * p )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_float`](../document.lm2#L2634):**
 
 ```lm2
-document\binary\mpack\mpack_load_float(p := input_p)
+document\binary\mpack\mpack_load_float(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3764,9 +3766,9 @@ document\binary\mpack\mpack_load_float(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE int16_t mpack_load_i16 ( const char * p )
@@ -3774,10 +3776,10 @@ MPACK_INLINE int16_t mpack_load_i16 ( const char * p )
 
 **Native result:** `int16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_i16`](../document.lm2#L2551):**
 
 ```lm2
-document\binary\mpack\mpack_load_i16(p := input_p)
+document\binary\mpack\mpack_load_i16(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3792,9 +3794,9 @@ document\binary\mpack\mpack_load_i16(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE int32_t mpack_load_i32 ( const char * p )
@@ -3802,10 +3804,10 @@ MPACK_INLINE int32_t mpack_load_i32 ( const char * p )
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_i32`](../document.lm2#L2560):**
 
 ```lm2
-document\binary\mpack\mpack_load_i32(p := input_p)
+document\binary\mpack\mpack_load_i32(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3820,9 +3822,9 @@ document\binary\mpack\mpack_load_i32(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE int64_t mpack_load_i64 ( const char * p )
@@ -3830,10 +3832,10 @@ MPACK_INLINE int64_t mpack_load_i64 ( const char * p )
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_i64`](../document.lm2#L2569):**
 
 ```lm2
-document\binary\mpack\mpack_load_i64(p := input_p)
+document\binary\mpack\mpack_load_i64(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3848,9 +3850,9 @@ document\binary\mpack\mpack_load_i64(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE int8_t mpack_load_i8 ( const char * p )
@@ -3858,10 +3860,10 @@ MPACK_INLINE int8_t mpack_load_i8 ( const char * p )
 
 **Native result:** `int8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_i8`](../document.lm2#L2578):**
 
 ```lm2
-document\binary\mpack\mpack_load_i8(p := input_p)
+document\binary\mpack\mpack_load_i8(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3876,9 +3878,9 @@ document\binary\mpack\mpack_load_i8(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE uint16_t mpack_load_u16 ( const char * p )
@@ -3886,10 +3888,10 @@ MPACK_INLINE uint16_t mpack_load_u16 ( const char * p )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_u16`](../document.lm2#L2587):**
 
 ```lm2
-document\binary\mpack\mpack_load_u16(p := input_p)
+document\binary\mpack\mpack_load_u16(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3904,9 +3906,9 @@ document\binary\mpack\mpack_load_u16(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_load_u32 ( const char * p )
@@ -3914,10 +3916,10 @@ MPACK_INLINE uint32_t mpack_load_u32 ( const char * p )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_u32`](../document.lm2#L2596):**
 
 ```lm2
-document\binary\mpack\mpack_load_u32(p := input_p)
+document\binary\mpack\mpack_load_u32(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3932,9 +3934,9 @@ document\binary\mpack\mpack_load_u32(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE uint64_t mpack_load_u64 ( const char * p )
@@ -3942,10 +3944,10 @@ MPACK_INLINE uint64_t mpack_load_u64 ( const char * p )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_u64`](../document.lm2#L2605):**
 
 ```lm2
-document\binary\mpack\mpack_load_u64(p := input_p)
+document\binary\mpack\mpack_load_u64(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3960,9 +3962,9 @@ document\binary\mpack\mpack_load_u64(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE uint8_t mpack_load_u8 ( const char * p )
@@ -3974,10 +3976,10 @@ MPACK_INLINE uint8_t mpack_load_u8 ( const char * p )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_load_u8`](../document.lm2#L2616):**
 
 ```lm2
-document\binary\mpack\mpack_load_u8(p := input_p)
+document\binary\mpack\mpack_load_u8(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3990,11 +3992,11 @@ document\binary\mpack\mpack_load_u8(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const void *` | Параметр исходного C-объявления. |
-| `s2` | `const void *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
+| `s2` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
+| `n` | `size_t` | — |
 
 ```c
 int mpack_memcmp ( const void * s1 , const void * s2 , size_t n )
@@ -4007,10 +4009,10 @@ https://en.wikibooks.org/wiki/C_Programming/Strings
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_memcmp`](../document.lm2#L3284):**
 
 ```lm2
-document\binary\mpack\mpack_memcmp(s1 := input_s1; s2 := input_s2; n := input_n)
+document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4023,11 +4025,11 @@ document\binary\mpack\mpack_memcmp(s1 := input_s1; s2 := input_s2; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `void * MPACK_RESTRICT` | Параметр исходного C-объявления. |
-| `s2` | `const void * MPACK_RESTRICT` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_archives_mpack_void_MPACK_RESTRICT_c8aeac0d90` | — |
+| `s2` | `c.lmx_archives_mpack_readonly_void_MPACK_RESTRICT_c90e86bc48` | — |
+| `n` | `size_t` | — |
 
 ```c
 void * mpack_memcpy ( void * MPACK_RESTRICT s1 , const void * MPACK_RESTRICT s2 , size_t n )
@@ -4035,10 +4037,10 @@ void * mpack_memcpy ( void * MPACK_RESTRICT s1 , const void * MPACK_RESTRICT s2 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_memcpy`](../document.lm2#L3298):**
 
 ```lm2
-document\binary\mpack\mpack_memcpy(s1 := input_s1; s2 := input_s2; n := input_n)
+document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4053,11 +4055,11 @@ document\binary\mpack\mpack_memcpy(s1 := input_s1; s2 := input_s2; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `void *` | Параметр исходного C-объявления. |
-| `s2` | `const void *` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `s1` | `@` | — |
+| `s2` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
+| `n` | `size_t` | — |
 
 ```c
 void * mpack_memmove ( void * s1 , const void * s2 , size_t n )
@@ -4065,10 +4067,10 @@ void * mpack_memmove ( void * s1 , const void * s2 , size_t n )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_memmove`](../document.lm2#L3703):**
 
 ```lm2
-document\binary\mpack\mpack_memmove(s1 := input_s1; s2 := input_s2; n := input_n)
+document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4083,11 +4085,11 @@ document\binary\mpack\mpack_memmove(s1 := input_s1; s2 := input_s2; n := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `void *` | Параметр исходного C-объявления. |
-| `c` | `int` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `@` | — |
+| `c` | `int` | — |
+| `n` | `size_t` | — |
 
 ```c
 void * mpack_memset ( void * s , int c , size_t n )
@@ -4095,10 +4097,10 @@ void * mpack_memset ( void * s , int c , size_t n )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_memset`](../document.lm2#L3717):**
 
 ```lm2
-document\binary\mpack\mpack_memset(s := input_s; c := input_c; n := input_n)
+document\binary\mpack\mpack_memset(input_s input_c input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4113,10 +4115,10 @@ document\binary\mpack\mpack_memset(s := input_s; c := input_c; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
-| `data` | `mpack_node_data_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
+| `data` | `@c.mpack_node_data_t` | — |
 
 ```c
 MPACK_INLINE mpack_node_t mpack_node ( mpack_tree_t * tree , mpack_node_data_t * data )
@@ -4126,10 +4128,10 @@ MPACK_INLINE mpack_node_t mpack_node ( mpack_tree_t * tree , mpack_node_data_t *
 
 **Native result:** `mpack_node_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node`](../document.lm2#L5181):**
 
 ```lm2
-document\binary\mpack\mpack_node(tree := input_tree; data := input_data)
+document\binary\mpack\mpack_node(input_tree input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4142,10 +4144,10 @@ document\binary\mpack\mpack_node(tree := input_tree; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `index` | `size_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `index` | `size_t` | — |
 
 ```c
 mpack_node_t mpack_node_array_at ( mpack_node_t node , size_t index )
@@ -4155,10 +4157,10 @@ mpack_node_t mpack_node_array_at ( mpack_node_t node , size_t index )
 
 **Native result:** `mpack_node_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_array_at`](../document.lm2#L3601):**
 
 ```lm2
-document\binary\mpack\mpack_node_array_at(node := input_node; index := input_index)
+document\binary\mpack\mpack_node_array_at(input_node input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4171,9 +4173,9 @@ document\binary\mpack\mpack_node_array_at(node := input_node; index := input_ind
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 size_t mpack_node_array_length ( mpack_node_t node )
@@ -4183,10 +4185,10 @@ size_t mpack_node_array_length ( mpack_node_t node )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_array_length`](../document.lm2#L2952):**
 
 ```lm2
-document\binary\mpack\mpack_node_array_length(node := input_node)
+document\binary\mpack\mpack_node_array_length(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4199,9 +4201,9 @@ document\binary\mpack\mpack_node_array_length(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 const char * mpack_node_bin_data ( mpack_node_t node )
@@ -4215,10 +4217,10 @@ pointer действителен, пока действительны данны
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_bin_data`](../document.lm2#L2772):**
 
 ```lm2
-document\binary\mpack\mpack_node_bin_data(node := input_node)
+document\binary\mpack\mpack_node_bin_data(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4231,9 +4233,9 @@ document\binary\mpack\mpack_node_bin_data(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 size_t mpack_node_bin_size ( mpack_node_t node )
@@ -4247,10 +4249,10 @@ size_t mpack_node_bin_size ( mpack_node_t node )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_bin_size`](../document.lm2#L2958):**
 
 ```lm2
-document\binary\mpack\mpack_node_bin_size(node := input_node)
+document\binary\mpack\mpack_node_bin_size(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4263,9 +4265,9 @@ document\binary\mpack\mpack_node_bin_size(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 bool mpack_node_bool ( mpack_node_t node )
@@ -4275,10 +4277,10 @@ bool mpack_node_bool ( mpack_node_t node )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_bool`](../document.lm2#L2694):**
 
 ```lm2
-document\binary\mpack\mpack_node_bool(node := input_node)
+document\binary\mpack\mpack_node_bool(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4291,9 +4293,9 @@ document\binary\mpack\mpack_node_bool(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Узел string для тестирования |
+| `node` | `c.mpack_node_t` | Узел string для тестирования |
 
 ```c
 void mpack_node_check_utf8 ( mpack_node_t node )
@@ -4312,10 +4314,10 @@ Node
 см.: mpack_node_str()
 см.: mpack_node_strlen()
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_check_utf8`](../document.lm2#L2990):**
 
 ```lm2
-document\binary\mpack\mpack_node_check_utf8(node := input_node)
+document\binary\mpack\mpack_node_check_utf8(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4328,9 +4330,9 @@ document\binary\mpack\mpack_node_check_utf8(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Узел string для тестирования |
+| `node` | `c.mpack_node_t` | Узел string для тестирования |
 
 ```c
 void mpack_node_check_utf8_cstr ( mpack_node_t node )
@@ -4353,10 +4355,10 @@ mpack_error_type Если этот узел не является string, не �
 см.: mpack_node_copy_utf8_cstr()
 см.: mpack_node_utf8_cstr_alloc()
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_check_utf8_cstr`](../document.lm2#L2996):**
 
 ```lm2
-document\binary\mpack\mpack_node_check_utf8_cstr(node := input_node)
+document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4369,10 +4371,10 @@ document\binary\mpack\mpack_node_check_utf8_cstr(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `child` | `size_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `child` | `size_t` | — |
 
 ```c
 MPACK_INLINE mpack_node_data_t * mpack_node_child ( mpack_node_t node , size_t child )
@@ -4380,10 +4382,10 @@ MPACK_INLINE mpack_node_data_t * mpack_node_child ( mpack_node_t node , size_t c
 
 **Native result:** `mpack_node_data_t *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_child`](../document.lm2#L3587):**
 
 ```lm2
-document\binary\mpack\mpack_node_child(node := input_node; child := input_child)
+document\binary\mpack\mpack_node_child(input_node input_child)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4398,10 +4400,10 @@ document\binary\mpack\mpack_node_child(node := input_node; child := input_child)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Строковый узел, из которого копируются данные |
-| `buffer` | `char *` | buffer, в который можно скопировать string узла. |
+| `node` | `c.mpack_node_t` | Строковый узел, из которого копируются данные |
+| `buffer` | `@char` | buffer, в который можно скопировать string узла. |
 | `size` | `size_t` | Размер данного buffer |
 
 ```c
@@ -4416,10 +4418,10 @@ void mpack_node_copy_cstr ( mpack_node_t node , char * buffer , size_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_copy_cstr`](../document.lm2#L3566):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_cstr(node := input_node; buffer := input_buffer; size := input_size)
+document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4432,10 +4434,10 @@ document\binary\mpack\mpack_node_copy_cstr(node := input_node; buffer := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Строковый узел, из которого копируются данные |
-| `buffer` | `char *` | buffer, в который копируются byte узла. |
+| `node` | `c.mpack_node_t` | Строковый узел, из которого копируются данные |
+| `buffer` | `@char` | buffer, в который копируются byte узла. |
 | `bufsize` | `size_t` | Размер данного buffer |
 
 ```c
@@ -4448,10 +4450,10 @@ mpack_error_type Если этот узел не является type str, bin 
 
 **Результат:** Число byte в узле или ноль в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_copy_data`](../document.lm2#L3542):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_data(node := input_node; buffer := input_buffer; bufsize := input_bufsize)
+document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4464,10 +4466,10 @@ document\binary\mpack\mpack_node_copy_data(node := input_node; buffer := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Строковый узел, из которого копируются данные |
-| `buffer` | `char *` | buffer, в который копируются byte узла. |
+| `node` | `c.mpack_node_t` | Строковый узел, из которого копируются данные |
+| `buffer` | `@char` | buffer, в который копируются byte узла. |
 | `bufsize` | `size_t` | Размер данного buffer |
 
 ```c
@@ -4480,10 +4482,10 @@ mpack_error_type Если этот узел не является string mpack_e
 
 **Результат:** Число byte в узле или ноль в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_copy_utf8`](../document.lm2#L3552):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_utf8(node := input_node; buffer := input_buffer; bufsize := input_bufsize)
+document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4496,10 +4498,10 @@ document\binary\mpack\mpack_node_copy_utf8(node := input_node; buffer := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Строковый узел, из которого копируются данные |
-| `buffer` | `char *` | buffer, в который можно скопировать string узла. |
+| `node` | `c.mpack_node_t` | Строковый узел, из которого копируются данные |
+| `buffer` | `@char` | buffer, в который можно скопировать string узла. |
 | `size` | `size_t` | Размер данного buffer |
 
 ```c
@@ -4514,10 +4516,10 @@ void mpack_node_copy_utf8_cstr ( mpack_node_t node , char * buffer , size_t size
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_copy_utf8_cstr`](../document.lm2#L3575):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_utf8_cstr(node := input_node; buffer := input_buffer; size := input_size)
+document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4530,9 +4532,9 @@ document\binary\mpack\mpack_node_copy_utf8_cstr(node := input_node; buffer := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Узел, из которого можно выделить и скопировать строковые данные. |
+| `node` | `c.mpack_node_t` | Узел, из которого можно выделить и скопировать строковые данные. |
 | `maxsize` | `size_t` | Максимальный размер для выделения, включая нулевой терминатор. |
 
 ```c
@@ -4547,10 +4549,10 @@ mpack_error_type Если этот узел не является string или 
 
 **Результат:** Выделенная string или NULL в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_cstr_alloc`](../document.lm2#L3628):**
 
 ```lm2
-document\binary\mpack\mpack_node_cstr_alloc(node := input_node; maxsize := input_maxsize)
+document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4563,9 +4565,9 @@ document\binary\mpack\mpack_node_cstr_alloc(node := input_node; maxsize := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 const char * mpack_node_data ( mpack_node_t node )
@@ -4586,10 +4588,10 @@ pointer действителен, пока действительны данны
 см.: mpack_node_cstr_alloc()
 см.: mpack_node_utf8_cstr_alloc()
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_data`](../document.lm2#L2778):**
 
 ```lm2
-document\binary\mpack\mpack_node_data(node := input_node)
+document\binary\mpack\mpack_node_data(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4602,9 +4604,9 @@ document\binary\mpack\mpack_node_data(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Узел, из которого можно выделить и скопировать данные |
+| `node` | `c.mpack_node_t` | Узел, из которого можно выделить и скопировать данные |
 | `maxsize` | `size_t` | Максимальный размер для выделения |
 
 ```c
@@ -4619,10 +4621,10 @@ mpack_error_type Если этот узел не имеет type str, bin или
 
 **Результат:** Выделенные данные или NULL в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_data_alloc`](../document.lm2#L3636):**
 
 ```lm2
-document\binary\mpack\mpack_node_data_alloc(node := input_node; maxsize := input_maxsize)
+document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4635,9 +4637,9 @@ document\binary\mpack\mpack_node_data_alloc(node := input_node; maxsize := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 uint32_t mpack_node_data_len ( mpack_node_t node )
@@ -4651,10 +4653,10 @@ uint32_t mpack_node_data_len ( mpack_node_t node )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_data_len`](../document.lm2#L2845):**
 
 ```lm2
-document\binary\mpack\mpack_node_data_len(node := input_node)
+document\binary\mpack\mpack_node_data_len(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4667,9 +4669,9 @@ document\binary\mpack\mpack_node_data_len(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 double mpack_node_double ( mpack_node_t node )
@@ -4683,10 +4685,10 @@ mpack_error_type, если базовое значение не является
 
 Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_double`](../document.lm2#L2906):**
 
 ```lm2
-document\binary\mpack\mpack_node_double(node := input_node)
+document\binary\mpack\mpack_node_double(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4699,9 +4701,9 @@ document\binary\mpack\mpack_node_double(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 double mpack_node_double_strict ( mpack_node_t node )
@@ -4713,10 +4715,10 @@ mpack_error_type, если базовое значение не является
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_double_strict`](../document.lm2#L2913):**
 
 ```lm2
-document\binary\mpack\mpack_node_double_strict(node := input_node)
+document\binary\mpack\mpack_node_double_strict(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4729,10 +4731,10 @@ document\binary\mpack\mpack_node_double_strict(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Узел |
-| `strings` | `const char * [ ]` | array ожидаемых string длины |
+| `node` | `c.mpack_node_t` | Узел |
+| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых string длины |
 | `count` | `size_t` | Количество string |
 
 ```c
@@ -4760,10 +4762,10 @@ fruit_t fruit = (fruit_t)mpack_node_enum(node, fruits, COUNT);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_enum`](../document.lm2#L3427):**
 
 ```lm2
-document\binary\mpack\mpack_node_enum(node := input_node; strings := input_strings; count := input_count)
+document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4776,10 +4778,10 @@ document\binary\mpack\mpack_node_enum(node := input_node; strings := input_strin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Узел |
-| `strings` | `const char * [ ]` | array ожидаемых string длины |
+| `node` | `c.mpack_node_t` | Узел |
+| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых string длины |
 | `count` | `size_t` | Количество string |
 
 ```c
@@ -4807,10 +4809,10 @@ fruit_t fruit = (fruit_t)mpack_node_enum_optional(node, fruits, COUNT);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_enum_optional`](../document.lm2#L3437):**
 
 ```lm2
-document\binary\mpack\mpack_node_enum_optional(node := input_node; strings := input_strings; count := input_count)
+document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4823,9 +4825,9 @@ document\binary\mpack\mpack_node_enum_optional(node := input_node; strings := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_node_error ( mpack_node_t node )
@@ -4835,10 +4837,10 @@ MPACK_INLINE mpack_error_t mpack_node_error ( mpack_node_t node )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_error`](../document.lm2#L2794):**
 
 ```lm2
-document\binary\mpack\mpack_node_error(node := input_node)
+document\binary\mpack\mpack_node_error(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4851,9 +4853,9 @@ document\binary\mpack\mpack_node_error(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 int8_t mpack_node_exttype ( mpack_node_t node )
@@ -4867,10 +4869,10 @@ int8_t mpack_node_exttype ( mpack_node_t node )
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_exttype`](../document.lm2#L2755):**
 
 ```lm2
-document\binary\mpack\mpack_node_exttype(node := input_node)
+document\binary\mpack\mpack_node_exttype(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4883,9 +4885,9 @@ document\binary\mpack\mpack_node_exttype(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 void mpack_node_false ( mpack_node_t node )
@@ -4895,10 +4897,10 @@ void mpack_node_false ( mpack_node_t node )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_false`](../document.lm2#L3002):**
 
 ```lm2
-document\binary\mpack\mpack_node_false(node := input_node)
+document\binary\mpack\mpack_node_false(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4911,10 +4913,10 @@ document\binary\mpack\mpack_node_false(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
@@ -4930,10 +4932,10 @@ void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_flag_error`](../document.lm2#L3449):**
 
 ```lm2
-document\binary\mpack\mpack_node_flag_error(node := input_node; error := input_error)
+document\binary\mpack\mpack_node_flag_error(input_node input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4946,9 +4948,9 @@ document\binary\mpack\mpack_node_flag_error(node := input_node; error := input_e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 float mpack_node_float ( mpack_node_t node )
@@ -4962,10 +4964,10 @@ mpack_error_type, если базовое значение не является
 
 Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_float`](../document.lm2#L2924):**
 
 ```lm2
-document\binary\mpack\mpack_node_float(node := input_node)
+document\binary\mpack\mpack_node_float(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4978,9 +4980,9 @@ document\binary\mpack\mpack_node_float(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 float mpack_node_float_strict ( mpack_node_t node )
@@ -4992,10 +4994,10 @@ mpack_error_type, если базовое значение не float.
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_float_strict`](../document.lm2#L2931):**
 
 ```lm2
-document\binary\mpack\mpack_node_float_strict(node := input_node)
+document\binary\mpack\mpack_node_float_strict(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5008,9 +5010,9 @@ document\binary\mpack\mpack_node_float_strict(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 int16_t mpack_node_i16 ( mpack_node_t node )
@@ -5020,10 +5022,10 @@ int16_t mpack_node_i16 ( mpack_node_t node )
 
 **Native result:** `int16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_i16`](../document.lm2#L2717):**
 
 ```lm2
-document\binary\mpack\mpack_node_i16(node := input_node)
+document\binary\mpack\mpack_node_i16(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5036,9 +5038,9 @@ document\binary\mpack\mpack_node_i16(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 int32_t mpack_node_i32 ( mpack_node_t node )
@@ -5048,10 +5050,10 @@ int32_t mpack_node_i32 ( mpack_node_t node )
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_i32`](../document.lm2#L2728):**
 
 ```lm2
-document\binary\mpack\mpack_node_i32(node := input_node)
+document\binary\mpack\mpack_node_i32(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5064,9 +5066,9 @@ document\binary\mpack\mpack_node_i32(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 int64_t mpack_node_i64 ( mpack_node_t node )
@@ -5076,10 +5078,10 @@ int64_t mpack_node_i64 ( mpack_node_t node )
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_i64`](../document.lm2#L2739):**
 
 ```lm2
-document\binary\mpack\mpack_node_i64(node := input_node)
+document\binary\mpack\mpack_node_i64(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5092,9 +5094,9 @@ document\binary\mpack\mpack_node_i64(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 int8_t mpack_node_i8 ( mpack_node_t node )
@@ -5104,10 +5106,10 @@ int8_t mpack_node_i8 ( mpack_node_t node )
 
 **Native result:** `int8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_i8`](../document.lm2#L2762):**
 
 ```lm2
-document\binary\mpack\mpack_node_i8(node := input_node)
+document\binary\mpack\mpack_node_i8(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5120,9 +5122,9 @@ document\binary\mpack\mpack_node_i8(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 int mpack_node_int ( mpack_node_t node )
@@ -5136,10 +5138,10 @@ mpack_error_type Если узел не является integer type или н�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_int`](../document.lm2#L2941):**
 
 ```lm2
-document\binary\mpack\mpack_node_int(node := input_node)
+document\binary\mpack\mpack_node_int(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5152,9 +5154,9 @@ document\binary\mpack\mpack_node_int(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 bool mpack_node_is_missing ( mpack_node_t node )
@@ -5166,10 +5168,10 @@ bool mpack_node_is_missing ( mpack_node_t node )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_is_missing`](../document.lm2#L2700):**
 
 ```lm2
-document\binary\mpack\mpack_node_is_missing(node := input_node)
+document\binary\mpack\mpack_node_is_missing(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5182,9 +5184,9 @@ document\binary\mpack\mpack_node_is_missing(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 bool mpack_node_is_nil ( mpack_node_t node )
@@ -5196,10 +5198,10 @@ bool mpack_node_is_nil ( mpack_node_t node )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_is_nil`](../document.lm2#L2706):**
 
 ```lm2
-document\binary\mpack\mpack_node_is_nil(node := input_node)
+document\binary\mpack\mpack_node_is_nil(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5212,10 +5214,10 @@ document\binary\mpack\mpack_node_is_nil(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 bool mpack_node_map_contains_cstr ( mpack_node_t node , const char * cstr )
@@ -5229,10 +5231,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_contains_cstr`](../document.lm2#L3370):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_cstr(node := input_node; cstr := input_cstr)
+document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5245,10 +5247,10 @@ document\binary\mpack\mpack_node_map_contains_cstr(node := input_node; cstr := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `num` | `int64_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `num` | `c.int64_t` | — |
 
 ```c
 bool mpack_node_map_contains_int ( mpack_node_t node , int64_t num )
@@ -5262,10 +5264,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_contains_int`](../document.lm2#L3334):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_int(node := input_node; num := input_num)
+document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5278,11 +5280,11 @@ document\binary\mpack\mpack_node_map_contains_int(node := input_node; num := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `size_t` | — |
 
 ```c
 bool mpack_node_map_contains_str ( mpack_node_t node , const char * str , size_t length )
@@ -5296,10 +5298,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_contains_str`](../document.lm2#L3411):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_str(node := input_node; str := input_str; length := input_length)
+document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5312,10 +5314,10 @@ document\binary\mpack\mpack_node_map_contains_str(node := input_node; str := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `num` | `uint64_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `num` | `c.uint64_t` | — |
 
 ```c
 bool mpack_node_map_contains_uint ( mpack_node_t node , uint64_t num )
@@ -5329,10 +5331,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_contains_uint`](../document.lm2#L3500):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_uint(node := input_node; num := input_num)
+document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5345,9 +5347,9 @@ document\binary\mpack\mpack_node_map_contains_uint(node := input_node; num := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 size_t mpack_node_map_count ( mpack_node_t node )
@@ -5357,10 +5359,10 @@ size_t mpack_node_map_count ( mpack_node_t node )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_count`](../document.lm2#L2965):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_count(node := input_node)
+document\binary\mpack\mpack_node_map_count(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5373,10 +5375,10 @@ document\binary\mpack\mpack_node_map_count(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 mpack_node_t mpack_node_map_cstr ( mpack_node_t node , const char * cstr )
@@ -5392,10 +5394,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_cstr`](../document.lm2#L3348):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_cstr(node := input_node; cstr := input_cstr)
+document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5408,10 +5410,10 @@ document\binary\mpack\mpack_node_map_cstr(node := input_node; cstr := input_cstr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 mpack_node_t mpack_node_map_cstr_optional ( mpack_node_t node , const char * cstr )
@@ -5427,10 +5429,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 см.: mpack_node_is_missing()
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_cstr_optional`](../document.lm2#L3358):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_cstr_optional(node := input_node; cstr := input_cstr)
+document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5443,10 +5445,10 @@ document\binary\mpack\mpack_node_map_cstr_optional(node := input_node; cstr := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `num` | `int64_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `num` | `c.int64_t` | — |
 
 ```c
 mpack_node_t mpack_node_map_int ( mpack_node_t node , int64_t num )
@@ -5462,10 +5464,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_int`](../document.lm2#L3312):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_int(node := input_node; num := input_num)
+document\binary\mpack\mpack_node_map_int(input_node input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5478,10 +5480,10 @@ document\binary\mpack\mpack_node_map_int(node := input_node; num := input_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `num` | `int64_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `num` | `c.int64_t` | — |
 
 ```c
 mpack_node_t mpack_node_map_int_optional ( mpack_node_t node , int64_t num )
@@ -5497,10 +5499,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 см.: mpack_node_is_missing()
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_int_optional`](../document.lm2#L3322):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_int_optional(node := input_node; num := input_num)
+document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5513,10 +5515,10 @@ document\binary\mpack\mpack_node_map_int_optional(node := input_node; num := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `index` | `size_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `index` | `size_t` | — |
 
 ```c
 mpack_node_t mpack_node_map_key_at ( mpack_node_t node , size_t index )
@@ -5530,10 +5532,10 @@ mpack_error_type, если узел не является картой. mpack_er
 
 **Native result:** `mpack_node_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_key_at`](../document.lm2#L3608):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_key_at(node := input_node; index := input_index)
+document\binary\mpack\mpack_node_map_key_at(input_node input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5546,11 +5548,11 @@ document\binary\mpack\mpack_node_map_key_at(node := input_node; index := input_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `size_t` | — |
 
 ```c
 mpack_node_t mpack_node_map_str ( mpack_node_t node , const char * str , size_t length )
@@ -5566,10 +5568,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_str`](../document.lm2#L3386):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_str(node := input_node; str := input_str; length := input_length)
+document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5582,11 +5584,11 @@ document\binary\mpack\mpack_node_map_str(node := input_node; str := input_str; l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `size_t` | — |
 
 ```c
 mpack_node_t mpack_node_map_str_optional ( mpack_node_t node , const char * str , size_t length )
@@ -5602,10 +5604,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 см.: mpack_node_is_missing()
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_str_optional`](../document.lm2#L3397):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_str_optional(node := input_node; str := input_str; length := input_length)
+document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5618,10 +5620,10 @@ document\binary\mpack\mpack_node_map_str_optional(node := input_node; str := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `num` | `uint64_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `num` | `c.uint64_t` | — |
 
 ```c
 mpack_node_t mpack_node_map_uint ( mpack_node_t node , uint64_t num )
@@ -5637,10 +5639,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_uint`](../document.lm2#L3478):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_uint(node := input_node; num := input_num)
+document\binary\mpack\mpack_node_map_uint(input_node input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5653,10 +5655,10 @@ document\binary\mpack\mpack_node_map_uint(node := input_node; num := input_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `num` | `uint64_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `num` | `c.uint64_t` | — |
 
 ```c
 mpack_node_t mpack_node_map_uint_optional ( mpack_node_t node , uint64_t num )
@@ -5672,10 +5674,10 @@ mpack_error_type Если узел не является картой mpack_erro
 
 см.: mpack_node_is_missing()
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_uint_optional`](../document.lm2#L3488):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_uint_optional(node := input_node; num := input_num)
+document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5688,10 +5690,10 @@ document\binary\mpack\mpack_node_map_uint_optional(node := input_node; num := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `index` | `size_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `index` | `size_t` | — |
 
 ```c
 mpack_node_t mpack_node_map_value_at ( mpack_node_t node , size_t index )
@@ -5705,10 +5707,10 @@ mpack_error_type, если узел не является картой. mpack_er
 
 **Native result:** `mpack_node_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_map_value_at`](../document.lm2#L3615):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_value_at(node := input_node; index := input_index)
+document\binary\mpack\mpack_node_map_value_at(input_node input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5721,9 +5723,9 @@ document\binary\mpack\mpack_node_map_value_at(node := input_node; index := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 void mpack_node_missing ( mpack_node_t node )
@@ -5735,10 +5737,10 @@ void mpack_node_missing ( mpack_node_t node )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_missing`](../document.lm2#L3008):**
 
 ```lm2
-document\binary\mpack\mpack_node_missing(node := input_node)
+document\binary\mpack\mpack_node_missing(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5751,9 +5753,9 @@ document\binary\mpack\mpack_node_missing(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 void mpack_node_nil ( mpack_node_t node )
@@ -5765,10 +5767,10 @@ void mpack_node_nil ( mpack_node_t node )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_nil`](../document.lm2#L3014):**
 
 ```lm2
-document\binary\mpack\mpack_node_nil(node := input_node)
+document\binary\mpack\mpack_node_nil(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5781,9 +5783,9 @@ document\binary\mpack\mpack_node_nil(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 MPACK_INLINE void mpack_node_print ( mpack_node_t node )
@@ -5795,10 +5797,10 @@ MPACK_INLINE void mpack_node_print ( mpack_node_t node )
 
 устарел: переименован в mpack_node_print_to_stdout().
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_print`](../document.lm2#L3020):**
 
 ```lm2
-document\binary\mpack\mpack_node_print(node := input_node)
+document\binary\mpack\mpack_node_print(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5811,11 +5813,11 @@ document\binary\mpack\mpack_node_print(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `buffer_size` | `size_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `buffer` | `@char` | — |
+| `buffer_size` | `size_t` | — |
 
 ```c
 void mpack_node_print_to_buffer ( mpack_node_t node , char * buffer , size_t buffer_size )
@@ -5829,10 +5831,10 @@ void mpack_node_print_to_buffer ( mpack_node_t node , char * buffer , size_t buf
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_print_to_buffer`](../document.lm2#L3527):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_buffer(node := input_node; buffer := input_buffer; buffer_size := input_buffer_size)
+document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5845,11 +5847,11 @@ document\binary\mpack\mpack_node_print_to_buffer(node := input_node; buffer := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `callback` | `mpack_print_callback_t` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `callback` | `c.mpack_print_callback_t` | — |
+| `context` | `@` | — |
 
 ```c
 void mpack_node_print_to_callback ( mpack_node_t node , mpack_print_callback_t callback , void * context )
@@ -5863,10 +5865,10 @@ void mpack_node_print_to_callback ( mpack_node_t node , mpack_print_callback_t c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_print_to_callback`](../document.lm2#L3464):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_callback(node := input_node; callback := input_callback; context := input_context)
+document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5879,10 +5881,10 @@ document\binary\mpack\mpack_node_print_to_callback(node := input_node; callback 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
-| `file` | `FILE *` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
+| `file` | `@c.FILE` | — |
 
 ```c
 void mpack_node_print_to_file ( mpack_node_t node , FILE * file )
@@ -5894,10 +5896,10 @@ void mpack_node_print_to_file ( mpack_node_t node , FILE * file )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_print_to_file`](../document.lm2#L3512):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_file(node := input_node; file := input_file)
+document\binary\mpack\mpack_node_print_to_file(input_node input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5910,9 +5912,9 @@ document\binary\mpack\mpack_node_print_to_file(node := input_node; file := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 MPACK_INLINE void mpack_node_print_to_stdout ( mpack_node_t node )
@@ -5924,10 +5926,10 @@ MPACK_INLINE void mpack_node_print_to_stdout ( mpack_node_t node )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_print_to_stdout`](../document.lm2#L3026):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_stdout(node := input_node)
+document\binary\mpack\mpack_node_print_to_stdout(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5940,9 +5942,9 @@ document\binary\mpack\mpack_node_print_to_stdout(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 uint64_t mpack_node_raw_double ( mpack_node_t node )
@@ -5954,10 +5956,10 @@ mpack_error_type, если базовое значение не является
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_raw_double`](../document.lm2#L2877):**
 
 ```lm2
-document\binary\mpack\mpack_node_raw_double(node := input_node)
+document\binary\mpack\mpack_node_raw_double(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5970,9 +5972,9 @@ document\binary\mpack\mpack_node_raw_double(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 uint32_t mpack_node_raw_float ( mpack_node_t node )
@@ -5984,10 +5986,10 @@ mpack_error_type, если базовое значение не float.
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_raw_float`](../document.lm2#L2852):**
 
 ```lm2
-document\binary\mpack\mpack_node_raw_float(node := input_node)
+document\binary\mpack\mpack_node_raw_float(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6000,9 +6002,9 @@ document\binary\mpack\mpack_node_raw_float(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 const char * mpack_node_str ( mpack_node_t node )
@@ -6022,10 +6024,10 @@ pointer действителен, пока действительны данны
 см.: mpack_node_cstr_alloc()
 см.: mpack_node_utf8_cstr_alloc()
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_str`](../document.lm2#L2784):**
 
 ```lm2
-document\binary\mpack\mpack_node_str(node := input_node)
+document\binary\mpack\mpack_node_str(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6038,9 +6040,9 @@ document\binary\mpack\mpack_node_str(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 size_t mpack_node_strlen ( mpack_node_t node )
@@ -6054,10 +6056,10 @@ size_t mpack_node_strlen ( mpack_node_t node )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_strlen`](../document.lm2#L2971):**
 
 ```lm2
-document\binary\mpack\mpack_node_strlen(node := input_node)
+document\binary\mpack\mpack_node_strlen(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6070,9 +6072,9 @@ document\binary\mpack\mpack_node_strlen(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 mpack_tag_t mpack_node_tag ( mpack_node_t node )
@@ -6082,10 +6084,10 @@ mpack_tag_t mpack_node_tag ( mpack_node_t node )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_tag`](../document.lm2#L2804):**
 
 ```lm2
-document\binary\mpack\mpack_node_tag(node := input_node)
+document\binary\mpack\mpack_node_tag(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6098,9 +6100,9 @@ document\binary\mpack\mpack_node_tag(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 mpack_timestamp_t mpack_node_timestamp ( mpack_node_t node )
@@ -6116,10 +6118,10 @@ function значений узла
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_timestamp`](../document.lm2#L2814):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp(node := input_node)
+document\binary\mpack\mpack_node_timestamp(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6132,9 +6134,9 @@ document\binary\mpack\mpack_node_timestamp(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 uint32_t mpack_node_timestamp_nanoseconds ( mpack_node_t node )
@@ -6148,10 +6150,10 @@ mpack_error_type, если базовое значение не является
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_timestamp_nanoseconds`](../document.lm2#L2859):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp_nanoseconds(node := input_node)
+document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6164,9 +6166,9 @@ document\binary\mpack\mpack_node_timestamp_nanoseconds(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 int64_t mpack_node_timestamp_seconds ( mpack_node_t node )
@@ -6180,10 +6182,10 @@ mpack_error_type, если базовое значение не является
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_timestamp_seconds`](../document.lm2#L2745):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp_seconds(node := input_node)
+document\binary\mpack\mpack_node_timestamp_seconds(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6196,9 +6198,9 @@ document\binary\mpack\mpack_node_timestamp_seconds(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 void mpack_node_true ( mpack_node_t node )
@@ -6208,10 +6210,10 @@ void mpack_node_true ( mpack_node_t node )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_true`](../document.lm2#L3032):**
 
 ```lm2
-document\binary\mpack\mpack_node_true(node := input_node)
+document\binary\mpack\mpack_node_true(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6224,9 +6226,9 @@ document\binary\mpack\mpack_node_true(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 mpack_type_t mpack_node_type ( mpack_node_t node )
@@ -6236,10 +6238,10 @@ mpack_type_t mpack_node_type ( mpack_node_t node )
 
 **Native result:** `mpack_type_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_type`](../document.lm2#L2824):**
 
 ```lm2
-document\binary\mpack\mpack_node_type(node := input_node)
+document\binary\mpack\mpack_node_type(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6252,9 +6254,9 @@ document\binary\mpack\mpack_node_type(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 uint16_t mpack_node_u16 ( mpack_node_t node )
@@ -6264,10 +6266,10 @@ uint16_t mpack_node_u16 ( mpack_node_t node )
 
 **Native result:** `uint16_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_u16`](../document.lm2#L2835):**
 
 ```lm2
-document\binary\mpack\mpack_node_u16(node := input_node)
+document\binary\mpack\mpack_node_u16(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6280,9 +6282,9 @@ document\binary\mpack\mpack_node_u16(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 uint32_t mpack_node_u32 ( mpack_node_t node )
@@ -6292,10 +6294,10 @@ uint32_t mpack_node_u32 ( mpack_node_t node )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_u32`](../document.lm2#L2866):**
 
 ```lm2
-document\binary\mpack\mpack_node_u32(node := input_node)
+document\binary\mpack\mpack_node_u32(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6308,9 +6310,9 @@ document\binary\mpack\mpack_node_u32(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 uint64_t mpack_node_u64 ( mpack_node_t node )
@@ -6320,10 +6322,10 @@ uint64_t mpack_node_u64 ( mpack_node_t node )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_u64`](../document.lm2#L2884):**
 
 ```lm2
-document\binary\mpack\mpack_node_u64(node := input_node)
+document\binary\mpack\mpack_node_u64(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6336,9 +6338,9 @@ document\binary\mpack\mpack_node_u64(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 uint8_t mpack_node_u8 ( mpack_node_t node )
@@ -6348,10 +6350,10 @@ uint8_t mpack_node_u8 ( mpack_node_t node )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_u8`](../document.lm2#L2895):**
 
 ```lm2
-document\binary\mpack\mpack_node_u8(node := input_node)
+document\binary\mpack\mpack_node_u8(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6364,9 +6366,9 @@ document\binary\mpack\mpack_node_u8(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Параметр исходного C-объявления. |
+| `node` | `c.mpack_node_t` | — |
 
 ```c
 unsigned int mpack_node_uint ( mpack_node_t node )
@@ -6380,10 +6382,10 @@ mpack_error_type Если узел не является integer type или н�
 
 **Native result:** `unsigned int`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_uint`](../document.lm2#L2981):**
 
 ```lm2
-document\binary\mpack\mpack_node_uint(node := input_node)
+document\binary\mpack\mpack_node_uint(input_node)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6396,9 +6398,9 @@ document\binary\mpack\mpack_node_uint(node := input_node)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | Узел, из которого можно выделить и скопировать строковые данные. |
+| `node` | `c.mpack_node_t` | Узел, из которого можно выделить и скопировать строковые данные. |
 | `maxsize` | `size_t` | Максимальный размер для выделения, включая нулевой терминатор. |
 
 ```c
@@ -6414,10 +6416,10 @@ mpack_error_type Если этот узел не является string, он �
 
 **Результат:** Выделенная string или NULL в случае возникновения ошибки.
 
-**Форма вызова:**
+**Форма вызова [`mpack_node_utf8_cstr_alloc`](../document.lm2#L3644):**
 
 ```lm2
-document\binary\mpack\mpack_node_utf8_cstr_alloc(node := input_node; maxsize := input_maxsize)
+document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6430,9 +6432,9 @@ document\binary\mpack\mpack_node_utf8_cstr_alloc(node := input_node; maxsize := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 mpack_tag_t mpack_peek_tag ( mpack_reader_t * reader )
@@ -6449,10 +6451,10 @@ mpack_tag_t mpack_peek_tag ( mpack_reader_t * reader )
 см.: mpack_read_tag()
 см.: mpack_discard()
 
-**Форма вызова:**
+**Форма вызова [`mpack_peek_tag`](../document.lm2#L6047):**
 
 ```lm2
-document\binary\mpack\mpack_peek_tag(reader := input_reader)
+document\binary\mpack\mpack_peek_tag(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6465,10 +6467,10 @@ document\binary\mpack\mpack_peek_tag(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `len` | `size_t` | — |
 
 ```c
 MPACK_INLINE void mpack_print ( const char * data , size_t len )
@@ -6480,10 +6482,10 @@ MPACK_INLINE void mpack_print ( const char * data , size_t len )
 
 устарел: переименован в mpack_print_data_to_stdout().
 
-**Форма вызова:**
+**Форма вызова [`mpack_print`](../document.lm2#L3187):**
 
 ```lm2
-document\binary\mpack\mpack_print(data := input_data; len := input_len)
+document\binary\mpack\mpack_print(input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6496,11 +6498,11 @@ document\binary\mpack\mpack_print(data := input_data; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `mpack_print_t *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `print` | `@c.mpack_print_t` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `count` | `size_t` | — |
 
 ```c
 void mpack_print_append ( mpack_print_t * print , const char * data , size_t count )
@@ -6508,10 +6510,10 @@ void mpack_print_append ( mpack_print_t * print , const char * data , size_t cou
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_append`](../document.lm2#L3770):**
 
 ```lm2
-document\binary\mpack\mpack_print_append(print := input_print; data := input_data; count := input_count)
+document\binary\mpack\mpack_print_append(input_print input_data input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6526,10 +6528,10 @@ document\binary\mpack\mpack_print_append(print := input_print; data := input_dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `mpack_print_t *` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `print` | `@c.mpack_print_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE void mpack_print_append_cstr ( mpack_print_t * print , const char * cstr )
@@ -6537,10 +6539,10 @@ MPACK_INLINE void mpack_print_append_cstr ( mpack_print_t * print , const char *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_append_cstr`](../document.lm2#L3757):**
 
 ```lm2
-document\binary\mpack\mpack_print_append_cstr(print := input_print; cstr := input_cstr)
+document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6555,12 +6557,12 @@ document\binary\mpack\mpack_print_append_cstr(print := input_print; cstr := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `data_size` | `size_t` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `buffer_size` | `size_t` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data_size` | `size_t` | — |
+| `buffer` | `@char` | — |
+| `buffer_size` | `size_t` | — |
 
 ```c
 void mpack_print_data_to_buffer ( const char * data , size_t data_size , char * buffer , size_t buffer_size )
@@ -6574,10 +6576,10 @@ void mpack_print_data_to_buffer ( const char * data , size_t data_size , char * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_data_to_buffer`](../document.lm2#L3268):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_buffer(data := input_data; data_size := input_data_size; buffer := input_buffer; buffer_size := input_buffer_size)
+document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6590,12 +6592,12 @@ document\binary\mpack\mpack_print_data_to_buffer(data := input_data; data_size :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `callback` | `mpack_print_callback_t` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `size` | `size_t` | — |
+| `callback` | `c.mpack_print_callback_t` | — |
+| `context` | `@` | — |
 
 ```c
 void mpack_print_data_to_callback ( const char * data , size_t size , mpack_print_callback_t callback , void * context )
@@ -6609,10 +6611,10 @@ void mpack_print_data_to_callback ( const char * data , size_t size , mpack_prin
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_data_to_callback`](../document.lm2#L3237):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_callback(data := input_data; size := input_size; callback := input_callback; context := input_context)
+document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6625,11 +6627,11 @@ document\binary\mpack\mpack_print_data_to_callback(data := input_data; size := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `file` | `FILE *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `len` | `size_t` | — |
+| `file` | `@c.FILE` | — |
 
 ```c
 void mpack_print_data_to_file ( const char * data , size_t len , FILE * file )
@@ -6639,10 +6641,10 @@ void mpack_print_data_to_file ( const char * data , size_t len , FILE * file )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_data_to_file`](../document.lm2#L3251):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_file(data := input_data; len := input_len; file := input_file)
+document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6655,10 +6657,10 @@ document\binary\mpack\mpack_print_data_to_file(data := input_data; len := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `len` | `size_t` | — |
 
 ```c
 MPACK_INLINE void mpack_print_data_to_stdout ( const char * data , size_t len )
@@ -6668,10 +6670,10 @@ MPACK_INLINE void mpack_print_data_to_stdout ( const char * data , size_t len )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_data_to_stdout`](../document.lm2#L3194):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_stdout(data := input_data; len := input_len)
+document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6684,11 +6686,11 @@ document\binary\mpack\mpack_print_data_to_stdout(data := input_data; len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `context` | `@` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `count` | `size_t` | — |
 
 ```c
 void mpack_print_file_callback ( void * context , const char * data , size_t count )
@@ -6696,10 +6698,10 @@ void mpack_print_file_callback ( void * context , const char * data , size_t cou
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_file_callback`](../document.lm2#L3689):**
 
 ```lm2
-document\binary\mpack\mpack_print_file_callback(context := input_context; data := input_data; count := input_count)
+document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6714,9 +6716,9 @@ document\binary\mpack\mpack_print_file_callback(context := input_context; data :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `mpack_print_t *` | Параметр исходного C-объявления. |
+| `print` | `@c.mpack_print_t` | — |
 
 ```c
 void mpack_print_flush ( mpack_print_t * print )
@@ -6724,10 +6726,10 @@ void mpack_print_flush ( mpack_print_t * print )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_flush`](../document.lm2#L5953):**
 
 ```lm2
-document\binary\mpack\mpack_print_flush(print := input_print)
+document\binary\mpack\mpack_print_flush(input_print)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6742,11 +6744,11 @@ document\binary\mpack\mpack_print_flush(print := input_print)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `FILE *` | Параметр исходного C-объявления. |
-| `callback` | `mpack_print_callback_t` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
+| `file` | `@c.FILE` | — |
+| `callback` | `c.mpack_print_callback_t` | — |
+| `context` | `@` | — |
 
 ```c
 void mpack_print_stdfile_to_callback ( FILE * file , mpack_print_callback_t callback , void * context )
@@ -6756,10 +6758,10 @@ void mpack_print_stdfile_to_callback ( FILE * file , mpack_print_callback_t call
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_print_stdfile_to_callback`](../document.lm2#L3746):**
 
 ```lm2
-document\binary\mpack\mpack_print_stdfile_to_callback(file := input_file; callback := input_callback; context := input_context)
+document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6772,10 +6774,10 @@ document\binary\mpack\mpack_print_stdfile_to_callback(file := input_file; callba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack |
-| `p` | `char *` | buffer, в который копируются byte |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack |
+| `p` | `@char` | buffer, в который копируются byte |
 | `count` | `size_t` | Количество byte для чтения |
 
 ```c
@@ -6792,10 +6794,10 @@ Str, bin или ext должны быть открыты вызовом mpack_re
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_bytes`](../document.lm2#L4663):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes(reader := input_reader; p := input_p; count := input_count)
+document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6808,10 +6810,10 @@ document\binary\mpack\mpack_read_bytes(reader := input_reader; p := input_p; cou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 MPACK_INLINE char * mpack_read_bytes_alloc ( mpack_reader_t * reader , size_t count )
@@ -6825,10 +6827,10 @@ MPACK_INLINE char * mpack_read_bytes_alloc ( mpack_reader_t * reader , size_t co
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_bytes_alloc`](../document.lm2#L4801):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_alloc(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6841,11 +6843,11 @@ document\binary\mpack\mpack_read_bytes_alloc(reader := input_reader; count := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
-| `null_terminated` | `bool` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
+| `null_terminated` | `c.bool` | — |
 
 ```c
 char * mpack_read_bytes_alloc_impl ( mpack_reader_t * reader , size_t count , bool null_terminated )
@@ -6855,10 +6857,10 @@ char * mpack_read_bytes_alloc_impl ( mpack_reader_t * reader , size_t count , bo
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_bytes_alloc_impl`](../document.lm2#L4864):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_alloc_impl(reader := input_reader; count := input_count; null_terminated := input_null_terminated)
+document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6871,10 +6873,10 @@ document\binary\mpack\mpack_read_bytes_alloc_impl(reader := input_reader; count 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 const char * mpack_read_bytes_inplace ( mpack_reader_t * reader , size_t count )
@@ -6900,10 +6902,10 @@ mpack_error_too_big, если запрошенный размер больше �
 
 см.: mpack_should_read_bytes_inplace()
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_bytes_inplace`](../document.lm2#L4763):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_inplace(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6916,12 +6918,12 @@ document\binary\mpack\mpack_read_bytes_inplace(reader := input_reader; count := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `byte_count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `buf` | `@char` | — |
+| `buffer_size` | `size_t` | — |
+| `byte_count` | `size_t` | — |
 
 ```c
 void mpack_read_cstr ( mpack_reader_t * reader , char * buf , size_t buffer_size , size_t byte_count )
@@ -6946,10 +6948,10 @@ mpack_error_too_big, если string плюс нулевой знак-терми
 см.: mpack_expect_cstr()
 см.: mpack_expect_utf8_cstr()
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_cstr`](../document.lm2#L4697):**
 
 ```lm2
-document\binary\mpack\mpack_read_cstr(reader := input_reader; buf := input_buf; buffer_size := input_buffer_size; byte_count := input_byte_count)
+document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6962,11 +6964,11 @@ document\binary\mpack\mpack_read_cstr(reader := input_reader; buf := input_buf; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `p` | `@char` | — |
+| `count` | `size_t` | — |
 
 ```c
 MPACK_INLINE void mpack_read_native ( mpack_reader_t * reader , char * p , size_t count )
@@ -6976,10 +6978,10 @@ MPACK_INLINE void mpack_read_native ( mpack_reader_t * reader , char * p , size_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_native`](../document.lm2#L4672):**
 
 ```lm2
-document\binary\mpack\mpack_read_native(reader := input_reader; p := input_p; count := input_count)
+document\binary\mpack\mpack_read_native(input_reader input_p input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6992,11 +6994,11 @@ document\binary\mpack\mpack_read_native(reader := input_reader; p := input_p; co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `p` | `@char` | — |
+| `count` | `size_t` | — |
 
 ```c
 void mpack_read_native_straddle ( mpack_reader_t * reader , char * p , size_t count )
@@ -7006,10 +7008,10 @@ void mpack_read_native_straddle ( mpack_reader_t * reader , char * p , size_t co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_native_straddle`](../document.lm2#L4680):**
 
 ```lm2
-document\binary\mpack\mpack_read_native_straddle(reader := input_reader; p := input_p; count := input_count)
+document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7022,9 +7024,9 @@ document\binary\mpack\mpack_read_native_straddle(reader := input_reader; p := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 mpack_tag_t mpack_read_tag ( mpack_reader_t * reader )
@@ -7047,10 +7049,10 @@ mpack_tag_t mpack_read_tag ( mpack_reader_t * reader )
 см.: mpack_done_bin()
 см.: mpack_done_ext()
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_tag`](../document.lm2#L6053):**
 
 ```lm2
-document\binary\mpack\mpack_read_tag(reader := input_reader)
+document\binary\mpack\mpack_read_tag(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7063,10 +7065,10 @@ document\binary\mpack\mpack_read_tag(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 mpack_timestamp_t mpack_read_timestamp ( mpack_reader_t * reader , size_t size )
@@ -7084,10 +7086,10 @@ mpack_error_invalid, если размер не входит в число по�
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_timestamp`](../document.lm2#L4848):**
 
 ```lm2
-document\binary\mpack\mpack_read_timestamp(reader := input_reader; size := input_size)
+document\binary\mpack\mpack_read_timestamp(input_reader input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7100,11 +7102,11 @@ document\binary\mpack\mpack_read_timestamp(reader := input_reader; size := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `byte_count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `p` | `@char` | — |
+| `byte_count` | `size_t` | — |
 
 ```c
 void mpack_read_utf8 ( mpack_reader_t * reader , char * p , size_t byte_count )
@@ -7126,10 +7128,10 @@ mpack_error_type, если string содержит недопустимый UTF-
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_utf8`](../document.lm2#L4650):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8(reader := input_reader; p := input_p; byte_count := input_byte_count)
+document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7142,12 +7144,12 @@ document\binary\mpack\mpack_read_utf8(reader := input_reader; p := input_p; byte
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `byte_count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `buf` | `@char` | — |
+| `buffer_size` | `size_t` | — |
+| `byte_count` | `size_t` | — |
 
 ```c
 void mpack_read_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t buffer_size , size_t byte_count )
@@ -7173,10 +7175,10 @@ mpack_error_too_big, если string плюс нулевой знак-терми
 см.: mpack_peek_tag()
 см.: mpack_expect_utf8_cstr()
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_utf8_cstr`](../document.lm2#L4707):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8_cstr(reader := input_reader; buf := input_buf; buffer_size := input_buffer_size; byte_count := input_byte_count)
+document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7189,10 +7191,10 @@ document\binary\mpack\mpack_read_utf8_cstr(reader := input_reader; buf := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 const char * mpack_read_utf8_inplace ( mpack_reader_t * reader , size_t count )
@@ -7221,10 +7223,10 @@ mpack_error_too_big , если запрошенный размер больше 
 
 см.: mpack_should_read_bytes_inplace()
 
-**Форма вызова:**
+**Форма вызова [`mpack_read_utf8_inplace`](../document.lm2#L4771):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8_inplace(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7237,9 +7239,9 @@ document\binary\mpack\mpack_read_utf8_inplace(reader := input_reader; count := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void * mpack_reader_context ( mpack_reader_t * reader )
@@ -7253,10 +7255,10 @@ MPACK_INLINE void * mpack_reader_context ( mpack_reader_t * reader )
 см.: mpack_reader_set_fill
 см.: mpack_reader_set_skip
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_context`](../document.lm2#L6195):**
 
 ```lm2
-document\binary\mpack\mpack_reader_context(reader := input_reader)
+document\binary\mpack\mpack_reader_context(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7269,9 +7271,9 @@ document\binary\mpack\mpack_reader_context(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 mpack_error_t mpack_reader_destroy ( mpack_reader_t * reader )
@@ -7287,10 +7289,10 @@ mpack_error_t mpack_reader_destroy ( mpack_reader_t * reader )
 см.: mpack_reader_flag_error()
 см.: mpack_error_data
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_destroy`](../document.lm2#L6021):**
 
 ```lm2
-document\binary\mpack\mpack_reader_destroy(reader := input_reader)
+document\binary\mpack\mpack_reader_destroy(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7303,10 +7305,10 @@ document\binary\mpack\mpack_reader_destroy(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 MPACK_INLINE bool mpack_reader_ensure ( mpack_reader_t * reader , size_t count )
@@ -7316,10 +7318,10 @@ MPACK_INLINE bool mpack_reader_ensure ( mpack_reader_t * reader , size_t count )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_ensure`](../document.lm2#L4737):**
 
 ```lm2
-document\binary\mpack\mpack_reader_ensure(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_reader_ensure(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7332,10 +7334,10 @@ document\binary\mpack\mpack_reader_ensure(reader := input_reader; count := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 bool mpack_reader_ensure_straddle ( mpack_reader_t * reader , size_t count )
@@ -7343,10 +7345,10 @@ bool mpack_reader_ensure_straddle ( mpack_reader_t * reader , size_t count )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_ensure_straddle`](../document.lm2#L4743):**
 
 ```lm2
-document\binary\mpack\mpack_reader_ensure_straddle(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7361,9 +7363,9 @@ document\binary\mpack\mpack_reader_ensure_straddle(reader := input_reader; count
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_error ( mpack_reader_t * reader )
@@ -7375,10 +7377,10 @@ MPACK_INLINE mpack_error_t mpack_reader_error ( mpack_reader_t * reader )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_error`](../document.lm2#L6027):**
 
 ```lm2
-document\binary\mpack\mpack_reader_error(reader := input_reader)
+document\binary\mpack\mpack_reader_error(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7391,10 +7393,10 @@ document\binary\mpack\mpack_reader_error(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7408,10 +7410,10 @@ void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_flag_error`](../document.lm2#L4050):**
 
 ```lm2
-document\binary\mpack\mpack_reader_flag_error(reader := input_reader; error := input_error)
+document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7424,10 +7426,10 @@ document\binary\mpack\mpack_reader_flag_error(reader := input_reader; error := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_flag_if_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7441,10 +7443,10 @@ MPACK_INLINE mpack_error_t mpack_reader_flag_if_error ( mpack_reader_t * reader 
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_flag_if_error`](../document.lm2#L4039):**
 
 ```lm2
-document\binary\mpack\mpack_reader_flag_if_error(reader := input_reader; error := input_error)
+document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7457,10 +7459,10 @@ document\binary\mpack\mpack_reader_flag_if_error(reader := input_reader; error :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack. |
-| `buffer` | `char *` | buffer, с помощью которого можно читать данные MessagePack. |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `buffer` | `@char` | buffer, с помощью которого можно читать данные MessagePack. |
 | `size` | `size_t` | Размер buffer. |
 | `count` | `size_t` | Количество byte, уже находящихся в buffer. |
 
@@ -7472,10 +7474,10 @@ void mpack_reader_init ( mpack_reader_t * reader , char * buffer , size_t size ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_init`](../document.lm2#L4723):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init(reader := input_reader; buffer := input_buffer; size := input_size; count := input_count)
+document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7488,10 +7490,10 @@ document\binary\mpack\mpack_reader_init(reader := input_reader; buffer := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack. |
-| `data` | `const char *` | Данные для анализа. |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | Данные для анализа. |
 | `count` | `size_t` | Количество byte, на которые указывают данные. |
 
 ```c
@@ -7502,10 +7504,10 @@ void mpack_reader_init_data ( mpack_reader_t * reader , const char * data , size
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_init_data`](../document.lm2#L3968):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_data(reader := input_reader; data := input_data; count := input_count)
+document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7518,10 +7520,10 @@ document\binary\mpack\mpack_reader_init_data(reader := input_reader; data := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7531,10 +7533,10 @@ void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_init_error`](../document.lm2#L4058):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_error(reader := input_reader; error := input_error)
+document\binary\mpack\mpack_reader_init_error(input_reader input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7547,10 +7549,10 @@ document\binary\mpack\mpack_reader_init_error(reader := input_reader; error := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE void mpack_reader_init_file ( mpack_reader_t * reader , const char * filename )
@@ -7562,10 +7564,10 @@ MPACK_INLINE void mpack_reader_init_file ( mpack_reader_t * reader , const char 
 
 устарел: переименован в mpack_reader_init_filename().
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_init_file`](../document.lm2#L3946):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_file(reader := input_reader; filename := input_filename)
+document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7578,10 +7580,10 @@ document\binary\mpack\mpack_reader_init_file(reader := input_reader; filename :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 void mpack_reader_init_filename ( mpack_reader_t * reader , const char * filename )
@@ -7593,10 +7595,10 @@ void mpack_reader_init_filename ( mpack_reader_t * reader , const char * filenam
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_init_filename`](../document.lm2#L3953):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_filename(reader := input_reader; filename := input_filename)
+document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7609,11 +7611,11 @@ document\binary\mpack\mpack_reader_init_filename(reader := input_reader; filenam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack. |
-| `stdfile` | `FILE *` | FILE. |
-| `close_when_done` | `bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет закрыт после завершения чтения. |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `stdfile` | `@c.FILE` | FILE. |
+| `close_when_done` | `c.bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет закрыт после завершения чтения. |
 
 ```c
 void mpack_reader_init_stdfile ( mpack_reader_t * reader , FILE * stdfile , bool close_when_done )
@@ -7625,10 +7627,10 @@ void mpack_reader_init_stdfile ( mpack_reader_t * reader , FILE * stdfile , bool
 
 предупреждение: считыватель находится в буфере. Он будет считывать данные перед их анализом и может прочитать больше данных, чем было проанализировано. См. mpack_reader_remaining() для доступа к дополнительным данным.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_init_stdfile`](../document.lm2#L4462):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_stdfile(reader := input_reader; stdfile := input_stdfile; close_when_done := input_close_when_done)
+document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7641,10 +7643,10 @@ document\binary\mpack\mpack_reader_init_stdfile(reader := input_reader; stdfile 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Устройство чтения MPack, из которого можно запросить оставшиеся данные. |
-| `data` | `const char * *` | [out] pointer на оставшиеся данные или NULL. |
+| `reader` | `@c.mpack_reader_t` | Устройство чтения MPack, из которого можно запросить оставшиеся данные. |
+| `data` | `c.lmx_archives_mpack_readonly_char_0568350a16` | [out] pointer на оставшиеся данные или NULL. |
 
 ```c
 size_t mpack_reader_remaining ( mpack_reader_t * reader , const char * * data )
@@ -7660,10 +7662,10 @@ size_t mpack_reader_remaining ( mpack_reader_t * reader , const char * * data )
 
 **Результат:** Количество byte, оставшихся в buffer.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_remaining`](../document.lm2#L3923):**
 
 ```lm2
-document\binary\mpack\mpack_reader_remaining(reader := input_reader; data := input_data)
+document\binary\mpack\mpack_reader_remaining(input_reader input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7676,10 +7678,10 @@ document\binary\mpack\mpack_reader_remaining(reader := input_reader; data := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack. |
-| `context` | `void *` | Пользовательские данные для передачи в callback читателя. |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `context` | `@` | Пользовательские данные для передачи в callback читателя. |
 
 ```c
 MPACK_INLINE void mpack_reader_set_context ( mpack_reader_t * reader , void * context )
@@ -7691,10 +7693,10 @@ MPACK_INLINE void mpack_reader_set_context ( mpack_reader_t * reader , void * co
 
 см.: mpack_reader_context()
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_set_context`](../document.lm2#L4446):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_context(reader := input_reader; context := input_context)
+document\binary\mpack\mpack_reader_set_context(input_reader input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7707,10 +7709,10 @@ document\binary\mpack\mpack_reader_set_context(reader := input_reader; context :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack. |
-| `error_fn` | `mpack_reader_error_t` | function, вызываемая при обнаружении ошибки на считывателе. |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `error_fn` | `c.mpack_reader_error_t` | function, вызываемая при обнаружении ошибки на считывателе. |
 
 ```c
 MPACK_INLINE void mpack_reader_set_error_handler ( mpack_reader_t * reader , mpack_reader_error_t error_fn )
@@ -7726,10 +7728,10 @@ MPACK_INLINE void mpack_reader_set_error_handler ( mpack_reader_t * reader , mpa
 
 см.: mpack_reader_error_t
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_set_error_handler`](../document.lm2#L4070):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_error_handler(reader := input_reader; error_fn := input_error_fn)
+document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7742,10 +7744,10 @@ document\binary\mpack\mpack_reader_set_error_handler(reader := input_reader; err
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack. |
-| `fill` | `mpack_reader_fill_t` | function для извлечения дополнительных данных в buffer. |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `fill` | `c.mpack_reader_fill_t` | function для извлечения дополнительных данных в buffer. |
 
 ```c
 void mpack_reader_set_fill ( mpack_reader_t * reader , mpack_reader_fill_t fill )
@@ -7761,10 +7763,10 @@ void mpack_reader_set_fill ( mpack_reader_t * reader , mpack_reader_fill_t fill 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_set_fill`](../document.lm2#L4082):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_fill(reader := input_reader; fill := input_fill)
+document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7777,10 +7779,10 @@ document\binary\mpack\mpack_reader_set_fill(reader := input_reader; fill := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack. |
-| `skip` | `mpack_reader_skip_t` | function для удаления byte из исходного stream. |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `skip` | `c.mpack_reader_skip_t` | function для удаления byte из исходного stream. |
 
 ```c
 void mpack_reader_set_skip ( mpack_reader_t * reader , mpack_reader_skip_t skip )
@@ -7796,10 +7798,10 @@ function пропуска игнорируется в сборках, оптим
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_set_skip`](../document.lm2#L4094):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_skip(reader := input_reader; skip := input_skip)
+document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7812,10 +7814,10 @@ document\binary\mpack\mpack_reader_set_skip(reader := input_reader; skip := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Читатель MPack. |
-| `teardown` | `mpack_reader_teardown_t` | function, вызываемая при уничтожении средства чтения. |
+| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `teardown` | `c.mpack_reader_teardown_t` | function, вызываемая при уничтожении средства чтения. |
 
 ```c
 MPACK_INLINE void mpack_reader_set_teardown ( mpack_reader_t * reader , mpack_reader_teardown_t teardown )
@@ -7827,10 +7829,10 @@ MPACK_INLINE void mpack_reader_set_teardown ( mpack_reader_t * reader , mpack_re
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_set_teardown`](../document.lm2#L4106):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_teardown(reader := input_reader; teardown := input_teardown)
+document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7843,10 +7845,10 @@ document\binary\mpack\mpack_reader_set_teardown(reader := input_reader; teardown
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_bytes ( mpack_reader_t * reader , size_t count )
@@ -7854,10 +7856,10 @@ MPACK_INLINE mpack_error_t mpack_reader_track_bytes ( mpack_reader_t * reader , 
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_track_bytes`](../document.lm2#L4782):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_bytes(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7872,9 +7874,9 @@ document\binary\mpack\mpack_reader_track_bytes(reader := input_reader; count := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_element ( mpack_reader_t * reader )
@@ -7882,10 +7884,10 @@ MPACK_INLINE mpack_error_t mpack_reader_track_element ( mpack_reader_t * reader 
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_track_element`](../document.lm2#L6032):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_element(reader := input_reader)
+document\binary\mpack\mpack_reader_track_element(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7900,9 +7902,9 @@ document\binary\mpack\mpack_reader_track_element(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_peek_element ( mpack_reader_t * reader )
@@ -7910,10 +7912,10 @@ MPACK_INLINE mpack_error_t mpack_reader_track_peek_element ( mpack_reader_t * re
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_track_peek_element`](../document.lm2#L6037):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_peek_element(reader := input_reader)
+document\binary\mpack\mpack_reader_track_peek_element(input_reader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7928,10 +7930,10 @@ document\binary\mpack\mpack_reader_track_peek_element(reader := input_reader)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_str_bytes_all ( mpack_reader_t * reader , size_t count )
@@ -7939,10 +7941,10 @@ MPACK_INLINE mpack_error_t mpack_reader_track_str_bytes_all ( mpack_reader_t * r
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_reader_track_str_bytes_all`](../document.lm2#L4788):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_str_bytes_all(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7957,11 +7959,11 @@ document\binary\mpack\mpack_reader_track_str_bytes_all(reader := input_reader; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `old_ptr` | `void *` | Параметр исходного C-объявления. |
-| `used_size` | `size_t` | Параметр исходного C-объявления. |
-| `new_size` | `size_t` | Параметр исходного C-объявления. |
+| `old_ptr` | `@` | — |
+| `used_size` | `size_t` | — |
+| `new_size` | `size_t` | — |
 
 ```c
 void * mpack_realloc ( void * old_ptr , size_t used_size , size_t new_size )
@@ -7969,10 +7971,10 @@ void * mpack_realloc ( void * old_ptr , size_t used_size , size_t new_size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_realloc`](../document.lm2#L3731):**
 
 ```lm2
-document\binary\mpack\mpack_realloc(old_ptr := input_old_ptr; used_size := input_used_size; new_size := input_new_size)
+document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7987,9 +7989,9 @@ document\binary\mpack\mpack_realloc(old_ptr := input_old_ptr; used_size := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `uint64_t` | Параметр исходного C-объявления. |
+| `d` | `c.uint64_t` | — |
 
 ```c
 MPACK_INLINE float mpack_shorten_raw_double_to_float ( uint64_t d )
@@ -8001,10 +8003,10 @@ MPACK_INLINE float mpack_shorten_raw_double_to_float ( uint64_t d )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_shorten_raw_double_to_float`](../document.lm2#L3115):**
 
 ```lm2
-document\binary\mpack\mpack_shorten_raw_double_to_float(d := input_d)
+document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8017,10 +8019,10 @@ document\binary\mpack\mpack_shorten_raw_double_to_float(d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 MPACK_INLINE bool mpack_should_read_bytes_inplace ( mpack_reader_t * reader , size_t count )
@@ -8036,10 +8038,10 @@ MPACK_INLINE bool mpack_should_read_bytes_inplace ( mpack_reader_t * reader , si
 
 см.: mpack_read_bytes_inplace()
 
-**Форма вызова:**
+**Форма вызова [`mpack_should_read_bytes_inplace`](../document.lm2#L4750):**
 
 ```lm2
-document\binary\mpack\mpack_should_read_bytes_inplace(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8052,10 +8054,10 @@ document\binary\mpack\mpack_should_read_bytes_inplace(reader := input_reader; co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `mpack_reader_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `reader` | `@c.mpack_reader_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 void mpack_skip_bytes ( mpack_reader_t * reader , size_t count )
@@ -8065,10 +8067,10 @@ void mpack_skip_bytes ( mpack_reader_t * reader , size_t count )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_skip_bytes`](../document.lm2#L4813):**
 
 ```lm2
-document\binary\mpack\mpack_skip_bytes(reader := input_reader; count := input_count)
+document\binary\mpack\mpack_skip_bytes(input_reader input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8081,10 +8083,10 @@ document\binary\mpack\mpack_skip_bytes(reader := input_reader; count := input_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
@@ -8101,10 +8103,10 @@ void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
 см.: mpack_finish_array()
 см.: mpack_build_array() для автоматического подсчета количества элементов.
 
-**Форма вызова:**
+**Форма вызова [`mpack_start_array`](../document.lm2#L5619):**
 
 ```lm2
-document\binary\mpack\mpack_start_array(writer := input_writer; count := input_count)
+document\binary\mpack\mpack_start_array(input_writer input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8117,10 +8119,10 @@ document\binary\mpack\mpack_start_array(writer := input_writer; count := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
@@ -8130,10 +8132,10 @@ void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_start_bin`](../document.lm2#L5627):**
 
 ```lm2
-document\binary\mpack\mpack_start_bin(writer := input_writer; count := input_count)
+document\binary\mpack\mpack_start_bin(input_writer input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8146,11 +8148,11 @@ document\binary\mpack\mpack_start_bin(writer := input_writer; count := input_cou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `exttype` | `int8_t` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `exttype` | `c.int8_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_start_ext ( mpack_writer_t * writer , int8_t exttype , uint32_t count )
@@ -8164,10 +8166,10 @@ type расширений [0, 127] a доступны для type, специф�
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_start_ext`](../document.lm2#L5330):**
 
 ```lm2
-document\binary\mpack\mpack_start_ext(writer := input_writer; exttype := input_exttype; count := input_count)
+document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8180,10 +8182,10 @@ document\binary\mpack\mpack_start_ext(writer := input_writer; exttype := input_e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
@@ -8202,10 +8204,10 @@ void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
 см.: mpack_finish_map()
 см.: mpack_build_map() для автоматического подсчета количества пар ключ/значение.
 
-**Форма вызова:**
+**Форма вызова [`mpack_start_map`](../document.lm2#L5634):**
 
 ```lm2
-document\binary\mpack\mpack_start_map(writer := input_writer; count := input_count)
+document\binary\mpack\mpack_start_map(input_writer input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8218,10 +8220,10 @@ document\binary\mpack\mpack_start_map(writer := input_writer; count := input_cou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_start_str ( mpack_writer_t * writer , uint32_t count )
@@ -8235,10 +8237,10 @@ MPack не заботится о базовой кодировке, но нас�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_start_str`](../document.lm2#L5642):**
 
 ```lm2
-document\binary\mpack\mpack_start_str(writer := input_writer; count := input_count)
+document\binary\mpack\mpack_start_str(input_writer input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8251,10 +8253,10 @@ document\binary\mpack\mpack_start_str(writer := input_writer; count := input_cou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `value` | `double` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `value` | `double` | — |
 
 ```c
 MPACK_INLINE void mpack_store_double ( char * p , double value )
@@ -8262,10 +8264,10 @@ MPACK_INLINE void mpack_store_double ( char * p , double value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_double`](../document.lm2#L5896):**
 
 ```lm2
-document\binary\mpack\mpack_store_double(p := input_p; value := input_value)
+document\binary\mpack\mpack_store_double(input_p input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8280,10 +8282,10 @@ document\binary\mpack\mpack_store_double(p := input_p; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `value` | `float` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `value` | `float` | — |
 
 ```c
 MPACK_INLINE void mpack_store_float ( char * p , float value )
@@ -8291,10 +8293,10 @@ MPACK_INLINE void mpack_store_float ( char * p , float value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_float`](../document.lm2#L5907):**
 
 ```lm2
-document\binary\mpack\mpack_store_float(p := input_p; value := input_value)
+document\binary\mpack\mpack_store_float(input_p input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8309,10 +8311,10 @@ document\binary\mpack\mpack_store_float(p := input_p; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `val` | `int16_t` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `val` | `c.int16_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
@@ -8320,10 +8322,10 @@ MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_i16`](../document.lm2#L5808):**
 
 ```lm2
-document\binary\mpack\mpack_store_i16(p := input_p; val := input_val)
+document\binary\mpack\mpack_store_i16(input_p input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8338,10 +8340,10 @@ document\binary\mpack\mpack_store_i16(p := input_p; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `val` | `int32_t` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `val` | `c.int32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
@@ -8349,10 +8351,10 @@ MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_i32`](../document.lm2#L5819):**
 
 ```lm2
-document\binary\mpack\mpack_store_i32(p := input_p; val := input_val)
+document\binary\mpack\mpack_store_i32(input_p input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8367,10 +8369,10 @@ document\binary\mpack\mpack_store_i32(p := input_p; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `val` | `int64_t` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `val` | `c.int64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
@@ -8378,10 +8380,10 @@ MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_i64`](../document.lm2#L5830):**
 
 ```lm2
-document\binary\mpack\mpack_store_i64(p := input_p; val := input_val)
+document\binary\mpack\mpack_store_i64(input_p input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8396,10 +8398,10 @@ document\binary\mpack\mpack_store_i64(p := input_p; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `val` | `int8_t` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `val` | `c.int8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
@@ -8407,10 +8409,10 @@ MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_i8`](../document.lm2#L5841):**
 
 ```lm2
-document\binary\mpack\mpack_store_i8(p := input_p; val := input_val)
+document\binary\mpack\mpack_store_i8(input_p input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8425,10 +8427,10 @@ document\binary\mpack\mpack_store_i8(p := input_p; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `val` | `uint16_t` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `val` | `c.uint16_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
@@ -8436,10 +8438,10 @@ MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_u16`](../document.lm2#L5852):**
 
 ```lm2
-document\binary\mpack\mpack_store_u16(p := input_p; val := input_val)
+document\binary\mpack\mpack_store_u16(input_p input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8454,10 +8456,10 @@ document\binary\mpack\mpack_store_u16(p := input_p; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `val` | `uint32_t` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `val` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
@@ -8465,10 +8467,10 @@ MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_u32`](../document.lm2#L5863):**
 
 ```lm2
-document\binary\mpack\mpack_store_u32(p := input_p; val := input_val)
+document\binary\mpack\mpack_store_u32(input_p input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8483,10 +8485,10 @@ document\binary\mpack\mpack_store_u32(p := input_p; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `val` | `uint64_t` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `val` | `c.uint64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
@@ -8494,10 +8496,10 @@ MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_u64`](../document.lm2#L5874):**
 
 ```lm2
-document\binary\mpack\mpack_store_u64(p := input_p; val := input_val)
+document\binary\mpack\mpack_store_u64(input_p input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8512,10 +8514,10 @@ document\binary\mpack\mpack_store_u64(p := input_p; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
-| `val` | `uint8_t` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
+| `val` | `c.uint8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
@@ -8523,10 +8525,10 @@ MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_store_u8`](../document.lm2#L5885):**
 
 ```lm2
-document\binary\mpack\mpack_store_u8(p := input_p; val := input_val)
+document\binary\mpack\mpack_store_u8(input_p input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8541,10 +8543,10 @@ document\binary\mpack\mpack_store_u8(p := input_p; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 bool mpack_str_check_no_null ( const char * str , size_t bytes )
@@ -8554,10 +8556,10 @@ bool mpack_str_check_no_null ( const char * str , size_t bytes )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_str_check_no_null`](../document.lm2#L3206):**
 
 ```lm2
-document\binary\mpack\mpack_str_check_no_null(str := input_str; bytes := input_bytes)
+document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8570,9 +8572,9 @@ document\binary\mpack\mpack_str_check_no_null(str := input_str; bytes := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 size_t mpack_strlen ( const char * s )
@@ -8580,10 +8582,10 @@ size_t mpack_strlen ( const char * s )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_strlen`](../document.lm2#L2643):**
 
 ```lm2
-document\binary\mpack\mpack_strlen(s := input_s)
+document\binary\mpack\mpack_strlen(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8598,9 +8600,9 @@ document\binary\mpack\mpack_strlen(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `int32_t` | Параметр исходного C-объявления. |
+| `count` | `c.int32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_array ( int32_t count )
@@ -8610,10 +8612,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_array ( int32_t count )
 
 устарел: переименован в mpack_tag_make_array().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_array`](../document.lm2#L2490):**
 
 ```lm2
-document\binary\mpack\mpack_tag_array(count := input_count)
+document\binary\mpack\mpack_tag_array(input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8626,9 +8628,9 @@ document\binary\mpack\mpack_tag_array(count := input_count)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )
@@ -8642,10 +8644,10 @@ MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )
 
 см.: mpack_type_array
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_array_count`](../document.lm2#L6314):**
 
 ```lm2
-document\binary\mpack\mpack_tag_array_count(tag := input_tag)
+document\binary\mpack\mpack_tag_array_count(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8658,9 +8660,9 @@ document\binary\mpack\mpack_tag_array_count(tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `int32_t` | Параметр исходного C-объявления. |
+| `length` | `c.int32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_bin ( int32_t length )
@@ -8670,10 +8672,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_bin ( int32_t length )
 
 устарел: переименован в mpack_tag_make_bin().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_bin`](../document.lm2#L2504):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bin(length := input_length)
+document\binary\mpack\mpack_tag_bin(input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8686,9 +8688,9 @@ document\binary\mpack\mpack_tag_bin(length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_bin_length ( mpack_tag_t * tag )
@@ -8702,10 +8704,10 @@ MPACK_INLINE uint32_t mpack_tag_bin_length ( mpack_tag_t * tag )
 
 см.: mpack_type_bin
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_bin_length`](../document.lm2#L6320):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bin_length(tag := input_tag)
+document\binary\mpack\mpack_tag_bin_length(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8718,9 +8720,9 @@ document\binary\mpack\mpack_tag_bin_length(tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `bool` | Параметр исходного C-объявления. |
+| `value` | `c.bool` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_bool ( bool value )
@@ -8730,10 +8732,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_bool ( bool value )
 
 устарел: переименован в mpack_tag_make_bool().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_bool`](../document.lm2#L2474):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bool(value := input_value)
+document\binary\mpack\mpack_tag_bool(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8746,9 +8748,9 @@ document\binary\mpack\mpack_tag_bool(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE bool mpack_tag_bool_value ( mpack_tag_t * tag )
@@ -8760,10 +8762,10 @@ MPACK_INLINE bool mpack_tag_bool_value ( mpack_tag_t * tag )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_bool_value`](../document.lm2#L6274):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bool_value(tag := input_tag)
+document\binary\mpack\mpack_tag_bool_value(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8776,9 +8778,9 @@ document\binary\mpack\mpack_tag_bool_value(tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_bytes ( mpack_tag_t * tag )
@@ -8794,10 +8796,10 @@ MPACK_INLINE uint32_t mpack_tag_bytes ( mpack_tag_t * tag )
 см.: mpack_type_bin
 см.: mpack_type_ext
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_bytes`](../document.lm2#L6326):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bytes(tag := input_tag)
+document\binary\mpack\mpack_tag_bytes(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8810,10 +8812,10 @@ document\binary\mpack\mpack_tag_bytes(tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `left` | `mpack_tag_t` | Параметр исходного C-объявления. |
-| `right` | `mpack_tag_t` | Параметр исходного C-объявления. |
+| `left` | `c.mpack_tag_t` | — |
+| `right` | `c.mpack_tag_t` | — |
 
 ```c
 int mpack_tag_cmp ( mpack_tag_t left , mpack_tag_t right )
@@ -8830,10 +8832,10 @@ int mpack_tag_cmp ( mpack_tag_t left , mpack_tag_t right )
 
 См. mpack_tag_equal() для получения дополнительной информации о том, когда теги считаются равными.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_cmp`](../document.lm2#L3059):**
 
 ```lm2
-document\binary\mpack\mpack_tag_cmp(left := input_left; right := input_right)
+document\binary\mpack\mpack_tag_cmp(input_left input_right)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8846,11 +8848,11 @@ document\binary\mpack\mpack_tag_cmp(left := input_left; right := input_right)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `buffer_size` | `size_t` | Параметр исходного C-объявления. |
+| `tag` | `c.mpack_tag_t` | — |
+| `buffer` | `@char` | — |
+| `buffer_size` | `size_t` | — |
 
 ```c
 void mpack_tag_debug_describe ( mpack_tag_t tag , char * buffer , size_t buffer_size )
@@ -8862,10 +8864,10 @@ void mpack_tag_debug_describe ( mpack_tag_t tag , char * buffer , size_t buffer_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_debug_describe`](../document.lm2#L3658):**
 
 ```lm2
-document\binary\mpack\mpack_tag_debug_describe(tag := input_tag; buffer := input_buffer; buffer_size := input_buffer_size)
+document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8878,13 +8880,13 @@ document\binary\mpack\mpack_tag_debug_describe(tag := input_tag; buffer := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `buffer_size` | `size_t` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `prefix_size` | `size_t` | Параметр исходного C-объявления. |
+| `tag` | `c.mpack_tag_t` | — |
+| `buffer` | `@char` | — |
+| `buffer_size` | `size_t` | — |
+| `prefix` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `prefix_size` | `size_t` | — |
 
 ```c
 void mpack_tag_debug_pseudo_json ( mpack_tag_t tag , char * buffer , size_t buffer_size , const char * prefix , size_t prefix_size )
@@ -8898,10 +8900,10 @@ void mpack_tag_debug_pseudo_json ( mpack_tag_t tag , char * buffer , size_t buff
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_debug_pseudo_json`](../document.lm2#L3676):**
 
 ```lm2
-document\binary\mpack\mpack_tag_debug_pseudo_json(tag := input_tag; buffer := input_buffer; buffer_size := input_buffer_size; prefix := input_prefix; prefix_size := input_prefix_size)
+document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8914,9 +8916,9 @@ document\binary\mpack\mpack_tag_debug_pseudo_json(tag := input_tag; buffer := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `double` | Параметр исходного C-объявления. |
+| `value` | `double` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_double ( double value )
@@ -8926,10 +8928,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_double ( double value )
 
 устарел: переименован в mpack_tag_make_double().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_double`](../document.lm2#L3140):**
 
 ```lm2
-document\binary\mpack\mpack_tag_double(value := input_value)
+document\binary\mpack\mpack_tag_double(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8942,10 +8944,10 @@ document\binary\mpack\mpack_tag_double(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `left` | `mpack_tag_t` | Параметр исходного C-объявления. |
-| `right` | `mpack_tag_t` | Параметр исходного C-объявления. |
+| `left` | `c.mpack_tag_t` | — |
+| `right` | `c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE bool mpack_tag_equal ( mpack_tag_t left , mpack_tag_t right )
@@ -8962,10 +8964,10 @@ MPACK_INLINE bool mpack_tag_equal ( mpack_tag_t left , mpack_tag_t right )
 предупреждение: числа с плавающей запятой сравниваются побитово, без использования operator языка ==. Это означает, что NaN с совпадающим представлением будут сравниваться равными.
 Такое поведение подлежит обсуждению; см. комментарии в определении mpack_tag_cmp().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_equal`](../document.lm2#L3046):**
 
 ```lm2
-document\binary\mpack\mpack_tag_equal(left := input_left; right := input_right)
+document\binary\mpack\mpack_tag_equal(input_left input_right)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8978,10 +8980,10 @@ document\binary\mpack\mpack_tag_equal(left := input_left; right := input_right)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `exttype` | `int8_t` | Параметр исходного C-объявления. |
-| `length` | `int32_t` | Параметр исходного C-объявления. |
+| `exttype` | `c.int8_t` | — |
+| `length` | `c.int32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_ext ( int8_t exttype , int32_t length )
@@ -8991,10 +8993,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_ext ( int8_t exttype , int32_t length )
 
 устарел: переименован в mpack_tag_make_ext().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_ext`](../document.lm2#L3162):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext(exttype := input_exttype; length := input_length)
+document\binary\mpack\mpack_tag_ext(input_exttype input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9007,9 +9009,9 @@ document\binary\mpack\mpack_tag_ext(exttype := input_exttype; length := input_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE int8_t mpack_tag_ext_exttype ( mpack_tag_t * tag )
@@ -9025,10 +9027,10 @@ MPACK_INLINE int8_t mpack_tag_ext_exttype ( mpack_tag_t * tag )
 
 см.: mpack_type_ext
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_ext_exttype`](../document.lm2#L6294):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext_exttype(tag := input_tag)
+document\binary\mpack\mpack_tag_ext_exttype(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9041,9 +9043,9 @@ document\binary\mpack\mpack_tag_ext_exttype(tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_ext_length ( mpack_tag_t * tag )
@@ -9059,10 +9061,10 @@ MPACK_INLINE uint32_t mpack_tag_ext_length ( mpack_tag_t * tag )
 
 см.: mpack_type_ext
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_ext_length`](../document.lm2#L6332):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext_length(tag := input_tag)
+document\binary\mpack\mpack_tag_ext_length(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9085,7 +9087,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_false ( void )
 
 устарел: переименован в mpack_tag_make_false().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_false`](../document.lm2#L5916):**
 
 ```lm2
 document\binary\mpack\mpack_tag_false()
@@ -9101,9 +9103,9 @@ document\binary\mpack\mpack_tag_false()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `float` | Параметр исходного C-объявления. |
+| `value` | `float` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_float ( float value )
@@ -9113,10 +9115,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_float ( float value )
 
 устарел: переименован в mpack_tag_make_float().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_float`](../document.lm2#L3150):**
 
 ```lm2
-document\binary\mpack\mpack_tag_float(value := input_value)
+document\binary\mpack\mpack_tag_float(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9129,9 +9131,9 @@ document\binary\mpack\mpack_tag_float(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `int64_t` | Параметр исходного C-объявления. |
+| `value` | `c.int64_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_int ( int64_t value )
@@ -9141,10 +9143,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_int ( int64_t value )
 
 устарел: переименован в mpack_tag_make_int().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_int`](../document.lm2#L2519):**
 
 ```lm2
-document\binary\mpack\mpack_tag_int(value := input_value)
+document\binary\mpack\mpack_tag_int(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9157,9 +9159,9 @@ document\binary\mpack\mpack_tag_int(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE int64_t mpack_tag_int_value ( mpack_tag_t * tag )
@@ -9175,10 +9177,10 @@ MPACK_INLINE int64_t mpack_tag_int_value ( mpack_tag_t * tag )
 
 см.: mpack_type_int
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_int_value`](../document.lm2#L6284):**
 
 ```lm2
-document\binary\mpack\mpack_tag_int_value(tag := input_tag)
+document\binary\mpack\mpack_tag_int_value(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9191,9 +9193,9 @@ document\binary\mpack\mpack_tag_int_value(tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `count` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_array ( uint32_t count )
@@ -9203,10 +9205,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_array ( uint32_t count )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_array`](../document.lm2#L3081):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_array(count := input_count)
+document\binary\mpack\mpack_tag_make_array(input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9219,9 +9221,9 @@ document\binary\mpack\mpack_tag_make_array(count := input_count)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `uint32_t` | Параметр исходного C-объявления. |
+| `length` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_bin ( uint32_t length )
@@ -9231,10 +9233,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_bin ( uint32_t length )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_bin`](../document.lm2#L3097):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_bin(length := input_length)
+document\binary\mpack\mpack_tag_make_bin(input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9247,9 +9249,9 @@ document\binary\mpack\mpack_tag_make_bin(length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `bool` | Параметр исходного C-объявления. |
+| `value` | `c.bool` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_bool ( bool value )
@@ -9259,10 +9261,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_bool ( bool value )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_bool`](../document.lm2#L2480):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_bool(value := input_value)
+document\binary\mpack\mpack_tag_make_bool(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9275,10 +9277,10 @@ document\binary\mpack\mpack_tag_make_bool(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `exttype` | `int8_t` | Параметр исходного C-объявления. |
-| `length` | `uint32_t` | Параметр исходного C-объявления. |
+| `exttype` | `c.int8_t` | — |
+| `length` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_ext ( int8_t exttype , uint32_t length )
@@ -9290,10 +9292,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_ext ( int8_t exttype , uint32_t length )
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_ext`](../document.lm2#L3175):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_ext(exttype := input_exttype; length := input_length)
+document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9316,7 +9318,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_false ( void )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_false`](../document.lm2#L5922):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_false()
@@ -9332,9 +9334,9 @@ document\binary\mpack\mpack_tag_make_false()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `int64_t` | Параметр исходного C-объявления. |
+| `value` | `c.int64_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_int ( int64_t value )
@@ -9344,10 +9346,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_int ( int64_t value )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_int`](../document.lm2#L2525):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_int(value := input_value)
+document\binary\mpack\mpack_tag_make_int(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9360,9 +9362,9 @@ document\binary\mpack\mpack_tag_make_int(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `count` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_map ( uint32_t count )
@@ -9372,10 +9374,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_map ( uint32_t count )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_map`](../document.lm2#L3087):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_map(count := input_count)
+document\binary\mpack\mpack_tag_make_map(input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9398,7 +9400,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_nil ( void )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_nil`](../document.lm2#L5928):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_nil()
@@ -9414,9 +9416,9 @@ document\binary\mpack\mpack_tag_make_nil()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `value` | `c.uint64_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpack_tag_t mpack_tag_make_raw_double ( uint64_t value )
@@ -9426,7 +9428,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpa
 
 **Native result:** `mpack_tag_t mpack_tag_make_double ( double value ) mpack_tag_t`.
 
-**Форма вызова:** Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mpack_tag_make_raw_double`:** Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [mpack-common.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L363) · [mpack-common.h:364](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L364)
 
@@ -9436,9 +9438,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint32_t` | Параметр исходного C-объявления. |
+| `value` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack_tag_t mpack_tag_make_raw_float ( uint32_t value )
@@ -9448,7 +9450,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack
 
 **Native result:** `mpack_tag_t mpack_tag_make_float ( float value ) mpack_tag_t`.
 
-**Форма вызова:** Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mpack_tag_make_raw_float`:** Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [mpack-common.h:349](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L349) · [mpack-common.h:350](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L350)
 
@@ -9458,9 +9460,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `uint32_t` | Параметр исходного C-объявления. |
+| `length` | `c.uint32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_str ( uint32_t length )
@@ -9470,10 +9472,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_str ( uint32_t length )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_str`](../document.lm2#L3103):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_str(length := input_length)
+document\binary\mpack\mpack_tag_make_str(input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9496,7 +9498,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_true ( void )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_true`](../document.lm2#L5934):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_true()
@@ -9512,9 +9514,9 @@ document\binary\mpack\mpack_tag_make_true()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `value` | `c.uint64_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_uint ( uint64_t value )
@@ -9524,10 +9526,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_uint ( uint64_t value )
 
 **Native result:** `mpack_tag_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_make_uint`](../document.lm2#L3125):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_uint(value := input_value)
+document\binary\mpack\mpack_tag_make_uint(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9540,9 +9542,9 @@ document\binary\mpack\mpack_tag_make_uint(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `int32_t` | Параметр исходного C-объявления. |
+| `count` | `c.int32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_map ( int32_t count )
@@ -9552,10 +9554,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_map ( int32_t count )
 
 устарел: переименован в mpack_tag_make_map().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_map`](../document.lm2#L2495):**
 
 ```lm2
-document\binary\mpack\mpack_tag_map(count := input_count)
+document\binary\mpack\mpack_tag_map(input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9568,9 +9570,9 @@ document\binary\mpack\mpack_tag_map(count := input_count)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_map_count ( mpack_tag_t * tag )
@@ -9584,10 +9586,10 @@ MPACK_INLINE uint32_t mpack_tag_map_count ( mpack_tag_t * tag )
 
 см.: mpack_type_map
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_map_count`](../document.lm2#L6338):**
 
 ```lm2
-document\binary\mpack\mpack_tag_map_count(tag := input_tag)
+document\binary\mpack\mpack_tag_map_count(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9610,7 +9612,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_nil ( void )
 
 устарел: переименован в mpack_tag_make_nil().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_nil`](../document.lm2#L5939):**
 
 ```lm2
 document\binary\mpack\mpack_tag_nil()
@@ -9626,9 +9628,9 @@ document\binary\mpack\mpack_tag_nil()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_tag_raw_double_value ( mpack_tag_t * tag )
@@ -9636,7 +9638,7 @@ MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_
 
 **Native result:** `double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t`.
 
-**Форма вызова:** Результат: для объявления в скобках не определена цель
+**Форма вызова `mpack_tag_raw_double_value`:** Результат: для объявления в скобках не определена цель
 
 Источник: [mpack-common.h:521](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L521)
 
@@ -9648,9 +9650,9 @@ MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_tag_raw_float_value ( mpack_tag_t * tag )
@@ -9658,7 +9660,7 @@ MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_ta
 
 **Native result:** `float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t`.
 
-**Форма вызова:** Результат: для объявления в скобках не определена цель
+**Форма вызова `mpack_tag_raw_float_value`:** Результат: для объявления в скобках не определена цель
 
 Источник: [mpack-common.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L499)
 
@@ -9670,9 +9672,9 @@ MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_ta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `int32_t` | Параметр исходного C-объявления. |
+| `length` | `c.int32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_str ( int32_t length )
@@ -9682,10 +9684,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_str ( int32_t length )
 
 устарел: переименован в mpack_tag_make_str().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_str`](../document.lm2#L2509):**
 
 ```lm2
-document\binary\mpack\mpack_tag_str(length := input_length)
+document\binary\mpack\mpack_tag_str(input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9698,9 +9700,9 @@ document\binary\mpack\mpack_tag_str(length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_str_length ( mpack_tag_t * tag )
@@ -9714,10 +9716,10 @@ MPACK_INLINE uint32_t mpack_tag_str_length ( mpack_tag_t * tag )
 
 см.: mpack_type_str
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_str_length`](../document.lm2#L6344):**
 
 ```lm2
-document\binary\mpack\mpack_tag_str_length(tag := input_tag)
+document\binary\mpack\mpack_tag_str_length(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9740,7 +9742,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_true ( void )
 
 устарел: переименован в mpack_tag_make_true().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_true`](../document.lm2#L5944):**
 
 ```lm2
 document\binary\mpack\mpack_tag_true()
@@ -9756,9 +9758,9 @@ document\binary\mpack\mpack_tag_true()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE mpack_type_t mpack_tag_type ( mpack_tag_t * tag )
@@ -9768,10 +9770,10 @@ MPACK_INLINE mpack_type_t mpack_tag_type ( mpack_tag_t * tag )
 
 **Native result:** `mpack_type_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_type`](../document.lm2#L6304):**
 
 ```lm2
-document\binary\mpack\mpack_tag_type(tag := input_tag)
+document\binary\mpack\mpack_tag_type(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9784,9 +9786,9 @@ document\binary\mpack\mpack_tag_type(tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `value` | `c.uint64_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_uint ( uint64_t value )
@@ -9796,10 +9798,10 @@ MPACK_INLINE mpack_tag_t mpack_tag_uint ( uint64_t value )
 
 устарел: переименован в mpack_tag_make_uint().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_uint`](../document.lm2#L3130):**
 
 ```lm2
-document\binary\mpack\mpack_tag_uint(value := input_value)
+document\binary\mpack\mpack_tag_uint(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9812,9 +9814,9 @@ document\binary\mpack\mpack_tag_uint(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t *` | Параметр исходного C-объявления. |
+| `tag` | `@c.mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE uint64_t mpack_tag_uint_value ( mpack_tag_t * tag )
@@ -9830,10 +9832,10 @@ MPACK_INLINE uint64_t mpack_tag_uint_value ( mpack_tag_t * tag )
 
 см.: mpack_type_uint
 
-**Форма вызова:**
+**Форма вызова [`mpack_tag_uint_value`](../document.lm2#L6354):**
 
 ```lm2
-document\binary\mpack\mpack_tag_uint_value(tag := input_tag)
+document\binary\mpack\mpack_tag_uint_value(input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9846,11 +9848,11 @@ document\binary\mpack\mpack_tag_uint_value(tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `read` | `bool` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `read` | `c.bool` | — |
+| `count` | `size_t` | — |
 
 ```c
 mpack_error_t mpack_track_bytes ( mpack_track_t * track , bool read , size_t count )
@@ -9858,10 +9860,10 @@ mpack_error_t mpack_track_bytes ( mpack_track_t * track , bool read , size_t cou
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_bytes`](../document.lm2#L4968):**
 
 ```lm2
-document\binary\mpack\mpack_track_bytes(track := input_track; read := input_read; count := input_count)
+document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9876,9 +9878,9 @@ document\binary\mpack\mpack_track_bytes(track := input_track; read := input_read
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
 
 ```c
 mpack_error_t mpack_track_check_empty ( mpack_track_t * track )
@@ -9886,10 +9888,10 @@ mpack_error_t mpack_track_check_empty ( mpack_track_t * track )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_check_empty`](../document.lm2#L6364):**
 
 ```lm2
-document\binary\mpack\mpack_track_check_empty(track := input_track)
+document\binary\mpack\mpack_track_check_empty(input_track)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9904,10 +9906,10 @@ document\binary\mpack\mpack_track_check_empty(track := input_track)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `cancel` | `bool` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `cancel` | `c.bool` | — |
 
 ```c
 mpack_error_t mpack_track_destroy ( mpack_track_t * track , bool cancel )
@@ -9915,10 +9917,10 @@ mpack_error_t mpack_track_destroy ( mpack_track_t * track , bool cancel )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_destroy`](../document.lm2#L4937):**
 
 ```lm2
-document\binary\mpack\mpack_track_destroy(track := input_track; cancel := input_cancel)
+document\binary\mpack\mpack_track_destroy(input_track input_cancel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9933,10 +9935,10 @@ document\binary\mpack\mpack_track_destroy(track := input_track; cancel := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `read` | `bool` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `read` | `c.bool` | — |
 
 ```c
 mpack_error_t mpack_track_element ( mpack_track_t * track , bool read )
@@ -9944,10 +9946,10 @@ mpack_error_t mpack_track_element ( mpack_track_t * track , bool read )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_element`](../document.lm2#L4948):**
 
 ```lm2
-document\binary\mpack\mpack_track_element(track := input_track; read := input_read)
+document\binary\mpack\mpack_track_element(input_track input_read)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9962,9 +9964,9 @@ document\binary\mpack\mpack_track_element(track := input_track; read := input_re
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
 
 ```c
 mpack_error_t mpack_track_grow ( mpack_track_t * track )
@@ -9972,10 +9974,10 @@ mpack_error_t mpack_track_grow ( mpack_track_t * track )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_grow`](../document.lm2#L6369):**
 
 ```lm2
-document\binary\mpack\mpack_track_grow(track := input_track)
+document\binary\mpack\mpack_track_grow(input_track)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9990,9 +9992,9 @@ document\binary\mpack\mpack_track_grow(track := input_track)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
 
 ```c
 mpack_error_t mpack_track_init ( mpack_track_t * track )
@@ -10002,10 +10004,10 @@ mpack_error_t mpack_track_init ( mpack_track_t * track )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_init`](../document.lm2#L6376):**
 
 ```lm2
-document\binary\mpack\mpack_track_init(track := input_track)
+document\binary\mpack\mpack_track_init(input_track)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10018,10 +10020,10 @@ document\binary\mpack\mpack_track_init(track := input_track)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `read` | `bool` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `read` | `c.bool` | — |
 
 ```c
 mpack_error_t mpack_track_peek_element ( mpack_track_t * track , bool read )
@@ -10029,10 +10031,10 @@ mpack_error_t mpack_track_peek_element ( mpack_track_t * track , bool read )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_peek_element`](../document.lm2#L4954):**
 
 ```lm2
-document\binary\mpack\mpack_track_peek_element(track := input_track; read := input_read)
+document\binary\mpack\mpack_track_peek_element(input_track input_read)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10047,10 +10049,10 @@ document\binary\mpack\mpack_track_peek_element(track := input_track; read := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 mpack_error_t mpack_track_pop ( mpack_track_t * track , mpack_type_t type )
@@ -10058,10 +10060,10 @@ mpack_error_t mpack_track_pop ( mpack_track_t * track , mpack_type_t type )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_pop`](../document.lm2#L4987):**
 
 ```lm2
-document\binary\mpack\mpack_track_pop(track := input_track; type := input_type)
+document\binary\mpack\mpack_track_pop(input_track input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10076,10 +10078,10 @@ document\binary\mpack\mpack_track_pop(track := input_track; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 mpack_error_t mpack_track_pop_builder ( mpack_track_t * track , mpack_type_t type )
@@ -10087,10 +10089,10 @@ mpack_error_t mpack_track_pop_builder ( mpack_track_t * track , mpack_type_t typ
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_pop_builder`](../document.lm2#L4993):**
 
 ```lm2
-document\binary\mpack\mpack_track_pop_builder(track := input_track; type := input_type)
+document\binary\mpack\mpack_track_pop_builder(input_track input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10105,11 +10107,11 @@ document\binary\mpack\mpack_track_pop_builder(track := input_track; type := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `type` | `c.mpack_type_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 mpack_error_t mpack_track_push ( mpack_track_t * track , mpack_type_t type , uint32_t count )
@@ -10117,10 +10119,10 @@ mpack_error_t mpack_track_push ( mpack_track_t * track , mpack_type_t type , uin
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_push`](../document.lm2#L5014):**
 
 ```lm2
-document\binary\mpack\mpack_track_push(track := input_track; type := input_type; count := input_count)
+document\binary\mpack\mpack_track_push(input_track input_type input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10135,10 +10137,10 @@ document\binary\mpack\mpack_track_push(track := input_track; type := input_type;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 mpack_error_t mpack_track_push_builder ( mpack_track_t * track , mpack_type_t type )
@@ -10148,10 +10150,10 @@ TODO дедупликация этого
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_push_builder`](../document.lm2#L5000):**
 
 ```lm2
-document\binary\mpack\mpack_track_push_builder(track := input_track; type := input_type)
+document\binary\mpack\mpack_track_push_builder(input_track input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10164,11 +10166,11 @@ document\binary\mpack\mpack_track_push_builder(track := input_track; type := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `mpack_track_t *` | Параметр исходного C-объявления. |
-| `read` | `bool` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `track` | `@c.mpack_track_t` | — |
+| `read` | `c.bool` | — |
+| `count` | `size_t` | — |
 
 ```c
 mpack_error_t mpack_track_str_bytes_all ( mpack_track_t * track , bool read , size_t count )
@@ -10176,10 +10178,10 @@ mpack_error_t mpack_track_str_bytes_all ( mpack_track_t * track , bool read , si
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_track_str_bytes_all`](../document.lm2#L4975):**
 
 ```lm2
-document\binary\mpack\mpack_track_str_bytes_all(track := input_track; read := input_read; count := input_count)
+document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10194,9 +10196,9 @@ document\binary\mpack\mpack_track_str_bytes_all(track := input_track; read := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 MPACK_INLINE void * mpack_tree_context ( mpack_tree_t * tree )
@@ -10209,10 +10211,10 @@ MPACK_INLINE void * mpack_tree_context ( mpack_tree_t * tree )
 см.: mpack_tree_set_context
 см.: mpack_tree_init_stream
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_context`](../document.lm2#L6433):**
 
 ```lm2
-document\binary\mpack\mpack_tree_context(tree := input_tree)
+document\binary\mpack\mpack_tree_context(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10225,9 +10227,9 @@ document\binary\mpack\mpack_tree_context(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 mpack_error_t mpack_tree_destroy ( mpack_tree_t * tree )
@@ -10237,10 +10239,10 @@ mpack_error_t mpack_tree_destroy ( mpack_tree_t * tree )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_destroy`](../document.lm2#L6397):**
 
 ```lm2
-document\binary\mpack\mpack_tree_destroy(tree := input_tree)
+document\binary\mpack\mpack_tree_destroy(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10253,9 +10255,9 @@ document\binary\mpack\mpack_tree_destroy(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_tree_error ( mpack_tree_t * tree )
@@ -10265,10 +10267,10 @@ MPACK_INLINE mpack_error_t mpack_tree_error ( mpack_tree_t * tree )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_error`](../document.lm2#L6403):**
 
 ```lm2
-document\binary\mpack\mpack_tree_error(tree := input_tree)
+document\binary\mpack\mpack_tree_error(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10281,10 +10283,10 @@ document\binary\mpack\mpack_tree_error(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -10298,10 +10300,10 @@ void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_flag_error`](../document.lm2#L5088):**
 
 ```lm2
-document\binary\mpack\mpack_tree_flag_error(tree := input_tree; error := input_error)
+document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10314,11 +10316,11 @@ document\binary\mpack\mpack_tree_flag_error(tree := input_tree; error := input_e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `size_t` | — |
 
 ```c
 MPACK_INLINE void mpack_tree_init ( mpack_tree_t * tree , const char * data , size_t length )
@@ -10330,10 +10332,10 @@ MPACK_INLINE void mpack_tree_init ( mpack_tree_t * tree , const char * data , si
 
 устарел: переименован в mpack_tree_init_data().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_init`](../document.lm2#L5028):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init(tree := input_tree; data := input_data; length := input_length)
+document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10346,11 +10348,11 @@ document\binary\mpack\mpack_tree_init(tree := input_tree; data := input_data; le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `size_t` | — |
 
 ```c
 void mpack_tree_init_data ( mpack_tree_t * tree , const char * data , size_t length )
@@ -10366,10 +10368,10 @@ void mpack_tree_init_data ( mpack_tree_t * tree , const char * data , size_t len
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_init_data`](../document.lm2#L5036):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_data(tree := input_tree; data := input_data; length := input_length)
+document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10382,10 +10384,10 @@ document\binary\mpack\mpack_tree_init_data(tree := input_tree; data := input_dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -10395,10 +10397,10 @@ void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_init_error`](../document.lm2#L5096):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_error(tree := input_tree; error := input_error)
+document\binary\mpack\mpack_tree_init_error(input_tree input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10411,11 +10413,11 @@ document\binary\mpack\mpack_tree_init_error(tree := input_tree; error := input_e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `max_bytes` | `size_t` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | Дерево для инициализации |
+| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | Имя файла, переданное в fopen() для чтения файла. |
+| `max_bytes` | `size_t` | Максимальный размер загружаемого файла или 0 для неограниченного размера. |
 
 ```c
 MPACK_INLINE void mpack_tree_init_file ( mpack_tree_t * tree , const char * filename , size_t max_bytes )
@@ -10427,15 +10429,15 @@ MPACK_INLINE void mpack_tree_init_file ( mpack_tree_t * tree , const char * file
 
 устарел: переименован в mpack_tree_init_filename().
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_init_file`](../document.lm2#L5049):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_file(tree := input_tree; filename := input_filename; max_bytes := input_max_bytes)
+document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mpack-node.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L395) · [mpack-node.h:400](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L400)
+Источник: [mpack-node.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L395) · [mpack-node.h:400](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L400) · [mpack-node.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-node.h#L400) · [mpack-node.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-node.h#L382)
 
 
 <a id="method-capi_e000073b4aad11ac"></a>
@@ -10443,10 +10445,10 @@ document\binary\mpack\mpack_tree_init_file(tree := input_tree; filename := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Дерево для инициализации |
-| `filename` | `const char *` | Имя файла, переданное в fopen() для чтения файла. |
+| `tree` | `@c.mpack_tree_t` | Дерево для инициализации |
+| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | Имя файла, переданное в fopen() для чтения файла. |
 | `max_bytes` | `size_t` | Максимальный размер загружаемого файла или 0 для неограниченного размера. |
 
 ```c
@@ -10459,10 +10461,10 @@ void mpack_tree_init_filename ( mpack_tree_t * tree , const char * filename , si
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_init_filename`](../document.lm2#L5058):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_filename(tree := input_tree; filename := input_filename; max_bytes := input_max_bytes)
+document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10475,13 +10477,13 @@ document\binary\mpack\mpack_tree_init_filename(tree := input_tree; filename := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `node_pool` | `mpack_node_data_t *` | Параметр исходного C-объявления. |
-| `node_pool_count` | `size_t` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `size_t` | — |
+| `node_pool` | `@c.mpack_node_data_t` | — |
+| `node_pool_count` | `size_t` | — |
 
 ```c
 void mpack_tree_init_pool ( mpack_tree_t * tree , const char * data , size_t length , mpack_node_data_t * node_pool , size_t node_pool_count )
@@ -10497,10 +10499,10 @@ void mpack_tree_init_pool ( mpack_tree_t * tree , const char * data , size_t len
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_init_pool`](../document.lm2#L5076):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_pool(tree := input_tree; data := input_data; length := input_length; node_pool := input_node_pool; node_pool_count := input_node_pool_count)
+document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10513,12 +10515,12 @@ document\binary\mpack\mpack_tree_init_pool(tree := input_tree; data := input_dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Дерево для инициализации. |
-| `stdfile` | `FILE *` | FILE. |
+| `tree` | `@c.mpack_tree_t` | Дерево для инициализации. |
+| `stdfile` | `@c.FILE` | FILE. |
 | `max_bytes` | `size_t` | Максимальный размер загружаемого файла или 0 для неограниченного размера. |
-| `close_when_done` | `bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет закрыт после завершения чтения. |
+| `close_when_done` | `c.bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет закрыт после завершения чтения. |
 
 ```c
 void mpack_tree_init_stdfile ( mpack_tree_t * tree , FILE * stdfile , size_t max_bytes , bool close_when_done )
@@ -10534,10 +10536,10 @@ FILE полностью загружается в memory (и закрывает�
 
 предупреждение: дерево прочитает все данные в FILE перед их анализом. Если это используется на стандартном вводе, parser будет блокироваться до тех пор, пока не закроется, даже если в него было записано полное сообщение!
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_init_stdfile`](../document.lm2#L5168):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_stdfile(tree := input_tree; stdfile := input_stdfile; max_bytes := input_max_bytes; close_when_done := input_close_when_done)
+document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10550,11 +10552,11 @@ document\binary\mpack\mpack_tree_init_stdfile(tree := input_tree; stdfile := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | parser дерева |
-| `read_fn` | `mpack_tree_read_t` | function чтения |
-| `context` | `void *` | context для function чтения |
+| `tree` | `@c.mpack_tree_t` | parser дерева |
+| `read_fn` | `c.mpack_tree_read_t` | function чтения |
+| `context` | `@` | context для function чтения |
 | `max_message_size` | `size_t` | Максимальный размер сообщения в byte |
 | `max_message_nodes` | `size_t` | Максимальное количество узлов в сообщении. См. |
 
@@ -10577,10 +10579,10 @@ mpack_node_data_t  для размера узлов.
 см.: mpack_tree_read_t
 см.: mpack_reader_context()
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_init_stream`](../document.lm2#L5126):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_stream(tree := input_tree; read_fn := input_read_fn; context := input_context; max_message_size := input_max_message_size; max_message_nodes := input_max_message_nodes)
+document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10593,9 +10595,9 @@ document\binary\mpack\mpack_tree_init_stream(tree := input_tree; read_fn := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 MPACK_INLINE mpack_node_t mpack_tree_missing_node ( mpack_tree_t * tree )
@@ -10603,10 +10605,10 @@ MPACK_INLINE mpack_node_t mpack_tree_missing_node ( mpack_tree_t * tree )
 
 **Native result:** `mpack_node_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_missing_node`](../document.lm2#L6412):**
 
 ```lm2
-document\binary\mpack\mpack_tree_missing_node(tree := input_tree)
+document\binary\mpack\mpack_tree_missing_node(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10621,9 +10623,9 @@ document\binary\mpack\mpack_tree_missing_node(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 MPACK_INLINE mpack_node_t mpack_tree_nil_node ( mpack_tree_t * tree )
@@ -10631,10 +10633,10 @@ MPACK_INLINE mpack_node_t mpack_tree_nil_node ( mpack_tree_t * tree )
 
 **Native result:** `mpack_node_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_nil_node`](../document.lm2#L6417):**
 
 ```lm2
-document\binary\mpack\mpack_tree_nil_node(tree := input_tree)
+document\binary\mpack\mpack_tree_nil_node(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10649,9 +10651,9 @@ document\binary\mpack\mpack_tree_nil_node(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 void mpack_tree_parse ( mpack_tree_t * tree )
@@ -10670,10 +10672,10 @@ void mpack_tree_parse ( mpack_tree_t * tree )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_parse`](../document.lm2#L6452):**
 
 ```lm2
-document\binary\mpack\mpack_tree_parse(tree := input_tree)
+document\binary\mpack\mpack_tree_parse(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10686,9 +10688,9 @@ document\binary\mpack\mpack_tree_parse(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 mpack_node_t mpack_tree_root ( mpack_tree_t * tree )
@@ -10704,10 +10706,10 @@ mpack_tree_parse() никогда не вызывался, дерево подт
 
 предупреждение: перед вызовом этого метода необходимо вызвать mpack_tree_parse(). Если
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_root`](../document.lm2#L6423):**
 
 ```lm2
-document\binary\mpack\mpack_tree_root(tree := input_tree)
+document\binary\mpack\mpack_tree_root(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10720,10 +10722,10 @@ document\binary\mpack\mpack_tree_root(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Дерево MPack. |
-| `context` | `void *` | Пользовательские данные для передачи в callback дерева. |
+| `tree` | `@c.mpack_tree_t` | Дерево MPack. |
+| `context` | `@` | Пользовательские данные для передачи в callback дерева. |
 
 ```c
 MPACK_INLINE void mpack_tree_set_context ( mpack_tree_t * tree , void * context )
@@ -10735,10 +10737,10 @@ MPACK_INLINE void mpack_tree_set_context ( mpack_tree_t * tree , void * context 
 
 см.: mpack_reader_context()
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_set_context`](../document.lm2#L5150):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_context(tree := input_tree; context := input_context)
+document\binary\mpack\mpack_tree_set_context(input_tree input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10751,10 +10753,10 @@ document\binary\mpack\mpack_tree_set_context(tree := input_tree; context := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Дерево MPack. |
-| `error_fn` | `mpack_tree_error_t` | function, вызываемая при обнаружении ошибки в дереве. |
+| `tree` | `@c.mpack_tree_t` | Дерево MPack. |
+| `error_fn` | `c.mpack_tree_error_t` | function, вызываемая при обнаружении ошибки в дереве. |
 
 ```c
 MPACK_INLINE void mpack_tree_set_error_handler ( mpack_tree_t * tree , mpack_tree_error_t error_fn )
@@ -10770,10 +10772,10 @@ MPACK_INLINE void mpack_tree_set_error_handler ( mpack_tree_t * tree , mpack_tre
 
 см.: mpack_tree_error_t
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_set_error_handler`](../document.lm2#L5108):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_error_handler(tree := input_tree; error_fn := input_error_fn)
+document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10786,9 +10788,9 @@ document\binary\mpack\mpack_tree_set_error_handler(tree := input_tree; error_fn 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | parser дерева |
+| `tree` | `@c.mpack_tree_t` | parser дерева |
 | `max_message_size` | `size_t` | Максимальный размер сообщения в byte |
 | `max_message_nodes` | `size_t` | Максимальное количество узлов в сообщении. См. |
 
@@ -10806,10 +10808,10 @@ mpack_node_data_t для размера узлов.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_set_limits`](../document.lm2#L5195):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_limits(tree := input_tree; max_message_size := input_max_message_size; max_message_nodes := input_max_message_nodes)
+document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10822,10 +10824,10 @@ document\binary\mpack\mpack_tree_set_limits(tree := input_tree; max_message_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Дерево MPack. |
-| `teardown` | `mpack_tree_teardown_t` | function, вызываемая при уничтожении дерева. |
+| `tree` | `@c.mpack_tree_t` | Дерево MPack. |
+| `teardown` | `c.mpack_tree_teardown_t` | function, вызываемая при уничтожении дерева. |
 
 ```c
 MPACK_INLINE void mpack_tree_set_teardown ( mpack_tree_t * tree , mpack_tree_teardown_t teardown )
@@ -10837,10 +10839,10 @@ MPACK_INLINE void mpack_tree_set_teardown ( mpack_tree_t * tree , mpack_tree_tea
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_set_teardown`](../document.lm2#L5138):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_teardown(tree := input_tree; teardown := input_teardown)
+document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10853,9 +10855,9 @@ document\binary\mpack\mpack_tree_set_teardown(tree := input_tree; teardown := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 MPACK_INLINE size_t mpack_tree_size ( mpack_tree_t * tree )
@@ -10869,10 +10871,10 @@ MPACK_INLINE size_t mpack_tree_size ( mpack_tree_t * tree )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_size`](../document.lm2#L6443):**
 
 ```lm2
-document\binary\mpack\mpack_tree_size(tree := input_tree)
+document\binary\mpack\mpack_tree_size(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10885,9 +10887,9 @@ document\binary\mpack\mpack_tree_size(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `mpack_tree_t *` | Параметр исходного C-объявления. |
+| `tree` | `@c.mpack_tree_t` | — |
 
 ```c
 bool mpack_tree_try_parse ( mpack_tree_t * tree )
@@ -10907,10 +10909,10 @@ bool mpack_tree_try_parse ( mpack_tree_t * tree )
 
 см.: mpack_tree_init_stream()
 
-**Форма вызова:**
+**Форма вызова [`mpack_tree_try_parse`](../document.lm2#L6387):**
 
 ```lm2
-document\binary\mpack\mpack_tree_try_parse(tree := input_tree)
+document\binary\mpack\mpack_tree_try_parse(input_tree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10923,9 +10925,9 @@ document\binary\mpack\mpack_tree_try_parse(tree := input_tree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 const char * mpack_type_to_string ( mpack_type_t type )
@@ -10935,10 +10937,10 @@ const char * mpack_type_to_string ( mpack_type_t type )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_type_to_string`](../document.lm2#L3070):**
 
 ```lm2
-document\binary\mpack\mpack_type_to_string(type := input_type)
+document\binary\mpack\mpack_type_to_string(input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10951,10 +10953,10 @@ document\binary\mpack\mpack_type_to_string(type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 bool mpack_utf8_check ( const char * str , size_t bytes )
@@ -10964,10 +10966,10 @@ bool mpack_utf8_check ( const char * str , size_t bytes )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_utf8_check`](../document.lm2#L3213):**
 
 ```lm2
-document\binary\mpack\mpack_utf8_check(str := input_str; bytes := input_bytes)
+document\binary\mpack\mpack_utf8_check(input_str input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10980,10 +10982,10 @@ document\binary\mpack\mpack_utf8_check(str := input_str; bytes := input_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 bool mpack_utf8_check_no_null ( const char * str , size_t bytes )
@@ -10993,10 +10995,10 @@ bool mpack_utf8_check_no_null ( const char * str , size_t bytes )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_utf8_check_no_null`](../document.lm2#L3220):**
 
 ```lm2
-document\binary\mpack\mpack_utf8_check_no_null(str := input_str; bytes := input_bytes)
+document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11009,10 +11011,10 @@ document\binary\mpack\mpack_utf8_check_no_null(str := input_str; bytes := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `int8_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.int8_t` | — |
 
 ```c
 MPACK_EXTERN_C_END MPACK_INLINE void mpack_write ( mpack_writer_t * writer , int8_t value )
@@ -11022,10 +11024,10 @@ MPACK_EXTERN_C_END MPACK_INLINE void mpack_write ( mpack_writer_t * writer , int
 
 **Native result:** `MPACK_EXTERN_C_END void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write`](../document.lm2#L5288):**
 
 ```lm2
-document\binary\mpack\mpack_write(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11038,11 +11040,11 @@ document\binary\mpack\mpack_write(writer := input_writer; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t count )
@@ -11056,10 +11058,10 @@ void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_bin`](../document.lm2#L5411):**
 
 ```lm2
-document\binary\mpack\mpack_write_bin(writer := input_writer; data := input_data; count := input_count)
+document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11072,10 +11074,10 @@ document\binary\mpack\mpack_write_bin(writer := input_writer; data := input_data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `bool` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.bool` | — |
 
 ```c
 void mpack_write_bool ( mpack_writer_t * writer , bool value )
@@ -11085,10 +11087,10 @@ void mpack_write_bool ( mpack_writer_t * writer , bool value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_bool`](../document.lm2#L5207):**
 
 ```lm2
-document\binary\mpack\mpack_write_bool(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_bool(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11101,11 +11103,11 @@ document\binary\mpack\mpack_write_bool(writer := input_writer; value := input_va
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `count` | `size_t` | — |
 
 ```c
 void mpack_write_bytes ( mpack_writer_t * writer , const char * data , size_t count )
@@ -11130,10 +11132,10 @@ void mpack_write_bytes ( mpack_writer_t * writer , const char * data , size_t co
 см.: mpack_finish_ext()
 см.: mpack_finish_type()
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_bytes`](../document.lm2#L5460):**
 
 ```lm2
-document\binary\mpack\mpack_write_bytes(writer := input_writer; data := input_data; count := input_count)
+document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11146,10 +11148,10 @@ document\binary\mpack\mpack_write_bytes(writer := input_writer; data := input_da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 void mpack_write_cstr ( mpack_writer_t * writer , const char * cstr )
@@ -11163,10 +11165,10 @@ MPack не заботится о базовой кодировке, но нас�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_cstr`](../document.lm2#L5342):**
 
 ```lm2
-document\binary\mpack\mpack_write_cstr(writer := input_writer; cstr := input_cstr)
+document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11179,10 +11181,10 @@ document\binary\mpack\mpack_write_cstr(writer := input_writer; cstr := input_cst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 void mpack_write_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
@@ -11196,10 +11198,10 @@ MPack не заботится о базовой кодировке, но нас�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_cstr_or_nil`](../document.lm2#L5350):**
 
 ```lm2
-document\binary\mpack\mpack_write_cstr_or_nil(writer := input_writer; cstr := input_cstr)
+document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11212,10 +11214,10 @@ document\binary\mpack\mpack_write_cstr_or_nil(writer := input_writer; cstr := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `double` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `double` | — |
 
 ```c
 void mpack_write_double ( mpack_writer_t * writer , double value )
@@ -11225,10 +11227,10 @@ void mpack_write_double ( mpack_writer_t * writer , double value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_double`](../document.lm2#L5718):**
 
 ```lm2
-document\binary\mpack\mpack_write_double(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_double(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11241,12 +11243,12 @@ document\binary\mpack\mpack_write_double(writer := input_writer; value := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `exttype` | `int8_t` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `exttype` | `c.int8_t` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_write_ext ( mpack_writer_t * writer , int8_t exttype , const char * data , uint32_t count )
@@ -11264,10 +11266,10 @@ type расширений [0, 127] a доступны для type, специф�
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_ext`](../document.lm2#L5315):**
 
 ```lm2
-document\binary\mpack\mpack_write_ext(writer := input_writer; exttype := input_exttype; data := input_data; count := input_count)
+document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11280,9 +11282,9 @@ document\binary\mpack\mpack_write_ext(writer := input_writer; exttype := input_e
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 void mpack_write_false ( mpack_writer_t * writer )
@@ -11292,10 +11294,10 @@ void mpack_write_false ( mpack_writer_t * writer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_false`](../document.lm2#L6554):**
 
 ```lm2
-document\binary\mpack\mpack_write_false(writer := input_writer)
+document\binary\mpack\mpack_write_false(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11308,10 +11310,10 @@ document\binary\mpack\mpack_write_false(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `float` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `float` | — |
 
 ```c
 void mpack_write_float ( mpack_writer_t * writer , float value )
@@ -11321,10 +11323,10 @@ void mpack_write_float ( mpack_writer_t * writer , float value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_float`](../document.lm2#L5730):**
 
 ```lm2
-document\binary\mpack\mpack_write_float(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_float(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11337,10 +11339,10 @@ document\binary\mpack\mpack_write_float(writer := input_writer; value := input_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `int16_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.int16_t` | — |
 
 ```c
 void mpack_write_i16 ( mpack_writer_t * writer , int16_t value )
@@ -11350,10 +11352,10 @@ void mpack_write_i16 ( mpack_writer_t * writer , int16_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_i16`](../document.lm2#L5219):**
 
 ```lm2
-document\binary\mpack\mpack_write_i16(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_i16(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11366,10 +11368,10 @@ document\binary\mpack\mpack_write_i16(writer := input_writer; value := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `int32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.int32_t` | — |
 
 ```c
 void mpack_write_i32 ( mpack_writer_t * writer , int32_t value )
@@ -11379,10 +11381,10 @@ void mpack_write_i32 ( mpack_writer_t * writer , int32_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_i32`](../document.lm2#L5231):**
 
 ```lm2
-document\binary\mpack\mpack_write_i32(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_i32(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11395,10 +11397,10 @@ document\binary\mpack\mpack_write_i32(writer := input_writer; value := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `int64_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.int64_t` | — |
 
 ```c
 void mpack_write_i64 ( mpack_writer_t * writer , int64_t value )
@@ -11408,10 +11410,10 @@ void mpack_write_i64 ( mpack_writer_t * writer , int64_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_i64`](../document.lm2#L5254):**
 
 ```lm2
-document\binary\mpack\mpack_write_i64(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_i64(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11424,10 +11426,10 @@ document\binary\mpack\mpack_write_i64(writer := input_writer; value := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `int8_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.int8_t` | — |
 
 ```c
 void mpack_write_i8 ( mpack_writer_t * writer , int8_t value )
@@ -11437,10 +11439,10 @@ void mpack_write_i8 ( mpack_writer_t * writer , int8_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_i8`](../document.lm2#L5299):**
 
 ```lm2
-document\binary\mpack\mpack_write_i8(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_i8(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11453,10 +11455,10 @@ document\binary\mpack\mpack_write_i8(writer := input_writer; value := input_valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `int64_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.int64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_int ( mpack_writer_t * writer , int64_t value )
@@ -11466,10 +11468,10 @@ MPACK_INLINE void mpack_write_int ( mpack_writer_t * writer , int64_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_int`](../document.lm2#L5261):**
 
 ```lm2
-document\binary\mpack\mpack_write_int(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_int(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11482,11 +11484,11 @@ document\binary\mpack\mpack_write_int(writer := input_writer; value := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `int8_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `key` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `value` | `c.int8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_kv ( mpack_writer_t * writer , const char * key , int8_t value )
@@ -11496,10 +11498,10 @@ MPACK_INLINE void mpack_write_kv ( mpack_writer_t * writer , const char * key , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_kv`](../document.lm2#L5397):**
 
 ```lm2
-document\binary\mpack\mpack_write_kv(writer := input_writer; key := input_key; value := input_value)
+document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11512,9 +11514,9 @@ document\binary\mpack\mpack_write_kv(writer := input_writer; key := input_key; v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 void mpack_write_nil ( mpack_writer_t * writer )
@@ -11524,10 +11526,10 @@ void mpack_write_nil ( mpack_writer_t * writer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_nil`](../document.lm2#L6560):**
 
 ```lm2
-document\binary\mpack\mpack_write_nil(writer := input_writer)
+document\binary\mpack\mpack_write_nil(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11540,11 +11542,11 @@ document\binary\mpack\mpack_write_nil(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `bytes` | `size_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `bytes` | `size_t` | — |
 
 ```c
 void mpack_write_object_bytes ( mpack_writer_t * writer , const char * data , size_t bytes )
@@ -11554,10 +11556,10 @@ void mpack_write_object_bytes ( mpack_writer_t * writer , const char * data , si
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_object_bytes`](../document.lm2#L5446):**
 
 ```lm2
-document\binary\mpack\mpack_write_object_bytes(writer := input_writer; data := input_data; bytes := input_bytes)
+document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11570,10 +11572,10 @@ document\binary\mpack\mpack_write_object_bytes(writer := input_writer; data := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `raw_value` | `uint64_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `raw_value` | `c.uint64_t` | — |
 
 ```c
 void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
@@ -11583,10 +11585,10 @@ void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_raw_double`](../document.lm2#L5676):**
 
 ```lm2
-document\binary\mpack\mpack_write_raw_double(writer := input_writer; raw_value := input_raw_value)
+document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11599,10 +11601,10 @@ document\binary\mpack\mpack_write_raw_double(writer := input_writer; raw_value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `raw_value` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `raw_value` | `c.uint32_t` | — |
 
 ```c
 void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
@@ -11612,10 +11614,10 @@ void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_raw_float`](../document.lm2#L5653):**
 
 ```lm2
-document\binary\mpack\mpack_write_raw_float(writer := input_writer; raw_value := input_raw_value)
+document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11628,11 +11630,11 @@ document\binary\mpack\mpack_write_raw_float(writer := input_writer; raw_value :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `c.uint32_t` | — |
 
 ```c
 void mpack_write_str ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -11650,10 +11652,10 @@ MPack не заботится о базовой кодировке, но нас�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_str`](../document.lm2#L5424):**
 
 ```lm2
-document\binary\mpack\mpack_write_str(writer := input_writer; str := input_str; length := input_length)
+document\binary\mpack\mpack_write_str(input_writer input_str input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11666,10 +11668,10 @@ document\binary\mpack\mpack_write_str(writer := input_writer; str := input_str; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `tag` | `mpack_tag_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `tag` | `c.mpack_tag_t` | — |
 
 ```c
 void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
@@ -11689,10 +11691,10 @@ void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
 см.: mpack_finish_ext()
 см.: mpack_finish_type()
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_tag`](../document.lm2#L5492):**
 
 ```lm2
-document\binary\mpack\mpack_write_tag(writer := input_writer; tag := input_tag)
+document\binary\mpack\mpack_write_tag(input_writer input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11705,11 +11707,11 @@ document\binary\mpack\mpack_write_tag(writer := input_writer; tag := input_tag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Писатель |
-| `seconds` | `int64_t` | Число секунд (со знаком) с момента 1970-01-01T00:00:00Z. |
-| `nanoseconds` | `uint32_t` | Дополнительное количество наносекунд от 0 до 999,999,999  включительно. |
+| `writer` | `@c.mpack_writer_t` | Писатель |
+| `seconds` | `c.int64_t` | Число секунд (со знаком) с момента 1970-01-01T00:00:00Z. |
+| `nanoseconds` | `c.uint32_t` | Дополнительное количество наносекунд от 0 до 999,999,999  включительно. |
 
 ```c
 void mpack_write_timestamp ( mpack_writer_t * writer , int64_t seconds , uint32_t nanoseconds )
@@ -11721,10 +11723,10 @@ void mpack_write_timestamp ( mpack_writer_t * writer , int64_t seconds , uint32_
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_timestamp`](../document.lm2#L5275):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp(writer := input_writer; seconds := input_seconds; nanoseconds := input_nanoseconds)
+document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11737,10 +11739,10 @@ document\binary\mpack\mpack_write_timestamp(writer := input_writer; seconds := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Писатель |
-| `seconds` | `int64_t` | Число секунд (со знаком) с момента 1970-01-01T00:00:00Z. |
+| `writer` | `@c.mpack_writer_t` | Писатель |
+| `seconds` | `c.int64_t` | Число секунд (со знаком) с момента 1970-01-01T00:00:00Z. |
 
 ```c
 MPACK_INLINE void mpack_write_timestamp_seconds ( mpack_writer_t * writer , int64_t seconds )
@@ -11752,10 +11754,10 @@ MPACK_INLINE void mpack_write_timestamp_seconds ( mpack_writer_t * writer , int6
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_timestamp_seconds`](../document.lm2#L5243):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp_seconds(writer := input_writer; seconds := input_seconds)
+document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11768,10 +11770,10 @@ document\binary\mpack\mpack_write_timestamp_seconds(writer := input_writer; seco
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `timestamp` | `mpack_timestamp_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `timestamp` | `c.mpack_timestamp_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack_timestamp_t timestamp )
@@ -11783,10 +11785,10 @@ MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_timestamp_struct`](../document.lm2#L5504):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp_struct(writer := input_writer; timestamp := input_timestamp)
+document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11799,9 +11801,9 @@ document\binary\mpack\mpack_write_timestamp_struct(writer := input_writer; times
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 void mpack_write_true ( mpack_writer_t * writer )
@@ -11811,10 +11813,10 @@ void mpack_write_true ( mpack_writer_t * writer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_true`](../document.lm2#L6566):**
 
 ```lm2
-document\binary\mpack\mpack_write_true(writer := input_writer)
+document\binary\mpack\mpack_write_true(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11827,10 +11829,10 @@ document\binary\mpack\mpack_write_true(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `uint16_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.uint16_t` | — |
 
 ```c
 void mpack_write_u16 ( mpack_writer_t * writer , uint16_t value )
@@ -11840,10 +11842,10 @@ void mpack_write_u16 ( mpack_writer_t * writer , uint16_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_u16`](../document.lm2#L5607):**
 
 ```lm2
-document\binary\mpack\mpack_write_u16(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_u16(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11856,10 +11858,10 @@ document\binary\mpack\mpack_write_u16(writer := input_writer; value := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.uint32_t` | — |
 
 ```c
 void mpack_write_u32 ( mpack_writer_t * writer , uint32_t value )
@@ -11869,10 +11871,10 @@ void mpack_write_u32 ( mpack_writer_t * writer , uint32_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_u32`](../document.lm2#L5664):**
 
 ```lm2
-document\binary\mpack\mpack_write_u32(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_u32(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11885,10 +11887,10 @@ document\binary\mpack\mpack_write_u32(writer := input_writer; value := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.uint64_t` | — |
 
 ```c
 void mpack_write_u64 ( mpack_writer_t * writer , uint64_t value )
@@ -11898,10 +11900,10 @@ void mpack_write_u64 ( mpack_writer_t * writer , uint64_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_u64`](../document.lm2#L5687):**
 
 ```lm2
-document\binary\mpack\mpack_write_u64(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_u64(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11914,10 +11916,10 @@ document\binary\mpack\mpack_write_u64(writer := input_writer; value := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `uint8_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.uint8_t` | — |
 
 ```c
 void mpack_write_u8 ( mpack_writer_t * writer , uint8_t value )
@@ -11927,10 +11929,10 @@ void mpack_write_u8 ( mpack_writer_t * writer , uint8_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_u8`](../document.lm2#L5706):**
 
 ```lm2
-document\binary\mpack\mpack_write_u8(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_u8(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11943,10 +11945,10 @@ document\binary\mpack\mpack_write_u8(writer := input_writer; value := input_valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `value` | `c.uint64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_uint ( mpack_writer_t * writer , uint64_t value )
@@ -11956,10 +11958,10 @@ MPACK_INLINE void mpack_write_uint ( mpack_writer_t * writer , uint64_t value )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_uint`](../document.lm2#L5694):**
 
 ```lm2
-document\binary\mpack\mpack_write_uint(writer := input_writer; value := input_value)
+document\binary\mpack\mpack_write_uint(input_writer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11972,11 +11974,11 @@ document\binary\mpack\mpack_write_uint(writer := input_writer; value := input_va
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `length` | `c.uint32_t` | — |
 
 ```c
 void mpack_write_utf8 ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -11992,10 +11994,10 @@ mpack_error_invalid, если string недействительна UTF-8
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_utf8`](../document.lm2#L5432):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8(writer := input_writer; str := input_str; length := input_length)
+document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12008,10 +12010,10 @@ document\binary\mpack\mpack_write_utf8(writer := input_writer; str := input_str;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 void mpack_write_utf8_cstr ( mpack_writer_t * writer , const char * cstr )
@@ -12027,10 +12029,10 @@ mpack_error_invalid, если string недействительна UTF-8
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_utf8_cstr`](../document.lm2#L5357):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8_cstr(writer := input_writer; cstr := input_cstr)
+document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12043,10 +12045,10 @@ document\binary\mpack\mpack_write_utf8_cstr(writer := input_writer; cstr := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `cstr` | `const char *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 void mpack_write_utf8_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
@@ -12062,10 +12064,10 @@ mpack_error_invalid, если string недействительна UTF-8
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_write_utf8_cstr_or_nil`](../document.lm2#L5365):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8_cstr_or_nil(writer := input_writer; cstr := input_cstr)
+document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12078,9 +12080,9 @@ document\binary\mpack\mpack_write_utf8_cstr_or_nil(writer := input_writer; cstr 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_left ( mpack_writer_t * writer )
@@ -12090,10 +12092,10 @@ MPACK_INLINE size_t mpack_writer_buffer_left ( mpack_writer_t * writer )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_buffer_left`](../document.lm2#L6491):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_left(writer := input_writer)
+document\binary\mpack\mpack_writer_buffer_left(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12106,9 +12108,9 @@ document\binary\mpack\mpack_writer_buffer_left(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_size ( mpack_writer_t * writer )
@@ -12118,10 +12120,10 @@ MPACK_INLINE size_t mpack_writer_buffer_size ( mpack_writer_t * writer )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_buffer_size`](../document.lm2#L6498):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_size(writer := input_writer)
+document\binary\mpack\mpack_writer_buffer_size(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12134,9 +12136,9 @@ document\binary\mpack\mpack_writer_buffer_size(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_used ( mpack_writer_t * writer )
@@ -12146,10 +12148,10 @@ MPACK_INLINE size_t mpack_writer_buffer_used ( mpack_writer_t * writer )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_buffer_used`](../document.lm2#L6505):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_used(writer := input_writer)
+document\binary\mpack\mpack_writer_buffer_used(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12162,9 +12164,9 @@ document\binary\mpack\mpack_writer_buffer_used(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void * mpack_writer_context ( mpack_writer_t * writer )
@@ -12177,10 +12179,10 @@ MPACK_INLINE void * mpack_writer_context ( mpack_writer_t * writer )
 см.: mpack_writer_set_context
 см.: mpack_writer_set_flush
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_context`](../document.lm2#L6480):**
 
 ```lm2
-document\binary\mpack\mpack_writer_context(writer := input_writer)
+document\binary\mpack\mpack_writer_context(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12193,9 +12195,9 @@ document\binary\mpack\mpack_writer_context(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 mpack_error_t mpack_writer_destroy ( mpack_writer_t * writer )
@@ -12217,10 +12219,10 @@ mpack_error_t mpack_writer_destroy ( mpack_writer_t * writer )
 см.: mpack_writer_flag_error
 см.: mpack_error_data
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_destroy`](../document.lm2#L6464):**
 
 ```lm2
-document\binary\mpack\mpack_writer_destroy(writer := input_writer)
+document\binary\mpack\mpack_writer_destroy(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12233,9 +12235,9 @@ document\binary\mpack\mpack_writer_destroy(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE mpack_error_t mpack_writer_error ( mpack_writer_t * writer )
@@ -12247,10 +12249,10 @@ MPACK_INLINE mpack_error_t mpack_writer_error ( mpack_writer_t * writer )
 
 **Native result:** `mpack_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_error`](../document.lm2#L6470):**
 
 ```lm2
-document\binary\mpack\mpack_writer_error(writer := input_writer)
+document\binary\mpack\mpack_writer_error(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12263,10 +12265,10 @@ document\binary\mpack\mpack_writer_error(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -12283,10 +12285,10 @@ void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
 см.: mpack_writer_destroy
 см.: mpack_error_data
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_flag_error`](../document.lm2#L5472):**
 
 ```lm2
-document\binary\mpack\mpack_writer_flag_error(writer := input_writer; error := input_error)
+document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12299,9 +12301,9 @@ document\binary\mpack\mpack_writer_flag_error(writer := input_writer; error := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
 
 ```c
 void mpack_writer_flush_message ( mpack_writer_t * writer )
@@ -12319,10 +12321,10 @@ void mpack_writer_flush_message ( mpack_writer_t * writer )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_flush_message`](../document.lm2#L6572):**
 
 ```lm2
-document\binary\mpack\mpack_writer_flush_message(writer := input_writer)
+document\binary\mpack\mpack_writer_flush_message(input_writer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12335,10 +12337,10 @@ document\binary\mpack\mpack_writer_flush_message(writer := input_writer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Автор MPack. |
-| `buffer` | `char *` | buffer, в который записываются данные MessagePack. |
+| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `buffer` | `@char` | buffer, в который записываются данные MessagePack. |
 | `size` | `size_t` | Размер buffer. |
 
 ```c
@@ -12351,10 +12353,10 @@ void mpack_writer_init ( mpack_writer_t * writer , char * buffer , size_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_init`](../document.lm2#L5772):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init(writer := input_writer; buffer := input_buffer; size := input_size)
+document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12367,10 +12369,10 @@ document\binary\mpack\mpack_writer_init(writer := input_writer; buffer := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `error` | `mpack_error_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `error` | `c.mpack_error_t` | — |
 
 ```c
 void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -12380,10 +12382,10 @@ void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_init_error`](../document.lm2#L5480):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_error(writer := input_writer; error := input_error)
+document\binary\mpack\mpack_writer_init_error(input_writer input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12396,10 +12398,10 @@ document\binary\mpack\mpack_writer_init_error(writer := input_writer; error := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 MPACK_INLINE void mpack_writer_init_file ( mpack_writer_t * writer , const char * filename )
@@ -12411,10 +12413,10 @@ MPACK_INLINE void mpack_writer_init_file ( mpack_writer_t * writer , const char 
 
 устарел: переименован в mpack_writer_init_filename().
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_init_file`](../document.lm2#L5376):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_file(writer := input_writer; filename := input_filename)
+document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12427,10 +12429,10 @@ document\binary\mpack\mpack_writer_init_file(writer := input_writer; filename :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
 
 ```c
 void mpack_writer_init_filename ( mpack_writer_t * writer , const char * filename )
@@ -12442,10 +12444,10 @@ mpack_error_memory, если выделение не удалось. mpack_error
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_init_filename`](../document.lm2#L5383):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_filename(writer := input_writer; filename := input_filename)
+document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12458,11 +12460,11 @@ document\binary\mpack\mpack_writer_init_filename(writer := input_writer; filenam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Автор MPack. |
-| `data` | `char * *` | Где разместить выделенные данные. |
-| `size` | `size_t *` | Где писать размер данных. |
+| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `data` | `@@char` | Где разместить выделенные данные. |
+| `size` | `@size_t` | Где писать размер данных. |
 
 ```c
 void mpack_writer_init_growable ( mpack_writer_t * writer , char * * data , size_t * size )
@@ -12478,10 +12480,10 @@ mpack_error_memory, если buffer не увеличивается при оч�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_init_growable`](../document.lm2#L5786):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_growable(writer := input_writer; data := input_data; size := input_size)
+document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12494,11 +12496,11 @@ document\binary\mpack\mpack_writer_init_growable(writer := input_writer; data :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Автор MPack. |
-| `stdfile` | `FILE *` | FILE. |
-| `close_when_done` | `bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет сброшен или закрыт после завершения записи. |
+| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `stdfile` | `@c.FILE` | FILE. |
+| `close_when_done` | `c.bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет сброшен или закрыт после завершения записи. |
 
 ```c
 void mpack_writer_init_stdfile ( mpack_writer_t * writer , FILE * stdfile , bool close_when_done )
@@ -12512,10 +12514,10 @@ void mpack_writer_init_stdfile ( mpack_writer_t * writer , FILE * stdfile , bool
 
 см.: mpack_writer_flush_message
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_init_stdfile`](../document.lm2#L5758):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_stdfile(writer := input_writer; stdfile := input_stdfile; close_when_done := input_close_when_done)
+document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12528,10 +12530,10 @@ document\binary\mpack\mpack_writer_init_stdfile(writer := input_writer; stdfile 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Автор MPack. |
-| `context` | `void *` | Пользовательские данные для передачи в callback средства записи. |
+| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `context` | `@` | Пользовательские данные для передачи в callback средства записи. |
 
 ```c
 MPACK_INLINE void mpack_writer_set_context ( mpack_writer_t * writer , void * context )
@@ -12543,10 +12545,10 @@ MPACK_INLINE void mpack_writer_set_context ( mpack_writer_t * writer , void * co
 
 см.: mpack_writer_context()
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_set_context`](../document.lm2#L5742):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_context(writer := input_writer; context := input_context)
+document\binary\mpack\mpack_writer_set_context(input_writer input_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12559,10 +12561,10 @@ document\binary\mpack\mpack_writer_set_context(writer := input_writer; context :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Автор MPack. |
-| `error_fn` | `mpack_writer_error_t` | function, вызываемая при обнаружении ошибки в записывающем устройстве. |
+| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `error_fn` | `c.mpack_writer_error_t` | function, вызываемая при обнаружении ошибки в записывающем устройстве. |
 
 ```c
 MPACK_INLINE void mpack_writer_set_error_handler ( mpack_writer_t * writer , mpack_writer_error_t error_fn )
@@ -12578,10 +12580,10 @@ MPACK_INLINE void mpack_writer_set_error_handler ( mpack_writer_t * writer , mpa
 
 см.: mpack_writer_error_t
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_set_error_handler`](../document.lm2#L5571):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_error_handler(writer := input_writer; error_fn := input_error_fn)
+document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12594,10 +12596,10 @@ document\binary\mpack\mpack_writer_set_error_handler(writer := input_writer; err
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Автор MPack. |
-| `flush` | `mpack_writer_flush_t` | function записи данных из buffer. |
+| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `flush` | `c.mpack_writer_flush_t` | function записи данных из buffer. |
 
 ```c
 void mpack_writer_set_flush ( mpack_writer_t * writer , mpack_writer_flush_t flush )
@@ -12613,10 +12615,10 @@ void mpack_writer_set_flush ( mpack_writer_t * writer , mpack_writer_flush_t flu
 
 см.: mpack_writer_context()
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_set_flush`](../document.lm2#L5583):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_flush(writer := input_writer; flush := input_flush)
+document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12629,10 +12631,10 @@ document\binary\mpack\mpack_writer_set_flush(writer := input_writer; flush := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Автор MPack. |
-| `teardown` | `mpack_writer_teardown_t` | function, вызываемая при уничтожении средства записи. |
+| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `teardown` | `c.mpack_writer_teardown_t` | function, вызываемая при уничтожении средства записи. |
 
 ```c
 MPACK_INLINE void mpack_writer_set_teardown ( mpack_writer_t * writer , mpack_writer_teardown_t teardown )
@@ -12644,10 +12646,10 @@ MPACK_INLINE void mpack_writer_set_teardown ( mpack_writer_t * writer , mpack_wr
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_set_teardown`](../document.lm2#L5595):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_teardown(writer := input_writer; teardown := input_teardown)
+document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12660,10 +12662,10 @@ document\binary\mpack\mpack_writer_set_teardown(writer := input_writer; teardown
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `version` | `mpack_version_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `version` | `c.mpack_version_t` | — |
 
 ```c
 MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_version_t version )
@@ -12677,10 +12679,10 @@ MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_ver
 
 примечание: для этого требуется `MPACK_COMPATIBILITY`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_set_version`](../document.lm2#L5559):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_version(writer := input_writer; version := input_version)
+document\binary\mpack\mpack_writer_set_version(input_writer input_version)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12693,10 +12695,10 @@ document\binary\mpack\mpack_writer_set_version(writer := input_writer; version :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `count` | `size_t` | — |
 
 ```c
 void mpack_writer_track_bytes ( mpack_writer_t * writer , size_t count )
@@ -12704,10 +12706,10 @@ void mpack_writer_track_bytes ( mpack_writer_t * writer , size_t count )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_track_bytes`](../document.lm2#L5797):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_bytes(writer := input_writer; count := input_count)
+document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12722,10 +12724,10 @@ document\binary\mpack\mpack_writer_track_bytes(writer := input_writer; count := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
@@ -12733,10 +12735,10 @@ void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_track_pop`](../document.lm2#L5522):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_pop(writer := input_writer; type := input_type)
+document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12751,10 +12753,10 @@ document\binary\mpack\mpack_writer_track_pop(writer := input_writer; type := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t type )
@@ -12762,10 +12764,10 @@ void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t typ
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_track_pop_builder`](../document.lm2#L5528):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_pop_builder(writer := input_writer; type := input_type)
+document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12780,11 +12782,11 @@ document\binary\mpack\mpack_writer_track_pop_builder(writer := input_writer; typ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
-| `count` | `uint32_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `type` | `c.mpack_type_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uint32_t count )
@@ -12792,10 +12794,10 @@ void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uin
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_track_push`](../document.lm2#L5547):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_push(writer := input_writer; type := input_type; count := input_count)
+document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12810,10 +12812,10 @@ document\binary\mpack\mpack_writer_track_push(writer := input_writer; type := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `mpack_writer_t *` | Параметр исходного C-объявления. |
-| `type` | `mpack_type_t` | Параметр исходного C-объявления. |
+| `writer` | `@c.mpack_writer_t` | — |
+| `type` | `c.mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t type )
@@ -12821,10 +12823,10 @@ void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t ty
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mpack_writer_track_push_builder`](../document.lm2#L5534):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_push_builder(writer := input_writer; type := input_type)
+document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

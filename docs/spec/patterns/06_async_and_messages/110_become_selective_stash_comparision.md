@@ -27,13 +27,13 @@ SelectiveMessage:
     []int: values [0 0]
     work:
         if: node\phase = 2
-            events\rejected(requestId; 2)
+            events\rejected(requestId 2)
             return
         if: node\phase = 1 && node\count = 0
-            events\finished(requestId; value * 2)
+            events\finished(requestId, value * 2)
             return
         if: node\count = 2
-            events\rejected(requestId; 1)
+            events\rejected(requestId 1)
             return
         int: index (node\head + node\count) % 2
         node\ids[index] := requestId
@@ -58,15 +58,15 @@ SelectiveMessage:
         int: nextValue node\values[node\head]
         node\head := (node\head + 1) % 2
         node\count -= 1
-        events\finished(id; nextValue * 2)
+        events\finished(id, nextValue * 2)
         if: node\count > 0
             post:
                 ask:
                     selfAddress\pump()
     reply:
-        events\replySeen(requestId; value)
+        events\replySeen(requestId value)
     query:
-        events\status(node\phase; node\count)
+        events\status(node\phase node\count)
     stop:
         if: node\phase = 2
             return
@@ -75,7 +75,7 @@ SelectiveMessage:
             int: id node\ids[node\head]
             node\head := (node\head + 1) % 2
             node\count -= 1
-            events\rejected(id; 2)
+            events\rejected(id 2)
         events\stopped()
 ```
 
@@ -196,7 +196,7 @@ Go использует ограниченный slice и отдельный wak
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1072 | 64 |
+| LMX | 1067 | 64 |
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 

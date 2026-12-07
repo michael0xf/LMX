@@ -82,7 +82,7 @@ Example:
         DepthSource\calls := 0
         int: infix 5 .(DepthSource\get())DepthProbe\apply 6
         int: prefix (.(1 + 9)PrefixDepthProbe\apply 5)
-        int: receiver DepthProbe\apply(left := 5; depth := 10; right := 6)
+        int: receiver DepthProbe\apply(left := 5, depth := 10, right := 6)
         return: (infix prefix receiver DepthSource\calls)
 ```
 
@@ -96,7 +96,7 @@ Example:
     run:
         throws: copy(@`+`\throws)
         [2][2]int: rows [1 2; 3 4]
-        return: `+`(rows; 10; depth := 0)
+        return: `+`(rows, 10, depth := 0)
 ```
 
 ### 005_lazy_depth.lm3

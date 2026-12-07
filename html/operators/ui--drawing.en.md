@@ -35,10 +35,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\mu_draw_box`](../../docs/core_catalog/bindings/ui.lm2#L340)
 
-  **Call shape:**
+  **Call shape [`mu_draw_box`](../../docs/core_catalog/bindings/ui.lm2#L340):**
 
   ```lm2
-  ui\microui\mu_draw_box(ctx := input_ctx; rect := input_rect; color := input_color)
+  ui\microui\mu_draw_box(input_ctx input_rect input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,10 +49,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\mu_draw_rect`](../../docs/core_catalog/bindings/ui.lm2#L347)
 
-  **Call shape:**
+  **Call shape [`mu_draw_rect`](../../docs/core_catalog/bindings/ui.lm2#L347):**
 
   ```lm2
-  ui\microui\mu_draw_rect(ctx := input_ctx; rect := input_rect; color := input_color)
+  ui\microui\mu_draw_rect(input_ctx input_rect input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,10 +63,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\mu_rect`](../../docs/core_catalog/bindings/ui.lm2#L49)
 
-  **Call shape:**
+  **Call shape [`mu_rect`](../../docs/core_catalog/bindings/ui.lm2#L49):**
 
   ```lm2
-  ui\microui\mu_rect(x := input_x; y := input_y; w := input_w; h := input_h)
+  ui\microui\mu_rect(input_x input_y input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +77,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_draw_list_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L6697)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L6697):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_circle(arg1 := input_arg1; center := input_center; radius := input_radius; col := input_col; segs := input_segs)
+  ui\nuklear\nk_draw_list_fill_circle(input_arg1 input_center input_radius input_col input_segs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,10 +91,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_draw_list_fill_poly_convex`](../../docs/core_catalog/bindings/ui.lm2#L6775)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_fill_poly_convex`](../../docs/core_catalog/bindings/ui.lm2#L6775):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_poly_convex(arg1 := input_arg1; points := input_points; count := input_count; arg4 := input_arg4; arg5 := input_arg5)
+  ui\nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,10 +107,10 @@ Operations fill the specified shape with a selected color.
 
   fill
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_fill_rect`](../../docs/core_catalog/bindings/ui.lm2#L6724):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_rect(arg1 := input_arg1; rect := input_rect; arg3 := input_arg3; rounding := input_rounding)
+  ui\nuklear\nk_draw_list_fill_rect(input_arg1 input_rect input_arg3 input_rounding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_draw_list_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L7046)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L7046):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_triangle(arg1 := input_arg1; a := input_a; b := input_b; c := input_c; arg5 := input_arg5)
+  ui\nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,6 +155,14 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L2952):**
+
+  ```lm2
+  ui\nuklear\nk_fill_circle(input_arg1 input_arg2 input_arg3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4909](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4909) · [canvas.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e222a6085cb8f729).
@@ -180,6 +188,14 @@ Operations fill the specified shape with a selected color.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_fill_polygon`](../../docs/core_catalog/bindings/ui.lm2#L2824):**
+
+  ```lm2
+  ui\nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:4912](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4912) · [canvas.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L73)
 
@@ -209,6 +225,14 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_fill_rect`](../../docs/core_catalog/bindings/ui.lm2#L2939):**
+
+  ```lm2
+  ui\nuklear\nk_fill_rect(input_arg1 input_arg2 input_rounding input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4906](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4906) · [nuklear.h:4907](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_117e44cc097a7762).
@@ -235,13 +259,21 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L3038):**
+
+  ```lm2
+  ui\nuklear\nk_fill_triangle(input_arg1 input_x0 input_y0 input_x1 input_y1 input_x2 input_y2 input_arg8)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4911](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4911) · [canvas.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4ef062c4e121d69e).
 
 - [`ui\nk_get_null_rect`](../../docs/core_catalog/bindings/ui.lm2#L8038)
 
-  **Call shape:**
+  **Call shape [`nk_get_null_rect`](../../docs/core_catalog/bindings/ui.lm2#L8038):**
 
   ```lm2
   ui\nuklear\nk_get_null_rect()
@@ -255,10 +287,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_input_any_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2596)
 
-  **Call shape:**
+  **Call shape [`nk_input_any_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2596):**
 
   ```lm2
-  ui\nuklear\nk_input_any_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -289,16 +321,24 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_input_has_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2534):**
+
+  ```lm2
+  ui\nuklear\nk_input_has_mouse_click_down_in_rect(input_arg1 input_arg2 input_arg3 input_down)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4963](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4963) · [node_editor.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_464727fac2af597f).
 
 - [`ui\nk_input_has_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2570)
 
-  **Call shape:**
+  **Call shape [`nk_input_has_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2570):**
 
   ```lm2
-  ui\nuklear\nk_input_has_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk_input_has_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,10 +349,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_input_is_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2549)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2549):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_click_down_in_rect(i := input_i; id := input_id; b := input_b; down := input_down)
+  ui\nuklear\nk_input_is_mouse_click_down_in_rect(input_i input_id input_b input_down)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,10 +363,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_input_is_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2577)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2577):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk_input_is_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,15 +377,15 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_input_is_mouse_hovering_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L2341)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_mouse_hovering_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L2341):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_hovering_delay_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ui\nuklear\nk_input_is_mouse_hovering_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4970)
+  Source: [nuklear.h:4970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4970) · [nuklear.h:18520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1861e8d57a8ee7d4).
 
@@ -371,21 +411,29 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_input_is_mouse_hovering_rect`](../../docs/core_catalog/bindings/ui.lm2#L2602):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_hovering_rect(input_arg1 input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4968](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4968) · [node_editor.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1039e1176058c92e).
 
 - [`ui\nk_input_is_mouse_hovering_still_delay_clicked_rect`](../../docs/core_catalog/bindings/ui.lm2#L2212)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_mouse_hovering_still_delay_clicked_rect`](../../docs/core_catalog/bindings/ui.lm2#L2212):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  ui\nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4972)
+  Source: [nuklear.h:4972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4972) · [nuklear.h:18593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c11fdfabd399bc11).
 
@@ -411,16 +459,24 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_input_is_mouse_hovering_still_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L2349):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_hovering_still_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4971](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4971) · [overview.c:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_efec70ec48a28bac).
 
 - [`ui\nk_input_is_mouse_hovering_still_rect`](../../docs/core_catalog/bindings/ui.lm2#L2608)
 
-  **Call shape:**
+  **Call shape [`nk_input_is_mouse_hovering_still_rect`](../../docs/core_catalog/bindings/ui.lm2#L2608):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_hovering_still_rect(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_is_mouse_hovering_still_rect(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,6 +506,14 @@ Operations fill the specified shape with a selected color.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_input_is_mouse_prev_hovering_rect`](../../docs/core_catalog/bindings/ui.lm2#L2614):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_prev_hovering_rect(input_arg1 input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:4967](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4967) · [overview.c:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1352)
 
@@ -481,6 +545,14 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_space_rect_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2184):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2768](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2768) · [nuklear.h:2782](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6f57cc3f1aa15671).
@@ -511,6 +583,14 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_layout_space_rect_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2194):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:2752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2752) · [nuklear.h:2766](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2766)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d925e97217e6fa61).
@@ -536,16 +616,24 @@ Operations fill the specified shape with a selected color.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_rect`](../../docs/core_catalog/bindings/ui.lm2#L1931):**
+
+  ```lm2
+  ui\nuklear\nk_rect(input_x input_y input_w input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4056](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4056) · [calculator.c:5](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L5)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8f687397fc6da765).
 
 - [`ui\nk_rect_pos`](../../docs/core_catalog/bindings/ui.lm2#L1715)
 
-  **Call shape:**
+  **Call shape [`nk_rect_pos`](../../docs/core_catalog/bindings/ui.lm2#L1715):**
 
   ```lm2
-  ui\nuklear\nk_rect_pos(arg1 := input_arg1)
+  ui\nuklear\nk_rect_pos(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -556,10 +644,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_rect_size`](../../docs/core_catalog/bindings/ui.lm2#L1720)
 
-  **Call shape:**
+  **Call shape [`nk_rect_size`](../../docs/core_catalog/bindings/ui.lm2#L1720):**
 
   ```lm2
-  ui\nuklear\nk_rect_size(arg1 := input_arg1)
+  ui\nuklear\nk_rect_size(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,10 +658,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_recta`](../../docs/core_catalog/bindings/ui.lm2#L1804)
 
-  **Call shape:**
+  **Call shape [`nk_recta`](../../docs/core_catalog/bindings/ui.lm2#L1804):**
 
   ```lm2
-  ui\nuklear\nk_recta(pos := input_pos; size := input_size)
+  ui\nuklear\nk_recta(input_pos input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,10 +672,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_recti`](../../docs/core_catalog/bindings/ui.lm2#L2032)
 
-  **Call shape:**
+  **Call shape [`nk_recti`](../../docs/core_catalog/bindings/ui.lm2#L2032):**
 
   ```lm2
-  ui\nuklear\nk_recti(x := input_x; y := input_y; w := input_w; h := input_h)
+  ui\nuklear\nk_recti(input_x input_y input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,10 +686,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_rectiv`](../../docs/core_catalog/bindings/ui.lm2#L989)
 
-  **Call shape:**
+  **Call shape [`nk_rectiv`](../../docs/core_catalog/bindings/ui.lm2#L989):**
 
   ```lm2
-  ui\nuklear\nk_rectiv(xywh := input_xywh)
+  ui\nuklear\nk_rectiv(input_xywh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -612,10 +700,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_rectv`](../../docs/core_catalog/bindings/ui.lm2#L934)
 
-  **Call shape:**
+  **Call shape [`nk_rectv`](../../docs/core_catalog/bindings/ui.lm2#L934):**
 
   ```lm2
-  ui\nuklear\nk_rectv(xywh := input_xywh)
+  ui\nuklear\nk_rectv(input_xywh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +714,10 @@ Operations fill the specified shape with a selected color.
 
 - [`ui\nk_triangle_from_direction`](../../docs/core_catalog/bindings/ui.lm2#L7558)
 
-  **Call shape:**
+  **Call shape [`nk_triangle_from_direction`](../../docs/core_catalog/bindings/ui.lm2#L7558):**
 
   ```lm2
-  ui\nuklear\nk_triangle_from_direction(result := input_result; r := input_r; pad_x := input_pad_x; pad_y := input_pad_y; arg5 := input_arg5)
+  ui\nuklear\nk_triangle_from_direction(input_result input_r input_pad_x input_pad_y input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,10 +740,10 @@ Commands are collected in a buffer that the renderer consumes.
 
 - [`ui\mu_draw_control_frame`](../../docs/core_catalog/bindings/ui.lm2#L288)
 
-  **Call shape:**
+  **Call shape [`mu_draw_control_frame`](../../docs/core_catalog/bindings/ui.lm2#L288):**
 
   ```lm2
-  ui\microui\mu_draw_control_frame(ctx := input_ctx; id := input_id; rect := input_rect; colorid := input_colorid; opt := input_opt)
+  ui\microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +754,10 @@ Commands are collected in a buffer that the renderer consumes.
 
 - [`ui\mu_draw_icon`](../../docs/core_catalog/bindings/ui.lm2#L427)
 
-  **Call shape:**
+  **Call shape [`mu_draw_icon`](../../docs/core_catalog/bindings/ui.lm2#L427):**
 
   ```lm2
-  ui\microui\mu_draw_icon(ctx := input_ctx; id := input_id; rect := input_rect; color := input_color)
+  ui\microui\mu_draw_icon(input_ctx input_id input_rect input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -684,10 +772,10 @@ Commands are collected in a buffer that the renderer consumes.
 
   **Result:** vertex draw command pointer pointing to the first command inside the vertex draw command buffer
 
-  **Call shape:**
+  **Call shape [`nk__draw_begin`](../../docs/core_catalog/bindings/ui.lm2#L2314):**
 
   ```lm2
-  ui\nuklear\nk__draw_begin(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,10 +798,10 @@ Commands are collected in a buffer that the renderer consumes.
   ------------|-----------------------------------------------------------
   vertex draw command pointer pointing to the end of the last vertex draw command inside the vertex draw command buffer
 
-  **Call shape:**
+  **Call shape [`nk__draw_end`](../../docs/core_catalog/bindings/ui.lm2#L2325):**
 
   ```lm2
-  ui\nuklear\nk__draw_end(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk__draw_end(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -726,10 +814,10 @@ Commands are collected in a buffer that the renderer consumes.
 
   drawing
 
-  **Call shape:**
+  **Call shape [`nk__draw_list_begin`](../../docs/core_catalog/bindings/ui.lm2#L2446):**
 
   ```lm2
-  ui\nuklear\nk__draw_list_begin(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk__draw_list_begin(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,10 +828,10 @@ Commands are collected in a buffer that the renderer consumes.
 
 - [`ui\nk__draw_list_end`](../../docs/core_catalog/bindings/ui.lm2#L2452)
 
-  **Call shape:**
+  **Call shape [`nk__draw_list_end`](../../docs/core_catalog/bindings/ui.lm2#L2452):**
 
   ```lm2
-  ui\nuklear\nk__draw_list_end(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk__draw_list_end(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,10 +842,10 @@ Commands are collected in a buffer that the renderer consumes.
 
 - [`ui\nk__draw_list_next`](../../docs/core_catalog/bindings/ui.lm2#L2416)
 
-  **Call shape:**
+  **Call shape [`nk__draw_list_next`](../../docs/core_catalog/bindings/ui.lm2#L2416):**
 
   ```lm2
-  ui\nuklear\nk__draw_list_next(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -772,10 +860,10 @@ Commands are collected in a buffer that the renderer consumes.
 
   **Result:** vertex draw command pointer pointing to the end of the last vertex draw command inside the vertex draw command buffer
 
-  **Call shape:**
+  **Call shape [`nk__draw_next`](../../docs/core_catalog/bindings/ui.lm2#L2433):**
 
   ```lm2
-  ui\nuklear\nk__draw_next(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,10 +876,10 @@ Commands are collected in a buffer that the renderer consumes.
 
   draw list
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_init`](../../docs/core_catalog/bindings/ui.lm2#L1643):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_init(arg1 := input_arg1)
+  ui\nuklear\nk_draw_list_init(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,10 +890,10 @@ Commands are collected in a buffer that the renderer consumes.
 
 - [`ui\nk_draw_list_push_userdata`](../../docs/core_catalog/bindings/ui.lm2#L7057)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_push_userdata`](../../docs/core_catalog/bindings/ui.lm2#L7057):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_push_userdata(arg1 := input_arg1; userdata := input_userdata)
+  ui\nuklear\nk_draw_list_push_userdata(input_arg1 input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -816,10 +904,10 @@ Commands are collected in a buffer that the renderer consumes.
 
 - [`ui\nk_draw_list_setup`](../../docs/core_catalog/bindings/ui.lm2#L6909)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_setup`](../../docs/core_catalog/bindings/ui.lm2#L6909):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_setup(arg1 := input_arg1; arg2 := input_arg2; cmds := input_cmds; vertices := input_vertices; elements := input_elements; line_aa := input_line_aa; shape_aa := input_shape_aa)
+  ui\nuklear\nk_draw_list_setup(input_arg1 input_arg2 input_cmds input_vertices input_elements input_line_aa input_shape_aa)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,10 +918,10 @@ Commands are collected in a buffer that the renderer consumes.
 
 - [`ui\nk_push_custom`](../../docs/core_catalog/bindings/ui.lm2#L2993)
 
-  **Call shape:**
+  **Call shape [`nk_push_custom`](../../docs/core_catalog/bindings/ui.lm2#L2993):**
 
   ```lm2
-  ui\nuklear\nk_push_custom(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; usr := input_usr)
+  ui\nuklear\nk_push_custom(input_arg1 input_arg2 input_arg3 input_usr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,6 +953,14 @@ Commands are collected in a buffer that the renderer consumes.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_rule_horizontal`](../../docs/core_catalog/bindings/ui.lm2#L4332):**
+
+  ```lm2
+  ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:2151](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2151) · [nuklear.h:2164](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2164)
 
@@ -898,6 +994,14 @@ Commands are collected in a buffer that the renderer consumes.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_window_get_canvas`](../../docs/core_catalog/bindings/ui.lm2#L1104):**
+
+  ```lm2
+  ui\nuklear\nk_window_get_canvas(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:1816](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1816) · [nuklear.h:1833](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_11c04f70d2b9ff7c).
@@ -917,10 +1021,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\mu_draw_control_text`](../../docs/core_catalog/bindings/ui.lm2#L137)
 
-  **Call shape:**
+  **Call shape [`mu_draw_control_text`](../../docs/core_catalog/bindings/ui.lm2#L137):**
 
   ```lm2
-  ui\microui\mu_draw_control_text(ctx := input_ctx; str := input_str; rect := input_rect; colorid := input_colorid; opt := input_opt)
+  ui\microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +1035,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\mu_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L245)
 
-  **Call shape:**
+  **Call shape [`mu_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L245):**
 
   ```lm2
-  ui\microui\mu_draw_text(ctx := input_ctx; font := input_font; str := input_str; len := input_len; pos := input_pos; color := input_color)
+  ui\microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,10 +1049,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\nk_contextual_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3399)
 
-  **Call shape:**
+  **Call shape [`nk_contextual_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3399):**
 
   ```lm2
-  ui\nuklear\nk_contextual_item_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+  ui\nuklear\nk_contextual_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,10 +1063,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\nk_contextual_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4290)
 
-  **Call shape:**
+  **Call shape [`nk_contextual_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4290):**
 
   ```lm2
-  ui\nuklear\nk_contextual_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+  ui\nuklear\nk_contextual_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +1077,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\nk_draw_list_add_text`](../../docs/core_catalog/bindings/ui.lm2#L6869)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_add_text`](../../docs/core_catalog/bindings/ui.lm2#L6869):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_add_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; text := input_text; len := input_len; font_height := input_font_height; arg7 := input_arg7)
+  ui\nuklear\nk_draw_list_add_text(input_arg1 input_arg2 input_arg3 input_text input_len input_font_height input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -987,10 +1091,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\nk_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L2809)
 
-  **Call shape:**
+  **Call shape [`nk_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L2809):**
 
   ```lm2
-  ui\nuklear\nk_draw_text(arg1 := input_arg1; arg2 := input_arg2; text := input_text; len := input_len; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  ui\nuklear\nk_draw_text(input_arg1 input_arg2 input_text input_len input_arg5 input_arg6 input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1001,10 +1105,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\nk_link_text_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L4692)
 
-  **Call shape:**
+  **Call shape [`nk_link_text_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L4692):**
 
   ```lm2
-  ui\nuklear\nk_link_text_hover_underline(arg1 := input_arg1; title := input_title; len := input_len; align := input_align)
+  ui\nuklear\nk_link_text_hover_underline(input_arg1 input_title input_len input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1015,10 +1119,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\nk_link_text_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L4700)
 
-  **Call shape:**
+  **Call shape [`nk_link_text_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L4700):**
 
   ```lm2
-  ui\nuklear\nk_link_text_no_underline(arg1 := input_arg1; title := input_title; len := input_len; align := input_align)
+  ui\nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1029,10 +1133,10 @@ Text is supplied with its output region and selected appearance.
 
 - [`ui\nk_link_text_underline`](../../docs/core_catalog/bindings/ui.lm2#L3911)
 
-  **Call shape:**
+  **Call shape [`nk_link_text_underline`](../../docs/core_catalog/bindings/ui.lm2#L3911):**
 
   ```lm2
-  ui\nuklear\nk_link_text_underline(arg1 := input_arg1; title := input_title; len := input_len; align := input_align; arg5 := input_arg5)
+  ui\nuklear\nk_link_text_underline(input_arg1 input_title input_len input_align input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1052,10 +1156,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
 - [`ui\mu_get_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L635)
 
-  **Call shape:**
+  **Call shape [`mu_get_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L635):**
 
   ```lm2
-  ui\microui\mu_get_clip_rect(ctx := input_ctx)
+  ui\microui\mu_get_clip_rect(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1170,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
 - [`ui\mu_pop_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L702)
 
-  **Call shape:**
+  **Call shape [`mu_pop_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L702):**
 
   ```lm2
-  ui\microui\mu_pop_clip_rect(ctx := input_ctx)
+  ui\microui\mu_pop_clip_rect(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1080,10 +1184,10 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
 - [`ui\mu_push_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L321)
 
-  **Call shape:**
+  **Call shape [`mu_push_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L321):**
 
   ```lm2
-  ui\microui\mu_push_clip_rect(ctx := input_ctx; rect := input_rect)
+  ui\microui\mu_push_clip_rect(input_ctx input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1213,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_image`](../../docs/core_catalog/bindings/ui.lm2#L4970)
 
-  **Call shape:**
+  **Call shape [`nk_button_image`](../../docs/core_catalog/bindings/ui.lm2#L4970):**
 
   ```lm2
-  ui\nuklear\nk_button_image(arg1 := input_arg1; img := input_img)
+  ui\nuklear\nk_button_image(input_arg1 input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1227,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5465)
 
-  **Call shape:**
+  **Call shape [`nk_button_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5465):**
 
   ```lm2
-  ui\nuklear\nk_button_image_label(arg1 := input_arg1; img := input_img; arg3 := input_arg3; text_alignment := input_text_alignment)
+  ui\nuklear\nk_button_image_label(input_arg1 input_img input_arg3 input_text_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1137,10 +1241,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_image_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5587)
 
-  **Call shape:**
+  **Call shape [`nk_button_image_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5587):**
 
   ```lm2
-  ui\nuklear\nk_button_image_label_styled(arg1 := input_arg1; arg2 := input_arg2; img := input_img; arg4 := input_arg4; text_alignment := input_text_alignment)
+  ui\nuklear\nk_button_image_label_styled(input_arg1 input_arg2 input_img input_arg4 input_text_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1151,10 +1255,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_image_styled`](../../docs/core_catalog/bindings/ui.lm2#L4814)
 
-  **Call shape:**
+  **Call shape [`nk_button_image_styled`](../../docs/core_catalog/bindings/ui.lm2#L4814):**
 
   ```lm2
-  ui\nuklear\nk_button_image_styled(arg1 := input_arg1; arg2 := input_arg2; img := input_img)
+  ui\nuklear\nk_button_image_styled(input_arg1 input_arg2 input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,10 +1269,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_image_text`](../../docs/core_catalog/bindings/ui.lm2#L5890)
 
-  **Call shape:**
+  **Call shape [`nk_button_image_text`](../../docs/core_catalog/bindings/ui.lm2#L5890):**
 
   ```lm2
-  ui\nuklear\nk_button_image_text(arg1 := input_arg1; img := input_img; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+  ui\nuklear\nk_button_image_text(input_arg1 input_img input_arg3 input_arg4 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,10 +1283,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_image_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5721)
 
-  **Call shape:**
+  **Call shape [`nk_button_image_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5721):**
 
   ```lm2
-  ui\nuklear\nk_button_image_text_styled(arg1 := input_arg1; arg2 := input_arg2; img := input_img; arg4 := input_arg4; arg5 := input_arg5; alignment := input_alignment)
+  ui\nuklear\nk_button_image_text_styled(input_arg1 input_arg2 input_img input_arg4 input_arg5 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,6 +1317,14 @@ These variants supply an image or symbol together with the usual widget data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_button_symbol`](../../docs/core_catalog/bindings/ui.lm2#L5104):**
+
+  ```lm2
+  ui\nuklear\nk_button_symbol(input_arg1 input_arg2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3408](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3408) · [overview.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_190b7df37937f621).
@@ -1239,16 +1351,24 @@ These variants supply an image or symbol together with the usual widget data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_button_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3422):**
+
+  ```lm2
+  ui\nuklear\nk_button_symbol_label(input_arg1 input_arg2 input_arg3 input_text_alignment)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3410](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3410) · [overview.c:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6116f36634073d55).
 
 - [`ui\nk_button_symbol_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L3587)
 
-  **Call shape:**
+  **Call shape [`nk_button_symbol_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L3587):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_label_styled(ctx := input_ctx; style := input_style; symbol := input_symbol; title := input_title; align := input_align)
+  ui\nuklear\nk_button_symbol_label_styled(input_ctx input_style input_symbol input_title input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,10 +1379,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_symbol_styled`](../../docs/core_catalog/bindings/ui.lm2#L5569)
 
-  **Call shape:**
+  **Call shape [`nk_button_symbol_styled`](../../docs/core_catalog/bindings/ui.lm2#L5569):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_styled(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk_button_symbol_styled(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1273,10 +1393,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4272)
 
-  **Call shape:**
+  **Call shape [`nk_button_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4272):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+  ui\nuklear\nk_button_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1287,10 +1407,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_button_symbol_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5607)
 
-  **Call shape:**
+  **Call shape [`nk_button_symbol_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5607):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_text_styled(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; alignment := input_alignment)
+  ui\nuklear\nk_button_symbol_text_styled(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1301,10 +1421,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L5402)
 
-  **Call shape:**
+  **Call shape [`nk_combo_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L5402):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_image(arg1 := input_arg1; img := input_img; size := input_size)
+  ui\nuklear\nk_combo_begin_image(input_arg1 input_img input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,10 +1435,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5353)
 
-  **Call shape:**
+  **Call shape [`nk_combo_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5353):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_image_label(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; size := input_size)
+  ui\nuklear\nk_combo_begin_image_label(input_arg1 input_selected input_arg3 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1329,10 +1449,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L4094)
 
-  **Call shape:**
+  **Call shape [`nk_combo_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L4094):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_image_text(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; arg4 := input_arg4; size := input_size)
+  ui\nuklear\nk_combo_begin_image_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,10 +1463,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L6036)
 
-  **Call shape:**
+  **Call shape [`nk_combo_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L6036):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_symbol(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+  ui\nuklear\nk_combo_begin_symbol(input_arg1 input_arg2 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1357,10 +1477,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4040)
 
-  **Call shape:**
+  **Call shape [`nk_combo_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4040):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_symbol_label(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; size := input_size)
+  ui\nuklear\nk_combo_begin_symbol_label(input_arg1 input_selected input_arg3 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1371,10 +1491,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4421)
 
-  **Call shape:**
+  **Call shape [`nk_combo_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4421):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_symbol_text(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; arg4 := input_arg4; size := input_size)
+  ui\nuklear\nk_combo_begin_symbol_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1385,10 +1505,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5434)
 
-  **Call shape:**
+  **Call shape [`nk_combo_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5434):**
 
   ```lm2
-  ui\nuklear\nk_combo_item_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+  ui\nuklear\nk_combo_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1399,10 +1519,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L5847)
 
-  **Call shape:**
+  **Call shape [`nk_combo_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L5847):**
 
   ```lm2
-  ui\nuklear\nk_combo_item_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+  ui\nuklear\nk_combo_item_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1413,10 +1533,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3391)
 
-  **Call shape:**
+  **Call shape [`nk_combo_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3391):**
 
   ```lm2
-  ui\nuklear\nk_combo_item_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+  ui\nuklear\nk_combo_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1427,10 +1547,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_combo_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4281)
 
-  **Call shape:**
+  **Call shape [`nk_combo_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4281):**
 
   ```lm2
-  ui\nuklear\nk_combo_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+  ui\nuklear\nk_combo_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1441,10 +1561,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_input_has_mouse_click_in_button_rect`](../../docs/core_catalog/bindings/ui.lm2#L2563)
 
-  **Call shape:**
+  **Call shape [`nk_input_has_mouse_click_in_button_rect`](../../docs/core_catalog/bindings/ui.lm2#L2563):**
 
   ```lm2
-  ui\nuklear\nk_input_has_mouse_click_in_button_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk_input_has_mouse_click_in_button_rect(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1455,10 +1575,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L5338)
 
-  **Call shape:**
+  **Call shape [`nk_menu_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L5338):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_image(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; size := input_size)
+  ui\nuklear\nk_menu_begin_image(input_arg1 input_arg2 input_arg3 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1469,10 +1589,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5388)
 
-  **Call shape:**
+  **Call shape [`nk_menu_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5388):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_image_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; arg4 := input_arg4; size := input_size)
+  ui\nuklear\nk_menu_begin_image_label(input_arg1 input_arg2 input_align input_arg4 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1483,10 +1603,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L4834)
 
-  **Call shape:**
+  **Call shape [`nk_menu_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L4834):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; arg5 := input_arg5; size := input_size)
+  ui\nuklear\nk_menu_begin_image_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1497,10 +1617,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L4025)
 
-  **Call shape:**
+  **Call shape [`nk_menu_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L4025):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_symbol(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; size := input_size)
+  ui\nuklear\nk_menu_begin_symbol(input_arg1 input_arg2 input_arg3 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1511,10 +1631,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3549)
 
-  **Call shape:**
+  **Call shape [`nk_menu_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3549):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_symbol_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; arg4 := input_arg4; size := input_size)
+  ui\nuklear\nk_menu_begin_symbol_label(input_arg1 input_arg2 input_align input_arg4 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1525,10 +1645,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3513)
 
-  **Call shape:**
+  **Call shape [`nk_menu_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3513):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; arg5 := input_arg5; size := input_size)
+  ui\nuklear\nk_menu_begin_symbol_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1539,10 +1659,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5450)
 
-  **Call shape:**
+  **Call shape [`nk_menu_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5450):**
 
   ```lm2
-  ui\nuklear\nk_menu_item_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+  ui\nuklear\nk_menu_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1553,10 +1673,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L5873)
 
-  **Call shape:**
+  **Call shape [`nk_menu_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L5873):**
 
   ```lm2
-  ui\nuklear\nk_menu_item_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; len := input_len; alignment := input_alignment)
+  ui\nuklear\nk_menu_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1567,10 +1687,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3407)
 
-  **Call shape:**
+  **Call shape [`nk_menu_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3407):**
 
   ```lm2
-  ui\nuklear\nk_menu_item_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+  ui\nuklear\nk_menu_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1581,10 +1701,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_menu_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4299)
 
-  **Call shape:**
+  **Call shape [`nk_menu_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4299):**
 
   ```lm2
-  ui\nuklear\nk_menu_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+  ui\nuklear\nk_menu_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1595,10 +1715,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_select_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4800)
 
-  **Call shape:**
+  **Call shape [`nk_select_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4800):**
 
   ```lm2
-  ui\nuklear\nk_select_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+  ui\nuklear\nk_select_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1609,10 +1729,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_select_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6085)
 
-  **Call shape:**
+  **Call shape [`nk_select_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6085):**
 
   ```lm2
-  ui\nuklear\nk_select_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; align := input_align; value := input_value)
+  ui\nuklear\nk_select_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1623,10 +1743,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_select_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4155)
 
-  **Call shape:**
+  **Call shape [`nk_select_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4155):**
 
   ```lm2
-  ui\nuklear\nk_select_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+  ui\nuklear\nk_select_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,10 +1757,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_select_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3873)
 
-  **Call shape:**
+  **Call shape [`nk_select_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3873):**
 
   ```lm2
-  ui\nuklear\nk_select_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; align := input_align; value := input_value)
+  ui\nuklear\nk_select_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,10 +1771,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_selectable_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4137)
 
-  **Call shape:**
+  **Call shape [`nk_selectable_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4137):**
 
   ```lm2
-  ui\nuklear\nk_selectable_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+  ui\nuklear\nk_selectable_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1665,10 +1785,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_selectable_image_text`](../../docs/core_catalog/bindings/ui.lm2#L3569)
 
-  **Call shape:**
+  **Call shape [`nk_selectable_image_text`](../../docs/core_catalog/bindings/ui.lm2#L3569):**
 
   ```lm2
-  ui\nuklear\nk_selectable_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; align := input_align; value := input_value)
+  ui\nuklear\nk_selectable_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1699,16 +1819,24 @@ These variants supply an image or symbol together with the usual widget data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_selectable_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4317):**
+
+  ```lm2
+  ui\nuklear\nk_selectable_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3463](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3463) · [overview.c:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_72e0edde69be8ebb).
 
 - [`ui\nk_selectable_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3893)
 
-  **Call shape:**
+  **Call shape [`nk_selectable_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3893):**
 
   ```lm2
-  ui\nuklear\nk_selectable_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; align := input_align; value := input_value)
+  ui\nuklear\nk_selectable_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1719,10 +1847,10 @@ These variants supply an image or symbol together with the usual widget data.
 
 - [`ui\nk_tree_element_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L3673)
 
-  **Call shape:**
+  **Call shape [`nk_tree_element_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L3673):**
 
   ```lm2
-  ui\nuklear\nk_tree_element_image_push_hashed(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; title := input_title; initial_state := input_initial_state; selected := input_selected; hash := input_hash; len := input_len; seed := input_seed)
+  ui\nuklear\nk_tree_element_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_selected input_hash input_len input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1737,10 +1865,10 @@ These variants supply an image or symbol together with the usual widget data.
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape:**
+  **Call shape [`nk_tree_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L3469):**
 
   ```lm2
-  ui\nuklear\nk_tree_image_push_hashed(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; title := input_title; initial_state := input_initial_state; hash := input_hash; len := input_len; seed := input_seed)
+  ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1755,10 +1883,10 @@ These variants supply an image or symbol together with the usual widget data.
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape:**
+  **Call shape [`nk_tree_state_image_push`](../../docs/core_catalog/bindings/ui.lm2#L5023):**
 
   ```lm2
-  ui\nuklear\nk_tree_state_image_push(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; title := input_title; state := input_state)
+  ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,10 +1911,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_contextual_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5442)
 
-  **Call shape:**
+  **Call shape [`nk_contextual_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L5442):**
 
   ```lm2
-  ui\nuklear\nk_contextual_item_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+  ui\nuklear\nk_contextual_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,10 +1925,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_contextual_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L5864)
 
-  **Call shape:**
+  **Call shape [`nk_contextual_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L5864):**
 
   ```lm2
-  ui\nuklear\nk_contextual_item_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; len := input_len; alignment := input_alignment)
+  ui\nuklear\nk_contextual_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,10 +1941,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
   misc
 
-  **Call shape:**
+  **Call shape [`nk_draw_image`](../../docs/core_catalog/bindings/ui.lm2#L2840):**
 
   ```lm2
-  ui\nuklear\nk_draw_image(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ui\nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,10 +1957,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
   misc
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_add_image`](../../docs/core_catalog/bindings/ui.lm2#L6808):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_add_image(arg1 := input_arg1; texture := input_texture; rect := input_rect; arg4 := input_arg4)
+  ui\nuklear\nk_draw_list_add_image(input_arg1 input_texture input_rect input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,10 +1971,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_draw_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L2978)
 
-  **Call shape:**
+  **Call shape [`nk_draw_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L2978):**
 
   ```lm2
-  ui\nuklear\nk_draw_nine_slice(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  ui\nuklear\nk_draw_nine_slice(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1857,10 +1985,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_image`](../../docs/core_catalog/bindings/ui.lm2#L4959)
 
-  **Call shape:**
+  **Call shape [`nk_image`](../../docs/core_catalog/bindings/ui.lm2#L4959):**
 
   ```lm2
-  ui\nuklear\nk_image(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_image(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1871,10 +1999,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_image_color`](../../docs/core_catalog/bindings/ui.lm2#L4501)
 
-  **Call shape:**
+  **Call shape [`nk_image_color`](../../docs/core_catalog/bindings/ui.lm2#L4501):**
 
   ```lm2
-  ui\nuklear\nk_image_color(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk_image_color(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1885,10 +2013,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_image_handle`](../../docs/core_catalog/bindings/ui.lm2#L1814)
 
-  **Call shape:**
+  **Call shape [`nk_image_handle`](../../docs/core_catalog/bindings/ui.lm2#L1814):**
 
   ```lm2
-  ui\nuklear\nk_image_handle(arg1 := input_arg1)
+  ui\nuklear\nk_image_handle(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1899,10 +2027,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_image_id`](../../docs/core_catalog/bindings/ui.lm2#L1941)
 
-  **Call shape:**
+  **Call shape [`nk_image_id`](../../docs/core_catalog/bindings/ui.lm2#L1941):**
 
   ```lm2
-  ui\nuklear\nk_image_id(arg1 := input_arg1)
+  ui\nuklear\nk_image_id(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +2041,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_image_is_subimage`](../../docs/core_catalog/bindings/ui.lm2#L1267)
 
-  **Call shape:**
+  **Call shape [`nk_image_is_subimage`](../../docs/core_catalog/bindings/ui.lm2#L1267):**
 
   ```lm2
-  ui\nuklear\nk_image_is_subimage(img := input_img)
+  ui\nuklear\nk_image_is_subimage(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1927,10 +2055,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_image_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8056)
 
-  **Call shape:**
+  **Call shape [`nk_image_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8056):**
 
   ```lm2
-  ui\nuklear\nk_image_ptr(arg1 := input_arg1)
+  ui\nuklear\nk_image_ptr(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1941,10 +2069,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_nine_slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L7616)
 
-  **Call shape:**
+  **Call shape [`nk_nine_slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L7616):**
 
   ```lm2
-  ui\nuklear\nk_nine_slice_handle(arg1 := input_arg1; l := input_l; t := input_t; r := input_r; b := input_b)
+  ui\nuklear\nk_nine_slice_handle(input_arg1 input_l input_t input_r input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,10 +2083,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_nine_slice_id`](../../docs/core_catalog/bindings/ui.lm2#L7688)
 
-  **Call shape:**
+  **Call shape [`nk_nine_slice_id`](../../docs/core_catalog/bindings/ui.lm2#L7688):**
 
   ```lm2
-  ui\nuklear\nk_nine_slice_id(arg1 := input_arg1; l := input_l; t := input_t; r := input_r; b := input_b)
+  ui\nuklear\nk_nine_slice_id(input_arg1 input_l input_t input_r input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1969,10 +2097,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_nine_slice_is_sub9slice`](../../docs/core_catalog/bindings/ui.lm2#L1287)
 
-  **Call shape:**
+  **Call shape [`nk_nine_slice_is_sub9slice`](../../docs/core_catalog/bindings/ui.lm2#L1287):**
 
   ```lm2
-  ui\nuklear\nk_nine_slice_is_sub9slice(img := input_img)
+  ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1983,10 +2111,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_nine_slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7746)
 
-  **Call shape:**
+  **Call shape [`nk_nine_slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7746):**
 
   ```lm2
-  ui\nuklear\nk_nine_slice_ptr(arg1 := input_arg1; l := input_l; t := input_t; r := input_r; b := input_b)
+  ui\nuklear\nk_nine_slice_ptr(input_arg1 input_l input_t input_r input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1997,10 +2125,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_style_item_image`](../../docs/core_catalog/bindings/ui.lm2#L1686)
 
-  **Call shape:**
+  **Call shape [`nk_style_item_image`](../../docs/core_catalog/bindings/ui.lm2#L1686):**
 
   ```lm2
-  ui\nuklear\nk_style_item_image(img := input_img)
+  ui\nuklear\nk_style_item_image(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2011,10 +2139,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_style_item_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L1705)
 
-  **Call shape:**
+  **Call shape [`nk_style_item_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L1705):**
 
   ```lm2
-  ui\nuklear\nk_style_item_nine_slice(slice := input_slice)
+  ui\nuklear\nk_style_item_nine_slice(input_slice)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2025,10 +2153,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_sub9slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L7598)
 
-  **Call shape:**
+  **Call shape [`nk_sub9slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L7598):**
 
   ```lm2
-  ui\nuklear\nk_sub9slice_handle(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region; l := input_l; t := input_t; r := input_r; b := input_b)
+  ui\nuklear\nk_sub9slice_handle(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2039,10 +2167,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_sub9slice_id`](../../docs/core_catalog/bindings/ui.lm2#L7654)
 
-  **Call shape:**
+  **Call shape [`nk_sub9slice_id`](../../docs/core_catalog/bindings/ui.lm2#L7654):**
 
   ```lm2
-  ui\nuklear\nk_sub9slice_id(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region; l := input_l; t := input_t; r := input_r; b := input_b)
+  ui\nuklear\nk_sub9slice_id(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,10 +2181,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_sub9slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7712)
 
-  **Call shape:**
+  **Call shape [`nk_sub9slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7712):**
 
   ```lm2
-  ui\nuklear\nk_sub9slice_ptr(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region; l := input_l; t := input_t; r := input_r; b := input_b)
+  ui\nuklear\nk_sub9slice_ptr(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2067,10 +2195,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_subimage_handle`](../../docs/core_catalog/bindings/ui.lm2#L7574)
 
-  **Call shape:**
+  **Call shape [`nk_subimage_handle`](../../docs/core_catalog/bindings/ui.lm2#L7574):**
 
   ```lm2
-  ui\nuklear\nk_subimage_handle(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region)
+  ui\nuklear\nk_subimage_handle(input_arg1 input_w input_h input_sub_region)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2081,10 +2209,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_subimage_id`](../../docs/core_catalog/bindings/ui.lm2#L7670)
 
-  **Call shape:**
+  **Call shape [`nk_subimage_id`](../../docs/core_catalog/bindings/ui.lm2#L7670):**
 
   ```lm2
-  ui\nuklear\nk_subimage_id(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region)
+  ui\nuklear\nk_subimage_id(input_arg1 input_w input_h input_sub_region)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2095,10 +2223,10 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
 
 - [`ui\nk_subimage_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7728)
 
-  **Call shape:**
+  **Call shape [`nk_subimage_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7728):**
 
   ```lm2
-  ui\nuklear\nk_subimage_ptr(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region)
+  ui\nuklear\nk_subimage_ptr(input_arg1 input_w input_h input_sub_region)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2118,10 +2246,10 @@ Color operations set components and convert between supported representations.
 
 - [`ui\nk_draw_list_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L7018)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L7018):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_rect_multi_color(arg1 := input_arg1; rect := input_rect; left := input_left; top := input_top; right := input_right; bottom := input_bottom)
+  ui\nuklear\nk_draw_list_fill_rect_multi_color(input_arg1 input_rect input_left input_top input_right input_bottom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2132,10 +2260,10 @@ Color operations set components and convert between supported representations.
 
 - [`ui\nk_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L2909)
 
-  **Call shape:**
+  **Call shape [`nk_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L2909):**
 
   ```lm2
-  ui\nuklear\nk_fill_rect_multi_color(arg1 := input_arg1; arg2 := input_arg2; left := input_left; top := input_top; right := input_right; bottom := input_bottom)
+  ui\nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top input_right input_bottom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,10 +2290,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_path_arc_to`](../../docs/core_catalog/bindings/ui.lm2#L6758)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_path_arc_to`](../../docs/core_catalog/bindings/ui.lm2#L6758):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_arc_to(arg1 := input_arg1; center := input_center; radius := input_radius; a_min := input_a_min; a_max := input_a_max; segments := input_segments)
+  ui\nuklear\nk_draw_list_path_arc_to(input_arg1 input_center input_radius input_a_min input_a_max input_segments)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2176,10 +2304,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_path_arc_to_fast`](../../docs/core_catalog/bindings/ui.lm2#L6848)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_path_arc_to_fast`](../../docs/core_catalog/bindings/ui.lm2#L6848):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_arc_to_fast(arg1 := input_arg1; center := input_center; radius := input_radius; a_min := input_a_min; a_max := input_a_max)
+  ui\nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius input_a_min input_a_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2192,10 +2320,10 @@ Operations specify path points and outline parameters.
 
   path
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_path_clear`](../../docs/core_catalog/bindings/ui.lm2#L1649):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_clear(arg1 := input_arg1)
+  ui\nuklear\nk_draw_list_path_clear(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2206,10 +2334,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_path_curve_to`](../../docs/core_catalog/bindings/ui.lm2#L6792)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_path_curve_to`](../../docs/core_catalog/bindings/ui.lm2#L6792):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_curve_to(arg1 := input_arg1; p2 := input_p2; p3 := input_p3; p4 := input_p4; num_segments := input_num_segments)
+  ui\nuklear\nk_draw_list_path_curve_to(input_arg1 input_p2 input_p3 input_p4 input_num_segments)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2220,10 +2348,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_path_fill`](../../docs/core_catalog/bindings/ui.lm2#L6708)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_path_fill`](../../docs/core_catalog/bindings/ui.lm2#L6708):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_fill(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_draw_list_path_fill(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2234,10 +2362,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_path_line_to`](../../docs/core_catalog/bindings/ui.lm2#L7029)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_path_line_to`](../../docs/core_catalog/bindings/ui.lm2#L7029):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_line_to(arg1 := input_arg1; pos := input_pos)
+  ui\nuklear\nk_draw_list_path_line_to(input_arg1 input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2248,10 +2376,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_path_rect_to`](../../docs/core_catalog/bindings/ui.lm2#L6739)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_path_rect_to`](../../docs/core_catalog/bindings/ui.lm2#L6739):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_rect_to(arg1 := input_arg1; a := input_a; b := input_b; rounding := input_rounding)
+  ui\nuklear\nk_draw_list_path_rect_to(input_arg1 input_a input_b input_rounding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2262,10 +2390,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_path_stroke`](../../docs/core_catalog/bindings/ui.lm2#L6924)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_path_stroke`](../../docs/core_catalog/bindings/ui.lm2#L6924):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_stroke(arg1 := input_arg1; arg2 := input_arg2; closed := input_closed; thickness := input_thickness)
+  ui\nuklear\nk_draw_list_path_stroke(input_arg1 input_arg2 input_closed input_thickness)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2276,10 +2404,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L6999)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L6999):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_circle(arg1 := input_arg1; center := input_center; radius := input_radius; arg4 := input_arg4; segs := input_segs; thickness := input_thickness)
+  ui\nuklear\nk_draw_list_stroke_circle(input_arg1 input_center input_radius input_arg4 input_segs input_thickness)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2290,10 +2418,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L6831)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L6831):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_curve(arg1 := input_arg1; p0 := input_p0; cp0 := input_cp0; cp1 := input_cp1; p1 := input_p1; arg6 := input_arg6; segments := input_segments; thickness := input_thickness)
+  ui\nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 input_p1 input_arg6 input_segments input_thickness)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2306,10 +2434,10 @@ Operations specify path points and outline parameters.
 
   stroke
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_stroke_line`](../../docs/core_catalog/bindings/ui.lm2#L6980):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_line(arg1 := input_arg1; a := input_a; b := input_b; arg4 := input_arg4; thickness := input_thickness)
+  ui\nuklear\nk_draw_list_stroke_line(input_arg1 input_a input_b input_arg4 input_thickness)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2320,10 +2448,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_stroke_poly_line`](../../docs/core_catalog/bindings/ui.lm2#L6945)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_stroke_poly_line`](../../docs/core_catalog/bindings/ui.lm2#L6945):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_poly_line(arg1 := input_arg1; pnts := input_pnts; cnt := input_cnt; arg4 := input_arg4; arg5 := input_arg5; thickness := input_thickness; arg7 := input_arg7)
+  ui\nuklear\nk_draw_list_stroke_poly_line(input_arg1 input_pnts input_cnt input_arg4 input_arg5 input_thickness input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2334,10 +2462,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L6962)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L6962):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_rect(arg1 := input_arg1; rect := input_rect; arg3 := input_arg3; rounding := input_rounding; thickness := input_thickness)
+  ui\nuklear\nk_draw_list_stroke_rect(input_arg1 input_rect input_arg3 input_rounding input_thickness)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2348,10 +2476,10 @@ Operations specify path points and outline parameters.
 
 - [`ui\nk_draw_list_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L6888)
 
-  **Call shape:**
+  **Call shape [`nk_draw_list_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L6888):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_triangle(arg1 := input_arg1; a := input_a; b := input_b; c := input_c; arg5 := input_arg5; thickness := input_thickness)
+  ui\nuklear\nk_draw_list_stroke_triangle(input_arg1 input_a input_b input_c input_arg5 input_thickness)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2382,6 +2510,14 @@ Operations specify path points and outline parameters.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_fill_arc`](../../docs/core_catalog/bindings/ui.lm2#L3059):**
+
+  ```lm2
+  ui\nuklear\nk_fill_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_arg7)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4910](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4910) · [canvas.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7e4d93b599a365c4).
@@ -2407,6 +2543,14 @@ Operations specify path points and outline parameters.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_link_label_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L5186):**
+
+  ```lm2
+  ui\nuklear\nk_link_label_hover_underline(input_arg1 input_title input_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:3395](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3395) · [overview.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L199)
 
@@ -2434,16 +2578,24 @@ Operations specify path points and outline parameters.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_link_label_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L5193):**
+
+  ```lm2
+  ui\nuklear\nk_link_label_no_underline(input_arg1 input_title input_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:3397](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3397) · [overview.c:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d1db771203565e44).
 
 - [`ui\nk_link_label_underline`](../../docs/core_catalog/bindings/ui.lm2#L3769)
 
-  **Call shape:**
+  **Call shape [`nk_link_label_underline`](../../docs/core_catalog/bindings/ui.lm2#L3769):**
 
   ```lm2
-  ui\nuklear\nk_link_label_underline(arg1 := input_arg1; title := input_title; align := input_align; arg4 := input_arg4)
+  ui\nuklear\nk_link_label_underline(input_arg1 input_title input_align input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2471,6 +2623,14 @@ Operations specify path points and outline parameters.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_stroke_arc`](../../docs/core_catalog/bindings/ui.lm2#L3016):**
+
+  ```lm2
+  ui\nuklear\nk_stroke_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_line_thickness input_arg8)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4901](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4901) · [canvas.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d3c679e961c12238).
@@ -2495,6 +2655,14 @@ Operations specify path points and outline parameters.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L2924):**
+
+  ```lm2
+  ui\nuklear\nk_stroke_circle(input_arg1 input_arg2 input_line_thickness input_arg4)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:4900](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4900) · [canvas.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L99)
 
@@ -2521,6 +2689,14 @@ Operations specify path points and outline parameters.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L3109):**
+
+  ```lm2
+  ui\nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_line_thickness input_arg11)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:4898](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4898) · [canvas.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L98)
 
@@ -2550,6 +2726,14 @@ Operations specify path points and outline parameters.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_stroke_line`](../../docs/core_catalog/bindings/ui.lm2#L3080):**
+
+  ```lm2
+  ui\nuklear\nk_stroke_line(input_b input_x0 input_y0 input_x1 input_y1 input_line_thickness input_arg7)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4896](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4896) · [nuklear.h:4897](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4897)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_26b2098bee7a2825).
@@ -2575,6 +2759,14 @@ Operations specify path points and outline parameters.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_stroke_polygon`](../../docs/core_catalog/bindings/ui.lm2#L2857):**
+
+  ```lm2
+  ui\nuklear\nk_stroke_polygon(input_arg1 input_points input_point_count input_line_thickness input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:4904](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4904) · [canvas.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L84)
 
@@ -2602,6 +2794,14 @@ Operations specify path points and outline parameters.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_stroke_polyline`](../../docs/core_catalog/bindings/ui.lm2#L2873):**
+
+  ```lm2
+  ui\nuklear\nk_stroke_polyline(input_arg1 input_points input_point_count input_line_thickness input_col)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4903](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4903) · [canvas.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L93)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a99f35f7d3c95415).
@@ -2628,6 +2828,14 @@ Operations specify path points and outline parameters.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Call shape [`nk_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L2890):**
+
+  ```lm2
+  ui\nuklear\nk_stroke_rect(input_arg1 input_arg2 input_rounding input_line_thickness input_arg5)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [nuklear.h:4899](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4899) · [canvas.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L97)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a98783847176bc7).
@@ -2651,6 +2859,14 @@ Operations specify path points and outline parameters.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Call shape [`nk_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L3134):**
+
+  ```lm2
+  ui\nuklear\nk_stroke_triangle(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_line_thichness input_arg9)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [nuklear.h:4902](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4902) · [canvas.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L100)
 

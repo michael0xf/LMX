@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_98e336c155c20086"></a>
 ## `nsgif_create`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitmap_vt` | `const nsgif_bitmap_cb_vt *` | [in] function работы с растровыми изображениями v-таблица. |
-| `bitmap_fmt` | `nsgif_bitmap_fmt_t` | [in] Спецификация format пикселей растрового изображения. |
-| `gif_out` | `nsgif_t * *` | [out] Возвращает object `nsgif_t` в случае успеха. |
+| `bitmap_vt` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_bitmap_cb_vt_485ab6a214` | [in] function работы с растровыми изображениями v-таблица. |
+| `bitmap_fmt` | `c.nsgif_bitmap_fmt_t` | [in] Спецификация format пикселей растрового изображения. |
+| `gif_out` | `@@c.nsgif_t` | [out] Возвращает object `nsgif_t` в случае успеха. |
 
 ```c
 nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_fmt_t bitmap_fmt , nsgif_t * * gif_out )
@@ -25,10 +27,10 @@ nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_f
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_create`](../image.lm2#L60010):**
 
 ```lm2
-image\libnsgif\nsgif_create(bitmap_vt := input_bitmap_vt; bitmap_fmt := input_bitmap_fmt; gif_out := input_gif_out)
+image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -41,9 +43,9 @@ image\libnsgif\nsgif_create(bitmap_vt := input_bitmap_vt; bitmap_fmt := input_bi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
+| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
 
 ```c
 void nsgif_data_complete ( nsgif_t * gif )
@@ -59,10 +61,10 @@ void nsgif_data_complete ( nsgif_t * gif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_data_complete`](../image.lm2#L60142):**
 
 ```lm2
-image\libnsgif\nsgif_data_complete(gif := input_gif)
+image\libnsgif\nsgif_data_complete(input_gif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,11 +77,11 @@ image\libnsgif\nsgif_data_complete(gif := input_gif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
+| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
 | `size` | `size_t` | [in] Количество byte в данных. |
-| `data` | `const uint8_t *` | [in] Необработанные исходные данные GIF. |
+| `data` | `c.lmx_netsurf_extra_libnsgif_readonly_uint8_t_73908ccc10` | [in] Необработанные исходные данные GIF. |
 
 ```c
 nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data )
@@ -105,10 +107,10 @@ nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_data_scan`](../image.lm2#L60121):**
 
 ```lm2
-image\libnsgif\nsgif_data_scan(gif := input_gif; size := input_size; data := input_data)
+image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,9 +123,9 @@ image\libnsgif\nsgif_data_scan(gif := input_gif; size := input_size; data := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `nsgif_t *` | [in] NSGIF бесплатно. |
+| `gif` | `@c.nsgif_t` | [in] NSGIF бесплатно. |
 
 ```c
 void nsgif_destroy ( nsgif_t * gif )
@@ -135,10 +137,10 @@ void nsgif_destroy ( nsgif_t * gif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_destroy`](../image.lm2#L60148):**
 
 ```lm2
-image\libnsgif\nsgif_destroy(gif := input_gif)
+image\libnsgif\nsgif_destroy(input_gif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,11 +153,11 @@ image\libnsgif\nsgif_destroy(gif := input_gif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
-| `frame` | `uint32_t` | [in] Номер frame для декодирования. |
-| `bitmap` | `nsgif_bitmap_t * *` | [out] В случае успеха возвращает pointer на structure растрового изображения, выделенную клиенту и принадлежащую nsgif. |
+| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
+| `frame` | `c.uint32_t` | [in] Номер frame для декодирования. |
+| `bitmap` | `@@c.nsgif_bitmap_t` | [out] В случае успеха возвращает pointer на structure растрового изображения, выделенную клиенту и принадлежащую nsgif. |
 
 ```c
 nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t * * bitmap )
@@ -167,10 +169,10 @@ nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_frame_decode`](../image.lm2#L60087):**
 
 ```lm2
-image\libnsgif\nsgif_frame_decode(gif := input_gif; frame := input_frame; bitmap := input_bitmap)
+image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,12 +185,12 @@ image\libnsgif\nsgif_frame_decode(gif := input_gif; frame := input_frame; bitmap
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
-| `area` | `nsgif_rect_t *` | [out] Область в пикселях, которую необходимо перерисовать. |
-| `delay_cs` | `uint32_t *` | [out] Время ожидания после frame_new перед следующим frame в CS. |
-| `frame_new` | `uint32_t *` | [out] frame для декодирования. |
+| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
+| `area` | `@c.nsgif_rect_t` | [out] Область в пикселях, которую необходимо перерисовать. |
+| `delay_cs` | `@c.uint32_t` | [out] Время ожидания после frame_new перед следующим frame в CS. |
+| `frame_new` | `@c.uint32_t` | [out] frame для декодирования. |
 
 ```c
 nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t * delay_cs , uint32_t * frame_new )
@@ -204,10 +206,10 @@ nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_frame_prepare`](../image.lm2#L60105):**
 
 ```lm2
-image\libnsgif\nsgif_frame_prepare(gif := input_gif; area := input_area; delay_cs := input_delay_cs; frame_new := input_frame_new)
+image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +222,10 @@ image\libnsgif\nsgif_frame_prepare(gif := input_gif; area := input_area; delay_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `const nsgif_t *` | [in] object `nsgif_t`, для которого требуется получить информацию о frame. |
-| `frame` | `uint32_t` | [in] Номер frame, для которого требуется получить информацию. |
+| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] object `nsgif_t`, для которого требуется получить информацию о frame. |
+| `frame` | `c.uint32_t` | [in] Номер frame, для которого требуется получить информацию. |
 
 ```c
 const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t frame )
@@ -235,10 +237,10 @@ const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t
 
 **Результат:** Информация о frame gif или NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_get_frame_info`](../image.lm2#L60056):**
 
 ```lm2
-image\libnsgif\nsgif_get_frame_info(gif := input_gif; frame := input_frame)
+image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,9 +253,9 @@ image\libnsgif\nsgif_get_frame_info(gif := input_gif; frame := input_frame)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `const nsgif_t *` | [in] object `nsgif_t`, для которого требуется получить информацию. |
+| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] object `nsgif_t`, для которого требуется получить информацию. |
 
 ```c
 const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
@@ -265,10 +267,10 @@ const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
 
 **Результат:** Информация о gif или NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_get_info`](../image.lm2#L59982):**
 
 ```lm2
-image\libnsgif\nsgif_get_info(gif := input_gif)
+image\libnsgif\nsgif_get_info(input_gif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -281,11 +283,11 @@ image\libnsgif\nsgif_get_info(gif := input_gif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `const nsgif_t *` | [in] object `nsgif_t`. |
-| `table` | `uint32_t [ NSGIF_MAX_COLOURS ]` | [out] Клиентский buffer для хранения таблицы цветов. |
-| `entries` | `size_t *` | [out] Количество используемых записей в таблице цветов. |
+| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] object `nsgif_t`. |
+| `table` | `c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0` | [out] Клиентский buffer для хранения таблицы цветов. |
+| `entries` | `@size_t` | [out] Количество используемых записей в таблице цветов. |
 
 ```c
 void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
@@ -301,10 +303,10 @@ void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COL
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_global_palette`](../image.lm2#L60024):**
 
 ```lm2
-image\libnsgif\nsgif_global_palette(gif := input_gif; table := input_table; entries := input_entries)
+image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,12 +319,12 @@ image\libnsgif\nsgif_global_palette(gif := input_gif; table := input_table; entr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `const nsgif_t *` | [in] object `nsgif_t`. |
-| `frame` | `uint32_t` | [in] Рамка, для которой нужно получить палитру. |
-| `table` | `uint32_t [ NSGIF_MAX_COLOURS ]` | [out] Клиентский buffer для хранения таблицы цветов. |
-| `entries` | `size_t *` | [out] Количество используемых записей в таблице цветов. |
+| `gif` | `c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850` | [in] object `nsgif_t`. |
+| `frame` | `c.uint32_t` | [in] Рамка, для которой нужно получить палитру. |
+| `table` | `c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0` | [out] Клиентский buffer для хранения таблицы цветов. |
+| `entries` | `@size_t` | [out] Количество используемых записей в таблице цветов. |
 
 ```c
 bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
@@ -339,10 +341,10 @@ bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table
 
 **Результат:** true, если возвращается палитра, в противном случае — false.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_local_palette`](../image.lm2#L60042):**
 
 ```lm2
-image\libnsgif\nsgif_local_palette(gif := input_gif; frame := input_frame; table := input_table; entries := input_entries)
+image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -355,9 +357,9 @@ image\libnsgif\nsgif_local_palette(gif := input_gif; frame := input_frame; table
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `nsgif_t *` | [in] object `nsgif_t`. |
+| `gif` | `@c.nsgif_t` | [in] object `nsgif_t`. |
 
 ```c
 nsgif_error nsgif_reset ( nsgif_t * gif )
@@ -369,10 +371,10 @@ nsgif_error nsgif_reset ( nsgif_t * gif )
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_reset`](../image.lm2#L60133):**
 
 ```lm2
-image\libnsgif\nsgif_reset(gif := input_gif)
+image\libnsgif\nsgif_reset(input_gif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,11 +387,11 @@ image\libnsgif\nsgif_reset(gif := input_gif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `nsgif_t *` | [in] object `nsgif_t` для настройки. |
-| `delay_min` | `uint16_t` | [in] Минимальная задержка frame в сантисекундах. |
-| `delay_default` | `uint16_t` | [in] Задержка, используемая, если задержка frame меньше `delay_min`. |
+| `gif` | `@c.nsgif_t` | [in] object `nsgif_t` для настройки. |
+| `delay_min` | `c.uint16_t` | [in] Минимальная задержка frame в сантисекундах. |
+| `delay_default` | `c.uint16_t` | [in] Задержка, используемая, если задержка frame меньше `delay_min`. |
 
 ```c
 void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint16_t delay_default )
@@ -409,10 +411,10 @@ void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_set_frame_delay_behaviour`](../image.lm2#L60070):**
 
 ```lm2
-image\libnsgif\nsgif_set_frame_delay_behaviour(gif := input_gif; delay_min := input_delay_min; delay_default := input_delay_default)
+image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -425,9 +427,9 @@ image\libnsgif\nsgif_set_frame_delay_behaviour(gif := input_gif; delay_min := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `disposal` | `enum nsgif_disposal` | [in] method утилизации для преобразования. |
+| `disposal` | `c.lmx_netsurf_extra_libnsgif_enum_nsgif_disposal_9f6d655df3` | [in] method утилизации для преобразования. |
 
 ```c
 const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
@@ -439,10 +441,10 @@ const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
 
 **Результат:** Строковое представление данного method утилизации.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_str_disposal`](../image.lm2#L59970):**
 
 ```lm2
-image\libnsgif\nsgif_str_disposal(disposal := input_disposal)
+image\libnsgif\nsgif_str_disposal(input_disposal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -455,9 +457,9 @@ image\libnsgif\nsgif_str_disposal(disposal := input_disposal)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `nsgif_error` | [in] error code для преобразования. |
+| `err` | `c.nsgif_error` | [in] error code для преобразования. |
 
 ```c
 const char * nsgif_strerror ( nsgif_error err )
@@ -469,10 +471,10 @@ const char * nsgif_strerror ( nsgif_error err )
 
 **Результат:** Строковое представление данного error code.
 
-**Форма вызова:**
+**Форма вызова [`nsgif_strerror`](../image.lm2#L59994):**
 
 ```lm2
-image\libnsgif\nsgif_strerror(err := input_err)
+image\libnsgif\nsgif_strerror(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

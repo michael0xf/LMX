@@ -24,14 +24,14 @@ Python передаёт output явно в basic и boost. В LMX оба мет�
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 319 | 522 | 23 | 1.00× |
-| Python | 320 | 434 | 22 | 1.00× |
-| Java | 645 | 908 | 35 | 2.02× |
-| C++ | 399 | 538 | 29 | 1.25× |
-| C# | 487 | 732 | 31 | 1.53× |
-| TypeScript | 490 | 637 | 29 | 1.54× |
-| Go | 413 | 556 | 31 | 1.29× |
-| Rust | 425 | 579 | 29 | 1.33× |
+| LMX | 315 | 518 | 23 | 1.00× |
+| Python | 320 | 434 | 22 | 1.02× |
+| Java | 645 | 908 | 35 | 2.05× |
+| C++ | 399 | 538 | 29 | 1.27× |
+| C# | 487 | 732 | 31 | 1.55× |
+| TypeScript | 490 | 637 | 29 | 1.56× |
+| Go | 413 | 556 | 31 | 1.31× |
+| Rust | 425 | 579 | 29 | 1.35× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 
@@ -54,13 +54,13 @@ bridge:
     demo:
         @: control @basic
         @: output @radio
-        int: total control(4; output)
+        int: total control(4 output)
         output := @speaker
-        total += control(4; output)
+        total += control(4 output)
         control := @boost
-        total += control(4; output)
+        total += control(4 output)
         output := @radio
-        return: total + control(4; output)
+        return: total + control(4 output)
 ```
 Внешний вызов: `bridge\demo()`. Он не входит в подсчёт.
 

@@ -4,17 +4,19 @@ Pinned source version: `pinned upstream snapshot 2026-07-13`. License: Apache-2.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_e871f22b6286960e"></a>
 ## `ew_add`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `b` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_add ( float * out , const float * a , const float * b , int n )
@@ -27,10 +29,10 @@ static void ew_add ( float * out , const float * a , const float * b , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_add`](../tensor.lm2#L1935):**
 
 ```lm2
-tensor\utensil\ew_add(out := input_out; a := input_a; b := input_b; n := input_n)
+tensor\utensil\ew_add(input_out input_a input_b input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -45,12 +47,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `b` | `ut_tensor *` | Parameter of the source C declaration. |
-| `kern` | `const char *` | Parameter of the source C declaration. |
-| `fn` | `void ( * ) ( float * , const float * , const float * , int )` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `b` | `@c.ut_tensor` | — |
+| `kern` | `c.lmx_tensors_utensil_readonly_char_190e369cec` | — |
+| `fn` | `c.lmx_tensors_utensil_void_float_readonly_float_readonly_float_int_709ccae4b6` | — |
 
 ```c
 static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern , void ( * fn ) ( float * , const float * , const float * , int ) )
@@ -63,10 +65,10 @@ static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ew_binary`](../tensor.lm2#L1916):**
 
 ```lm2
-tensor\utensil\ew_binary(a := input_a; b := input_b; kern := input_kern; fn := input_fn)
+tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,12 +83,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `b` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_div ( float * out , const float * a , const float * b , int n )
@@ -99,10 +101,10 @@ static void ew_div ( float * out , const float * a , const float * b , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_div`](../tensor.lm2#L1947):**
 
 ```lm2
-tensor\utensil\ew_div(out := input_out; a := input_a; b := input_b; n := input_n)
+tensor\utensil\ew_div(input_out input_a input_b input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -117,11 +119,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_exp ( float * out , const float * a , int n )
@@ -134,10 +136,10 @@ static void ew_exp ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_exp`](../tensor.lm2#L1988):**
 
 ```lm2
-tensor\utensil\ew_exp(out := input_out; a := input_a; n := input_n)
+tensor\utensil\ew_exp(input_out input_a input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,11 +154,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_hardsigmoid ( float * out , const float * a , int n )
@@ -169,10 +171,10 @@ static void ew_hardsigmoid ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_hardsigmoid`](../tensor.lm2#L1999):**
 
 ```lm2
-tensor\utensil\ew_hardsigmoid(out := input_out; a := input_a; n := input_n)
+tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,11 +189,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_hardswish ( float * out , const float * a , int n )
@@ -204,10 +206,10 @@ static void ew_hardswish ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_hardswish`](../tensor.lm2#L2010):**
 
 ```lm2
-tensor\utensil\ew_hardswish(out := input_out; a := input_a; n := input_n)
+tensor\utensil\ew_hardswish(input_out input_a input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,12 +224,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `b` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_mul ( float * out , const float * a , const float * b , int n )
@@ -240,10 +242,10 @@ static void ew_mul ( float * out , const float * a , const float * b , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_mul`](../tensor.lm2#L1959):**
 
 ```lm2
-tensor\utensil\ew_mul(out := input_out; a := input_a; b := input_b; n := input_n)
+tensor\utensil\ew_mul(input_out input_a input_b input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,11 +260,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_neg ( float * out , const float * a , int n )
@@ -275,10 +277,10 @@ static void ew_neg ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_neg`](../tensor.lm2#L2021):**
 
 ```lm2
-tensor\utensil\ew_neg(out := input_out; a := input_a; n := input_n)
+tensor\utensil\ew_neg(input_out input_a input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,11 +295,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_relu ( float * out , const float * a , int n )
@@ -310,10 +312,10 @@ static void ew_relu ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_relu`](../tensor.lm2#L2032):**
 
 ```lm2
-tensor\utensil\ew_relu(out := input_out; a := input_a; n := input_n)
+tensor\utensil\ew_relu(input_out input_a input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,11 +330,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_relu6 ( float * out , const float * a , int n )
@@ -345,10 +347,10 @@ static void ew_relu6 ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_relu6`](../tensor.lm2#L2043):**
 
 ```lm2
-tensor\utensil\ew_relu6(out := input_out; a := input_a; n := input_n)
+tensor\utensil\ew_relu6(input_out input_a input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,11 +365,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_sigmoid ( float * out , const float * a , int n )
@@ -380,10 +382,10 @@ static void ew_sigmoid ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_sigmoid`](../tensor.lm2#L2054):**
 
 ```lm2
-tensor\utensil\ew_sigmoid(out := input_out; a := input_a; n := input_n)
+tensor\utensil\ew_sigmoid(input_out input_a input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -398,12 +400,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `b` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_sub ( float * out , const float * a , const float * b , int n )
@@ -416,10 +418,10 @@ static void ew_sub ( float * out , const float * a , const float * b , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_sub`](../tensor.lm2#L1971):**
 
 ```lm2
-tensor\utensil\ew_sub(out := input_out; a := input_a; b := input_b; n := input_n)
+tensor\utensil\ew_sub(input_out input_a input_b input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,11 +436,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `float *` | Parameter of the source C declaration. |
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `out` | `@float` | — |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `n` | `int` | — |
 
 ```c
 static void ew_tanh ( float * out , const float * a , int n )
@@ -451,10 +453,10 @@ static void ew_tanh ( float * out , const float * a , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ew_tanh`](../tensor.lm2#L2065):**
 
 ```lm2
-tensor\utensil\ew_tanh(out := input_out; a := input_a; n := input_n)
+tensor\utensil\ew_tanh(input_out input_a input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,11 +471,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `kern` | `const char *` | Parameter of the source C declaration. |
-| `fn` | `void ( * ) ( float * , const float * , int )` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `kern` | `c.lmx_tensors_utensil_readonly_char_190e369cec` | — |
+| `fn` | `c.lmx_tensors_utensil_void_float_readonly_float_int_e4d1db4454` | — |
 
 ```c
 static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) ( float * , const float * , int ) )
@@ -486,10 +488,10 @@ static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ew_unary`](../tensor.lm2#L1623):**
 
 ```lm2
-tensor\utensil\ew_unary(a := input_a; kern := input_kern; fn := input_fn)
+tensor\utensil\ew_unary(input_a input_kern input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,16 +506,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const float *` | Parameter of the source C declaration. |
-| `b` | `const float *` | Parameter of the source C declaration. |
-| `c` | `float *` | Parameter of the source C declaration. |
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
-| `ta` | `bool` | Parameter of the source C declaration. |
-| `tb` | `bool` | Parameter of the source C declaration. |
+| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `c` | `@float` | — |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `k` | `int` | — |
+| `ta` | `c.bool` | — |
+| `tb` | `c.bool` | — |
 
 ```c
 static void gemm ( const float * a , const float * b , float * c , int m , int n , int k , bool ta , bool tb )
@@ -526,10 +528,10 @@ static void gemm ( const float * a , const float * b , float * c , int m , int n
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gemm`](../tensor.lm2#L956):**
 
 ```lm2
-tensor\utensil\gemm(a := input_a; b := input_b; c := input_c; m := input_m; n := input_n; k := input_k; ta := input_ta; tb := input_tb)
+tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,15 +546,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `ut_tensor * *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `lr` | `float` | Parameter of the source C declaration. |
-| `beta1` | `float` | Parameter of the source C declaration. |
-| `beta2` | `float` | Parameter of the source C declaration. |
-| `eps` | `float` | Parameter of the source C declaration. |
-| `wd` | `float` | Parameter of the source C declaration. |
+| `params` | `@@c.ut_tensor` | — |
+| `n` | `int` | — |
+| `lr` | `float` | — |
+| `beta1` | `float` | — |
+| `beta2` | `float` | — |
+| `eps` | `float` | — |
+| `wd` | `float` | — |
 
 ```c
 ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , float beta2 , float eps , float wd )
@@ -565,10 +567,10 @@ ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , 
 
 **Native result:** `ut_adam`.
 
-**Call shape:**
+**Call shape [`ut_adam_alloc`](../tensor.lm2#L2111):**
 
 ```lm2
-tensor\utensil\ut_adam_alloc(params := input_params; n := input_n; lr := input_lr; beta1 := input_beta1; beta2 := input_beta2; eps := input_eps; wd := input_wd)
+tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,9 +585,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `ut_adam *` | Parameter of the source C declaration. |
+| `o` | `@c.ut_adam` | — |
 
 ```c
 void ut_adam_free ( ut_adam * o )
@@ -598,10 +600,10 @@ void ut_adam_free ( ut_adam * o )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_adam_free`](../tensor.lm2#L2133):**
 
 ```lm2
-tensor\utensil\ut_adam_free(o := input_o)
+tensor\utensil\ut_adam_free(input_o)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,10 +618,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `ut_adam *` | Parameter of the source C declaration. |
-| `clip` | `float` | Parameter of the source C declaration. |
+| `o` | `@c.ut_adam` | — |
+| `clip` | `float` | — |
 
 ```c
 void ut_adam_step ( ut_adam * o , float clip )
@@ -632,10 +634,10 @@ void ut_adam_step ( ut_adam * o , float clip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_adam_step`](../tensor.lm2#L1215):**
 
 ```lm2
-tensor\utensil\ut_adam_step(o := input_o; clip := input_clip)
+tensor\utensil\ut_adam_step(input_o input_clip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,10 +652,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `b` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
@@ -666,10 +668,10 @@ ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_add`](../tensor.lm2#L2442):**
 
 ```lm2
-tensor\utensil\ut_add(a := input_a; b := input_b)
+tensor\utensil\ut_add(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -684,11 +686,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndim` | `int` | Parameter of the source C declaration. |
-| `dim` | `const int *` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `ndim` | `int` | — |
+| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
@@ -701,10 +703,10 @@ ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_alloc`](../tensor.lm2#L1026):**
 
 ```lm2
-tensor\utensil\ut_alloc(ndim := input_ndim; dim := input_dim; dev := input_dev)
+tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,13 +721,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `ut_tensor *` | [N,C,H,W] -> [N,C,Ho,Wo], mean over each kh x kw window per channel |
-| `kh` | `int` | Parameter of the source C declaration. |
-| `kw` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], mean over each kh x kw window per channel |
+| `kh` | `int` | — |
+| `kw` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
 
 ```c
 ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad )
@@ -740,10 +742,10 @@ ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_avgpool2d`](../tensor.lm2#L1780):**
 
 ```lm2
-tensor\utensil\ut_avgpool2d(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,17 +758,17 @@ Source: [utensil.h:2689](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `N` | `int` | Parameter of the source C declaration. |
-| `C` | `int` | Parameter of the source C declaration. |
-| `H` | `int` | Parameter of the source C declaration. |
-| `W` | `int` | Parameter of the source C declaration. |
-| `kh` | `int` | Parameter of the source C declaration. |
-| `kw` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `grad_out` | `@c.ut_tensor` | — |
+| `N` | `int` | — |
+| `C` | `int` | — |
+| `H` | `int` | — |
+| `W` | `int` | — |
+| `kh` | `int` | — |
+| `kw` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
 
 ```c
 ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H , int W , int kh , int kw , int stride , int pad )
@@ -779,10 +781,10 @@ ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_avgpool2d_backward`](../tensor.lm2#L1852):**
 
 ```lm2
-tensor\utensil\ut_avgpool2d_backward(grad_out := input_grad_out; N := input_N; C := input_C; H := input_H; W := input_W; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,10 +799,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `c` | `int` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
@@ -813,10 +815,10 @@ ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
 
 **Native result:** `ut_batchnorm2d`.
 
-**Call shape:**
+**Call shape [`ut_batchnorm2d_alloc`](../tensor.lm2#L1042):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_alloc(c := input_c; dev := input_dev)
+tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -831,13 +833,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_batchnorm2d *` | Parameter of the source C declaration. |
-| `cache` | `ut_batchnorm2d_cache *` | Parameter of the source C declaration. |
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
-| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_batchnorm2d` | — |
+| `cache` | `@c.ut_batchnorm2d_cache` | — |
+| `grad_out` | `@c.ut_tensor` | — |
+| `dW` | `@c.ut_tensor` | — |
+| `db` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -850,10 +852,10 @@ ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_batchnorm2d_backward`](../tensor.lm2#L1237):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,9 +870,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `ut_batchnorm2d_cache *` | Parameter of the source C declaration. |
+| `c` | `@c.ut_batchnorm2d_cache` | — |
 
 ```c
 void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
@@ -883,10 +885,10 @@ void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_batchnorm2d_cache_free`](../tensor.lm2#L2159):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_cache_free(c := input_c)
+tensor\utensil\ut_batchnorm2d_cache_free(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,12 +903,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_batchnorm2d *` | Parameter of the source C declaration. |
-| `x` | `ut_tensor *` | [N,C,H,W] — normalises each channel over N,H,W. training=true uses batch |
-| `training` | `bool` | Parameter of the source C declaration. |
-| `cache` | `ut_batchnorm2d_cache *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_batchnorm2d` | — |
+| `x` | `@c.ut_tensor` | [N,C,H,W] — normalises each channel over N,H,W. training=true uses batch |
+| `training` | `c.bool` | — |
+| `cache` | `@c.ut_batchnorm2d_cache` | — |
 
 ```c
 ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool training , ut_batchnorm2d_cache * cache )
@@ -921,10 +923,10 @@ stats and updates running_mean/running_var (EMA); training=false normalises with
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_batchnorm2d_forward`](../tensor.lm2#L1259):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_forward(l := input_l; x := input_x; training := input_training; cache := input_cache)
+tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,9 +939,9 @@ Source: [utensil.h:2389](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_batchnorm2d *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_batchnorm2d` | — |
 
 ```c
 void ut_batchnorm2d_free ( ut_batchnorm2d * l )
@@ -952,10 +954,10 @@ void ut_batchnorm2d_free ( ut_batchnorm2d * l )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_batchnorm2d_free`](../tensor.lm2#L2146):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_free(l := input_l)
+tensor\utensil\ut_batchnorm2d_free(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -970,9 +972,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_clone ( ut_tensor * t )
@@ -985,10 +987,10 @@ ut_tensor * ut_clone ( ut_tensor * t )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_clone`](../tensor.lm2#L2537):**
 
 ```lm2
-tensor\utensil\ut_clone(t := input_t)
+tensor\utensil\ut_clone(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,17 +1005,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `ut_tensor *` | Parameter of the source C declaration. |
-| `N` | `int` | Parameter of the source C declaration. |
-| `C` | `int` | Parameter of the source C declaration. |
-| `H` | `int` | Parameter of the source C declaration. |
-| `W` | `int` | Parameter of the source C declaration. |
-| `kh` | `int` | Parameter of the source C declaration. |
-| `kw` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `col` | `@c.ut_tensor` | — |
+| `N` | `int` | — |
+| `C` | `int` | — |
+| `H` | `int` | — |
+| `W` | `int` | — |
+| `kh` | `int` | — |
+| `kw` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
 
 ```c
 ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh , int kw , int stride , int pad )
@@ -1026,10 +1028,10 @@ ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_col2im`](../tensor.lm2#L1823):**
 
 ```lm2
-tensor\utensil\ut_col2im(col := input_col; N := input_N; C := input_C; H := input_H; W := input_W; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1044,15 +1046,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in_c` | `int` | Parameter of the source C declaration. |
-| `out_c` | `int` | Parameter of the source C declaration. |
-| `kw` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
-| `bias` | `bool` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `in_c` | `int` | — |
+| `out_c` | `int` | — |
+| `kw` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
+| `bias` | `c.bool` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1065,10 +1067,10 @@ ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad
 
 **Native result:** `ut_conv1d`.
 
-**Call shape:**
+**Call shape [`ut_conv1d_alloc`](../tensor.lm2#L1150):**
 
 ```lm2
-tensor\utensil\ut_conv1d_alloc(in_c := input_in_c; out_c := input_out_c; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,13 +1085,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_conv1d *` | Parameter of the source C declaration. |
-| `cache` | `ut_conv1d_cache *` | Parameter of the source C declaration. |
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
-| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_conv1d` | — |
+| `cache` | `@c.ut_conv1d_cache` | — |
+| `grad_out` | `@c.ut_tensor` | — |
+| `dW` | `@c.ut_tensor` | — |
+| `db` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1102,10 +1104,10 @@ ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_te
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_conv1d_backward`](../tensor.lm2#L1281):**
 
 ```lm2
-tensor\utensil\ut_conv1d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,9 +1122,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `ut_conv1d_cache *` | Parameter of the source C declaration. |
+| `c` | `@c.ut_conv1d_cache` | — |
 
 ```c
 void ut_conv1d_cache_free ( ut_conv1d_cache * c )
@@ -1135,10 +1137,10 @@ void ut_conv1d_cache_free ( ut_conv1d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_conv1d_cache_free`](../tensor.lm2#L2185):**
 
 ```lm2
-tensor\utensil\ut_conv1d_cache_free(c := input_c)
+tensor\utensil\ut_conv1d_cache_free(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1153,11 +1155,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_conv1d *` | Parameter of the source C declaration. |
-| `x` | `ut_tensor *` | [N, C, L] — treat as [N, C, 1, L] for conv2d im2col |
-| `cache` | `ut_conv1d_cache *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_conv1d` | — |
+| `x` | `@c.ut_tensor` | [N, C, L] — treat as [N, C, 1, L] for conv2d im2col |
+| `cache` | `@c.ut_conv1d_cache` | — |
 
 ```c
 ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache * cache )
@@ -1170,10 +1172,10 @@ ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_conv1d_forward`](../tensor.lm2#L1299):**
 
 ```lm2
-tensor\utensil\ut_conv1d_forward(l := input_l; x := input_x; cache := input_cache)
+tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1186,9 +1188,9 @@ Source: [utensil.h:1684](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_conv1d *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_conv1d` | — |
 
 ```c
 void ut_conv1d_free ( ut_conv1d * l )
@@ -1201,10 +1203,10 @@ void ut_conv1d_free ( ut_conv1d * l )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_conv1d_free`](../tensor.lm2#L2172):**
 
 ```lm2
-tensor\utensil\ut_conv1d_free(l := input_l)
+tensor\utensil\ut_conv1d_free(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,16 +1221,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in_c` | `int` | Parameter of the source C declaration. |
-| `out_c` | `int` | Parameter of the source C declaration. |
-| `kh` | `int` | Parameter of the source C declaration. |
-| `kw` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
-| `bias` | `bool` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `in_c` | `int` | — |
+| `out_c` | `int` | — |
+| `kh` | `int` | — |
+| `kw` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
+| `bias` | `c.bool` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1241,10 +1243,10 @@ ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride 
 
 **Native result:** `ut_conv2d`.
 
-**Call shape:**
+**Call shape [`ut_conv2d_alloc`](../tensor.lm2#L1178):**
 
 ```lm2
-tensor\utensil\ut_conv2d_alloc(in_c := input_in_c; out_c := input_out_c; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,13 +1261,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_conv2d *` | Parameter of the source C declaration. |
-| `cache` | `ut_conv2d_cache *` | Parameter of the source C declaration. |
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
-| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_conv2d` | — |
+| `cache` | `@c.ut_conv2d_cache` | — |
+| `grad_out` | `@c.ut_tensor` | — |
+| `dW` | `@c.ut_tensor` | — |
+| `db` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1278,10 +1280,10 @@ ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_te
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_conv2d_backward`](../tensor.lm2#L1321):**
 
 ```lm2
-tensor\utensil\ut_conv2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1296,9 +1298,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `ut_conv2d_cache *` | Parameter of the source C declaration. |
+| `c` | `@c.ut_conv2d_cache` | — |
 
 ```c
 void ut_conv2d_cache_free ( ut_conv2d_cache * c )
@@ -1311,10 +1313,10 @@ void ut_conv2d_cache_free ( ut_conv2d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_conv2d_cache_free`](../tensor.lm2#L2211):**
 
 ```lm2
-tensor\utensil\ut_conv2d_cache_free(c := input_c)
+tensor\utensil\ut_conv2d_cache_free(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1329,11 +1331,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_conv2d *` | Parameter of the source C declaration. |
-| `x` | `ut_tensor *` | [N, in_c, H, W] |
-| `cache` | `ut_conv2d_cache *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_conv2d` | — |
+| `x` | `@c.ut_tensor` | [N, in_c, H, W] |
+| `cache` | `@c.ut_conv2d_cache` | — |
 
 ```c
 ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache * cache )
@@ -1346,10 +1348,10 @@ ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_conv2d_forward`](../tensor.lm2#L1339):**
 
 ```lm2
-tensor\utensil\ut_conv2d_forward(l := input_l; x := input_x; cache := input_cache)
+tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1362,9 +1364,9 @@ Source: [utensil.h:2032](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_conv2d *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_conv2d` | — |
 
 ```c
 void ut_conv2d_free ( ut_conv2d * l )
@@ -1377,10 +1379,10 @@ void ut_conv2d_free ( ut_conv2d * l )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_conv2d_free`](../tensor.lm2#L2198):**
 
 ```lm2
-tensor\utensil\ut_conv2d_free(l := input_l)
+tensor\utensil\ut_conv2d_free(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,11 +1397,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `logits` | `ut_tensor *` | Parameter of the source C declaration. |
-| `labels` | `const int *` | Parameter of the source C declaration. |
-| `grad_in` | `ut_tensor *` | Parameter of the source C declaration. |
+| `logits` | `@c.ut_tensor` | — |
+| `labels` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `grad_in` | `@c.ut_tensor` | — |
 
 ```c
 float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * grad_in )
@@ -1412,10 +1414,10 @@ float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * g
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`ut_cross_entropy`](../tensor.lm2#L1641):**
 
 ```lm2
-tensor\utensil\ut_cross_entropy(logits := input_logits; labels := input_labels; grad_in := input_grad_in)
+tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1430,10 +1432,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `b` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
@@ -1446,10 +1448,10 @@ ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_div`](../tensor.lm2#L2452):**
 
 ```lm2
-tensor\utensil\ut_div(a := input_a; b := input_b)
+tensor\utensil\ut_div(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1464,15 +1466,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | Parameter of the source C declaration. |
-| `kh` | `int` | Parameter of the source C declaration. |
-| `kw` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
-| `bias` | `bool` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `c` | `int` | — |
+| `kh` | `int` | — |
+| `kw` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
+| `bias` | `c.bool` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1485,10 +1487,10 @@ ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad ,
 
 **Native result:** `ut_dwconv2d`.
 
-**Call shape:**
+**Call shape [`ut_dwconv2d_alloc`](../tensor.lm2#L1125):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_alloc(c := input_c; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; bias := input_bias; dev := input_dev)
+tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1503,13 +1505,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_dwconv2d *` | Parameter of the source C declaration. |
-| `cache` | `ut_dwconv2d_cache *` | Parameter of the source C declaration. |
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
-| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_dwconv2d` | — |
+| `cache` | `@c.ut_dwconv2d_cache` | — |
+| `grad_out` | `@c.ut_tensor` | — |
+| `dW` | `@c.ut_tensor` | — |
+| `db` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1522,10 +1524,10 @@ ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache ,
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_dwconv2d_backward`](../tensor.lm2#L1361):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1540,9 +1542,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `ut_dwconv2d_cache *` | Parameter of the source C declaration. |
+| `c` | `@c.ut_dwconv2d_cache` | — |
 
 ```c
 void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
@@ -1555,10 +1557,10 @@ void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_dwconv2d_cache_free`](../tensor.lm2#L2237):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_cache_free(c := input_c)
+tensor\utensil\ut_dwconv2d_cache_free(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1573,11 +1575,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_dwconv2d *` | Parameter of the source C declaration. |
-| `x` | `ut_tensor *` | [N,C,H,W] -> [N,C,Ho,Wo], each channel convolved with its own kh x kw |
-| `cache` | `ut_dwconv2d_cache *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_dwconv2d` | — |
+| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], each channel convolved with its own kh x kw |
+| `cache` | `@c.ut_dwconv2d_cache` | — |
 
 ```c
 ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_cache * cache )
@@ -1592,10 +1594,10 @@ filter (no cross-channel mixing) -- the depthwise half of a depthwise- separable
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_dwconv2d_forward`](../tensor.lm2#L1381):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_forward(l := input_l; x := input_x; cache := input_cache)
+tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1608,9 +1610,9 @@ Source: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_dwconv2d *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_dwconv2d` | — |
 
 ```c
 void ut_dwconv2d_free ( ut_dwconv2d * l )
@@ -1623,10 +1625,10 @@ void ut_dwconv2d_free ( ut_dwconv2d * l )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_dwconv2d_free`](../tensor.lm2#L2224):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_free(l := input_l)
+tensor\utensil\ut_dwconv2d_free(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,9 +1643,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_exp ( ut_tensor * a )
@@ -1656,10 +1658,10 @@ ut_tensor * ut_exp ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_exp`](../tensor.lm2#L2364):**
 
 ```lm2
-tensor\utensil\ut_exp(a := input_a)
+tensor\utensil\ut_exp(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1674,9 +1676,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
 
 ```c
 void ut_free ( ut_tensor * t )
@@ -1689,10 +1691,10 @@ void ut_free ( ut_tensor * t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_free`](../tensor.lm2#L2558):**
 
 ```lm2
-tensor\utensil\ut_free(t := input_t)
+tensor\utensil\ut_free(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,12 +1709,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndim` | `int` | Parameter of the source C declaration. |
-| `dim` | `const int *` | Parameter of the source C declaration. |
-| `data` | `const float *` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `ndim` | `int` | — |
+| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `data` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_dev dev )
@@ -1725,10 +1727,10 @@ ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_from_data`](../tensor.lm2#L1008):**
 
 ```lm2
-tensor\utensil\ut_from_data(ndim := input_ndim; dim := input_dim; data := input_data; dev := input_dev)
+tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1743,9 +1745,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `ut_tensor *` | [N,C,H,W] -> [N,C], averaging each channel over H,W. No cache: backward |
+| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C], averaging each channel over H,W. No cache: backward |
 
 ```c
 ut_tensor * ut_global_avgpool2d ( ut_tensor * x )
@@ -1762,10 +1764,10 @@ only needs H,W, which the caller already has from x's own shape.
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_global_avgpool2d`](../tensor.lm2#L2591):**
 
 ```lm2
-tensor\utensil\ut_global_avgpool2d(x := input_x)
+tensor\utensil\ut_global_avgpool2d(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1778,11 +1780,11 @@ Source: [utensil.h:2582](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `H` | `int` | Parameter of the source C declaration. |
-| `W` | `int` | Parameter of the source C declaration. |
+| `grad_out` | `@c.ut_tensor` | — |
+| `H` | `int` | — |
+| `W` | `int` | — |
 
 ```c
 ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W )
@@ -1795,10 +1797,10 @@ ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_global_avgpool2d_backward`](../tensor.lm2#L1740):**
 
 ```lm2
-tensor\utensil\ut_global_avgpool2d_backward(grad_out := input_grad_out; H := input_H; W := input_W)
+tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,9 +1815,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_hardsigmoid ( ut_tensor * a )
@@ -1828,10 +1830,10 @@ ut_tensor * ut_hardsigmoid ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_hardsigmoid`](../tensor.lm2#L2373):**
 
 ```lm2
-tensor\utensil\ut_hardsigmoid(a := input_a)
+tensor\utensil\ut_hardsigmoid(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1846,9 +1848,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_hardswish ( ut_tensor * a )
@@ -1861,10 +1863,10 @@ ut_tensor * ut_hardswish ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_hardswish`](../tensor.lm2#L2382):**
 
 ```lm2
-tensor\utensil\ut_hardswish(a := input_a)
+tensor\utensil\ut_hardswish(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1879,13 +1881,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `ut_tensor *` | Parameter of the source C declaration. |
-| `kh` | `int` | Parameter of the source C declaration. |
-| `kw` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `x` | `@c.ut_tensor` | — |
+| `kh` | `int` | — |
+| `kw` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
 
 ```c
 ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
@@ -1898,10 +1900,10 @@ ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_im2col`](../tensor.lm2#L1793):**
 
 ```lm2
-tensor\utensil\ut_im2col(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad)
+tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1916,10 +1918,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `ut_shape` | Parameter of the source C declaration. |
-| `idx` | `const int *` | Parameter of the source C declaration. |
+| `s` | `c.ut_shape` | — |
+| `idx` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
 
 ```c
 int ut_index ( ut_shape s , const int * idx )
@@ -1932,10 +1934,10 @@ int ut_index ( ut_shape s , const int * idx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ut_index`](../tensor.lm2#L972):**
 
 ```lm2
-tensor\utensil\ut_index(s := input_s; idx := input_idx)
+tensor\utensil\ut_index(input_s input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1950,10 +1952,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `int` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `d` | `int` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
@@ -1966,10 +1968,10 @@ ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
 
 **Native result:** `ut_layernorm`.
 
-**Call shape:**
+**Call shape [`ut_layernorm_alloc`](../tensor.lm2#L1057):**
 
 ```lm2
-tensor\utensil\ut_layernorm_alloc(d := input_d; dev := input_dev)
+tensor\utensil\ut_layernorm_alloc(input_d input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1984,13 +1986,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_layernorm *` | Parameter of the source C declaration. |
-| `cache` | `ut_layernorm_cache *` | Parameter of the source C declaration. |
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
-| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_layernorm` | — |
+| `cache` | `@c.ut_layernorm_cache` | — |
+| `grad_out` | `@c.ut_tensor` | — |
+| `dW` | `@c.ut_tensor` | — |
+| `db` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -2003,10 +2005,10 @@ ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cach
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_layernorm_backward`](../tensor.lm2#L1403):**
 
 ```lm2
-tensor\utensil\ut_layernorm_backward(l := input_l; cache := input_cache; grad_out := input_grad_out; dW := input_dW; db := input_db)
+tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,9 +2023,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `ut_layernorm_cache *` | Parameter of the source C declaration. |
+| `c` | `@c.ut_layernorm_cache` | — |
 
 ```c
 void ut_layernorm_cache_free ( ut_layernorm_cache * c )
@@ -2036,10 +2038,10 @@ void ut_layernorm_cache_free ( ut_layernorm_cache * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_layernorm_cache_free`](../tensor.lm2#L2263):**
 
 ```lm2
-tensor\utensil\ut_layernorm_cache_free(c := input_c)
+tensor\utensil\ut_layernorm_cache_free(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,11 +2056,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_layernorm *` | Parameter of the source C declaration. |
-| `x` | `ut_tensor *` | [..., d]  — normalises the last dimension |
-| `cache` | `ut_layernorm_cache *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_layernorm` | — |
+| `x` | `@c.ut_tensor` | [..., d]  — normalises the last dimension |
+| `cache` | `@c.ut_layernorm_cache` | — |
 
 ```c
 ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layernorm_cache * cache )
@@ -2071,10 +2073,10 @@ ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layerno
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_layernorm_forward`](../tensor.lm2#L1421):**
 
 ```lm2
-tensor\utensil\ut_layernorm_forward(l := input_l; x := input_x; cache := input_cache)
+tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2087,9 +2089,9 @@ Source: [utensil.h:1445](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_layernorm *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_layernorm` | — |
 
 ```c
 void ut_layernorm_free ( ut_layernorm * l )
@@ -2102,10 +2104,10 @@ void ut_layernorm_free ( ut_layernorm * l )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_layernorm_free`](../tensor.lm2#L2250):**
 
 ```lm2
-tensor\utensil\ut_layernorm_free(l := input_l)
+tensor\utensil\ut_layernorm_free(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2120,12 +2122,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `int` | Parameter of the source C declaration. |
-| `out` | `int` | Parameter of the source C declaration. |
-| `bias` | `bool` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `in` | `int` | — |
+| `out` | `int` | — |
+| `bias` | `c.bool` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
@@ -2138,10 +2140,10 @@ ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
 
 **Native result:** `ut_linear`.
 
-**Call shape:**
+**Call shape [`ut_linear_alloc`](../tensor.lm2#L1077):**
 
 ```lm2
-tensor\utensil\ut_linear_alloc(in := input_in; out := input_out; bias := input_bias; dev := input_dev)
+tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2156,13 +2158,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_linear *` | Parameter of the source C declaration. |
-| `x` | `ut_tensor *` | Parameter of the source C declaration. |
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dW` | `ut_tensor *` | Parameter of the source C declaration. |
-| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_linear` | — |
+| `x` | `@c.ut_tensor` | — |
+| `grad_out` | `@c.ut_tensor` | — |
+| `dW` | `@c.ut_tensor` | — |
+| `db` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -2175,10 +2177,10 @@ ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * gra
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_linear_backward`](../tensor.lm2#L1460):**
 
 ```lm2
-tensor\utensil\ut_linear_backward(l := input_l; x := input_x; grad_out := input_grad_out; dW := input_dW; db := input_db)
+tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2193,10 +2195,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_linear *` | Parameter of the source C declaration. |
-| `x` | `ut_tensor *` | [B,in], W:[in,out] → out:[B,out] |
+| `l` | `@c.ut_linear` | — |
+| `x` | `@c.ut_tensor` | [B,in], W:[in,out] → out:[B,out] |
 
 ```c
 ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )
@@ -2211,10 +2213,10 @@ out = x @ W + bias
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_linear_forward`](../tensor.lm2#L1438):**
 
 ```lm2
-tensor\utensil\ut_linear_forward(l := input_l; x := input_x)
+tensor\utensil\ut_linear_forward(input_l input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2227,9 +2229,9 @@ Source: [utensil.h:1337](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_linear *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_linear` | — |
 
 ```c
 void ut_linear_free ( ut_linear * l )
@@ -2242,10 +2244,10 @@ void ut_linear_free ( ut_linear * l )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_linear_free`](../tensor.lm2#L2276):**
 
 ```lm2
-tensor\utensil\ut_linear_free(l := input_l)
+tensor\utensil\ut_linear_free(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2260,11 +2262,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `int` | Parameter of the source C declaration. |
-| `hidden` | `int` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `in` | `int` | — |
+| `hidden` | `int` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
@@ -2279,10 +2281,10 @@ ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
 
 **Native result:** `ut_lstm`.
 
-**Call shape:**
+**Call shape [`ut_lstm_alloc`](../tensor.lm2#L1099):**
 
 ```lm2
-tensor\utensil\ut_lstm_alloc(in := input_in; hidden := input_hidden; dev := input_dev)
+tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2295,18 +2297,18 @@ Source: [utensil.h:1777](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_lstm *` | Parameter of the source C declaration. |
-| `c` | `ut_lstm_cache *` | Parameter of the source C declaration. |
-| `dh` | `ut_tensor *` | gradient w.r.t. this step's h (recurrent + any direct consumer). |
-| `dc` | `ut_tensor *` | gradient w.r.t. this step's c flowing in from the next step (pass a |
-| `dW_ih` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dW_hh` | `ut_tensor *` | Parameter of the source C declaration. |
-| `db` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dx` | `ut_tensor * *` | Parameter of the source C declaration. |
-| `dh_prev` | `ut_tensor * *` | Parameter of the source C declaration. |
-| `dc_prev` | `ut_tensor * *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_lstm` | — |
+| `c` | `@c.ut_lstm_cache` | — |
+| `dh` | `@c.ut_tensor` | gradient w.r.t. this step's h (recurrent + any direct consumer). |
+| `dc` | `@c.ut_tensor` | gradient w.r.t. this step's c flowing in from the next step (pass a |
+| `dW_ih` | `@c.ut_tensor` | — |
+| `dW_hh` | `@c.ut_tensor` | — |
+| `db` | `@c.ut_tensor` | — |
+| `dx` | `@@c.ut_tensor` | — |
+| `dh_prev` | `@@c.ut_tensor` | — |
+| `dc_prev` | `@@c.ut_tensor` | — |
 
 ```c
 void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_tensor * dc , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db , ut_tensor * * dx , ut_tensor * * dh_prev , ut_tensor * * dc_prev )
@@ -2321,10 +2323,10 @@ zeroed [B,hidden] tensor at the last step of a sequence). Accumulates into dW_ih
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_lstm_backward`](../tensor.lm2#L1493):**
 
 ```lm2
-tensor\utensil\ut_lstm_backward(l := input_l; c := input_c; dh := input_dh; dc := input_dc; dW_ih := input_dW_ih; dW_hh := input_dW_hh; db := input_db; dx := input_dx; dh_prev := input_dh_prev; dc_prev := input_dc_prev)
+tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2337,14 +2339,14 @@ Source: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_lstm *` | Parameter of the source C declaration. |
-| `cache` | `ut_lstm_seq_cache *` | Parameter of the source C declaration. |
-| `grad_h_seq` | `ut_tensor *` | [T,B,hidden], the external gradient contribution to h at each |
-| `dW_ih` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dW_hh` | `ut_tensor *` | Parameter of the source C declaration. |
-| `db` | `ut_tensor *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_lstm` | — |
+| `cache` | `@c.ut_lstm_seq_cache` | — |
+| `grad_h_seq` | `@c.ut_tensor` | [T,B,hidden], the external gradient contribution to h at each |
+| `dW_ih` | `@c.ut_tensor` | — |
+| `dW_hh` | `@c.ut_tensor` | — |
+| `db` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_tensor * grad_h_seq , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db )
@@ -2359,10 +2361,10 @@ timestep (zero everywhere except where h_t is actually consumed — e.g. only th
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_lstm_backward_seq`](../tensor.lm2#L1519):**
 
 ```lm2
-tensor\utensil\ut_lstm_backward_seq(l := input_l; cache := input_cache; grad_h_seq := input_grad_h_seq; dW_ih := input_dW_ih; dW_hh := input_dW_hh; db := input_db)
+tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2375,9 +2377,9 @@ Source: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `ut_lstm_cache *` | Parameter of the source C declaration. |
+| `c` | `@c.ut_lstm_cache` | — |
 
 ```c
 void ut_lstm_cache_free ( ut_lstm_cache * c )
@@ -2390,10 +2392,10 @@ void ut_lstm_cache_free ( ut_lstm_cache * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_lstm_cache_free`](../tensor.lm2#L2302):**
 
 ```lm2
-tensor\utensil\ut_lstm_cache_free(c := input_c)
+tensor\utensil\ut_lstm_cache_free(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2408,15 +2410,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_lstm *` | Parameter of the source C declaration. |
-| `x_seq` | `ut_tensor *` | [T,B,in]. h0/c0: [B,hidden], or NULL for a zero initial state. |
-| `h0` | `ut_tensor *` | Parameter of the source C declaration. |
-| `c0` | `ut_tensor *` | Parameter of the source C declaration. |
-| `cache` | `ut_lstm_seq_cache *` | Parameter of the source C declaration. |
-| `h_n` | `ut_tensor * *` | Parameter of the source C declaration. |
-| `c_n` | `ut_tensor * *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_lstm` | — |
+| `x_seq` | `@c.ut_tensor` | [T,B,in]. h0/c0: [B,hidden], or NULL for a zero initial state. |
+| `h0` | `@c.ut_tensor` | — |
+| `c0` | `@c.ut_tensor` | — |
+| `cache` | `@c.ut_lstm_seq_cache` | — |
+| `h_n` | `@@c.ut_tensor` | — |
+| `c_n` | `@@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * h0 , ut_tensor * c0 , ut_lstm_seq_cache * cache , ut_tensor * * h_n , ut_tensor * * c_n )
@@ -2431,10 +2433,10 @@ cache may be NULL for an inference-only pass (no per-step gate state is kept, sa
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_lstm_forward_seq`](../tensor.lm2#L1548):**
 
 ```lm2
-tensor\utensil\ut_lstm_forward_seq(l := input_l; x_seq := input_x_seq; h0 := input_h0; c0 := input_c0; cache := input_cache; h_n := input_h_n; c_n := input_c_n)
+tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2447,9 +2449,9 @@ Source: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_lstm *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_lstm` | — |
 
 ```c
 void ut_lstm_free ( ut_lstm * l )
@@ -2462,10 +2464,10 @@ void ut_lstm_free ( ut_lstm * l )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_lstm_free`](../tensor.lm2#L2289):**
 
 ```lm2
-tensor\utensil\ut_lstm_free(l := input_l)
+tensor\utensil\ut_lstm_free(input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2480,9 +2482,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `ut_lstm_seq_cache *` | Parameter of the source C declaration. |
+| `c` | `@c.ut_lstm_seq_cache` | — |
 
 ```c
 void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
@@ -2495,10 +2497,10 @@ void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_lstm_seq_cache_free`](../tensor.lm2#L2315):**
 
 ```lm2
-tensor\utensil\ut_lstm_seq_cache_free(c := input_c)
+tensor\utensil\ut_lstm_seq_cache_free(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2513,14 +2515,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `ut_lstm *` | Parameter of the source C declaration. |
-| `x` | `ut_tensor *` | [B,in], h_prev/c_prev:[B,hidden] -> returns h:[B,hidden], writes new cell |
-| `h_prev` | `ut_tensor *` | Parameter of the source C declaration. |
-| `c_prev` | `ut_tensor *` | Parameter of the source C declaration. |
-| `c_out` | `ut_tensor * *` | Parameter of the source C declaration. |
-| `cache` | `ut_lstm_cache *` | Parameter of the source C declaration. |
+| `l` | `@c.ut_lstm` | — |
+| `x` | `@c.ut_tensor` | [B,in], h_prev/c_prev:[B,hidden] -> returns h:[B,hidden], writes new cell |
+| `h_prev` | `@c.ut_tensor` | — |
+| `c_prev` | `@c.ut_tensor` | — |
+| `c_out` | `@@c.ut_tensor` | — |
+| `cache` | `@c.ut_lstm_cache` | — |
 
 ```c
 ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut_tensor * c_prev , ut_tensor * * c_out , ut_lstm_cache * cache )
@@ -2535,10 +2537,10 @@ state into *c_out:[B,hidden] (required; caller owns the returned tensor and typi
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_lstm_step`](../tensor.lm2#L1574):**
 
 ```lm2
-tensor\utensil\ut_lstm_step(l := input_l; x := input_x; h_prev := input_h_prev; c_prev := input_c_prev; c_out := input_c_out; cache := input_cache)
+tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2551,10 +2553,10 @@ Source: [utensil.h:1801](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `b` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
@@ -2567,10 +2569,10 @@ ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_matmul`](../tensor.lm2#L2462):**
 
 ```lm2
-tensor\utensil\ut_matmul(a := input_a; b := input_b)
+tensor\utensil\ut_matmul(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2585,12 +2587,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `b` | `ut_tensor *` | Parameter of the source C declaration. |
-| `ta` | `bool` | Parameter of the source C declaration. |
-| `tb` | `bool` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `b` | `@c.ut_tensor` | — |
+| `ta` | `c.bool` | — |
+| `tb` | `c.bool` | — |
 
 ```c
 static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool tb )
@@ -2603,10 +2605,10 @@ static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool 
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_matmul_t`](../tensor.lm2#L1896):**
 
 ```lm2
-tensor\utensil\ut_matmul_t(a := input_a; b := input_b; ta := input_ta; tb := input_tb)
+tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2621,14 +2623,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `ut_tensor *` | [N,C,H,W] -> [N,C,Ho,Wo], max over each kh x kw window per channel |
-| `kh` | `int` | Parameter of the source C declaration. |
-| `kw` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
-| `cache` | `ut_maxpool2d_cache *` | Parameter of the source C declaration. |
+| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], max over each kh x kw window per channel |
+| `kh` | `int` | — |
+| `kw` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `int` | — |
+| `cache` | `@c.ut_maxpool2d_cache` | — |
 
 ```c
 ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad , ut_maxpool2d_cache * cache )
@@ -2641,10 +2643,10 @@ ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_maxpool2d`](../tensor.lm2#L1876):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d(x := input_x; kh := input_kh; kw := input_kw; stride := input_stride; pad := input_pad; cache := input_cache)
+tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2657,10 +2659,10 @@ Source: [utensil.h:2642](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cache` | `ut_maxpool2d_cache *` | Parameter of the source C declaration. |
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
+| `cache` | `@c.ut_maxpool2d_cache` | — |
+| `grad_out` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * grad_out )
@@ -2673,10 +2675,10 @@ ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * gra
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_maxpool2d_backward`](../tensor.lm2#L1590):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d_backward(cache := input_cache; grad_out := input_grad_out)
+tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2691,9 +2693,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `ut_maxpool2d_cache *` | Parameter of the source C declaration. |
+| `c` | `@c.ut_maxpool2d_cache` | — |
 
 ```c
 void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
@@ -2706,10 +2708,10 @@ void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_maxpool2d_cache_free`](../tensor.lm2#L2328):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d_cache_free(c := input_c)
+tensor\utensil\ut_maxpool2d_cache_free(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2732,7 +2734,7 @@ void * ut_metal_ctx ( void )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`ut_metal_ctx`](../tensor.lm2#L2120):**
 
 ```lm2
 tensor\utensil\ut_metal_ctx()
@@ -2750,11 +2752,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pred` | `ut_tensor *` | Parameter of the source C declaration. |
-| `target` | `ut_tensor *` | Parameter of the source C declaration. |
-| `grad_in` | `ut_tensor *` | Parameter of the source C declaration. |
+| `pred` | `@c.ut_tensor` | — |
+| `target` | `@c.ut_tensor` | — |
+| `grad_in` | `@c.ut_tensor` | — |
 
 ```c
 float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
@@ -2767,10 +2769,10 @@ float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`ut_mse`](../tensor.lm2#L2524):**
 
 ```lm2
-tensor\utensil\ut_mse(pred := input_pred; target := input_target; grad_in := input_grad_in)
+tensor\utensil\ut_mse(input_pred input_target input_grad_in)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2785,10 +2787,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `b` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
@@ -2801,10 +2803,10 @@ ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_mul`](../tensor.lm2#L2472):**
 
 ```lm2
-tensor\utensil\ut_mul(a := input_a; b := input_b)
+tensor\utensil\ut_mul(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2819,9 +2821,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_neg ( ut_tensor * a )
@@ -2834,10 +2836,10 @@ ut_tensor * ut_neg ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_neg`](../tensor.lm2#L2391):**
 
 ```lm2
-tensor\utensil\ut_neg(a := input_a)
+tensor\utensil\ut_neg(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2852,13 +2854,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndim` | `int` | Parameter of the source C declaration. |
-| `dim` | `int *` | Parameter of the source C declaration. |
-| `mean` | `float` | Parameter of the source C declaration. |
-| `stddev` | `float` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `ndim` | `int` | — |
+| `dim` | `@int` | — |
+| `mean` | `float` | — |
+| `stddev` | `float` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev dev )
@@ -2871,10 +2873,10 @@ ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_randn`](../tensor.lm2#L1200):**
 
 ```lm2
-tensor\utensil\ut_randn(ndim := input_ndim; dim := input_dim; mean := input_mean; stddev := input_stddev; dev := input_dev)
+tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2889,9 +2891,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_relu ( ut_tensor * a )
@@ -2904,10 +2906,10 @@ ut_tensor * ut_relu ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_relu`](../tensor.lm2#L2400):**
 
 ```lm2
-tensor\utensil\ut_relu(a := input_a)
+tensor\utensil\ut_relu(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2922,9 +2924,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_relu6 ( ut_tensor * a )
@@ -2937,10 +2939,10 @@ ut_tensor * ut_relu6 ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_relu6`](../tensor.lm2#L2409):**
 
 ```lm2
-tensor\utensil\ut_relu6(a := input_a)
+tensor\utensil\ut_relu6(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2955,10 +2957,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `fwd_input` | `ut_tensor *` | Parameter of the source C declaration. |
+| `grad_out` | `@c.ut_tensor` | — |
+| `fwd_input` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
@@ -2971,10 +2973,10 @@ ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_relu6_backward`](../tensor.lm2#L2497):**
 
 ```lm2
-tensor\utensil\ut_relu6_backward(grad_out := input_grad_out; fwd_input := input_fwd_input)
+tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2989,10 +2991,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `grad_out` | `ut_tensor *` | Parameter of the source C declaration. |
-| `fwd_input` | `ut_tensor *` | Parameter of the source C declaration. |
+| `grad_out` | `@c.ut_tensor` | — |
+| `fwd_input` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
@@ -3005,10 +3007,10 @@ ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_relu_backward`](../tensor.lm2#L2507):**
 
 ```lm2
-tensor\utensil\ut_relu_backward(grad_out := input_grad_out; fwd_input := input_fwd_input)
+tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3023,11 +3025,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
-| `ndim` | `int` | Parameter of the source C declaration. |
-| `dims` | `const int *` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
+| `ndim` | `int` | — |
+| `dims` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
 
 ```c
 void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
@@ -3040,10 +3042,10 @@ void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_reshape`](../tensor.lm2#L1722):**
 
 ```lm2
-tensor\utensil\ut_reshape(t := input_t; ndim := input_ndim; dims := input_dims)
+tensor\utensil\ut_reshape(input_t input_ndim input_dims)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3058,9 +3060,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_retain ( ut_tensor * t )
@@ -3073,10 +3075,10 @@ ut_tensor * ut_retain ( ut_tensor * t )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_retain`](../tensor.lm2#L2546):**
 
 ```lm2
-tensor\utensil\ut_retain(t := input_t)
+tensor\utensil\ut_retain(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3091,10 +3093,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `s` | `float` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `s` | `float` | — |
 
 ```c
 ut_tensor * ut_scale ( ut_tensor * a , float s )
@@ -3107,10 +3109,10 @@ ut_tensor * ut_scale ( ut_tensor * a , float s )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_scale`](../tensor.lm2#L1672):**
 
 ```lm2
-tensor\utensil\ut_scale(a := input_a; s := input_s)
+tensor\utensil\ut_scale(input_a input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3125,12 +3127,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `ut_tensor * *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `lr` | `float` | Parameter of the source C declaration. |
-| `mom` | `float` | Parameter of the source C declaration. |
+| `params` | `@@c.ut_tensor` | — |
+| `n` | `int` | — |
+| `lr` | `float` | — |
+| `mom` | `float` | — |
 
 ```c
 ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
@@ -3143,10 +3145,10 @@ ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
 
 **Native result:** `ut_sgd`.
 
-**Call shape:**
+**Call shape [`ut_sgd_alloc`](../tensor.lm2#L2085):**
 
 ```lm2
-tensor\utensil\ut_sgd_alloc(params := input_params; n := input_n; lr := input_lr; mom := input_mom)
+tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3161,9 +3163,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `ut_sgd *` | Parameter of the source C declaration. |
+| `o` | `@c.ut_sgd` | — |
 
 ```c
 void ut_sgd_free ( ut_sgd * o )
@@ -3176,10 +3178,10 @@ void ut_sgd_free ( ut_sgd * o )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_sgd_free`](../tensor.lm2#L2341):**
 
 ```lm2
-tensor\utensil\ut_sgd_free(o := input_o)
+tensor\utensil\ut_sgd_free(input_o)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3194,10 +3196,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `ut_sgd *` | Parameter of the source C declaration. |
-| `clip` | `float` | Parameter of the source C declaration. |
+| `o` | `@c.ut_sgd` | — |
+| `clip` | `float` | — |
 
 ```c
 void ut_sgd_step ( ut_sgd * o , float clip )
@@ -3210,10 +3212,10 @@ void ut_sgd_step ( ut_sgd * o , float clip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_sgd_step`](../tensor.lm2#L1605):**
 
 ```lm2
-tensor\utensil\ut_sgd_step(o := input_o; clip := input_clip)
+tensor\utensil\ut_sgd_step(input_o input_clip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3228,9 +3230,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `o` | `ut_sgd *` | Parameter of the source C declaration. |
+| `o` | `@c.ut_sgd` | — |
 
 ```c
 void ut_sgd_zero ( ut_sgd * o )
@@ -3243,10 +3245,10 @@ void ut_sgd_zero ( ut_sgd * o )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_sgd_zero`](../tensor.lm2#L2350):**
 
 ```lm2
-tensor\utensil\ut_sgd_zero(o := input_o)
+tensor\utensil\ut_sgd_zero(input_o)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3261,10 +3263,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ndim` | `int` | Parameter of the source C declaration. |
-| `dim` | `const int *` | Parameter of the source C declaration. |
+| `ndim` | `int` | — |
+| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
 
 ```c
 ut_shape ut_shape_new ( int ndim , const int * dim )
@@ -3277,10 +3279,10 @@ ut_shape ut_shape_new ( int ndim , const int * dim )
 
 **Native result:** `ut_shape`.
 
-**Call shape:**
+**Call shape [`ut_shape_new`](../tensor.lm2#L988):**
 
 ```lm2
-tensor\utensil\ut_shape_new(ndim := input_ndim; dim := input_dim)
+tensor\utensil\ut_shape_new(input_ndim input_dim)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3295,9 +3297,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_sigmoid ( ut_tensor * a )
@@ -3310,10 +3312,10 @@ ut_tensor * ut_sigmoid ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_sigmoid`](../tensor.lm2#L2418):**
 
 ```lm2
-tensor\utensil\ut_sigmoid(a := input_a)
+tensor\utensil\ut_sigmoid(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3328,10 +3330,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dim` | `int` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
+| `dim` | `int` | — |
 
 ```c
 ut_tensor * ut_softmax ( ut_tensor * t , int dim )
@@ -3344,10 +3346,10 @@ ut_tensor * ut_softmax ( ut_tensor * t , int dim )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_softmax`](../tensor.lm2#L1688):**
 
 ```lm2
-tensor\utensil\ut_softmax(t := input_t; dim := input_dim)
+tensor\utensil\ut_softmax(input_t input_dim)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3362,10 +3364,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
-| `b` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
+| `b` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
@@ -3378,10 +3380,10 @@ ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_sub`](../tensor.lm2#L2482):**
 
 ```lm2
-tensor\utensil\ut_sub(a := input_a; b := input_b)
+tensor\utensil\ut_sub(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3396,9 +3398,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
 
 ```c
 void ut_sync_cpu ( ut_tensor * t )
@@ -3411,10 +3413,10 @@ void ut_sync_cpu ( ut_tensor * t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_sync_cpu`](../tensor.lm2#L2567):**
 
 ```lm2
-tensor\utensil\ut_sync_cpu(t := input_t)
+tensor\utensil\ut_sync_cpu(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3429,9 +3431,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
 
 ```c
 void ut_sync_gpu ( ut_tensor * t )
@@ -3444,10 +3446,10 @@ void ut_sync_gpu ( ut_tensor * t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_sync_gpu`](../tensor.lm2#L2576):**
 
 ```lm2
-tensor\utensil\ut_sync_gpu(t := input_t)
+tensor\utensil\ut_sync_gpu(input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3462,9 +3464,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ut_tensor *` | Parameter of the source C declaration. |
+| `a` | `@c.ut_tensor` | — |
 
 ```c
 ut_tensor * ut_tanh ( ut_tensor * a )
@@ -3477,10 +3479,10 @@ ut_tensor * ut_tanh ( ut_tensor * a )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_tanh`](../tensor.lm2#L2427):**
 
 ```lm2
-tensor\utensil\ut_tanh(a := input_a)
+tensor\utensil\ut_tanh(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3495,10 +3497,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dev` | `ut_dev` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
+| `dev` | `c.ut_dev` | — |
 
 ```c
 void ut_to_device ( ut_tensor * t , ut_dev dev )
@@ -3511,10 +3513,10 @@ void ut_to_device ( ut_tensor * t , ut_dev dev )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ut_to_device`](../tensor.lm2#L1656):**
 
 ```lm2
-tensor\utensil\ut_to_device(t := input_t; dev := input_dev)
+tensor\utensil\ut_to_device(input_t input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3529,11 +3531,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
-| `dim0` | `int` | Parameter of the source C declaration. |
-| `dim1` | `int` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
+| `dim0` | `int` | — |
+| `dim1` | `int` | — |
 
 ```c
 ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
@@ -3546,10 +3548,10 @@ ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_transpose`](../tensor.lm2#L1757):**
 
 ```lm2
-tensor\utensil\ut_transpose(t := input_t; dim0 := input_dim0; dim1 := input_dim1)
+tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3564,11 +3566,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `ut_tensor *` | Parameter of the source C declaration. |
-| `ndim` | `int` | Parameter of the source C declaration. |
-| `dim` | `const int *` | Parameter of the source C declaration. |
+| `t` | `@c.ut_tensor` | — |
+| `ndim` | `int` | — |
+| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
 
 ```c
 ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
@@ -3581,10 +3583,10 @@ ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
 
 **Native result:** `ut_tensor *`.
 
-**Call shape:**
+**Call shape [`ut_view`](../tensor.lm2#L1706):**
 
 ```lm2
-tensor\utensil\ut_view(t := input_t; ndim := input_ndim; dim := input_dim)
+tensor\utensil\ut_view(input_t input_ndim input_dim)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

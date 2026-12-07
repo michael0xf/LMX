@@ -54,7 +54,7 @@ C99Help_scientific_formats_pnetcdf:
             @int: varidp
             return: int
             run:
-                return: document\netcdf\ncmpi_inq_varid(ncid := ncid; name := name; varidp := varidp)
+                return: document\netcdf\ncmpi_inq_varid(ncid name varidp)
     ---
     Tests:
         []char: file "scientific_formats_pnetcdf.help.lm2"
@@ -72,7 +72,7 @@ C99Help_scientific_formats_pnetcdf:
                 int: input00_00 ncid
                 c.lmx_scientific_formats_pnetcdf_readonly_char_c98bdefef8: input00_01 name
                 @int: input00_02 varidp
-                int: actual00 C99Help_scientific_formats_pnetcdf\Examples\usage\run(ncid := input00_00; name := input00_01; varidp := input00_02)
+                int: actual00 C99Help_scientific_formats_pnetcdf\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (-49)
                     return: 0
                 return: 1

@@ -9,7 +9,7 @@ C99CallbackAdapters_base_libtommath:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libtommath\Callbacks\ltm_rng; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libtommath\capi_a6314ba5ae92574a; sourceId := "capi_a6314ba5ae92574a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libtommath\Callbacks\ltm_rng, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libtommath\capi_a6314ba5ae92574a, sourceId := "capi_a6314ba5ae92574a", context := context, owner := owner, lifetime := lifetime)
         ---
         ltm_rng__arg_callback:
             @C99Signatures_base_libtommath\Callbacks\ltm_rng__arg_callback: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_base_libtommath:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libtommath\Callbacks\ltm_rng__arg_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libtommath\capi_a6314ba5ae92574a_arg2; sourceId := "capi_a6314ba5ae92574a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libtommath\Callbacks\ltm_rng__arg_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libtommath\capi_a6314ba5ae92574a_arg2, sourceId := "capi_a6314ba5ae92574a", context := context, owner := owner, lifetime := lifetime)
         ---
         ltm_rng_callback:
             @C99Signatures_base_libtommath\Callbacks\ltm_rng_callback: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_base_libtommath:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libtommath\Callbacks\ltm_rng_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libtommath\capi_0311a633024d597a; sourceId := "capi_0311a633024d597a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libtommath\Callbacks\ltm_rng_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libtommath\capi_0311a633024d597a, sourceId := "capi_0311a633024d597a", context := context, owner := owner, lifetime := lifetime)
         ---
         mp_rand_source__arg_source:
             @C99Signatures_base_libtommath\Callbacks\mp_rand_source__arg_source: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_base_libtommath:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libtommath\Callbacks\mp_rand_source__arg_source; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libtommath\capi_12ca1caf1f2a83a0_arg0; sourceId := "capi_12ca1caf1f2a83a0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libtommath\Callbacks\mp_rand_source__arg_source, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libtommath\capi_12ca1caf1f2a83a0_arg0, sourceId := "capi_12ca1caf1f2a83a0", context := context, owner := owner, lifetime := lifetime)
         ---
         private_mp_prime_callback:
             @C99Signatures_base_libtommath\Callbacks\private_mp_prime_callback: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_base_libtommath:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libtommath\Callbacks\private_mp_prime_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libtommath\capi_cea423c3ea1e1357; sourceId := "capi_cea423c3ea1e1357"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libtommath\Callbacks\private_mp_prime_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libtommath\capi_cea423c3ea1e1357, sourceId := "capi_cea423c3ea1e1357", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_base_libtommath:
     Callbacks:

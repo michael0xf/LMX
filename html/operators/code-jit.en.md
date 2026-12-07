@@ -41,10 +41,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Emits a label which address is aligned to a power of 2 value. When some extra space needs to be added to align the label, that space is filled with SLJIT_NOP instructions. These labels usually represent the end of a compilation block, and a new function or some read-only data (e.g. a jump table) follows it. In these typical cases the SLJIT_NOPs are never executed.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L1263):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_aligned_label(compiler := input_compiler; alignment := input_alignment; buffers := input_buffers)
+  code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -55,10 +55,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L781)
 
-  **Call shape:**
+  **Call shape [`sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L781):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_is_mov_addr(jump := input_jump)
+  code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -83,10 +83,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   The sljit_emit_atomic_load and sljit_emit_atomic_store operation pair can perform an atomic read-modify-write operation. First, an unsigned value must be loaded from memory using sljit_emit_atomic_load. Then, the updated value must be written back to the same memory location by sljit_emit_atomic_store. A thread can only perform a single atomic operation at a time.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1167):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_atomic_load(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; mem_reg := input_mem_reg)
+  code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,10 +99,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   The sljit_emit_atomic_load and sljit_emit_atomic_store operations allows performing an atomic read-modify-write operation. See the description of sljit_emit_atomic_load.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1715):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_atomic_store(compiler := input_compiler; op := input_op; src_reg := input_src_reg; mem_reg := input_mem_reg; temp_reg := input_temp_reg)
+  code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,10 +115,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   Extend elements and stores them in a vector register. The extension operation increases the size of the elements (e.g. from 16 bit to 64 bit). For integer values, the extension can be signed or unsigned.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1667):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_extend(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,10 +131,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   Moves data between a vector register lane and a register or memory. If the srcdst argument is a register, it must be a floating point register when SLJIT_SIMD_FLOAT is specified, or a general purpose register otherwise.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L986):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_lane_mov(compiler := input_compiler; type := input_type; vreg := input_vreg; lane_index := input_lane_index; srcdst := input_srcdst; srcdstw := input_srcdstw)
+  code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,10 +147,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   Replicates a scalar value from a lane to all lanes of a vector register.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1733):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_lane_replicate(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; src_lane_index := input_src_lane_index)
+  code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   Moves data between a vector register and memory.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1695):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_mov(compiler := input_compiler; type := input_type; vreg := input_vreg; srcdst := input_srcdst; srcdstw := input_srcdstw)
+  code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +179,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   Perform simd operations using vector registers.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L965):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_op2(compiler := input_compiler; type := input_type; dst_vreg := input_dst_vreg; src1_vreg := input_src1_vreg; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   Replicates a scalar value to all lanes of a vector register.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1677):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_replicate(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,10 +211,10 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   Extract the highest bit (usually the sign bit) from each elements of a vector.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1648):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_sign(compiler := input_compiler; type := input_type; vreg := input_vreg; dst := input_dst; dstw := input_dstw)
+  code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Integer comparison operation. In most architectures it is implemented as a compare (sljit_emit_op2u with SLJIT_SUB) operation followed by an sljit_emit_jump. However, some architectures (e.g: ARM64 or RISCV) may optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be between SLJIT_EQUAL and SLJIT_SIG_LESS_EQUAL type can be combined (or'ed) with SLJIT_32 or SLJIT_REWRITABLE_JUMP
 
-  **Call shape:**
+  **Call shape [`sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1406):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_cmp(compiler := input_compiler; type := input_type; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +256,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   The sljit_emit_mem emits instructions for various memory operations:
 
-  **Call shape:**
+  **Call shape [`sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1618):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_mem(compiler := input_compiler; type := input_type; reg := input_reg; mem := input_mem; memw := input_memw)
+  code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Emit a single memory load or store with update instruction. When the requested instruction form is not supported by the CPU, it returns with SLJIT_ERR_UNSUPPORTED instead of emulating the instruction. This allows specializing tight loops based on the supported instruction forms (see SLJIT_MEM_SUPP flag). Absolute address (SLJIT_MEM0) forms are never supported and the base (first) register specified by the mem argument must not be SLJIT_SP and must also be different from the register specified by the reg argument.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1630):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_mem_update(compiler := input_compiler; type := input_type; reg := input_reg; mem := input_mem; memw := input_memw)
+  code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Flags: - (may destroy flags) Skip stack frames before return when Intel Control-flow Enforcement Technology (CET) is enabled. No instructions are emitted for other architectures.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L916):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op0(compiler := input_compiler; op := input_op)
+  code\jit\sljit\sljit_emit_op0(input_compiler input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,10 +304,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   The following unary operations are supported by using sljit_emit_op2: - binary not: SLJIT_XOR with immedate -1 as src1 or src2 - negate: SLJIT_SUB with immedate 0 as src1 Note: these operations are optimized by the compiler if the target CPU has specialized instruction forms for them.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1363):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op1(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,10 +320,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Flags: - (may destroy flags) Let bit_length be the length of the rotate operation: 32 or 64. The second operand is always masked by (bit_length - 1).
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1550):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Emits an addition operation, where the second argument is shifted by a value.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1245):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2_shift(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w; shift_arg := input_shift_arg)
+  code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,10 +352,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Perform an integer arithmetic operation, then its result is compared to zero. In most architectures it is implemented as an sljit_emit_op2 followed by an sljit_emit_jump. However, some architectures (e.g: RISCV) may optimize the generated code further. It is suggested to use this operation form when appropriate (e.g. for loops with counters).
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1512):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2cmpz(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -368,10 +368,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Similar to sljit_emit_fop2, except the destination is always a register.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1070):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2r(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -384,10 +384,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   The sljit_emit_op2u function is the same as sljit_emit_op2 except the result is discarded.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1383):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2u(compiler := input_compiler; op := input_op; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,10 +400,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Store the value of a label (see: sljit_set_label / sljit_set_target) Flags: - (does not modify flags)
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1104):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_addr(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw)
+  code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -416,10 +416,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Any instruction can be inserted into the instruction stream by sljit_emit_op_custom. It has a similar purpose as inline assembly. The size parameter must match to the instruction size of the target architecture:
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L1818):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_custom(compiler := input_compiler; instruction := input_instruction; size := input_size)
+  code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -432,10 +432,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Copies the return address into dst. The return address is the address where the execution continues after the called function returns (see: sljit_emit_return / sljit_emit_return_void). Flags: - (does not modify flags)
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1088):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_dst(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw)
+  code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Perform an operation using the conditional flags as the second argument. Type must always be between SLJIT_EQUAL and SLJIT_ORDERED_LESS_EQUAL. The value represented by the type is 1, if the condition represented by type is fulfilled, and 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1329):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_flags(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; type := input_type)
+  code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +464,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Prefetch a value which is only used once (and can be discarded afterwards) Note: same as SLJIT_PREFETCH_L1 if the target CPU does not support this instruction form. Note: this instruction never fails, even if the memory address is invalid. Flags: - (does not modify flags)
 
-  **Call shape:**
+  **Call shape [`sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1122):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_src(compiler := input_compiler; op := input_op; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +480,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   Emit a conditional select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select instruction unless SLJIT_COMPARE_SELECT is specified.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1308):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_select(compiler := input_compiler; type := input_type; dst_reg := input_dst_reg; src1 := input_src1; src1w := input_src1w; src2_reg := input_src2_reg)
+  code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,10 +496,10 @@ This family specifies operations on registers, immediate values and memory opera
 
   The src3 operand contains a non-zero value. Improves the generated code on certain architectures, which provides a small performance improvement.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1757):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_shift_into(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; src1_reg := input_src1_reg; src2_reg := input_src2_reg; src3 := input_src3; src3w := input_src3w)
+  code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +523,10 @@ These variants use floating-point registers, values and comparisons.
 
   Floating point comparison operation. In most architectures it is implemented as a SLJIT_CMP_F32/64 operation (setting appropriate flags) followed by a sljit_emit_jump. However, some architectures (e.g: MIPS) may optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be between SLJIT_F_EQUAL and SLJIT_ORDERED_LESS_EQUAL type can be combined (or'ed) with SLJIT_32 or SLJIT_REWRITABLE_JUMP
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1420):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fcmp(compiler := input_compiler; type := input_type; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -539,10 +539,10 @@ These variants use floating-point registers, values and comparisons.
 
   Special data copy which involves floating point registers.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1183):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fcopy(compiler := input_compiler; op := input_op; freg := input_freg; reg := input_reg)
+  code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +555,10 @@ These variants use floating-point registers, values and comparisons.
 
   Same as sljit_emit_mem except the followings:
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1590):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fmem(compiler := input_compiler; type := input_type; freg := input_freg; mem := input_mem; memw := input_memw)
+  code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,10 +571,10 @@ These variants use floating-point registers, values and comparisons.
 
   Same as sljit_emit_mem_update except the followings:
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1600):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fmem_update(compiler := input_compiler; type := input_type; freg := input_freg; mem := input_mem; memw := input_memw)
+  code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,10 +587,10 @@ These variants use floating-point registers, values and comparisons.
 
   Flags: - (may destroy flags)
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1350):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fop1(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,10 +603,10 @@ These variants use floating-point registers, values and comparisons.
 
   Flags: - (may destroy flags)
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1536):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fop2(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -619,10 +619,10 @@ These variants use floating-point registers, values and comparisons.
 
   Similar to sljit_emit_fop2, except the destination is always a register.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1048):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fop2r(compiler := input_compiler; op := input_op; dst_freg := input_dst_freg; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -635,10 +635,10 @@ These variants use floating-point registers, values and comparisons.
 
   Emit a conditional floating point select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select instruction.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1286):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fselect(compiler := input_compiler; type := input_type; dst_freg := input_dst_freg; src1 := input_src1; src1w := input_src1w; src2_freg := input_src2_freg)
+  code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,10 +665,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L676)
 
-  **Call shape:**
+  **Call shape [`sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L676):**
 
   ```lm2
-  code\jit\sljit\sljit_get_first_jump(compiler := input_compiler)
+  code\jit\sljit\sljit_get_first_jump(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -681,10 +681,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Label/jump/const enumeration functions. The items in each group are enumerated in creation order. Serialization / deserialization preserves this order for each group. For example the fifth label after deserialization refers to the same machine code location as the fifth label before the serialization.
 
-  **Call shape:**
+  **Call shape [`sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L688):**
 
   ```lm2
-  code\jit\sljit\sljit_get_first_label(compiler := input_compiler)
+  code\jit\sljit\sljit_get_first_label(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +697,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Returns the address of jump and const instructions after sljit_generate_code is called, and before the compiler is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
 
-  **Call shape:**
+  **Call shape [`sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L811):**
 
   ```lm2
-  code\jit\sljit\sljit_get_jump_addr(jump := input_jump)
+  code\jit\sljit\sljit_get_jump_addr(input_jump)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,10 +711,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L847)
 
-  **Call shape:**
+  **Call shape [`sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L847):**
 
   ```lm2
-  code\jit\sljit\sljit_get_label_abs_addr(label := input_label)
+  code\jit\sljit\sljit_get_label_abs_addr(input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -727,10 +727,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Returns the address of a label after sljit_generate_code is called, and before the compiler is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
 
-  **Call shape:**
+  **Call shape [`sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L854):**
 
   ```lm2
-  code\jit\sljit\sljit_get_label_addr(label := input_label)
+  code\jit\sljit\sljit_get_label_addr(input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -743,10 +743,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   A number starting from 0 is assigned to each label, which represents its creation index. The first label created by the compiler has index 0, the second one has index 1, the third one has index 2, and so on. The returned value is unspecified after sljit_generate_code() is called.
 
-  **Call shape:**
+  **Call shape [`sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L829):**
 
   ```lm2
-  code\jit\sljit\sljit_get_label_index(label := input_label)
+  code\jit\sljit\sljit_get_label_index(input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -757,10 +757,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L790)
 
-  **Call shape:**
+  **Call shape [`sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L790):**
 
   ```lm2
-  code\jit\sljit\sljit_get_next_jump(jump := input_jump)
+  code\jit\sljit\sljit_get_next_jump(input_jump)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,10 +771,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L838)
 
-  **Call shape:**
+  **Call shape [`sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L838):**
 
   ```lm2
-  code\jit\sljit\sljit_get_next_label(label := input_label)
+  code\jit\sljit\sljit_get_next_label(input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,10 +785,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L799)
 
-  **Call shape:**
+  **Call shape [`sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L799):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_get_label(jump := input_jump)
+  code\jit\sljit\sljit_jump_get_label(input_jump)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,10 +799,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L816)
 
-  **Call shape:**
+  **Call shape [`sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L816):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_get_target(jump := input_jump)
+  code\jit\sljit\sljit_jump_get_target(input_jump)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -815,10 +815,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   The sljit_jump_has_label() and sljit_jump_has_target() functions returns non-zero value if a label or target is set for the jump respectively. Both may return with a zero value. The other two functions return the value assigned to the jump.
 
-  **Call shape:**
+  **Call shape [`sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L771):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_has_label(jump := input_jump)
+  code\jit\sljit\sljit_jump_has_label(input_jump)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,10 +829,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L776)
 
-  **Call shape:**
+  **Call shape [`sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L776):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_has_target(jump := input_jump)
+  code\jit\sljit\sljit_jump_has_target(input_jump)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,10 +845,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Only the address and executable offset are required to perform dynamic code modifications. See sljit_get_executable_offset function.
 
-  **Call shape:**
+  **Call shape [`sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1920):**
 
   ```lm2
-  code\jit\sljit\sljit_set_jump_addr(addr := input_addr; new_target := input_new_target; executable_offset := input_executable_offset)
+  code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +861,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Set the destination of the jump to this label.
 
-  **Call shape:**
+  **Call shape [`sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1844):**
 
   ```lm2
-  code\jit\sljit\sljit_set_label(jump := input_jump; label := input_label)
+  code\jit\sljit\sljit_set_label(input_jump input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,10 +877,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Emit a C compiler (ABI) compatible function call. type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP and/or SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
 
-  **Call shape:**
+  **Call shape [`sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1466):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_call(compiler := input_compiler; type := input_type; arg_types := input_arg_types)
+  code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,10 +893,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Emit a C compiler (ABI) compatible function call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form: any other valid addressing mode type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be combined (or'ed) with SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
 
-  **Call shape:**
+  **Call shape [`sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1572):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_icall(compiler := input_compiler; type := input_type; arg_types := input_arg_types; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -909,10 +909,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Emit an indirect jump or fast call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form: any other valid addressing mode type must be between SLJIT_JUMP and SLJIT_FAST_CALL
 
-  **Call shape:**
+  **Call shape [`sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1147):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_ijump(compiler := input_compiler; type := input_type; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +925,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Emit a jump instruction. The destination is not set, only the type of the jump. type must be between SLJIT_JUMP and SLJIT_FAST_CALL type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP
 
-  **Call shape:**
+  **Call shape [`sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L944):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_jump(compiler := input_compiler; type := input_type)
+  code\jit\sljit\sljit_emit_jump(input_compiler input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,10 +941,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Emits a label which can be the target of jump / mov_addr instructions.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L640):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_label(compiler := input_compiler)
+  code\jit\sljit\sljit_emit_label(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -955,10 +955,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
 - [`code\jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1130)
 
-  **Call shape:**
+  **Call shape [`sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1130):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_return(compiler := input_compiler; op := input_op; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -971,10 +971,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Restores the saved registers and free the stack area, then the execution continues from the address specified by the source operand. This operation is similar to sljit_emit_return, but it ignores the return address. The code where the exection continues should use the same context as the caller function (see sljit_set_context). A word (pointer) value can be passed in the SLJIT_RETURN_REG register. This function can be used to jump to exception handlers.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1484):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_return_to(compiler := input_compiler; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -987,10 +987,10 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   Return to the caller function. The sljit_emit_return_void function does not return with any value. The sljit_emit_return function returns with a single value loaded from its source operand. The load operation can be between SLJIT_MOV and SLJIT_MOV_P (see sljit_emit_op1) and SLJIT_MOV_F32/SLJIT_MOV_F64 (see sljit_emit_fop1) depending on the return value specified by sljit_emit_enter/sljit_set_context.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L630):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_return_void(compiler := input_compiler)
+  code\jit\sljit\sljit_emit_return_void(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1018,10 +1018,10 @@ The call context defines available registers and stack space, while constants an
 
   Allocates a new stack. Returns NULL if unsuccessful. Note: see sljit_create_compiler for the explanation of allocator_data.
 
-  **Call shape:**
+  **Call shape [`sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1964):**
 
   ```lm2
-  code\jit\sljit\sljit_allocate_stack(start_size := input_start_size; max_size := input_max_size; allocator_data := input_allocator_data)
+  code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,10 +1032,10 @@ The call context defines available registers and stack space, while constants an
 
 - [`code\jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1869)
 
-  **Call shape:**
+  **Call shape [`sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1869):**
 
   ```lm2
-  code\jit\sljit\sljit_free_stack(stack := input_stack; allocator_data := input_allocator_data)
+  code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1046,10 +1046,10 @@ The call context defines available registers and stack space, while constants an
 
 - [`code\jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L758)
 
-  **Call shape:**
+  **Call shape [`sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L758):**
 
   ```lm2
-  code\jit\sljit\sljit_get_const_addr(const_ := input_const_)
+  code\jit\sljit\sljit_get_const_addr(input_const_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1060,10 +1060,10 @@ The call context defines available registers and stack space, while constants an
 
 - [`code\jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L667)
 
-  **Call shape:**
+  **Call shape [`sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L667):**
 
   ```lm2
-  code\jit\sljit\sljit_get_first_const(compiler := input_compiler)
+  code\jit\sljit\sljit_get_first_const(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1076,10 @@ The call context defines available registers and stack space, while constants an
 
   Copies the base address of SLJIT_SP + offset to dst. The offset can represent the starting address of a value in the local data (stack). The offset is not limited by the local data limits, it can be any value. For example if an array of bytes are stored on the stack from offset 0x40, and R0 contains the offset of an array item plus 0x120, this item can be changed by two SLJIT instructions:
 
-  **Call shape:**
+  **Call shape [`sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1025):**
 
   ```lm2
-  code\jit\sljit\sljit_get_local_base(compiler := input_compiler; dst := input_dst; dstw := input_dstw; offset := input_offset)
+  code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1090,10 +1090,10 @@ The call context defines available registers and stack space, while constants an
 
 - [`code\jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L749)
 
-  **Call shape:**
+  **Call shape [`sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L749):**
 
   ```lm2
-  code\jit\sljit\sljit_get_next_const(const_ := input_const_)
+  code\jit\sljit\sljit_get_next_const(input_const_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1106,10 +1106,10 @@ The call context defines available registers and stack space, while constants an
 
   The following function is a helper function for sljit_emit_op_custom. It returns with the real machine register index ( >=0 ) of any registers.
 
-  **Call shape:**
+  **Call shape [`sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L877):**
 
   ```lm2
-  code\jit\sljit\sljit_get_register_index(type := input_type; reg := input_reg)
+  code\jit\sljit\sljit_get_register_index(input_type input_reg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1122,10 +1122,10 @@ The call context defines available registers and stack space, while constants an
 
   The op opcode must be set to the same value that was passed to sljit_emit_const.
 
-  **Call shape:**
+  **Call shape [`sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1904):**
 
   ```lm2
-  code\jit\sljit\sljit_set_const(addr := input_addr; op := input_op; new_constant := input_new_constant; executable_offset := input_executable_offset)
+  code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1138,10 +1138,10 @@ The call context defines available registers and stack space, while constants an
 
   The SLJIT compiler has a current context (which contains the local stack space size, number of used registers, etc.) which is initialized by sljit_emit_enter. Several functions (such as sljit_emit_return) requires this context to be able to generate the appropriate code. However, some code fragments (compiled separately) may have no normal entry point so their context is unknown to the compiler.
 
-  **Call shape:**
+  **Call shape [`sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1218):**
 
   ```lm2
-  code\jit\sljit\sljit_set_context(compiler := input_compiler; options := input_options; arg_types := input_arg_types; scratches := input_scratches; saveds := input_saveds; local_size := input_local_size)
+  code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,10 +1154,10 @@ The call context defines available registers and stack space, while constants an
 
   Fill the context arguments using the addr and the function. If func_ptr is NULL, it will not be set to the address of context If addr is NULL, the function address also comes from the func pointer.
 
-  **Call shape:**
+  **Call shape [`sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L2000):**
 
   ```lm2
-  code\jit\sljit\sljit_set_function_context(func_ptr := input_func_ptr; context := input_context; addr := input_addr; func := input_func)
+  code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1170,10 +1170,10 @@ The call context defines available registers and stack space, while constants an
 
   Set the destination address of the jump to this label.
 
-  **Call shape:**
+  **Call shape [`sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1857):**
 
   ```lm2
-  code\jit\sljit\sljit_set_target(jump := input_jump; target := input_target)
+  code\jit\sljit\sljit_set_target(input_jump input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1186,10 +1186,10 @@ The call context defines available registers and stack space, while constants an
 
   Can be used to increase (extend) or decrease (shrink) the stack memory area. The new start location inside the stack memory area is passed in the new_start argument. If the operation is successful, the returned value contains the start location. The start field of the stack object is also set to this value. In case of an error, the stack object is not changed, and the returned value is NULL. The function always fails if new_start is less than min_start or greater than end fields of the stack object.
 
-  **Call shape:**
+  **Call shape [`sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1887):**
 
   ```lm2
-  code\jit\sljit\sljit_stack_resize(stack := input_stack; new_start := input_new_start; extra_allocation := input_extra_allocation)
+  code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1202,10 +1202,10 @@ The call context defines available registers and stack space, while constants an
 
   Store a value that can be changed at runtime. The constant can be managed by sljit_get_const_addr and sljit_set_const.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1006):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_const(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; init_value := input_init_value)
+  code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1218,10 +1218,10 @@ The call context defines available registers and stack space, while constants an
 
   The local_size must be >= 0 and <= SLJIT_MAX_LOCAL_SIZE.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1204):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_enter(compiler := input_compiler; options := input_options; arg_types := input_arg_types; scratches := input_scratches; saveds := input_saveds; local_size := input_local_size)
+  code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1234,10 +1234,10 @@ The call context defines available registers and stack space, while constants an
 
   Sets a floating point register to an immediate value.
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1435):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fset32(compiler := input_compiler; freg := input_freg; value := input_value)
+  code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,10 +1248,10 @@ The call context defines available registers and stack space, while constants an
 
 - [`code\jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1449)
 
-  **Call shape:**
+  **Call shape [`sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1449):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fset64(compiler := input_compiler; freg := input_freg; value := input_value)
+  code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1277,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Allocate a small amount of memory. The size must be <= 64 bytes on 32 bit, and <= 128 bytes on 64 bit architectures. The memory area is owned by the compiler, and freed by sljit_free_compiler. The returned pointer is sizeof(sljit_sw) aligned. Excellent for allocating small blocks during compiling, and no need to worry about freeing them. The size is enough to contain at most 16 pointers. If the size is outside of the range, the function will return with NULL. However, this return value does not indicate that there is no more memory (does not set the current error code of the compiler to out-of-memory status).
 
-  **Call shape:**
+  **Call shape [`sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L931):**
 
   ```lm2
-  code\jit\sljit\sljit_alloc_memory(compiler := input_compiler; size := input_size)
+  code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1293,10 +1293,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Returns the allocator data passed to sljit_create_compiler.
 
-  **Call shape:**
+  **Call shape [`sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L734):**
 
   ```lm2
-  code\jit\sljit\sljit_compiler_get_allocator_data(compiler := input_compiler)
+  code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1307,10 +1307,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
 - [`code\jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L739)
 
-  **Call shape:**
+  **Call shape [`sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L739):**
 
   ```lm2
-  code\jit\sljit\sljit_compiler_get_user_data(compiler := input_compiler)
+  code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1323,10 +1323,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Sets/get the user data for a compiler.
 
-  **Call shape:**
+  **Call shape [`sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L1802):**
 
   ```lm2
-  code\jit\sljit\sljit_compiler_set_user_data(compiler := input_compiler; user_data := input_user_data)
+  code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1339,10 +1339,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Passing NULL disables verbose.
 
-  **Call shape:**
+  **Call shape [`sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L1831):**
 
   ```lm2
-  code\jit\sljit\sljit_compiler_verbose(compiler := input_compiler; verbose := input_verbose)
+  code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1355,10 +1355,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Creates an SLJIT compiler. The allocator_data is required by some custom memory managers. This pointer is passed to SLJIT_MALLOC and SLJIT_FREE macros. Most allocators (including the default one) ignores this value, and it is recommended to pass NULL as a dummy value for allocator_data.
 
-  **Call shape:**
+  **Call shape [`sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L2035):**
 
   ```lm2
-  code\jit\sljit\sljit_create_compiler(allocator_data := input_allocator_data)
+  code\jit\sljit\sljit_create_compiler(input_allocator_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1371,10 +1371,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Construct a new compiler instance from a buffer produced by sljit_serialize_compiler(). If the operation is successful, the new compiler instance is returned. Otherwise the returned value is NULL.
 
-  **Call shape:**
+  **Call shape [`sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L1982):**
 
   ```lm2
-  code\jit\sljit\sljit_deserialize_compiler(buffer := input_buffer; size := input_size; options := input_options; allocator_data := input_allocator_data)
+  code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1387,10 +1387,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Free executable code.
 
-  **Call shape:**
+  **Call shape [`sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L2047):**
 
   ```lm2
-  code\jit\sljit\sljit_free_code(code := input_code; exec_allocator_data := input_exec_allocator_data)
+  code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1403,10 +1403,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Frees everything except the compiled machine code.
 
-  **Call shape:**
+  **Call shape [`sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L650):**
 
   ```lm2
-  code\jit\sljit\sljit_free_compiler(compiler := input_compiler)
+  code\jit\sljit\sljit_free_compiler(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1419,7 +1419,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Free unused executable memory. The allocator keeps some free memory around to reduce the number of OS executable memory allocations. This improves performance since these calls are costly. However it is sometimes desired to free all unused memory regions, e.g. before the application terminates.
 
-  **Call shape:**
+  **Call shape [`sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L2022):**
 
   ```lm2
   code\jit\sljit\sljit_free_unused_memory_exec()
@@ -1435,10 +1435,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Create executable code from the instruction stream. This is the final step of the code generation, and no more instructions can be emitted after this call.
 
-  **Call shape:**
+  **Call shape [`sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L1773):**
 
   ```lm2
-  code\jit\sljit\sljit_generate_code(compiler := input_compiler; options := input_options; exec_allocator_data := input_exec_allocator_data)
+  code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,10 +1451,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Returns the current error code. If an error occurres, future calls which uses the same compiler argument returns early with the same error code. Thus there is no need for checking the error after every call, it is enough to do it after the code is compiled. Removing these checks increases the performance of the compiling process.
 
-  **Call shape:**
+  **Call shape [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L700):**
 
   ```lm2
-  code\jit\sljit\sljit_get_compiler_error(compiler := input_compiler)
+  code\jit\sljit\sljit_get_compiler_error(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,10 +1467,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   When the protected executable allocator is used the JIT code is mapped twice. The first mapping has read/write and the second mapping has read/exec permissions. This function returns with the relative offset of the executable mapping using the writable mapping as the base after the machine code is successfully generated. The returned value is always 0 for the normal executable allocator, since it uses only one mapping with read/write/exec permissions. Dynamic code modifications requires this value.
 
-  **Call shape:**
+  **Call shape [`sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L713):**
 
   ```lm2
-  code\jit\sljit\sljit_get_executable_offset(compiler := input_compiler)
+  code\jit\sljit\sljit_get_executable_offset(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1483,10 +1483,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   The executable memory consumption of the generated code can be retrieved by this function. The returned value can be used for statistical purposes.
 
-  **Call shape:**
+  **Call shape [`sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L724):**
 
   ```lm2
-  code\jit\sljit\sljit_get_generated_code_size(compiler := input_compiler)
+  code\jit\sljit\sljit_get_generated_code_size(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1499,10 +1499,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Serialize the internal structure of the compiler into a buffer. If the serialization is successful, the returned value is a newly allocated buffer which is allocated by the memory allocator assigned to the compiler. Otherwise the returned value is NULL. Unlike sljit_generate_code(), serialization does not modify the internal state of the compiler, so the code generation can be continued.
 
-  **Call shape:**
+  **Call shape [`sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L1790):**
 
   ```lm2
-  code\jit\sljit\sljit_serialize_compiler(compiler := input_compiler; options := input_options; size := input_size)
+  code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1515,10 +1515,10 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   Sets the compiler error code to SLJIT_ERR_ALLOC_FAILED except if an error was detected before. After the error code is set the compiler behaves as if the allocation failure happened during an SLJIT function call. This can greatly simplify error checking, since it is enough to check the compiler status after the code is compiled.
 
-  **Call shape:**
+  **Call shape [`sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L658):**
 
   ```lm2
-  code\jit\sljit\sljit_set_compiler_memory_error(compiler := input_compiler)
+  code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1540,7 +1540,7 @@ Examples:
         c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
         return: c.sljit_s32
         run:
-            return: code\jit\sljit_get_compiler_error(compiler := compiler)
+            return: code\jit\sljit_get_compiler_error(compiler)
 ```
 
 Native inputs of this example:
@@ -1575,10 +1575,10 @@ Check compiler state and required instruction support before using a code varian
 
   If type is between SLJIT_ORDERED_EQUAL and SLJIT_ORDERED_LESS_EQUAL, sljit_cmp_info returns with: zero - if the cpu supports the floating point comparison type one - if the comparison requires two machine instructions two - if the comparison requires more than two machine instructions
 
-  **Call shape:**
+  **Call shape [`sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L889):**
 
   ```lm2
-  code\jit\sljit\sljit_cmp_info(type := input_type)
+  code\jit\sljit\sljit_cmp_info(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1591,7 +1591,7 @@ Check compiler state and required instruction support before using a code varian
 
   Get the human readable name of the platform. Can be useful on platforms like ARM, where ARM and Thumb2 functions can be mixed, and it is useful to know the type of the code generator.
 
-  **Call shape:**
+  **Call shape [`sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L2011):**
 
   ```lm2
   code\jit\sljit\sljit_get_platform_name()
@@ -1605,10 +1605,10 @@ Check compiler state and required instruction support before using a code varian
 
 - [`code\jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L864)
 
-  **Call shape:**
+  **Call shape [`sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L864):**
 
   ```lm2
-  code\jit\sljit\sljit_has_cpu_feature(feature_type := input_feature_type)
+  code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1619,10 +1619,10 @@ Check compiler state and required instruction support before using a code varian
 
 - [`code\jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1948)
 
-  **Call shape:**
+  **Call shape [`sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1948):**
 
   ```lm2
-  code\jit\sljit\sljit_read_only_buffer_end_writing(addr := input_addr; size := input_size; executable_offset := input_executable_offset)
+  code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1635,10 +1635,10 @@ Check compiler state and required instruction support before using a code varian
 
   Only a single buffer is writable at a time, so sljit_read_only_buffer_end_writing() must be called before sljit_read_only_buffer_start_writing() is called again.
 
-  **Call shape:**
+  **Call shape [`sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1935):**
 
   ```lm2
-  code\jit\sljit\sljit_read_only_buffer_start_writing(addr := input_addr; size := input_size; executable_offset := input_executable_offset)
+  code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,10 +1651,10 @@ Check compiler state and required instruction support before using a code varian
 
   Define the currently available CPU status flags. It is usually used after an sljit_emit_label or sljit_emit_op_custom operations to define which CPU status flags are available.
 
-  **Call shape:**
+  **Call shape [`sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L903):**
 
   ```lm2
-  code\jit\sljit\sljit_set_current_flags(compiler := input_compiler; current_flags := input_current_flags)
+  code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

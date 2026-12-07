@@ -28,10 +28,10 @@
 
 - [`db\document\mongoc_bulk_operation_insert`](../../docs/core_catalog/bindings/db.lm2#L5062)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_insert`](../../docs/core_catalog/bindings/db.lm2#L5062):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_insert(bulk := input_bulk; document := input_document)
+  db\document\mongo_c_driver\mongoc_bulk_operation_insert(input_bulk input_document)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,10 +44,10 @@
 
   OUT
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_insert_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5105):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(bulk := input_bulk; document := input_document; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(input_bulk input_document input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -58,24 +58,24 @@
 
 - [`db\document\mongoc_bulkwrite_append_insertone`](../../docs/core_catalog/bindings/db.lm2#L5442)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_append_insertone`](../../docs/core_catalog/bindings/db.lm2#L5442):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_insertone(self := input_self; ns := input_ns; document := input_document; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwrite_append_insertone(input_self input_ns input_document input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-bulkwrite.h:137](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L137)
+  Источник: [mongoc-bulkwrite.h:137](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L137) · [mongoc-bulkwrite.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7117f841b2b20a32).
 
 - [`db\document\mongoc_bulkwrite_insertoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9742)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_insertoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9742):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -86,7 +86,7 @@
 
 - [`db\document\mongoc_bulkwrite_insertoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9358)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_insertoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9358):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_new()
@@ -100,10 +100,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_insertedcount`](../../docs/core_catalog/bindings/db.lm2#L1865)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_insertedcount`](../../docs/core_catalog/bindings/db.lm2#L1865):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_insertresults`](../../docs/core_catalog/bindings/db.lm2#L1894)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_insertresults`](../../docs/core_catalog/bindings/db.lm2#L1894):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_insertresults(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_insertresults(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,10 +138,10 @@
 
 - [`db\document\mongoc_bulk_operation_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5216)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5216):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_replace_one(bulk := input_bulk; selector := input_selector; document := input_document; upsert := input_upsert)
+  db\document\mongo_c_driver\mongoc_bulk_operation_replace_one(input_bulk input_selector input_document input_upsert)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +154,10 @@
 
   OUT
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_replace_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5149):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_replace_one_with_opts(bulk := input_bulk; selector := input_selector; document := input_document; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulk_operation_replace_one_with_opts(input_bulk input_selector input_document input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,10 +168,10 @@
 
 - [`db\document\mongoc_bulk_operation_update`](../../docs/core_catalog/bindings/db.lm2#L5224)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_update`](../../docs/core_catalog/bindings/db.lm2#L5224):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_update(bulk := input_bulk; selector := input_selector; document := input_document; upsert := input_upsert)
+  db\document\mongo_c_driver\mongoc_bulk_operation_update(input_bulk input_selector input_document input_upsert)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,10 +184,10 @@
 
   OUT
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_update_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5159):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_update_many_with_opts(bulk := input_bulk; selector := input_selector; document := input_document; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulk_operation_update_many_with_opts(input_bulk input_selector input_document input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -198,10 +198,10 @@
 
 - [`db\document\mongoc_bulk_operation_update_one`](../../docs/core_catalog/bindings/db.lm2#L5232)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_update_one`](../../docs/core_catalog/bindings/db.lm2#L5232):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_update_one(bulk := input_bulk; selector := input_selector; document := input_document; upsert := input_upsert)
+  db\document\mongo_c_driver\mongoc_bulk_operation_update_one(input_bulk input_selector input_document input_upsert)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,10 +214,10 @@
 
   OUT
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_update_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5169):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_update_one_with_opts(bulk := input_bulk; selector := input_selector; document := input_document; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulk_operation_update_one_with_opts(input_bulk input_selector input_document input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,52 +228,52 @@
 
 - [`db\document\mongoc_bulkwrite_append_replaceone`](../../docs/core_catalog/bindings/db.lm2#L5424)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_append_replaceone`](../../docs/core_catalog/bindings/db.lm2#L5424):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_replaceone(self := input_self; ns := input_ns; filter := input_filter; replacement := input_replacement; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwrite_append_replaceone(input_self input_ns input_filter input_replacement input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-bulkwrite.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L201)
+  Источник: [mongoc-bulkwrite.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L201) · [mongoc-bulkwrite.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L548)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_397cefc82eb90be5).
 
 - [`db\document\mongoc_bulkwrite_append_updatemany`](../../docs/core_catalog/bindings/db.lm2#L5404)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_append_updatemany`](../../docs/core_catalog/bindings/db.lm2#L5404):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_updatemany(self := input_self; ns := input_ns; filter := input_filter; update := input_update; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwrite_append_updatemany(input_self input_ns input_filter input_update input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-bulkwrite.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L180)
+  Источник: [mongoc-bulkwrite.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L180) · [mongoc-bulkwrite.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_19d256f3583b2a3b).
 
 - [`db\document\mongoc_bulkwrite_append_updateone`](../../docs/core_catalog/bindings/db.lm2#L5480)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_append_updateone`](../../docs/core_catalog/bindings/db.lm2#L5480):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_updateone(self := input_self; ns := input_ns; filter := input_filter; update := input_update; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwrite_append_updateone(input_self input_ns input_filter input_update input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-bulkwrite.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L159)
+  Источник: [mongoc-bulkwrite.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L159) · [mongoc-bulkwrite.c:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2888158c9f8b17da).
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9751)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_replaceoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9751):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,7 +284,7 @@
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9366)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_replaceoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9366):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_new()
@@ -298,10 +298,10 @@
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5345)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_replaceoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5345):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_collation(self := input_self; collation := input_collation)
+  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_collation(input_self input_collation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,10 +312,10 @@
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5366)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_replaceoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5366):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_hint(self := input_self; hint := input_hint)
+  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_hint(input_self input_hint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -326,10 +326,10 @@
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L5355)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_replaceoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L5355):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_sort(self := input_self; sort := input_sort)
+  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_sort(input_self input_sort)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -340,10 +340,10 @@
 
 - [`db\document\mongoc_bulkwrite_replaceoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5334)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_replaceoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5334):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_upsert(self := input_self; upsert := input_upsert)
+  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_upsert(input_self input_upsert)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,10 +354,10 @@
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9769)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updatemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9769):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -368,7 +368,7 @@
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L9382)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updatemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L9382):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_new()
@@ -382,10 +382,10 @@
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L5536)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updatemanyopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L5536):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_arrayfilters(self := input_self; arrayfilters := input_arrayfilters)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_arrayfilters(input_self input_arrayfilters)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -396,10 +396,10 @@
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5546)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updatemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5546):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_collation(self := input_self; collation := input_collation)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_collation(input_self input_collation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,10 +410,10 @@
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5557)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updatemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5557):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_hint(self := input_self; hint := input_hint)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_hint(input_self input_hint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -424,10 +424,10 @@
 
 - [`db\document\mongoc_bulkwrite_updatemanyopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5525)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updatemanyopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5525):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_upsert(self := input_self; upsert := input_upsert)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_upsert(input_self input_upsert)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,10 +438,10 @@
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9778)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updateoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9778):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,7 +452,7 @@
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9390)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updateoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9390):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_new()
@@ -466,10 +466,10 @@
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L5590)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L5590):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_arrayfilters(self := input_self; arrayfilters := input_arrayfilters)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_arrayfilters(input_self input_arrayfilters)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5600)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5600):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_collation(self := input_self; collation := input_collation)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_collation(input_self input_collation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -494,10 +494,10 @@
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5579)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5579):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_hint(self := input_self; hint := input_hint)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_hint(input_self input_hint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -508,10 +508,10 @@
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L5610)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L5610):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_sort(self := input_self; sort := input_sort)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_sort(input_self input_sort)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -522,10 +522,10 @@
 
 - [`db\document\mongoc_bulkwrite_updateoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5568)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_updateoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L5568):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_upsert(self := input_self; upsert := input_upsert)
+  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_upsert(input_self input_upsert)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +536,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_updateresults`](../../docs/core_catalog/bindings/db.lm2#L1899)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_updateresults`](../../docs/core_catalog/bindings/db.lm2#L1899):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_updateresults(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_updateresults(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -560,10 +560,10 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_collection_find_and_modify`](../../docs/core_catalog/bindings/db.lm2#L7006):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_and_modify(collection := input_collection; query := input_query; sort := input_sort; update := input_update; fields := input_fields; _remove := input__remove; upsert := input_upsert; _new := input__new; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -584,10 +584,10 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_collection_find_and_modify_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7426):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(collection := input_collection; query := input_query; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -598,10 +598,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_append`](../../docs/core_catalog/bindings/db.lm2#L7930)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_append`](../../docs/core_catalog/bindings/db.lm2#L7930):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_append(opts := input_opts; extra := input_extra)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_append(input_opts input_extra)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -614,10 +614,10 @@
 
   mongoc_find_and_modify_opts_destroy:
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10093):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_destroy(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_destroy(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,10 +628,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L2167)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L2167):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +642,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_get_extra`](../../docs/core_catalog/bindings/db.lm2#L3617)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_get_extra`](../../docs/core_catalog/bindings/db.lm2#L3617):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_extra(opts := input_opts; extra := input_extra)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_extra(input_opts input_extra)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -656,10 +656,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_get_fields`](../../docs/core_catalog/bindings/db.lm2#L3627)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_get_fields`](../../docs/core_catalog/bindings/db.lm2#L3627):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_fields(opts := input_opts; fields := input_fields)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_fields(input_opts input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -670,10 +670,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_get_flags`](../../docs/core_catalog/bindings/db.lm2#L2176)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_get_flags`](../../docs/core_catalog/bindings/db.lm2#L2176):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_flags(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_flags(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -684,10 +684,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_get_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2185)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_get_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2185):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_max_time_ms(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_max_time_ms(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -698,10 +698,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_get_sort`](../../docs/core_catalog/bindings/db.lm2#L3637)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_get_sort`](../../docs/core_catalog/bindings/db.lm2#L3637):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_sort(opts := input_opts; sort := input_sort)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_sort(input_opts input_sort)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -712,10 +712,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_get_update`](../../docs/core_catalog/bindings/db.lm2#L3647)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_get_update`](../../docs/core_catalog/bindings/db.lm2#L3647):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(opts := input_opts; update := input_update)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(input_opts input_update)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,7 +730,7 @@
 
   **Результат:** Недавно выделенный mongoc_find_and_modify_t. Его следует освободить с помощью mongoc_find_and_modify_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9484):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
@@ -744,10 +744,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L7906)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L7906):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_bypass_document_validation(opts := input_opts; bypass := input_bypass)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_bypass_document_validation(input_opts input_bypass)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -758,10 +758,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_set_fields`](../../docs/core_catalog/bindings/db.lm2#L7941)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_set_fields`](../../docs/core_catalog/bindings/db.lm2#L7941):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_fields(opts := input_opts; fields := input_fields)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_fields(input_opts input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -772,10 +772,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_set_flags`](../../docs/core_catalog/bindings/db.lm2#L7918)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_set_flags`](../../docs/core_catalog/bindings/db.lm2#L7918):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_flags(opts := input_opts; flags := input_flags)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_flags(input_opts input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,10 +786,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_set_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7975)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_set_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7975):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_max_time_ms(opts := input_opts; max_time_ms := input_max_time_ms)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_max_time_ms(input_opts input_max_time_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,10 +800,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L7952)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L7952):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_sort(opts := input_opts; sort := input_sort)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_sort(input_opts input_sort)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -814,10 +814,10 @@
 
 - [`db\document\mongoc_find_and_modify_opts_set_update`](../../docs/core_catalog/bindings/db.lm2#L7963)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_find_and_modify_opts_set_update`](../../docs/core_catalog/bindings/db.lm2#L7963):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(opts := input_opts; update := input_update)
+  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(input_opts input_update)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -837,10 +837,10 @@
 
 - [`db\document\mongoc_bulk_operation_remove`](../../docs/core_catalog/bindings/db.lm2#L5082)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_remove`](../../docs/core_catalog/bindings/db.lm2#L5082):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_remove(bulk := input_bulk; selector := input_selector)
+  db\document\mongo_c_driver\mongoc_bulk_operation_remove(input_bulk input_selector)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -853,10 +853,10 @@
 
   OUT
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_remove_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5121):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_remove_many_with_opts(bulk := input_bulk; selector := input_selector; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulk_operation_remove_many_with_opts(input_bulk input_selector input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -867,10 +867,10 @@
 
 - [`db\document\mongoc_bulk_operation_remove_one`](../../docs/core_catalog/bindings/db.lm2#L5088)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_remove_one`](../../docs/core_catalog/bindings/db.lm2#L5088):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_remove_one(bulk := input_bulk; selector := input_selector)
+  db\document\mongo_c_driver\mongoc_bulk_operation_remove_one(input_bulk input_selector)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,10 +883,10 @@
 
   OUT
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_remove_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5130):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_remove_one_with_opts(bulk := input_bulk; selector := input_selector; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulk_operation_remove_one_with_opts(input_bulk input_selector input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -897,38 +897,38 @@
 
 - [`db\document\mongoc_bulkwrite_append_deletemany`](../../docs/core_catalog/bindings/db.lm2#L5460)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_append_deletemany`](../../docs/core_catalog/bindings/db.lm2#L5460):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_deletemany(self := input_self; ns := input_ns; filter := input_filter; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwrite_append_deletemany(input_self input_ns input_filter input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-bulkwrite.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L234)
+  Источник: [mongoc-bulkwrite.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L234) · [mongoc-bulkwrite.c:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L824)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_72b69681952fda07).
 
 - [`db\document\mongoc_bulkwrite_append_deleteone`](../../docs/core_catalog/bindings/db.lm2#L5384)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_append_deleteone`](../../docs/core_catalog/bindings/db.lm2#L5384):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_deleteone(self := input_self; ns := input_ns; filter := input_filter; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwrite_append_deleteone(input_self input_ns input_filter input_opts input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-bulkwrite.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L218)
+  Источник: [mongoc-bulkwrite.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-bulkwrite.h#L218) · [mongoc-bulkwrite.c:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.c#L750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8e4476f9bf5bf273).
 
 - [`db\document\mongoc_bulkwrite_deletemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9724)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_deletemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9724):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -939,7 +939,7 @@
 
 - [`db\document\mongoc_bulkwrite_deletemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L9342)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_deletemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L9342):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_new()
@@ -953,10 +953,10 @@
 
 - [`db\document\mongoc_bulkwrite_deletemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5301)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_deletemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5301):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_collation(self := input_self; collation := input_collation)
+  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_collation(input_self input_collation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,10 +967,10 @@
 
 - [`db\document\mongoc_bulkwrite_deletemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5290)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_deletemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5290):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_hint(self := input_self; hint := input_hint)
+  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_hint(input_self input_hint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -981,10 +981,10 @@
 
 - [`db\document\mongoc_bulkwrite_deleteoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9733)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_deleteoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9733):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -995,7 +995,7 @@
 
 - [`db\document\mongoc_bulkwrite_deleteoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9350)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_deleteoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L9350):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_new()
@@ -1009,10 +1009,10 @@
 
 - [`db\document\mongoc_bulkwrite_deleteoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5323)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_deleteoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L5323):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_collation(self := input_self; collation := input_collation)
+  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_collation(input_self input_collation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,10 +1023,10 @@
 
 - [`db\document\mongoc_bulkwrite_deleteoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5312)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_deleteoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L5312):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_hint(self := input_self; hint := input_hint)
+  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_hint(input_self input_hint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,10 +1037,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_deletedcount`](../../docs/core_catalog/bindings/db.lm2#L1860)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_deletedcount`](../../docs/core_catalog/bindings/db.lm2#L1860):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,10 +1051,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_deleteresults`](../../docs/core_catalog/bindings/db.lm2#L1889)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_deleteresults`](../../docs/core_catalog/bindings/db.lm2#L1889):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_deleteresults(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_deleteresults(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1074,10 +1074,10 @@
 
 - [`db\document\mongoc_bulk_operation_execute`](../../docs/core_catalog/bindings/db.lm2#L5279)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_execute`](../../docs/core_catalog/bindings/db.lm2#L5279):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_execute(bulk := input_bulk; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulk_operation_execute(input_bulk input_reply input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1088,10 +1088,10 @@
 
 - [`db\document\mongoc_bulkwrite_execute`](../../docs/core_catalog/bindings/db.lm2#L5492)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_execute`](../../docs/core_catalog/bindings/db.lm2#L5492):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_execute(self := input_self; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_bulkwrite_execute(input_self input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1102,10 +1102,10 @@
 
 - [`db\document\mongoc_bulkwriteexception_destroy`](../../docs/core_catalog/bindings/db.lm2#L9787)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteexception_destroy`](../../docs/core_catalog/bindings/db.lm2#L9787):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,10 +1116,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_set_verboseresults`](../../docs/core_catalog/bindings/db.lm2#L5641)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_set_verboseresults`](../../docs/core_catalog/bindings/db.lm2#L5641):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_verboseresults(self := input_self; verboseresults := input_verboseresults)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_verboseresults(input_self input_verboseresults)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1130,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_destroy`](../../docs/core_catalog/bindings/db.lm2#L9805)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_destroy`](../../docs/core_catalog/bindings/db.lm2#L9805):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,10 +1144,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_matchedcount`](../../docs/core_catalog/bindings/db.lm2#L1870)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_matchedcount`](../../docs/core_catalog/bindings/db.lm2#L1870):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1158,10 +1158,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_modifiedcount`](../../docs/core_catalog/bindings/db.lm2#L1875)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_modifiedcount`](../../docs/core_catalog/bindings/db.lm2#L1875):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_modifiedcount(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_modifiedcount(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1172,10 +1172,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_serverid`](../../docs/core_catalog/bindings/db.lm2#L1908)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_serverid`](../../docs/core_catalog/bindings/db.lm2#L1908):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_serverid(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_serverid(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1186,10 +1186,10 @@
 
 - [`db\document\mongoc_bulkwriteresult_upsertedcount`](../../docs/core_catalog/bindings/db.lm2#L1880)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteresult_upsertedcount`](../../docs/core_catalog/bindings/db.lm2#L1880):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_upsertedcount(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteresult_upsertedcount(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1210,10 +1210,10 @@
 
 - [`db\document\mongoc_bulk_operation_destroy`](../../docs/core_catalog/bindings/db.lm2#L9715)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_destroy`](../../docs/core_catalog/bindings/db.lm2#L9715):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_destroy(bulk := input_bulk)
+  db\document\mongo_c_driver\mongoc_bulk_operation_destroy(input_bulk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1224,10 +1224,10 @@
 
 - [`db\document\mongoc_bulk_operation_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L1780)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L1780):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk := input_bulk)
+  db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(input_bulk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1238,10 +1238,10 @@
 
 - [`db\document\mongoc_bulk_operation_get_collection`](../../docs/core_catalog/bindings/db.lm2#L1807)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_get_collection`](../../docs/core_catalog/bindings/db.lm2#L1807):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_collection(bulk := input_bulk)
+  db\document\mongo_c_driver\mongoc_bulk_operation_get_collection(input_bulk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1252,10 +1252,10 @@
 
 - [`db\document\mongoc_bulk_operation_get_comment`](../../docs/core_catalog/bindings/db.lm2#L1798)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_get_comment`](../../docs/core_catalog/bindings/db.lm2#L1798):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_comment(bulk := input_bulk)
+  db\document\mongo_c_driver\mongoc_bulk_operation_get_comment(input_bulk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1266,10 +1266,10 @@
 
 - [`db\document\mongoc_bulk_operation_get_database`](../../docs/core_catalog/bindings/db.lm2#L1812)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_get_database`](../../docs/core_catalog/bindings/db.lm2#L1812):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_database(bulk := input_bulk)
+  db\document\mongo_c_driver\mongoc_bulk_operation_get_database(input_bulk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1280,10 +1280,10 @@
 
 - [`db\document\mongoc_bulk_operation_get_let`](../../docs/core_catalog/bindings/db.lm2#L1789)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_get_let`](../../docs/core_catalog/bindings/db.lm2#L1789):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_let(bulk := input_bulk)
+  db\document\mongo_c_driver\mongoc_bulk_operation_get_let(input_bulk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1294,10 +1294,10 @@
 
 - [`db\document\mongoc_bulk_operation_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1830)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1830):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_server_id(bulk := input_bulk)
+  db\document\mongo_c_driver\mongoc_bulk_operation_get_server_id(input_bulk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1308,10 +1308,10 @@
 
 - [`db\document\mongoc_bulk_operation_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L1821)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L1821):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_write_concern(bulk := input_bulk)
+  db\document\mongo_c_driver\mongoc_bulk_operation_get_write_concern(input_bulk)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1324,10 +1324,10 @@
 
   Это реализация как команд записи, так и команд массовой записи. Все они реализованы как один непрерывный набор, поскольку мы хотели бы сократить здесь дублирование кода.
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_new`](../../docs/core_catalog/bindings/db.lm2#L788):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_new(ordered := input_ordered)
+  db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1338,10 +1338,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L5040)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L5040):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_bypass_document_validation(bulk := input_bulk; bypass := input_bypass)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_bypass_document_validation(input_bulk input_bypass)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1352,10 +1352,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_client`](../../docs/core_catalog/bindings/db.lm2#L5265)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_client`](../../docs/core_catalog/bindings/db.lm2#L5265):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_client(bulk := input_bulk; client := input_client)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_client(input_bulk input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,10 +1366,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_client_session`](../../docs/core_catalog/bindings/db.lm2#L5243)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_client_session`](../../docs/core_catalog/bindings/db.lm2#L5243):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_client_session(bulk := input_bulk; client_session := input_client_session)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_client_session(input_bulk input_client_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1380,10 +1380,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_collection`](../../docs/core_catalog/bindings/db.lm2#L5191)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_collection`](../../docs/core_catalog/bindings/db.lm2#L5191):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_collection(bulk := input_bulk; collection := input_collection)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_collection(input_bulk input_collection)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1394,10 +1394,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_comment`](../../docs/core_catalog/bindings/db.lm2#L5180)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_comment`](../../docs/core_catalog/bindings/db.lm2#L5180):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_comment(bulk := input_bulk; comment := input_comment)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_comment(input_bulk input_comment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1408,10 +1408,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_database`](../../docs/core_catalog/bindings/db.lm2#L5201)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_database`](../../docs/core_catalog/bindings/db.lm2#L5201):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_database(bulk := input_bulk; database := input_database)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_database(input_bulk input_database)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1422,10 +1422,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_let`](../../docs/core_catalog/bindings/db.lm2#L5072)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_let`](../../docs/core_catalog/bindings/db.lm2#L5072):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_let(bulk := input_bulk; let := input_let)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_let(input_bulk input_let)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1436,10 +1436,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L5254)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L5254):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_server_id(bulk := input_bulk; server_id := input_server_id)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_server_id(input_bulk input_server_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1450,10 +1450,10 @@
 
 - [`db\document\mongoc_bulk_operation_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5051)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulk_operation_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5051):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_write_concern(bulk := input_bulk; write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_bulk_operation_set_write_concern(input_bulk input_write_concern)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1464,10 +1464,10 @@
 
 - [`db\document\mongoc_bulkwrite_check_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L3214)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_check_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L3214):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_check_acknowledged(self := input_self; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwrite_check_acknowledged(input_self input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1478,10 +1478,10 @@
 
 - [`db\document\mongoc_bulkwrite_destroy`](../../docs/core_catalog/bindings/db.lm2#L9760)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_destroy`](../../docs/core_catalog/bindings/db.lm2#L9760):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwrite_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1492,7 +1492,7 @@
 
 - [`db\document\mongoc_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L9374)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L9374):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_bulkwrite_new()
@@ -1506,10 +1506,10 @@
 
 - [`db\document\mongoc_bulkwrite_serverid`](../../docs/core_catalog/bindings/db.lm2#L3225)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_serverid`](../../docs/core_catalog/bindings/db.lm2#L3225):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_serverid(self := input_self; error := input_error)
+  db\document\mongo_c_driver\mongoc_bulkwrite_serverid(input_self input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1520,10 +1520,10 @@
 
 - [`db\document\mongoc_bulkwrite_set_client`](../../docs/core_catalog/bindings/db.lm2#L5514)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_set_client`](../../docs/core_catalog/bindings/db.lm2#L5514):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_set_client(self := input_self; client := input_client)
+  db\document\mongo_c_driver\mongoc_bulkwrite_set_client(input_self input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1534,10 +1534,10 @@
 
 - [`db\document\mongoc_bulkwrite_set_session`](../../docs/core_catalog/bindings/db.lm2#L5503)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwrite_set_session`](../../docs/core_catalog/bindings/db.lm2#L5503):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_set_session(self := input_self; session := input_session)
+  db\document\mongo_c_driver\mongoc_bulkwrite_set_session(input_self input_session)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1548,10 +1548,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9796)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L9796):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_destroy(self := input_self)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_destroy(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1562,7 +1562,7 @@
 
 - [`db\document\mongoc_bulkwriteopts_new`](../../docs/core_catalog/bindings/db.lm2#L9398)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_new`](../../docs/core_catalog/bindings/db.lm2#L9398):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_bulkwriteopts_new()
@@ -1576,10 +1576,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_set_bypassdocumentvalidation`](../../docs/core_catalog/bindings/db.lm2#L5621)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_set_bypassdocumentvalidation`](../../docs/core_catalog/bindings/db.lm2#L5621):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_bypassdocumentvalidation(self := input_self; bypassdocumentvalidation := input_bypassdocumentvalidation)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_bypassdocumentvalidation(input_self input_bypassdocumentvalidation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1590,10 +1590,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_set_comment`](../../docs/core_catalog/bindings/db.lm2#L5652)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_set_comment`](../../docs/core_catalog/bindings/db.lm2#L5652):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_comment(self := input_self; comment := input_comment)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_comment(input_self input_comment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1604,10 +1604,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L5663)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L5663):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_extra(self := input_self; extra := input_extra)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_extra(input_self input_extra)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1618,10 +1618,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_set_let`](../../docs/core_catalog/bindings/db.lm2#L5673)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_set_let`](../../docs/core_catalog/bindings/db.lm2#L5673):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_let(self := input_self; let := input_let)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_let(input_self input_let)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1632,10 +1632,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_set_ordered`](../../docs/core_catalog/bindings/db.lm2#L5631)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_set_ordered`](../../docs/core_catalog/bindings/db.lm2#L5631):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_ordered(self := input_self; ordered := input_ordered)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_ordered(input_self input_ordered)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1646,10 +1646,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_set_serverid`](../../docs/core_catalog/bindings/db.lm2#L5695)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_set_serverid`](../../docs/core_catalog/bindings/db.lm2#L5695):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_serverid(self := input_self; serverid := input_serverid)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_serverid(input_self input_serverid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1660,10 +1660,10 @@
 
 - [`db\document\mongoc_bulkwriteopts_set_writeconcern`](../../docs/core_catalog/bindings/db.lm2#L5684)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_bulkwriteopts_set_writeconcern`](../../docs/core_catalog/bindings/db.lm2#L5684):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_writeconcern(self := input_self; writeconcern := input_writeconcern)
+  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_writeconcern(input_self input_writeconcern)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1676,10 +1676,10 @@
 
   `mongoc_client_bulkwrite_new` создает новую операцию массовой записи.
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_client_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L10001):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_bulkwrite_new(self := input_self)
+  db\document\mongo_c_driver\mongoc_client_bulkwrite_new(input_self)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1690,10 +1690,10 @@
 
 - [`db\document\mongoc_collection_create_bulk_operation_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7099)
 
-  **Форма вызова:**
+  **Форма вызова [`mongoc_collection_create_bulk_operation_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7099):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_create_bulk_operation_with_opts(collection := input_collection; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_collection_create_bulk_operation_with_opts(input_collection input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

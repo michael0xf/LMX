@@ -21,7 +21,7 @@ C99Schema:
         @: m4 ("@BridgeData\\Callback";"callback_trampoline";"callback_contract_required")
         @: m5 ("@BridgeData\\Buffer";"checked_span";"review_element_type_shape_direction_and_lifetime")
         @: m6 ("[]char";"text_or_bytes";"review_length_encoding_nul_and_retention")
-        @: m7 ("[]@";"finite_typed_varargs";"specialize_before_publication")
+        @: m7 ("[]lmx";"finite_typed_varargs";"specialize_before_publication")
         @: m8 ("double";"exact_scalar";"c_width_preserved")
         @: m9 ("float";"exact_scalar";"c_width_preserved")
         @: m10 ("@BridgeData\\Complex";"complex_components";"no_implicit_abi_equivalence")

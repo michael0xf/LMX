@@ -175,8 +175,8 @@
 
 ### 18. Вызов по пути с позиционными фактическими (разделитель `;`) и именованными `имя := значение`
 
-- ; и := — `html/LMX_grammar.en.md:319` (раздел: 2.3 Fields, segments and missing positions): «In `f(a := 1; b := 2)`, the semicolon closes it before `b := 2`; a comma would leave it open.»
-- вызов с именованными — `html/LMX_semantics.en.md:931` (раздел: 7.4. Named positional signatures; якорь signature-description-consumption): «`sumPtr(a := 2; b := 3)` calls SumContext\sum and yields 5.»
+- ; и := — `html/LMX_grammar.en.md:319` (раздел: 2.3 Fields, segments and missing positions): «In `f(a := 1, b := 2)`, the semicolon closes it before `b := 2`; a comma would leave it open.»
+- вызов с именованными — `html/LMX_semantics.en.md:931` (раздел: 7.4. Named positional signatures; якорь signature-description-consumption): «`sumPtr(a := 2, b := 3)` calls SumContext\sum and yields 5.»
 
 ### 19. Разделители: `,` и `;` (оба)
 

@@ -4,17 +4,19 @@ Pinned source version: `915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_68440d9d1f7e342e"></a>
 ## `dyad_addListener`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `event` | `int` | Parameter of the source C declaration. |
-| `callback` | `dyad_Callback` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `event` | `int` | — |
+| `callback` | `c.dyad_Callback` | — |
+| `udata` | `@` | — |
 
 ```c
 void dyad_addListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
@@ -42,10 +44,10 @@ static void onError(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape:**
+**Call shape [`dyad_addListener`](../net.lm2#L6269):**
 
 ```lm2
-net\dyad\dyad_addListener(stream := input_stream; event := input_event; callback := input_callback; udata := input_udata)
+net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -60,9 +62,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `dyad_PanicCallback` | Parameter of the source C declaration. |
+| `func` | `c.dyad_PanicCallback` | — |
 
 ```c
 dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
@@ -70,10 +72,10 @@ dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
 
 **Native result:** `dyad_PanicCallback`.
 
-**Call shape:**
+**Call shape [`dyad_atPanic`](../net.lm2#L6141):**
 
 ```lm2
-net\dyad\dyad_atPanic(func := input_func)
+net\dyad\dyad_atPanic(input_func)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -88,9 +90,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
 
 ```c
 void dyad_close ( dyad_Stream * stream )
@@ -98,10 +100,10 @@ void dyad_close ( dyad_Stream * stream )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_close`](../net.lm2#L6378):**
 
 ```lm2
-net\dyad\dyad_close(stream := input_stream)
+net\dyad\dyad_close(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -116,11 +118,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `host` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `host` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `port` | `int` | — |
 
 ```c
 int dyad_connect ( dyad_Stream * stream , const char * host , int port )
@@ -128,10 +130,10 @@ int dyad_connect ( dyad_Stream * stream , const char * host , int port )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dyad_connect`](../net.lm2#L6182):**
 
 ```lm2
-net\dyad\dyad_connect(stream := input_stream; host := input_host; port := input_port)
+net\dyad\dyad_connect(input_stream input_host input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,9 +148,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
 
 ```c
 void dyad_end ( dyad_Stream * stream )
@@ -176,10 +178,10 @@ static void onAccept(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Call shape:**
+**Call shape [`dyad_end`](../net.lm2#L6383):**
 
 ```lm2
-net\dyad\dyad_end(stream := input_stream)
+net\dyad\dyad_end(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -194,9 +196,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
 
 ```c
 const char * dyad_getAddress ( dyad_Stream * stream )
@@ -224,10 +226,10 @@ static void onLine(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Call shape:**
+**Call shape [`dyad_getAddress`](../net.lm2#L6346):**
 
 ```lm2
-net\dyad\dyad_getAddress(stream := input_stream)
+net\dyad\dyad_getAddress(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,9 +244,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
 
 ```c
 int dyad_getBytesReceived ( dyad_Stream * stream )
@@ -252,10 +254,10 @@ int dyad_getBytesReceived ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dyad_getBytesReceived`](../net.lm2#L6355):**
 
 ```lm2
-net\dyad\dyad_getBytesReceived(stream := input_stream)
+net\dyad\dyad_getBytesReceived(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,9 +272,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
 
 ```c
 int dyad_getBytesSent ( dyad_Stream * stream )
@@ -280,10 +282,10 @@ int dyad_getBytesSent ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dyad_getBytesSent`](../net.lm2#L6360):**
 
 ```lm2
-net\dyad\dyad_getBytesSent(stream := input_stream)
+net\dyad\dyad_getBytesSent(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,9 +300,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
 
 ```c
 int dyad_getPort ( dyad_Stream * stream )
@@ -328,10 +330,10 @@ static void onError(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Call shape:**
+**Call shape [`dyad_getPort`](../net.lm2#L6365):**
 
 ```lm2
-net\dyad\dyad_getPort(stream := input_stream)
+net\dyad\dyad_getPort(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,9 +348,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
 
 ```c
 dyad_Socket dyad_getSocket ( dyad_Stream * stream )
@@ -356,10 +358,10 @@ dyad_Socket dyad_getSocket ( dyad_Stream * stream )
 
 **Native result:** `dyad_Socket`.
 
-**Call shape:**
+**Call shape [`dyad_getSocket`](../net.lm2#L6337):**
 
 ```lm2
-net\dyad\dyad_getSocket(stream := input_stream)
+net\dyad\dyad_getSocket(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,9 +376,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
 
 ```c
 int dyad_getState ( dyad_Stream * stream )
@@ -384,10 +386,10 @@ int dyad_getState ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dyad_getState`](../net.lm2#L6370):**
 
 ```lm2
-net\dyad\dyad_getState(stream := input_stream)
+net\dyad\dyad_getState(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,7 +430,7 @@ int dyad_getStreamCount ( void )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape:**
+**Call shape [`dyad_getStreamCount`](../net.lm2#L6302):**
 
 ```lm2
 net\dyad\dyad_getStreamCount()
@@ -454,7 +456,7 @@ double dyad_getTime ( void )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`dyad_getTime`](../net.lm2#L6294):**
 
 ```lm2
 net\dyad\dyad_getTime()
@@ -480,7 +482,7 @@ const char * dyad_getVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`dyad_getVersion`](../net.lm2#L6286):**
 
 ```lm2
 net\dyad\dyad_getVersion()
@@ -526,7 +528,7 @@ int main(void) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape:**
+**Call shape [`dyad_init`](../net.lm2#L6317):**
 
 ```lm2
 net\dyad\dyad_init()
@@ -544,10 +546,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `port` | `int` | — |
 
 ```c
 int dyad_listen ( dyad_Stream * stream , int port )
@@ -575,10 +577,10 @@ int dyad_listen ( dyad_Stream * stream , int port )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape:**
+**Call shape [`dyad_listen`](../net.lm2#L6254):**
 
 ```lm2
-net\dyad\dyad_listen(stream := input_stream; port := input_port)
+net\dyad\dyad_listen(input_stream input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,12 +595,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `host` | `const char *` | Parameter of the source C declaration. |
-| `port` | `int` | Parameter of the source C declaration. |
-| `backlog` | `int` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `host` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `port` | `int` | — |
+| `backlog` | `int` | — |
 
 ```c
 int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int backlog )
@@ -606,10 +608,10 @@ int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int ba
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`dyad_listenEx`](../net.lm2#L6198):**
 
 ```lm2
-net\dyad\dyad_listenEx(stream := input_stream; host := input_host; port := input_port; backlog := input_backlog)
+net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,7 +654,7 @@ int main(void) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape:**
+**Call shape [`dyad_newStream`](../net.lm2#L6310):**
 
 ```lm2
 net\dyad\dyad_newStream()
@@ -670,10 +672,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `event` | `int` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `event` | `int` | — |
 
 ```c
 void dyad_removeAllListeners ( dyad_Stream * stream , int event )
@@ -681,10 +683,10 @@ void dyad_removeAllListeners ( dyad_Stream * stream , int event )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_removeAllListeners`](../net.lm2#L6233):**
 
 ```lm2
-net\dyad\dyad_removeAllListeners(stream := input_stream; event := input_event)
+net\dyad\dyad_removeAllListeners(input_stream input_event)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,12 +701,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `event` | `int` | Parameter of the source C declaration. |
-| `callback` | `dyad_Callback` | Parameter of the source C declaration. |
-| `udata` | `void *` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `event` | `int` | — |
+| `callback` | `c.dyad_Callback` | — |
+| `udata` | `@` | — |
 
 ```c
 void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
@@ -712,10 +714,10 @@ void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback call
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_removeListener`](../net.lm2#L6277):**
 
 ```lm2
-net\dyad\dyad_removeListener(stream := input_stream; event := input_event; callback := input_callback; udata := input_udata)
+net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,10 +732,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `opt` | `int` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `opt` | `int` | — |
 
 ```c
 void dyad_setNoDelay ( dyad_Stream * stream , int opt )
@@ -741,10 +743,10 @@ void dyad_setNoDelay ( dyad_Stream * stream , int opt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_setNoDelay`](../net.lm2#L6243):**
 
 ```lm2
-net\dyad\dyad_setNoDelay(stream := input_stream; opt := input_opt)
+net\dyad\dyad_setNoDelay(input_stream input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,9 +761,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seconds` | `double` | Parameter of the source C declaration. |
+| `seconds` | `double` | — |
 
 ```c
 void dyad_setTickInterval ( double seconds )
@@ -769,10 +771,10 @@ void dyad_setTickInterval ( double seconds )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_setTickInterval`](../net.lm2#L6150):**
 
 ```lm2
-net\dyad\dyad_setTickInterval(seconds := input_seconds)
+net\dyad\dyad_setTickInterval(input_seconds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,10 +789,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `seconds` | `double` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `seconds` | `double` | — |
 
 ```c
 void dyad_setTimeout ( dyad_Stream * stream , double seconds )
@@ -798,10 +800,10 @@ void dyad_setTimeout ( dyad_Stream * stream , double seconds )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_setTimeout`](../net.lm2#L6222):**
 
 ```lm2
-net\dyad\dyad_setTimeout(stream := input_stream; seconds := input_seconds)
+net\dyad\dyad_setTimeout(input_stream input_seconds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -816,9 +818,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `seconds` | `double` | Parameter of the source C declaration. |
+| `seconds` | `double` | — |
 
 ```c
 void dyad_setUpdateTimeout ( double seconds )
@@ -826,10 +828,10 @@ void dyad_setUpdateTimeout ( double seconds )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_setUpdateTimeout`](../net.lm2#L6155):**
 
 ```lm2
-net\dyad\dyad_setUpdateTimeout(seconds := input_seconds)
+net\dyad\dyad_setUpdateTimeout(input_seconds)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -852,7 +854,7 @@ void dyad_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_shutdown`](../net.lm2#L6322):**
 
 ```lm2
 net\dyad\dyad_shutdown()
@@ -895,7 +897,7 @@ void dyad_update ( void )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape:**
+**Call shape [`dyad_update`](../net.lm2#L6327):**
 
 ```lm2
 net\dyad\dyad_update()
@@ -913,11 +915,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `args` | `va_list` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `fmt` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
@@ -925,10 +927,10 @@ void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dyad_vwritef`](../net.lm2#L6168):**
 
 ```lm2
-net\dyad\dyad_vwritef(stream := input_stream; fmt := input_fmt; args := input_args)
+net\dyad\dyad_vwritef(input_stream input_fmt input_args)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,11 +945,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `data` | `c.lmx_systems_dyad_readonly_void_eb8a416c28` | — |
+| `size` | `int` | — |
 
 ```c
 void dyad_write ( dyad_Stream * stream , const void * data , int size )
@@ -975,10 +977,10 @@ static void onAccept(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape:**
+**Call shape [`dyad_write`](../net.lm2#L6211):**
 
 ```lm2
-net\dyad\dyad_write(stream := input_stream; data := input_data; size := input_size)
+net\dyad\dyad_write(input_stream input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -993,13 +995,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `dyad_Stream *` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `stream` | `@c.dyad_Stream` | — |
+| `fmt` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 void dyad_writef ( dyad_Stream * stream , const char * fmt , ... )
@@ -1007,7 +1009,7 @@ void dyad_writef ( dyad_Stream * stream , const char * fmt , ... )
 
 **Native result:** `void`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `dyad_writef`:** variadic arguments require a finite typed specialization
 
 **Upstream usage excerpt:**
 

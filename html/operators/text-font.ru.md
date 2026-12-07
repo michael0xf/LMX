@@ -34,10 +34,10 @@
 
   Учитывая offset в файле, определяющем шрифт, эта function создает необходимую кэшированную информацию для остальной части системы. Вы должны выделить stbtt_fontinfo самостоятельно, а stbtt_InitFont заполнит его. Вам не нужно делать ничего особенного, чтобы освободить его, поскольку содержимое представляет собой чистые данные без каких-либо дополнительных structure данных. Возвращает 0 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_FindGlyphIndex`](../../docs/core_catalog/bindings/text.lm2#L2030):**
 
   ```lm2
-  text\font\stb\stbtt_FindGlyphIndex(info := input_info; unicode_codepoint := input_unicode_codepoint)
+  text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,10 +50,10 @@
 
   освобождает растровое изображение, расположенное ниже
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1911):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointBitmap(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; codepoint := input_codepoint; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+  text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@
 
   то же, что stbtt_MakeCodepointBitmapSubpixel, но выполняется предварительная фильтрация (см. stbtt_PackSetOversampling)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2081):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointBitmapBox(font := input_font; codepoint := input_codepoint; scale_x := input_scale_x; scale_y := input_scale_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+  text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -82,10 +82,10 @@
 
   получить bbox растрового изображения, центрированный вокруг начала координат глифа; поэтому ширина растрового изображения равна ix1-ix0, высота — iy1-iy0, а место для размещения растрового изображения в левом верхнем углу — (leftSideBearing*scale,iy0). (Обратите внимание, что растровое изображение использует y-увеличение вниз, а фигура использует y-увеличение вверх, поэтому CodepointBitmapBox и CodepointBox инвертируются.)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2133):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(font := input_font; codepoint := input_codepoint; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+  text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +98,10 @@
 
   выделяет достаточно большое одноканальное растровое изображение с разрешением 8 бит на пиксель и отображает в нем указанный символ/глиф в указанном масштабе со сглаживанием. 0 — без покрытия (прозрачный), 255 — полностью закрытый (непрозрачный). *width и *height заполняются шириной и высотой растрового изображения, которые хранятся слева направо и сверху вниз.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1859):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointBitmapSubpixel(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; codepoint := input_codepoint; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+  text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@
 
   дополнительная сумма для добавления к значению 'advance' между ch1 и ch2
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointBox`](../../docs/core_catalog/bindings/text.lm2#L2210):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointBox(info := input_info; codepoint := input_codepoint; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+  text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -130,10 +130,10 @@
 
   положение и толщина подчеркивания, как определено в таблице "post".
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2245):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointHMetrics(info := input_info; codepoint := input_codepoint; advanceWidth := input_advanceWidth; leftSideBearing := input_leftSideBearing)
+  text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -146,10 +146,10 @@
 
   leftSideBearing — это offset от текущего горизонтального положения до левого края символа. advanceWidth — это offset от текущего горизонтального положения до следующего горизонтального положения. Они выражаются в немасштабированных координатах.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2176):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointKernAdvance(info := input_info; ch1 := input_ch1; ch2 := input_ch2)
+  text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -160,10 +160,10 @@
 
 - [`text\font\stbtt_GetCodepointSDF`](../../docs/core_catalog/bindings/text.lm2#L1963)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointSDF`](../../docs/core_catalog/bindings/text.lm2#L1963):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointSDF(info := input_info; scale := input_scale; codepoint := input_codepoint; padding := input_padding; onedge_value := input_onedge_value; pixel_dist_scale := input_pixel_dist_scale; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+  text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,10 +174,10 @@
 
 - [`text\font\stbtt_GetCodepointSVG`](../../docs/core_catalog/bindings/text.lm2#L2057)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointSVG`](../../docs/core_catalog/bindings/text.lm2#L2057):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointSVG(info := input_info; unicode_codepoint := input_unicode_codepoint; svg := input_svg)
+  text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +190,10 @@
 
   возвращает ненулевое значение, если для этого глифа ничего не нарисовано
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetCodepointShape`](../../docs/core_catalog/bindings/text.lm2#L2302):**
 
   ```lm2
-  text\font\stb\stbtt_GetCodepointShape(info := input_info; unicode_codepoint := input_unicode_codepoint; vertices := input_vertices)
+  text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -206,10 +206,10 @@
 
   восхождение — это координата над базовой линией, на которую простирается шрифт; спуск — это координата ниже базовой линии, на которую расширяется шрифт (т. е. обычно она отрицательна) lineGap — это расстояние между спуском одной строки и подъемом следующей строки... поэтому вам следует увеличить вертикальное положение на "*ascent - *descent + *lineGap", они выражены в немасштабированных координатах, поэтому вы должны умножить на коэффициент масштабирования для данного размера
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetFontHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2431):**
 
   ```lm2
-  text\font\stb\stbtt_GetFontHMetrics(info := input_info; vertTypoAscender := input_vertTypoAscender; vertTypoDescender := input_vertTypoDescender; vertTypoLineGap := input_vertTypoLineGap)
+  text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -222,10 +222,10 @@
 
   ограничивающая рамка вокруг всех возможных символов
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetFontUnderlineMetrics`](../../docs/core_catalog/bindings/text.lm2#L2381):**
 
   ```lm2
-  text\font\stb\stbtt_GetFontUnderlineMetrics(info := input_info; position := input_position; thickness := input_thickness)
+  text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,10 +238,10 @@
 
   вычисляет коэффициент масштабирования для создания шрифта, размер EM которого сопоставлен с высотой 'pixels'. Вероятно, это то, что вычисляют традиционные API, но я не уверен.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2398):**
 
   ```lm2
-  text\font\stb\stbtt_GetFontVMetrics(info := input_info; ascent := input_ascent; descent := input_descent; lineGap := input_lineGap)
+  text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -252,10 +252,10 @@
 
 - [`text\font\stbtt_GetFontVMetricsOS2`](../../docs/core_catalog/bindings/text.lm2#L2413)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetFontVMetricsOS2`](../../docs/core_catalog/bindings/text.lm2#L2413):**
 
   ```lm2
-  text\font\stb\stbtt_GetFontVMetricsOS2(info := input_info; typoAscent := input_typoAscent; typoDescent := input_typoDescent; typoLineGap := input_typoLineGap)
+  text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,10 +268,10 @@
 
   то же, что stbtt_GetCodepointBitmapBox, но для персонажа можно указать субпиксельный сдвиг
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L1935):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphBitmap(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; glyph := input_glyph; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+  text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,10 +282,10 @@
 
 - [`text\font\stbtt_GetGlyphBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2103)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2103):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphBitmapBox(font := input_font; glyph := input_glyph; scale_x := input_scale_x; scale_y := input_scale_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+  text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,10 +296,10 @@
 
 - [`text\font\stbtt_GetGlyphBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2159)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2159):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(font := input_font; glyph := input_glyph; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+  text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,10 +310,10 @@
 
 - [`text\font\stbtt_GetGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1886)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1886):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphBitmapSubpixel(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; glyph := input_glyph; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+  text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +324,10 @@
 
 - [`text\font\stbtt_GetGlyphBox`](../../docs/core_catalog/bindings/text.lm2#L2229)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphBox`](../../docs/core_catalog/bindings/text.lm2#L2229):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphBox(info := input_info; glyph_index := input_glyph_index; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+  text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -340,10 +340,10 @@
 
   Получает ограничивающую рамку видимой части глифа в немасштабированных координатах.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2274):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphHMetrics(info := input_info; glyph_index := input_glyph_index; advanceWidth := input_advanceWidth; leftSideBearing := input_leftSideBearing)
+  text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,10 +354,10 @@
 
 - [`text\font\stbtt_GetGlyphKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2189)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2189):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphKernAdvance(info := input_info; glyph1 := input_glyph1; glyph2 := input_glyph2)
+  text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -370,10 +370,10 @@
 
   освобождает растровое изображение SDF, расположенное ниже
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphSDF`](../../docs/core_catalog/bindings/text.lm2#L1991):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphSDF(info := input_info; scale := input_scale; glyph := input_glyph; padding := input_padding; onedge_value := input_onedge_value; pixel_dist_scale := input_pixel_dist_scale; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+  text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -384,10 +384,10 @@
 
 - [`text\font\stbtt_GetGlyphSVG`](../../docs/core_catalog/bindings/text.lm2#L2044)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphSVG`](../../docs/core_catalog/bindings/text.lm2#L2044):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphSVG(info := input_info; gl := input_gl; svg := input_svg)
+  text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -398,10 +398,10 @@
 
 - [`text\font\stbtt_GetGlyphShape`](../../docs/core_catalog/bindings/text.lm2#L2288)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphShape`](../../docs/core_catalog/bindings/text.lm2#L2288):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphShape(info := input_info; glyph_index := input_glyph_index; vertices := input_vertices)
+  text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -412,10 +412,10 @@
 
 - [`text\font\stbtt_GetGlyphVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2259)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetGlyphVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2259):**
 
   ```lm2
-  text\font\stb\stbtt_GetGlyphVMetrics(info := input_info; glyph_index := input_glyph_index; advanceHeight := input_advanceHeight; topSideBearing := input_topSideBearing)
+  text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@
 
 - [`text\font\stbtt_GetKerningTable`](../../docs/core_catalog/bindings/text.lm2#L2316)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetKerningTable`](../../docs/core_catalog/bindings/text.lm2#L2316):**
 
   ```lm2
-  text\font\stb\stbtt_GetKerningTable(info := input_info; table := input_table; table_length := input_table_length)
+  text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,10 +440,10 @@
 
 - [`text\font\stbtt_GetKerningTableLength`](../../docs/core_catalog/bindings/text.lm2#L1573)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetKerningTableLength`](../../docs/core_catalog/bindings/text.lm2#L1573):**
 
   ```lm2
-  text\font\stb\stbtt_GetKerningTableLength(info := input_info)
+  text\font\stb\stbtt_GetKerningTableLength(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +454,10 @@
 
 - [`text\font\stbtt_GetScaledFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2555)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetScaledFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2555):**
 
   ```lm2
-  text\font\stb\stbtt_GetScaledFontVMetrics(fontdata := input_fontdata; index := input_index; size := input_size; ascent := input_ascent; descent := input_descent; lineGap := input_lineGap)
+  text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@
 
 - [`text\font\stbtt_IsGlyphEmpty`](../../docs/core_catalog/bindings/text.lm2#L2015)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_IsGlyphEmpty`](../../docs/core_catalog/bindings/text.lm2#L2015):**
 
   ```lm2
-  text\font\stb\stbtt_IsGlyphEmpty(info := input_info; glyph_index := input_glyph_index)
+  text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +484,10 @@
 
   то же, что stbtt_GetCodepointBitmap, но для персонажа можно указать субпиксельный сдвиг
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_MakeCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1703):**
 
   ```lm2
-  text\font\stb\stbtt_MakeCodepointBitmap(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; codepoint := input_codepoint)
+  text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,10 +500,10 @@
 
   то же самое, что stbtt_GetCodepointBitmap, но вы передаете в storage растровое изображение в виде 'output', с интервалом между строками 'out_stride' byte. растровое изображение обрезается до out_w/out_h bytes. Вызовите stbtt_GetCodepointBitmapBox, чтобы сначала получить информацию о ширине, высоте и расположении.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_MakeCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1653):**
 
   ```lm2
-  text\font\stb\stbtt_MakeCodepointBitmapSubpixel(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; codepoint := input_codepoint)
+  text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,10 +516,10 @@
 
   то же, что stbtt_MakeCodepointBitmap, но для персонажа можно указать субпиксельный сдвиг
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L1795):**
 
   ```lm2
-  text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; oversample_x := input_oversample_x; oversample_y := input_oversample_y; sub_x := input_sub_x; sub_y := input_sub_y; codepoint := input_codepoint)
+  text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,10 +530,10 @@
 
 - [`text\font\stbtt_MakeGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L1725)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_MakeGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L1725):**
 
   ```lm2
-  text\font\stb\stbtt_MakeGlyphBitmap(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; glyph := input_glyph)
+  text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -544,10 +544,10 @@
 
 - [`text\font\stbtt_MakeGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1679)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_MakeGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1679):**
 
   ```lm2
-  text\font\stb\stbtt_MakeGlyphBitmapSubpixel(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; glyph := input_glyph)
+  text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -558,10 +558,10 @@
 
 - [`text\font\stbtt_MakeGlyphBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L1760)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L1760):**
 
   ```lm2
-  text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; oversample_x := input_oversample_x; oversample_y := input_oversample_y; sub_x := input_sub_x; sub_y := input_sub_y; glyph := input_glyph)
+  text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -574,10 +574,10 @@
 
   Передискретизация шрифта повышает качество за счет более качественного позиционирования субпикселей и особенно ценна при меньших размерах текста.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackSetSkipMissingCodepoints`](../../docs/core_catalog/bindings/text.lm2#L2722):**
 
   ```lm2
-  text\font\stb\stbtt_PackSetSkipMissingCodepoints(spc := input_spc; skip := input_skip)
+  text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -600,15 +600,15 @@
 
 - [`text\font\stbtt_BakeFontBitmap`](../../docs/core_catalog/bindings/text.lm2#L2536)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_BakeFontBitmap`](../../docs/core_catalog/bindings/text.lm2#L2536):**
 
   ```lm2
-  text\font\stb\stbtt_BakeFontBitmap(data := input_data; offset := input_offset; pixel_height := input_pixel_height; pixels := input_pixels; pw := input_pw; ph := input_ph; first_char := input_first_char; num_chars := input_num_chars; chardata := input_chardata)
+  text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537)
+  Источник: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537) · [stb_truetype.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L540)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_31c1b15144c8f4fd).
 
@@ -616,10 +616,10 @@
 
   заполняет svg данными SVG персонажа. возвращает размер данных или 0, если SVG не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_FreeBitmap`](../../docs/core_catalog/bindings/text.lm2#L2567):**
 
   ```lm2
-  text\font\stb\stbtt_FreeBitmap(bitmap := input_bitmap; userdata := input_userdata)
+  text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -630,10 +630,10 @@
 
 - [`text\font\stbtt_FreeSDF`](../../docs/core_catalog/bindings/text.lm2#L2573)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_FreeSDF`](../../docs/core_catalog/bindings/text.lm2#L2573):**
 
   ```lm2
-  text\font\stb\stbtt_FreeSDF(bitmap := input_bitmap; userdata := input_userdata)
+  text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,15 +644,15 @@
 
 - [`text\font\stbtt_GetBakedQuad`](../../docs/core_catalog/bindings/text.lm2#L1623)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetBakedQuad`](../../docs/core_catalog/bindings/text.lm2#L1623):**
 
   ```lm2
-  text\font\stb\stbtt_GetBakedQuad(chardata := input_chardata; pw := input_pw; ph := input_ph; char_index := input_char_index; xpos := input_xpos; ypos := input_ypos; q := input_q; opengl_fillrule := input_opengl_fillrule)
+  text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L553)
+  Источник: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L553) · [stb_truetype.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L554)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_76c8c0417902bfe2).
 
@@ -660,10 +660,10 @@
 
   Если пропустить != 0, это указывает stb_truetype пропустить любые кодовые точки, для которых нет соответствующего глифа. Если Skip=0, что является значением по умолчанию, то кодовые точки без глифа получают глиф "missing character" шрифта, который по соглашению обычно представляет собой пустое поле.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetPackedQuad`](../../docs/core_catalog/bindings/text.lm2#L2476):**
 
   ```lm2
-  text\font\stb\stbtt_GetPackedQuad(chardata := input_chardata; pw := input_pw; ph := input_ph; char_index := input_char_index; xpos := input_xpos; ypos := input_ypos; q := input_q; align_to_integer := input_align_to_integer)
+  text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,10 +674,10 @@
 
 - [`text\font\stbtt_PackBegin`](../../docs/core_catalog/bindings/text.lm2#L2709)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackBegin`](../../docs/core_catalog/bindings/text.lm2#L2709):**
 
   ```lm2
-  text\font\stb\stbtt_PackBegin(spc := input_spc; pixels := input_pixels; width := input_width; height := input_height; stride_in_bytes := input_stride_in_bytes; padding := input_padding; alloc_context := input_alloc_context)
+  text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,10 +690,10 @@
 
   Инициализирует context упаковки, хранящийся в переданном stbtt_pack_context. Будущие вызовы, использующие этот context, будут упаковывать символы в переданное здесь растровое изображение: растровое изображение канала 1, имеющее ширину * высоту. stride_in_bytes — это расстояние от одной строки до другой (или 0, что означает, что они плотно прилегают друг к другу). "padding" — это величина заполнения между каждым символом (обычно вам нужен '1' для растровых изображений, которые вы будете использовать в качестве texture с билинейной фильтрацией).
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackEnd`](../../docs/core_catalog/bindings/text.lm2#L2764):**
 
   ```lm2
-  text\font\stb\stbtt_PackEnd(spc := input_spc)
+  text\font\stb\stbtt_PackEnd(input_spc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -706,10 +706,10 @@
 
   Очищает context упаковки и освобождает всю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackFontRange`](../../docs/core_catalog/bindings/text.lm2#L2687):**
 
   ```lm2
-  text\font\stb\stbtt_PackFontRange(spc := input_spc; fontdata := input_fontdata; font_index := input_font_index; font_size := input_font_size; first_unicode_char_in_range := input_first_unicode_char_in_range; num_chars_in_range := input_num_chars_in_range; chardata_for_range := input_chardata_for_range)
+  text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,10 +720,10 @@
 
 - [`text\font\stbtt_PackFontRanges`](../../docs/core_catalog/bindings/text.lm2#L2664)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackFontRanges`](../../docs/core_catalog/bindings/text.lm2#L2664):**
 
   ```lm2
-  text\font\stb\stbtt_PackFontRanges(spc := input_spc; fontdata := input_fontdata; font_index := input_font_index; ranges := input_ranges; num_ranges := input_num_ranges)
+  text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -734,10 +734,10 @@
 
 - [`text\font\stbtt_PackFontRangesGatherRects`](../../docs/core_catalog/bindings/text.lm2#L2637)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackFontRangesGatherRects`](../../docs/core_catalog/bindings/text.lm2#L2637):**
 
   ```lm2
-  text\font\stb\stbtt_PackFontRangesGatherRects(spc := input_spc; info := input_info; ranges := input_ranges; num_ranges := input_num_ranges; rects := input_rects)
+  text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -748,10 +748,10 @@
 
 - [`text\font\stbtt_PackFontRangesPackRects`](../../docs/core_catalog/bindings/text.lm2#L2735)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackFontRangesPackRects`](../../docs/core_catalog/bindings/text.lm2#L2735):**
 
   ```lm2
-  text\font\stb\stbtt_PackFontRangesPackRects(spc := input_spc; rects := input_rects; num_rects := input_num_rects)
+  text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,10 +762,10 @@
 
 - [`text\font\stbtt_PackFontRangesRenderIntoRects`](../../docs/core_catalog/bindings/text.lm2#L2646)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackFontRangesRenderIntoRects`](../../docs/core_catalog/bindings/text.lm2#L2646):**
 
   ```lm2
-  text\font\stb\stbtt_PackFontRangesRenderIntoRects(spc := input_spc; info := input_info; ranges := input_ranges; num_ranges := input_num_ranges; rects := input_rects)
+  text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -778,10 +778,10 @@
 
   Создает растровые изображения символов из нескольких диапазонов символов, хранящихся в диапазонах. Обычно это создает более упакованное растровое изображение, чем несколько вызовов stbtt_PackFontRange. Обратите внимание, что вы можете вызывать это несколько раз в пределах одного PackBegin/PackEnd.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_PackSetOversampling`](../../docs/core_catalog/bindings/text.lm2#L2751):**
 
   ```lm2
-  text\font\stb\stbtt_PackSetOversampling(spc := input_spc; h_oversample := input_h_oversample; v_oversample := input_v_oversample)
+  text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,10 +794,10 @@
 
   растрировать фигуру с помощью квадратичного Безье в растровое изображение
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_Rasterize`](../../docs/core_catalog/bindings/text.lm2#L2605):**
 
   ```lm2
-  text\font\stb\stbtt_Rasterize(result := input_result; flatness_in_pixels := input_flatness_in_pixels; vertices := input_vertices; num_verts := input_num_verts; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; x_off := input_x_off; y_off := input_y_off; invert := input_invert; userdata := input_userdata)
+  text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,10 +818,10 @@
 
 - [`text\font\stbtt_CompareUTF8toUTF16_bigendian`](../../docs/core_catalog/bindings/text.lm2#L1600)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_CompareUTF8toUTF16_bigendian`](../../docs/core_catalog/bindings/text.lm2#L1600):**
 
   ```lm2
-  text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(s1 := input_s1; len1 := input_len1; s2 := input_s2; len2 := input_len2)
+  text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -834,10 +834,10 @@
 
   Эти function вычисляют дискретизированное field SDF для одного символа, подходящее для хранения в одноканальной texture, выборки с билинейной фильтрацией и тестирования на соответствие значению, превышающему некоторый порог, для создания масштабируемых шрифтов. info -- масштаб шрифта -- управляет размером результирующего растрового изображения SDF так же, как при создании обычного растрового глифа/кодовой точки -- символ для создания SDF для заполнения -- дополнительные "pixels" вокруг символа, которые заполняются расстоянием до символа (не 0), что позволяет использовать такие эффекты, как битовые контуры onedge_value -- значение 0-255  для проверки SDF для восстановления символа (т.е. изоконтура символа) pixel_dist_scale -- на какое значение должен увеличиться SDF при перемещении на один SDF "pixel"  от края (на 0..255 scale), если положительный, > onedge_value находится внутри; если отрицательное значение, < onedge_value находится внутри width,height -- выходная высота и ширина растрового изображения SDF (включая заполнение) xoff,yoff -- выходное начало символа, return value -- двумерный array byte 0..255, width*высота в размере
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_FindMatchingFont`](../../docs/core_catalog/bindings/text.lm2#L2494):**
 
   ```lm2
-  text\font\stb\stbtt_FindMatchingFont(fontdata := input_fontdata; name := input_name; flags := input_flags)
+  text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -850,10 +850,10 @@
 
   освобождает данные, выделенные выше
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_FindSVGDoc`](../../docs/core_catalog/bindings/text.lm2#L2004):**
 
   ```lm2
-  text\font\stb\stbtt_FindSVGDoc(info := input_info; gl := input_gl)
+  text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -866,10 +866,10 @@
 
   возвращает количество vertex и заполняет *vertices pointer на них, они выражены в координатах "unscaled"
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_FreeShape`](../../docs/core_catalog/bindings/text.lm2#L2328):**
 
   ```lm2
-  text\font\stb\stbtt_FreeShape(info := input_info; vertices := input_vertices)
+  text\font\stb\stbtt_FreeShape(input_info input_vertices)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -882,10 +882,10 @@
 
   аналогичен GetFontVMetrics, но возвращает значения "typographic" из таблицы OS/2  (специфично для файлов MS/Windows TTF).
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetFontBoundingBox`](../../docs/core_catalog/bindings/text.lm2#L2450):**
 
   ```lm2
-  text\font\stb\stbtt_GetFontBoundingBox(info := input_info; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+  text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -898,10 +898,10 @@
 
   возвращает string (которая может быть byte double с обратным порядком byte, например, для Юникода) и помещает длину в byte в *length.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetFontNameDefault`](../../docs/core_catalog/bindings/text.lm2#L2344):**
 
   ```lm2
-  text\font\stb\stbtt_GetFontNameDefault(font := input_font; output_buffer := input_output_buffer; output_buffer_len := input_output_buffer_len)
+  text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,10 +914,10 @@
 
   возвращает 1/0 , идентична ли первая string, интерпретируемая как utf8, второй string, интерпретируемой как utf16 с прямым порядком байтов... полезно для string из следующей функции
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetFontNameString`](../../docs/core_catalog/bindings/text.lm2#L2366):**
 
   ```lm2
-  text\font\stb\stbtt_GetFontNameString(font := input_font; length := input_length; platformID := input_platformID; encodingID := input_encodingID; languageID := input_languageID; nameID := input_nameID)
+  text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -930,10 +930,10 @@
 
   Эта function определит количество шрифтов в файле шрифтов. Файлы коллекции TrueType (.ttc) могут содержать несколько шрифтов, а файлы шрифтов TrueType (.ttf) содержат только один шрифт. Количество шрифтов можно использовать для индексации с помощью предыдущей function, где index находится в диапазоне от нуля до одного меньше, чем общее количество шрифтов. В случае возникновения ошибки возвращается -1.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetFontOffsetForIndex`](../../docs/core_catalog/bindings/text.lm2#L2510):**
 
   ```lm2
-  text\font\stb\stbtt_GetFontOffsetForIndex(data := input_data; index := input_index)
+  text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,10 +946,10 @@
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_GetNumberOfFonts`](../../docs/core_catalog/bindings/text.lm2#L1584):**
 
   ```lm2
-  text\font\stb\stbtt_GetNumberOfFonts(data := input_data)
+  text\font\stb\stbtt_GetNumberOfFonts(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -960,10 +960,10 @@
 
 - [`text\font\stbtt_InitFont`](../../docs/core_catalog/bindings/text.lm2#L2619)
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_InitFont`](../../docs/core_catalog/bindings/text.lm2#L2619):**
 
   ```lm2
-  text\font\stb\stbtt_InitFont(info := input_info; data := input_data; offset := input_offset)
+  text\font\stb\stbtt_InitFont(input_info input_data input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -976,10 +976,10 @@
 
   вычисляет коэффициент масштабирования для создания шрифта шириной 'pixels'. Ширина измеряется как расстояние от левого подшипника до правого подшипника.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_ScaleForMappingEmToPixels`](../../docs/core_catalog/bindings/text.lm2#L1809):**
 
   ```lm2
-  text\font\stb\stbtt_ScaleForMappingEmToPixels(info := input_info; pixels := input_pixels)
+  text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -992,10 +992,10 @@
 
   Если вы собираетесь выполнить несколько операций над одним и тем же символом и хотите ускорить процесс, вызовите эту function с символом, который собираетесь обрабатывать, а затем используйте function на основе глифов вместо function на основе кодовых точек. Возвращает 0, если код символа не определен в шрифте.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_ScaleForPixelHeight`](../../docs/core_catalog/bindings/text.lm2#L1818):**
 
   ```lm2
-  text\font\stb\stbtt_ScaleForPixelHeight(info := input_info; pixels := input_pixels)
+  text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1008,10 +1008,10 @@
 
   вычисляет коэффициент масштабирования для создания шрифта, высота "height" которого равна 'pixels'. Высота измеряется как расстояние от самого высокого верха до самого нижнего спускового устройства; другими словами, это эквивалентно вызову stbtt_GetFontVMetrics и вычислению: масштаб = пикселей / (подъем - спуск), поэтому, если вы предпочитаете измерять высоту только по подъему, используйте аналогичный расчет.
 
-  **Форма вызова:**
+  **Форма вызова [`stbtt_ScaleForPixelWidth`](../../docs/core_catalog/bindings/text.lm2#L1828):**
 
   ```lm2
-  text\font\stb\stbtt_ScaleForPixelWidth(info := input_info; pixels := input_pixels)
+  text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

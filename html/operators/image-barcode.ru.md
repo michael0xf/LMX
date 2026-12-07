@@ -40,10 +40,10 @@
 
   **Результат:** Инициализированная структура DmtxDecode
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L712):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeCreate(img := input_img; scale := input_scale)
+  image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,15 +54,15 @@
 
 - [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L607)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L607):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(dec := input_dec; totalBytes := input_totalBytes; headerBytes := input_headerBytes; style := input_style)
+  image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L580)
+  Источник: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L580) · [dmtx.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L580)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_237c9a7a3cd8cfe4).
 
@@ -72,10 +72,10 @@
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L455):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeSetProp(dec := input_dec; prop := input_prop; value := input_value)
+  image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -90,7 +90,7 @@
 
   **Результат:** Инициализированная структура DmtxEncode
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L979):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeCreate()
@@ -104,10 +104,10 @@
 
 - [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L637)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L637):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDataMatrix(enc := input_enc; n := input_n; s := input_s; bReaderProgramming := input_bReaderProgramming)
+  image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L653):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDataMosaic(enc := input_enc; n := input_n; s := input_s)
+  image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,10 +140,10 @@
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1055):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDestroy(enc := input_enc)
+  image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,10 +158,10 @@
 
   **Результат:** ценность
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L621):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeGetProp(enc := input_enc; prop := input_prop)
+  image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L669):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeSetProp(enc := input_enc; prop := input_prop; value := input_value)
+  image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -194,10 +194,10 @@
 
   **Результат:** XXX
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L332):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageCreate(pxl := input_pxl; width := input_width; height := input_height; pack := input_pack)
+  image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,10 +212,10 @@
 
   **Результат:** offset пикселей в byte
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L756):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetByteOffset(img := input_img; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,10 +226,10 @@
 
 - [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L726)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L726):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetChannel(img := input_img; channelStart := input_channelStart; bitsPerChannel := input_bitsPerChannel)
+  image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +240,10 @@
 
 - [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L792)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L792):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetPixelValue(img := input_img; x := input_x; y := input_y; channel := input_channel; value := input_value)
+  image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,10 +258,10 @@
 
   **Результат:** ширина изображения
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L741):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetProp(img := input_img; prop := input_prop; value := input_value)
+  image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@
 
   **Результат:** Адрес выделенной memory
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L174):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMessageCreate(sizeIdx := input_sizeIdx; symbolFormat := input_symbolFormat)
+  image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -294,10 +294,10 @@
 
   **Результат:** Инициализированная структура DmtxRegion
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1021):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionCreate(reg := input_reg)
+  image\barcode\libdmtx\dmtxRegionCreate(input_reg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,10 +325,10 @@
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1043):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeDestroy(dec := input_dec)
+  image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -343,10 +343,10 @@
 
   **Результат:** Масштабированное offset пикселей
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L470):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetCache(dec := input_dec; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,15 +357,15 @@
 
 - [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L503)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L503):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetPixelValue(dec := input_dec; x := input_x; y := input_y; channel := input_channel; value := input_value)
+  image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L576)
+  Источник: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L576) · [dmtx.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_68c8e11bf2195c81).
 
@@ -375,10 +375,10 @@
 
   **Результат:** ценность
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L439):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetProp(dec := input_dec; prop := input_prop)
+  image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,10 +393,10 @@
 
   **Результат:** Раскодированное сообщение
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L551):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeMatrixRegion(dec := input_dec; reg := input_reg; fix := input_fix)
+  image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,10 +411,10 @@
 
   **Результат:** Раскодированное сообщение
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L560):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeMosaicRegion(dec := input_dec; reg := input_reg; fix := input_fix)
+  image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,10 +429,10 @@
 
   **Результат:** Декодированное сообщение (pointer msg) или NULL в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L348):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodePopulatedArray(sizeIdx := input_sizeIdx; msg := input_msg; fix := input_fix)
+  image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,10 +447,10 @@
 
   **Результат:** Обнаруженный регион (если есть)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L485):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionScanPixel(dec := input_dec; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -477,10 +477,10 @@
 
   **Результат:** Значение атрибута
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L161):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx := input_sizeIdx; blockIdx := input_blockIdx)
+  image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -495,10 +495,10 @@
 
   **Результат:** Значение атрибута
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L135):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxGetSymbolAttribute(attribute := input_attribute; sizeIdx := input_sizeIdx)
+  image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -511,10 +511,10 @@
 
   dmtxsymbol.c
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L827):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxSymbolModuleStatus(mapping := input_mapping; sizeIdx := input_sizeIdx; row := input_row; col := input_col)
+  image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,10 +529,10 @@
 
   **Результат:** Значение sizeIdx
 
-  **Форма вызова:**
+  **Форма вызова [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L148):**
 
   ```lm2
-  image\barcode\libdmtx\getSizeIdxFromSymbolDimension(rows := input_rows; cols := input_cols)
+  image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,10 +559,10 @@
 
 - [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L883)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L883):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Add(vOut := input_vOut; v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,10 +575,10 @@
 
   dmtxvector2.c
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L917):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2AddTo(v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -589,10 +589,10 @@
 
 - [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L106)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L106):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Cross(v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -603,10 +603,10 @@
 
 - [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L112)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L112):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Dot(v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +617,10 @@
 
 - [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L121)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L121):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Mag(v := input_v)
+  image\barcode\libdmtx\dmtxVector2Mag(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,10 +631,10 @@
 
 - [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1031)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1031):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Norm(v := input_v)
+  image\barcode\libdmtx\dmtxVector2Norm(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,10 +645,10 @@
 
 - [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L904)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L904):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Scale(vOut := input_vOut; v := input_v; s := input_s)
+  image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,10 +659,10 @@
 
 - [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L935)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L935):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2ScaleBy(v := input_v; s := input_s)
+  image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,10 +673,10 @@
 
 - [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L890)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L890):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Sub(vOut := input_vOut; v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,10 +687,10 @@
 
 - [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L923)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L923):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2SubFrom(v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -712,7 +712,7 @@ Examples:
         c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
         return: double
         run:
-            return: image\barcode\dmtxVector2Mag(v := v)
+            return: image\barcode\dmtxVector2Mag(v)
 ```
 
 Нативные входы этого примера:
@@ -745,10 +745,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L42):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Copy(m0 := input_m0; m1 := input_m1)
+  image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -773,10 +773,10 @@ Examples:
   |    |     |     / |    |
   +----* +--+ / +----* (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L75):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Identity(m := input_m)
+  image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,10 +791,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L250):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewSide(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+  image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +809,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L260):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+  image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -841,10 +841,10 @@ Examples:
   |    |         \/ |    |
   +----+ +----+ (0,0)    (sz,0)                (0,0)    (sz,0)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L272):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewTop(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+  image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -859,10 +859,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L282):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+  image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,10 +877,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L64):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Multiply(mOut := input_mOut; m0 := input_m0; m1 := input_m1)
+  image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,10 +895,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L50):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3MultiplyBy(m0 := input_m0; m1 := input_m1)
+  image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -913,10 +913,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L82):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Print(m := input_m)
+  image\barcode\libdmtx\dmtxMatrix3Print(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,10 +938,10 @@ Examples:
   |    |      '-- |       ` /
   |    |        ___/ ` / a +----* `+ - - - - - - (0,0)     (1,0)                     (0,0)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L188):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Rotate(m := input_m; angle := input_angle)
+  image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,10 +967,10 @@ Examples:
   |    |      \ / |    |  |
   +----* ` +----+--* (0,0)     (1,0)                (0,0)            (sx,0)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L218):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Scale(m := input_m; sx := input_sx; sy := input_sy)
+  image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,10 +989,10 @@ Examples:
   м = | шх 0    0 |
   | 0    0    1 |
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L203):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Shear(m := input_m; shx := input_shx; shy := input_shy)
+  image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1018,10 @@ Examples:
   |    |      \ / |    |
   +----* ` +----+ (0,0)     (1,0)                (0,0)     (1,0)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L233):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Translate(m := input_m; tx := input_tx; ty := input_ty)
+  image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1036,10 +1036,10 @@ Examples:
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L951):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3VMultiply(vOut := input_vOut; vIn := input_vIn; m := input_m)
+  image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1054,10 +1054,10 @@ Examples:
 
   **Результат:** DmtxPass | DmtxFail
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L841):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(v := input_v; m := input_m)
+  image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1082,10 +1082,10 @@ Examples:
 
   **Результат:** Скорректированное время
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L296):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeAdd(t := input_t; msec := input_msec)
+  image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,10 +1100,10 @@ Examples:
 
   **Результат:** 1 (правда) | 0 (ложь)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L94):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeExceeded(timeout := input_timeout)
+  image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,7 +1116,7 @@ Examples:
 
   dmtxtime.c
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L969):**
 
   ```lm2
   image\barcode\libdmtx\dmtxTimeNow()
@@ -1145,10 +1145,10 @@ Examples:
 
   **Результат:** DmtxTrue | DmtxFalse
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L685):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageContainsFloat(img := input_img; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1163,10 +1163,10 @@ Examples:
 
   **Результат:** DmtxTrue | DmtxFalse
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L774):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageContainsInt(img := input_img; margin := input_margin; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1181,10 +1181,10 @@ Examples:
 
   **Результат:** DmtxFail | DmtxPass
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1067):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageDestroy(img := input_img)
+  image\barcode\libdmtx\dmtxImageDestroy(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1195,15 +1195,15 @@ Examples:
 
 - [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L810)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L810):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetPixelValue(img := input_img; x := input_x; y := input_y; channel := input_channel; value := input_value)
+  image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L603)
+  Источник: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L603) · [dmtx.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L603)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_d9b8083b7747732c).
 
@@ -1213,10 +1213,10 @@ Examples:
 
   **Результат:** ширина изображения
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L699):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetProp(img := input_img; prop := input_prop)
+  image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1240,10 +1240,10 @@ Examples:
 
   dmtxbytelist.c
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L425):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListBuild(storage := input_storage; capacity := input_capacity)
+  image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1254,10 +1254,10 @@ Examples:
 
 - [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1009)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1009):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListClear(list := input_list)
+  image\barcode\libdmtx\dmtxByteListClear(input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1268,10 +1268,10 @@ Examples:
 
 - [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L374)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L374):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListCopy(dst := input_dst; src := input_src; passFail := input_passFail)
+  image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1282,10 +1282,10 @@ Examples:
 
 - [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1001)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1001):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListHasCapacity(list := input_list)
+  image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1296,10 +1296,10 @@ Examples:
 
 - [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L389)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L389):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListInit(list := input_list; length := input_length; value := input_value; passFail := input_passFail)
+  image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1310,10 +1310,10 @@ Examples:
 
 - [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L401)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L401):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPop(list := input_list; passFail := input_passFail)
+  image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1324,10 +1324,10 @@ Examples:
 
 - [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L412)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L412):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPrint(list := input_list; prefix := input_prefix)
+  image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1338,10 +1338,10 @@ Examples:
 
 - [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L361)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L361):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPush(list := input_list; value := input_value; passFail := input_passFail)
+  image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1363,10 +1363,10 @@ Examples:
 
 - [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L308)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L308):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDistanceAlongRay2(r := input_r; q := input_q)
+  image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1377,10 +1377,10 @@ Examples:
 
 - [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L314)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L314):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDistanceFromRay2(r := input_r; q := input_q)
+  image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1391,10 +1391,10 @@ Examples:
 
 - [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L869)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L869):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxPointAlongRay2(point := input_point; r := input_r; t := input_t)
+  image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1405,10 +1405,10 @@ Examples:
 
 - [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L855)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L855):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRay2Intersect(point := input_point; p0 := input_p0; p1 := input_p1)
+  image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1434,10 +1434,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1091):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionDestroy(reg := input_reg)
+  image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1452,10 +1452,10 @@ Examples:
 
   **Результат:** Обнаруженный регион (если найден)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L591):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionFindNext(dec := input_dec; timeout := input_timeout)
+  image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1470,10 +1470,10 @@ Examples:
 
   **Результат:** Обнаруженный регион (если найден)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L577):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionFindNextDeterministic(dec := input_dec; constraint := input_constraint)
+  image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,10 +1484,10 @@ Examples:
 
 - [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L535)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L535):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionUpdateCorners(dec := input_dec; reg := input_reg; p00 := input_p00; p10 := input_p10; p11 := input_p11; p01 := input_p01)
+  image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1498,10 +1498,10 @@ Examples:
 
 - [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L515)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L515):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionUpdateXfrms(dec := input_dec; reg := input_reg)
+  image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1521,7 +1521,7 @@ Examples:
 
 - [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L960)
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L960):**
 
   ```lm2
   image\barcode\libdmtx\dmtxHasReaderProgramming()
@@ -1539,10 +1539,10 @@ Examples:
 
   **Результат:** void
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1079):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMessageDestroy(msg := input_msg)
+  image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,7 +1555,7 @@ Examples:
 
   Используйте #include, чтобы объединить отдельные исходные файлы .c в один объединенный файл во время предварительной обработки. Это позволяет организовать проект в файлах с одинаковой функциональностью, сохраняя при этом чистое namespace. В частности, внутренние function могут быть статическими без потери возможности доступа к ним "externally" из других исходных файлов в этом списке.
 
-  **Форма вызова:**
+  **Форма вызова [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L991):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVersion()

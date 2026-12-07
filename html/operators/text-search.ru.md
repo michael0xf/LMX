@@ -34,10 +34,10 @@
 
   **Результат:** pointer на скомпилированный шаблон или NULL, если компиляция не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L7885):**
 
   ```lm2
-  text\search\apr_util\strmatch_precompile(p := input_p; s := input_s; case_sensitive := input_case_sensitive)
+  text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -61,10 +61,10 @@
 
   **Результат:** pointer на первый instance шаблона в s или NULL, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strmatch`](../../docs/core_catalog/bindings/text.lm2#L7869):**
 
   ```lm2
-  text\search\apr_util\strmatch(pattern := input_pattern; s := input_s; slen := input_slen)
+  text\search\apr_util\strmatch(input_pattern input_s input_slen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,10 +79,10 @@
 
   **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-  **Форма вызова:**
+  **Форма вызова [`sa_search`](../../docs/core_catalog/bindings/text.lm2#L8014):**
 
   ```lm2
-  text\search\libdivsufsort\sa_search(T := input_T; Tsize := input_Tsize; P := input_P; Psize := input_Psize; SA := input_SA; SAsize := input_SAsize; left := input_left)
+  text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,10 +97,10 @@
 
   **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-  **Форма вызова:**
+  **Форма вызова [`sa_search64`](../../docs/core_catalog/bindings/text.lm2#L8090):**
 
   ```lm2
-  text\search\libdivsufsort\sa_search64(T := input_T; Tsize := input_Tsize; P := input_P; Psize := input_Psize; SA := input_SA; SAsize := input_SAsize; left := input_left)
+  text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,10 +115,10 @@
 
   **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-  **Форма вызова:**
+  **Форма вызова [`sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L7972):**
 
   ```lm2
-  text\search\libdivsufsort\sa_simplesearch(T := input_T; Tsize := input_Tsize; SA := input_SA; SAsize := input_SAsize; c := input_c; left := input_left)
+  text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
 
   **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-  **Форма вызова:**
+  **Форма вызова [`sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L7950):**
 
   ```lm2
-  text\search\libdivsufsort\sa_simplesearch64(T := input_T; Tsize := input_Tsize; SA := input_SA; SAsize := input_SAsize; c := input_c; left := input_left)
+  text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -164,7 +164,7 @@ Examples:
         @c.saidx_t: left
         return: c.saidx_t
         run:
-            return: text\search\sa_search(T := T; Tsize := Tsize; P := P; Psize := Psize; SA := SA; SAsize := SAsize; left := left)
+            return: text\search\sa_search(T Tsize P Psize SA SAsize left)
 ```
 
 Нативные входы этого примера:
@@ -211,10 +211,10 @@ Examples:
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`bw_transform`](../../docs/core_catalog/bindings/text.lm2#L8146):**
 
   ```lm2
-  text\search\libdivsufsort\bw_transform(T := input_T; U := input_U; SA := input_SA; n := input_n; idx := input_idx)
+  text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -229,10 +229,10 @@ Examples:
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8166):**
 
   ```lm2
-  text\search\libdivsufsort\bw_transform64(T := input_T; U := input_U; SA := input_SA; n := input_n; idx := input_idx)
+  text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -247,10 +247,10 @@ Examples:
 
   **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`divbwt`](../../docs/core_catalog/bindings/text.lm2#L8048):**
 
   ```lm2
-  text\search\libdivsufsort\divbwt(T := input_T; U := input_U; A := input_A; n := input_n)
+  text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,10 +265,10 @@ Examples:
 
   **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`divbwt64`](../../docs/core_catalog/bindings/text.lm2#L7928):**
 
   ```lm2
-  text\search\libdivsufsort\divbwt64(T := input_T; U := input_U; A := input_A; n := input_n)
+  text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,10 +283,10 @@ Examples:
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8030):**
 
   ```lm2
-  text\search\libdivsufsort\divsufsort(T := input_T; SA := input_SA; n := input_n)
+  text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,10 +301,10 @@ Examples:
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L8106):**
 
   ```lm2
-  text\search\libdivsufsort\divsufsort64(T := input_T; SA := input_SA; n := input_n)
+  text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -319,7 +319,7 @@ Examples:
 
   **Результат:** string номера версии.
 
-  **Форма вызова:**
+  **Форма вызова [`divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L8177):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort64_version()
@@ -337,7 +337,7 @@ Examples:
 
   **Результат:** string номера версии.
 
-  **Форма вызова:**
+  **Форма вызова [`divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L8184):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort_version()
@@ -355,10 +355,10 @@ Examples:
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L7910):**
 
   ```lm2
-  text\search\libdivsufsort\inverse_bw_transform(T := input_T; U := input_U; A := input_A; n := input_n; idx := input_idx)
+  text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -373,10 +373,10 @@ Examples:
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8126):**
 
   ```lm2
-  text\search\libdivsufsort\inverse_bw_transform64(T := input_T; U := input_U; A := input_A; n := input_n; idx := input_idx)
+  text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,10 +391,10 @@ Examples:
 
   **Результат:** 0, если ошибок не произошло.
 
-  **Форма вызова:**
+  **Форма вызова [`sufcheck`](../../docs/core_catalog/bindings/text.lm2#L7990):**
 
   ```lm2
-  text\search\libdivsufsort\sufcheck(T := input_T; SA := input_SA; n := input_n; verbose := input_verbose)
+  text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -409,10 +409,10 @@ Examples:
 
   **Результат:** 0, если ошибок не произошло.
 
-  **Форма вызова:**
+  **Форма вызова [`sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8066):**
 
   ```lm2
-  text\search\libdivsufsort\sufcheck64(T := input_T; SA := input_SA; n := input_n; verbose := input_verbose)
+  text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

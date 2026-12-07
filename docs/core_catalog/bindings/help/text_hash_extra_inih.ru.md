@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_a7d97347b980a1f3"></a>
 ## `ini_parse`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `handler` | `ini_handler` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse ( const char * filename , ini_handler handler , void * user )
@@ -29,10 +31,10 @@ INI_API int ini_parse ( const char * filename , ini_handler handler , void * use
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ini_parse`](../document.lm2#L21265):**
 
 ```lm2
-document\config\inih\ini_parse(filename := input_filename; handler := input_handler; user := input_user)
+document\config\inih\ini_parse(input_filename input_handler input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -45,11 +47,11 @@ document\config\inih\ini_parse(filename := input_filename; handler := input_hand
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `FILE *` | Параметр исходного C-объявления. |
-| `handler` | `ini_handler` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `file` | `@c.FILE` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
@@ -61,10 +63,10 @@ INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ini_parse_file`](../document.lm2#L21314):**
 
 ```lm2
-document\config\inih\ini_parse_file(file := input_file; handler := input_handler; user := input_user)
+document\config\inih\ini_parse_file(input_file input_handler input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,12 +79,12 @@ document\config\inih\ini_parse_file(file := input_file; handler := input_handler
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `ini_reader` | Параметр исходного C-объявления. |
-| `stream` | `void *` | Параметр исходного C-объявления. |
-| `handler` | `ini_handler` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `reader` | `c.ini_reader` | — |
+| `stream` | `@` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler handler , void * user )
@@ -94,10 +96,10 @@ INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler h
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ini_parse_stream`](../document.lm2#L21248):**
 
 ```lm2
-document\config\inih\ini_parse_stream(reader := input_reader; stream := input_stream; handler := input_handler; user := input_user)
+document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -110,11 +112,11 @@ document\config\inih\ini_parse_stream(reader := input_reader; stream := input_st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `handler` | `ini_handler` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `string` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse_string ( const char * string , ini_handler handler , void * user )
@@ -126,10 +128,10 @@ INI_API int ini_parse_string ( const char * string , ini_handler handler , void 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ini_parse_string`](../document.lm2#L21280):**
 
 ```lm2
-document\config\inih\ini_parse_string(string := input_string; handler := input_handler; user := input_user)
+document\config\inih\ini_parse_string(input_string input_handler input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -142,12 +144,12 @@ document\config\inih\ini_parse_string(string := input_string; handler := input_h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `handler` | `ini_handler` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `string` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
+| `length` | `size_t` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse_string_length ( const char * string , size_t length , ini_handler handler , void * user )
@@ -159,10 +161,10 @@ INI_API int ini_parse_string_length ( const char * string , size_t length , ini_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ini_parse_string_length`](../document.lm2#L21298):**
 
 ```lm2
-document\config\inih\ini_parse_string_length(string := input_string; length := input_length; handler := input_handler; user := input_user)
+document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -72,7 +72,7 @@ C99Help_media_jo_mpeg:
             int: height
             int: fps
             run:
-                video\jo_write_mpeg(fp := fp; rgbx := rgbx; width := width; height := height; fps := fps)
+                video\jo_write_mpeg(fp rgbx width height fps)
     ---
     Tests:
         []char: file "media_jo_mpeg.help.lm2"
@@ -123,17 +123,17 @@ C99Help_media_jo_mpeg:
                 int: input00_02 width
                 int: input00_03 height
                 int: input00_04 fps
-                C99Help_media_jo_mpeg\Examples\usage\run(fp := input00_00; rgbx := input00_01; width := input00_02; height := input00_03; fps := input00_04)
-                u32: observed0SequenceStartCode savedSequenceStartCode(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04)
+                C99Help_media_jo_mpeg\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
+                u32: observed0SequenceStartCode savedSequenceStartCode(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: observed0SequenceStartCode != (435)
                     return: 0
-                int: observed0HeaderWidth savedHeaderWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04)
+                int: observed0HeaderWidth savedHeaderWidth(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: observed0HeaderWidth != (16)
                     return: 0
-                int: observed0HeaderHeight savedHeaderHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04)
+                int: observed0HeaderHeight savedHeaderHeight(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: observed0HeaderHeight != (16)
                     return: 0
-                u8: observed0FrameRateByte savedFrameRateByte(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04)
+                u8: observed0FrameRateByte savedFrameRateByte(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: observed0FrameRateByte != (21)
                     return: 0
                 return: 1

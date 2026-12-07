@@ -12,7 +12,7 @@ L-BFGS минимизирует функцию нескольких переме
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34917) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
+| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34963) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
 
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума
@@ -25,16 +25,16 @@ L-BFGS минимизирует функцию нескольких переме
 | `param`, `ptr_fx` | Параметры остановки/поиска шага и место для итогового значения функции. |
 | `err` | Код завершения для получения текстового описания. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L34973)
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L35019)
 
   Запустите оптимизацию L-BFGS.
 
   **Результат:** int status code. Эта function возвращает ноль, если процесс минимизации завершается без ошибки. Ненулевое значение указывает на ошибку.
 
-  **Форма вызова:**
+  **Форма вызова [`lbfgs`](../../docs/core_catalog/bindings/math.lm2#L35019):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs(n := input_n; x := input_x; ptr_fx := input_ptr_fx; proc_evaluate := input_proc_evaluate; proc_progress := input_proc_progress; instance := input_instance; param := input_param)
+  math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -43,14 +43,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_3269b6dba5e31cab).
 
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L34993)
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L35039)
 
   Освободите array переменных.
 
-  **Форма вызова:**
+  **Форма вызова [`lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L35039):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_free(x := input_x)
+  math\optimize\liblbfgs\lbfgs_free(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -59,14 +59,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_1dc3cc24d811870c).
 
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34936)
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34982)
 
   Выделите array для переменных.
 
-  **Форма вызова:**
+  **Форма вызова [`lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L34982):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_malloc(n := input_n)
+  math\optimize\liblbfgs\lbfgs_malloc(input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,14 +75,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_8e3faacc08ad183c).
 
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L34983)
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L35029)
 
   Инициализируйте parameter L-BFGS значениями по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L35029):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_parameter_init(param := input_param)
+  math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,14 +91,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_e3835af35a545eca).
 
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34926)
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34972)
 
   Получите строковое описание кода возврата lbfgs().
 
-  **Форма вызова:**
+  **Форма вызова [`lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L34972):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_strerror(err := input_err)
+  math\optimize\liblbfgs\lbfgs_strerror(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,7 +126,7 @@ Examples:
         @c.lbfgs_parameter_t: param
         return: int
         run:
-            return: math\optimize\lbfgs(n := n; x := x; ptr_fx := ptr_fx; proc_evaluate := proc_evaluate; proc_progress := proc_progress; instance := instance; param := param)
+            return: math\optimize\lbfgs(n x ptr_fx proc_evaluate proc_progress instance param)
 ```
 
 Нативные входы этого примера:

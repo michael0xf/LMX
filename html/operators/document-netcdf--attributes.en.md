@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63547) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72604) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-attributes"></a>
 ## Attributes
@@ -26,7 +26,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `ip`, `value` | The buffer in which get_att reads attribute values; the function suffix selects the in-memory element type. |
 
-- [`document\netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L66614)
+- [`document\netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L66618)
 
   Read an attribute of any type.
 
@@ -66,11 +66,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L66618):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattget.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L73) · [netcdf.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec90447970c63479).
 
-- [`document\netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L66721)
+- [`document\netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L66725)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -82,10 +90,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L66725):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_double(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,7 +102,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d0bb6a1b91793fc7).
 
-- [`document\netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L66740)
+- [`document\netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L66744)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -106,10 +114,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L66744):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_float(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,7 +126,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3de94b188d5ef7d4).
 
-- [`document\netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L66780)
+- [`document\netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L66784)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -130,10 +138,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L66784):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_int(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -142,7 +150,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f0633a4ea3210327).
 
-- [`document\netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L66642)
+- [`document\netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L66646)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -154,10 +162,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L66646):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_long(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -166,7 +174,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec36786a402d453f).
 
-- [`document\netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L65867)
+- [`document\netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L65871)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -178,10 +186,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L65871):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_longlong(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,7 +198,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_53c73747f21528fb).
 
-- [`document\netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L66352)
+- [`document\netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L66356)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -202,10 +210,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L66356):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_schar(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,7 +222,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6328fb1c4aebce5b).
 
-- [`document\netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L66683)
+- [`document\netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L66687)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -226,10 +234,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L66687):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_short(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,7 +246,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a99313390cdc41d8).
 
-- [`document\netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L66800)
+- [`document\netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L66804)
 
   nc_get_att_string_example Example
 
@@ -301,11 +309,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L66804):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattget.c:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L627) · [netcdf.h:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9956775815528f87).
 
-- [`document\netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L66702)
+- [`document\netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L66706)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -347,11 +363,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L66706):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattget.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L150) · [netcdf.h:1150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8ef9a8dbf6087055).
 
-- [`document\netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66152)
+- [`document\netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66156)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -363,10 +387,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66156):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ubyte(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,7 +399,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e698beff0b16c2a8).
 
-- [`document\netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66163)
+- [`document\netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66167)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -387,10 +411,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66167):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_uchar(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,7 +423,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_febe2ac4a6da117b).
 
-- [`document\netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66091)
+- [`document\netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66095)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -411,10 +435,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66095):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_uint(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -423,7 +447,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8147d1a8226717e6).
 
-- [`document\netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66026)
+- [`document\netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66030)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -435,10 +459,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66030):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ulonglong(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,7 +471,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_34b7c3a634759ab0).
 
-- [`document\netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66110)
+- [`document\netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66114)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -459,10 +483,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape:**
+  **Call shape [`nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66114):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ushort(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,199 +495,199 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_70e5a6c455b0500a).
 
-- [`document\netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79301)
+- [`document\netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79305)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79305):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att(ncid := input_ncid; varid := input_varid; name := input_name; value := input_value)
+  document\netcdf\pnetcdf\ncmpi_get_att(input_ncid input_varid input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L995)
+  Source: [pnetcdf.h.in:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L995) · [pnetcdf.m4:1103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5bf26d665cbf8279).
 
-- [`document\netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79397)
+- [`document\netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79401)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79401):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_double(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_double(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1013)
+  Source: [pnetcdf.h.in:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1013) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d1b6bfac3c6537d5).
 
-- [`document\netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79413)
+- [`document\netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79417)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79417):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_float(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_float(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1010)
+  Source: [pnetcdf.h.in:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1010) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1740771b0e4394de).
 
-- [`document\netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79445)
+- [`document\netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79449)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79449):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_int(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_int(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1007)
+  Source: [pnetcdf.h.in:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1007) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea97b15686a91967).
 
-- [`document\netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79333)
+- [`document\netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79337)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79337):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_long(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_long(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1058)
+  Source: [pnetcdf.h.in:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1058) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_26ed0cbee9afa836).
 
-- [`document\netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L78942)
+- [`document\netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L78946)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L78946):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_longlong(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_longlong(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1016)
+  Source: [pnetcdf.h.in:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1016) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_80fd42f2678b8283).
 
-- [`document\netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L78815)
+- [`document\netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L78819)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L78819):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_schar(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_schar(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1001)
+  Source: [pnetcdf.h.in:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1001) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7dda4ae3200fccd4).
 
-- [`document\netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79365)
+- [`document\netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79369)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79369):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_short(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_short(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1004)
+  Source: [pnetcdf.h.in:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1004) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_055d6cd8d81dcf88).
 
-- [`document\netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79381)
+- [`document\netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79385)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79385):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_text(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_text(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L998)
+  Source: [pnetcdf.h.in:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L998) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_045b503b18f64a36).
 
-- [`document\netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78831)
+- [`document\netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78835)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78835):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ubyte(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_ubyte(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1049)
+  Source: [pnetcdf.h.in:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1049) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_875893ba4bb37c80).
 
-- [`document\netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78839)
+- [`document\netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78843)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78843):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_uchar(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_uchar(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1046)
+  Source: [pnetcdf.h.in:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1046) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4c898ce0862af804).
 
-- [`document\netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79111)
+- [`document\netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79115)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79115):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_uint(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_uint(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1055)
+  Source: [pnetcdf.h.in:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1055) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c4707be97a933ca1).
 
-- [`document\netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79035)
+- [`document\netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79039)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79039):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ulonglong(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_ulonglong(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1061)
+  Source: [pnetcdf.h.in:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1061) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2447f8c699d27391).
 
-- [`document\netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78875)
+- [`document\netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78879)
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78879):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ushort(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\pnetcdf\ncmpi_get_att_ushort(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1052)
+  Source: [pnetcdf.h.in:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1052) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ec080dca2424f02a).
 
@@ -676,16 +700,16 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `xtype`, `datatype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `len`, `op`, `value`, `nelems` | Source attribute values and their count. Text attributes use a char-element length; numeric attributes count elements of the selected type. |
 
-- [`document\netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L66420)
+- [`document\netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L66424)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L66424):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_put_att(ncid := input_ncid; varid := input_varid; name := input_name; datatype := input_datatype; len := input_len; value := input_value; arg7 := input_arg7)
+  document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,7 +718,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_959176b3a72a5430).
 
-- [`document\netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L66246)
+- [`document\netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L66250)
 
   Write an attribute of any type.
 
@@ -737,11 +761,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L66250):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattput.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L163) · [netcdf.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eebf060127c71c90).
 
-- [`document\netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L65933)
+- [`document\netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L65937)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -750,10 +782,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L65937):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_double(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,7 +794,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dfbd7069f7a99e8a).
 
-- [`document\netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L66006)
+- [`document\netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L66010)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -771,10 +803,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L66010):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_float(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -783,7 +815,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_66a0407552c51613).
 
-- [`document\netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L66269)
+- [`document\netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L66273)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -792,10 +824,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L66273):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_int(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -804,7 +836,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7ee46ba28cc7dcb6).
 
-- [`document\netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L66072)
+- [`document\netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L66076)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -813,10 +845,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L66076):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_long(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -825,7 +857,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_605c14f0ea21384e).
 
-- [`document\netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L66443)
+- [`document\netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L66447)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -834,10 +866,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L66447):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_longlong(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,7 +878,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_983b6ea09ddacccb).
 
-- [`document\netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L65983)
+- [`document\netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L65987)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -855,10 +887,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L65987):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_schar(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -867,7 +899,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_036eaa37e78da882).
 
-- [`document\netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L66375)
+- [`document\netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L66379)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -876,10 +908,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L66379):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_short(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -888,7 +920,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f20388807a49f1ee).
 
-- [`document\netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L66313)
+- [`document\netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L66317)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -897,10 +929,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L66317):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_string(ncid := input_ncid; varid := input_varid; name := input_name; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -909,7 +941,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_aa640125aac65fd6).
 
-- [`document\netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L66222)
+- [`document\netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L66226)
 
   Begin {put,get}_att
 
@@ -952,11 +984,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L66226):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattput.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L85) · [netcdf.h:1144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_090a6d7088166c4a).
 
-- [`document\netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66187)
+- [`document\netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66191)
 
   Begin Deprecated, same as functions with "_ubyte" replaced by "_uchar"
 
@@ -967,10 +1007,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66191):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ubyte(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,7 +1019,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7b5964304d38f6c4).
 
-- [`document\netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66200)
+- [`document\netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66204)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -988,10 +1028,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66204):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_uchar(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1000,7 +1040,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_329fa4ee191b3574).
 
-- [`document\netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66049)
+- [`document\netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66053)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1009,10 +1049,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66053):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_uint(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,7 +1061,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_87a553618a5233ab).
 
-- [`document\netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66133)
+- [`document\netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66137)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1030,10 +1070,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66137):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ulonglong(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1042,7 +1082,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6890c5a73bcbb01a).
 
-- [`document\netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66292)
+- [`document\netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66296)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1051,10 +1091,10 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape:**
+  **Call shape [`nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66296):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ushort(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,154 +1103,154 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0f56d712779c364d).
 
-- [`document\netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79209)
+- [`document\netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79213)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79213):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; nelems := input_nelems; value := input_value)
+  document\netcdf\pnetcdf\ncmpi_put_att(input_ncid input_varid input_name input_xtype input_nelems input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L963)
+  Source: [pnetcdf.h.in:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L963) · [pnetcdf.m4:1103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8ec9eb08aaecd495).
 
-- [`document\netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79055)
+- [`document\netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79059)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79059):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_double(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L987)
+  Source: [pnetcdf.h.in:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L987) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f0140ee0def37938).
 
-- [`document\netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L78962)
+- [`document\netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L78966)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L78966):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_float(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L983)
+  Source: [pnetcdf.h.in:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L983) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6dd9df466869fac7).
 
-- [`document\netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79000)
+- [`document\netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79004)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79004):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_int(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L979)
+  Source: [pnetcdf.h.in:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L979) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_caa623482c9e28f0).
 
-- [`document\netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L78895)
+- [`document\netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L78899)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L78899):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_long(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1038)
+  Source: [pnetcdf.h.in:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1038) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6cdf1a4bb1b2c804).
 
-- [`document\netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79169)
+- [`document\netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79173)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79173):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_longlong(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L991)
+  Source: [pnetcdf.h.in:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L991) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ede3eaa28a54b8e1).
 
-- [`document\netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79075)
+- [`document\netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79079)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79079):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_schar(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L971)
+  Source: [pnetcdf.h.in:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L971) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_218d8299d9b48f08).
 
-- [`document\netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79189)
+- [`document\netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79193)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79193):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_short(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L975)
+  Source: [pnetcdf.h.in:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L975) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3983461961fa37fd).
 
-- [`document\netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79129)
+- [`document\netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79133)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79133):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_text(ncid := input_ncid; varid := input_varid; name := input_name; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_text(input_ncid input_varid input_name input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L967)
+  Source: [pnetcdf.h.in:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L967) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0dff5c4a57943f4e).
 
-- [`document\netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78915)
+- [`document\netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78919)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78919):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ubyte(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1026)
+  Source: [pnetcdf.h.in:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1026) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ef8dfec9877f05f9).
 
-- [`document\netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78926)
+- [`document\netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78930)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78930):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_uchar(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,45 +1259,45 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_66a4a48c8069dba1).
 
-- [`document\netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79149)
+- [`document\netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79153)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79153):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_uint(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1034)
+  Source: [pnetcdf.h.in:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1034) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a8f51d4f55b153f7).
 
-- [`document\netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79095)
+- [`document\netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79099)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79099):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ulonglong(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1042)
+  Source: [pnetcdf.h.in:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1042) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cce02e20ad83951a).
 
-- [`document\netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78859)
+- [`document\netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78863)
 
-  **Call shape:**
+  **Call shape [`ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78863):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ushort(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\pnetcdf\ncmpi_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1030)
+  Source: [pnetcdf.h.in:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1030) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_02bd2e9a24e21ea7).
 
@@ -1270,16 +1310,16 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `xtypep`, `xtype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `xtypep`, `lenp`, `newname`, `attnum`, `idp`, `attrid`, `bufsize` | An attribute index/ID, type and length or a new name for renaming; bufsize bounds the buffer in generic interfaces that take it. |
 
-- [`document\netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L66495)
+- [`document\netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L66499)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L66499):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_del_att(ncid := input_ncid; varid := input_varid; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,16 +1328,16 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5e6c2d94647a7e11).
 
-- [`document\netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65885)
+- [`document\netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65889)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65889):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_rename_att(ncid := input_ncid; varid := input_varid; name := input_name; newname := input_newname)
+  document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,14 +1346,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4e6bf0e50a261b9a).
 
-- [`document\netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81794)
+- [`document\netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81798)
 
   Returns the metadata of an attribute of a given attribute ID, specified by it ID 'attrid' of a given variable, specified by its ID, 'varid'. The returned metadata includes the attribute's name, external netCDF data type, number of elements, and a pointer to its contents in the external format, i.e. in Big-Endian. Note users should not alter the contents pointed by arguments 'name' and 'value'.
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81798):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_attr(hid := input_hid; varid := input_varid; attrid := input_attrid; name := input_name; xtype := input_xtype; nelems := input_nelems; value := input_value)
+  document\netcdf\pnetcdf\cdl_hdr_inq_attr(input_hid input_varid input_attrid input_name input_xtype input_nelems input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1322,16 +1362,16 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1247483f74d200c0).
 
-- [`document\netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L66584)
+- [`document\netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L66588)
 
   Copy an attribute from one open file to another.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L66588):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_att(ncid_in := input_ncid_in; varid_in := input_varid_in; name := input_name; ncid_out := input_ncid_out; varid_out := input_varid_out)
+  document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1340,7 +1380,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_432dc4b2bdbb89f9).
 
-- [`document\netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L66523)
+- [`document\netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L66527)
 
   Delete an attribute.
 
@@ -1379,11 +1419,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L66527):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [datt.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/datt.c#L122) · [netcdf.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8b2d1b01827551b1).
 
-- [`document\netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L65960)
+- [`document\netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L65964)
 
   Begin _att
 
@@ -1423,11 +1471,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L65964):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattinq.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L17) · [netcdf.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_134d1bc1992ff74a).
 
-- [`document\netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L66762)
+- [`document\netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L66766)
 
   nc_inq_attid_example Example
 
@@ -1475,11 +1531,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L66766):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattinq.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L95) · [netcdf.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_df6952c08ae1e43c).
 
-- [`document\netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L66822)
+- [`document\netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L66826)
 
   nc_inq_attlen_example Example
 
@@ -1520,11 +1584,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L66826):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattinq.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L366) · [netcdf.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_063563c6093871fa).
 
-- [`document\netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L69715)
+- [`document\netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L69719)
 
   nc_inq_attname_example Example
 
@@ -1587,11 +1659,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L69719):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattinq.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L172) · [netcdf.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9f7f07c4ca4727eb).
 
-- [`document\netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L66664)
+- [`document\netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L66668)
 
   nc_inq_atttype_example Example
 
@@ -1624,11 +1704,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L66668):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattinq.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L309) · [netcdf.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d1e231228cbede5c).
 
-- [`document\netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65901)
+- [`document\netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65905)
 
   Rename an attribute.
 
@@ -1666,18 +1754,26 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65905):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [datt.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/datt.c#L56) · [netcdf.h:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dafab09c9d2a89fb).
 
-- [`document\netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L66594)
+- [`document\netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L66598)
 
   **Result:** 0 for success or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L66598):**
 
   ```lm2
-  document\netcdf\netcdf\ncattcopy(ncid_in := input_ncid_in; varid_in := input_varid_in; name := input_name; ncid_out := input_ncid_out; varid_out := input_varid_out)
+  document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1686,14 +1782,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8e9783c87486e1a2).
 
-- [`document\netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L66542)
+- [`document\netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L66546)
 
   **Result:** 1 for success or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncattdel`](../../docs/core_catalog/bindings/document.lm2#L66546):**
 
   ```lm2
-  document\netcdf\netcdf\ncattdel(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1702,14 +1798,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d2a5e2658d08006).
 
-- [`document\netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L66623)
+- [`document\netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L66627)
 
   **Result:** 1 for success or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncattget`](../../docs/core_catalog/bindings/document.lm2#L66627):**
 
   ```lm2
-  document\netcdf\netcdf\ncattget(ncid := input_ncid; varid := input_varid; name := input_name; ip := input_ip)
+  document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1718,15 +1814,15 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b57e992ea353a4f4).
 
-- [`document\netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L66333)
+- [`document\netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L66337)
 
   **Result:** 1 for success or -1 for failure. (That's a delightful
   artifact of a by-gone era of C programming, isn't it?)
 
-  **Call shape:**
+  **Call shape [`ncattinq`](../../docs/core_catalog/bindings/document.lm2#L66337):**
 
   ```lm2
-  document\netcdf\netcdf\ncattinq(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep; lenp := input_lenp)
+  document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1735,14 +1831,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_39f60bce86f569df).
 
-- [`document\netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L69724)
+- [`document\netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L69728)
 
   **Result:** attnum for success or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncattname`](../../docs/core_catalog/bindings/document.lm2#L69728):**
 
   ```lm2
-  document\netcdf\netcdf\ncattname(ncid := input_ncid; varid := input_varid; attnum := input_attnum; name := input_name)
+  document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,14 +1847,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7197bf271aee6b6a).
 
-- [`document\netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L66396)
+- [`document\netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L66400)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncattput`](../../docs/core_catalog/bindings/document.lm2#L66400):**
 
   ```lm2
-  document\netcdf\netcdf\ncattput(ncid := input_ncid; varid := input_varid; name := input_name; xtype := input_xtype; len := input_len; op := input_op)
+  document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1767,14 +1863,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_33cbc6002fe23da1).
 
-- [`document\netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L65910)
+- [`document\netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L65914)
 
   **Result:** 1 for success or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncattrename`](../../docs/core_catalog/bindings/document.lm2#L65914):**
 
   ```lm2
-  document\netcdf\netcdf\ncattrename(ncid := input_ncid; varid := input_varid; name := input_name; newname := input_newname)
+  document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,28 +1879,28 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2aabf8533281692c).
 
-- [`document\netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L72780)
+- [`document\netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L72784)
 
-  **Call shape:**
+  **Call shape [`ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L72784):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_buffer_attach(ncid := input_ncid; bufsize := input_bufsize)
+  document\netcdf\pnetcdf\ncmpi_buffer_attach(input_ncid input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:2359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2359)
+  Source: [pnetcdf.h.in:2359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2359) · [ncmpio_bput.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/drivers/ncmpio/ncmpio_bput.c#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d44df06b0844984f).
 
-- [`document\netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79285)
+- [`document\netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79289)
 
   This is a collective subroutine. ncid_out must be in define mode. If varid_in's attribute name has already existed in varid_out, it means to overwrite the attribute in varid_out. In this case, if the space used by varid_in's attribute is larger than varid_out's, then this API must be called when the file is in define mode.
 
-  **Call shape:**
+  **Call shape [`ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79289):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_copy_att(ncid_in := input_ncid_in; varid_in := input_varid_in; name := input_name; ncid_out := input_ncid_out; varid_out := input_varid_out)
+  document\netcdf\pnetcdf\ncmpi_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,14 +1909,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4dc5cedf13904416).
 
-- [`document\netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79237)
+- [`document\netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79241)
 
   This is a collective subroutine. This API must be called in define mode.
 
-  **Call shape:**
+  **Call shape [`ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79241):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_del_att(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\pnetcdf\ncmpi_del_att(input_ncid input_varid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,14 +1925,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c4182c5ff9cd4987).
 
-- [`document\netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79019)
+- [`document\netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79023)
 
   Begin _att
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79023):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_att(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep; lenp := input_lenp)
+  document\netcdf\pnetcdf\ncmpi_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1845,14 +1941,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bf81029f20c0b446).
 
-- [`document\netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79430)
+- [`document\netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79434)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79434):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attid(ncid := input_ncid; varid := input_varid; name := input_name; idp := input_idp)
+  document\netcdf\pnetcdf\ncmpi_inq_attid(input_ncid input_varid input_name input_idp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,56 +1957,56 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5b393f524c68bdf7).
 
-- [`document\netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79317)
+- [`document\netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79321)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79321):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attlen(ncid := input_ncid; varid := input_varid; name := input_name; lenp := input_lenp)
+  document\netcdf\pnetcdf\ncmpi_inq_attlen(input_ncid input_varid input_name input_lenp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L947)
+  Source: [pnetcdf.h.in:947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L947) · [attribute.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/attribute.c#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9c1ea272f2a3f1ec).
 
-- [`document\netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81768)
+- [`document\netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81772)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81772):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attname(ncid := input_ncid; varid := input_varid; attnum := input_attnum; name := input_name)
+  document\netcdf\pnetcdf\ncmpi_inq_attname(input_ncid input_varid input_attnum input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L950)
+  Source: [pnetcdf.h.in:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L950) · [attribute.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/attribute.c#L97)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_597e9806f1e1c288).
 
-- [`document\netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79349)
+- [`document\netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79353)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79353):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_atttype(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep)
+  document\netcdf\pnetcdf\ncmpi_inq_atttype(input_ncid input_varid input_name input_xtypep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L944)
+  Source: [pnetcdf.h.in:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L944) · [pnetcdf.m4:1103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4d005fc3566de7cf).
 
-- [`document\netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L78980)
+- [`document\netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L78984)
 
   This is a collective subroutine. If the new name is longer than the old name, this API must be called in define mode.
 
-  **Call shape:**
+  **Call shape [`ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L78984):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_rename_att(ncid := input_ncid; varid := input_varid; name := input_name; newname := input_newname)
+  document\netcdf\pnetcdf\ncmpi_rename_att(input_ncid input_varid input_name input_newname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

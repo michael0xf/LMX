@@ -63,10 +63,10 @@ HighestBitExample:
 
   Заполняет генератор псевдослучайных чисел.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_srand`](../../docs/core_catalog/bindings/random.lm2#L2822):**
 
   ```lm2
-  random\sdl\srand(seed := input_seed)
+  random\sdl\srand(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,10 +79,10 @@ HighestBitExample:
 
   Генерируется из многочисленных источников для создания приличного псевдослучайного начального числа.
 
-  **Форма вызова:**
+  **Форма вызова [`gb_random_init`](../../docs/core_catalog/bindings/random.lm2#L307):**
 
   ```lm2
-  random\gb\random_init(r := input_r)
+  random\gb\random_init(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,10 +93,10 @@ HighestBitExample:
 
 - [`random\lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L216)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L216):**
 
   ```lm2
-  random\ea_libc\lmx_ea_srand(seed := input_seed)
+  random\ea_libc\lmx_ea_srand(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,10 +109,10 @@ HighestBitExample:
 
   Семена перед первым использованием; SplitMix64 расширяет любое начальное значение 64 до допустимого состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3142):**
 
   ```lm2
-  random\xoshiro\lmx_rng_seed(rng := input_rng; seed := input_seed)
+  random\xoshiro\lmx_rng_seed(input_rng input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,10 +123,10 @@ HighestBitExample:
 
 - [`random\pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L1393)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L1393):**
 
   ```lm2
-  random\pcg_c\pcg32_srandom(seed := input_seed; seq := input_seq)
+  random\pcg_c\pcg32_srandom(input_seed input_seq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,10 +137,10 @@ HighestBitExample:
 
 - [`random\pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1210)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1210):**
 
   ```lm2
-  random\pcg_c\pcg64_srandom(seed := input_seed; seq := input_seq)
+  random\pcg_c\pcg64_srandom(input_seed input_seq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,10 +151,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1538)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1538):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,10 +165,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1678)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1678):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1860)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1860):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -193,10 +193,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2012)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2012):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,10 +207,10 @@ HighestBitExample:
 
 - [`random\pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2068)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2068):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -221,10 +221,10 @@ HighestBitExample:
 
 - [`random\pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1544)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1544):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -235,10 +235,10 @@ HighestBitExample:
 
 - [`random\pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1684)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1684):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +249,10 @@ HighestBitExample:
 
 - [`random\pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1866)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1866):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +263,10 @@ HighestBitExample:
 
 - [`random\pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2018)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2018):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +279,10 @@ HighestBitExample:
 
   function для заполнения состояния RNG, по одной версии для каждого размера и каждого стиля. В отличие от пошаговых function, эти function могут и должны вызывать обычные пользователи.
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2076):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,10 +293,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2153)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2153):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +307,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2166)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2166):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,10 +321,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2271)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2271):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,10 +335,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2342)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2342):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,10 +349,10 @@ HighestBitExample:
 
 - [`random\pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2377)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2377):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_srandom_r(rng := input_rng; initstate := input_initstate; initseq := input_initseq)
+  random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,10 +363,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1550)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1550):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +377,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1690)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1690):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,10 +391,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1872)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1872):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +405,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2024)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2024):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +419,10 @@ HighestBitExample:
 
 - [`random\pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2082)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L2082):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_srandom_r(rng := input_rng; initstate := input_initstate)
+  random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +450,10 @@ HighestBitExample:
 
   **Результат:** случайное значение в диапазоне [0 .. n-1].
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_rand`](../../docs/core_catalog/bindings/random.lm2#L2812):**
 
   ```lm2
-  random\sdl\rand(n := input_n)
+  random\sdl\rand(input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,7 +468,7 @@ HighestBitExample:
 
   **Результат:** случайное значение в диапазоне [0-SDL_MAX_UINT32].
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_rand_bits`](../../docs/core_catalog/bindings/random.lm2#L2847):**
 
   ```lm2
   random\sdl\rand_bits()
@@ -486,10 +486,10 @@ HighestBitExample:
 
   **Результат:** случайное значение в диапазоне [0-SDL_MAX_UINT32].
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L2869):**
 
   ```lm2
-  random\sdl\rand_bits_r(state := input_state)
+  random\sdl\rand_bits_r(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,10 +504,10 @@ HighestBitExample:
 
   **Результат:** случайное значение в диапазоне [0 .. n-1].
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_rand_r`](../../docs/core_catalog/bindings/random.lm2#L2836):**
 
   ```lm2
-  random\sdl\rand_r(state := input_state; n := input_n)
+  random\sdl\rand_r(input_state input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,10 +520,10 @@ HighestBitExample:
 
   Отформатируйте UUID в string, следуя стандартному format.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_uuid_format`](../../docs/core_catalog/bindings/random.lm2#L171):**
 
   ```lm2
-  random\apr_util\uuid_format(buffer := input_buffer; uuid := input_uuid)
+  random\apr_util\uuid_format(input_buffer input_uuid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +536,10 @@ HighestBitExample:
 
   Создайте и верните (новый) UUID.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_uuid_get`](../../docs/core_catalog/bindings/random.lm2#L181):**
 
   ```lm2
-  random\apr_util\uuid_get(uuid := input_uuid)
+  random\apr_util\uuid_get(input_uuid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,10 +552,10 @@ HighestBitExample:
 
   Разобрать string стандартного format в UUID.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L158):**
 
   ```lm2
-  random\apr_util\uuid_parse(uuid := input_uuid; uuid_str := input_uuid_str)
+  random\apr_util\uuid_parse(input_uuid input_uuid_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,10 +566,10 @@ HighestBitExample:
 
 - [`random\random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L275)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L275):**
 
   ```lm2
-  random\gb\random_gen_isize(r := input_r)
+  random\gb\random_gen_isize(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -580,10 +580,10 @@ HighestBitExample:
 
 - [`random\random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L284)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L284):**
 
   ```lm2
-  random\gb\random_gen_u32(r := input_r)
+  random\gb\random_gen_u32(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,10 +594,10 @@ HighestBitExample:
 
 - [`random\random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L289)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L289):**
 
   ```lm2
-  random\gb\random_gen_u32_unique(r := input_r)
+  random\gb\random_gen_u32_unique(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -608,10 +608,10 @@ HighestBitExample:
 
 - [`random\random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L298)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L298):**
 
   ```lm2
-  random\gb\random_gen_u64(r := input_r)
+  random\gb\random_gen_u64(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,7 +622,7 @@ HighestBitExample:
 
 - [`random\lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L207)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L207):**
 
   ```lm2
   random\ea_libc\lmx_ea_rand()
@@ -636,10 +636,10 @@ HighestBitExample:
 
 - [`random\lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L198)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L198):**
 
   ```lm2
-  random\ea_libc\lmx_ea_rand_r(state := input_state)
+  random\ea_libc\lmx_ea_rand_r(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,10 +650,10 @@ HighestBitExample:
 
 - [`random\lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3165)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3165):**
 
   ```lm2
-  random\xoshiro\lmx_rng_next(rng := input_rng)
+  random\xoshiro\lmx_rng_next(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -675,7 +675,7 @@ Examples:
         @c.lmx_rng: rng
         return: c.uint64_t
         run:
-            return: random\lmx_rng_next(rng := rng)
+            return: random\lmx_rng_next(rng)
 ```
 
 Нативные входы этого примера:
@@ -701,7 +701,7 @@ Examples:
 
 - [`random\pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L2447)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L2447):**
 
   ```lm2
   random\pcg_c\pcg32_random()
@@ -715,7 +715,7 @@ Examples:
 
 - [`random\pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L2455)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L2455):**
 
   ```lm2
   random\pcg_c\pcg64_random()
@@ -734,10 +734,10 @@ Examples:
 
 - [`random\pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L624)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L624):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -748,10 +748,10 @@ Examples:
 
 - [`random\pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L629)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L629):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,10 +762,10 @@ Examples:
 
 - [`random\pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L634)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L634):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,10 +776,10 @@ Examples:
 
 - [`random\pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L639)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L639):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,10 +790,10 @@ Examples:
 
 - [`random\pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L721)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L721):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -804,10 +804,10 @@ Examples:
 
 - [`random\pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L726)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L726):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,10 +818,10 @@ Examples:
 
 - [`random\pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L731)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L731):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -832,10 +832,10 @@ Examples:
 
 - [`random\pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L792)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L792):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -846,10 +846,10 @@ Examples:
 
 - [`random\pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L797)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L797):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -860,10 +860,10 @@ Examples:
 
 - [`random\pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L802)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L802):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,10 +874,10 @@ Examples:
 
 - [`random\pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L874)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L874):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,10 +888,10 @@ Examples:
 
 - [`random\pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L879)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L879):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -902,10 +902,10 @@ Examples:
 
 - [`random\pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L884)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L884):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -916,10 +916,10 @@ Examples:
 
 - [`random\pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L889)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L889):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -935,10 +935,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L644)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L644):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,10 +949,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L600)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L600):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,10 +963,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L649)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L649):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -977,10 +977,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L654)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L654):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -991,10 +991,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L659)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L659):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,10 +1005,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L605)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L605):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1021,10 +1021,10 @@ Examples:
 
   function генерации для RXS M
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L737):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1035,10 +1035,10 @@ Examples:
 
 - [`random\pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L707)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L707):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,10 +1051,10 @@ Examples:
 
   function генерации для XSH RR
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L743):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,10 +1067,10 @@ Examples:
 
   function генерации для XSH RS
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L749):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1081,10 +1081,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L807)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L807):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,10 +1095,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L841)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L841):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1109,10 +1109,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L812)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L812):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1123,10 +1123,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L817)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L817):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1137,10 +1137,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L894)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L894):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1151,10 +1151,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L939)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L939):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1165,10 +1165,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L899)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L899):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1179,10 +1179,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L904)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L904):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1195,10 +1195,10 @@ Examples:
 
   function генерации для XSL RR ( определены только для type "large")
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L910):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1211,10 +1211,10 @@ Examples:
 
   function генерации для XSL RR RR ( определены только для type "large")
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L945):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1227,10 +1227,10 @@ Examples:
 
   function генерации для RXS M XS (нет версий MCG, поскольку они не имеют смысла, если вы хотите использовать все состояние)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L985):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,10 +1246,10 @@ Examples:
 
 - [`random\pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1029)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1029):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1260,10 +1260,10 @@ Examples:
 
 - [`random\pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1015)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1015):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,10 +1274,10 @@ Examples:
 
 - [`random\pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1034)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1034):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1288,10 +1288,10 @@ Examples:
 
 - [`random\pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1039)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1039):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1302,10 +1302,10 @@ Examples:
 
 - [`random\pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1044)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1044):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,10 +1316,10 @@ Examples:
 
 - [`random\pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1020)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1020):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1330,10 +1330,10 @@ Examples:
 
 - [`random\pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1071)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1071):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1344,10 +1344,10 @@ Examples:
 
 - [`random\pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1062)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1062):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1358,10 +1358,10 @@ Examples:
 
 - [`random\pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1076)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1076):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1372,10 +1372,10 @@ Examples:
 
 - [`random\pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1081)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1081):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1386,10 +1386,10 @@ Examples:
 
 - [`random\pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1099)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1099):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1400,10 +1400,10 @@ Examples:
 
 - [`random\pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1118)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1118):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1414,10 +1414,10 @@ Examples:
 
 - [`random\pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1104)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1104):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1428,10 +1428,10 @@ Examples:
 
 - [`random\pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1109)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1109):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1442,10 +1442,10 @@ Examples:
 
 - [`random\pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1136)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1136):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1456,10 +1456,10 @@ Examples:
 
 - [`random\pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1160)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1160):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1470,10 +1470,10 @@ Examples:
 
 - [`random\pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1141)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1141):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,10 +1484,10 @@ Examples:
 
 - [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1146)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1146):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1498,10 +1498,10 @@ Examples:
 
 - [`random\pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1151)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L1151):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1512,10 +1512,10 @@ Examples:
 
 - [`random\pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1165)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1165):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1526,10 +1526,10 @@ Examples:
 
 - [`random\pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1183)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1183):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1545,10 +1545,10 @@ Examples:
 
 - [`random\pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L664)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L664):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1559,10 +1559,10 @@ Examples:
 
 - [`random\pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L610)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L610):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1573,10 +1573,10 @@ Examples:
 
 - [`random\pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L669)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L669):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1587,10 +1587,10 @@ Examples:
 
 - [`random\pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L674)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L674):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1601,10 +1601,10 @@ Examples:
 
 - [`random\pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L679)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L679):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1615,10 +1615,10 @@ Examples:
 
 - [`random\pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L615)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L615):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1629,10 +1629,10 @@ Examples:
 
 - [`random\pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L754)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L754):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1643,10 +1643,10 @@ Examples:
 
 - [`random\pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L712)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L712):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1657,10 +1657,10 @@ Examples:
 
 - [`random\pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L759)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L759):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1671,10 +1671,10 @@ Examples:
 
 - [`random\pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L764)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L764):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1685,10 +1685,10 @@ Examples:
 
 - [`random\pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L822)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L822):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1699,10 +1699,10 @@ Examples:
 
 - [`random\pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L846)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L846):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1713,10 +1713,10 @@ Examples:
 
 - [`random\pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L827)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L827):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1727,10 +1727,10 @@ Examples:
 
 - [`random\pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L832)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L832):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1741,10 +1741,10 @@ Examples:
 
 - [`random\pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L915)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L915):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1755,10 +1755,10 @@ Examples:
 
 - [`random\pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L950)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L950):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1769,10 +1769,10 @@ Examples:
 
 - [`random\pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L920)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L920):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1783,10 +1783,10 @@ Examples:
 
 - [`random\pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L925)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L925):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1797,10 @@ Examples:
 
 - [`random\pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L930)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L930):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1811,10 @@ Examples:
 
 - [`random\pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L955)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L955):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1843,7 +1843,7 @@ Examples:
 
   **Результат:** случайное значение в диапазоне [0.0, 1.0).
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_randf`](../../docs/core_catalog/bindings/random.lm2#L2857):**
 
   ```lm2
   random\sdl\randf()
@@ -1861,10 +1861,10 @@ Examples:
 
   **Результат:** случайное значение в диапазоне [0.0, 1.0).
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_randf_r`](../../docs/core_catalog/bindings/random.lm2#L2880):**
 
   ```lm2
-  random\sdl\randf_r(state := input_state)
+  random\sdl\randf_r(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,10 +1877,10 @@ Examples:
 
   Включено по умолчанию в полной математической цели. При этом используются текущие разрешающие реализации, выбранные вместо GPL Cubature.
 
-  **Форма вызова:**
+  **Форма вызова [`c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3176):**
 
   ```lm2
-  random\xoshiro\c99_gsl_rng_uniform(rng := input_rng)
+  random\xoshiro\c99_gsl_rng_uniform(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1891,10 +1891,10 @@ Examples:
 
 - [`random\random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L237)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L237):**
 
   ```lm2
-  random\gb\random_range_f64(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+  random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1905,10 +1905,10 @@ Examples:
 
 - [`random\random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L251)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L251):**
 
   ```lm2
-  random\gb\random_range_i64(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+  random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1919,10 +1919,10 @@ Examples:
 
 - [`random\random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L265)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L265):**
 
   ```lm2
-  random\gb\random_range_isize(r := input_r; lower_inc := input_lower_inc; higher_inc := input_higher_inc)
+  random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1935,10 +1935,10 @@ Examples:
 
   Равномерный двоичный double в [0, 1),  с использованием старших bit 53.
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3182):**
 
   ```lm2
-  random\xoshiro\lmx_rng_uniform(rng := input_rng)
+  random\xoshiro\lmx_rng_uniform(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1954,10 +1954,10 @@ Examples:
 
 - [`random\pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1321)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1321):**
 
   ```lm2
-  random\pcg_c\pcg32_boundedrand(bound := input_bound)
+  random\pcg_c\pcg32_boundedrand(input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1968,10 +1968,10 @@ Examples:
 
 - [`random\pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1375)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L1375):**
 
   ```lm2
-  random\pcg_c\pcg64_boundedrand(bound := input_bound)
+  random\pcg_c\pcg64_boundedrand(input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1990,10 +1990,10 @@ Examples:
 
 - [`random\pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1562)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1562):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2004,10 +2004,10 @@ Examples:
 
 - [`random\pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1568)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1568):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2018,10 +2018,10 @@ Examples:
 
 - [`random\pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1574)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1574):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2032,10 +2032,10 @@ Examples:
 
 - [`random\pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2046,10 +2046,10 @@ Examples:
 
 - [`random\pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1702)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1702):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2060,10 +2060,10 @@ Examples:
 
 - [`random\pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1708)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1708):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2074,10 +2074,10 @@ Examples:
 
 - [`random\pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1714)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1714):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2088,10 +2088,10 @@ Examples:
 
 - [`random\pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1762)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1762):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2102,10 +2102,10 @@ Examples:
 
 - [`random\pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1768)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1768):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2116,10 +2116,10 @@ Examples:
 
 - [`random\pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1774)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1774):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2130,10 +2130,10 @@ Examples:
 
 - [`random\pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1884)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1884):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2144,10 +2144,10 @@ Examples:
 
 - [`random\pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1890)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1890):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2158,10 +2158,10 @@ Examples:
 
 - [`random\pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1896)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1896):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2172,10 +2172,10 @@ Examples:
 
 - [`random\pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1902)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1902):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2194,10 +2194,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2208,10 +2208,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1488)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1488):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2222,10 +2222,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2236,10 +2236,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2250,10 +2250,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1604)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1604):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2264,10 +2264,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1494)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1494):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2278,10 +2278,10 @@ Examples:
 
 - [`random\pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1720)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1720):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2292,10 +2292,10 @@ Examples:
 
 - [`random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1640)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1640):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2306,10 +2306,10 @@ Examples:
 
 - [`random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1726)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1726):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2320,10 +2320,10 @@ Examples:
 
 - [`random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1732)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1732):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2334,10 +2334,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1780)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1780):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2348,10 +2348,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1822)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1822):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2362,10 +2362,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1786)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1786):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2376,10 +2376,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1792)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1792):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2390,10 +2390,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1908)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1908):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2404,10 +2404,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1962)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1962):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2418,10 +2418,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1914)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1914):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2432,10 +2432,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1920)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1920):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2446,10 +2446,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1926)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1926):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2460,10 +2460,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1968)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1968):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2474,10 +2474,10 @@ Examples:
 
 - [`random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2036)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2036):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2496,10 +2496,10 @@ Examples:
 
 - [`random\pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2122)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2122):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2510,10 +2510,10 @@ Examples:
 
 - [`random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2094)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2094):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2524,10 +2524,10 @@ Examples:
 
 - [`random\pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2128)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2128):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2538,10 +2538,10 @@ Examples:
 
 - [`random\pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2134)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2134):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2552,10 +2552,10 @@ Examples:
 
 - [`random\pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2140)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2140):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2566,10 +2566,10 @@ Examples:
 
 - [`random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2100)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2100):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2580,10 +2580,10 @@ Examples:
 
 - [`random\pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2200)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2200):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2594,10 +2594,10 @@ Examples:
 
 - [`random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2178)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2178):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2608,10 +2608,10 @@ Examples:
 
 - [`random\pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2206)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2206):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2622,10 +2622,10 @@ Examples:
 
 - [`random\pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2212)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2212):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2636,10 +2636,10 @@ Examples:
 
 - [`random\pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2224)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2224):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2650,10 +2650,10 @@ Examples:
 
 - [`random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2248)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2248):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2664,10 +2664,10 @@ Examples:
 
 - [`random\pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2230)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2230):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2678,10 +2678,10 @@ Examples:
 
 - [`random\pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2236)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2236):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2692,10 +2692,10 @@ Examples:
 
 - [`random\pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2283)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2283):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2706,10 +2706,10 @@ Examples:
 
 - [`random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2313)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2313):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2720,10 +2720,10 @@ Examples:
 
 - [`random\pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2289)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2289):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2734,10 +2734,10 @@ Examples:
 
 - [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2295)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2295):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2748,10 +2748,10 @@ Examples:
 
 - [`random\pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2301)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2301):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2762,10 +2762,10 @@ Examples:
 
 - [`random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2319)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2319):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2776,10 +2776,10 @@ Examples:
 
 - [`random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2354)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L2354):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2798,10 +2798,10 @@ Examples:
 
 - [`random\pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2812,10 +2812,10 @@ Examples:
 
 - [`random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1500)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1500):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2826,10 +2826,10 @@ Examples:
 
 - [`random\pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2840,10 +2840,10 @@ Examples:
 
 - [`random\pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1622)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1622):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2854,10 +2854,10 @@ Examples:
 
 - [`random\pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1628)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1628):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2868,10 +2868,10 @@ Examples:
 
 - [`random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1506)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1506):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2882,10 +2882,10 @@ Examples:
 
 - [`random\pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1738)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1738):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2896,10 +2896,10 @@ Examples:
 
 - [`random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1646)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1646):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2910,10 +2910,10 @@ Examples:
 
 - [`random\pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1744)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1744):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2924,10 +2924,10 @@ Examples:
 
 - [`random\pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1750)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1750):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2938,10 +2938,10 @@ Examples:
 
 - [`random\pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1798)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1798):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2952,10 +2952,10 @@ Examples:
 
 - [`random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1828)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1828):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2966,10 +2966,10 @@ Examples:
 
 - [`random\pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1804)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1804):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2980,10 +2980,10 @@ Examples:
 
 - [`random\pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1810)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1810):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2994,10 +2994,10 @@ Examples:
 
 - [`random\pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1932)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1932):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3008,10 +3008,10 @@ Examples:
 
 - [`random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1974)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1974):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3022,10 +3022,10 @@ Examples:
 
 - [`random\pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1938)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1938):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3036,10 +3036,10 @@ Examples:
 
 - [`random\pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1944)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1944):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3050,10 +3050,10 @@ Examples:
 
 - [`random\pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1950)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1950):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3064,10 +3064,10 @@ Examples:
 
 - [`random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1980)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1980):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(rng := input_rng; bound := input_bound)
+  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3088,10 +3088,10 @@ Examples:
 
 - [`random\lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3190)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3190):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump(rng := input_rng)
+  random\xoshiro\lmx_rng_jump(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3102,10 +3102,10 @@ Examples:
 
 - [`random\lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3155)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3155):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump_ce(rng := input_rng; c := input_c; e := input_e)
+  random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3116,10 +3116,10 @@ Examples:
 
 - [`random\lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3130)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3130):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump_n(rng := input_rng; jump := input_jump)
+  random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3130,10 +3130,10 @@ Examples:
 
 - [`random\lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3195)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3195):**
 
   ```lm2
-  random\xoshiro\lmx_rng_long_jump(rng := input_rng)
+  random\xoshiro\lmx_rng_long_jump(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3144,10 +3144,10 @@ Examples:
 
 - [`random\pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L1383)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L1383):**
 
   ```lm2
-  random\pcg_c\pcg32_advance(delta := input_delta)
+  random\pcg_c\pcg32_advance(input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3158,10 +3158,10 @@ Examples:
 
 - [`random\pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1200)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1200):**
 
   ```lm2
-  random\pcg_c\pcg64_advance(delta := input_delta)
+  random\pcg_c\pcg64_advance(input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3172,10 +3172,10 @@ Examples:
 
 - [`random\pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1239)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1239):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_128(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3188,10 +3188,10 @@ Examples:
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L1289):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_16(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3204,10 +3204,10 @@ Examples:
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L1346):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_32(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3220,10 +3220,10 @@ Examples:
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L1424):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_64(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3236,10 +3236,10 @@ Examples:
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L1476):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_8(state := input_state; delta := input_delta; cur_mult := input_cur_mult; cur_plus := input_cur_plus)
+  random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3250,10 +3250,10 @@ Examples:
 
 - [`random\pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1516)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1516):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3264,10 +3264,10 @@ Examples:
 
 - [`random\pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1656)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1656):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3278,10 +3278,10 @@ Examples:
 
 - [`random\pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1838)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1838):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3292,10 +3292,10 @@ Examples:
 
 - [`random\pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1990)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1990):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3306,10 +3306,10 @@ Examples:
 
 - [`random\pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2046)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2046):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3320,10 +3320,10 @@ Examples:
 
 - [`random\pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1522)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1522):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3334,10 +3334,10 @@ Examples:
 
 - [`random\pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1662)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1662):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3348,10 +3348,10 @@ Examples:
 
 - [`random\pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1844)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1844):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3362,10 +3362,10 @@ Examples:
 
 - [`random\pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1996)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1996):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3376,10 +3376,10 @@ Examples:
 
 - [`random\pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2052)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2052):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3390,10 +3390,10 @@ Examples:
 
 - [`random\pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2110)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2110):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3404,10 +3404,10 @@ Examples:
 
 - [`random\pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2188)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2188):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3418,10 +3418,10 @@ Examples:
 
 - [`random\pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2258)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2258):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3432,10 +3432,10 @@ Examples:
 
 - [`random\pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2329)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2329):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3446,10 +3446,10 @@ Examples:
 
 - [`random\pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2364)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2364):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3460,10 +3460,10 @@ Examples:
 
 - [`random\pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1528)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1528):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3474,10 +3474,10 @@ Examples:
 
 - [`random\pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1668)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1668):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3488,10 +3488,10 @@ Examples:
 
 - [`random\pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1850)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1850):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3502,10 +3502,10 @@ Examples:
 
 - [`random\pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2002)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2002):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3516,10 +3516,10 @@ Examples:
 
 - [`random\pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2058)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L2058):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_advance_r(rng := input_rng; delta := input_delta)
+  random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3550,30 +3550,38 @@ Examples:
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 11. Пример не запускался (NOT_RUN).
 
-  Источник: [lmx_sobol.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L8)
+  **Форма вызова [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2992):**
+
+  ```lm2
+  random\sobol\lmx_sobol_i4_bit_hi1(input_n)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+  Источник: [lmx_sobol.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L8) · [sobol_c99.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L84)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_e2f2b23ce8df5e52).
 
 - [`random\lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2997)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2997):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_bit_lo0(n := input_n)
+  random\sobol\lmx_sobol_i4_bit_lo0(input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L9)
+  Источник: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L9) · [sobol_c99.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_4293619bb2990ed0).
 
 - [`random\lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3066)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3066):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_sobol(dim_num := input_dim_num; seed := input_seed; quasi := input_quasi)
+  random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3584,10 +3592,10 @@ Examples:
 
 - [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2983)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2983):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_sobol_generate(m := input_m; n := input_n; skip := input_skip)
+  random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3598,24 +3606,24 @@ Examples:
 
 - [`random\lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3053)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3053):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_uniform(b := input_b; c := input_c; seed := input_seed)
+  random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L12)
+  Источник: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L12) · [sobol_c99.c:13944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L13944)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_1bb9e7eb8ef21eb4).
 
 - [`random\lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2922)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L2922):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_bit_hi1(n := input_n)
+  random\sobol\lmx_sobol_i8_bit_hi1(input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3626,10 +3634,10 @@ Examples:
 
 - [`random\lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2927)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L2927):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_bit_lo0(n := input_n)
+  random\sobol\lmx_sobol_i8_bit_lo0(input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3640,10 +3648,10 @@ Examples:
 
 - [`random\lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L2907)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L2907):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_max(i1 := input_i1; i2 := input_i2)
+  random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3654,10 +3662,10 @@ Examples:
 
 - [`random\lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L2913)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L2913):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_min(i1 := input_i1; i2 := input_i2)
+  random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3668,10 +3676,10 @@ Examples:
 
 - [`random\lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3039)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3039):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_sobol(dim_num := input_dim_num; seed := input_seed; quasi := input_quasi)
+  random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3682,10 +3690,10 @@ Examples:
 
 - [`random\lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2970)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L2970):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_sobol_generate(m := input_m; n := input_n; skip := input_skip)
+  random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3696,99 +3704,99 @@ Examples:
 
 - [`random\lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3011)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3011):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_uniform(b := input_b; c := input_c; seed := input_seed)
+  random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L20)
+  Источник: [lmx_sobol.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L20) · [sobol_c99.c:27989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L27989)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_1fb22e8da2737599).
 
 - [`random\lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L2947)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L2947):**
 
   ```lm2
-  random\sobol\lmx_sobol_r4_nint(x := input_x)
+  random\sobol\lmx_sobol_r4_nint(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L22)
+  Источник: [lmx_sobol.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L22) · [sobol_c99.c:28069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28069)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_ee6516435c4caafb).
 
 - [`random\lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3085)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3085):**
 
   ```lm2
-  random\sobol\lmx_sobol_r4_uniform_01(seed := input_seed)
+  random\sobol\lmx_sobol_r4_uniform_01(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L23)
+  Источник: [lmx_sobol.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L23) · [sobol_c99.c:28154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_7b372a982e3c3a3b).
 
 - [`random\lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L2937)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L2937):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8_nint(x := input_x)
+  random\sobol\lmx_sobol_r8_nint(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L25)
+  Источник: [lmx_sobol.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L25) · [sobol_c99.c:28225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_9703ea58babe1d68).
 
 - [`random\lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3076)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3076):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8_uniform_01(seed := input_seed)
+  random\sobol\lmx_sobol_r8_uniform_01(input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L26)
+  Источник: [lmx_sobol.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L26) · [sobol_c99.c:28310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_0de5ce3d6c26ad63).
 
 - [`random\lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3026)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3026):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8mat_write(output_filename := input_output_filename; m := input_m; n := input_n; table := input_table)
+  random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L28)
+  Источник: [lmx_sobol.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L28) · [sobol_c99.c:28374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_31fbb99a05d7ccf8).
 
 - [`random\lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L2957)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L2957):**
 
   ```lm2
-  random\sobol\lmx_sobol_tau_sobol(dim_num := input_dim_num)
+  random\sobol\lmx_sobol_tau_sobol(input_dim_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [lmx_sobol.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L30)
+  Источник: [lmx_sobol.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L30) · [sobol_c99.c:28468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28468)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_336debb95638c716).
 
@@ -3803,7 +3811,7 @@ Examples:
         int: n 1024
         return: int
         run:
-            return: random\lmx_sobol_i4_bit_hi1(n := n)
+            return: random\lmx_sobol_i4_bit_hi1(n)
 ```
 
 С этими начальными значениями вызов в CODE:
@@ -3822,8 +3830,8 @@ C99Help_base_sobol\Examples\usage\run()
 
 | Аргументы | Результат |
 | --- | --- |
-| `n := 1024` | `11` |
-| `n := 0` | `0` |
+| `1024` | `11` |
+| `0` | `0` |
 
 <a id="purpose-entropy"></a>
 ## Энтропия и защищённые случайные байты
@@ -3839,10 +3847,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Выделите и инициализируйте context SHA-256 .
 
-  **Форма вызова:**
+  **Форма вызова [`apr_crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L77):**
 
   ```lm2
-  random\apr\crypto_sha256_new(p := input_p)
+  random\apr\crypto_sha256_new(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3855,10 +3863,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Смешайте пулы случайностей.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L25):**
 
   ```lm2
-  random\apr\random_add_entropy(g := input_g; entropy_ := input_entropy_; bytes := input_bytes)
+  random\apr\random_add_entropy(input_g input_entropy_ input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3871,10 +3879,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Смешайте пулы случайностей после разветвления. Вызовите это в дочернем элементе после разветвления, чтобы смешать пулы случайности. Обратите внимание, что, как правило, плохая идея разветвлять процесс с настоящим PRNG — лучше иметь PRNG снаружи и получать случайность оттуда. Однако, если вам действительно необходимо это сделать, вам следует передать всю свою энтропию всем PRNG — не волнуйтесь, они не будут давать одинаковый результат. Обратите внимание, что apr_proc_fork() вызывает это за вас, поэтому только странные приложения могут вызывать его сами.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L100):**
 
   ```lm2
-  random\apr\random_after_fork(proc := input_proc)
+  random\apr\random_after_fork(input_proc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3887,10 +3895,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Гарантирует, что E bit условной энтропии смешиваются с PRNG перед извлечением дальнейшей случайности.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_barrier`](../../docs/core_catalog/bindings/random.lm2#L110):**
 
   ```lm2
-  random\apr\random_barrier(g := input_g)
+  random\apr\random_barrier(input_g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3903,10 +3911,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Инициализируйте состояние PRNG.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_init`](../../docs/core_catalog/bindings/random.lm2#L66):**
 
   ```lm2
-  random\apr\random_init(g := input_g; p := input_p; pool_hash := input_pool_hash; key_hash := input_key_hash; prng_hash := input_prng_hash)
+  random\apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3919,10 +3927,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Генерировать криптографически небезопасные случайные byte.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L40):**
 
   ```lm2
-  random\apr\random_insecure_bytes(g := input_g; random := input_random; bytes := input_bytes)
+  random\apr\random_insecure_bytes(input_g input_random input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3935,10 +3943,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Верните APR_SUCCESS, если PRNG заполнен достаточным количеством данных, и APR_ENOTENOUGHENTROPY в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L120):**
 
   ```lm2
-  random\apr\random_insecure_ready(r := input_r)
+  random\apr\random_insecure_ready(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3951,10 +3959,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Генерируйте криптографически безопасные случайные byte.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L48):**
 
   ```lm2
-  random\apr\random_secure_bytes(g := input_g; random := input_random; bytes := input_bytes)
+  random\apr\random_secure_bytes(input_g input_random input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3967,10 +3975,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Верните APR_SUCCESS, если криптографический PRNG заполнен достаточным количеством данных, в противном случае — APR_ENOTENOUGHENTROPY.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L126):**
 
   ```lm2
-  random\apr\random_secure_ready(r := input_r)
+  random\apr\random_secure_ready(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3983,10 +3991,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Выделите и инициализируйте (apr_crypto_sha256_new) новое состояние PRNG.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L87):**
 
   ```lm2
-  random\apr\random_standard_new(p := input_p)
+  random\apr\random_standard_new(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4001,10 +4009,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_ENTROPY_MAX_SOURCES.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L537):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_add_source(ctx := input_ctx; f_source := input_f_source; p_source := input_p_source; threshold := input_threshold; strong := input_strong)
+  random\mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4034,6 +4042,14 @@ C99Help_base_sobol\Examples\usage\run()
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Форма вызова [`mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L565):**
+
+  ```lm2
+  random\mbedtls\mbedtls_entropy_free(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [entropy.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L137) · [entropy.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ec8c19fe5c92e88d).
@@ -4044,10 +4060,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_ENTROPY_SOURCE_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L476):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_func(data := input_data; output := input_output; len := input_len)
+  random\mbedtls\mbedtls_entropy_func(input_data input_output input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4062,10 +4078,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_ENTROPY_SOURCE_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L549):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_gather(ctx := input_ctx)
+  random\mbedtls\mbedtls_entropy_gather(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4098,6 +4114,14 @@ C99Help_base_sobol\Examples\usage\run()
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Форма вызова [`mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L571):**
+
+  ```lm2
+  random\mbedtls\mbedtls_entropy_init(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [entropy.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L130) · [entropy.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L135)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_966a304ceb121f16).
@@ -4108,10 +4132,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L452):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_self_test(verbose := input_verbose)
+  random\mbedtls\mbedtls_entropy_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4126,10 +4150,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L459):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_source_self_test(verbose := input_verbose)
+  random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4144,10 +4168,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L515):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_manual(ctx := input_ctx; data := input_data; len := input_len)
+  random\mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4162,10 +4186,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L556):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_nv_seed(ctx := input_ctx)
+  random\mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4180,10 +4204,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR в случае ошибки файла, MBEDTLS_ERR_ENTROPY_SOURCE_FAILED
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L491):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_seed_file(ctx := input_ctx; path := input_path)
+  random\mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4198,10 +4222,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_ENTROPY_FILE_IO_ERROR в случае ошибки файла или MBEDTLS_ERR_ENTROPY_SOURCE_FAILED.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L499):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_write_seed_file(ctx := input_ctx; path := input_path)
+  random\mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4214,10 +4238,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   -- Интерфейс совместимости с NaCl --
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes`](../../docs/core_catalog/bindings/random.lm2#L355):**
 
   ```lm2
-  random\libsodium\randombytes(buf := input_buf; buf_len := input_buf_len)
+  random\libsodium\randombytes(input_buf input_buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4228,10 +4252,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L366)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L366):**
 
   ```lm2
-  random\libsodium\randombytes_buf(buf := input_buf; size := input_size)
+  random\libsodium\randombytes_buf(input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4242,10 +4266,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L379)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L379):**
 
   ```lm2
-  random\libsodium\randombytes_buf_deterministic(buf := input_buf; size := input_size; seed := input_seed)
+  random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4256,7 +4280,7 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L404)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L404):**
 
   ```lm2
   random\libsodium\randombytes_close()
@@ -4270,7 +4294,7 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L388)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L388):**
 
   ```lm2
   random\libsodium\randombytes_implementation_name()
@@ -4284,7 +4308,7 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L396)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L396):**
 
   ```lm2
   random\libsodium\randombytes_random()
@@ -4298,7 +4322,7 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L412)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L412):**
 
   ```lm2
   random\libsodium\randombytes_seedbytes()
@@ -4312,10 +4336,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L333)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L333):**
 
   ```lm2
-  random\libsodium\randombytes_set_implementation(impl := input_impl)
+  random\libsodium\randombytes_set_implementation(input_impl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4326,7 +4350,7 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L419)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L419):**
 
   ```lm2
   random\libsodium\randombytes_stir()
@@ -4340,10 +4364,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L343)
 
-  **Форма вызова:**
+  **Форма вызова [`randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L343):**
 
   ```lm2
-  random\libsodium\randombytes_uniform(upper_bound := input_upper_bound)
+  random\libsodium\randombytes_uniform(input_upper_bound)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4365,10 +4389,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L687)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L687):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_128_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4379,10 +4403,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L772)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L772):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_16_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4393,10 +4417,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L854)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L854):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_32_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4407,10 +4431,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L963)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L963):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_64_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4421,10 +4445,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L993)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L993):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_step_r(rng := input_rng)
+  random\pcg_c\pcg_mcg_8_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4440,10 +4464,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L692)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L692):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_128_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4454,10 +4478,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L777)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L777):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_16_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4468,10 +4492,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L859)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L859):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_32_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4482,10 +4506,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L968)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L968):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_64_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4498,10 +4522,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   function для развития базового LCG, по одной версии для каждого размера и каждого стиля. Эти function считаются получастными. Редко есть веская причина позвонить им напрямую.
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1000):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_step_r(rng := input_rng)
+  random\pcg_c\pcg_oneseq_8_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4520,10 +4544,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1248)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1248):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_128_64(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_128_64(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4536,10 +4560,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   RXS М
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L1299):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_16_8(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_16_8(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4550,10 +4574,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L1355)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L1355):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_32_16(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_32_16(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4564,10 +4588,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L1433)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L1433):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_64_32(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_64_32(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4578,10 +4602,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1219)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1219):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_128_128(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4592,10 +4616,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L1273)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L1273):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_16_16(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4606,10 +4630,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L1330)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L1330):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_32_32(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4620,10 +4644,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L1402)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L1402):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_64_64(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4636,10 +4660,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   RXS М XS
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L1460):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_8_8(state := input_state)
+  random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4650,10 +4674,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1253)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1253):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_128_64(state := input_state)
+  random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4666,10 +4690,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   XSH RR
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L1305):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_16_8(state := input_state)
+  random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4680,10 +4704,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L1360)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L1360):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_32_16(state := input_state)
+  random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4694,10 +4718,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1438)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1438):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_64_32(state := input_state)
+  random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4708,10 +4732,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1258)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1258):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_128_64(state := input_state)
+  random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4724,10 +4748,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   XSH RS
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L1311):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_16_8(state := input_state)
+  random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4738,10 +4762,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L1365)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L1365):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_32_16(state := input_state)
+  random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4752,10 +4776,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L1443)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L1443):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_64_32(state := input_state)
+  random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4766,10 +4790,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1263)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1263):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_128_64(state := input_state)
+  random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4782,10 +4806,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   XSL RR (определен только для >= bit 64)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L1449):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_64_32(state := input_state)
+  random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4796,10 +4820,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1224)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1224):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_rr_128_128(state := input_state)
+  random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4812,10 +4836,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   XSL RR RR (определен только для >= bit 64)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L1408):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_rr_64_64(state := input_state)
+  random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4826,10 +4850,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L2389)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L2389):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_128(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_128(input_value input_rot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4840,10 +4864,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L2401)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L2401):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_16(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_16(input_value input_rot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4854,10 +4878,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L2413)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L2413):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_32(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_32(input_value input_rot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4868,10 +4892,10 @@ C99Help_base_sobol\Examples\usage\run()
 
 - [`random\pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L2425)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L2425):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_64(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_64(input_value input_rot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4884,10 +4908,10 @@ C99Help_base_sobol\Examples\usage\run()
 
   Поворот вспомогательных function.
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L2438):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_8(value := input_value; rot := input_rot)
+  random\pcg_c\pcg_rotr_8(input_value input_rot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4909,7 +4933,7 @@ Examples:
         c.uint32_t: state
         return: c.uint32_t
         run:
-            return: random\pcg_output_rxs_m_xs_32_32(state := state)
+            return: random\pcg_output_rxs_m_xs_32_32(state)
 ```
 
 Нативные входы этого примера:
@@ -4931,10 +4955,10 @@ Examples:
 
 - [`random\pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1052)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1052):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_128_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4945,10 +4969,10 @@ Examples:
 
 - [`random\pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1089)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1089):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_16_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4959,10 +4983,10 @@ Examples:
 
 - [`random\pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L1126)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L1126):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_32_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4973,10 +4997,10 @@ Examples:
 
 - [`random\pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L1173)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L1173):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_64_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4987,10 +5011,10 @@ Examples:
 
 - [`random\pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1191)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1191):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_step_r(rng := input_rng)
+  random\pcg_c\pcg_setseq_8_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5006,10 +5030,10 @@ Examples:
 
 - [`random\pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L697)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L697):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_128_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5020,10 +5044,10 @@ Examples:
 
 - [`random\pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L782)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L782):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_16_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5034,10 +5058,10 @@ Examples:
 
 - [`random\pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L864)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L864):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_32_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5048,10 +5072,10 @@ Examples:
 
 - [`random\pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L973)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L973):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_64_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5062,10 +5086,10 @@ Examples:
 
 - [`random\pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1005)
 
-  **Форма вызова:**
+  **Форма вызова [`pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L1005):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_step_r(rng := input_rng)
+  random\pcg_c\pcg_unique_8_step_r(input_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

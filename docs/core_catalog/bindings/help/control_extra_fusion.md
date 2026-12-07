@@ -4,14 +4,16 @@ Pinned source version: `snapshot a8d7224f36a0`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_42ea576fdd179681"></a>
 ## `FusionAhrsGetEarthAcceleration`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
 
 ```c
 FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
@@ -21,10 +23,10 @@ Returns the earth acceleration.
 
 **Result:** Earth acceleration in g.
 
-**Call shape:**
+**Call shape [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L81):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetEarthAcceleration(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ Source: [FusionAhrs.c:506](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
 
 ```c
 FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
@@ -49,10 +51,10 @@ Returns the flags.
 
 **Result:** Flags.
 
-**Call shape:**
+**Call shape [`FusionAhrsGetFlags`](../sensor.lm2#L48):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetFlags(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetFlags(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,9 +67,9 @@ Source: [FusionAhrs.c:553](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
 
 ```c
 FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
@@ -77,10 +79,10 @@ Returns the direction of gravity.
 
 **Result:** Direction of gravity as a unit vector.
 
-**Call shape:**
+**Call shape [`FusionAhrsGetGravity`](../sensor.lm2#L88):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetGravity(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetGravity(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,9 +95,9 @@ Source: [FusionAhrs.c:488](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
 
 ```c
 FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const ahrs )
@@ -105,10 +107,10 @@ Returns the internal states.
 
 **Result:** Internal states.
 
-**Call shape:**
+**Call shape [`FusionAhrsGetInternalStates`](../sensor.lm2#L59):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetInternalStates(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,9 +123,9 @@ Source: [FusionAhrs.c:536](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
 
 ```c
 FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
@@ -133,10 +135,10 @@ Returns the linear acceleration.
 
 **Result:** Linear acceleration in g.
 
-**Call shape:**
+**Call shape [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L95):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetLinearAcceleration(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,9 +151,9 @@ Source: [FusionAhrs.c:497](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | AHRS structure. |
 
 ```c
 FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
@@ -161,10 +163,10 @@ Returns the quaternion.
 
 **Result:** Quaternion.
 
-**Call shape:**
+**Call shape [`FusionAhrsGetQuaternion`](../sensor.lm2#L70):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetQuaternion(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,9 +179,9 @@ Source: [FusionAhrs.c:470](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
 
 ```c
 void FusionAhrsInitialise ( FusionAhrs * const ahrs )
@@ -189,10 +191,10 @@ Initialises the AHRS structure.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsInitialise`](../sensor.lm2#L13):**
 
 ```lm2
-sensor\fusion\FusionAhrsInitialise(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsInitialise(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,9 +207,9 @@ Source: [FusionAhrs.c:65](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
 
 ```c
 void FusionAhrsRestart ( FusionAhrs * const ahrs )
@@ -217,10 +219,10 @@ Restarts the AHRS algorithm.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsRestart`](../sensor.lm2#L19):**
 
 ```lm2
-sensor\fusion\FusionAhrsRestart(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsRestart(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -233,10 +235,10 @@ Source: [FusionAhrs.c:113](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
-| `heading` | `const float` | Heading in degrees. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `heading` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Heading in degrees. |
 
 ```c
 void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
@@ -246,10 +248,10 @@ Sets the heading.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsSetHeading`](../sensor.lm2#L446):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetHeading(ahrs := input_ahrs; heading := input_heading)
+sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -262,10 +264,10 @@ Source: [FusionAhrs.c:568](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
-| `quaternion` | `const FusionQuaternion` | Quaternion. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `quaternion` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
 
 ```c
 void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion quaternion )
@@ -275,10 +277,10 @@ Sets the quaternion.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsSetQuaternion`](../sensor.lm2#L470):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetQuaternion(ahrs := input_ahrs; quaternion := input_quaternion)
+sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,10 +293,10 @@ Source: [FusionAhrs.c:479](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
-| `samplePeriod` | `const float` | Sample period in seconds. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `samplePeriod` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Sample period in seconds. |
 
 ```c
 void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePeriod )
@@ -304,10 +306,10 @@ Sets the sample period. The sample period must be approximately equal to the cur
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L458):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetSamplePeriod(ahrs := input_ahrs; samplePeriod := input_samplePeriod)
+sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,10 +322,10 @@ Source: [FusionAhrs.c:102](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
-| `settings` | `const FusionAhrsSettings * const` | Settings. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `settings` | `c.lmx_control_extra_fusion_readonly_FusionAhrsSettings_const_71a079b46e` | Settings. |
 
 ```c
 void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings * const settings )
@@ -333,10 +335,10 @@ Sets the settings.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsSetSettings`](../sensor.lm2#L388):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetSettings(ahrs := input_ahrs; settings := input_settings)
+sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,9 +351,9 @@ Source: [FusionAhrs.c:74](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
 
 ```c
 void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
@@ -361,10 +363,10 @@ Skips startup. This function is intended to be called before the first algorithm
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsSkipStartup`](../sensor.lm2#L26):**
 
 ```lm2
-sensor\fusion\FusionAhrsSkipStartup(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,12 +379,12 @@ Source: [FusionAhrs.c:137](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
-| `gyroscope` | `const FusionVector` | Gyroscope in degrees per second. |
-| `accelerometer` | `const FusionVector` | Accelerometer in g. |
-| `magnetometer` | `const FusionVector` | Magnetometer in any calibrated units. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Gyroscope in degrees per second. |
+| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Accelerometer in g. |
+| `magnetometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Magnetometer in any calibrated units. |
 
 ```c
 void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const FusionVector magnetometer )
@@ -392,10 +394,10 @@ Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsUpdate`](../sensor.lm2#L404):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdate(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer; magnetometer := input_magnetometer)
+sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,12 +410,12 @@ Source: [FusionAhrs.c:147](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
-| `gyroscope` | `const FusionVector` | Gyroscope in degrees per second. |
-| `accelerometer` | `const FusionVector` | Accelerometer in g. |
-| `heading` | `const float` | Heading in degrees. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Gyroscope in degrees per second. |
+| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Accelerometer in g. |
+| `heading` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Heading in degrees. |
 
 ```c
 void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const float heading )
@@ -423,10 +425,10 @@ Updates the AHRS algorithm using the gyroscope, accelerometer, and an external m
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L420):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdateExternalHeading(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer; heading := input_heading)
+sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,11 +441,11 @@ Source: [FusionAhrs.c:442](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | AHRS structure. |
-| `gyroscope` | `const FusionVector` | Gyroscope in degrees per second. |
-| `accelerometer` | `const FusionVector` | Accelerometer in g. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | AHRS structure. |
+| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Gyroscope in degrees per second. |
+| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Accelerometer in g. |
 
 ```c
 void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer )
@@ -453,10 +455,10 @@ Updates the AHRS algorithm using the gyroscope and accelerometer.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L434):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdateNoMagnetometer(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer)
+sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,9 +471,9 @@ Source: [FusionAhrs.c:427](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `const float` | Value. |
+| `value` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Value. |
 
 ```c
 static FUSION_INLINE float FusionArcSin ( const float value )
@@ -481,10 +483,10 @@ Returns the arc sine of a value. Out of range values are clamped to avoid a NaN 
 
 **Result:** Arc sine of the value.
 
-**Call shape:**
+**Call shape [`FusionArcSin`](../sensor.lm2#L364):**
 
 ```lm2
-sensor\fusion\FusionArcSin(value := input_value)
+sensor\fusion\FusionArcSin(input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,9 +499,9 @@ Source: [FusionMath.h:139](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `const FusionBias * const` | Bias structure. |
+| `bias` | `c.lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931` | Bias structure. |
 
 ```c
 FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
@@ -509,10 +511,10 @@ Returns the gyroscope offset.
 
 **Result:** Gyroscope offset in degrees per second.
 
-**Call shape:**
+**Call shape [`FusionBiasGetOffset`](../sensor.lm2#L107):**
 
 ```lm2
-sensor\fusion\FusionBiasGetOffset(bias := input_bias)
+sensor\fusion\FusionBiasGetOffset(input_bias)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -525,9 +527,9 @@ Source: [FusionBias.c:85](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `FusionBias * const` | Bias structure. |
+| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | Bias structure. |
 
 ```c
 void FusionBiasInitialise ( FusionBias * const bias )
@@ -537,10 +539,10 @@ Initialises the bias structure.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionBiasInitialise`](../sensor.lm2#L36):**
 
 ```lm2
-sensor\fusion\FusionBiasInitialise(bias := input_bias)
+sensor\fusion\FusionBiasInitialise(input_bias)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -553,10 +555,10 @@ Source: [FusionBias.c:33](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `FusionBias * const` | Bias structure. |
-| `offset` | `const FusionVector` | Gyroscope offset in degrees per second. |
+| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | Bias structure. |
+| `offset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Gyroscope offset in degrees per second. |
 
 ```c
 void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
@@ -566,10 +568,10 @@ Sets the gyroscope offset.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionBiasSetOffset`](../sensor.lm2#L497):**
 
 ```lm2
-sensor\fusion\FusionBiasSetOffset(bias := input_bias; offset := input_offset)
+sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -582,10 +584,10 @@ Source: [FusionBias.c:94](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `FusionBias * const` | Bias structure. |
-| `settings` | `const FusionBiasSettings * const` | Settings. |
+| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | Bias structure. |
+| `settings` | `c.lmx_control_extra_fusion_readonly_FusionBiasSettings_const_959e74f37f` | Settings. |
 
 ```c
 void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings * const settings )
@@ -595,10 +597,10 @@ Sets the settings.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`FusionBiasSetSettings`](../sensor.lm2#L509):**
 
 ```lm2
-sensor\fusion\FusionBiasSetSettings(bias := input_bias; settings := input_settings)
+sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -611,10 +613,10 @@ Source: [FusionBias.c:43](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bias` | `FusionBias * const` | Bias structure. |
-| `gyroscope` | `FusionVector` | Gyroscope in degrees per second. |
+| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | Bias structure. |
+| `gyroscope` | `c.FusionVector` | Gyroscope in degrees per second. |
 
 ```c
 FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope )
@@ -624,10 +626,10 @@ Updates the bias algorithm and returns the offset-corrected gyroscope. This func
 
 **Result:** Offset-corrected gyroscope in degrees per second.
 
-**Call shape:**
+**Call shape [`FusionBiasUpdate`](../sensor.lm2#L485):**
 
 ```lm2
-sensor\fusion\FusionBiasUpdate(bias := input_bias; gyroscope := input_gyroscope)
+sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,11 +642,11 @@ Source: [FusionBias.c:54](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `accelerometer` | `const FusionVector` | Accelerometer in any calibrated units. |
-| `magnetometer` | `const FusionVector` | Magnetometer in any calibrated units. |
-| `convention` | `const FusionConvention` | Earth axes convention. |
+| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Accelerometer in any calibrated units. |
+| `magnetometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Magnetometer in any calibrated units. |
+| `convention` | `c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a` | Earth axes convention. |
 
 ```c
 float FusionCompass ( const FusionVector accelerometer , const FusionVector magnetometer , const FusionConvention convention )
@@ -654,10 +656,10 @@ Calculates magnetic heading.
 
 **Result:** Magnetic heading in degrees.
 
-**Call shape:**
+**Call shape [`FusionCompass`](../sensor.lm2#L643):**
 
 ```lm2
-sensor\fusion\FusionCompass(accelerometer := input_accelerometer; magnetometer := input_magnetometer; convention := input_convention)
+sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -670,9 +672,9 @@ Source: [FusionCompass.c:16](https://github.com/xioTechnologies/Fusion/blob/a8d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `convention` | `const FusionConvention` | Earth axes convention. |
+| `convention` | `c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a` | Earth axes convention. |
 
 ```c
 const char * FusionConventionToString ( const FusionConvention convention )
@@ -682,10 +684,10 @@ Returns a string representation of the earth axes convention.
 
 **Result:** String representation of the earth axes convention.
 
-**Call shape:**
+**Call shape [`FusionConventionToString`](../sensor.lm2#L119):**
 
 ```lm2
-sensor\fusion\FusionConventionToString(convention := input_convention)
+sensor\fusion\FusionConventionToString(input_convention)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,9 +700,9 @@ Source: [FusionConvention.c:15](https://github.com/xioTechnologies/Fusion/blob/a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `degrees` | `const float` | Degrees. |
+| `degrees` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Degrees. |
 
 ```c
 static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )
@@ -718,10 +720,10 @@ sensor\fusion\FusionDegreesToRadians(180.0)
 
 Source-grounded example from the component help. Expected result: 3.141592653589793. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`FusionDegreesToRadians`](../sensor.lm2#L342):**
 
 ```lm2
-sensor\fusion\FusionDegreesToRadians(degrees := input_degrees)
+sensor\fusion\FusionDegreesToRadians(input_degrees)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -734,9 +736,9 @@ Source: [FusionMath.h:118](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const float` | Operand. |
+| `x` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Operand. |
 
 ```c
 static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
@@ -746,10 +748,10 @@ Calculates the reciprocal of the square root. See https://pizer.wordpress.com/20
 
 **Result:** Reciprocal of the square root of x.
 
-**Call shape:**
+**Call shape [`FusionFastInverseSqrt`](../sensor.lm2#L376):**
 
 ```lm2
-sensor\fusion\FusionFastInverseSqrt(x := input_x)
+sensor\fusion\FusionFastInverseSqrt(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,10 +764,10 @@ Source: [FusionMath.h:160](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const FusionMatrix` | Matrix. |
-| `v` | `const FusionVector` | Vector. |
+| `m` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Matrix. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
 
 ```c
 static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , const FusionVector v )
@@ -775,10 +777,10 @@ Returns the multiplication of a matrix and a vector: M * v.
 
 **Result:** Multiplication of a matrix and a vector.
 
-**Call shape:**
+**Call shape [`FusionMatrixMultiply`](../sensor.lm2#L523):**
 
 ```lm2
-sensor\fusion\FusionMatrixMultiply(m := input_m; v := input_v)
+sensor\fusion\FusionMatrixMultiply(input_m input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -791,10 +793,10 @@ Source: [FusionMath.h:506](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const FusionMatrix` | Matrix. |
-| `s` | `const float` | Scalar. |
+| `m` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Matrix. |
+| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Scalar. |
 
 ```c
 static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , const float s )
@@ -804,10 +806,10 @@ Returns a scaled matrix.
 
 **Result:** Scaled matrix.
 
-**Call shape:**
+**Call shape [`FusionMatrixScale`](../sensor.lm2#L537):**
 
 ```lm2
-sensor\fusion\FusionMatrixScale(m := input_m; s := input_s)
+sensor\fusion\FusionMatrixScale(input_m input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -820,12 +822,12 @@ Source: [FusionMath.h:483](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uncalibrated` | `const FusionVector` | Uncalibrated gyroscope or accelerometer. |
-| `misalignment` | `const FusionMatrix` | Misalignment matrix. |
-| `sensitivity` | `const FusionVector` | Sensitivity. |
-| `offset` | `const FusionVector` | Offset. |
+| `uncalibrated` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Uncalibrated gyroscope or accelerometer. |
+| `misalignment` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Misalignment matrix. |
+| `sensitivity` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Sensitivity. |
+| `offset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Offset. |
 
 ```c
 static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncalibrated , const FusionMatrix misalignment , const FusionVector sensitivity , const FusionVector offset )
@@ -835,10 +837,10 @@ Gyroscope and accelerometer sensor model.
 
 **Result:** Calibrated gyroscope or accelerometer.
 
-**Call shape:**
+**Call shape [`FusionModelInertial`](../sensor.lm2#L599):**
 
 ```lm2
-sensor\fusion\FusionModelInertial(uncalibrated := input_uncalibrated; misalignment := input_misalignment; sensitivity := input_sensitivity; offset := input_offset)
+sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -851,11 +853,11 @@ Source: [FusionModel.h:19](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uncalibrated` | `const FusionVector` | Uncalibrated magnetometer. |
-| `softIronMatrix` | `const FusionMatrix` | Soft-iron matrix. |
-| `hardIronOffset` | `const FusionVector` | Hard-iron offset. |
+| `uncalibrated` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Uncalibrated magnetometer. |
+| `softIronMatrix` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Soft-iron matrix. |
+| `hardIronOffset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Hard-iron offset. |
 
 ```c
 static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncalibrated , const FusionMatrix softIronMatrix , const FusionVector hardIronOffset )
@@ -865,10 +867,10 @@ Magnetometer sensor model.
 
 **Result:** Calibrated magnetometer.
 
-**Call shape:**
+**Call shape [`FusionModelMagnetic`](../sensor.lm2#L581):**
 
 ```lm2
-sensor\fusion\FusionModelMagnetic(uncalibrated := input_uncalibrated; softIronMatrix := input_softIronMatrix; hardIronOffset := input_hardIronOffset)
+sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,10 +883,10 @@ Source: [FusionModel.h:31](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionQuaternion` | Quaternion a. |
-| `b` | `const FusionQuaternion` | Quaternion b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion b. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaternion a , const FusionQuaternion b )
@@ -894,10 +896,10 @@ Returns the sum of two quaternions.
 
 **Result:** Sum of two quaternions.
 
-**Call shape:**
+**Call shape [`FusionQuaternionAdd`](../sensor.lm2#L133):**
 
 ```lm2
-sensor\fusion\FusionQuaternionAdd(a := input_a; b := input_b)
+sensor\fusion\FusionQuaternionAdd(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -910,10 +912,10 @@ Source: [FusionMath.h:341](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionQuaternion` | Quaternion a. |
-| `b` | `const FusionQuaternion` | Quaternion b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion b. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQuaternion a , const FusionQuaternion b )
@@ -923,10 +925,10 @@ Returns the Hadamard (element-wise) product.
 
 **Result:** Hadamard (element-wise) product.
 
-**Call shape:**
+**Call shape [`FusionQuaternionHadamard`](../sensor.lm2#L141):**
 
 ```lm2
-sensor\fusion\FusionQuaternionHadamard(a := input_a; b := input_b)
+sensor\fusion\FusionQuaternionHadamard(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,9 +941,9 @@ Source: [FusionMath.h:386](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Quaternion. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
 
 ```c
 static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
@@ -951,10 +953,10 @@ Returns the quaternion norm.
 
 **Result:** Quaternion norm.
 
-**Call shape:**
+**Call shape [`FusionQuaternionNorm`](../sensor.lm2#L193):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNorm(q := input_q)
+sensor\fusion\FusionQuaternionNorm(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,9 +969,9 @@ Source: [FusionMath.h:458](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Quaternion. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
 
 ```c
 static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion q )
@@ -979,10 +981,10 @@ Returns the quaternion norm squared.
 
 **Result:** Quaternion norm squared.
 
-**Call shape:**
+**Call shape [`FusionQuaternionNormSquared`](../sensor.lm2#L200):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNormSquared(q := input_q)
+sensor\fusion\FusionQuaternionNormSquared(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,9 +997,9 @@ Source: [FusionMath.h:449](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Quaternion. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQuaternion q )
@@ -1007,10 +1009,10 @@ Returns the normalised quaternion.
 
 **Result:** Normalised quaternion.
 
-**Call shape:**
+**Call shape [`FusionQuaternionNormalise`](../sensor.lm2#L182):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNormalise(q := input_q)
+sensor\fusion\FusionQuaternionNormalise(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1023,10 +1025,10 @@ Source: [FusionMath.h:467](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionQuaternion` | Quaternion a. |
-| `b` | `const FusionQuaternion` | Quaternion b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion b. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuaternion a , const FusionQuaternion b )
@@ -1036,10 +1038,10 @@ Returns the quaternion product: a * b.
 
 **Result:** Quaternion product.
 
-**Call shape:**
+**Call shape [`FusionQuaternionProduct`](../sensor.lm2#L149):**
 
 ```lm2
-sensor\fusion\FusionQuaternionProduct(a := input_a; b := input_b)
+sensor\fusion\FusionQuaternionProduct(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1052,10 +1054,10 @@ Source: [FusionMath.h:404](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Quaternion. |
-| `s` | `const float` | Scalar. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Scalar. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuaternion q , const float s )
@@ -1065,10 +1067,10 @@ Returns a scaled quaternion.
 
 **Result:** Scaled quaternion.
 
-**Call shape:**
+**Call shape [`FusionQuaternionScale`](../sensor.lm2#L565):**
 
 ```lm2
-sensor\fusion\FusionQuaternionScale(q := input_q; s := input_s)
+sensor\fusion\FusionQuaternionScale(input_q input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1081,9 +1083,9 @@ Source: [FusionMath.h:359](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Quaternion. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
 
 ```c
 static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
@@ -1093,10 +1095,10 @@ Returns the sum of the elements.
 
 **Result:** Sum of the elements.
 
-**Call shape:**
+**Call shape [`FusionQuaternionSum`](../sensor.lm2#L207):**
 
 ```lm2
-sensor\fusion\FusionQuaternionSum(q := input_q)
+sensor\fusion\FusionQuaternionSum(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,9 +1111,9 @@ Source: [FusionMath.h:377](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Quaternion. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
 
 ```c
 static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternion q )
@@ -1124,10 +1126,10 @@ Page 168.
 
 **Result:** Euler angles.
 
-**Call shape:**
+**Call shape [`FusionQuaternionToEuler`](../sensor.lm2#L160):**
 
 ```lm2
-sensor\fusion\FusionQuaternionToEuler(q := input_q)
+sensor\fusion\FusionQuaternionToEuler(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,9 +1142,9 @@ Source: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Quaternion. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
 
 ```c
 static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuaternion q )
@@ -1155,10 +1157,10 @@ Page 168. The matrix is the transpose of that shown in the book.
 
 **Result:** Rotation matrix.
 
-**Call shape:**
+**Call shape [`FusionQuaternionToMatrix`](../sensor.lm2#L171):**
 
 ```lm2
-sensor\fusion\FusionQuaternionToMatrix(q := input_q)
+sensor\fusion\FusionQuaternionToMatrix(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,10 +1173,10 @@ Source: [FusionMath.h:530](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Quaternion. |
-| `v` | `const FusionVector` | Vector. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Quaternion. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const FusionQuaternion q , const FusionVector v )
@@ -1184,10 +1186,10 @@ Returns the quaternion-vector product: q * v. The vector is treated as a quatern
 
 **Result:** Quaternion-vector product.
 
-**Call shape:**
+**Call shape [`FusionQuaternionVectorProduct`](../sensor.lm2#L551):**
 
 ```lm2
-sensor\fusion\FusionQuaternionVectorProduct(q := input_q; v := input_v)
+sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1200,9 +1202,9 @@ Source: [FusionMath.h:426](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `const float` | Radians. |
+| `radians` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Radians. |
 
 ```c
 static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
@@ -1212,10 +1214,10 @@ Converts radians to degrees.
 
 **Result:** Degrees.
 
-**Call shape:**
+**Call shape [`FusionRadiansToDegrees`](../sensor.lm2#L353):**
 
 ```lm2
-sensor\fusion\FusionRadiansToDegrees(radians := input_radians)
+sensor\fusion\FusionRadiansToDegrees(input_radians)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,10 +1230,10 @@ Source: [FusionMath.h:127](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sensor` | `const FusionVector` | Sensor. |
-| `alignment` | `const FusionRemapAlignment` | Alignment. |
+| `sensor` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Sensor. |
+| `alignment` | `c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98` | Alignment. |
 
 ```c
 static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , const FusionRemapAlignment alignment )
@@ -1241,10 +1243,10 @@ Remaps the sensor axes to the body frame.
 
 **Result:** Sensor remapped to the body frame.
 
-**Call shape:**
+**Call shape [`FusionRemap`](../sensor.lm2#L613):**
 
 ```lm2
-sensor\fusion\FusionRemap(sensor := input_sensor; alignment := input_alignment)
+sensor\fusion\FusionRemap(input_sensor input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,9 +1259,9 @@ Source: [FusionRemap.h:60](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `alignment` | `const FusionRemapAlignment` | Alignment. |
+| `alignment` | `c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98` | Alignment. |
 
 ```c
 const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment )
@@ -1269,10 +1271,10 @@ Returns a string representation of the alignment.
 
 **Result:** String representation of the alignment.
 
-**Call shape:**
+**Call shape [`FusionRemapAlignmentToString`](../sensor.lm2#L219):**
 
 ```lm2
-sensor\fusion\FusionRemapAlignmentToString(alignment := input_alignment)
+sensor\fusion\FusionRemapAlignmentToString(input_alignment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1285,10 +1287,10 @@ Source: [FusionRemap.c:15](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionVector` | Vector a. |
-| `b` | `const FusionVector` | Vector b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const FusionVector b )
@@ -1298,10 +1300,10 @@ Returns the sum of two vectors.
 
 **Result:** Sum of two vectors.
 
-**Call shape:**
+**Call shape [`FusionVectorAdd`](../sensor.lm2#L233):**
 
 ```lm2
-sensor\fusion\FusionVectorAdd(a := input_a; b := input_b)
+sensor\fusion\FusionVectorAdd(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1314,10 +1316,10 @@ Source: [FusionMath.h:203](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionVector` | Vector a. |
-| `b` | `const FusionVector` | Vector b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , const FusionVector b )
@@ -1327,10 +1329,10 @@ Returns the cross product: a cross b.
 
 **Result:** Cross product.
 
-**Call shape:**
+**Call shape [`FusionVectorCross`](../sensor.lm2#L241):**
 
 ```lm2
-sensor\fusion\FusionVectorCross(a := input_a; b := input_b)
+sensor\fusion\FusionVectorCross(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,10 +1345,10 @@ Source: [FusionMath.h:280](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionVector` | Vector a. |
-| `b` | `const FusionVector` | Vector b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
 
 ```c
 static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const FusionVector b )
@@ -1356,10 +1358,10 @@ Returns the dot product.
 
 **Result:** Dot product.
 
-**Call shape:**
+**Call shape [`FusionVectorDot`](../sensor.lm2#L283):**
 
 ```lm2
-sensor\fusion\FusionVectorDot(a := input_a; b := input_b)
+sensor\fusion\FusionVectorDot(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,10 +1374,10 @@ Source: [FusionMath.h:297](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionVector` | Vector a. |
-| `b` | `const FusionVector` | Vector b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
 
 ```c
 static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const FusionVector b )
@@ -1385,10 +1387,10 @@ Returns true if the vectors are equal.
 
 **Result:** True if the vectors are equal.
 
-**Call shape:**
+**Call shape [`FusionVectorEqual`](../sensor.lm2#L270):**
 
 ```lm2
-sensor\fusion\FusionVectorEqual(a := input_a; b := input_b)
+sensor\fusion\FusionVectorEqual(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1401,10 +1403,10 @@ Source: [FusionMath.h:191](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionVector` | Vector a. |
-| `b` | `const FusionVector` | Vector b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , const FusionVector b )
@@ -1414,10 +1416,10 @@ Returns the Hadamard (element-wise) product.
 
 **Result:** Hadamard (element-wise) product.
 
-**Call shape:**
+**Call shape [`FusionVectorHadamard`](../sensor.lm2#L249):**
 
 ```lm2
-sensor\fusion\FusionVectorHadamard(a := input_a; b := input_b)
+sensor\fusion\FusionVectorHadamard(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1430,9 +1432,9 @@ Source: [FusionMath.h:263](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const FusionVector` | Vector. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
 
 ```c
 static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
@@ -1442,10 +1444,10 @@ Returns true if the vector is zero.
 
 **Result:** True if the vector is zero.
 
-**Call shape:**
+**Call shape [`FusionVectorIsZero`](../sensor.lm2#L305):**
 
 ```lm2
-sensor\fusion\FusionVectorIsZero(v := input_v)
+sensor\fusion\FusionVectorIsZero(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,9 +1460,9 @@ Source: [FusionMath.h:182](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const FusionVector` | Vector. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
 
 ```c
 static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
@@ -1470,10 +1472,10 @@ Returns the vector magnitude.
 
 **Result:** Vector magnitude.
 
-**Call shape:**
+**Call shape [`FusionVectorNorm`](../sensor.lm2#L316):**
 
 ```lm2
-sensor\fusion\FusionVectorNorm(v := input_v)
+sensor\fusion\FusionVectorNorm(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1486,9 +1488,9 @@ Source: [FusionMath.h:316](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const FusionVector` | Vector. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
 
 ```c
 static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
@@ -1498,10 +1500,10 @@ Returns the vector magnitude squared.
 
 **Result:** Vector magnitude squared.
 
-**Call shape:**
+**Call shape [`FusionVectorNormSquared`](../sensor.lm2#L323):**
 
 ```lm2
-sensor\fusion\FusionVectorNormSquared(v := input_v)
+sensor\fusion\FusionVectorNormSquared(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1514,9 +1516,9 @@ Source: [FusionMath.h:307](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const FusionVector` | Vector. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
@@ -1526,10 +1528,10 @@ Returns the normalised vector.
 
 **Result:** Normalised vector.
 
-**Call shape:**
+**Call shape [`FusionVectorNormalise`](../sensor.lm2#L294):**
 
 ```lm2
-sensor\fusion\FusionVectorNormalise(v := input_v)
+sensor\fusion\FusionVectorNormalise(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1542,10 +1544,10 @@ Source: [FusionMath.h:325](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const FusionVector` | Vector. |
-| `s` | `const float` | Scalar. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
+| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Scalar. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , const float s )
@@ -1555,10 +1557,10 @@ Returns a scaled vector.
 
 **Result:** Scaled vector.
 
-**Call shape:**
+**Call shape [`FusionVectorScale`](../sensor.lm2#L627):**
 
 ```lm2
-sensor\fusion\FusionVectorScale(v := input_v; s := input_s)
+sensor\fusion\FusionVectorScale(input_v input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1571,10 +1573,10 @@ Source: [FusionMath.h:237](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const FusionVector` | Vector a. |
-| `b` | `const FusionVector` | Vector b. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector a. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector b. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , const FusionVector b )
@@ -1584,10 +1586,10 @@ Returns the subtraction of two vectors: a - b.
 
 **Result:** Subtraction of two vectors.
 
-**Call shape:**
+**Call shape [`FusionVectorSubtract`](../sensor.lm2#L257):**
 
 ```lm2
-sensor\fusion\FusionVectorSubtract(a := input_a; b := input_b)
+sensor\fusion\FusionVectorSubtract(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1600,9 +1602,9 @@ Source: [FusionMath.h:220](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const FusionVector` | Vector. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Vector. |
 
 ```c
 static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
@@ -1612,10 +1614,10 @@ Returns the sum of the elements.
 
 **Result:** Sum of the elements.
 
-**Call shape:**
+**Call shape [`FusionVectorSum`](../sensor.lm2#L330):**
 
 ```lm2
-sensor\fusion\FusionVectorSum(v := input_v)
+sensor\fusion\FusionVectorSum(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

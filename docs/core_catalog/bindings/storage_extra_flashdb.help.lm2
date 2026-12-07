@@ -54,7 +54,7 @@ C99Help_storage_extra_flashdb:
             size_t: size
             return: c.uint32_t
             run:
-                return: db\flash\fdb_calc_crc32(crc := crc; buf := buf; size := size)
+                return: db\flash\fdb_calc_crc32(crc buf size)
     ---
     Tests:
         []char: file "storage_extra_flashdb.help.lm2"
@@ -72,7 +72,7 @@ C99Help_storage_extra_flashdb:
                 c.uint32_t: input00_00 crc
                 c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e: input00_01 buf
                 size_t: input00_02 size
-                c.uint32_t: actual00 C99Help_storage_extra_flashdb\Examples\usage\run(crc := input00_00; buf := input00_01; size := input00_02)
+                c.uint32_t: actual00 C99Help_storage_extra_flashdb\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (3421780262)
                     return: 0
                 return: 1

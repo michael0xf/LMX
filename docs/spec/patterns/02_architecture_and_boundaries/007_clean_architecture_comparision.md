@@ -34,9 +34,9 @@ UseCase:
     @: output
     return: int
     execute:
-        return: output(decision := Policy\eligible(income; expense))
+        return: output(decision := Policy\eligible(income expense))
     demo:
-        return: execute(100; 60; @Presenter\render)
+        return: execute(100, 60, @Presenter\render)
 ```
 
 Вызов UseCase\demo(). output(decision:int)→int — внешний порт отображения; бизнес-правило не читает HTTP-профиль или GUI. Сокращение 23-Nov: income/expense use ordinary autofill; the predicate still sees both actual values.
@@ -93,7 +93,7 @@ func demo() int { return execute(100, 60, render) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 301 | 22 |
+| LMX | 300 | 22 |
 | Java | 341 | 9 |
 | Go | 268 | 7 |
 

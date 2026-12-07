@@ -18,7 +18,7 @@ fs:
                 # Create a hard link to the specified file. Both files must reside on the same device.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_7a67f89a6fdcaa8e
                 file_link:
-                    return: c.apr_file_link(from_path; to_path)
+                    return: c.apr_file_link(from_path to_path)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_d820d1bc65_c_lmx_platfo_e896bd4611a7:
             rootpath_filepath_flags_p_to_c_apr_status_t:
@@ -39,7 +39,7 @@ fs:
                 # consistant...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_fe4c4aa63578b8c6
                 filepath_root:
-                    return: c.apr_filepath_root(rootpath; filepath; flags; p)
+                    return: c.apr_filepath_root(rootpath filepath flags p)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_d820d1bc65_ref_c_apr_file_t:
             new_path_thefile_to_c_apr_status_t:
@@ -52,7 +52,7 @@ fs:
                 # return the file name of the current file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_5bd3395cb8ed3871
                 file_name_get:
-                    return: c.apr_file_name_get(new_path; thefile)
+                    return: c.apr_file_name_get(new_path thefile)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_d820d1bc65_ref_c_apr_pool_t:
             temp_dir_p_to_c_apr_status_t:
@@ -65,7 +65,7 @@ fs:
                 # Find an existing directory suitable as a temporary storage location.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_2fc657f8e04622e5
                 temp_dir_get:
-                    return: c.apr_temp_dir_get(temp_dir; p)
+                    return: c.apr_temp_dir_get(temp_dir p)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_fileat_7bb5df7e9323:
             fname_attributes_attr_mask_pool_to_c_apr_status_t:
@@ -85,7 +85,7 @@ fs:
                 # are...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_b082afbc4ce7eb92
                 file_attrs_set:
-                    return: c.apr_file_attrs_set(fname; attributes; attr_mask; pool)
+                    return: c.apr_file_attrs_set(fname attributes attr_mask pool)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_filepe_ea6ce564cdd8:
             filename_perm_pool_to_c_apr_status_t:
@@ -100,7 +100,7 @@ fs:
                 # Create a named pipe.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_62db23e9835d74ca
                 file_namedpipe_create:
-                    return: c.apr_file_namedpipe_create(filename; perm; pool)
+                    return: c.apr_file_namedpipe_create(filename perm pool)
             ---
             path_perm_pool_to_c_apr_status_t:
                 c.lmx_platform_extra_apr_readonly_char_fa39d6205b: path
@@ -114,7 +114,7 @@ fs:
                 # Create a new directory on the file system.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_d0740ae945ca9a98
                 dir_make:
-                    return: c.apr_dir_make(path; perm; pool)
+                    return: c.apr_dir_make(path perm pool)
                 # Arguments:
                 #   path (const char *): the path for the directory to be created. (use / on all systems)
                 #   perm (apr_fileperms_t): Permissions for the new directory.
@@ -123,7 +123,7 @@ fs:
                 # required. No error will be reported if PATH already exists.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_9f33f97e584c1b1a
                 dir_make_recursive:
-                    return: c.apr_dir_make_recursive(path; perm; pool)
+                    return: c.apr_dir_make_recursive(path perm pool)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_fileperms_t:
             fname_perms_to_c_apr_status_t:
@@ -136,7 +136,7 @@ fs:
                 # set the specified file's permission bits.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_57f929965ebd4766
                 file_perms_set:
-                    return: c.apr_file_perms_set(fname; perms)
+                    return: c.apr_file_perms_set(fname perms)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_time_t_ref_c_apr_pool_t:
             fname_mtime_pool_to_c_apr_status_t:
@@ -151,7 +151,7 @@ fs:
                 # Set the mtime of the specified file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_bdefca3781d3a09d
                 file_mtime_set:
-                    return: c.apr_file_mtime_set(fname; mtime; pool)
+                    return: c.apr_file_mtime_set(fname mtime pool)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_platfo_3300a9b6b83b:
             from_path_to_path_pool_to_c_apr_status_t:
@@ -166,7 +166,7 @@ fs:
                 # Rename the specified file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_03437c3735bb5f9b
                 file_rename:
-                    return: c.apr_file_rename(from_path; to_path; pool)
+                    return: c.apr_file_rename(from_path to_path pool)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_platfo_386884a8678c:
             from_path_to_path_perms_pool_to_c_apr_status_t:
@@ -187,7 +187,7 @@ fs:
                 # (including duplicating the source file permissions) are assigned only when the target file does not yet exist.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_81ded4b79e7ab9c0
                 file_append:
-                    return: c.apr_file_append(from_path; to_path; perms; pool)
+                    return: c.apr_file_append(from_path to_path perms pool)
                 # Arguments:
                 #   from_path (const char *): The full path to the original file (using / on all systems)
                 #   to_path (const char *): The full path to the new file (using / on all systems)
@@ -198,7 +198,7 @@ fs:
                 # Copy the specified file to another file. The new file does not need to exist, it will be created if required.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_622f6a0911a2975c
                 file_copy:
-                    return: c.apr_file_copy(from_path; to_path; perms; pool)
+                    return: c.apr_file_copy(from_path to_path perms pool)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_apr_file_t:
             str_thefile_to_c_apr_status_t:
@@ -211,7 +211,7 @@ fs:
                 # Write the string into the specified file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_8b179abc63941d00
                 file_puts:
-                    return: c.apr_file_puts(str; thefile)
+                    return: c.apr_file_puts(str thefile)
         ---
         mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_apr_pool_t:
             path_p_to_c_apr_status_t:
@@ -224,7 +224,7 @@ fs:
                 # Set the default file path (for relative file names)
                 # Usage and sources: help/platform_extra_apr.md#method-capi_1ec7bf2314b39b02
                 filepath_set:
-                    return: c.apr_filepath_set(path; p)
+                    return: c.apr_filepath_set(path p)
             ---
             path_pool_to_c_apr_status_t:
                 c.lmx_platform_extra_apr_readonly_char_fa39d6205b: path
@@ -237,14 +237,14 @@ fs:
                 # directory, or during apr_dir_read, or with an open file) is not portable.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_be557cc404fa2da8
                 dir_remove:
-                    return: c.apr_dir_remove(path; pool)
+                    return: c.apr_dir_remove(path pool)
                 # Arguments:
                 #   path (const char *): The full path to the file (using / on all systems)
                 #   pool (apr_pool_t *): The pool to use.
                 # Delete the specified file. If the file is open, it won't be removed until all instances are closed.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_70800fd3450d4b86
                 file_remove:
-                    return: c.apr_file_remove(path; pool)
+                    return: c.apr_file_remove(path pool)
         ---
         mixed_char_ref_c_apr_file_t:
             ch_thefile_to_c_apr_status_t:
@@ -257,14 +257,14 @@ fs:
                 # Write a character into the specified file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_dabc8e32d904d8aa
                 file_putc:
-                    return: c.apr_file_putc(ch; thefile)
+                    return: c.apr_file_putc(ch thefile)
                 # Arguments:
                 #   ch (char): The character to write.
                 #   thefile (apr_file_t *): The file descriptor to write to
                 # Put a character back onto a specified stream.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_077f3893eb90d63e
                 file_ungetc:
-                    return: c.apr_file_ungetc(ch; thefile)
+                    return: c.apr_file_ungetc(ch thefile)
         ---
         mixed_ref_c_apr_file_t_c_apr_interval_time_t:
             thepipe_timeout_to_c_apr_status_t:
@@ -278,7 +278,7 @@ fs:
                 # Set the timeout value for a pipe or manipulate the blocking state.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_dab7da466f853bde
                 file_pipe_timeout_set:
-                    return: c.apr_file_pipe_timeout_set(thepipe; timeout)
+                    return: c.apr_file_pipe_timeout_set(thepipe timeout)
         ---
         mixed_ref_c_apr_file_t_c_apr_off_t:
             fp_offset_to_c_apr_status_t:
@@ -291,7 +291,7 @@ fs:
                 # Truncate the file's length to the specified offset The read/write file offset is repositioned to offset.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_c74c947e0c5d767e
                 file_trunc:
-                    return: c.apr_file_trunc(fp; offset)
+                    return: c.apr_file_trunc(fp offset)
         ---
         mixed_ref_c_apr_file_t_c_apr_seek_where_t_ref_c_apr_off_t:
             thefile_where_offset_to_c_apr_status_t:
@@ -308,7 +308,7 @@ fs:
                 # is modified to be the offset the pointer was actually moved to.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_12cbfb044421a2ec
                 file_seek:
-                    return: c.apr_file_seek(thefile; where; offset)
+                    return: c.apr_file_seek(thefile where offset)
         ---
         mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_struct_iove_28ab23ff6cb1:
             thefile_vec_nvec_nbytes_to_c_apr_status_t:
@@ -327,7 +327,7 @@ fs:
                 # be returned. #APR_EINTR is never returned.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_3886f11bc50ef52a
                 file_writev:
-                    return: c.apr_file_writev(thefile; vec; nvec; nbytes)
+                    return: c.apr_file_writev(thefile vec nvec nbytes)
                 # Arguments:
                 #   thefile (apr_file_t *): The file descriptor to write to.
                 #   vec (const struct iovec *): The array from which to get the data to write to the file.
@@ -338,7 +338,7 @@ fs:
                 # apr_file_writev_full() is available even if the underlying operating system doesn't provide writev().
                 # Usage and sources: help/platform_extra_apr.md#method-capi_263aea955ed78401
                 file_writev_full:
-                    return: c.apr_file_writev_full(thefile; vec; nvec; nbytes)
+                    return: c.apr_file_writev_full(thefile vec nvec nbytes)
         ---
         mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_478941_75f2240adee3:
             thefile_buf_nbytes_bytes_written_to_c_apr_status_t:
@@ -358,7 +358,7 @@ fs:
                 # space" or "pipe closed"...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_defbdecafd6ab312
                 file_write_full:
-                    return: c.apr_file_write_full(thefile; buf; nbytes; bytes_written)
+                    return: c.apr_file_write_full(thefile buf nbytes bytes_written)
         ---
         mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_478941_a3848ee70be0:
             thefile_buf_nbytes_to_c_apr_status_t:
@@ -375,7 +375,7 @@ fs:
                 # reflect the * number of bytes written.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_bb33ed27d5708a6e
                 file_write:
-                    return: c.apr_file_write(thefile; buf; nbytes)
+                    return: c.apr_file_write(thefile buf nbytes)
         ---
         mixed_ref_c_apr_file_t_int:
             thefile_type_to_c_apr_status_t:
@@ -390,7 +390,7 @@ fs:
                 # thread/process basis; a second lock by the same thread will not block.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_a143e04bc1047cbc
                 file_lock:
-                    return: c.apr_file_lock(thefile; type)
+                    return: c.apr_file_lock(thefile type)
         ---
         mixed_ref_c_apr_file_t_ref__c_apr_size_t_ref_c_apr_size_t:
             thefile_buf_nbytes_bytes_read_to_c_apr_status_t:
@@ -410,7 +410,7 @@ fs:
                 # the...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_df6e4d6aaea5281c
                 file_read_full:
-                    return: c.apr_file_read_full(thefile; buf; nbytes; bytes_read)
+                    return: c.apr_file_read_full(thefile buf nbytes bytes_read)
         ---
         mixed_ref_c_apr_file_t_ref__c_lmx_platform_extra_apr_readonly_char_f_8e4289cfdbaa:
             file_data_key_cleanup_to_c_apr_status_t:
@@ -427,7 +427,7 @@ fs:
                 # Set the data associated with the current file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_1b34cac6d3ac8dda
                 file_data_set:
-                    return: c.apr_file_data_set(file; data; key; cleanup)
+                    return: c.apr_file_data_set(file data key cleanup)
         ---
         mixed_ref_c_apr_file_t_ref__ref_c_apr_size_t:
             thefile_buf_nbytes_to_c_apr_status_t:
@@ -445,7 +445,7 @@ fs:
                 # will be...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_7316e6875aa50689
                 file_read:
-                    return: c.apr_file_read(thefile; buf; nbytes)
+                    return: c.apr_file_read(thefile buf nbytes)
         ---
         mixed_ref_c_apr_file_t_ref_c_apr_file_t_ref_c_apr_pool_t:
             new_file_old_file_p_to_c_apr_status_t:
@@ -461,7 +461,7 @@ fs:
                 # cannot be NULL.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_ec633c45883679ca
                 file_dup2:
-                    return: c.apr_file_dup2(new_file; old_file; p)
+                    return: c.apr_file_dup2(new_file old_file p)
         ---
         mixed_ref_c_apr_file_t_ref_c_apr_interval_time_t:
             thepipe_timeout_to_c_apr_status_t:
@@ -474,7 +474,7 @@ fs:
                 # Get the timeout value for a pipe or manipulate the blocking state.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_12df88ef2f19ba88
                 file_pipe_timeout_get:
-                    return: c.apr_file_pipe_timeout_get(thepipe; timeout)
+                    return: c.apr_file_pipe_timeout_get(thepipe timeout)
         ---
         mixed_ref_c_apr_file_t_ref_char_c_apr_size_t:
             thefile_buffer_bufsize_to_c_apr_status_t:
@@ -491,7 +491,7 @@ fs:
                 # bufsize=0 arguments it is possible to make a previously buffered file handle unbuffered.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_ac9e30e222cf1ef1
                 file_buffer_set:
-                    return: c.apr_file_buffer_set(thefile; buffer; bufsize)
+                    return: c.apr_file_buffer_set(thefile buffer bufsize)
         ---
         mixed_ref_c_apr_finfo_t_c_apr_int32_t_ref_c_apr_dir_t:
             finfo_wanted_thedir_to_c_apr_status_t:
@@ -506,7 +506,7 @@ fs:
                 # Read the next entry from the specified directory. No ordering is guaranteed for the entries read.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_4ed769e871310094
                 dir_read:
-                    return: c.apr_dir_read(finfo; wanted; thedir)
+                    return: c.apr_dir_read(finfo wanted thedir)
         ---
         mixed_ref_c_apr_finfo_t_c_apr_int32_t_ref_c_apr_file_t:
             finfo_wanted_thefile_to_c_apr_status_t:
@@ -521,7 +521,7 @@ fs:
                 # get the specified file's stats.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_52bf3629dbf4a40b
                 file_info_get:
-                    return: c.apr_file_info_get(finfo; wanted; thefile)
+                    return: c.apr_file_info_get(finfo wanted thefile)
         ---
         mixed_ref_c_apr_finfo_t_c_lmx_platform_extra_apr_readonly_char_fa39d_2bcbe9aee049:
             finfo_fname_wanted_pool_to_c_apr_status_t:
@@ -539,7 +539,7 @@ fs:
                 # get the specified file's stats. The file is specified by filename, instead of using a pre-opened file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_87070d34a5343c60
                 stat:
-                    return: c.apr_stat(finfo; fname; wanted; pool)
+                    return: c.apr_stat(finfo fname wanted pool)
         ---
         mixed_ref_char_int_ref_c_apr_file_t:
             str_len_thefile_to_c_apr_status_t:
@@ -555,7 +555,7 @@ fs:
                 # at the end of the line will not be stripped.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_d47bd9b96bb6d82a
                 file_gets:
-                    return: c.apr_file_gets(str; len; thefile)
+                    return: c.apr_file_gets(str len thefile)
         ---
         mixed_ref_char_ref_c_apr_file_t:
             ch_thefile_to_c_apr_status_t:
@@ -568,7 +568,7 @@ fs:
                 # Read a character from the specified file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_19695abc2f106907
                 file_getc:
-                    return: c.apr_file_getc(ch; thefile)
+                    return: c.apr_file_getc(ch thefile)
         ---
         mixed_ref_int_ref_c_apr_pool_t:
             style_p_to_c_apr_status_t:
@@ -582,7 +582,7 @@ fs:
                 # apr_os_default_encoding() to get the name of the path encoding if it's not UTF-8.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_b1a5a55affbcff30
                 filepath_encoding:
-                    return: c.apr_filepath_encoding(style; p)
+                    return: c.apr_filepath_encoding(style p)
         ---
         mixed_ref_ref__c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_apr_file_t:
             data_key_file_to_c_apr_status_t:
@@ -597,7 +597,7 @@ fs:
                 # Return the data associated with the current file.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_9492d6c0968a0290
                 file_data_get:
-                    return: c.apr_file_data_get(data; key; file)
+                    return: c.apr_file_data_get(data key file)
         ---
         mixed_ref_ref_c_apr_array_header_t_c_lmx_platform_extra_apr_readonly_f57b3ae16c60:
             pathelts_liststr_p_to_c_apr_status_t:
@@ -613,7 +613,7 @@ fs:
                 # separator in `liststr` is system specific; e.g., ':' on Unix, ';' on Windows, etc.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_9095b6d45911e65b
                 filepath_list_split:
-                    return: c.apr_filepath_list_split(pathelts; liststr; p)
+                    return: c.apr_filepath_list_split(pathelts liststr p)
         ---
         mixed_ref_ref_c_apr_dir_t_c_lmx_platform_extra_apr_readonly_char_fa3_30f628143efa:
             new_dir_dirname_pool_to_c_apr_status_t:
@@ -628,7 +628,7 @@ fs:
                 # Open the specified directory.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_58d3f8992031c0ae
                 dir_open:
-                    return: c.apr_dir_open(new_dir; dirname; pool)
+                    return: c.apr_dir_open(new_dir dirname pool)
         ---
         mixed_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_apr_pool_t:
             thefile_flags_pool_to_c_apr_status_t:
@@ -644,7 +644,7 @@ fs:
                 # #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
                 # Usage and sources: help/platform_extra_apr.md#method-capi_60246772f8fee89f
                 file_open_flags_stderr:
-                    return: c.apr_file_open_flags_stderr(thefile; flags; pool)
+                    return: c.apr_file_open_flags_stderr(thefile flags pool)
                 # Arguments:
                 #   thefile (apr_file_t * *): The apr file to use as stdin.
                 #   flags (apr_int32_t): The flags to open the file with. Only the
@@ -653,7 +653,7 @@ fs:
                 # #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
                 # Usage and sources: help/platform_extra_apr.md#method-capi_5e9c73078a15e3a1
                 file_open_flags_stdin:
-                    return: c.apr_file_open_flags_stdin(thefile; flags; pool)
+                    return: c.apr_file_open_flags_stdin(thefile flags pool)
                 # Arguments:
                 #   thefile (apr_file_t * *): The apr file to use as stdout.
                 #   flags (apr_int32_t): The flags to open the file with. Only the
@@ -662,7 +662,7 @@ fs:
                 # #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
                 # Usage and sources: help/platform_extra_apr.md#method-capi_4690aacf9a0e88a0
                 file_open_flags_stdout:
-                    return: c.apr_file_open_flags_stdout(thefile; flags; pool)
+                    return: c.apr_file_open_flags_stdout(thefile flags pool)
         ---
         mixed_ref_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_char_fa_3f4b564949b4:
             newf_fname_flag_perm_pool_to_c_apr_status_t:
@@ -684,7 +684,7 @@ fs:
                 # is...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_d1827ef6050e00ff
                 file_open:
-                    return: c.apr_file_open(newf; fname; flag; perm; pool)
+                    return: c.apr_file_open(newf fname flag perm pool)
         ---
         mixed_ref_ref_c_apr_file_t_ref_c_apr_file_t_ref_c_apr_pool_t:
             new_file_old_file_p_to_c_apr_status_t:
@@ -699,7 +699,7 @@ fs:
                 # Duplicate the specified file descriptor. *new_file must point to a valid apr_file_t, or point to NULL.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_c0b7800318bdd098
                 file_dup:
-                    return: c.apr_file_dup(new_file; old_file; p)
+                    return: c.apr_file_dup(new_file old_file p)
                 # Arguments:
                 #   new_file (apr_file_t * *): Pointer in which to return the new apr_file_t
                 #   old_file (apr_file_t *): The file to move
@@ -709,7 +709,7 @@ fs:
                 # pool need not be an ancestor of old_file's pool. After calling this function, old_file may not be used
                 # Usage and sources: help/platform_extra_apr.md#method-capi_27b8c0e3e4ff41ed
                 file_setaside:
-                    return: c.apr_file_setaside(new_file; old_file; p)
+                    return: c.apr_file_setaside(new_file old_file p)
         ---
         mixed_ref_ref_c_apr_file_t_ref_c_apr_pool_t:
             thefile_pool_to_c_apr_status_t:
@@ -724,21 +724,21 @@ fs:
                 # and services.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_31b5660a33f5ad6b
                 file_open_stderr:
-                    return: c.apr_file_open_stderr(thefile; pool)
+                    return: c.apr_file_open_stderr(thefile pool)
                 # Arguments:
                 #   thefile (apr_file_t * *): The apr file to use as stdin.
                 #   pool (apr_pool_t *): The pool to allocate the file out of.
                 # open standard input as an apr file pointer. See remarks for apr_file_open_stderr().
                 # Usage and sources: help/platform_extra_apr.md#method-capi_9ad779bc6b9d0370
                 file_open_stdin:
-                    return: c.apr_file_open_stdin(thefile; pool)
+                    return: c.apr_file_open_stdin(thefile pool)
                 # Arguments:
                 #   thefile (apr_file_t * *): The apr file to use as stdout.
                 #   pool (apr_pool_t *): The pool to allocate the file out of.
                 # open standard output as an apr file pointer. See remarks for apr_file_open_stderr().
                 # Usage and sources: help/platform_extra_apr.md#method-capi_fb0dab6eaaeb4e6c
                 file_open_stdout:
-                    return: c.apr_file_open_stdout(thefile; pool)
+                    return: c.apr_file_open_stdout(thefile pool)
         ---
         mixed_ref_ref_c_apr_file_t_ref_char_c_apr_int32_t_ref_c_apr_pool_t:
             fp_templ_flags_p_to_c_apr_status_t:
@@ -756,7 +756,7 @@ fs:
                 # Open a temporary file
                 # Usage and sources: help/platform_extra_apr.md#method-capi_d52131b97f4ac852
                 file_mktemp:
-                    return: c.apr_file_mktemp(fp; templ; flags; p)
+                    return: c.apr_file_mktemp(fp templ flags p)
         ---
         mixed_ref_ref_c_apr_file_t_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_4092c250d019:
             in_out_blocking_pool_in_pool_out_to_c_apr_status_t:
@@ -778,7 +778,7 @@ fs:
                 # using...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_0901a5455c854fd6
                 file_pipe_create_pools:
-                    return: c.apr_file_pipe_create_pools(in; out; blocking; pool_in; pool_out)
+                    return: c.apr_file_pipe_create_pools(in out blocking pool_in pool_out)
         ---
         mixed_ref_ref_c_apr_file_t_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_apr_pool_t:
             in_out_blocking_pool_to_c_apr_status_t:
@@ -798,7 +798,7 @@ fs:
                 # cannot toggle...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_cc8a7d22733b4991
                 file_pipe_create_ex:
-                    return: c.apr_file_pipe_create_ex(in; out; blocking; pool)
+                    return: c.apr_file_pipe_create_ex(in out blocking pool)
         ---
         mixed_ref_ref_c_apr_file_t_ref_ref_c_apr_file_t_ref_c_apr_pool_t:
             in_out_pool_to_c_apr_status_t:
@@ -816,7 +816,7 @@ fs:
                 # not...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_7a96ecbcbc374075
                 file_pipe_create:
-                    return: c.apr_file_pipe_create(in; out; pool)
+                    return: c.apr_file_pipe_create(in out pool)
         ---
         mixed_ref_ref_char_c_apr_int32_t_ref_c_apr_pool_t:
             path_flags_p_to_c_apr_status_t:
@@ -831,7 +831,7 @@ fs:
                 # Return the default file path (for relative file names)
                 # Usage and sources: help/platform_extra_apr.md#method-capi_f433b74409a52857
                 filepath_get:
-                    return: c.apr_filepath_get(path; flags; p)
+                    return: c.apr_filepath_get(path flags p)
         ---
         mixed_ref_ref_char_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_d82f6990a838:
             newpath_rootpath_addpath_flags_p_to_c_apr_status_t:
@@ -853,7 +853,7 @@ fs:
                 # not...
                 # Usage and sources: help/platform_extra_apr.md#method-capi_d5706720145d03e1
                 filepath_merge:
-                    return: c.apr_filepath_merge(newpath; rootpath; addpath; flags; p)
+                    return: c.apr_filepath_merge(newpath rootpath addpath flags p)
         ---
         mixed_ref_ref_char_ref_c_apr_array_header_t_ref_c_apr_pool_t:
             liststr_pathelts_p_to_c_apr_status_t:
@@ -869,7 +869,7 @@ fs:
                 # the path separator in `liststr` is system specific; e.g., ':' on Unix, ';' on Windows, etc.
                 # Usage and sources: help/platform_extra_apr.md#method-capi_ffb64ba2016ab025
                 filepath_list_merge:
-                    return: c.apr_filepath_list_merge(liststr; pathelts; p)
+                    return: c.apr_filepath_list_merge(liststr pathelts p)
         ---
         ref_c_apr_dir_t:
             thedir_to_c_apr_status_t:
@@ -1135,7 +1135,7 @@ fs:
                 # Rename/Move a file or directory
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_88250c5e2d917287
                 f_rename:
-                    return: c.f_rename(path_old; path_new)
+                    return: c.f_rename(path_old path_new)
             ---
             path_to_c_FRESULT:
                 c.lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f: path
@@ -1210,7 +1210,7 @@ fs:
                 # Divide a physical drive into some partitions
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_ac57f737ccf36558
                 f_fdisk:
-                    return: c.f_fdisk(pdrv; ptbl; work)
+                    return: c.f_fdisk(pdrv ptbl work)
         ---
         mixed_c_DWORD_c_WORD:
             uni_cp_to_c_WCHAR:
@@ -1223,7 +1223,7 @@ fs:
                 # Unicode to OEM code conversion
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_97db878b74e3c424
                 ff_uni2oem:
-                    return: c.ff_uni2oem(uni; cp)
+                    return: c.ff_uni2oem(uni cp)
         ---
         mixed_c_TCHAR_ref_c_FIL:
             c_fp_to_int:
@@ -1236,7 +1236,7 @@ fs:
                 # Put a character to the file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_0a164f301bf89b8c
                 f_putc:
-                    return: c.f_putc(c; fp)
+                    return: c.f_putc(c fp)
         ---
         mixed_c_WCHAR_c_WORD:
             oem_cp:
@@ -1249,7 +1249,7 @@ fs:
                 # LFN support functions (defined in ffunicode.c)
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_a0eb8380a2094c06
                 ff_oem2uni:
-                    return: c.ff_oem2uni(oem; cp)
+                    return: c.ff_oem2uni(oem cp)
         ---
         mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE_c_BYTE:
             path_attr_mask_to_c_FRESULT:
@@ -1264,7 +1264,7 @@ fs:
                 # Change attribute of a file/dir
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_cede3b1efc930057
                 f_chmod:
-                    return: c.f_chmod(path; attr; mask)
+                    return: c.f_chmod(path attr mask)
         ---
         mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_lmx_stor_505cdc75a587:
             path_opt_work_len_to_c_FRESULT:
@@ -1281,7 +1281,7 @@ fs:
                 # Create a FAT volume
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_3ba4962843481532
                 f_mkfs:
-                    return: c.f_mkfs(path; opt; work; len)
+                    return: c.f_mkfs(path opt work len)
         ---
         mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_lmx_stor_5e2d752a591f:
             path_fno_to_c_FRESULT:
@@ -1294,7 +1294,7 @@ fs:
                 # Change timestamp of a file/dir
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_423a51211db1ed86
                 f_utime:
-                    return: c.f_utime(path; fno)
+                    return: c.f_utime(path fno)
         ---
         mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_DWORD_ref_ref_c_FATFS:
             path_nclst_fatfs_to_c_FRESULT:
@@ -1309,7 +1309,7 @@ fs:
                 # Get number of free clusters on the drive
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_161f538904957afb
                 f_getfree:
-                    return: c.f_getfree(path; nclst; fatfs)
+                    return: c.f_getfree(path nclst fatfs)
         ---
         mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_FIL:
             str_cp_to_int:
@@ -1322,7 +1322,7 @@ fs:
                 # Put a string to the file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_d1566d0689001688
                 f_puts:
-                    return: c.f_puts(str; cp)
+                    return: c.f_puts(str cp)
         ---
         mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_FILINFO:
             path_fno_to_c_FRESULT:
@@ -1335,7 +1335,7 @@ fs:
                 # Get file status
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_04909a77c6946780
                 f_stat:
-                    return: c.f_stat(path; fno)
+                    return: c.f_stat(path fno)
         ---
         mixed_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_ref_c_TCHAR_ref_c_DWORD:
             path_label_vsn_to_c_FRESULT:
@@ -1350,7 +1350,7 @@ fs:
                 # Get volume label
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_eeab82ac7969cd42
                 f_getlabel:
-                    return: c.f_getlabel(path; label; vsn)
+                    return: c.f_getlabel(path label vsn)
         ---
         mixed_ref_c_DIR_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f:
             dp_path_to_c_FRESULT:
@@ -1363,7 +1363,7 @@ fs:
                 # Open a directory
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_8f202c6ecdab47c7
                 f_opendir:
-                    return: c.f_opendir(dp; path)
+                    return: c.f_opendir(dp path)
         ---
         mixed_ref_c_DIR_ref_c_FILINFO:
             dp_fno_to_c_FRESULT:
@@ -1376,14 +1376,14 @@ fs:
                 # Find next file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_b63876a51434d249
                 f_findnext:
-                    return: c.f_findnext(dp; fno)
+                    return: c.f_findnext(dp fno)
                 # Arguments:
                 #   dp (DIR *)
                 #   fno (FILINFO *)
                 # Read a directory item
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_4d5f0efef7654c48
                 f_readdir:
-                    return: c.f_readdir(dp; fno)
+                    return: c.f_readdir(dp fno)
         ---
         mixed_ref_c_DIR_ref_c_FILINFO_c_lmx_storage_extra_fatfs_readonly_TCH_ef702c37b448:
             dp_fno_path_pattern_to_c_FRESULT:
@@ -1400,7 +1400,7 @@ fs:
                 # Find first file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_8ec1ca3dd8b399b6
                 f_findfirst:
-                    return: c.f_findfirst(dp; fno; path; pattern)
+                    return: c.f_findfirst(dp fno path pattern)
         ---
         mixed_ref_c_FATFS_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE:
             fs_path_opt_to_c_FRESULT:
@@ -1415,7 +1415,7 @@ fs:
                 # Mount/Unmount a logical drive
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_3d0c9226b48a115f
                 f_mount:
-                    return: c.f_mount(fs; path; opt)
+                    return: c.f_mount(fs path opt)
         ---
         mixed_ref_c_FIL_c_FSIZE_t:
             fp_ofs_to_c_FRESULT:
@@ -1428,7 +1428,7 @@ fs:
                 # Move file pointer of the file object
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_52fdb19ad85e85a2
                 f_lseek:
-                    return: c.f_lseek(fp; ofs)
+                    return: c.f_lseek(fp ofs)
         ---
         mixed_ref_c_FIL_c_FSIZE_t_c_BYTE:
             fp_fsz_opt_to_c_FRESULT:
@@ -1443,7 +1443,7 @@ fs:
                 # Allocate a contiguous block to the file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_d54c3636327add94
                 f_expand:
-                    return: c.f_expand(fp; fsz; opt)
+                    return: c.f_expand(fp fsz opt)
         ---
         mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_UINT_readonly_BYTE_UINT_28_d6cb6157de01:
             fp_func_btf_bf_to_c_FRESULT:
@@ -1460,7 +1460,7 @@ fs:
                 # Forward data to the stream
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_b164a46a855ab0ee
                 f_forward:
-                    return: c.f_forward(fp; func; btf; bf)
+                    return: c.f_forward(fp func btf bf)
         ---
         mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_readonly_TCHAR_db3171fe6f_c_BYTE:
             fp_path_mode_to_c_FRESULT:
@@ -1475,7 +1475,7 @@ fs:
                 # Open or create a file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_9e5d0e73fde725df
                 f_open:
-                    return: c.f_open(fp; path; mode)
+                    return: c.f_open(fp path mode)
         ---
         mixed_ref_c_FIL_c_lmx_storage_extra_fatfs_readonly_void_e41798ccbd_c_UINT_ref_c_UINT:
             fp_buff_btw_bw_to_c_FRESULT:
@@ -1492,7 +1492,7 @@ fs:
                 # Write data to the file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_39ebf2fc77beda30
                 f_write:
-                    return: c.f_write(fp; buff; btw; bw)
+                    return: c.f_write(fp buff btw bw)
         ---
         mixed_ref_c_FIL_ref__c_UINT_ref_c_UINT:
             fp_buff_btr_br_to_c_FRESULT:
@@ -1509,7 +1509,7 @@ fs:
                 # Read data from the file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_59fbb6e1ff4223b9
                 f_read:
-                    return: c.f_read(fp; buff; btr; br)
+                    return: c.f_read(fp buff btr br)
         ---
         mixed_ref_c_TCHAR_c_UINT:
             buff_len_to_c_FRESULT:
@@ -1522,7 +1522,7 @@ fs:
                 # Get current directory
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_7191cb83e00d0cab
                 f_getcwd:
-                    return: c.f_getcwd(buff; len)
+                    return: c.f_getcwd(buff len)
         ---
         mixed_ref_c_TCHAR_int_ref_c_FIL:
             buff_len_fp:
@@ -1537,7 +1537,7 @@ fs:
                 # Get a string from the file
                 # Usage and sources: help/storage_extra_fatfs.md#method-capi_0f9485a2f0b0de64
                 f_gets:
-                    return: c.f_gets(buff; len; fp)
+                    return: c.f_gets(buff len fp)
         ---
         none:
             empty_to_c_DWORD:
@@ -1692,7 +1692,7 @@ fs:
                 #   new_filename (char const *)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_474004d76d4a09e4
                 file_move:
-                    return: c.gb_file_move(existing_filename; new_filename)
+                    return: c.gb_file_move(existing_filename new_filename)
             ---
             filename_to_c_b32:
                 c.lmx_bundles_extra_gb_char_const_2b62e90ce1: filename
@@ -1734,7 +1734,7 @@ fs:
                 #   filepath (char const *)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_116d1014a0058092
                 file_read_contents:
-                    return: c.gb_file_read_contents(a; zero_terminate; filepath)
+                    return: c.gb_file_read_contents(a zero_terminate filepath)
         ---
         mixed_c_lmx_bundles_extra_gb_char_const_2b62e90ce1_c_lmx_bundles_ext_a3f8cf7ac969:
             existing_filename_new_filename_fail_if_exists_to_c_b32:
@@ -1748,7 +1748,7 @@ fs:
                 #   fail_if_exists (b32)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_1559058ac8a22cb6
                 file_copy:
-                    return: c.gb_file_copy(existing_filename; new_filename; fail_if_exists)
+                    return: c.gb_file_copy(existing_filename new_filename fail_if_exists)
         ---
         mixed_ref_c_gbFile_c_gbFileDescriptor_c_gbFileOperations_c_lmx_bundl_9f57306f0969:
             file_fd_ops_filename_to_c_gbFileError:
@@ -1764,7 +1764,7 @@ fs:
                 #   filename (char const *)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_c4b9bf1c4e91af21
                 file_new:
-                    return: c.gb_file_new(file; fd; ops; filename)
+                    return: c.gb_file_new(file fd ops filename)
         ---
         mixed_ref_c_gbFile_c_gbFileMode_c_lmx_bundles_extra_gb_char_const_2b62e90ce1:
             file_mode_filename_to_c_gbFileError:
@@ -1778,7 +1778,7 @@ fs:
                 #   filename (char const *)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_b59661983b80b74f
                 file_open_mode:
-                    return: c.gb_file_open_mode(file; mode; filename)
+                    return: c.gb_file_open_mode(file mode filename)
         ---
         mixed_ref_c_gbFile_c_i64:
             file_bytes_to_c_i64:
@@ -1790,7 +1790,7 @@ fs:
                 #   bytes (i64)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_6e2ddd6689a36a24
                 file_skip:
-                    return: c.gb_file_skip(file; bytes)
+                    return: c.gb_file_skip(file bytes)
             ---
             file_offset_to_c_i64:
                 @c.gbFile: file
@@ -1801,7 +1801,7 @@ fs:
                 #   offset (i64)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_50077bcd4d58b0e3
                 file_seek:
-                    return: c.gb_file_seek(file; offset)
+                    return: c.gb_file_seek(file offset)
             ---
             file_size_to_c_gbFileError:
                 @c.gbFile: file
@@ -1812,7 +1812,7 @@ fs:
                 #   size (i64)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_7fa0e0d40894c993
                 file_truncate:
-                    return: c.gb_file_truncate(file; size)
+                    return: c.gb_file_truncate(file size)
         ---
         mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_char_const_2b62e90ce1:
             file_filename_to_c_gbFileError:
@@ -1824,13 +1824,13 @@ fs:
                 #   filename (char const *)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_03e369028914cfcf
                 file_create:
-                    return: c.gb_file_create(file; filename)
+                    return: c.gb_file_create(file filename)
                 # Arguments:
                 #   file (gbFile *)
                 #   filename (char const *)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_02cce8b6e229675f
                 file_open:
-                    return: c.gb_file_open(file; filename)
+                    return: c.gb_file_open(file filename)
         ---
         mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_is_13cc01e8aaa3:
             file_buffer_size_offset_bytes_written_to_c_b32:
@@ -1848,7 +1848,7 @@ fs:
                 #   bytes_written (isize *)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_24ae88842ef7d9bb
                 file_write_at_check:
-                    return: c.gb_file_write_at_check(file; buffer; size; offset; bytes_written)
+                    return: c.gb_file_write_at_check(file buffer size offset bytes_written)
         ---
         mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize:
             file_buffer_size_to_c_b32:
@@ -1862,7 +1862,7 @@ fs:
                 #   size (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_e49789aceb5d7098
                 file_write:
-                    return: c.gb_file_write(file; buffer; size)
+                    return: c.gb_file_write(file buffer size)
         ---
         mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_i64:
             file_buffer_size_offset_to_c_b32:
@@ -1878,7 +1878,7 @@ fs:
                 #   offset (i64)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_96319c4b6766be36
                 file_write_at:
-                    return: c.gb_file_write_at(file; buffer; size; offset)
+                    return: c.gb_file_write_at(file buffer size offset)
         ---
         mixed_ref_c_gbFile_ref__c_isize:
             file_buffer_size_to_c_b32:
@@ -1892,7 +1892,7 @@ fs:
                 #   size (isize)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_144a5a6b55ac0d77
                 file_read:
-                    return: c.gb_file_read(file; buffer; size)
+                    return: c.gb_file_read(file buffer size)
         ---
         mixed_ref_c_gbFile_ref__c_isize_c_i64:
             file_buffer_size_offset_to_c_b32:
@@ -1908,7 +1908,7 @@ fs:
                 #   offset (i64)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_6df142cd4568c230
                 file_read_at:
-                    return: c.gb_file_read_at(file; buffer; size; offset)
+                    return: c.gb_file_read_at(file buffer size offset)
         ---
         mixed_ref_c_gbFile_ref__c_isize_c_i64_ref_c_isize:
             file_buffer_size_offset_bytes_read_to_c_b32:
@@ -1926,7 +1926,7 @@ fs:
                 #   bytes_read (isize *)
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_4266d094b7a15631
                 file_read_at_check:
-                    return: c.gb_file_read_at_check(file; buffer; size; offset; bytes_read)
+                    return: c.gb_file_read_at_check(file buffer size offset bytes_read)
         ---
         ref_c_gbFile:
             file_to_c_b32:
@@ -2091,13 +2091,13 @@ fs:
                 # Align to nearest multiple of a size
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_c67498f5d593b974
                 lfs_aligndown:
-                    return: c.lfs_aligndown(a; alignment)
+                    return: c.lfs_aligndown(a alignment)
                 # Arguments:
                 #   a (uint32_t)
                 #   alignment (uint32_t)
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_736ce293ff8efd3e
                 lfs_alignup:
-                    return: c.lfs_alignup(a; alignment)
+                    return: c.lfs_alignup(a alignment)
             ---
             ab:
                 c.uint32_t: a
@@ -2110,13 +2110,13 @@ fs:
                 # falls back to a more expensive basic C implementation for debugging purposes
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_685b4aac2078dfa0
                 lfs_max:
-                    return: c.lfs_max(a; b)
+                    return: c.lfs_max(a b)
                 # Arguments:
                 #   a (uint32_t)
                 #   b (uint32_t)
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_2f4bbe1e1dcf2f49
                 lfs_min:
-                    return: c.lfs_min(a; b)
+                    return: c.lfs_min(a b)
             ---
             ab_to_int:
                 c.uint32_t: a
@@ -2128,7 +2128,7 @@ fs:
                 # Find the sequence comparison of a and b, this is the distance between a and b ignoring overflow
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_6e6913024e7ed885
                 lfs_scmp:
-                    return: c.lfs_scmp(a; b)
+                    return: c.lfs_scmp(a b)
         ---
         mixed_c_uint32_t_c_lmx_storage_extra_littlefs_readonly_void_e7650b1416_size_t:
             crc_buffer_size:
@@ -2143,7 +2143,7 @@ fs:
                 # Software CRC implementation with small lookup table
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_f288d7d026fe4d39
                 lfs_crc:
-                    return: c.lfs_crc(crc; buffer; size)
+                    return: c.lfs_crc(crc buffer size)
         ---
         mixed_ref_c_lfs_t_c_lfs_size_t:
             lfs_block_count_to_int:
@@ -2156,7 +2156,7 @@ fs:
                 # Grows the filesystem to a new size, updating the superblock with the new block count.
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_a00f8b023b4041c8
                 lfs_fs_grow:
-                    return: c.lfs_fs_grow(lfs; block_count)
+                    return: c.lfs_fs_grow(lfs block_count)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_int_void_lfs_block_t_f99ffe4bac_ref_:
             lfs_cb_data_to_int:
@@ -2171,7 +2171,7 @@ fs:
                 # Traverse through all blocks in use by the filesystem
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_d281d61542ee7c6e
                 lfs_fs_traverse:
-                    return: c.lfs_fs_traverse(lfs; cb; data)
+                    return: c.lfs_fs_traverse(lfs cb data)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_readonly_char_142ed129f2:
             lfs_path_to_int:
@@ -2184,14 +2184,14 @@ fs:
                 # Create a directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_6236ae4923d8b151
                 lfs_mkdir:
-                    return: c.lfs_mkdir(lfs; path)
+                    return: c.lfs_mkdir(lfs path)
                 # Arguments:
                 #   lfs (lfs_t *)
                 #   path (const char *)
                 # Removes a file or directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_7e16810b5cc7fb9c
                 lfs_remove:
-                    return: c.lfs_remove(lfs; path)
+                    return: c.lfs_remove(lfs path)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_readonly_char_142ed129f2_c_uint8_t:
             lfs_path_type_to_int:
@@ -2206,7 +2206,7 @@ fs:
                 # Removes a custom attribute
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_605604dc0f4d5f20
                 lfs_removeattr:
-                    return: c.lfs_removeattr(lfs; path; type)
+                    return: c.lfs_removeattr(lfs path type)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_readonly_char_142ed12_3610370c31c7:
             lfs_oldpath_newpath_to_int:
@@ -2221,7 +2221,7 @@ fs:
                 # Rename or move a file or directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_165f07a9105c62e7
                 lfs_rename:
-                    return: c.lfs_rename(lfs; oldpath; newpath)
+                    return: c.lfs_rename(lfs oldpath newpath)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_readonly_char_142ed12_6a73f8e8206f:
             lfs_path_info_to_int:
@@ -2236,7 +2236,7 @@ fs:
                 # Find info about a file or directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_627816752992aa9c
                 lfs_stat:
-                    return: c.lfs_stat(lfs; path; info)
+                    return: c.lfs_stat(lfs path info)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_readonly_char_142ed12_c7f152dad0e9:
             lfs_path_type_buffer_size_to_c_lfs_ssize_t:
@@ -2255,7 +2255,7 @@ fs:
                 # Get a custom attribute
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_980354c31342d150
                 lfs_getattr:
-                    return: c.lfs_getattr(lfs; path; type; buffer; size)
+                    return: c.lfs_getattr(lfs path type buffer size)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_readonly_char_142ed12_ec878ee8b9ad:
             lfs_path_type_buffer_size_to_int:
@@ -2274,7 +2274,7 @@ fs:
                 # Set custom attributes
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_9c2b2494b2cf7a90
                 lfs_setattr:
-                    return: c.lfs_setattr(lfs; path; type; buffer; size)
+                    return: c.lfs_setattr(lfs path type buffer size)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063:
             lfs_cfg_to_int:
@@ -2287,7 +2287,7 @@ fs:
                 # Attempts to migrate a previous version of littlefs
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_be348c9b5fab59dc
                 lfs_migrate:
-                    return: c.lfs_migrate(lfs; cfg)
+                    return: c.lfs_migrate(lfs cfg)
             ---
             lfs_config_to_int:
                 @c.lfs_t: lfs
@@ -2299,14 +2299,14 @@ fs:
                 # Format a block device with the littlefs
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_d121f19bace7d4eb
                 lfs_format:
-                    return: c.lfs_format(lfs; config)
+                    return: c.lfs_format(lfs config)
                 # Arguments:
                 #   lfs (lfs_t *)
                 #   config (const struct lfs_config *)
                 # Mounts a littlefs
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_aced235de146b953
                 lfs_mount:
-                    return: c.lfs_mount(lfs; config)
+                    return: c.lfs_mount(lfs config)
         ---
         mixed_ref_c_lfs_t_c_lmx_storage_extra_littlefs_struct_lfs_fsinfo_5344da3e63:
             lfs_fsinfo_to_int:
@@ -2319,7 +2319,7 @@ fs:
                 # Filesystem-level filesystem operations
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_d3841decb195e8a7
                 lfs_fs_stat:
-                    return: c.lfs_fs_stat(lfs; fsinfo)
+                    return: c.lfs_fs_stat(lfs fsinfo)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_dir_t:
             lfs_dir_to_c_lfs_soff_t:
@@ -2332,7 +2332,7 @@ fs:
                 # Return the position of the directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_da313469df66e007
                 lfs_dir_tell:
-                    return: c.lfs_dir_tell(lfs; dir)
+                    return: c.lfs_dir_tell(lfs dir)
             ---
             lfs_dir_to_int:
                 @c.lfs_t: lfs
@@ -2344,14 +2344,14 @@ fs:
                 # Close a directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_888448bad9b79919
                 lfs_dir_close:
-                    return: c.lfs_dir_close(lfs; dir)
+                    return: c.lfs_dir_close(lfs dir)
                 # Arguments:
                 #   lfs (lfs_t *)
                 #   dir (lfs_dir_t *)
                 # Change the position of the directory to the beginning of the directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_6ee038a45fe40691
                 lfs_dir_rewind:
-                    return: c.lfs_dir_rewind(lfs; dir)
+                    return: c.lfs_dir_rewind(lfs dir)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_dir_t_c_lfs_off_t:
             lfs_dir_off_to_int:
@@ -2366,7 +2366,7 @@ fs:
                 # Change the position of the directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_83d833cf91e17ead
                 lfs_dir_seek:
-                    return: c.lfs_dir_seek(lfs; dir; off)
+                    return: c.lfs_dir_seek(lfs dir off)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_dir_t_c_lmx_storage_extra_littlefs_readonly_char_142ed129f2:
             lfs_dir_path_to_int:
@@ -2381,7 +2381,7 @@ fs:
                 # Open a directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_d228af52ecc9100b
                 lfs_dir_open:
-                    return: c.lfs_dir_open(lfs; dir; path)
+                    return: c.lfs_dir_open(lfs dir path)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_dir_t_c_lmx_storage_extra_littlefs_struc_dc1b2df7ca38:
             lfs_dir_info_to_int:
@@ -2396,7 +2396,7 @@ fs:
                 # Read an entry in the directory
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_45e9f601871c8e69
                 lfs_dir_read:
-                    return: c.lfs_dir_read(lfs; dir; info)
+                    return: c.lfs_dir_read(lfs dir info)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_file_t:
             lfs_file_to_c_lfs_soff_t:
@@ -2409,14 +2409,14 @@ fs:
                 # Return the size of the file
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_184f71b945ba3346
                 lfs_file_size:
-                    return: c.lfs_file_size(lfs; file)
+                    return: c.lfs_file_size(lfs file)
                 # Arguments:
                 #   lfs (lfs_t *)
                 #   file (lfs_file_t *)
                 # Return the position of the file
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_695b3e309f358952
                 lfs_file_tell:
-                    return: c.lfs_file_tell(lfs; file)
+                    return: c.lfs_file_tell(lfs file)
             ---
             lfs_file_to_int:
                 @c.lfs_t: lfs
@@ -2428,21 +2428,21 @@ fs:
                 # Close a file
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_fac298f7bfa02e40
                 lfs_file_close:
-                    return: c.lfs_file_close(lfs; file)
+                    return: c.lfs_file_close(lfs file)
                 # Arguments:
                 #   lfs (lfs_t *)
                 #   file (lfs_file_t *)
                 # Change the position of the file to the beginning of the file
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_1ce652a11d5ec996
                 lfs_file_rewind:
-                    return: c.lfs_file_rewind(lfs; file)
+                    return: c.lfs_file_rewind(lfs file)
                 # Arguments:
                 #   lfs (lfs_t *)
                 #   file (lfs_file_t *)
                 # Synchronize a file on storage
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_fbd86351756b9f08
                 lfs_file_sync:
-                    return: c.lfs_file_sync(lfs; file)
+                    return: c.lfs_file_sync(lfs file)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_file_t_c_lfs_off_t:
             lfs_file_size_to_int:
@@ -2457,7 +2457,7 @@ fs:
                 # Truncates the size of the file to the specified size
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_aaa6f67f738228e6
                 lfs_file_truncate:
-                    return: c.lfs_file_truncate(lfs; file; size)
+                    return: c.lfs_file_truncate(lfs file size)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_file_t_c_lfs_soff_t_int:
             lfs_file_off_whence_to_c_lfs_soff_t:
@@ -2474,7 +2474,7 @@ fs:
                 # Change the position of the file
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_fd0262a1d612a677
                 lfs_file_seek:
-                    return: c.lfs_file_seek(lfs; file; off; whence)
+                    return: c.lfs_file_seek(lfs file off whence)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_file_t_c_lmx_storage_extra_littlefs_read_1b70ffecb9c7:
             lfs_file_buffer_size_to_c_lfs_ssize_t:
@@ -2491,7 +2491,7 @@ fs:
                 # Write data to file
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_9de086690de004a7
                 lfs_file_write:
-                    return: c.lfs_file_write(lfs; file; buffer; size)
+                    return: c.lfs_file_write(lfs file buffer size)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_file_t_c_lmx_storage_extra_littlefs_read_a028da8fc4a3:
             lfs_file_path_flags_to_int:
@@ -2508,7 +2508,7 @@ fs:
                 # Open a file
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_690940a9fd865800
                 lfs_file_open:
-                    return: c.lfs_file_open(lfs; file; path; flags)
+                    return: c.lfs_file_open(lfs file path flags)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_file_t_c_lmx_storage_extra_littlefs_read_ad8e21d62e8a:
             lfs_file_path_flags_config_to_int:
@@ -2527,7 +2527,7 @@ fs:
                 # Open a file with extra configuration
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_6e8b268b535e49a0
                 lfs_file_opencfg:
-                    return: c.lfs_file_opencfg(lfs; file; path; flags; config)
+                    return: c.lfs_file_opencfg(lfs file path flags config)
         ---
         mixed_ref_c_lfs_t_ref_c_lfs_file_t_ref__c_lfs_size_t:
             lfs_file_buffer_size_to_c_lfs_ssize_t:
@@ -2544,7 +2544,7 @@ fs:
                 # Read data from file
                 # Usage and sources: help/storage_extra_littlefs.md#method-capi_10fd33f8982a93bb
                 lfs_file_read:
-                    return: c.lfs_file_read(lfs; file; buffer; size)
+                    return: c.lfs_file_read(lfs file buffer size)
         ---
         ref_:
             p_to_void:
@@ -2707,7 +2707,7 @@ fs:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_488ec7a9ef294808
                 CopyFile:
-                    return: c.SDL_CopyFile(oldpath; newpath)
+                    return: c.SDL_CopyFile(oldpath newpath)
                 # Arguments:
                 #   oldpath (const char *): the old path.
                 #   newpath (const char *): the new path.
@@ -2715,7 +2715,7 @@ fs:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_303d15e92f2a2e0d
                 RenamePath:
-                    return: c.SDL_RenamePath(oldpath; newpath)
+                    return: c.SDL_RenamePath(oldpath newpath)
             ---
             org_app_to_ref_char:
                 c.lmx_platform_extra_sdl3_readonly_char_4145bd7116: org
@@ -2729,7 +2729,7 @@ fs:
                 # directory failed, etc.). This should be freed with SDL_free() when it is no longer needed.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_2af244a456a90e8d
                 GetPrefPath:
-                    return: c.SDL_GetPrefPath(org; app)
+                    return: c.SDL_GetPrefPath(org app)
             ---
             path_to_c_bool:
                 c.lmx_platform_extra_sdl3_readonly_char_4145bd7116: path
@@ -2773,7 +2773,7 @@ fs:
                 # Result: a storage container on success or NULL on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_da91d02b23e15b1f
                 OpenStorage:
-                    return: c.SDL_OpenStorage(iface; userdata)
+                    return: c.SDL_OpenStorage(iface userdata)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_c_SDL_Enume_f302455e2ce8:
             path_callback_userdata_to_c_bool:
@@ -2789,7 +2789,7 @@ fs:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_305bc1c363fa4943
                 EnumerateDirectory:
-                    return: c.SDL_EnumerateDirectory(path; callback; userdata)
+                    return: c.SDL_EnumerateDirectory(path callback userdata)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_c_SDL_PropertiesID:
             override_props_to_ref_c_SDL_Storage:
@@ -2803,7 +2803,7 @@ fs:
                 # Result: a title storage container on success or NULL on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_141aba106bb0a091
                 OpenTitleStorage:
-                    return: c.SDL_OpenTitleStorage(override; props)
+                    return: c.SDL_OpenTitleStorage(override props)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_c_lmx_platf_00e12921f7e8:
             path_pattern_flags_count_to_ref_ref_char:
@@ -2822,7 +2822,7 @@ fs:
                 # single allocation that should be freed with SDL_free() when it is no longer needed.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_2a7cbea0d7456677
                 GlobDirectory:
-                    return: c.SDL_GlobDirectory(path; pattern; flags; count)
+                    return: c.SDL_GlobDirectory(path pattern flags count)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_c_lmx_platf_a80a7c35eb20:
             org_app_props_to_ref_c_SDL_Storage:
@@ -2838,7 +2838,7 @@ fs:
                 # Result: a user storage container on success or NULL on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_c73bd0d00f7320bd
                 OpenUserStorage:
-                    return: c.SDL_OpenUserStorage(org; app; props)
+                    return: c.SDL_OpenUserStorage(org app props)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_ref_c_SDL_PathInfo:
             path_info_to_c_bool:
@@ -2854,7 +2854,7 @@ fs:
                 # information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_b36a89da1a90c489
                 GetPathInfo:
-                    return: c.SDL_GetPathInfo(path; info)
+                    return: c.SDL_GetPathInfo(path info)
         ---
         mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145_00689946c294:
             storage_path_pattern_flags_count_to_ref_ref_char:
@@ -2876,7 +2876,7 @@ fs:
                 # with SDL_free() when it is no longer needed.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_4ea66b209feff787
                 GlobStorageDirectory:
-                    return: c.SDL_GlobStorageDirectory(storage; path; pattern; flags; count)
+                    return: c.SDL_GlobStorageDirectory(storage path pattern flags count)
         ---
         mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145_0cbe1345032c:
             storage_path_info_to_c_bool:
@@ -2894,7 +2894,7 @@ fs:
                 # information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_781a7a4ec93efa1f
                 GetStoragePathInfo:
-                    return: c.SDL_GetStoragePathInfo(storage; path; info)
+                    return: c.SDL_GetStoragePathInfo(storage path info)
         ---
         mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145_192fb65f786f:
             storage_path_callback_userdata_to_c_bool:
@@ -2912,7 +2912,7 @@ fs:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_831715042406bdf8
                 EnumerateStorageDirectory:
-                    return: c.SDL_EnumerateStorageDirectory(storage; path; callback; userdata)
+                    return: c.SDL_EnumerateStorageDirectory(storage path callback userdata)
         ---
         mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145_3f20ac4985a1:
             storage_path_source_length_to_c_bool:
@@ -2930,7 +2930,7 @@ fs:
                 # Result: true if the file was written or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_95b9256cd3268895
                 WriteStorageFile:
-                    return: c.SDL_WriteStorageFile(storage; path; source; length)
+                    return: c.SDL_WriteStorageFile(storage path source length)
         ---
         mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145_85f569ef9580:
             storage_oldpath_newpath_to_c_bool:
@@ -2946,7 +2946,7 @@ fs:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_591e50dac0874ec8
                 CopyStorageFile:
-                    return: c.SDL_CopyStorageFile(storage; oldpath; newpath)
+                    return: c.SDL_CopyStorageFile(storage oldpath newpath)
                 # Arguments:
                 #   storage (SDL_Storage *): a storage container.
                 #   oldpath (const char *): the old path.
@@ -2955,7 +2955,7 @@ fs:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_3d60c14348e5b3d3
                 RenameStoragePath:
-                    return: c.SDL_RenameStoragePath(storage; oldpath; newpath)
+                    return: c.SDL_RenameStoragePath(storage oldpath newpath)
         ---
         mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116:
             storage_path_to_c_bool:
@@ -2969,7 +2969,7 @@ fs:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_211db76e32ca46d5
                 CreateStorageDirectory:
-                    return: c.SDL_CreateStorageDirectory(storage; path)
+                    return: c.SDL_CreateStorageDirectory(storage path)
                 # Arguments:
                 #   storage (SDL_Storage *): a storage container.
                 #   path (const char *): the path to remove from the filesystem.
@@ -2977,7 +2977,7 @@ fs:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_2f839314b14c1b49
                 RemoveStoragePath:
-                    return: c.SDL_RemoveStoragePath(storage; path)
+                    return: c.SDL_RemoveStoragePath(storage path)
         ---
         mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_ref__c_Uint64:
             storage_path_destination_length_to_c_bool:
@@ -2995,7 +2995,7 @@ fs:
                 # Result: true if the file was read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_aa12b3b3e250ad1a
                 ReadStorageFile:
-                    return: c.SDL_ReadStorageFile(storage; path; destination; length)
+                    return: c.SDL_ReadStorageFile(storage path destination length)
         ---
         mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_ref_c_Uint64:
             storage_path_length_to_c_bool:
@@ -3011,7 +3011,7 @@ fs:
                 # Result: true if the file could be queried or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_12abf134a1feb7ab
                 GetStorageFileSize:
-                    return: c.SDL_GetStorageFileSize(storage; path; length)
+                    return: c.SDL_GetStorageFileSize(storage path length)
         ---
         none:
             empty_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b:
@@ -3132,7 +3132,7 @@ fs:
                 # Result: null if error or end of stream, else given dirent is returned
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_b4ad350957b1335f
                 SPIFFS_readdir:
-                    return: c.SPIFFS_readdir(d; e)
+                    return: c.SPIFFS_readdir(d e)
         ---
         mixed_ref_c_spiffs_c_lmx_storage_extra_spiffs_readonly_char_37c7de8107:
             fs_path_to_c_s32_t:
@@ -3145,7 +3145,7 @@ fs:
                 # Removes a file by path
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_d73c4f68368b6d7d
                 SPIFFS_remove:
-                    return: c.SPIFFS_remove(fs; path)
+                    return: c.SPIFFS_remove(fs path)
         ---
         mixed_ref_c_spiffs_c_lmx_storage_extra_spiffs_readonly_char_37c7de8107_c_spiffs_mode:
             fs_path_mode_to_c_s32_t:
@@ -3160,7 +3160,7 @@ fs:
                 # Creates a new file.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_3b805087fd28709b
                 SPIFFS_creat:
-                    return: c.SPIFFS_creat(fs; path; mode)
+                    return: c.SPIFFS_creat(fs path mode)
         ---
         mixed_ref_c_spiffs_c_lmx_storage_extra_spiffs_readonly_char_37c7de8107_ref_c_spiffs_DIR:
             fs_name_d_to_ref_c_spiffs_DIR:
@@ -3177,7 +3177,7 @@ fs:
                 # structure - no directories.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_9455808d5c3552c4
                 SPIFFS_opendir:
-                    return: c.SPIFFS_opendir(fs; name; d)
+                    return: c.SPIFFS_opendir(fs name d)
         ---
         mixed_ref_c_spiffs_c_lmx_storage_extra_spiffs_readonly_char_37c7de8107_ref_c_spiffs_stat:
             fs_path_s_to_c_s32_t:
@@ -3192,7 +3192,7 @@ fs:
                 # Gets file status by path
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_3e398e7ee15d5ca2
                 SPIFFS_stat:
-                    return: c.SPIFFS_stat(fs; path; s)
+                    return: c.SPIFFS_stat(fs path s)
         ---
         mixed_ref_c_spiffs_c_lmx_storage_extra_spiffs_readonly_char_37c7de81_04e07c83d28f:
             fs_name_meta_to_c_s32_t:
@@ -3207,7 +3207,7 @@ fs:
                 # Updates file's metadata
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_ecabda1cb65f9601
                 SPIFFS_update_meta:
-                    return: c.SPIFFS_update_meta(fs; name; meta)
+                    return: c.SPIFFS_update_meta(fs name meta)
         ---
         mixed_ref_c_spiffs_c_lmx_storage_extra_spiffs_readonly_char_37c7de81_15107a8d79f4:
             fs_path_flags_mode_to_c_spiffs_file:
@@ -3225,7 +3225,7 @@ fs:
                 # Opens/creates a file.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_7828c9983e54fee1
                 SPIFFS_open:
-                    return: c.SPIFFS_open(fs; path; flags; mode)
+                    return: c.SPIFFS_open(fs path flags mode)
         ---
         mixed_ref_c_spiffs_c_lmx_storage_extra_spiffs_readonly_char_37c7de81_18680bdc42be:
             fs_old_newPath_to_c_s32_t:
@@ -3240,7 +3240,7 @@ fs:
                 # Renames a file
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_4fdf5f03beb3949b
                 SPIFFS_rename:
-                    return: c.SPIFFS_rename(fs; old; newPath)
+                    return: c.SPIFFS_rename(fs old newPath)
         ---
         mixed_ref_c_spiffs_c_lmx_storage_extra_spiffs_struct_spiffs_dirent_c_ff01b4996bac:
             fs_e_flags_mode_to_c_spiffs_file:
@@ -3261,7 +3261,7 @@ fs:
                 # already knows where the file resides.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_e73c615f884b2035
                 SPIFFS_open_by_dirent:
-                    return: c.SPIFFS_open_by_dirent(fs; e; flags; mode)
+                    return: c.SPIFFS_open_by_dirent(fs e flags mode)
         ---
         mixed_ref_c_spiffs_c_spiffs_file:
             fs_fh_to_c_s32_t:
@@ -3274,28 +3274,28 @@ fs:
                 # Closes a filehandle. If there are pending write operations, these are finalized before closing.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_173f1b6ea97c8787
                 SPIFFS_close:
-                    return: c.SPIFFS_close(fs; fh)
+                    return: c.SPIFFS_close(fs fh)
                 # Arguments:
                 #   fs (spiffs *): the file system struct
                 #   fh (spiffs_file): the filehandle of the file to check
                 # Check if EOF reached.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_cb9acf17835425ae
                 SPIFFS_eof:
-                    return: c.SPIFFS_eof(fs; fh)
+                    return: c.SPIFFS_eof(fs fh)
                 # Arguments:
                 #   fs (spiffs *): the file system struct
                 #   fh (spiffs_file): the filehandle of the file to flush
                 # Flushes all pending write operations from cache for given file
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_cbcbaa717885764c
                 SPIFFS_fflush:
-                    return: c.SPIFFS_fflush(fs; fh)
+                    return: c.SPIFFS_fflush(fs fh)
                 # Arguments:
                 #   fs (spiffs *): the file system struct
                 #   fh (spiffs_file): the filehandle of the file to remove
                 # Removes a file by filehandle
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_b0f084af325fcfbc
                 SPIFFS_fremove:
-                    return: c.SPIFFS_fremove(fs; fh)
+                    return: c.SPIFFS_fremove(fs fh)
                 # Arguments:
                 #   fs (spiffs *): the file system struct
                 #   fh (spiffs_file): the file handle of the file to unmap
@@ -3305,14 +3305,14 @@ fs:
                 # file...
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_0a84ba82c555a96d
                 SPIFFS_ix_unmap:
-                    return: c.SPIFFS_ix_unmap(fs; fh)
+                    return: c.SPIFFS_ix_unmap(fs fh)
                 # Arguments:
                 #   fs (spiffs *): the file system struct
                 #   fh (spiffs_file): the filehandle of the file to check
                 # Get position in file.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_fd1061728c57b3a0
                 SPIFFS_tell:
-                    return: c.SPIFFS_tell(fs; fh)
+                    return: c.SPIFFS_tell(fs fh)
         ---
         mixed_ref_c_spiffs_c_spiffs_file_c_lmx_storage_extra_spiffs_readonly_void_4ea8a15844:
             fs_fh_meta_to_c_s32_t:
@@ -3327,7 +3327,7 @@ fs:
                 # Updates file's metadata
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_460b0907e5239997
                 SPIFFS_fupdate_meta:
-                    return: c.SPIFFS_fupdate_meta(fs; fh; meta)
+                    return: c.SPIFFS_fupdate_meta(fs fh meta)
         ---
         mixed_ref_c_spiffs_c_spiffs_file_c_s32_t_int:
             fs_fh_offs_whence_to_c_s32_t:
@@ -3347,7 +3347,7 @@ fs:
                 # SPIFFS_SEEK_CUR) will thus return current offset.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_5cc8653fdc3557d3
                 SPIFFS_lseek:
-                    return: c.SPIFFS_lseek(fs; fh; offs; whence)
+                    return: c.SPIFFS_lseek(fs fh offs whence)
         ---
         mixed_ref_c_spiffs_c_spiffs_file_c_u32_t:
             fs_fh_new_size_to_c_s32_t:
@@ -3363,7 +3363,7 @@ fs:
                 # Result: 0 on success, error code otherwise
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_00062190d14f2844
                 SPIFFS_ftruncate:
-                    return: c.SPIFFS_ftruncate(fs; fh; new_size)
+                    return: c.SPIFFS_ftruncate(fs fh new_size)
             ---
             fs_fh_offs_to_c_s32_t:
                 @c.spiffs: fs
@@ -3378,7 +3378,7 @@ fs:
                 # repopulated.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_9164d3b0c2a61b3a
                 SPIFFS_ix_remap:
-                    return: c.SPIFFS_ix_remap(fs; fh; offs)
+                    return: c.SPIFFS_ix_remap(fs fh offs)
         ---
         mixed_ref_c_spiffs_c_spiffs_file_callback:
             fs_cb_func_to_c_s32_t:
@@ -3394,7 +3394,7 @@ fs:
                 # move...
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_f1174040a3d05cbb
                 SPIFFS_set_file_callback_func:
-                    return: c.SPIFFS_set_file_callback_func(fs; cb_func)
+                    return: c.SPIFFS_set_file_callback_func(fs cb_func)
         ---
         mixed_ref_c_spiffs_c_spiffs_file_ref__c_s32_t:
             fs_fh_buf_len_to_c_s32_t:
@@ -3412,7 +3412,7 @@ fs:
                 # Result: number of bytes read, or -1 if error
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_5066c634cb8c45e1
                 SPIFFS_read:
-                    return: c.SPIFFS_read(fs; fh; buf; len)
+                    return: c.SPIFFS_read(fs fh buf len)
                 # Arguments:
                 #   fs (spiffs *): the file system struct
                 #   fh (spiffs_file): the filehandle
@@ -3422,7 +3422,7 @@ fs:
                 # Result: number of bytes written, or -1 if error
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_9d3ee9e9dc17d877
                 SPIFFS_write:
-                    return: c.SPIFFS_write(fs; fh; buf; len)
+                    return: c.SPIFFS_write(fs fh buf len)
         ---
         mixed_ref_c_spiffs_c_spiffs_file_ref_c_spiffs_ix_map_c_u32_t_c_u32_t_e69699814042:
             fs_fh_map_offset_len_map_buf_to_c_s32_t:
@@ -3447,7 +3447,7 @@ fs:
                 # it...
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_e299f66c1cbf6e30
                 SPIFFS_ix_map:
-                    return: c.SPIFFS_ix_map(fs; fh; map; offset; len; map_buf)
+                    return: c.SPIFFS_ix_map(fs fh map offset len map_buf)
         ---
         mixed_ref_c_spiffs_c_spiffs_file_ref_c_spiffs_stat:
             fs_fh_s_to_c_s32_t:
@@ -3462,7 +3462,7 @@ fs:
                 # Gets file status by filehandle
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_5234e69ce0b9efd2
                 SPIFFS_fstat:
-                    return: c.SPIFFS_fstat(fs; fh; s)
+                    return: c.SPIFFS_fstat(fs fh s)
         ---
         mixed_ref_c_spiffs_c_spiffs_page_ix_c_spiffs_flags_c_spiffs_mode:
             fs_page_ix_flags_mode_to_c_spiffs_file:
@@ -3482,7 +3482,7 @@ fs:
                 # the spi flash. If the page index does not point to a file header SPIFFS_ERR_NOT_A_FILE is returned.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_6b5a3d4c7e487728
                 SPIFFS_open_by_page:
-                    return: c.SPIFFS_open_by_page(fs; page_ix; flags; mode)
+                    return: c.SPIFFS_open_by_page(fs page_ix flags mode)
         ---
         mixed_ref_c_spiffs_c_u16_t:
             fs_max_free_pages_to_c_s32_t:
@@ -3497,7 +3497,7 @@ fs:
                 # pages will be selected.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_5c1f460d045df2e3
                 SPIFFS_gc_quick:
-                    return: c.SPIFFS_gc_quick(fs; max_free_pages)
+                    return: c.SPIFFS_gc_quick(fs max_free_pages)
         ---
         mixed_ref_c_spiffs_c_u32_t:
             fs_bytes_to_c_s32_t:
@@ -3512,7 +3512,7 @@ fs:
                 # Result: needed number of elements in a spiffs_page_ix array needed to map given amount of bytes in a file
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_faad740fc7c28d8f
                 SPIFFS_bytes_to_ix_map_entries:
-                    return: c.SPIFFS_bytes_to_ix_map_entries(fs; bytes)
+                    return: c.SPIFFS_bytes_to_ix_map_entries(fs bytes)
             ---
             fs_map_page_ix_entries_to_c_s32_t:
                 @c.spiffs: fs
@@ -3527,7 +3527,7 @@ fs:
                 # entries
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_fd36db41e0b707f7
                 SPIFFS_ix_map_entries_to_bytes:
-                    return: c.SPIFFS_ix_map_entries_to_bytes(fs; map_page_ix_entries)
+                    return: c.SPIFFS_ix_map_entries_to_bytes(fs map_page_ix_entries)
             ---
             fs_num_descs_to_c_u32_t:
                 @c.spiffs: fs
@@ -3539,7 +3539,7 @@ fs:
                 # Returns number of bytes needed for the filedescriptor buffer given amount of file descriptors.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_cbd45b4bc8c53f12
                 SPIFFS_buffer_bytes_for_filedescs:
-                    return: c.SPIFFS_buffer_bytes_for_filedescs(fs; num_descs)
+                    return: c.SPIFFS_buffer_bytes_for_filedescs(fs num_descs)
             ---
             fs_num_pages_to_c_u32_t:
                 @c.spiffs: fs
@@ -3551,7 +3551,7 @@ fs:
                 # Returns number of bytes needed for the cache buffer given amount of cache pages.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_987d276ada44983a
                 SPIFFS_buffer_bytes_for_cache:
-                    return: c.SPIFFS_buffer_bytes_for_cache(fs; num_pages)
+                    return: c.SPIFFS_buffer_bytes_for_cache(fs num_pages)
             ---
             fs_size_to_c_s32_t:
                 @c.spiffs: fs
@@ -3566,7 +3566,7 @@ fs:
                 # order...
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_0174057ca7a93fa8
                 SPIFFS_gc:
-                    return: c.SPIFFS_gc(fs; size)
+                    return: c.SPIFFS_gc(fs size)
         ---
         mixed_ref_c_spiffs_ref_c_spiffs_config_ref_c_u8_t_ref_c_u8_t_c_u32_t_9043bea6f39c:
             fs_config_work_fd_space_fd_space_size_cache_cache_size_check_cb_f_to_c_s32_t:
@@ -3594,7 +3594,7 @@ fs:
                 # case, SPIFFS_format must be called prior to remounting.
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_ba9e4ef8efb9bb83
                 SPIFFS_mount:
-                    return: c.SPIFFS_mount(fs; config; work; fd_space; fd_space_size; cache; cache_size; check_cb_f)
+                    return: c.SPIFFS_mount(fs config work fd_space fd_space_size cache cache_size check_cb_f)
         ---
         mixed_ref_c_spiffs_ref_c_u32_t_ref_c_u32_t:
             fs_total_used_to_c_s32_t:
@@ -3612,7 +3612,7 @@ fs:
                 # in...
                 # Usage and sources: help/storage_extra_spiffs.md#method-capi_2736da3112d6b159
                 SPIFFS_info:
-                    return: c.SPIFFS_info(fs; total; used)
+                    return: c.SPIFFS_info(fs total used)
         ---
         ref_c_spiffs:
             fs_to_c_s32_t:
@@ -3835,6 +3835,13 @@ fs:
     @fs\spiffs\spiffs_mixed_ref_c_spiffs_c_spiffs_file_ref__c_s32_t_fs_fh_buf_len_to_c_s32_t: SPIFFS_write fs\spiffs\mixed_ref_c_spiffs_c_spiffs_file_ref__c_s32_t\fs_fh_buf_len_to_c_s32_t\SPIFFS_write
     @fs\sdl\SDL_ref_c_SDL_Storage_storage_to_c_bool: StorageReady fs\sdl\ref_c_SDL_Storage\storage_to_c_bool\StorageReady
     @fs\sdl\SDL_mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_28f9d12501df: WriteStorageFile fs\sdl\mixed_ref_c_SDL_Storage_c_lmx_platform_extra_sdl3_readonly_char_4145_3f20ac4985a1\storage_path_source_length_to_c_bool\WriteStorageFile
+    @fs\apr\apr_ref_c_apr_file_t_file_to_c_apr_status_t: apr_file_close fs\apr\ref_c_apr_file_t\file_to_c_apr_status_t\file_close
+    @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_pl_f104c1a0b54d: apr_file_copy fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_platfo_386884a8678c\from_path_to_path_perms_pool_to_c_apr_status_t\file_copy
+    @fs\apr\apr_mixed_ref_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_cha_d1af17140529: apr_file_open fs\apr\mixed_ref_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_char_fa_3f4b564949b4\newf_fname_flag_perm_pool_to_c_apr_status_t\file_open
+    @fs\apr\apr_mixed_ref_c_apr_file_t_ref__ref_c_apr_size_t_thefile_buf_nbytes_to_c_apr_status_t: apr_file_read fs\apr\mixed_ref_c_apr_file_t_ref__ref_c_apr_size_t\thefile_buf_nbytes_to_c_apr_status_t\file_read
+    @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_ap_5efd7d96a387: apr_file_remove fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_apr_pool_t\path_pool_to_c_apr_status_t\file_remove
+    @fs\apr\apr_mixed_ref_c_apr_file_t_c_apr_seek_where_t_ref_c_apr_off_t_thefil_2ceb6e6d119e: apr_file_seek fs\apr\mixed_ref_c_apr_file_t_c_apr_seek_where_t_ref_c_apr_off_t\thefile_where_offset_to_c_apr_status_t\file_seek
+    @fs\apr\apr_mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_47_ce46cc6dbb6f: apr_file_write fs\apr\mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_478941_a3848ee70be0\thefile_buf_nbytes_to_c_apr_status_t\file_write
     @fs\apr\apr_ref_c_apr_dir_t_thedir_to_c_apr_status_t: dir_close fs\apr\ref_c_apr_dir_t\thedir_to_c_apr_status_t\dir_close
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_fi_15d318eb6886: dir_make fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_filepe_ea6ce564cdd8\path_perm_pool_to_c_apr_status_t\dir_make
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_fi_15d318eb6886: dir_make_recursive fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_filepe_ea6ce564cdd8\path_perm_pool_to_c_apr_status_t\dir_make_recursive
@@ -3888,8 +3895,8 @@ fs:
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_fi_2fdb75692a28: file_attrs_set fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_fileat_7bb5df7e9323\fname_attributes_attr_mask_pool_to_c_apr_status_t\file_attrs_set
     @fs\apr\apr_mixed_ref_c_apr_file_t_ref_char_c_apr_size_t_thefile_buffer_bufs_fa5ffffa67aa: file_buffer_set fs\apr\mixed_ref_c_apr_file_t_ref_char_c_apr_size_t\thefile_buffer_bufsize_to_c_apr_status_t\file_buffer_set
     @fs\apr\apr_ref_c_apr_file_t_thefile_to_c_apr_size_t: file_buffer_size_get fs\apr\ref_c_apr_file_t\thefile_to_c_apr_size_t\file_buffer_size_get
-    @fs\apr\apr_ref_c_apr_file_t_file_to_c_apr_status_t: file_close fs\apr\ref_c_apr_file_t\file_to_c_apr_status_t\file_close
-    @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_pl_f104c1a0b54d: file_copy fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_platfo_386884a8678c\from_path_to_path_perms_pool_to_c_apr_status_t\file_copy
+    @fs\apr\apr_ref_c_apr_file_t_file_to_c_apr_status_t: file_close fs\apr_file_close
+    @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_pl_f104c1a0b54d: file_copy fs\apr_file_copy
     @fs\gb\gb_mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_char_const_2b62e90ce1_f_32352cd9446b: file_create fs\gb\mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_char_const_2b62e90ce1\file_filename_to_c_gbFileError\file_create
     @fs\apr\apr_mixed_ref_ref__c_lmx_platform_extra_apr_readonly_char_fa39d6205b_73a5d4b6edc6: file_data_get fs\apr\mixed_ref_ref__c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_apr_file_t\data_key_file_to_c_apr_status_t\file_data_get
     @fs\apr\apr_mixed_ref_c_apr_file_t_ref__c_lmx_platform_extra_apr_readonly_ch_3fbabcbd0b2d: file_data_set fs\apr\mixed_ref_c_apr_file_t_ref__c_lmx_platform_extra_apr_readonly_char_f_8e4289cfdbaa\file_data_key_cleanup_to_c_apr_status_t\file_data_set
@@ -3916,7 +3923,7 @@ fs:
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_d820d1bc65_ref_c_ap_b092606bec96: file_name_get fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_d820d1bc65_ref_c_apr_file_t\new_path_thefile_to_c_apr_status_t\file_name_get
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_fi_cbbb3b3cefab: file_namedpipe_create fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_apr_filepe_ea6ce564cdd8\filename_perm_pool_to_c_apr_status_t\file_namedpipe_create
     @fs\gb\gb_mixed_ref_c_gbFile_c_gbFileDescriptor_c_gbFileOperations_c_lmx_bu_bd333d50db23: file_new fs\gb\mixed_ref_c_gbFile_c_gbFileDescriptor_c_gbFileOperations_c_lmx_bundl_9f57306f0969\file_fd_ops_filename_to_c_gbFileError\file_new
-    @fs\apr\apr_mixed_ref_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_cha_d1af17140529: file_open fs\apr\mixed_ref_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_char_fa_3f4b564949b4\newf_fname_flag_perm_pool_to_c_apr_status_t\file_open
+    @fs\apr\apr_mixed_ref_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_cha_d1af17140529: file_open fs\apr_file_open
     @fs\apr\apr_mixed_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_apr_pool_t_thefil_5047ba028948: file_open_flags_stderr fs\apr\mixed_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_apr_pool_t\thefile_flags_pool_to_c_apr_status_t\file_open_flags_stderr
     @fs\apr\apr_mixed_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_apr_pool_t_thefil_5047ba028948: file_open_flags_stdin fs\apr\mixed_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_apr_pool_t\thefile_flags_pool_to_c_apr_status_t\file_open_flags_stdin
     @fs\apr\apr_mixed_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_apr_pool_t_thefil_5047ba028948: file_open_flags_stdout fs\apr\mixed_ref_ref_c_apr_file_t_c_apr_int32_t_ref_c_apr_pool_t\thefile_flags_pool_to_c_apr_status_t\file_open_flags_stdout
@@ -3932,14 +3939,14 @@ fs:
     @fs\apr\apr_mixed_ref_c_apr_file_t_c_apr_interval_time_t_thepipe_timeout_to_c_apr_status_t: file_pipe_timeout_set fs\apr\mixed_ref_c_apr_file_t_c_apr_interval_time_t\thepipe_timeout_to_c_apr_status_t\file_pipe_timeout_set
     @fs\apr\apr_mixed_char_ref_c_apr_file_t_ch_thefile_to_c_apr_status_t: file_putc fs\apr\mixed_char_ref_c_apr_file_t\ch_thefile_to_c_apr_status_t\file_putc
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_ap_5fc63e5ba75b: file_puts fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_apr_file_t\str_thefile_to_c_apr_status_t\file_puts
-    @fs\apr\apr_mixed_ref_c_apr_file_t_ref__ref_c_apr_size_t_thefile_buf_nbytes_to_c_apr_status_t: file_read fs\apr\mixed_ref_c_apr_file_t_ref__ref_c_apr_size_t\thefile_buf_nbytes_to_c_apr_status_t\file_read
+    @fs\apr\apr_mixed_ref_c_apr_file_t_ref__ref_c_apr_size_t_thefile_buf_nbytes_to_c_apr_status_t: file_read fs\apr_file_read
     @fs\gb\gb_mixed_ref_c_gbFile_ref__c_isize_c_i64_file_buffer_size_offset_to_c_b32: file_read_at fs\gb\mixed_ref_c_gbFile_ref__c_isize_c_i64\file_buffer_size_offset_to_c_b32\file_read_at
     @fs\gb\gb_mixed_ref_c_gbFile_ref__c_isize_c_i64_ref_c_isize_file_buffer_siz_ef1f9e37d6d3: file_read_at_check fs\gb\mixed_ref_c_gbFile_ref__c_isize_c_i64_ref_c_isize\file_buffer_size_offset_bytes_read_to_c_b32\file_read_at_check
     @fs\gb\gb_mixed_c_gbAllocator_c_b32_c_lmx_bundles_extra_gb_char_const_2b62e_de78147728c3: file_read_contents fs\gb\mixed_c_gbAllocator_c_b32_c_lmx_bundles_extra_gb_char_const_2b62e90ce1\a_zero_terminate_filepath_to_c_gbFileContents\file_read_contents
     @fs\apr\apr_mixed_ref_c_apr_file_t_ref__c_apr_size_t_ref_c_apr_size_t_thefil_0bd95c88a274: file_read_full fs\apr\mixed_ref_c_apr_file_t_ref__c_apr_size_t_ref_c_apr_size_t\thefile_buf_nbytes_bytes_read_to_c_apr_status_t\file_read_full
-    @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_ap_5efd7d96a387: file_remove fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_apr_pool_t\path_pool_to_c_apr_status_t\file_remove
+    @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_ap_5efd7d96a387: file_remove fs\apr_file_remove
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_pl_20633aea0a06: file_rename fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_c_lmx_platfo_3300a9b6b83b\from_path_to_path_pool_to_c_apr_status_t\file_rename
-    @fs\apr\apr_mixed_ref_c_apr_file_t_c_apr_seek_where_t_ref_c_apr_off_t_thefil_2ceb6e6d119e: file_seek fs\apr\mixed_ref_c_apr_file_t_c_apr_seek_where_t_ref_c_apr_off_t\thefile_where_offset_to_c_apr_status_t\file_seek
+    @fs\apr\apr_mixed_ref_c_apr_file_t_c_apr_seek_where_t_ref_c_apr_off_t_thefil_2ceb6e6d119e: file_seek fs\apr_file_seek
     @fs\gb\gb_ref_c_gbFile_file_to_c_i64: file_seek_to_end fs\gb\ref_c_gbFile\file_to_c_i64\file_seek_to_end
     @fs\apr\apr_mixed_ref_ref_c_apr_file_t_ref_c_apr_file_t_ref_c_apr_pool_t_new_982c0c5ecde9: file_setaside fs\apr\mixed_ref_ref_c_apr_file_t_ref_c_apr_file_t_ref_c_apr_pool_t\new_file_old_file_p_to_c_apr_status_t\file_setaside
     @fs\gb\gb_ref_c_gbFile_file_to_c_i64: file_size fs\gb\ref_c_gbFile\file_to_c_i64\file_size
@@ -3950,7 +3957,7 @@ fs:
     @fs\gb\gb_mixed_ref_c_gbFile_c_i64_file_size_to_c_gbFileError: file_truncate fs\gb\mixed_ref_c_gbFile_c_i64\file_size_to_c_gbFileError\file_truncate
     @fs\apr\apr_mixed_char_ref_c_apr_file_t_ch_thefile_to_c_apr_status_t: file_ungetc fs\apr\mixed_char_ref_c_apr_file_t\ch_thefile_to_c_apr_status_t\file_ungetc
     @fs\apr\apr_ref_c_apr_file_t_thefile_to_c_apr_status_t: file_unlock fs\apr\ref_c_apr_file_t\thefile_to_c_apr_status_t\file_unlock
-    @fs\apr\apr_mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_47_ce46cc6dbb6f: file_write fs\apr\mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_478941_a3848ee70be0\thefile_buf_nbytes_to_c_apr_status_t\file_write
+    @fs\apr\apr_mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_47_ce46cc6dbb6f: file_write fs\apr_file_write
     @fs\gb\gb_mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_8b9b21c0b79c: file_write_at fs\gb\mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize_c_i64\file_buffer_size_offset_to_c_b32\file_write_at
     @fs\gb\gb_mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_6c222b265709: file_write_at_check fs\gb\mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_is_13cc01e8aaa3\file_buffer_size_offset_bytes_written_to_c_b32\file_write_at_check
     @fs\apr\apr_mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_47_a6eb3738a162: file_write_full fs\apr\mixed_ref_c_apr_file_t_c_lmx_platform_extra_apr_readonly_void_478941_75f2240adee3\thefile_buf_nbytes_bytes_written_to_c_apr_status_t\file_write_full
@@ -3963,6 +3970,13 @@ fs:
     @fs\apr\apr_mixed_ref_ref_char_c_lmx_platform_extra_apr_readonly_char_fa39d6_b3874d53d1ee: filepath_merge fs\apr\mixed_ref_ref_char_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_d82f6990a838\newpath_rootpath_addpath_flags_p_to_c_apr_status_t\filepath_merge
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_d820d1bc65_c_lmx_pl_2781083ca778: filepath_root fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_d820d1bc65_c_lmx_platfo_e896bd4611a7\rootpath_filepath_flags_p_to_c_apr_status_t\filepath_root
     @fs\apr\apr_mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_ap_1ee0155130b2: filepath_set fs\apr\mixed_c_lmx_platform_extra_apr_readonly_char_fa39d6205b_ref_c_apr_pool_t\path_p_to_c_apr_status_t\filepath_set
+    @fs\gb\gb_ref_c_gbFile_file_to_c_gbFileError: gb_file_close fs\gb\ref_c_gbFile\file_to_c_gbFileError\file_close
+    @fs\gb\gb_mixed_c_lmx_bundles_extra_gb_char_const_2b62e90ce1_c_lmx_bundles_8d0099aa1f63: gb_file_copy fs\gb\mixed_c_lmx_bundles_extra_gb_char_const_2b62e90ce1_c_lmx_bundles_ext_a3f8cf7ac969\existing_filename_new_filename_fail_if_exists_to_c_b32\file_copy
+    @fs\gb\gb_mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_char_const_2b62e90ce1_f_32352cd9446b: gb_file_open fs\gb\mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_char_const_2b62e90ce1\file_filename_to_c_gbFileError\file_open
+    @fs\gb\gb_mixed_ref_c_gbFile_ref__c_isize_file_buffer_size_to_c_b32: gb_file_read fs\gb\mixed_ref_c_gbFile_ref__c_isize\file_buffer_size_to_c_b32\file_read
+    @fs\gb\gb_c_lmx_bundles_extra_gb_char_const_2b62e90ce1_filename_to_c_b32: gb_file_remove fs\gb\c_lmx_bundles_extra_gb_char_const_2b62e90ce1\filename_to_c_b32\file_remove
+    @fs\gb\gb_mixed_ref_c_gbFile_c_i64_file_offset_to_c_i64: gb_file_seek fs\gb\mixed_ref_c_gbFile_c_i64\file_offset_to_c_i64\file_seek
+    @fs\gb\gb_mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_0b45b32fefc3: gb_file_write fs\gb\mixed_ref_c_gbFile_c_lmx_bundles_extra_gb_void_const_63c13dfe5e_c_isize\file_buffer_size_to_c_b32\file_write
     @fs\fatfs\fatfs_none_empty_to_c_DWORD: get_fattime fs\fatfs\none\empty_to_c_DWORD\get_fattime
     @fs\littlefs\littlefs_c_uint32_t_a_alignment: lfs_aligndown fs\littlefs\c_uint32_t\a_alignment\lfs_aligndown
     @fs\littlefs\littlefs_c_uint32_t_a_alignment: lfs_alignup fs\littlefs\c_uint32_t\a_alignment\lfs_alignup

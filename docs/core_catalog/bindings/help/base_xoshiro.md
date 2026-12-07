@@ -4,14 +4,16 @@ Pinned source version: `author source snapshot 2026-11-25`. License: LicenseRef-
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_f2f92e1e72142ad3"></a>
 ## `c99_gsl_rng_uniform`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `lmx_rng *` | Parameter of the source C declaration. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
@@ -21,10 +23,10 @@ Enabled by default in the complete mathematical target. This uses the current pe
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`c99_gsl_rng_uniform`](../random.lm2#L3176):**
 
 ```lm2
-random\xoshiro\c99_gsl_rng_uniform(rng := input_rng)
+random\xoshiro\c99_gsl_rng_uniform(input_rng)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ Source: [c99_gsl.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `lmx_rng *` | Parameter of the source C declaration. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 void lmx_rng_jump ( lmx_rng * rng )
@@ -47,10 +49,10 @@ void lmx_rng_jump ( lmx_rng * rng )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_rng_jump`](../random.lm2#L3190):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump(rng := input_rng)
+random\xoshiro\lmx_rng_jump(input_rng)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,11 +67,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `lmx_rng *` | Parameter of the source C declaration. |
-| `c` | `uint64_t` | Parameter of the source C declaration. |
-| `e` | `uint32_t` | Parameter of the source C declaration. |
+| `rng` | `@c.lmx_rng` | — |
+| `c` | `c.uint64_t` | — |
+| `e` | `c.uint32_t` | — |
 
 ```c
 void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
@@ -77,10 +79,10 @@ void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_rng_jump_ce`](../random.lm2#L3155):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump_ce(rng := input_rng; c := input_c; e := input_e)
+random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +97,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `lmx_rng *` | Parameter of the source C declaration. |
-| `jump` | `const uint64_t [ 4 ]` | Parameter of the source C declaration. |
+| `rng` | `@c.lmx_rng` | — |
+| `jump` | `c.lmx_base_xoshiro_readonly_uint64_t_4_6660246752` | — |
 
 ```c
 void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
@@ -106,10 +108,10 @@ void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_rng_jump_n`](../random.lm2#L3130):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump_n(rng := input_rng; jump := input_jump)
+random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,9 +126,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `lmx_rng *` | Parameter of the source C declaration. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 void lmx_rng_long_jump ( lmx_rng * rng )
@@ -134,10 +136,10 @@ void lmx_rng_long_jump ( lmx_rng * rng )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_rng_long_jump`](../random.lm2#L3195):**
 
 ```lm2
-random\xoshiro\lmx_rng_long_jump(rng := input_rng)
+random\xoshiro\lmx_rng_long_jump(input_rng)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,9 +154,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `lmx_rng *` | Parameter of the source C declaration. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 uint64_t lmx_rng_next ( lmx_rng * rng )
@@ -162,10 +164,10 @@ uint64_t lmx_rng_next ( lmx_rng * rng )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`lmx_rng_next`](../random.lm2#L3165):**
 
 ```lm2
-random\xoshiro\lmx_rng_next(rng := input_rng)
+random\xoshiro\lmx_rng_next(input_rng)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,10 +182,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `lmx_rng *` | Parameter of the source C declaration. |
-| `seed` | `uint64_t` | Parameter of the source C declaration. |
+| `rng` | `@c.lmx_rng` | — |
+| `seed` | `c.uint64_t` | — |
 
 ```c
 void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
@@ -193,10 +195,10 @@ Seed before first use; SplitMix64 expands any 64-bit seed to a valid state.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lmx_rng_seed`](../random.lm2#L3142):**
 
 ```lm2
-random\xoshiro\lmx_rng_seed(rng := input_rng; seed := input_seed)
+random\xoshiro\lmx_rng_seed(input_rng input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -209,9 +211,9 @@ Source: [lmx_rng.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rng` | `lmx_rng *` | Parameter of the source C declaration. |
+| `rng` | `@c.lmx_rng` | — |
 
 ```c
 double lmx_rng_uniform ( lmx_rng * rng )
@@ -221,10 +223,10 @@ Uniform dyadic double in [0, 1), using the high 53 bits.
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`lmx_rng_uniform`](../random.lm2#L3182):**
 
 ```lm2
-random\xoshiro\lmx_rng_uniform(rng := input_rng)
+random\xoshiro\lmx_rng_uniform(input_rng)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

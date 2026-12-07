@@ -60,7 +60,7 @@ C99Help_netsurf_extra_libwapcaplet:
             @@c.lwc_string: ret
             return: c.lwc_error
             run:
-                return: text\lwc_intern_string(s := s; slen := slen; ret := ret)
+                return: text\lwc_intern_string(s slen ret)
     ---
     Tests:
         []char: file "netsurf_extra_libwapcaplet.help.lm2"
@@ -93,13 +93,13 @@ C99Help_netsurf_extra_libwapcaplet:
                 c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e: input00_00 s
                 size_t: input00_01 slen
                 @@c.lwc_string: input00_02 ret
-                c.lwc_error: actual00 C99Help_netsurf_extra_libwapcaplet\Examples\usage\run(s := input00_00; slen := input00_01; ret := input00_02)
+                c.lwc_error: actual00 C99Help_netsurf_extra_libwapcaplet\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0
-                size_t: observed0ByteLength savedByteLength(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                size_t: observed0ByteLength savedByteLength(input00_00 input00_01 input00_02 actual00)
                 if: observed0ByteLength != (3)
                     return: 0
-                []u8: observed0BytesAreLmx savedBytesAreLmx(input0 := input00_00; input1 := input00_01; input2 := input00_02; nativeResult := actual00)
+                []u8: observed0BytesAreLmx savedBytesAreLmx(input00_00 input00_01 input00_02 actual00)
                 if: length(observed0BytesAreLmx) != 3
                     return: 0
                 if: observed0BytesAreLmx[0] != 76

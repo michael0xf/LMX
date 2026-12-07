@@ -20,7 +20,7 @@ Save:
     int: cents
     execute:
         throws: Conflict
-        if: db\compareAndSet(id; version; cents) != 1
+        if: db\compareAndSet(id version cents) != 1
             throw: Conflict()
 ```
 
@@ -68,7 +68,7 @@ In every language, correctness is ensured by the same database operation; a loca
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 114 | 9 |
+| LMX | 112 | 9 |
 | Python | 100 | 3 |
 | C# | 242 | 7 |
 

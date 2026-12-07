@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_cca171f37c2023c0"></a>
 ## `mtar_close`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
 
 ```c
 int mtar_close ( mtar_t * tar )
@@ -19,10 +21,10 @@ int mtar_close ( mtar_t * tar )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_close`](../archive.lm2#L6725):**
 
 ```lm2
-archive\microtar\mtar_close(tar := input_tar)
+archive\microtar\mtar_close(input_tar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ archive\microtar\mtar_close(tar := input_tar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
 
 ```c
 int mtar_finalize ( mtar_t * tar )
@@ -47,10 +49,10 @@ int mtar_finalize ( mtar_t * tar )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_finalize`](../archive.lm2#L6730):**
 
 ```lm2
-archive\microtar\mtar_finalize(tar := input_tar)
+archive\microtar\mtar_finalize(input_tar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,11 +67,11 @@ archive\microtar\mtar_finalize(tar := input_tar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `h` | `mtar_header_t *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `name` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
+| `h` | `@c.mtar_header_t` | — |
 
 ```c
 int mtar_find ( mtar_t * tar , const char * name , mtar_header_t * h )
@@ -77,10 +79,10 @@ int mtar_find ( mtar_t * tar , const char * name , mtar_header_t * h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_find`](../archive.lm2#L6637):**
 
 ```lm2
-archive\microtar\mtar_find(tar := input_tar; name := input_name; h := input_h)
+archive\microtar\mtar_find(input_tar input_name input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,9 +97,9 @@ archive\microtar\mtar_find(tar := input_tar; name := input_name; h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
 
 ```c
 int mtar_next ( mtar_t * tar )
@@ -105,10 +107,10 @@ int mtar_next ( mtar_t * tar )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_next`](../archive.lm2#L6735):**
 
 ```lm2
-archive\microtar\mtar_next(tar := input_tar)
+archive\microtar\mtar_next(input_tar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,11 +125,11 @@ archive\microtar\mtar_next(tar := input_tar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `mode` | `const char *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `filename` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
+| `mode` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
 
 ```c
 int mtar_open ( mtar_t * tar , const char * filename , const char * mode )
@@ -135,10 +137,10 @@ int mtar_open ( mtar_t * tar , const char * filename , const char * mode )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_open`](../archive.lm2#L6623):**
 
 ```lm2
-archive\microtar\mtar_open(tar := input_tar; filename := input_filename; mode := input_mode)
+archive\microtar\mtar_open(input_tar input_filename input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,11 +155,11 @@ archive\microtar\mtar_open(tar := input_tar; filename := input_filename; mode :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
-| `size` | `unsigned` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `ptr` | `@` | — |
+| `size` | `unsigned` | — |
 
 ```c
 int mtar_read_data ( mtar_t * tar , void * ptr , unsigned size )
@@ -165,10 +167,10 @@ int mtar_read_data ( mtar_t * tar , void * ptr , unsigned size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_read_data`](../archive.lm2#L6691):**
 
 ```lm2
-archive\microtar\mtar_read_data(tar := input_tar; ptr := input_ptr; size := input_size)
+archive\microtar\mtar_read_data(input_tar input_ptr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,10 +185,10 @@ archive\microtar\mtar_read_data(tar := input_tar; ptr := input_ptr; size := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `h` | `mtar_header_t *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `h` | `@c.mtar_header_t` | — |
 
 ```c
 int mtar_read_header ( mtar_t * tar , mtar_header_t * h )
@@ -194,10 +196,10 @@ int mtar_read_header ( mtar_t * tar , mtar_header_t * h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_read_header`](../archive.lm2#L6703):**
 
 ```lm2
-archive\microtar\mtar_read_header(tar := input_tar; h := input_h)
+archive\microtar\mtar_read_header(input_tar input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,9 +214,9 @@ archive\microtar\mtar_read_header(tar := input_tar; h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
 
 ```c
 int mtar_rewind ( mtar_t * tar )
@@ -222,10 +224,10 @@ int mtar_rewind ( mtar_t * tar )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_rewind`](../archive.lm2#L6740):**
 
 ```lm2
-archive\microtar\mtar_rewind(tar := input_tar)
+archive\microtar\mtar_rewind(input_tar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +242,10 @@ archive\microtar\mtar_rewind(tar := input_tar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `pos` | `unsigned` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `pos` | `unsigned` | — |
 
 ```c
 int mtar_seek ( mtar_t * tar , unsigned pos )
@@ -251,10 +253,10 @@ int mtar_seek ( mtar_t * tar , unsigned pos )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_seek`](../archive.lm2#L6715):**
 
 ```lm2
-archive\microtar\mtar_seek(tar := input_tar; pos := input_pos)
+archive\microtar\mtar_seek(input_tar input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,9 +271,9 @@ archive\microtar\mtar_seek(tar := input_tar; pos := input_pos)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `int` | Параметр исходного C-объявления. |
+| `err` | `int` | — |
 
 ```c
 const char * mtar_strerror ( int err )
@@ -279,10 +281,10 @@ const char * mtar_strerror ( int err )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_strerror`](../archive.lm2#L6597):**
 
 ```lm2
-archive\microtar\mtar_strerror(err := input_err)
+archive\microtar\mtar_strerror(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -297,11 +299,11 @@ archive\microtar\mtar_strerror(err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `unsigned` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `data` | `c.lmx_systems_microtar_readonly_void_c89180ec7e` | — |
+| `size` | `unsigned` | — |
 
 ```c
 int mtar_write_data ( mtar_t * tar , const void * data , unsigned size )
@@ -309,10 +311,10 @@ int mtar_write_data ( mtar_t * tar , const void * data , unsigned size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_write_data`](../archive.lm2#L6677):**
 
 ```lm2
-archive\microtar\mtar_write_data(tar := input_tar; data := input_data; size := input_size)
+archive\microtar\mtar_write_data(input_tar input_data input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,10 +329,10 @@ archive\microtar\mtar_write_data(tar := input_tar; data := input_data; size := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `name` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
 
 ```c
 int mtar_write_dir_header ( mtar_t * tar , const char * name )
@@ -338,10 +340,10 @@ int mtar_write_dir_header ( mtar_t * tar , const char * name )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_write_dir_header`](../archive.lm2#L6609):**
 
 ```lm2
-archive\microtar\mtar_write_dir_header(tar := input_tar; name := input_name)
+archive\microtar\mtar_write_dir_header(input_tar input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,11 +358,11 @@ archive\microtar\mtar_write_dir_header(tar := input_tar; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `size` | `unsigned` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `name` | `c.lmx_systems_microtar_readonly_char_2bd54a6f3c` | — |
+| `size` | `unsigned` | — |
 
 ```c
 int mtar_write_file_header ( mtar_t * tar , const char * name , unsigned size )
@@ -368,10 +370,10 @@ int mtar_write_file_header ( mtar_t * tar , const char * name , unsigned size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_write_file_header`](../archive.lm2#L6651):**
 
 ```lm2
-archive\microtar\mtar_write_file_header(tar := input_tar; name := input_name; size := input_size)
+archive\microtar\mtar_write_file_header(input_tar input_name input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -386,10 +388,10 @@ archive\microtar\mtar_write_file_header(tar := input_tar; name := input_name; si
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tar` | `mtar_t *` | Параметр исходного C-объявления. |
-| `h` | `const mtar_header_t *` | Параметр исходного C-объявления. |
+| `tar` | `@c.mtar_t` | — |
+| `h` | `c.lmx_systems_microtar_readonly_mtar_header_t_3c79f01fbe` | — |
 
 ```c
 int mtar_write_header ( mtar_t * tar , const mtar_header_t * h )
@@ -397,10 +399,10 @@ int mtar_write_header ( mtar_t * tar , const mtar_header_t * h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mtar_write_header`](../archive.lm2#L6663):**
 
 ```lm2
-archive\microtar\mtar_write_header(tar := input_tar; h := input_h)
+archive\microtar\mtar_write_header(input_tar input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

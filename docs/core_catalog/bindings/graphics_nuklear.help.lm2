@@ -43,7 +43,7 @@ C99Help_graphics_nuklear:
             c.lmx_graphics_nuklear_readonly_char_a7fe26576f: str
             return: int
             run:
-                return: ui\nk_strlen(str := str)
+                return: ui\nk_strlen(str)
     ---
     Tests:
         []char: file "graphics_nuklear.help.lm2"
@@ -57,7 +57,7 @@ C99Help_graphics_nuklear:
             return: int
             check:
                 c.lmx_graphics_nuklear_readonly_char_a7fe26576f: input00_00 str
-                int: actual00 C99Help_graphics_nuklear\Examples\usage\run(str := input00_00)
+                int: actual00 C99Help_graphics_nuklear\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

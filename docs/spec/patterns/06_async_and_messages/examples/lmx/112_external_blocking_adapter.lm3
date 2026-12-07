@@ -21,7 +21,7 @@ BlockingClientMessage:
         node\next += 1
         node\current := node\next
         node\active := 1
-        int: admitted native\submit(node\current; value; selfAddress)
+        int: admitted native\submit(node\current value selfAddress)
         if: admitted != 1
             node\active := 0
             events\rejected(3)
@@ -29,7 +29,7 @@ BlockingClientMessage:
         if: node\active = 0 || token != node\current
             return
         node\active := 0
-        events\finished(token; ok; value)
+        events\finished(token ok value)
         if: node\phase = 1
             finishClose()
     beginClose:
@@ -46,4 +46,4 @@ BlockingClientMessage:
         events\closed()
         lifecycle\requestOwnerClose()
     query:
-        events\status(node\phase; node\active)
+        events\status(node\phase node\active)

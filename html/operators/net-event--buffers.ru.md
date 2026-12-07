@@ -32,10 +32,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Добавьте 'bev' в список буферных событий, совокупное чтение и запись которых ограничено 'g'. Если 'g' — это NULL, удалите 'bev' из текущей группы.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L9816):**
 
   ```lm2
-  net\event\libevent\bufferevent_add_to_rate_limit_group(bev := input_bev; g := input_g)
+  net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -46,10 +46,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L9737)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L9737):**
 
   ```lm2
-  net\event\libevent\bufferevent_decrement_read_limit(bev := input_bev; decr := input_decr)
+  net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -60,10 +60,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L9743)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L9743):**
 
   ```lm2
-  net\event\libevent\bufferevent_decrement_write_limit(bev := input_bev; decr := input_decr)
+  net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,10 +76,10 @@ evbuffer хранит последовательность байтов, а buff
 
   В большинстве случаев вы не захотите использовать эту function изнутри libevent; bufferevent_get_read_max_() скорее всего то, что вам нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L8281):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_read_limit(bev := input_bev)
+  net\event\libevent\bufferevent_get_read_limit(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -90,10 +90,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L7980)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L7980):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_token_bucket_cfg(bev := input_bev)
+  net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,10 +106,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Чаще всего вы не захотите использовать эту function изнутри libevent; bufferevent_get_write_max_() скорее всего то, что вам нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L8288):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_write_limit(bev := input_bev)
+  net\event\libevent\bufferevent_get_write_limit(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Извлекает водяные знаки для событий чтения или записи. Возвращает ненулевое значение, если события содержат не только EV_READ или EV_WRITE. Возвращает ноль, если события равны EV_READ или EV_WRITE.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L9893):**
 
   ```lm2
-  net\event\libevent\bufferevent_getwatermark(bufev := input_bufev; events := input_events; lowmark := input_lowmark; highmark := input_highmark)
+  net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -136,10 +136,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L10082)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L10082):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_decrement_read(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -150,10 +150,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L10088)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L10088):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_decrement_write(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,10 +166,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Освободите группу, ограничивающую скорость. При вызове этой function в группе не должно быть участников.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L8476):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_free(arg1 := input_arg1)
+  net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -182,10 +182,10 @@ evbuffer хранит последовательность байтов, а buff
 
   В большинстве случаев вы не захотите использовать эту function изнутри libevent; bufferevent_get_read_max_() скорее всего то, что вам нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L8460):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_read_limit(arg1 := input_arg1)
+  net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -198,10 +198,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Проверьте общее количество byte, прочитанных/записанных в группе.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L10102):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_totals(grp := input_grp; total_read_out := input_total_read_out; total_written_out := input_total_written_out)
+  net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,10 +214,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Чаще всего вы не захотите использовать эту function изнутри libevent; bufferevent_get_write_max_() — это, скорее всего, то, что вам нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L8467):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_write_limit(arg1 := input_arg1)
+  net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -230,10 +230,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Создайте новую группу ограничения скорости для буферных событий. Группа ограничения скорости ограничивает максимальное количество отправленных и полученных byte в целом всеми ее буферными событиями.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L11812):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_new(base := input_base; cfg := input_cfg)
+  net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,10 +246,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Сброс общего количества прочитанных/записанных byte в группе.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L8485):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_reset_totals(grp := input_grp)
+  net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,10 +262,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Измените настройки ограничения скорости для данной группы ограничения скорости.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L10115):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_set_cfg(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -278,10 +278,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Измените наименьший такт, который мы готовы выделить любому отдельному буферному событию в группе для одновременного чтения или записи.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L10129):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_set_min_share(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -294,10 +294,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Удалите 'bev' из текущей группы ограничения скорости (если таковая имеется).
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L8335):**
 
   ```lm2
-  net\event\libevent\bufferevent_remove_from_rate_limit_group(bev := input_bev)
+  net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,10 +310,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Установите ограничение скорости для события буфера 'bev' на значение, указанное в 'cfg'. Если 'cfg' равен NULL, отключите любое ограничение скорости событий для каждого буфера на 'bev'.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L9802):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_rate_limit(bev := input_bev; cfg := input_cfg)
+  net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -326,10 +326,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Устанавливает водяные знаки для событий чтения и записи.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L9974):**
 
   ```lm2
-  net\event\libevent\bufferevent_setwatermark(bufev := input_bufev; events := input_events; lowmark := input_lowmark; highmark := input_highmark)
+  net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -342,10 +342,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Освободите все storage в 'cfg'.
 
-  **Форма вызова:**
+  **Форма вызова [`ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L8495):**
 
   ```lm2
-  net\event\libevent\ev_token_bucket_cfg_free(cfg := input_cfg)
+  net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,10 +358,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Инициализируйте и верните новый object, чтобы настроить поведение буферных событий, ограничивающее скорость.
 
-  **Форма вызова:**
+  **Форма вызова [`ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L13225):**
 
   ```lm2
-  net\event\libevent\ev_token_bucket_cfg_new(read_rate := input_read_rate; read_burst := input_read_burst; write_rate := input_write_rate; write_burst := input_write_burst; tick_len := input_tick_len)
+  net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,10 +390,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L11754):**
 
   ```lm2
-  net\event\libevent\bufferevent_base_set(base := input_base; bufev := input_bufev)
+  net\event\libevent\bufferevent_base_set(input_base input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,10 +408,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 1, если событие буфера было освобождено, в противном случае 0 (ссылка все еще присутствует)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L8420):**
 
   ```lm2
-  net\event\libevent\bufferevent_decref(bufev := input_bufev)
+  net\event\libevent\bufferevent_decref(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L9923):**
 
   ```lm2
-  net\event\libevent\bufferevent_disable(bufev := input_bufev; event := input_event)
+  net\event\libevent\bufferevent_disable(input_bufev input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,10 +444,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L9931):**
 
   ```lm2
-  net\event\libevent\bufferevent_enable(bufev := input_bufev; event := input_event)
+  net\event\libevent\bufferevent_enable(input_bufev input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -460,10 +460,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Выделите новое буферное событие фильтрации поверх существующего буферного события.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L9725):**
 
   ```lm2
-  net\event\libevent\bufferevent_filter_new(underlying := input_underlying; input_filter := input_input_filter; output_filter := input_output_filter; options := input_options; free_context := input_free_context; ctx := input_ctx)
+  net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,10 +478,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** -1 в случае сбоя, 0, если данные не были созданы, 1, если данные были созданы
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L9909):**
 
   ```lm2
-  net\event\libevent\bufferevent_flush(bufev := input_bufev; iotype := input_iotype; mode := input_mode)
+  net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -494,10 +494,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Освободите память, связанную со structure bufferevent.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L8429):**
 
   ```lm2
-  net\event\libevent\bufferevent_free(bufev := input_bufev)
+  net\event\libevent\bufferevent_free(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -510,10 +510,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Вернуть event_base, используемый буферным событием.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L8309):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_base(bev := input_bev)
+  net\event\libevent\bufferevent_get_base(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +528,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** Комбинация EV_READ | EV_WRITE
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L8409):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_enabled(bufev := input_bufev)
+  net\event\libevent\bufferevent_get_enabled(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -546,10 +546,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** object evbuffer для input buffer
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L8381):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_input(bufev := input_bufev)
+  net\event\libevent\bufferevent_get_input(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,10 +562,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Получите текущий предел размера для одной операции чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L8258):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_single_read(bev := input_bev)
+  net\event\libevent\bufferevent_get_max_single_read(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,10 +578,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Получите текущий предел размера для одной операции записи.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L8264):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_single_write(bev := input_bev)
+  net\event\libevent\bufferevent_get_max_single_write(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,10 +592,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L8269)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L8269):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_to_read(bev := input_bev)
+  net\event\libevent\bufferevent_get_max_to_read(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -606,10 +606,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L8274)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L8274):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_to_write(bev := input_bev)
+  net\event\libevent\bufferevent_get_max_to_write(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,10 +622,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Возвращает самую последнюю ошибку OpenSSL, зарегистрированную в событии буфера SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L8319):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_openssl_error(bev := input_bev)
+  net\event\libevent\bufferevent_get_openssl_error(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,10 +640,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** object evbuffer для output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L8388):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_output(bufev := input_bufev)
+  net\event\libevent\bufferevent_get_output(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -656,10 +656,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Возвращает приоритет буферного события.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L7990):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_priority(bufev := input_bufev)
+  net\event\libevent\bufferevent_get_priority(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,10 +672,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Возвращает базовое событие буфера, связанное с событием буфера (если событие буфера является оболочкой), или NULL, если базовое событие буфера отсутствует.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L8370):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_underlying(bufev := input_bufev)
+  net\event\libevent\bufferevent_get_underlying(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -688,10 +688,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Получает callback для буферного события.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L10034):**
 
   ```lm2
-  net\event\libevent\bufferevent_getcb(bufev := input_bufev; readcb_ptr := input_readcb_ptr; writecb_ptr := input_writecb_ptr; eventcb_ptr := input_eventcb_ptr; cbarg_ptr := input_cbarg_ptr)
+  net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -704,10 +704,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Возвращает file descriptor, связанный с событием буфера, или -1, если с событием буфера не связан ни один file descriptor.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L8359):**
 
   ```lm2
-  net\event\libevent\bufferevent_getfd(bufev := input_bufev)
+  net\event\libevent\bufferevent_getfd(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,10 +720,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Открытый интерфейс для ручного увеличения reference count буферного события. Это полезно в ситуациях, когда пользователь может ссылаться на буферное событие где-то еще (неизвестно libevent).
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L8436):**
 
   ```lm2
-  net\event\libevent\bufferevent_incref(bufev := input_bufev)
+  net\event\libevent\bufferevent_incref(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -736,10 +736,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Получите lock буферного события. Не имеет никакого эффекта, если lock не была включена с помощью BEV_OPT_THREADSAFE.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L8442):**
 
   ```lm2
-  net\event\libevent\bufferevent_lock(bufev := input_bufev)
+  net\event\libevent\bufferevent_lock(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -754,10 +754,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** pointer на вновь выделенную структуру bufferevent или NULL, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L9322):**
 
   ```lm2
-  net\event\libevent\bufferevent_new(fd := input_fd; readcb := input_readcb; writecb := input_writecb; errorcb := input_errorcb; cbarg := input_cbarg)
+  net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -772,10 +772,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** Новое событие буфера в случае успеха или NULL в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L11670):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_filter_new(base := input_base; underlying := input_underlying; ssl := input_ssl; state := input_state; options := input_options)
+  net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -788,10 +788,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Контролируйте, как сообщать о некорректных отключениях SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8329):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(bev := input_bev)
+  net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -804,10 +804,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Верните базовый object openssl SSL * для события буфера SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L8398):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_get_ssl(bufev := input_bufev)
+  net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,10 +818,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L9985)
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L9985):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(bev := input_bev; allow_dirty_shutdown := input_allow_dirty_shutdown)
+  net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -836,10 +836,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** Новое буферное событие в случае успеха или NULL в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L11607):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_socket_new(base := input_base; fd := input_fd; ssl := input_ssl; state := input_state; options := input_options)
+  net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -852,10 +852,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Учитывая одно буферное событие, возвращенное bufferevent_pair_new(), возвращает другое, если оно все еще существует. В противном случае возвращается NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L8299):**
 
   ```lm2
-  net\event\libevent\bufferevent_pair_get_partner(bev := input_bev)
+  net\event\libevent\bufferevent_pair_get_partner(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -870,10 +870,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L11875):**
 
   ```lm2
-  net\event\libevent\bufferevent_pair_new(base := input_base; options := input_options; pair := input_pair)
+  net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,10 +888,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L9998):**
 
   ```lm2
-  net\event\libevent\bufferevent_priority_set(bufev := input_bufev; pri := input_pri)
+  net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -906,10 +906,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** объем прочитанных данных в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L10050):**
 
   ```lm2
-  net\event\libevent\bufferevent_read(bufev := input_bufev; data := input_data; size := input_size)
+  net\event\libevent\bufferevent_read(input_bufev input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -924,10 +924,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае возникновения ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L9852):**
 
   ```lm2
-  net\event\libevent\bufferevent_read_buffer(bufev := input_bufev; buf := input_buf)
+  net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -940,10 +940,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Установите ограничение размера для одной операции чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L10063):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_max_single_read(bev := input_bev; size := input_size)
+  net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -956,10 +956,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Установите ограничение размера для одной операции записи.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L10070):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_max_single_write(bev := input_bev; size := input_size)
+  net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -972,10 +972,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Установите timeout чтения и записи для буферного события.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L9875):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_timeouts(bufev := input_bufev; timeout_read := input_timeout_read; timeout_write := input_timeout_write)
+  net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -988,10 +988,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Изменяет callback для буферного события.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L9703):**
 
   ```lm2
-  net\event\libevent\bufferevent_setcb(bufev := input_bufev; readcb := input_readcb; writecb := input_writecb; eventcb := input_eventcb; cbarg := input_cbarg)
+  net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1004,10 +1004,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Изменяет file descriptor, с которым работает буферное событие. Не поддерживается для всех type буферных событий.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L9756):**
 
   ```lm2
-  net\event\libevent\bufferevent_setfd(bufev := input_bufev; fd := input_fd)
+  net\event\libevent\bufferevent_setfd(input_bufev input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1020,10 +1020,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Установите timeout чтения и записи для буферизованного события.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L10012):**
 
   ```lm2
-  net\event\libevent\bufferevent_settimeout(bufev := input_bufev; timeout_read := input_timeout_read; timeout_write := input_timeout_write)
+  net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1038,10 +1038,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L9772):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_connect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1065,10 +1065,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Примечание по производительности: если вы не укажете evdns_base, эта function может заблокироваться, пока она ожидает ответа DNS.	 Вероятно, это не то, чего вы хотите.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L9838):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_connect_hostname(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1083,10 +1083,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** pointer на вновь выделенную структуру bufferevent или NULL, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L11649):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_new(base := input_base; fd := input_fd; options := input_options)
+  net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1099,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Сообщает буферному событию начать повторное согласование SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L8348):**
 
   ```lm2
-  net\event\libevent\bufferevent_ssl_renegotiate(bev := input_bev)
+  net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1115,10 +1115,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Запускает callback данных буферного события.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L9945):**
 
   ```lm2
-  net\event\libevent\bufferevent_trigger(bufev := input_bufev; iotype := input_iotype; options := input_options)
+  net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1131,10 +1131,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Запускает callback события bufferevent.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L9958):**
 
   ```lm2
-  net\event\libevent\bufferevent_trigger_event(bufev := input_bufev; what := input_what; options := input_options)
+  net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1147,10 +1147,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Снимите lock буферного события. Не имеет никакого эффекта, если lock не была включена с помощью BEV_OPT_THREADSAFE.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L8448):**
 
   ```lm2
-  net\event\libevent\bufferevent_unlock(bufev := input_bufev)
+  net\event\libevent\bufferevent_unlock(input_bufev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1165,10 +1165,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L9788):**
 
   ```lm2
-  net\event\libevent\bufferevent_write(bufev := input_bufev; data := input_data; size := input_size)
+  net\event\libevent\bufferevent_write(input_bufev input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1183,10 +1183,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L9860):**
 
   ```lm2
-  net\event\libevent\bufferevent_write_buffer(bufev := input_bufev; buf := input_buf)
+  net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1215,10 +1215,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L10558):**
 
   ```lm2
-  net\event\libevent\evbuffer_add(buf := input_buf; data := input_data; datlen := input_datlen)
+  net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1233,10 +1233,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L8563):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_buffer(outbuf := input_outbuf; inbuf := input_inbuf)
+  net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,10 +1251,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L8571):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_buffer_reference(outbuf := input_outbuf; inbuf := input_inbuf)
+  net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1269,10 +1269,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** handle callback в случае успеха или NULL в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L10405):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_cb(buffer := input_buffer; cb := input_cb; cbarg := input_cbarg)
+  net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1287,10 +1287,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L10826):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_file(outbuf := input_outbuf; fd := input_fd; offset := input_offset; length := input_length)
+  net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1305,10 +1305,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L10661):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_file_segment(buf := input_buf; seg := input_seg; offset := input_offset; length := input_length)
+  net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1323,10 +1323,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество byte, успешно записанных в output buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L10604):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_iovec(buffer := input_buffer; vec := input_vec; n_vec := input_n_vec)
+  net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1341,7 +1341,7 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** Количество добавленных byte в случае успеха или -1 в случае возникновения ошибки.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `evbuffer_add_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [buffer.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L649) · [buffer.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L662)
 
@@ -1353,10 +1353,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L10643):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_reference(outbuf := input_outbuf; data := input_data; datlen := input_datlen; cleanupfn := input_cleanupfn; cleanupfn_arg := input_cleanupfn_arg)
+  net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1371,10 +1371,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** Количество добавленных byte в случае успеха или -1 в случае возникновения ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L10770):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_vprintf(buf := input_buf; fmt := input_fmt; ap := input_ap)
+  net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1389,10 +1389,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L10519):**
 
   ```lm2
-  net\event\libevent\evbuffer_cb_clear_flags(buffer := input_buffer; cb := input_cb; flags := input_flags)
+  net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1407,10 +1407,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L10528):**
 
   ```lm2
-  net\event\libevent\evbuffer_cb_set_flags(buffer := input_buffer; cb := input_cb; flags := input_flags)
+  net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,10 +1425,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L10370):**
 
   ```lm2
-  net\event\libevent\evbuffer_clear_flags(buf := input_buf; flags := input_flags)
+  net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,10 +1443,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L10589):**
 
   ```lm2
-  net\event\libevent\evbuffer_commit_space(buf := input_buf; vec := input_vec; n_vecs := input_n_vecs)
+  net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1461,10 +1461,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L10871):**
 
   ```lm2
-  net\event\libevent\evbuffer_copyout(buf := input_buf; data_out := input_data_out; datlen := input_datlen)
+  net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,10 +1479,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L10696):**
 
   ```lm2
-  net\event\libevent\evbuffer_copyout_from(buf := input_buf; pos := input_pos; data_out := input_data_out; datlen := input_datlen)
+  net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1495,10 +1495,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Принудительно запускать все callback в evbuffer не сразу после изменения evbuffer, а изнутри event loop.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L10542):**
 
   ```lm2
-  net\event\libevent\evbuffer_defer_callbacks(buffer := input_buffer; base := input_base)
+  net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1513,10 +1513,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L10967):**
 
   ```lm2
-  net\event\libevent\evbuffer_drain(buf := input_buf; len := input_len)
+  net\event\libevent\evbuffer_drain(input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1531,10 +1531,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L10840):**
 
   ```lm2
-  net\event\libevent\evbuffer_enable_locking(buf := input_buf; lock := input_lock)
+  net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1549,10 +1549,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L10954):**
 
   ```lm2
-  net\event\libevent\evbuffer_expand(buf := input_buf; datlen := input_datlen)
+  net\event\libevent\evbuffer_expand(input_buf input_datlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1565,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Добавьте callback очистки и argument для callback в evbuffer_file_segment.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L10981):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_add_cleanup_cb(seg := input_seg; cb := input_cb; arg := input_arg)
+  net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1581,10 +1581,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Бесплатно evbuffer_file_segment
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L8581):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_free(seg := input_seg)
+  net\event\libevent\evbuffer_file_segment_free(input_seg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1599,10 +1599,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** новый evbuffer_file_segment или NULL в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L12993):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_new(fd := input_fd; offset := input_offset; length := input_length; flags := input_flags)
+  net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1617,10 +1617,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** pointer на начало string поиска или NULL, если поиск не удался.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L10712):**
 
   ```lm2
-  net\event\libevent\evbuffer_find(buffer := input_buffer; what := input_what; len := input_len)
+  net\event\libevent\evbuffer_find(input_buffer input_what input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1633,10 +1633,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Освободите память для evbuffer.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L8505):**
 
   ```lm2
-  net\event\libevent\evbuffer_free(buf := input_buf)
+  net\event\libevent\evbuffer_free(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1651,10 +1651,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L10799):**
 
   ```lm2
-  net\event\libevent\evbuffer_freeze(buf := input_buf; at_front := input_at_front)
+  net\event\libevent\evbuffer_freeze(input_buf input_at_front)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,10 +1669,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0, если данные недоступны, в противном случае количество доступных byte в первой цепочке buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L8002):**
 
   ```lm2
-  net\event\libevent\evbuffer_get_contiguous_space(buf := input_buf)
+  net\event\libevent\evbuffer_get_contiguous_space(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1687,10 +1687,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество byte, хранящихся в evbuffer
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L8009):**
 
   ```lm2
-  net\event\libevent\evbuffer_get_length(buf := input_buf)
+  net\event\libevent\evbuffer_get_length(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1703,10 +1703,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Получите lock evbuffer. Не имеет никакого эффекта, если lock не была включена с помощью evbuffer_enable_locking.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L8511):**
 
   ```lm2
-  net\event\libevent\evbuffer_lock(buf := input_buf)
+  net\event\libevent\evbuffer_lock(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,7 +1721,7 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** pointer на вновь выделенную структуру evbuffer или NULL, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L13293):**
 
   ```lm2
   net\event\libevent\evbuffer_new()
@@ -1739,10 +1739,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** Необходимое количество экстентов.  Это может быть меньше, чем n_vec, если нам не нужны все данные evbuffer_iovecs, или больше, чем n_vec, если нам нужно больше, чтобы вернуть все запрошенные данные.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L10174):**
 
   ```lm2
-  net\event\libevent\evbuffer_peek(buffer := input_buffer; len := input_len; start_at := input_start_at; vec_out := input_vec_out; n_vec := input_n_vec)
+  net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1757,10 +1757,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L10573):**
 
   ```lm2
-  net\event\libevent\evbuffer_prepend(buf := input_buf; data := input_data; size := input_size)
+  net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1775,10 +1775,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L8541):**
 
   ```lm2
-  net\event\libevent\evbuffer_prepend_buffer(dst := input_dst; src := input_src)
+  net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1793,10 +1793,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L10622):**
 
   ```lm2
-  net\event\libevent\evbuffer_ptr_set(buffer := input_buffer; ptr := input_ptr; position := input_position; how := input_how)
+  net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1811,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** pointer на непрерывный array memory или NULL, если размер параметра запрашивает больше данных, чем присутствует в buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L10189):**
 
   ```lm2
-  net\event\libevent\evbuffer_pullup(buf := input_buf; size := input_size)
+  net\event\libevent\evbuffer_pullup(input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1829,10 +1829,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество прочитанных byte или -1, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L10484):**
 
   ```lm2
-  net\event\libevent\evbuffer_read(buffer := input_buffer; fd := input_fd; howmuch := input_howmuch)
+  net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1847,10 +1847,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** pointer на одну строку или NULL, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L8528):**
 
   ```lm2
-  net\event\libevent\evbuffer_readline(buffer := input_buffer)
+  net\event\libevent\evbuffer_readline(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1865,10 +1865,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** pointer на одну строку или NULL, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L10940):**
 
   ```lm2
-  net\event\libevent\evbuffer_readln(buffer := input_buffer; n_read_out := input_n_read_out; eol_style := input_eol_style)
+  net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1883,10 +1883,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L10856):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove(buf := input_buf; data := input_data; datlen := input_datlen)
+  net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1901,10 +1901,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество прочитанных byte
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L10678):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_buffer(src := input_src; dst := input_dst; datlen := input_datlen)
+  net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1919,10 +1919,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0, если callback был удален, или -1, если соответствующий callback не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L10420):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_cb(buffer := input_buffer; cb := input_cb; cbarg := input_cbarg)
+  net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1937,10 +1937,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0, если callback был удален, или -1, если соответствующий callback не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L10784):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_cb_entry(buffer := input_buffer; ent := input_ent)
+  net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1955,10 +1955,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество предоставленных экстентов или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L10149):**
 
   ```lm2
-  net\event\libevent\evbuffer_reserve_space(buf := input_buf; size := input_size; vec := input_vec; n_vec := input_n_vec)
+  net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +1973,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения string в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L10754):**
 
   ```lm2
-  net\event\libevent\evbuffer_search(buffer := input_buffer; what := input_what; len := input_len; start := input_start)
+  net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1991,10 +1991,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения EOL в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L10503):**
 
   ```lm2
-  net\event\libevent\evbuffer_search_eol(buffer := input_buffer; start := input_start; eol_len_out := input_eol_len_out; eol_style := input_eol_style)
+  net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2009,10 +2009,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения string в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L10735):**
 
   ```lm2
-  net\event\libevent\evbuffer_search_range(buffer := input_buffer; what := input_what; len := input_len; start := input_start; end := input_end)
+  net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2027,10 +2027,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L10378):**
 
   ```lm2
-  net\event\libevent\evbuffer_set_flags(buf := input_buf; flags := input_flags)
+  net\event\libevent\evbuffer_set_flags(input_buf input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2045,10 +2045,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L10437):**
 
   ```lm2
-  net\event\libevent\evbuffer_setcb(buffer := input_buffer; cb := input_cb; cbarg := input_cbarg)
+  net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2063,10 +2063,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L10807):**
 
   ```lm2
-  net\event\libevent\evbuffer_unfreeze(buf := input_buf; at_front := input_at_front)
+  net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2079,10 +2079,10 @@ evbuffer хранит последовательность байтов, а buff
 
   Снимите lock evbuffer. Не имеет никакого эффекта, если lock не была включена с помощью evbuffer_enable_locking.
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L8517):**
 
   ```lm2
-  net\event\libevent\evbuffer_unlock(buf := input_buf)
+  net\event\libevent\evbuffer_unlock(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2097,10 +2097,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество записанных byte или -1, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L10467):**
 
   ```lm2
-  net\event\libevent\evbuffer_write(buffer := input_buffer; fd := input_fd)
+  net\event\libevent\evbuffer_write(input_buffer input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2115,10 +2115,10 @@ evbuffer хранит последовательность байтов, а buff
 
   **Результат:** количество записанных byte или -1, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L10453):**
 
   ```lm2
-  net\event\libevent\evbuffer_write_atmost(buffer := input_buffer; fd := input_fd; howmuch := input_howmuch)
+  net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2129,10 +2129,10 @@ evbuffer хранит последовательность байтов, а buff
 
 - [`net\event\evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L10313)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L10313):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_buffer(evbuf := input_evbuf; tag := input_tag; data := input_data)
+  net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2154,7 +2154,7 @@ Examples:
         c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36: buf
         return: size_t
         run:
-            return: net\event\evbuffer_get_length(buf := buf)
+            return: net\event\evbuffer_get_length(buf)
 ```
 
 Нативные входы этого примера:

@@ -45,7 +45,7 @@ C99Help_network_extra_libevent:
             c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36: buf
             return: size_t
             run:
-                return: net\event\evbuffer_get_length(buf := buf)
+                return: net\event\evbuffer_get_length(buf)
     ---
     Tests:
         []char: file "network_extra_libevent.help.lm2"
@@ -59,7 +59,7 @@ C99Help_network_extra_libevent:
             return: int
             check:
                 c.lmx_network_extra_libevent_readonly_struct_evbuffer_d8de71bd36: input00_00 buf
-                size_t: actual00 C99Help_network_extra_libevent\Examples\usage\run(buf := input00_00)
+                size_t: actual00 C99Help_network_extra_libevent\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

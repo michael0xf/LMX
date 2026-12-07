@@ -1,6 +1,6 @@
 # Source acceptance fixture, NOT an executed test report.
 # Expected: only one capture "ab"; failed branch is discarded
-@: failed then(patterns := (capture("x"; "a") "z"))
-@: good then(patterns := (capture("x"; "ab") "c"))
-@: result wholeMatch(utf8Text("abc"); choice(patterns := (failed good)))
-captureValues(result\value; "x")
+@: failed then(patterns := (capture("x" "a") "z"))
+@: good then(patterns := (capture("x" "ab") "c"))
+@: result wholeMatch(utf8Text("abc"), choice(patterns := (failed good)))
+captureValues(result\value "x")

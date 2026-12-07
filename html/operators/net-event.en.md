@@ -46,10 +46,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Stop listening for connections on an evconnlistener.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L8612):**
 
   ```lm2
-  net\event\libevent\evconnlistener_disable(lev := input_lev)
+  net\event\libevent\evconnlistener_disable(input_lev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,10 +62,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Re-enable an evconnlistener that has been disabled.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L8618):**
 
   ```lm2
-  net\event\libevent\evconnlistener_enable(lev := input_lev)
+  net\event\libevent\evconnlistener_enable(input_lev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,10 +78,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Change the callback on the listener to cb and its user_data to arg.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L10995):**
 
   ```lm2
-  net\event\libevent\evconnlistener_set_cb(lev := input_lev; cb := input_cb; arg := input_arg)
+  net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,10 +94,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set an evconnlistener's error callback.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L11007):**
 
   ```lm2
-  net\event\libevent\evconnlistener_set_error_cb(lev := input_lev; errorcb := input_errorcb)
+  net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -116,10 +116,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Disable and deallocate an evconnlistener.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L8627):**
 
   ```lm2
-  net\event\libevent\evconnlistener_free(lev := input_lev)
+  net\event\libevent\evconnlistener_free(input_lev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +135,10 @@ Completion operations close an exchange or release resources owned by an object.
   **Result:** 0 on success (whether the operation is supported or not),
   -1 on failure
 
-  **Call shape:**
+  **Call shape [`evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L7817):**
 
   ```lm2
-  net\event\libevent\evutil_closesocket(sock := input_sock)
+  net\event\libevent\evutil_closesocket(input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +153,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L7846):**
 
   ```lm2
-  net\event\libevent\evutil_make_socket_closeonexec(sock := input_sock)
+  net\event\libevent\evutil_make_socket_closeonexec(input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -175,10 +175,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Return an evconnlistener's associated event_base.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L8602):**
 
   ```lm2
-  net\event\libevent\evconnlistener_get_base(lev := input_lev)
+  net\event\libevent\evconnlistener_get_base(input_lev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,10 +191,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Return the socket that an evconnlistner is listening on.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8592):**
 
   ```lm2
-  net\event\libevent\evconnlistener_get_fd(lev := input_lev)
+  net\event\libevent\evconnlistener_get_fd(input_lev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,10 +207,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Return the most recent socket error to occur on sock.
 
-  **Call shape:**
+  **Call shape [`evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L7867):**
 
   ```lm2
-  net\event\libevent\evutil_socket_geterror(sock := input_sock)
+  net\event\libevent\evutil_socket_geterror(input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -229,10 +229,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Allocate a new evconnlistener object to listen for incoming TCP connections on a given file descriptor.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L11631):**
 
   ```lm2
-  net\event\libevent\evconnlistener_new(base := input_base; cb := input_cb; ptr := input_ptr; flags := input_flags; backlog := input_backlog; fd := input_fd)
+  net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +245,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Allocate a new evconnlistener object to listen for incoming TCP connections on a given address.
 
-  **Call shape:**
+  **Call shape [`evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L11494):**
 
   ```lm2
-  net\event\libevent\evconnlistener_new_bind(base := input_base; cb := input_cb; ptr := input_ptr; flags := input_flags; backlog := input_backlog; sa := input_sa; socklen := input_socklen)
+  net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L7824):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_ipv6only(sock := input_sock)
+  net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,10 +290,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L7831):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_reuseable(sock := input_sock)
+  net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,10 +308,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L7838):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_reuseable_port(sock := input_sock)
+  net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -326,10 +326,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape:**
+  **Call shape [`evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L7853):**
 
   ```lm2
-  net\event\libevent\evutil_make_socket_nonblocking(sock := input_sock)
+  net\event\libevent\evutil_make_socket_nonblocking(input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -345,10 +345,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** 0 on success (whether the operation is supported or not),
   -1 on failure
 
-  **Call shape:**
+  **Call shape [`evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L7861):**
 
   ```lm2
-  net\event\libevent\evutil_make_tcp_listen_socket_deferred(sock := input_sock)
+  net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +361,10 @@ The following methods operate on the selected family’s state and data.
 
   Convert a socket error to a string.
 
-  **Call shape:**
+  **Call shape [`evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L9290):**
 
   ```lm2
-  net\event\libevent\evutil_socket_error_to_string(errcode := input_errcode)
+  net\event\libevent\evutil_socket_error_to_string(input_errcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +377,10 @@ The following methods operate on the selected family’s state and data.
 
   Create two new sockets that are connected to each other.
 
-  **Call shape:**
+  **Call shape [`evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L13073):**
 
   ```lm2
-  net\event\libevent\evutil_socketpair(d := input_d; type := input_type; protocol := input_protocol; sv := input_sv)
+  net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,10 +406,10 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   **Result:** APR_TIMEUP if we run out of time.
 
-  **Call shape:**
+  **Call shape [`apr_wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L7464):**
 
   ```lm2
-  net\event\apr\wait_for_io_or_timeout(f := input_f; s := input_s; for_read := input_for_read)
+  net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,10 +422,10 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   Prepare an event_base to use a large number of timeouts with the same duration.
 
-  **Call shape:**
+  **Call shape [`event_base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L11696):**
 
   ```lm2
-  net\event\libevent\base_init_common_timeout(base := input_base; duration := input_duration)
+  net\event\libevent\base_init_common_timeout(input_base input_duration)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +438,10 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   Query the current monotonic time from a the timer for a struct event_base.
 
-  **Call shape:**
+  **Call shape [`event_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L11767):**
 
   ```lm2
-  net\event\libevent\gettime_monotonic(base := input_base; tp := input_tp)
+  net\event\libevent\gettime_monotonic(input_base input_tp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,10 +456,10 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   **Result:** 0 on success, or -1 if an error occurred.
 
-  **Call shape:**
+  **Call shape [`event_remove_timer`](../../docs/core_catalog/bindings/net.lm2#L8765):**
 
   ```lm2
-  net\event\libevent\remove_timer(ev := input_ev)
+  net\event\libevent\remove_timer(input_ev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -470,10 +470,10 @@ A timeout determines the next handler invocation or the completion of a pending 
 
 - [`net\event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10273)
 
-  **Call shape:**
+  **Call shape [`evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10273):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_timeval(evbuf := input_evbuf; tag := input_tag; tv := input_tv)
+  net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,10 +484,10 @@ A timeout determines the next handler invocation or the completion of a pending 
 
 - [`net\event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10261)
 
-  **Call shape:**
+  **Call shape [`evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10261):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_timeval(evbuf := input_evbuf; need_tag := input_need_tag; ptv := input_ptv)
+  net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,10 +500,10 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   Query the current monotonic time from a struct evutil_monotonic_timer previously configured with evutil_configure_monotonic_time(). Monotonic time is guaranteed never to run in reverse, but is not necessarily epoch- based, or relative to any other definite point. Use it to make reliable measurements of elapsed time between events even when the system time may be changed.
 
-  **Call shape:**
+  **Call shape [`evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12934):**
 
   ```lm2
-  net\event\libevent\evutil_gettime_monotonic(timer := input_timer; tp := input_tp)
+  net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,10 +516,10 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   Free a struct evutil_monotonic_timer that was allocated using evutil_monotonic_timer_new().
 
-  **Call shape:**
+  **Call shape [`evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L9212):**
 
   ```lm2
-  net\event\libevent\evutil_monotonic_timer_free(timer := input_timer)
+  net\event\libevent\evutil_monotonic_timer_free(input_timer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,7 +532,7 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   Allocate a new struct evutil_monotonic_timer for use with the evutil_configure_monotonic_time() and evutil_gettime_monotonic() functions. You must configure the timer with evutil_configure_monotonic_time() before using it.
 
-  **Call shape:**
+  **Call shape [`evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L13348):**
 
   ```lm2
   net\event\libevent\evutil_monotonic_timer_new()
@@ -555,10 +555,10 @@ Registration connects a system signal with handling inside the event loop.
 
   Activates all pending signals with a given signal number
 
-  **Call shape:**
+  **Call shape [`event_base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L11845):**
 
   ```lm2
-  net\event\libevent\base_active_by_signal(base := input_base; sig := input_sig)
+  net\event\libevent\base_active_by_signal(input_base input_sig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,10 +590,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** a handle to the hook so it can be removed later
 
-  **Call shape:**
+  **Call shape [`evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L13108):**
 
   ```lm2
-  net\event\libevent\evrpc_add_hook(vbase := input_vbase; hook_type := input_hook_type; cb := input_cb; cb_arg := input_cb_arg)
+  net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -606,10 +606,10 @@ The following methods operate on the selected family’s state and data.
 
   adds meta data to request
 
-  **Call shape:**
+  **Call shape [`evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L13124):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_add_meta(ctx := input_ctx; key := input_key; data := input_data; data_size := input_data_size)
+  net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,10 +624,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 on success or -1 on failure
 
-  **Call shape:**
+  **Call shape [`evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L13142):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_find_meta(ctx := input_ctx; key := input_key; data := input_data; data_size := input_data_size)
+  net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +642,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 on success, -1 otherwise.
 
-  **Call shape:**
+  **Call shape [`evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L9192):**
 
   ```lm2
-  net\event\libevent\evrpc_make_request(ctx := input_ctx)
+  net\event\libevent\evrpc_make_request(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +658,10 @@ The following methods operate on the selected family’s state and data.
 
   use EVRPC_GENERATE instead
 
-  **Call shape:**
+  **Call shape [`evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L12854):**
 
   ```lm2
-  net\event\libevent\evrpc_make_request_ctx(pool := input_pool; request := input_request; reply := input_reply; rpcname := input_rpcname; req_marshal := input_req_marshal; rpl_clear := input_rpl_clear; rpl_unmarshal := input_rpl_unmarshal; cb := input_cb; cbarg := input_cbarg)
+  net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +674,10 @@ The following methods operate on the selected family’s state and data.
 
   Adds a connection over which rpc can be dispatched to the pool.
 
-  **Call shape:**
+  **Call shape [`evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L12805):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_add_connection(pool := input_pool; evcon := input_evcon)
+  net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,10 +690,10 @@ The following methods operate on the selected family’s state and data.
 
   Removes a connection from the pool.
 
-  **Call shape:**
+  **Call shape [`evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L12812):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_remove_connection(pool := input_pool; evcon := input_evcon)
+  net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,10 +706,10 @@ The following methods operate on the selected family’s state and data.
 
   Function for registering a generic RPC with the RPC base.
 
-  **Call shape:**
+  **Call shape [`evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L12779):**
 
   ```lm2
-  net\event\libevent\evrpc_register_generic(base := input_base; name := input_name; callback := input_callback; cbarg := input_cbarg; req_new := input_req_new; req_new_arg := input_req_new_arg; req_free := input_req_free; req_unmarshal := input_req_unmarshal; rpl_new := input_rpl_new; rpl_new_arg := input_rpl_new_arg; rpl_free := input_rpl_free; rpl_complete := input_rpl_complete; rpl_marshal := input_rpl_marshal)
+  net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ The following methods operate on the selected family’s state and data.
 
   Low level function for registering an RPC with a server.
 
-  **Call shape:**
+  **Call shape [`evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L12744):**
 
   ```lm2
-  net\event\libevent\evrpc_register_rpc(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,10 +740,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 1 on success or 0 on failure
 
-  **Call shape:**
+  **Call shape [`evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L13089):**
 
   ```lm2
-  net\event\libevent\evrpc_remove_hook(vbase := input_vbase; hook_type := input_hook_type; handle := input_handle)
+  net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +756,10 @@ The following methods operate on the selected family’s state and data.
 
   completes the server response to an rpc request
 
-  **Call shape:**
+  **Call shape [`evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L9170):**
 
   ```lm2
-  net\event\libevent\evrpc_request_done(req := input_req)
+  net\event\libevent\evrpc_request_done(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -772,10 +772,10 @@ The following methods operate on the selected family’s state and data.
 
   resume a paused request
 
-  **Call shape:**
+  **Call shape [`evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L13157):**
 
   ```lm2
-  net\event\libevent\evrpc_resume_request(vbase := input_vbase; ctx := input_ctx; res := input_res)
+  net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,10 +788,10 @@ The following methods operate on the selected family’s state and data.
 
   Function for sending a generic RPC request.
 
-  **Call shape:**
+  **Call shape [`evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L12881):**
 
   ```lm2
-  net\event\libevent\evrpc_send_request_generic(pool := input_pool; request := input_request; reply := input_reply; cb := input_cb; cb_arg := input_cb_arg; rpcname := input_rpcname; req_marshal := input_req_marshal; rpl_clear := input_rpl_clear; rpl_unmarshal := input_rpl_unmarshal)
+  net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -806,10 +806,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** -1 on error or 0 when successful.
 
-  **Call shape:**
+  **Call shape [`evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L12793):**
 
   ```lm2
-  net\event\libevent\evrpc_unregister_rpc(base := input_base; name := input_name)
+  net\event\libevent\evrpc_unregister_rpc(input_base input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,10 +828,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Frees the evrpc base
 
-  **Call shape:**
+  **Call shape [`evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L9135):**
 
   ```lm2
-  net\event\libevent\evrpc_free(base := input_base)
+  net\event\libevent\evrpc_free(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,10 +844,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   frees an rpc connection pool
 
-  **Call shape:**
+  **Call shape [`evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L9145):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_free(pool := input_pool)
+  net\event\libevent\evrpc_pool_free(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -864,10 +864,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L9155)
 
-  **Call shape:**
+  **Call shape [`evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L9155):**
 
   ```lm2
-  net\event\libevent\evrpc_get_reply(req := input_req)
+  net\event\libevent\evrpc_get_reply(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -880,10 +880,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   accessors for request and reply
 
-  **Call shape:**
+  **Call shape [`evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L9161):**
 
   ```lm2
-  net\event\libevent\evrpc_get_request(req := input_req)
+  net\event\libevent\evrpc_get_request(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,10 +899,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a pointer to the evhttp_connection object or NULL if an error
   occurred
 
-  **Call shape:**
+  **Call shape [`evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L13491):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_get_connection(ctx := input_ctx)
+  net\event\libevent\evrpc_hook_get_connection(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,10 +915,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   accessors for obscure and undocumented functionality
 
-  **Call shape:**
+  **Call shape [`evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L9181):**
 
   ```lm2
-  net\event\libevent\evrpc_request_get_pool(ctx := input_ctx)
+  net\event\libevent\evrpc_request_get_pool(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,10 +939,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **Result:** a newly allocated evrpc_base struct or NULL if an error occurred
 
-  **Call shape:**
+  **Call shape [`evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L8933):**
 
   ```lm2
-  net\event\libevent\evrpc_init(server := input_server)
+  net\event\libevent\evrpc_init(input_server)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,10 +958,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** a newly allocated struct evrpc_pool object or NULL if an error
   occurred
 
-  **Call shape:**
+  **Call shape [`evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L8853):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_new(base := input_base)
+  net\event\libevent\evrpc_pool_new(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -983,10 +983,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Sets the timeout in secs after which a request has to complete. The RPC is completely aborted if it does not complete by then. Setting the timeout to 0 means that it never timeouts and can be used to implement callback type RPCs.
 
-  **Call shape:**
+  **Call shape [`evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12827):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_set_timeout(pool := input_pool; timeout_in_secs := input_timeout_in_secs)
+  net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -997,10 +997,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12894)
 
-  **Call shape:**
+  **Call shape [`evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12894):**
 
   ```lm2
-  net\event\libevent\evrpc_request_set_cb(ctx := input_ctx; cb := input_cb; cb_arg := input_cb_arg)
+  net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1011,10 +1011,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L12905)
 
-  **Call shape:**
+  **Call shape [`evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L12905):**
 
   ```lm2
-  net\event\libevent\evrpc_request_set_pool(ctx := input_ctx; pool := input_pool)
+  net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

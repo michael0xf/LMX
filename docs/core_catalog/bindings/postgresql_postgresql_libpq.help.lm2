@@ -50,7 +50,7 @@ C99Help_postgresql_postgresql_libpq:
             int: encoding
             return: int
             run:
-                return: db\sql\PQmblen(s := s; encoding := encoding)
+                return: db\sql\PQmblen(s encoding)
     ---
     Tests:
         []char: file "postgresql_postgresql_libpq.help.lm2"
@@ -66,7 +66,7 @@ C99Help_postgresql_postgresql_libpq:
             check:
                 c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10: input00_00 s
                 int: input00_01 encoding
-                int: actual00 C99Help_postgresql_postgresql_libpq\Examples\usage\run(s := input00_00; encoding := input00_01)
+                int: actual00 C99Help_postgresql_postgresql_libpq\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3)
                     return: 0
                 return: 1

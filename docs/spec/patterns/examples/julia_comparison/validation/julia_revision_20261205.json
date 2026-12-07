@@ -30,10 +30,10 @@
   "statistics": {
     "client": {
       "LMX": {
-        "characters_with_whitespace": 7550,
-        "characters_without_whitespace": 5266,
+        "characters_with_whitespace": 7538,
+        "characters_without_whitespace": 5254,
         "nonblank_lines": 306,
-        "utf8_bytes": 7550
+        "utf8_bytes": 7538
       },
       "Julia": {
         "characters_with_whitespace": 3453,
@@ -44,10 +44,10 @@
     },
     "implementation": {
       "LMX": {
-        "characters_with_whitespace": 21949,
-        "characters_without_whitespace": 13521,
+        "characters_with_whitespace": 21858,
+        "characters_without_whitespace": 13430,
         "nonblank_lines": 679,
-        "utf8_bytes": 21949
+        "utf8_bytes": 21858
       },
       "Julia": {
         "characters_with_whitespace": 11305,
@@ -58,8 +58,8 @@
     }
   },
   "style_totals": {
-    "procedural": 10184,
-    "functional": 5266,
+    "procedural": 10129,
+    "functional": 5254,
     "foreign": 2752
   },
   "notes_ru": "Обе полные LMX-формы опубликованы отдельно; старое lmx является functional-зеркалом. Исключений из полного счёта Throws нет.",

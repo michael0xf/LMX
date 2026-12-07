@@ -14,7 +14,7 @@ Adaptive integration of ordinary differential equations with automatic selection
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L34845) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
+| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L34891) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
 
 ## Contents
 
@@ -34,7 +34,7 @@ Create the context, configure its options and prepare the integration problem.
 
 - [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_186995b9895bbc05)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `lsoda_create_ctx`:** C99 f() does not establish the argument contract
 
   Source: [lsoda.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43)
 
@@ -42,20 +42,20 @@ Create the context, configure its options and prepare the integration problem.
 
 - [`math\ode\lsoda_create_opt`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `lsoda_create_opt`:** C99 f() does not establish the argument contract
 
   Source: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0).
 
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34899)
+- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34945)
 
   prepares a lsoda_context_t with options. use lsoda_free on the context after the context is no longer used.
 
-  **Call shape:**
+  **Call shape [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34945):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_prepare(ctx := input_ctx; opt := input_opt)
+  math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,14 +75,14 @@ Advance the solution of an ordinary differential equation system to a specified 
 | `y` | Mutable array of `ctx.neq` values: initial state on input, solution on output. |
 | `t`, `tout` | `t` is mutable current time, `tout` the target. Their units must match the callback’s independent variable. |
 
-- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L34886)
+- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L34932)
 
   integrate from t towards tout on context ctx.
 
-  **Call shape:**
+  **Call shape [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L34932):**
 
   ```lm2
-  math\ode\liblsoda\lsoda(ctx := input_ctx; y := input_y; t := input_t; tout := input_tout)
+  math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,7 +107,7 @@ Examples:
         double: tout
         return: int
         run:
-            return: math\ode\lsoda(ctx := ctx; y := y; t := t; tout := tout)
+            return: math\ode\lsoda(ctx y t tout)
 ```
 
 Native inputs of this example:
@@ -148,14 +148,14 @@ Reset the integrator and release its context and options.
 | `ctx` | Context to reset or release internal work storage; the context block itself remains with the caller. |
 | `opt` | Options block; `lsoda_free_opt` also frees its tolerance arrays. |
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34854)
+- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34900)
 
   destory a context, notice that the memory holding the context is not freed, since it may be an auto variable on the caller's stack.
 
-  **Call shape:**
+  **Call shape [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34900):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_free(ctx := input_ctx)
+  math\ode\liblsoda\lsoda_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -164,12 +164,12 @@ Reset the integrator and release its context and options.
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_fce998da4c5b1e9d).
 
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34869)
+- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34915)
 
-  **Call shape:**
+  **Call shape [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34915):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_free_opt(opt := input_opt)
+  math\ode\liblsoda\lsoda_free_opt(input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,14 +178,14 @@ Reset the integrator and release its context and options.
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_8a5ab182ea4a8ad6).
 
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34860)
+- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34906)
 
   To reuse a context for a different problem (not continuing the current problem!), call lsoda_reset.
 
-  **Call shape:**
+  **Call shape [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34906):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_reset(ctx := input_ctx)
+  math\ode\liblsoda\lsoda_reset(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

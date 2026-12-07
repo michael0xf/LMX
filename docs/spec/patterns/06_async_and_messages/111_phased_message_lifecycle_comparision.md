@@ -61,7 +61,7 @@ PhasedParentMessage:
             events\finished(1 - node\failed)
             lifecycle\requestOwnerClose()
     query:
-        events\status(node\phase; node\pendingDrain; node\pendingStop)
+        events\status(node\phase node\pendingDrain node\pendingStop)
 
 PhasedChildMessage:
     i64: epoch
@@ -83,7 +83,7 @@ PhasedChildMessage:
         if: node\phase != 0 || epoch != node\generation
             return
         node\phase := 1
-        native\beginFlush(node\generation; selfAddress)
+        native\beginFlush(node\generation selfAddress)
     flushed:
         if: node\phase != 1 || epoch != node\generation
             return
@@ -91,9 +91,9 @@ PhasedChildMessage:
         node\phase := 2
         post:
             ask:
-                parentAddress\drained(childId := node\childId; epoch := node\generation; ok := ok)
+                parentAddress\drained(childId := node\childId, epoch := node\generation, ok := ok)
     query:
-        events\childStatus(node\childId; node\phase)
+        events\childStatus(node\childId node\phase)
 ```
 
 Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. lifecycle.requestChildrenClose(epoch) только инициирует штатное закрытие двух прямых Thread.children; stopped(id,epoch) доставляется после действительной остановки и cleanup. Прикладные first/second являются адресатами drain, не вторым membership registry. requestOwnerClose инициируется в живом handler только после всех stopped. native.beginFlush возвращает admission сразу и позже посылает flushed(epoch,ok); releaseCompleted не ждёт будущего callback. childId 0/1 и generation задаёт host при создании отдельных экземпляров.
@@ -241,7 +241,7 @@ Parent и children — отдельные процессы. Parent исполь�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1482 | 80 |
+| LMX | 1478 | 80 |
 | Go | 1233 | 55 |
 | Erlang | 1858 | 52 |
 

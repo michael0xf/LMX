@@ -4,15 +4,17 @@ Pinned source version: `1.10`. License: zlib (selected alternative; public-domai
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_1f7619bffab42ace"></a>
 ## `c2AABBtoAABB`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | Parameter of the source C declaration. |
-| `B` | `c2AABB` | Parameter of the source C declaration. |
+| `A` | `c.c2AABB` | — |
+| `B` | `c.c2AABB` | — |
 
 ```c
 CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )
@@ -20,10 +22,10 @@ CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2AABBtoAABB`](../geo.lm2#L22):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoAABB(A := input_A; B := input_B)
+geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,11 +40,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | Parameter of the source C declaration. |
-| `B` | `c2AABB` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2AABB` | — |
+| `B` | `c.c2AABB` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
@@ -50,10 +52,10 @@ CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2AABBtoAABBManifold`](../geo.lm2#L283):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoAABBManifold(A := input_A; B := input_B; m := input_m)
+geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,10 +70,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | Parameter of the source C declaration. |
-| `B` | `c2Capsule` | Parameter of the source C declaration. |
+| `A` | `c.c2AABB` | — |
+| `B` | `c.c2Capsule` | — |
 
 ```c
 CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )
@@ -79,10 +81,10 @@ CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2AABBtoCapsule`](../geo.lm2#L295):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoCapsule(A := input_A; B := input_B)
+geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,11 +99,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | Parameter of the source C declaration. |
-| `B` | `c2Capsule` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2AABB` | — |
+| `B` | `c.c2Capsule` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold * m )
@@ -109,10 +111,10 @@ CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2AABBtoCapsuleManifold`](../geo.lm2#L308):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,11 +129,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
+| `A` | `c.c2AABB` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
 
 ```c
 CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )
@@ -139,10 +141,10 @@ CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2AABBtoPoly`](../geo.lm2#L322):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoPoly(A := input_A; B := input_B; bx := input_bx)
+geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,12 +159,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2AABB` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2AABB` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -172,10 +174,10 @@ Forms a c2Poly and uses c2PolytoPolyManifold
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2AABBtoPolyManifold`](../geo.lm2#L338):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -188,9 +190,9 @@ Source: [cute_c2.h:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Absv ( c2v a )
@@ -198,10 +200,10 @@ C2_INLINE c2v c2Absv ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Absv`](../geo.lm2#L118):**
 
 ```lm2
-geo\collision\cute_c2\c2Absv(a := input_a)
+geo\collision\cute_c2\c2Absv(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,10 +218,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Add ( c2v a , c2v b )
@@ -227,10 +229,10 @@ C2_INLINE c2v c2Add ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Add`](../geo.lm2#L186):**
 
 ```lm2
-geo\collision\cute_c2\c2Add(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Add(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +247,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `c2v *` | Parameter of the source C declaration. |
-| `bb` | `c2AABB *` | Parameter of the source C declaration. |
+| `out` | `@c.c2v` | — |
+| `bb` | `@c.c2AABB` | — |
 
 ```c
 C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
@@ -256,10 +258,10 @@ C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
 
 **Native result:** `C2_INLINE void`.
 
-**Call shape:**
+**Call shape [`c2BBVerts`](../geo.lm2#L913):**
 
 ```lm2
-geo\collision\cute_c2\c2BBVerts(out := input_out; bb := input_bb)
+geo\collision\cute_c2\c2BBVerts(input_out input_bb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,9 +276,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2CCW90 ( c2v a )
@@ -284,10 +286,10 @@ C2_INLINE c2v c2CCW90 ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2CCW90`](../geo.lm2#L123):**
 
 ```lm2
-geo\collision\cute_c2\c2CCW90(a := input_a)
+geo\collision\cute_c2\c2CCW90(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +304,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Capsule` | Parameter of the source C declaration. |
-| `B` | `c2Capsule` | Parameter of the source C declaration. |
+| `A` | `c.c2Capsule` | — |
+| `B` | `c.c2Capsule` | — |
 
 ```c
 CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )
@@ -313,10 +315,10 @@ CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2CapsuletoCapsule`](../geo.lm2#L34):**
 
 ```lm2
-geo\collision\cute_c2\c2CapsuletoCapsule(A := input_A; B := input_B)
+geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,11 +333,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Capsule` | Parameter of the source C declaration. |
-| `B` | `c2Capsule` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2Capsule` | — |
+| `B` | `c.c2Capsule` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Manifold * m )
@@ -343,10 +345,10 @@ CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Mani
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2CapsuletoCapsuleManifold`](../geo.lm2#L351):**
 
 ```lm2
-geo\collision\cute_c2\c2CapsuletoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,11 +363,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Capsule` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
+| `A` | `c.c2Capsule` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
 
 ```c
 CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * bx )
@@ -373,10 +375,10 @@ CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * b
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2CapsuletoPoly`](../geo.lm2#L365):**
 
 ```lm2
-geo\collision\cute_c2\c2CapsuletoPoly(A := input_A; B := input_B; bx := input_bx)
+geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,12 +393,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Capsule` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2Capsule` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -404,10 +406,10 @@ CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , cons
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2CapsuletoPolyManifold`](../geo.lm2#L380):**
 
 ```lm2
-geo\collision\cute_c2\c2CapsuletoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,13 +424,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | Parameter of the source C declaration. |
-| `B` | `const void *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
-| `typeB` | `C2_TYPE` | Parameter of the source C declaration. |
-| `out` | `c2Raycast *` | Parameter of the source C declaration. |
+| `A` | `c.c2Ray` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `typeB` | `c.C2_TYPE` | — |
+| `out` | `@c.c2Raycast` | — |
 
 ```c
 CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE typeB , c2Raycast * out )
@@ -436,10 +438,10 @@ CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2CastRay`](../geo.lm2#L554):**
 
 ```lm2
-geo\collision\cute_c2\c2CastRay(A := input_A; B := input_B; bx := input_bx; typeB := input_typeB; out := input_out)
+geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,10 +456,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | Parameter of the source C declaration. |
-| `B` | `c2AABB` | Parameter of the source C declaration. |
+| `A` | `c.c2Circle` | — |
+| `B` | `c.c2AABB` | — |
 
 ```c
 CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )
@@ -465,10 +467,10 @@ CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2CircletoAABB`](../geo.lm2#L392):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoAABB(A := input_A; B := input_B)
+geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,11 +485,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | Parameter of the source C declaration. |
-| `B` | `c2AABB` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2Circle` | — |
+| `B` | `c.c2AABB` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m )
@@ -495,10 +497,10 @@ CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2CircletoAABBManifold`](../geo.lm2#L405):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoAABBManifold(A := input_A; B := input_B; m := input_m)
+geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +515,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | Parameter of the source C declaration. |
-| `B` | `c2Capsule` | Parameter of the source C declaration. |
+| `A` | `c.c2Circle` | — |
+| `B` | `c.c2Capsule` | — |
 
 ```c
 CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )
@@ -526,10 +528,10 @@ See: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Po
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2CircletoCapsule`](../geo.lm2#L418):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoCapsule(A := input_A; B := input_B)
+geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,11 +544,11 @@ Source: [cute_c2.h:1401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | Parameter of the source C declaration. |
-| `B` | `c2Capsule` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2Circle` | — |
+| `B` | `c.c2Capsule` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifold * m )
@@ -554,10 +556,10 @@ CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2CircletoCapsuleManifold`](../geo.lm2#L431):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -572,10 +574,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | Parameter of the source C declaration. |
-| `B` | `c2Circle` | Parameter of the source C declaration. |
+| `A` | `c.c2Circle` | — |
+| `B` | `c.c2Circle` | — |
 
 ```c
 CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )
@@ -585,10 +587,10 @@ boolean collision detection these versions are faster than the manifold versions
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2CircletoCircle`](../geo.lm2#L47):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoCircle(A := input_A; B := input_B)
+geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,11 +603,11 @@ Source: [cute_c2.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | Parameter of the source C declaration. |
-| `B` | `c2Circle` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2Circle` | — |
+| `B` | `c.c2Circle` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold * m )
@@ -615,10 +617,10 @@ manifold generation These functions are (generally) slower than the boolean vers
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2CircletoCircleManifold`](../geo.lm2#L447):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoCircleManifold(A := input_A; B := input_B; m := input_m)
+geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,11 +633,11 @@ Source: [cute_c2.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
+| `A` | `c.c2Circle` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
 
 ```c
 CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx )
@@ -643,10 +645,10 @@ CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2CircletoPoly`](../geo.lm2#L476):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoPoly(A := input_A; B := input_B; bx := input_bx)
+geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,12 +663,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Circle` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.c2Circle` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -674,10 +676,10 @@ CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2CircletoPolyManifold`](../geo.lm2#L462):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,11 +694,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `lo` | `c2v` | Parameter of the source C declaration. |
-| `hi` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `lo` | `c.c2v` | — |
+| `hi` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )
@@ -704,10 +706,10 @@ C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Clampv`](../geo.lm2#L156):**
 
 ```lm2
-geo\collision\cute_c2\c2Clampv(a := input_a; lo := input_lo; hi := input_hi)
+geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,15 +724,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const void *` | Parameter of the source C declaration. |
-| `ax` | `const c2x *` | Parameter of the source C declaration. |
-| `typeA` | `C2_TYPE` | Parameter of the source C declaration. |
-| `B` | `const void *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
-| `typeB` | `C2_TYPE` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `typeA` | `c.C2_TYPE` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `typeB` | `c.C2_TYPE` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB , c2Manifold * m )
@@ -738,10 +740,10 @@ CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2Collide`](../geo.lm2#L837):**
 
 ```lm2
-geo\collision\cute_c2\c2Collide(A := input_A; ax := input_ax; typeA := input_typeA; B := input_B; bx := input_bx; typeB := input_typeB; m := input_m)
+geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,14 +758,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const void *` | Parameter of the source C declaration. |
-| `ax` | `const c2x *` | Parameter of the source C declaration. |
-| `typeA` | `C2_TYPE` | Parameter of the source C declaration. |
-| `B` | `const void *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
-| `typeB` | `C2_TYPE` | Parameter of the source C declaration. |
+| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `typeA` | `c.C2_TYPE` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `typeB` | `c.C2_TYPE` | — |
 
 ```c
 CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB )
@@ -773,10 +775,10 @@ Generic collision detection routines, useful for games that want to use some pol
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2Collided`](../geo.lm2#L861):**
 
 ```lm2
-geo\collision\cute_c2\c2Collided(A := input_A; ax := input_ax; typeA := input_typeA; B := input_B; bx := input_bx; typeB := input_typeB)
+geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,10 +791,10 @@ Source: [cute_c2.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE float c2Det2 ( c2v a , c2v b )
@@ -800,10 +802,10 @@ C2_INLINE float c2Det2 ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape:**
+**Call shape [`c2Det2`](../geo.lm2#L221):**
 
 ```lm2
-geo\collision\cute_c2\c2Det2(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Det2(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,10 +820,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c2h` | Parameter of the source C declaration. |
-| `p` | `c2v` | Parameter of the source C declaration. |
+| `h` | `c.c2h` | — |
+| `p` | `c.c2v` | — |
 
 ```c
 C2_INLINE float c2Dist ( c2h h , c2v p )
@@ -829,10 +831,10 @@ C2_INLINE float c2Dist ( c2h h , c2v p )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape:**
+**Call shape [`c2Dist`](../geo.lm2#L577):**
 
 ```lm2
-geo\collision\cute_c2\c2Dist(h := input_h; p := input_p)
+geo\collision\cute_c2\c2Dist(input_h input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,10 +849,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `float` | — |
 
 ```c
 C2_INLINE c2v c2Div ( c2v a , float b )
@@ -858,10 +860,10 @@ C2_INLINE c2v c2Div ( c2v a , float b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Div`](../geo.lm2#L668):**
 
 ```lm2
-geo\collision\cute_c2\c2Div(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Div(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -876,10 +878,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE float c2Dot ( c2v a , c2v b )
@@ -887,10 +889,10 @@ C2_INLINE float c2Dot ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape:**
+**Call shape [`c2Dot`](../geo.lm2#L227):**
 
 ```lm2
-geo\collision\cute_c2\c2Dot(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Dot(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,19 +907,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const void *` | Parameter of the source C declaration. |
-| `typeA` | `C2_TYPE` | Parameter of the source C declaration. |
-| `ax_ptr` | `const c2x *` | Parameter of the source C declaration. |
-| `B` | `const void *` | Parameter of the source C declaration. |
-| `typeB` | `C2_TYPE` | Parameter of the source C declaration. |
-| `bx_ptr` | `const c2x *` | Parameter of the source C declaration. |
-| `outA` | `c2v *` | Parameter of the source C declaration. |
-| `outB` | `c2v *` | Parameter of the source C declaration. |
-| `use_radius` | `int` | Parameter of the source C declaration. |
-| `iterations` | `int *` | Parameter of the source C declaration. |
-| `cache` | `c2GJKCache *` | Parameter of the source C declaration. |
+| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `typeA` | `c.C2_TYPE` | — |
+| `ax_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `typeB` | `c.C2_TYPE` | — |
+| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `outA` | `@c.c2v` | — |
+| `outB` | `@c.c2v` | — |
+| `use_radius` | `int` | — |
+| `iterations` | `@int` | — |
+| `cache` | `@c.c2GJKCache` | — |
 
 ```c
 CUTE_C2_API float c2GJK ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v * outA , c2v * outB , int use_radius , int * iterations , c2GJKCache * cache )
@@ -942,10 +944,10 @@ cute c2 function, and simply render the geometry larger on-screen by scaling it 
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`c2GJK`](../geo.lm2#L789):**
 
 ```lm2
-geo\collision\cute_c2\c2GJK(A := input_A; typeA := input_typeA; ax_ptr := input_ax_ptr; B := input_B; typeB := input_typeB; bx_ptr := input_bx_ptr; outA := input_outA; outB := input_outB; use_radius := input_use_radius; iterations := input_iterations; cache := input_cache)
+geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,9 +960,9 @@ Source: [cute_c2.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE float c2Hmax ( c2v a )
@@ -968,10 +970,10 @@ C2_INLINE float c2Hmax ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape:**
+**Call shape [`c2Hmax`](../geo.lm2#L165):**
 
 ```lm2
-geo\collision\cute_c2\c2Hmax(a := input_a)
+geo\collision\cute_c2\c2Hmax(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,9 +988,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE float c2Hmin ( c2v a )
@@ -996,10 +998,10 @@ C2_INLINE float c2Hmin ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape:**
+**Call shape [`c2Hmin`](../geo.lm2#L170):**
 
 ```lm2
-geo\collision\cute_c2\c2Hmin(a := input_a)
+geo\collision\cute_c2\c2Hmin(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,10 +1016,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `verts` | `c2v *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `verts` | `@c.c2v` | — |
+| `count` | `int` | — |
 
 ```c
 CUTE_C2_API int c2Hull ( c2v * verts , int count )
@@ -1027,10 +1029,10 @@ Computes 2D convex hull. Will not do anything if less than two verts supplied. I
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2Hull`](../geo.lm2#L902):**
 
 ```lm2
-geo\collision\cute_c2\c2Hull(verts := input_verts; count := input_count)
+geo\collision\cute_c2\c2Hull(input_verts input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1043,11 +1045,11 @@ Source: [cute_c2.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `void *` | Parameter of the source C declaration. |
-| `type` | `C2_TYPE` | Parameter of the source C declaration. |
-| `skin_factor` | `float` | Parameter of the source C declaration. |
+| `shape` | `@` | — |
+| `type` | `c.C2_TYPE` | — |
+| `skin_factor` | `float` | — |
 
 ```c
 CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )
@@ -1068,10 +1070,10 @@ appropriately small skin factor, for example 1.0e-6f.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2Inflate`](../geo.lm2#L888):**
 
 ```lm2
-geo\collision\cute_c2\c2Inflate(shape := input_shape; type := input_type; skin_factor := input_skin_factor)
+geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1084,12 +1086,12 @@ Source: [cute_c2.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
-| `da` | `float` | Parameter of the source C declaration. |
-| `db` | `float` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
+| `da` | `float` | — |
+| `db` | `float` | — |
 
 ```c
 C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )
@@ -1097,10 +1099,10 @@ C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Intersect`](../geo.lm2#L656):**
 
 ```lm2
-geo\collision\cute_c2\c2Intersect(a := input_a; b := input_b; da := input_da; db := input_db)
+geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1115,9 +1117,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE float c2Len ( c2v a )
@@ -1125,10 +1127,10 @@ C2_INLINE float c2Len ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape:**
+**Call shape [`c2Len`](../geo.lm2#L175):**
 
 ```lm2
-geo\collision\cute_c2\c2Len(a := input_a)
+geo\collision\cute_c2\c2Len(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,11 +1145,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
-| `t` | `float` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
+| `t` | `float` | — |
 
 ```c
 C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )
@@ -1155,10 +1157,10 @@ C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Lerp`](../geo.lm2#L640):**
 
 ```lm2
-geo\collision\cute_c2\c2Lerp(a := input_a; b := input_b; t := input_t)
+geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,9 +1175,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c2Poly *` | Parameter of the source C declaration. |
+| `p` | `@c.c2Poly` | — |
 
 ```c
 CUTE_C2_API void c2MakePoly ( c2Poly * p )
@@ -1185,10 +1187,10 @@ runs c2Hull and c2Norms, assumes p->verts and p->count are both set to valid val
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2MakePoly`](../geo.lm2#L954):**
 
 ```lm2
-geo\collision\cute_c2\c2MakePoly(p := input_p)
+geo\collision\cute_c2\c2MakePoly(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,10 +1203,10 @@ Source: [cute_c2.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Maxv ( c2v a , c2v b )
@@ -1212,10 +1214,10 @@ C2_INLINE c2v c2Maxv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Maxv`](../geo.lm2#L192):**
 
 ```lm2
-geo\collision\cute_c2\c2Maxv(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Maxv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1230,10 +1232,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Minv ( c2v a , c2v b )
@@ -1241,10 +1243,10 @@ C2_INLINE c2v c2Minv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Minv`](../geo.lm2#L198):**
 
 ```lm2
-geo\collision\cute_c2\c2Minv(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Minv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,10 +1261,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2m` | Parameter of the source C declaration. |
-| `b` | `c2m` | Parameter of the source C declaration. |
+| `a` | `c.c2m` | — |
+| `b` | `c.c2m` | — |
 
 ```c
 C2_INLINE c2m c2Mulmm ( c2m a , c2m b )
@@ -1270,10 +1272,10 @@ C2_INLINE c2m c2Mulmm ( c2m a , c2m b )
 
 **Native result:** `C2_INLINE c2m`.
 
-**Call shape:**
+**Call shape [`c2Mulmm`](../geo.lm2#L70):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulmm(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulmm(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,10 +1290,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2m` | Parameter of the source C declaration. |
-| `b` | `c2m` | Parameter of the source C declaration. |
+| `a` | `c.c2m` | — |
+| `b` | `c.c2m` | — |
 
 ```c
 C2_INLINE c2m c2MulmmT ( c2m a , c2m b )
@@ -1299,10 +1301,10 @@ C2_INLINE c2m c2MulmmT ( c2m a , c2m b )
 
 **Native result:** `C2_INLINE c2m`.
 
-**Call shape:**
+**Call shape [`c2MulmmT`](../geo.lm2#L76):**
 
 ```lm2
-geo\collision\cute_c2\c2MulmmT(a := input_a; b := input_b)
+geo\collision\cute_c2\c2MulmmT(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1317,10 +1319,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2m` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2m` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Mulmv ( c2m a , c2v b )
@@ -1328,10 +1330,10 @@ C2_INLINE c2v c2Mulmv ( c2m a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Mulmv`](../geo.lm2#L589):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulmv(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulmv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1346,10 +1348,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2m` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2m` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2MulmvT ( c2m a , c2v b )
@@ -1357,10 +1359,10 @@ C2_INLINE c2v c2MulmvT ( c2m a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2MulmvT`](../geo.lm2#L595):**
 
 ```lm2
-geo\collision\cute_c2\c2MulmvT(a := input_a; b := input_b)
+geo\collision\cute_c2\c2MulmvT(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1375,10 +1377,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2r` | Parameter of the source C declaration. |
-| `b` | `c2r` | Parameter of the source C declaration. |
+| `a` | `c.c2r` | — |
+| `b` | `c.c2r` | — |
 
 ```c
 C2_INLINE c2r c2Mulrr ( c2r a , c2r b )
@@ -1386,10 +1388,10 @@ C2_INLINE c2r c2Mulrr ( c2r a , c2r b )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape:**
+**Call shape [`c2Mulrr`](../geo.lm2#L88):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulrr(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulrr(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1404,10 +1406,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2r` | Parameter of the source C declaration. |
-| `b` | `c2r` | Parameter of the source C declaration. |
+| `a` | `c.c2r` | — |
+| `b` | `c.c2r` | — |
 
 ```c
 C2_INLINE c2r c2MulrrT ( c2r a , c2r b )
@@ -1415,10 +1417,10 @@ C2_INLINE c2r c2MulrrT ( c2r a , c2r b )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape:**
+**Call shape [`c2MulrrT`](../geo.lm2#L94):**
 
 ```lm2
-geo\collision\cute_c2\c2MulrrT(a := input_a; b := input_b)
+geo\collision\cute_c2\c2MulrrT(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,10 +1435,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2r` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2r` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Mulrv ( c2r a , c2v b )
@@ -1444,10 +1446,10 @@ C2_INLINE c2v c2Mulrv ( c2r a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Mulrv`](../geo.lm2#L607):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulrv(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulrv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1462,10 +1464,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2r` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2r` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2MulrvT ( c2r a , c2v b )
@@ -1473,10 +1475,10 @@ C2_INLINE c2v c2MulrvT ( c2r a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2MulrvT`](../geo.lm2#L613):**
 
 ```lm2
-geo\collision\cute_c2\c2MulrvT(a := input_a; b := input_b)
+geo\collision\cute_c2\c2MulrvT(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1491,10 +1493,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `float` | — |
 
 ```c
 C2_INLINE c2v c2Mulvs ( c2v a , float b )
@@ -1502,10 +1504,10 @@ C2_INLINE c2v c2Mulvs ( c2v a , float b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Mulvs`](../geo.lm2#L674):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulvs(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulvs(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1520,10 +1522,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Mulvv ( c2v a , c2v b )
@@ -1531,10 +1533,10 @@ C2_INLINE c2v c2Mulvv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Mulvv`](../geo.lm2#L204):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulvv(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulvv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1549,10 +1551,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | Parameter of the source C declaration. |
-| `b` | `c2h` | Parameter of the source C declaration. |
+| `a` | `c.c2x` | — |
+| `b` | `c.c2h` | — |
 
 ```c
 C2_INLINE c2h c2Mulxh ( c2x a , c2h b )
@@ -1560,10 +1562,10 @@ C2_INLINE c2h c2Mulxh ( c2x a , c2h b )
 
 **Native result:** `C2_INLINE c2h`.
 
-**Call shape:**
+**Call shape [`c2Mulxh`](../geo.lm2#L697):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulxh(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulxh(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1580,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | Parameter of the source C declaration. |
-| `b` | `c2h` | Parameter of the source C declaration. |
+| `a` | `c.c2x` | — |
+| `b` | `c.c2h` | — |
 
 ```c
 C2_INLINE c2h c2MulxhT ( c2x a , c2h b )
@@ -1589,10 +1591,10 @@ C2_INLINE c2h c2MulxhT ( c2x a , c2h b )
 
 **Native result:** `C2_INLINE c2h`.
 
-**Call shape:**
+**Call shape [`c2MulxhT`](../geo.lm2#L703):**
 
 ```lm2
-geo\collision\cute_c2\c2MulxhT(a := input_a; b := input_b)
+geo\collision\cute_c2\c2MulxhT(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1607,10 +1609,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2x` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Mulxv ( c2x a , c2v b )
@@ -1618,10 +1620,10 @@ C2_INLINE c2v c2Mulxv ( c2x a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Mulxv`](../geo.lm2#L715):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulxv(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulxv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1636,10 +1638,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2x` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2MulxvT ( c2x a , c2v b )
@@ -1647,10 +1649,10 @@ C2_INLINE c2v c2MulxvT ( c2x a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2MulxvT`](../geo.lm2#L721):**
 
 ```lm2
-geo\collision\cute_c2\c2MulxvT(a := input_a; b := input_b)
+geo\collision\cute_c2\c2MulxvT(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1665,10 +1667,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | Parameter of the source C declaration. |
-| `b` | `c2x` | Parameter of the source C declaration. |
+| `a` | `c.c2x` | — |
+| `b` | `c.c2x` | — |
 
 ```c
 C2_INLINE c2x c2Mulxx ( c2x a , c2x b )
@@ -1676,10 +1678,10 @@ C2_INLINE c2x c2Mulxx ( c2x a , c2x b )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape:**
+**Call shape [`c2Mulxx`](../geo.lm2#L239):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulxx(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Mulxx(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1694,10 +1696,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2x` | Parameter of the source C declaration. |
-| `b` | `c2x` | Parameter of the source C declaration. |
+| `a` | `c.c2x` | — |
+| `b` | `c.c2x` | — |
 
 ```c
 C2_INLINE c2x c2MulxxT ( c2x a , c2x b )
@@ -1705,10 +1707,10 @@ C2_INLINE c2x c2MulxxT ( c2x a , c2x b )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape:**
+**Call shape [`c2MulxxT`](../geo.lm2#L245):**
 
 ```lm2
-geo\collision\cute_c2\c2MulxxT(a := input_a; b := input_b)
+geo\collision\cute_c2\c2MulxxT(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,9 +1725,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Neg ( c2v a )
@@ -1733,10 +1735,10 @@ C2_INLINE c2v c2Neg ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Neg`](../geo.lm2#L128):**
 
 ```lm2
-geo\collision\cute_c2\c2Neg(a := input_a)
+geo\collision\cute_c2\c2Neg(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,9 +1753,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Norm ( c2v a )
@@ -1761,10 +1763,10 @@ C2_INLINE c2v c2Norm ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Norm`](../geo.lm2#L133):**
 
 ```lm2
-geo\collision\cute_c2\c2Norm(a := input_a)
+geo\collision\cute_c2\c2Norm(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1779,11 +1781,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `verts` | `c2v *` | Parameter of the source C declaration. |
-| `norms` | `c2v *` | Parameter of the source C declaration. |
-| `count` | `int` | Parameter of the source C declaration. |
+| `verts` | `@c.c2v` | — |
+| `norms` | `@c.c2v` | — |
+| `count` | `int` | — |
 
 ```c
 CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
@@ -1791,10 +1793,10 @@ CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2Norms`](../geo.lm2#L926):**
 
 ```lm2
-geo\collision\cute_c2\c2Norms(verts := input_verts; norms := input_norms; count := input_count)
+geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1809,9 +1811,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c2h` | Parameter of the source C declaration. |
+| `h` | `c.c2h` | — |
 
 ```c
 C2_INLINE c2v c2Origin ( c2h h )
@@ -1821,10 +1823,10 @@ halfspace ops
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Origin`](../geo.lm2#L58):**
 
 ```lm2
-geo\collision\cute_c2\c2Origin(h := input_h)
+geo\collision\cute_c2\c2Origin(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1837,11 +1839,11 @@ Source: [cute_c2.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
-| `kTol` | `float` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
+| `kTol` | `float` | — |
 
 ```c
 C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )
@@ -1849,10 +1851,10 @@ C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )
 
 **Native result:** `C2_INLINE int`.
 
-**Call shape:**
+**Call shape [`c2Parallel`](../geo.lm2#L627):**
 
 ```lm2
-geo\collision\cute_c2\c2Parallel(a := input_a; b := input_b; kTol := input_kTol)
+geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1867,12 +1869,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const c2Poly *` | Parameter of the source C declaration. |
-| `ax` | `const c2x *` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
+| `A` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
 
 ```c
 CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx )
@@ -1880,10 +1882,10 @@ CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2PolytoPoly`](../geo.lm2#L758):**
 
 ```lm2
-geo\collision\cute_c2\c2PolytoPoly(A := input_A; ax := input_ax; B := input_B; bx := input_bx)
+geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1898,13 +1900,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const c2Poly *` | Parameter of the source C declaration. |
-| `ax` | `const c2x *` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx` | `const c2x *` | Parameter of the source C declaration. |
-| `m` | `c2Manifold *` | Parameter of the source C declaration. |
+| `A` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `m` | `@c.c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -1914,10 +1916,10 @@ Please see Dirk Gregorius's 2013 GDC lecture on the Separating Axis Theorem for 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`c2PolytoPolyManifold`](../geo.lm2#L742):**
 
 ```lm2
-geo\collision\cute_c2\c2PolytoPolyManifold(A := input_A; ax := input_ax; B := input_B; bx := input_bx; m := input_m)
+geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1930,10 +1932,10 @@ Source: [cute_c2.h:2187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c2h` | Parameter of the source C declaration. |
-| `p` | `c2v` | Parameter of the source C declaration. |
+| `h` | `c.c2h` | — |
+| `p` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Project ( c2h h , c2v p )
@@ -1941,10 +1943,10 @@ C2_INLINE c2v c2Project ( c2h h , c2v p )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Project`](../geo.lm2#L566):**
 
 ```lm2
-geo\collision\cute_c2\c2Project(h := input_h; p := input_p)
+geo\collision\cute_c2\c2Project(input_h input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1959,11 +1961,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | Parameter of the source C declaration. |
-| `B` | `c2AABB` | Parameter of the source C declaration. |
-| `out` | `c2Raycast *` | Parameter of the source C declaration. |
+| `A` | `c.c2Ray` | — |
+| `B` | `c.c2AABB` | — |
+| `out` | `@c.c2Raycast` | — |
 
 ```c
 CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )
@@ -1971,10 +1973,10 @@ CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2RaytoAABB`](../geo.lm2#L490):**
 
 ```lm2
-geo\collision\cute_c2\c2RaytoAABB(A := input_A; B := input_B; out := input_out)
+geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1989,11 +1991,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | Parameter of the source C declaration. |
-| `B` | `c2Capsule` | Parameter of the source C declaration. |
-| `out` | `c2Raycast *` | Parameter of the source C declaration. |
+| `A` | `c.c2Ray` | — |
+| `B` | `c.c2Capsule` | — |
+| `out` | `@c.c2Raycast` | — |
 
 ```c
 CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )
@@ -2001,10 +2003,10 @@ CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2RaytoCapsule`](../geo.lm2#L504):**
 
 ```lm2
-geo\collision\cute_c2\c2RaytoCapsule(A := input_A; B := input_B; out := input_out)
+geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,11 +2021,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | Parameter of the source C declaration. |
-| `B` | `c2Circle` | Parameter of the source C declaration. |
-| `out` | `c2Raycast *` | Parameter of the source C declaration. |
+| `A` | `c.c2Ray` | — |
+| `B` | `c.c2Circle` | — |
+| `out` | `@c.c2Raycast` | — |
 
 ```c
 CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )
@@ -2033,10 +2035,10 @@ ray operations output is placed into the c2Raycast struct, which represents the 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2RaytoCircle`](../geo.lm2#L520):**
 
 ```lm2
-geo\collision\cute_c2\c2RaytoCircle(A := input_A; B := input_B; out := input_out)
+geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2049,12 +2051,12 @@ Source: [cute_c2.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c2Ray` | Parameter of the source C declaration. |
-| `B` | `const c2Poly *` | Parameter of the source C declaration. |
-| `bx_ptr` | `const c2x *` | Parameter of the source C declaration. |
-| `out` | `c2Raycast *` | Parameter of the source C declaration. |
+| `A` | `c.c2Ray` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
+| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `out` | `@c.c2Raycast` | — |
 
 ```c
 CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , c2Raycast * out )
@@ -2062,10 +2064,10 @@ CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`c2RaytoPoly`](../geo.lm2#L536):**
 
 ```lm2
-geo\collision\cute_c2\c2RaytoPoly(A := input_A; B := input_B; bx_ptr := input_bx_ptr; out := input_out)
+geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2080,9 +2082,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `float` | Parameter of the source C declaration. |
+| `radians` | `float` | — |
 
 ```c
 C2_INLINE c2r c2Rot ( float radians )
@@ -2092,10 +2094,10 @@ rotation ops
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape:**
+**Call shape [`c2Rot`](../geo.lm2#L256):**
 
 ```lm2
-geo\collision\cute_c2\c2Rot(radians := input_radians)
+geo\collision\cute_c2\c2Rot(input_radians)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2116,7 +2118,7 @@ C2_INLINE c2r c2RotIdentity ( void )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape:**
+**Call shape [`c2RotIdentity`](../geo.lm2#L935):**
 
 ```lm2
 geo\collision\cute_c2\c2RotIdentity()
@@ -2134,9 +2136,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c2r` | Parameter of the source C declaration. |
+| `r` | `c.c2r` | — |
 
 ```c
 C2_INLINE c2v c2RotX ( c2r r )
@@ -2144,10 +2146,10 @@ C2_INLINE c2v c2RotX ( c2r r )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2RotX`](../geo.lm2#L103):**
 
 ```lm2
-geo\collision\cute_c2\c2RotX(r := input_r)
+geo\collision\cute_c2\c2RotX(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,9 +2164,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c2r` | Parameter of the source C declaration. |
+| `r` | `c.c2r` | — |
 
 ```c
 C2_INLINE c2v c2RotY ( c2r r )
@@ -2172,10 +2174,10 @@ C2_INLINE c2v c2RotY ( c2r r )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2RotY`](../geo.lm2#L108):**
 
 ```lm2
-geo\collision\cute_c2\c2RotY(r := input_r)
+geo\collision\cute_c2\c2RotY(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2190,9 +2192,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2SafeNorm ( c2v a )
@@ -2200,10 +2202,10 @@ C2_INLINE c2v c2SafeNorm ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2SafeNorm`](../geo.lm2#L138):**
 
 ```lm2
-geo\collision\cute_c2\c2SafeNorm(a := input_a)
+geo\collision\cute_c2\c2SafeNorm(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2218,11 +2220,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `radians` | `float` | Parameter of the source C declaration. |
-| `s` | `float *` | Parameter of the source C declaration. |
-| `c` | `float *` | Parameter of the source C declaration. |
+| `radians` | `float` | — |
+| `s` | `@float` | — |
+| `c` | `@float` | — |
 
 ```c
 C2_INLINE void c2SinCos ( float radians , float * s , float * c )
@@ -2230,10 +2232,10 @@ C2_INLINE void c2SinCos ( float radians , float * s , float * c )
 
 **Native result:** `C2_INLINE void`.
 
-**Call shape:**
+**Call shape [`c2SinCos`](../geo.lm2#L874):**
 
 ```lm2
-geo\collision\cute_c2\c2SinCos(radians := input_radians; s := input_s; c := input_c)
+geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2248,9 +2250,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Skew ( c2v a )
@@ -2258,10 +2260,10 @@ C2_INLINE c2v c2Skew ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Skew`](../geo.lm2#L143):**
 
 ```lm2
-geo\collision\cute_c2\c2Skew(a := input_a)
+geo\collision\cute_c2\c2Skew(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2276,10 +2278,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c2v` | Parameter of the source C declaration. |
-| `b` | `c2v` | Parameter of the source C declaration. |
+| `a` | `c.c2v` | — |
+| `b` | `c.c2v` | — |
 
 ```c
 C2_INLINE c2v c2Sub ( c2v a , c2v b )
@@ -2287,10 +2289,10 @@ C2_INLINE c2v c2Sub ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2Sub`](../geo.lm2#L210):**
 
 ```lm2
-geo\collision\cute_c2\c2Sub(a := input_a; b := input_b)
+geo\collision\cute_c2\c2Sub(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2305,17 +2307,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `const void *` | Parameter of the source C declaration. |
-| `typeA` | `C2_TYPE` | Parameter of the source C declaration. |
-| `ax_ptr` | `const c2x *` | Parameter of the source C declaration. |
-| `vA` | `c2v` | Parameter of the source C declaration. |
-| `B` | `const void *` | Parameter of the source C declaration. |
-| `typeB` | `C2_TYPE` | Parameter of the source C declaration. |
-| `bx_ptr` | `const c2x *` | Parameter of the source C declaration. |
-| `vB` | `c2v` | Parameter of the source C declaration. |
-| `use_radius` | `int` | Parameter of the source C declaration. |
+| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `typeA` | `c.C2_TYPE` | — |
+| `ax_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `vA` | `c.c2v` | — |
+| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
+| `typeB` | `c.C2_TYPE` | — |
+| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `vB` | `c.c2v` | — |
+| `use_radius` | `int` | — |
 
 ```c
 CUTE_C2_API c2TOIResult c2TOI ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , c2v vA , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v vB , int use_radius )
@@ -2353,10 +2355,10 @@ See the function `c2Inflate` for some more details.
 
 **Native result:** `c2TOIResult`.
 
-**Call shape:**
+**Call shape [`c2TOI`](../geo.lm2#L816):**
 
 ```lm2
-geo\collision\cute_c2\c2TOI(A := input_A; typeA := input_typeA; ax_ptr := input_ax_ptr; vA := input_vA; B := input_B; typeB := input_typeB; bx_ptr := input_bx_ptr; vB := input_vB; use_radius := input_use_radius)
+geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2369,10 +2371,10 @@ Source: [cute_c2.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c2v` | Parameter of the source C declaration. |
-| `radians` | `float` | Parameter of the source C declaration. |
+| `p` | `c.c2v` | — |
+| `radians` | `float` | — |
 
 ```c
 C2_INLINE c2x c2Transform ( c2v p , float radians )
@@ -2380,10 +2382,10 @@ C2_INLINE c2x c2Transform ( c2v p , float radians )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape:**
+**Call shape [`c2Transform`](../geo.lm2#L685):**
 
 ```lm2
-geo\collision\cute_c2\c2Transform(p := input_p; radians := input_radians)
+geo\collision\cute_c2\c2Transform(input_p input_radians)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2398,10 +2400,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
 
 ```c
 C2_INLINE c2v c2V ( float x , float y )
@@ -2418,10 +2420,10 @@ vector ops
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape:**
+**Call shape [`c2V`](../geo.lm2#L270):**
 
 ```lm2
-geo\collision\cute_c2\c2V(x := input_x; y := input_y)
+geo\collision\cute_c2\c2V(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2444,7 +2446,7 @@ transform ops
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape:**
+**Call shape [`c2xIdentity`](../geo.lm2#L944):**
 
 ```lm2
 geo\collision\cute_c2\c2xIdentity()

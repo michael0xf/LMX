@@ -75,7 +75,7 @@ C99Help_systems_jsmn:
             c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: num_tokens
             return: int
             run:
-                return: document\json\jsmn_parse(parser := parser; js := js; len := len; tokens := tokens; num_tokens := num_tokens)
+                return: document\json\jsmn_parse(parser js len tokens num_tokens)
     ---
     Tests:
         []char: file "systems_jsmn.help.lm2"
@@ -161,34 +161,34 @@ C99Help_systems_jsmn:
                 c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input00_02 len
                 @c.jsmntok_t: input00_03 tokens
                 c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input00_04 num_tokens
-                int: actual00 C99Help_systems_jsmn\Examples\usage\run(parser := input00_00; js := input00_01; len := input00_02; tokens := input00_03; num_tokens := input00_04)
+                int: actual00 C99Help_systems_jsmn\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (3)
                     return: 0
-                int: observed0Tokens0Type savedTokens0Type(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens0Type savedTokens0Type(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens0Type != (1)
                     return: 0
-                int: observed0Tokens0Start savedTokens0Start(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens0Start savedTokens0Start(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens0Start != (0)
                     return: 0
-                int: observed0Tokens0End savedTokens0End(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens0End savedTokens0End(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens0End != (7)
                     return: 0
-                int: observed0Tokens1Type savedTokens1Type(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens1Type savedTokens1Type(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens1Type != (3)
                     return: 0
-                int: observed0Tokens1Start savedTokens1Start(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens1Start savedTokens1Start(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens1Start != (2)
                     return: 0
-                int: observed0Tokens1End savedTokens1End(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens1End savedTokens1End(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens1End != (3)
                     return: 0
-                int: observed0Tokens2Type savedTokens2Type(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens2Type savedTokens2Type(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens2Type != (4)
                     return: 0
-                int: observed0Tokens2Start savedTokens2Start(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens2Start savedTokens2Start(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens2Start != (5)
                     return: 0
-                int: observed0Tokens2End savedTokens2End(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Tokens2End savedTokens2End(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Tokens2End != (6)
                     return: 0
                 return: 1

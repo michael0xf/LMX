@@ -58,11 +58,11 @@ Light:
     int: theme 1
     return: @
     button:
-        return: derive(@Button; (int: value theme))
+        return: derive(@Button, (int: value theme))
     frame:
-        return: derive(@Frame; (int: value theme * 10))
+        return: derive(@Frame, (int: value theme * 10))
 
-Dark: merge(@Light; (int: theme 2))
+Dark: merge(@Light, (int: theme 2))
 
 Client:
     @: factory
@@ -80,7 +80,7 @@ Client\render(factory := @Light) получает кнопку 1 и рамку 1
 
 ### Прямой ресивер текущего ядра
 
-`derive(base; overlay)` выполняет ту же общую композицию, что прежняя сгруппированная merge. Все поля Button/Frame, обе семьи, сохранённая ссылка button и оба render остаются в программе. Это архитектурная запись LMX; дополнительного предметного алгоритма внутри ресивера нет. Конструкторы и обычные поля контрольных языков выполняют сопоставимое создание/инициализацию объектов. Импорт ядра не требуется.
+`derive(base overlay)` выполняет ту же общую композицию, что прежняя сгруппированная merge. Все поля Button/Frame, обе семьи, сохранённая ссылка button и оба render остаются в программе. Это архитектурная запись LMX; дополнительного предметного алгоритма внутри ресивера нет. Конструкторы и обычные поля контрольных языков выполняют сопоставимое создание/инициализацию объектов. Импорт ядра не требуется.
 
 [Полное определение RxDerive](LMX_Fn_Receivers/src/structures.lmx) содержит обычный merge и показано здесь для проверки границы. Его текст не включён в размер клиента, как и код runtime/конструкторных механизмов других языков.
 
@@ -91,11 +91,11 @@ RxDerive:
     @: extension
     return: @
     derive:
-        return: (merge(base; extension))
+        return: (merge(base extension))
 ```
 ### Небольшое отличие без повторного листинга
 
-Два общих вызова `derive(model; overlay)` можно записать как `(merge(model; overlay))`. Это та же композиция, поэтому полный дублирующий листинг не повторяется.
+Два общих вызова `derive(model overlay)` можно записать как `(merge(model overlay))`. Это та же композиция, поэтому полный дублирующий листинг не повторяется.
 
 
 ## 2. Python

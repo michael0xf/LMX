@@ -80,7 +80,7 @@ C99Help_base_cmpfit:
             @c.mp_result: result
             return: int
             run:
-                return: math\fit\mpfit(funct := funct; m := m; npar := npar; xall := xall; pars := pars; config := config; private_data := private_data; result := result)
+                return: math\fit\mpfit(funct m npar xall pars config private_data result)
     ---
     Tests:
         []char: file "base_cmpfit.help.lm2"
@@ -108,7 +108,7 @@ C99Help_base_cmpfit:
                 @c.mp_config: input00_05 config
                 @: input00_06 private_data
                 @c.mp_result: input00_07 result
-                int: actual00 C99Help_base_cmpfit\Examples\usage\run(funct := input00_00; m := input00_01; npar := input00_02; xall := input00_03; pars := input00_04; config := input00_05; private_data := input00_06; result := input00_07)
+                int: actual00 C99Help_base_cmpfit\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07)
                 if: actual00 != (-17)
                     return: 0
                 return: 1

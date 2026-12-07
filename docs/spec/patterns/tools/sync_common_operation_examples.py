@@ -156,8 +156,8 @@ def main():
                 "duplicate algorithm is introduced. The revised LMX source has not been executed."
             )
             if ident == 97:
-                row["lmx_notes_ru"] += " Http503 — только профиль retryOn(status; attempt), а не второй цикл повторения."
-                row["lmx_notes_en"] += " Http503 is only the retryOn(status; attempt) profile, not a second retry loop."
+                row["lmx_notes_ru"] += ' Http503 — только профиль retryOn(status attempt), а не второй цикл повторения.'
+                row["lmx_notes_en"] += ' Http503 is only the retryOn(status attempt) profile, not a second retry loop.'
             listing["notes_ru"] = row["lmx_notes_ru"]
             listing["notes_en"] = row["lmx_notes_en"]
             row["limits_ru"] = (

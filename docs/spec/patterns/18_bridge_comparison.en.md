@@ -54,13 +54,13 @@ bridge:
     demo:
         @: control @basic
         @: output @radio
-        int: total control(4; output)
+        int: total control(4 output)
         output := @speaker
-        total += control(4; output)
+        total += control(4 output)
         control := @boost
-        total += control(4; output)
+        total += control(4 output)
         output := @radio
-        return: total + control(4; output)
+        return: total + control(4 output)
 ```
 External invocation: `bridge\demo()`. It is excluded from the measurement.
 

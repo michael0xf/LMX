@@ -23,10 +23,10 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
 - [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L26082)
 
-  **Call shape:**
+  **Call shape [`sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L26082):**
 
   ```lm2
-  db\sql\vector\sqlite_vec\sqlite3_vec_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+  db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,10 +37,10 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
 - [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L26089)
 
-  **Call shape:**
+  **Call shape [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L26089):**
 
   ```lm2
-  db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+  db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -51,10 +51,10 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
 - [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L26096)
 
-  **Call shape:**
+  **Call shape [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L26096):**
 
   ```lm2
-  db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+  db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,7 +78,7 @@ Examples:
         c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: pApi
         return: int
         run:
-            return: db\sql\vector\sqlite3_vec_init(db := db; pzErrMsg := pzErrMsg; pApi := pApi)
+            return: db\sql\vector\sqlite3_vec_init(db pzErrMsg pApi)
 ```
 
 Native inputs of this example:

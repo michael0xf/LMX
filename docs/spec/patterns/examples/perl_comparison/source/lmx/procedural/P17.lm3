@@ -17,11 +17,11 @@ Example:
                 skipped += 1
             if: i > begin && i - begin >= minimum
                 []char: word []
-                sys\resize(word; i - begin)
+                sys\resize(word, i - begin)
                 int: j 0
                 while: j < length(word)
                     word[j] := text[begin + j]
                     j += 1
-                FxSeqPush\append(out; (word record))
+                FxSeqPush\append(out, (word record))
         ---
         return: (out; skipped)

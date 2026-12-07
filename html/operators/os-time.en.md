@@ -12,10 +12,10 @@ Measure a duration from clock differences and represent a date with calendar fie
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11343) | Memory, strings, containers, files and system services. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11138) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11301) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11355) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11347) | Memory, strings, containers, files and system services. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11142) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11305) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11359) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -38,17 +38,17 @@ Counter differences and frequency determine elapsed time.
 
 Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return milliseconds/nanoseconds since SDL initialization. Divide the difference between SDL_GetPerformanceCounter readings by SDL_GetPerformanceFrequency to obtain seconds. apr_time_now returns microseconds since the Unix epoch; gb_time_now returns a high-resolution clock reading in seconds, suitable for measuring an interval by subtraction.
 
-- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L11490)
+- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L11494)
 
   Call a callback function at a future time.
 
   **Result:** a timer ID or 0 on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_AddTimer`](../../docs/core_catalog/bindings/os.lm2#L11494):**
 
   ```lm2
-  os\time\sdl\AddTimer(interval := input_interval; callback := input_callback; userdata := input_userdata)
+  os\time\sdl\AddTimer(input_interval input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,17 +57,17 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3bf12b1989356ab).
 
-- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L11506)
+- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L11510)
 
   Call a callback function at a future time.
 
   **Result:** a timer ID or 0 on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L11510):**
 
   ```lm2
-  os\time\sdl\AddTimerNS(interval := input_interval; callback := input_callback; userdata := input_userdata)
+  os\time\sdl\AddTimerNS(input_interval input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,14 +76,14 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f4d504457f74755).
 
-- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L11388)
+- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L11392)
 
   Wait a specified number of milliseconds before returning.
 
-  **Call shape:**
+  **Call shape [`SDL_Delay`](../../docs/core_catalog/bindings/os.lm2#L11392):**
 
   ```lm2
-  os\time\sdl\Delay(ms := input_ms)
+  os\time\sdl\Delay(input_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,14 +92,14 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2b23fe8bba21011).
 
-- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L11398)
+- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L11402)
 
   Wait a specified number of nanoseconds before returning.
 
-  **Call shape:**
+  **Call shape [`SDL_DelayNS`](../../docs/core_catalog/bindings/os.lm2#L11402):**
 
   ```lm2
-  os\time\sdl\DelayNS(ns := input_ns)
+  os\time\sdl\DelayNS(input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,14 +108,14 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c6747d77230be93).
 
-- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L11404)
+- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L11408)
 
   Wait a specified number of nanoseconds before returning.
 
-  **Call shape:**
+  **Call shape [`SDL_DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L11408):**
 
   ```lm2
-  os\time\sdl\DelayPrecise(ns := input_ns)
+  os\time\sdl\DelayPrecise(input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,13 +124,13 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_973e356b3d09498b).
 
-- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L11545)
+- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L11549)
 
   Get the current value of the high resolution counter.
 
   **Result:** the current counter value.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L11549):**
 
   ```lm2
   os\time\sdl\GetPerformanceCounter()
@@ -142,13 +142,13 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bb413ce873e9c02).
 
-- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L11552)
+- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L11556)
 
   Get the count per second of the high resolution counter.
 
   **Result:** a platform-specific count per second.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L11556):**
 
   ```lm2
   os\time\sdl\GetPerformanceFrequency()
@@ -160,7 +160,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2819ceea3baf7ee2).
 
-- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L11560)
+- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L11564)
 
   Get the number of milliseconds that have elapsed since the SDL library initialization.
 
@@ -168,7 +168,7 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
   milliseconds that have elapsed since the SDL library was
   initialized (typically via a call to SDL_Init).
 
-  **Call shape:**
+  **Call shape [`SDL_GetTicks`](../../docs/core_catalog/bindings/os.lm2#L11564):**
 
   ```lm2
   os\time\sdl\GetTicks()
@@ -180,14 +180,14 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b2f3e40e04eb624).
 
-- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L11567)
+- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L11571)
 
   Get the number of nanoseconds since SDL library initialization.
 
   **Result:** an unsigned 64-bit value representing the number of nanoseconds
   since the SDL library initialized.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L11571):**
 
   ```lm2
   os\time\sdl\GetTicksNS()
@@ -199,17 +199,17 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3fde2fa3172db35).
 
-- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L11365)
+- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L11369)
 
   Remove a timer created with SDL_AddTimer().
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L11369):**
 
   ```lm2
-  os\time\sdl\RemoveTimer(id := input_id)
+  os\time\sdl\RemoveTimer(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,14 +218,14 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d29de24a6119a60).
 
-- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L11277)
+- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L11281)
 
   Improve the clock resolution for the lifetime of the given pool. Generally this is only desirable on benchmarking and other very time-sensitive applications, and has no impact on most platforms.
 
-  **Call shape:**
+  **Call shape [`apr_time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L11281):**
 
   ```lm2
-  os\time\apr\time_clock_hires(p := input_p)
+  os\time\apr\time_clock_hires(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,11 +234,11 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ed2162fe7a0e0f9e).
 
-- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L11266)
+- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L11270)
 
   **Result:** the current time
 
-  **Call shape:**
+  **Call shape [`apr_time_now`](../../docs/core_catalog/bindings/os.lm2#L11270):**
 
   ```lm2
   os\time\apr\time_now()
@@ -250,9 +250,9 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec5bf39100b0e76b).
 
-- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L11350)
+- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L11354)
 
-  **Call shape:**
+  **Call shape [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L11354):**
 
   ```lm2
   os\time\gb\time_now()
@@ -280,17 +280,17 @@ A calendar representation splits time into a date and time of day under the sele
 | `date` | Input string for apr_date_parse_http or apr_date_parse_rfc. The result is APR time in microseconds; 0 indicates an invalid or out-of-range date. |
 | `data`, `mask` | The input string and apr_date_checkmask pattern: @ means uppercase letter, $ lowercase letter, & hexadecimal digit, # digit, ~ digit or space, and * the remaining text. Other characters match literally; the result is 1 for a match and 0 otherwise. |
 
-- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L11520)
+- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L11524)
 
   Converts a calendar time to an SDL_Time in nanoseconds since the epoch.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L11524):**
 
   ```lm2
-  os\time\sdl\DateTimeToTime(dt := input_dt; ticks := input_ticks)
+  os\time\sdl\DateTimeToTime(input_dt input_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -299,17 +299,17 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f331d2e63dcccbe8).
 
-- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L11534)
+- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L11538)
 
   Gets the current preferred date and time format for the system locale.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L11538):**
 
   ```lm2
-  os\time\sdl\GetDateTimeLocalePreferences(dateFormat := input_dateFormat; timeFormat := input_timeFormat)
+  os\time\sdl\GetDateTimeLocalePreferences(input_dateFormat input_timeFormat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,17 +318,17 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_babd77ff8381c511).
 
-- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L11460)
+- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L11464)
 
   Converts an SDL_Time in nanoseconds since the epoch to a calendar time in the SDL_DateTime format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L11464):**
 
   ```lm2
-  os\time\sdl\TimeToDateTime(ticks := input_ticks; dt := input_dt; localTime := input_localTime)
+  os\time\sdl\TimeToDateTime(input_ticks input_dt input_localTime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,14 +337,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c549fd1ba9cd3131).
 
-- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L11229)
+- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L11233)
 
   apr_ctime formats dates in the ctime() format in an efficient manner. It is a fixed length format and requires APR_CTIME_LEN bytes of storage including the trailing NUL terminator. Unlike ANSI/ISO C ctime(), apr_ctime() does not include a \\n at the end of the string.
 
-  **Call shape:**
+  **Call shape [`apr_ctime`](../../docs/core_catalog/bindings/os.lm2#L11233):**
 
   ```lm2
-  os\time\apr\ctime(date_str := input_date_str; t := input_t)
+  os\time\apr\ctime(input_date_str input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -353,16 +353,16 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb65e57320ae16da).
 
-- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L11314)
+- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L11318)
 
   Compare a string to a mask The mask tests for an exact match for any other character
 
   **Result:** 1 if the string matches, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`apr_date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L11318):**
 
   ```lm2
-  os\time\apr_util\date_checkmask(data := input_data; mask := input_mask)
+  os\time\apr_util\date_checkmask(input_data input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,17 +371,17 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c811f3898dfb9c57).
 
-- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L11326)
+- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L11330)
 
   Parses an HTTP date in one of three standard forms:
 
   **Result:** the apr_time_t number of microseconds since 1 Jan 1970 GMT, or
   0 if this would be out of range or if the date is invalid.
 
-  **Call shape:**
+  **Call shape [`apr_date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L11330):**
 
   ```lm2
-  os\time\apr_util\date_parse_http(date := input_date)
+  os\time\apr_util\date_parse_http(input_date)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,17 +390,17 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6b368021b454eb48).
 
-- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L11335)
+- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L11339)
 
   Parses a string resembling an RFC 822 date. This is meant to be leinent in its parsing of dates. Hence, this will parse a wider range of dates than apr_date_parse_http.
 
   **Result:** the apr_time_t number of microseconds since 1 Jan 1970 GMT, or
   0 if this would be out of range or if the date is invalid.
 
-  **Call shape:**
+  **Call shape [`apr_date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L11339):**
 
   ```lm2
-  os\time\apr_util\date_parse_rfc(date := input_date)
+  os\time\apr_util\date_parse_rfc(input_date)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,14 +409,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6bc8f1e28e0ba5d1).
 
-- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L11237)
+- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L11241)
 
   apr_rfc822_date formats dates in the RFC822 format in an efficient manner. It is a fixed length format which requires APR_RFC822_DATA_LEN bytes of storage, including the trailing NUL terminator.
 
-  **Call shape:**
+  **Call shape [`apr_rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L11241):**
 
   ```lm2
-  os\time\apr\rfc822_date(date_str := input_date_str; t := input_t)
+  os\time\apr\rfc822_date(input_date_str input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,14 +425,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3376efedcb637eec).
 
-- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L11256)
+- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L11260)
 
   Formats the exploded time according to the format specified
 
-  **Call shape:**
+  **Call shape [`apr_strftime`](../../docs/core_catalog/bindings/os.lm2#L11260):**
 
   ```lm2
-  os\time\apr\strftime(s := input_s; retsize := input_retsize; max := input_max; format := input_format; tm := input_tm)
+  os\time\apr\strftime(input_s input_retsize input_max input_format input_tm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,14 +441,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6e56d70812d582f8).
 
-- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L11159)
+- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L11163)
 
   Convert a time to its human readable components (GMT).
 
-  **Call shape:**
+  **Call shape [`apr_time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L11163):**
 
   ```lm2
-  os\time\apr\time_exp_gmt(result := input_result; input := input_input)
+  os\time\apr\time_exp_gmt(input_result input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,14 +457,14 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_adc89d8f25415d8c).
 
-- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L11214)
+- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L11218)
 
   Convert time value from human readable format to a numeric apr_time_t that always represents GMT.
 
-  **Call shape:**
+  **Call shape [`apr_time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L11218):**
 
   ```lm2
-  os\time\apr\time_exp_gmt_get(result := input_result; input := input_input)
+  os\time\apr\time_exp_gmt_get(input_result input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -487,17 +487,17 @@ Waiting pauses work for an interval or until a specified condition.
 | `input`, `result` | apr_time_ansi_put reads time_t and writes APR time. apr_time_exp_get reads calendar fields and writes numeric time; apr_time_exp_lt and apr_time_exp_tz read numeric time and fill calendar fields. result always denotes the output location; numeric APR time uses microseconds since the Unix epoch. |
 | `offs` | The offset from GMT in seconds for apr_time_exp_tz; a positive value denotes a timezone east of UTC. apr_time_exp_lt selects the local timezone without this argument. |
 
-- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L11580)
+- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L11584)
 
   Gets the current value of the system realtime clock in nanoseconds since Jan 1, 1970 in Universal Coordinated Time (UTC).
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L11584):**
 
   ```lm2
-  os\time\sdl\GetCurrentTime(ticks := input_ticks)
+  os\time\sdl\GetCurrentTime(input_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,17 +506,17 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58c79cf81c6945f7).
 
-- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L11434)
+- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L11438)
 
   Get the day of week for a calendar date.
 
   **Result:** a value between 0 and 6 (0 being Sunday) if the date is valid or
   -1 on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L11438):**
 
   ```lm2
-  os\time\sdl\GetDayOfWeek(year := input_year; month := input_month; day := input_day)
+  os\time\sdl\GetDayOfWeek(input_year input_month input_day)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -525,17 +525,17 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23a8169279f48bde).
 
-- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L11443)
+- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L11447)
 
   Get the day of year for a calendar date.
 
   **Result:** the day of year [0-365] if the date is valid or -1 on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L11447):**
 
   ```lm2
-  os\time\sdl\GetDayOfYear(year := input_year; month := input_month; day := input_day)
+  os\time\sdl\GetDayOfYear(input_year input_month input_day)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,17 +544,17 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12f235b24ecd6e20).
 
-- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L11418)
+- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L11422)
 
   Get the number of days in a month for a given year.
 
   **Result:** the number of days in the requested month or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L11422):**
 
   ```lm2
-  os\time\sdl\GetDaysInMonth(year := input_year; month := input_month)
+  os\time\sdl\GetDaysInMonth(input_year input_month)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,16 +563,16 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b6b34a096f4c7c7).
 
-- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L11379)
+- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L11383)
 
   Converts a Windows FILETIME (100-nanosecond intervals since January 1, 1601) to an SDL time.
 
   **Result:** the converted SDL time.
 
-  **Call shape:**
+  **Call shape [`SDL_TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L11383):**
 
   ```lm2
-  os\time\sdl\TimeFromWindows(dwLowDateTime := input_dwLowDateTime; dwHighDateTime := input_dwHighDateTime)
+  os\time\sdl\TimeFromWindows(input_dwLowDateTime input_dwHighDateTime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,14 +581,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce8458c3fc93a838).
 
-- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L11474)
+- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L11478)
 
   Converts an SDL time into a Windows FILETIME (100-nanosecond intervals since January 1, 1601).
 
-  **Call shape:**
+  **Call shape [`SDL_TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L11478):**
 
   ```lm2
-  os\time\sdl\TimeToWindows(ticks := input_ticks; dwLowDateTime := input_dwLowDateTime; dwHighDateTime := input_dwHighDateTime)
+  os\time\sdl\TimeToWindows(input_ticks input_dwLowDateTime input_dwHighDateTime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,14 +597,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a60710deae84b656).
 
-- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L11146)
+- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L11150)
 
   Sleep for the specified number of micro-seconds.
 
-  **Call shape:**
+  **Call shape [`apr_sleep`](../../docs/core_catalog/bindings/os.lm2#L11150):**
 
   ```lm2
-  os\time\apr\sleep(t := input_t)
+  os\time\apr\sleep(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,14 +613,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_157454e1a40ae3f8).
 
-- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L11194)
+- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L11198)
 
   Convert an ansi time_t to an apr_time_t
 
-  **Call shape:**
+  **Call shape [`apr_time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L11198):**
 
   ```lm2
-  os\time\apr\time_ansi_put(result := input_result; input := input_input)
+  os\time\apr\time_ansi_put(input_result input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,14 +629,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4e36f93219853dcb).
 
-- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L11207)
+- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L11211)
 
   Convert time value from human readable format to a numeric apr_time_t (elapsed microseconds since the epoch).
 
-  **Call shape:**
+  **Call shape [`apr_time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L11211):**
 
   ```lm2
-  os\time\apr\time_exp_get(result := input_result; input := input_input)
+  os\time\apr\time_exp_get(input_result input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,14 +645,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fc31fd26b23c19cf).
 
-- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L11166)
+- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L11170)
 
   Convert a time to its human readable components in the local timezone.
 
-  **Call shape:**
+  **Call shape [`apr_time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L11170):**
 
   ```lm2
-  os\time\apr\time_exp_lt(result := input_result; input := input_input)
+  os\time\apr\time_exp_lt(input_result input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,14 +661,14 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f0d846bd4809ec2f).
 
-- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L11181)
+- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L11185)
 
   Convert a time to its human readable components using an offset from GMT.
 
-  **Call shape:**
+  **Call shape [`apr_time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L11185):**
 
   ```lm2
-  os\time\apr\time_exp_tz(result := input_result; input := input_input; offs := input_offs)
+  os\time\apr\time_exp_tz(input_result input_input input_offs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

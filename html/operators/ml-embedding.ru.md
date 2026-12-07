@@ -29,10 +29,10 @@
 
 - [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187):**
 
   ```lm2
-  ml\embedding\static_embeddings\lmx_embedding_status_string(status := input_status)
+  ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -45,10 +45,10 @@
 
   Среднее арифметическое строк, выбранных по идентификаторам, необязательно нормализованное по L2.
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L208):**
 
   ```lm2
-  ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table := input_table; ids := input_ids; token_count := input_token_count; normalize := input_normalize; output := input_output; output_count := input_output_count)
+  ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,7 +75,7 @@ Examples:
         size_t: output_count
         return: c.lmx_embedding_status
         run:
-            return: ml\embedding\lmx_static_embeddings_encode_ids(table := table; ids := ids; token_count := token_count; normalize := normalize; output := output; output_count := output_count)
+            return: ml\embedding\lmx_static_embeddings_encode_ids(table ids token_count normalize output output_count)
 ```
 
 Нативные входы этого примера:

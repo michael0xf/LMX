@@ -79,6 +79,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Call shape [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21063):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ctr_drbg.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L352) · [ctr_drbg.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_455beb97ea308731).
@@ -112,6 +120,14 @@ Creation and initialization prepare working state; reset returns it to the start
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+
+  **Call shape [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21070):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [ctr_drbg.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L70) · [ctr_drbg.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L233)
 
@@ -154,6 +170,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Call shape [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13876):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ctr_drbg.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L536) · [ctr_drbg.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cb40f2de2dc3a458).
@@ -166,10 +190,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED or
   #MBEDTLS_ERR_CTR_DRBG_REQUEST_TOO_BIG on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13919):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(p_rng := input_p_rng; output := input_output; output_len := input_output_len; additional := input_additional; add_len := input_add_len)
+  crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,10 +209,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** `0` on success.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L15474):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_reseed(ctx := input_ctx; additional := input_additional; len := input_len)
+  crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,6 +248,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Call shape [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15416):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ctr_drbg.c:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L524) · [ctr_drbg.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L301)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc8321f9037746a5).
@@ -235,10 +267,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10161):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,10 +287,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_CTR_DRBG_INPUT_TOO_BIG if
   An error from the underlying AES cipher on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L15458):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_update(ctx := input_ctx; additional := input_additional; add_len := input_add_len)
+  crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,6 +330,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Call shape [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15432):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ctr_drbg.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L563) · [ctr_drbg.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fbb736e56d7f8197).
@@ -331,6 +371,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Call shape [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15441):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ctr_drbg.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L550) · [ctr_drbg.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e0a1a9b275276649).
@@ -339,10 +387,10 @@ The following methods operate on the selected family’s state and data.
 
   Platform-specific entropy poll callback
 
-  **Call shape:**
+  **Call shape [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13949):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_entropy_poll(data := input_data; output := input_output; len := input_len; olen := input_olen)
+  crypto\mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -367,10 +415,10 @@ The following methods operate on the selected family’s state and data.
   The library has already been initialized. It is no longer
   possible to call this function.
 
-  **Call shape:**
+  **Call shape [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L11957):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_inject_entropy(seed := input_seed; seed_size := input_seed_size)
+  crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,10 +443,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20477):**
 
   ```lm2
-  crypto\mbedtls\psa_generate_random(output := input_output; output_size := input_output_size)
+  crypto\mbedtls\psa_generate_random(input_output input_output_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,7 +468,7 @@ The following methods operate on the selected family’s state and data.
   option #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG is enabled. This
   configuration does not support explicit reseeding.
 
-  **Call shape:**
+  **Call shape [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20769):**
 
   ```lm2
   crypto\mbedtls\psa_random_deplete()
@@ -447,10 +495,10 @@ The following methods operate on the selected family’s state and data.
   #PSA_ERROR_INSUFFICIENT_ENTROPY
   The entropy source failed.
 
-  **Call shape:**
+  **Call shape [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11938):**
 
   ```lm2
-  crypto\mbedtls\psa_random_reseed(perso := input_perso; perso_size := input_perso_size)
+  crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +520,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   This function sets the amount of entropy grabbed on each seed or reseed.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15527):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(ctx := input_ctx; len := input_len)
+  crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +542,10 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED
   if the initial seeding has already taken place.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15515):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx := input_ctx; len := input_len)
+  crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,6 +578,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
+  **Call shape [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L15497):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ctr_drbg.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L360) · [ctr_drbg.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_746ac519950cc840).
@@ -538,10 +594,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   This function sets the reseed interval.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L15486):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(ctx := input_ctx; interval := input_interval)
+  crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -566,10 +622,10 @@ Settings control subsequent work; a callback connects an event to an application
   Or, the random generator only has a nonvolatile seed but no entropy
   source, and prediction resistance has been requested.
 
-  **Call shape:**
+  **Call shape [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L21969):**
 
   ```lm2
-  crypto\mbedtls\psa_random_set_prediction_resistance(enabled := input_enabled)
+  crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,10 +663,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   A failure of the random generator hardware that isn't covered
   by #PSA_ERROR_INSUFFICIENT_ENTROPY.
 
-  **Call shape:**
+  **Call shape [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L18396):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_external_get_random(context := input_context; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,10 +685,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `MBEDTLS_ERR_CTR_DRBG_xxx` or
   `MBEDTLS_ERR_HMAC_DRBG_xxx` on error.
 
-  **Call shape:**
+  **Call shape [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13895):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_get_random(p_rng := input_p_rng; output := input_output; output_size := input_output_size)
+  crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -662,10 +718,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** APR_SUCCESS for success
 
-  **Call shape:**
+  **Call shape [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L312):**
 
   ```lm2
-  crypto\apr_util\crypto_get_block_key_modes(modes := input_modes; f := input_f)
+  crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,10 +736,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** APR_SUCCESS for success
 
-  **Call shape:**
+  **Call shape [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L326):**
 
   ```lm2
-  crypto\apr_util\crypto_get_block_key_types(types := input_types; f := input_f)
+  crypto\apr_util\crypto_get_block_key_types(input_types input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,10 +754,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L10391):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_extended_key_usage(oid := input_oid; desc := input_desc)
+  crypto\mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,10 +770,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Get statistics about resource consumption related to the PSA keystore.
 
-  **Call shape:**
+  **Call shape [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L21578):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_get_stats(stats := input_stats)
+  crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,10 +800,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   - #PSA_ERROR_NOT_PERMITTED: the key exists but the requested owner
   is not allowed to access it.
 
-  **Call shape:**
+  **Call shape [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13625):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(key_id := input_key_id; lifetime := input_lifetime; slot_number := input_slot_number)
+  crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,10 +818,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** Non-zero if the key identifier is null, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L9987):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_svc_key_id_is_null(key := input_key)
+  crypto\mbedtls\mbedtls_svc_key_id_is_null(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,10 +836,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** The algorithm stored in the attribute structure.
 
-  **Call shape:**
+  **Call shape [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9628):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_algorithm(attributes := input_attributes)
+  crypto\mbedtls\psa_get_key_algorithm(input_attributes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,6 +885,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13576):**
+
+  ```lm2
+  crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [psa_crypto.c:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L1428) · [crypto.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_114826106d358049).
@@ -859,6 +923,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9703):**
+
+  ```lm2
+  crypto\mbedtls\psa_get_key_bits(input_attributes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L353) · [crypto.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3415b31f41f77440).
@@ -869,10 +941,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** #PSA_SUCCESS \emptydescription
 
-  **Call shape:**
+  **Call shape [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L11900):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_domain_parameters(attributes := input_attributes; data := input_data; data_size := input_data_size; data_length := input_data_length)
+  crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -887,10 +959,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** The enrollment algorithm stored in the attribute structure.
 
-  **Call shape:**
+  **Call shape [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9635):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_enrollment_algorithm(attributes := input_attributes)
+  crypto\mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -907,10 +979,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   This value is unspecified if the attribute structure declares
   the key as volatile.
 
-  **Call shape:**
+  **Call shape [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L9617):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_id(attributes := input_attributes)
+  crypto\mbedtls\psa_get_key_id(input_attributes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +997,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** The lifetime value stored in the attribute structure.
 
-  **Call shape:**
+  **Call shape [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L9646):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_lifetime(attributes := input_attributes)
+  crypto\mbedtls\psa_get_key_lifetime(input_attributes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +1022,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #PSA_ERROR_INVALID_ARGUMENT
   The key is not located in a secure element.
 
-  **Call shape:**
+  **Call shape [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L11858):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_slot_number(attributes := input_attributes; slot_number := input_slot_number)
+  crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -988,6 +1060,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L9657):**
+
+  ```lm2
+  crypto\mbedtls\psa_get_key_type(input_attributes)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L341) · [crypto.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e05df7dde1aac9a1).
@@ -998,10 +1078,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** The usage flags stored in the attribute structure.
 
-  **Call shape:**
+  **Call shape [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L9668):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_usage_flags(attributes := input_attributes)
+  crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1016,10 +1096,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** Non-zero if the handle is null, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10036):**
 
   ```lm2
-  crypto\mbedtls\psa_key_handle_is_null(handle := input_handle)
+  crypto\mbedtls\psa_key_handle_is_null(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,10 +1117,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   0
   The key identifier is not a builtin key identifier.
 
-  **Call shape:**
+  **Call shape [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L10048):**
 
   ```lm2
-  crypto\mbedtls\psa_key_id_is_builtin(key_id := input_key_id)
+  crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1071,10 +1151,10 @@ The following methods operate on the selected family’s state and data.
   not known. APR_EPADDING if padding was requested but is not supported.
   APR_ENOTIMPL if not implemented.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L234):**
 
   ```lm2
-  crypto\apr_util\crypto_key(key := input_key; rec := input_rec; f := input_f; p := input_p)
+  crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,10 +1169,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** Non-zero if the two key owner identifiers are equal, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9884):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_key_owner_id_equal(id1 := input_id1; id2 := input_id2)
+  crypto\mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,10 +1211,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L9692):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_register_se_key(attributes := input_attributes)
+  crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1149,10 +1229,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** Non-zero if the two key identifier are equal, zero otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9945):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_svc_key_id_equal(id1 := input_id1; id2 := input_id2)
+  crypto\mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,10 +1245,10 @@ The following methods operate on the selected family’s state and data.
 
   Utility to initialize a key identifier at runtime.
 
-  **Call shape:**
+  **Call shape [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20600):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_svc_key_id_make(unused := input_unused; key_id := input_key_id)
+  crypto\mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,10 +1261,10 @@ The following methods operate on the selected family’s state and data.
 
   Remove the slot number attribute from a key attribute structure.
 
-  **Call shape:**
+  **Call shape [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21767):**
 
   ```lm2
-  crypto\mbedtls\psa_clear_key_slot_number(attributes := input_attributes)
+  crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1222,10 +1302,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13128):**
 
   ```lm2
-  crypto\mbedtls\psa_copy_key(source_key := input_source_key; attributes := input_attributes; target_key := input_target_key)
+  crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,10 +1339,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13652):**
 
   ```lm2
-  crypto\mbedtls\psa_export_key(key := input_key; data := input_data; data_size := input_data_size; data_length := input_data_length)
+  crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1296,10 +1376,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13670):**
 
   ```lm2
-  crypto\mbedtls\psa_export_public_key(key := input_key; data := input_data; data_size := input_data_size; data_length := input_data_length)
+  crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1310,10 +1390,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21797)
 
-  **Call shape:**
+  **Call shape [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21797):**
 
   ```lm2
-  crypto\mbedtls\psa_extend_key_usage_flags(usage_flags := input_usage_flags)
+  crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1349,10 +1429,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L11882):**
 
   ```lm2
-  crypto\mbedtls\psa_generate_key(attributes := input_attributes; key := input_key)
+  crypto\mbedtls\psa_generate_key(input_attributes input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1388,10 +1468,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11728):**
 
   ```lm2
-  crypto\mbedtls\psa_generate_key_custom(attributes := input_attributes; custom := input_custom; custom_data := input_custom_data; custom_data_length := input_custom_data_length; key := input_key)
+  crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1427,10 +1507,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11661):**
 
   ```lm2
-  crypto\mbedtls\psa_generate_key_ext(attributes := input_attributes; params := input_params; params_data_length := input_params_data_length; key := input_key)
+  crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1491,6 +1571,14 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L11696):**
+
+  ```lm2
+  crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L590) · [crypto.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8a9a7e5029f3f69e).
@@ -1525,10 +1613,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13600):**
 
   ```lm2
-  crypto\mbedtls\psa_open_key(key := input_key; handle := input_handle)
+  crypto\mbedtls\psa_open_key(input_key input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1550,10 +1638,10 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L9976):**
 
   ```lm2
-  crypto\mbedtls\psa_purge_key(key := input_key)
+  crypto\mbedtls\psa_purge_key(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1576,10 +1664,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the owner identifier of a key.
 
-  **Call shape:**
+  **Call shape [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19675):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_set_key_owner_id(attributes := input_attributes; owner := input_owner)
+  crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1612,6 +1700,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19712):**
+
+  ```lm2
+  crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L259) · [crypto.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6308fe37ce21fcce).
@@ -1640,6 +1736,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19792):**
+
+  ```lm2
+  crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L324) · [crypto.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b1f5095376cf0030).
@@ -1651,10 +1755,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** #PSA_SUCCESS \emptydescription
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
 
-  **Call shape:**
+  **Call shape [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19767):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_domain_parameters(attributes := input_attributes; type := input_type; data := input_data; data_length := input_data_length)
+  crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1667,10 +1771,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Declare the enrollment algorithm for a key.
 
-  **Call shape:**
+  **Call shape [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19701):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_enrollment_algorithm(attributes := input_attributes; alg2 := input_alg2)
+  crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1683,10 +1787,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Declare a key as persistent and set its key identifier.
 
-  **Call shape:**
+  **Call shape [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19688):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_id(attributes := input_attributes; key := input_key)
+  crypto\mbedtls\psa_set_key_id(input_attributes input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1699,10 +1803,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the location of a persistent key.
 
-  **Call shape:**
+  **Call shape [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19725):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_lifetime(attributes := input_attributes; lifetime := input_lifetime)
+  crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1715,10 +1819,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Choose the slot number where a key is stored.
 
-  **Call shape:**
+  **Call shape [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19737):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_slot_number(attributes := input_attributes; slot_number := input_slot_number)
+  crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,6 +1855,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19749):**
+
+  ```lm2
+  crypto\mbedtls\psa_set_key_type(input_attributes input_type)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L306) · [crypto.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2f72625e999e0a93).
@@ -1779,6 +1891,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19779):**
+
+  ```lm2
+  crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L227) · [crypto.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7c563c077f97f186).
@@ -1802,10 +1922,10 @@ Completion operations close an exchange or release resources owned by an object.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L10025):**
 
   ```lm2
-  crypto\mbedtls\psa_close_key(handle := input_handle)
+  crypto\mbedtls\psa_close_key(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1864,6 +1984,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L9967):**
+
+  ```lm2
+  crypto\mbedtls\psa_destroy_key(input_key)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L532) · [crypto.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9d116f3a57e2e9c8).
@@ -1878,7 +2006,7 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   Return an initial value for a key attributes structure.
 
-  **Call shape:**
+  **Call shape [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20710):**
 
   ```lm2
   crypto\mbedtls\psa_key_attributes_init()
@@ -1892,7 +2020,7 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
 - [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20648)
 
-  **Call shape:**
+  **Call shape [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20648):**
 
   ```lm2
   crypto\mbedtls\psa_key_policy_init()
@@ -1908,10 +2036,10 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   Reset a key attribute structure to a freshly initialized state.
 
-  **Call shape:**
+  **Call shape [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L21773):**
 
   ```lm2
-  crypto\mbedtls\psa_reset_key_attributes(attributes := input_attributes)
+  crypto\mbedtls\psa_reset_key_attributes(input_attributes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1936,7 +2064,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000):**
 
   ```lm2
   crypto\libsodium\crypto_kem_ciphertextbytes()
@@ -1950,10 +2078,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3295)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3295):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_dec(ss := input_ss; ct := input_ct; sk := input_sk)
+  crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,10 +2092,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4402)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4402):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_enc(ct := input_ct; ss := input_ss; pk := input_pk)
+  crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1978,10 +2106,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1843)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1843):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1992,7 +2120,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7005)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7005):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
@@ -2006,10 +2134,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4939)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4939):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_dec(ss := input_ss; ct := input_ct; sk := input_sk)
+  crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,10 +2148,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4899)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4899):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_enc(ct := input_ct; ss := input_ss; pk := input_pk)
+  crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2034,10 +2162,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4885)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4885):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(ct := input_ct; ss := input_ss; pk := input_pk; seed := input_seed)
+  crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2048,10 +2176,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4925)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4925):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,7 +2190,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7010)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7010):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
@@ -2076,7 +2204,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
@@ -2090,10 +2218,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4913)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4913):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2104,7 +2232,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seedbytes()
@@ -2118,7 +2246,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
@@ -2132,7 +2260,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6085)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6085):**
 
   ```lm2
   crypto\libsodium\crypto_kem_primitive()
@@ -2146,7 +2274,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030):**
 
   ```lm2
   crypto\libsodium\crypto_kem_publickeybytes()
@@ -2160,7 +2288,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035):**
 
   ```lm2
   crypto\libsodium\crypto_kem_secretkeybytes()
@@ -2174,10 +2302,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4436)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4436):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2188,7 +2316,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seedbytes()
@@ -2202,7 +2330,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045):**
 
   ```lm2
   crypto\libsodium\crypto_kem_sharedsecretbytes()
@@ -2216,7 +2344,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
@@ -2230,10 +2358,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L5009)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L5009):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_dec(ss := input_ss; ct := input_ct; sk := input_sk)
+  crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2244,10 +2372,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4969)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4969):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_enc(ct := input_ct; ss := input_ss; pk := input_pk)
+  crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2258,10 +2386,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4955)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4955):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_enc_deterministic(ct := input_ct; ss := input_ss; pk := input_pk; seed := input_seed)
+  crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2272,10 +2400,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4995)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4995):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2286,7 +2414,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_publickeybytes()
@@ -2300,7 +2428,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_secretkeybytes()
@@ -2314,10 +2442,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4983)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4983):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2328,7 +2456,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seedbytes()
@@ -2342,7 +2470,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070)
 
-  **Call shape:**
+  **Call shape [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
@@ -2370,10 +2498,10 @@ Key wrapping protects key material for storage or transfer under another key.
 
   This function releases and clears the specified key wrapping context and underlying cipher sub-context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L21456):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2386,10 +2514,10 @@ Key wrapping protects key material for storage or transfer under another key.
 
   This function initializes the specified key wrapping context to make references valid and prepare the context for mbedtls_nist_kw_setkey() or mbedtls_nist_kw_free().
 
-  **Call shape:**
+  **Call shape [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L21463):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2405,10 +2533,10 @@ Key wrapping protects key material for storage or transfer under another key.
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10224):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2427,10 +2555,10 @@ Key wrapping protects key material for storage or transfer under another key.
   which are not supported.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape:**
+  **Call shape [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17895):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_setkey(ctx := input_ctx; cipher := input_cipher; key := input_key; keybits := input_keybits; is_wrap := input_is_wrap)
+  crypto\mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2448,10 +2576,10 @@ Key wrapping protects key material for storage or transfer under another key.
   `MBEDTLS_ERR_CIPHER_AUTH_FAILED` for verification failure of the ciphertext.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape:**
+  **Call shape [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17925):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_unwrap(ctx := input_ctx; mode := input_mode; input := input_input; in_len := input_in_len; output := input_output; out_len := input_out_len; out_size := input_out_size)
+  crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2468,10 +2596,10 @@ Key wrapping protects key material for storage or transfer under another key.
   `MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA` for invalid input length.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape:**
+  **Call shape [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17943):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_wrap(ctx := input_ctx; mode := input_mode; input := input_input; in_len := input_in_len; output := input_output; out_len := input_out_len; out_size := input_out_size)
+  crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2506,10 +2634,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17528):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_add_abs(X := input_X; A := input_A; B := input_B)
+  crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2526,10 +2654,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17422):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_add_int(X := input_X; A := input_A; b := input_b)
+  crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2546,10 +2674,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17538):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_add_mpi(X := input_X; A := input_A; B := input_B)
+  crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2565,10 +2693,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** The number of bits up to and including the most
   significant bit of value `1.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9449):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_bitlen(X := input_X)
+  crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2585,10 +2713,10 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `|X|` is lesser than `|Y|`.
   `0` if `|X|` is equal to `|Y|`.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L9430):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_cmp_abs(X := input_X; Y := input_Y)
+  crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2605,10 +2733,10 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `X` is lesser than `z.`
   `0` if `X` is equal to `z.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L11182):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_cmp_int(X := input_X; z := input_z)
+  crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2625,10 +2753,10 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `X` is lesser than `Y.`
   `0` if `X` is equal to `Y.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L9438):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_cmp_mpi(X := input_X; Y := input_Y)
+  crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2645,10 +2773,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17388):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_copy(X := input_X; Y := input_Y)
+  crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2666,10 +2794,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO if `b` equals zero.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17730):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_div_int(Q := input_Q; R := input_R; A := input_A; b := input_b)
+  crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2687,10 +2815,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO if `B` equals zero.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17709):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_div_mpi(Q := input_Q; R := input_R; A := input_A; B := input_B)
+  crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2709,10 +2837,10 @@ The following methods operate on the selected family’s state and data.
   even, or if `E` is negative.
   Another negative error code on different kinds of failures.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17459):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_exp_mod(X := input_X; A := input_A; E := input_E; N := input_N; prec_RR := input_prec_RR)
+  crypto\mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2729,10 +2857,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17855):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_fill_random(X := input_X; size := input_size; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2749,10 +2877,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17495):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_gcd(G := input_G; A := input_A; B := input_B)
+  crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2770,10 +2898,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA if `nbits` is not between
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17836):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_gen_prime(X := input_X; nbits := input_nbits; flags := input_flags; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2790,10 +2918,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17787):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_grow(X := input_X; nblimbs := input_nblimbs)
+  crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2813,10 +2941,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE if `A` has no modular
   inverse with respect to `N.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17588):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_inv_mod(X := input_X; A := input_A; N := input_N)
+  crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2832,10 +2960,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** The number of bits of value `0` before the least significant
   bit of value `1` in `X.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L9456):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_lsb(X := input_X)
+  crypto\mbedtls\mbedtls_mpi_lsb(input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2852,10 +2980,10 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_MPI_BAD_INPUT_DATA if the allocated length of
   the two input MPIs is not the same.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L11139):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(X := input_X; Y := input_Y; ret := input_ret)
+  crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2874,10 +3002,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `b` is negative.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17873):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_mod_int(r := input_r; A := input_A; b := input_b)
+  crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2896,10 +3024,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `B` is negative.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17512):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_mod_mpi(R := input_R; A := input_A; B := input_B)
+  crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2916,10 +3044,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17405):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_mul_int(X := input_X; A := input_A; b := input_b)
+  crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2936,10 +3064,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17548):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_mul_mpi(X := input_X; A := input_A; B := input_B)
+  crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2963,10 +3091,10 @@ The following methods operate on the selected family’s state and data.
   for all usual cryptographic applications.
   Another negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L17655):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_random(X := input_X; min := input_min; N := input_N; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2983,10 +3111,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L17605):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_read_binary(X := input_X; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3003,10 +3131,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L17615):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_read_binary_le(X := input_X; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3024,10 +3152,10 @@ The following methods operate on the selected family’s state and data.
   is too small.
   Another negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L17688):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_read_file(X := input_X; radix := input_radix; fin := input_fin)
+  crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3043,10 +3171,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L17671):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_read_string(X := input_X; radix := input_radix; s := input_s)
+  crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3063,10 +3191,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17748):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_safe_cond_swap(X := input_X; Y := input_Y; swap := input_swap)
+  crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3081,10 +3209,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10217):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_mpi_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3101,10 +3229,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17764):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_shift_l(X := input_X; count := input_count)
+  crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3121,10 +3249,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17773):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_shift_r(X := input_X; count := input_count)
+  crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3142,10 +3270,10 @@ The following methods operate on the selected family’s state and data.
   (this can only happen when resizing up).
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17796):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_shrink(X := input_X; nblimbs := input_nblimbs)
+  crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3162,10 +3290,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `B` is greater than `A.`
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17558):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_sub_abs(X := input_X; A := input_A; B := input_B)
+  crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3182,10 +3310,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17432):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_sub_int(X := input_X; A := input_A; b := input_b)
+  crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3202,10 +3330,10 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17568):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_sub_mpi(X := input_X; A := input_A; B := input_B)
+  crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3218,10 +3346,10 @@ The following methods operate on the selected family’s state and data.
 
   Swap the contents of two MPIs.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L21430):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_swap(X := input_X; Y := input_Y)
+  crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3239,10 +3367,10 @@ The following methods operate on the selected family’s state and data.
   large enough to hold the value of `X.`
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11157):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_write_binary(X := input_X; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3260,10 +3388,10 @@ The following methods operate on the selected family’s state and data.
   large enough to hold the value of `X.`
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11168):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_write_binary_le(X := input_X; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3279,10 +3407,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10342):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_write_file(p := input_p; X := input_X; radix := input_radix; fout := input_fout)
+  crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3302,10 +3430,10 @@ The following methods operate on the selected family’s state and data.
   size of `buf` required for a successful call.
   Another negative error code on different kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L11227):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_write_string(X := input_X; radix := input_radix; buf := input_buf; buflen := input_buflen; olen := input_olen)
+  crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3324,10 +3452,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   This function frees the components of an MPI context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L21440):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_free(X := input_X)
+  crypto\mbedtls\mbedtls_mpi_free(input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3353,10 +3481,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   of `X` is unset or set.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L11242):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_get_bit(X := input_X; pos := input_pos)
+  crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3374,10 +3502,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE if `X` is not prime.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11204):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_is_prime_ext(X := input_X; rounds := input_rounds; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3393,10 +3521,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** The least number of bytes capable of storing
   the absolute value of `X.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L9463):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_size(X := input_X)
+  crypto\mbedtls\mbedtls_mpi_size(input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3415,10 +3543,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Initialize an MPI context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L21446):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_init(X := input_X)
+  crypto\mbedtls\mbedtls_mpi_init(input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3444,10 +3572,10 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L17630):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_lset(X := input_X; z := input_z)
+  crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3464,10 +3592,10 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17813):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_set_bit(X := input_X; pos := input_pos; val := input_val)
+  crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3483,16 +3611,16 @@ These operations associate identifiers and parameters with a particular protecte
 
 `session` is the mbedtls_ssl_session whose session-ID buffer is queried.
 
-- [`crypto\char`](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef39bebe2f5835a0)
+- [`crypto\mbedtls\mbedtls_ssl_session_get_id`](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_217fa96c0d098830)
 
   Get the session-id buffer.
 
   **Result:** The address of the session-id buffer.
 
-  **Call form:** argument session: parenthesized declarator has no target
+  **Call form `mbedtls_ssl_session_get_id`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [ssl.h:2790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2790) · [ssl.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2797)
 
-  [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef39bebe2f5835a0).
+  [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_217fa96c0d098830).
 
 [All operator groups](../operators.en.md)

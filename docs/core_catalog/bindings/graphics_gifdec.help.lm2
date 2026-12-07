@@ -48,7 +48,7 @@ C99Help_graphics_gifdec:
             c.lmx_graphics_gifdec_uint8_t_3_e57197659a: color
             return: int
             run:
-                return: image\gd_is_bgcolor(gif := gif; color := color)
+                return: image\gd_is_bgcolor(gif color)
     ---
     Tests:
         []char: file "graphics_gifdec.help.lm2"
@@ -64,7 +64,7 @@ C99Help_graphics_gifdec:
             check:
                 @c.gd_GIF: input00_00 gif
                 c.lmx_graphics_gifdec_uint8_t_3_e57197659a: input00_01 color
-                int: actual00 C99Help_graphics_gifdec\Examples\usage\run(gif := input00_00; color := input00_01)
+                int: actual00 C99Help_graphics_gifdec\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

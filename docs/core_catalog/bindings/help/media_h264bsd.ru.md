@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_964cfbb9c1c94a4c"></a>
 ## `abs`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `i32` | Параметр исходного C-объявления. |
+| `a` | `c.i32` | — |
 
 ```c
 i32 abs ( i32 a )
@@ -19,10 +21,10 @@ i32 abs ( i32 a )
 
 **Native result:** `i32`.
 
-**Форма вызова:**
+**Форма вызова [`abs`](../video.lm2#L16):**
 
 ```lm2
-video\h264bsd\abs(a := input_a)
+video\h264bsd\abs(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,11 +39,11 @@ video\h264bsd\abs(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `i32` | Параметр исходного C-объявления. |
-| `y` | `i32` | Параметр исходного C-объявления. |
-| `z` | `i32` | Параметр исходного C-объявления. |
+| `x` | `c.i32` | — |
+| `y` | `c.i32` | — |
+| `z` | `c.i32` | — |
 
 ```c
 i32 clip ( i32 x , i32 y , i32 z )
@@ -49,10 +51,10 @@ i32 clip ( i32 x , i32 y , i32 z )
 
 **Native result:** `i32`.
 
-**Форма вызова:**
+**Форма вызова [`clip`](../video.lm2#L29):**
 
 ```lm2
-video\h264bsd\clip(x := input_x; y := input_y; z := input_z)
+video\h264bsd\clip(input_x input_y input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,11 +69,11 @@ video\h264bsd\clip(x := input_x; y := input_y; z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `ppsId` | `u32` | Параметр исходного C-объявления. |
-| `isIdr` | `u32` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `ppsId` | `c.u32` | — |
+| `isIdr` | `c.u32` | — |
 
 ```c
 u32 h264bsdActivateParamSets ( storage_t * pStorage , u32 ppsId , u32 isIdr )
@@ -97,10 +99,10 @@ isIdr           , указывающий, является ли изображе
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdActivateParamSets`](../video.lm2#L644):**
 
 ```lm2
-video\h264bsd\h264bsdActivateParamSets(pStorage := input_pStorage; ppsId := input_ppsId; isIdr := input_isIdr)
+video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,7 +123,7 @@ storage_t * h264bsdAlloc ( )
 
 **Native result:** `storage_t *`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `h264bsdAlloc`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [h264bsd_decoder.h:88](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L88)
 
@@ -133,9 +135,9 @@ storage_t * h264bsdAlloc ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
 
 ```c
 u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )
@@ -152,10 +154,10 @@ function выделения memory для изображения. Эта functio
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdAllocateDpbImage`](../video.lm2#L1596):**
 
 ```lm2
-video\h264bsd\h264bsdAllocateDpbImage(dpb := input_dpb)
+video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,12 +170,12 @@ video\h264bsd\h264bsdAllocateDpbImage(dpb := input_dpb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `strmData_t *` | Параметр исходного C-объявления. |
-| `nuNext` | `nalUnit_t *` | Параметр исходного C-объявления. |
-| `storage` | `storage_t *` | Параметр исходного C-объявления. |
-| `accessUnitBoundaryFlag` | `u32 *` | Параметр исходного C-объявления. |
+| `strm` | `@c.strmData_t` | — |
+| `nuNext` | `@c.nalUnit_t` | — |
+| `storage` | `@c.storage_t` | — |
+| `accessUnitBoundaryFlag` | `@c.u32` | — |
 
 ```c
 u32 h264bsdCheckAccessUnitBoundary ( strmData_t * strm , nalUnit_t * nuNext , storage_t * storage , u32 * accessUnitBoundaryFlag )
@@ -206,10 +208,10 @@ accessUnitBoundaryFlag здесь сохраняется результат, TRU
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L957):**
 
 ```lm2
-video\h264bsd\h264bsdCheckAccessUnitBoundary(strm := input_strm; nuNext := input_nuNext; storage := input_storage; accessUnitBoundaryFlag := input_accessUnitBoundaryFlag)
+video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -222,13 +224,13 @@ video\h264bsd\h264bsdCheckAccessUnitBoundary(strm := input_strm; nuNext := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `seqParamSet_t *` | Параметр исходного C-объявления. |
-| `nalUnitType` | `nalUnitType_e` | Параметр исходного C-объявления. |
-| `picOrderPresentFlag` | `u32` | Параметр исходного C-объявления. |
-| `deltaPicOrderCnt` | `i32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `nalUnitType` | `c.nalUnitType_e` | — |
+| `picOrderPresentFlag` | `c.u32` | — |
+| `deltaPicOrderCnt` | `@c.i32` | — |
 
 ```c
 u32 h264bsdCheckDeltaPicOrderCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 picOrderPresentFlag , i32 * deltaPicOrderCnt )
@@ -254,10 +256,10 @@ nalUnitType             type текущего модуля NAL picOrderPresentFl
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1008):**
 
 ```lm2
-video\h264bsd\h264bsdCheckDeltaPicOrderCnt(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; picOrderPresentFlag := input_picOrderPresentFlag; deltaPicOrderCnt := input_deltaPicOrderCnt)
+video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,12 +272,12 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCnt(pStrmData := input_pStrmData; pSeqPar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `seqParamSet_t *` | Параметр исходного C-объявления. |
-| `nalUnitType` | `nalUnitType_e` | Параметр исходного C-объявления. |
-| `deltaPicOrderCntBottom` | `i32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `nalUnitType` | `c.nalUnitType_e` | — |
+| `deltaPicOrderCntBottom` | `@c.i32` | — |
 
 ```c
 u32 h264bsdCheckDeltaPicOrderCntBottom ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , i32 * deltaPicOrderCntBottom )
@@ -300,10 +302,10 @@ nalUnitType      текущего модуля NAL.
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L1027):**
 
 ```lm2
-video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; deltaPicOrderCntBottom := input_deltaPicOrderCntBottom)
+video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,11 +318,11 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(pStrmData := input_pStrmData; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `maxFrameNum` | `u32` | Параметр исходного C-объявления. |
-| `frameNum` | `u32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `maxFrameNum` | `c.u32` | — |
+| `frameNum` | `@c.u32` | — |
 
 ```c
 u32 h264bsdCheckFrameNum ( strmData_t * pStrmData , u32 maxFrameNum , u32 * frameNum )
@@ -343,10 +345,10 @@ pStrmData pointer на structure данных stream maxFrameNum
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckFrameNum`](../video.lm2#L867):**
 
 ```lm2
-video\h264bsd\h264bsdCheckFrameNum(pStrmData := input_pStrmData; maxFrameNum := input_maxFrameNum; frameNum := input_frameNum)
+video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -359,12 +361,12 @@ video\h264bsd\h264bsdCheckFrameNum(pStrmData := input_pStrmData; maxFrameNum := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
-| `frameNum` | `u32` | Параметр исходного C-объявления. |
-| `isRefPic` | `u32` | Параметр исходного C-объявления. |
-| `gapsAllowed` | `u32` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
+| `frameNum` | `c.u32` | — |
+| `isRefPic` | `c.u32` | — |
+| `gapsAllowed` | `c.u32` | — |
 
 ```c
 u32 h264bsdCheckGapsInFrameNum ( dpbStorage_t * dpb , u32 frameNum , u32 isRefPic , u32 gapsAllowed )
@@ -387,10 +389,10 @@ dpb 'buffer', возможно, изменен путем вставки нес�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckGapsInFrameNum`](../video.lm2#L200):**
 
 ```lm2
-video\h264bsd\h264bsdCheckGapsInFrameNum(dpb := input_dpb; frameNum := input_frameNum; isRefPic := input_isRefPic; gapsAllowed := input_gapsAllowed)
+video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,12 +405,12 @@ video\h264bsd\h264bsdCheckGapsInFrameNum(dpb := input_dpb; frameNum := input_fra
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `maxFrameNum` | `u32` | Параметр исходного C-объявления. |
-| `nalUnitType` | `nalUnitType_e` | Параметр исходного C-объявления. |
-| `idrPicId` | `u32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `maxFrameNum` | `c.u32` | — |
+| `nalUnitType` | `c.nalUnitType_e` | — |
+| `idrPicId` | `@c.u32` | — |
 
 ```c
 u32 h264bsdCheckIdrPicId ( strmData_t * pStrmData , u32 maxFrameNum , nalUnitType_e nalUnitType , u32 * idrPicId )
@@ -432,10 +434,10 @@ nalUnitType     type текущего модуля NAL
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckIdrPicId`](../video.lm2#L850):**
 
 ```lm2
-video\h264bsd\h264bsdCheckIdrPicId(pStrmData := input_pStrmData; maxFrameNum := input_maxFrameNum; nalUnitType := input_nalUnitType; idrPicId := input_idrPicId)
+video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,12 +450,12 @@ video\h264bsd\h264bsdCheckIdrPicId(pStrmData := input_pStrmData; maxFrameNum := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `seqParamSet_t *` | Параметр исходного C-объявления. |
-| `nalUnitType` | `nalUnitType_e` | Параметр исходного C-объявления. |
-| `picOrderCntLsb` | `u32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `nalUnitType` | `c.nalUnitType_e` | — |
+| `picOrderCntLsb` | `@c.u32` | — |
 
 ```c
 u32 h264bsdCheckPicOrderCntLsb ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 * picOrderCntLsb )
@@ -477,10 +479,10 @@ nalUnitType      текущего модуля NAL.
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L1046):**
 
 ```lm2
-video\h264bsd\h264bsdCheckPicOrderCntLsb(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; picOrderCntLsb := input_picOrderCntLsb)
+video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -493,10 +495,10 @@ video\h264bsd\h264bsdCheckPicOrderCntLsb(pStrmData := input_pStrmData; pSeqParam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `ppsId` | `u32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `ppsId` | `@c.u32` | — |
 
 ```c
 u32 h264bsdCheckPpsId ( strmData_t * pStrmData , u32 * ppsId )
@@ -519,10 +521,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckPpsId`](../video.lm2#L1139):**
 
 ```lm2
-video\h264bsd\h264bsdCheckPpsId(pStrmData := input_pStrmData; ppsId := input_ppsId)
+video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -535,13 +537,13 @@ video\h264bsd\h264bsdCheckPpsId(pStrmData := input_pStrmData; ppsId := input_pps
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `noOutputOfPriorPicsFlag` | `u32 *` | Параметр исходного C-объявления. |
-| `pStrmData` | `const strmData_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `const seqParamSet_t *` | Параметр исходного C-объявления. |
-| `pPicParamSet` | `const picParamSet_t *` | Параметр исходного C-объявления. |
-| `nalUnitType` | `nalUnitType_e` | Параметр исходного C-объявления. |
+| `noOutputOfPriorPicsFlag` | `@c.u32` | — |
+| `pStrmData` | `c.lmx_media_h264bsd_readonly_strmData_t_2afada3e0c` | — |
+| `pSeqParamSet` | `c.lmx_media_h264bsd_readonly_seqParamSet_t_3352924985` | — |
+| `pPicParamSet` | `c.lmx_media_h264bsd_readonly_picParamSet_t_fd5f30836e` | — |
+| `nalUnitType` | `c.nalUnitType_e` | — |
 
 ```c
 u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t * pStrmData , const seqParamSet_t * pSeqParamSet , const picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType )
@@ -551,10 +553,10 @@ lint -e715 отключить информацию о lint nalUnitType не уп
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1220):**
 
 ```lm2
-video\h264bsd\h264bsdCheckPriorPicsFlag(noOutputOfPriorPicsFlag := input_noOutputOfPriorPicsFlag; pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; nalUnitType := input_nalUnitType)
+video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -567,13 +569,13 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(noOutputOfPriorPicsFlag := input_noOutpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `seqParamSet_t *` | Параметр исходного C-объявления. |
-| `pPicParamSet` | `picParamSet_t *` | Параметр исходного C-объявления. |
-| `nalUnitType` | `nalUnitType_e` | Параметр исходного C-объявления. |
-| `redundantPicCnt` | `u32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `pPicParamSet` | `@c.picParamSet_t` | — |
+| `nalUnitType` | `c.nalUnitType_e` | — |
+| `redundantPicCnt` | `@c.u32` | — |
 
 ```c
 u32 h264bsdCheckRedundantPicCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType , u32 * redundantPicCnt )
@@ -599,10 +601,10 @@ redundantPicCnt — сюда записывается значение.
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1067):**
 
 ```lm2
-video\h264bsd\h264bsdCheckRedundantPicCnt(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; nalUnitType := input_nalUnitType; redundantPicCnt := input_redundantPicCnt)
+video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -615,9 +617,9 @@ video\h264bsd\h264bsdCheckRedundantPicCnt(pStrmData := input_pStrmData; pSeqPara
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdCheckValidParamSets ( storage_t * pStorage )
@@ -637,10 +639,10 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCheckValidParamSets`](../video.lm2#L1659):**
 
 ```lm2
-video\h264bsd\h264bsdCheckValidParamSets(pStorage := input_pStorage)
+video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,10 +655,10 @@ video\h264bsd\h264bsdCheckValidParamSets(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMbLayer` | `macroblockLayer_t *` | Параметр исходного C-объявления. |
-| `size` | `u32` | Параметр исходного C-объявления. |
+| `pMbLayer` | `@c.macroblockLayer_t` | — |
+| `size` | `c.u32` | — |
 
 ```c
 u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
@@ -664,10 +666,10 @@ u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdClearMbLayer`](../video.lm2#L402):**
 
 ```lm2
-video\h264bsd\h264bsdClearMbLayer(pMbLayer := input_pMbLayer; size := input_size)
+video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +684,10 @@ video\h264bsd\h264bsdClearMbLayer(pMbLayer := input_pMbLayer; size := input_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSps1` | `seqParamSet_t *` | Параметр исходного C-объявления. |
-| `pSps2` | `seqParamSet_t *` | Параметр исходного C-объявления. |
+| `pSps1` | `@c.seqParamSet_t` | — |
+| `pSps2` | `@c.seqParamSet_t` | — |
 
 ```c
 u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )
@@ -708,10 +710,10 @@ pSps1 pointer на набор parameter последовательности pSp
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCompareSeqParamSets`](../video.lm2#L1646):**
 
 ```lm2
-video\h264bsd\h264bsdCompareSeqParamSets(pSps1 := input_pSps1; pSps2 := input_pSps2)
+video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -724,10 +726,10 @@ video\h264bsd\h264bsdCompareSeqParamSets(pSps1 := input_pSps1; pSps2 := input_pS
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `sliceGroupChangeCycle` | `u32` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `sliceGroupChangeCycle` | `c.u32` | — |
 
 ```c
 void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCycle )
@@ -750,10 +752,10 @@ pStorage pointer на structure хранения sliceGroupChangeCycle
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdComputeSliceGroupMap`](../video.lm2#L626):**
 
 ```lm2
-video\h264bsd\h264bsdComputeSliceGroupMap(pStorage := input_pStorage; sliceGroupChangeCycle := input_sliceGroupChangeCycle)
+video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -766,11 +768,11 @@ video\h264bsd\h264bsdComputeSliceGroupMap(pStorage := input_pStorage; sliceGroup
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `currImage` | `image_t *` | Параметр исходного C-объявления. |
-| `sliceType` | `u32` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `currImage` | `@c.image_t` | — |
+| `sliceType` | `c.u32` | — |
 
 ```c
 u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType )
@@ -812,10 +814,10 @@ pStorage pointer на structure хранения currImage pointer на теку
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdConceal`](../video.lm2#L660):**
 
 ```lm2
-video\h264bsd\h264bsdConceal(pStorage := input_pStorage; currImage := input_currImage; sliceType := input_sliceType)
+video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -828,12 +830,12 @@ video\h264bsd\h264bsdConceal(pStorage := input_pStorage; currImage := input_curr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
-| `pOutput` | `u32 *` | Параметр исходного C-объявления. |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `data` | `@c.u8` | — |
+| `pOutput` | `@c.u32` | — |
 
 ```c
 void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -861,10 +863,10 @@ pOutput pointer на buffer, куда будут записаны данные B
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdConvertToBGRA`](../video.lm2#L145):**
 
 ```lm2
-video\h264bsd\h264bsdConvertToBGRA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,12 +879,12 @@ video\h264bsd\h264bsdConvertToBGRA(width := input_width; height := input_height;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
-| `pOutput` | `u32 *` | Параметр исходного C-объявления. |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `data` | `@c.u8` | — |
+| `pOutput` | `@c.u32` | — |
 
 ```c
 void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -910,10 +912,10 @@ pOutput pointer на buffer, куда будут записаны данные R
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdConvertToRGBA`](../video.lm2#L155):**
 
 ```lm2
-video\h264bsd\h264bsdConvertToRGBA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,12 +928,12 @@ video\h264bsd\h264bsdConvertToRGBA(width := input_width; height := input_height;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
-| `pOutput` | `u32 *` | Параметр исходного C-объявления. |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `data` | `@c.u8` | — |
+| `pOutput` | `@c.u32` | — |
 
 ```c
 void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -958,10 +960,10 @@ pOutput pointer на buffer, куда будут записаны данные Y
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdConvertToYCbCrA`](../video.lm2#L165):**
 
 ```lm2
-video\h264bsd\h264bsdConvertToYCbCrA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,10 +976,10 @@ video\h264bsd\h264bsdConvertToYCbCrA(width := input_width; height := input_heigh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `u32` | Параметр исходного C-объявления. |
-| `length` | `u32` | Параметр исходного C-объявления. |
+| `value` | `c.u32` | — |
+| `length` | `c.u32` | — |
 
 ```c
 u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
@@ -1000,10 +1002,10 @@ u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCountLeadingZeros`](../video.lm2#L128):**
 
 ```lm2
-video\h264bsd\h264bsdCountLeadingZeros(value := input_value; length := input_length)
+video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,14 +1018,14 @@ video\h264bsd\h264bsdCountLeadingZeros(value := input_value; length := input_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `croppingFlag` | `u32 *` | Параметр исходного C-объявления. |
-| `left` | `u32 *` | Параметр исходного C-объявления. |
-| `width` | `u32 *` | Параметр исходного C-объявления. |
-| `top` | `u32 *` | Параметр исходного C-объявления. |
-| `height` | `u32 *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `croppingFlag` | `@c.u32` | — |
+| `left` | `@c.u32` | — |
+| `width` | `@c.u32` | — |
+| `top` | `@c.u32` | — |
+| `height` | `@c.u32` | — |
 
 ```c
 void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * left , u32 * width , u32 * top , u32 * height )
@@ -1046,10 +1048,10 @@ croppingFlag flag, указывающий, присутствуют ли зде�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdCroppingParams`](../video.lm2#L784):**
 
 ```lm2
-video\h264bsd\h264bsdCroppingParams(pStorage := input_pStorage; croppingFlag := input_croppingFlag; left := input_left; width := input_width; top := input_top; height := input_height)
+video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,13 +1064,13 @@ video\h264bsd\h264bsdCroppingParams(pStorage := input_pStorage; croppingFlag := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `byteStrm` | `u8 *` | Параметр исходного C-объявления. |
-| `len` | `u32` | Параметр исходного C-объявления. |
-| `picId` | `u32` | Параметр исходного C-объявления. |
-| `readBytes` | `u32 *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `byteStrm` | `@c.u8` | — |
+| `len` | `c.u32` | — |
+| `picId` | `c.u32` | — |
+| `readBytes` | `@c.u32` | — |
 
 ```c
 u32 h264bsdDecode ( storage_t * pStorage , u8 * byteStrm , u32 len , u32 picId , u32 * readBytes )
@@ -1093,10 +1095,10 @@ readBytes Здесь хранится количество byte, прочита�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecode`](../video.lm2#L807):**
 
 ```lm2
-video\h264bsd\h264bsdDecode(pStorage := input_pStorage; byteStrm := input_byteStrm; len := input_len; picId := input_picId; readBytes := input_readBytes)
+video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1109,11 +1111,11 @@ video\h264bsd\h264bsdDecode(pStorage := input_pStorage; byteStrm := input_byteSt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `value` | `u32 *` | Параметр исходного C-объявления. |
-| `isIntra` | `u32` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `value` | `@c.u32` | — |
+| `isIntra` | `c.u32` | — |
 
 ```c
 u32 h264bsdDecodeExpGolombMapped ( strmData_t * pStrmData , u32 * value , u32 isIntra )
@@ -1136,10 +1138,10 @@ pStrmData pointer на structure данных stream. isIntra flag, указыв
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1186):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeExpGolombMapped(pStrmData := input_pStrmData; value := input_value; isIntra := input_isIntra)
+video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1152,10 +1154,10 @@ video\h264bsd\h264bsdDecodeExpGolombMapped(pStrmData := input_pStrmData; value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `value` | `i32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `value` | `@c.i32` | — |
 
 ```c
 u32 h264bsdDecodeExpGolombSigned ( strmData_t * pStrmData , i32 * value )
@@ -1182,10 +1184,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeExpGolombSigned`](../video.lm2#L882):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeExpGolombSigned(pStrmData := input_pStrmData; value := input_value)
+video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1198,11 +1200,11 @@ video\h264bsd\h264bsdDecodeExpGolombSigned(pStrmData := input_pStrmData; value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `value` | `u32 *` | Параметр исходного C-объявления. |
-| `greaterThanOne` | `u32` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `value` | `@c.u32` | — |
+| `greaterThanOne` | `c.u32` | — |
 
 ```c
 u32 h264bsdDecodeExpGolombTruncated ( strmData_t * pStrmData , u32 * value , u32 greaterThanOne )
@@ -1231,10 +1233,10 @@ Outputs:
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1170):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeExpGolombTruncated(pStrmData := input_pStrmData; value := input_value; greaterThanOne := input_greaterThanOne)
+video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1247,10 +1249,10 @@ video\h264bsd\h264bsdDecodeExpGolombTruncated(pStrmData := input_pStrmData; valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `value` | `u32 *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `value` | `@c.u32` | — |
 
 ```c
 u32 h264bsdDecodeExpGolombUnsigned ( strmData_t * pStrmData , u32 * value )
@@ -1280,10 +1282,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1153):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeExpGolombUnsigned(pStrmData := input_pStrmData; value := input_value)
+video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1296,16 +1298,16 @@ video\h264bsd\h264bsdDecodeExpGolombUnsigned(pStrmData := input_pStrmData; value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `pMbLayer` | `macroblockLayer_t *` | Параметр исходного C-объявления. |
-| `currImage` | `image_t *` | Параметр исходного C-объявления. |
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
-| `qpY` | `i32 *` | Параметр исходного C-объявления. |
-| `mbNum` | `u32` | Параметр исходного C-объявления. |
-| `constrainedIntraPredFlag` | `u32` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
+| `pMb` | `@c.mbStorage_t` | — |
+| `pMbLayer` | `@c.macroblockLayer_t` | — |
+| `currImage` | `@c.image_t` | — |
+| `dpb` | `@c.dpbStorage_t` | — |
+| `qpY` | `@c.i32` | — |
+| `mbNum` | `c.u32` | — |
+| `constrainedIntraPredFlag` | `c.u32` | — |
+| `data` | `@c.u8` | — |
 
 ```c
 u32 h264bsdDecodeMacroblock ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , image_t * currImage , dpbStorage_t * dpb , i32 * qpY , u32 mbNum , u32 constrainedIntraPredFlag , u8 * data )
@@ -1329,10 +1331,10 @@ structure pMb обновляется текущим макроблоком. Де
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeMacroblock`](../video.lm2#L505):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeMacroblock(pMb := input_pMb; pMbLayer := input_pMbLayer; currImage := input_currImage; dpb := input_dpb; qpY := input_qpY; mbNum := input_mbNum; constrainedIntraPredFlag := input_constrainedIntraPredFlag; data := input_data)
+video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1345,13 +1347,13 @@ video\h264bsd\h264bsdDecodeMacroblock(pMb := input_pMb; pMbLayer := input_pMbLay
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pMbLayer` | `macroblockLayer_t *` | Параметр исходного C-объявления. |
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `sliceType` | `u32` | Параметр исходного C-объявления. |
-| `numRefIdxActive` | `u32` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pMbLayer` | `@c.macroblockLayer_t` | — |
+| `pMb` | `@c.mbStorage_t` | — |
+| `sliceType` | `c.u32` | — |
+| `numRefIdxActive` | `c.u32` | — |
 
 ```c
 u32 h264bsdDecodeMacroblockLayer ( strmData_t * pStrmData , macroblockLayer_t * pMbLayer , mbStorage_t * pMb , u32 sliceType , u32 numRefIdxActive )
@@ -1374,10 +1376,10 @@ pMbLayer хранит данные макроблока, проанализир�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeMacroblockLayer`](../video.lm2#L923):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeMacroblockLayer(pStrmData := input_pStrmData; pMbLayer := input_pMbLayer; pMb := input_pMb; sliceType := input_sliceType; numRefIdxActive := input_numRefIdxActive)
+video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1390,10 +1392,10 @@ video\h264bsd\h264bsdDecodeMacroblockLayer(pStrmData := input_pStrmData; pMbLaye
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pNalUnit` | `nalUnit_t *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pNalUnit` | `@c.nalUnit_t` | — |
 
 ```c
 u32 h264bsdDecodeNalUnit ( strmData_t * pStrmData , nalUnit_t * pNalUnit )
@@ -1416,10 +1418,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeNalUnit`](../video.lm2#L938):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeNalUnit(pStrmData := input_pStrmData; pNalUnit := input_pNalUnit)
+video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1432,12 +1434,12 @@ video\h264bsd\h264bsdDecodeNalUnit(pStrmData := input_pStrmData; pNalUnit := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `poc` | `pocStorage_t *` | Параметр исходного C-объявления. |
-| `sps` | `seqParamSet_t *` | Параметр исходного C-объявления. |
-| `sliceHeader` | `sliceHeader_t *` | Параметр исходного C-объявления. |
-| `pNalUnit` | `nalUnit_t *` | Параметр исходного C-объявления. |
+| `poc` | `@c.pocStorage_t` | — |
+| `sps` | `@c.seqParamSet_t` | — |
+| `sliceHeader` | `@c.sliceHeader_t` | — |
+| `pNalUnit` | `@c.nalUnit_t` | — |
 
 ```c
 i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceHeader_t * sliceHeader , nalUnit_t * pNalUnit )
@@ -1462,10 +1464,10 @@ pointer poc на предыдущие результаты pointer sps на на
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodePicOrderCnt`](../video.lm2#L588):**
 
 ```lm2
-video\h264bsd\h264bsdDecodePicOrderCnt(poc := input_poc; sps := input_sps; sliceHeader := input_sliceHeader; pNalUnit := input_pNalUnit)
+video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1478,10 +1480,10 @@ video\h264bsd\h264bsdDecodePicOrderCnt(poc := input_poc; sps := input_sps; slice
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pPicParamSet` | `picParamSet_t *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pPicParamSet` | `@c.picParamSet_t` | — |
 
 ```c
 u32 h264bsdDecodePicParamSet ( strmData_t * pStrmData , picParamSet_t * pPicParamSet )
@@ -1511,10 +1513,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodePicParamSet`](../video.lm2#L972):**
 
 ```lm2
-video\h264bsd\h264bsdDecodePicParamSet(pStrmData := input_pStrmData; pPicParamSet := input_pPicParamSet)
+video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1527,12 +1529,12 @@ video\h264bsd\h264bsdDecodePicParamSet(pStrmData := input_pStrmData; pPicParamSe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `coeffLevel` | `i32 *` | Параметр исходного C-объявления. |
-| `nc` | `i32` | Параметр исходного C-объявления. |
-| `maxNumCoeff` | `u32` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `coeffLevel` | `@c.i32` | — |
+| `nc` | `c.i32` | — |
+| `maxNumCoeff` | `c.u32` | — |
 
 ```c
 u32 h264bsdDecodeResidualBlockCavlc ( strmData_t * pStrmData , i32 * coeffLevel , i32 nc , u32 maxNumCoeff )
@@ -1556,10 +1558,10 @@ HANTRO_NOK            end stream или ошибкой в stream)
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L902):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeResidualBlockCavlc(pStrmData := input_pStrmData; coeffLevel := input_coeffLevel; nc := input_nc; maxNumCoeff := input_maxNumCoeff)
+video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1572,12 +1574,12 @@ video\h264bsd\h264bsdDecodeResidualBlockCavlc(pStrmData := input_pStrmData; coef
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `seqParamSet_t *` | Параметр исходного C-объявления. |
-| `pSeiMessage` | `seiMessage_t *` | Параметр исходного C-объявления. |
-| `numSliceGroups` | `u32` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `pSeiMessage` | `@c.seiMessage_t` | — |
+| `numSliceGroups` | `c.u32` | — |
 
 ```c
 u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , seiMessage_t * pSeiMessage , u32 numSliceGroups )
@@ -1598,10 +1600,10 @@ function: h264bsdDecodeSeiMessage
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeSeiMessage`](../video.lm2#L1084):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSeiMessage(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pSeiMessage := input_pSeiMessage; numSliceGroups := input_numSliceGroups)
+video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1614,10 +1616,10 @@ video\h264bsd\h264bsdDecodeSeiMessage(pStrmData := input_pStrmData; pSeqParamSet
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `seqParamSet_t *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pSeqParamSet` | `@c.seqParamSet_t` | — |
 
 ```c
 u32 h264bsdDecodeSeqParamSet ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet )
@@ -1642,10 +1644,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeSeqParamSet`](../video.lm2#L987):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSeqParamSet(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet)
+video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1658,12 +1660,12 @@ video\h264bsd\h264bsdDecodeSeqParamSet(pStrmData := input_pStrmData; pSeqParamSe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `currImage` | `image_t *` | Параметр исходного C-объявления. |
-| `pSliceHeader` | `sliceHeader_t *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pStorage` | `@c.storage_t` | — |
+| `currImage` | `@c.image_t` | — |
+| `pSliceHeader` | `@c.sliceHeader_t` | — |
 
 ```c
 u32 h264bsdDecodeSliceData ( strmData_t * pStrmData , storage_t * pStorage , image_t * currImage , sliceHeader_t * pSliceHeader )
@@ -1688,10 +1690,10 @@ currImage Обработанные макроблоки записываются
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeSliceData`](../video.lm2#L1124):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSliceData(pStrmData := input_pStrmData; pStorage := input_pStorage; currImage := input_currImage; pSliceHeader := input_pSliceHeader)
+video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1704,13 +1706,13 @@ video\h264bsd\h264bsdDecodeSliceData(pStrmData := input_pStrmData; pStorage := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `u32 *` | Параметр исходного C-объявления. |
-| `pps` | `picParamSet_t *` | Параметр исходного C-объявления. |
-| `sliceGroupChangeCycle` | `u32` | Параметр исходного C-объявления. |
-| `picWidth` | `u32` | Параметр исходного C-объявления. |
-| `picHeight` | `u32` | Параметр исходного C-объявления. |
+| `map` | `@c.u32` | — |
+| `pps` | `@c.picParamSet_t` | — |
+| `sliceGroupChangeCycle` | `c.u32` | — |
+| `picWidth` | `c.u32` | — |
+| `picHeight` | `c.u32` | — |
 
 ```c
 void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGroupChangeCycle , u32 picWidth , u32 picHeight )
@@ -1734,10 +1736,10 @@ picWidth                 ширина изображения в макробло
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1256):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSliceGroupMap(map := input_map; pps := input_pps; sliceGroupChangeCycle := input_sliceGroupChangeCycle; picWidth := input_picWidth; picHeight := input_picHeight)
+video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1750,13 +1752,13 @@ video\h264bsd\h264bsdDecodeSliceGroupMap(map := input_map; pps := input_pps; sli
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pSliceHeader` | `sliceHeader_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `seqParamSet_t *` | Параметр исходного C-объявления. |
-| `pPicParamSet` | `picParamSet_t *` | Параметр исходного C-объявления. |
-| `pNalUnit` | `nalUnit_t *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pSliceHeader` | `@c.sliceHeader_t` | — |
+| `pSeqParamSet` | `@c.seqParamSet_t` | — |
+| `pPicParamSet` | `@c.picParamSet_t` | — |
+| `pNalUnit` | `@c.nalUnit_t` | — |
 
 ```c
 u32 h264bsdDecodeSliceHeader ( strmData_t * pStrmData , sliceHeader_t * pSliceHeader , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnit_t * pNalUnit )
@@ -1779,10 +1781,10 @@ pStrmData pointer на structure данных stream pSeqParamSet pointer на �
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeSliceHeader`](../video.lm2#L1105):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSliceHeader(pStrmData := input_pStrmData; pSliceHeader := input_pSliceHeader; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; pNalUnit := input_pNalUnit)
+video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1795,10 +1797,10 @@ video\h264bsd\h264bsdDecodeSliceHeader(pStrmData := input_pStrmData; pSliceHeade
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `pVuiParameters` | `vuiParameters_t *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `pVuiParameters` | `@c.vuiParameters_t` | — |
 
 ```c
 u32 h264bsdDecodeVuiParameters ( strmData_t * pStrmData , vuiParameters_t * pVuiParameters )
@@ -1821,10 +1823,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDecodeVuiParameters`](../video.lm2#L1201):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeVuiParameters(pStrmData := input_pStrmData; pVuiParameters := input_pVuiParameters)
+video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1837,9 +1839,9 @@ video\h264bsd\h264bsdDecodeVuiParameters(pStrmData := input_pStrmData; pVuiParam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
 
 ```c
 dpbOutPicture_t * h264bsdDpbOutputPicture ( dpbStorage_t * dpb )
@@ -1856,10 +1858,10 @@ function получения изображения следующего поря
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdDpbOutputPicture`](../video.lm2#L1584):**
 
 ```lm2
-video\h264bsd\h264bsdDpbOutputPicture(dpb := input_dpb)
+video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1872,12 +1874,12 @@ video\h264bsd\h264bsdDpbOutputPicture(dpb := input_dpb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pByteStream` | `u8 *` | Параметр исходного C-объявления. |
-| `len` | `u32` | Параметр исходного C-объявления. |
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `readBytes` | `u32 *` | Параметр исходного C-объявления. |
+| `pByteStream` | `@c.u8` | — |
+| `len` | `c.u32` | — |
+| `pStrmData` | `@c.strmData_t` | — |
+| `readBytes` | `@c.u32` | — |
 
 ```c
 u32 h264bsdExtractNalUnit ( u8 * pByteStream , u32 len , strmData_t * pStrmData , u32 * readBytes )
@@ -1902,10 +1904,10 @@ pByteStream pointer на buffer stream byte. Длина buffer stream (в byte).
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdExtractNalUnit`](../video.lm2#L1275):**
 
 ```lm2
-video\h264bsd\h264bsdExtractNalUnit(pByteStream := input_pByteStream; len := input_len; pStrmData := input_pStrmData; readBytes := input_readBytes)
+video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1918,17 +1920,17 @@ video\h264bsd\h264bsdExtractNalUnit(pByteStream := input_pByteStream; len := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `fill` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `blockWidth` | `u32` | Параметр исходного C-объявления. |
-| `blockHeight` | `u32` | Параметр исходного C-объявления. |
-| `fillScanLength` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `fill` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `blockWidth` | `c.u32` | — |
+| `blockHeight` | `c.u32` | — |
+| `fillScanLength` | `c.u32` | — |
 
 ```c
 void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32 height , u32 blockWidth , u32 blockHeight , u32 fillScanLength )
@@ -1949,10 +1951,10 @@ ref pointer на опорный frame x0 координата x для блок�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdFillBlock`](../video.lm2#L1445):**
 
 ```lm2
-video\h264bsd\h264bsdFillBlock(ref := input_ref; fill := input_fill; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; blockWidth := input_blockWidth; blockHeight := input_blockHeight; fillScanLength := input_fillScanLength)
+video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,13 +1967,13 @@ video\h264bsd\h264bsdFillBlock(ref := input_ref; fill := input_fill; x0 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `fill` | `u8 *` | Параметр исходного C-объявления. |
-| `left` | `i32` | Параметр исходного C-объявления. |
-| `center` | `i32` | Параметр исходного C-объявления. |
-| `right` | `i32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `fill` | `@c.u8` | — |
+| `left` | `c.i32` | — |
+| `center` | `c.i32` | — |
+| `right` | `c.i32` | — |
 
 ```c
 void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right )
@@ -1992,10 +1994,10 @@ pointer заполнения, где хранятся образцы
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdFillRow7`](../video.lm2#L1319):**
 
 ```lm2
-video\h264bsd\h264bsdFillRow7(ref := input_ref; fill := input_fill; left := input_left; center := input_center; right := input_right)
+video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2008,10 +2010,10 @@ video\h264bsd\h264bsdFillRow7(ref := input_ref; fill := input_fill; left := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `image_t *` | Параметр исходного C-объявления. |
-| `mb` | `mbStorage_t *` | Параметр исходного C-объявления. |
+| `image` | `@c.image_t` | — |
+| `mb` | `@c.mbStorage_t` | — |
 
 ```c
 void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
@@ -2019,10 +2021,10 @@ void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdFilterPicture`](../video.lm2#L361):**
 
 ```lm2
-video\h264bsd\h264bsdFilterPicture(image := input_image; mb := input_mb)
+video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2037,10 +2039,10 @@ video\h264bsd\h264bsdFilterPicture(image := input_image; mb := input_mb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `numBits` | `u32` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `numBits` | `c.u32` | — |
 
 ```c
 u32 h264bsdFlushBits ( strmData_t * pStrmData , u32 numBits )
@@ -2063,10 +2065,10 @@ pStrmData pointer на structure данных stream numBits количеств�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdFlushBits`](../video.lm2#L822):**
 
 ```lm2
-video\h264bsd\h264bsdFlushBits(pStrmData := input_pStrmData; numBits := input_numBits)
+video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2079,9 +2081,9 @@ video\h264bsd\h264bsdFlushBits(pStrmData := input_pStrmData; numBits := input_nu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 void h264bsdFlushBuffer ( storage_t * pStorage )
@@ -2101,10 +2103,10 @@ pStorage pointer на structure данных storage
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdFlushBuffer`](../video.lm2#L1726):**
 
 ```lm2
-video\h264bsd\h264bsdFlushBuffer(pStorage := input_pStorage)
+video\h264bsd\h264bsdFlushBuffer(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2117,9 +2119,9 @@ video\h264bsd\h264bsdFlushBuffer(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
 
 ```c
 void h264bsdFlushDpb ( dpbStorage_t * dpb )
@@ -2136,10 +2138,10 @@ function для очистки DPB. function помещает все изобр�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdFlushDpb`](../video.lm2#L1605):**
 
 ```lm2
-video\h264bsd\h264bsdFlushDpb(dpb := input_dpb)
+video\h264bsd\h264bsdFlushDpb(input_dpb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2152,9 +2154,9 @@ video\h264bsd\h264bsdFlushDpb(dpb := input_dpb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 void h264bsdFree ( storage_t * pStorage )
@@ -2177,10 +2179,10 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdFree`](../video.lm2#L1733):**
 
 ```lm2
-video\h264bsd\h264bsdFree(pStorage := input_pStorage)
+video\h264bsd\h264bsdFree(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2193,9 +2195,9 @@ video\h264bsd\h264bsdFree(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
 
 ```c
 void h264bsdFreeDpb ( dpbStorage_t * dpb )
@@ -2212,10 +2214,10 @@ function освобождения памяти, зарезервированно
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdFreeDpb`](../video.lm2#L1611):**
 
 ```lm2
-video\h264bsd\h264bsdFreeDpb(dpb := input_dpb)
+video\h264bsd\h264bsdFreeDpb(input_dpb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2228,10 +2230,10 @@ video\h264bsd\h264bsdFreeDpb(dpb := input_dpb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
-| `numBits` | `u32` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
+| `numBits` | `c.u32` | — |
 
 ```c
 u32 h264bsdGetBits ( strmData_t * pStrmData , u32 numBits )
@@ -2254,10 +2256,10 @@ pStrmData pointer на structure потоковых данных numBits кол�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdGetBits`](../video.lm2#L831):**
 
 ```lm2
-video\h264bsd\h264bsdGetBits(pStrmData := input_pStrmData; numBits := input_numBits)
+video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2270,10 +2272,10 @@ video\h264bsd\h264bsdGetBits(pStrmData := input_pStrmData; numBits := input_numB
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `neighbour` | `neighbourMb_e` | Параметр исходного C-объявления. |
+| `pMb` | `@c.mbStorage_t` | — |
+| `neighbour` | `c.neighbourMb_e` | — |
 
 ```c
 mbStorage_t * h264bsdGetNeighbourMb ( mbStorage_t * pMb , neighbourMb_e neighbour )
@@ -2296,10 +2298,10 @@ pMb pointer на structure макроблока макроблока, сосед
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdGetNeighbourMb`](../video.lm2#L417):**
 
 ```lm2
-video\h264bsd\h264bsdGetNeighbourMb(pMb := input_pMb; neighbour := input_neighbour)
+video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2312,12 +2314,12 @@ video\h264bsd\h264bsdGetNeighbourMb(pMb := input_pMb; neighbour := input_neighbo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `image_t *` | Параметр исходного C-объявления. |
-| `above` | `u8 *` | Параметр исходного C-объявления. |
-| `left` | `u8 *` | Параметр исходного C-объявления. |
-| `mbNum` | `u32` | Параметр исходного C-объявления. |
+| `image` | `@c.image_t` | — |
+| `above` | `@c.u8` | — |
+| `left` | `@c.u8` | — |
+| `mbNum` | `c.u32` | — |
 
 ```c
 void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mbNum )
@@ -2334,10 +2336,10 @@ function: h264bsdGetNeighbourPels
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdGetNeighbourPels`](../video.lm2#L390):**
 
 ```lm2
-video\h264bsd\h264bsdGetNeighbourPels(image := input_image; above := input_above; left := input_left; mbNum := input_mbNum)
+video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2350,10 +2352,10 @@ video\h264bsd\h264bsdGetNeighbourPels(image := input_image; above := input_above
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
-| `index` | `u32` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
+| `index` | `c.u32` | — |
 
 ```c
 u8 * h264bsdGetRefPicData ( dpbStorage_t * dpb , u32 index )
@@ -2370,10 +2372,10 @@ function для получения данных опорного изображ�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdGetRefPicData`](../video.lm2#L180):**
 
 ```lm2
-video\h264bsd\h264bsdGetRefPicData(dpb := input_dpb; index := input_index)
+video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2386,10 +2388,10 @@ video\h264bsd\h264bsdGetRefPicData(dpb := input_dpb; index := input_index)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `noOutputReordering` | `u32` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `noOutputReordering` | `c.u32` | — |
 
 ```c
 u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )
@@ -2412,10 +2414,10 @@ pStorage pointer на инициализированную structure хране�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInit`](../video.lm2#L614):**
 
 ```lm2
-video\h264bsd\h264bsdInit(pStorage := input_pStorage; noOutputReordering := input_noOutputReordering)
+video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2428,14 +2430,14 @@ video\h264bsd\h264bsdInit(pStorage := input_pStorage; noOutputReordering := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
-| `picSizeInMbs` | `u32` | Параметр исходного C-объявления. |
-| `dpbSize` | `u32` | Параметр исходного C-объявления. |
-| `numRefFrames` | `u32` | Параметр исходного C-объявления. |
-| `maxFrameNum` | `u32` | Параметр исходного C-объявления. |
-| `noReordering` | `u32` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
+| `picSizeInMbs` | `c.u32` | — |
+| `dpbSize` | `c.u32` | — |
+| `numRefFrames` | `c.u32` | — |
+| `maxFrameNum` | `c.u32` | — |
+| `noReordering` | `c.u32` | — |
 
 ```c
 u32 h264bsdInitDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
@@ -2460,10 +2462,10 @@ pointer dpb на storage данных dpb
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInitDpb`](../video.lm2#L223):**
 
 ```lm2
-video\h264bsd\h264bsdInitDpb(dpb := input_dpb; picSizeInMbs := input_picSizeInMbs; dpbSize := input_dpbSize; numRefFrames := input_numRefFrames; maxFrameNum := input_maxFrameNum; noReordering := input_noReordering)
+video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2476,11 +2478,11 @@ video\h264bsd\h264bsdInitDpb(dpb := input_dpb; picSizeInMbs := input_picSizeInMb
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMbStorage` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `picWidth` | `u32` | Параметр исходного C-объявления. |
-| `picSizeInMbs` | `u32` | Параметр исходного C-объявления. |
+| `pMbStorage` | `@c.mbStorage_t` | — |
+| `picWidth` | `c.u32` | — |
+| `picSizeInMbs` | `c.u32` | — |
 
 ```c
 void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 picSizeInMbs )
@@ -2504,10 +2506,10 @@ picWidth ширина картинки в макроблоках picSizeInMbs у
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInitMbNeighbours`](../video.lm2#L432):**
 
 ```lm2
-video\h264bsd\h264bsdInitMbNeighbours(pMbStorage := input_pMbStorage; picWidth := input_picWidth; picSizeInMbs := input_picSizeInMbs)
+video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2520,9 +2522,9 @@ video\h264bsd\h264bsdInitMbNeighbours(pMbStorage := input_pMbStorage; picWidth :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
 
 ```c
 void h264bsdInitRefPicList ( dpbStorage_t * dpb )
@@ -2546,10 +2548,10 @@ field dpb 'list' инициализировано
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInitRefPicList`](../video.lm2#L1618):**
 
 ```lm2
-video\h264bsd\h264bsdInitRefPicList(dpb := input_dpb)
+video\h264bsd\h264bsdInitRefPicList(input_dpb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2562,9 +2564,9 @@ video\h264bsd\h264bsdInitRefPicList(dpb := input_dpb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 void h264bsdInitStorage ( storage_t * pStorage )
@@ -2586,10 +2588,10 @@ void h264bsdInitStorage ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInitStorage`](../video.lm2#L1740):**
 
 ```lm2
-video\h264bsd\h264bsdInitStorage(pStorage := input_pStorage)
+video\h264bsd\h264bsdInitStorage(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2602,14 +2604,14 @@ video\h264bsd\h264bsdInitStorage(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `pMbLayer` | `macroblockLayer_t *` | Параметр исходного C-объявления. |
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
-| `mbNum` | `u32` | Параметр исходного C-объявления. |
-| `image` | `image_t *` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
+| `pMb` | `@c.mbStorage_t` | — |
+| `pMbLayer` | `@c.macroblockLayer_t` | — |
+| `dpb` | `@c.dpbStorage_t` | — |
+| `mbNum` | `c.u32` | — |
+| `image` | `@c.image_t` | — |
+| `data` | `@c.u8` | — |
 
 ```c
 u32 h264bsdInterPrediction ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , dpbStorage_t * dpb , u32 mbNum , image_t * image , u8 * data )
@@ -2633,10 +2635,10 @@ structure pMb обновляется текущим макроблоком. curr
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterPrediction`](../video.lm2#L455):**
 
 ```lm2
-video\h264bsd\h264bsdInterPrediction(pMb := input_pMb; pMbLayer := input_pMbLayer; dpb := input_dpb; mbNum := input_mbNum; image := input_image; data := input_data)
+video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2649,17 +2651,17 @@ video\h264bsd\h264bsdInterPrediction(pMb := input_pMb; pMbLayer := input_pMbLaye
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pRef` | `u8 *` | Параметр исходного C-объявления. |
-| `predPartChroma` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `xFrac` | `u32` | Параметр исходного C-объявления. |
-| `chromaPartWidth` | `u32` | Параметр исходного C-объявления. |
-| `chromaPartHeight` | `u32` | Параметр исходного C-объявления. |
+| `pRef` | `@c.u8` | — |
+| `predPartChroma` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `xFrac` | `c.u32` | — |
+| `chromaPartWidth` | `c.u32` | — |
+| `chromaPartHeight` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -2681,10 +2683,10 @@ predPartChroma pointer, куда записывается предсказанн
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateChromaHor`](../video.lm2#L1395):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateChromaHor(pRef := input_pRef; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; xFrac := input_xFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2697,18 +2699,18 @@ video\h264bsd\h264bsdInterpolateChromaHor(pRef := input_pRef; predPartChroma := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `predPartChroma` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `xFrac` | `u32` | Параметр исходного C-объявления. |
-| `yFrac` | `u32` | Параметр исходного C-объявления. |
-| `chromaPartWidth` | `u32` | Параметр исходного C-объявления. |
-| `chromaPartHeight` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `predPartChroma` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `xFrac` | `c.u32` | — |
+| `yFrac` | `c.u32` | — |
+| `chromaPartWidth` | `c.u32` | — |
+| `chromaPartHeight` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -2725,10 +2727,10 @@ function: h264bsdInterpolateChromaHorVer
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1571):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateChromaHorVer(ref := input_ref; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; xFrac := input_xFrac; yFrac := input_yFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2741,17 +2743,17 @@ video\h264bsd\h264bsdInterpolateChromaHorVer(ref := input_ref; predPartChroma :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pRef` | `u8 *` | Параметр исходного C-объявления. |
-| `predPartChroma` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `yFrac` | `u32` | Параметр исходного C-объявления. |
-| `chromaPartWidth` | `u32` | Параметр исходного C-объявления. |
-| `chromaPartHeight` | `u32` | Параметр исходного C-объявления. |
+| `pRef` | `@c.u8` | — |
+| `predPartChroma` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `yFrac` | `c.u32` | — |
+| `chromaPartWidth` | `c.u32` | — |
+| `chromaPartHeight` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
@@ -2769,10 +2771,10 @@ function: h264bsdInterpolateChromaVer
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateChromaVer`](../video.lm2#L1420):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateChromaVer(pRef := input_pRef; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; yFrac := input_yFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2785,16 +2787,16 @@ video\h264bsd\h264bsdInterpolateChromaVer(pRef := input_pRef; predPartChroma := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `mb` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `mb` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -2811,10 +2813,10 @@ function для выполнения горизонтальной интерпо
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateHorHalf`](../video.lm2#L1343):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateHorHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2827,17 +2829,17 @@ video\h264bsd\h264bsdInterpolateHorHalf(ref := input_ref; mb := input_mb; x0 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `mb` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
-| `horOffset` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `mb` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
+| `horOffset` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )
@@ -2845,10 +2847,10 @@ void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateHorQuarter`](../video.lm2#L1469):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateHorQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horOffset := input_horOffset)
+video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2863,17 +2865,17 @@ video\h264bsd\h264bsdInterpolateHorQuarter(ref := input_ref; mb := input_mb; x0 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `mb` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
-| `horVerOffset` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `mb` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
+| `horVerOffset` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horVerOffset )
@@ -2881,10 +2883,10 @@ void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1506):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateHorVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horVerOffset := input_horVerOffset)
+video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2899,16 +2901,16 @@ video\h264bsd\h264bsdInterpolateHorVerQuarter(ref := input_ref; mb := input_mb; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `mb` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `mb` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -2926,10 +2928,10 @@ function для выполнения горизонтальной и верти�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateMidHalf`](../video.lm2#L1356):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateMidHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2942,17 +2944,17 @@ video\h264bsd\h264bsdInterpolateMidHalf(ref := input_ref; mb := input_mb; x0 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `mb` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
-| `horOffset` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `mb` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
+| `horOffset` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 horOffset )
@@ -2960,10 +2962,10 @@ void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1482):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateMidHorQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horOffset := input_horOffset)
+video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2978,17 +2980,17 @@ video\h264bsd\h264bsdInterpolateMidHorQuarter(ref := input_ref; mb := input_mb; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `mb` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
-| `verOffset` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `mb` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
+| `verOffset` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )
@@ -2996,10 +2998,10 @@ void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1530):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateMidVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; verOffset := input_verOffset)
+video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3014,16 +3016,16 @@ video\h264bsd\h264bsdInterpolateMidVerQuarter(ref := input_ref; mb := input_mb; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `mb` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `mb` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
@@ -3040,10 +3042,10 @@ function для выполнения вертикальной интерполя
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateVerHalf`](../video.lm2#L1369):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateVerHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3056,17 +3058,17 @@ video\h264bsd\h264bsdInterpolateVerHalf(ref := input_ref; mb := input_mb; x0 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ref` | `u8 *` | Параметр исходного C-объявления. |
-| `mb` | `u8 *` | Параметр исходного C-объявления. |
-| `x0` | `i32` | Параметр исходного C-объявления. |
-| `y0` | `i32` | Параметр исходного C-объявления. |
-| `width` | `u32` | Параметр исходного C-объявления. |
-| `height` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
-| `verOffset` | `u32` | Параметр исходного C-объявления. |
+| `ref` | `@c.u8` | — |
+| `mb` | `@c.u8` | — |
+| `x0` | `c.i32` | — |
+| `y0` | `c.i32` | — |
+| `width` | `c.u32` | — |
+| `height` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
+| `verOffset` | `c.u32` | — |
 
 ```c
 void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight , u32 verOffset )
@@ -3074,10 +3076,10 @@ void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdInterpolateVerQuarter`](../video.lm2#L1543):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; verOffset := input_verOffset)
+video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3092,14 +3094,14 @@ video\h264bsd\h264bsdInterpolateVerQuarter(ref := input_ref; mb := input_mb; x0 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
-| `residual` | `i32 [ ] [ 16 ]` | Параметр исходного C-объявления. |
-| `above` | `u8 *` | Параметр исходного C-объявления. |
-| `left` | `u8 *` | Параметр исходного C-объявления. |
-| `constrainedIntraPred` | `u32` | Параметр исходного C-объявления. |
+| `pMb` | `@c.mbStorage_t` | — |
+| `data` | `@c.u8` | — |
+| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
+| `above` | `@c.u8` | — |
+| `left` | `@c.u8` | — |
+| `constrainedIntraPred` | `c.u32` | — |
 
 ```c
 u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 constrainedIntraPred )
@@ -3116,10 +3118,10 @@ function: Intra16x16Prediction
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdIntra16x16Prediction`](../video.lm2#L549):**
 
 ```lm2
-video\h264bsd\h264bsdIntra16x16Prediction(pMb := input_pMb; data := input_data; residual := input_residual; above := input_above; left := input_left; constrainedIntraPred := input_constrainedIntraPred)
+video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3132,14 +3134,14 @@ video\h264bsd\h264bsdIntra16x16Prediction(pMb := input_pMb; data := input_data; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
-| `mbLayer` | `macroblockLayer_t *` | Параметр исходного C-объявления. |
-| `above` | `u8 *` | Параметр исходного C-объявления. |
-| `left` | `u8 *` | Параметр исходного C-объявления. |
-| `constrainedIntraPred` | `u32` | Параметр исходного C-объявления. |
+| `pMb` | `@c.mbStorage_t` | — |
+| `data` | `@c.u8` | — |
+| `mbLayer` | `@c.macroblockLayer_t` | — |
+| `above` | `@c.u8` | — |
+| `left` | `@c.u8` | — |
+| `constrainedIntraPred` | `c.u32` | — |
 
 ```c
 u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_t * mbLayer , u8 * above , u8 * left , u32 constrainedIntraPred )
@@ -3156,10 +3158,10 @@ function: Intra4x4Prediction
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdIntra4x4Prediction`](../video.lm2#L570):**
 
 ```lm2
-video\h264bsd\h264bsdIntra4x4Prediction(pMb := input_pMb; data := input_data; mbLayer := input_mbLayer; above := input_above; left := input_left; constrainedIntraPred := input_constrainedIntraPred)
+video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3172,15 +3174,15 @@ video\h264bsd\h264bsdIntra4x4Prediction(pMb := input_pMb; data := input_data; mb
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
-| `residual` | `i32 [ ] [ 16 ]` | Параметр исходного C-объявления. |
-| `above` | `u8 *` | Параметр исходного C-объявления. |
-| `left` | `u8 *` | Параметр исходного C-объявления. |
-| `predMode` | `u32` | Параметр исходного C-объявления. |
-| `constrainedIntraPred` | `u32` | Параметр исходного C-объявления. |
+| `pMb` | `@c.mbStorage_t` | — |
+| `data` | `@c.u8` | — |
+| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
+| `above` | `@c.u8` | — |
+| `left` | `@c.u8` | — |
+| `predMode` | `c.u32` | — |
+| `constrainedIntraPred` | `c.u32` | — |
 
 ```c
 u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 predMode , u32 constrainedIntraPred )
@@ -3197,10 +3199,10 @@ function: IntraChromaPrediction
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdIntraChromaPrediction`](../video.lm2#L528):**
 
 ```lm2
-video\h264bsd\h264bsdIntraChromaPrediction(pMb := input_pMb; data := input_data; residual := input_residual; above := input_above; left := input_left; predMode := input_predMode; constrainedIntraPred := input_constrainedIntraPred)
+video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3213,14 +3215,14 @@ video\h264bsd\h264bsdIntraChromaPrediction(pMb := input_pMb; data := input_data;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `mbLayer` | `macroblockLayer_t *` | Параметр исходного C-объявления. |
-| `image` | `image_t *` | Параметр исходного C-объявления. |
-| `mbNum` | `u32` | Параметр исходного C-объявления. |
-| `constrainedIntraPred` | `u32` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
+| `pMb` | `@c.mbStorage_t` | — |
+| `mbLayer` | `@c.macroblockLayer_t` | — |
+| `image` | `@c.image_t` | — |
+| `mbNum` | `c.u32` | — |
+| `constrainedIntraPred` | `c.u32` | — |
+| `data` | `@c.u8` | — |
 
 ```c
 u32 h264bsdIntraPrediction ( mbStorage_t * pMb , macroblockLayer_t * mbLayer , image_t * image , u32 mbNum , u32 constrainedIntraPred , u8 * data )
@@ -3243,10 +3245,10 @@ structure pMb обновляется с использованием текущ�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdIntraPrediction`](../video.lm2#L478):**
 
 ```lm2
-video\h264bsd\h264bsdIntraPrediction(pMb := input_pMb; mbLayer := input_mbLayer; image := input_image; mbNum := input_mbNum; constrainedIntraPred := input_constrainedIntraPred; data := input_data)
+video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3259,9 +3261,9 @@ video\h264bsd\h264bsdIntraPrediction(pMb := input_pMb; mbLayer := input_mbLayer;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `strmData_t *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.strmData_t` | — |
 
 ```c
 u32 h264bsdIsByteAligned ( strmData_t * )
@@ -3284,10 +3286,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdIsByteAligned`](../video.lm2#L1767):**
 
 ```lm2
-video\h264bsd\h264bsdIsByteAligned(arg1 := input_arg1)
+video\h264bsd\h264bsdIsByteAligned(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3300,9 +3302,9 @@ video\h264bsd\h264bsdIsByteAligned(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdIsEndOfPicture ( storage_t * pStorage )
@@ -3327,10 +3329,10 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdIsEndOfPicture`](../video.lm2#L1667):**
 
 ```lm2
-video\h264bsd\h264bsdIsEndOfPicture(pStorage := input_pStorage)
+video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3343,10 +3345,10 @@ video\h264bsd\h264bsdIsEndOfPicture(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `mbStorage_t *` | Параметр исходного C-объявления. |
-| `pNeighbour` | `mbStorage_t *` | Параметр исходного C-объявления. |
+| `pMb` | `@c.mbStorage_t` | — |
+| `pNeighbour` | `@c.mbStorage_t` | — |
 
 ```c
 u32 h264bsdIsNeighbourAvailable ( mbStorage_t * pMb , mbStorage_t * pNeighbour )
@@ -3369,10 +3371,10 @@ pMb pointer на текущий макроблок pNeighbour pointer на со�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdIsNeighbourAvailable`](../video.lm2#L1633):**
 
 ```lm2
-video\h264bsd\h264bsdIsNeighbourAvailable(pMb := input_pMb; pNeighbour := input_pNeighbour)
+video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3385,9 +3387,9 @@ video\h264bsd\h264bsdIsNeighbourAvailable(pMb := input_pMb; pNeighbour := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdIsStartOfPicture ( storage_t * pStorage )
@@ -3410,10 +3412,10 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdIsStartOfPicture`](../video.lm2#L1675):**
 
 ```lm2
-video\h264bsd\h264bsdIsStartOfPicture(pStorage := input_pStorage)
+video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3426,16 +3428,16 @@ video\h264bsd\h264bsdIsStartOfPicture(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
-| `mark` | `decRefPicMarking_t *` | Параметр исходного C-объявления. |
-| `image` | `image_t *` | Параметр исходного C-объявления. |
-| `frameNum` | `u32` | Параметр исходного C-объявления. |
-| `picOrderCnt` | `i32` | Параметр исходного C-объявления. |
-| `isIdr` | `u32` | Параметр исходного C-объявления. |
-| `picId` | `u32` | Параметр исходного C-объявления. |
-| `numErrMbs` | `u32` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
+| `mark` | `@c.decRefPicMarking_t` | — |
+| `image` | `@c.image_t` | — |
+| `frameNum` | `c.u32` | — |
+| `picOrderCnt` | `c.i32` | — |
+| `isIdr` | `c.u32` | — |
+| `picId` | `c.u32` | — |
+| `numErrMbs` | `c.u32` | — |
 
 ```c
 u32 h264bsdMarkDecRefPic ( dpbStorage_t * dpb , decRefPicMarking_t * mark , image_t * image , u32 frameNum , i32 picOrderCnt , u32 isIdr , u32 picId , u32 numErrMbs )
@@ -3458,10 +3460,10 @@ dpb 'buffer' изменен, возможные выходные frame поме�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdMarkDecRefPic`](../video.lm2#L261):**
 
 ```lm2
-video\h264bsd\h264bsdMarkDecRefPic(dpb := input_dpb; mark := input_mark; image := input_image; frameNum := input_frameNum; picOrderCnt := input_picOrderCnt; isIdr := input_isIdr; picId := input_picId; numErrMbs := input_numErrMbs)
+video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3474,10 +3476,10 @@ video\h264bsd\h264bsdMarkDecRefPic(dpb := input_dpb; mark := input_mark; image :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `firstMbInSlice` | `u32` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `firstMbInSlice` | `c.u32` | — |
 
 ```c
 void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
@@ -3500,10 +3502,10 @@ pStorage        mbStorage  для поврежденных макроблоко�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdMarkSliceCorrupted`](../video.lm2#L601):**
 
 ```lm2
-video\h264bsd\h264bsdMarkSliceCorrupted(pStorage := input_pStorage; firstMbInSlice := input_firstMbInSlice)
+video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3516,9 +3518,9 @@ video\h264bsd\h264bsdMarkSliceCorrupted(pStorage := input_pStorage; firstMbInSli
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdMatrixCoefficients ( storage_t * pStorage )
@@ -3541,10 +3543,10 @@ pStorage pointer на structure хранения
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdMatrixCoefficients`](../video.lm2#L1681):**
 
 ```lm2
-video\h264bsd\h264bsdMatrixCoefficients(pStorage := input_pStorage)
+video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3557,9 +3559,9 @@ video\h264bsd\h264bsdMatrixCoefficients(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbType` | `mbType_e` | Параметр исходного C-объявления. |
+| `mbType` | `c.mbType_e` | — |
 
 ```c
 mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )
@@ -3576,10 +3578,10 @@ function: h264bsdMbPartPredMode
 
 **Native result:** `mbPartPredMode_e`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdMbPartPredMode`](../video.lm2#L40):**
 
 ```lm2
-video\h264bsd\h264bsdMbPartPredMode(mbType := input_mbType)
+video\h264bsd\h264bsdMbPartPredMode(input_mbType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3592,9 +3594,9 @@ video\h264bsd\h264bsdMbPartPredMode(mbType := input_mbType)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strmData` | `strmData_t *` | Параметр исходного C-объявления. |
+| `strmData` | `@c.strmData_t` | — |
 
 ```c
 u32 h264bsdMoreRbspData ( strmData_t * strmData )
@@ -3619,10 +3621,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdMoreRbspData`](../video.lm2#L1790):**
 
 ```lm2
-video\h264bsd\h264bsdMoreRbspData(strmData := input_strmData)
+video\h264bsd\h264bsdMoreRbspData(input_strmData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3635,9 +3637,9 @@ video\h264bsd\h264bsdMoreRbspData(strmData := input_strmData)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockIndex` | `u32` | Параметр исходного C-объявления. |
+| `blockIndex` | `c.u32` | — |
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )
@@ -3659,10 +3661,10 @@ blockIndex указывает блок, соседи которого нужны
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNeighbour4x4BlockA`](../video.lm2#L90):**
 
 ```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockA(blockIndex := input_blockIndex)
+video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3675,9 +3677,9 @@ video\h264bsd\h264bsdNeighbour4x4BlockA(blockIndex := input_blockIndex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockIndex` | `u32` | Параметр исходного C-объявления. |
+| `blockIndex` | `c.u32` | — |
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )
@@ -3699,10 +3701,10 @@ blockIndex указывает блок, соседи которого нужны
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNeighbour4x4BlockB`](../video.lm2#L98):**
 
 ```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockB(blockIndex := input_blockIndex)
+video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3715,9 +3717,9 @@ video\h264bsd\h264bsdNeighbour4x4BlockB(blockIndex := input_blockIndex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockIndex` | `u32` | Параметр исходного C-объявления. |
+| `blockIndex` | `c.u32` | — |
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )
@@ -3739,10 +3741,10 @@ blockIndex указывает блок, соседи которого нужны
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNeighbour4x4BlockC`](../video.lm2#L106):**
 
 ```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockC(blockIndex := input_blockIndex)
+video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3755,9 +3757,9 @@ video\h264bsd\h264bsdNeighbour4x4BlockC(blockIndex := input_blockIndex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockIndex` | `u32` | Параметр исходного C-объявления. |
+| `blockIndex` | `c.u32` | — |
 
 ```c
 const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )
@@ -3779,10 +3781,10 @@ blockIndex указывает блок, соседи которого нужны
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNeighbour4x4BlockD`](../video.lm2#L114):**
 
 ```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockD(blockIndex := input_blockIndex)
+video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3795,11 +3797,11 @@ video\h264bsd\h264bsdNeighbour4x4BlockD(blockIndex := input_blockIndex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSliceGroupMap` | `u32 *` | Параметр исходного C-объявления. |
-| `picSizeInMbs` | `u32` | Параметр исходного C-объявления. |
-| `currMbAddr` | `u32` | Параметр исходного C-объявления. |
+| `pSliceGroupMap` | `@c.u32` | — |
+| `picSizeInMbs` | `c.u32` | — |
+| `currMbAddr` | `c.u32` | — |
 
 ```c
 u32 h264bsdNextMbAddress ( u32 * pSliceGroupMap , u32 picSizeInMbs , u32 currMbAddr )
@@ -3822,10 +3824,10 @@ pSliceGroupMap Группа слайсов для каждого макробл�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNextMbAddress`](../video.lm2#L1237):**
 
 ```lm2
-video\h264bsd\h264bsdNextMbAddress(pSliceGroupMap := input_pSliceGroupMap; picSizeInMbs := input_picSizeInMbs; currMbAddr := input_currMbAddr)
+video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3838,12 +3840,12 @@ video\h264bsd\h264bsdNextMbAddress(pSliceGroupMap := input_pSliceGroupMap; picSi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `picId` | `u32 *` | Параметр исходного C-объявления. |
-| `isIdrPic` | `u32 *` | Параметр исходного C-объявления. |
-| `numErrMbs` | `u32 *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `picId` | `@c.u32` | — |
+| `isIdrPic` | `@c.u32` | — |
+| `numErrMbs` | `@c.u32` | — |
 
 ```c
 u8 * h264bsdNextOutputPicture ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -3866,10 +3868,10 @@ picId Здесь будет храниться идентификатор изо
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNextOutputPicture`](../video.lm2#L763):**
 
 ```lm2
-video\h264bsd\h264bsdNextOutputPicture(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3882,12 +3884,12 @@ video\h264bsd\h264bsdNextOutputPicture(pStorage := input_pStorage; picId := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `picId` | `u32 *` | Параметр исходного C-объявления. |
-| `isIdrPic` | `u32 *` | Параметр исходного C-объявления. |
-| `numErrMbs` | `u32 *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `picId` | `@c.u32` | — |
+| `isIdrPic` | `@c.u32` | — |
+| `numErrMbs` | `@c.u32` | — |
 
 ```c
 u32 * h264bsdNextOutputPictureBGRA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -3911,10 +3913,10 @@ picId Здесь будет храниться идентификатор изо
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNextOutputPictureBGRA`](../video.lm2#L723):**
 
 ```lm2
-video\h264bsd\h264bsdNextOutputPictureBGRA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3927,12 +3929,12 @@ video\h264bsd\h264bsdNextOutputPictureBGRA(pStorage := input_pStorage; picId := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `picId` | `u32 *` | Параметр исходного C-объявления. |
-| `isIdrPic` | `u32 *` | Параметр исходного C-объявления. |
-| `numErrMbs` | `u32 *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `picId` | `@c.u32` | — |
+| `isIdrPic` | `@c.u32` | — |
+| `numErrMbs` | `@c.u32` | — |
 
 ```c
 u32 * h264bsdNextOutputPictureRGBA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -3956,10 +3958,10 @@ picId Здесь будет храниться идентификатор изо
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNextOutputPictureRGBA`](../video.lm2#L734):**
 
 ```lm2
-video\h264bsd\h264bsdNextOutputPictureRGBA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3972,12 +3974,12 @@ video\h264bsd\h264bsdNextOutputPictureRGBA(pStorage := input_pStorage; picId := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `picId` | `u32 *` | Параметр исходного C-объявления. |
-| `isIdrPic` | `u32 *` | Параметр исходного C-объявления. |
-| `numErrMbs` | `u32 *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `picId` | `@c.u32` | — |
+| `isIdrPic` | `@c.u32` | — |
+| `numErrMbs` | `@c.u32` | — |
 
 ```c
 u32 * h264bsdNextOutputPictureYCbCrA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
@@ -4001,10 +4003,10 @@ picId Здесь будет храниться идентификатор изо
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L745):**
 
 ```lm2
-video\h264bsd\h264bsdNextOutputPictureYCbCrA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4017,9 +4019,9 @@ video\h264bsd\h264bsdNextOutputPictureYCbCrA(pStorage := input_pStorage; picId :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbType` | `mbType_e` | Параметр исходного C-объявления. |
+| `mbType` | `c.mbType_e` | — |
 
 ```c
 u32 h264bsdNumMbPart ( mbType_e mbType )
@@ -4036,10 +4038,10 @@ function: h264bsdNumMbPart
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNumMbPart`](../video.lm2#L50):**
 
 ```lm2
-video\h264bsd\h264bsdNumMbPart(mbType := input_mbType)
+video\h264bsd\h264bsdNumMbPart(input_mbType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4052,9 +4054,9 @@ video\h264bsd\h264bsdNumMbPart(mbType := input_mbType)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subMbType` | `subMbType_e` | Параметр исходного C-объявления. |
+| `subMbType` | `c.subMbType_e` | — |
 
 ```c
 u32 h264bsdNumSubMbPart ( subMbType_e subMbType )
@@ -4071,10 +4073,10 @@ function: h264bsdNumSubMbPart
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdNumSubMbPart`](../video.lm2#L77):**
 
 ```lm2
-video\h264bsd\h264bsdNumSubMbPart(subMbType := input_subMbType)
+video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4087,9 +4089,9 @@ video\h264bsd\h264bsdNumSubMbPart(subMbType := input_subMbType)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdPicHeight ( storage_t * pStorage )
@@ -4112,10 +4114,10 @@ pStorage pointer на structure данных storage
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdPicHeight`](../video.lm2#L1689):**
 
 ```lm2
-video\h264bsd\h264bsdPicHeight(pStorage := input_pStorage)
+video\h264bsd\h264bsdPicHeight(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4128,9 +4130,9 @@ video\h264bsd\h264bsdPicHeight(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdPicWidth ( storage_t * pStorage )
@@ -4153,10 +4155,10 @@ pStorage pointer на structure данных storage
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdPicWidth`](../video.lm2#L1697):**
 
 ```lm2
-video\h264bsd\h264bsdPicWidth(pStorage := input_pStorage)
+video\h264bsd\h264bsdPicWidth(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4169,9 +4171,9 @@ video\h264bsd\h264bsdPicWidth(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mbType` | `mbType_e` | Параметр исходного C-объявления. |
+| `mbType` | `c.mbType_e` | — |
 
 ```c
 u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )
@@ -4188,10 +4190,10 @@ function: h264bsdPredModeIntra16x16
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdPredModeIntra16x16`](../video.lm2#L56):**
 
 ```lm2
-video\h264bsd\h264bsdPredModeIntra16x16(mbType := input_mbType)
+video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4204,17 +4206,17 @@ video\h264bsd\h264bsdPredModeIntra16x16(mbType := input_mbType)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `u8 *` | Параметр исходного C-объявления. |
-| `mv` | `mv_t *` | Параметр исходного C-объявления. |
-| `refPic` | `image_t *` | Параметр исходного C-объявления. |
-| `xA` | `u32` | Параметр исходного C-объявления. |
-| `yA` | `u32` | Параметр исходного C-объявления. |
-| `partX` | `u32` | Параметр исходного C-объявления. |
-| `partY` | `u32` | Параметр исходного C-объявления. |
-| `partWidth` | `u32` | Параметр исходного C-объявления. |
-| `partHeight` | `u32` | Параметр исходного C-объявления. |
+| `data` | `@c.u8` | — |
+| `mv` | `@c.mv_t` | — |
+| `refPic` | `@c.image_t` | — |
+| `xA` | `c.u32` | — |
+| `yA` | `c.u32` | — |
+| `partX` | `c.u32` | — |
+| `partY` | `c.u32` | — |
+| `partWidth` | `c.u32` | — |
+| `partHeight` | `c.u32` | — |
 
 ```c
 void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA , u32 yA , u32 partX , u32 partY , u32 partWidth , u32 partHeight )
@@ -4236,10 +4238,10 @@ array макроблоков данных (16x16+8x8+8x8), где прогноз
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdPredictSamples`](../video.lm2#L1301):**
 
 ```lm2
-video\h264bsd\h264bsdPredictSamples(data := input_data; mv := input_mv; refPic := input_refPic; xA := input_xA; yA := input_yA; partX := input_partX; partY := input_partY; partWidth := input_partWidth; partHeight := input_partHeight)
+video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4252,12 +4254,12 @@ video\h264bsd\h264bsdPredictSamples(data := input_data; mv := input_mv; refPic :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `i32 *` | Параметр исходного C-объявления. |
-| `qp` | `u32` | Параметр исходного C-объявления. |
-| `skip` | `u32` | Параметр исходного C-объявления. |
-| `coeffMap` | `u32` | Параметр исходного C-объявления. |
+| `data` | `@c.i32` | — |
+| `qp` | `c.u32` | — |
+| `skip` | `c.u32` | — |
+| `coeffMap` | `c.u32` | — |
 
 ```c
 u32 h264bsdProcessBlock ( i32 * data , u32 qp , u32 skip , u32 coeffMap )
@@ -4280,10 +4282,10 @@ pointer данных на данные, подлежащие обработке.
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdProcessBlock`](../video.lm2#L320):**
 
 ```lm2
-video\h264bsd\h264bsdProcessBlock(data := input_data; qp := input_qp; skip := input_skip; coeffMap := input_coeffMap)
+video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4296,10 +4298,10 @@ video\h264bsd\h264bsdProcessBlock(data := input_data; qp := input_qp; skip := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `i32 *` | Параметр исходного C-объявления. |
-| `qp` | `u32` | Параметр исходного C-объявления. |
+| `data` | `@c.i32` | — |
+| `qp` | `c.u32` | — |
 
 ```c
 void h264bsdProcessChromaDc ( i32 * data , u32 qp )
@@ -4322,10 +4324,10 @@ pointer данных на данные, подлежащие обработке,
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdProcessChromaDc`](../video.lm2#L293):**
 
 ```lm2
-video\h264bsd\h264bsdProcessChromaDc(data := input_data; qp := input_qp)
+video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4338,10 +4340,10 @@ video\h264bsd\h264bsdProcessChromaDc(data := input_data; qp := input_qp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `i32 *` | Параметр исходного C-объявления. |
-| `qp` | `u32` | Параметр исходного C-объявления. |
+| `data` | `@c.i32` | — |
+| `qp` | `c.u32` | — |
 
 ```c
 void h264bsdProcessLumaDc ( i32 * data , u32 qp )
@@ -4364,10 +4366,10 @@ pointer данных на данные, подлежащие обработке,
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdProcessLumaDc`](../video.lm2#L301):**
 
 ```lm2
-video\h264bsd\h264bsdProcessLumaDc(data := input_data; qp := input_qp)
+video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4380,9 +4382,9 @@ video\h264bsd\h264bsdProcessLumaDc(data := input_data; qp := input_qp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdProfile ( storage_t * pStorage )
@@ -4405,10 +4407,10 @@ profile — текущий profile
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdProfile`](../video.lm2#L1703):**
 
 ```lm2
-video\h264bsd\h264bsdProfile(pStorage := input_pStorage)
+video\h264bsd\h264bsdProfile(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4421,9 +4423,9 @@ video\h264bsd\h264bsdProfile(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strmData` | `strmData_t *` | Параметр исходного C-объявления. |
+| `strmData` | `@c.strmData_t` | — |
 
 ```c
 u32 h264bsdRbspTrailingBits ( strmData_t * strmData )
@@ -4447,10 +4449,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdRbspTrailingBits`](../video.lm2#L1798):**
 
 ```lm2
-video\h264bsd\h264bsdRbspTrailingBits(strmData := input_strmData)
+video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4463,12 +4465,12 @@ video\h264bsd\h264bsdRbspTrailingBits(strmData := input_strmData)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
-| `order` | `refPicListReordering_t *` | Параметр исходного C-объявления. |
-| `currFrameNum` | `u32` | Параметр исходного C-объявления. |
-| `numRefIdxActive` | `u32` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
+| `order` | `@c.refPicListReordering_t` | — |
+| `currFrameNum` | `c.u32` | — |
+| `numRefIdxActive` | `c.u32` | — |
 
 ```c
 u32 h264bsdReorderRefPicList ( dpbStorage_t * dpb , refPicListReordering_t * order , u32 currFrameNum , u32 numRefIdxActive )
@@ -4491,10 +4493,10 @@ dpb 'list' field structure переупорядочено
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdReorderRefPicList`](../video.lm2#L280):**
 
 ```lm2
-video\h264bsd\h264bsdReorderRefPicList(dpb := input_dpb; order := input_order; currFrameNum := input_currFrameNum; numRefIdxActive := input_numRefIdxActive)
+video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4507,14 +4509,14 @@ video\h264bsd\h264bsdReorderRefPicList(dpb := input_dpb; order := input_order; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `dpbStorage_t *` | Параметр исходного C-объявления. |
-| `picSizeInMbs` | `u32` | Параметр исходного C-объявления. |
-| `dpbSize` | `u32` | Параметр исходного C-объявления. |
-| `numRefFrames` | `u32` | Параметр исходного C-объявления. |
-| `maxFrameNum` | `u32` | Параметр исходного C-объявления. |
-| `noReordering` | `u32` | Параметр исходного C-объявления. |
+| `dpb` | `@c.dpbStorage_t` | — |
+| `picSizeInMbs` | `c.u32` | — |
+| `dpbSize` | `c.u32` | — |
+| `numRefFrames` | `c.u32` | — |
+| `maxFrameNum` | `c.u32` | — |
+| `noReordering` | `c.u32` | — |
 
 ```c
 u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
@@ -4532,10 +4534,10 @@ function вызывает h264bsdFreeDpb для освобождения ста�
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdResetDpb`](../video.lm2#L234):**
 
 ```lm2
-video\h264bsd\h264bsdResetDpb(dpb := input_dpb; picSizeInMbs := input_picSizeInMbs; dpbSize := input_dpbSize; numRefFrames := input_numRefFrames; maxFrameNum := input_maxFrameNum; noReordering := input_noReordering)
+video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4548,9 +4550,9 @@ video\h264bsd\h264bsdResetDpb(dpb := input_dpb; picSizeInMbs := input_picSizeInM
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 void h264bsdResetStorage ( storage_t * pStorage )
@@ -4573,10 +4575,10 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdResetStorage`](../video.lm2#L1747):**
 
 ```lm2
-video\h264bsd\h264bsdResetStorage(pStorage := input_pStorage)
+video\h264bsd\h264bsdResetStorage(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4589,11 +4591,11 @@ video\h264bsd\h264bsdResetStorage(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `sarWidth` | `u32 *` | Параметр исходного C-объявления. |
-| `sarHeight` | `u32 *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `sarWidth` | `@c.u32` | — |
+| `sarHeight` | `@c.u32` | — |
 
 ```c
 void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sarHeight )
@@ -4616,10 +4618,10 @@ sarWidth образец соотношения сторон, высота sarHei
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdSampleAspectRatio`](../video.lm2#L704):**
 
 ```lm2
-video\h264bsd\h264bsdSampleAspectRatio(pStorage := input_pStorage; sarWidth := input_sarWidth; sarHeight := input_sarHeight)
+video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4632,10 +4634,10 @@ video\h264bsd\h264bsdSampleAspectRatio(pStorage := input_pStorage; sarWidth := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `image_t *` | Параметр исходного C-объявления. |
-| `mbNum` | `u32` | Параметр исходного C-объявления. |
+| `image` | `@c.image_t` | — |
+| `mbNum` | `c.u32` | — |
 
 ```c
 void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
@@ -4657,10 +4659,10 @@ void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
 **Результат:** нет
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdSetCurrImageMbPointers`](../video.lm2#L333):**
 
 ```lm2
-video\h264bsd\h264bsdSetCurrImageMbPointers(image := input_image; mbNum := input_mbNum)
+video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4673,9 +4675,9 @@ video\h264bsd\h264bsdSetCurrImageMbPointers(image := input_image; mbNum := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `strmData_t *` | Параметр исходного C-объявления. |
+| `pStrmData` | `@c.strmData_t` | — |
 
 ```c
 u32 h264bsdShowBits32 ( strmData_t * pStrmData )
@@ -4699,10 +4701,10 @@ pStrmData pointer на structure данных stream
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdShowBits32`](../video.lm2#L1778):**
 
 ```lm2
-video\h264bsd\h264bsdShowBits32(pStrmData := input_pStrmData)
+video\h264bsd\h264bsdShowBits32(input_pStrmData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4715,9 +4717,9 @@ video\h264bsd\h264bsdShowBits32(pStrmData := input_pStrmData)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 void h264bsdShutdown ( storage_t * pStorage )
@@ -4737,10 +4739,10 @@ pStorage pointer на structure данных storage
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdShutdown`](../video.lm2#L1754):**
 
 ```lm2
-video\h264bsd\h264bsdShutdown(pStorage := input_pStorage)
+video\h264bsd\h264bsdShutdown(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4753,10 +4755,10 @@ video\h264bsd\h264bsdShutdown(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `pPicParamSet` | `picParamSet_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `pPicParamSet` | `@c.picParamSet_t` | — |
 
 ```c
 u32 h264bsdStorePicParamSet ( storage_t * pStorage , picParamSet_t * pPicParamSet )
@@ -4779,10 +4781,10 @@ pStorage pointer на structure хранения pPicParamSet pointer на на�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdStorePicParamSet`](../video.lm2#L675):**
 
 ```lm2
-video\h264bsd\h264bsdStorePicParamSet(pStorage := input_pStorage; pPicParamSet := input_pPicParamSet)
+video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4795,10 +4797,10 @@ video\h264bsd\h264bsdStorePicParamSet(pStorage := input_pStorage; pPicParamSet :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
-| `pSeqParamSet` | `seqParamSet_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
+| `pSeqParamSet` | `@c.seqParamSet_t` | — |
 
 ```c
 u32 h264bsdStoreSeqParamSet ( storage_t * pStorage , seqParamSet_t * pSeqParamSet )
@@ -4821,10 +4823,10 @@ pStorage pointer на structure хранения pSeqParamSet pointer на на�
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdStoreSeqParamSet`](../video.lm2#L690):**
 
 ```lm2
-video\h264bsd\h264bsdStoreSeqParamSet(pStorage := input_pStorage; pSeqParamSet := input_pSeqParamSet)
+video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4837,9 +4839,9 @@ video\h264bsd\h264bsdStoreSeqParamSet(pStorage := input_pStorage; pSeqParamSet :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subMbType` | `subMbType_e` | Параметр исходного C-объявления. |
+| `subMbType` | `c.subMbType_e` | — |
 
 ```c
 subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )
@@ -4856,10 +4858,10 @@ function: h264bsdSubMbPartMode
 
 **Native result:** `subMbPartMode_e`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdSubMbPartMode`](../video.lm2#L67):**
 
 ```lm2
-video\h264bsd\h264bsdSubMbPartMode(subMbType := input_subMbType)
+video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4872,9 +4874,9 @@ video\h264bsd\h264bsdSubMbPartMode(subMbType := input_subMbType)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdValidParamSets ( storage_t * pStorage )
@@ -4898,10 +4900,10 @@ HANTRO_OK есть хотя бы одна допустимая комбинац�
 
 **Native result:** `u32`.
 
-**Форма вызова:**
+**Форма вызова [`h264bsdValidParamSets`](../video.lm2#L1709):**
 
 ```lm2
-video\h264bsd\h264bsdValidParamSets(pStorage := input_pStorage)
+video\h264bsd\h264bsdValidParamSets(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4914,9 +4916,9 @@ video\h264bsd\h264bsdValidParamSets(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `storage_t *` | Параметр исходного C-объявления. |
+| `pStorage` | `@c.storage_t` | — |
 
 ```c
 u32 h264bsdVideoRange ( storage_t * pStorage )
@@ -4937,10 +4939,10 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdVideoRange`](../video.lm2#L1717):**
 
 ```lm2
-video\h264bsd\h264bsdVideoRange(pStorage := input_pStorage)
+video\h264bsd\h264bsdVideoRange(input_pStorage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4953,10 +4955,10 @@ video\h264bsd\h264bsdVideoRange(pStorage := input_pStorage)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `image_t *` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
+| `image` | `@c.image_t` | — |
+| `data` | `@c.u8` | — |
 
 ```c
 void h264bsdWriteMacroblock ( image_t * image , u8 * data )
@@ -4979,10 +4981,10 @@ pointer изображения на изображение, куда будет 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdWriteMacroblock`](../video.lm2#L374):**
 
 ```lm2
-video\h264bsd\h264bsdWriteMacroblock(image := input_image; data := input_data)
+video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4995,12 +4997,12 @@ video\h264bsd\h264bsdWriteMacroblock(image := input_image; data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `image_t *` | Параметр исходного C-объявления. |
-| `mbNum` | `u32` | Параметр исходного C-объявления. |
-| `data` | `u8 *` | Параметр исходного C-объявления. |
-| `residual` | `i32 [ ] [ 16 ]` | Параметр исходного C-объявления. |
+| `image` | `@c.image_t` | — |
+| `mbNum` | `c.u32` | — |
+| `data` | `@c.u8` | — |
+| `residual` | `c.lmx_media_h264bsd_i32_16_9667daccb5` | — |
 
 ```c
 void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 residual [ ] [ 16 ] )
@@ -5023,10 +5025,10 @@ pointer изображения на изображение, куда будут 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`h264bsdWriteOutputBlocks`](../video.lm2#L350):**
 
 ```lm2
-video\h264bsd\h264bsdWriteOutputBlocks(image := input_image; mbNum := input_mbNum; data := input_data; residual := input_residual)
+video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

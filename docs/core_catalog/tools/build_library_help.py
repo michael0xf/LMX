@@ -14,6 +14,8 @@ from pathlib import Path
 import re
 import sys
 
+from call_syntax import format_actuals
+
 MAX_HELP_BYTES = 48 * 1024
 REVISION = '2026-12-06'
 PRIMITIVES = {'int', 'unsigned', 'long', 'ulong', 'llong', 'ullong', 'size_t',
@@ -145,7 +147,7 @@ def comparison(lines, level, actual, expectation):
 def call_expression(path, formals, values):
     if len(formals) != len(values):
         raise ValueError(f'Argument count mismatch for {path}: {len(values)} vs {len(formals)}')
-    actuals = '; '.join(f'{formal["name"]} := {value}' for formal, value in zip(formals, values))
+    actuals = format_actuals(values)
     return path + '(' + actuals + ')'
 
 
@@ -346,7 +348,7 @@ def help_source(topic, language='en'):
             for item in observer_entries:
                 observed = 'observed' + str(case_index) + item['token']
                 values = saved + ([actual] if result != 'void' else [])
-                passed = '; '.join(name + ' := ' + value for (_, name), value in zip(fields, values))
+                passed = format_actuals(values)
                 lines.append(f'                {item["result_type"]}: {observed} {item["local"]}(' + passed + ')')
                 expectation = dict(item)
                 if fixture_expected and expectation.get('expected_lmx') == fixture_expected['name']:

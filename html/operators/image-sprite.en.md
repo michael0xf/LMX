@@ -35,10 +35,10 @@ An atlas packs several images into one texture. Register a premade atlas when av
 
   Registers a premade atlas into the sprite batcher. This function is provided here mostly for convenience. Sometimes you may already have a pre-created atlas and want a simple way to draw all sprites through spritebatch.
 
-  **Call shape:**
+  **Call shape [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L67793):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb := input_sb; texture_id := input_texture_id; w := input_w; h := input_h; sprite_count := input_sprite_count; sprites := input_sprites)
+  image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,10 +63,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
 - [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713)
 
-  **Call shape:**
+  **Call shape [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_free(aseprite := input_aseprite)
+  image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +77,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
 - [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690)
 
-  **Call shape:**
+  **Call shape [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_load_from_file(path := input_path; mem_ctx := input_mem_ctx)
+  image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,10 +91,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
 - [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704)
 
-  **Call shape:**
+  **Call shape [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_load_from_memory(memory := input_memory; size := input_size; mem_ctx := input_mem_ctx)
+  image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,10 +107,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   Clears buffers from `spritebatch_flush` in case you need to bail on rendering for any reason, such as working with deferred contexts.
 
-  **Call shape:**
+  **Call shape [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L67882):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_clear(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,10 +123,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases. Internal texture atlases compress images together inside of one texture to dramatically reduce draw calls. When an atlas is created, the most recently used `image_id` instances are prioritized, to ensure atlases are filled with images all drawn at the same time. As some textures cease to draw on screen, they "decay" over time. Once enough images in an atlas decay, the atlas is removed, and any "live" images in the atlas are used to create new atlases. Can be called every 1/N times `spritebatch_flush` is called.
 
-  **Call shape:**
+  **Call shape [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L67863):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_defrag(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,10 +139,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   If a match for `image_id` is found, the texture id and uv coordinates are looked up and returned as a sprite instance. This is sometimes useful to render sprites through an external mechanism, such as Dear ImGui. The return result will be valid until the next call to `spritebatch_defrag`.
 
-  **Call shape:**
+  **Call shape [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L67753):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_fetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+  image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +155,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   Sorts the internal sprites and flushes the buffer built by `spritebatch_push`. Will call the `submit_batch_fn` function for each batch of sprites and return them as an array. Any `image_id` within the `spritebatch_push` buffer that do not yet have a texture handle will request pixels from the image via `get_pixels_fn` and request a texture handle via `generate_texture_handle_fn`. Returns the number of batches created and submitted.
 
-  **Call shape:**
+  **Call shape [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L67872):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_flush(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,10 +169,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
 - [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819)
 
-  **Call shape:**
+  **Call shape [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_init(sb := input_sb; config := input_config; udata := input_udata)
+  image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,10 +185,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   Useful for re-uploading pixels to the GPU. Invalidates the internal cache for a specific sprite. If this sprite resides in a texture atlas the entire atlas is recompiled. If the sprite resides in the lonely buffer only the individual texture gets recreated. You may want to beef up `lonely_buffer_count_till_flush` in the config `spritebatch_config_t` if you want to invalidate sprites often -- this can help prevent constantly invalidating internal atlases and recompiling them, and instead get your dynamic textures into the lonely buffer.
 
-  **Call shape:**
+  **Call shape [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L67734):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_invalidate(sb := input_sb; image_id := input_image_id)
+  image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -201,10 +201,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   Ensures the image associated with your unique `image_id` is loaded up into spritebatch. This function pretends to draw a sprite referencing `image_id` but doesn't actually do any drawing at all. Use this function as an optimization to pre-load images you know will be drawn very soon, e.g. prefetch all ten images within a single animation just as it starts playing.
 
-  **Call shape:**
+  **Call shape [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L67771):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_prefetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+  image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,10 +217,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   Pushes a sprite onto an internal buffer. Does no other logic.
 
-  **Call shape:**
+  **Call shape [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L67805):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_push(sb := input_sb; sprite := input_sprite)
+  image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -233,10 +233,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   Sets all function pointers originally defined in the `config` struct when calling `spritebatch_init`. Useful if DLL's are reloaded, or swapped, etc.
 
-  **Call shape:**
+  **Call shape [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L67840):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(sb := input_sb; batch_callback := input_batch_callback; get_pixels_callback := input_get_pixels_callback; generate_texture_callback := input_generate_texture_callback; delete_texture_callback := input_delete_texture_callback; sprites_sorter_callback := input_sprites_sorter_callback)
+  image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -249,10 +249,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   Initializes a set of good default paramaters. The users must still set the four callbacks inside of `config`.
 
-  **Call shape:**
+  **Call shape [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L67850):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_set_default_config(config := input_config)
+  image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,10 +263,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
 - [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887)
 
-  **Call shape:**
+  **Call shape [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_term(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_term(input_sb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +279,10 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   Increments internal timestamps on all textures, for use in `spritebatch_defrag`.
 
-  **Call shape:**
+  **Call shape [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L67893):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_tick(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -305,7 +305,7 @@ Examples:
         @: mem_ctx
         return: @c.ase_t
         run:
-            return: image\sprite\cute_aseprite_load_from_file(path := path; mem_ctx := mem_ctx)
+            return: image\sprite\cute_aseprite_load_from_file(path mem_ctx)
 ```
 
 Native inputs of this example:
@@ -338,7 +338,7 @@ Examples:
         @c.spritebatch_t: sb
         return: int
         run:
-            return: image\sprite\spritebatch_flush(sb := sb)
+            return: image\sprite\spritebatch_flush(sb)
 ```
 
 Native inputs of this example:

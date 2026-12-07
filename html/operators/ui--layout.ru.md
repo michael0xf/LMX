@@ -35,10 +35,10 @@
 
 - [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L170):**
 
   ```lm2
-  ui\microui\mu_begin_panel_ex(ctx := input_ctx; name := input_name; opt := input_opt)
+  ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -49,10 +49,10 @@
 
 - [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L667):**
 
   ```lm2
-  ui\microui\mu_end_panel(ctx := input_ctx)
+  ui\microui\mu_end_panel(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -63,10 +63,10 @@
 
 - [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L692):**
 
   ```lm2
-  ui\microui\mu_layout_begin_column(ctx := input_ctx)
+  ui\microui\mu_layout_begin_column(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@
 
 - [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L697):**
 
   ```lm2
-  ui\microui\mu_layout_end_column(ctx := input_ctx)
+  ui\microui\mu_layout_end_column(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,10 +91,10 @@
 
 - [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L371):**
 
   ```lm2
-  ui\microui\mu_layout_height(ctx := input_ctx; height := input_height)
+  ui\microui\mu_layout_height(input_ctx input_height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -105,10 +105,10 @@
 
 - [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L640):**
 
   ```lm2
-  ui\microui\mu_layout_next(ctx := input_ctx)
+  ui\microui\mu_layout_next(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -119,10 +119,10 @@
 
 - [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L412):**
 
   ```lm2
-  ui\microui\mu_layout_row(ctx := input_ctx; items := input_items; widths := input_widths; height := input_height)
+  ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
 
 - [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L360):**
 
   ```lm2
-  ui\microui\mu_layout_set_next(ctx := input_ctx; r := input_r; relative := input_relative)
+  ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,10 +147,10 @@
 
 - [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L397):**
 
   ```lm2
-  ui\microui\mu_layout_width(ctx := input_ctx; width := input_width)
+  ui\microui\mu_layout_width(input_ctx input_width)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,10 +165,10 @@
 
   **Результат:** `nk_rect` с позицией и размером следующей строки
 
-  **Форма вызова:**
+  **Форма вызова [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2376):**
 
   ```lm2
-  ui\nuklear\nk_layout_ratio_from_pixel(ctx := input_ctx; pixel_width := input_pixel_width)
+  ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,10 +181,10 @@
 
   Сбросьте используемую в данный момент минимальную высоту строки обратно на `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1512):**
 
   ```lm2
-  ui\nuklear\nk_layout_reset_min_row_height(arg1 := input_arg1)
+  ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -217,6 +217,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5266):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2578) · [nuklear.h:2591](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8c322fbaed76900a).
@@ -244,6 +252,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Форма вызова [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4188):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2538) · [nuklear.h:2551](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2551)
 
@@ -273,6 +289,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L6452):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2505) · [nuklear.h:2519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9ab58dae79083606).
@@ -300,6 +324,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Форма вызова [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L1518):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_end(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2566) · [nuklear.h:2576](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2576)
 
@@ -329,6 +361,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L6366):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_push(input_arg1 input_value)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2553) · [nuklear.h:2564](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e924f453a39a8dcf).
@@ -356,6 +396,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Форма вызова [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L6470):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2521) · [nuklear.h:2536](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2536)
 
@@ -385,6 +433,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L6354):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2593) · [nuklear.h:2605](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_aedf8f97e4515b68).
@@ -412,6 +468,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Форма вызова [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L1525):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_end(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2649) · [nuklear.h:2660](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2660)
 
@@ -441,6 +505,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1532):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2607) · [nuklear.h:2619](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_96d583d0b18f9b8a).
@@ -468,6 +540,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Форма вызова [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L6389):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2635) · [nuklear.h:2647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2647)
 
@@ -497,6 +577,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L6342):**
+
+  ```lm2
+  ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2621) · [nuklear.h:2633](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4a052d8a50d0914a).
@@ -505,10 +593,10 @@
 
   Устанавливает используемую в данный момент минимальную высоту строки.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L6330):**
 
   ```lm2
-  ui\nuklear\nk_layout_set_min_row_height(arg1 := input_arg1; height := input_height)
+  ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -541,6 +629,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4172):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2662) · [nuklear.h:2676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f3ec732a44bcf670).
@@ -571,6 +667,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1129):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_bounds(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2705) · [nuklear.h:2718](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e36226d25a3be3ff).
@@ -598,6 +702,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Форма вызова [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L1538):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_end(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2692) · [nuklear.h:2703](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2703)
 
@@ -627,6 +739,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L3798):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a9695fa654c36aa6).
@@ -637,10 +757,10 @@
 
   **Результат:** преобразован `nk_vec2` в координаты пространства макета
 
-  **Форма вызова:**
+  **Форма вызова [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2228):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_to_local(ctx := input_ctx; vec := input_vec)
+  ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -675,6 +795,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2238):**
+
+  ```lm2
+  ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2720) · [nuklear.h:2734](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c5538d4193524ca5).
@@ -685,10 +813,10 @@
 
   **Результат:** `nk_rect` с позицией и размером следующей строки
 
-  **Форма вызова:**
+  **Форма вызова [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1137):**
 
   ```lm2
-  ui\nuklear\nk_layout_widget_bounds(ctx := input_ctx)
+  ui\nuklear\nk_layout_widget_bounds(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,10 +827,10 @@
 
 - [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2963):**
 
   ```lm2
-  ui\nuklear\nk_push_scissor(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -715,10 +843,10 @@
 
   # # nk_spacer Spacer — виджет-пустышка, который как обычно занимает место, но ничего не рисует ```c void nk_spacer(struct nk_context* ); ```
 
-  **Форма вызова:**
+  **Форма вызова [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L1623):**
 
   ```lm2
-  ui\nuklear\nk_spacer(ctx := input_ctx)
+  ui\nuklear\nk_spacer(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,6 +877,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L6521):**
+
+  ```lm2
+  ui\nuklear\nk_spacing(input_arg1 input_cols)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:3335](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3335) · [overview.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fe7314f11e816f4e).
@@ -775,16 +911,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1055):**
+
+  ```lm2
+  ui\nuklear\nk_widget_bounds(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:3327](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3327) · [overview.c:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f82a5e7873553b85).
 
 - [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L1064):**
 
   ```lm2
-  ui\nuklear\nk_widget_position(arg1 := input_arg1)
+  ui\nuklear\nk_widget_position(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -795,10 +939,10 @@
 
 - [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L1069):**
 
   ```lm2
-  ui\nuklear\nk_widget_size(arg1 := input_arg1)
+  ui\nuklear\nk_widget_size(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,6 +979,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L1145):**
+
+  ```lm2
+  ui\nuklear\nk_window_get_bounds(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1618) · [nuklear.h:1635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e626cb3cee8535f9).
@@ -847,10 +999,10 @@
 
   `nk_vec2` структура с размером видимого пространства внутри текущего окна.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L1185):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_size(ctx := input_ctx)
+  ui\nuklear\nk_window_get_content_region_size(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -887,6 +1039,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L1116):**
+
+  ```lm2
+  ui\nuklear\nk_window_get_panel(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1712) · [nuklear.h:1731](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c526e77ab4497639).
@@ -899,10 +1059,10 @@
 
   структура `nk_vec2` с верхним левым положением окна
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L1192):**
 
   ```lm2
-  ui\nuklear\nk_window_get_position(ctx := input_ctx)
+  ui\nuklear\nk_window_get_position(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,10 +1079,10 @@
 
   структура `nk_vec2` с шириной и высотой окна
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L1200):**
 
   ```lm2
-  ui\nuklear\nk_window_get_size(ctx := input_ctx)
+  ui\nuklear\nk_window_get_size(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -935,10 +1095,10 @@
 
   # # nk_window_set_bounds Обновляет положение и размер окна с переданным именем ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L5812):**
 
   ```lm2
-  ui\nuklear\nk_window_set_bounds(ctx := input_ctx; name := input_name; bounds := input_bounds)
+  ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -951,10 +1111,10 @@
 
   # # nk_window_set_position Обновляет положение окна с переданным именем ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L3633):**
 
   ```lm2
-  ui\nuklear\nk_window_set_position(ctx := input_ctx; name := input_name; pos := input_pos)
+  ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,10 +1127,10 @@
 
   # # nk_window_set_size Обновляет размер окна с переданным именем ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L3647):**
 
   ```lm2
-  ui\nuklear\nk_window_set_size(ctx := input_ctx; name := input_name; size := input_size)
+  ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,10 +1153,10 @@
 
 - [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L300):**
 
   ```lm2
-  ui\microui\mu_check_clip(ctx := input_ctx; r := input_r)
+  ui\microui\mu_check_clip(input_ctx input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1007,10 +1167,10 @@
 
 - [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L464):**
 
   ```lm2
-  ui\microui\mu_input_scroll(ctx := input_ctx; x := input_x; y := input_y)
+  ui\microui\mu_input_scroll(input_ctx input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1021,10 +1181,10 @@
 
 - [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L327):**
 
   ```lm2
-  ui\microui\mu_set_clip(ctx := input_ctx; rect := input_rect)
+  ui\microui\mu_set_clip(input_ctx input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,10 +1197,10 @@
 
   # # nk_group_get_scroll Получает позицию прокрутки данной группы. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
-  **Форма вызова:**
+  **Форма вызова [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4717):**
 
   ```lm2
-  ui\nuklear\nk_group_get_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
+  ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1055,10 +1215,10 @@
 
   **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L3818):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_begin(arg1 := input_arg1; off := input_off; title := input_title; arg4 := input_arg4)
+  ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1071,10 +1231,10 @@
 
   # # nk_group_scrolled_end Завершает группу виджетов после вызова nk_group_scrolled_offset_begin или nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L1491):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_end(arg1 := input_arg1)
+  ui\nuklear\nk_group_scrolled_end(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1089,10 +1249,10 @@
 
   **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6666):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_offset_begin(arg1 := input_arg1; x_offset := input_x_offset; y_offset := input_y_offset; title := input_title; flags := input_flags)
+  ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1105,10 +1265,10 @@
 
   # # nk_group_set_scroll Устанавливает положение прокрутки данной группы. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
-  **Форма вызова:**
+  **Форма вызова [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3293):**
 
   ```lm2
-  ui\nuklear\nk_group_set_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
+  ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1121,10 +1281,10 @@
 
   Копирует последнее значение прокрутки мыши в nuklear.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4106):**
 
   ```lm2
-  ui\nuklear\nk_input_scroll(arg1 := input_arg1; val := input_val)
+  ui\nuklear\nk_input_scroll(input_arg1 input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1135,10 +1295,10 @@
 
 - [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2389):**
 
   ```lm2
-  ui\nuklear\nk_popup_get_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
+  ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,10 +1309,10 @@
 
 - [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6282):**
 
   ```lm2
-  ui\nuklear\nk_popup_set_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
+  ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1165,10 +1325,10 @@
 
   # # nk_window_get_scroll Получает offset прокрутки для текущего окна.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2402):**
 
   ```lm2
-  ui\nuklear\nk_window_get_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
+  ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1181,10 +1341,10 @@
 
   # # nk_window_set_scroll Устанавливает offset прокрутки для текущего окна.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6295):**
 
   ```lm2
-  ui\nuklear\nk_window_set_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
+  ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1207,7 +1367,7 @@ Examples:
         c.mu_Rect: r
         return: int
         run:
-            return: ui\mu_check_clip(ctx := ctx; r := r)
+            return: ui\mu_check_clip(ctx r)
 ```
 
 Нативные входы этого примера:

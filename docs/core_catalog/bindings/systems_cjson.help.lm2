@@ -49,7 +49,7 @@ C99Help_systems_cjson:
             c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: array
             return: int
             run:
-                return: document\json\GetArraySize(array := array)
+                return: document\json\GetArraySize(array)
     ---
     Tests:
         []char: file "systems_cjson.help.lm2"
@@ -63,7 +63,7 @@ C99Help_systems_cjson:
             return: int
             check:
                 c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: input00_00 array
-                int: actual00 C99Help_systems_cjson\Examples\usage\run(array := input00_00)
+                int: actual00 C99Help_systems_cjson\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

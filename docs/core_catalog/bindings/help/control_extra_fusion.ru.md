@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_42ea576fdd179681"></a>
 ## `FusionAhrsGetEarthAcceleration`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
 
 ```c
 FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
@@ -21,10 +23,10 @@ FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
 
 **Результат:** Ускорение Земли в g.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L81):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetEarthAcceleration(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ sensor\fusion\FusionAhrsGetEarthAcceleration(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
 
 ```c
 FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
@@ -49,10 +51,10 @@ FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
 
 **Результат:** flag.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsGetFlags`](../sensor.lm2#L48):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetFlags(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetFlags(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,9 +67,9 @@ sensor\fusion\FusionAhrsGetFlags(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
 
 ```c
 FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
@@ -77,10 +79,10 @@ FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
 
 **Результат:** Направление силы тяжести как единичный вектор.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsGetGravity`](../sensor.lm2#L88):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetGravity(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetGravity(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,9 +95,9 @@ sensor\fusion\FusionAhrsGetGravity(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
 
 ```c
 FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const ahrs )
@@ -105,10 +107,10 @@ FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const 
 
 **Результат:** Внутренние состояния.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsGetInternalStates`](../sensor.lm2#L59):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetInternalStates(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,9 +123,9 @@ sensor\fusion\FusionAhrsGetInternalStates(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
 
 ```c
 FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
@@ -133,10 +135,10 @@ FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
 
 **Результат:** Линейное ускорение в g.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L95):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetLinearAcceleration(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,9 +151,9 @@ sensor\fusion\FusionAhrsGetLinearAcceleration(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `const FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089` | structure AHRS. |
 
 ```c
 FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
@@ -161,10 +163,10 @@ FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
 
 **Результат:** Кватернион.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsGetQuaternion`](../sensor.lm2#L70):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetQuaternion(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,9 +179,9 @@ sensor\fusion\FusionAhrsGetQuaternion(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
 
 ```c
 void FusionAhrsInitialise ( FusionAhrs * const ahrs )
@@ -189,10 +191,10 @@ void FusionAhrsInitialise ( FusionAhrs * const ahrs )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsInitialise`](../sensor.lm2#L13):**
 
 ```lm2
-sensor\fusion\FusionAhrsInitialise(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsInitialise(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,9 +207,9 @@ sensor\fusion\FusionAhrsInitialise(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
 
 ```c
 void FusionAhrsRestart ( FusionAhrs * const ahrs )
@@ -217,10 +219,10 @@ void FusionAhrsRestart ( FusionAhrs * const ahrs )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsRestart`](../sensor.lm2#L19):**
 
 ```lm2
-sensor\fusion\FusionAhrsRestart(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsRestart(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,10 +235,10 @@ sensor\fusion\FusionAhrsRestart(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
-| `heading` | `const float` | Направление в градусах. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `heading` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Направление в градусах. |
 
 ```c
 void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
@@ -246,10 +248,10 @@ void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsSetHeading`](../sensor.lm2#L446):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetHeading(ahrs := input_ahrs; heading := input_heading)
+sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,10 +264,10 @@ sensor\fusion\FusionAhrsSetHeading(ahrs := input_ahrs; heading := input_heading)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
-| `quaternion` | `const FusionQuaternion` | Кватернион. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `quaternion` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
 
 ```c
 void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion quaternion )
@@ -275,10 +277,10 @@ void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsSetQuaternion`](../sensor.lm2#L470):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetQuaternion(ahrs := input_ahrs; quaternion := input_quaternion)
+sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +293,10 @@ sensor\fusion\FusionAhrsSetQuaternion(ahrs := input_ahrs; quaternion := input_qu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
-| `samplePeriod` | `const float` | Период выборки в секундах. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `samplePeriod` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Период выборки в секундах. |
 
 ```c
 void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePeriod )
@@ -304,10 +306,10 @@ void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePer
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L458):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetSamplePeriod(ahrs := input_ahrs; samplePeriod := input_samplePeriod)
+sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +322,10 @@ sensor\fusion\FusionAhrsSetSamplePeriod(ahrs := input_ahrs; samplePeriod := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
-| `settings` | `const FusionAhrsSettings * const` | Настройки. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `settings` | `c.lmx_control_extra_fusion_readonly_FusionAhrsSettings_const_71a079b46e` | Настройки. |
 
 ```c
 void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings * const settings )
@@ -333,10 +335,10 @@ void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsSetSettings`](../sensor.lm2#L388):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetSettings(ahrs := input_ahrs; settings := input_settings)
+sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,9 +351,9 @@ sensor\fusion\FusionAhrsSetSettings(ahrs := input_ahrs; settings := input_settin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
 
 ```c
 void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
@@ -361,10 +363,10 @@ void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsSkipStartup`](../sensor.lm2#L26):**
 
 ```lm2
-sensor\fusion\FusionAhrsSkipStartup(ahrs := input_ahrs)
+sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,12 +379,12 @@ sensor\fusion\FusionAhrsSkipStartup(ahrs := input_ahrs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
-| `gyroscope` | `const FusionVector` | Гироскоп в градусах в секунду. |
-| `accelerometer` | `const FusionVector` | Акселерометр в г. |
-| `magnetometer` | `const FusionVector` | Магнитометр в любых калиброванных единицах измерения. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Гироскоп в градусах в секунду. |
+| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Акселерометр в г. |
+| `magnetometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Магнитометр в любых калиброванных единицах измерения. |
 
 ```c
 void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const FusionVector magnetometer )
@@ -392,10 +394,10 @@ void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsUpdate`](../sensor.lm2#L404):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdate(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer; magnetometer := input_magnetometer)
+sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,12 +410,12 @@ sensor\fusion\FusionAhrsUpdate(ahrs := input_ahrs; gyroscope := input_gyroscope;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
-| `gyroscope` | `const FusionVector` | Гироскоп в градусах в секунду. |
-| `accelerometer` | `const FusionVector` | Акселерометр в г. |
-| `heading` | `const float` | Направление в градусах. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Гироскоп в градусах в секунду. |
+| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Акселерометр в г. |
+| `heading` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Направление в градусах. |
 
 ```c
 void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const float heading )
@@ -423,10 +425,10 @@ void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVec
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L420):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdateExternalHeading(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer; heading := input_heading)
+sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,11 +441,11 @@ sensor\fusion\FusionAhrsUpdateExternalHeading(ahrs := input_ahrs; gyroscope := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ahrs` | `FusionAhrs * const` | structure AHRS. |
-| `gyroscope` | `const FusionVector` | Гироскоп в градусах в секунду. |
-| `accelerometer` | `const FusionVector` | Акселерометр в г. |
+| `ahrs` | `c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583` | structure AHRS. |
+| `gyroscope` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Гироскоп в градусах в секунду. |
+| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Акселерометр в г. |
 
 ```c
 void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer )
@@ -453,10 +455,10 @@ void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVect
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L434):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdateNoMagnetometer(ahrs := input_ahrs; gyroscope := input_gyroscope; accelerometer := input_accelerometer)
+sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,9 +471,9 @@ sensor\fusion\FusionAhrsUpdateNoMagnetometer(ahrs := input_ahrs; gyroscope := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const float` | Ценность. |
+| `value` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Ценность. |
 
 ```c
 static FUSION_INLINE float FusionArcSin ( const float value )
@@ -481,10 +483,10 @@ static FUSION_INLINE float FusionArcSin ( const float value )
 
 **Результат:** Арксинус значения.
 
-**Форма вызова:**
+**Форма вызова [`FusionArcSin`](../sensor.lm2#L364):**
 
 ```lm2
-sensor\fusion\FusionArcSin(value := input_value)
+sensor\fusion\FusionArcSin(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -497,9 +499,9 @@ sensor\fusion\FusionArcSin(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `const FusionBias * const` | structure смещения. |
+| `bias` | `c.lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931` | structure смещения. |
 
 ```c
 FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
@@ -509,10 +511,10 @@ FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
 
 **Результат:** offset гироскопа в градусах в секунду.
 
-**Форма вызова:**
+**Форма вызова [`FusionBiasGetOffset`](../sensor.lm2#L107):**
 
 ```lm2
-sensor\fusion\FusionBiasGetOffset(bias := input_bias)
+sensor\fusion\FusionBiasGetOffset(input_bias)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -525,9 +527,9 @@ sensor\fusion\FusionBiasGetOffset(bias := input_bias)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `FusionBias * const` | structure смещения. |
+| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | structure смещения. |
 
 ```c
 void FusionBiasInitialise ( FusionBias * const bias )
@@ -537,10 +539,10 @@ void FusionBiasInitialise ( FusionBias * const bias )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionBiasInitialise`](../sensor.lm2#L36):**
 
 ```lm2
-sensor\fusion\FusionBiasInitialise(bias := input_bias)
+sensor\fusion\FusionBiasInitialise(input_bias)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -553,10 +555,10 @@ sensor\fusion\FusionBiasInitialise(bias := input_bias)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `FusionBias * const` | structure смещения. |
-| `offset` | `const FusionVector` | offset гироскопа в градусах в секунду. |
+| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | structure смещения. |
+| `offset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | offset гироскопа в градусах в секунду. |
 
 ```c
 void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
@@ -566,10 +568,10 @@ void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionBiasSetOffset`](../sensor.lm2#L497):**
 
 ```lm2
-sensor\fusion\FusionBiasSetOffset(bias := input_bias; offset := input_offset)
+sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +584,10 @@ sensor\fusion\FusionBiasSetOffset(bias := input_bias; offset := input_offset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `FusionBias * const` | structure смещения. |
-| `settings` | `const FusionBiasSettings * const` | Настройки. |
+| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | structure смещения. |
+| `settings` | `c.lmx_control_extra_fusion_readonly_FusionBiasSettings_const_959e74f37f` | Настройки. |
 
 ```c
 void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings * const settings )
@@ -595,10 +597,10 @@ void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`FusionBiasSetSettings`](../sensor.lm2#L509):**
 
 ```lm2
-sensor\fusion\FusionBiasSetSettings(bias := input_bias; settings := input_settings)
+sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -611,10 +613,10 @@ sensor\fusion\FusionBiasSetSettings(bias := input_bias; settings := input_settin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bias` | `FusionBias * const` | structure смещения. |
-| `gyroscope` | `FusionVector` | Гироскоп в градусах в секунду. |
+| `bias` | `c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d` | structure смещения. |
+| `gyroscope` | `c.FusionVector` | Гироскоп в градусах в секунду. |
 
 ```c
 FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope )
@@ -624,10 +626,10 @@ FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope
 
 **Результат:** Гироскоп с поправкой на offset в градусах в секунду.
 
-**Форма вызова:**
+**Форма вызова [`FusionBiasUpdate`](../sensor.lm2#L485):**
 
 ```lm2
-sensor\fusion\FusionBiasUpdate(bias := input_bias; gyroscope := input_gyroscope)
+sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,11 +642,11 @@ sensor\fusion\FusionBiasUpdate(bias := input_bias; gyroscope := input_gyroscope)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `accelerometer` | `const FusionVector` | Акселерометр в любых калиброванных единицах измерения. |
-| `magnetometer` | `const FusionVector` | Магнитометр в любых калиброванных единицах измерения. |
-| `convention` | `const FusionConvention` | Соглашение о земных осях. |
+| `accelerometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Акселерометр в любых калиброванных единицах измерения. |
+| `magnetometer` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Магнитометр в любых калиброванных единицах измерения. |
+| `convention` | `c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a` | Соглашение о земных осях. |
 
 ```c
 float FusionCompass ( const FusionVector accelerometer , const FusionVector magnetometer , const FusionConvention convention )
@@ -654,10 +656,10 @@ float FusionCompass ( const FusionVector accelerometer , const FusionVector magn
 
 **Результат:** Магнитный курс в градусах.
 
-**Форма вызова:**
+**Форма вызова [`FusionCompass`](../sensor.lm2#L643):**
 
 ```lm2
-sensor\fusion\FusionCompass(accelerometer := input_accelerometer; magnetometer := input_magnetometer; convention := input_convention)
+sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -670,9 +672,9 @@ sensor\fusion\FusionCompass(accelerometer := input_accelerometer; magnetometer :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convention` | `const FusionConvention` | Соглашение о земных осях. |
+| `convention` | `c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a` | Соглашение о земных осях. |
 
 ```c
 const char * FusionConventionToString ( const FusionConvention convention )
@@ -682,10 +684,10 @@ const char * FusionConventionToString ( const FusionConvention convention )
 
 **Результат:** Строковое представление соглашения о земных осях.
 
-**Форма вызова:**
+**Форма вызова [`FusionConventionToString`](../sensor.lm2#L119):**
 
 ```lm2
-sensor\fusion\FusionConventionToString(convention := input_convention)
+sensor\fusion\FusionConventionToString(input_convention)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -698,9 +700,9 @@ sensor\fusion\FusionConventionToString(convention := input_convention)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `degrees` | `const float` | Степени. |
+| `degrees` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Степени. |
 
 ```c
 static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )
@@ -718,10 +720,10 @@ sensor\fusion\FusionDegreesToRadians(180.0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 3.141592653589793. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`FusionDegreesToRadians`](../sensor.lm2#L342):**
 
 ```lm2
-sensor\fusion\FusionDegreesToRadians(degrees := input_degrees)
+sensor\fusion\FusionDegreesToRadians(input_degrees)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -734,9 +736,9 @@ sensor\fusion\FusionDegreesToRadians(degrees := input_degrees)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const float` | Операнд. |
+| `x` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Операнд. |
 
 ```c
 static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
@@ -746,10 +748,10 @@ static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
 
 **Результат:** Обратная величина квадратному корню из x.
 
-**Форма вызова:**
+**Форма вызова [`FusionFastInverseSqrt`](../sensor.lm2#L376):**
 
 ```lm2
-sensor\fusion\FusionFastInverseSqrt(x := input_x)
+sensor\fusion\FusionFastInverseSqrt(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,10 +764,10 @@ sensor\fusion\FusionFastInverseSqrt(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `const FusionMatrix` | Матрица. |
-| `v` | `const FusionVector` | Вектор. |
+| `m` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Матрица. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
 
 ```c
 static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , const FusionVector v )
@@ -775,10 +777,10 @@ static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , 
 
 **Результат:** Умножение матрицы и вектора.
 
-**Форма вызова:**
+**Форма вызова [`FusionMatrixMultiply`](../sensor.lm2#L523):**
 
 ```lm2
-sensor\fusion\FusionMatrixMultiply(m := input_m; v := input_v)
+sensor\fusion\FusionMatrixMultiply(input_m input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,10 +793,10 @@ sensor\fusion\FusionMatrixMultiply(m := input_m; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `const FusionMatrix` | Матрица. |
-| `s` | `const float` | Скаляр. |
+| `m` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Матрица. |
+| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Скаляр. |
 
 ```c
 static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , const float s )
@@ -804,10 +806,10 @@ static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , con
 
 **Результат:** Масштабированная матрица.
 
-**Форма вызова:**
+**Форма вызова [`FusionMatrixScale`](../sensor.lm2#L537):**
 
 ```lm2
-sensor\fusion\FusionMatrixScale(m := input_m; s := input_s)
+sensor\fusion\FusionMatrixScale(input_m input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -820,12 +822,12 @@ sensor\fusion\FusionMatrixScale(m := input_m; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uncalibrated` | `const FusionVector` | Некалиброванный гироскоп или акселерометр. |
-| `misalignment` | `const FusionMatrix` | Матрица смещения. |
-| `sensitivity` | `const FusionVector` | Чувствительность. |
-| `offset` | `const FusionVector` | offset. |
+| `uncalibrated` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Некалиброванный гироскоп или акселерометр. |
+| `misalignment` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Матрица смещения. |
+| `sensitivity` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Чувствительность. |
+| `offset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | offset. |
 
 ```c
 static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncalibrated , const FusionMatrix misalignment , const FusionVector sensitivity , const FusionVector offset )
@@ -835,10 +837,10 @@ static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncal
 
 **Результат:** Калиброванный гироскоп или акселерометр.
 
-**Форма вызова:**
+**Форма вызова [`FusionModelInertial`](../sensor.lm2#L599):**
 
 ```lm2
-sensor\fusion\FusionModelInertial(uncalibrated := input_uncalibrated; misalignment := input_misalignment; sensitivity := input_sensitivity; offset := input_offset)
+sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,11 +853,11 @@ sensor\fusion\FusionModelInertial(uncalibrated := input_uncalibrated; misalignme
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uncalibrated` | `const FusionVector` | Некалиброванный магнитометр. |
-| `softIronMatrix` | `const FusionMatrix` | Матрица из мягкого железа. |
-| `hardIronOffset` | `const FusionVector` | Твердый офсет. |
+| `uncalibrated` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Некалиброванный магнитометр. |
+| `softIronMatrix` | `c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a` | Матрица из мягкого железа. |
+| `hardIronOffset` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Твердый офсет. |
 
 ```c
 static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncalibrated , const FusionMatrix softIronMatrix , const FusionVector hardIronOffset )
@@ -865,10 +867,10 @@ static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncal
 
 **Результат:** Калиброванный магнитометр.
 
-**Форма вызова:**
+**Форма вызова [`FusionModelMagnetic`](../sensor.lm2#L581):**
 
 ```lm2
-sensor\fusion\FusionModelMagnetic(uncalibrated := input_uncalibrated; softIronMatrix := input_softIronMatrix; hardIronOffset := input_hardIronOffset)
+sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +883,10 @@ sensor\fusion\FusionModelMagnetic(uncalibrated := input_uncalibrated; softIronMa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionQuaternion` | Кватернион а. |
-| `b` | `const FusionQuaternion` | Кватернион б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион б. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaternion a , const FusionQuaternion b )
@@ -894,10 +896,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaterni
 
 **Результат:** Сумма двух кватернионов.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionAdd`](../sensor.lm2#L133):**
 
 ```lm2
-sensor\fusion\FusionQuaternionAdd(a := input_a; b := input_b)
+sensor\fusion\FusionQuaternionAdd(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,10 +912,10 @@ sensor\fusion\FusionQuaternionAdd(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionQuaternion` | Кватернион а. |
-| `b` | `const FusionQuaternion` | Кватернион б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион б. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQuaternion a , const FusionQuaternion b )
@@ -923,10 +925,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQua
 
 **Результат:** Произведение Адамара (поэлементное).
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionHadamard`](../sensor.lm2#L141):**
 
 ```lm2
-sensor\fusion\FusionQuaternionHadamard(a := input_a; b := input_b)
+sensor\fusion\FusionQuaternionHadamard(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -939,9 +941,9 @@ sensor\fusion\FusionQuaternionHadamard(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Кватернион. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
 
 ```c
 static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
@@ -951,10 +953,10 @@ static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
 
 **Результат:** Кватернионная норма.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionNorm`](../sensor.lm2#L193):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNorm(q := input_q)
+sensor\fusion\FusionQuaternionNorm(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,9 +969,9 @@ sensor\fusion\FusionQuaternionNorm(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Кватернион. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
 
 ```c
 static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion q )
@@ -979,10 +981,10 @@ static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion 
 
 **Результат:** Норма кватерниона в квадрате.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionNormSquared`](../sensor.lm2#L200):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNormSquared(q := input_q)
+sensor\fusion\FusionQuaternionNormSquared(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -995,9 +997,9 @@ sensor\fusion\FusionQuaternionNormSquared(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Кватернион. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQuaternion q )
@@ -1007,10 +1009,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQu
 
 **Результат:** Нормализованный кватернион.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionNormalise`](../sensor.lm2#L182):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNormalise(q := input_q)
+sensor\fusion\FusionQuaternionNormalise(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,10 +1025,10 @@ sensor\fusion\FusionQuaternionNormalise(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionQuaternion` | Кватернион а. |
-| `b` | `const FusionQuaternion` | Кватернион б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион б. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuaternion a , const FusionQuaternion b )
@@ -1036,10 +1038,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuat
 
 **Результат:** Кватернионное произведение.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionProduct`](../sensor.lm2#L149):**
 
 ```lm2
-sensor\fusion\FusionQuaternionProduct(a := input_a; b := input_b)
+sensor\fusion\FusionQuaternionProduct(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1052,10 +1054,10 @@ sensor\fusion\FusionQuaternionProduct(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Кватернион. |
-| `s` | `const float` | Скаляр. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Скаляр. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuaternion q , const float s )
@@ -1065,10 +1067,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuater
 
 **Результат:** Масштабированный кватернион.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionScale`](../sensor.lm2#L565):**
 
 ```lm2
-sensor\fusion\FusionQuaternionScale(q := input_q; s := input_s)
+sensor\fusion\FusionQuaternionScale(input_q input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1081,9 +1083,9 @@ sensor\fusion\FusionQuaternionScale(q := input_q; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Кватернион. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
 
 ```c
 static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
@@ -1093,10 +1095,10 @@ static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
 
 **Результат:** Сумма элементов.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionSum`](../sensor.lm2#L207):**
 
 ```lm2
-sensor\fusion\FusionQuaternionSum(q := input_q)
+sensor\fusion\FusionQuaternionSum(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1109,9 +1111,9 @@ sensor\fusion\FusionQuaternionSum(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Кватернион. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
 
 ```c
 static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternion q )
@@ -1124,10 +1126,10 @@ static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternio
 
 **Результат:** Углы Эйлера.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionToEuler`](../sensor.lm2#L160):**
 
 ```lm2
-sensor\fusion\FusionQuaternionToEuler(q := input_q)
+sensor\fusion\FusionQuaternionToEuler(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1140,9 +1142,9 @@ sensor\fusion\FusionQuaternionToEuler(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Кватернион. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
 
 ```c
 static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuaternion q )
@@ -1155,10 +1157,10 @@ static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuatern
 
 **Результат:** Матрица вращения.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionToMatrix`](../sensor.lm2#L171):**
 
 ```lm2
-sensor\fusion\FusionQuaternionToMatrix(q := input_q)
+sensor\fusion\FusionQuaternionToMatrix(input_q)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,10 +1173,10 @@ sensor\fusion\FusionQuaternionToMatrix(q := input_q)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `const FusionQuaternion` | Кватернион. |
-| `v` | `const FusionVector` | Вектор. |
+| `q` | `c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882` | Кватернион. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
 
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const FusionQuaternion q , const FusionVector v )
@@ -1184,10 +1186,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const Fusi
 
 **Результат:** Кватернионно-векторное произведение.
 
-**Форма вызова:**
+**Форма вызова [`FusionQuaternionVectorProduct`](../sensor.lm2#L551):**
 
 ```lm2
-sensor\fusion\FusionQuaternionVectorProduct(q := input_q; v := input_v)
+sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1200,9 +1202,9 @@ sensor\fusion\FusionQuaternionVectorProduct(q := input_q; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radians` | `const float` | Радиан. |
+| `radians` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Радиан. |
 
 ```c
 static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
@@ -1212,10 +1214,10 @@ static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
 
 **Результат:** Степени.
 
-**Форма вызова:**
+**Форма вызова [`FusionRadiansToDegrees`](../sensor.lm2#L353):**
 
 ```lm2
-sensor\fusion\FusionRadiansToDegrees(radians := input_radians)
+sensor\fusion\FusionRadiansToDegrees(input_radians)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1228,10 +1230,10 @@ sensor\fusion\FusionRadiansToDegrees(radians := input_radians)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sensor` | `const FusionVector` | Датчик. |
-| `alignment` | `const FusionRemapAlignment` | alignment. |
+| `sensor` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Датчик. |
+| `alignment` | `c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98` | alignment. |
 
 ```c
 static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , const FusionRemapAlignment alignment )
@@ -1241,10 +1243,10 @@ static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , cons
 
 **Результат:** Датчик переназначен на корпус кузова.
 
-**Форма вызова:**
+**Форма вызова [`FusionRemap`](../sensor.lm2#L613):**
 
 ```lm2
-sensor\fusion\FusionRemap(sensor := input_sensor; alignment := input_alignment)
+sensor\fusion\FusionRemap(input_sensor input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1257,9 +1259,9 @@ sensor\fusion\FusionRemap(sensor := input_sensor; alignment := input_alignment)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alignment` | `const FusionRemapAlignment` | alignment. |
+| `alignment` | `c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98` | alignment. |
 
 ```c
 const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment )
@@ -1269,10 +1271,10 @@ const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment
 
 **Результат:** Строковое представление alignment.
 
-**Форма вызова:**
+**Форма вызова [`FusionRemapAlignmentToString`](../sensor.lm2#L219):**
 
 ```lm2
-sensor\fusion\FusionRemapAlignmentToString(alignment := input_alignment)
+sensor\fusion\FusionRemapAlignmentToString(input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1287,10 @@ sensor\fusion\FusionRemapAlignmentToString(alignment := input_alignment)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionVector` | Вектор а. |
-| `b` | `const FusionVector` | Вектор б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const FusionVector b )
@@ -1298,10 +1300,10 @@ static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const
 
 **Результат:** Сумма двух векторов.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorAdd`](../sensor.lm2#L233):**
 
 ```lm2
-sensor\fusion\FusionVectorAdd(a := input_a; b := input_b)
+sensor\fusion\FusionVectorAdd(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1314,10 +1316,10 @@ sensor\fusion\FusionVectorAdd(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionVector` | Вектор а. |
-| `b` | `const FusionVector` | Вектор б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , const FusionVector b )
@@ -1327,10 +1329,10 @@ static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , con
 
 **Результат:** Перекрестное произведение.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorCross`](../sensor.lm2#L241):**
 
 ```lm2
-sensor\fusion\FusionVectorCross(a := input_a; b := input_b)
+sensor\fusion\FusionVectorCross(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1343,10 +1345,10 @@ sensor\fusion\FusionVectorCross(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionVector` | Вектор а. |
-| `b` | `const FusionVector` | Вектор б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
 
 ```c
 static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const FusionVector b )
@@ -1356,10 +1358,10 @@ static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const Fusion
 
 **Результат:** Точечное произведение.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorDot`](../sensor.lm2#L283):**
 
 ```lm2
-sensor\fusion\FusionVectorDot(a := input_a; b := input_b)
+sensor\fusion\FusionVectorDot(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1372,10 +1374,10 @@ sensor\fusion\FusionVectorDot(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionVector` | Вектор а. |
-| `b` | `const FusionVector` | Вектор б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
 
 ```c
 static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const FusionVector b )
@@ -1385,10 +1387,10 @@ static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const Fusio
 
 **Результат:** Верно, если векторы равны.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorEqual`](../sensor.lm2#L270):**
 
 ```lm2
-sensor\fusion\FusionVectorEqual(a := input_a; b := input_b)
+sensor\fusion\FusionVectorEqual(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1401,10 +1403,10 @@ sensor\fusion\FusionVectorEqual(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionVector` | Вектор а. |
-| `b` | `const FusionVector` | Вектор б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , const FusionVector b )
@@ -1414,10 +1416,10 @@ static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , 
 
 **Результат:** Произведение Адамара (поэлементное).
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorHadamard`](../sensor.lm2#L249):**
 
 ```lm2
-sensor\fusion\FusionVectorHadamard(a := input_a; b := input_b)
+sensor\fusion\FusionVectorHadamard(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1430,9 +1432,9 @@ sensor\fusion\FusionVectorHadamard(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const FusionVector` | Вектор. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
 
 ```c
 static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
@@ -1442,10 +1444,10 @@ static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
 
 **Результат:** Истинно, если вектор равен нулю.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorIsZero`](../sensor.lm2#L305):**
 
 ```lm2
-sensor\fusion\FusionVectorIsZero(v := input_v)
+sensor\fusion\FusionVectorIsZero(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1458,9 +1460,9 @@ sensor\fusion\FusionVectorIsZero(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const FusionVector` | Вектор. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
 
 ```c
 static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
@@ -1470,10 +1472,10 @@ static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
 
 **Результат:** Величина вектора.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorNorm`](../sensor.lm2#L316):**
 
 ```lm2
-sensor\fusion\FusionVectorNorm(v := input_v)
+sensor\fusion\FusionVectorNorm(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1486,9 +1488,9 @@ sensor\fusion\FusionVectorNorm(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const FusionVector` | Вектор. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
 
 ```c
 static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
@@ -1498,10 +1500,10 @@ static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
 
 **Результат:** Величина вектора в квадрате.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorNormSquared`](../sensor.lm2#L323):**
 
 ```lm2
-sensor\fusion\FusionVectorNormSquared(v := input_v)
+sensor\fusion\FusionVectorNormSquared(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1514,9 +1516,9 @@ sensor\fusion\FusionVectorNormSquared(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const FusionVector` | Вектор. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
@@ -1526,10 +1528,10 @@ static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
 
 **Результат:** Нормализованный вектор.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorNormalise`](../sensor.lm2#L294):**
 
 ```lm2
-sensor\fusion\FusionVectorNormalise(v := input_v)
+sensor\fusion\FusionVectorNormalise(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1542,10 +1544,10 @@ sensor\fusion\FusionVectorNormalise(v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const FusionVector` | Вектор. |
-| `s` | `const float` | Скаляр. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
+| `s` | `c.lmx_control_extra_fusion_readonly_float_b970c677c6` | Скаляр. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , const float s )
@@ -1555,10 +1557,10 @@ static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , con
 
 **Результат:** Масштабированный вектор.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorScale`](../sensor.lm2#L627):**
 
 ```lm2
-sensor\fusion\FusionVectorScale(v := input_v; s := input_s)
+sensor\fusion\FusionVectorScale(input_v input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1571,10 +1573,10 @@ sensor\fusion\FusionVectorScale(v := input_v; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const FusionVector` | Вектор а. |
-| `b` | `const FusionVector` | Вектор б. |
+| `a` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор а. |
+| `b` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор б. |
 
 ```c
 static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , const FusionVector b )
@@ -1584,10 +1586,10 @@ static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , 
 
 **Результат:** Вычитание двух векторов.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorSubtract`](../sensor.lm2#L257):**
 
 ```lm2
-sensor\fusion\FusionVectorSubtract(a := input_a; b := input_b)
+sensor\fusion\FusionVectorSubtract(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1600,9 +1602,9 @@ sensor\fusion\FusionVectorSubtract(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `const FusionVector` | Вектор. |
+| `v` | `c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5` | Вектор. |
 
 ```c
 static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
@@ -1612,10 +1614,10 @@ static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
 
 **Результат:** Сумма элементов.
 
-**Форма вызова:**
+**Форма вызова [`FusionVectorSum`](../sensor.lm2#L330):**
 
 ```lm2
-sensor\fusion\FusionVectorSum(v := input_v)
+sensor\fusion\FusionVectorSum(input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

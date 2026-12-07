@@ -45,7 +45,7 @@ C99Help_systems_dyad:
             @c.dyad_Stream: stream
             return: int
             run:
-                return: net\dyad_getBytesSent(stream := stream)
+                return: net\dyad_getBytesSent(stream)
     ---
     Tests:
         []char: file "systems_dyad.help.lm2"
@@ -59,7 +59,7 @@ C99Help_systems_dyad:
             return: int
             check:
                 @c.dyad_Stream: input00_00 stream
-                int: actual00 C99Help_systems_dyad\Examples\usage\run(stream := input00_00)
+                int: actual00 C99Help_systems_dyad\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 return: 1

@@ -66,7 +66,7 @@ Example:
             int: j 0
             while: j < length(right)
                 if: left[i] + right[j] <= budget
-                    FxSeqPush\append(out; ((left[i]; right[j]) record))
+                    FxSeqPush\append(out, ((left[i]; right[j]) record))
                 j += 1
             i += 1
         return: out
@@ -91,7 +91,7 @@ Row:
     return: @
     expand:
         throws: copy(@map\throws) copy(@compress\throws) copy(@partial\throws)
-        return: map(compress(right; x + right <= budget); partial(@Pair\make; (x)))
+        return: map(compress(right, x + right <= budget), partial(@Pair\make, (x)))
 
 Example:
     []int: left
@@ -100,7 +100,7 @@ Example:
     return: @
     run:
         throws: copy(@FxListBind\bind\throws) copy(@Row\expand\throws) copy(@partial\throws)
-        return: bind(left; partial(@Row\expand; (right; budget)))
+        return: bind(left, partial(@Row\expand, (right; budget)))
 ```
 
 [Полный исходник](source/lmx/J24.lm3). 404 непробельных символов; 22 непустых строк. Все объявления и Throws включены.

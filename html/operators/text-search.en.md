@@ -34,10 +34,10 @@ Repeated searches can reuse a precompiled pattern. APR stores the prepared repre
 
   **Result:** a pointer to the compiled pattern, or NULL if compilation fails
 
-  **Call shape:**
+  **Call shape [`apr_strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L7885):**
 
   ```lm2
-  text\search\apr_util\strmatch_precompile(p := input_p; s := input_s; case_sensitive := input_case_sensitive)
+  text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,10 +62,10 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
   **Result:** A pointer to the first instance of the pattern in s, or
   NULL if not found
 
-  **Call shape:**
+  **Call shape [`apr_strmatch`](../../docs/core_catalog/bindings/text.lm2#L7869):**
 
   ```lm2
-  text\search\apr_util\strmatch(pattern := input_pattern; s := input_s; slen := input_slen)
+  text\search\apr_util\strmatch(input_pattern input_s input_slen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   **Result:** The count of matches if no error occurred, -1 otherwise.
 
-  **Call shape:**
+  **Call shape [`sa_search`](../../docs/core_catalog/bindings/text.lm2#L8014):**
 
   ```lm2
-  text\search\libdivsufsort\sa_search(T := input_T; Tsize := input_Tsize; P := input_P; Psize := input_Psize; SA := input_SA; SAsize := input_SAsize; left := input_left)
+  text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   **Result:** The count of matches if no error occurred, -1 otherwise.
 
-  **Call shape:**
+  **Call shape [`sa_search64`](../../docs/core_catalog/bindings/text.lm2#L8090):**
 
   ```lm2
-  text\search\libdivsufsort\sa_search64(T := input_T; Tsize := input_Tsize; P := input_P; Psize := input_Psize; SA := input_SA; SAsize := input_SAsize; left := input_left)
+  text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -116,10 +116,10 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   **Result:** The count of matches if no error occurred, -1 otherwise.
 
-  **Call shape:**
+  **Call shape [`sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L7972):**
 
   ```lm2
-  text\search\libdivsufsort\sa_simplesearch(T := input_T; Tsize := input_Tsize; SA := input_SA; SAsize := input_SAsize; c := input_c; left := input_left)
+  text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,10 +134,10 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   **Result:** The count of matches if no error occurred, -1 otherwise.
 
-  **Call shape:**
+  **Call shape [`sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L7950):**
 
   ```lm2
-  text\search\libdivsufsort\sa_simplesearch64(T := input_T; Tsize := input_Tsize; SA := input_SA; SAsize := input_SAsize; c := input_c; left := input_left)
+  text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,7 +165,7 @@ Examples:
         @c.saidx_t: left
         return: c.saidx_t
         run:
-            return: text\search\sa_search(T := T; Tsize := Tsize; P := P; Psize := Psize; SA := SA; SAsize := SAsize; left := left)
+            return: text\search\sa_search(T Tsize P Psize SA SAsize left)
 ```
 
 Native inputs of this example:
@@ -212,10 +212,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape:**
+  **Call shape [`bw_transform`](../../docs/core_catalog/bindings/text.lm2#L8146):**
 
   ```lm2
-  text\search\libdivsufsort\bw_transform(T := input_T; U := input_U; SA := input_SA; n := input_n; idx := input_idx)
+  text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -230,10 +230,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape:**
+  **Call shape [`bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8166):**
 
   ```lm2
-  text\search\libdivsufsort\bw_transform64(T := input_T; U := input_U; SA := input_SA; n := input_n; idx := input_idx)
+  text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,10 +248,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
-  **Call shape:**
+  **Call shape [`divbwt`](../../docs/core_catalog/bindings/text.lm2#L8048):**
 
   ```lm2
-  text\search\libdivsufsort\divbwt(T := input_T; U := input_U; A := input_A; n := input_n)
+  text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
-  **Call shape:**
+  **Call shape [`divbwt64`](../../docs/core_catalog/bindings/text.lm2#L7928):**
 
   ```lm2
-  text\search\libdivsufsort\divbwt64(T := input_T; U := input_U; A := input_A; n := input_n)
+  text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,10 +284,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape:**
+  **Call shape [`divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8030):**
 
   ```lm2
-  text\search\libdivsufsort\divsufsort(T := input_T; SA := input_SA; n := input_n)
+  text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +302,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape:**
+  **Call shape [`divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L8106):**
 
   ```lm2
-  text\search\libdivsufsort\divsufsort64(T := input_T; SA := input_SA; n := input_n)
+  text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,7 +320,7 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** The version number string.
 
-  **Call shape:**
+  **Call shape [`divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L8177):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort64_version()
@@ -338,7 +338,7 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** The version number string.
 
-  **Call shape:**
+  **Call shape [`divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L8184):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort_version()
@@ -356,10 +356,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape:**
+  **Call shape [`inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L7910):**
 
   ```lm2
-  text\search\libdivsufsort\inverse_bw_transform(T := input_T; U := input_U; A := input_A; n := input_n; idx := input_idx)
+  text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,10 +374,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape:**
+  **Call shape [`inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8126):**
 
   ```lm2
-  text\search\libdivsufsort\inverse_bw_transform64(T := input_T; U := input_U; A := input_A; n := input_n; idx := input_idx)
+  text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,10 +392,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** 0 if no error occurred.
 
-  **Call shape:**
+  **Call shape [`sufcheck`](../../docs/core_catalog/bindings/text.lm2#L7990):**
 
   ```lm2
-  text\search\libdivsufsort\sufcheck(T := input_T; SA := input_SA; n := input_n; verbose := input_verbose)
+  text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **Result:** 0 if no error occurred.
 
-  **Call shape:**
+  **Call shape [`sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8066):**
 
   ```lm2
-  text\search\libdivsufsort\sufcheck64(T := input_T; SA := input_SA; n := input_n; verbose := input_verbose)
+  text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

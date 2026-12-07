@@ -33,10 +33,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`dpper`](../../docs/core_catalog/bindings/orbit.lm2#L104):**
 
   ```lm2
-  orbit\sgp4\dpper(e3 := input_e3; ee2 := input_ee2; peo := input_peo; pgho := input_pgho; pho := input_pho; pinco := input_pinco; plo := input_plo; se2 := input_se2; se3 := input_se3; sgh2 := input_sgh2; sgh3 := input_sgh3; sgh4 := input_sgh4; sh2 := input_sh2; sh3 := input_sh3; si2 := input_si2; si3 := input_si3; sl2 := input_sl2; sl3 := input_sl3; sl4 := input_sl4; t := input_t; xgh2 := input_xgh2; xgh3 := input_xgh3; xgh4 := input_xgh4; xh2 := input_xh2; xh3 := input_xh3; xi2 := input_xi2; xi3 := input_xi3; xl2 := input_xl2; xl3 := input_xl3; xl4 := input_xl4; zmol := input_zmol; zmos := input_zmos; init := input_init; rec := input_rec; opsmode := input_opsmode)
+  orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,10 +49,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`dscom`](../../docs/core_catalog/bindings/orbit.lm2#L128):**
 
   ```lm2
-  orbit\sgp4\dscom(epoch := input_epoch; ep := input_ep; argpp := input_argpp; tc := input_tc; inclp := input_inclp; nodep := input_nodep; np := input_np; rec := input_rec)
+  orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,10 +65,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L142):**
 
   ```lm2
-  orbit\sgp4\dsinit(tc := input_tc; xpidot := input_xpidot; rec := input_rec)
+  orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,10 +81,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`dspace`](../../docs/core_catalog/bindings/orbit.lm2#L165):**
 
   ```lm2
-  orbit\sgp4\dspace(tc := input_tc; rec := input_rec)
+  orbit\sgp4\dspace(input_tc input_rec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,10 +97,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L201):**
 
   ```lm2
-  orbit\sgp4\getgravconst(whichconst := input_whichconst; rec := input_rec)
+  orbit\sgp4\getgravconst(input_whichconst input_rec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,6 +121,14 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   Source-grounded example from the component help. Expected result: 4.894961212823059. Execution: NOT_RUN.
 
+  **Call shape [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L13):**
+
+  ```lm2
+  orbit\sgp4\gstime(input_jdut1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1902) · [SGP4.h:275](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_321d925afa0ec545).
@@ -129,10 +137,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`initl`](../../docs/core_catalog/bindings/orbit.lm2#L154):**
 
   ```lm2
-  orbit\sgp4\initl(epoch := input_epoch; rec := input_rec)
+  orbit\sgp4\initl(input_epoch input_rec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -145,10 +153,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`jday`](../../docs/core_catalog/bindings/orbit.lm2#L189):**
 
   ```lm2
-  orbit\sgp4\jday(year := input_year; mon := input_mon; day := input_day; hr := input_hr; minute := input_minute; sec := input_sec; jd := input_jd; jdfrac := input_jdfrac)
+  orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,10 +169,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`sgp4`](../../docs/core_catalog/bindings/orbit.lm2#L218):**
 
   ```lm2
-  orbit\sgp4\sgp4(satrec := input_satrec; tsince := input_tsince; r := input_r; v := input_v)
+  orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,10 +185,10 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   -----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L26):**
 
   ```lm2
-  orbit\sgp4\sgp4init(opsmode := input_opsmode; satrec := input_satrec)
+  orbit\sgp4\sgp4init(input_opsmode input_satrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -200,7 +208,7 @@ Examples:
         double: jdut1 2451545.0
         return: double
         run:
-            return: orbit\gstime(jdut1 := jdut1)
+            return: orbit\gstime(jdut1)
 ```
 
 With these initialized values, the call in CODE is:
@@ -231,10 +239,10 @@ Test execution status: `NOT_RUN`.
 
 - [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L260)
 
-  **Call shape:**
+  **Call shape [`getRV`](../../docs/core_catalog/bindings/orbit.lm2#L260):**
 
   ```lm2
-  orbit\sgp4\getRV(tle := input_tle; minutesAfterEpoch := input_minutesAfterEpoch; r := input_r; v := input_v)
+  orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +253,10 @@ Test execution status: `NOT_RUN`.
 
 - [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L245)
 
-  **Call shape:**
+  **Call shape [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L245):**
 
   ```lm2
-  orbit\sgp4\getRVForDate(tle := input_tle; millisSince1970 := input_millisSince1970; r := input_r; v := input_v)
+  orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +267,10 @@ Test execution status: `NOT_RUN`.
 
 - [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L230)
 
-  **Call shape:**
+  **Call shape [`parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L230):**
 
   ```lm2
-  orbit\sgp4\parseEpoch(rec := input_rec; str := input_str)
+  orbit\sgp4\parseEpoch(input_rec input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,10 +281,10 @@ Test execution status: `NOT_RUN`.
 
 - [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L273)
 
-  **Call shape:**
+  **Call shape [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L273):**
 
   ```lm2
-  orbit\sgp4\parseLines(tle := input_tle; line1 := input_line1; line2 := input_line2)
+  orbit\sgp4\parseLines(input_tle input_line1 input_line2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

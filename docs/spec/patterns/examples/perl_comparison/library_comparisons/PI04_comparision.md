@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 748 | 1305 | 42 |
+| LMX | 742 | 1299 | 42 |
 | Perl | <span style="color:#176233"><u>568</u></span> | 827 | 26 |
 
 ## LMX
@@ -34,7 +34,7 @@ FxGroupBy:
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
-        @: result FxSeqAllocate\make([]@; 0)
+        @: result FxSeqAllocate\make([]@, 0)
         if: count = 0
             return: result
         @: projectKey keyOf
@@ -43,13 +43,13 @@ FxGroupBy:
             equalKey := sameKey
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            @: key FxProjectValue\get(item; projectKey)
+            @: item FxSeqRead\read(sourceItems i)
+            @: key FxProjectValue\get(item projectKey)
             @: group 0
             int: j 0
             while: j < length(result)
                 @FxGroup: candidate result[j]
-                int: flag FxValueSame\test(candidate\key; key; equalKey)
+                int: flag FxValueSame\test(candidate\key key equalKey)
                 if: flag != 0
                     group := candidate
                     break
@@ -58,9 +58,9 @@ FxGroupBy:
                 @: freshGroup (@: key 0; @: items 0)
                 group := freshGroup
                 group\key := key
-                group\items := FxSeqAllocate\make([]@; 0)
-                FxSeqPush\append(result; group)
-            FxSeqPush\append(group\items; item)
+                group\items := FxSeqAllocate\make([]@, 0)
+                FxSeqPush\append(result group)
+            FxSeqPush\append(group\items item)
             i += 1
         return: result
 ```

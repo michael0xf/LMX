@@ -35,10 +35,10 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   -- Precomputation interface --
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3196):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(k := input_k; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,7 +49,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6457)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6457):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
@@ -63,77 +63,77 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3418)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3418):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(c := input_c; mac := input_mac; m := input_m; mlen := input_mlen; n := input_n; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L75)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L75) · [box_curve25519xchacha20poly1305.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L66)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d45aa3c512685a1d).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4125)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4125):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(c := input_c; mac := input_mac; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L119)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L119) · [box_curve25519xchacha20poly1305.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3d799db22ce972c0).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3005)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3005):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(c := input_c; m := input_m; mlen := input_mlen; n := input_n; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m input_mlen input_n input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L57)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L57) · [box_curve25519xchacha20poly1305.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_be437771e8fa0d5b).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2626)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2626):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L103)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L103) · [box_curve25519xchacha20poly1305.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_63030973f7b3de83).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1825)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1825):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L52)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L52) · [box_curve25519xchacha20poly1305.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e226c1c08335c0cc).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6462)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6462):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
@@ -147,7 +147,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6467)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6467):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
@@ -161,7 +161,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6472)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6472):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
@@ -175,63 +175,63 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4377)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4377):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(m := input_m; c := input_c; mac := input_mac; clen := input_clen; n := input_n; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L85)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L85) · [box_curve25519xchacha20poly1305.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1e706948ccd5dcc2).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3144)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3144):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(m := input_m; c := input_c; mac := input_mac; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L128)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L128) · [box_curve25519xchacha20poly1305.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2ff4f378d382be1a).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3044)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3044):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(m := input_m; c := input_c; clen := input_clen; n := input_n; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L66)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L66) · [box_curve25519xchacha20poly1305.c:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c86433b427f9950).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2769)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2769):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(m := input_m; c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_m input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L111)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L111) · [box_curve25519xchacha20poly1305.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03dd7d2e601bd5bb).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6477)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6477):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
@@ -245,10 +245,10 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L3643)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L3643):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(c := input_c; m := input_m; mlen := input_mlen; pk := input_pk)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m input_mlen input_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L2849)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L2849):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(m := input_m; c := input_c; clen := input_clen; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_c input_clen input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,7 +273,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6482)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6482):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
@@ -287,7 +287,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6487)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6487):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
@@ -301,21 +301,21 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4415)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4415):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk input_sk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xchacha20poly1305.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L46)
+  Source: [crypto_box_curve25519xchacha20poly1305.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L46) · [box_curve25519xchacha20poly1305.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f0918f49e4a3f42c).
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6492)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6492):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
@@ -329,49 +329,49 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3015)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3015):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(c := input_c; m := input_m; mlen := input_mlen; n := input_n; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mlen input_n input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xsalsa20poly1305.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L75)
+  Source: [crypto_box_curve25519xsalsa20poly1305.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L75) · [box_curve25519xsalsa20poly1305.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_80fa07e9c5887cac).
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2635)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2635):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xsalsa20poly1305.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L93)
+  Source: [crypto_box_curve25519xsalsa20poly1305.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L93) · [box_curve25519xsalsa20poly1305.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d54e27c6bb58565).
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3203)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3203):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(k := input_k; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xsalsa20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L57)
+  Source: [crypto_box_curve25519xsalsa20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L57) · [box_curve25519xsalsa20poly1305.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3366708b2ccf973a).
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6497)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6497):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
@@ -387,7 +387,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   -- NaCl compatibility interface ; Requires padding --
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6503):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
@@ -401,21 +401,21 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1831)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1831):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xsalsa20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L52)
+  Source: [crypto_box_curve25519xsalsa20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L52) · [box_curve25519xsalsa20poly1305.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L26)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b97195cdce7d0e58).
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6508)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6508):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
@@ -429,7 +429,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6513)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6513):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
@@ -443,7 +443,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6518)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6518):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
@@ -457,35 +457,35 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L3054)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L3054):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(m := input_m; c := input_c; clen := input_clen; n := input_n; pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c input_clen input_n input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xsalsa20poly1305.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L84)
+  Source: [crypto_box_curve25519xsalsa20poly1305.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L84) · [box_curve25519xsalsa20poly1305.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f5b760a9e7fbb651).
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2778)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2778):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(m := input_m; c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xsalsa20poly1305.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L101)
+  Source: [crypto_box_curve25519xsalsa20poly1305.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L101) · [box_curve25519xsalsa20poly1305.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e63569c31022dede).
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6523)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6523):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
@@ -499,7 +499,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6528)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6528):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
@@ -513,21 +513,21 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4422)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4422):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk input_sk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_box_curve25519xsalsa20poly1305.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L46)
+  Source: [crypto_box_curve25519xsalsa20poly1305.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L46) · [box_curve25519xsalsa20poly1305.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c231c86d93785601).
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6533)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6533):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
@@ -541,7 +541,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6538)
 
-  **Call shape:**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6538):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
@@ -565,10 +565,10 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5053)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5053):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_client_session_keys(rx := input_rx; tx := input_tx; client_pk := input_client_pk; client_sk := input_client_sk; server_pk := input_server_pk)
+  crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk input_client_sk input_server_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,10 +579,10 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5021):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_keypair(pk := input_pk; sk := input_sk)
+  crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,7 +593,7 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6090)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6090):**
 
   ```lm2
   crypto\libsodium\crypto_kx_primitive()
@@ -607,7 +607,7 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075):**
 
   ```lm2
   crypto\libsodium\crypto_kx_publickeybytes()
@@ -621,7 +621,7 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080):**
 
   ```lm2
   crypto\libsodium\crypto_kx_secretkeybytes()
@@ -635,10 +635,10 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5035)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5035):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_seed_keypair(pk := input_pk; sk := input_sk; seed := input_seed)
+  crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,7 +649,7 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085):**
 
   ```lm2
   crypto\libsodium\crypto_kx_seedbytes()
@@ -663,10 +663,10 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5070)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5070):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_server_session_keys(rx := input_rx; tx := input_tx; server_pk := input_server_pk; server_sk := input_server_sk; client_pk := input_client_pk)
+  crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk input_server_sk input_client_pk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,7 +677,7 @@ Client and server forms derive separate receive and transmit keys.
 
 - [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090)
 
-  **Call shape:**
+  **Call shape [`crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090):**
 
   ```lm2
   crypto\libsodium\crypto_kx_sessionkeybytes()
@@ -708,10 +708,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   NOTE: Do not use the result of this function directly for key exchange.
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L3217):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult(q := input_q; n := input_n; p := input_p)
+  crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3557)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3557):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_base(q := input_q; n := input_n)
+  crypto\libsodium\crypto_scalarmult_base(input_q input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -736,7 +736,7 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7435)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7435):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_bytes()
@@ -752,10 +752,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   NOTE: Do not use the result of this function directly for key exchange.
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3225):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_curve25519(q := input_q; n := input_n; p := input_p)
+  crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -766,10 +766,10 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3563)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3563):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_curve25519_base(q := input_q; n := input_n)
+  crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,7 +780,7 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7440)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7440):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_curve25519_bytes()
@@ -794,7 +794,7 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7445)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7445):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
@@ -808,7 +808,7 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6125)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6125):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_primitive()
@@ -824,10 +824,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   NOTE: Do not use the result of this function directly for key exchange.
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L3248):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ristretto255(q := input_q; n := input_n; p := input_p)
+  crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,10 +838,10 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3581)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3581):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ristretto255_base(q := input_q; n := input_n)
+  crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -852,7 +852,7 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7460)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7460):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
@@ -866,7 +866,7 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7465)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7465):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
@@ -880,7 +880,7 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7470)
 
-  **Call shape:**
+  **Call shape [`crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7470):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_scalarbytes()
@@ -894,10 +894,10 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23643)
 
-  **Call shape:**
+  **Call shape [`crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23643):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519(raw_shared_secret := input_raw_shared_secret; your_secret_key := input_your_secret_key; their_public_key := input_their_public_key)
+  crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -908,10 +908,10 @@ The computation uses a local private key and a peer public key; choose group par
 
 - [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L23566)
 
-  **Call shape:**
+  **Call shape [`crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L23566):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_dirty_fast(pk := input_pk; sk := input_sk)
+  crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -924,10 +924,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   "Dirty" versions of x25519_public_key(). Use with crypto_elligator_rev(). Leaks 3 bits of the private key.
 
-  **Call shape:**
+  **Call shape [`crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L23573):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_dirty_small(pk := input_pk; sk := input_sk)
+  crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,10 +940,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   scalar "division" Used for OPRF. Be aware that exponential blinding is less secure than Diffie-Hellman key exchange.
 
-  **Call shape:**
+  **Call shape [`crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L23631):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_inverse(blind_salt := input_blind_salt; private_key := input_private_key; curve_point := input_curve_point)
+  crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -956,10 +956,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   Key exchange (X-25519) ----------------------
 
-  **Call shape:**
+  **Call shape [`crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L23594):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_public_key(public_key := input_public_key; secret_key := input_secret_key)
+  crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -975,10 +975,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15756):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_calc_secret(ctx := input_ctx; output := input_output; output_size := input_output_size; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -991,10 +991,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   This function frees and clears the components of a DHM context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21113):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_dhm_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,10 +1010,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** The size of the prime modulus in bits,
   i.e. the number n such that 2^(n-1) <= P < 2^n.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9300):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_get_bitlen(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_dhm_get_bitlen(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1029,10 +1029,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** The size of the prime modulus in bytes,
   i.e. the number n such that 2^(8*(n-1)) <= P < 2^(8*n).
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L9307):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_get_len(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_dhm_get_len(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,10 +1049,10 @@ The computation uses a local private key and a peer public key; choose group par
   #MBEDTLS_ERR_DHM_BAD_INPUT_DATA if `param` is invalid.
   An `MBEDTLS_ERR_MPI_XXX` error code if the copy fails.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L10666):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_get_value(ctx := input_ctx; param := input_param; dest := input_dest)
+  crypto\mbedtls\mbedtls_dhm_get_value(input_ctx input_param input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,10 +1065,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   This function initializes the DHM context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21119):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_dhm_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1084,10 +1084,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15829):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_make_params(ctx := input_ctx; x_size := input_x_size; output := input_output; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1103,10 +1103,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15801):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_make_public(ctx := input_ctx; x_size := input_x_size; output := input_output; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1123,10 @@ The computation uses a local private key and a peer public key; choose group par
   An `MBEDTLS_ERR_DHM_XXX` or `MBEDTLS_ERR_PEM_XXX` error
   code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L15731):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_parse_dhm(dhm := input_dhm; dhmin := input_dhmin; dhminlen := input_dhminlen)
+  crypto\mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,10 +1143,10 @@ The computation uses a local private key and a peer public key; choose group par
   An `MBEDTLS_ERR_DHM_XXX` or `MBEDTLS_ERR_PEM_XXX`
   error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15682):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_parse_dhmfile(dhm := input_dhm; path := input_path)
+  crypto\mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1162,10 +1162,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15776):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_read_params(ctx := input_ctx; p := input_p; end := input_end)
+  crypto\mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,10 +1181,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15716):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_read_public(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1200,10 +1200,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10168):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_dhm_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,10 +1219,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` if successful.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15698):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_set_group(ctx := input_ctx; P := input_P; G := input_G)
+  crypto\mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1260,6 +1260,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15923):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdh.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L400) · [ecdh.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14b251e8ddaccc1e).
@@ -1270,10 +1278,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   **Result:** `1` if the group can be used, `0` otherwise
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L9852):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_can_do(gid := input_gid)
+  crypto\mbedtls\mbedtls_ecdh_can_do(input_gid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1289,10 +1297,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   Another `MBEDTLS_ERR_ECP_XXX` or
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L16532):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_compute_shared(grp := input_grp; z := input_z; Q := input_Q; d := input_d; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1305,10 +1313,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   This function enables restartable EC computations for this context. (Default: disabled.)
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L21140):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_enable_restart(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1341,6 +1349,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L21147):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_free(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdh.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L239) · [ecdh.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5f8f34bb3228620f).
@@ -1352,10 +1368,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   Another `MBEDTLS_ERR_ECP_XXX` or
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L16553):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_gen_public(grp := input_grp; d := input_d; Q := input_Q; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1370,10 +1386,10 @@ The computation uses a local private key and a peer public key; choose group par
 
   **Result:** The `mbedtls_ecp_group_id` of the context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L21131):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_get_grp_id(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1389,10 +1405,10 @@ The computation uses a local private key and a peer public key; choose group par
   **Result:** `0` on success.
   Another `MBEDTLS_ERR_ECP_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L15846):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_get_params(ctx := input_ctx; key := input_key; side := input_side)
+  crypto\mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,6 +1440,14 @@ The computation uses a local private key and a peer public key; choose group par
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  **Call shape [`mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L21153):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_init(input_ctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [ecdh.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L156) · [ecdh.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L231)
 
@@ -1458,6 +1482,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15938):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdh.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L266) · [ecdh.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7b107838cfcb980e).
@@ -1491,6 +1523,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15952):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdh.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L347) · [ecdh.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dc4b62ebccfc4c0).
@@ -1521,6 +1561,14 @@ The computation uses a local private key and a peer public key; choose group par
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  **Call shape [`mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15865):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [ecdh.c:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L378) · [ecdh.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L296)
 
@@ -1553,6 +1601,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15883):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdh.c:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L586) · [ecdh.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e5a70c8e6e17be6a).
@@ -1583,6 +1639,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15897):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ecdh.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L190) · [ecdh.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d99a70451a69ccac).
@@ -1608,10 +1672,10 @@ The computation uses a local private key and a peer public key; choose group par
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L13758):**
 
   ```lm2
-  crypto\mbedtls\psa_raw_key_agreement(alg := input_alg; private_key := input_private_key; peer_key := input_peer_key; peer_key_length := input_peer_key_length; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

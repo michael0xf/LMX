@@ -1,0 +1,19 @@
+GateState:
+    @: current @Gate\closed
+
+Gate:
+    @: state
+    return: int
+    closed:
+        state\current := @opened
+        return: 0
+    opened:
+        state\current := @closed
+        return: 1
+    demo:
+        @: state (merge(@GateState, ()))
+        int: result state\current(state)
+        result += state\current(state)
+        result += state\current(state)
+        result += state\current(state)
+        return: result

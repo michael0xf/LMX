@@ -67,10 +67,10 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   bind a data buffer to a request (request must not currently have a buffer bound, must be called from response callback
 
-  **Call shape:**
+  **Call shape [`sfetch_bind_buffer`](../../docs/core_catalog/bindings/image.lm2#L53263):**
 
   ```lm2
-  image\gpu\sokol\sfetch_bind_buffer(h := input_h; buffer := input_buffer)
+  image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -83,10 +83,10 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   cancel a request that's in flight (will call response callback with .cancelled + .finished)
 
-  **Call shape:**
+  **Call shape [`sfetch_cancel`](../../docs/core_catalog/bindings/image.lm2#L51444):**
 
   ```lm2
-  image\gpu\sokol\sfetch_cancel(h := input_h)
+  image\gpu\sokol\sfetch_cancel(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,10 +99,10 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   continue a paused request
 
-  **Call shape:**
+  **Call shape [`sfetch_continue`](../../docs/core_catalog/bindings/image.lm2#L51450):**
 
   ```lm2
-  image\gpu\sokol\sfetch_continue(h := input_h)
+  image\gpu\sokol\sfetch_continue(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,7 +115,7 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   get the desc struct that was passed to sfetch_setup()
 
-  **Call shape:**
+  **Call shape [`sfetch_desc`](../../docs/core_catalog/bindings/image.lm2#L54226):**
 
   ```lm2
   image\gpu\sokol\sfetch_desc()
@@ -131,7 +131,7 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   do per-frame work, moves requests into and out of IO threads, and invokes response-callbacks
 
-  **Call shape:**
+  **Call shape [`sfetch_dowork`](../../docs/core_catalog/bindings/image.lm2#L54581):**
 
   ```lm2
   image\gpu\sokol\sfetch_dowork()
@@ -147,10 +147,10 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   return true if a handle is valid *and* the request is alive
 
-  **Call shape:**
+  **Call shape [`sfetch_handle_valid`](../../docs/core_catalog/bindings/image.lm2#L51424):**
 
   ```lm2
-  image\gpu\sokol\sfetch_handle_valid(h := input_h)
+  image\gpu\sokol\sfetch_handle_valid(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,7 +163,7 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   return the value of the SFETCH_MAX_PATH implementation config value
 
-  **Call shape:**
+  **Call shape [`sfetch_max_path`](../../docs/core_catalog/bindings/image.lm2#L54477):**
 
   ```lm2
   image\gpu\sokol\sfetch_max_path()
@@ -179,7 +179,7 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   return the max userdata size in number of bytes (SFETCH_MAX_USERDATA_UINT64 * sizeof(uint64_t))
 
-  **Call shape:**
+  **Call shape [`sfetch_max_userdata_bytes`](../../docs/core_catalog/bindings/image.lm2#L54483):**
 
   ```lm2
   image\gpu\sokol\sfetch_max_userdata_bytes()
@@ -195,10 +195,10 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   pause a request (will call response callback each frame with .paused)
 
-  **Call shape:**
+  **Call shape [`sfetch_pause`](../../docs/core_catalog/bindings/image.lm2#L51456):**
 
   ```lm2
-  image\gpu\sokol\sfetch_pause(h := input_h)
+  image\gpu\sokol\sfetch_pause(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,10 +211,10 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   send a fetch-request, get handle to request back
 
-  **Call shape:**
+  **Call shape [`sfetch_send`](../../docs/core_catalog/bindings/image.lm2#L50979):**
 
   ```lm2
-  image\gpu\sokol\sfetch_send(request := input_request)
+  image\gpu\sokol\sfetch_send(input_request)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -227,10 +227,10 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   setup sokol-fetch (can be called on multiple threads)
 
-  **Call shape:**
+  **Call shape [`sfetch_setup`](../../docs/core_catalog/bindings/image.lm2#L50968):**
 
   ```lm2
-  image\gpu\sokol\sfetch_setup(desc := input_desc)
+  image\gpu\sokol\sfetch_setup(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,7 +243,7 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   discard a sokol-fetch context
 
-  **Call shape:**
+  **Call shape [`sfetch_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54587):**
 
   ```lm2
   image\gpu\sokol\sfetch_shutdown()
@@ -259,10 +259,10 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   clear the 'buffer binding' of a request, returns previous buffer pointer (can be 0), must be called from response callback
 
-  **Call shape:**
+  **Call shape [`sfetch_unbind_buffer`](../../docs/core_catalog/bindings/image.lm2#L51435):**
 
   ```lm2
-  image\gpu\sokol\sfetch_unbind_buffer(h := input_h)
+  image\gpu\sokol\sfetch_unbind_buffer(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,7 +275,7 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   return true if sokol-fetch has been setup
 
-  **Call shape:**
+  **Call shape [`sfetch_valid`](../../docs/core_catalog/bindings/image.lm2#L53962):**
 
   ```lm2
   image\gpu\sokol\sfetch_valid()
@@ -303,10 +303,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_box_sizes`](../../docs/core_catalog/bindings/image.lm2#L53456)
 
-  **Call shape:**
+  **Call shape [`sshape_box_sizes`](../../docs/core_catalog/bindings/image.lm2#L53456):**
 
   ```lm2
-  image\gpu\sokol\sshape_box_sizes(tiles := input_tiles; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,10 +317,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_build_box`](../../docs/core_catalog/bindings/image.lm2#L53847)
 
-  **Call shape:**
+  **Call shape [`sshape_build_box`](../../docs/core_catalog/bindings/image.lm2#L53847):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_box(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_box(input_state input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,10 +331,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_build_cylinder`](../../docs/core_catalog/bindings/image.lm2#L53858)
 
-  **Call shape:**
+  **Call shape [`sshape_build_cylinder`](../../docs/core_catalog/bindings/image.lm2#L53858):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_cylinder(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_cylinder(input_state input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,10 +347,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   shape builder functions
 
-  **Call shape:**
+  **Call shape [`sshape_build_plane`](../../docs/core_catalog/bindings/image.lm2#L53870):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_plane(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_plane(input_state input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +361,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_build_sphere`](../../docs/core_catalog/bindings/image.lm2#L53881)
 
-  **Call shape:**
+  **Call shape [`sshape_build_sphere`](../../docs/core_catalog/bindings/image.lm2#L53881):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_sphere(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_sphere(input_state input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,10 +375,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_build_torus`](../../docs/core_catalog/bindings/image.lm2#L53892)
 
-  **Call shape:**
+  **Call shape [`sshape_build_torus`](../../docs/core_catalog/bindings/image.lm2#L53892):**
 
   ```lm2
-  image\gpu\sokol\sshape_build_torus(state := input_state; params := input_params)
+  image\gpu\sokol\sshape_build_torus(input_state input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +389,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_color_3b`](../../docs/core_catalog/bindings/image.lm2#L52260)
 
-  **Call shape:**
+  **Call shape [`sshape_color_3b`](../../docs/core_catalog/bindings/image.lm2#L52260):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_3b(r := input_r; g := input_g; b := input_b)
+  image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +403,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_color_3f`](../../docs/core_catalog/bindings/image.lm2#L52488)
 
-  **Call shape:**
+  **Call shape [`sshape_color_3f`](../../docs/core_catalog/bindings/image.lm2#L52488):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_3f(r := input_r; g := input_g; b := input_b)
+  image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -417,10 +417,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_color_4b`](../../docs/core_catalog/bindings/image.lm2#L52318)
 
-  **Call shape:**
+  **Call shape [`sshape_color_4b`](../../docs/core_catalog/bindings/image.lm2#L52318):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_4b(r := input_r; g := input_g; b := input_b; a := input_a)
+  image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,10 +433,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   helper functions to build packed color value from floats or bytes
 
-  **Call shape:**
+  **Call shape [`sshape_color_4f`](../../docs/core_catalog/bindings/image.lm2#L52523):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_4f(r := input_r; g := input_g; b := input_b; a := input_a)
+  image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,10 +447,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51256)
 
-  **Call shape:**
+  **Call shape [`sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51256):**
 
   ```lm2
-  image\gpu\sokol\sshape_color_vertex_attr_state(state := input_state)
+  image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -461,10 +461,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_cylinder_sizes`](../../docs/core_catalog/bindings/image.lm2#L53437)
 
-  **Call shape:**
+  **Call shape [`sshape_cylinder_sizes`](../../docs/core_catalog/bindings/image.lm2#L53437):**
 
   ```lm2
-  image\gpu\sokol\sshape_cylinder_sizes(slices := input_slices; stacks := input_stacks; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,10 +477,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   extract sokol-gfx desc structs and primitive ranges from build state
 
-  **Call shape:**
+  **Call shape [`sshape_element_range`](../../docs/core_catalog/bindings/image.lm2#L51290):**
 
   ```lm2
-  image\gpu\sokol\sshape_element_range(state := input_state)
+  image\gpu\sokol\sshape_element_range(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,10 +491,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_index_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51242)
 
-  **Call shape:**
+  **Call shape [`sshape_index_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51242):**
 
   ```lm2
-  image\gpu\sokol\sshape_index_buffer_desc(state := input_state)
+  image\gpu\sokol\sshape_index_buffer_desc(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,10 +507,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   adapter function for filling matrix struct from generic float[16] array
 
-  **Call shape:**
+  **Call shape [`sshape_mat4`](../../docs/core_catalog/bindings/image.lm2#L50827):**
 
   ```lm2
-  image\gpu\sokol\sshape_mat4(m := input_m)
+  image\gpu\sokol\sshape_mat4(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,10 +521,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_mat4_transpose`](../../docs/core_catalog/bindings/image.lm2#L50832)
 
-  **Call shape:**
+  **Call shape [`sshape_mat4_transpose`](../../docs/core_catalog/bindings/image.lm2#L50832):**
 
   ```lm2
-  image\gpu\sokol\sshape_mat4_transpose(m := input_m)
+  image\gpu\sokol\sshape_mat4_transpose(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +535,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51261)
 
-  **Call shape:**
+  **Call shape [`sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51261):**
 
   ```lm2
-  image\gpu\sokol\sshape_normal_vertex_attr_state(state := input_state)
+  image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,10 +551,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   query required vertex- and index-buffer sizes in bytes
 
-  **Call shape:**
+  **Call shape [`sshape_plane_sizes`](../../docs/core_catalog/bindings/image.lm2#L53463):**
 
   ```lm2
-  image\gpu\sokol\sshape_plane_sizes(tiles := input_tiles; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,10 +565,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51266)
 
-  **Call shape:**
+  **Call shape [`sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51266):**
 
   ```lm2
-  image\gpu\sokol\sshape_position_vertex_attr_state(state := input_state)
+  image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,10 +579,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_sphere_sizes`](../../docs/core_catalog/bindings/image.lm2#L53444)
 
-  **Call shape:**
+  **Call shape [`sshape_sphere_sizes`](../../docs/core_catalog/bindings/image.lm2#L53444):**
 
   ```lm2
-  image\gpu\sokol\sshape_sphere_sizes(slices := input_slices; stacks := input_stacks; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,10 +593,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51271)
 
-  **Call shape:**
+  **Call shape [`sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51271):**
 
   ```lm2
-  image\gpu\sokol\sshape_texcoord_vertex_attr_state(state := input_state)
+  image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,10 +607,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_torus_sizes`](../../docs/core_catalog/bindings/image.lm2#L53424)
 
-  **Call shape:**
+  **Call shape [`sshape_torus_sizes`](../../docs/core_catalog/bindings/image.lm2#L53424):**
 
   ```lm2
-  image\gpu\sokol\sshape_torus_sizes(sides := input_sides; rings := input_rings; vertex_size := input_vertex_size)
+  image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -621,10 +621,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51247)
 
-  **Call shape:**
+  **Call shape [`sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51247):**
 
   ```lm2
-  image\gpu\sokol\sshape_vertex_buffer_desc(state := input_state)
+  image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -635,10 +635,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
 - [`image\gpu\sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/image.lm2#L51280)
 
-  **Call shape:**
+  **Call shape [`sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/image.lm2#L51280):**
 
   ```lm2
-  image\gpu\sokol\sshape_vertex_buffer_layout_state(state := input_state)
+  image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -651,10 +651,10 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   compute size of vertex given optional components
 
-  **Call shape:**
+  **Call shape [`sshape_vertex_size`](../../docs/core_catalog/bindings/image.lm2#L51232):**
 
   ```lm2
-  image\gpu\sokol\sshape_vertex_size(components := input_components)
+  image\gpu\sokol\sshape_vertex_size(input_components)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +682,10 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   Selection and Feedback
 
-  **Call shape:**
+  **Call shape [`glFeedbackBuffer`](../../docs/core_catalog/bindings/image.lm2#L26813):**
 
   ```lm2
-  image\gpu\sdl\glFeedbackBuffer(size := input_size; type := input_type; buffer := input_buffer)
+  image\gpu\sdl\glFeedbackBuffer(input_size input_type input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -696,10 +696,10 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glFeedbackBufferxOES`](../../docs/core_catalog/bindings/image.lm2#L26651)
 
-  **Call shape:**
+  **Call shape [`glFeedbackBufferxOES`](../../docs/core_catalog/bindings/image.lm2#L26651):**
 
   ```lm2
-  image\gpu\sdl\glFeedbackBufferxOES(n := input_n; type := input_type; buffer := input_buffer)
+  image\gpu\sdl\glFeedbackBufferxOES(input_n input_type input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,49 +719,49 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glBeginTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L3655)
 
-  **Call shape:**
+  **Call shape [`glBeginTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L3655):**
 
   ```lm2
-  image\gpu\sdl\glBeginTransformFeedback(primitiveMode := input_primitiveMode)
+  image\gpu\sdl\glBeginTransformFeedback(input_primitiveMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:1508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1508)
+  Source: [SDL_opengl_glext.h:1508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1508) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_794737f03d20cd01).
 
 - [`image\gpu\glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L3660)
 
-  **Call shape:**
+  **Call shape [`glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L3660):**
 
   ```lm2
-  image\gpu\sdl\glBeginTransformFeedbackEXT(primitiveMode := input_primitiveMode)
+  image\gpu\sdl\glBeginTransformFeedbackEXT(input_primitiveMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9022)
+  Source: [SDL_opengl_glext.h:9022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9022) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d728824b544aa206).
 
 - [`image\gpu\glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L3665)
 
-  **Call shape:**
+  **Call shape [`glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L3665):**
 
   ```lm2
-  image\gpu\sdl\glBeginTransformFeedbackNV(primitiveMode := input_primitiveMode)
+  image\gpu\sdl\glBeginTransformFeedbackNV(input_primitiveMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11728)
+  Source: [SDL_opengl_glext.h:11728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11728) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bf24e74ec6b96ac).
 
 - [`image\gpu\glEndTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44188)
 
-  **Call shape:**
+  **Call shape [`glEndTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44188):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedback()
@@ -775,7 +775,7 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L44193)
 
-  **Call shape:**
+  **Call shape [`glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L44193):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedbackEXT()
@@ -789,7 +789,7 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44198)
 
-  **Call shape:**
+  **Call shape [`glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44198):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedbackNV()
@@ -803,7 +803,7 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glPauseTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44248)
 
-  **Call shape:**
+  **Call shape [`glPauseTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44248):**
 
   ```lm2
   image\gpu\sdl\glPauseTransformFeedback()
@@ -817,7 +817,7 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44253)
 
-  **Call shape:**
+  **Call shape [`glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44253):**
 
   ```lm2
   image\gpu\sdl\glPauseTransformFeedbackNV()
@@ -831,7 +831,7 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glResumeTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44288)
 
-  **Call shape:**
+  **Call shape [`glResumeTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44288):**
 
   ```lm2
   image\gpu\sdl\glResumeTransformFeedback()
@@ -845,7 +845,7 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44293)
 
-  **Call shape:**
+  **Call shape [`glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44293):**
 
   ```lm2
   image\gpu\sdl\glResumeTransformFeedbackNV()
@@ -873,94 +873,94 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40147)
 
-  **Call shape:**
+  **Call shape [`glActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40147):**
 
   ```lm2
-  image\gpu\sdl\glActiveVaryingNV(program := input_program; name := input_name)
+  image\gpu\sdl\glActiveVaryingNV(input_program input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11735)
+  Source: [SDL_opengl_glext.h:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11735) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ded9bbce6353872).
 
 - [`image\gpu\glGetActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L39536)
 
-  **Call shape:**
+  **Call shape [`glGetActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L39536):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveVaryingNV(program := input_program; index := input_index; bufSize := input_bufSize; length := input_length; size := input_size; type := input_type; name := input_name)
+  image\gpu\sdl\glGetActiveVaryingNV(input_program input_index input_bufSize input_length input_size input_type input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11737)
+  Source: [SDL_opengl_glext.h:11737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11737) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4409ef4827000905).
 
 - [`image\gpu\glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/image.lm2#L39547)
 
-  **Call shape:**
+  **Call shape [`glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/image.lm2#L39547):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbackVarying(program := input_program; index := input_index; bufSize := input_bufSize; length := input_length; size := input_size; type := input_type; name := input_name)
+  image\gpu\sdl\glGetTransformFeedbackVarying(input_program input_index input_bufSize input_length input_size input_type input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:1513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1513)
+  Source: [SDL_opengl_glext.h:1513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1513) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f61c1f2010ee61e).
 
 - [`image\gpu\glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/image.lm2#L39558)
 
-  **Call shape:**
+  **Call shape [`glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/image.lm2#L39558):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbackVaryingEXT(program := input_program; index := input_index; bufSize := input_bufSize; length := input_length; size := input_size; type := input_type; name := input_name)
+  image\gpu\sdl\glGetTransformFeedbackVaryingEXT(input_program input_index input_bufSize input_length input_size input_type input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9028)
+  Source: [SDL_opengl_glext.h:9028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9028) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2ae1cd954221c000).
 
 - [`image\gpu\glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40041)
 
-  **Call shape:**
+  **Call shape [`glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40041):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbackVaryingNV(program := input_program; index := input_index; location := input_location)
+  image\gpu\sdl\glGetTransformFeedbackVaryingNV(input_program input_index input_location)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11738)
+  Source: [SDL_opengl_glext.h:11738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11738) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_60a39b3dddf81d85).
 
 - [`image\gpu\glGetVaryingLocationNV`](../../docs/core_catalog/bindings/image.lm2#L40136)
 
-  **Call shape:**
+  **Call shape [`glGetVaryingLocationNV`](../../docs/core_catalog/bindings/image.lm2#L40136):**
 
   ```lm2
-  image\gpu\sdl\glGetVaryingLocationNV(program := input_program; name := input_name)
+  image\gpu\sdl\glGetVaryingLocationNV(input_program input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11736)
+  Source: [SDL_opengl_glext.h:11736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11736) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c892fc37d2a92d3).
 
 - [`image\gpu\glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27057)
 
-  **Call shape:**
+  **Call shape [`glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27057):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackAttribsNV(count := input_count; attribs := input_attribs; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackAttribsNV(input_count input_attribs input_bufferMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -971,38 +971,38 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/image.lm2#L7701)
 
-  **Call shape:**
+  **Call shape [`glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/image.lm2#L7701):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackBufferBase(xfb := input_xfb; index := input_index; buffer := input_buffer)
+  image\gpu\sdl\glTransformFeedbackBufferBase(input_xfb input_index input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3019)
+  Source: [SDL_opengl_glext.h:3019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3019) · [glTransformFeedbackBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTransformFeedbackBufferBase.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8bd04977e7a4846).
 
 - [`image\gpu\glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/image.lm2#L39765)
 
-  **Call shape:**
+  **Call shape [`glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/image.lm2#L39765):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackBufferRange(xfb := input_xfb; index := input_index; buffer := input_buffer; offset := input_offset; size := input_size)
+  image\gpu\sdl\glTransformFeedbackBufferRange(input_xfb input_index input_buffer input_offset input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3020)
+  Source: [SDL_opengl_glext.h:3020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3020) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_72a27dc53e1d78dd).
 
 - [`image\gpu\glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27043)
 
-  **Call shape:**
+  **Call shape [`glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27043):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackStreamAttribsNV(count := input_count; attribs := input_attribs; nbuffers := input_nbuffers; bufstreams := input_bufstreams; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackStreamAttribsNV(input_count input_attribs input_nbuffers input_bufstreams input_bufferMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1013,43 +1013,43 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/image.lm2#L37139)
 
-  **Call shape:**
+  **Call shape [`glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/image.lm2#L37139):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackVaryings(program := input_program; count := input_count; varyings := input_varyings; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackVaryings(input_program input_count input_varyings input_bufferMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1512)
+  Source: [SDL_opengl_glext.h:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1512) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6df4732aa48fdfc4).
 
 - [`image\gpu\glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/image.lm2#L37147)
 
-  **Call shape:**
+  **Call shape [`glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/image.lm2#L37147):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackVaryingsEXT(program := input_program; count := input_count; varyings := input_varyings; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackVaryingsEXT(input_program input_count input_varyings input_bufferMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9027)
+  Source: [SDL_opengl_glext.h:9027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9027) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ebbf81d0149b5dc).
 
 - [`image\gpu\glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/image.lm2#L37492)
 
-  **Call shape:**
+  **Call shape [`glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/image.lm2#L37492):**
 
   ```lm2
-  image\gpu\sdl\glTransformFeedbackVaryingsNV(program := input_program; count := input_count; locations := input_locations; bufferMode := input_bufferMode)
+  image\gpu\sdl\glTransformFeedbackVaryingsNV(input_program input_count input_locations input_bufferMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11734)
+  Source: [SDL_opengl_glext.h:11734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11734) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73666372c3842a65).
 
@@ -1065,99 +1065,99 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glDrawTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20741)
 
-  **Call shape:**
+  **Call shape [`glDrawTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20741):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedback(mode := input_mode; id := input_id)
+  image\gpu\sdl\glDrawTransformFeedback(input_mode input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2096)
+  Source: [SDL_opengl_glext.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2096) · [glDrawTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1040d0cb0e0793c5).
 
 - [`image\gpu\glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L20758)
 
-  **Call shape:**
+  **Call shape [`glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L20758):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackEXT(mode := input_mode; id := input_id)
+  image\gpu\sdl\glDrawTransformFeedbackEXT(input_mode input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1402)
+  Source: [SDL_opengles2_gl2ext.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1402) · [glDrawTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8db91860aed816ea).
 
 - [`image\gpu\glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/image.lm2#L21454)
 
-  **Call shape:**
+  **Call shape [`glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/image.lm2#L21454):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackInstanced(mode := input_mode; id := input_id; instancecount := input_instancecount)
+  image\gpu\sdl\glDrawTransformFeedbackInstanced(input_mode input_id input_instancecount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2458)
+  Source: [SDL_opengl_glext.h:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2458) · [glDrawTransformFeedbackInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedbackInstanced.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48e218ba4f593c3e).
 
 - [`image\gpu\glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21467)
 
-  **Call shape:**
+  **Call shape [`glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21467):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackInstancedEXT(mode := input_mode; id := input_id; instancecount := input_instancecount)
+  image\gpu\sdl\glDrawTransformFeedbackInstancedEXT(input_mode input_id input_instancecount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1403)
+  Source: [SDL_opengles2_gl2ext.h:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1403) · [glDrawTransformFeedbackInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedbackInstanced.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f9fb5efd40009dbe).
 
 - [`image\gpu\glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20747)
 
-  **Call shape:**
+  **Call shape [`glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20747):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackNV(mode := input_mode; id := input_id)
+  image\gpu\sdl\glDrawTransformFeedbackNV(input_mode input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11763)
+  Source: [SDL_opengl_glext.h:11763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11763) · [glDrawTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78b84074e5a3917c).
 
 - [`image\gpu\glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/image.lm2#L21786)
 
-  **Call shape:**
+  **Call shape [`glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/image.lm2#L21786):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackStream(mode := input_mode; id := input_id; stream := input_stream)
+  image\gpu\sdl\glDrawTransformFeedbackStream(input_mode input_id input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2097)
+  Source: [SDL_opengl_glext.h:2097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2097) · [glDrawTransformFeedbackStream.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedbackStream.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_496f55aea08673c0).
 
 - [`image\gpu\glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/image.lm2#L21970)
 
-  **Call shape:**
+  **Call shape [`glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/image.lm2#L21970):**
 
   ```lm2
-  image\gpu\sdl\glDrawTransformFeedbackStreamInstanced(mode := input_mode; id := input_id; stream := input_stream; instancecount := input_instancecount)
+  image\gpu\sdl\glDrawTransformFeedbackStreamInstanced(input_mode input_id input_stream input_instancecount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2459)
+  Source: [SDL_opengl_glext.h:2459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2459) · [glDrawTransformFeedbackStreamInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawTransformFeedbackStreamInstanced.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be00e1f6d12d45b3).
 
@@ -1175,169 +1175,169 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
 - [`image\gpu\glBindTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20843)
 
-  **Call shape:**
+  **Call shape [`glBindTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20843):**
 
   ```lm2
-  image\gpu\sdl\glBindTransformFeedback(target := input_target; id := input_id)
+  image\gpu\sdl\glBindTransformFeedback(input_target input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2090)
+  Source: [SDL_opengl_glext.h:2090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2090) · [glBindTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7dbe54fa29b426b).
 
 - [`image\gpu\glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20849)
 
-  **Call shape:**
+  **Call shape [`glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20849):**
 
   ```lm2
-  image\gpu\sdl\glBindTransformFeedbackNV(target := input_target; id := input_id)
+  image\gpu\sdl\glBindTransformFeedbackNV(input_target input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11757)
+  Source: [SDL_opengl_glext.h:11757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11757) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c69a9d6d12a5c4f9).
 
 - [`image\gpu\glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27786)
 
-  **Call shape:**
+  **Call shape [`glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27786):**
 
   ```lm2
-  image\gpu\sdl\glCreateTransformFeedbacks(n := input_n; ids := input_ids)
+  image\gpu\sdl\glCreateTransformFeedbacks(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3018)
+  Source: [SDL_opengl_glext.h:3018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3018) · [glCreateTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateTransformFeedbacks.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_276c5977203af395).
 
 - [`image\gpu\glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27177)
 
-  **Call shape:**
+  **Call shape [`glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27177):**
 
   ```lm2
-  image\gpu\sdl\glDeleteTransformFeedbacks(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteTransformFeedbacks(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2091)
+  Source: [SDL_opengl_glext.h:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2091) · [glDeleteTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteTransformFeedbacks.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_658ce86beb49197d).
 
 - [`image\gpu\glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27183)
 
-  **Call shape:**
+  **Call shape [`glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27183):**
 
   ```lm2
-  image\gpu\sdl\glDeleteTransformFeedbacksNV(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteTransformFeedbacksNV(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11758)
+  Source: [SDL_opengl_glext.h:11758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11758) · [glDeleteTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteTransformFeedbacks.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3e6a929f9c00245).
 
 - [`image\gpu\glGenTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27810)
 
-  **Call shape:**
+  **Call shape [`glGenTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27810):**
 
   ```lm2
-  image\gpu\sdl\glGenTransformFeedbacks(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenTransformFeedbacks(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2092)
+  Source: [SDL_opengl_glext.h:2092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2092) · [glGenTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenTransformFeedbacks.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91b1b1531e7d923f).
 
 - [`image\gpu\glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27816)
 
-  **Call shape:**
+  **Call shape [`glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27816):**
 
   ```lm2
-  image\gpu\sdl\glGenTransformFeedbacksNV(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenTransformFeedbacksNV(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11759)
+  Source: [SDL_opengl_glext.h:11759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11759) · [glGenTransformFeedbacks.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenTransformFeedbacks.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cedb857cb3dce773).
 
 - [`image\gpu\glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/image.lm2#L31522)
 
-  **Call shape:**
+  **Call shape [`glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/image.lm2#L31522):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbacki64_v(xfb := input_xfb; pname := input_pname; index := input_index; param := input_param)
+  image\gpu\sdl\glGetTransformFeedbacki64_v(input_xfb input_pname input_index input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3023)
+  Source: [SDL_opengl_glext.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3023) · [glGetTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_530dccaa29b4296a).
 
 - [`image\gpu\glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/image.lm2#L31506)
 
-  **Call shape:**
+  **Call shape [`glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/image.lm2#L31506):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbacki_v(xfb := input_xfb; pname := input_pname; index := input_index; param := input_param)
+  image\gpu\sdl\glGetTransformFeedbacki_v(input_xfb input_pname input_index input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3022)
+  Source: [SDL_opengl_glext.h:3022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3022) · [glGetTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ececf2be88d287cd).
 
 - [`image\gpu\glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/image.lm2#L32674)
 
-  **Call shape:**
+  **Call shape [`glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/image.lm2#L32674):**
 
   ```lm2
-  image\gpu\sdl\glGetTransformFeedbackiv(xfb := input_xfb; pname := input_pname; param := input_param)
+  image\gpu\sdl\glGetTransformFeedbackiv(input_xfb input_pname input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3021)
+  Source: [SDL_opengl_glext.h:3021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3021) · [glGetTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c98c7b2e70a026ad).
 
 - [`image\gpu\glIsTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L6679)
 
-  **Call shape:**
+  **Call shape [`glIsTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L6679):**
 
   ```lm2
-  image\gpu\sdl\glIsTransformFeedback(id := input_id)
+  image\gpu\sdl\glIsTransformFeedback(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2093)
+  Source: [SDL_opengl_glext.h:2093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2093) · [glIsTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_804a145b1a094811).
 
 - [`image\gpu\glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L6684)
 
-  **Call shape:**
+  **Call shape [`glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L6684):**
 
   ```lm2
-  image\gpu\sdl\glIsTransformFeedbackNV(id := input_id)
+  image\gpu\sdl\glIsTransformFeedbackNV(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11760)
+  Source: [SDL_opengl_glext.h:11760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11760) · [glIsTransformFeedback.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsTransformFeedback.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_07788fe4cab6ebe6).
 
@@ -1360,10 +1360,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glDeformSGIX`](../../docs/core_catalog/bindings/image.lm2#L2424)
 
-  **Call shape:**
+  **Call shape [`glDeformSGIX`](../../docs/core_catalog/bindings/image.lm2#L2424):**
 
   ```lm2
-  image\gpu\sdl\glDeformSGIX(mask := input_mask)
+  image\gpu\sdl\glDeformSGIX(input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1374,10 +1374,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/image.lm2#L11839)
 
-  **Call shape:**
+  **Call shape [`glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/image.lm2#L11839):**
 
   ```lm2
-  image\gpu\sdl\glDeformationMap3dSGIX(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; w1 := input_w1; w2 := input_w2; wstride := input_wstride; worder := input_worder; points := input_points)
+  image\gpu\sdl\glDeformationMap3dSGIX(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_w1 input_w2 input_wstride input_worder input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1388,10 +1388,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/image.lm2#L16796)
 
-  **Call shape:**
+  **Call shape [`glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/image.lm2#L16796):**
 
   ```lm2
-  image\gpu\sdl\glDeformationMap3fSGIX(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; w1 := input_w1; w2 := input_w2; wstride := input_wstride; worder := input_worder; points := input_points)
+  image\gpu\sdl\glDeformationMap3fSGIX(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_w1 input_w2 input_wstride input_worder input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1402,66 +1402,66 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glEvalCoord1d`](../../docs/core_catalog/bindings/image.lm2#L3027)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord1d`](../../docs/core_catalog/bindings/image.lm2#L3027):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1d(u := input_u)
+  image\gpu\sdl\glEvalCoord1d(input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1424)
+  Source: [SDL_opengl.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1424) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a64f8ac7be1306ed).
 
 - [`image\gpu\glEvalCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L8158)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L8158):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1dv(u := input_u)
+  image\gpu\sdl\glEvalCoord1dv(input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1427)
+  Source: [SDL_opengl.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1427) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3c4fc845653dd07).
 
 - [`image\gpu\glEvalCoord1f`](../../docs/core_catalog/bindings/image.lm2#L5023)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord1f`](../../docs/core_catalog/bindings/image.lm2#L5023):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1f(u := input_u)
+  image\gpu\sdl\glEvalCoord1f(input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1425)
+  Source: [SDL_opengl.h:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1425) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ccb486a08f72e1d9).
 
 - [`image\gpu\glEvalCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L8607)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L8607):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1fv(u := input_u)
+  image\gpu\sdl\glEvalCoord1fv(input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1428)
+  Source: [SDL_opengl.h:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1428) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b8cf0521d5d4cda6).
 
 - [`image\gpu\glEvalCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L4278)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L4278):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1xOES(u := input_u)
+  image\gpu\sdl\glEvalCoord1xOES(input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1472,10 +1472,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glEvalCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L8335)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L8335):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord1xvOES(coords := input_coords)
+  image\gpu\sdl\glEvalCoord1xvOES(input_coords)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1486,66 +1486,66 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glEvalCoord2d`](../../docs/core_catalog/bindings/image.lm2#L3038)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord2d`](../../docs/core_catalog/bindings/image.lm2#L3038):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2d(u := input_u; v := input_v)
+  image\gpu\sdl\glEvalCoord2d(input_u input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1430)
+  Source: [SDL_opengl.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1430) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95aeb6079ae64946).
 
 - [`image\gpu\glEvalCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L8163)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L8163):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2dv(u := input_u)
+  image\gpu\sdl\glEvalCoord2dv(input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1433)
+  Source: [SDL_opengl.h:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1433) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_68ed0921cbb5ca37).
 
 - [`image\gpu\glEvalCoord2f`](../../docs/core_catalog/bindings/image.lm2#L5034)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord2f`](../../docs/core_catalog/bindings/image.lm2#L5034):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2f(u := input_u; v := input_v)
+  image\gpu\sdl\glEvalCoord2f(input_u input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1431)
+  Source: [SDL_opengl.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1431) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39e511e01d3a8f1b).
 
 - [`image\gpu\glEvalCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L8612)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L8612):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2fv(u := input_u)
+  image\gpu\sdl\glEvalCoord2fv(input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1434)
+  Source: [SDL_opengl.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1434) · [glEvalCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalCoord.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afc0df96cf6af7b1).
 
 - [`image\gpu\glEvalCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L4289)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L4289):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2xOES(u := input_u; v := input_v)
+  image\gpu\sdl\glEvalCoord2xOES(input_u input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1556,10 +1556,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glEvalCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8340)
 
-  **Call shape:**
+  **Call shape [`glEvalCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8340):**
 
   ```lm2
-  image\gpu\sdl\glEvalCoord2xvOES(coords := input_coords)
+  image\gpu\sdl\glEvalCoord2xvOES(input_coords)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1570,10 +1570,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glEvalMapsNV`](../../docs/core_catalog/bindings/image.lm2#L3834)
 
-  **Call shape:**
+  **Call shape [`glEvalMapsNV`](../../docs/core_catalog/bindings/image.lm2#L3834):**
 
   ```lm2
-  image\gpu\sdl\glEvalMapsNV(target := input_target; mode := input_mode)
+  image\gpu\sdl\glEvalMapsNV(input_target input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1584,63 +1584,63 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glEvalMesh1`](../../docs/core_catalog/bindings/image.lm2#L17628)
 
-  **Call shape:**
+  **Call shape [`glEvalMesh1`](../../docs/core_catalog/bindings/image.lm2#L17628):**
 
   ```lm2
-  image\gpu\sdl\glEvalMesh1(mode := input_mode; i1 := input_i1; i2 := input_i2)
+  image\gpu\sdl\glEvalMesh1(input_mode input_i1 input_i2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1448)
+  Source: [SDL_opengl.h:1448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1448) · [glEvalMesh.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalMesh.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb00eb7ca95eff01).
 
 - [`image\gpu\glEvalMesh2`](../../docs/core_catalog/bindings/image.lm2#L17733)
 
-  **Call shape:**
+  **Call shape [`glEvalMesh2`](../../docs/core_catalog/bindings/image.lm2#L17733):**
 
   ```lm2
-  image\gpu\sdl\glEvalMesh2(mode := input_mode; i1 := input_i1; i2 := input_i2; j1 := input_j1; j2 := input_j2)
+  image\gpu\sdl\glEvalMesh2(input_mode input_i1 input_i2 input_j1 input_j2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1450)
+  Source: [SDL_opengl.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1450) · [glEvalMesh.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalMesh.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1dd2024079a2d94).
 
 - [`image\gpu\glEvalPoint1`](../../docs/core_catalog/bindings/image.lm2#L5524)
 
-  **Call shape:**
+  **Call shape [`glEvalPoint1`](../../docs/core_catalog/bindings/image.lm2#L5524):**
 
   ```lm2
-  image\gpu\sdl\glEvalPoint1(i := input_i)
+  image\gpu\sdl\glEvalPoint1(input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1444)
+  Source: [SDL_opengl.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1444) · [glEvalPoint.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalPoint.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a3df4d89ab5d012).
 
 - [`image\gpu\glEvalPoint2`](../../docs/core_catalog/bindings/image.lm2#L5535)
 
-  **Call shape:**
+  **Call shape [`glEvalPoint2`](../../docs/core_catalog/bindings/image.lm2#L5535):**
 
   ```lm2
-  image\gpu\sdl\glEvalPoint2(i := input_i; j := input_j)
+  image\gpu\sdl\glEvalPoint2(input_i input_j)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1446)
+  Source: [SDL_opengl.h:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1446) · [glEvalPoint.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEvalPoint.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a8ef124f9ea7a474).
 
 - [`image\gpu\glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/image.lm2#L44208)
 
-  **Call shape:**
+  **Call shape [`glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/image.lm2#L44208):**
 
   ```lm2
   image\gpu\sdl\glEvaluateDepthValuesARB()
@@ -1654,10 +1654,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/image.lm2#L2429)
 
-  **Call shape:**
+  **Call shape [`glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/image.lm2#L2429):**
 
   ```lm2
-  image\gpu\sdl\glLoadIdentityDeformationMapSGIX(mask := input_mask)
+  image\gpu\sdl\glLoadIdentityDeformationMapSGIX(input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1670,10 +1670,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   Evaluators
 
-  **Call shape:**
+  **Call shape [`glMap1d`](../../docs/core_catalog/bindings/image.lm2#L11888):**
 
   ```lm2
-  image\gpu\sdl\glMap1d(target := input_target; u1 := input_u1; u2 := input_u2; stride := input_stride; order := input_order; points := input_points)
+  image\gpu\sdl\glMap1d(input_target input_u1 input_u2 input_stride input_order input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1684,108 +1684,108 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glMap1f`](../../docs/core_catalog/bindings/image.lm2#L16844)
 
-  **Call shape:**
+  **Call shape [`glMap1f`](../../docs/core_catalog/bindings/image.lm2#L16844):**
 
   ```lm2
-  image\gpu\sdl\glMap1f(target := input_target; u1 := input_u1; u2 := input_u2; stride := input_stride; order := input_order; points := input_points)
+  image\gpu\sdl\glMap1f(input_target input_u1 input_u2 input_stride input_order input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1407)
+  Source: [SDL_opengl.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1407) · [glMap1.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMap1.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3f66c8dfdfb521e).
 
 - [`image\gpu\glMap1xOES`](../../docs/core_catalog/bindings/image.lm2#L16414)
 
-  **Call shape:**
+  **Call shape [`glMap1xOES`](../../docs/core_catalog/bindings/image.lm2#L16414):**
 
   ```lm2
-  image\gpu\sdl\glMap1xOES(target := input_target; u1 := input_u1; u2 := input_u2; stride := input_stride; order := input_order; points := input_points)
+  image\gpu\sdl\glMap1xOES(input_target input_u1 input_u2 input_stride input_order input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5585)
+  Source: [SDL_opengl_glext.h:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5585) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43acdef80ecfc02b).
 
 - [`image\gpu\glMap2d`](../../docs/core_catalog/bindings/image.lm2#L11867)
 
-  **Call shape:**
+  **Call shape [`glMap2d`](../../docs/core_catalog/bindings/image.lm2#L11867):**
 
   ```lm2
-  image\gpu\sdl\glMap2d(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; points := input_points)
+  image\gpu\sdl\glMap2d(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1411)
+  Source: [SDL_opengl.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1411) · [glMap2.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMap2.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1177683a7d49e711).
 
 - [`image\gpu\glMap2f`](../../docs/core_catalog/bindings/image.lm2#L16824)
 
-  **Call shape:**
+  **Call shape [`glMap2f`](../../docs/core_catalog/bindings/image.lm2#L16824):**
 
   ```lm2
-  image\gpu\sdl\glMap2f(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; points := input_points)
+  image\gpu\sdl\glMap2f(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1415)
+  Source: [SDL_opengl.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1415) · [glMap2.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMap2.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84ea7c16661f6cd1).
 
 - [`image\gpu\glMap2xOES`](../../docs/core_catalog/bindings/image.lm2#L16442)
 
-  **Call shape:**
+  **Call shape [`glMap2xOES`](../../docs/core_catalog/bindings/image.lm2#L16442):**
 
   ```lm2
-  image\gpu\sdl\glMap2xOES(target := input_target; u1 := input_u1; u2 := input_u2; ustride := input_ustride; uorder := input_uorder; v1 := input_v1; v2 := input_v2; vstride := input_vstride; vorder := input_vorder; points := input_points)
+  image\gpu\sdl\glMap2xOES(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5586)
+  Source: [SDL_opengl_glext.h:5586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5586) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48d593ee93588f17).
 
 - [`image\gpu\glMapGrid1d`](../../docs/core_catalog/bindings/image.lm2#L24685)
 
-  **Call shape:**
+  **Call shape [`glMapGrid1d`](../../docs/core_catalog/bindings/image.lm2#L24685):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid1d(un := input_un; u1 := input_u1; u2 := input_u2)
+  image\gpu\sdl\glMapGrid1d(input_un input_u1 input_u2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1436)
+  Source: [SDL_opengl.h:1436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1436) · [glMapGrid.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMapGrid.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c52c6ea0b3023c5).
 
 - [`image\gpu\glMapGrid1f`](../../docs/core_catalog/bindings/image.lm2#L25048)
 
-  **Call shape:**
+  **Call shape [`glMapGrid1f`](../../docs/core_catalog/bindings/image.lm2#L25048):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid1f(un := input_un; u1 := input_u1; u2 := input_u2)
+  image\gpu\sdl\glMapGrid1f(input_un input_u1 input_u2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1437)
+  Source: [SDL_opengl.h:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1437) · [glMapGrid.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMapGrid.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_370815cd738862fb).
 
 - [`image\gpu\glMapGrid1xOES`](../../docs/core_catalog/bindings/image.lm2#L24978)
 
-  **Call shape:**
+  **Call shape [`glMapGrid1xOES`](../../docs/core_catalog/bindings/image.lm2#L24978):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid1xOES(n := input_n; u1 := input_u1; u2 := input_u2)
+  image\gpu\sdl\glMapGrid1xOES(input_n input_u1 input_u2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1796,38 +1796,38 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glMapGrid2d`](../../docs/core_catalog/bindings/image.lm2#L24739)
 
-  **Call shape:**
+  **Call shape [`glMapGrid2d`](../../docs/core_catalog/bindings/image.lm2#L24739):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid2d(un := input_un; u1 := input_u1; u2 := input_u2; vn := input_vn; v1 := input_v1; v2 := input_v2)
+  image\gpu\sdl\glMapGrid2d(input_un input_u1 input_u2 input_vn input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1439)
+  Source: [SDL_opengl.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1439) · [glMapGrid.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMapGrid.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_806237beadb61246).
 
 - [`image\gpu\glMapGrid2f`](../../docs/core_catalog/bindings/image.lm2#L25119)
 
-  **Call shape:**
+  **Call shape [`glMapGrid2f`](../../docs/core_catalog/bindings/image.lm2#L25119):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid2f(un := input_un; u1 := input_u1; u2 := input_u2; vn := input_vn; v1 := input_v1; v2 := input_v2)
+  image\gpu\sdl\glMapGrid2f(input_un input_u1 input_u2 input_vn input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1441)
+  Source: [SDL_opengl.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1441) · [glMapGrid.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMapGrid.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edaf50311ce7efb5).
 
 - [`image\gpu\glMapGrid2xOES`](../../docs/core_catalog/bindings/image.lm2#L24996)
 
-  **Call shape:**
+  **Call shape [`glMapGrid2xOES`](../../docs/core_catalog/bindings/image.lm2#L24996):**
 
   ```lm2
-  image\gpu\sdl\glMapGrid2xOES(n := input_n; u1 := input_u1; u2 := input_u2; v1 := input_v1; v2 := input_v2)
+  image\gpu\sdl\glMapGrid2xOES(input_n input_u1 input_u2 input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1838,10 +1838,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15029)
 
-  **Call shape:**
+  **Call shape [`glMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15029):**
 
   ```lm2
-  image\gpu\sdl\glMapParameterfvNV(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMapParameterfvNV(input_target input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1852,10 +1852,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L15170)
 
-  **Call shape:**
+  **Call shape [`glMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L15170):**
 
   ```lm2
-  image\gpu\sdl\glMapParameterivNV(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMapParameterivNV(input_target input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1866,66 +1866,66 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glPatchParameterfv`](../../docs/core_catalog/bindings/image.lm2#L23355)
 
-  **Call shape:**
+  **Call shape [`glPatchParameterfv`](../../docs/core_catalog/bindings/image.lm2#L23355):**
 
   ```lm2
-  image\gpu\sdl\glPatchParameterfv(pname := input_pname; values := input_values)
+  image\gpu\sdl\glPatchParameterfv(input_pname input_values)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2089)
+  Source: [SDL_opengl_glext.h:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2089) · [glPatchParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPatchParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_597336087d6d6c52).
 
 - [`image\gpu\glPatchParameteri`](../../docs/core_catalog/bindings/image.lm2#L17033)
 
-  **Call shape:**
+  **Call shape [`glPatchParameteri`](../../docs/core_catalog/bindings/image.lm2#L17033):**
 
   ```lm2
-  image\gpu\sdl\glPatchParameteri(pname := input_pname; value := input_value)
+  image\gpu\sdl\glPatchParameteri(input_pname input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2088)
+  Source: [SDL_opengl_glext.h:2088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2088) · [glPatchParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPatchParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f7c9e1cb7fbd5ef8).
 
 - [`image\gpu\glPatchParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L17044)
 
-  **Call shape:**
+  **Call shape [`glPatchParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L17044):**
 
   ```lm2
-  image\gpu\sdl\glPatchParameteriEXT(pname := input_pname; value := input_value)
+  image\gpu\sdl\glPatchParameteriEXT(input_pname input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L2096)
+  Source: [SDL_opengles2_gl2ext.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L2096) · [glPatchParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPatchParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_309c7cae4d7f8ae6).
 
 - [`image\gpu\glPatchParameteriOES`](../../docs/core_catalog/bindings/image.lm2#L17050)
 
-  **Call shape:**
+  **Call shape [`glPatchParameteriOES`](../../docs/core_catalog/bindings/image.lm2#L17050):**
 
   ```lm2
-  image\gpu\sdl\glPatchParameteriOES(pname := input_pname; value := input_value)
+  image\gpu\sdl\glPatchParameteriOES(input_pname input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L569)
+  Source: [SDL_opengles2_gl2ext.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L569) · [glPatchParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPatchParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ed481da0a19364b).
 
 - [`image\gpu\glReferencePlaneSGIX`](../../docs/core_catalog/bindings/image.lm2#L8121)
 
-  **Call shape:**
+  **Call shape [`glReferencePlaneSGIX`](../../docs/core_catalog/bindings/image.lm2#L8121):**
 
   ```lm2
-  image\gpu\sdl\glReferencePlaneSGIX(equation := input_equation)
+  image\gpu\sdl\glReferencePlaneSGIX(input_equation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1936,10 +1936,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glTessellationFactorAMD`](../../docs/core_catalog/bindings/image.lm2#L4491)
 
-  **Call shape:**
+  **Call shape [`glTessellationFactorAMD`](../../docs/core_catalog/bindings/image.lm2#L4491):**
 
   ```lm2
-  image\gpu\sdl\glTessellationFactorAMD(factor := input_factor)
+  image\gpu\sdl\glTessellationFactorAMD(input_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1950,10 +1950,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glTessellationModeAMD`](../../docs/core_catalog/bindings/image.lm2#L3495)
 
-  **Call shape:**
+  **Call shape [`glTessellationModeAMD`](../../docs/core_catalog/bindings/image.lm2#L3495):**
 
   ```lm2
-  image\gpu\sdl\glTessellationModeAMD(mode := input_mode)
+  image\gpu\sdl\glTessellationModeAMD(input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,10 +1964,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L21260)
 
-  **Call shape:**
+  **Call shape [`glMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L21260):**
 
   ```lm2
-  image\gpu\sdl\glMapControlPointsNV(target := input_target; index := input_index; type := input_type; ustride := input_ustride; vstride := input_vstride; uorder := input_uorder; vorder := input_vorder; packed := input_packed; points := input_points)
+  image\gpu\sdl\glMapControlPointsNV(input_target input_index input_type input_ustride input_vstride input_uorder input_vorder input_packed input_points)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1978,10 +1978,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glPNTrianglesfATI`](../../docs/core_catalog/bindings/image.lm2#L16477)
 
-  **Call shape:**
+  **Call shape [`glPNTrianglesfATI`](../../docs/core_catalog/bindings/image.lm2#L16477):**
 
   ```lm2
-  image\gpu\sdl\glPNTrianglesfATI(pname := input_pname; param := input_param)
+  image\gpu\sdl\glPNTrianglesfATI(input_pname input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1992,10 +1992,10 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
 - [`image\gpu\glPNTrianglesiATI`](../../docs/core_catalog/bindings/image.lm2#L16951)
 
-  **Call shape:**
+  **Call shape [`glPNTrianglesiATI`](../../docs/core_catalog/bindings/image.lm2#L16951):**
 
   ```lm2
-  image\gpu\sdl\glPNTrianglesiATI(pname := input_pname; param := input_param)
+  image\gpu\sdl\glPNTrianglesiATI(input_pname input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2026,10 +2026,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   Call this to resume GPU operation on Xbox when you receive the SDL_EVENT_WILL_ENTER_FOREGROUND event.
 
-  **Call shape:**
+  **Call shape [`SDL_GDKResumeGPU`](../../docs/core_catalog/bindings/image.lm2#L44635):**
 
   ```lm2
-  image\gpu\sdl\GDKResumeGPU(device := input_device)
+  image\gpu\sdl\GDKResumeGPU(input_device)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,10 +2040,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7672)
 
-  **Call shape:**
+  **Call shape [`glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7672):**
 
   ```lm2
-  image\gpu\sdl\glBeginVideoCaptureNV(video_capture_slot := input_video_capture_slot)
+  image\gpu\sdl\glBeginVideoCaptureNV(input_video_capture_slot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,10 +2054,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/image.lm2#L38572)
 
-  **Call shape:**
+  **Call shape [`glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/image.lm2#L38572):**
 
   ```lm2
-  image\gpu\sdl\glBindVideoCaptureStreamBufferNV(video_capture_slot := input_video_capture_slot; stream := input_stream; frame_region := input_frame_region; offset := input_offset)
+  image\gpu\sdl\glBindVideoCaptureStreamBufferNV(input_video_capture_slot input_stream input_frame_region input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,24 +2068,24 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/image.lm2#L38494)
 
-  **Call shape:**
+  **Call shape [`glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/image.lm2#L38494):**
 
   ```lm2
-  image\gpu\sdl\glBindVideoCaptureStreamTextureNV(video_capture_slot := input_video_capture_slot; stream := input_stream; frame_region := input_frame_region; target := input_target; texture := input_texture)
+  image\gpu\sdl\glBindVideoCaptureStreamTextureNV(input_video_capture_slot input_stream input_frame_region input_target input_texture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:12216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12216)
+  Source: [SDL_opengl_glext.h:12216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12216) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08f6fccffaf40760).
 
 - [`image\gpu\glEndVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7677)
 
-  **Call shape:**
+  **Call shape [`glEndVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7677):**
 
   ```lm2
-  image\gpu\sdl\glEndVideoCaptureNV(video_capture_slot := input_video_capture_slot)
+  image\gpu\sdl\glEndVideoCaptureNV(input_video_capture_slot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,10 +2096,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/image.lm2#L38703)
 
-  **Call shape:**
+  **Call shape [`glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/image.lm2#L38703):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoCaptureStreamdvNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetVideoCaptureStreamdvNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2110,10 +2110,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/image.lm2#L38719)
 
-  **Call shape:**
+  **Call shape [`glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/image.lm2#L38719):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoCaptureStreamfvNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetVideoCaptureStreamfvNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2124,10 +2124,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/image.lm2#L38803)
 
-  **Call shape:**
+  **Call shape [`glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/image.lm2#L38803):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoCaptureStreamivNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetVideoCaptureStreamivNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,10 +2138,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/image.lm2#L32648)
 
-  **Call shape:**
+  **Call shape [`glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/image.lm2#L32648):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoCaptureivNV(video_capture_slot := input_video_capture_slot; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetVideoCaptureivNV(input_video_capture_slot input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2152,7 +2152,7 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glLGPUInterlockNVX`](../../docs/core_catalog/bindings/image.lm2#L44238)
 
-  **Call shape:**
+  **Call shape [`glLGPUInterlockNVX`](../../docs/core_catalog/bindings/image.lm2#L44238):**
 
   ```lm2
   image\gpu\sdl\glLGPUInterlockNVX()
@@ -2166,10 +2166,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/image.lm2#L38305)
 
-  **Call shape:**
+  **Call shape [`glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/image.lm2#L38305):**
 
   ```lm2
-  image\gpu\sdl\glPresentFrameDualFillNV(video_slot := input_video_slot; minPresentTime := input_minPresentTime; beginPresentTimeId := input_beginPresentTimeId; presentDurationId := input_presentDurationId; type := input_type; target0 := input_target0; fill0 := input_fill0; target1 := input_target1; fill1 := input_fill1; target2 := input_target2; fill2 := input_fill2; target3 := input_target3; fill3 := input_fill3)
+  image\gpu\sdl\glPresentFrameDualFillNV(input_video_slot input_minPresentTime input_beginPresentTimeId input_presentDurationId input_type input_target0 input_fill0 input_target1 input_fill1 input_target2 input_fill2 input_target3 input_fill3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2180,10 +2180,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/image.lm2#L38271)
 
-  **Call shape:**
+  **Call shape [`glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/image.lm2#L38271):**
 
   ```lm2
-  image\gpu\sdl\glPresentFrameKeyedNV(video_slot := input_video_slot; minPresentTime := input_minPresentTime; beginPresentTimeId := input_beginPresentTimeId; presentDurationId := input_presentDurationId; type := input_type; target0 := input_target0; fill0 := input_fill0; key0 := input_key0; target1 := input_target1; fill1 := input_fill1; key1 := input_key1)
+  image\gpu\sdl\glPresentFrameKeyedNV(input_video_slot input_minPresentTime input_beginPresentTimeId input_presentDurationId input_type input_target0 input_fill0 input_key0 input_target1 input_fill1 input_key1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2194,7 +2194,7 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAUFiniNV`](../../docs/core_catalog/bindings/image.lm2#L44323)
 
-  **Call shape:**
+  **Call shape [`glVDPAUFiniNV`](../../docs/core_catalog/bindings/image.lm2#L44323):**
 
   ```lm2
   image\gpu\sdl\glVDPAUFiniNV()
@@ -2208,10 +2208,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/image.lm2#L41118)
 
-  **Call shape:**
+  **Call shape [`glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/image.lm2#L41118):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUGetSurfaceivNV(surface := input_surface; pname := input_pname; count := input_count; length := input_length; values := input_values)
+  image\gpu\sdl\glVDPAUGetSurfaceivNV(input_surface input_pname input_count input_length input_values)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2222,10 +2222,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAUInitNV`](../../docs/core_catalog/bindings/image.lm2#L9312)
 
-  **Call shape:**
+  **Call shape [`glVDPAUInitNV`](../../docs/core_catalog/bindings/image.lm2#L9312):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUInitNV(vdpDevice := input_vdpDevice; getProcAddress := input_getProcAddress)
+  image\gpu\sdl\glVDPAUInitNV(input_vdpDevice input_getProcAddress)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,10 +2236,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7860)
 
-  **Call shape:**
+  **Call shape [`glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7860):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUIsSurfaceNV(surface := input_surface)
+  image\gpu\sdl\glVDPAUIsSurfaceNV(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2250,10 +2250,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27546)
 
-  **Call shape:**
+  **Call shape [`glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27546):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUMapSurfacesNV(numSurfaces := input_numSurfaces; surfaces := input_surfaces)
+  image\gpu\sdl\glVDPAUMapSurfacesNV(input_numSurfaces input_surfaces)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2264,10 +2264,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41495)
 
-  **Call shape:**
+  **Call shape [`glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41495):**
 
   ```lm2
-  image\gpu\sdl\glVDPAURegisterOutputSurfaceNV(vdpSurface := input_vdpSurface; target := input_target; numTextureNames := input_numTextureNames; textureNames := input_textureNames)
+  image\gpu\sdl\glVDPAURegisterOutputSurfaceNV(input_vdpSurface input_target input_numTextureNames input_textureNames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2278,10 +2278,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41503)
 
-  **Call shape:**
+  **Call shape [`glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41503):**
 
   ```lm2
-  image\gpu\sdl\glVDPAURegisterVideoSurfaceNV(vdpSurface := input_vdpSurface; target := input_target; numTextureNames := input_numTextureNames; textureNames := input_textureNames)
+  image\gpu\sdl\glVDPAURegisterVideoSurfaceNV(input_vdpSurface input_target input_numTextureNames input_textureNames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2292,10 +2292,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/image.lm2#L41479)
 
-  **Call shape:**
+  **Call shape [`glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/image.lm2#L41479):**
 
   ```lm2
-  image\gpu\sdl\glVDPAURegisterVideoSurfaceWithPictureStructureNV(vdpSurface := input_vdpSurface; target := input_target; numTextureNames := input_numTextureNames; textureNames := input_textureNames; isFrameStructure := input_isFrameStructure)
+  image\gpu\sdl\glVDPAURegisterVideoSurfaceWithPictureStructureNV(input_vdpSurface input_target input_numTextureNames input_textureNames input_isFrameStructure)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2306,10 +2306,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/image.lm2#L41100)
 
-  **Call shape:**
+  **Call shape [`glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/image.lm2#L41100):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUSurfaceAccessNV(surface := input_surface; access := input_access)
+  image\gpu\sdl\glVDPAUSurfaceAccessNV(input_surface input_access)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2320,10 +2320,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27535)
 
-  **Call shape:**
+  **Call shape [`glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27535):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUUnmapSurfacesNV(numSurface := input_numSurface; surfaces := input_surfaces)
+  image\gpu\sdl\glVDPAUUnmapSurfacesNV(input_numSurface input_surfaces)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2334,10 +2334,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7869)
 
-  **Call shape:**
+  **Call shape [`glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7869):**
 
   ```lm2
-  image\gpu\sdl\glVDPAUUnregisterSurfaceNV(surface := input_surface)
+  image\gpu\sdl\glVDPAUUnregisterSurfaceNV(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2348,10 +2348,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L41088)
 
-  **Call shape:**
+  **Call shape [`glVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L41088):**
 
   ```lm2
-  image\gpu\sdl\glVideoCaptureNV(video_capture_slot := input_video_capture_slot; sequence_num := input_sequence_num; capture_time := input_capture_time)
+  image\gpu\sdl\glVideoCaptureNV(input_video_capture_slot input_sequence_num input_capture_time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2362,10 +2362,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L38624)
 
-  **Call shape:**
+  **Call shape [`glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L38624):**
 
   ```lm2
-  image\gpu\sdl\glVideoCaptureStreamParameterdvNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glVideoCaptureStreamParameterdvNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2376,10 +2376,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L38655)
 
-  **Call shape:**
+  **Call shape [`glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L38655):**
 
   ```lm2
-  image\gpu\sdl\glVideoCaptureStreamParameterfvNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glVideoCaptureStreamParameterfvNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,10 +2390,10 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
 - [`image\gpu\glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L38671)
 
-  **Call shape:**
+  **Call shape [`glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L38671):**
 
   ```lm2
-  image\gpu\sdl\glVideoCaptureStreamParameterivNV(video_capture_slot := input_video_capture_slot; stream := input_stream; pname := input_pname; params := input_params)
+  image\gpu\sdl\glVideoCaptureStreamParameterivNV(input_video_capture_slot input_stream input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2417,10 +2417,10 @@ Selection operations associate rendered objects with numeric names. Those names 
 
 - [`image\gpu\glDeleteNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22571)
 
-  **Call shape:**
+  **Call shape [`glDeleteNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22571):**
 
   ```lm2
-  image\gpu\sdl\glDeleteNamesAMD(identifier := input_identifier; num := input_num; names := input_names)
+  image\gpu\sdl\glDeleteNamesAMD(input_identifier input_num input_names)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2431,10 +2431,10 @@ Selection operations associate rendered objects with numeric names. Those names 
 
 - [`image\gpu\glGenNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22856)
 
-  **Call shape:**
+  **Call shape [`glGenNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22856):**
 
   ```lm2
-  image\gpu\sdl\glGenNamesAMD(identifier := input_identifier; num := input_num; names := input_names)
+  image\gpu\sdl\glGenNamesAMD(input_identifier input_num input_names)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2445,10 +2445,10 @@ Selection operations associate rendered objects with numeric names. Those names 
 
 - [`image\gpu\glGenSymbolsEXT`](../../docs/core_catalog/bindings/image.lm2#L12328)
 
-  **Call shape:**
+  **Call shape [`glGenSymbolsEXT`](../../docs/core_catalog/bindings/image.lm2#L12328):**
 
   ```lm2
-  image\gpu\sdl\glGenSymbolsEXT(datatype := input_datatype; storagetype := input_storagetype; range := input_range; components := input_components)
+  image\gpu\sdl\glGenSymbolsEXT(input_datatype input_storagetype input_range input_components)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2459,7 +2459,7 @@ Selection operations associate rendered objects with numeric names. Those names 
 
 - [`image\gpu\glInitNames`](../../docs/core_catalog/bindings/image.lm2#L44351)
 
-  **Call shape:**
+  **Call shape [`glInitNames`](../../docs/core_catalog/bindings/image.lm2#L44351):**
 
   ```lm2
   image\gpu\sdl\glInitNames()
@@ -2473,38 +2473,38 @@ Selection operations associate rendered objects with numeric names. Those names 
 
 - [`image\gpu\glLoadName`](../../docs/core_catalog/bindings/image.lm2#L7023)
 
-  **Call shape:**
+  **Call shape [`glLoadName`](../../docs/core_catalog/bindings/image.lm2#L7023):**
 
   ```lm2
-  image\gpu\sdl\glLoadName(name := input_name)
+  image\gpu\sdl\glLoadName(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1478)
+  Source: [SDL_opengl.h:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1478) · [glLoadName.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLoadName.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0386971c6f83ca3e).
 
 - [`image\gpu\glPassThrough`](../../docs/core_catalog/bindings/image.lm2#L5001)
 
-  **Call shape:**
+  **Call shape [`glPassThrough`](../../docs/core_catalog/bindings/image.lm2#L5001):**
 
   ```lm2
-  image\gpu\sdl\glPassThrough(token := input_token)
+  image\gpu\sdl\glPassThrough(input_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1472)
+  Source: [SDL_opengl.h:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1472) · [glPassThrough.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPassThrough.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53cf5e0798c18dcf).
 
 - [`image\gpu\glPassThroughxOES`](../../docs/core_catalog/bindings/image.lm2#L4269)
 
-  **Call shape:**
+  **Call shape [`glPassThroughxOES`](../../docs/core_catalog/bindings/image.lm2#L4269):**
 
   ```lm2
-  image\gpu\sdl\glPassThroughxOES(token := input_token)
+  image\gpu\sdl\glPassThroughxOES(input_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2515,7 +2515,7 @@ Selection operations associate rendered objects with numeric names. Those names 
 
 - [`image\gpu\glPopName`](../../docs/core_catalog/bindings/image.lm2#L44377)
 
-  **Call shape:**
+  **Call shape [`glPopName`](../../docs/core_catalog/bindings/image.lm2#L44377):**
 
   ```lm2
   image\gpu\sdl\glPopName()
@@ -2529,43 +2529,43 @@ Selection operations associate rendered objects with numeric names. Those names 
 
 - [`image\gpu\glPushName`](../../docs/core_catalog/bindings/image.lm2#L7028)
 
-  **Call shape:**
+  **Call shape [`glPushName`](../../docs/core_catalog/bindings/image.lm2#L7028):**
 
   ```lm2
-  image\gpu\sdl\glPushName(name := input_name)
+  image\gpu\sdl\glPushName(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1480)
+  Source: [SDL_opengl.h:1480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1480) · [glPushName.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPushName.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_885dea56f973d072).
 
 - [`image\gpu\glRenderMode`](../../docs/core_catalog/bindings/image.lm2#L3441)
 
-  **Call shape:**
+  **Call shape [`glRenderMode`](../../docs/core_catalog/bindings/image.lm2#L3441):**
 
   ```lm2
-  image\gpu\sdl\glRenderMode(mode := input_mode)
+  image\gpu\sdl\glRenderMode(input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L866)
+  Source: [SDL_opengl.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L866) · [glRenderMode.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRenderMode.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff9de020440cf6a6).
 
 - [`image\gpu\glSelectBuffer`](../../docs/core_catalog/bindings/image.lm2#L28007)
 
-  **Call shape:**
+  **Call shape [`glSelectBuffer`](../../docs/core_catalog/bindings/image.lm2#L28007):**
 
   ```lm2
-  image\gpu\sdl\glSelectBuffer(size := input_size; buffer := input_buffer)
+  image\gpu\sdl\glSelectBuffer(input_size input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1474)
+  Source: [SDL_opengl.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1474) · [glSelectBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSelectBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1fa51d37b8bdc57).
 
@@ -2587,10 +2587,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   set a new virtual canvas size in screen pixels
 
-  **Call shape:**
+  **Call shape [`sdtx_canvas`](../../docs/core_catalog/bindings/image.lm2#L52576):**
 
   ```lm2
-  image\gpu\sokol\sdtx_canvas(w := input_w; h := input_h)
+  image\gpu\sokol\sdtx_canvas(input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2601,10 +2601,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_color1i`](../../docs/core_catalog/bindings/image.lm2#L52187)
 
-  **Call shape:**
+  **Call shape [`sdtx_color1i`](../../docs/core_catalog/bindings/image.lm2#L52187):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color1i(rgba := input_rgba)
+  image\gpu\sokol\sdtx_color1i(input_rgba)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2617,10 +2617,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   set the current text color
 
-  **Call shape:**
+  **Call shape [`sdtx_color3b`](../../docs/core_catalog/bindings/image.lm2#L52273):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color3b(r := input_r; g := input_g; b := input_b)
+  image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2631,10 +2631,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_color3f`](../../docs/core_catalog/bindings/image.lm2#L52500)
 
-  **Call shape:**
+  **Call shape [`sdtx_color3f`](../../docs/core_catalog/bindings/image.lm2#L52500):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color3f(r := input_r; g := input_g; b := input_b)
+  image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2645,10 +2645,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_color4b`](../../docs/core_catalog/bindings/image.lm2#L52332)
 
-  **Call shape:**
+  **Call shape [`sdtx_color4b`](../../docs/core_catalog/bindings/image.lm2#L52332):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color4b(r := input_r; g := input_g; b := input_b; a := input_a)
+  image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2659,10 +2659,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_color4f`](../../docs/core_catalog/bindings/image.lm2#L52537)
 
-  **Call shape:**
+  **Call shape [`sdtx_color4f`](../../docs/core_catalog/bindings/image.lm2#L52537):**
 
   ```lm2
-  image\gpu\sokol\sdtx_color4f(r := input_r; g := input_g; b := input_b; a := input_a)
+  image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2673,10 +2673,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_context_draw`](../../docs/core_catalog/bindings/image.lm2#L51357)
 
-  **Call shape:**
+  **Call shape [`sdtx_context_draw`](../../docs/core_catalog/bindings/image.lm2#L51357):**
 
   ```lm2
-  image\gpu\sokol\sdtx_context_draw(ctx := input_ctx)
+  image\gpu\sokol\sdtx_context_draw(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2687,10 +2687,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53213)
 
-  **Call shape:**
+  **Call shape [`sdtx_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53213):**
 
   ```lm2
-  image\gpu\sokol\sdtx_context_draw_layer(ctx := input_ctx; layer_id := input_layer_id)
+  image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2701,7 +2701,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_crlf`](../../docs/core_catalog/bindings/image.lm2#L54552)
 
-  **Call shape:**
+  **Call shape [`sdtx_crlf`](../../docs/core_catalog/bindings/image.lm2#L54552):**
 
   ```lm2
   image\gpu\sokol\sdtx_crlf()
@@ -2715,7 +2715,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_default_context`](../../docs/core_catalog/bindings/image.lm2#L54169)
 
-  **Call shape:**
+  **Call shape [`sdtx_default_context`](../../docs/core_catalog/bindings/image.lm2#L54169):**
 
   ```lm2
   image\gpu\sokol\sdtx_default_context()
@@ -2729,10 +2729,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L51362)
 
-  **Call shape:**
+  **Call shape [`sdtx_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L51362):**
 
   ```lm2
-  image\gpu\sokol\sdtx_destroy_context(ctx := input_ctx)
+  image\gpu\sokol\sdtx_destroy_context(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2745,7 +2745,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   drawing functions (call inside sokol-gfx render pass)
 
-  **Call shape:**
+  **Call shape [`sdtx_draw`](../../docs/core_catalog/bindings/image.lm2#L54558):**
 
   ```lm2
   image\gpu\sokol\sdtx_draw()
@@ -2759,10 +2759,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52909)
 
-  **Call shape:**
+  **Call shape [`sdtx_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52909):**
 
   ```lm2
-  image\gpu\sokol\sdtx_draw_layer(layer_id := input_layer_id)
+  image\gpu\sokol\sdtx_draw_layer(input_layer_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2775,10 +2775,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   switch to a different font
 
-  **Call shape:**
+  **Call shape [`sdtx_font`](../../docs/core_catalog/bindings/image.lm2#L52869):**
 
   ```lm2
-  image\gpu\sokol\sdtx_font(font_index := input_font_index)
+  image\gpu\sokol\sdtx_font(input_font_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2789,7 +2789,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_font_c64`](../../docs/core_catalog/bindings/image.lm2#L54182)
 
-  **Call shape:**
+  **Call shape [`sdtx_font_c64`](../../docs/core_catalog/bindings/image.lm2#L54182):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_c64()
@@ -2803,7 +2803,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_font_cpc`](../../docs/core_catalog/bindings/image.lm2#L54187)
 
-  **Call shape:**
+  **Call shape [`sdtx_font_cpc`](../../docs/core_catalog/bindings/image.lm2#L54187):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_cpc()
@@ -2819,7 +2819,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   builtin font data (use to populate sdtx_desc.font[])
 
-  **Call shape:**
+  **Call shape [`sdtx_font_kc853`](../../docs/core_catalog/bindings/image.lm2#L54193):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_kc853()
@@ -2833,7 +2833,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_font_kc854`](../../docs/core_catalog/bindings/image.lm2#L54198)
 
-  **Call shape:**
+  **Call shape [`sdtx_font_kc854`](../../docs/core_catalog/bindings/image.lm2#L54198):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_kc854()
@@ -2847,7 +2847,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_font_oric`](../../docs/core_catalog/bindings/image.lm2#L54203)
 
-  **Call shape:**
+  **Call shape [`sdtx_font_oric`](../../docs/core_catalog/bindings/image.lm2#L54203):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_oric()
@@ -2861,7 +2861,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_font_z1013`](../../docs/core_catalog/bindings/image.lm2#L54208)
 
-  **Call shape:**
+  **Call shape [`sdtx_font_z1013`](../../docs/core_catalog/bindings/image.lm2#L54208):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_z1013()
@@ -2877,7 +2877,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   language bindings helper: get the internal printf format buffer
 
-  **Call shape:**
+  **Call shape [`sdtx_get_cleared_fmt_buffer`](../../docs/core_catalog/bindings/image.lm2#L54217):**
 
   ```lm2
   image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
@@ -2891,7 +2891,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_get_context`](../../docs/core_catalog/bindings/image.lm2#L54174)
 
-  **Call shape:**
+  **Call shape [`sdtx_get_context`](../../docs/core_catalog/bindings/image.lm2#L54174):**
 
   ```lm2
   image\gpu\sokol\sdtx_get_context()
@@ -2907,7 +2907,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   cursor movement functions (relative to origin in character grid coordinates)
 
-  **Call shape:**
+  **Call shape [`sdtx_home`](../../docs/core_catalog/bindings/image.lm2#L54564):**
 
   ```lm2
   image\gpu\sokol\sdtx_home()
@@ -2923,10 +2923,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   switch render layer
 
-  **Call shape:**
+  **Call shape [`sdtx_layer`](../../docs/core_catalog/bindings/image.lm2#L52915):**
 
   ```lm2
-  image\gpu\sokol\sdtx_layer(layer_id := input_layer_id)
+  image\gpu\sokol\sdtx_layer(input_layer_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2939,10 +2939,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   context functions
 
-  **Call shape:**
+  **Call shape [`sdtx_make_context`](../../docs/core_catalog/bindings/image.lm2#L50927):**
 
   ```lm2
-  image\gpu\sokol\sdtx_make_context(desc := input_desc)
+  image\gpu\sokol\sdtx_make_context(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2953,10 +2953,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_move`](../../docs/core_catalog/bindings/image.lm2#L52384)
 
-  **Call shape:**
+  **Call shape [`sdtx_move`](../../docs/core_catalog/bindings/image.lm2#L52384):**
 
   ```lm2
-  image\gpu\sokol\sdtx_move(dx := input_dx; dy := input_dy)
+  image\gpu\sokol\sdtx_move(input_dx input_dy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2967,10 +2967,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_move_x`](../../docs/core_catalog/bindings/image.lm2#L52392)
 
-  **Call shape:**
+  **Call shape [`sdtx_move_x`](../../docs/core_catalog/bindings/image.lm2#L52392):**
 
   ```lm2
-  image\gpu\sokol\sdtx_move_x(dx := input_dx)
+  image\gpu\sokol\sdtx_move_x(input_dx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2981,10 +2981,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_move_y`](../../docs/core_catalog/bindings/image.lm2#L52400)
 
-  **Call shape:**
+  **Call shape [`sdtx_move_y`](../../docs/core_catalog/bindings/image.lm2#L52400):**
 
   ```lm2
-  image\gpu\sokol\sdtx_move_y(dy := input_dy)
+  image\gpu\sokol\sdtx_move_y(input_dy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2997,10 +2997,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   set a new origin in character grid coordinates
 
-  **Call shape:**
+  **Call shape [`sdtx_origin`](../../docs/core_catalog/bindings/image.lm2#L52595):**
 
   ```lm2
-  image\gpu\sokol\sdtx_origin(x := input_x; y := input_y)
+  image\gpu\sokol\sdtx_origin(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3011,10 +3011,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_pos`](../../docs/core_catalog/bindings/image.lm2#L52601)
 
-  **Call shape:**
+  **Call shape [`sdtx_pos`](../../docs/core_catalog/bindings/image.lm2#L52601):**
 
   ```lm2
-  image\gpu\sokol\sdtx_pos(x := input_x; y := input_y)
+  image\gpu\sokol\sdtx_pos(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3025,10 +3025,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_pos_x`](../../docs/core_catalog/bindings/image.lm2#L52584)
 
-  **Call shape:**
+  **Call shape [`sdtx_pos_x`](../../docs/core_catalog/bindings/image.lm2#L52584):**
 
   ```lm2
-  image\gpu\sokol\sdtx_pos_x(x := input_x)
+  image\gpu\sokol\sdtx_pos_x(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3039,10 +3039,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_pos_y`](../../docs/core_catalog/bindings/image.lm2#L52831)
 
-  **Call shape:**
+  **Call shape [`sdtx_pos_y`](../../docs/core_catalog/bindings/image.lm2#L52831):**
 
   ```lm2
-  image\gpu\sokol\sdtx_pos_y(y := input_y)
+  image\gpu\sokol\sdtx_pos_y(input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3053,7 +3053,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_printf`](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3f19a11d23165678)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `sdtx_printf`:** variadic arguments require a finite typed specialization
 
   Source: [sokol_debugtext.h:754](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L754)
 
@@ -3063,10 +3063,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   text rendering
 
-  **Call shape:**
+  **Call shape [`sdtx_putc`](../../docs/core_catalog/bindings/image.lm2#L52350):**
 
   ```lm2
-  image\gpu\sokol\sdtx_putc(c := input_c)
+  image\gpu\sokol\sdtx_putc(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3077,10 +3077,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_putr`](../../docs/core_catalog/bindings/image.lm2#L52983)
 
-  **Call shape:**
+  **Call shape [`sdtx_putr`](../../docs/core_catalog/bindings/image.lm2#L52983):**
 
   ```lm2
-  image\gpu\sokol\sdtx_putr(str := input_str; len := input_len)
+  image\gpu\sokol\sdtx_putr(input_str input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3091,10 +3091,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_puts`](../../docs/core_catalog/bindings/image.lm2#L50816)
 
-  **Call shape:**
+  **Call shape [`sdtx_puts`](../../docs/core_catalog/bindings/image.lm2#L50816):**
 
   ```lm2
-  image\gpu\sokol\sdtx_puts(str := input_str)
+  image\gpu\sokol\sdtx_puts(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3105,10 +3105,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_set_context`](../../docs/core_catalog/bindings/image.lm2#L51367)
 
-  **Call shape:**
+  **Call shape [`sdtx_set_context`](../../docs/core_catalog/bindings/image.lm2#L51367):**
 
   ```lm2
-  image\gpu\sokol\sdtx_set_context(ctx := input_ctx)
+  image\gpu\sokol\sdtx_set_context(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3121,10 +3121,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   initialization/shutdown
 
-  **Call shape:**
+  **Call shape [`sdtx_setup`](../../docs/core_catalog/bindings/image.lm2#L50937):**
 
   ```lm2
-  image\gpu\sokol\sdtx_setup(desc := input_desc)
+  image\gpu\sokol\sdtx_setup(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3135,7 +3135,7 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54569)
 
-  **Call shape:**
+  **Call shape [`sdtx_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54569):**
 
   ```lm2
   image\gpu\sokol\sdtx_shutdown()
@@ -3149,10 +3149,10 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
 - [`image\gpu\sdtx_vprintf`](../../docs/core_catalog/bindings/image.lm2#L52972)
 
-  **Call shape:**
+  **Call shape [`sdtx_vprintf`](../../docs/core_catalog/bindings/image.lm2#L52972):**
 
   ```lm2
-  image\gpu\sokol\sdtx_vprintf(fmt := input_fmt; args := input_args)
+  image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3174,10 +3174,10 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_diff`](../../docs/core_catalog/bindings/image.lm2#L52213)
 
-  **Call shape:**
+  **Call shape [`stm_diff`](../../docs/core_catalog/bindings/image.lm2#L52213):**
 
   ```lm2
-  image\gpu\sokol\stm_diff(new_ticks := input_new_ticks; old_ticks := input_old_ticks)
+  image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3188,10 +3188,10 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_laptime`](../../docs/core_catalog/bindings/image.lm2#L54759)
 
-  **Call shape:**
+  **Call shape [`stm_laptime`](../../docs/core_catalog/bindings/image.lm2#L54759):**
 
   ```lm2
-  image\gpu\sokol\stm_laptime(last_time := input_last_time)
+  image\gpu\sokol\stm_laptime(input_last_time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3202,10 +3202,10 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_ms`](../../docs/core_catalog/bindings/image.lm2#L52231)
 
-  **Call shape:**
+  **Call shape [`stm_ms`](../../docs/core_catalog/bindings/image.lm2#L52231):**
 
   ```lm2
-  image\gpu\sokol\stm_ms(ticks := input_ticks)
+  image\gpu\sokol\stm_ms(input_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3216,7 +3216,7 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_now`](../../docs/core_catalog/bindings/image.lm2#L54390)
 
-  **Call shape:**
+  **Call shape [`stm_now`](../../docs/core_catalog/bindings/image.lm2#L54390):**
 
   ```lm2
   image\gpu\sokol\stm_now()
@@ -3230,10 +3230,10 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_ns`](../../docs/core_catalog/bindings/image.lm2#L52236)
 
-  **Call shape:**
+  **Call shape [`stm_ns`](../../docs/core_catalog/bindings/image.lm2#L52236):**
 
   ```lm2
-  image\gpu\sokol\stm_ns(ticks := input_ticks)
+  image\gpu\sokol\stm_ns(input_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3244,10 +3244,10 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/image.lm2#L52202)
 
-  **Call shape:**
+  **Call shape [`stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/image.lm2#L52202):**
 
   ```lm2
-  image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks := input_frame_ticks)
+  image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3258,10 +3258,10 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_sec`](../../docs/core_catalog/bindings/image.lm2#L52241)
 
-  **Call shape:**
+  **Call shape [`stm_sec`](../../docs/core_catalog/bindings/image.lm2#L52241):**
 
   ```lm2
-  image\gpu\sokol\stm_sec(ticks := input_ticks)
+  image\gpu\sokol\stm_sec(input_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3272,7 +3272,7 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_setup`](../../docs/core_catalog/bindings/image.lm2#L54738)
 
-  **Call shape:**
+  **Call shape [`stm_setup`](../../docs/core_catalog/bindings/image.lm2#L54738):**
 
   ```lm2
   image\gpu\sokol\stm_setup()
@@ -3286,10 +3286,10 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_since`](../../docs/core_catalog/bindings/image.lm2#L52222)
 
-  **Call shape:**
+  **Call shape [`stm_since`](../../docs/core_catalog/bindings/image.lm2#L52222):**
 
   ```lm2
-  image\gpu\sokol\stm_since(start_ticks := input_start_ticks)
+  image\gpu\sokol\stm_since(input_start_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3300,10 +3300,10 @@ Time counters measure intervals, while frame information relates them to the app
 
 - [`image\gpu\stm_us`](../../docs/core_catalog/bindings/image.lm2#L52246)
 
-  **Call shape:**
+  **Call shape [`stm_us`](../../docs/core_catalog/bindings/image.lm2#L52246):**
 
   ```lm2
-  image\gpu\sokol\stm_us(ticks := input_ticks)
+  image\gpu\sokol\stm_us(input_ticks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3328,10 +3328,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   return true if key's value is "true", "yes", "on" or an existing key has no value
 
-  **Call shape:**
+  **Call shape [`sargs_boolean`](../../docs/core_catalog/bindings/image.lm2#L50750):**
 
   ```lm2
-  image\gpu\sokol\sargs_boolean(key := input_key)
+  image\gpu\sokol\sargs_boolean(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3344,10 +3344,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   return true if val arg matches the value associated with key
 
-  **Call shape:**
+  **Call shape [`sargs_equals`](../../docs/core_catalog/bindings/image.lm2#L50788):**
 
   ```lm2
-  image\gpu\sokol\sargs_equals(key := input_key; val := input_val)
+  image\gpu\sokol\sargs_equals(input_key input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3360,10 +3360,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   test if an argument exists by key name
 
-  **Call shape:**
+  **Call shape [`sargs_exists`](../../docs/core_catalog/bindings/image.lm2#L50756):**
 
   ```lm2
-  image\gpu\sokol\sargs_exists(key := input_key)
+  image\gpu\sokol\sargs_exists(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3376,10 +3376,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   get index of arg by key name, return -1 if not exists
 
-  **Call shape:**
+  **Call shape [`sargs_find`](../../docs/core_catalog/bindings/image.lm2#L50776):**
 
   ```lm2
-  image\gpu\sokol\sargs_find(key := input_key)
+  image\gpu\sokol\sargs_find(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3392,7 +3392,7 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   true between sargs_setup() and sargs_shutdown()
 
-  **Call shape:**
+  **Call shape [`sargs_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53956):**
 
   ```lm2
   image\gpu\sokol\sargs_isvalid()
@@ -3408,10 +3408,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   get key name of argument at index, or empty string
 
-  **Call shape:**
+  **Call shape [`sargs_key_at`](../../docs/core_catalog/bindings/image.lm2#L52885):**
 
   ```lm2
-  image\gpu\sokol\sargs_key_at(index := input_index)
+  image\gpu\sokol\sargs_key_at(input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3424,7 +3424,7 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   get number of parsed arguments
 
-  **Call shape:**
+  **Call shape [`sargs_num_args`](../../docs/core_catalog/bindings/image.lm2#L54471):**
 
   ```lm2
   image\gpu\sokol\sargs_num_args()
@@ -3440,10 +3440,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   setup sokol-args
 
-  **Call shape:**
+  **Call shape [`sargs_setup`](../../docs/core_catalog/bindings/image.lm2#L50895):**
 
   ```lm2
-  image\gpu\sokol\sargs_setup(desc := input_desc)
+  image\gpu\sokol\sargs_setup(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3456,7 +3456,7 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   shutdown sokol-args
 
-  **Call shape:**
+  **Call shape [`sargs_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54541):**
 
   ```lm2
   image\gpu\sokol\sargs_shutdown()
@@ -3472,10 +3472,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   get value by key name, return empty string if key doesn't exist or an existing key has no value
 
-  **Call shape:**
+  **Call shape [`sargs_value`](../../docs/core_catalog/bindings/image.lm2#L50766):**
 
   ```lm2
-  image\gpu\sokol\sargs_value(key := input_key)
+  image\gpu\sokol\sargs_value(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3488,10 +3488,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   get value string of argument at index, or empty string
 
-  **Call shape:**
+  **Call shape [`sargs_value_at`](../../docs/core_catalog/bindings/image.lm2#L52891):**
 
   ```lm2
-  image\gpu\sokol\sargs_value_at(index := input_index)
+  image\gpu\sokol\sargs_value_at(input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3504,10 +3504,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   get value by key name, return provided default if key doesn't exist or has no value
 
-  **Call shape:**
+  **Call shape [`sargs_value_def`](../../docs/core_catalog/bindings/image.lm2#L50740):**
 
   ```lm2
-  image\gpu\sokol\sargs_value_def(key := input_key; def := input_def)
+  image\gpu\sokol\sargs_value_def(input_key input_def)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

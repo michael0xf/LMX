@@ -44,7 +44,7 @@ C99Help_bundles_extra_cute_sound:
             c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11: audio
             return: int
             run:
-                return: audio\cs_get_channel_count(audio := audio)
+                return: audio\cs_get_channel_count(audio)
     ---
     Tests:
         []char: file "bundles_extra_cute_sound.help.lm2"
@@ -58,7 +58,7 @@ C99Help_bundles_extra_cute_sound:
             return: int
             check:
                 c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11: input00_00 audio
-                int: actual00 C99Help_bundles_extra_cute_sound\Examples\usage\run(audio := input00_00)
+                int: actual00 C99Help_bundles_extra_cute_sound\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1

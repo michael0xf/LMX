@@ -4,22 +4,24 @@ Pinned source version: `0.1.0`. License: Unlicense.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_2c32cb1db1b808a6"></a>
 ## `pdf_add_barcode`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add barcode to |
-| `page` | `struct pdf_object *` | Page to add barcode to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add barcode to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add barcode to (NULL => most recently added page) |
 | `code` | `int` | Type of barcode to add (PDF_BARCODE_xxx) |
 | `x` | `float` | X offset to put barcode at |
 | `y` | `float` | Y offset to put barcode at |
 | `width` | `float` | Width of barcode |
 | `height` | `float` | Height of barcode |
-| `string` | `const char *` | Barcode contents |
-| `colour` | `uint32_t` | Colour to draw barcode |
+| `string` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Barcode contents |
+| `colour` | `c.uint32_t` | Colour to draw barcode |
 
 ```c
 int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code , float x , float y , float width , float height , const char * string , uint32_t colour )
@@ -29,10 +31,10 @@ Add a barcode to the document
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape:**
+**Call shape [`pdf_add_barcode`](../document.lm2#L89747):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_barcode(pdf := input_pdf; page := input_page; code := input_code; x := input_x; y := input_y; width := input_width; height := input_height; string := input_string; colour := input_colour)
+document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -45,12 +47,12 @@ Source: [pdfgen.h:507](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add bookmark to |
-| `page` | `struct pdf_object *` | Page to jump to for bookmark (or NULL for the most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add bookmark to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to jump to for bookmark (or NULL for the most recently added page) |
 | `parent` | `int` | ID of a previously created bookmark that is the parent of this one. -1 if this should be a top-level bookmark. |
-| `name` | `const char *` | String to associate with the bookmark |
+| `name` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | String to associate with the bookmark |
 
 ```c
 int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int parent , const char * name )
@@ -60,10 +62,10 @@ Add a bookmark to the document
 
 **Result:** < 0 on failure, new bookmark id on success
 
-**Call shape:**
+**Call shape [`pdf_add_bookmark`](../document.lm2#L89654):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_bookmark(pdf := input_pdf; page := input_page; parent := input_parent; name := input_name)
+document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,16 +78,16 @@ Source: [pdfgen.h:486](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
 | `x` | `float` | X offset of the center of the circle |
 | `y` | `float` | Y offset of the center of the circle |
 | `radius` | `float` | Radius of the circle |
 | `width` | `float` | Width of the circle outline stroke |
-| `colour` | `uint32_t` | Colour to draw the circle outline stroke |
-| `fill_colour` | `uint32_t` | Colour to fill the circle |
+| `colour` | `c.uint32_t` | Colour to draw the circle outline stroke |
+| `fill_colour` | `c.uint32_t` | Colour to fill the circle |
 
 ```c
 int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float radius , float width , uint32_t colour , uint32_t fill_colour )
@@ -95,10 +97,10 @@ Add a circle to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_circle`](../document.lm2#L89895):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_circle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; radius := input_radius; width := input_width; colour := input_colour; fill_colour := input_fill_colour)
+document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -111,10 +113,10 @@ Source: [pdfgen.h:408](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
 | `x1` | `float` | X offset of the initial point of the curve |
 | `y1` | `float` | Y offset of the initial point of the curve |
 | `x2` | `float` | X offset of the final point of the curve |
@@ -124,7 +126,7 @@ Source: [pdfgen.h:408](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 | `xq2` | `float` | X offset of the second control of the curve |
 | `yq2` | `float` | Y offset of the second control of the curve |
 | `width` | `float` | Width of the curve |
-| `colour` | `uint32_t` | Colour to draw the curve |
+| `colour` | `c.uint32_t` | Colour to draw the curve |
 
 ```c
 int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float xq1 , float yq1 , float xq2 , float yq2 , float width , uint32_t colour )
@@ -134,10 +136,10 @@ Add a cubic bezier curve to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_cubic_bezier`](../document.lm2#L89583):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_cubic_bezier(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; xq1 := input_xq1; yq1 := input_yq1; xq2 := input_xq2; yq2 := input_yq2; width := input_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,15 +152,15 @@ Source: [pdfgen.h:335](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
-| `operations` | `struct pdf_path_operation *` | Array of drawing operations |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `operations` | `c.lmx_documents_pdfgen_struct_pdf_path_operation_944d11464a` | Array of drawing operations |
 | `operation_count` | `int` | The number of operations |
 | `stroke_width` | `float` | Width of the stroke |
-| `stroke_colour` | `uint32_t` | Colour to stroke the curve |
-| `fill_colour` | `uint32_t` | Colour to fill the path |
+| `stroke_colour` | `c.uint32_t` | Colour to stroke the curve |
+| `fill_colour` | `c.uint32_t` | Colour to fill the path |
 
 ```c
 int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , struct pdf_path_operation * operations , int operation_count , float stroke_width , uint32_t stroke_colour , uint32_t fill_colour )
@@ -168,10 +170,10 @@ Add a custom path to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_custom_path`](../document.lm2#L89821):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_custom_path(pdf := input_pdf; page := input_page; operations := input_operations; operation_count := input_operation_count; stroke_width := input_stroke_width; stroke_colour := input_stroke_colour; fill_colour := input_fill_colour)
+document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,17 +186,17 @@ Source: [pdfgen.h:375](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
 | `x` | `float` | X offset of the center of the ellipse |
 | `y` | `float` | Y offset of the center of the ellipse |
 | `xradius` | `float` | Radius of the ellipse in the X axis |
 | `yradius` | `float` | Radius of the ellipse in the Y axis |
 | `width` | `float` | Width of the ellipse outline stroke |
-| `colour` | `uint32_t` | Colour to draw the ellipse outline stroke |
-| `fill_colour` | `uint32_t` | Colour to fill the ellipse |
+| `colour` | `c.uint32_t` | Colour to draw the ellipse outline stroke |
+| `fill_colour` | `c.uint32_t` | Colour to fill the ellipse |
 
 ```c
 int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float xradius , float yradius , float width , uint32_t colour , uint32_t fill_colour )
@@ -204,10 +206,10 @@ Add an ellipse to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_ellipse`](../document.lm2#L89635):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_ellipse(pdf := input_pdf; page := input_page; x := input_x; y := input_y; xradius := input_xradius; yradius := input_yradius; width := input_width; colour := input_colour; fill_colour := input_fill_colour)
+document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,15 +222,15 @@ Source: [pdfgen.h:391](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
-| `x` | `float [ ]` | array of X offsets of points comprising the polygon |
-| `y` | `float [ ]` | array of Y offsets of points comprising the polygon |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `x` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array of X offsets of points comprising the polygon |
+| `y` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array of Y offsets of points comprising the polygon |
 | `count` | `int` | Number of points comprising the polygon |
 | `border_width` | `float` | Width of polygon border |
-| `colour` | `uint32_t` | Colour to draw the polygon |
+| `colour` | `c.uint32_t` | Colour to draw the polygon |
 
 ```c
 int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x [ ] , float y [ ] , int count , float border_width , uint32_t colour )
@@ -238,10 +240,10 @@ Add a filled polygon to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_filled_polygon`](../document.lm2#L89919):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_filled_polygon(pdf := input_pdf; page := input_page; x := input_x; y := input_y; count := input_count; border_width := input_border_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,16 +256,16 @@ Source: [pdfgen.h:471](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
 | `x` | `float` | X offset to start rectangle at |
 | `y` | `float` | Y offset to start rectangle at |
 | `width` | `float` | Width of rectangle |
 | `height` | `float` | Height of rectangle |
 | `border_width` | `float` | Width of rectangle border |
-| `colour` | `uint32_t` | Colour to draw the rectangle |
+| `colour` | `c.uint32_t` | Colour to draw the rectangle |
 
 ```c
 int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float width , float height , float border_width , uint32_t colour )
@@ -273,10 +275,10 @@ Add a filled rectangle to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_filled_rectangle`](../document.lm2#L89705):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_filled_rectangle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; width := input_width; height := input_height; border_width := input_border_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -289,15 +291,15 @@ Source: [pdfgen.h:440](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add image to |
-| `page` | `struct pdf_object *` | Page to add image to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add image to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add image to (NULL => most recently added page) |
 | `x` | `float` | X offset to put image at |
 | `y` | `float` | Y offset to put image at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `data` | `const uint8_t *` | Image data bytes |
+| `data` | `c.lmx_documents_pdfgen_readonly_uint8_t_1c04943b29` | Image data bytes |
 | `len` | `size_t` | Length of data |
 
 ```c
@@ -308,10 +310,10 @@ Add image data as an image to the document. Image data must be one of: JPEG, PNG
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape:**
+**Call shape [`pdf_add_image_data`](../document.lm2#L90018):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_image_data(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; data := input_data; len := input_len)
+document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,15 +326,15 @@ Source: [pdfgen.h:524](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add bookmark to |
-| `page` | `struct pdf_object *` | Page to add BMP to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add bookmark to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add BMP to (NULL => most recently added page) |
 | `x` | `float` | X offset to put BMP at |
 | `y` | `float` | Y offset to put BMP at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `image_filename` | `const char *` | Filename of image file to display |
+| `image_filename` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Filename of image file to display |
 
 ```c
 int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float display_width , float display_height , const char * image_filename )
@@ -342,10 +344,10 @@ Add an image file as an image to the document. Support image formats: JPEG, PNG,
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape:**
+**Call shape [`pdf_add_image_file`](../document.lm2#L90042):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_image_file(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; image_filename := input_image_filename)
+document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,16 +360,16 @@ Source: [pdfgen.h:558](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
 | `x1` | `float` | X offset of start of line |
 | `y1` | `float` | Y offset of start of line |
 | `x2` | `float` | X offset of end of line |
 | `y2` | `float` | Y offset of end of line |
 | `width` | `float` | Width of the line |
-| `colour` | `uint32_t` | Colour to draw the line |
+| `colour` | `c.uint32_t` | Colour to draw the line |
 
 ```c
 int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float width , uint32_t colour )
@@ -377,10 +379,10 @@ Add a line to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_line`](../document.lm2#L89680):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_line(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; width := input_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,15 +395,15 @@ Source: [pdfgen.h:320](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
-| `x` | `float [ ]` | array of X offsets for points comprising the polygon |
-| `y` | `float [ ]` | array of Y offsets for points comprising the polygon |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `x` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array of X offsets for points comprising the polygon |
+| `y` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array of Y offsets for points comprising the polygon |
 | `count` | `int` | Number of points comprising the polygon |
 | `border_width` | `float` | Width of polygon border |
-| `colour` | `uint32_t` | Colour to draw the polygon |
+| `colour` | `c.uint32_t` | Colour to draw the polygon |
 
 ```c
 int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x [ ] , float y [ ] , int count , float border_width , uint32_t colour )
@@ -411,10 +413,10 @@ Add an outline polygon to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_polygon`](../document.lm2#L89932):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_polygon(pdf := input_pdf; page := input_page; x := input_x; y := input_y; count := input_count; border_width := input_border_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -427,10 +429,10 @@ Source: [pdfgen.h:456](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
 | `x1` | `float` | X offset of the initial point of the curve |
 | `y1` | `float` | Y offset of the initial point of the curve |
 | `x2` | `float` | X offset of the final point of the curve |
@@ -438,7 +440,7 @@ Source: [pdfgen.h:456](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 | `xq1` | `float` | X offset of the control point of the curve |
 | `yq1` | `float` | Y offset of the control point of the curve |
 | `width` | `float` | Width of the curve |
-| `colour` | `uint32_t` | Colour to draw the curve |
+| `colour` | `c.uint32_t` | Colour to draw the curve |
 
 ```c
 int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float xq1 , float yq1 , float width , uint32_t colour )
@@ -448,10 +450,10 @@ Add a quadratic bezier curve to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_quadratic_bezier`](../document.lm2#L89869):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_quadratic_bezier(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; xq1 := input_xq1; yq1 := input_yq1; width := input_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,16 +466,16 @@ Source: [pdfgen.h:356](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
 | `x` | `float` | X offset to start rectangle at |
 | `y` | `float` | Y offset to start rectangle at |
 | `width` | `float` | Width of rectangle |
 | `height` | `float` | Height of rectangle |
 | `border_width` | `float` | Width of rectangle border |
-| `colour` | `uint32_t` | Colour to draw the rectangle |
+| `colour` | `c.uint32_t` | Colour to draw the rectangle |
 
 ```c
 int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float width , float height , float border_width , uint32_t colour )
@@ -483,10 +485,10 @@ Add an outline rectangle to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_rectangle`](../document.lm2#L89719):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_rectangle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; width := input_width; height := input_height; border_width := input_border_width; colour := input_colour)
+document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,15 +501,15 @@ Source: [pdfgen.h:424](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add image to |
-| `page` | `struct pdf_object *` | Page to add image to (NULL => most recently added page) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add image to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add image to (NULL => most recently added page) |
 | `x` | `float` | X offset to put image at |
 | `y` | `float` | Y offset to put image at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `data` | `const uint8_t *` | RGB data to add |
+| `data` | `c.lmx_documents_pdfgen_readonly_uint8_t_1c04943b29` | RGB data to add |
 | `width` | `unsigned` | width of image in pixels |
 | `height` | `unsigned` | height of image in pixels |
 
@@ -519,10 +521,10 @@ Add a raw 24 bit per pixel RGB buffer as an image to the document
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape:**
+**Call shape [`pdf_add_rgb24`](../document.lm2#L89797):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_rgb24(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; data := input_data; width := input_width; height := input_height)
+document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,15 +537,15 @@ Source: [pdfgen.h:541](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
-| `text` | `const char *` | String to display |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | String to display |
 | `size` | `float` | Point size of the font |
 | `xoff` | `float` | X location to put it in |
 | `yoff` | `float` | Y location to put it in |
-| `colour` | `uint32_t` | Colour to draw the text |
+| `colour` | `c.uint32_t` | Colour to draw the text |
 
 ```c
 int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char * text , float size , float xoff , float yoff , uint32_t colour )
@@ -553,10 +555,10 @@ Add a text string to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`pdf_add_text`](../document.lm2#L89607):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_text(pdf := input_pdf; page := input_page; text := input_text; size := input_size; xoff := input_xoff; yoff := input_yoff; colour := input_colour)
+document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,18 +571,18 @@ Source: [pdfgen.h:285](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to add to |
-| `page` | `struct pdf_object *` | Page to add object to (NULL => most recently added page) |
-| `text` | `const char *` | String to display |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | String to display |
 | `size` | `float` | Point size of the font |
 | `xoff` | `float` | X location to put it in |
 | `yoff` | `float` | Y location to put it in |
-| `colour` | `uint32_t` | Colour to draw the text |
+| `colour` | `c.uint32_t` | Colour to draw the text |
 | `wrap_width` | `float` | Width at which to wrap the text |
 | `align` | `int` | Text alignment (see PDF_ALIGN_xxx) |
-| `height` | `float *` | Store the final height of the wrapped text here (optional) |
+| `height` | `@float` | Store the final height of the wrapped text here (optional) |
 
 ```c
 int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const char * text , float size , float xoff , float yoff , uint32_t colour , float wrap_width , int align , float * height )
@@ -590,10 +592,10 @@ Add a text string to the document, making it wrap if it is too long
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape:**
+**Call shape [`pdf_add_text_wrap`](../document.lm2#L89992):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_text_wrap(pdf := input_pdf; page := input_page; text := input_text; size := input_size; xoff := input_xoff; yoff := input_yoff; colour := input_colour; wrap_width := input_wrap_width; align := input_align; height := input_height)
+document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -606,9 +608,9 @@ Source: [pdfgen.h:300](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to append page to |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to append page to |
 
 ```c
 struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
@@ -618,10 +620,10 @@ Add a new page to the given pdf
 
 **Result:** new page object
 
-**Call shape:**
+**Call shape [`pdf_append_page`](../document.lm2#L89520):**
 
 ```lm2
-document\pdf\pdfgen\pdf_append_page(pdf := input_pdf)
+document\pdf\pdfgen\pdf_append_page(input_pdf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,9 +636,9 @@ Source: [pdfgen.h:251](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | pdf document to clear the error message from |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | pdf document to clear the error message from |
 
 ```c
 void pdf_clear_err ( struct pdf_doc * pdf )
@@ -646,10 +648,10 @@ Acknowledge an outstanding pdf error
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pdf_clear_err`](../document.lm2#L89529):**
 
 ```lm2
-document\pdf\pdfgen\pdf_clear_err(pdf := input_pdf)
+document\pdf\pdfgen\pdf_clear_err(input_pdf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -662,11 +664,11 @@ Source: [pdfgen.h:199](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `width` | `float` | Width of the page |
 | `height` | `float` | Height of the page |
-| `info` | `const struct pdf_info *` | Optional information to be put into the PDF header |
+| `info` | `c.lmx_documents_pdfgen_readonly_struct_pdf_info_567d5b681f` | Optional information to be put into the PDF header |
 
 ```c
 struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info * info )
@@ -676,10 +678,10 @@ Create a new PDF object, with the given page width/height
 
 **Result:** PDF document object, or NULL on failure
 
-**Call shape:**
+**Call shape [`pdf_create`](../document.lm2#L90072):**
 
 ```lm2
-document\pdf\pdfgen\pdf_create(width := input_width; height := input_height; info := input_info)
+document\pdf\pdfgen\pdf_create(input_width input_height input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,9 +694,9 @@ Source: [pdfgen.h:174](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to clean up |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to clean up |
 
 ```c
 void pdf_destroy ( struct pdf_doc * pdf )
@@ -704,10 +706,10 @@ Destroy the pdf object, and all of its associated memory
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pdf_destroy`](../document.lm2#L89535):**
 
 ```lm2
-document\pdf\pdfgen\pdf_destroy(pdf := input_pdf)
+document\pdf\pdfgen\pdf_destroy(input_pdf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -720,10 +722,10 @@ Source: [pdfgen.h:185](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `const struct pdf_doc *` | pdf document to retrieve error message from |
-| `errval` | `int *` | optional pointer to an integer to be set to the error code |
+| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | pdf document to retrieve error message from |
+| `errval` | `@int` | optional pointer to an integer to be set to the error code |
 
 ```c
 const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
@@ -733,10 +735,10 @@ Retrieve the error message if any operation fails
 
 **Result:** NULL if no error message, string description of error otherwise
 
-**Call shape:**
+**Call shape [`pdf_get_err`](../document.lm2#L89549):**
 
 ```lm2
-document\pdf\pdfgen\pdf_get_err(pdf := input_pdf; errval := input_errval)
+document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,13 +751,13 @@ Source: [pdfgen.h:191](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document |
-| `font_name` | `const char *` | Name of the font to get the width of. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
-| `text` | `const char *` | Text to determine width of |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document |
+| `font_name` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Name of the font to get the width of. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
+| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Text to determine width of |
 | `size` | `float` | Size of the text, in points |
-| `text_width` | `float *` | area to store calculated width in |
+| `text_width` | `@float` | area to store calculated width in |
 
 ```c
 int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , const char * text , float size , float * text_width )
@@ -765,10 +767,10 @@ Calculate the width of a given string in the current font
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape:**
+**Call shape [`pdf_get_font_text_width`](../document.lm2#L89769):**
 
 ```lm2
-document\pdf\pdfgen\pdf_get_font_text_width(pdf := input_pdf; font_name := input_font_name; text := input_text; size := input_size; text_width := input_text_width)
+document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,9 +783,9 @@ Source: [pdfgen.h:220](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `const struct pdf_doc *` | PDF document to get height of |
+| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | PDF document to get height of |
 
 ```c
 float pdf_height ( const struct pdf_doc * pdf )
@@ -793,10 +795,10 @@ Retrieves a PDF document height
 
 **Result:** height of PDF document (in points)
 
-**Call shape:**
+**Call shape [`pdf_height`](../document.lm2#L89501):**
 
 ```lm2
-document\pdf\pdfgen\pdf_height(pdf := input_pdf)
+document\pdf\pdfgen\pdf_height(input_pdf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -809,10 +811,10 @@ Source: [pdfgen.h:237](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document that the page belongs to |
-| `page` | `struct pdf_object *` | object returned from `pdf_append_page` |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document that the page belongs to |
+| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | object returned from `pdf_append_page` |
 | `width` | `float` | Width of the page in points |
 | `height` | `float` | Height of the page in points |
 
@@ -824,10 +826,10 @@ Adjust the width/height of a specific page
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape:**
+**Call shape [`pdf_page_set_size`](../document.lm2#L89839):**
 
 ```lm2
-document\pdf\pdfgen\pdf_page_set_size(pdf := input_pdf; page := input_page; width := input_width; height := input_height)
+document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +842,10 @@ Source: [pdfgen.h:258](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to save |
-| `filename` | `const char *` | Name of the file to store the PDF into (NULL for stdout) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to save |
+| `filename` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Name of the file to store the PDF into (NULL for stdout) |
 
 ```c
 int pdf_save ( struct pdf_doc * pdf , const char * filename )
@@ -853,10 +855,10 @@ Save the given pdf document to the supplied filename.
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape:**
+**Call shape [`pdf_save`](../document.lm2#L89946):**
 
 ```lm2
-document\pdf\pdfgen\pdf_save(pdf := input_pdf; filename := input_filename)
+document\pdf\pdfgen\pdf_save(input_pdf input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -869,10 +871,10 @@ Source: [pdfgen.h:269](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to save |
-| `fp` | `FILE *` | FILE pointer to store the data into (must be writable) |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to save |
+| `fp` | `@c.FILE` | FILE pointer to store the data into (must be writable) |
 
 ```c
 int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
@@ -882,10 +884,10 @@ Save the given pdf document to the given FILE output
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape:**
+**Call shape [`pdf_save_file`](../document.lm2#L90056):**
 
 ```lm2
-document\pdf\pdfgen\pdf_save_file(pdf := input_pdf; fp := input_fp)
+document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +900,10 @@ Source: [pdfgen.h:277](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `struct pdf_doc *` | PDF document to update font on |
-| `font` | `const char *` | New font to use. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
+| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to update font on |
+| `font` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | New font to use. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
 
 ```c
 int pdf_set_font ( struct pdf_doc * pdf , const char * font )
@@ -911,10 +913,10 @@ Sets the font to use for text objects. Default value is Times-Roman if this func
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape:**
+**Call shape [`pdf_set_font`](../document.lm2#L89962):**
 
 ```lm2
-document\pdf\pdfgen\pdf_set_font(pdf := input_pdf; font := input_font)
+document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,9 +929,9 @@ Source: [pdfgen.h:205](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `const struct pdf_doc *` | PDF document to get width of |
+| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | PDF document to get width of |
 
 ```c
 float pdf_width ( const struct pdf_doc * pdf )
@@ -939,10 +941,10 @@ Retrieves a PDF document width
 
 **Result:** width of PDF document (in points)
 
-**Call shape:**
+**Call shape [`pdf_width`](../document.lm2#L89508):**
 
 ```lm2
-document\pdf\pdfgen\pdf_width(pdf := input_pdf)
+document\pdf\pdfgen\pdf_width(input_pdf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

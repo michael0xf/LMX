@@ -21,7 +21,7 @@ FxIndices:
         if: start < 0 || count < 0
             throw: FxIndex()
         @: out (copy(()))
-        sys\resize(out; count)
+        sys\resize(out count)
         int: i 0
         while: i < count
             out[i] := ((start + i) FxRecordOperands\record)
@@ -39,7 +39,7 @@ FxOwnPolicy:
         @: info FxKernel\signature(contract)
         @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := contract
-        out\positions := FxIndices\make(0; length(info\inputTypes))
+        out\positions := FxIndices\make(0, length(info\inputTypes))
         @: emptyBoundPositions ()
         @: emptyBoundValues ()
         @: emptyPendingPositions ()
@@ -67,7 +67,7 @@ FxSourcePolicy:
         if: length(boundPositions) != length(boundValues)
             throw: FxArity()
         @: covered (copy(()))
-        sys\resize(covered; n)
+        sys\resize(covered n)
         int: i 0
         while: i < n
             covered[i] := (0 FxRecordOperands\record)
@@ -93,10 +93,10 @@ FxSourcePolicy:
             i += 1
         @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := operation
-        out\positions := FxSlice\slice(positions; 0; length(positions))
-        out\boundPositions := FxSlice\slice(boundPositions; 0; length(boundPositions))
-        out\boundValues := FxSlice\slice(boundValues; 0; length(boundValues))
-        out\pendingPositions := FxSlice\slice(pendingPositions; 0; length(pendingPositions))
+        out\positions := FxSlice\slice(positions, 0, length(positions))
+        out\boundPositions := FxSlice\slice(boundPositions, 0, length(boundPositions))
+        out\boundValues := FxSlice\slice(boundValues, 0, length(boundValues))
+        out\pendingPositions := FxSlice\slice(pendingPositions, 0, length(pendingPositions))
         out\sourcePolicy := 1
         return: out
 
@@ -107,7 +107,7 @@ FxFullPolicy:
         throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(operation)
         @: empty (copy(()))
-        return: FxSourcePolicy\make(operation; FxIndices\make(0; length(info\inputTypes)); empty; empty; empty)
+        return: FxSourcePolicy\make(operation, FxIndices\make(0, length(info\inputTypes)), empty, empty, empty)
 
 FxPrefixPolicy:
     @: operation
@@ -120,7 +120,7 @@ FxPrefixPolicy:
         int: k length(captured)
         if: k > n
             throw: FxArity()
-        return: FxSourcePolicy\make(operation; FxIndices\make(k; n - k); FxIndices\make(0; k); captured; (copy(())))
+        return: FxSourcePolicy\make(operation, FxIndices\make(k, n - k), FxIndices\make(0 k), captured, (copy(())))
 
 # These entries describe existing call transport. They are not user values,
 # not a lazy Array type, and never undergo a second ordinary actual expansion.
@@ -177,7 +177,7 @@ FxActualEntry:
     int: sourcePosition
     return: @
     make:
-        @: out FxPlaceEntry\make(position; frame; sourcePosition)
+        @: out FxPlaceEntry\make(position frame sourcePosition)
         out\kind := FxTransportKinds\const\actual
         return: out
 
@@ -186,10 +186,10 @@ FxFrameEntries:
     return: @
     make:
         @: out (copy(()))
-        sys\resize(out; length(frame\inputTypes))
+        sys\resize(out, length(frame\inputTypes))
         int: i 0
         while: i < length(out)
-            out[i] := FxPlaceEntry\make(i; frame; i)
+            out[i] := FxPlaceEntry\make(i frame i)
             i += 1
         return: out
 
@@ -199,7 +199,7 @@ FxFrameRead:
     return: @
     read:
         throws: FxCallFailure FxIndex FxKernelFailure FxTypeToken
-        @: slot FxKernel\frameSlot(frame; index; demand := 1)
+        @: slot FxKernel\frameSlot(frame, index, demand := 1)
         return: slot\value
 
 FxFrameAttempt:
@@ -207,7 +207,7 @@ FxFrameAttempt:
     return: @
     attempt:
         throws: copy(@FxThrows\kernel)
-        return: FxKernel\enter(frame; frame\failures)
+        return: FxKernel\enter(frame frame\failures)
 
 FxFrameApply:
     @: frame
@@ -230,10 +230,10 @@ FxInvokeEntries:
     attempt:
         throws: copy(@FxThrows\kernel)
         @: callFailures failures
-        @: prepared FxKernel\prepare(operation; entries)
+        @: prepared FxKernel\prepare(operation entries)
         finally:
             FxKernel\releaseCall(prepared)
-        return: FxKernel\enter(prepared; callFailures)
+        return: FxKernel\enter(prepared callFailures)
 
 FxApplyEntries:
     @: operation
@@ -242,7 +242,7 @@ FxApplyEntries:
     apply:
         throws: copy(@FxThrows\call)
         @: info FxKernel\signature(operation)
-        @: outcome FxInvokeEntries\attempt(operation; entries; info\throws)
+        @: outcome FxInvokeEntries\attempt(operation entries info\throws)
         if: outcome\ok = 0
             throw: FxCallFailure(outcome)
         return: outcome\value
@@ -253,7 +253,7 @@ FxApplyPlaces:
     return: @
     apply:
         throws: copy(@FxThrows\call)
-        return: FxApplyEntries\apply(operation; FxFrameEntries\make(frame))
+        return: FxApplyEntries\apply(operation, FxFrameEntries\make(frame))
 
 # Memoization explicitly observes all exposed accepted values, in position order,
 # BEFORE comparison/body. This is its documented key policy, never FxWrap policy.
@@ -265,11 +265,11 @@ FxFrameSnapshot:
         throws: copy(@FxThrows\snapshot)
         @: activeFrame frame
         @: out (copy(()))
-        sys\resize(out; length(activeFrame\inputTypes))
+        sys\resize(out, length(activeFrame\inputTypes))
         int: i 0
         while: i < length(out)
-            @: value FxFrameRead\read(activeFrame; i)
-            out[i] := FxCaptureOne\capture(activeFrame\inputTypes[i]; value)
+            @: value FxFrameRead\read(activeFrame i)
+            out[i] := FxCaptureOne\capture(activeFrame\inputTypes[i], value)
             i += 1
         return: out
 
@@ -293,10 +293,10 @@ FxFrameObserve:
     observe:
         throws: FxIndex FxKernelFailure FxTypeToken
         @: out (copy(()))
-        sys\resize(out; length(frame\inputTypes))
+        sys\resize(out, length(frame\inputTypes))
         int: i 0
         while: i < length(out)
-            @: slot FxKernel\frameSlot(frame; i; demand := 0)
+            @: slot FxKernel\frameSlot(frame, i, demand := 0)
             @: observation (int: position 0; int: supplied 0; int: ready 0; int: declaration 0; int: ownPlace 0; int: transparentPlace 0; []char: state ""; @: requirement 0; @: value)
             observation\position := i
             observation\supplied := slot\supplied
@@ -304,11 +304,11 @@ FxFrameObserve:
             observation\declaration := slot\declaration
             observation\ownPlace := slot\ownPlace
             observation\transparentPlace := slot\transparentPlace
-            sys\resize(observation\state; length(slot\state))
+            sys\resize(observation\state, length(slot\state))
             observation\state := slot\state
             observation\requirement := slot\requirement
             if: slot\ready != 0
-                @: readyObservation (merge(observation; (@: value 0)))
+                @: readyObservation (merge(observation, (@: value 0)))
                 observation := readyObservation
                 observation\value := slot\value
             out[i] := observation

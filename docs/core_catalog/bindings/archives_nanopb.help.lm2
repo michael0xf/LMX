@@ -55,7 +55,7 @@ C99Help_archives_nanopb:
             c.uint64_t: value
             return: c.bool
             run:
-                return: document\binary\pb_encode_varint(stream := stream; value := value)
+                return: document\binary\pb_encode_varint(stream value)
     ---
     Tests:
         []char: file "archives_nanopb.help.lm2"
@@ -86,17 +86,17 @@ C99Help_archives_nanopb:
                 @C99Help_archives_nanopb\Contracts\ObserveBytesWritten: savedBytesWritten observeBytesWritten
                 @c.pb_ostream_t: input00_00 stream
                 c.uint64_t: input00_01 value
-                c.bool: actual00 C99Help_archives_nanopb\Examples\usage\run(stream := input00_00; value := input00_01)
+                c.bool: actual00 C99Help_archives_nanopb\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
-                []u8: observed0OutputBytes savedOutputBytes(input0 := input00_00; input1 := input00_01; nativeResult := actual00)
+                []u8: observed0OutputBytes savedOutputBytes(input00_00 input00_01 actual00)
                 if: length(observed0OutputBytes) != 2
                     return: 0
                 if: observed0OutputBytes[0] != 150
                     return: 0
                 if: observed0OutputBytes[1] != 1
                     return: 0
-                size_t: observed0BytesWritten savedBytesWritten(input0 := input00_00; input1 := input00_01; nativeResult := actual00)
+                size_t: observed0BytesWritten savedBytesWritten(input00_00 input00_01 actual00)
                 if: observed0BytesWritten != (2)
                     return: 0
                 return: 1

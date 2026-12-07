@@ -28,8 +28,8 @@ The selected driver is part of the fixture, not a special entry point. The root 
 
 | Style | Ordinary call after startup |
 | --- | --- |
-| Procedural | `EditDistance\run(left; right; same)` |
-| Functional | `EditDistance\run(left; right; same)` |
+| Procedural | `EditDistance\run(left right same)` |
+| Functional | `EditDistance\run(left right same)` |
 
 ### Shared preparation and step implementation
 
@@ -63,9 +63,9 @@ EditCell:
     return: int
     value:
         throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
-        @: first FxSeqRead\read(state\left; state\i - 1)
-        @: second FxSeqRead\read(state\right; j - 1)
-        @: flag FxApply\apply(state\same; FxTwo\make(first; second))
+        @: first FxSeqRead\read(state\left, state\i - 1)
+        @: second FxSeqRead\read(state\right, j - 1)
+        @: flag FxApply\apply(state\same, FxTwo\make(first second))
         int: cost 1
         if: FxSeqPredicate\truth(flag) != 0
             cost := 0
@@ -89,20 +89,20 @@ EditDistance:
     return: int
     run:
         throws: copy(@FxSeqAllocate\make\throws) copy(@EditCell\value\throws)
-        @: state EditPrepare\make(left; right; same)
+        @: state EditPrepare\make(left right same)
         int: m length(right)
-        state\previous := FxSeqAllocate\make([]int; m + 1)
+        state\previous := FxSeqAllocate\make([]int, m + 1)
         int: j 0
         while: j <= m
             state\previous[j] := j
             j += 1
         state\i := 1
         while: state\i <= length(left)
-            state\current := FxSeqAllocate\make([]int; m + 1)
+            state\current := FxSeqAllocate\make([]int, m + 1)
             state\current[0] := state\i
             j := 1
             while: j <= m
-                state\current[j] := EditCell\value(state; state\current[j - 1]; j)
+                state\current[j] := EditCell\value(state, state\current[j - 1], j)
                 j += 1
             state\previous := state\current
             state\i += 1
@@ -121,7 +121,7 @@ EditWrite:
     return: int
     cell:
         throws: copy(@EditCell\value\throws)
-        state\current[j] := EditCell\value(state; west; j)
+        state\current[j] := EditCell\value(state west j)
         return: state\current[j]
 
 EditRow:
@@ -133,9 +133,9 @@ EditRow:
         throws: copy(@FxSeqAllocate\make\throws) copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
         state\previous := previous
         state\i := i
-        state\current := FxSeqAllocate\make([]int; length(state\right) + 1)
+        state\current := FxSeqAllocate\make([]int, length(state\right) + 1)
         state\current[0] := i
-        foldl(range(1; length(state\right) + 1); (i record); partial(@EditWrite\cell; (state)))
+        foldl(range(1, length(state\right) + 1), (i record), partial(@EditWrite\cell, (state)))
         return: state\current
 
 EditDistance:
@@ -145,9 +145,9 @@ EditDistance:
     return: int
     run:
         throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
-        @: state EditPrepare\make(left; right; same)
-        @: initial range(0; length(right) + 1)
-        @: previous \foldl(range(1; length(left) + 1); (initial record); partial(@EditRow\build; (state)))
+        @: state EditPrepare\make(left right same)
+        @: initial range(0, length(right) + 1)
+        @: previous \foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\build, (state)))
         return: previous[length(right)]
 ```
 
@@ -215,8 +215,8 @@ The programs in other languages were checked with a [reproducible runner](tests/
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 1197 | 62 |
-| LMX — functional | 1530 | 70 |
+| LMX — procedural | 1194 | 62 |
+| LMX — functional | 1525 | 70 |
 | Python | <span style="color:#176233"><u>296</u></span> | 11 |
 | JavaScript | 388 | 14 |
 

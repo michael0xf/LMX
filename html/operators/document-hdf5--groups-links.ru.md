@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L36111) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L36115) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 <a id="purpose-groups-links"></a>
 ## Группы, ссылки и объекты
@@ -27,7 +27,7 @@
 | `op_data` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `ginfo`, `idx`, `idx_type`, `order`, `n`, `buf`, `size`, `bufsize` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 
-- [`document\hdf5\H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L36838)
+- [`document\hdf5\H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L36842)
 
   ------------------------------------------------------------------------- group_id нельзя использовать снова, пока для него не будет вызван другой H5Gcreate() или H5Gopen().
 
@@ -35,10 +35,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L36842):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gclose(group_id := input_group_id)
+  document\hdf5\hdf5\H5Gclose(input_group_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -47,7 +47,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d2f9e5524f967dee).
 
-- [`document\hdf5\H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L51029)
+- [`document\hdf5\H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L51033)
 
   ------------------------------------------------------------------------- function: H5Gclose_async
 
@@ -55,10 +55,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L51033):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gclose_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; group_id := input_group_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Gclose_async(input_app_file input_app_func input_app_line input_group_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,7 +67,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b1f9db2faaf8c19).
 
-- [`document\hdf5\H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L44926)
+- [`document\hdf5\H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L44930)
 
   --------------------------------------------------------- H5Gcreate1() создает новую группу с указанным именем в указанном месте. `loc_id.` `loc_id`  может быть файлом, группой, dataset, именованным datatype или атрибутом. Если для `loc_id` указан атрибут, dataset или именованный datatype, то группа будет создана в том месте, где прикреплен атрибут, dataset или именованный datatype. Имя name не должно быть уже занято каким-либо другим object, и все родительские группы уже должны существовать.
 
@@ -79,10 +79,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L44930):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gcreate1(loc_id := input_loc_id; name := input_name; size_hint := input_size_hint)
+  document\hdf5\hdf5\H5Gcreate1(input_loc_id input_name input_size_hint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,7 +91,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_23ceeab0dbfb0cbe).
 
-- [`document\hdf5\H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L42337)
+- [`document\hdf5\H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L42341)
 
   ------------------------------------------------------------------------- H5Gcreate2() создает новую группу в файле. После создания группы можно добавлять ссылки на dataset и на другие группы.
 
@@ -103,10 +103,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L42341):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gcreate2(loc_id := input_loc_id; name := input_name; lcpl_id := input_lcpl_id; gcpl_id := input_gcpl_id; gapl_id := input_gapl_id)
+  document\hdf5\hdf5\H5Gcreate2(input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,7 +115,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a202d5f52b92edb7).
 
-- [`document\hdf5\H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L36976)
+- [`document\hdf5\H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L36980)
 
   --------------------------------------------------------- H5Gcreate1() не предусматривает использование списков пользовательских свойств; H5Gcreate1() всегда использует свойства по умолчанию. H5Gcreate_anon() не предоставляет имя новой группы и не связывает ее с файловой structure HDF5; эти действия должны выполняться отдельно посредством вызова H5Olink(), который обеспечивает больший контроль над связыванием. H5Gcreate_anon() не предоставляет напрямую механизм подсказки для размера heap группы. Сопоставимую информацию можно включить в список свойств создания группы `gcpl_id` с помощью вызова H5Pset_local_heap_size_hint().
 
@@ -125,10 +125,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L36980):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gcreate_anon(loc_id := input_loc_id; gcpl_id := input_gcpl_id; gapl_id := input_gapl_id)
+  document\hdf5\hdf5\H5Gcreate_anon(input_loc_id input_gcpl_id input_gapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,7 +137,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c8deb8692e0644a3).
 
-- [`document\hdf5\H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50395)
+- [`document\hdf5\H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50399)
 
   ------------------------------------------------------------------------- function: H5Gcreate_async
 
@@ -146,10 +146,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50399):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gcreate_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; lcpl_id := input_lcpl_id; gcpl_id := input_gcpl_id; gapl_id := input_gapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Gcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,7 +158,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5522145850a8a69b).
 
-- [`document\hdf5\H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L36846)
+- [`document\hdf5\H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L36850)
 
   ------------------------------------------------------------------------- function: H5Gflush
 
@@ -166,10 +166,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L36850):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gflush(group_id := input_group_id)
+  document\hdf5\hdf5\H5Gflush(input_group_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -178,16 +178,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_338be3e10d833781).
 
-- [`document\hdf5\H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L44967)
+- [`document\hdf5\H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L44971)
 
   ------------------------------------------------------------------------- bufsize. В противном случае возвращает отрицательное значение.
 
   **Результат:** Возвращает количество символов в комментарии, считая знак завершения `NULL`, в случае успеха; возвращаемое значение может быть больше, чем
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L44971):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_comment(loc_id := input_loc_id; name := input_name; bufsize := input_bufsize; buf := input_buf)
+  document\hdf5\hdf5\H5Gget_comment(input_loc_id input_name input_bufsize input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -196,7 +196,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c8dee9ba7f8749c3).
 
-- [`document\hdf5\H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36826)
+- [`document\hdf5\H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36830)
 
   ------------------------------------------------------------------------- function: H5Gget_create_plist
 
@@ -206,10 +206,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36830):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_create_plist(group_id := input_group_id)
+  document\hdf5\hdf5\H5Gget_create_plist(input_group_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,16 +218,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4a7a2d0c585b3230).
 
-- [`document\hdf5\H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L46186)
+- [`document\hdf5\H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L46190)
 
   ------------------------------------------------------------------------- H5Gget_info() извлекает информацию о группе в местоположении, указанном `loc_id.`. Информация возвращается в `ginfo.`.
 
   **Результат:** \hid_t{группа}
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L46190):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info(loc_id := input_loc_id; ginfo := input_ginfo)
+  document\hdf5\hdf5\H5Gget_info(input_loc_id input_ginfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,12 +236,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ea2a01d51de53f05).
 
-- [`document\hdf5\H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L50911)
+- [`document\hdf5\H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L50915)
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L50915):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; ginfo := input_ginfo; es_id := input_es_id)
+  document\hdf5\hdf5\H5Gget_info_async(input_app_file input_app_func input_app_line input_loc_id input_ginfo input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -250,16 +250,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_01e6fdfaf42ef8d7).
 
-- [`document\hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44304)
+- [`document\hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44308)
 
   --------------------------------------------------------- Размер имени object в случае успеха или 0, если имя не связано с идентификатором группы, или отрицательное значение, если произошел сбой
 
   **Результат:** Возврат
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44308):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_by_idx(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; ginfo := input_ginfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Gget_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,12 +268,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8caf8fb6364d513f).
 
-- [`document\hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50858)
+- [`document\hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50862)
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50862):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_by_idx_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; ginfo := input_ginfo; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Gget_info_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,16 +282,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9d0a946e3b76f25e).
 
-- [`document\hdf5\H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L42765)
+- [`document\hdf5\H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L42769)
 
   --------------------------------------------------------- H5Gget_info_by_name() извлекает информацию о группе `name` в месте, указанном `loc_id.`. Информация возвращается в структуре `ginfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L42769):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_by_name(loc_id := input_loc_id; name := input_name; ginfo := input_ginfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Gget_info_by_name(input_loc_id input_name input_ginfo input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,12 +300,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a6f8ac064e12f01f).
 
-- [`document\hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50071)
+- [`document\hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50075)
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50075):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_by_name_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; ginfo := input_ginfo; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Gget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_ginfo input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,16 +314,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_22a0137a7fe8cf11).
 
-- [`document\hdf5\H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L44985)
+- [`document\hdf5\H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L44989)
 
   ------------------------------------------------------------------------- H5Gget_linkval() возвращает символы имени object, на который указывает имя символической ссылки, до максимального размера.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L44989):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_linkval(loc_id := input_loc_id; name := input_name; size := input_size; buf := input_buf)
+  document\hdf5\hdf5\H5Gget_linkval(input_loc_id input_name input_size input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,16 +332,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ba06defebc688141).
 
-- [`document\hdf5\H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L46840)
+- [`document\hdf5\H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L46844)
 
   ------------------------------------------------------------------------- H5Gget_num_objs() возвращает количество object в группе. Группа указывается по ее идентификатору `loc_id.`. Если передается идентификатор файла, то возвращается количество object в корневой группе.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L46844):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_num_objs(loc_id := input_loc_id; num_objs := input_num_objs)
+  document\hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -350,7 +350,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f147a8cc077a493b).
 
-- [`document\hdf5\H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L42522)
+- [`document\hdf5\H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L42526)
 
   --------------------------------------------------------- H5Gget_objinfo() возвращает информацию об указанном object через argument `statbuf`.
 
@@ -365,20 +365,28 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L42526):**
+
+  ```lm2
+  document\hdf5\hdf5\H5Gget_objinfo(input_loc_id input_name input_follow_link input_statbuf)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [H5Gpublic.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L1067) · [H5Gpublic.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L1125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_62d60893cf89d534).
 
-- [`document\hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41214)
+- [`document\hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41218)
 
   ------------------------------------------------------------------------- H5Gget_objname_by_idx() возвращает имя object, указанного index `idx` в группе `loc_id.`
 
   **Результат:** Возвращает размер имени object в случае успеха или 0, если с идентификатором группы не связано имя. В противном случае возвращает отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41218):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_objname_by_idx(loc_id := input_loc_id; idx := input_idx; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5Gget_objname_by_idx(input_loc_id input_idx input_name input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,7 +395,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_254da4d712dd8857).
 
-- [`document\hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41071)
+- [`document\hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41075)
 
   ------------------------------------------------------------------------ H5Gget_objtype_by_idx() возвращает type object, указанного index `idx` в группе `loc_id.`
 
@@ -398,10 +406,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41075):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_objtype_by_idx(loc_id := input_loc_id; idx := input_idx)
+  document\hdf5\hdf5\H5Gget_objtype_by_idx(input_loc_id input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,7 +418,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d64dfa0509057260).
 
-- [`document\hdf5\H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L44667)
+- [`document\hdf5\H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L44671)
 
   --------------------------------------------------------- H5Giterate() перебирает элементы имени в файле или группе, указанной с помощью `loc_id.`. Для каждого object в группе операторной function передается \p op_data и некоторая дополнительная информация, указанная ниже. Итерация начинается с object `idx` в группе, а следующий элемент, который будет обработан operator, возвращается в `idx.`. Если `idx` — это NULL, то iterator начинается с первого member группы; поскольку в этом случае точка остановки не возвращается, iterator не может быть перезапущен, если один из вызовов его operator возвращает ненулевое значение. H5Giterate() не следует рекурсивно по ссылкам на подгруппы указанной группы.
 
@@ -422,10 +430,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L44671):**
 
   ```lm2
-  document\hdf5\hdf5\H5Giterate(loc_id := input_loc_id; name := input_name; idx := input_idx; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Giterate(input_loc_id input_name input_idx input_op input_op_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,16 +442,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0666dddd4499cee7).
 
-- [`document\hdf5\H5Glink`](../../docs/core_catalog/bindings/document.lm2#L39013)
+- [`document\hdf5\H5Glink`](../../docs/core_catalog/bindings/document.lm2#L39017)
 
   ------------------------------------------------------------------------- H5Glink() создает новое имя для object, который имеет какое-то текущее имя, возможно, одно из многих имен, которые он имеет в данный момент.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Glink`](../../docs/core_catalog/bindings/document.lm2#L39017):**
 
   ```lm2
-  document\hdf5\hdf5\H5Glink(cur_loc_id := input_cur_loc_id; type := input_type; cur_name := input_cur_name; new_name := input_new_name)
+  document\hdf5\hdf5\H5Glink(input_cur_loc_id input_type input_cur_name input_new_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,16 +460,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d3314fbbfce62dfc).
 
-- [`document\hdf5\H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L43478)
+- [`document\hdf5\H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L43482)
 
   ------------------------------------------------------------------------- H5Glink2() создает новое имя для object, который имеет какое-то текущее имя, возможно, одно из многих имен, которые он имеет в данный момент.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L43482):**
 
   ```lm2
-  document\hdf5\hdf5\H5Glink2(cur_loc_id := input_cur_loc_id; cur_name := input_cur_name; type := input_type; new_loc_id := input_new_loc_id; new_name := input_new_name)
+  document\hdf5\hdf5\H5Glink2(input_cur_loc_id input_cur_name input_type input_new_loc_id input_new_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -470,16 +478,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3c58649aa1468300).
 
-- [`document\hdf5\H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L42314)
+- [`document\hdf5\H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L42318)
 
   ------------------------------------------------------------------------- H5Gmove() переименовывает object в файле HDF5. Исходное имя src_name не связано с графом группы, а новое имя \p dst_name вставляется как atomic операция. Оба имени интерпретируются относительно `loc_id`, который является идентификатором файла или группы.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L42318):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gmove(src_loc_id := input_src_loc_id; src_name := input_src_name; dst_name := input_dst_name)
+  document\hdf5\hdf5\H5Gmove(input_src_loc_id input_src_name input_dst_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -488,16 +496,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ff7677a556ddc9b).
 
-- [`document\hdf5\H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L42503)
+- [`document\hdf5\H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L42507)
 
   --------------------------------------------------------- H5Gmove2() переименовывает object в файле HDF5. Исходное имя src_name не связано с графом группы, а новое имя \p dst_name вставляется как atomic операция.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L42507):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gmove2(src_loc_id := input_src_loc_id; src_name := input_src_name; dst_loc_id := input_dst_loc_id; dst_name := input_dst_name)
+  document\hdf5\hdf5\H5Gmove2(input_src_loc_id input_src_name input_dst_loc_id input_dst_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,7 +514,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f0b156dbfbeba172).
 
-- [`document\hdf5\H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L41613)
+- [`document\hdf5\H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L41617)
 
   --------------------------------------------------------- H5Gopen1() открывает существующую группу `name` в месте, указанном `loc_id.`.
 
@@ -518,10 +526,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L41617):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gopen1(loc_id := input_loc_id; name := input_name)
+  document\hdf5\hdf5\H5Gopen1(input_loc_id input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,7 +538,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_12eb516bfe67fca8).
 
-- [`document\hdf5\H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L43907)
+- [`document\hdf5\H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L43911)
 
   ------------------------------------------------------------------------- H5Gopen2() открывает существующую группу `name` в месте, указанном `loc_id.`.
 
@@ -542,10 +550,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L43911):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gopen2(loc_id := input_loc_id; name := input_name; gapl_id := input_gapl_id)
+  document\hdf5\hdf5\H5Gopen2(input_loc_id input_name input_gapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -554,7 +562,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_65899c92f536216c).
 
-- [`document\hdf5\H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L49816)
+- [`document\hdf5\H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L49820)
 
   ------------------------------------------------------------------------- function: H5Gopen_async
 
@@ -563,10 +571,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L49820):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gopen_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; gapl_id := input_gapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Gopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_gapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,7 +583,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e5cd1fe9f7a9d38c).
 
-- [`document\hdf5\H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L36854)
+- [`document\hdf5\H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L36858)
 
   ------------------------------------------------------------------------- function: H5Grefresh
 
@@ -583,10 +591,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L36858):**
 
   ```lm2
-  document\hdf5\hdf5\H5Grefresh(group_id := input_group_id)
+  document\hdf5\hdf5\H5Grefresh(input_group_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,7 +603,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fc71a9a6dad0490d).
 
-- [`document\hdf5\H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L42262)
+- [`document\hdf5\H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L42266)
 
   ------------------------------------------------------------------------- H5Gset_comment() устанавливает комментарий для object, указанного \p loc_id, и имя для комментария. Любой ранее существовавший комментарий перезаписывается.
 
@@ -605,10 +613,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L42266):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gset_comment(loc_id := input_loc_id; name := input_name; comment := input_comment)
+  document\hdf5\hdf5\H5Gset_comment(input_loc_id input_name input_comment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,16 +625,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fcec398c1fe8999e).
 
-- [`document\hdf5\H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L41648)
+- [`document\hdf5\H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L41652)
 
   ------------------------------------------------------------------------- H5Gunlink() удаляет object, указанный `name`, из группового графа и уменьшает счетчик ссылок для object, на который указывает `name`. Это действие устраняет любую связь между именем и object, на который указывает имя.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L41652):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gunlink(loc_id := input_loc_id; name := input_name)
+  document\hdf5\hdf5\H5Gunlink(input_loc_id input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,7 +643,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d4d48a7b6d8d5a70).
 
-- [`document\hdf5\H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L53511)
+- [`document\hdf5\H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L53515)
 
   ------------------------------------------------------------------------- function: H5garbage_collect
 
@@ -645,7 +653,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L53515):**
 
   ```lm2
   document\hdf5\hdf5\H5garbage_collect()
@@ -657,16 +665,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e9b650a1847a6a6).
 
-- [`document\hdf5\H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L53725)
+- [`document\hdf5\H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L53729)
 
   H5get_free_list_sizes() получает текущий размер различных типов свободных списков, которые библиотека использует для управления memory. Размеры свободных списков можно установить с помощью H5set_free_list_limits(), а сбор мусора — с помощью H5garbage_collect(). Эти списки являются глобальными для всей библиотеки.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L53729):**
 
   ```lm2
-  document\hdf5\hdf5\H5get_free_list_sizes(reg_size := input_reg_size; arr_size := input_arr_size; blk_size := input_blk_size; fac_size := input_fac_size)
+  document\hdf5\hdf5\H5get_free_list_sizes(input_reg_size input_arr_size input_blk_size input_fac_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -675,16 +683,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dd07cd05d21507bc).
 
-- [`document\hdf5\H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L53766)
+- [`document\hdf5\H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L53770)
 
   H5get_libversion() извлекает основной, дополнительный номера и номера версий версии библиотеки HDF5, связанной с приложением.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L53770):**
 
   ```lm2
-  document\hdf5\hdf5\H5get_libversion(majnum := input_majnum; minnum := input_minnum; relnum := input_relnum)
+  document\hdf5\hdf5\H5get_libversion(input_majnum input_minnum input_relnum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,7 +711,7 @@
 | `op_data`, `udata` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `idx_type`, `order`, `n`, `idx`, `linfo`, `buf`, `size`, `fields` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 
-- [`document\hdf5\H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L46775)
+- [`document\hdf5\H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L46779)
 
   ------------------------------------------------------------------------ H5LDget_dset_dims() извлекает текущие размеры измерений для dataset `did` через parameter `cur_dims.`. Он вернет ошибку, если `cur_dims` равен NULL.
 
@@ -714,10 +722,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L46779):**
 
   ```lm2
-  document\hdf5\hdf5\H5LDget_dset_dims(did := input_did; cur_dims := input_cur_dims)
+  document\hdf5\hdf5\H5LDget_dset_dims(input_did input_cur_dims)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,7 +734,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f1b3455e97ff3e1b).
 
-- [`document\hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L45047)
+- [`document\hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L45051)
 
   --------------------------------------------------------- H5LDget_dset_dims() извлекает выбранные данные из dataset и сохраняет данные в parameter `buf.`. Разница между parameter `prev_dims` и cur_dims указывает размеры измерений данных, которые необходимо выбрать из dataset. Обратите внимание, что `cur_dims` должно иметь хотя бы одно измерение, размер которого больше соответствующего измерения в `prev_dims.`. Пользователи могут определить размер buf, умножив размер datatype dataset на количество выбранных элементов.
 
@@ -737,10 +745,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L45051):**
 
   ```lm2
-  document\hdf5\hdf5\H5LDget_dset_elmts(did := input_did; prev_dims := input_prev_dims; cur_dims := input_cur_dims; fields := input_fields; buf := input_buf)
+  document\hdf5\hdf5\H5LDget_dset_elmts(input_did input_prev_dims input_cur_dims input_fields input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,7 +757,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ff10f95b601b2042).
 
-- [`document\hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L41496)
+- [`document\hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L41500)
 
   --------------------------------------------------------- H5LDget_dset_type_size() позволяет пользователю узнать размер datatype для dataset, связанного с `did.`. Если parameter `fields` равен NULL, эта процедура просто возвращает размер datatype dataset. Если dataset имеет составной datatype, а `fields` не является NULL, эта процедура возвращает размер типа(ов) данных для выбранных field, указанных в `fields.`. Обратите внимание, что «,» — это разделитель для field составного datatype, а «.» (точка) — разделитель для вложенных field. Используйте обратную косую черту (\), чтобы экранировать символы в именах field, которые конфликтуют с этими двумя разделителями.
 
@@ -760,10 +768,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L41500):**
 
   ```lm2
-  document\hdf5\hdf5\H5LDget_dset_type_size(did := input_did; fields := input_fields)
+  document\hdf5\hdf5\H5LDget_dset_type_size(input_did input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -772,7 +780,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9ba184745102a31f).
 
-- [`document\hdf5\H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L42005)
+- [`document\hdf5\H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L42009)
 
   H5Lcopy() копирует ссылку, указанную `src_name`, из местоположения, указанного `src_loc_id`, в местоположение, указанное dst_loc_id. Новая копия ссылки создается с именем dst_name.
 
@@ -782,10 +790,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L42009):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcopy(src_loc := input_src_loc; src_name := input_src_name; dst_loc := input_dst_loc; dst_name := input_dst_name; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lcopy(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,7 +802,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_05a2c139ab695a5c).
 
-- [`document\hdf5\H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L50120)
+- [`document\hdf5\H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L50124)
 
   H5Lcreate_external() создает новую внешнюю ссылку. Внешняя ссылка — это мягкая ссылка на object в файле HDF5, отличном от местоположения ссылки, т. е. на внешний object.
 
@@ -804,10 +812,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L50124):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_external(file_name := input_file_name; obj_name := input_obj_name; link_loc_id := input_link_loc_id; link_name := input_link_name; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lcreate_external(input_file_name input_obj_name input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -816,7 +824,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ac6afb9bbdba60c8).
 
-- [`document\hdf5\H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L41959)
+- [`document\hdf5\H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L41963)
 
   H5Lcreate_hard() создает новую жесткую ссылку на уже существующий object в файле HDF5.
 
@@ -826,10 +834,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L41963):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_hard(cur_loc := input_cur_loc; cur_name := input_cur_name; dst_loc := input_dst_loc; dst_name := input_dst_name; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lcreate_hard(input_cur_loc input_cur_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,7 +846,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c20cd0e80899eac0).
 
-- [`document\hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L50754)
+- [`document\hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L50758)
 
   ------------------------------------------------------------------------- function: H5Lcreate_hard_async
 
@@ -846,10 +854,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L50758):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_hard_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; cur_loc_id := input_cur_loc_id; cur_name := input_cur_name; new_loc_id := input_new_loc_id; new_name := input_new_name; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Lcreate_hard_async(input_app_file input_app_func input_app_line input_cur_loc_id input_cur_name input_new_loc_id input_new_name input_lcpl_id input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,7 +866,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b9922a81279980a5).
 
-- [`document\hdf5\H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L49555)
+- [`document\hdf5\H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L49559)
 
   H5Lcreate_soft() создает новую мягкую ссылку на object в файле HDF5.
 
@@ -868,10 +876,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L49559):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_soft(link_target := input_link_target; link_loc_id := input_link_loc_id; link_name := input_link_name; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lcreate_soft(input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,7 +888,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_88011dab14873498).
 
-- [`document\hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L51154)
+- [`document\hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L51158)
 
   ------------------------------------------------------------------------- function: H5Lcreate_soft_async
 
@@ -888,10 +896,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L51158):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_soft_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; link_target := input_link_target; link_loc_id := input_link_loc_id; link_name := input_link_name; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Lcreate_soft_async(input_app_file input_app_func input_app_line input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,7 +908,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_07306dd8e533ae74).
 
-- [`document\hdf5\H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L42829)
+- [`document\hdf5\H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L42833)
 
   H5Lcreate_ud() создает ссылку пользовательского type `link_type` с именем `link_name` в месте, указанном в `link_loc_id`, с указанными пользователем данными `udata.`.
 
@@ -910,10 +918,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L42833):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_ud(link_loc_id := input_link_loc_id; link_name := input_link_name; link_type := input_link_type; udata := input_udata; udata_size := input_udata_size; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lcreate_ud(input_link_loc_id input_link_name input_link_type input_udata input_udata_size input_lcpl_id input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,7 +930,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9a0885579b89c095).
 
-- [`document\hdf5\H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L43940)
+- [`document\hdf5\H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L43944)
 
   H5Ldelete() удаляет ссылку, указанную `name`, из местоположения loc_id.
 
@@ -932,10 +940,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L43944):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ldelete(loc_id := input_loc_id; name := input_name; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Ldelete(input_loc_id input_name input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -944,7 +952,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_69ae61df8f3941d4).
 
-- [`document\hdf5\H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L49840)
+- [`document\hdf5\H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L49844)
 
   ------------------------------------------------------------------------- function: H5Ldelete_async
 
@@ -952,10 +960,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L49844):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ldelete_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Ldelete_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -964,7 +972,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_99a79fc249956b7f).
 
-- [`document\hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44209)
+- [`document\hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44213)
 
   H5Ldelete_by_idx() удаляет \Emph{n}-ю ссылку в группе в соответствии с указанным порядком `order` в указанном index index.
 
@@ -974,10 +982,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44213):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ldelete_by_idx(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Ldelete_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -986,7 +994,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_253bec5f064a7e8a).
 
-- [`document\hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49709)
+- [`document\hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49713)
 
   ------------------------------------------------------------------------- function: H5Ldelete_by_idx_async
 
@@ -994,10 +1002,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49713):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ldelete_by_idx_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Ldelete_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1006,7 +1014,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7e1bcd82fcdcad57).
 
-- [`document\hdf5\H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L43957)
+- [`document\hdf5\H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L43961)
 
   H5Lexists() позволяет приложению определить, существует ли имя ссылки \p в месте, указанном `loc_id.`. Ссылка может быть любого type; проверяется только наличие ссылки с таким именем.
 
@@ -1016,10 +1024,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L43961):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lexists(loc_id := input_loc_id; name := input_name; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lexists(input_loc_id input_name input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1028,7 +1036,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1c2b9b326d383d50).
 
-- [`document\hdf5\H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L50573)
+- [`document\hdf5\H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L50577)
 
   ------------------------------------------------------------------------- function: H5Lexists_async
 
@@ -1036,10 +1044,10 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L50577):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lexists_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; exists := input_exists; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Lexists_async(input_app_file input_app_func input_app_line input_loc_id input_name input_exists input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,16 +1056,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ce345af8508bb865).
 
-- [`document\hdf5\H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L42121)
+- [`document\hdf5\H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L42125)
 
   H5Lget_info1() возвращает информацию об указанной ссылке через argument `linfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L42125):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_info1(loc_id := input_loc_id; name := input_name; linfo := input_linfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lget_info1(input_loc_id input_name input_linfo input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,16 +1074,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64fc051e3205664f).
 
-- [`document\hdf5\H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L43282)
+- [`document\hdf5\H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L43286)
 
   H5Lget_info2() возвращает информацию об указанной ссылке через argument `linfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L43286):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_info2(loc_id := input_loc_id; name := input_name; linfo := input_linfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lget_info2(input_loc_id input_name input_linfo input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1084,16 +1092,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d3e2bb04fe89a573).
 
-- [`document\hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L42596)
+- [`document\hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L42600)
 
   H5Lget_info_by_idx1() возвращает метаданные для ссылки в группе согласно указанному field или index и указанному порядку.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L42600):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_info_by_idx1(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; linfo := input_linfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1102,16 +1110,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2e123d6e081e81cf).
 
-- [`document\hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L43045)
+- [`document\hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L43049)
 
   H5Lget_info_by_idx2() возвращает метаданные для ссылки в группе согласно указанному field или index и указанному порядку. Ссылка, по которой должна быть возвращена информация, определяется \p idx_type, `order`,  и `n` следующим образом:
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L43049):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_info_by_idx2(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; linfo := input_linfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1120,16 +1128,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8c748d0faaa290de).
 
-- [`document\hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43096)
+- [`document\hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43100)
 
   H5Lget_name_by_idx() извлекает имя \Emph{n}-й ссылки в группе в соответствии с указанным порядком `order` в указанном field или index `idx_type.`.
 
   **Результат:** Возвращает размер имени ссылки в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43100):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_name_by_idx(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; name := input_name; size := input_size; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lget_name_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_name input_size input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1138,16 +1146,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9ce6a36ad0305f85).
 
-- [`document\hdf5\H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L44721)
+- [`document\hdf5\H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L44725)
 
   H5Lget_val() возвращает значение ссылки `name.` Для символических ссылок это путь, на который указывает ссылка, включая нулевой знак завершения. Для внешних и определяемых пользователем ссылок это buffer ссылок.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L44725):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_val(loc_id := input_loc_id; name := input_name; buf := input_buf; size := input_size; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lget_val(input_loc_id input_name input_buf input_size input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1156,16 +1164,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_10a142a85c9fcb6b).
 
-- [`document\hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43646)
+- [`document\hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43650)
 
   H5Lget_val_by_idx() извлекает значение \Emph{n}-й ссылки в группе в соответствии с указанным порядком `order` в index `index.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43650):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_val_by_idx(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; buf := input_buf; size := input_size; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lget_val_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_buf input_size input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1174,7 +1182,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9bf18b32bad06ab3).
 
-- [`document\hdf5\H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L36234)
+- [`document\hdf5\H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L36238)
 
   H5Lis_registered() проверяет, зарегистрирован ли в данный момент пользовательский class ссылки либо библиотекой HDF5, либо пользователем с помощью H5Lregister().
 
@@ -1184,10 +1192,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L36238):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lis_registered(id := input_id)
+  document\hdf5\hdf5\H5Lis_registered(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1196,7 +1204,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_db7806935c35e4b2).
 
-- [`document\hdf5\H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L39869)
+- [`document\hdf5\H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L39873)
 
   \op_data H5Literate1() перебирает ссылки в файле или группе `group_id` в порядке указанного index `idx_type`, используя определяемую пользователем процедуру callback op. H5Literate1() не переходит рекурсивно по ссылкам на подгруппы указанной группы.
 
@@ -1208,10 +1216,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L39873):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate1(grp_id := input_grp_id; idx_type := input_idx_type; order := input_order; idx := input_idx; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Literate1(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1220,7 +1228,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5399d02eef560e70).
 
-- [`document\hdf5\H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L39898)
+- [`document\hdf5\H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L39902)
 
   \op_data H5Literate2() перебирает ссылки в файле или группе `group_id` в порядке указанного index `idx_type`, используя определяемую пользователем процедуру callback op. H5Literate2() не переходит рекурсивно по ссылкам на подгруппы указанной группы.
 
@@ -1232,10 +1240,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L39902):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate2(grp_id := input_grp_id; idx_type := input_idx_type; order := input_order; idx := input_idx; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Literate2(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,7 +1252,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b01970fa83e27a47).
 
-- [`document\hdf5\H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L49994)
+- [`document\hdf5\H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L49998)
 
   ------------------------------------------------------------------------- function: H5Literate_async
 
@@ -1254,10 +1262,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L49998):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; group_id := input_group_id; idx_type := input_idx_type; order := input_order; idx_p := input_idx_p; op := input_op; op_data := input_op_data; es_id := input_es_id)
+  document\hdf5\hdf5\H5Literate_async(input_app_file input_app_func input_app_line input_group_id input_idx_type input_order input_idx_p input_op input_op_data input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1266,7 +1274,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_511a62db952c38f4).
 
-- [`document\hdf5\H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L43712)
+- [`document\hdf5\H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L43716)
 
   \op_data \lapl_id
 
@@ -1278,10 +1286,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L43716):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate_by_name1(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; idx := input_idx; op := input_op; op_data := input_op_data; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Literate_by_name1(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1290,7 +1298,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_24e159476e92df86).
 
-- [`document\hdf5\H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L42462)
+- [`document\hdf5\H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L42466)
 
   \op_data \lapl_id H5Literate_by_name2()  перебирает ссылки в группе, указанной `loc_id` и `group_name`, в порядке указанного index `idx_type`, используя определяемую пользователем процедуру callback op. H5Literate_by_name2() не переходит рекурсивно по ссылкам на подгруппы указанной группы.
 
@@ -1302,10 +1310,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L42466):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate_by_name2(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; idx := input_idx; op := input_op; op_data := input_op_data; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Literate_by_name2(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1314,7 +1322,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_68877df5c3ebe8aa).
 
-- [`document\hdf5\H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L42019)
+- [`document\hdf5\H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L42023)
 
   H5Lmove() перемещает ссылку внутри файла HDF5. Исходная ссылка src_name удалена из `src_loc`, а новая ссылка dst_name вставлена ​​в dst_loc. Это изменение выполняется как atomic операция.
 
@@ -1324,10 +1332,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L42023):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lmove(src_loc := input_src_loc; src_name := input_src_name; dst_loc := input_dst_loc; dst_name := input_dst_name; lcpl_id := input_lcpl_id; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lmove(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1336,7 +1344,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_623d52c2e35f12c8).
 
-- [`document\hdf5\H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L38041)
+- [`document\hdf5\H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L38045)
 
   H5Lregister() регистрирует class пользовательских ссылок или изменяет поведение существующего class.
 
@@ -1354,11 +1362,19 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L38045):**
+
+  ```lm2
+  document\hdf5\hdf5\H5Lregister(input_cls)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [H5L.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5L.c#L1342) · [H5Ldevelop.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ldevelop.h#L118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_84071a3991ca5ddb).
 
-- [`document\hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L51465)
+- [`document\hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L51469)
 
   H5Lunpack_elink_val() декодирует информацию о внешней ссылке, возвращаемую H5Lget_val(), в buffer `ext_linkval`.
 
@@ -1368,10 +1384,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L51469):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lunpack_elink_val(ext_linkval := input_ext_linkval; link_size := input_link_size; flags := input_flags; filename := input_filename; obj_path := input_obj_path)
+  document\hdf5\hdf5\H5Lunpack_elink_val(input_ext_linkval input_link_size input_flags input_filename input_obj_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1380,7 +1396,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_944358771bd84cf9).
 
-- [`document\hdf5\H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L36221)
+- [`document\hdf5\H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L36225)
 
   H5Lunregister() отменяет регистрацию class пользовательских ссылок, предотвращая их прохождение, запросы, перемещение и т. д.
 
@@ -1390,10 +1406,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L36225):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lunregister(id := input_id)
+  document\hdf5\hdf5\H5Lunregister(input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,7 +1418,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca89e88663c4c2fe).
 
-- [`document\hdf5\H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L39705)
+- [`document\hdf5\H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L39709)
 
   \op_data
 
@@ -1414,10 +1430,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L39709):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lvisit1(grp_id := input_grp_id; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Lvisit1(input_grp_id input_idx_type input_order input_op input_op_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1426,7 +1442,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be13dfbe4d30ffb4).
 
-- [`document\hdf5\H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L39732)
+- [`document\hdf5\H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L39736)
 
   \op_data H5Lvisit2() — это рекурсивная итерационная function для посещения всех ссылок внутри и ниже группы в файле HDF5, тем самым предоставляя приложению механизм выполнения общего набора операций по всем этим ссылкам или динамически выбранному подмножеству. Для нерекурсивного обхода member группы см. H5Literate2().
 
@@ -1438,10 +1454,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L39736):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lvisit2(grp_id := input_grp_id; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Lvisit2(input_grp_id input_idx_type input_order input_op input_op_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1450,7 +1466,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7cefee2c8796f81e).
 
-- [`document\hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44495)
+- [`document\hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44499)
 
   \op_data \lapl_id
 
@@ -1462,10 +1478,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44499):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lvisit_by_name1(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lvisit_by_name1(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1474,7 +1490,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5126d8ade20a5436).
 
-- [`document\hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44600)
+- [`document\hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44604)
 
   \op_data \lapl_id
 
@@ -1486,10 +1502,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44604):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lvisit_by_name2(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Lvisit_by_name2(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1508,7 +1524,7 @@
 | `op_data` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `fields`, `oinfo`, `idx_type`, `order`, `n`, `bufsize` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 
-- [`document\hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L46537)
+- [`document\hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L46541)
 
   ------------------------------------------------------------------------- H5Oare_mdc_flushes_disabled() определяет, отключена ли для object HDF5 (dataset, группы, зафиксированного datatype) очистка записей метаданных.
 
@@ -1520,10 +1536,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L46541):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oare_mdc_flushes_disabled(object_id := input_object_id; are_disabled := input_are_disabled)
+  document\hdf5\hdf5\H5Oare_mdc_flushes_disabled(input_object_id input_are_disabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1532,7 +1548,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_08462fdad1a7b0ec).
 
-- [`document\hdf5\H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L37150)
+- [`document\hdf5\H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L37154)
 
   ------------------------------------------------------------------------- function: H5Oclose
 
@@ -1540,10 +1556,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L37154):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oclose(object_id := input_object_id)
+  document\hdf5\hdf5\H5Oclose(input_object_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1552,7 +1568,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fbfd165df4c4c5b8).
 
-- [`document\hdf5\H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L51086)
+- [`document\hdf5\H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L51090)
 
   ------------------------------------------------------------------------- function: H5Oclose_async
 
@@ -1560,10 +1576,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L51090):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oclose_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; object_id := input_object_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Oclose_async(input_app_file input_app_func input_app_line input_object_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1572,7 +1588,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8fd2614a95850358).
 
-- [`document\hdf5\H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L41982)
+- [`document\hdf5\H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L41986)
 
   --------------------------------------------------------- H5Ocopy() копирует группу, dataset или зафиксированный datatype, указанный `src_name`, из файла или группы, указанных src_loc_id, в место назначения `dst_loc_id.`
 
@@ -1582,10 +1598,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L41986):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ocopy(src_loc_id := input_src_loc_id; src_name := input_src_name; dst_loc_id := input_dst_loc_id; dst_name := input_dst_name; ocpypl_id := input_ocpypl_id; lcpl_id := input_lcpl_id)
+  document\hdf5\hdf5\H5Ocopy(input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1594,7 +1610,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef43d33d729d0710).
 
-- [`document\hdf5\H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L50783)
+- [`document\hdf5\H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L50787)
 
   ------------------------------------------------------------------------- function: H5Ocopy_async
 
@@ -1602,10 +1618,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L50787):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ocopy_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; src_loc_id := input_src_loc_id; src_name := input_src_name; dst_loc_id := input_dst_loc_id; dst_name := input_dst_name; ocpypl_id := input_ocpypl_id; lcpl_id := input_lcpl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Ocopy_async(input_app_file input_app_func input_app_line input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1614,7 +1630,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1232e2e5aeb30201).
 
-- [`document\hdf5\H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37158)
+- [`document\hdf5\H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37162)
 
   ------------------------------------------------------------------------- function: H5Odecr_refcount
 
@@ -1623,10 +1639,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37162):**
 
   ```lm2
-  document\hdf5\hdf5\H5Odecr_refcount(object_id := input_object_id)
+  document\hdf5\hdf5\H5Odecr_refcount(input_object_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1635,7 +1651,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cac2dd5d7b073388).
 
-- [`document\hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37169)
+- [`document\hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37173)
 
   ------------------------------------------------------------------------- H5Odisable_mdc_flushes(), H5Oenable_mdc_flushes()  и связанные с ним function очистки могут использоваться для управления очисткой записей из cache метаданных файла.
 
@@ -1646,10 +1662,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37173):**
 
   ```lm2
-  document\hdf5\hdf5\H5Odisable_mdc_flushes(object_id := input_object_id)
+  document\hdf5\hdf5\H5Odisable_mdc_flushes(input_object_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1658,7 +1674,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7c3bfe7818211158).
 
-- [`document\hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37180)
+- [`document\hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37184)
 
   ------------------------------------------------------------------------- H5Oenable_mdc_flushes(), H5Odisable_mdc_flushes()  и связанные с ним function очистки могут использоваться для управления очисткой записей из cache метаданных файла.
 
@@ -1669,10 +1685,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37184):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oenable_mdc_flushes(object_id := input_object_id)
+  document\hdf5\hdf5\H5Oenable_mdc_flushes(input_object_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1681,7 +1697,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_edc88602ee9883b8).
 
-- [`document\hdf5\H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43972)
+- [`document\hdf5\H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43976)
 
   --------------------------------------------------------- H5Oexists_by_name() позволяет приложению определить, разрешается ли ссылка `name` в группе или файле, указанном с помощью `loc_id`, в object HDF5 для открытия или ссылка висит. Ссылка может быть любого type, но жесткие ссылки всегда преобразуются в object и не требуют проверки.
 
@@ -1694,10 +1710,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43976):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oexists_by_name(loc_id := input_loc_id; name := input_name; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oexists_by_name(input_loc_id input_name input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1706,7 +1722,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3b340ab16c5b472).
 
-- [`document\hdf5\H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L37127)
+- [`document\hdf5\H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L37131)
 
   ------------------------------------------------------------------------- function: H5Oflush
 
@@ -1714,10 +1730,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L37131):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oflush(obj_id := input_obj_id)
+  document\hdf5\hdf5\H5Oflush(input_obj_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1726,7 +1742,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_83f00433a10bca4a).
 
-- [`document\hdf5\H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L51067)
+- [`document\hdf5\H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L51071)
 
   ------------------------------------------------------------------------- function: H5Oflush_async
 
@@ -1734,10 +1750,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L51071):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oflush_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; obj_id := input_obj_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Oflush_async(input_app_file input_app_func input_app_line input_obj_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1746,16 +1762,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9a9d2d789b418c14).
 
-- [`document\hdf5\H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L47234)
+- [`document\hdf5\H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L47238)
 
   ------------------------------------------------------------------------- H5Oget_comment() извлекает комментарий для указанного object в buffer `comment.`
 
   **Результат:** В случае успеха возвращает количество символов в комментарии, не включая знак завершения `NULL`, или ноль (`0`), если у object нет комментариев. Возвращаемое значение может быть больше, чем `bufsize.`. В противном случае возвращается отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L47238):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_comment(obj_id := input_obj_id; comment := input_comment; bufsize := input_bufsize)
+  document\hdf5\hdf5\H5Oget_comment(input_obj_id input_comment input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1764,16 +1780,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0815762e743e7333).
 
-- [`document\hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L41842)
+- [`document\hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L41846)
 
   ------------------------------------------------------------------------- H5Oget_comment_by_name() извлекает комментарий для object в buffer `comment.`
 
   **Результат:** В случае успеха возвращает количество символов в комментарии, не включая знак завершения `NULL`, или ноль (`0`), если у object нет комментариев. Возвращаемое значение может быть больше `bufsize.`. В противном случае возвращается отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L41846):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_comment_by_name(loc_id := input_loc_id; name := input_name; comment := input_comment; bufsize := input_bufsize; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_comment_by_name(input_loc_id input_name input_comment input_bufsize input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1782,16 +1798,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_12861e848a603282).
 
-- [`document\hdf5\H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L46241)
+- [`document\hdf5\H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L46245)
 
   ------------------------------------------------------------------------- H5Oget_info1() определяет object по его идентификатору `loc_id` и извлекает метаданные, описывающие этот object в `oinfo.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L46245):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info1(loc_id := input_loc_id; oinfo := input_oinfo)
+  document\hdf5\hdf5\H5Oget_info1(input_loc_id input_oinfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1800,16 +1816,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c9a13f51b0d192b4).
 
-- [`document\hdf5\H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L46259)
+- [`document\hdf5\H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L46263)
 
   ------------------------------------------------------------------------ H5Oget_info2() определяет object по его идентификатору `loc_id` и извлекает метаданные, описывающие этот object в `oinfo` , H5O_info1_t `struct.` . Этот type `struct` описан в H5Oget_info1().
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L46263):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info2(loc_id := input_loc_id; oinfo := input_oinfo; fields := input_fields)
+  document\hdf5\hdf5\H5Oget_info2(input_loc_id input_oinfo input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1818,16 +1834,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b5988cd436d6e301).
 
-- [`document\hdf5\H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L46276)
+- [`document\hdf5\H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L46280)
 
   ------------------------------------------------------------------------- H5Oget_info3() определяет object по его идентификатору `loc_id` и извлекает метаданные, описывающие этот object в `oinfo.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L46280):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info3(loc_id := input_loc_id; oinfo := input_oinfo; fields := input_fields)
+  document\hdf5\hdf5\H5Oget_info3(input_loc_id input_oinfo input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1836,16 +1852,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3d94c463d9bbb77c).
 
-- [`document\hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L44466)
+- [`document\hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L44470)
 
   -------------------------------------------------------------------------
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L44470):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_idx1(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; oinfo := input_oinfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1854,16 +1870,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9b6e86efbae1a570).
 
-- [`document\hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L44106)
+- [`document\hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L44110)
 
   -------------------------------------------------------------------------
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L44110):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_idx2(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; oinfo := input_oinfo; fields := input_fields; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1872,16 +1888,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_125c821ecda578eb).
 
-- [`document\hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L42700)
+- [`document\hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L42704)
 
   -------------------------------------------------------------------------
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L42704):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_idx3(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; oinfo := input_oinfo; fields := input_fields; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_info_by_idx3(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1890,16 +1906,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cf8a053a0b36357c).
 
-- [`document\hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44620)
+- [`document\hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44624)
 
   ------------------------------------------------------------------------ H5Oget_info_by_name1() определяет местоположение и имя object, `loc_id` и `name` соответственно, и извлекает метаданные, описывающие этот object в `oinfo`, H5O_info1_t `struct.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44624):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_name1(loc_id := input_loc_id; name := input_name; oinfo := input_oinfo; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_info_by_name1(input_loc_id input_name input_oinfo input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1908,16 +1924,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1847d993ceb21a99).
 
-- [`document\hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44326)
+- [`document\hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44330)
 
   ------------------------------------------------------------------------ H5Oget_info_by_name2() определяет местоположение и имя object, `loc_id` и имя соответственно, и извлекает метаданные, описывающие этот object в `oinfo`, H5O_info1_t `struct.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44330):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_name2(loc_id := input_loc_id; name := input_name; oinfo := input_oinfo; fields := input_fields; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_info_by_name2(input_loc_id input_name input_oinfo input_fields input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1926,16 +1942,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe8e5af23855db88).
 
-- [`document\hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43565)
+- [`document\hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43569)
 
   ------------------------------------------------------------------------ H5Oget_info_by_name3() определяет местоположение и имя object, loc_id и `name` соответственно, и извлекает метаданные, описывающие этот object, в `oinfo`, структуре H5O_info2_t.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43569):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_name3(loc_id := input_loc_id; name := input_name; oinfo := input_oinfo; fields := input_fields; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_info_by_name3(input_loc_id input_name input_oinfo input_fields input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1944,12 +1960,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f52c6e782c20e662).
 
-- [`document\hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49961)
+- [`document\hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49965)
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49965):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_name_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; oinfo := input_oinfo; fields := input_fields; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Oget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_oinfo input_fields input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1958,16 +1974,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bacc3378e0e24800).
 
-- [`document\hdf5\H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L46310)
+- [`document\hdf5\H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L46314)
 
   ------------------------------------------------------------------------- H5Oget_native_info() извлекает информацию о собственном format файла для object, указанного `loc_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L46314):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_native_info(loc_id := input_loc_id; oinfo := input_oinfo; fields := input_fields)
+  document\hdf5\hdf5\H5Oget_native_info(input_loc_id input_oinfo input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1976,16 +1992,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_457fc4ac49df69fe).
 
-- [`document\hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43264)
+- [`document\hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43268)
 
   -------------------------------------------------------------------------
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43268):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_native_info_by_idx(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; oinfo := input_oinfo; fields := input_fields; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_native_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1994,16 +2010,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a52864e69c845ef2).
 
-- [`document\hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L43346)
+- [`document\hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L43350)
 
   ------------------------------------------------------------------------- H5Oget_native_info_by_name() извлекает информацию о собственном format файла для object, указанного `loc_id`, и имени \p name.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L43350):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_native_info_by_name(loc_id := input_loc_id; name := input_name; oinfo := input_oinfo; fields := input_fields; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oget_native_info_by_name(input_loc_id input_name input_oinfo input_fields input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2012,7 +2028,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e25029acc1a6d278).
 
-- [`document\hdf5\H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37188)
+- [`document\hdf5\H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37192)
 
   ------------------------------------------------------------------------- function: H5Oincr_refcount
 
@@ -2021,10 +2037,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37192):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oincr_refcount(object_id := input_object_id)
+  document\hdf5\hdf5\H5Oincr_refcount(input_object_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2033,7 +2049,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5b1ce120d7ea4f8e).
 
-- [`document\hdf5\H5Olink`](../../docs/core_catalog/bindings/document.lm2#L40468)
+- [`document\hdf5\H5Olink`](../../docs/core_catalog/bindings/document.lm2#L40472)
 
   ------------------------------------------------------------------------- H5Olink() создает новую жесткую ссылку на object в файле HDF5. new_loc_id и \p `new_link_name` указывают расположение и имя новой ссылки, а `object_id` идентифицирует object, на который указывает ссылка.
 
@@ -2063,11 +2079,19 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`H5Olink`](../../docs/core_catalog/bindings/document.lm2#L40472):**
+
+  ```lm2
+  document\hdf5\hdf5\H5Olink(input_obj_id input_new_loc_id input_new_name input_lcpl_id input_lapl_id)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [H5O.c:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5O.c#L786) · [H5Opublic.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Opublic.h#L714)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_89b3bdb19e326fab).
 
-- [`document\hdf5\H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L43924)
+- [`document\hdf5\H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L43928)
 
   --------------------------------------------------------- H5Oopen() открывает группу, dataset или зафиксированный (именованный) datatype, указанный местоположением `loc_id` и именем пути `name`, в файле HDF5.
 
@@ -2079,10 +2103,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L43928):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen(loc_id := input_loc_id; name := input_name; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oopen(input_loc_id input_name input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2091,7 +2115,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b49676ff35e602c7).
 
-- [`document\hdf5\H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L49864)
+- [`document\hdf5\H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L49868)
 
   ------------------------------------------------------------------------- function: H5Oopen_async
 
@@ -2100,10 +2124,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L49868):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Oopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2112,7 +2136,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4476a9829db0f5c7).
 
-- [`document\hdf5\H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L40212)
+- [`document\hdf5\H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L40216)
 
   --------------------------------------------------------- H5Oopen_by_addr() открывает группу, dataset или зафиксированный (именованный) datatype, используя его адрес в файле HDF5, `addr.` Результирующий открытый object идентичен object, открытому с помощью H5Oopen(), и должен быть закрыт с помощью H5Oclose() или function закрытия, зависящей от type object (например, H5Gclose()), когда он больше не нужен.
 
@@ -2123,10 +2147,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L40216):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_by_addr(loc_id := input_loc_id; addr := input_addr)
+  document\hdf5\hdf5\H5Oopen_by_addr(input_loc_id input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2135,7 +2159,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b1bf348a5dee933).
 
-- [`document\hdf5\H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44186)
+- [`document\hdf5\H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44190)
 
   -------------------------------------------------------------------------
 
@@ -2146,10 +2170,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44190):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_by_idx(loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oopen_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2158,7 +2182,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_af2b16373e91b905).
 
-- [`document\hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49739)
+- [`document\hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49743)
 
   ------------------------------------------------------------------------- function: H5Oopen_by_idx_async
 
@@ -2167,10 +2191,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49743):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_by_idx_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; group_name := input_group_name; idx_type := input_idx_type; order := input_order; n := input_n; lapl_id := input_lapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Oopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,7 +2203,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_91617250828870a8).
 
-- [`document\hdf5\H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L39119)
+- [`document\hdf5\H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L39123)
 
   ------------------------------------------------------------------------ H5Oopen_by_token() открывает object, указанный идентификатором object `loc_id` и token object `token.`.
 
@@ -2190,10 +2214,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L39123):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_by_token(loc_id := input_loc_id; token := input_token)
+  document\hdf5\hdf5\H5Oopen_by_token(input_loc_id input_token)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2202,7 +2226,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_88d47aa921d34aee).
 
-- [`document\hdf5\H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L37200)
+- [`document\hdf5\H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L37204)
 
   ------------------------------------------------------------------------- function: H5Orefresh
 
@@ -2210,10 +2234,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L37204):**
 
   ```lm2
-  document\hdf5\hdf5\H5Orefresh(oid := input_oid)
+  document\hdf5\hdf5\H5Orefresh(input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2222,7 +2246,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8c7dfc68ec594289).
 
-- [`document\hdf5\H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L51105)
+- [`document\hdf5\H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L51109)
 
   ------------------------------------------------------------------------- function: H5Orefresh_async
 
@@ -2230,10 +2254,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L51109):**
 
   ```lm2
-  document\hdf5\hdf5\H5Orefresh_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; oid := input_oid; es_id := input_es_id)
+  document\hdf5\hdf5\H5Orefresh_async(input_app_file input_app_func input_app_line input_oid input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2242,7 +2266,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_801f3410be3e948d).
 
-- [`document\hdf5\H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L41700)
+- [`document\hdf5\H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L41704)
 
   ------------------------------------------------------------------------- H5Oset_comment() устанавливает комментарий для указанного object в содержимое `comment.` Любой ранее существовавший комментарий перезаписывается.
 
@@ -2252,10 +2276,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L41704):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oset_comment(obj_id := input_obj_id; comment := input_comment)
+  document\hdf5\hdf5\H5Oset_comment(input_obj_id input_comment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2264,7 +2288,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1aa524728fdec25b).
 
-- [`document\hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L43365)
+- [`document\hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L43369)
 
   ------------------------------------------------------------------------- H5Oset_comment_by_name() устанавливает комментарий для указанного object в содержимое `comment.` Любой ранее существовавший комментарий перезаписывается.
 
@@ -2274,10 +2298,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L43369):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oset_comment_by_name(loc_id := input_loc_id; name := input_name; comment := input_comment; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Oset_comment_by_name(input_loc_id input_name input_comment input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2286,7 +2310,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b9c318b6b1739e58).
 
-- [`document\hdf5\H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L41432)
+- [`document\hdf5\H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L41436)
 
   --------------------------------------------------------- H5Otoken_cmp() сравнивает два token object соединителя VOL, `token1` и `token2`, для идентификатора файла или группы, указанного `loc_id.`. Оба token object должны относиться к одному и тому же class соединителя VOL.
 
@@ -2297,10 +2321,10 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L41436):**
 
   ```lm2
-  document\hdf5\hdf5\H5Otoken_cmp(loc_id := input_loc_id; token1 := input_token1; token2 := input_token2; cmp_value := input_cmp_value)
+  document\hdf5\hdf5\H5Otoken_cmp(input_loc_id input_token1 input_token2 input_cmp_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2309,7 +2333,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_aafac30717fbe8f2).
 
-- [`document\hdf5\H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L44740)
+- [`document\hdf5\H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L44744)
 
   ------------------------------------------------------------------------ H5Otoken_from_str() десериализует string `token_str` в token object соединителя `token` для object, указанного идентификатором местоположения `loc_id.`
 
@@ -2320,10 +2344,10 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L44744):**
 
   ```lm2
-  document\hdf5\hdf5\H5Otoken_from_str(loc_id := input_loc_id; token_str := input_token_str; token := input_token)
+  document\hdf5\hdf5\H5Otoken_from_str(input_loc_id input_token_str input_token)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2332,7 +2356,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_84f0eb3c5c55c54d).
 
-- [`document\hdf5\H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L41451)
+- [`document\hdf5\H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L41455)
 
   ------------------------------------------------------------------------- H5Otoken_to_str() сериализует token object соединителя, указанный token и идентификатором местоположения object `loc_id`, в string `token_str.`
 
@@ -2343,10 +2367,10 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L41455):**
 
   ```lm2
-  document\hdf5\hdf5\H5Otoken_to_str(loc_id := input_loc_id; token := input_token; token_str := input_token_str)
+  document\hdf5\hdf5\H5Otoken_to_str(input_loc_id input_token input_token_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2355,7 +2379,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d988d4ee553955de).
 
-- [`document\hdf5\H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L39758)
+- [`document\hdf5\H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L39762)
 
   -------------------------------------------------------------------------
 
@@ -2369,10 +2393,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L39762):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit1(obj_id := input_obj_id; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Ovisit1(input_obj_id input_idx_type input_order input_op input_op_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2381,7 +2405,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_22f8ea0d7cf02773).
 
-- [`document\hdf5\H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L39786)
+- [`document\hdf5\H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L39790)
 
   -------------------------------------------------------------------------
 
@@ -2395,10 +2419,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L39790):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit2(obj_id := input_obj_id; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data; fields := input_fields)
+  document\hdf5\hdf5\H5Ovisit2(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2407,7 +2431,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_43aa59222ebe92b2).
 
-- [`document\hdf5\H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L39814)
+- [`document\hdf5\H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L39818)
 
   -------------------------------------------------------------------------
 
@@ -2421,10 +2445,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L39818):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit3(obj_id := input_obj_id; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data; fields := input_fields)
+  document\hdf5\hdf5\H5Ovisit3(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2433,7 +2457,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_655d5d3ed8e9ee48).
 
-- [`document\hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L42886)
+- [`document\hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L42890)
 
   ------------------------------------------------------------------------- loc_id, который будет корнем итерации \idx_type
 
@@ -2447,10 +2471,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L42890):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit_by_name1(loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Ovisit_by_name1(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2459,7 +2483,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1913ce2a42f0d512).
 
-- [`document\hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44163)
+- [`document\hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44167)
 
   ------------------------------------------------------------------------- loc_id, который будет корнем итерации \idx_type
 
@@ -2473,10 +2497,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44167):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit_by_name2(loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data; fields := input_fields; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Ovisit_by_name2(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2485,7 +2509,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7506c65d8b7907f9).
 
-- [`document\hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43598)
+- [`document\hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43602)
 
   ------------------------------------------------------------------------- loc_id, который будет корнем итерации \idx_type
 
@@ -2499,10 +2523,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43602):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit_by_name3(loc_id := input_loc_id; obj_name := input_obj_name; idx_type := input_idx_type; order := input_order; op := input_op; op_data := input_op_data; fields := input_fields; lapl_id := input_lapl_id)
+  document\hdf5\hdf5\H5Ovisit_by_name3(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2511,7 +2535,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b9a9549fa5cba494).
 
-- [`document\hdf5\H5open`](../../docs/core_catalog/bindings/document.lm2#L53519)
+- [`document\hdf5\H5open`](../../docs/core_catalog/bindings/document.lm2#L53523)
 
   ------------------------------------------------------------------------- function: H5open
 
@@ -2519,7 +2543,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5open`](../../docs/core_catalog/bindings/document.lm2#L53523):**
 
   ```lm2
   document\hdf5\hdf5\H5open()
@@ -2542,7 +2566,7 @@
 | `size` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 | `data`, `buffer`, `attr_data`, `type_size`, `type_class` | Данные атрибута/dataset или текстовое описание типа. Буфер get/read принимает значения; set/make получает исходные значения. Type_size/type_class возвращают описание элемента. |
 
-- [`document\hdf5\H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L41663)
+- [`document\hdf5\H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L41667)
 
   ------------------------------------------------------------------------- H5LTfind_attribute() определяет, существует ли атрибут с именем name, прикрепленный к object, указанному `loc_id.`.
 
@@ -2553,10 +2577,10 @@
   Ошибка: отрицательный
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L41667):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTfind_attribute(loc_id := input_loc_id; name := input_name)
+  document\hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2565,7 +2589,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_49844accc28ae356).
 
-- [`document\hdf5\H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L42745)
+- [`document\hdf5\H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L42749)
 
   ------------------------------------------------------------------------- H5LTget_attribute() считывает атрибут с именем attr_name с type memory `mem_type_id.`
 
@@ -2577,10 +2601,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L42749):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; mem_type_id := input_mem_type_id; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute(input_loc_id input_obj_name input_attr_name input_mem_type_id input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2589,7 +2613,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a9db66a5540eb44b).
 
-- [`document\hdf5\H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L42142)
+- [`document\hdf5\H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L42146)
 
   --------------------------------------------------------- H5LTget_attribute_char() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype атрибута — #H5T_NATIVE_CHAR.
 
@@ -2601,10 +2625,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L42146):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_char(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_char(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2613,7 +2637,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d301b7ee27059bd).
 
-- [`document\hdf5\H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L44641)
+- [`document\hdf5\H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L44645)
 
   ------------------------------------------------------------------------ H5LTget_attribute_double() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_DOUBLE.
 
@@ -2625,10 +2649,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L44645):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_double(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_double(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2637,7 +2661,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_00c8ba705d509402).
 
-- [`document\hdf5\H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42040)
+- [`document\hdf5\H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42044)
 
   ------------------------------------------------------------------------ H5LTget_attribute_float() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_FLOAT.
 
@@ -2649,10 +2673,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42044):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_float(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_float(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2661,7 +2685,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d3e86e52d91d5025).
 
-- [`document\hdf5\H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L43803)
+- [`document\hdf5\H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L43807)
 
   --------------------------------------------------------- H5LTget_attribute_info() получает информацию об атрибуте с именем `attr_name`, прикрепленном к object, указанному именем `obj_name.`.
 
@@ -2671,10 +2695,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L43807):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_info(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; dims := input_dims; type_class := input_type_class; type_size := input_type_size)
+  document\hdf5\hdf5\H5LTget_attribute_info(input_loc_id input_obj_name input_attr_name input_dims input_type_class input_type_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2683,7 +2707,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_30c19df4bb348ee7).
 
-- [`document\hdf5\H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L43499)
+- [`document\hdf5\H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L43503)
 
   ------------------------------------------------------------------------ H5LTget_attribute_int() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_INT.
 
@@ -2695,10 +2719,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L43503):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_int(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_int(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2707,7 +2731,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0e12a23197838e81).
 
-- [`document\hdf5\H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43778)
+- [`document\hdf5\H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43782)
 
   ------------------------------------------------------------------------ H5LTget_attribute_long() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_LONG.
 
@@ -2719,10 +2743,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43782):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_long(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_long(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2731,7 +2755,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c8652be12e5178c6).
 
-- [`document\hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L42226)
+- [`document\hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L42230)
 
   ------------------------------------------------------------------------- H5LTget_attribute_long_long() считывает атрибут, указанный `loc_id` и `obj_name.`.
 
@@ -2743,10 +2767,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L42230):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_long_long(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_long_long(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2755,7 +2779,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2eb4769470dac858).
 
-- [`document\hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L43519)
+- [`document\hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L43523)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ndims() получает размерность атрибута с именем `attr_name`, который прикреплен к object, указанному именем `obj_name.`.
 
@@ -2765,10 +2789,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L43523):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_ndims(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; rank := input_rank)
+  document\hdf5\hdf5\H5LTget_attribute_ndims(input_loc_id input_obj_name input_attr_name input_rank)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2777,7 +2801,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f80d89350f3ba01b).
 
-- [`document\hdf5\H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43423)
+- [`document\hdf5\H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43427)
 
   ------------------------------------------------------------------------ H5LTget_attribute_short() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_SHORT.
 
@@ -2789,10 +2813,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43427):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_short(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_short(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2801,7 +2825,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d5692f652873efb0).
 
-- [`document\hdf5\H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L42155)
+- [`document\hdf5\H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L42159)
 
   --------------------------------------------------------- H5LTget_attribute_string() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype — string.
 
@@ -2813,10 +2837,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L42159):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_string(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_string(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2825,7 +2849,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_358af2c73d634372).
 
-- [`document\hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L43619)
+- [`document\hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L43623)
 
   ------------------------------------------------------------------------ H5LTget_attribute_uchar() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_UCHAR.
 
@@ -2837,10 +2861,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L43623):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_uchar(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_uchar(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2849,7 +2873,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_78d863ae25dcc299).
 
-- [`document\hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L42617)
+- [`document\hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L42621)
 
   ------------------------------------------------------------------------ H5LTget_attribute_uint() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_INT.
 
@@ -2861,10 +2885,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L42621):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_uint(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_uint(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2873,7 +2897,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_17fef9c184677078).
 
-- [`document\hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L42061)
+- [`document\hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L42065)
 
   ------------------------------------------------------------------------ H5LTget_attribute_ullong() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_ULLONG.
 
@@ -2885,10 +2909,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L42065):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_ullong(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_ullong(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2897,7 +2921,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_25607b0246e7b4a0).
 
-- [`document\hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L42176)
+- [`document\hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L42180)
 
   ------------------------------------------------------------------------ H5LTget_attribute_ulong() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_ULONG.
 
@@ -2909,10 +2933,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L42180):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_ulong(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_ulong(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2921,7 +2945,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ffd77b2375352322).
 
-- [`document\hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L43144)
+- [`document\hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L43148)
 
   ------------------------------------------------------------------------ H5LTget_attribute_ushort() считывает атрибут с именем attr_name, который прикреплен к object, указанному именем `obj_name.`. datatype HDF5 атрибута — #H5T_NATIVE_USHORT.
 
@@ -2933,10 +2957,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L43148):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_ushort(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; data := input_data)
+  document\hdf5\hdf5\H5LTget_attribute_ushort(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2945,7 +2969,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fad2765401dc32bb).
 
-- [`document\hdf5\H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L43827)
+- [`document\hdf5\H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L43831)
 
   --------------------------------------------------------- H5LTset_attribute_char() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_CHAR.
 
@@ -2957,10 +2981,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L43831):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_char(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_char(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2969,7 +2993,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8a4553cc69046b51).
 
-- [`document\hdf5\H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L42910)
+- [`document\hdf5\H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L42914)
 
   --------------------------------------------------------- H5LTset_attribute_double() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_DOUBLE.
 
@@ -2981,10 +3005,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L42914):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_double(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_double(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2993,7 +3017,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_43b17b62d58dec84).
 
-- [`document\hdf5\H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42428)
+- [`document\hdf5\H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42432)
 
   --------------------------------------------------------- H5LTset_attribute_float() создает и записывает числовой атрибут с плавающей запятой с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_FLOAT.
 
@@ -3005,10 +3029,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42432):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_float(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_float(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3017,7 +3041,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c31cfcb19c140482).
 
-- [`document\hdf5\H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L44420)
+- [`document\hdf5\H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L44424)
 
   --------------------------------------------------------- H5LTset_attribute_int() создает и записывает числовой integer атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_INT.
 
@@ -3029,10 +3053,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L44424):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_int(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_int(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3041,7 +3065,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_04d0369a77f20e2d).
 
-- [`document\hdf5\H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43069)
+- [`document\hdf5\H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43073)
 
   --------------------------------------------------------- H5LTset_attribute_long() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_LONG.
 
@@ -3053,10 +3077,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43073):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_long(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3065,7 +3089,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_385d4bc0f13193ba).
 
-- [`document\hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L43167)
+- [`document\hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L43171)
 
   --------------------------------------------------------- H5LTset_attribute_long_long() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`.
 
@@ -3077,10 +3101,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L43171):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_long_long(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_long_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3089,7 +3113,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5f21180f7bdc0339).
 
-- [`document\hdf5\H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43543)
+- [`document\hdf5\H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43547)
 
   --------------------------------------------------------- H5LTset_attribute_short() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_SHORT.
 
@@ -3101,10 +3125,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43547):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_short(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_short(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3113,7 +3137,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2e6e8f2ed5f6dd0d).
 
-- [`document\hdf5\H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L43188)
+- [`document\hdf5\H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L43192)
 
   ------------------------------------------------------------------------ H5LTset_attribute_string() создает и записывает строковый атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Если атрибут уже существует, он перезаписывается.
 
@@ -3125,10 +3149,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L43192):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_string(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; attr_data := input_attr_data)
+  document\hdf5\hdf5\H5LTset_attribute_string(input_loc_id input_obj_name input_attr_name input_attr_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3137,7 +3161,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d0855886ff5c1c42).
 
-- [`document\hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L41912)
+- [`document\hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L41916)
 
   --------------------------------------------------------- H5LTset_attribute_uchar() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_UCHAR.
 
@@ -3149,10 +3173,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L41916):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_uchar(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_uchar(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3161,7 +3185,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1ec740e4a4a024f4).
 
-- [`document\hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L41866)
+- [`document\hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L41870)
 
   --------------------------------------------------------- H5LTset_attribute_uint() создает и записывает числовой integer атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_UINT.
 
@@ -3173,10 +3197,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L41870):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_uint(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_uint(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3185,7 +3209,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_08440ccf5aea15ba).
 
-- [`document\hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L44442)
+- [`document\hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L44446)
 
   --------------------------------------------------------- H5LTset_attribute_ullong() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`.
 
@@ -3197,10 +3221,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L44446):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_ullong(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_ullong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3209,7 +3233,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e26f285dddd21ee).
 
-- [`document\hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L44372)
+- [`document\hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L44376)
 
   --------------------------------------------------------- H5LTset_attribute_ulong() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_ULONG.
 
@@ -3221,10 +3245,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L44376):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_ulong(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_ulong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3233,7 +3257,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5c873a38ad47bf80).
 
-- [`document\hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L44396)
+- [`document\hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L44400)
 
   --------------------------------------------------------- H5LTset_attribute_ushort() создает и записывает числовой атрибут с именем `attr_name` и присоединяет его к object, указанному именем `obj_name.`. Атрибут имеет размерность 1. datatype HDF5 атрибута — #H5T_NATIVE_USHORT.
 
@@ -3245,10 +3269,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L44400):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_ushort(loc_id := input_loc_id; obj_name := input_obj_name; attr_name := input_attr_name; buffer := input_buffer; size := input_size)
+  document\hdf5\hdf5\H5LTset_attribute_ushort(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3268,7 +3292,7 @@
 | `size` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 | `ref_ptr`, `oapl_id`, `rapl_id`, `ref`, `ref_type`, `src_ref_ptr`, `dst_ref_ptr`, `ref1_ptr` | HDF5 reference на объект, атрибут или область. Ref_type задаёт вид ссылки; src/dst используются при копировании, две ref — при сравнении, access lists — при открытии цели. |
 
-- [`document\hdf5\H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L49409)
+- [`document\hdf5\H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L49413)
 
   -------------------------------------------------------------------------- H5Rcopy() создает копию существующей ссылки. src_ref_ptr указывает на ссылку для копирования, а `dst_ref_ptr` — pointer на ссылку назначения.
 
@@ -3278,10 +3302,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L49413):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcopy(src_ref_ptr := input_src_ref_ptr; dst_ref_ptr := input_dst_ref_ptr)
+  document\hdf5\hdf5\H5Rcopy(input_src_ref_ptr input_dst_ref_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3290,7 +3314,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6412a7822293f74f).
 
-- [`document\hdf5\H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L51867)
+- [`document\hdf5\H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L51871)
 
   ------------------------------------------------------------------------- H5Rcreate() создает ссылку `ref` type, указанного в ref_type, указывающую на object `name`, расположенный по адресу `loc_id.`.
 
@@ -3300,10 +3324,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L51871):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcreate(ref := input_ref; loc_id := input_loc_id; name := input_name; ref_type := input_ref_type; space_id := input_space_id)
+  document\hdf5\hdf5\H5Rcreate(input_ref input_loc_id input_name input_ref_type input_space_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3312,7 +3336,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bc854e55f93d7a87).
 
-- [`document\hdf5\H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L43757)
+- [`document\hdf5\H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L43761)
 
   ------------------------------------------------------------------------- H5Rcreate_attr() создает ссылку `ref_ptr`, указывающую на атрибут с именем `attr_name` и прикрепленную к object с именем `name`, расположенному по адресу `loc_id.`.
 
@@ -3322,10 +3346,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L43761):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcreate_attr(loc_id := input_loc_id; name := input_name; attr_name := input_attr_name; oapl_id := input_oapl_id; ref_ptr := input_ref_ptr)
+  document\hdf5\hdf5\H5Rcreate_attr(input_loc_id input_name input_attr_name input_oapl_id input_ref_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3334,7 +3358,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4bfd163260c03c5a).
 
-- [`document\hdf5\H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L43325)
+- [`document\hdf5\H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L43329)
 
   ------------------------------------------------------------------------- H5Rcreate_object() создает ссылку, указывающую на object с именем `name`, расположенный по адресу `loc_id.` parameter \p loc_id и `name` используются для поиска object.
 
@@ -3344,10 +3368,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L43329):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcreate_object(loc_id := input_loc_id; name := input_name; oapl_id := input_oapl_id; ref_ptr := input_ref_ptr)
+  document\hdf5\hdf5\H5Rcreate_object(input_loc_id input_name input_oapl_id input_ref_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3356,7 +3380,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a7566a7d5c6d5edb).
 
-- [`document\hdf5\H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L42933)
+- [`document\hdf5\H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L42937)
 
   ------------------------------------------------------------------------- H5Rcreate_region() создает ссылку `ref_ptr`, указывающую на область, представленную `space_id` внутри object с именем name, расположенного по адресу `loc_id.`.
 
@@ -3366,10 +3390,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L42937):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcreate_region(loc_id := input_loc_id; name := input_name; space_id := input_space_id; oapl_id := input_oapl_id; ref_ptr := input_ref_ptr)
+  document\hdf5\hdf5\H5Rcreate_region(input_loc_id input_name input_space_id input_oapl_id input_ref_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3378,7 +3402,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8291f651bb445c63).
 
-- [`document\hdf5\H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L39234)
+- [`document\hdf5\H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L39238)
 
   ------------------------------------------------------------------------- Учитывая ссылку `ref` на object или область в object, H5Rdereference1() открывает этот object и возвращает идентификатор.
 
@@ -3389,10 +3413,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L39238):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rdereference1(obj_id := input_obj_id; ref_type := input_ref_type; ref := input_ref)
+  document\hdf5\hdf5\H5Rdereference1(input_obj_id input_ref_type input_ref)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3401,7 +3425,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bfcb930f0f3a3811).
 
-- [`document\hdf5\H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L40270)
+- [`document\hdf5\H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L40274)
 
   -------------------------------------------------------------------------- Учитывая ссылку `ref` на object или область в object, H5Rdereference2() открывает этот object и возвращает идентификатор.
 
@@ -3412,10 +3436,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L40274):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rdereference2(obj_id := input_obj_id; oapl_id := input_oapl_id; ref_type := input_ref_type; ref := input_ref)
+  document\hdf5\hdf5\H5Rdereference2(input_obj_id input_oapl_id input_ref_type input_ref)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3424,7 +3448,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b081152554744744).
 
-- [`document\hdf5\H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L53653)
+- [`document\hdf5\H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L53657)
 
   -------------------------------------------------------------------------- Учитывая ссылку `ref_ptr` на object, регион или атрибут, прикрепленный к object, H5Rdestroy() освобождает выделенные ресурсы из предыдущего вызова создания.
 
@@ -3434,10 +3458,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L53657):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rdestroy(ref_ptr := input_ref_ptr)
+  document\hdf5\hdf5\H5Rdestroy(input_ref_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3446,7 +3470,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0fd38889d2bf4573).
 
-- [`document\hdf5\H5Requal`](../../docs/core_catalog/bindings/document.lm2#L38058)
+- [`document\hdf5\H5Requal`](../../docs/core_catalog/bindings/document.lm2#L38062)
 
   ---------------------------------------------------------- H5Requal() определяет, указывают ли две ссылки на один и тот же object, регион или атрибут.
 
@@ -3456,10 +3480,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Requal`](../../docs/core_catalog/bindings/document.lm2#L38062):**
 
   ```lm2
-  document\hdf5\hdf5\H5Requal(ref1_ptr := input_ref1_ptr; ref2_ptr := input_ref2_ptr)
+  document\hdf5\hdf5\H5Requal(input_ref1_ptr input_ref2_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3468,16 +3492,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1d20f3ce33258087).
 
-- [`document\hdf5\H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L49426)
+- [`document\hdf5\H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L49430)
 
   -------------------------------------------------------------------------- H5Rget_attr_name() извлекает имя атрибута для ссылки на атрибут, на которую указывает `ref_ptr.`.
 
   **Результат:** Возвращает длину имени в случае успеха, в противном случае — отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L49430):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_attr_name(ref_ptr := input_ref_ptr; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5Rget_attr_name(input_ref_ptr input_name input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3486,16 +3510,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1ae3cd88f7b0bf04).
 
-- [`document\hdf5\H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L49437)
+- [`document\hdf5\H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L49441)
 
   ------------------------------------------------------------------------- H5Rget_file_name() извлекает имя файла для object, региона или ссылки на атрибут, на которую указывает `ref_ptr.`.
 
   **Результат:** Возвращает длину имени в случае успеха, в противном случае — отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L49441):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_file_name(ref_ptr := input_ref_ptr; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5Rget_file_name(input_ref_ptr input_name input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3504,16 +3528,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bdb2731ef5017844).
 
-- [`document\hdf5\H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L39160)
+- [`document\hdf5\H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L39164)
 
   ------------------------------------------------------------------------- H5Rget_name() извлекает имя object, идентифицированного `ref.`\n loc_id используется для идентификации файла, содержащего ссылку. Это может быть идентификатор файла, содержащего ссылку, или идентификатор любого object в этом файле.
 
   **Результат:** В случае успеха возвращает длину имени, возвращая 0 (ноль), если с идентификатором не связано имя. В противном случае возвращает отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L39164):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_name(loc_id := input_loc_id; ref_type := input_ref_type; ref := input_ref; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5Rget_name(input_loc_id input_ref_type input_ref input_name input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3522,16 +3546,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dc5f83ecef2bd77b).
 
-- [`document\hdf5\H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L53209)
+- [`document\hdf5\H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L53213)
 
   ------------------------------------------------------------------------- H5Rget_obj_name() извлекает имя object для object, региона или ссылки на атрибут, на которую указывает `ref_ptr.`.
 
   **Результат:** В случае успеха возвращает длину имени, возвращая 0 (ноль), если с идентификатором не связано имя. В противном случае возвращает отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L53213):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_obj_name(ref_ptr := input_ref_ptr; rapl_id := input_rapl_id; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5Rget_obj_name(input_ref_ptr input_rapl_id input_name input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3540,7 +3564,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5294e94946740633).
 
-- [`document\hdf5\H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L39217)
+- [`document\hdf5\H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L39221)
 
   -------------------------------------------------------------------------- Учитывая ссылку на object, `ref`, H5Rget_obj_type1()  возвращает type object, на который ссылается.
 
@@ -3551,10 +3575,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L39221):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_obj_type1(id := input_id; ref_type := input_ref_type; ref := input_ref)
+  document\hdf5\hdf5\H5Rget_obj_type1(input_id input_ref_type input_ref)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3563,16 +3587,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f839787971986d15).
 
-- [`document\hdf5\H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L39179)
+- [`document\hdf5\H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L39183)
 
   -------------------------------------------------------------------------- По ссылке на object `ref` функция H5Rget_obj_type2() определяет type этого object и записывает его в `obj_type.`
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L39183):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_obj_type2(id := input_id; ref_type := input_ref_type; ref := input_ref; obj_type := input_obj_type)
+  document\hdf5\hdf5\H5Rget_obj_type2(input_id input_ref_type input_ref input_obj_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3581,16 +3605,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_201a048f199d1443).
 
-- [`document\hdf5\H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L53188)
+- [`document\hdf5\H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L53192)
 
   -------------------------------------------------------------------------- Учитывая ссылку, `ref_ptr`, H5Rget_obj_type3()  извлекает type object, на который ссылается, в `obj_type.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L53192):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_obj_type3(ref_ptr := input_ref_ptr; rapl_id := input_rapl_id; obj_type := input_obj_type)
+  document\hdf5\hdf5\H5Rget_obj_type3(input_ref_ptr input_rapl_id input_obj_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3599,7 +3623,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2b3c2f66cc3db421).
 
-- [`document\hdf5\H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L39199)
+- [`document\hdf5\H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L39203)
 
   ------------------------------------------------------------------------- H5Rget_region() создает копию dataspace dataset, на который указывает ссылка на регион, `ref`, и определяет выборку, соответствующую выборке, на которую указывает ссылка, в копии dataspace.
 
@@ -3610,10 +3634,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L39203):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_region(dataset := input_dataset; ref_type := input_ref_type; ref := input_ref)
+  document\hdf5\hdf5\H5Rget_region(input_dataset input_ref_type input_ref)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3622,7 +3646,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8137866d34dcd668).
 
-- [`document\hdf5\H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L38071)
+- [`document\hdf5\H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L38075)
 
   -------------------------------------------------------------------------- Учитывая ссылку, `ref_ptr`, H5Rget_type()  возвращает type ссылки.
 
@@ -3632,10 +3656,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L38075):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_type(ref_ptr := input_ref_ptr)
+  document\hdf5\hdf5\H5Rget_type(input_ref_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3644,7 +3668,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_65f24dde11a8fc54).
 
-- [`document\hdf5\H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L53141)
+- [`document\hdf5\H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L53145)
 
   -------------------------------------------------------------------------- Учитывая ссылку `ref_ptr` на атрибут, прикрепленный к object, H5Ropen_attr() открывает атрибут, прикрепленный к этому object, и возвращает идентификатор.
 
@@ -3654,10 +3678,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L53145):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_attr(ref_ptr := input_ref_ptr; rapl_id := input_rapl_id; aapl_id := input_aapl_id)
+  document\hdf5\hdf5\H5Ropen_attr(input_ref_ptr input_rapl_id input_aapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3666,7 +3690,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_39f9bce49d23b9ea).
 
-- [`document\hdf5\H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L51204)
+- [`document\hdf5\H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L51208)
 
   ------------------------------------------------------------------------- function: H5Ropen_attr_async
 
@@ -3674,10 +3698,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L51208):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_attr_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; ref_ptr := input_ref_ptr; rapl_id := input_rapl_id; aapl_id := input_aapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Ropen_attr_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_aapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3686,7 +3710,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d4cf496cbe6a4e76).
 
-- [`document\hdf5\H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L53159)
+- [`document\hdf5\H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L53163)
 
   -------------------------------------------------------------------------- Учитывая ссылку `ref_ptr` на object, область в object или атрибут, прикрепленный к object, H5Ropen_object() открывает этот object и возвращает идентификатор.
 
@@ -3696,10 +3720,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L53163):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_object(ref_ptr := input_ref_ptr; rapl_id := input_rapl_id; oapl_id := input_oapl_id)
+  document\hdf5\hdf5\H5Ropen_object(input_ref_ptr input_rapl_id input_oapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3708,7 +3732,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_47749eeedef0073e).
 
-- [`document\hdf5\H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L51228)
+- [`document\hdf5\H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L51232)
 
   ------------------------------------------------------------------------- function: H5Ropen_object_async
 
@@ -3716,10 +3740,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L51232):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_object_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; ref_ptr := input_ref_ptr; rapl_id := input_rapl_id; oapl_id := input_oapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Ropen_object_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3728,7 +3752,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_070c439cde390186).
 
-- [`document\hdf5\H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L53171)
+- [`document\hdf5\H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L53175)
 
   ---------------------------------------------------------- H5Ropen_region() создает копию dataspace dataset, на который указывает ссылка на регион, `ref_ptr`, и определяет выборку, соответствующую выборке, на которую указывает `ref_ptr`, в копии dataspace.
 
@@ -3738,10 +3762,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L53175):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_region(ref_ptr := input_ref_ptr; rapl_id := input_rapl_id; oapl_id := input_oapl_id)
+  document\hdf5\hdf5\H5Ropen_region(input_ref_ptr input_rapl_id input_oapl_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3750,7 +3774,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8bcb422f308af5f1).
 
-- [`document\hdf5\H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L51242)
+- [`document\hdf5\H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L51246)
 
   ------------------------------------------------------------------------- function: H5Ropen_region_async
 
@@ -3758,10 +3782,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L51246):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_region_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; ref_ptr := input_ref_ptr; rapl_id := input_rapl_id; oapl_id := input_oapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Ropen_region_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3770,7 +3794,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_60c00ea7607d48b2).
 
-- [`document\hdf5\H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L52697)
+- [`document\hdf5\H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L52701)
 
   H5resize_memory() принимает pointer на существующий buffer и изменяет его размер в соответствии со значением в `size.`. При необходимости buffer перераспределяется. Если `size` равен 0, buffer освобождается.
 
@@ -3782,10 +3806,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L52701):**
 
   ```lm2
-  document\hdf5\hdf5\H5resize_memory(mem := input_mem; size := input_size)
+  document\hdf5\hdf5\H5resize_memory(input_mem input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3805,7 +3829,7 @@
 | `buf` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 | `buffer`, `buf`, `lang_type`, `type_size`, `type_class`, `str`, `len`, `text` | Данные атрибута/dataset или текстовое описание типа. Буфер get/read принимает значения; set/make получает исходные значения. Type_size/type_class возвращают описание элемента. |
 
-- [`document\hdf5\H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L47105)
+- [`document\hdf5\H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L47109)
 
   --------------------------------------------------------- Учитывая идентификатор datatype HDF5, эта function создает описание этого datatype в format языка `lang_type`. Предварительный вызов H5LTdtype_to_text() может быть выполнен для определения размера необходимого buffer с помощью NULL, переданного для `str.`. Это значение возвращается как `len.`. Это значение затем можно присвоить len для второго вызова H5Ttype_to_text(), который получит фактическое текстовое описание для datatype.
 
@@ -3817,10 +3841,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L47109):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTdtype_to_text(dtype := input_dtype; str := input_str; lang_type := input_lang_type; len := input_len)
+  document\hdf5\hdf5\H5LTdtype_to_text(input_dtype input_str input_lang_type input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3829,16 +3853,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_76e76a58f8573b0f).
 
-- [`document\hdf5\H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L41672)
+- [`document\hdf5\H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L41676)
 
   ------------------------------------------------------------------------- H5LTfind_dataset() определяет, существует ли dataset с именем name в группе, указанной `loc_id.`.
 
   **Результат:** \htri_t
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L41676):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTfind_dataset(loc_id := input_loc_id; name := input_name)
+  document\hdf5\hdf5\H5LTfind_dataset(input_loc_id input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3847,7 +3871,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ced92ca3a309c0dc).
 
-- [`document\hdf5\H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L42723)
+- [`document\hdf5\H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L42727)
 
   ------------------------------------------------------------------------- H5LTget_dataset_info() извлекает информацию о dataset с именем `dset_name`, прикрепленном к object `loc_id.`
 
@@ -3856,10 +3880,10 @@
   Успех: 0, Ошибка: -1.
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L42727):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_dataset_info(loc_id := input_loc_id; dset_name := input_dset_name; dims := input_dims; type_class := input_type_class; type_size := input_type_size)
+  document\hdf5\hdf5\H5LTget_dataset_info(input_loc_id input_dset_name input_dims input_type_class input_type_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3868,7 +3892,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_05ab50527db9faa1).
 
-- [`document\hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L44889)
+- [`document\hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L44893)
 
   ------------------------------------------------------------------------- H5LTget_dataset_ndims() получает размерность dataset с именем `dset_name`, который существует и прикреплен к object `loc_id.`.
 
@@ -3878,10 +3902,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L44893):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_dataset_ndims(loc_id := input_loc_id; dset_name := input_dset_name; rank := input_rank)
+  document\hdf5\hdf5\H5LTget_dataset_ndims(input_loc_id input_dset_name input_rank)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3890,7 +3914,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_80dc1dcb031e24da).
 
-- [`document\hdf5\H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L44130)
+- [`document\hdf5\H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L44134)
 
   ------------------------------------------------------------------------- H5LTmake_dataset() создает и записывает dataset с именем dset_name, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -3902,10 +3926,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L44134):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset(loc_id := input_loc_id; dset_name := input_dset_name; rank := input_rank; dims := input_dims; type_id := input_type_id; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTmake_dataset(input_loc_id input_dset_name input_rank input_dims input_type_id input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3914,7 +3938,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6eda2c5be4da28c2).
 
-- [`document\hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44252)
+- [`document\hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44256)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_char() создает и записывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -3926,10 +3950,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44256):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_char(loc_id := input_loc_id; dset_name := input_dset_name; rank := input_rank; dims := input_dims; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTmake_dataset_char(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3938,7 +3962,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fa8d161b7159f7fc).
 
-- [`document\hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L41888)
+- [`document\hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L41892)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_double() создает и записывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -3950,10 +3974,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L41892):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_double(loc_id := input_loc_id; dset_name := input_dset_name; rank := input_rank; dims := input_dims; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTmake_dataset_double(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3962,7 +3986,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_848dfc13a3d020fa).
 
-- [`document\hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44348)
+- [`document\hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44352)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_float() создает и записывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -3974,10 +3998,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44352):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_float(loc_id := input_loc_id; dset_name := input_dset_name; rank := input_rank; dims := input_dims; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTmake_dataset_float(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3986,7 +4010,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5fa14e7bd95198f3).
 
-- [`document\hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L42103)
+- [`document\hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L42107)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_int() создает и записывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -3998,10 +4022,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L42107):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_int(loc_id := input_loc_id; dset_name := input_dset_name; rank := input_rank; dims := input_dims; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTmake_dataset_int(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4010,7 +4034,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f1527de2a930f5f4).
 
-- [`document\hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44551)
+- [`document\hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44555)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_long() создает и записывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -4022,10 +4046,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44555):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_long(loc_id := input_loc_id; dset_name := input_dset_name; rank := input_rank; dims := input_dims; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTmake_dataset_long(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4034,7 +4058,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_68943f2e03b7ca89).
 
-- [`document\hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L43734)
+- [`document\hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L43738)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_short() создает и записывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -4046,10 +4070,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L43738):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_short(loc_id := input_loc_id; dset_name := input_dset_name; rank := input_rank; dims := input_dims; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTmake_dataset_short(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4058,7 +4082,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b49e2cd8bef478f).
 
-- [`document\hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L42244)
+- [`document\hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L42248)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_string() создает и записывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -4070,10 +4094,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L42248):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_string(loc_id := input_loc_id; dset_name := input_dset_name; buf := input_buf)
+  document\hdf5\hdf5\H5LTmake_dataset_string(input_loc_id input_dset_name input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4082,7 +4106,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d3c935d2809ba84e).
 
-- [`document\hdf5\H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L52717)
+- [`document\hdf5\H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L52721)
 
   --------------------------------------------------------- H5LTopen_file_image() открывает образ файла HDF5, расположенный в системной memory по адресу, указанному buf_ptr, размером `buf_size.` H5LTopen_file_image() открывает образ файла с драйвером ядра #H5FD_CORE.
 
@@ -4092,10 +4116,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L52721):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTopen_file_image(buf_ptr := input_buf_ptr; buf_size := input_buf_size; flags := input_flags)
+  document\hdf5\hdf5\H5LTopen_file_image(input_buf_ptr input_buf_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4104,7 +4128,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a5cef3082d4434b9).
 
-- [`document\hdf5\H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L43872)
+- [`document\hdf5\H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L43876)
 
   --------------------------------------------------------- H5LTpath_valid() проверяет достоверность `path` относительно идентификатора object `loc_id.`. Дополнительно можно установить check_object_valid, чтобы определить, разрешается ли конечный компонент `path` в object HDF5; в противном случае последний компонент представляет собой висячую ссылку.
 
@@ -4115,10 +4139,10 @@
 
   В случае ошибки возвращает отрицательное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L43876):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTpath_valid(loc_id := input_loc_id; path := input_path; check_object_valid := input_check_object_valid)
+  document\hdf5\hdf5\H5LTpath_valid(input_loc_id input_path input_check_object_valid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4127,7 +4151,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bc10a94b9eb508c7).
 
-- [`document\hdf5\H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L44080)
+- [`document\hdf5\H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L44084)
 
   --------------------------------------------------------- H5LTread_dataset() считывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`.
 
@@ -4137,10 +4161,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L44084):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset(loc_id := input_loc_id; dset_name := input_dset_name; type_id := input_type_id; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTread_dataset(input_loc_id input_dset_name input_type_id input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4149,7 +4173,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d57659bc48ceda35).
 
-- [`document\hdf5\H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44815)
+- [`document\hdf5\H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44819)
 
   --------------------------------------------------------- H5LTread_dataset_char() считывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`. datatype HDF5 — #H5T_NATIVE_CHAR.
 
@@ -4159,10 +4183,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44819):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_char(loc_id := input_loc_id; dset_name := input_dset_name; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTread_dataset_char(input_loc_id input_dset_name input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4171,7 +4195,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bba673e5a4e2b9ad).
 
-- [`document\hdf5\H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L44834)
+- [`document\hdf5\H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L44838)
 
   --------------------------------------------------------- H5LTread_dataset_double() считывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`. datatype HDF5 — #H5T_NATIVE_DOUBLE.
 
@@ -4181,10 +4205,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L44838):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_double(loc_id := input_loc_id; dset_name := input_dset_name; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTread_dataset_double(input_loc_id input_dset_name input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4193,7 +4217,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_abff021d2f55fd41).
 
-- [`document\hdf5\H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44853)
+- [`document\hdf5\H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44857)
 
   --------------------------------------------------------- H5LTread_dataset_float() считывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`. datatype HDF5 — #H5T_NATIVE_FLOAT.
 
@@ -4203,10 +4227,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44857):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_float(loc_id := input_loc_id; dset_name := input_dset_name; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTread_dataset_float(input_loc_id input_dset_name input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4215,7 +4239,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_592ac9f53696884a).
 
-- [`document\hdf5\H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L44872)
+- [`document\hdf5\H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L44876)
 
   --------------------------------------------------------- H5LTread_dataset_int() считывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`. datatype HDF5 — #H5T_NATIVE_INT.
 
@@ -4225,10 +4249,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L44876):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_int(loc_id := input_loc_id; dset_name := input_dset_name; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTread_dataset_int(input_loc_id input_dset_name input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4237,7 +4261,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b9981bbd1536d56).
 
-- [`document\hdf5\H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44759)
+- [`document\hdf5\H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44763)
 
   --------------------------------------------------------- H5LTread_dataset_long() считывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`. datatype HDF5 — #H5T_NATIVE_LONG.
 
@@ -4247,10 +4271,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44763):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_long(loc_id := input_loc_id; dset_name := input_dset_name; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTread_dataset_long(input_loc_id input_dset_name input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4259,7 +4283,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ee4c7fd88887449e).
 
-- [`document\hdf5\H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L44778)
+- [`document\hdf5\H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L44782)
 
   --------------------------------------------------------- H5LTread_dataset_short() считывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`. datatype HDF5 — #H5T_NATIVE_SHORT.
 
@@ -4269,10 +4293,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L44782):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_short(loc_id := input_loc_id; dset_name := input_dset_name; buffer := input_buffer)
+  document\hdf5\hdf5\H5LTread_dataset_short(input_loc_id input_dset_name input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4281,7 +4305,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f3d16f9eb41757bd).
 
-- [`document\hdf5\H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L44797)
+- [`document\hdf5\H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L44801)
 
   --------------------------------------------------------- H5LTread_dataset_string() считывает dataset с именем `dset_name`, прикрепленный к object, указанному идентификатором `loc_id.`. datatype HDF5 — #H5T_C_S1.
 
@@ -4291,10 +4315,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L44801):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_string(loc_id := input_loc_id; dset_name := input_dset_name; buf := input_buf)
+  document\hdf5\hdf5\H5LTread_dataset_string(input_loc_id input_dset_name input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4303,7 +4327,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c45d6cd9120afc6).
 
-- [`document\hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L49473)
+- [`document\hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L49477)
 
   --------------------------------------------------------- Учитывая текстовое описание datatype, эта function создает datatype HDF5 и возвращает идентификатор datatype. Текстовое описание datatype должно соответствовать определению lang_type datatype HDF5. В настоящее время поддерживается только DDL(#H5LT_DDL). Полное определение datatype DDL HDF5 можно найти в главе `SPEC` Руководства пользователя HDF5</a>.
 
@@ -4315,10 +4339,10 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L49477):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTtext_to_dtype(text := input_text; lang_type := input_lang_type)
+  document\hdf5\hdf5\H5LTtext_to_dtype(input_text input_lang_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

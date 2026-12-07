@@ -11,4 +11,4 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@index\throws)
-        return: index(xs; partial(@Above\accepts; (limit)))
+        return: index(xs, partial(@Above\accepts, (limit)))

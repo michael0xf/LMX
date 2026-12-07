@@ -64,10 +64,10 @@
 
   **Результат:** SDL_AssertionHandler, который вызывается, когда срабатывает утверждение.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9637):**
 
   ```lm2
-  ui\sdl\GetAssertionHandler(puserdata := input_puserdata)
+  ui\sdl\GetAssertionHandler(input_puserdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -82,7 +82,7 @@
 
   **Результат:** список всех неудачных утверждений или NULL, если список пуст. Эта memory не должна изменяться или освобождаться приложением. Этот pointer остается действительным до следующего вызова SDL_Quit() или SDL_ResetAssertionReport().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9459):**
 
   ```lm2
   ui\sdl\GetAssertionReport()
@@ -100,7 +100,7 @@
 
   **Результат:** SDL_AssertionHandler по умолчанию, который вызывается при срабатывании утверждения.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9423):**
 
   ```lm2
   ui\sdl\GetDefaultAssertionHandler()
@@ -118,7 +118,7 @@
 
   **Результат:** название платформы. Если правильное имя платформы недоступно, возвращает string, начинающуюся с текста "Unknown".
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L9470):**
 
   ```lm2
   ui\sdl\GetPlatform()
@@ -132,10 +132,10 @@
 
 - [`ui\mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L214)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L214):**
 
   ```lm2
-  ui\microui\mu_get_id(ctx := input_ctx; data := input_data; size := input_size)
+  ui\microui\mu_get_id(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -146,10 +146,10 @@
 
 - [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527):**
 
   ```lm2
-  ui\microui\mu_pool_get(ctx := input_ctx; items := input_items; len := input_len; id := input_id)
+  ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,10 +184,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L9098):**
 
   ```lm2
-  ui\sdl\OpenURL(url := input_url)
+  ui\sdl\OpenURL(input_url)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +202,10 @@
 
   **Результат:** утверждать состояние.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L9290):**
 
   ```lm2
-  ui\sdl\ReportAssertion(data := input_data; func := input_func; file := input_file; line := input_line)
+  ui\sdl\ReportAssertion(input_data input_func input_file input_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -216,10 +216,10 @@
 
 - [`ui\mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L625)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L625):**
 
   ```lm2
-  ui\microui\mu_next_command(ctx := input_ctx; cmd := input_cmd)
+  ui\microui\mu_next_command(input_ctx input_cmd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -230,10 +230,10 @@
 
 - [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511):**
 
   ```lm2
-  ui\microui\mu_pool_update(ctx := input_ctx; items := input_items; idx := input_idx)
+  ui\microui\mu_pool_update(input_ctx input_items input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +244,10 @@
 
 - [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707):**
 
   ```lm2
-  ui\microui\mu_pop_id(ctx := input_ctx)
+  ui\microui\mu_pop_id(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -260,10 +260,10 @@
 
   ========================================================================= * список команд *=========================================================================
 
-  **Форма вызова:**
+  **Форма вызова [`mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L443):**
 
   ```lm2
-  ui\microui\mu_push_command(ctx := input_ctx; type := input_type; size := input_size)
+  ui\microui\mu_push_command(input_ctx input_type input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -274,10 +274,10 @@
 
 - [`ui\mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L226)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L226):**
 
   ```lm2
-  ui\microui\mu_push_id(ctx := input_ctx; data := input_data; size := input_size)
+  ui\microui\mu_push_id(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@
 
 - [`ui\mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L34)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L34):**
 
   ```lm2
-  ui\microui\mu_vec2(x := input_x; y := input_y)
+  ui\microui\mu_vec2(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,10 +306,10 @@
 
   **Результат:** pointer команды рисования, указывающий на следующую команду в списке команд рисования
 
-  **Форма вызова:**
+  **Форма вызова [`nk__next`](../../docs/core_catalog/bindings/ui.lm2#L4488):**
 
   ```lm2
-  ui\nuklear\nk__next(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk__next(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +320,10 @@
 
 - [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329):**
 
   ```lm2
-  ui\nuklear\nk_buffer_clear(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_clear(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,10 +334,10 @@
 
 - [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213):**
 
   ```lm2
-  ui\nuklear\nk_buffer_info(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_buffer_info(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +348,10 @@
 
 - [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757):**
 
   ```lm2
-  ui\nuklear\nk_buffer_mark(arg1 := input_arg1; type := input_type)
+  ui\nuklear\nk_buffer_mark(input_arg1 input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@
 
 - [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321):**
 
   ```lm2
-  ui\nuklear\nk_buffer_memory(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_memory(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,10 +376,10 @@
 
 - [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036):**
 
   ```lm2
-  ui\nuklear\nk_buffer_memory_const(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_memory_const(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,10 +390,10 @@
 
 - [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746):**
 
   ```lm2
-  ui\nuklear\nk_buffer_push(arg1 := input_arg1; type := input_type; memory := input_memory; size := input_size; align := input_align)
+  ui\nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +404,10 @@
 
 - [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045):**
 
   ```lm2
-  ui\nuklear\nk_buffer_total(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_total(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,10 +420,10 @@
 
   Сбрасывает состояние context в конце frame.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L1447):**
 
   ```lm2
-  ui\nuklear\nk_clear(arg1 := input_arg1)
+  ui\nuklear\nk_clear(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,10 +441,10 @@
   parameter | Описание
   --------------------------------|----------------------------------------------------------- NK_CONVERT_SUCCESS | Сигнализирует об успешной команде рисования для преобразования vertex buffer NK_CONVERT_INVALID_PARAM | При вызове function NK_CONVERT_COMMAND_BUFFER_FULL был передан недопустимый argument | Предоставленный buffer для хранения команд рисования заполнен или не удалось выделить дополнительную memory NK_CONVERT_VERTEX_BUFFER_FULL | Предоставленный buffer для хранения vertex заполнен или не удалось выделить дополнительную memory NK_CONVERT_ELEMENT_BUFFER_FULL | Предоставленный buffer для хранения index заполнен или не удалось выделить дополнительную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L5751):**
 
   ```lm2
-  ui\nuklear\nk_convert(arg1 := input_arg1; cmds := input_cmds; vertices := input_vertices; elements := input_elements; arg5 := input_arg5)
+  ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -455,10 +455,10 @@
 
 - [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950):**
 
   ```lm2
-  ui\nuklear\nk_handle_id(arg1 := input_arg1)
+  ui\nuklear\nk_handle_id(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,10 +469,10 @@
 
 - [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065):**
 
   ```lm2
-  ui\nuklear\nk_handle_ptr(arg1 := input_arg1)
+  ui\nuklear\nk_handle_ptr(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,10 +483,10 @@
 
 - [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716):**
 
   ```lm2
-  ui\nuklear\nk_murmur_hash(key := input_key; len := input_len; seed := input_seed)
+  ui\nuklear\nk_murmur_hash(input_key input_len input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -517,16 +517,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1916):**
+
+  ```lm2
+  ui\nuklear\nk_vec2(input_x input_y)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:4050](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4050) · [canvas.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b428487a7d4e1d0f).
 
 - [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017):**
 
   ```lm2
-  ui\nuklear\nk_vec2i(x := input_x; y := input_y)
+  ui\nuklear\nk_vec2i(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,10 +545,10 @@
 
 - [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980):**
 
   ```lm2
-  ui\nuklear\nk_vec2iv(xy := input_xy)
+  ui\nuklear\nk_vec2iv(input_xy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -551,10 +559,10 @@
 
 - [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925):**
 
   ```lm2
-  ui\nuklear\nk_vec2v(xy := input_xy)
+  ui\nuklear\nk_vec2v(input_xy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,7 +591,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   Очистите список всех ошибок утверждений.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9497):**
 
   ```lm2
   ui\sdl\ResetAssertionReport()
@@ -597,10 +605,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 - [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687):**
 
   ```lm2
-  ui\microui\mu_init(ctx := input_ctx)
+  ui\microui\mu_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,10 +621,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   ========================================================================= * пул *=========================================================================
 
-  **Форма вызова:**
+  **Форма вызова [`mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L537):**
 
   ```lm2
-  ui\microui\mu_pool_init(ctx := input_ctx; items := input_items; len := input_len; id := input_id)
+  ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -627,10 +635,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 - [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+  ui\nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -641,10 +649,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 - [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init_default(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_init_default(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,10 +663,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 - [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
+  ui\nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -669,10 +677,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 - [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763):**
 
   ```lm2
-  ui\nuklear\nk_buffer_reset(arg1 := input_arg1; type := input_type)
+  ui\nuklear\nk_buffer_reset(input_arg1 input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,10 +695,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5041):**
 
   ```lm2
-  ui\nuklear\nk_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,10 +713,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L3693):**
 
   ```lm2
-  ui\nuklear\nk_init_custom(arg1 := input_arg1; cmds := input_cmds; pool := input_pool; arg4 := input_arg4)
+  ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,10 +731,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L4917):**
 
   ```lm2
-  ui\nuklear\nk_init_default(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_init_default(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,10 +749,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6614):**
 
   ```lm2
-  ui\nuklear\nk_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size; arg4 := input_arg4)
+  ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -766,10 +774,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   Установите определяемый приложением обработчик утверждений.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9111):**
 
   ```lm2
-  ui\sdl\SetAssertionHandler(handler := input_handler; userdata := input_userdata)
+  ui\sdl\SetAssertionHandler(input_handler input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -782,10 +790,10 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   Устанавливает текущие переданные пользовательские данные, передаваемые в каждую команду рисования.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6241):**
 
   ```lm2
-  ui\nuklear\nk_set_user_data(arg1 := input_arg1; handle := input_handle)
+  ui\nuklear\nk_set_user_data(input_arg1 input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -802,10 +810,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L1334)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L1334):**
 
   ```lm2
-  ui\nuklear\nk_buffer_free(arg1 := input_arg1)
+  ui\nuklear\nk_buffer_free(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,10 +826,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Освобождает всю memory, выделенную nuklear; Не требуется, если context был инициализирован с помощью `nk_init_fixed`.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_free`](../../docs/core_catalog/bindings/ui.lm2#L1478):**
 
   ```lm2
-  ui\nuklear\nk_free(arg1 := input_arg1)
+  ui\nuklear\nk_free(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -850,10 +858,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L657)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L657):**
 
   ```lm2
-  ui\microui\mu_begin(ctx := input_ctx)
+  ui\microui\mu_begin(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -864,10 +872,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L61)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L61):**
 
   ```lm2
-  ui\microui\mu_begin_popup(ctx := input_ctx; name := input_name)
+  ui\microui\mu_begin_popup(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -878,10 +886,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120):**
 
   ```lm2
-  ui\microui\mu_begin_window_ex(ctx := input_ctx; title := input_title; rect := input_rect; opt := input_opt)
+  ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -892,10 +900,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498):**
 
   ```lm2
-  ui\microui\mu_bring_to_front(ctx := input_ctx; cnt := input_cnt)
+  ui\microui\mu_bring_to_front(input_ctx input_cnt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -906,10 +914,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662):**
 
   ```lm2
-  ui\microui\mu_end(ctx := input_ctx)
+  ui\microui\mu_end(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -920,10 +928,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672):**
 
   ```lm2
-  ui\microui\mu_end_popup(ctx := input_ctx)
+  ui\microui\mu_end_popup(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -934,10 +942,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682):**
 
   ```lm2
-  ui\microui\mu_end_window(ctx := input_ctx)
+  ui\microui\mu_end_window(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -948,10 +956,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L82)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L82):**
 
   ```lm2
-  ui\microui\mu_open_popup(ctx := input_ctx; name := input_name)
+  ui\microui\mu_open_popup(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -966,10 +974,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** pointer команды рисования, указывающий на первую команду в списке команд рисования
 
-  **Форма вызова:**
+  **Форма вызова [`nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L1394):**
 
   ```lm2
-  ui\nuklear\nk__begin(arg1 := input_arg1)
+  ui\nuklear\nk__begin(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,6 +1011,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L5488):**
+
+  ```lm2
+  ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1539) · [nuklear.h:1559](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1781e192a863ac77).
@@ -1013,10 +1029,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** `true(1)`, если окно может быть заполнено виджетами с этого момента до `nk_end` или `false(0)` в противном случае, например, если оно свернуто.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L4213):**
 
   ```lm2
-  ui\nuklear\nk_begin_titled(ctx := input_ctx; name := input_name; title := input_title; bounds := input_bounds; flags := input_flags)
+  ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1043,6 +1059,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Форма вызова [`nk_end`](../../docs/core_catalog/bindings/ui.lm2#L1615):**
+
+  ```lm2
+  ui\nuklear\nk_end(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:1584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1584) · [nuklear.h:1598](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1598)
 
@@ -1074,6 +1098,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L5210):**
+
+  ```lm2
+  ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2889) · [nuklear.h:2903](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cb04848447116e60).
@@ -1084,10 +1116,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3853):**
 
   ```lm2
-  ui\nuklear\nk_group_begin_titled(arg1 := input_arg1; name := input_name; title := input_title; arg4 := input_arg4)
+  ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1120,6 +1152,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L1484):**
+
+  ```lm2
+  ui\nuklear\nk_group_end(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2920) · [nuklear.h:2931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e72ff9a24cc37db1).
@@ -1128,10 +1168,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Начинает процесс зеркального отображения ввода со сброса текста, прокрутки мыши, предыдущего положения и перемещения мыши, а также переходов между состояниями клавиш.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L1498):**
 
   ```lm2
-  ui\nuklear\nk_input_begin(arg1 := input_arg1)
+  ui\nuklear\nk_input_begin(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,10 +1184,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Завершите процесс зеркалирования ввода, сбросив состояние захвата мыши, чтобы гарантировать, что курсор мыши не будет захватываться бесконечно.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L1505):**
 
   ```lm2
-  ui\nuklear\nk_input_end(arg1 := input_arg1)
+  ui\nuklear\nk_input_end(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1158,10 +1198,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753):**
 
   ```lm2
-  ui\nuklear\nk_list_view_begin(arg1 := input_arg1; out := input_out; id := input_id; arg4 := input_arg4; row_height := input_row_height; row_count := input_row_count)
+  ui\nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1172,10 +1212,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695):**
 
   ```lm2
-  ui\nuklear\nk_list_view_end(arg1 := input_arg1)
+  ui\nuklear\nk_list_view_end(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1206,6 +1246,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L3531):**
+
+  ```lm2
+  ui\nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:3780](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3780) · [overview.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cb19a20e33be4fe6).
@@ -1232,16 +1280,24 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L1568):**
+
+  ```lm2
+  ui\nuklear\nk_popup_end(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:3782](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3782) · [overview.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ac5885985bc8ee3e).
 
 - [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578):**
 
   ```lm2
-  ui\nuklear\nk_style_hide_cursor(arg1 := input_arg1)
+  ui\nuklear\nk_style_hide_cursor(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1252,7 +1308,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046):**
 
   ```lm2
   ui\nuklear\nk_style_item_hide()
@@ -1266,10 +1322,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583):**
 
   ```lm2
-  ui\nuklear\nk_style_show_cursor(arg1 := input_arg1)
+  ui\nuklear\nk_style_show_cursor(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1282,10 +1338,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   # # nk_window_collapse Обновляет состояние свертывания окна с именем ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L4948):**
 
   ```lm2
-  ui\nuklear\nk_window_collapse(ctx := input_ctx; name := input_name; state := input_state)
+  ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1298,10 +1354,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   # # nk_window_collapse_if Обновляет состояние свертывания окна с заданным именем, если данное условие выполняется ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3995):**
 
   ```lm2
-  ui\nuklear\nk_window_collapse_if(ctx := input_ctx; name := input_name; state := input_state; cond := input_cond)
+  ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,10 +1372,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** структура `nk_window`, указывающая на идентифицированное окно, или NULL, если окно с данным именем не найдено
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2253):**
 
   ```lm2
-  ui\nuklear\nk_window_find(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_find(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1332,10 +1388,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   # # nk_window_show обновляет состояние видимости окна с именем ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L4516):**
 
   ```lm2
-  ui\nuklear\nk_window_show(ctx := input_ctx; name := input_name; state := input_state)
+  ui\nuklear\nk_window_show(input_ctx input_name input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1348,10 +1404,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   # # nk_window_show_if Обновляет состояние видимости окна с заданным именем, если выполняется заданное условие ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3276):**
 
   ```lm2
-  ui\nuklear\nk_window_show_if(ctx := input_ctx; name := input_name; state := input_state; cond := input_cond)
+  ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1371,10 +1427,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L72)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L72):**
 
   ```lm2
-  ui\microui\mu_get_container(ctx := input_ctx; name := input_name)
+  ui\microui\mu_get_container(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1385,10 +1441,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649):**
 
   ```lm2
-  ui\microui\mu_get_current_container(ctx := input_ctx)
+  ui\microui\mu_get_current_container(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1471,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если какое-либо окно наведено или какой-либо элемент активен, или `false(0)` в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L1215):**
 
   ```lm2
-  ui\nuklear\nk_item_is_any_active(ctx := input_ctx)
+  ui\nuklear\nk_item_is_any_active(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1455,6 +1511,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L1154):**
+
+  ```lm2
+  ui\nuklear\nk_window_get_content_region(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1733) · [nuklear.h:1752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2ff381b020e1590f).
@@ -1467,10 +1531,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Структура `nk_vec2` с положением нижнего правого экрана (без offset полосы прокрутки) видимого пространства внутри текущего окна.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L1167):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_max(ctx := input_ctx)
+  ui\nuklear\nk_window_get_content_region_max(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1485,10 +1549,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** верхняя левая позиция видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L1177):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_min(ctx := input_ctx)
+  ui\nuklear\nk_window_get_content_region_min(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1505,10 +1569,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   текущая высота окна
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L1250):**
 
   ```lm2
-  ui\nuklear\nk_window_get_height(ctx := input_ctx)
+  ui\nuklear\nk_window_get_height(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1525,10 +1589,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   текущая ширина окна
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L1257):**
 
   ```lm2
-  ui\nuklear\nk_window_get_width(ctx := input_ctx)
+  ui\nuklear\nk_window_get_width(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1543,10 +1607,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** если обрабатываемое в данный момент окно активно, `false(0)`, если текущее окно не активно, или `true(1)`, если оно активно
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L1223):**
 
   ```lm2
-  ui\nuklear\nk_window_has_focus(ctx := input_ctx)
+  ui\nuklear\nk_window_has_focus(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1561,10 +1625,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** `true(1)`, если текущее окно активно, или `false(0)` окно не найдено или не активно.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2267):**
 
   ```lm2
-  ui\nuklear\nk_window_is_active(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_is_active(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1588,10 +1652,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если наведено какое-либо окно, или `false(0)` в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1232):**
 
   ```lm2
-  ui\nuklear\nk_window_is_any_hovered(ctx := input_ctx)
+  ui\nuklear\nk_window_is_any_hovered(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1615,10 +1679,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если текущее окно свернуто, и `false(0)`, если окно не найдено или не свернуто
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2289):**
 
   ```lm2
-  ui\nuklear\nk_window_is_collapsed(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1642,10 +1706,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если текущее окно скрыто или окно `false(0)` не найдено или не видно
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2300):**
 
   ```lm2
-  ui\nuklear\nk_window_is_hidden(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_is_hidden(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1660,10 +1724,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** `true(1)`, если текущее окно наведено, или `false(0)` в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1239):**
 
   ```lm2
-  ui\nuklear\nk_window_is_hovered(ctx := input_ctx)
+  ui\nuklear\nk_window_is_hovered(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1683,10 +1747,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L256)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L256):**
 
   ```lm2
-  ui\microui\mu_set_focus(ctx := input_ctx; id := input_id)
+  ui\microui\mu_set_focus(input_ctx input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1699,10 +1763,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   # # nk_window_set_focus Устанавливает окно с заданным именем как активное ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L5996):**
 
   ```lm2
-  ui\nuklear\nk_window_set_focus(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_set_focus(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1742,6 +1806,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L1563):**
+
+  ```lm2
+  ui\nuklear\nk_popup_close(input_arg1)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:3781](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3781) · [overview.c:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L867)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f25c3740b48aa74f).
@@ -1750,10 +1822,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   # # nk_window_close Закрывает окно и помечает его для освобождения в конце frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
 
-  **Форма вызова:**
+  **Форма вызова [`nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L5988):**
 
   ```lm2
-  ui\nuklear\nk_window_close(ctx := input_ctx; name := input_name)
+  ui\nuklear\nk_window_close(input_ctx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1793,6 +1865,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2278):**
+
+  ```lm2
+  ui\nuklear\nk_window_is_closed(input_ctx input_name)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:1907](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1907) · [nuklear.h:1922](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_76a3eaa3ba1ebda7).
@@ -1816,10 +1896,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L381)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L381):**
 
   ```lm2
-  ui\microui\mu_input_keydown(ctx := input_ctx; key := input_key)
+  ui\microui\mu_input_keydown(input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1830,10 +1910,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387):**
 
   ```lm2
-  ui\microui\mu_input_keyup(ctx := input_ctx; key := input_key)
+  ui\microui\mu_input_keyup(input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1844,10 +1924,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479):**
 
   ```lm2
-  ui\microui\mu_input_mousedown(ctx := input_ctx; x := input_x; y := input_y; btn := input_btn)
+  ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1860,10 +1940,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ========================================================================= * обработчики ввода *=========================================================================
 
-  **Форма вызова:**
+  **Форма вызова [`mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L457):**
 
   ```lm2
-  ui\microui\mu_input_mousemove(ctx := input_ctx; x := input_x; y := input_y)
+  ui\microui\mu_input_mousemove(input_ctx input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1874,10 +1954,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487):**
 
   ```lm2
-  ui\microui\mu_input_mouseup(ctx := input_ctx; x := input_x; y := input_y; btn := input_btn)
+  ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1888,10 +1968,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311)
 
-  **Форма вызова:**
+  **Форма вызова [`mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311):**
 
   ```lm2
-  ui\microui\mu_mouse_over(ctx := input_ctx; rect := input_rect)
+  ui\microui\mu_mouse_over(input_ctx input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1904,10 +1984,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Копирует один символ ASCII во внутренний текстовый buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L6307):**
 
   ```lm2
-  ui\nuklear\nk_input_char(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_char(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1920,10 +2000,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Отражает состояние определенного ключа в Nuklear
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4009):**
 
   ```lm2
-  ui\nuklear\nk_input_key(arg1 := input_arg1; arg2 := input_arg2; down := input_down)
+  ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1936,10 +2016,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Отражает текущую позицию мыши в Nuklear
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L6535):**
 
   ```lm2
-  ui\nuklear\nk_input_motion(arg1 := input_arg1; x := input_x; y := input_y)
+  ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1970,6 +2050,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2584):**
+
+  ```lm2
+  ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:4974](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4974) · [node_editor.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c75069b08a92e28c).
@@ -1978,10 +2066,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Преобразует руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6253):**
 
   ```lm2
-  ui\nuklear\nk_input_unicode(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2001,10 +2089,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2476)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2476):**
 
   ```lm2
-  ui\nuklear\nk_input_has_mouse_click(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2015,10 +2103,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_down(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_is_key_down(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2029,10 +2117,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_pressed(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2043,10 +2131,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 - [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_released(arg1 := input_arg1; arg2 := input_arg2)
+  ui\nuklear\nk_input_is_key_released(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2077,16 +2165,24 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2482):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:4975](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4975) · [node_editor.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_74362c17943e7200).
 
 - [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277)
 
-  **Форма вызова:**
+  **Форма вызова [`nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_moved(arg1 := input_arg1)
+  ui\nuklear\nk_input_is_mouse_moved(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2117,6 +2213,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
+  **Форма вызова [`nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2488):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [nuklear.h:4976](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4976) · [overview.c:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_68c2fd4c63cab2fa).
@@ -2142,6 +2246,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
+
+  **Форма вызова [`nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2494):**
+
+  ```lm2
+  ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [nuklear.h:4977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4977) · [node_editor.c:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L259)
 
@@ -2170,10 +2282,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Создайте и запустите диалог файла с указанными свойствами.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L9224):**
 
   ```lm2
-  ui\sdl\ShowFileDialogWithProperties(type := input_type; callback := input_callback; userdata := input_userdata; props := input_props)
+  ui\sdl\ShowFileDialogWithProperties(input_type input_callback input_userdata input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2188,10 +2300,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9257):**
 
   ```lm2
-  ui\sdl\ShowMessageBox(messageboxdata := input_messageboxdata; buttonid := input_buttonid)
+  ui\sdl\ShowMessageBox(input_messageboxdata input_buttonid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2204,10 +2316,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Отображает диалоговое окно, позволяющее пользователю выбрать файл в своей файловой системе.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9207):**
 
   ```lm2
-  ui\sdl\ShowOpenFileDialog(callback := input_callback; userdata := input_userdata; window := input_window; filters := input_filters; nfilters := input_nfilters; default_location := input_default_location; allow_many := input_allow_many)
+  ui\sdl\ShowOpenFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location input_allow_many)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2220,10 +2332,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Отображает диалоговое окно, позволяющее пользователю выбрать папку в своей файловой системе.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L9153):**
 
   ```lm2
-  ui\sdl\ShowOpenFolderDialog(callback := input_callback; userdata := input_userdata; window := input_window; default_location := input_default_location; allow_many := input_allow_many)
+  ui\sdl\ShowOpenFolderDialog(input_callback input_userdata input_window input_default_location input_allow_many)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2236,10 +2348,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Отображает диалоговое окно, позволяющее пользователю выбрать новый или существующий файл в своей файловой системе.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9178):**
 
   ```lm2
-  ui\sdl\ShowSaveFileDialog(callback := input_callback; userdata := input_userdata; window := input_window; filters := input_filters; nfilters := input_nfilters; default_location := input_default_location)
+  ui\sdl\ShowSaveFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2254,10 +2366,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9242):**
 
   ```lm2
-  ui\sdl\ShowSimpleMessageBox(flags := input_flags; title := input_title; message := input_message; window := input_window)
+  ui\sdl\ShowSimpleMessageBox(input_flags input_title input_message input_window)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2290,6 +2402,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
+  **Форма вызова [`tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L12145):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_beep()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [tinyfiledialogs.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L120) · [tinyfiledialogs.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_b0dfe54c34813926).
@@ -2317,6 +2437,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
+
+  **Форма вызова [`tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L12044):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L175) · [tinyfiledialogs.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L177)
 
@@ -2346,6 +2474,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
+  **Форма вызова [`tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L12133):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L239) · [tinyfiledialogs.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_21a08e64e3f97f8b).
@@ -2373,6 +2509,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
+
+  **Форма вызова [`tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L11880):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L146) · [tinyfiledialogs.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L148)
 
@@ -2402,35 +2546,43 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
+  **Форма вызова [`tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L11940):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinyfiledialogs.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L207) · [tinyfiledialogs.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L208)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_4353dd9aa618a7a4).
 
 - [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845)
 
-  **Форма вызова:**
+  **Форма вызова [`tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_mbcsTo16(aMbcsString := input_aMbcsString)
+  ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L81)
+  Источник: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L81) · [tinyfiledialogs.c:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_20fbeff760ac15fe).
 
 - [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854)
 
-  **Форма вызова:**
+  **Форма вызова [`tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_mbcsTo8(aMbcsString := input_aMbcsString)
+  ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L82)
+  Источник: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L82) · [tinyfiledialogs.c:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_2c675eb71d39ace1).
 
@@ -2457,6 +2609,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
+
+  **Форма вызова [`tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L12006):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L138) · [tinyfiledialogs.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L140)
 
@@ -2486,6 +2646,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
+  **Форма вызова [`tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L12076):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L198) · [tinyfiledialogs.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_f5ec86f33f5034dc).
@@ -2513,6 +2681,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
+
+  **Форма вызова [`tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L11894):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134) · [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134)
 
@@ -2542,6 +2718,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
+  **Форма вызова [`tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L11954):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L192) · [tinyfiledialogs.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_d760b37f9c1e3d0a).
@@ -2569,6 +2753,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
+
+  **Форма вызова [`tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L12027):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L160) · [tinyfiledialogs.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L162)
 
@@ -2598,6 +2790,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
+  **Форма вызова [`tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12116):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L222) · [tinyfiledialogs.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_333133fe17df35b0).
@@ -2625,6 +2825,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
+
+  **Форма вызова [`tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11987):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L152) · [tinyfiledialogs.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L154)
 
@@ -2654,6 +2862,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
+  **Форма вызова [`tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12095):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L213) · [tinyfiledialogs.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L214)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_29af67c2bc7f1e25).
@@ -2681,6 +2897,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
+
+  **Форма вызова [`tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L11866):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L170) · [tinyfiledialogs.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L172)
 
@@ -2710,35 +2934,43 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
+  **Форма вызова [`tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L11926):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L233) · [tinyfiledialogs.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L234)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_36a58701e7a7ff56).
 
 - [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963)
 
-  **Форма вызова:**
+  **Форма вызова [`tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf16to8(aUtf16string := input_aUtf16string)
+  ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L84)
+  Источник: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L84) · [tinyfiledialogs.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_9747372ede1a9e45).
 
 - [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968)
 
-  **Форма вызова:**
+  **Форма вызова [`tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf16toMbcs(aUtf16string := input_aUtf16string)
+  ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L80)
+  Источник: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L80) · [tinyfiledialogs.c:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_fc4e34a691923208).
 
@@ -2764,6 +2996,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
+  **Форма вызова [`tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L11903):**
+
+  ```lm2
+  ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L83) · [hello.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_a20e1a759424b96a).
@@ -2772,10 +3012,10 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Вот несколько function, которые помогут вам конвертировать UTF-16 UTF-8 MBSC
 
-  **Форма вызова:**
+  **Форма вызова [`tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11913):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf8toMbcs(aUtf8string := input_aUtf8string)
+  ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2794,10 +3034,10 @@ ACharVariableName или aIntVariableName — имя глобального ст
 
   ********** Функции 3 для C# (вам это не нужно в C или C++):
 
-  **Форма вызова:**
+  **Форма вызова [`tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L11826):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName := input_aCharVariableName)
+  ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2810,10 +3050,10 @@ ACharVariableName или aIntVariableName — имя глобального ст
 
   возвращает -1 при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L11836):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_getGlobalInt(aIntVariableName := input_aIntVariableName)
+  ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2835,7 +3075,7 @@ Examples:
         c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: aIntVariableName
         return: int
         run:
-            return: ui\tinyfd_getGlobalInt(aIntVariableName := aIntVariableName)
+            return: ui\tinyfd_getGlobalInt(aIntVariableName)
 ```
 
 Нативные входы этого примера:
@@ -2860,10 +3100,10 @@ AIntVariableName — имя глобального целочисленного 
 
   возвращает -1 при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L12057):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName := input_aIntVariableName; aValue := input_aValue)
+  ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2890,7 +3130,7 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9433):**
 
   ```lm2
   ui\sdl\ClearClipboardData()
@@ -2908,10 +3148,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** извлеченный buffer данных или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9272):**
 
   ```lm2
-  ui\sdl\GetClipboardData(mime_type := input_mime_type; size := input_size)
+  ui\sdl\GetClipboardData(input_mime_type input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2926,10 +3166,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** array string с нулевым завершением type mime или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L9650):**
 
   ```lm2
-  ui\sdl\GetClipboardMimeTypes(num_mime_types := input_num_mime_types)
+  ui\sdl\GetClipboardMimeTypes(input_num_mime_types)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2944,7 +3184,7 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** текст буфера обмена в случае успеха или пустая string в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9481):**
 
   ```lm2
   ui\sdl\GetClipboardText()
@@ -2962,7 +3202,7 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** основной текст выбора в случае успеха или пустая string в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9489):**
 
   ```lm2
   ui\sdl\GetPrimarySelectionText()
@@ -2980,10 +3220,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** true, если в буфере обмена существуют данные для указанного type mime, и false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9069):**
 
   ```lm2
-  ui\sdl\HasClipboardData(mime_type := input_mime_type)
+  ui\sdl\HasClipboardData(input_mime_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2998,7 +3238,7 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** true, если в буфере обмена есть текст, или false, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9440):**
 
   ```lm2
   ui\sdl\HasClipboardText()
@@ -3016,7 +3256,7 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** true, если основной выбор содержит текст, или false, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9447):**
 
   ```lm2
   ui\sdl\HasPrimarySelectionText()
@@ -3034,10 +3274,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9131):**
 
   ```lm2
-  ui\sdl\SetClipboardData(callback := input_callback; cleanup := input_cleanup; userdata := input_userdata; mime_types := input_mime_types; num_mime_types := input_num_mime_types)
+  ui\sdl\SetClipboardData(input_callback input_cleanup input_userdata input_mime_types input_num_mime_types)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3052,10 +3292,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9080):**
 
   ```lm2
-  ui\sdl\SetClipboardText(text := input_text)
+  ui\sdl\SetClipboardText(input_text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3070,10 +3310,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9087):**
 
   ```lm2
-  ui\sdl\SetPrimarySelectionText(text := input_text)
+  ui\sdl\SetPrimarySelectionText(input_text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3100,10 +3340,10 @@ AIntVariableName — имя глобального целочисленного 
 
   Имитировать щелчок по входу в лоток.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9595):**
 
   ```lm2
-  ui\sdl\ClickTrayEntry(entry := input_entry)
+  ui\sdl\ClickTrayEntry(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3118,10 +3358,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** вновь созданная запись или NULL, если pos выходит за пределы.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L9373):**
 
   ```lm2
-  ui\sdl\InsertTrayEntryAt(menu := input_menu; pos := input_pos; label := input_label; flags := input_flags)
+  ui\sdl\InsertTrayEntryAt(input_menu input_pos input_label input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3134,10 +3374,10 @@ AIntVariableName — имя глобального целочисленного 
 
   Удаляет запись в лотке.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9601):**
 
   ```lm2
-  ui\sdl\RemoveTrayEntry(entry := input_entry)
+  ui\sdl\RemoveTrayEntry(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3150,7 +3390,7 @@ AIntVariableName — имя глобального целочисленного 
 
   Обновите лотки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L9503):**
 
   ```lm2
   ui\sdl\UpdateTrays()
@@ -3177,10 +3417,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** Недавно созданный значок на панели задач.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L9305):**
 
   ```lm2
-  ui\sdl\CreateTray(icon := input_icon; tooltip := input_tooltip)
+  ui\sdl\CreateTray(input_icon input_tooltip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3195,10 +3435,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** вновь созданное меню.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9515):**
 
   ```lm2
-  ui\sdl\CreateTrayMenu(tray := input_tray)
+  ui\sdl\CreateTrayMenu(input_tray)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3213,10 +3453,10 @@ AIntVariableName — имя глобального целочисленного 
 
   **Результат:** вновь созданное меню.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9572):**
 
   ```lm2
-  ui\sdl\CreateTraySubmenu(entry := input_entry)
+  ui\sdl\CreateTraySubmenu(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3235,10 +3475,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   Уничтожает object лотка.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L9531):**
 
   ```lm2
-  ui\sdl\DestroyTray(tray := input_tray)
+  ui\sdl\DestroyTray(input_tray)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3262,10 +3502,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** список записей в данном меню, завершающийся NULL. pointer становится недействительным при вызове любой function, которая вставляет или удаляет записи в меню.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L9388):**
 
   ```lm2
-  ui\sdl\GetTrayEntries(menu := input_menu; count := input_count)
+  ui\sdl\GetTrayEntries(input_menu input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3280,10 +3520,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** true, если запись проверена; ложь в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9543):**
 
   ```lm2
-  ui\sdl\GetTrayEntryChecked(entry := input_entry)
+  ui\sdl\GetTrayEntryChecked(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3298,10 +3538,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** true, если запись включена; ложь в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9550):**
 
   ```lm2
-  ui\sdl\GetTrayEntryEnabled(entry := input_entry)
+  ui\sdl\GetTrayEntryEnabled(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3316,10 +3556,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** метка записи в UTF-8 encoding.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9561):**
 
   ```lm2
-  ui\sdl\GetTrayEntryLabel(entry := input_entry)
+  ui\sdl\GetTrayEntryLabel(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3334,10 +3574,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** родительское меню.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L9579):**
 
   ```lm2
-  ui\sdl\GetTrayEntryParent(entry := input_entry)
+  ui\sdl\GetTrayEntryParent(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3352,10 +3592,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** вновь созданное меню.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9522):**
 
   ```lm2
-  ui\sdl\GetTrayMenu(tray := input_tray)
+  ui\sdl\GetTrayMenu(input_tray)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3370,10 +3610,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** родительская запись или NULL, если это меню не является подменю.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L9624):**
 
   ```lm2
-  ui\sdl\GetTrayMenuParentEntry(menu := input_menu)
+  ui\sdl\GetTrayMenuParentEntry(input_menu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3388,10 +3628,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** родительский лоток или NULL, если это меню является подменю.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L9613):**
 
   ```lm2
-  ui\sdl\GetTrayMenuParentTray(menu := input_menu)
+  ui\sdl\GetTrayMenuParentTray(input_menu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3406,10 +3646,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   **Результат:** вновь созданное меню.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9586):**
 
   ```lm2
-  ui\sdl\GetTraySubmenu(entry := input_entry)
+  ui\sdl\GetTraySubmenu(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3432,10 +3672,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   Устанавливает callback, который будет вызываться при выборе записи.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L9319):**
 
   ```lm2
-  ui\sdl\SetTrayEntryCallback(entry := input_entry; callback := input_callback; userdata := input_userdata)
+  ui\sdl\SetTrayEntryCallback(input_entry input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3448,10 +3688,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   Устанавливает, проверяется ли запись.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9331):**
 
   ```lm2
-  ui\sdl\SetTrayEntryChecked(entry := input_entry; checked := input_checked)
+  ui\sdl\SetTrayEntryChecked(input_entry input_checked)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3464,10 +3704,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   Устанавливает, включена ли запись.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9342):**
 
   ```lm2
-  ui\sdl\SetTrayEntryEnabled(entry := input_entry; enabled := input_enabled)
+  ui\sdl\SetTrayEntryEnabled(input_entry input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3480,10 +3720,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   Устанавливает метку записи.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9354):**
 
   ```lm2
-  ui\sdl\SetTrayEntryLabel(entry := input_entry; label := input_label)
+  ui\sdl\SetTrayEntryLabel(input_entry input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3496,10 +3736,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   Обновляет значок значка на панели задач.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L9412):**
 
   ```lm2
-  ui\sdl\SetTrayIcon(tray := input_tray; icon := input_icon)
+  ui\sdl\SetTrayIcon(input_tray input_icon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3512,10 +3752,10 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   Обновляет подсказку значка на панели задач.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L9400):**
 
   ```lm2
-  ui\sdl\SetTrayTooltip(tray := input_tray; tooltip := input_tooltip)
+  ui\sdl\SetTrayTooltip(input_tray input_tooltip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

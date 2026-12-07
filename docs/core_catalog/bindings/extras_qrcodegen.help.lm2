@@ -43,7 +43,7 @@ C99Help_extras_qrcodegen:
             c.lmx_extras_qrcodegen_readonly_char_e2ed270516: text
             return: c.bool
             run:
-                return: image\code\qrcodegen_isNumeric(text := text)
+                return: image\code\qrcodegen_isNumeric(text)
     ---
     Tests:
         []char: file "extras_qrcodegen.help.lm2"
@@ -57,7 +57,7 @@ C99Help_extras_qrcodegen:
             return: int
             check:
                 c.lmx_extras_qrcodegen_readonly_char_e2ed270516: input00_00 text
-                c.bool: actual00 C99Help_extras_qrcodegen\Examples\usage\run(text := input00_00)
+                c.bool: actual00 C99Help_extras_qrcodegen\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1

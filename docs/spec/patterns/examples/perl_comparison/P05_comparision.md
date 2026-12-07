@@ -76,8 +76,8 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@any\throws) copy(@all\throws)
-        int: negative any(items; partial(@Below\test; (0)))
-        return: (negative; all(items; partial(@Below\test; (10))))
+        int: negative any(items, partial(@Below\test, (0)))
+        return: (negative; all(items, partial(@Below\test, (10))))
 ```
 
 [Полный исходник](source/lmx/P05.lm3). 259 непробельных символов; 13 непустых строк. Все объявления и Throws включены.

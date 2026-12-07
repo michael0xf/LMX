@@ -10,7 +10,7 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63547) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
 
 <a id="purpose-types"></a>
 ## Types and compound values
@@ -26,16 +26,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypeid`, `typeidp` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `fieldid`, `sizep`, `nfieldsp`, `field_typeid`, `field_typeidp`, `offset`, `offsetp`, `dim_sizes` | Compound size, member index/type, byte offset and array-member shape. Def/insert receives this description; inq returns it through the corresponding result locations. |
 
-- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71119)
+- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71123)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71123):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_compound(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,16 +44,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c0529f17f8dc8680).
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65471)
+- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65475)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65475):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8)
+  document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,16 +62,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3ec35f1c12418fed).
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65286)
+- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65290)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65290):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,12 +80,12 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ea5393407a92a016).
 
-- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65241)
+- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65245)
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65245):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,16 +94,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_09aedf363e5a516b).
 
-- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65158)
+- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65162)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65162):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_compound(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,7 +112,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f5fa5bd082cc381).
 
-- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71151)
+- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71155)
 
   Create a compound type.
 
@@ -152,11 +152,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L71155):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L14) · [netcdf.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L730)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fb1b34b00856f485).
 
-- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65801)
+- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65805)
 
   Get the name, size, and number of fields in a compound type.
 
@@ -166,10 +174,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L65805):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound(ncid := input_ncid; xtype := input_xtype; name := input_name; sizep := input_sizep; nfieldsp := input_nfieldsp)
+  document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,7 +186,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_02bd18884575dc28).
 
-- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65497)
+- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65501)
 
   Given the xtype and the fieldid, get all info about it.
 
@@ -188,10 +196,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L65501):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_field(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; name := input_name; offsetp := input_offsetp; field_typeidp := input_field_typeidp; ndimsp := input_ndimsp; dim_sizesp := input_dim_sizesp)
+  document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -200,7 +208,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2c0a321b6a32f2cb).
 
-- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65517)
+- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65521)
 
   Given the xtype and the fieldid, get the sizes of dimensions for that field. User must have allocated storage for the dim_sizes.
 
@@ -210,10 +218,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L65521):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; dim_sizes := input_dim_sizes)
+  document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,7 +230,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dbb5c725bbf61d55).
 
-- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65304)
+- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65308)
 
   Given the xtype and the name, get the fieldid.
 
@@ -232,10 +240,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L65308):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldindex(ncid := input_ncid; xtype := input_xtype; name := input_name; fieldidp := input_fieldidp)
+  document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,7 +252,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1932aab50827f7b0).
 
-- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65405)
+- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65409)
 
   Given the typeid and the fieldid, get the name.
 
@@ -254,10 +262,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L65409):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldname(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; name := input_name)
+  document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,7 +274,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_284a4a419836baf3).
 
-- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65535)
+- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65539)
 
   Given the xtype and the fieldid, get the number of dimensions for that field (scalars are 0).
 
@@ -276,10 +284,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L65539):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldndims(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; ndimsp := input_ndimsp)
+  document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,7 +296,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5dd4fa198932f6e2).
 
-- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65554)
+- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65558)
 
   Given the xtype and fieldid, get the offset.
 
@@ -298,10 +306,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L65558):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldoffset(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; offsetp := input_offsetp)
+  document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,7 +318,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_84f872b9aab055e9).
 
-- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65386)
+- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65390)
 
   Given the xtype and the fieldid, get the type of that field.
 
@@ -320,10 +328,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L65390):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldtype(ncid := input_ncid; xtype := input_xtype; fieldid := input_fieldid; field_typeidp := input_field_typeidp)
+  document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,7 +340,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_93b2711016c43f97).
 
-- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65618)
+- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65622)
 
   Get the name of a compound type.
 
@@ -342,10 +350,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L65622):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_name(ncid := input_ncid; xtype := input_xtype; name := input_name)
+  document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,7 +362,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8d039cb798dfd153).
 
-- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65818)
+- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65822)
 
   Get the number of fields in this compound type.
 
@@ -364,10 +372,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L65822):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_nfields(ncid := input_ncid; xtype := input_xtype; nfieldsp := input_nfieldsp)
+  document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -376,7 +384,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_450c277f1ebd0c3f).
 
-- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65834)
+- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65838)
 
   Get the size of a compound type.
 
@@ -386,10 +394,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L65838):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_size(ncid := input_ncid; xtype := input_xtype; sizep := input_sizep)
+  document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -398,7 +406,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0ca9c5eb5fd63b37).
 
-- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65268)
+- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65272)
 
   Insert a named array into a compound type.
 
@@ -414,10 +422,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape:**
+  **Call shape [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L65272):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_array_compound(ncid := input_ncid; xtype := input_xtype; name := input_name; offset := input_offset; field_typeid := input_field_typeid; ndims := input_ndims; dim_sizes := input_dim_sizes)
+  document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,7 +434,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ddb5678aa282b3be).
 
-- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65180)
+- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65184)
 
   Insert a named field into a compound type.
 
@@ -441,10 +449,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape:**
+  **Call shape [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L65184):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_compound(ncid := input_ncid; xtype := input_xtype; name := input_name; offset := input_offset; field_typeid := input_field_typeid)
+  document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,12 +461,12 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b55ba291b249d9c0).
 
-- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71566)
+- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71570)
 
-  **Call shape:**
+  **Call shape [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L71570):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_abort_compound(tag := input_tag)
+  document\netcdf\netcdf\ncaux_abort_compound(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,14 +475,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f018a55c4a7a61b).
 
-- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64837)
+- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64841)
 
   This code is a variant of the H5detect.c code from HDF5. Author: D. Heimbigner 10/7/2008
 
-  **Call shape:**
+  **Call shape [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L64841):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_begin_compound(ncid := input_ncid; name := input_name; alignmode := input_alignmode; tag := input_tag)
+  document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,12 +491,12 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f1f0a9d2b089e33).
 
-- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71256)
+- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71260)
 
-  **Call shape:**
+  **Call shape [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L71260):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_end_compound(tag := input_tag; xtypeid := input_xtypeid)
+  document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,16 +514,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `typeidp`, `base_typeid`, `base_nc_typep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `value`, `base_typeid`, `base_nc_typep`, `base_sizep`, `num_membersp`, `identifier`, `idx` | An enum’s base integer type, member name/value or index. Queries separately return base-type size and member count. |
 
-- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65117)
+- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65121)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65121):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_enum(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -524,16 +532,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e38cdd833fbfd494).
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65081)
+- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65085)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65085):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -542,16 +550,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_297595b3a5ff39cf).
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65425)
+- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65429)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65429):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -560,16 +568,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b856df72b2e345ec).
 
-- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65198)
+- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65202)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65202):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_enum(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -578,7 +586,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_904759afdb0b14f5).
 
-- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65138)
+- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65142)
 
   Create an enum type. Provide a base type and a name. At the moment only ints are accepted as base types.
 
@@ -593,10 +601,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape:**
+  **Call shape [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L65142):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_enum(ncid := input_ncid; base_typeid := input_base_typeid; name := input_name; typeidp := input_typeidp)
+  document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -605,7 +613,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7fb5e3d705f4c8e8).
 
-- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65642)
+- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65646)
 
   Get information about an enum type: its name, base type and the number of members defined.
 
@@ -615,10 +623,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L65646):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum(ncid := input_ncid; xtype := input_xtype; name := input_name; base_nc_typep := input_base_nc_typep; base_sizep := input_base_sizep; num_membersp := input_num_membersp)
+  document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,7 +635,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a7eb2eaed65a7fdd).
 
-- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65099)
+- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65103)
 
   If value is zero and there is no matching ident, then return _UNDEFINED
 
@@ -637,10 +645,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L65103):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum_ident(ncid := input_ncid; xtype := input_xtype; value := input_value; identifier := input_identifier)
+  document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,7 +657,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cfa299fabc452bd3).
 
-- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65445)
+- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65449)
 
   Get information about an enum member: a name and value. Name size will be <= NC_MAX_NAME.
 
@@ -659,10 +667,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L65449):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum_member(ncid := input_ncid; xtype := input_xtype; idx := input_idx; name := input_name; value := input_value)
+  document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -671,7 +679,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_49a95f21947059f5).
 
-- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65219)
+- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65223)
 
   Insert a named value into an enum type. The value must fit within the size of the enum type, the name size must be <= NC_MAX_NAME.
 
@@ -686,10 +694,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape:**
+  **Call shape [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L65223):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_enum(ncid := input_ncid; xtype := input_xtype; name := input_name; value := input_value)
+  document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -707,16 +715,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypep`, `base_typeid`, `base_nc_typep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `size`, `sizep`, `vl`, `vlens`, `nelems`, `datum_sizep` | An opaque datatype size or variable-length values. Vl/vlens supplies one value or an array; nelems is the array’s element count. |
 
-- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71129)
+- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71133)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71133):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_opaque(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -725,16 +733,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cbdfc65f3d5e527c).
 
-- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64784)
+- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64788)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64788):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_vlen(arg1 := input_arg1; arg2 := input_arg2; base_typeid := input_base_typeid; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -743,7 +751,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_52277822afabf028).
 
-- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71171)
+- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71175)
 
   Create an opaque type. Provide a size and a name.
 
@@ -758,10 +766,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape:**
+  **Call shape [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L71175):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_opaque(ncid := input_ncid; size := input_size; name := input_name; xtypep := input_xtypep)
+  document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,7 +778,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_69e2a39e28bf605e).
 
-- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64805)
+- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64809)
 
   Create a variable length type.
 
@@ -785,10 +793,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape:**
+  **Call shape [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L64809):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_vlen(ncid := input_ncid; name := input_name; base_typeid := input_base_typeid; xtypep := input_xtypep)
+  document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,16 +805,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ed142449a1d2aa02).
 
-- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71658)
+- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71662)
 
   This function is a special case of "nc_free_vlens" where nelem == 1
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L71662):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_vlen(vl := input_vl)
+  document\netcdf\netcdf\nc_free_vlen(input_vl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -815,16 +823,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_74a7071b00924fa1).
 
-- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71433)
+- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71437)
 
   When you read an array of VLEN typed instances, the library will allocate the storage space for the data in each VLEN in the array (but not the array itself). That VLEN data must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the VLEN instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L71437):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_vlens(nelems := input_nelems; vlens := input_vlens)
+  document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,7 +841,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8a7bd71771cf02ac).
 
-- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65686)
+- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65690)
 
   Get information about an opaque type.
 
@@ -843,10 +851,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L65690):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_opaque(ncid := input_ncid; xtype := input_xtype; name := input_name; sizep := input_sizep)
+  document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -855,7 +863,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_523bfb96cafe9a3d).
 
-- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65708)
+- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65712)
 
   Find out about a vlen.
 
@@ -865,10 +873,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L65712):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vlen(ncid := input_ncid; xtype := input_xtype; name := input_name; datum_sizep := input_datum_sizep; base_nc_typep := input_base_nc_typep)
+  document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -885,16 +893,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypeid` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `memory`, `count`, `nelems`, `copy`, `copyp`, `data` | An array and element count for deep copying/reclamation. Copyp receives a new buffer; the datatype identifies nested strings and variable-length values. |
 
-- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65325)
+- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65329)
 
   Copy vector of arbitrary type instances. This recursively walks the top-level instances to copy any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape:**
+  **Call shape [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L65329):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_data(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; count := input_count; copy := input_copy)
+  document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -903,14 +911,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_478c57de784adbac).
 
-- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65344)
+- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65348)
 
   **Result:** error code
 
-  **Call shape:**
+  **Call shape [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L65348):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_data_all(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; count := input_count; copyp := input_copyp)
+  document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,16 +927,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_80febe0712c8e96a).
 
-- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71471)
+- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71475)
 
   When you read an array of string typed instances, the library will allocate the storage space for the strings in the array (but not the array itself). The strings must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the string instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L71475):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_string(nelems := input_nelems; data := input_data)
+  document\netcdf\netcdf\nc_free_string(input_nelems input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,16 +945,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_955e3e5d165f1f62).
 
-- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65574)
+- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65578)
 
   Reclaim an array of instances of an arbitrary type. This function is intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This function recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape:**
+  **Call shape [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L65578):**
 
   ```lm2
-  document\netcdf\netcdf\nc_reclaim_data(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; nelems := input_nelems)
+  document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -955,14 +963,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bfa47070e49547bd).
 
-- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65583)
+- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65587)
 
   **Result:** error code
 
-  **Call shape:**
+  **Call shape [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L65587):**
 
   ```lm2
-  document\netcdf\netcdf\nc_reclaim_data_all(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; nelems := input_nelems)
+  document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,7 +981,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
 - [`document\netcdf\ncaux_copy_data`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecfbcbfadedf9650)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `ncaux_copy_data`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [netcdf_aux.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L51)
 
@@ -981,22 +989,22 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
 - [`document\netcdf\ncaux_copy_data_all`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `ncaux_copy_data_all`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [netcdf_aux.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8).
 
-- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69759)
+- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69763)
 
   Reclaim a vector of instances of arbitrary type. Intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape:**
+  **Call shape [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L69763):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_reclaim_data(ncid := input_ncid; xtype := input_xtype; memory := input_memory; count := input_count)
+  document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1005,16 +1013,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a0bd1a559e17595b).
 
-- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69769)
+- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69773)
 
   This function is just a wrapper around nc_reclaim_data_all.
 
   **Result:** error code
 
-  **Call shape:**
+  **Call shape [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L69773):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_reclaim_data_all(ncid := input_ncid; xtype := input_xtype; memory := input_memory; count := input_count)
+  document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,16 +1040,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `typeidp`, `base_nc_typep`, `datatype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `size`, `nfieldsp`, `classp`, `ntypes`, `typeids`, `basetypep`, `alignp`, `datatype` | Outputs for size, class, base type and alignment; typeids/ntypes returns the user-defined type list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64853)
+- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64857)
 
   Get the id of a type from the name.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64857):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_typeid(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1050,16 +1058,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5c41036cbd5a3589).
 
-- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70822)
+- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70826)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70826):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_typeids(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1068,16 +1076,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_70f063beb029a845).
 
-- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65732)
+- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65736)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65736):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_user_type(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1086,7 +1094,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_014567aa24d74df8).
 
-- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65668)
+- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65672)
 
   Get the name and size of a type.
 
@@ -1134,11 +1142,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L65672):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1692) · [netcdf.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6c2680747e67b709).
 
-- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64869)
+- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64873)
 
   Get the id of a type from the name, which might be a fully qualified name
 
@@ -1148,10 +1164,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L64873):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_typeid(ncid := input_ncid; name := input_name; typeidp := input_typeidp)
+  document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,17 +1176,17 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e24ec1da8e63afe6).
 
-- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70862)
+- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70866)
 
   Find all user-defined types for a location. This finds all user-defined types in a group.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape:**
+  **Call shape [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L70866):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_typeids(ncid := input_ncid; ntypes := input_ntypes; typeids := input_typeids)
+  document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,7 +1195,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fa6751c816e4ec04).
 
-- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65780)
+- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65784)
 
   Find out about a user defined type.
 
@@ -1189,10 +1205,10 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape:**
+  **Call shape [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L65784):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_user_type(ncid := input_ncid; xtype := input_xtype; name := input_name; size := input_size; base_nc_typep := input_base_nc_typep; nfieldsp := input_nfieldsp; classp := input_classp)
+  document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,12 +1217,12 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_14dea96e40318c1c).
 
-- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65753)
+- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65757)
 
-  **Call shape:**
+  **Call shape [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L65757):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_inq_any_type(ncid := input_ncid; typeid := input_typeid; name := input_name; size := input_size; basetypep := input_basetypep; nfieldsp := input_nfieldsp; classp := input_classp)
+  document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1215,14 +1231,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9c44967fa4688704).
 
-- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70363)
+- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70367)
 
   Takes any type
 
-  **Call shape:**
+  **Call shape [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L70367):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_type_alignment(xtype := input_xtype; ncid := input_ncid; alignp := input_alignp)
+  document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,16 +1247,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fc506059e074e545).
 
-- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63623)
+- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63627)
 
   This v2 function is used in the nc_test program.
 
   **Result:** Length of the type in bytes, or -1 if type not found.
 
-  **Call shape:**
+  **Call shape [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L63627):**
 
   ```lm2
-  document\netcdf\netcdf\nctypelen(datatype := input_datatype)
+  document\netcdf\netcdf\nctypelen(input_datatype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

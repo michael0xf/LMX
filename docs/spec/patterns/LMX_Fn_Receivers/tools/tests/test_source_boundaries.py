@@ -58,7 +58,7 @@ class SourceBoundaryChecks(unittest.TestCase):
     def test_return_after_else_is_accepted_without_inserted_cut(self):
         self.assertAccepted(
             "Probe:\n    read:\n"
-            "        @size_t: place reserve_query\\find(arena; item)\n"
+            '        @size_t: place reserve_query\\find(arena item)\n'
             "        if: place = 0\n            \\result := item.length\n"
             "        else:\n            \\result := \\place\n"
             "        return: 0\n"

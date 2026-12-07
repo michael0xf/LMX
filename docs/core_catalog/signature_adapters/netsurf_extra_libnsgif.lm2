@@ -9,7 +9,7 @@ C99CallbackAdapters_netsurf_extra_libnsgif:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\create; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_6a30ad87112e7a0c; sourceId := "capi_6a30ad87112e7a0c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\create, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_6a30ad87112e7a0c, sourceId := "capi_6a30ad87112e7a0c", context := context, owner := owner, lifetime := lifetime)
         ---
         destroy:
             @C99Signatures_netsurf_extra_libnsgif\Callbacks\destroy: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_netsurf_extra_libnsgif:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\destroy; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_222e729db6e5790e; sourceId := "capi_222e729db6e5790e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\destroy, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_222e729db6e5790e, sourceId := "capi_222e729db6e5790e", context := context, owner := owner, lifetime := lifetime)
         ---
         get_buffer:
             @C99Signatures_netsurf_extra_libnsgif\Callbacks\get_buffer: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_netsurf_extra_libnsgif:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\get_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_f934d1f6ee022445; sourceId := "capi_f934d1f6ee022445"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\get_buffer, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_f934d1f6ee022445, sourceId := "capi_f934d1f6ee022445", context := context, owner := owner, lifetime := lifetime)
         ---
         get_rowspan:
             @C99Signatures_netsurf_extra_libnsgif\Callbacks\get_rowspan: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_netsurf_extra_libnsgif:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\get_rowspan; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_897835463f98be7e; sourceId := "capi_897835463f98be7e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\get_rowspan, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_897835463f98be7e, sourceId := "capi_897835463f98be7e", context := context, owner := owner, lifetime := lifetime)
         ---
         modified:
             @C99Signatures_netsurf_extra_libnsgif\Callbacks\modified: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_netsurf_extra_libnsgif:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\modified; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_b96b0bb7c5f9b81f; sourceId := "capi_b96b0bb7c5f9b81f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\modified, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_b96b0bb7c5f9b81f, sourceId := "capi_b96b0bb7c5f9b81f", context := context, owner := owner, lifetime := lifetime)
         ---
         set_opaque:
             @C99Signatures_netsurf_extra_libnsgif\Callbacks\set_opaque: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_netsurf_extra_libnsgif:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\set_opaque; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_eeaa9edc98190ce9; sourceId := "capi_eeaa9edc98190ce9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\set_opaque, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_eeaa9edc98190ce9, sourceId := "capi_eeaa9edc98190ce9", context := context, owner := owner, lifetime := lifetime)
         ---
         test_opaque:
             @C99Signatures_netsurf_extra_libnsgif\Callbacks\test_opaque: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_netsurf_extra_libnsgif:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\test_opaque; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_4314bad76696c290; sourceId := "capi_4314bad76696c290"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_netsurf_extra_libnsgif\Callbacks\test_opaque, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_netsurf_extra_libnsgif\capi_4314bad76696c290, sourceId := "capi_4314bad76696c290", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_netsurf_extra_libnsgif:
     Callbacks:

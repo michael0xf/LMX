@@ -17,5 +17,5 @@ Example:
     return: @
     run:
         throws: copy(@sort\throws) copy(@take\throws) copy(@map\throws) copy(@sum\throws)
-        @: selected take(sort(items; @Order\compare); limit)
-        return: (selected; \sum(map(selected; @Width\get)))
+        @: selected take(sort(items, @Order\compare), limit)
+        return: (selected; \sum(map(selected, @Width\get)))

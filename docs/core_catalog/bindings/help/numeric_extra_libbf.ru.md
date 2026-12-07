@@ -4,17 +4,19 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_d2d973366e726240"></a>
 ## `bf_acos`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_acos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -22,10 +24,10 @@ int bf_acos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_acos`](../number.lm2#L15200):**
 
 ```lm2
-number\real\libbf\acos(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\acos(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -40,13 +42,13 @@ number\real\libbf\acos(r := input_r; a := input_a; prec := input_prec; flags := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_add ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
@@ -54,10 +56,10 @@ int bf_add ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_add`](../number.lm2#L15282):**
 
 ```lm2
-number\real\libbf\add(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+number\real\libbf\add(input_r input_a input_b input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -72,13 +74,13 @@ number\real\libbf\add(r := input_r; a := input_a; b := input_b; prec := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b1` | `int64_t` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b1` | `c.int64_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_add_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
@@ -86,10 +88,10 @@ int bf_add_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_add_si`](../number.lm2#L15362):**
 
 ```lm2
-number\real\libbf\add_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,12 +106,12 @@ number\real\libbf\add_si(r := input_r; a := input_a; b1 := input_b1; prec := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_asin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -117,10 +119,10 @@ int bf_asin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_asin`](../number.lm2#L15208):**
 
 ```lm2
-number\real\libbf\asin(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\asin(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -135,12 +137,12 @@ number\real\libbf\asin(r := input_r; a := input_a; prec := input_prec; flags := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_atan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -148,10 +150,10 @@ int bf_atan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_atan`](../number.lm2#L15216):**
 
 ```lm2
-number\real\libbf\atan(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\atan(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,13 +168,13 @@ number\real\libbf\atan(r := input_r; a := input_a; prec := input_prec; flags := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `y` | `const bf_t *` | Параметр исходного C-объявления. |
-| `x` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `y` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `x` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_atan2 ( bf_t * r , const bf_t * y , const bf_t * x , limb_t prec , bf_flags_t flags )
@@ -180,10 +182,10 @@ int bf_atan2 ( bf_t * r , const bf_t * y , const bf_t * x , limb_t prec , bf_fla
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_atan2`](../number.lm2#L15344):**
 
 ```lm2
-number\real\libbf\atan2(r := input_r; y := input_y; x := input_x; prec := input_prec; flags := input_flags)
+number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -198,14 +200,14 @@ number\real\libbf\atan2(r := input_r; y := input_y; x := input_x; prec := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `bf_t *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `pnext` | `const char * *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `a` | `@c.bf_t` | — |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `radix` | `int` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
@@ -215,10 +217,10 @@ int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , l
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_atof`](../number.lm2#L15427):**
 
 ```lm2
-number\real\libbf\atof(a := input_a; str := input_str; pnext := input_pnext; radix := input_radix; prec := input_prec; flags := input_flags)
+number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -231,15 +233,15 @@ number\real\libbf\atof(a := input_a; str := input_str; pnext := input_pnext; rad
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `pexponent` | `slimb_t *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `pnext` | `const char * *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `pexponent` | `@c.slimb_t` | — |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `radix` | `int` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
@@ -253,10 +255,10 @@ int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_atof2`](../number.lm2#L15560):**
 
 ```lm2
-number\real\libbf\atof2(r := input_r; pexponent := input_pexponent; str := input_str; pnext := input_pnext; radix := input_radix; prec := input_prec; flags := input_flags)
+number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,12 +271,12 @@ number\real\libbf\atof2(r := input_r; pexponent := input_pexponent; str := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `slimb_t` | Параметр исходного C-объявления. |
-| `rnd_mode` | `bf_rnd_t` | Параметр исходного C-объявления. |
-| `k` | `slimb_t` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.slimb_t` | — |
+| `rnd_mode` | `c.bf_rnd_t` | — |
+| `k` | `c.slimb_t` | — |
 
 ```c
 int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k )
@@ -284,10 +286,10 @@ XXX: проверьте случай, когда показатель степе
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_can_round`](../number.lm2#L14680):**
 
 ```lm2
-number\real\libbf\can_round(a := input_a; prec := input_prec; rnd_mode := input_rnd_mode; k := input_k)
+number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,9 +302,9 @@ number\real\libbf\can_round(a := input_a; prec := input_prec; rnd_mode := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
 
 ```c
 void bf_clear_cache ( bf_context_t * s )
@@ -312,10 +314,10 @@ void bf_clear_cache ( bf_context_t * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_clear_cache`](../number.lm2#L16112):**
 
 ```lm2
-number\real\libbf\clear_cache(s := input_s)
+number\real\libbf\clear_cache(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -328,10 +330,10 @@ number\real\libbf\clear_cache(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_cmp ( const bf_t * a , const bf_t * b )
@@ -341,10 +343,10 @@ int bf_cmp ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_cmp`](../number.lm2#L14480):**
 
 ```lm2
-number\real\libbf\cmp(a := input_a; b := input_b)
+number\real\libbf\cmp(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,10 +359,10 @@ number\real\libbf\cmp(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 static inline int bf_cmp_eq ( const bf_t * a , const bf_t * b )
@@ -368,10 +370,10 @@ static inline int bf_cmp_eq ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_cmp_eq`](../number.lm2#L14486):**
 
 ```lm2
-number\real\libbf\cmp_eq(a := input_a; b := input_b)
+number\real\libbf\cmp_eq(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -386,10 +388,10 @@ number\real\libbf\cmp_eq(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_cmp_full ( const bf_t * a , const bf_t * b )
@@ -399,10 +401,10 @@ int bf_cmp_full ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_cmp_full`](../number.lm2#L14493):**
 
 ```lm2
-number\real\libbf\cmp_full(a := input_a; b := input_b)
+number\real\libbf\cmp_full(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -415,10 +417,10 @@ number\real\libbf\cmp_full(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 static inline int bf_cmp_le ( const bf_t * a , const bf_t * b )
@@ -426,10 +428,10 @@ static inline int bf_cmp_le ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_cmp_le`](../number.lm2#L14499):**
 
 ```lm2
-number\real\libbf\cmp_le(a := input_a; b := input_b)
+number\real\libbf\cmp_le(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,10 +446,10 @@ number\real\libbf\cmp_le(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 static inline int bf_cmp_lt ( const bf_t * a , const bf_t * b )
@@ -455,10 +457,10 @@ static inline int bf_cmp_lt ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_cmp_lt`](../number.lm2#L14505):**
 
 ```lm2
-number\real\libbf\cmp_lt(a := input_a; b := input_b)
+number\real\libbf\cmp_lt(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -473,10 +475,10 @@ number\real\libbf\cmp_lt(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_cmpu ( const bf_t * a , const bf_t * b )
@@ -486,10 +488,10 @@ int bf_cmpu ( const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_cmpu`](../number.lm2#L14512):**
 
 ```lm2
-number\real\libbf\cmpu(a := input_a; b := input_b)
+number\real\libbf\cmpu(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -502,11 +504,11 @@ number\real\libbf\cmpu(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `T` | `@c.bf_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
@@ -516,10 +518,10 @@ int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_const_log2`](../number.lm2#L15054):**
 
 ```lm2
-number\real\libbf\const_log2(T := input_T; prec := input_prec; flags := input_flags)
+number\real\libbf\const_log2(input_T input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,11 +534,11 @@ number\real\libbf\const_log2(T := input_T; prec := input_prec; flags := input_fl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `T` | `@c.bf_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_const_pi ( bf_t * T , limb_t prec , bf_flags_t flags )
@@ -544,10 +546,10 @@ int bf_const_pi ( bf_t * T , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_const_pi`](../number.lm2#L15061):**
 
 ```lm2
-number\real\libbf\const_pi(T := input_T; prec := input_prec; flags := input_flags)
+number\real\libbf\const_pi(input_T input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,9 +564,9 @@ number\real\libbf\const_pi(T := input_T; prec := input_prec; flags := input_flag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
 
 ```c
 void bf_context_end ( bf_context_t * s )
@@ -572,10 +574,10 @@ void bf_context_end ( bf_context_t * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_context_end`](../number.lm2#L16117):**
 
 ```lm2
-number\real\libbf\context_end(s := input_s)
+number\real\libbf\context_end(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -590,11 +592,11 @@ number\real\libbf\context_end(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `realloc_func` | `bf_realloc_func_t *` | Параметр исходного C-объявления. |
-| `realloc_opaque` | `void *` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `realloc_func` | `@c.bf_realloc_func_t` | — |
+| `realloc_opaque` | `@` | — |
 
 ```c
 void bf_context_init ( bf_context_t * s , bf_realloc_func_t * realloc_func , void * realloc_opaque )
@@ -602,10 +604,10 @@ void bf_context_init ( bf_context_t * s , bf_realloc_func_t * realloc_func , voi
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_context_init`](../number.lm2#L14921):**
 
 ```lm2
-number\real\libbf\context_init(s := input_s; realloc_func := input_realloc_func; realloc_opaque := input_realloc_opaque)
+number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,12 +622,12 @@ number\real\libbf\context_init(s := input_s; realloc_func := input_realloc_func;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_cos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -633,10 +635,10 @@ int bf_cos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_cos`](../number.lm2#L15224):**
 
 ```lm2
-number\real\libbf\cos(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\cos(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,9 +653,9 @@ number\real\libbf\cos(r := input_r; a := input_a; prec := input_prec; flags := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
 
 ```c
 static inline void bf_delete ( bf_t * r )
@@ -661,10 +663,10 @@ static inline void bf_delete ( bf_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_delete`](../number.lm2#L16126):**
 
 ```lm2
-number\real\libbf\delete(r := input_r)
+number\real\libbf\delete(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -679,13 +681,13 @@ number\real\libbf\delete(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_div ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
@@ -693,10 +695,10 @@ int bf_div ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_div`](../number.lm2#L15291):**
 
 ```lm2
-number\real\libbf\div(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+number\real\libbf\div(input_r input_a input_b input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,15 +713,15 @@ number\real\libbf\div(r := input_r; a := input_a; b := input_b; prec := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `bf_t *` | Параметр исходного C-объявления. |
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
-| `rnd_mode` | `int` | Параметр исходного C-объявления. |
+| `q` | `@c.bf_t` | — |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
+| `rnd_mode` | `int` | — |
 
 ```c
 int bf_divrem ( bf_t * q , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -733,10 +735,10 @@ rnd_mode — режим округления частного. Поддержи�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_divrem`](../number.lm2#L15537):**
 
 ```lm2
-number\real\libbf\divrem(q := input_q; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,12 +751,12 @@ number\real\libbf\divrem(q := input_q; r := input_r; a := input_a; b := input_b;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_exp ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -762,10 +764,10 @@ int bf_exp ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_exp`](../number.lm2#L15232):**
 
 ```lm2
-number\real\libbf\exp(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\exp(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -780,10 +782,10 @@ number\real\libbf\exp(r := input_r; a := input_a; prec := input_prec; flags := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `ptr` | `@` | — |
 
 ```c
 static inline void bf_free ( bf_context_t * s , void * ptr )
@@ -791,10 +793,10 @@ static inline void bf_free ( bf_context_t * s , void * ptr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_free`](../number.lm2#L14894):**
 
 ```lm2
-number\real\libbf\free(s := input_s; ptr := input_ptr)
+number\real\libbf\free(input_s input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,13 +811,13 @@ number\real\libbf\free(s := input_s; ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plen` | `size_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `plen` | `@size_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `radix` | `int` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_flags_t flags )
@@ -825,10 +827,10 @@ char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_f
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`bf_ftoa`](../number.lm2#L16063):**
 
 ```lm2
-number\real\libbf\ftoa(plen := input_plen; a := input_a; radix := input_radix; prec := input_prec; flags := input_flags)
+number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -841,9 +843,9 @@ number\real\libbf\ftoa(plen := input_plen; a := input_a; radix := input_radix; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 static inline int bf_get_exp_bits ( bf_flags_t flags )
@@ -851,10 +853,10 @@ static inline int bf_get_exp_bits ( bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_get_exp_bits`](../number.lm2#L14426):**
 
 ```lm2
-number\real\libbf\get_exp_bits(flags := input_flags)
+number\real\libbf\get_exp_bits(input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -869,9 +871,9 @@ number\real\libbf\get_exp_bits(flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 slimb_t bf_get_exp_min ( const bf_t * a )
@@ -881,10 +883,10 @@ slimb_t bf_get_exp_min ( const bf_t * a )
 
 **Native result:** `slimb_t`.
 
-**Форма вызова:**
+**Форма вызова [`bf_get_exp_min`](../number.lm2#L14448):**
 
 ```lm2
-number\real\libbf\get_exp_min(a := input_a)
+number\real\libbf\get_exp_min(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -897,11 +899,11 @@ number\real\libbf\get_exp_min(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdpl` | `int *` | Параметр исходного C-объявления. |
-| `pnb_mods` | `int *` | Параметр исходного C-объявления. |
-| `len` | `limb_t` | Параметр исходного C-объявления. |
+| `pdpl` | `@int` | — |
+| `pnb_mods` | `@int` | — |
+| `len` | `c.limb_t` | — |
 
 ```c
 int bf_get_fft_size ( int * pdpl , int * pnb_mods , limb_t len )
@@ -909,10 +911,10 @@ int bf_get_fft_size ( int * pdpl , int * pnb_mods , limb_t len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_get_fft_size`](../number.lm2#L16044):**
 
 ```lm2
-number\real\libbf\get_fft_size(pdpl := input_pdpl; pnb_mods := input_pnb_mods; len := input_len)
+number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -927,11 +929,11 @@ number\real\libbf\get_fft_size(pdpl := input_pdpl; pnb_mods := input_pnb_mods; l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `pres` | `double *` | Параметр исходного C-объявления. |
-| `rnd_mode` | `bf_rnd_t` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `pres` | `@double` | — |
+| `rnd_mode` | `c.bf_rnd_t` | — |
 
 ```c
 int bf_get_float64 ( const bf_t * a , double * pres , bf_rnd_t rnd_mode )
@@ -939,10 +941,10 @@ int bf_get_float64 ( const bf_t * a , double * pres , bf_rnd_t rnd_mode )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_get_float64`](../number.lm2#L14694):**
 
 ```lm2
-number\real\libbf\get_float64(a := input_a; pres := input_pres; rnd_mode := input_rnd_mode)
+number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,11 +959,11 @@ number\real\libbf\get_float64(a := input_a; pres := input_pres; rnd_mode := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pres` | `int *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `pres` | `@int` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `flags` | `int` | — |
 
 ```c
 int bf_get_int32 ( int * pres , const bf_t * a , int flags )
@@ -973,10 +975,10 @@ int bf_get_int32 ( int * pres , const bf_t * a , int flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_get_int32`](../number.lm2#L16016):**
 
 ```lm2
-number\real\libbf\get_int32(pres := input_pres; a := input_a; flags := input_flags)
+number\real\libbf\get_int32(input_pres input_a input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,11 +991,11 @@ number\real\libbf\get_int32(pres := input_pres; a := input_a; flags := input_fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pres` | `int64_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `pres` | `@c.int64_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `flags` | `int` | — |
 
 ```c
 int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
@@ -1003,10 +1005,10 @@ int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_get_int64`](../number.lm2#L15872):**
 
 ```lm2
-number\real\libbf\get_int64(pres := input_pres; a := input_a; flags := input_flags)
+number\real\libbf\get_int64(input_pres input_a input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1019,10 +1021,10 @@ number\real\libbf\get_int64(pres := input_pres; a := input_a; flags := input_fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pres` | `uint64_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `pres` | `@c.uint64_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
@@ -1032,10 +1034,10 @@ int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_get_uint64`](../number.lm2#L15939):**
 
 ```lm2
-number\real\libbf\get_uint64(pres := input_pres; a := input_a)
+number\real\libbf\get_uint64(input_pres input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,10 +1050,10 @@ number\real\libbf\get_uint64(pres := input_pres; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `r` | `@c.bf_t` | — |
 
 ```c
 void bf_init ( bf_context_t * s , bf_t * r )
@@ -1059,10 +1061,10 @@ void bf_init ( bf_context_t * s , bf_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_init`](../number.lm2#L14932):**
 
 ```lm2
-number\real\libbf\init(s := input_s; r := input_r)
+number\real\libbf\init(input_s input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,9 +1079,9 @@ number\real\libbf\init(s := input_s; r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 static inline int bf_is_finite ( const bf_t * a )
@@ -1087,10 +1089,10 @@ static inline int bf_is_finite ( const bf_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_is_finite`](../number.lm2#L14457):**
 
 ```lm2
-number\real\libbf\is_finite(a := input_a)
+number\real\libbf\is_finite(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1105,9 +1107,9 @@ number\real\libbf\is_finite(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 static inline int bf_is_nan ( const bf_t * a )
@@ -1115,10 +1117,10 @@ static inline int bf_is_nan ( const bf_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_is_nan`](../number.lm2#L14462):**
 
 ```lm2
-number\real\libbf\is_nan(a := input_a)
+number\real\libbf\is_nan(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1133,9 +1135,9 @@ number\real\libbf\is_nan(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 static inline int bf_is_zero ( const bf_t * a )
@@ -1143,10 +1145,10 @@ static inline int bf_is_zero ( const bf_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_is_zero`](../number.lm2#L14467):**
 
 ```lm2
-number\real\libbf\is_zero(a := input_a)
+number\real\libbf\is_zero(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1161,9 +1163,9 @@ number\real\libbf\is_zero(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `limb_t` | Параметр исходного C-объявления. |
+| `a` | `c.limb_t` | — |
 
 ```c
 limb_t bf_isqrt ( limb_t a )
@@ -1173,10 +1175,10 @@ limb_t bf_isqrt ( limb_t a )
 
 **Native result:** `limb_t`.
 
-**Форма вызова:**
+**Форма вызова [`bf_isqrt`](../number.lm2#L14437):**
 
 ```lm2
-number\real\libbf\isqrt(a := input_a)
+number\real\libbf\isqrt(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,12 +1191,12 @@ number\real\libbf\isqrt(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_log ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -1202,10 +1204,10 @@ int bf_log ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_log`](../number.lm2#L15240):**
 
 ```lm2
-number\real\libbf\log(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\log(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1220,11 +1222,11 @@ number\real\libbf\log(r := input_r; a := input_a; prec := input_prec; flags := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1234,10 +1236,10 @@ int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_logic_and`](../number.lm2#L15168):**
 
 ```lm2
-number\real\libbf\logic_and(r := input_r; a := input_a; b := input_b)
+number\real\libbf\logic_and(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1250,11 +1252,11 @@ number\real\libbf\logic_and(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1264,10 +1266,10 @@ int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_logic_or`](../number.lm2#L15176):**
 
 ```lm2
-number\real\libbf\logic_or(r := input_r; a := input_a; b := input_b)
+number\real\libbf\logic_or(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1280,11 +1282,11 @@ number\real\libbf\logic_or(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1294,10 +1296,10 @@ int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_logic_xor`](../number.lm2#L15184):**
 
 ```lm2
-number\real\libbf\logic_xor(r := input_r; a := input_a; b := input_b)
+number\real\libbf\logic_xor(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1310,10 +1312,10 @@ number\real\libbf\logic_xor(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 static inline void * bf_malloc ( bf_context_t * s , size_t size )
@@ -1323,10 +1325,10 @@ static inline void * bf_malloc ( bf_context_t * s , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`bf_malloc`](../number.lm2#L15013):**
 
 ```lm2
-number\real\libbf\malloc(s := input_s; size := input_size)
+number\real\libbf\malloc(input_s input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1339,10 +1341,10 @@ number\real\libbf\malloc(s := input_s; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `slimb_t` | Параметр исходного C-объявления. |
-| `b` | `slimb_t` | Параметр исходного C-объявления. |
+| `a` | `c.slimb_t` | — |
+| `b` | `c.slimb_t` | — |
 
 ```c
 static inline slimb_t bf_max ( slimb_t a , slimb_t b )
@@ -1350,10 +1352,10 @@ static inline slimb_t bf_max ( slimb_t a , slimb_t b )
 
 **Native result:** `slimb_t`.
 
-**Форма вызова:**
+**Форма вызова [`bf_max`](../number.lm2#L14600):**
 
 ```lm2
-number\real\libbf\max(a := input_a; b := input_b)
+number\real\libbf\max(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1368,10 +1370,10 @@ number\real\libbf\max(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 static inline void bf_memcpy ( bf_t * r , const bf_t * a )
@@ -1379,10 +1381,10 @@ static inline void bf_memcpy ( bf_t * r , const bf_t * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_memcpy`](../number.lm2#L15112):**
 
 ```lm2
-number\real\libbf\memcpy(r := input_r; a := input_a)
+number\real\libbf\memcpy(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1399,10 @@ number\real\libbf\memcpy(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `slimb_t` | Параметр исходного C-объявления. |
-| `b` | `slimb_t` | Параметр исходного C-объявления. |
+| `a` | `c.slimb_t` | — |
+| `b` | `c.slimb_t` | — |
 
 ```c
 static inline slimb_t bf_min ( slimb_t a , slimb_t b )
@@ -1408,10 +1410,10 @@ static inline slimb_t bf_min ( slimb_t a , slimb_t b )
 
 **Native result:** `slimb_t`.
 
-**Форма вызова:**
+**Форма вызова [`bf_min`](../number.lm2#L14606):**
 
 ```lm2
-number\real\libbf\min(a := input_a; b := input_b)
+number\real\libbf\min(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1426,10 +1428,10 @@ number\real\libbf\min(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `@c.bf_t` | — |
 
 ```c
 void bf_move ( bf_t * r , bf_t * a )
@@ -1439,10 +1441,10 @@ void bf_move ( bf_t * r , bf_t * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_move`](../number.lm2#L16147):**
 
 ```lm2
-number\real\libbf\move(r := input_r; a := input_a)
+number\real\libbf\move(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1455,13 +1457,13 @@ number\real\libbf\move(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_mul ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
@@ -1469,10 +1471,10 @@ int bf_mul ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_mul`](../number.lm2#L15300):**
 
 ```lm2
-number\real\libbf\mul(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1487,12 +1489,12 @@ number\real\libbf\mul(r := input_r; a := input_a; b := input_b; prec := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `e` | `slimb_t` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `e` | `c.slimb_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
@@ -1502,10 +1504,10 @@ int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_mul_2exp`](../number.lm2#L15444):**
 
 ```lm2
-number\real\libbf\mul_2exp(r := input_r; e := input_e; prec := input_prec; flags := input_flags)
+number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1518,12 +1520,12 @@ number\real\libbf\mul_2exp(r := input_r; e := input_e; prec := input_prec; flags
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a1` | `slimb_t` | Параметр исходного C-объявления. |
-| `radix` | `unsigned int` | Параметр исходного C-объявления. |
-| `is_inv` | `int` | Параметр исходного C-объявления. |
-| `is_ceil1` | `int` | Параметр исходного C-объявления. |
+| `a1` | `c.slimb_t` | — |
+| `radix` | `unsigned` | — |
+| `is_inv` | `int` | — |
+| `is_ceil1` | `int` | — |
 
 ```c
 slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int is_ceil1 )
@@ -1533,10 +1535,10 @@ slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int i
 
 **Native result:** `slimb_t`.
 
-**Форма вызова:**
+**Форма вызова [`bf_mul_log2_radix`](../number.lm2#L14779):**
 
 ```lm2
-number\real\libbf\mul_log2_radix(a1 := input_a1; radix := input_radix; is_inv := input_is_inv; is_ceil1 := input_is_ceil1)
+number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1549,14 +1551,14 @@ number\real\libbf\mul_log2_radix(a1 := input_a1; radix := input_radix; is_inv :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `T` | `const bf_t *` | Параметр исходного C-объявления. |
-| `radix` | `limb_t` | Параметр исходного C-объявления. |
-| `expn` | `slimb_t` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `T` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `radix` | `c.limb_t` | — |
+| `expn` | `c.slimb_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn , limb_t prec , bf_flags_t flags )
@@ -1566,10 +1568,10 @@ int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_mul_pow_radix`](../number.lm2#L15153):**
 
 ```lm2
-number\real\libbf\mul_pow_radix(r := input_r; T := input_T; radix := input_radix; expn := input_expn; prec := input_prec; flags := input_flags)
+number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1582,13 +1584,13 @@ number\real\libbf\mul_pow_radix(r := input_r; T := input_T; radix := input_radix
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b1` | `int64_t` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b1` | `c.int64_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_mul_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
@@ -1596,10 +1598,10 @@ int bf_mul_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_mul_si`](../number.lm2#L15371):**
 
 ```lm2
-number\real\libbf\mul_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1614,13 +1616,13 @@ number\real\libbf\mul_si(r := input_r; a := input_a; b1 := input_b1; prec := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b1` | `uint64_t` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b1` | `c.uint64_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_mul_ui ( bf_t * r , const bf_t * a , uint64_t b1 , limb_t prec , bf_flags_t flags )
@@ -1628,10 +1630,10 @@ int bf_mul_ui ( bf_t * r , const bf_t * a , uint64_t b1 , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_mul_ui`](../number.lm2#L15389):**
 
 ```lm2
-number\real\libbf\mul_ui(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1646,9 +1648,9 @@ number\real\libbf\mul_ui(r := input_r; a := input_a; b1 := input_b1; prec := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
 
 ```c
 static inline void bf_neg ( bf_t * r )
@@ -1656,10 +1658,10 @@ static inline void bf_neg ( bf_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_neg`](../number.lm2#L16131):**
 
 ```lm2
-number\real\libbf\neg(r := input_r)
+number\real\libbf\neg(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1674,11 +1676,11 @@ number\real\libbf\neg(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `prec1` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `prec1` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
@@ -1688,10 +1690,10 @@ int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_normalize_and_round`](../number.lm2#L15075):**
 
 ```lm2
-number\real\libbf\normalize_and_round(r := input_r; prec1 := input_prec1; flags := input_flags)
+number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1704,13 +1706,13 @@ number\real\libbf\normalize_and_round(r := input_r; prec1 := input_prec1; flags 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `x` | `const bf_t *` | Параметр исходного C-объявления. |
-| `y` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `x` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `y` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags_t flags )
@@ -1720,10 +1722,10 @@ prec = BF_PREC_INF принимается для целых чисел x и y и
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_pow`](../number.lm2#L15327):**
 
 ```lm2
-number\real\libbf\pow(r := input_r; x := input_x; y := input_y; prec := input_prec; flags := input_flags)
+number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1736,10 +1738,10 @@ number\real\libbf\pow(r := input_r; x := input_x; y := input_y; prec := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 void bf_print_str ( const char * str , const bf_t * a )
@@ -1749,10 +1751,10 @@ void bf_print_str ( const char * str , const bf_t * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_print_str`](../number.lm2#L14706):**
 
 ```lm2
-number\real\libbf\print_str(str := input_str; a := input_a)
+number\real\libbf\print_str(input_str input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,11 +1767,11 @@ number\real\libbf\print_str(str := input_str; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 static inline void * bf_realloc ( bf_context_t * s , void * ptr , size_t size )
@@ -1777,10 +1779,10 @@ static inline void * bf_realloc ( bf_context_t * s , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`bf_realloc`](../number.lm2#L14908):**
 
 ```lm2
-number\real\libbf\realloc(s := input_s; ptr := input_ptr; size := input_size)
+number\real\libbf\realloc(input_s input_ptr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1795,14 +1797,14 @@ number\real\libbf\realloc(s := input_s; ptr := input_ptr; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
-| `rnd_mode` | `int` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
+| `rnd_mode` | `int` | — |
 
 ```c
 int bf_rem ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -1810,10 +1812,10 @@ int bf_rem ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_rem`](../number.lm2#L15132):**
 
 ```lm2
-number\real\libbf\rem(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1828,15 +1830,15 @@ number\real\libbf\rem(r := input_r; a := input_a; b := input_b; prec := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pq` | `slimb_t *` | Параметр исходного C-объявления. |
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
-| `rnd_mode` | `int` | Параметр исходного C-объявления. |
+| `pq` | `@c.slimb_t` | — |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
+| `rnd_mode` | `int` | — |
 
 ```c
 int bf_remquo ( slimb_t * pq , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -1844,10 +1846,10 @@ int bf_remquo ( slimb_t * pq , bf_t * r , const bf_t * a , const bf_t * b , limb
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_remquo`](../number.lm2#L15926):**
 
 ```lm2
-number\real\libbf\remquo(pq := input_pq; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1862,10 +1864,10 @@ number\real\libbf\remquo(pq := input_pq; r := input_r; a := input_a; b := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `len` | `limb_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `len` | `c.limb_t` | — |
 
 ```c
 int bf_resize ( bf_t * r , limb_t len )
@@ -1875,10 +1877,10 @@ int bf_resize ( bf_t * r , limb_t len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_resize`](../number.lm2#L15039):**
 
 ```lm2
-number\real\libbf\resize(r := input_r; len := input_len)
+number\real\libbf\resize(input_r input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1891,10 +1893,10 @@ number\real\libbf\resize(r := input_r; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `rnd_mode` | `int` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `rnd_mode` | `int` | — |
 
 ```c
 int bf_rint ( bf_t * r , int rnd_mode )
@@ -1906,10 +1908,10 @@ int bf_rint ( bf_t * r , int rnd_mode )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_rint`](../number.lm2#L15498):**
 
 ```lm2
-number\real\libbf\rint(r := input_r; rnd_mode := input_rnd_mode)
+number\real\libbf\rint(input_r input_rnd_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1922,11 +1924,11 @@ number\real\libbf\rint(r := input_r; rnd_mode := input_rnd_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
@@ -1936,10 +1938,10 @@ int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_round`](../number.lm2#L15089):**
 
 ```lm2
-number\real\libbf\round(r := input_r; prec := input_prec; flags := input_flags)
+number\real\libbf\round(input_r input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1952,10 +1954,10 @@ number\real\libbf\round(r := input_r; prec := input_prec; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_set ( bf_t * r , const bf_t * a )
@@ -1965,10 +1967,10 @@ int bf_set ( bf_t * r , const bf_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_set`](../number.lm2#L15102):**
 
 ```lm2
-number\real\libbf\set(r := input_r; a := input_a)
+number\real\libbf\set(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1981,9 +1983,9 @@ number\real\libbf\set(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
 
 ```c
 static inline bf_flags_t bf_set_exp_bits ( int n )
@@ -1991,10 +1993,10 @@ static inline bf_flags_t bf_set_exp_bits ( int n )
 
 **Native result:** `bf_flags_t`.
 
-**Форма вызова:**
+**Форма вызова [`bf_set_exp_bits`](../number.lm2#L14650):**
 
 ```lm2
-number\real\libbf\set_exp_bits(n := input_n)
+number\real\libbf\set_exp_bits(input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2009,10 +2011,10 @@ number\real\libbf\set_exp_bits(n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `bf_t *` | Параметр исходного C-объявления. |
-| `d` | `double` | Параметр исходного C-объявления. |
+| `a` | `@c.bf_t` | — |
+| `d` | `double` | — |
 
 ```c
 int bf_set_float64 ( bf_t * a , double d )
@@ -2020,10 +2022,10 @@ int bf_set_float64 ( bf_t * a , double d )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_set_float64`](../number.lm2#L15469):**
 
 ```lm2
-number\real\libbf\set_float64(a := input_a; d := input_d)
+number\real\libbf\set_float64(input_a input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2040,10 @@ number\real\libbf\set_float64(a := input_a; d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `is_neg` | `int` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `is_neg` | `int` | — |
 
 ```c
 void bf_set_inf ( bf_t * r , int is_neg )
@@ -2049,10 +2051,10 @@ void bf_set_inf ( bf_t * r , int is_neg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_set_inf`](../number.lm2#L15480):**
 
 ```lm2
-number\real\libbf\set_inf(r := input_r; is_neg := input_is_neg)
+number\real\libbf\set_inf(input_r input_is_neg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2067,9 +2069,9 @@ number\real\libbf\set_inf(r := input_r; is_neg := input_is_neg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
 
 ```c
 void bf_set_nan ( bf_t * r )
@@ -2077,10 +2079,10 @@ void bf_set_nan ( bf_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_set_nan`](../number.lm2#L16136):**
 
 ```lm2
-number\real\libbf\set_nan(r := input_r)
+number\real\libbf\set_nan(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2095,10 +2097,10 @@ number\real\libbf\set_nan(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `int64_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.int64_t` | — |
 
 ```c
 int bf_set_si ( bf_t * r , int64_t a )
@@ -2108,10 +2110,10 @@ int bf_set_si ( bf_t * r , int64_t a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_set_si`](../number.lm2#L15026):**
 
 ```lm2
-number\real\libbf\set_si(r := input_r; a := input_a)
+number\real\libbf\set_si(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2124,10 +2126,10 @@ number\real\libbf\set_si(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `uint64_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.uint64_t` | — |
 
 ```c
 int bf_set_ui ( bf_t * r , uint64_t a )
@@ -2137,10 +2139,10 @@ int bf_set_ui ( bf_t * r , uint64_t a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_set_ui`](../number.lm2#L15457):**
 
 ```lm2
-number\real\libbf\set_ui(r := input_r; a := input_a)
+number\real\libbf\set_ui(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2153,10 +2155,10 @@ number\real\libbf\set_ui(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `is_neg` | `int` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `is_neg` | `int` | — |
 
 ```c
 void bf_set_zero ( bf_t * r , int is_neg )
@@ -2164,10 +2166,10 @@ void bf_set_zero ( bf_t * r , int is_neg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bf_set_zero`](../number.lm2#L15486):**
 
 ```lm2
-number\real\libbf\set_zero(r := input_r; is_neg := input_is_neg)
+number\real\libbf\set_zero(input_r input_is_neg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2182,12 +2184,12 @@ number\real\libbf\set_zero(r := input_r; is_neg := input_is_neg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_sin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2195,10 +2197,10 @@ int bf_sin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_sin`](../number.lm2#L15248):**
 
 ```lm2
-number\real\libbf\sin(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\sin(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2213,12 +2215,12 @@ number\real\libbf\sin(r := input_r; a := input_a; prec := input_prec; flags := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_sqrt ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2226,10 +2228,10 @@ int bf_sqrt ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_sqrt`](../number.lm2#L15256):**
 
 ```lm2
-number\real\libbf\sqrt(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\sqrt(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,11 +2246,11 @@ number\real\libbf\sqrt(r := input_r; a := input_a; prec := input_prec; flags := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `rem1` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `rem1` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
 
 ```c
 int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
@@ -2258,10 +2260,10 @@ int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_sqrtrem`](../number.lm2#L15514):**
 
 ```lm2
-number\real\libbf\sqrtrem(r := input_r; rem1 := input_rem1; a := input_a)
+number\real\libbf\sqrtrem(input_r input_rem1 input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2274,13 +2276,13 @@ number\real\libbf\sqrtrem(r := input_r; rem1 := input_rem1; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `b` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_sub ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
@@ -2288,10 +2290,10 @@ int bf_sub ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_sub`](../number.lm2#L15309):**
 
 ```lm2
-number\real\libbf\sub(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2306,12 +2308,12 @@ number\real\libbf\sub(r := input_r; a := input_a; b := input_b; prec := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bf_tan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2319,10 +2321,10 @@ int bf_tan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bf_tan`](../number.lm2#L15264):**
 
 ```lm2
-number\real\libbf\tan(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\tan(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2337,13 +2339,13 @@ number\real\libbf\tan(r := input_r; a := input_a; prec := input_prec; flags := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_add ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
@@ -2351,10 +2353,10 @@ int bfdec_add ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_add`](../number.lm2#L15701):**
 
 ```lm2
-number\real\libbf\bfdec_add(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2369,13 +2371,13 @@ number\real\libbf\bfdec_add(r := input_r; a := input_a; b := input_b; prec := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b1` | `int64_t` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b1` | `c.int64_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_add_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
@@ -2383,10 +2385,10 @@ int bfdec_add_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_add_si`](../number.lm2#L15766):**
 
 ```lm2
-number\real\libbf\bfdec_add_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2401,13 +2403,13 @@ number\real\libbf\bfdec_add_si(r := input_r; a := input_a; b1 := input_b1; prec 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `pnext` | `const char * *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_atof ( bfdec_t * r , const char * str , const char * * pnext , limb_t prec , bf_flags_t flags )
@@ -2415,10 +2417,10 @@ int bfdec_atof ( bfdec_t * r , const char * str , const char * * pnext , limb_t 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_atof`](../number.lm2#L15793):**
 
 ```lm2
-number\real\libbf\bfdec_atof(r := input_r; str := input_str; pnext := input_pnext; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2433,10 +2435,10 @@ number\real\libbf\bfdec_atof(r := input_r; str := input_str; pnext := input_pnex
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_cmp ( const bfdec_t * a , const bfdec_t * b )
@@ -2444,10 +2446,10 @@ static inline int bfdec_cmp ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_cmp`](../number.lm2#L14543):**
 
 ```lm2
-number\real\libbf\bfdec_cmp(a := input_a; b := input_b)
+number\real\libbf\bfdec_cmp(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2462,10 +2464,10 @@ number\real\libbf\bfdec_cmp(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_cmp_eq ( const bfdec_t * a , const bfdec_t * b )
@@ -2473,10 +2475,10 @@ static inline int bfdec_cmp_eq ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_cmp_eq`](../number.lm2#L14549):**
 
 ```lm2
-number\real\libbf\bfdec_cmp_eq(a := input_a; b := input_b)
+number\real\libbf\bfdec_cmp_eq(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2491,10 +2493,10 @@ number\real\libbf\bfdec_cmp_eq(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_cmp_full ( const bfdec_t * a , const bfdec_t * b )
@@ -2502,10 +2504,10 @@ static inline int bfdec_cmp_full ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_cmp_full`](../number.lm2#L14555):**
 
 ```lm2
-number\real\libbf\bfdec_cmp_full(a := input_a; b := input_b)
+number\real\libbf\bfdec_cmp_full(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2520,10 +2522,10 @@ number\real\libbf\bfdec_cmp_full(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_cmp_le ( const bfdec_t * a , const bfdec_t * b )
@@ -2531,10 +2533,10 @@ static inline int bfdec_cmp_le ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_cmp_le`](../number.lm2#L14561):**
 
 ```lm2
-number\real\libbf\bfdec_cmp_le(a := input_a; b := input_b)
+number\real\libbf\bfdec_cmp_le(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2549,10 +2551,10 @@ number\real\libbf\bfdec_cmp_le(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_cmp_lt ( const bfdec_t * a , const bfdec_t * b )
@@ -2560,10 +2562,10 @@ static inline int bfdec_cmp_lt ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_cmp_lt`](../number.lm2#L14567):**
 
 ```lm2
-number\real\libbf\bfdec_cmp_lt(a := input_a; b := input_b)
+number\real\libbf\bfdec_cmp_lt(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2578,10 +2580,10 @@ number\real\libbf\bfdec_cmp_lt(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_cmpu ( const bfdec_t * a , const bfdec_t * b )
@@ -2589,10 +2591,10 @@ static inline int bfdec_cmpu ( const bfdec_t * a , const bfdec_t * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_cmpu`](../number.lm2#L14573):**
 
 ```lm2
-number\real\libbf\bfdec_cmpu(a := input_a; b := input_b)
+number\real\libbf\bfdec_cmpu(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2607,9 +2609,9 @@ number\real\libbf\bfdec_cmpu(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
 
 ```c
 static inline void bfdec_delete ( bfdec_t * r )
@@ -2617,10 +2619,10 @@ static inline void bfdec_delete ( bfdec_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_delete`](../number.lm2#L16156):**
 
 ```lm2
-number\real\libbf\bfdec_delete(r := input_r)
+number\real\libbf\bfdec_delete(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2635,13 +2637,13 @@ number\real\libbf\bfdec_delete(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_div ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
@@ -2649,10 +2651,10 @@ int bfdec_div ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_div`](../number.lm2#L15710):**
 
 ```lm2
-number\real\libbf\bfdec_div(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2667,15 +2669,15 @@ number\real\libbf\bfdec_div(r := input_r; a := input_a; b := input_b; prec := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
-| `rnd_mode` | `int` | Параметр исходного C-объявления. |
+| `q` | `@c.bfdec_t` | — |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
+| `rnd_mode` | `int` | — |
 
 ```c
 int bfdec_divrem ( bfdec_t * q , bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -2689,10 +2691,10 @@ rnd_mode — режим округления частного. Поддержи�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_divrem`](../number.lm2#L15857):**
 
 ```lm2
-number\real\libbf\bfdec_divrem(q := input_q; r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2705,12 +2707,12 @@ number\real\libbf\bfdec_divrem(q := input_q; r := input_r; a := input_a; b := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bf_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2720,10 +2722,10 @@ int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_from_f`](../number.lm2#L15630):**
 
 ```lm2
-number\real\libbf\bfdec_from_f(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2736,12 +2738,12 @@ number\real\libbf\bfdec_from_f(r := input_r; a := input_a; prec := input_prec; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plen` | `size_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `plen` | `@size_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 char * bfdec_ftoa ( size_t * plen , const bfdec_t * a , limb_t prec , bf_flags_t flags )
@@ -2749,10 +2751,10 @@ char * bfdec_ftoa ( size_t * plen , const bfdec_t * a , limb_t prec , bf_flags_t
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_ftoa`](../number.lm2#L16079):**
 
 ```lm2
-number\real\libbf\bfdec_ftoa(plen := input_plen; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2767,10 +2769,10 @@ number\real\libbf\bfdec_ftoa(plen := input_plen; a := input_a; prec := input_pre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pres` | `int *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `pres` | `@int` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 int bfdec_get_int32 ( int * pres , const bfdec_t * a )
@@ -2780,10 +2782,10 @@ int bfdec_get_int32 ( int * pres , const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_get_int32`](../number.lm2#L16030):**
 
 ```lm2
-number\real\libbf\bfdec_get_int32(pres := input_pres; a := input_a)
+number\real\libbf\bfdec_get_int32(input_pres input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2796,10 +2798,10 @@ number\real\libbf\bfdec_get_int32(pres := input_pres; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `r` | `@c.bfdec_t` | — |
 
 ```c
 static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
@@ -2809,10 +2811,10 @@ static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_init`](../number.lm2#L14944):**
 
 ```lm2
-number\real\libbf\bfdec_init(s := input_s; r := input_r)
+number\real\libbf\bfdec_init(input_s input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2825,9 +2827,9 @@ number\real\libbf\bfdec_init(s := input_s; r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_is_finite ( const bfdec_t * a )
@@ -2835,10 +2837,10 @@ static inline int bfdec_is_finite ( const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_is_finite`](../number.lm2#L14522):**
 
 ```lm2
-number\real\libbf\bfdec_is_finite(a := input_a)
+number\real\libbf\bfdec_is_finite(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2853,9 +2855,9 @@ number\real\libbf\bfdec_is_finite(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_is_nan ( const bfdec_t * a )
@@ -2863,10 +2865,10 @@ static inline int bfdec_is_nan ( const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_is_nan`](../number.lm2#L14527):**
 
 ```lm2
-number\real\libbf\bfdec_is_nan(a := input_a)
+number\real\libbf\bfdec_is_nan(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2881,9 +2883,9 @@ number\real\libbf\bfdec_is_nan(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_is_zero ( const bfdec_t * a )
@@ -2891,10 +2893,10 @@ static inline int bfdec_is_zero ( const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_is_zero`](../number.lm2#L14532):**
 
 ```lm2
-number\real\libbf\bfdec_is_zero(a := input_a)
+number\real\libbf\bfdec_is_zero(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2909,10 +2911,10 @@ number\real\libbf\bfdec_is_zero(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
@@ -2920,10 +2922,10 @@ static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_memcpy`](../number.lm2#L15652):**
 
 ```lm2
-number\real\libbf\bfdec_memcpy(r := input_r; a := input_a)
+number\real\libbf\bfdec_memcpy(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2938,10 +2940,10 @@ number\real\libbf\bfdec_memcpy(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `bfdec_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `@c.bfdec_t` | — |
 
 ```c
 static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )
@@ -2949,10 +2951,10 @@ static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_move`](../number.lm2#L16176):**
 
 ```lm2
-number\real\libbf\bfdec_move(r := input_r; a := input_a)
+number\real\libbf\bfdec_move(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2967,13 +2969,13 @@ number\real\libbf\bfdec_move(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_mul ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
@@ -2981,10 +2983,10 @@ int bfdec_mul ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_mul`](../number.lm2#L15719):**
 
 ```lm2
-number\real\libbf\bfdec_mul(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2999,13 +3001,13 @@ number\real\libbf\bfdec_mul(r := input_r; a := input_a; b := input_b; prec := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b1` | `int64_t` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b1` | `c.int64_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_mul_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
@@ -3013,10 +3015,10 @@ int bfdec_mul_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_mul_si`](../number.lm2#L15775):**
 
 ```lm2
-number\real\libbf\bfdec_mul_si(r := input_r; a := input_a; b1 := input_b1; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3031,9 +3033,9 @@ number\real\libbf\bfdec_mul_si(r := input_r; a := input_a; b1 := input_b1; prec 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
 
 ```c
 static inline void bfdec_neg ( bfdec_t * r )
@@ -3041,10 +3043,10 @@ static inline void bfdec_neg ( bfdec_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_neg`](../number.lm2#L16161):**
 
 ```lm2
-number\real\libbf\bfdec_neg(r := input_r)
+number\real\libbf\bfdec_neg(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3059,11 +3061,11 @@ number\real\libbf\bfdec_neg(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `prec1` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `prec1` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
@@ -3073,10 +3075,10 @@ int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_normalize_and_round`](../number.lm2#L15599):**
 
 ```lm2
-number\real\libbf\bfdec_normalize_and_round(r := input_r; prec1 := input_prec1; flags := input_flags)
+number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3089,11 +3091,11 @@ number\real\libbf\bfdec_normalize_and_round(r := input_r; prec1 := input_prec1; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `limb_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.limb_t` | — |
 
 ```c
 int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
@@ -3103,10 +3105,10 @@ int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_pow_ui`](../number.lm2#L15667):**
 
 ```lm2
-number\real\libbf\bfdec_pow_ui(r := input_r; a := input_a; b := input_b)
+number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3119,10 +3121,10 @@ number\real\libbf\bfdec_pow_ui(r := input_r; a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 void bfdec_print_str ( const char * str , const bfdec_t * a )
@@ -3132,10 +3134,10 @@ void bfdec_print_str ( const char * str , const bfdec_t * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_print_str`](../number.lm2#L14718):**
 
 ```lm2
-number\real\libbf\bfdec_print_str(str := input_str; a := input_a)
+number\real\libbf\bfdec_print_str(input_str input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3148,14 +3150,14 @@ number\real\libbf\bfdec_print_str(str := input_str; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
-| `rnd_mode` | `int` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
+| `rnd_mode` | `int` | — |
 
 ```c
 int bfdec_rem ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -3163,10 +3165,10 @@ int bfdec_rem ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_rem`](../number.lm2#L15748):**
 
 ```lm2
-number\real\libbf\bfdec_rem(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags; rnd_mode := input_rnd_mode)
+number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3181,10 +3183,10 @@ number\real\libbf\bfdec_rem(r := input_r; a := input_a; b := input_b; prec := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `len` | `limb_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `len` | `c.limb_t` | — |
 
 ```c
 static inline int bfdec_resize ( bfdec_t * r , limb_t len )
@@ -3192,10 +3194,10 @@ static inline int bfdec_resize ( bfdec_t * r , limb_t len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_resize`](../number.lm2#L15584):**
 
 ```lm2
-number\real\libbf\bfdec_resize(r := input_r; len := input_len)
+number\real\libbf\bfdec_resize(input_r input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3210,10 +3212,10 @@ number\real\libbf\bfdec_resize(r := input_r; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `rnd_mode` | `int` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `rnd_mode` | `int` | — |
 
 ```c
 int bfdec_rint ( bfdec_t * r , int rnd_mode )
@@ -3223,10 +3225,10 @@ int bfdec_rint ( bfdec_t * r , int rnd_mode )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_rint`](../number.lm2#L15834):**
 
 ```lm2
-number\real\libbf\bfdec_rint(r := input_r; rnd_mode := input_rnd_mode)
+number\real\libbf\bfdec_rint(input_r input_rnd_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3239,11 +3241,11 @@ number\real\libbf\bfdec_rint(r := input_r; rnd_mode := input_rnd_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
@@ -3253,10 +3255,10 @@ int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_round`](../number.lm2#L15613):**
 
 ```lm2
-number\real\libbf\bfdec_round(r := input_r; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_round(input_r input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3269,10 +3271,10 @@ number\real\libbf\bfdec_round(r := input_r; prec := input_prec; flags := input_f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
 
 ```c
 static inline int bfdec_set ( bfdec_t * r , const bfdec_t * a )
@@ -3280,10 +3282,10 @@ static inline int bfdec_set ( bfdec_t * r , const bfdec_t * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_set`](../number.lm2#L15642):**
 
 ```lm2
-number\real\libbf\bfdec_set(r := input_r; a := input_a)
+number\real\libbf\bfdec_set(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3298,10 +3300,10 @@ number\real\libbf\bfdec_set(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `is_neg` | `int` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `is_neg` | `int` | — |
 
 ```c
 static inline void bfdec_set_inf ( bfdec_t * r , int is_neg )
@@ -3309,10 +3311,10 @@ static inline void bfdec_set_inf ( bfdec_t * r , int is_neg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_set_inf`](../number.lm2#L15816):**
 
 ```lm2
-number\real\libbf\bfdec_set_inf(r := input_r; is_neg := input_is_neg)
+number\real\libbf\bfdec_set_inf(input_r input_is_neg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3327,9 +3329,9 @@ number\real\libbf\bfdec_set_inf(r := input_r; is_neg := input_is_neg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
 
 ```c
 static inline void bfdec_set_nan ( bfdec_t * r )
@@ -3337,10 +3339,10 @@ static inline void bfdec_set_nan ( bfdec_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_set_nan`](../number.lm2#L16166):**
 
 ```lm2
-number\real\libbf\bfdec_set_nan(r := input_r)
+number\real\libbf\bfdec_set_nan(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3355,10 +3357,10 @@ number\real\libbf\bfdec_set_nan(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `int64_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.int64_t` | — |
 
 ```c
 int bfdec_set_si ( bfdec_t * r , int64_t a )
@@ -3366,10 +3368,10 @@ int bfdec_set_si ( bfdec_t * r , int64_t a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_set_si`](../number.lm2#L15572):**
 
 ```lm2
-number\real\libbf\bfdec_set_si(r := input_r; a := input_a)
+number\real\libbf\bfdec_set_si(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3384,10 +3386,10 @@ number\real\libbf\bfdec_set_si(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `uint64_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.uint64_t` | — |
 
 ```c
 int bfdec_set_ui ( bfdec_t * r , uint64_t a )
@@ -3395,10 +3397,10 @@ int bfdec_set_ui ( bfdec_t * r , uint64_t a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_set_ui`](../number.lm2#L15805):**
 
 ```lm2
-number\real\libbf\bfdec_set_ui(r := input_r; a := input_a)
+number\real\libbf\bfdec_set_ui(input_r input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3413,10 +3415,10 @@ number\real\libbf\bfdec_set_ui(r := input_r; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `is_neg` | `int` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `is_neg` | `int` | — |
 
 ```c
 static inline void bfdec_set_zero ( bfdec_t * r , int is_neg )
@@ -3424,10 +3426,10 @@ static inline void bfdec_set_zero ( bfdec_t * r , int is_neg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_set_zero`](../number.lm2#L15822):**
 
 ```lm2
-number\real\libbf\bfdec_set_zero(r := input_r; is_neg := input_is_neg)
+number\real\libbf\bfdec_set_zero(input_r input_is_neg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3442,12 +3444,12 @@ number\real\libbf\bfdec_set_zero(r := input_r; is_neg := input_is_neg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_sqrt ( bfdec_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
@@ -3455,10 +3457,10 @@ int bfdec_sqrt ( bfdec_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flag
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_sqrt`](../number.lm2#L15683):**
 
 ```lm2
-number\real\libbf\bfdec_sqrt(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3473,13 +3475,13 @@ number\real\libbf\bfdec_sqrt(r := input_r; a := input_a; prec := input_prec; fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bfdec_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `b` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bfdec_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_sub ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
@@ -3487,10 +3489,10 @@ int bfdec_sub ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_sub`](../number.lm2#L15728):**
 
 ```lm2
-number\real\libbf\bfdec_sub(r := input_r; a := input_a; b := input_b; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3505,12 +3507,12 @@ number\real\libbf\bfdec_sub(r := input_r; a := input_a; b := input_b; prec := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `bf_t *` | Параметр исходного C-объявления. |
-| `a` | `const bfdec_t *` | Параметр исходного C-объявления. |
-| `prec` | `limb_t` | Параметр исходного C-объявления. |
-| `flags` | `bf_flags_t` | Параметр исходного C-объявления. |
+| `r` | `@c.bf_t` | — |
+| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `prec` | `c.limb_t` | — |
+| `flags` | `c.bf_flags_t` | — |
 
 ```c
 int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
@@ -3520,10 +3522,10 @@ int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bfdec_to_f`](../number.lm2#L15406):**
 
 ```lm2
-number\real\libbf\bfdec_to_f(r := input_r; a := input_a; prec := input_prec; flags := input_flags)
+number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3536,11 +3538,11 @@ number\real\libbf\bfdec_to_f(r := input_r; a := input_a; prec := input_prec; fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `val` | `int` | Параметр исходного C-объявления. |
-| `min_val` | `int` | Параметр исходного C-объявления. |
-| `max_val` | `int` | Параметр исходного C-объявления. |
+| `val` | `int` | — |
+| `min_val` | `int` | — |
+| `max_val` | `int` | — |
 
 ```c
 static inline int clamp_int ( int val , int min_val , int max_val )
@@ -3548,10 +3550,10 @@ static inline int clamp_int ( int val , int min_val , int max_val )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`clamp_int`](../number.lm2#L14663):**
 
 ```lm2
-number\real\libbf\clamp_int(val := input_val; min_val := input_min_val; max_val := input_max_val)
+number\real\libbf\clamp_int(input_val input_min_val input_max_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3566,9 +3568,9 @@ number\real\libbf\clamp_int(val := input_val; min_val := input_min_val; max_val 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `unsigned int` | Параметр исходного C-объявления. |
+| `a` | `unsigned` | — |
 
 ```c
 static inline int clz32 ( unsigned int a )
@@ -3578,10 +3580,10 @@ static inline int clz32 ( unsigned int a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`clz32`](../number.lm2#L16187):**
 
 ```lm2
-number\real\libbf\clz32(a := input_a)
+number\real\libbf\clz32(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3594,9 +3596,9 @@ number\real\libbf\clz32(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint64_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint64_t` | — |
 
 ```c
 static inline int clz64 ( uint64_t a )
@@ -3606,10 +3608,10 @@ static inline int clz64 ( uint64_t a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`clz64`](../number.lm2#L14617):**
 
 ```lm2
-number\real\libbf\clz64(a := input_a)
+number\real\libbf\clz64(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3622,9 +3624,9 @@ number\real\libbf\clz64(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `unsigned int` | Параметр исходного C-объявления. |
+| `a` | `unsigned` | — |
 
 ```c
 static inline int ctz32 ( unsigned int a )
@@ -3634,10 +3636,10 @@ static inline int ctz32 ( unsigned int a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ctz32`](../number.lm2#L16193):**
 
 ```lm2
-number\real\libbf\ctz32(a := input_a)
+number\real\libbf\ctz32(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3650,9 +3652,9 @@ number\real\libbf\ctz32(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint64_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint64_t` | — |
 
 ```c
 static inline int ctz64 ( uint64_t a )
@@ -3662,10 +3664,10 @@ static inline int ctz64 ( uint64_t a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ctz64`](../number.lm2#L14623):**
 
 ```lm2
-number\real\libbf\ctz64(a := input_a)
+number\real\libbf\ctz64(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3678,9 +3680,9 @@ number\real\libbf\ctz64(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
 
 ```c
 static inline BOOL dbuf_error ( DynBuf * s )
@@ -3688,10 +3690,10 @@ static inline BOOL dbuf_error ( DynBuf * s )
 
 **Native result:** `BOOL`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_error`](../number.lm2#L16089):**
 
 ```lm2
-number\real\libbf\dbuf_error(s := input_s)
+number\real\libbf\dbuf_error(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3706,9 +3708,9 @@ number\real\libbf\dbuf_error(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
 
 ```c
 void dbuf_free ( DynBuf * s )
@@ -3716,10 +3718,10 @@ void dbuf_free ( DynBuf * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_free`](../number.lm2#L16097):**
 
 ```lm2
-number\real\libbf\dbuf_free(s := input_s)
+number\real\libbf\dbuf_free(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3734,9 +3736,9 @@ number\real\libbf\dbuf_free(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
 
 ```c
 void dbuf_init ( DynBuf * s )
@@ -3744,10 +3746,10 @@ void dbuf_init ( DynBuf * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_init`](../number.lm2#L16102):**
 
 ```lm2
-number\real\libbf\dbuf_init(s := input_s)
+number\real\libbf\dbuf_init(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3762,11 +3764,11 @@ number\real\libbf\dbuf_init(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `opaque` | `void *` | Параметр исходного C-объявления. |
-| `realloc_func` | `DynBufReallocFunc *` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `opaque` | `@` | — |
+| `realloc_func` | `@c.DynBufReallocFunc` | — |
 
 ```c
 void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func )
@@ -3774,10 +3776,10 @@ void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_init2`](../number.lm2#L14854):**
 
 ```lm2
-number\real\libbf\dbuf_init2(s := input_s; opaque := input_opaque; realloc_func := input_realloc_func)
+number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3792,13 +3794,13 @@ number\real\libbf\dbuf_init2(s := input_s; opaque := input_opaque; realloc_func 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `fmt` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , const char * fmt , ... )
@@ -3806,7 +3808,7 @@ int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , c
 
 **Native result:** `int )`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Результат: несбалансированное объявление C
+**Форма вызова `dbuf_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Результат: несбалансированное объявление C
 
 Источник: [cutils.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L165)
 
@@ -3818,11 +3820,11 @@ int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `data` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `len` | `size_t` | — |
 
 ```c
 int dbuf_put ( DynBuf * s , const uint8_t * data , size_t len )
@@ -3830,10 +3832,10 @@ int dbuf_put ( DynBuf * s , const uint8_t * data , size_t len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_put`](../number.lm2#L14805):**
 
 ```lm2
-number\real\libbf\dbuf_put(s := input_s; data := input_data; len := input_len)
+number\real\libbf\dbuf_put(input_s input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3848,10 +3850,10 @@ number\real\libbf\dbuf_put(s := input_s; data := input_data; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `val` | `uint16_t` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `val` | `c.uint16_t` | — |
 
 ```c
 static inline int dbuf_put_u16 ( DynBuf * s , uint16_t val )
@@ -3859,10 +3861,10 @@ static inline int dbuf_put_u16 ( DynBuf * s , uint16_t val )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_put_u16`](../number.lm2#L14817):**
 
 ```lm2
-number\real\libbf\dbuf_put_u16(s := input_s; val := input_val)
+number\real\libbf\dbuf_put_u16(input_s input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3877,10 +3879,10 @@ number\real\libbf\dbuf_put_u16(s := input_s; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `val` | `uint32_t` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `val` | `c.uint32_t` | — |
 
 ```c
 static inline int dbuf_put_u32 ( DynBuf * s , uint32_t val )
@@ -3888,10 +3890,10 @@ static inline int dbuf_put_u32 ( DynBuf * s , uint32_t val )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_put_u32`](../number.lm2#L14829):**
 
 ```lm2
-number\real\libbf\dbuf_put_u32(s := input_s; val := input_val)
+number\real\libbf\dbuf_put_u32(input_s input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3906,10 +3908,10 @@ number\real\libbf\dbuf_put_u32(s := input_s; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `c` | `uint8_t` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `c` | `c.uint8_t` | — |
 
 ```c
 int dbuf_putc ( DynBuf * s , uint8_t c )
@@ -3917,10 +3919,10 @@ int dbuf_putc ( DynBuf * s , uint8_t c )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_putc`](../number.lm2#L14841):**
 
 ```lm2
-number\real\libbf\dbuf_putc(s := input_s; c := input_c)
+number\real\libbf\dbuf_putc(input_s input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3935,10 +3937,10 @@ number\real\libbf\dbuf_putc(s := input_s; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
 
 ```c
 int dbuf_putstr ( DynBuf * s , const char * str )
@@ -3946,10 +3948,10 @@ int dbuf_putstr ( DynBuf * s , const char * str )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_putstr`](../number.lm2#L14791):**
 
 ```lm2
-number\real\libbf\dbuf_putstr(s := input_s; str := input_str)
+number\real\libbf\dbuf_putstr(input_s input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3964,10 +3966,10 @@ number\real\libbf\dbuf_putstr(s := input_s; str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `new_size` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `new_size` | `size_t` | — |
 
 ```c
 int dbuf_realloc ( DynBuf * s , size_t new_size )
@@ -3977,10 +3979,10 @@ int dbuf_realloc ( DynBuf * s , size_t new_size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_realloc`](../number.lm2#L14867):**
 
 ```lm2
-number\real\libbf\dbuf_realloc(s := input_s; new_size := input_new_size)
+number\real\libbf\dbuf_realloc(input_s input_new_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3993,12 +3995,12 @@ number\real\libbf\dbuf_realloc(s := input_s; new_size := input_new_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `DynBuf *` | Параметр исходного C-объявления. |
-| `offset` | `size_t` | Параметр исходного C-объявления. |
-| `data` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `@c.DynBuf` | — |
+| `offset` | `size_t` | — |
+| `data` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `len` | `size_t` | — |
 
 ```c
 int dbuf_write ( DynBuf * s , size_t offset , const uint8_t * data , size_t len )
@@ -4006,10 +4008,10 @@ int dbuf_write ( DynBuf * s , size_t offset , const uint8_t * data , size_t len 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`dbuf_write`](../number.lm2#L14883):**
 
 ```lm2
-number\real\libbf\dbuf_write(s := input_s; offset := input_offset; data := input_data; len := input_len)
+number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4024,9 +4026,9 @@ number\real\libbf\dbuf_write(s := input_s; offset := input_offset; data := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `const uint8_t *` | Параметр исходного C-объявления. |
+| `tab` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
 
 ```c
 static inline uint32_t get_u16 ( const uint8_t * tab )
@@ -4034,10 +4036,10 @@ static inline uint32_t get_u16 ( const uint8_t * tab )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`get_u16`](../number.lm2#L14583):**
 
 ```lm2
-number\real\libbf\get_u16(tab := input_tab)
+number\real\libbf\get_u16(input_tab)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4052,9 +4054,9 @@ number\real\libbf\get_u16(tab := input_tab)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `const uint8_t *` | Параметр исходного C-объявления. |
+| `tab` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
 
 ```c
 static inline uint32_t get_u32 ( const uint8_t * tab )
@@ -4062,10 +4064,10 @@ static inline uint32_t get_u32 ( const uint8_t * tab )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`get_u32`](../number.lm2#L14588):**
 
 ```lm2
-number\real\libbf\get_u32(tab := input_tab)
+number\real\libbf\get_u32(input_tab)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4080,10 +4082,10 @@ number\real\libbf\get_u32(tab := input_tab)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `int` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
+| `a` | `int` | — |
+| `b` | `int` | — |
 
 ```c
 static inline int max_int ( int a , int b )
@@ -4091,10 +4093,10 @@ static inline int max_int ( int a , int b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`max_int`](../number.lm2#L14635):**
 
 ```lm2
-number\real\libbf\max_int(a := input_a; b := input_b)
+number\real\libbf\max_int(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4109,10 +4111,10 @@ number\real\libbf\max_int(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `int` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
+| `a` | `int` | — |
+| `b` | `int` | — |
 
 ```c
 static inline int min_int ( int a , int b )
@@ -4120,10 +4122,10 @@ static inline int min_int ( int a , int b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`min_int`](../number.lm2#L14641):**
 
 ```lm2
-number\real\libbf\min_int(a := input_a; b := input_b)
+number\real\libbf\min_int(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4138,13 +4140,13 @@ number\real\libbf\min_int(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `limb_t *` | Параметр исходного C-объявления. |
-| `op1` | `const limb_t *` | Параметр исходного C-объявления. |
-| `op2` | `const limb_t *` | Параметр исходного C-объявления. |
-| `n` | `limb_t` | Параметр исходного C-объявления. |
-| `carry` | `limb_t` | Параметр исходного C-объявления. |
+| `res` | `@c.limb_t` | — |
+| `op1` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
+| `op2` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
+| `n` | `c.limb_t` | — |
+| `carry` | `c.limb_t` | — |
 
 ```c
 limb_t mp_add ( limb_t * res , const limb_t * op1 , const limb_t * op2 , limb_t n , limb_t carry )
@@ -4152,10 +4154,10 @@ limb_t mp_add ( limb_t * res , const limb_t * op1 , const limb_t * op2 , limb_t 
 
 **Native result:** `limb_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_add`](../number.lm2#L15904):**
 
 ```lm2
-number\real\libbf\mp_add(res := input_res; op1 := input_op1; op2 := input_op2; n := input_n; carry := input_carry)
+number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4170,11 +4172,11 @@ number\real\libbf\mp_add(res := input_res; op1 := input_op1; op2 := input_op2; n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `limb_t *` | Параметр исходного C-объявления. |
-| `b` | `limb_t` | Параметр исходного C-объявления. |
-| `n` | `size_t` | Параметр исходного C-объявления. |
+| `tab` | `@c.limb_t` | — |
+| `b` | `c.limb_t` | — |
+| `n` | `size_t` | — |
 
 ```c
 limb_t mp_add_ui ( limb_t * tab , limb_t b , size_t n )
@@ -4182,10 +4184,10 @@ limb_t mp_add_ui ( limb_t * tab , limb_t b , size_t n )
 
 **Native result:** `limb_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_add_ui`](../number.lm2#L15886):**
 
 ```lm2
-number\real\libbf\mp_add_ui(tab := input_tab; b := input_b; n := input_n)
+number\real\libbf\mp_add_ui(input_tab input_b input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4200,14 +4202,14 @@ number\real\libbf\mp_add_ui(tab := input_tab; b := input_b; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `result` | `limb_t *` | Параметр исходного C-объявления. |
-| `op1` | `const limb_t *` | Параметр исходного C-объявления. |
-| `op1_size` | `limb_t` | Параметр исходного C-объявления. |
-| `op2` | `const limb_t *` | Параметр исходного C-объявления. |
-| `op2_size` | `limb_t` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `result` | `@c.limb_t` | — |
+| `op1` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
+| `op1_size` | `c.limb_t` | — |
+| `op2` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
+| `op2_size` | `c.limb_t` | — |
 
 ```c
 int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op1_size , const limb_t * op2 , limb_t op2_size )
@@ -4217,10 +4219,10 @@ XXX: измените API, чтобы можно было распределит
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mul`](../number.lm2#L14983):**
 
 ```lm2
-number\real\libbf\mp_mul(s := input_s; result := input_result; op1 := input_op1; op1_size := input_op1_size; op2 := input_op2; op2_size := input_op2_size)
+number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4233,11 +4235,11 @@ number\real\libbf\mp_mul(s := input_s; result := input_result; op1 := input_op1;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `tab` | `const limb_t *` | Параметр исходного C-объявления. |
-| `n` | `limb_t` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `tab` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
+| `n` | `c.limb_t` | — |
 
 ```c
 void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
@@ -4247,10 +4249,10 @@ void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_print_str`](../number.lm2#L14746):**
 
 ```lm2
-number\real\libbf\mp_print_str(str := input_str; tab := input_tab; n := input_n)
+number\real\libbf\mp_print_str(input_str input_tab input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4263,12 +4265,12 @@ number\real\libbf\mp_print_str(str := input_str; tab := input_tab; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `tabr` | `limb_t *` | Параметр исходного C-объявления. |
-| `taba` | `const limb_t *` | Параметр исходного C-объявления. |
-| `n` | `limb_t` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `tabr` | `@c.limb_t` | — |
+| `taba` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
+| `n` | `c.limb_t` | — |
 
 ```c
 int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n )
@@ -4280,10 +4282,10 @@ int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_recip`](../number.lm2#L14962):**
 
 ```lm2
-number\real\libbf\mp_recip(s := input_s; tabr := input_tabr; taba := input_taba; n := input_n)
+number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4296,12 +4298,12 @@ number\real\libbf\mp_recip(s := input_s; tabr := input_tabr; taba := input_taba;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `bf_context_t *` | Параметр исходного C-объявления. |
-| `tabs` | `limb_t *` | Параметр исходного C-объявления. |
-| `taba` | `limb_t *` | Параметр исходного C-объявления. |
-| `n` | `limb_t` | Параметр исходного C-объявления. |
+| `s` | `@c.bf_context_t` | — |
+| `tabs` | `@c.limb_t` | — |
+| `taba` | `@c.limb_t` | — |
+| `n` | `c.limb_t` | — |
 
 ```c
 int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
@@ -4311,10 +4313,10 @@ int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_sqrtrem`](../number.lm2#L15000):**
 
 ```lm2
-number\real\libbf\mp_sqrtrem(s := input_s; tabs := input_tabs; taba := input_taba; n := input_n)
+number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4327,11 +4329,11 @@ number\real\libbf\mp_sqrtrem(s := input_s; tabs := input_tabs; taba := input_tab
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `buf_size` | `int` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `buf_size` | `int` | — |
+| `s` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
 
 ```c
 char * pstrcat ( char * buf , int buf_size , const char * s )
@@ -4341,10 +4343,10 @@ strcat и обрезать.
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`pstrcat`](../number.lm2#L15989):**
 
 ```lm2
-number\real\libbf\pstrcat(buf := input_buf; buf_size := input_buf_size; s := input_s)
+number\real\libbf\pstrcat(input_buf input_buf_size input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4357,11 +4359,11 @@ number\real\libbf\pstrcat(buf := input_buf; buf_size := input_buf_size; s := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `buf_size` | `int` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `buf_size` | `int` | — |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
 
 ```c
 void pstrcpy ( char * buf , int buf_size , const char * str )
@@ -4369,10 +4371,10 @@ void pstrcpy ( char * buf , int buf_size , const char * str )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pstrcpy`](../number.lm2#L16001):**
 
 ```lm2
-number\real\libbf\pstrcpy(buf := input_buf; buf_size := input_buf_size; str := input_str)
+number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4387,10 +4389,10 @@ number\real\libbf\pstrcpy(buf := input_buf; buf_size := input_buf_size; str := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `uint8_t *` | Параметр исходного C-объявления. |
-| `val` | `uint16_t` | Параметр исходного C-объявления. |
+| `tab` | `@c.uint8_t` | — |
+| `val` | `c.uint16_t` | — |
 
 ```c
 static inline void put_u16 ( uint8_t * tab , uint16_t val )
@@ -4398,10 +4400,10 @@ static inline void put_u16 ( uint8_t * tab , uint16_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`put_u16`](../number.lm2#L15950):**
 
 ```lm2
-number\real\libbf\put_u16(tab := input_tab; val := input_val)
+number\real\libbf\put_u16(input_tab input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4416,10 +4418,10 @@ number\real\libbf\put_u16(tab := input_tab; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `uint8_t *` | Параметр исходного C-объявления. |
-| `val` | `uint32_t` | Параметр исходного C-объявления. |
+| `tab` | `@c.uint8_t` | — |
+| `val` | `c.uint32_t` | — |
 
 ```c
 static inline void put_u32 ( uint8_t * tab , uint32_t val )
@@ -4427,10 +4429,10 @@ static inline void put_u32 ( uint8_t * tab , uint32_t val )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`put_u32`](../number.lm2#L15961):**
 
 ```lm2
-number\real\libbf\put_u32(tab := input_tab; val := input_val)
+number\real\libbf\put_u32(input_tab input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4445,11 +4447,11 @@ number\real\libbf\put_u32(tab := input_tab; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `val` | `const char *` | Параметр исходного C-объявления. |
-| `ptr` | `const char * *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `val` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `ptr` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
 
 ```c
 int strstart ( const char * str , const char * val , const char * * ptr )
@@ -4457,10 +4459,10 @@ int strstart ( const char * str , const char * val , const char * * ptr )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`strstart`](../number.lm2#L14732):**
 
 ```lm2
-number\real\libbf\strstart(str := input_str; val := input_val; ptr := input_ptr)
+number\real\libbf\strstart(input_str input_val input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4475,11 +4477,11 @@ number\real\libbf\strstart(str := input_str; val := input_val; ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `max_len` | `int` | Параметр исходного C-объявления. |
-| `pp` | `const uint8_t * *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `max_len` | `int` | — |
+| `pp` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_a1f291f149` | — |
 
 ```c
 int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
@@ -4489,10 +4491,10 @@ int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`unicode_from_utf8`](../number.lm2#L14761):**
 
 ```lm2
-number\real\libbf\unicode_from_utf8(p := input_p; max_len := input_max_len; pp := input_pp)
+number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4505,10 +4507,10 @@ number\real\libbf\unicode_from_utf8(p := input_p; max_len := input_max_len; pp :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `uint8_t *` | Параметр исходного C-объявления. |
-| `c` | `unsigned int` | Параметр исходного C-объявления. |
+| `buf` | `@c.uint8_t` | — |
+| `c` | `unsigned` | — |
 
 ```c
 int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
@@ -4518,10 +4520,10 @@ int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`unicode_to_utf8`](../number.lm2#L15974):**
 
 ```lm2
-number\real\libbf\unicode_to_utf8(buf := input_buf; c := input_c)
+number\real\libbf\unicode_to_utf8(input_buf input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

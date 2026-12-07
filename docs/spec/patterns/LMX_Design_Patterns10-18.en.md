@@ -34,13 +34,13 @@ The main metric counts non-whitespace characters in each complete displayed prog
 | Chain of Responsibility | 309 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
 | Composite | 301 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
 | Proxy | 198 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
-| Facade | 209 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
+| Facade | 205 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
 | Builder | 360 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
 | Prototype | 181 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
 | Memento | 343 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
-| Bridge | 319 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
-| **Total** | **2493** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
-| **Total / LMX** | 1.000× | 1.063× | 1.578× | 1.182× | 1.423× | 1.385× | 1.261× | 1.315× |
+| Bridge | 315 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
+| **Total** | **2485** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
+| **Total / LMX** | 1.000× | 1.067× | 1.583× | 1.186× | 1.428× | 1.390× | 1.265× | 1.320× |
 
 ## 10. State
 
@@ -103,7 +103,7 @@ chain:
         int: result dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
-        result += dispatch(-2; @even; @negative)
+        result += dispatch(-2, @even, @negative)
         return: result
 ```
 **Invocation:** `chain\demo()`. **Expected result: 5.**
@@ -134,11 +134,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a derive(@Leaf; (int: value 2))
-        @: b derive(@Leaf; (int: value 3))
-        @: c derive(@Leaf; (int: value 5))
-        @: inner derive(@Pair; (@: left b; @: right c))
-        @: tree derive(@Pair; (@: left a; @: right inner))
+        @: a derive(@Leaf, (int: value 2))
+        @: b derive(@Leaf, (int: value 3))
+        @: c derive(@Leaf, (int: value 5))
+        @: inner derive(@Pair, (@: left b; @: right c))
+        @: tree derive(@Pair, (@: left a; @: right inner))
         return: tree\total()
 ```
 Each derive applies the same structural construction as the former collected merge: it takes the model and overlay, producing one object for the corresponding reference variable. The core implementation is disclosed alongside the receiver sources; all original fields and construction values remain present.
@@ -170,11 +170,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a (merge(@Leaf; (int: value 2)))
-        @: b (merge(@Leaf; (int: value 3)))
-        @: c (merge(@Leaf; (int: value 5)))
-        @: inner (merge(@Pair; (@: left b; @: right c)))
-        @: tree (merge(@Pair; (@: left a; @: right inner)))
+        @: a (merge(@Leaf, (int: value 2)))
+        @: b (merge(@Leaf, (int: value 3)))
+        @: c (merge(@Leaf, (int: value 5)))
+        @: inner (merge(@Pair, (@: left b; @: right c)))
+        @: tree (merge(@Pair, (@: left a; @: right inner)))
         return: tree\total()
 ```
 ## 13. Proxy
@@ -224,17 +224,17 @@ checkout:
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal(quantity; price) + fee(weight := weight; zone := zone)
+        return: subtotal(quantity price) + fee(weight := weight, zone := zone)
     demo:
-        return: quote(3; 10; 2; 1)
+        return: quote(3 10 2 1)
 ```
 **Invocation:** `checkout\demo()`. **Expected result: 39.**
 
-quote(3; 10; 2; 1) obtains subtotal = 30 and fee = 9, then returns 39. The additional case quote(1; 8; 3; 2) returns 24.
+quote(3 10 2 1) obtains subtotal = 30 and fee = 9, then returns 39. The additional case quote(1 8 3 2) returns 24.
 
 The facade coordinates two independently callable operations for product pricing and shipping. They need no separate namespace or class to remain separate operations: as in Python, they share one group. Payment, inventory transactions and rounding rules are outside the task.
 
-**LMX: 209** non-whitespace characters. [Eight-language comparison](14_facade_comparison.md).
+**LMX: 205** non-whitespace characters. [Eight-language comparison](14_facade_comparison.md).
 
 [Refactoring.Guru — Facade in Python, conceptual example](https://refactoring.guru/design-patterns/facade/python/example)
 
@@ -257,7 +257,7 @@ Rectangle:
         set_height:
             node\height := value
         finish:
-            return: (merge(@Rectangle; ()))
+            return: (merge(@Rectangle, ()))
     ---
     demo:
         builder\set_width(3)
@@ -292,8 +292,8 @@ Point:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original bindFields(@Point\score; (int: x 7))
-        @: replica bindFields(original; (int: y 9))
+        @: original bindFields(@Point\score, (int: x 7))
+        @: replica bindFields(original, (int: y 9))
         return: original() + replica()
 ```
 **Invocation:** `Point\demo()`. **Expected result: 153.**
@@ -317,10 +317,10 @@ Point:
     score:
         return: x * 10 + y
     demo:
-        @: original (merge(@Point; ()))
+        @: original (merge(@Point, ()))
         original := parent(original\score)
         original\x := 7
-        @: replica (merge(original; ()))
+        @: replica (merge(original, ()))
         replica := parent(replica\score)
         replica\y := 9
         return: original\score() + replica\score()
@@ -344,7 +344,7 @@ Editor:
         @: snapshot
         return: Editor
         save:
-            return: (merge(@Editor; ()))
+            return: (merge(@Editor, ()))
         restore:
             node\state := snapshot\state
     ---
@@ -390,13 +390,13 @@ bridge:
     demo:
         @: control @basic
         @: output @radio
-        int: total control(4; output)
+        int: total control(4 output)
         output := @speaker
-        total += control(4; output)
+        total += control(4 output)
         control := @boost
-        total += control(4; output)
+        total += control(4 output)
         output := @radio
-        return: total + control(4; output)
+        return: total + control(4 output)
 ```
 **Invocation:** `bridge\demo()`. **Expected result: 45.**
 
@@ -404,7 +404,7 @@ At level = 4, basic/radio returns 8, basic/speaker 12, boost/speaker 15 and boos
 
 This is a functional Bridge: independently varying abstractions and implementations are functions, not mandatory class hierarchies. The demo exercises both axes, rather than only one operation with a replaceable strategy. Returned numbers model device output; no real drivers are implemented.
 
-**LMX: 319** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
+**LMX: 315** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
 
 [Refactoring.Guru — Bridge in Python, conceptual example](https://refactoring.guru/design-patterns/bridge/python/example)
 

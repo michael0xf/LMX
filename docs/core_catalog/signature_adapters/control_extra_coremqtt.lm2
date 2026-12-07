@@ -9,7 +9,7 @@ C99CallbackAdapters_control_extra_coremqtt:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTClearPacketForRetransmit; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_be709c474d9a78de; sourceId := "capi_be709c474d9a78de"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTClearPacketForRetransmit, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_be709c474d9a78de, sourceId := "capi_be709c474d9a78de", context := context, owner := owner, lifetime := lifetime)
         ---
         MQTTEventCallback_t:
             @C99Signatures_control_extra_coremqtt\Callbacks\MQTTEventCallback_t: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_control_extra_coremqtt:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTEventCallback_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_402d5aa870ead151; sourceId := "capi_402d5aa870ead151"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTEventCallback_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_402d5aa870ead151, sourceId := "capi_402d5aa870ead151", context := context, owner := owner, lifetime := lifetime)
         ---
         MQTTGetCurrentTimeFunc_t:
             @C99Signatures_control_extra_coremqtt\Callbacks\MQTTGetCurrentTimeFunc_t: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_control_extra_coremqtt:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTGetCurrentTimeFunc_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_9df9b6fa1a18f9e5; sourceId := "capi_9df9b6fa1a18f9e5"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTGetCurrentTimeFunc_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_9df9b6fa1a18f9e5, sourceId := "capi_9df9b6fa1a18f9e5", context := context, owner := owner, lifetime := lifetime)
         ---
         MQTTRetrievePacketForRetransmit:
             @C99Signatures_control_extra_coremqtt\Callbacks\MQTTRetrievePacketForRetransmit: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_control_extra_coremqtt:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTRetrievePacketForRetransmit; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_cf6074e2060493ec; sourceId := "capi_cf6074e2060493ec"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTRetrievePacketForRetransmit, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_cf6074e2060493ec, sourceId := "capi_cf6074e2060493ec", context := context, owner := owner, lifetime := lifetime)
         ---
         MQTTStorePacketForRetransmit:
             @C99Signatures_control_extra_coremqtt\Callbacks\MQTTStorePacketForRetransmit: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_control_extra_coremqtt:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTStorePacketForRetransmit; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_830f25e88cb4ba25; sourceId := "capi_830f25e88cb4ba25"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\MQTTStorePacketForRetransmit, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_830f25e88cb4ba25, sourceId := "capi_830f25e88cb4ba25", context := context, owner := owner, lifetime := lifetime)
         ---
         TransportRecv_t:
             @C99Signatures_control_extra_coremqtt\Callbacks\TransportRecv_t: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_control_extra_coremqtt:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\TransportRecv_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_85498f45e0114599; sourceId := "capi_85498f45e0114599"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\TransportRecv_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_85498f45e0114599, sourceId := "capi_85498f45e0114599", context := context, owner := owner, lifetime := lifetime)
         ---
         TransportSend_t:
             @C99Signatures_control_extra_coremqtt\Callbacks\TransportSend_t: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_control_extra_coremqtt:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\TransportSend_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_ee1449903815b361; sourceId := "capi_ee1449903815b361"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\TransportSend_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_ee1449903815b361, sourceId := "capi_ee1449903815b361", context := context, owner := owner, lifetime := lifetime)
         ---
         TransportWritev_t:
             @C99Signatures_control_extra_coremqtt\Callbacks\TransportWritev_t: target
@@ -86,7 +86,7 @@ C99CallbackAdapters_control_extra_coremqtt:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\TransportWritev_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_7a693f8cc33181a3; sourceId := "capi_7a693f8cc33181a3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_control_extra_coremqtt\Callbacks\TransportWritev_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_control_extra_coremqtt\capi_7a693f8cc33181a3, sourceId := "capi_7a693f8cc33181a3", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_control_extra_coremqtt:
     Callbacks:

@@ -33,10 +33,10 @@
 
   Клиент попытается подключиться ко всем серверам, указанным в token подключения, один за другим. Если ни один сервер не может быть подключен к состоянию клиента, будет установлено состояние ошибки. Вызовите `cn_client_state_get`, чтобы получить состояние клиента. После вызова `cn_client_connect` ожидаются последовательные вызовы `cn_client_update`, где `cn_client_update` выполнит подтверждение подключения и предпримет попытки подключения к вашим серверам.
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_connect`](../../docs/core_catalog/bindings/net.lm2#L2935):**
 
   ```lm2
-  net\cute_net\cn_client_connect(client := input_client; connect_token := input_connect_token)
+  net\cute_net\cn_client_connect(input_client input_connect_token)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -47,24 +47,24 @@
 
 - [`net\cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L2873)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L2873):**
 
   ```lm2
-  net\cute_net\cn_client_create(port := input_port; application_id := input_application_id; use_ipv6 := input_use_ipv6; user_allocator_context := input_user_allocator_context)
+  net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 input_user_allocator_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L340)
+  Источник: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L340) · [cute_net.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_87d759b3f449d254).
 
 - [`net\cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L3242)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L3242):**
 
   ```lm2
-  net\cute_net\cn_client_destroy(client := input_client)
+  net\cute_net\cn_client_destroy(input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,10 +75,10 @@
 
 - [`net\cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L3247)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L3247):**
 
   ```lm2
-  net\cute_net\cn_client_disconnect(client := input_client)
+  net\cute_net\cn_client_disconnect(input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -89,10 +89,10 @@
 
 - [`net\cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L2824)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L2824):**
 
   ```lm2
-  net\cute_net\cn_server_create(config := input_config)
+  net\cute_net\cn_server_create(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -103,10 +103,10 @@
 
 - [`net\cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L3256)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L3256):**
 
   ```lm2
-  net\cute_net\cn_server_destroy(server := input_server)
+  net\cute_net\cn_server_destroy(input_server)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -117,10 +117,10 @@
 
 - [`net\cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L3165)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L3165):**
 
   ```lm2
-  net\cute_net\cn_server_disconnect_client(server := input_server; client_index := input_client_index; notify_client := input_notify_client)
+  net\cute_net\cn_server_disconnect_client(input_server input_client_index input_notify_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -131,10 +131,10 @@
 
 - [`net\cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L3123)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L3123):**
 
   ```lm2
-  net\cute_net\cn_server_is_client_connected(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_is_client_connected(input_server input_client_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,10 +149,10 @@
 
   **Результат:** одноранговый узел, представляющий внешний хост в случае успеха, NULL в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L6867):**
 
   ```lm2
-  net\enet\enet_host_connect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,10 +167,10 @@
 
   **Результат:** хост в случае успеха и NULL в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L6728):**
 
   ```lm2
-  net\enet\enet_host_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,10 +183,10 @@
 
   Уничтожает хост и все связанные с ним ресурсы.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L7213):**
 
   ```lm2
-  net\enet\enet_host_destroy(arg1 := input_arg1)
+  net\enet\enet_host_destroy(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -199,10 +199,10 @@
 
   Запросите отключение от узла. Событие ENET_EVENT_DISCONNECT будет сгенерировано функцией enet_host_service() после завершения отключения.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L6961):**
 
   ```lm2
-  net\enet\enet_peer_disconnect(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_disconnect(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,10 +215,10 @@
 
   Запросите отключение от узла, но только после отправки всех стоящих в очереди исходящих packet. Событие ENET_EVENT_DISCONNECT будет сгенерировано функцией enet_host_service() после завершения отключения.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L6969):**
 
   ```lm2
-  net\enet\enet_peer_disconnect_later(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -231,10 +231,10 @@
 
   Принудительно отключиться от узла. Событие ENET_EVENT_DISCONNECT генерироваться не будет. Внешний узел не гарантированно получит уведомление об отключении и сбрасывается сразу после возврата из этой function.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L6978):**
 
   ```lm2
-  net\enet\enet_peer_disconnect_now(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,10 +245,10 @@
 
 - [`net\enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L7276)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L7276):**
 
   ```lm2
-  net\enet\enet_peer_on_connect(arg1 := input_arg1)
+  net\enet\enet_peer_on_connect(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,10 +259,10 @@
 
 - [`net\enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L7281)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L7281):**
 
   ```lm2
-  net\enet\enet_peer_on_disconnect(arg1 := input_arg1)
+  net\enet\enet_peer_on_disconnect(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,10 +275,10 @@
 
   Принудительно отключает одноранговый узел. Внешний хост, представленный одноранговым узлом, не уведомляется об отключении, и при его подключении к локальному хосту истечет timeout.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L7296):**
 
   ```lm2
-  net\enet\enet_peer_reset(arg1 := input_arg1)
+  net\enet\enet_peer_reset(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -289,10 +289,10 @@
 
 - [`net\enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L7301)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L7301):**
 
   ```lm2
-  net\enet\enet_peer_reset_queues(arg1 := input_arg1)
+  net\enet\enet_peer_reset_queues(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -315,10 +315,10 @@
 
 - [`net\cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L2984)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L2984):**
 
   ```lm2
-  net\cute_net\cn_client_enable_network_simulator(client := input_client; latency := input_latency; jitter := input_jitter; drop_chance := input_drop_chance; duplicate_chance := input_duplicate_chance)
+  net\cute_net\cn_client_enable_network_simulator(input_client input_latency input_jitter input_drop_chance input_duplicate_chance)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,10 +329,10 @@
 
 - [`net\cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3219)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3219):**
 
   ```lm2
-  net\cute_net\cn_client_get_incoming_kbps_estimate(client := input_client)
+  net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -343,10 +343,10 @@
 
 - [`net\cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3224)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3224):**
 
   ```lm2
-  net\cute_net\cn_client_get_outgoing_kbps_estimate(client := input_client)
+  net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,10 +357,10 @@
 
 - [`net\cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3234)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3234):**
 
   ```lm2
-  net\cute_net\cn_client_get_rtt_estimate(client := input_client)
+  net\cute_net\cn_client_get_rtt_estimate(input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,10 +371,10 @@
 
 - [`net\cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L2844)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L2844):**
 
   ```lm2
-  net\cute_net\cn_client_state_get(client := input_client)
+  net\cute_net\cn_client_state_get(input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,10 +385,10 @@
 
 - [`net\cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L2792)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L2792):**
 
   ```lm2
-  net\cute_net\cn_client_state_string(state := input_state)
+  net\cute_net\cn_client_state_string(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -399,7 +399,7 @@
 
 - [`net\cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L3209)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L3209):**
 
   ```lm2
   net\cute_net\cn_server_config_defaults()
@@ -413,10 +413,10 @@
 
 - [`net\cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3111)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3111):**
 
   ```lm2
-  net\cute_net\cn_server_enable_network_simulator(server := input_server; latency := input_latency; jitter := input_jitter; drop_chance := input_drop_chance; duplicate_chance := input_duplicate_chance)
+  net\cute_net\cn_server_enable_network_simulator(input_server input_latency input_jitter input_drop_chance input_duplicate_chance)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,10 +427,10 @@
 
 - [`net\cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3134)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3134):**
 
   ```lm2
-  net\cute_net\cn_server_get_incoming_kbps_estimate(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,10 +441,10 @@
 
 - [`net\cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3140)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3140):**
 
   ```lm2
-  net\cute_net\cn_server_get_outgoing_kbps_estimate(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -455,10 +455,10 @@
 
 - [`net\cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3152)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3152):**
 
   ```lm2
-  net\cute_net\cn_server_get_rtt_estimate(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,10 +471,10 @@
 
   предупреждение — только для тестовых/девелоперских сборок!
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L3061):**
 
   ```lm2
-  net\cute_net\cn_server_set_public_ip(server := input_server; address_and_port := input_address_and_port)
+  net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -487,10 +487,10 @@
 
   Запускает сервер, готовый принимать новые клиентские соединения.
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L3050):**
 
   ```lm2
-  net\cute_net\cn_server_start(server := input_server; address_and_port := input_address_and_port)
+  net\cute_net\cn_server_start(input_server input_address_and_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -501,10 +501,10 @@
 
 - [`net\cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L3261)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L3261):**
 
   ```lm2
-  net\cute_net\cn_server_stop(server := input_server)
+  net\cute_net\cn_server_stop(input_server)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -517,10 +517,10 @@
 
   Регулирует ограничения пропускной способности хоста. parameter входящей и исходящей полосы пропускания идентичны по function parameter, указанным в enet_host_create().
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L6834):**
 
   ```lm2
-  net\enet\enet_host_bandwidth_limit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,10 +531,10 @@
 
 - [`net\enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L7207)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L7207):**
 
   ```lm2
-  net\enet\enet_host_bandwidth_throttle(arg1 := input_arg1)
+  net\enet\enet_host_bandwidth_throttle(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +547,10 @@
 
   Ставит packet в queue для отправки всем узлам, связанным с хостом.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L6848):**
 
   ```lm2
-  net\enet\enet_host_broadcast(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -563,10 +563,10 @@
 
   Ограничивает максимально разрешенные каналы будущих входящих соединений.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L6923):**
 
   ```lm2
-  net\enet\enet_host_channel_limit(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_host_channel_limit(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@
 
   Устанавливает компрессор packet, который хост должен использовать для сжатия и распаковки packet.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L6879):**
 
   ```lm2
-  net\enet\enet_host_compress(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_host_compress(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,10 +597,10 @@
 
   **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L7230):**
 
   ```lm2
-  net\enet\enet_host_compress_with_range_coder(host := input_host)
+  net\enet\enet_host_compress_with_range_coder(input_host)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -611,10 +611,10 @@
 
 - [`net\enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L7199)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L7199):**
 
   ```lm2
-  net\enet\enet_host_random(arg1 := input_arg1)
+  net\enet\enet_host_random(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -625,7 +625,7 @@
 
 - [`net\enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L7143)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L7143):**
 
   ```lm2
   net\enet\enet_host_random_seed()
@@ -639,10 +639,10 @@
 
 - [`net\enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L7268)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L7268):**
 
   ```lm2
-  net\enet\enet_peer_has_outgoing_commands(arg1 := input_arg1)
+  net\enet\enet_peer_has_outgoing_commands(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,10 +655,10 @@
 
   Отправляет запрос ping партнеру. Запросы ping учитываются в среднем времени прохождения туда и обратно, как указано в field roundTripTime в structure ENetPeer. ENet автоматически проверяет все подключенные узлы через определенные промежутки времени, однако эту function можно вызывать для обеспечения более частых запросов проверки связи.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L7289):**
 
   ```lm2
-  net\enet\enet_peer_ping(arg1 := input_arg1)
+  net\enet\enet_peer_ping(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -671,10 +671,10 @@
 
   Устанавливает интервал, с которым пинги будут отправляться одноранговому узлу.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L6985):**
 
   ```lm2
-  net\enet\enet_peer_ping_interval(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,10 +685,10 @@
 
 - [`net\enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L7110)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L7110):**
 
   ```lm2
-  net\enet\enet_peer_setup_outgoing_command(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,10 +699,10 @@
 
 - [`net\enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L6949)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L6949):**
 
   ```lm2
-  net\enet\enet_peer_throttle(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_throttle(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -715,10 +715,10 @@
 
   Настраивает parameter дроссельной заслонки для узла.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L7002):**
 
   ```lm2
-  net\enet\enet_peer_throttle_configure(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,10 +731,10 @@
 
   Устанавливает parameter timeout для однорангового узла.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L7011):**
 
   ```lm2
-  net\enet\enet_peer_timeout(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -756,10 +756,10 @@
 
   Отправляет packet на сервер. Если размер packet слишком велик (более 1 КБ), он будет разделен и отправлен на более мелкие фрагменты.
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_send`](../../docs/core_catalog/bindings/net.lm2#L2953):**
 
   ```lm2
-  net\cute_net\cn_client_send(client := input_client; packet := input_packet; size := input_size; send_reliably := input_send_reliably)
+  net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -772,10 +772,10 @@
 
   Отправляет packet клиенту. Если размер packet слишком велик (более 1 КБ), он будет разделен и отправлен на более мелкие фрагменты.
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L3081):**
 
   ```lm2
-  net\cute_net\cn_server_send(server := input_server; packet := input_packet; size := input_size; client_index := input_client_index; send_reliably := input_send_reliably)
+  net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,10 +790,10 @@
 
   **Результат:** pointer на packet или NULL, если нет доступных входящих packet в очереди
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L7124):**
 
   ```lm2
-  net\enet\enet_peer_receive(arg1 := input_arg1; channelID := input_channelID)
+  net\enet\enet_peer_receive(input_arg1 input_channelID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +808,10 @@
 
   **Результат:** 0 в случае успеха < 0 в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L7027):**
 
   ```lm2
-  net\enet\enet_peer_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,10 +835,10 @@
 
   Вы должны вызывать его для каждого игрового цикла после вызова `cn_client_connect`.
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_update`](../../docs/core_catalog/bindings/net.lm2#L2967):**
 
   ```lm2
-  net\cute_net\cn_client_update(client := input_client; dt := input_dt; current_time := input_current_time)
+  net\cute_net\cn_client_update(input_client input_dt input_current_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,10 +851,10 @@
 
   События сервера уведомляют о том, когда клиент подключается/отключается или отправляет packet payload. Когда закончите, вы должны освободить packet payload с помощью `cn_server_free_packet`.
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L3192):**
 
   ```lm2
-  net\cute_net\cn_server_pop_event(server := input_server; event := input_event)
+  net\cute_net\cn_server_pop_event(input_server input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,10 +865,10 @@
 
 - [`net\cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L3094)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L3094):**
 
   ```lm2
-  net\cute_net\cn_server_update(server := input_server; dt := input_dt; current_time := input_current_time)
+  net\cute_net\cn_server_update(input_server input_dt input_current_time)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,10 +883,10 @@
 
   **Результат:** > 0, если событие было отправлено. 0, если событий нет. < 0 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L6893):**
 
   ```lm2
-  net\enet\enet_host_check_events(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_host_check_events(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,10 +899,10 @@
 
   Отправляет все packet, находящиеся в очереди на указанном хосте, назначенным узлам.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L7219):**
 
   ```lm2
-  net\enet\enet_host_flush(arg1 := input_arg1)
+  net\enet\enet_host_flush(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,10 +917,10 @@
 
   **Результат:** > 0, если событие произошло в течение указанного периода времени. 0, если событие не произошло. < 0 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L6910):**
 
   ```lm2
-  net\enet\enet_host_service(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -931,10 +931,10 @@
 
 - [`net\enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L7092)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L7092):**
 
   ```lm2
-  net\enet\enet_peer_dispatch_incoming_reliable_commands(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,10 +945,10 @@
 
 - [`net\enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L7099)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L7099):**
 
   ```lm2
-  net\enet\enet_peer_dispatch_incoming_unreliable_commands(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -959,10 +959,10 @@
 
 - [`net\enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L7041)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L7041):**
 
   ```lm2
-  net\enet\enet_peer_queue_acknowledgement(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,10 +973,10 @@
 
 - [`net\enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L7079)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L7079):**
 
   ```lm2
-  net\enet\enet_peer_queue_incoming_command(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +987,10 @@
 
 - [`net\enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L7059)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L7059):**
 
   ```lm2
-  net\enet\enet_peer_queue_outgoing_command(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -28,7 +28,7 @@ class NewSourceTests(unittest.TestCase):
         self.area.mkdir()
         self.source = self.area / "check.lm2"
         self.source.write_text('include: "<stdio.h>"\nCheck:\n    return: int\n    run:\n'
-                               '        @: stream c.fopen("must-not-execute"; "w")\n'
+                               '        @: stream c.fopen("must-not-execute" "w")\n'
                                '        c.fclose(stream)\n        return: 0\n', encoding="utf-8")
         self.manifest = self.area / MANIFEST
         write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["check.lm2"],

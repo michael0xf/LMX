@@ -83,11 +83,11 @@ FIXTURE_EXPECTATIONS = {
 
 UNSUPPORTED_SOURCES = {
     "test": "probe:\n    run:\n        test:\n            return: 1\n",
-    "satisfies": "probe:\n    run:\n        satisfies(1; 1)\n",
+    "satisfies": "probe:\n    run:\n        satisfies(1 1)\n",
     "throw": "probe:\n    run:\n        throw: Stop()\n",
     "catch": "probe:\n    run:\n        catch:\n            return\n",
     "copy": "probe:\n    data:\n        int: x 1\n    run:\n        copy(@data)\n",
-    "merge": "probe:\n    data:\n        int: x 1\n    run:\n        merge(@data; @data)\n",
+    "merge": "probe:\n    data:\n        int: x 1\n    run:\n        merge(@data, @data)\n",
     "import": "probe:\n    run:\n        import: \"unknown.lm2\"\n",
     "dynamic": "probe:\n    dynamic: int: x\n    run:\n        x := 1\n",
     "fn": "fn: run () int\n    return: 0\n",
@@ -238,11 +238,11 @@ class BootstrapTests(unittest.TestCase):
     run:
         secret := 73
         @Work: initial @worker\\good
-        @c.LmxCallback: first sys\\c\\callback(initial; 0)
+        @c.LmxCallback: first sys\\c\\callback(initial 0)
         c.lmx_callback_release(first)
         @Work: target @worker\\run
         @: payload @secret
-        @c.LmxCallback: packet sys\\c\\callback(target; payload)
+        @c.LmxCallback: packet sys\\c\\callback(target payload)
 ''')
         rejected = self.translate([source], self.work / "rejected.c")
         self.assertNotEqual(rejected.returncode, 0)
@@ -250,7 +250,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertFalse((self.work / "rejected.c").exists())
         # without the capture the same program reaches the compiler, which receives the payload 0 as an address
         quiet = self.work / "callback_quiet.lm2"
-        quiet.write_text(source.read_text().replace("callback(target; payload)", "callback(initial; payload)"))
+        quiet.write_text(source.read_text().replace("callback(target payload)", "callback(initial payload)"))
         self.require_success(self.translate([quiet], self.work / "quiet.c"), "callback with the payload 0")
 
     def test_a_number_is_a_callback_payload_address(self):
@@ -268,10 +268,10 @@ class BootstrapTests(unittest.TestCase):
     run:
         @Work: target @worker\\run
         @: ready 0
-        @c.LmxCallback: first sys\\c\\callback(target; ready)
+        @c.LmxCallback: first sys\\c\\callback(target ready)
         c.lmx_callback_release(first)
         @: missing
-        @c.LmxCallback: second sys\\c\\callback(target; missing)
+        @c.LmxCallback: second sys\\c\\callback(target missing)
 ''')
         rejected = self.translate([source], self.work / "rejected.c")
         self.assertNotEqual(rejected.returncode, 0)
@@ -458,8 +458,8 @@ class BootstrapTests(unittest.TestCase):
     def test_c_layout_unknown_fields_and_uninitialized_values_are_rejected(self):
         cases = {
             "member": "        @c.BootstrapHeader: p 0\n        p\\absent := 1\n",
-            "offset": "        size_t: x sys\\offsetof(c.BootstrapHeader; absent)\n",
-            "offset_value": "        size_t: x sys\\offsetof(7; length)\n",
+            "offset": "        size_t: x sys\\offsetof(c.BootstrapHeader absent)\n",
+            "offset_value": "        size_t: x sys\\offsetof(7 length)\n",
             "value": "        c.BootstrapHeader: p\n        size_t: count p\\length\n",
             "unknown_base": "        @c.FILE: p 0\n        p\\absent := 1\n",
             "uninitialized_pointer": "        @c.BootstrapHeader: p\n        p\\length := 1\n",

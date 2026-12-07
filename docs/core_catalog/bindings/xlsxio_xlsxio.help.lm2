@@ -46,7 +46,7 @@ C99Help_xlsxio_xlsxio:
             c.xlsxioreadersheet: sheethandle
             return: c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669
             run:
-                return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle := sheethandle)
+                return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle)
     ---
     Tests:
         []char: file "xlsxio_xlsxio.help.lm2"
@@ -60,7 +60,7 @@ C99Help_xlsxio_xlsxio:
             return: int
             check:
                 c.xlsxioreadersheet: input00_00 sheethandle
-                c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669: actual00 C99Help_xlsxio_xlsxio\Examples\usage\run(sheethandle := input00_00)
+                c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669: actual00 C99Help_xlsxio_xlsxio\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1

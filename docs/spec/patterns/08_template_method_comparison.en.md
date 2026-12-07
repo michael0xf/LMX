@@ -55,14 +55,14 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4; @increment; @twice)
-        return: first + execute(4; @increment; @square)
+        int: first execute(4, @increment, @twice)
+        return: first + execute(4, @increment, @square)
 ```
 External invocation: `pipeline\demo()`. It is excluded from the measurement.
 
-demo calls execute(4; @increment; @twice), then execute(4; @increment; @square). The group's DATA declares value, prepare, and finish, so step references are ordinary inputs. prepare(value) receives 4 and returns 5; the result is assigned to the shared value in active DATA. finish(value) receives 5 and returns 10 or 25. The shared source graph of value does not change. DATA methods need not use all of its fields; no separate Demo is required.
+demo calls execute(4, @increment, @twice), then execute(4, @increment, @square). The group's DATA declares value, prepare, and finish, so step references are ordinary inputs. prepare(value) receives 4 and returns 5; the result is assigned to the shared value in active DATA. finish(value) receives 5 and returns 10 or 25. The shared source graph of value does not change. DATA methods need not use all of its fields; no separate Demo is required.
 
-execute(4; @increment; @twice) passes 4 to prepare and obtains 5. After the local assignment, finish receives 5 and returns 10. The second pass selects square, producing 25. The final sum is 35.
+execute(4, @increment, @twice) passes 4 to prepare and obtains 5. After the local assignment, finish receives 5 and returns 10. The second pass selects square, producing 25. The final sum is 35.
 
 ## 2. Python
 

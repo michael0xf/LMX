@@ -78,7 +78,7 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 298 | 511 | 19 |
+| LMX — процедурный | 297 | 510 | 19 |
 | LMX — функциональный | 316 | 480 | 18 |
 | Common Lisp / SBCL | 161 | 202 | 4 |
 
@@ -93,7 +93,7 @@ Example:
     run:
         throws: copy(@sys\resize\throws)
         []int: accepted []
-        sys\resize(accepted; length(items))
+        sys\resize(accepted, length(items))
         int: total 0
         int: used 0
         int: bad -1
@@ -104,11 +104,11 @@ Example:
             accepted[used] := items[used]
             total += items[used]
             used += 1
-        sys\resize(accepted; used)
+        sys\resize(accepted used)
         return: (accepted; total; bad)
 ```
 
-[Полный исходник](source/lmx/procedural/S06.lm3). 298 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S06.lm3). 297 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

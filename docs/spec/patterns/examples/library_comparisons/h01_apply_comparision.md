@@ -21,7 +21,7 @@ FxApply:
     return: @
     apply:
         throws: copy(@FxThrows\call)
-        @: outcome FxTry\attempt(operation := operation; args := args)
+        @: outcome FxTry\attempt(operation := operation, args := args)
         if: outcome\ok = 0
             throw: FxCallFailure(outcome)
         return: outcome\value
@@ -53,7 +53,7 @@ apply operation value = operation value
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | LMX entry definitions shown above | 184 | 10 | 270 |
-| All reachable LMX source roots, counted once | 2053 | 165 | 3435 |
+| All reachable LMX source roots, counted once | 2051 | 165 | 3433 |
 | Complete Haskell comparison module | 79 | 3 | 99 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

@@ -774,7 +774,7 @@ Both fields remain valid data in the pure graph. The direct path selects one occ
 
 Each ordinary form uses C's actual parent. Here A and C name known Structures and @ passes them whole. A pointer variable already containing the address is supplied by its value, without an added @.
 
-call has two parameter names: code selects the executable target, and args supplies its actual arguments. The corresponding named forms are `call(code := @C)` and `call(args := @A; code := @C)`. Input declarations still come from C's actual parent; args supplies only the material used to fill them. Named elements of that material are matched to the target's inputs in the ordinary way.
+call has two parameter names: code selects the executable target, and args supplies its actual arguments. The corresponding named forms are `call(code := @C)` and `call(args := @A, code := @C)`. Input declarations still come from C's actual parent; args supplies only the material used to fill them. Named elements of that material are matched to the target's inputs in the ordinary way.
 
 Every call selects one target, prepares or reuses its DATA, passes arguments and creates separate CODE-local state. Type checks follow the [execution-mode rules](#admission). Calls to `test`, converters and explicit `catch` handlers use the same mechanism.
 
@@ -894,7 +894,7 @@ SumContext:
 @SumSignature: sumPtr @SumContext\sum
 ```
 
-`sumPtr(a := 2; b := 3)` calls SumContext\sum and yields 5. SumSignature describes its input and result requirements; execution uses the body of the method that sumPtr points to. Defaults, argument requiredness, dynamic rules and declared failures also belong to that method. Using the signature preserves its ordinary execution behavior.
+`sumPtr(a := 2, b := 3)` calls SumContext\sum and yields 5. SumSignature describes its input and result requirements; execution uses the body of the method that sumPtr points to. Defaults, argument requiredness, dynamic rules and declared failures also belong to that method. Using the signature preserves its ordinary execution behavior.
 
 <a id="fn-satisfies"></a>
 ### 7.5. Matching a signature and using its labels
@@ -943,7 +943,7 @@ First:
 @SelectSignature: chosen @First\select
 ```
 
-`chosen(text := "x"; count := 3)` maps text to First's second input s and count to its first input n, yielding 3. The actual expressions still run in written order. Direct `First\select(s := "x"; n := 3)` uses the implementation labels. The public call cannot use n unless that label is also declared by its signature.
+`chosen(text := "x", count := 3)` maps text to First's second input s and count to its first input n, yielding 3. The actual expressions still run in written order. Direct `First\select(s := "x", n := 3)` uses the implementation labels. The public call cannot use n unless that label is also declared by its signature.
 
 A candidate whose first input is `[]char` and second is `int` cannot satisfy the signature above: it requires `int` first, then `[]char`. The labels text and count do not change that order. When both types are int, different or swapped labels do not prevent a match and do not rearrange supply: public positions 1 and 2 still reach candidate positions 1 and 2.
 
@@ -961,7 +961,7 @@ Public parameter labels map named actuals to positions. A target with different 
 <a id="signature-arrow"></a>
 The canonical type-token constructor is `->`. Its operand form takes one left TYPE and one right occurrence. `A0 -> (A1 R)` reads the left type followed by that group's types: inputs A0, A1, then result R. `A -> R` has one input. `A -> (B -> C)` has one A input and a callable result B→C; that nested signature stays one TYPE.
 
-The ordinary method projection takes one token sequence: `` `->`(tokens := (A0 A1 R)) ``. A nullary form is `` `->`(tokens := (R)) `` or `Nullary :: (return: R)`. The helper `` FxToTypes\`->`(inputs := inputTypes; result := resultType) `` accepts its separate input sequence and result under the same builder contract.
+The ordinary method projection takes one token sequence: `` `->`(tokens := (A0 A1 R)) ``. A nullary form is `` `->`(tokens := (R)) `` or `Nullary :: (return: R)`. The helper `` FxToTypes\`->`(inputs := inputTypes, result := resultType) `` accepts its separate input sequence and result under the same builder contract.
 
 `Name :: DATA` declares a named signature. `signature(@C)` obtains a description of callable Structure C, passed whole by reference. `type(x)` or `x type` returns x's canonical TypeRef with all constraints of its Array type. Equal TypeRefs identify one canonical type; `satisfies` also accepts different compatible types.
 
@@ -1003,7 +1003,7 @@ The positional counter follows one rule:
 - Naming the current position also fills it and advances the counter.
 - Naming another position disables subsequent positional supply; the counter never restarts.
 
-Unknown explicit names, duplicate supply and excess actuals are errors. For inputs a then b, `f(a := 1; b := 2)` fits the ordinary order, while `f(b := 2; 1)` does not.
+Unknown explicit names, duplicate supply and excess actuals are errors. For inputs a then b, `f(a := 1, b := 2)` fits the ordinary order, while `f(b := 2, 1)` does not.
 
 <a id="whole-arguments"></a>
 #### 7.6.1. Grouping actual arguments
@@ -1114,7 +1114,7 @@ The named equivalent supplies the same two arguments:
 
 ```lmx
 cycles\iterate(
-    iteration := int(item numbers\next());
+    iteration := int(item numbers\next()),
     body := (
         item *= 2
         total += item
@@ -1174,7 +1174,7 @@ The source parser builds nesting from indentation and explicit structural bounda
 In CODE, a return at the same body level as `if` and `else` is the next statement of the enclosing method. Both branches in the following valid body fragment reach the final return:
 
 ```lmx
-@size_t: place reserve_query\find(arena; item)
+@size_t: place reserve_query\find(arena item)
 if: place = 0
     \result := item.length
 else:

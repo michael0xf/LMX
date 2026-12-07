@@ -131,7 +131,7 @@ sensor:
                 # Result: Sum of two quaternions.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_b4c472f1e46a1b36
                 FusionQuaternionAdd:
-                    return: c.FusionQuaternionAdd(a; b)
+                    return: c.FusionQuaternionAdd(a b)
                 # Arguments:
                 #   a (const FusionQuaternion): Quaternion a.
                 #   b (const FusionQuaternion): Quaternion b.
@@ -139,7 +139,7 @@ sensor:
                 # Result: Hadamard (element-wise) product.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_72c8501d62a919ac
                 FusionQuaternionHadamard:
-                    return: c.FusionQuaternionHadamard(a; b)
+                    return: c.FusionQuaternionHadamard(a b)
                 # Arguments:
                 #   a (const FusionQuaternion): Quaternion a.
                 #   b (const FusionQuaternion): Quaternion b.
@@ -147,7 +147,7 @@ sensor:
                 # Result: Quaternion product.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_6ae9c3e734513099
                 FusionQuaternionProduct:
-                    return: c.FusionQuaternionProduct(a; b)
+                    return: c.FusionQuaternionProduct(a b)
             ---
             q_to_c_FusionEuler:
                 c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
@@ -231,7 +231,7 @@ sensor:
                 # Result: Sum of two vectors.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_c7ea014fad2437f9
                 FusionVectorAdd:
-                    return: c.FusionVectorAdd(a; b)
+                    return: c.FusionVectorAdd(a b)
                 # Arguments:
                 #   a (const FusionVector): Vector a.
                 #   b (const FusionVector): Vector b.
@@ -239,7 +239,7 @@ sensor:
                 # Result: Cross product.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_7889087a92396a4d
                 FusionVectorCross:
-                    return: c.FusionVectorCross(a; b)
+                    return: c.FusionVectorCross(a b)
                 # Arguments:
                 #   a (const FusionVector): Vector a.
                 #   b (const FusionVector): Vector b.
@@ -247,7 +247,7 @@ sensor:
                 # Result: Hadamard (element-wise) product.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_20d9d586701c5734
                 FusionVectorHadamard:
-                    return: c.FusionVectorHadamard(a; b)
+                    return: c.FusionVectorHadamard(a b)
                 # Arguments:
                 #   a (const FusionVector): Vector a.
                 #   b (const FusionVector): Vector b.
@@ -255,7 +255,7 @@ sensor:
                 # Result: Subtraction of two vectors.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_76a3850b6af6b646
                 FusionVectorSubtract:
-                    return: c.FusionVectorSubtract(a; b)
+                    return: c.FusionVectorSubtract(a b)
             ---
             ab_to_c_bool:
                 c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: a
@@ -268,7 +268,7 @@ sensor:
                 # Result: True if the vectors are equal.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_44f740c921eef6bc
                 FusionVectorEqual:
-                    return: c.FusionVectorEqual(a; b)
+                    return: c.FusionVectorEqual(a b)
             ---
             ab_to_float:
                 c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: a
@@ -281,7 +281,7 @@ sensor:
                 # Result: Dot product.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_b6b28cbf2b9567e5
                 FusionVectorDot:
-                    return: c.FusionVectorDot(a; b)
+                    return: c.FusionVectorDot(a b)
             ---
             v_to_c_FusionVector:
                 c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
@@ -386,7 +386,7 @@ sensor:
                 # Sets the settings.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_59fca9fc6c8a3e2f
                 FusionAhrsSetSettings:
-                    c.FusionAhrsSetSettings(ahrs; settings)
+                    c.FusionAhrsSetSettings(ahrs settings)
         ---
         mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2:
             ahrs_gyroscope_accelerometer_magnetometer_to_void:
@@ -402,7 +402,7 @@ sensor:
                 # Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_1cd9124b3ec908f2
                 FusionAhrsUpdate:
-                    c.FusionAhrsUpdate(ahrs; gyroscope; accelerometer; magnetometer)
+                    c.FusionAhrsUpdate(ahrs gyroscope accelerometer magnetometer)
         ---
         mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831:
             ahrs_gyroscope_accelerometer_heading_to_void:
@@ -418,7 +418,7 @@ sensor:
                 # Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_8c2330c4add6a873
                 FusionAhrsUpdateExternalHeading:
-                    c.FusionAhrsUpdateExternalHeading(ahrs; gyroscope; accelerometer; heading)
+                    c.FusionAhrsUpdateExternalHeading(ahrs gyroscope accelerometer heading)
         ---
         mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9:
             ahrs_gyroscope_accelerometer_to_void:
@@ -432,7 +432,7 @@ sensor:
                 # Updates the AHRS algorithm using the gyroscope and accelerometer.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_54055d5cdb39db85
                 FusionAhrsUpdateNoMagnetometer:
-                    c.FusionAhrsUpdateNoMagnetometer(ahrs; gyroscope; accelerometer)
+                    c.FusionAhrsUpdateNoMagnetometer(ahrs gyroscope accelerometer)
         ---
         mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919:
             ahrs_heading_to_void:
@@ -444,7 +444,7 @@ sensor:
                 # Sets the heading.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_f5c7bea81bbc53e6
                 FusionAhrsSetHeading:
-                    c.FusionAhrsSetHeading(ahrs; heading)
+                    c.FusionAhrsSetHeading(ahrs heading)
             ---
             ahrs_samplePeriod_to_void:
                 c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
@@ -456,7 +456,7 @@ sensor:
                 # intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_e44944b8c962200d
                 FusionAhrsSetSamplePeriod:
-                    c.FusionAhrsSetSamplePeriod(ahrs; samplePeriod)
+                    c.FusionAhrsSetSamplePeriod(ahrs samplePeriod)
         ---
         mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f:
             ahrs_quaternion_to_void:
@@ -468,7 +468,7 @@ sensor:
                 # Sets the quaternion.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_9fa27daae68e38bf
                 FusionAhrsSetQuaternion:
-                    c.FusionAhrsSetQuaternion(ahrs; quaternion)
+                    c.FusionAhrsSetQuaternion(ahrs quaternion)
         ---
         mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector:
             bias_gyroscope_to_c_FusionVector:
@@ -483,7 +483,7 @@ sensor:
                 # Result: Offset-corrected gyroscope in degrees per second.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_59c9f5d3e31cdfd0
                 FusionBiasUpdate:
-                    return: c.FusionBiasUpdate(bias; gyroscope)
+                    return: c.FusionBiasUpdate(bias gyroscope)
         ---
         mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482:
             bias_offset_to_void:
@@ -495,7 +495,7 @@ sensor:
                 # Sets the gyroscope offset.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_9162f777b693ce80
                 FusionBiasSetOffset:
-                    c.FusionBiasSetOffset(bias; offset)
+                    c.FusionBiasSetOffset(bias offset)
         ---
         mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1:
             bias_settings_to_void:
@@ -507,7 +507,7 @@ sensor:
                 # Sets the settings.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_dbfb7945985828c5
                 FusionBiasSetSettings:
-                    c.FusionBiasSetSettings(bias; settings)
+                    c.FusionBiasSetSettings(bias settings)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8:
             mv_to_c_FusionVector:
@@ -521,7 +521,7 @@ sensor:
                 # Result: Multiplication of a matrix and a vector.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_759132bf635fd23f
                 FusionMatrixMultiply:
-                    return: c.FusionMatrixMultiply(m; v)
+                    return: c.FusionMatrixMultiply(m v)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1:
             ms_to_c_FusionMatrix:
@@ -535,7 +535,7 @@ sensor:
                 # Result: Scaled matrix.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_4d7830d7412f265f
                 FusionMatrixScale:
-                    return: c.FusionMatrixScale(m; s)
+                    return: c.FusionMatrixScale(m s)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057:
             qv_to_c_FusionQuaternion:
@@ -549,7 +549,7 @@ sensor:
                 # Result: Quaternion-vector product.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_be35048c3fefb59e
                 FusionQuaternionVectorProduct:
-                    return: c.FusionQuaternionVectorProduct(q; v)
+                    return: c.FusionQuaternionVectorProduct(q v)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6:
             qs_to_c_FusionQuaternion:
@@ -563,7 +563,7 @@ sensor:
                 # Result: Scaled quaternion.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_9555842eeb11ffbf
                 FusionQuaternionScale:
-                    return: c.FusionQuaternionScale(q; s)
+                    return: c.FusionQuaternionScale(q s)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc:
             uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector:
@@ -579,7 +579,7 @@ sensor:
                 # Result: Calibrated magnetometer.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_4771c47c4edbc4f7
                 FusionModelMagnetic:
-                    return: c.FusionModelMagnetic(uncalibrated; softIronMatrix; hardIronOffset)
+                    return: c.FusionModelMagnetic(uncalibrated softIronMatrix hardIronOffset)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d:
             uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector:
@@ -597,7 +597,7 @@ sensor:
                 # Result: Calibrated gyroscope or accelerometer.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_aa61c5d1e387690f
                 FusionModelInertial:
-                    return: c.FusionModelInertial(uncalibrated; misalignment; sensitivity; offset)
+                    return: c.FusionModelInertial(uncalibrated misalignment sensitivity offset)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110:
             sensor_alignment_to_c_FusionVector:
@@ -611,7 +611,7 @@ sensor:
                 # Result: Sensor remapped to the body frame.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_2f13d24f58d1e3fa
                 FusionRemap:
-                    return: c.FusionRemap(sensor; alignment)
+                    return: c.FusionRemap(sensor alignment)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05:
             vs_to_c_FusionVector:
@@ -625,7 +625,7 @@ sensor:
                 # Result: Scaled vector.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_be8af8241c0f719e
                 FusionVectorScale:
-                    return: c.FusionVectorScale(v; s)
+                    return: c.FusionVectorScale(v s)
         ---
         mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355:
             accelerometer_magnetometer_convention_to_float:
@@ -641,7 +641,7 @@ sensor:
                 # Result: Magnetic heading in degrees.
                 # Usage and sources: help/control_extra_fusion.md#method-capi_6a728d8d6d52e9bc
                 FusionCompass:
-                    return: c.FusionCompass(accelerometer; magnetometer; convention)
+                    return: c.FusionCompass(accelerometer magnetometer convention)
         ---
         fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void :: sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void
         fusion_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_bias_to_void :: sensor\fusion\c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d\bias_to_void
@@ -809,7 +809,7 @@ sensor:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_35fbd87682928b01
                 GetSensorData:
-                    return: c.SDL_GetSensorData(sensor; data; num_values)
+                    return: c.SDL_GetSensorData(sensor data num_values)
         ---
         none:
             empty_to_void:

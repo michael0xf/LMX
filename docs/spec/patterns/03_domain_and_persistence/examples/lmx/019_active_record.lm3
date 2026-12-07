@@ -9,4 +9,4 @@ Account:
             throw: Funds()
         node\cents -= amount
     save:
-        node\db\upsert(node\id; node\cents)
+        node\db\upsert(node\id node\cents)

@@ -141,7 +141,7 @@
       "source_ranges": [],
       "contract_notes": "Haskell-код действительно вычисляет 27 и 72: два адаптера берут поля Arguments в разном порядке. Именованное связывание и проверка допуска LMX здесь представлены явно написанными адаптерами; это не встроенный Haskell-механизм именованных фактических аргументов. Поэтому числового рейтинга этой строки нет.",
       "lmx_source": "haskell_comparision/source/lmx/H02.lm3",
-      "lmx_source_sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9",
+      "lmx_source_sha256": "30ae84ac306893d2d212d1f351907a30c46d1929435d6b9ef8fa32b54b9bcdb2",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "uploaded_lmx_source_sha256": "0fada75d76e77e680f44a2210628c5a6c6830901f1499ebc6609de5e719e2d1d",
@@ -149,7 +149,7 @@
       "source_revision": "Canonical operation integration; source fingerprint only, no new parser/runtime receipt.",
       "lmx_variants": {
         "procedural": {
-          "code": "PairOperation :: (int: a; int: b; return: int)\n\nCandidate:\n    int: b\n    int: a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        @PairOperation: selected @Candidate\\encode\n        int: first selected(a := 2; b := 7)\n        int: second Candidate\\encode(a := 2; b := 7)\n        return: first * 100 + second\n",
+          "code": "PairOperation :: (int: a; int: b; return: int)\n\nCandidate:\n    int: b\n    int: a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        @PairOperation: selected @Candidate\\encode\n        int: first selected(a := 2, b := 7)\n        int: second Candidate\\encode(a := 2, b := 7)\n        return: first * 100 + second\n",
           "source_file": "haskell_comparision/source/lmx/procedural/H02.lm3",
           "contract_id": "root/H02",
           "runtime_execution": "NOT_RUN",
@@ -158,14 +158,14 @@
             "characters_with_whitespace": 363,
             "nonblank_lines": 14,
             "utf8_bytes": 363,
-            "sha256": "728219099ff56a37b0977cff194184ae4b02bd08618952f4800cceac2a25b401"
+            "sha256": "1875eda8ed0ea350a7aa019cb324d0927f213d03891d10935982a01928b46415"
           },
           "source_sha256": "728219099ff56a37b0977cff194184ae4b02bd08618952f4800cceac2a25b401",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "PairOperation :: (int: a; int: b; return: int)\n\nCandidate:\n    int: b\n    int: a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        @PairOperation: selected @Candidate\\encode\n        return: selected(a := 2; b := 7) * 100 + Candidate\\encode(a := 2; b := 7)\n",
+          "code": "PairOperation :: (int: a; int: b; return: int)\n\nCandidate:\n    int: b\n    int: a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        @PairOperation: selected @Candidate\\encode\n        return: selected(a := 2, b := 7) * 100 + Candidate\\encode(a := 2, b := 7)\n",
           "source_file": "haskell_comparision/source/lmx/H02.lm3",
           "contract_id": "root/H02",
           "runtime_execution": "NOT_RUN",
@@ -174,7 +174,7 @@
             "characters_with_whitespace": 311,
             "nonblank_lines": 12,
             "utf8_bytes": 311,
-            "sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9"
+            "sha256": "30ae84ac306893d2d212d1f351907a30c46d1929435d6b9ef8fa32b54b9bcdb2"
           },
           "source_sha256": "098b4b7f650736db23002473480f61a8328b25b46bb8e9e6aaf8858bd8e1b6f9",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -231,7 +231,7 @@
       "source_ranges": [],
       "contract_notes": "Haskell использует обычное частичное применение. Для сравнения результата тройка (a,b,c) упаковывается как a*1000000+b*1000+c, то есть 6101006. В LMX сохранённый actual не становится свободным остаточным параметром; Haskell не предоставляет одноимённого фактического аргумента для его переопределения. Отдельная диагностика допуска не объявлена одинаковой.",
       "lmx_source": "haskell_comparision/source/lmx/H03.lm3",
-      "lmx_source_sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842",
+      "lmx_source_sha256": "a7e76e384f3b9851bf73c07ca19d88cbb1fd1116dad35a73f9d460ce46fda799",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "foreign_entry": "example",
@@ -261,23 +261,23 @@
       "foreign_listing_sha256": "aa35945a80c0442c4a8234e553a6258e21ac9da9a259fd76efee4656065797a4",
       "lmx_variants": {
         "procedural": {
-          "code": "CapturePrototype:\n    int: saved 0\n    @: binary 0\n    inputs:\n        int: second\n        return: int\n        apply:\n            return: node\\binary(node\\saved; second)\n\nCurry:\n    @: binary\n    int: first\n    return: @\n    capture:\n        @: instance (merge(@CapturePrototype; ()))\n        @: owner parent(@instance\\inputs)\n        owner\\saved := first\n        owner\\binary := binary\n        return: @instance\\inputs\\apply\n\nAddition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        @: add5 Curry\\capture(@Addition\\add; 5)\n        @: add100 Curry\\capture(@Addition\\add; 100)\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "code": "CapturePrototype:\n    int: saved 0\n    @: binary 0\n    inputs:\n        int: second\n        return: int\n        apply:\n            return: node\\binary(node\\saved second)\n\nCurry:\n    @: binary\n    int: first\n    return: @\n    capture:\n        @: instance (merge(@CapturePrototype, ()))\n        @: owner parent(@instance\\inputs)\n        owner\\saved := first\n        owner\\binary := binary\n        return: @instance\\inputs\\apply\n\nAddition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        @: add5 Curry\\capture(@Addition\\add, 5)\n        @: add100 Curry\\capture(@Addition\\add, 100)\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
           "source_file": "haskell_comparision/source/lmx/procedural/H03.lm3",
           "contract_id": "root/H03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 504,
-            "characters_with_whitespace": 751,
+            "characters": 503,
+            "characters_with_whitespace": 750,
             "nonblank_lines": 31,
-            "utf8_bytes": 751,
-            "sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079"
+            "utf8_bytes": 750,
+            "sha256": "22c734321b3cf833bab200f640ff5b1abcc395e8b5e329a28b9687ec76e3f346"
           },
           "source_sha256": "88ce588b7a96c852007d805ca2301350523d88249075ab7f88896181244b1079",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(@partial\\throws)\n        @: add5 partial(@Addition\\add; (5))\n        @: add100 partial(@Addition\\add; (100))\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "code": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(@partial\\throws)\n        @: add5 partial(@Addition\\add, (5))\n        @: add100 partial(@Addition\\add, (100))\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
           "source_file": "haskell_comparision/source/lmx/H03.lm3",
           "contract_id": "root/H03",
           "runtime_execution": "NOT_RUN",
@@ -286,7 +286,7 @@
             "characters_with_whitespace": 354,
             "nonblank_lines": 14,
             "utf8_bytes": 354,
-            "sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842"
+            "sha256": "a7e76e384f3b9851bf73c07ca19d88cbb1fd1116dad35a73f9d460ce46fda799"
           },
           "source_sha256": "93f059ae1bb5ecabc2dbe86204bbef8961305a6b5e700647f6d832c833767842",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -330,7 +330,7 @@
       "source_ranges": [],
       "contract_notes": "Maybe отличает отсутствие переопределения от значения 0. Четыре вызова включены в обе реализации. Список упаковывается как a*1000000+b*10000+c*100+d, результат 6260106. В отличие от прежнего обрывка после объявления функции, показанный Haskell-модуль самодостаточен.",
       "lmx_source": "haskell_comparision/source/lmx/H04.lm3",
-      "lmx_source_sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94",
+      "lmx_source_sha256": "c5cc6229a38940daf396e0fb2eef812acac140621b2cf342f1fe1724aaa850cb",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "foreign_entry": "example",
@@ -367,7 +367,7 @@
       "listing_kind": "exact declaration plus expression fragment; run in the existing full module",
       "lmx_variants": {
         "procedural": {
-          "code": "Addition:\n    int: x\n    int: y\n    return: int\n    add:\n        return: x + y\n\nDefaultProbe:\n    return: int\n    run:\n        int: y 100\n        @: fiveContext (merge(@Addition; (int: y 5)))\n        @: add5 fiveContext\\add\n        int: first add5(1)\n        int: second add5(1; y := 25)\n        int: third add5(1; y := 0)\n        int: fourth add5(1)\n        return: first * 1000000 + second * 10000 + third * 100 + fourth\n",
+          "code": "Addition:\n    int: x\n    int: y\n    return: int\n    add:\n        return: x + y\n\nDefaultProbe:\n    return: int\n    run:\n        int: y 100\n        @: fiveContext (merge(@Addition, (int: y 5)))\n        @: add5 fiveContext\\add\n        int: first add5(1)\n        int: second add5(1, y := 25)\n        int: third add5(1, y := 0)\n        int: fourth add5(1)\n        return: first * 1000000 + second * 10000 + third * 100 + fourth\n",
           "source_file": "haskell_comparision/source/lmx/procedural/H04.lm3",
           "contract_id": "root/H04",
           "runtime_execution": "NOT_RUN",
@@ -376,14 +376,14 @@
             "characters_with_whitespace": 423,
             "nonblank_lines": 17,
             "utf8_bytes": 423,
-            "sha256": "4405a277012d81a467b2f615498c26bb765de814a104fb8ca3fec51232c41b41"
+            "sha256": "ea980bc5e8ea83f37e4887598bcdac4d73e1185d9549a44e2f993de91d9324a7"
           },
           "source_sha256": "4405a277012d81a467b2f615498c26bb765de814a104fb8ca3fec51232c41b41",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Addition:\n    int: x\n    int: y\n    return: int\n    add:\n        return: x + y\n\nDefaultProbe:\n    return: int\n    run:\n        int: y 100\n        @: fiveContext (merge(@Addition; (int: y 5)))\n        @: add5 fiveContext\\add\n        return: add5(1) * 1000000 + add5(1; y := 25) * 10000 + add5(1; y := 0) * 100 + add5(1)\n",
+          "code": "Addition:\n    int: x\n    int: y\n    return: int\n    add:\n        return: x + y\n\nDefaultProbe:\n    return: int\n    run:\n        int: y 100\n        @: fiveContext (merge(@Addition, (int: y 5)))\n        @: add5 fiveContext\\add\n        return: add5(1) * 1000000 + add5(1, y := 25) * 10000 + add5(1, y := 0) * 100 + add5(1)\n",
           "source_file": "haskell_comparision/source/lmx/H04.lm3",
           "contract_id": "root/H04",
           "runtime_execution": "NOT_RUN",
@@ -392,7 +392,7 @@
             "characters_with_whitespace": 319,
             "nonblank_lines": 13,
             "utf8_bytes": 319,
-            "sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94"
+            "sha256": "c5cc6229a38940daf396e0fb2eef812acac140621b2cf342f1fe1724aaa850cb"
           },
           "source_sha256": "3ecac2190be105933b369d970cd5df2f6d98c90cfd472023241fff74c00f1e94",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -436,12 +436,12 @@
       "source_ranges": [],
       "contract_notes": "Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь dynamic\\y читает поле именно выбранной копии. dynamic — теперь имя receiver, поэтому метод называется contextual.",
       "lmx_source": "haskell_comparision/source/lmx/H05.lm3",
-      "lmx_source_sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5",
+      "lmx_source_sha256": "e70a2e25545406388f739f993128dcf6b85fb110983a917dd25e76bc1714d3cd",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (merge(@Source; ()))\n        Source\\dynamic\\y := 8\n        int: y 25\n        int: a copied\\methods\\contextual(1)\n        int: b copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
+          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (merge(@Source, ()))\n        Source\\dynamic\\y := 8\n        int: y 25\n        int: a copied\\methods\\contextual(1)\n        int: b copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
           "source_file": "haskell_comparision/source/lmx/procedural/H05.lm3",
           "contract_id": "root/H05",
           "runtime_execution": "NOT_RUN",
@@ -450,14 +450,14 @@
             "characters_with_whitespace": 451,
             "nonblank_lines": 19,
             "utf8_bytes": 451,
-            "sha256": "53d8489650db4b6d0dd98bc435b6d4b7d89d1a38f464cc92b9e771f04946019b"
+            "sha256": "ca7650856263c28367dbeee07dff22b1987a4ab4fd831a354e6cb11b9c70d0b1"
           },
           "source_sha256": "53d8489650db4b6d0dd98bc435b6d4b7d89d1a38f464cc92b9e771f04946019b",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (merge(@Source; ()))\n        Source\\dynamic\\y := 8\n        int: y 25\n        return: copied\\methods\\contextual(1) * 100 + copied\\methods\\lexical(1)\n",
+          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (merge(@Source, ()))\n        Source\\dynamic\\y := 8\n        int: y 25\n        return: copied\\methods\\contextual(1) * 100 + copied\\methods\\lexical(1)\n",
           "source_file": "haskell_comparision/source/lmx/H05.lm3",
           "contract_id": "root/H05",
           "runtime_execution": "NOT_RUN",
@@ -466,7 +466,7 @@
             "characters_with_whitespace": 417,
             "nonblank_lines": 17,
             "utf8_bytes": 417,
-            "sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5"
+            "sha256": "e70a2e25545406388f739f993128dcf6b85fb110983a917dd25e76bc1714d3cd"
           },
           "source_sha256": "2721d27caa6b7b1f3aa541652771195486138ae9a371e7e9a1738a6e33210cc5",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -921,12 +921,12 @@
       "source_ranges": [],
       "contract_notes": "Использован Map, а не запись с заранее объявленным depth. Map.union patch model сохраняет значение patch при совпадении ключа, добавляет новый ключ и не меняет исходные карты. Карта однородных значений не реализует типизированный исполняемый граф, DATA и parent структуры LMX; этот предел отмечен явно.",
       "lmx_source": "haskell_comparision/source/lmx/R01.lm3",
-      "lmx_source_sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351",
+      "lmx_source_sha256": "6205851f7129925934540b17d6cd7d5ce40e32779cab83d397eb1e69a147dd05",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "RecordModel:\n    int: width 2\n    int: height 3\n\nRecordPatch:\n    int: height 5\n    int: depth 7\n\nMergeProbe:\n    return: int\n    run:\n        @: result (merge(@RecordModel; @RecordPatch))\n        return: result\\width * 100 + result\\height * 10 + result\\depth\n",
+          "code": "RecordModel:\n    int: width 2\n    int: height 3\n\nRecordPatch:\n    int: height 5\n    int: depth 7\n\nMergeProbe:\n    return: int\n    run:\n        @: result (merge(@RecordModel, @RecordPatch))\n        return: result\\width * 100 + result\\height * 10 + result\\depth\n",
           "source_file": "haskell_comparision/source/lmx/procedural/R01.lm3",
           "contract_id": "root/R01",
           "runtime_execution": "NOT_RUN",
@@ -935,14 +935,14 @@
             "characters_with_whitespace": 260,
             "nonblank_lines": 11,
             "utf8_bytes": 260,
-            "sha256": "c3509b510013061b88c017c8c57b78334770bcda6073607bc656bc410f0615cd"
+            "sha256": "433ffdde91b87db2e0d61457b0d5fb3532b982cd5b8e30897c13ec9a5a7f09b6"
           },
           "source_sha256": "c3509b510013061b88c017c8c57b78334770bcda6073607bc656bc410f0615cd",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "RecordModel:\n    int: width 2\n    int: height 3\n\nRecordPatch:\n    int: height 5\n    int: depth 7\n\nMergeProbe:\n    return: int\n    run:\n        @: result derive(@RecordModel; @RecordPatch)\n        return: result\\width * 100 + result\\height * 10 + result\\depth\n",
+          "code": "RecordModel:\n    int: width 2\n    int: height 3\n\nRecordPatch:\n    int: height 5\n    int: depth 7\n\nMergeProbe:\n    return: int\n    run:\n        @: result derive(@RecordModel, @RecordPatch)\n        return: result\\width * 100 + result\\height * 10 + result\\depth\n",
           "source_file": "haskell_comparision/source/lmx/R01.lm3",
           "contract_id": "root/R01",
           "runtime_execution": "NOT_RUN",
@@ -951,7 +951,7 @@
             "characters_with_whitespace": 259,
             "nonblank_lines": 11,
             "utf8_bytes": 259,
-            "sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351"
+            "sha256": "6205851f7129925934540b17d6cd7d5ce40e32779cab83d397eb1e69a147dd05"
           },
           "source_sha256": "81c61f50a26a05648d756ba5bf1d79412cd20d7a6318259975e023209fbd7351",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -1102,12 +1102,12 @@
       "source_ranges": [],
       "contract_notes": "Provider хранит реальную ячейку владельца и closure для чтения. Импорт моделируется сохранением этого closure, copyProvider создаёт новую ячейку и новый closure; исходная ячейка остаётся 7. Это явно написанная модель owner/copy, а не реализация общего import, parent или группирующего контейнера LMX.",
       "lmx_source": "haskell_comparision/source/lmx/R03.lm3",
-      "lmx_source_sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
+      "lmx_source_sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (merge(@Provider; ()))\n        @: copiedOwner parent(@copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (merge(@Provider, ()))\n        @: copiedOwner parent(@copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
           "source_file": "haskell_comparision/source/lmx/R03.lm3",
           "contract_id": "root/R03",
           "runtime_execution": "NOT_RUN",
@@ -1116,14 +1116,14 @@
             "characters_with_whitespace": 354,
             "nonblank_lines": 15,
             "utf8_bytes": 354,
-            "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
+            "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b"
           },
           "source_sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (merge(@Provider; ()))\n        @: copiedOwner parent(@copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
+          "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (merge(@Provider, ()))\n        @: copiedOwner parent(@copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
           "source_file": "haskell_comparision/source/lmx/R03.lm3",
           "contract_id": "root/R03",
           "runtime_execution": "NOT_RUN",
@@ -1132,7 +1132,7 @@
             "characters_with_whitespace": 354,
             "nonblank_lines": 15,
             "utf8_bytes": 354,
-            "sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43"
+            "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b"
           },
           "source_sha256": "cda2c95b019f18766d1e0b03935c48432e1b0f8316630ed7da6930fc6b089d43",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -1295,12 +1295,12 @@
       "source_ranges": [],
       "contract_notes": "Используется общий алгоритм GraphCopy с таблицей посещённых IORef, а не заранее изготовленная правильная пара. Фикстура проверяет равенство copied left/right и отличие от оригинала. Модель копирует узлы и рёбра явно заданного графа; правила DATA, parent и исполняемых узлов LMX в неё не включены.",
       "lmx_source": "haskell_comparision/source/lmx/R06a.lm3",
-      "lmx_source_sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97",
+      "lmx_source_sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "SharedValue:\n    int: value 7\n\nSharedPair:\n    @: left @SharedValue\n    @: right @SharedValue\nSharingProbe:\n    return: int\n    run:\n        @: copied (merge(@SharedPair; ()))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n",
+          "code": "SharedValue:\n    int: value 7\n\nSharedPair:\n    @: left @SharedValue\n    @: right @SharedValue\nSharingProbe:\n    return: int\n    run:\n        @: copied (merge(@SharedPair, ()))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n",
           "source_file": "haskell_comparision/source/lmx/R06a.lm3",
           "contract_id": "root/R06a",
           "runtime_execution": "NOT_RUN",
@@ -1309,14 +1309,14 @@
             "characters_with_whitespace": 269,
             "nonblank_lines": 11,
             "utf8_bytes": 269,
-            "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
+            "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae"
           },
           "source_sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "SharedValue:\n    int: value 7\n\nSharedPair:\n    @: left @SharedValue\n    @: right @SharedValue\nSharingProbe:\n    return: int\n    run:\n        @: copied (merge(@SharedPair; ()))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n",
+          "code": "SharedValue:\n    int: value 7\n\nSharedPair:\n    @: left @SharedValue\n    @: right @SharedValue\nSharingProbe:\n    return: int\n    run:\n        @: copied (merge(@SharedPair, ()))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n",
           "source_file": "haskell_comparision/source/lmx/R06a.lm3",
           "contract_id": "root/R06a",
           "runtime_execution": "NOT_RUN",
@@ -1325,7 +1325,7 @@
             "characters_with_whitespace": 269,
             "nonblank_lines": 11,
             "utf8_bytes": 269,
-            "sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97"
+            "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae"
           },
           "source_sha256": "e5c4efe7c65b4003bc9eac99ec2bb42d753e426459cd6a6223ef2116cc858a97",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -1393,12 +1393,12 @@
       "source_ranges": [],
       "contract_notes": "Тот же GraphCopy заносит новый узел в memo до обхода его рёбер, поэтому цикл завершается и сохраняется. Проверяются self==copy, copy/=original и прежнее значение отдельного снимка 3. Снимок не объявляется реализацией LMX-группирующей структуры с собственными ячейками; этот графовый аспект остаётся за пределом модели.",
       "lmx_source": "haskell_comparision/source/lmx/R06b.lm3",
-      "lmx_source_sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35",
+      "lmx_source_sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := @Ring\n        @: copied (merge(@Ring; ()))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := @Ring\n        @: copied (merge(@Ring, ()))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
           "source_file": "haskell_comparision/source/lmx/R06b.lm3",
           "contract_id": "root/R06b",
           "runtime_execution": "NOT_RUN",
@@ -1407,14 +1407,14 @@
             "characters_with_whitespace": 222,
             "nonblank_lines": 10,
             "utf8_bytes": 222,
-            "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
+            "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9"
           },
           "source_sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := @Ring\n        @: copied (merge(@Ring; ()))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := @Ring\n        @: copied (merge(@Ring, ()))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
           "source_file": "haskell_comparision/source/lmx/R06b.lm3",
           "contract_id": "root/R06b",
           "runtime_execution": "NOT_RUN",
@@ -1423,7 +1423,7 @@
             "characters_with_whitespace": 222,
             "nonblank_lines": 10,
             "utf8_bytes": 222,
-            "sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35"
+            "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9"
           },
           "source_sha256": "da47f9648442899d020cf3e69710aff8b25672281775717b864a5bfd75b90a35",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -1771,7 +1771,7 @@
       "source_ranges": [],
       "contract_notes": "Пятиэлементный pattern match задаёт точную длину; inRange проверяет ASCII-границы. Нет поиска подстроки, locale-зависимых классов или предварительной очистки входа. Bool нормализуется как False→0, True→1. Исходный процедурный LMX с проверенным разделителем --- сохранён без изменения.",
       "lmx_source": "haskell_comparision/source/lmx/V02.lm3",
-      "lmx_source_sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c",
+      "lmx_source_sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "foreign_entry": "accepts",
@@ -1829,16 +1829,16 @@
           "published_metrics_match_source_hash": false
         },
         "functional": {
-          "code": "TicketCode:\n    []char: candidate\n    return: int\n    accepts:\n        throws: copy(@matches\\throws)\n        return: matches(byteText(candidate); (within(\"A\"; \"Z\") times 2) then \"-\" then (asciiDigit times 2))\n",
+          "code": "TicketCode:\n    []char: candidate\n    return: int\n    accepts:\n        throws: copy(@matches\\throws)\n        return: matches(byteText(candidate), (within(\"A\" \"Z\") times 2) then \"-\" then (asciiDigit times 2))\n",
           "source_file": "haskell_comparision/source/lmx/V02.lm3",
           "contract_id": "root/V02",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 161,
-            "characters_with_whitespace": 209,
+            "characters": 160,
+            "characters_with_whitespace": 208,
             "nonblank_lines": 6,
-            "utf8_bytes": 209,
-            "sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c"
+            "utf8_bytes": 208,
+            "sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb"
           },
           "source_sha256": "2274a8ea6cabdd4d69e8670c0e3d60d781346e702946db3c7ec37cecf0c4302c",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -1881,12 +1881,12 @@
       "source_ranges": [],
       "contract_notes": "В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Checker явно задаёт gain и read при вызове candidate. В LMX biased/readsTwice вызывают sample без повторной передачи: им доступны те же значения активного DATA Measurement. В Haskell helper получает эти аргументы явно. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.",
       "lmx_source": "haskell_comparision/source/lmx/V03.lm3",
-      "lmx_source_sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4",
+      "lmx_source_sha256": "5295a4e3a25f27f3d70eb209c491f2877855f411d16bc22a4dc2bd4a42cdf7a1",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4, read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/procedural/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
@@ -1895,14 +1895,14 @@
             "characters_with_whitespace": 505,
             "nonblank_lines": 24,
             "utf8_bytes": 505,
-            "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
+            "sha256": "589ab837dcd55913fa48e523f89e8cb41b39b5ff6b97f04efafcd0aea3dc4288"
           },
           "source_sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4, read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
@@ -1911,7 +1911,7 @@
             "characters_with_whitespace": 473,
             "nonblank_lines": 22,
             "utf8_bytes": 473,
-            "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
+            "sha256": "5295a4e3a25f27f3d70eb209c491f2877855f411d16bc22a4dc2bd4a42cdf7a1"
           },
           "source_sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -2077,12 +2077,12 @@
       "source_ranges": [],
       "contract_notes": "Device хранит две произвольные операции. Общая cycleDevice выполняет set и observe; check сначала исполняет оба IO-цикла, затем применяет && к полученным Bool. Поэтому ошибка первого сравнения не отменяет выключение. State позволяет проверить commanded=0 и sensed=0/0/1. Сравнивается этот локальный контракт устройства; внутренние parent-адреса LMX не объявлены Haskell-адресами.",
       "lmx_source": "haskell_comparision/source/lmx/V05.lm3",
-      "lmx_source_sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
+      "lmx_source_sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate; command := 1)\n        int: off cycle(candidate := candidate; command := 0)\n        return: on && off\n",
+          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate, command := 1)\n        int: off cycle(candidate := candidate, command := 0)\n        return: on && off\n",
           "source_file": "haskell_comparision/source/lmx/V05.lm3",
           "contract_id": "root/V05",
           "runtime_execution": "NOT_RUN",
@@ -2091,14 +2091,14 @@
             "characters_with_whitespace": 957,
             "nonblank_lines": 39,
             "utf8_bytes": 957,
-            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+            "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145"
           },
           "source_sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate; command := 1)\n        int: off cycle(candidate := candidate; command := 0)\n        return: on && off\n",
+          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate, command := 1)\n        int: off cycle(candidate := candidate, command := 0)\n        return: on && off\n",
           "source_file": "haskell_comparision/source/lmx/V05.lm3",
           "contract_id": "root/V05",
           "runtime_execution": "NOT_RUN",
@@ -2107,7 +2107,7 @@
             "characters_with_whitespace": 957,
             "nonblank_lines": 39,
             "utf8_bytes": 957,
-            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+            "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145"
           },
           "source_sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
           "measurement_status": "CURRENT_FULL_SOURCE",

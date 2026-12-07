@@ -28,7 +28,7 @@ EventMessage:
         return: result
     append:
         throws: Conflict
-        if: !node\store\append(expected; delta)
+        if: !node\store\append(expected delta)
             throw: Conflict()
         return: balance()
 ```
@@ -97,7 +97,7 @@ In every language, state is the result of a single fold over the log. Message se
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 248 | 18 |
+| LMX | 247 | 18 |
 | Java | 372 | 17 |
 | Go | 366 | 13 |
 

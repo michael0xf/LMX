@@ -6,4 +6,4 @@ Example:
     return: @
     run:
         throws: copy(@splice\throws)
-        return: splice(target; lo; hi; values)
+        return: splice(target lo hi values)

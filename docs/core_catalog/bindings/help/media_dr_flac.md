@@ -4,14 +4,16 @@ Pinned source version: `0.13.5`. License: Unlicense OR MIT-0.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_fd74c21c47a41fe2"></a>
 ## `drflac_close`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFlac` | `drflac *` | Parameter of the source C declaration. |
+| `pFlac` | `@c.drflac` | [in] The decoder to close. |
 
 ```c
 DRFLAC_API void drflac_close ( drflac * pFlac )
@@ -41,15 +43,15 @@ drflac_open_memory_with_metadata()
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drflac_close`](../audio.lm2#L1745):**
 
 ```lm2
-audio\dr_flac\drflac_close(pFlac := input_pFlac)
+audio\dr_flac\drflac_close(input_pFlac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L877) · [dr_flac.h:903](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903)
+Source: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L877) · [dr_flac.h:903](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903) · [dr_flac.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L883)
 
 
 <a id="method-capi_b8ac4e94f7c1f22e"></a>
@@ -57,10 +59,10 @@ Source: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `p` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -72,10 +74,10 @@ Set pAllocationCallbacks to the same object that was passed to drflac_open_*_and
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drflac_free`](../audio.lm2#L1610):**
 
 ```lm2
-audio\dr_flac\drflac_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -88,11 +90,11 @@ Source: [dr_flac.h:1201](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pIter` | `drflac_cuesheet_track_iterator *` | Parameter of the source C declaration. |
-| `trackCount` | `drflac_uint32` | Parameter of the source C declaration. |
-| `pTrackData` | `const void *` | Parameter of the source C declaration. |
+| `pIter` | `@c.drflac_cuesheet_track_iterator` | — |
+| `trackCount` | `c.drflac_uint32` | — |
+| `pTrackData` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
 
 ```c
 DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iterator * pIter , drflac_uint32 trackCount , const void * pTrackData )
@@ -102,10 +104,10 @@ Initializes a cuesheet track iterator. This can be used for iterating over the c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drflac_init_cuesheet_track_iterator`](../audio.lm2#L1683):**
 
 ```lm2
-audio\dr_flac\drflac_init_cuesheet_track_iterator(pIter := input_pIter; trackCount := input_trackCount; pTrackData := input_pTrackData)
+audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,11 +120,11 @@ Source: [dr_flac.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pIter` | `drflac_vorbis_comment_iterator *` | Parameter of the source C declaration. |
-| `commentCount` | `drflac_uint32` | Parameter of the source C declaration. |
-| `pComments` | `const void *` | Parameter of the source C declaration. |
+| `pIter` | `@c.drflac_vorbis_comment_iterator` | — |
+| `commentCount` | `c.drflac_uint32` | — |
+| `pComments` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
 
 ```c
 DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 commentCount , const void * pComments )
@@ -132,10 +134,10 @@ Initializes a vorbis comment iterator. This can be used for iterating over the v
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drflac_init_vorbis_comment_iterator`](../audio.lm2#L1712):**
 
 ```lm2
-audio\dr_flac\drflac_init_vorbis_comment_iterator(pIter := input_pIter; commentCount := input_commentCount; pComments := input_pComments)
+audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +150,10 @@ Source: [dr_flac.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pIter` | `drflac_cuesheet_track_iterator *` | Parameter of the source C declaration. |
-| `pCuesheetTrack` | `drflac_cuesheet_track *` | Parameter of the source C declaration. |
+| `pIter` | `@c.drflac_cuesheet_track_iterator` | — |
+| `pCuesheetTrack` | `@c.drflac_cuesheet_track` | — |
 
 ```c
 DRFLAC_API drflac_bool32 drflac_next_cuesheet_track ( drflac_cuesheet_track_iterator * pIter , drflac_cuesheet_track * pCuesheetTrack )
@@ -161,10 +163,10 @@ Goes to the next cuesheet track in the given iterator. If DRFLAC_FALSE is return
 
 **Native result:** `drflac_bool32`.
 
-**Call shape:**
+**Call shape [`drflac_next_cuesheet_track`](../audio.lm2#L1697):**
 
 ```lm2
-audio\dr_flac\drflac_next_cuesheet_track(pIter := input_pIter; pCuesheetTrack := input_pCuesheetTrack)
+audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,10 +179,10 @@ Source: [dr_flac.h:1261](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pIter` | `drflac_vorbis_comment_iterator *` | Parameter of the source C declaration. |
-| `pCommentLengthOut` | `drflac_uint32 *` | Parameter of the source C declaration. |
+| `pIter` | `@c.drflac_vorbis_comment_iterator` | — |
+| `pCommentLengthOut` | `@c.drflac_uint32` | — |
 
 ```c
 DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 * pCommentLengthOut )
@@ -190,10 +192,10 @@ Goes to the next vorbis comment in the given iterator. If null is returned it me
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`drflac_next_vorbis_comment`](../audio.lm2#L1726):**
 
 ```lm2
-audio\dr_flac\drflac_next_vorbis_comment(pIter := input_pIter; pCommentLengthOut := input_pCommentLengthOut)
+audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,13 +208,13 @@ Source: [dr_flac.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drflac_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drflac_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drflac_read_proc` | [in] The function to call when data needs to be read from the client. |
+| `onSeek` | `c.drflac_seek_proc` | [in] The function to call when the read position of the client data needs to move. |
+| `onTell` | `c.drflac_tell_proc` | [in] The function to call when the read position of the client needs to be queried. |
+| `pUserData` | `@` | [in] A pointer to application defined data that will be passed to onRead and onSeek. |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 ```c
 DRFLAC_API drflac * drflac_open ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -266,15 +268,15 @@ drflac_close()
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open`](../audio.lm2#L1314):**
 
 ```lm2
-audio\dr_flac\drflac_open(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L710) · [dr_flac.h:761](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761)
+Source: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L710) · [dr_flac.h:761](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761) · [dr_flac.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L716) · [dr_flac.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L719) · [dr_flac.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L722) · [dr_flac.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L728) · [dr_flac.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L725)
 
 
 <a id="method-capi_89b4dc8f781f88b4"></a>
@@ -282,16 +284,16 @@ Source: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drflac_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drflac_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drflac_read_proc` | — |
+| `onSeek` | `c.drflac_seek_proc` | — |
+| `onTell` | `c.drflac_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API float * drflac_open_and_read_pcm_frames_f32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -301,10 +303,10 @@ Same as drflac_open_and_read_pcm_frames_s32(), except returns 32-bit floating-po
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drflac_open_and_read_pcm_frames_f32`](../audio.lm2#L1388):**
 
 ```lm2
-audio\dr_flac\drflac_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,16 +319,16 @@ Source: [dr_flac.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drflac_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drflac_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drflac_read_proc` | — |
+| `onSeek` | `c.drflac_seek_proc` | — |
+| `onTell` | `c.drflac_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac_int16 * drflac_open_and_read_pcm_frames_s16 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -336,10 +338,10 @@ Same as drflac_open_and_read_pcm_frames_s32(), except returns signed 16-bit inte
 
 **Native result:** `drflac_int16 *`.
 
-**Call shape:**
+**Call shape [`drflac_open_and_read_pcm_frames_s16`](../audio.lm2#L1364):**
 
 ```lm2
-audio\dr_flac\drflac_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,16 +354,16 @@ Source: [dr_flac.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drflac_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drflac_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drflac_read_proc` | — |
+| `onSeek` | `c.drflac_seek_proc` | — |
+| `onTell` | `c.drflac_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -379,10 +381,10 @@ Do not call this function on a broadcast type of stream (like internet radio str
 
 **Native result:** `drflac_int32 *`.
 
-**Call shape:**
+**Call shape [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L1340):**
 
 ```lm2
-audio\dr_flac\drflac_open_and_read_pcm_frames_s32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,10 +397,10 @@ Source: [dr_flac.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const char *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pFileName` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | [in] The path of the file to open, either absolute or relative to the current directory. |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 ```c
 DRFLAC_API drflac * drflac_open_file ( const char * pFileName , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -435,15 +437,15 @@ drflac_close()
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_file`](../audio.lm2#L1419):**
 
 ```lm2
-audio\dr_flac\drflac_open_file(pFileName := input_pFileName; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:1014](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1014) · [dr_flac.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1049)
+Source: [dr_flac.h:1014](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1014) · [dr_flac.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1049) · [dr_flac.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1023) · [dr_flac.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1020)
 
 
 <a id="method-capi_7aaf991770aa51a3"></a>
@@ -451,13 +453,13 @@ Source: [dr_flac.h:1014](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API float * drflac_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -467,10 +469,10 @@ Same as drflac_open_file_and_read_pcm_frames_s32(), except returns 32-bit floati
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drflac_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1474):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(filename := input_filename; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,13 +485,13 @@ Source: [dr_flac.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac_int16 * drflac_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -499,10 +501,10 @@ Same as drflac_open_file_and_read_pcm_frames_s32(), except returns signed 16-bit
 
 **Native result:** `drflac_int16 *`.
 
-**Call shape:**
+**Call shape [`drflac_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1438):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(filename := input_filename; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,13 +517,13 @@ Source: [dr_flac.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac_int32 * drflac_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -531,10 +533,10 @@ Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a fi
 
 **Native result:** `drflac_int32 *`.
 
-**Call shape:**
+**Call shape [`drflac_open_file_and_read_pcm_frames_s32`](../audio.lm2#L1456):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(filename := input_filename; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -547,10 +549,10 @@ Source: [dr_flac.h:1182](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const wchar_t *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pFileName` | `c.lmx_media_dr_flac_readonly_wchar_t_178d570dfd` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac * drflac_open_file_w ( const wchar_t * pFileName , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -558,10 +560,10 @@ DRFLAC_API drflac * drflac_open_file_w ( const wchar_t * pFileName , const drfla
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_file_w`](../audio.lm2#L1598):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_w(pFileName := input_pFileName; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,12 +578,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const char *` | Parameter of the source C declaration. |
-| `onMeta` | `drflac_meta_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pFileName` | `c.lmx_media_dr_flac_readonly_char_53e4f8d975` | [in] The path of the file to open, either absolute or relative to the current directory. |
+| `onMeta` | `c.drflac_meta_proc` | [in] The callback to fire for each metadata block. |
+| `pUserData` | `@` | [in] A pointer to the user data to pass to the metadata callback. |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 ```c
 DRFLAC_API drflac * drflac_open_file_with_metadata ( const char * pFileName , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -618,15 +620,15 @@ drflac_close()
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_file_with_metadata`](../audio.lm2#L1406):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_with_metadata(pFileName := input_pFileName; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1052) · [dr_flac.h:1085](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085)
+Source: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1052) · [dr_flac.h:1085](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085) · [dr_flac.h:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1064) · [dr_flac.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1061) · [dr_flac.h:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1058) · [dr_flac.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1067)
 
 
 <a id="method-capi_a1f14027539b1d43"></a>
@@ -634,12 +636,12 @@ Source: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const wchar_t *` | Parameter of the source C declaration. |
-| `onMeta` | `drflac_meta_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pFileName` | `c.lmx_media_dr_flac_readonly_wchar_t_178d570dfd` | — |
+| `onMeta` | `c.drflac_meta_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac * drflac_open_file_with_metadata_w ( const wchar_t * pFileName , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -647,10 +649,10 @@ DRFLAC_API drflac * drflac_open_file_with_metadata_w ( const wchar_t * pFileName
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_file_with_metadata_w`](../audio.lm2#L1586):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_with_metadata_w(pFileName := input_pFileName; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,11 +667,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pData` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | [in] A pointer to the raw encoded FLAC data. |
+| `dataSize` | `size_t` | [in] The size in bytes of `data`. |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 ```c
 DRFLAC_API drflac * drflac_open_memory ( const void * pData , size_t dataSize , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -703,15 +705,15 @@ drflac_close()
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_memory`](../audio.lm2#L1509):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory(pData := input_pData; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1089) · [dr_flac.h:1120](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120)
+Source: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1089) · [dr_flac.h:1120](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120) · [dr_flac.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1098) · [dr_flac.h:1101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1101) · [dr_flac.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1095)
 
 
 <a id="method-capi_0aaa806ba95cd1a4"></a>
@@ -719,14 +721,14 @@ Source: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
+| `dataSize` | `size_t` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API float * drflac_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -736,10 +738,10 @@ Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns 32-bit floa
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drflac_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1570):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(data := input_data; dataSize := input_dataSize; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -752,14 +754,14 @@ Source: [dr_flac.h:1198](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
+| `dataSize` | `size_t` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac_int16 * drflac_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -769,10 +771,10 @@ Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns signed 16-b
 
 **Native result:** `drflac_int16 *`.
 
-**Call shape:**
+**Call shape [`drflac_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1530):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(data := input_data; dataSize := input_dataSize; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,14 +787,14 @@ Source: [dr_flac.h:1195](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `channels` | `unsigned int *` | Parameter of the source C declaration. |
-| `sampleRate` | `unsigned int *` | Parameter of the source C declaration. |
-| `totalPCMFrameCount` | `drflac_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | — |
+| `dataSize` | `size_t` | — |
+| `channels` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `sampleRate` | `c.lmx_media_dr_flac_unsigned_int_2b6ae8a5ec` | — |
+| `totalPCMFrameCount` | `@c.drflac_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac_int32 * drflac_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -802,10 +804,10 @@ Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a bl
 
 **Native result:** `drflac_int32 *`.
 
-**Call shape:**
+**Call shape [`drflac_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L1550):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(data := input_data; dataSize := input_dataSize; channels := input_channels; sampleRate := input_sampleRate; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,13 +820,13 @@ Source: [dr_flac.h:1192](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `onMeta` | `drflac_meta_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pData` | `c.lmx_media_dr_flac_readonly_void_83c71ecff1` | [in] A pointer to the raw encoded FLAC data. |
+| `dataSize` | `size_t` | [in] The size in bytes of `data`. |
+| `onMeta` | `c.drflac_meta_proc` | [in] The callback to fire for each metadata block. |
+| `pUserData` | `@` | [in] A pointer to the user data to pass to the metadata callback. |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 ```c
 DRFLAC_API drflac * drflac_open_memory_with_metadata ( const void * pData , size_t dataSize , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -861,15 +863,15 @@ drflac_close()
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_memory_with_metadata`](../audio.lm2#L1494):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory_with_metadata(pData := input_pData; dataSize := input_dataSize; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1122) · [dr_flac.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155)
+Source: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1122) · [dr_flac.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155) · [dr_flac.h:1131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1131) · [dr_flac.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1134) · [dr_flac.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1140) · [dr_flac.h:1128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1128) · [dr_flac.h:1137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1137)
 
 
 <a id="method-capi_c6d3b855e5f36436"></a>
@@ -877,14 +879,14 @@ Source: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drflac_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drflac_tell_proc` | Parameter of the source C declaration. |
-| `container` | `drflac_container` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drflac_read_proc` | [in] The function to call when data needs to be read from the client. |
+| `onSeek` | `c.drflac_seek_proc` | [in] The function to call when the read position of the client data needs to move. |
+| `onTell` | `c.drflac_tell_proc` | [in] The function to call when the read position of the client needs to be queried. |
+| `container` | `c.drflac_container` | [in] Whether or not the FLAC stream is encapsulated using standard FLAC encapsulation or Ogg encapsulation. |
+| `pUserData` | `@` | [in] A pointer to application defined data that will be passed to onRead and onSeek. |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 ```c
 DRFLAC_API drflac * drflac_open_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -930,15 +932,15 @@ Use `drflac_open_with_metadata_relaxed()` if you need access to metadata.
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_relaxed`](../audio.lm2#L1295):**
 
 ```lm2
-audio\dr_flac\drflac_open_relaxed(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; container := input_container; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:763](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L763) · [dr_flac.h:805](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L805)
+Source: [dr_flac.h:763](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L763) · [dr_flac.h:805](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L805) · [dr_flac.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L778) · [dr_flac.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L769) · [dr_flac.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L772) · [dr_flac.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L775) · [dr_flac.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L784) · [dr_flac.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L781)
 
 
 <a id="method-capi_9705b14678078375"></a>
@@ -946,14 +948,14 @@ Source: [dr_flac.h:763](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drflac_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drflac_tell_proc` | Parameter of the source C declaration. |
-| `onMeta` | `drflac_meta_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drflac_read_proc` | [in] The function to call when data needs to be read from the client. |
+| `onSeek` | `c.drflac_seek_proc` | [in] The function to call when the read position of the client data needs to move. |
+| `onTell` | `c.drflac_tell_proc` | [in] The function to call when the read position of the client needs to be queried. |
+| `onMeta` | `c.drflac_meta_proc` | [in] The function to call for every metadata block. |
+| `pUserData` | `@` | [in] A pointer to application defined data that will be passed to onRead, onSeek and onMeta. |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 ```c
 DRFLAC_API drflac * drflac_open_with_metadata ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -1014,15 +1016,15 @@ drflac_close()
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_with_metadata`](../audio.lm2#L1274):**
 
 ```lm2
-audio\dr_flac\drflac_open_with_metadata(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L807) · [dr_flac.h:865](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865)
+Source: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L807) · [dr_flac.h:865](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865) · [dr_flac.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L822) · [dr_flac.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L813) · [dr_flac.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L816) · [dr_flac.h:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L819) · [dr_flac.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L828) · [dr_flac.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L825)
 
 
 <a id="method-capi_5c14b0e462217f26"></a>
@@ -1030,15 +1032,15 @@ Source: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drflac_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drflac_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drflac_tell_proc` | Parameter of the source C declaration. |
-| `onMeta` | `drflac_meta_proc` | Parameter of the source C declaration. |
-| `container` | `drflac_container` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drflac_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drflac_read_proc` | — |
+| `onSeek` | `c.drflac_seek_proc` | — |
+| `onTell` | `c.drflac_tell_proc` | — |
+| `onMeta` | `c.drflac_meta_proc` | — |
+| `container` | `c.drflac_container` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_flac_readonly_drflac_allocation_callbacks_bb3d4778d6` | — |
 
 ```c
 DRFLAC_API drflac * drflac_open_with_metadata_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -1053,10 +1055,10 @@ drflac_open_relaxed()
 
 **Native result:** `drflac *`.
 
-**Call shape:**
+**Call shape [`drflac_open_with_metadata_relaxed`](../audio.lm2#L1253):**
 
 ```lm2
-audio\dr_flac\drflac_open_with_metadata_relaxed(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onMeta := input_onMeta; container := input_container; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,11 +1071,11 @@ Source: [dr_flac.h:867](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFlac` | `drflac *` | Parameter of the source C declaration. |
-| `framesToRead` | `drflac_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `float *` | Parameter of the source C declaration. |
+| `pFlac` | `@c.drflac` | [in] The decoder. |
+| `framesToRead` | `c.drflac_uint64` | [in] The number of PCM frames to read. |
+| `pBufferOut` | `@float` | [out] A pointer to the buffer that will receive the decoded samples. |
 
 ```c
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_f32 ( drflac * pFlac , drflac_uint64 framesToRead , float * pBufferOut )
@@ -1104,15 +1106,15 @@ Note that this should be considered lossy due to the nature of floating point nu
 
 **Native result:** `drflac_uint64`.
 
-**Call shape:**
+**Call shape [`drflac_read_pcm_frames_f32`](../audio.lm2#L1668):**
 
 ```lm2
-audio\dr_flac\drflac_read_pcm_frames_f32(pFlac := input_pFlac; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L963) · [dr_flac.h:990](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990)
+Source: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L963) · [dr_flac.h:990](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990) · [dr_flac.h:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L972) · [dr_flac.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L975) · [dr_flac.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L969)
 
 
 <a id="method-capi_155ab251e562252f"></a>
@@ -1120,11 +1122,11 @@ Source: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFlac` | `drflac *` | Parameter of the source C declaration. |
-| `framesToRead` | `drflac_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drflac_int16 *` | Parameter of the source C declaration. |
+| `pFlac` | `@c.drflac` | [in] The decoder. |
+| `framesToRead` | `c.drflac_uint64` | [in] The number of PCM frames to read. |
+| `pBufferOut` | `@c.drflac_int16` | [out] A pointer to the buffer that will receive the decoded samples. |
 
 ```c
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s16 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int16 * pBufferOut )
@@ -1155,15 +1157,15 @@ Note that this is lossy for streams where the bits per sample is larger than 16.
 
 **Native result:** `drflac_uint64`.
 
-**Call shape:**
+**Call shape [`drflac_read_pcm_frames_s16`](../audio.lm2#L1638):**
 
 ```lm2
-audio\dr_flac\drflac_read_pcm_frames_s16(pFlac := input_pFlac; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:934](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L934) · [dr_flac.h:961](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L961)
+Source: [dr_flac.h:934](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L934) · [dr_flac.h:961](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L961) · [dr_flac.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L943) · [dr_flac.h:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L946) · [dr_flac.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L940)
 
 
 <a id="method-capi_693467a90ba19824"></a>
@@ -1171,11 +1173,11 @@ Source: [dr_flac.h:934](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFlac` | `drflac *` | Parameter of the source C declaration. |
-| `framesToRead` | `drflac_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drflac_int32 *` | Parameter of the source C declaration. |
+| `pFlac` | `@c.drflac` | [in] The decoder. |
+| `framesToRead` | `c.drflac_uint64` | [in] The number of PCM frames to read. |
+| `pBufferOut` | `@c.drflac_int32` | [out] A pointer to the buffer that will receive the decoded samples. |
 
 ```c
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s32 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int32 * pBufferOut )
@@ -1204,15 +1206,15 @@ pBufferOut can be null, in which case the call will act as a seek, and the retur
 
 **Native result:** `drflac_uint64`.
 
-**Call shape:**
+**Call shape [`drflac_read_pcm_frames_s32`](../audio.lm2#L1653):**
 
 ```lm2
-audio\dr_flac\drflac_read_pcm_frames_s32(pFlac := input_pFlac; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L906) · [dr_flac.h:931](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931)
+Source: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L906) · [dr_flac.h:931](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931) · [dr_flac.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L915) · [dr_flac.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L918) · [dr_flac.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L912)
 
 
 <a id="method-capi_f08afdc52770e901"></a>
@@ -1220,10 +1222,10 @@ Source: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFlac` | `drflac *` | Parameter of the source C declaration. |
-| `pcmFrameIndex` | `drflac_uint64` | Parameter of the source C declaration. |
+| `pFlac` | `@c.drflac` | [in] The decoder. |
+| `pcmFrameIndex` | `c.drflac_uint64` | [in] The index of the PCM frame to seek to. See notes below. |
 
 ```c
 DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint64 pcmFrameIndex )
@@ -1245,15 +1247,15 @@ Return Value
 
 **Native result:** `drflac_bool32`.
 
-**Call shape:**
+**Call shape [`drflac_seek_to_pcm_frame`](../audio.lm2#L1623):**
 
 ```lm2
-audio\dr_flac\drflac_seek_to_pcm_frame(pFlac := input_pFlac; pcmFrameIndex := input_pcmFrameIndex)
+audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dr_flac.h:992](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L992) · [dr_flac.h:1009](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1009)
+Source: [dr_flac.h:992](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L992) · [dr_flac.h:1009](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1009) · [dr_flac.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L998) · [dr_flac.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1001)
 
 
 <a id="method-capi_6c7fa1baa53efea3"></a>
@@ -1261,11 +1263,11 @@ Source: [dr_flac.h:992](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMajor` | `drflac_uint32 *` | Parameter of the source C declaration. |
-| `pMinor` | `drflac_uint32 *` | Parameter of the source C declaration. |
-| `pRevision` | `drflac_uint32 *` | Parameter of the source C declaration. |
+| `pMajor` | `@c.drflac_uint32` | — |
+| `pMinor` | `@c.drflac_uint32` | — |
+| `pRevision` | `@c.drflac_uint32` | — |
 
 ```c
 DRFLAC_API void drflac_version ( drflac_uint32 * pMajor , drflac_uint32 * pMinor , drflac_uint32 * pRevision )
@@ -1273,10 +1275,10 @@ DRFLAC_API void drflac_version ( drflac_uint32 * pMajor , drflac_uint32 * pMinor
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drflac_version`](../audio.lm2#L1758):**
 
 ```lm2
-audio\dr_flac\drflac_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1299,7 +1301,7 @@ DRFLAC_API const char * drflac_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`drflac_version_string`](../audio.lm2#L1735):**
 
 ```lm2
 audio\dr_flac\drflac_version_string()

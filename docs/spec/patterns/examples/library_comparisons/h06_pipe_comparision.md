@@ -25,12 +25,12 @@ FxCompose:
         @: b FxKernel\signature(subject := inner)
         if: length(a\inputTypes) != 1 || b\hasResult = 0
             throw: FxArity()
-        @: contract FxSignatures\make(b\inputTypes; a\resultType)
+        @: contract FxSignatures\make(b\inputTypes a\resultType)
         @: state (@: outer 0; @: inner 0)
         state\outer := outer
         state\inner := inner
-        @: failures FxFailures\union(a\throws; b\throws)
-        return: FxWrap\make(contract; @FxCompositionEngine\run; state; failures; FxFullPolicy\make(inner))
+        @: failures FxFailures\union(a\throws b\throws)
+        return: FxWrap\make(contract, @FxCompositionEngine\run, state, failures, FxFullPolicy\make(inner))
 ```
 
 Complete canonical source files for the entry and its LMX dependencies:
@@ -81,8 +81,8 @@ pipeIO2 first second input = first input >>= second
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 454 | 16 | 620 |
-| All reachable LMX source roots, counted once | 13575 | 719 | 20720 |
+| LMX entry definitions shown above | 452 | 16 | 618 |
+| All reachable LMX source roots, counted once | 13532 | 719 | 20677 |
 | Complete Haskell comparison module | 389 | 15 | 517 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

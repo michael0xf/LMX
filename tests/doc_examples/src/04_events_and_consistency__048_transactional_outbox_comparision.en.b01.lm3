@@ -1,0 +1,23 @@
+OutboxMessage:
+    @: db
+    int: accountId
+    int: cents
+    int: eventId
+    write:
+        db\updateAccount(accountId cents)
+        db\insertOutbox(eventId accountId cents)
+    execute:
+        throws: copy(@partial\throws)
+        db\atomic(body := partial(@write, (db; accountId; cents; eventId)))
+
+RelayMessage:
+    @: db
+    @: transport
+    relay:
+        @: batch node\db\pending()
+        int: i 0
+        while: i < length(batch)
+            @: event batch[i]
+            node\transport\publish(event := event)
+            node\db\markSent(event\id)
+            i += 1

@@ -4,4 +4,4 @@ Example:
     return: @
     run:
         throws: copy(@compress\throws)
-        return: compress(xs; mask)
+        return: compress(xs mask)

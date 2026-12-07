@@ -4,16 +4,18 @@ Pinned source version: `0.7.5`. License: Unlicense OR MIT-0.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_ffb82c47e638cc0a"></a>
 ## `drmp3_bind_seek_table`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `seekPointCount` | `drmp3_uint32` | Parameter of the source C declaration. |
-| `pSeekPoints` | `drmp3_seek_point *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `seekPointCount` | `c.drmp3_uint32` | — |
+| `pSeekPoints` | `@c.drmp3_seek_point` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekPointCount , drmp3_seek_point * pSeekPoints )
@@ -28,10 +30,10 @@ Use drmp3_calculate_seek_points() to calculate the seek points.
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_bind_seek_table`](../audio.lm2#L1995):**
 
 ```lm2
-audio\dr_mp3\drmp3_bind_seek_table(pMP3 := input_pMP3; seekPointCount := input_seekPointCount; pSeekPoints := input_pSeekPoints)
+audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,11 +46,11 @@ Source: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `pSeekPointCount` | `drmp3_uint32 *` | Parameter of the source C declaration. |
-| `pSeekPoints` | `drmp3_seek_point *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `pSeekPointCount` | `@c.drmp3_uint32` | — |
+| `pSeekPoints` | `@c.drmp3_seek_point` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32 * pSeekPointCount , drmp3_seek_point * pSeekPoints )
@@ -64,10 +66,10 @@ Note that seektable seeking is not quite sample exact when the MP3 stream contai
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_calculate_seek_points`](../audio.lm2#L2155):**
 
 ```lm2
-audio\dr_mp3\drmp3_calculate_seek_points(pMP3 := input_pMP3; pSeekPointCount := input_pSeekPointCount; pSeekPoints := input_pSeekPoints)
+audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +82,10 @@ Source: [dr_mp3.h:533](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `p` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -93,10 +95,10 @@ Frees any memory that was allocated by a public drmp3 API.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drmp3_free`](../audio.lm2#L1957):**
 
 ```lm2
-audio\dr_mp3\drmp3_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,11 +111,11 @@ Source: [dr_mp3.h:578](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `pMP3FrameCount` | `drmp3_uint64 *` | Parameter of the source C declaration. |
-| `pPCMFrameCount` | `drmp3_uint64 *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `pMP3FrameCount` | `@c.drmp3_uint64` | — |
+| `pPCMFrameCount` | `@c.drmp3_uint64` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_uint64 * pMP3FrameCount , drmp3_uint64 * pPCMFrameCount )
@@ -125,10 +127,10 @@ This is equivalent to calling drmp3_get_mp3_frame_count() and drmp3_get_pcm_fram
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2171):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(pMP3 := input_pMP3; pMP3FrameCount := input_pMP3FrameCount; pPCMFrameCount := input_pPCMFrameCount)
+audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -141,9 +143,9 @@ Source: [dr_mp3.h:525](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
@@ -153,10 +155,10 @@ Calculates the total number of MP3 frames in the MP3 stream. Cannot be used for 
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape:**
+**Call shape [`drmp3_get_mp3_frame_count`](../audio.lm2#L2224):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_mp3_frame_count(pMP3 := input_pMP3)
+audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,9 +171,9 @@ Source: [dr_mp3.h:519](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
@@ -181,10 +183,10 @@ Calculates the total number of PCM frames in the MP3 stream. Cannot be used for 
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape:**
+**Call shape [`drmp3_get_pcm_frame_count`](../audio.lm2#L2232):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_pcm_frame_count(pMP3 := input_pMP3)
+audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,15 +199,15 @@ Source: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `onRead` | `drmp3_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drmp3_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drmp3_tell_proc` | Parameter of the source C declaration. |
-| `onMeta` | `drmp3_meta_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `onRead` | `c.drmp3_read_proc` | — |
+| `onSeek` | `c.drmp3_seek_proc` | — |
+| `onTell` | `c.drmp3_tell_proc` | — |
+| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , drmp3_meta_proc onMeta , void * pUserData , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -226,10 +228,10 @@ See also: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_init`](../audio.lm2#L1980):**
 
 ```lm2
-audio\dr_mp3\drmp3_init(pMP3 := input_pMP3; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,11 +244,11 @@ Source: [dr_mp3.h:445](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `pFilePath` | `const char *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `pFilePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -254,10 +256,10 @@ DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath ,
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_init_file`](../audio.lm2#L2071):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file(pMP3 := input_pMP3; pFilePath := input_pFilePath; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,11 +274,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `pFilePath` | `const wchar_t *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `pFilePath` | `c.lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -284,10 +286,10 @@ DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFileP
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_init_file_w`](../audio.lm2#L2140):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_w(pMP3 := input_pMP3; pFilePath := input_pFilePath; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,13 +304,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `pFilePath` | `const char *` | Parameter of the source C declaration. |
-| `onMeta` | `drmp3_meta_proc` | Parameter of the source C declaration. |
-| `pUserDataMeta` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `pFilePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
+| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pUserDataMeta` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -322,10 +324,10 @@ any given time.
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_init_file_with_metadata`](../audio.lm2#L2057):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_with_metadata(pMP3 := input_pMP3; pFilePath := input_pFilePath; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,13 +340,13 @@ Source: [dr_mp3.h:473](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `pFilePath` | `const wchar_t *` | Parameter of the source C declaration. |
-| `onMeta` | `drmp3_meta_proc` | Parameter of the source C declaration. |
-| `pUserDataMeta` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `pFilePath` | `c.lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56` | — |
+| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pUserDataMeta` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wchar_t * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -352,10 +354,10 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wc
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2126):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_with_metadata_w(pMP3 := input_pMP3; pFilePath := input_pFilePath; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,12 +372,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `pData` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `dataSize` | `size_t` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , size_t dataSize , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -383,10 +385,10 @@ DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , s
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_init_memory`](../audio.lm2#L2108):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_memory(pMP3 := input_pMP3; pData := input_pData; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,14 +403,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `pData` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `onMeta` | `drmp3_meta_proc` | Parameter of the source C declaration. |
-| `pUserDataMeta` | `void *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `dataSize` | `size_t` | — |
+| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pUserDataMeta` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const void * pData , size_t dataSize , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -423,10 +425,10 @@ The buffer should contain the contents of the entire MP3 file.
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_init_memory_with_metadata`](../audio.lm2#L2092):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_memory_with_metadata(pMP3 := input_pMP3; pData := input_pData; dataSize := input_dataSize; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,10 +441,10 @@ Source: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sz` | `size_t` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `sz` | `size_t` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -452,10 +454,10 @@ Allocates a block of memory on the heap.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`drmp3_malloc`](../audio.lm2#L2203):**
 
 ```lm2
-audio\dr_mp3\drmp3_malloc(sz := input_sz; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -468,15 +470,15 @@ Source: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drmp3_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drmp3_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drmp3_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pConfig` | `drmp3_config *` | Parameter of the source C declaration. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drmp3_read_proc` | — |
+| `onSeek` | `c.drmp3_seek_proc` | — |
+| `onTell` | `c.drmp3_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -490,10 +492,10 @@ Free the returned pointer with drmp3_free().
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L1865):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,15 +508,15 @@ Source: [dr_mp3.h:555](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `drmp3_read_proc` | Parameter of the source C declaration. |
-| `onSeek` | `drmp3_seek_proc` | Parameter of the source C declaration. |
-| `onTell` | `drmp3_tell_proc` | Parameter of the source C declaration. |
-| `pUserData` | `void *` | Parameter of the source C declaration. |
-| `pConfig` | `drmp3_config *` | Parameter of the source C declaration. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `onRead` | `c.drmp3_read_proc` | — |
+| `onSeek` | `c.drmp3_seek_proc` | — |
+| `onTell` | `c.drmp3_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -522,10 +524,10 @@ DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onR
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape:**
+**Call shape [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L1843):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -540,12 +542,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filePath` | `const char *` | Parameter of the source C declaration. |
-| `pConfig` | `drmp3_config *` | Parameter of the source C declaration. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -553,10 +555,10 @@ DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePat
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1896):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(filePath := input_filePath; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,12 +573,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filePath` | `const char *` | Parameter of the source C declaration. |
-| `pConfig` | `drmp3_config *` | Parameter of the source C declaration. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `filePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -584,10 +586,10 @@ DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * f
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape:**
+**Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1881):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(filePath := input_filePath; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,13 +604,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `pConfig` | `drmp3_config *` | Parameter of the source C declaration. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `dataSize` | `size_t` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -616,10 +618,10 @@ DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData
 
 **Native result:** `float *`.
 
-**Call shape:**
+**Call shape [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1945):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(pData := input_pData; dataSize := input_dataSize; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,13 +636,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `const void *` | Parameter of the source C declaration. |
-| `dataSize` | `size_t` | Parameter of the source C declaration. |
-| `pConfig` | `drmp3_config *` | Parameter of the source C declaration. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Parameter of the source C declaration. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Parameter of the source C declaration. |
+| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `dataSize` | `size_t` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -648,10 +650,10 @@ DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void *
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape:**
+**Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1928):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(pData := input_pData; dataSize := input_dataSize; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,11 +668,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `framesToRead` | `drmp3_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `float *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `framesToRead` | `c.drmp3_uint64` | — |
+| `pBufferOut` | `@float` | — |
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , float * pBufferOut )
@@ -682,10 +684,10 @@ Note that framesToRead specifies the number of PCM frames to read, _not_ the num
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape:**
+**Call shape [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2038):**
 
 ```lm2
-audio\dr_mp3\drmp3_read_pcm_frames_f32(pMP3 := input_pMP3; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,11 +700,11 @@ Source: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `framesToRead` | `drmp3_uint64` | Parameter of the source C declaration. |
-| `pBufferOut` | `drmp3_int16 *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `framesToRead` | `c.drmp3_uint64` | — |
+| `pBufferOut` | `@c.drmp3_int16` | — |
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , drmp3_int16 * pBufferOut )
@@ -714,10 +716,10 @@ Note that framesToRead specifies the number of PCM frames to read, _not_ the num
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape:**
+**Call shape [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2023):**
 
 ```lm2
-audio\dr_mp3\drmp3_read_pcm_frames_s16(pMP3 := input_pMP3; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,10 +732,10 @@ Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
-| `frameIndex` | `drmp3_uint64` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
+| `frameIndex` | `c.drmp3_uint64` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 frameIndex )
@@ -745,10 +747,10 @@ Note that this is _not_ an MP3 frame, but rather a PCM frame.
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape:**
+**Call shape [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2008):**
 
 ```lm2
-audio\dr_mp3\drmp3_seek_to_pcm_frame(pMP3 := input_pMP3; frameIndex := input_frameIndex)
+audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,9 +763,9 @@ Source: [dr_mp3.h:506](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Parameter of the source C declaration. |
+| `pMP3` | `@c.drmp3` | — |
 
 ```c
 DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
@@ -773,10 +775,10 @@ Uninitializes an MP3 decoder.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drmp3_uninit`](../audio.lm2#L2241):**
 
 ```lm2
-audio\dr_mp3\drmp3_uninit(pMP3 := input_pMP3)
+audio\dr_mp3\drmp3_uninit(input_pMP3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,11 +791,11 @@ Source: [dr_mp3.h:487](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMajor` | `drmp3_uint32 *` | Parameter of the source C declaration. |
-| `pMinor` | `drmp3_uint32 *` | Parameter of the source C declaration. |
-| `pRevision` | `drmp3_uint32 *` | Parameter of the source C declaration. |
+| `pMajor` | `@c.drmp3_uint32` | — |
+| `pMinor` | `@c.drmp3_uint32` | — |
+| `pRevision` | `@c.drmp3_uint32` | — |
 
 ```c
 DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )
@@ -803,10 +805,10 @@ End Inline
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drmp3_version`](../audio.lm2#L2255):**
 
 ```lm2
-audio\dr_mp3\drmp3_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,7 +829,7 @@ DRMP3_API const char * drmp3_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`drmp3_version_string`](../audio.lm2#L2212):**
 
 ```lm2
 audio\dr_mp3\drmp3_version_string()
@@ -845,13 +847,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `drmp3dec *` | Parameter of the source C declaration. |
-| `mp3` | `const drmp3_uint8 *` | Parameter of the source C declaration. |
-| `mp3_bytes` | `int` | Parameter of the source C declaration. |
-| `pcm` | `void *` | Parameter of the source C declaration. |
-| `info` | `drmp3dec_frame_info *` | Parameter of the source C declaration. |
+| `dec` | `@c.drmp3dec` | — |
+| `mp3` | `c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593` | — |
+| `mp3_bytes` | `int` | — |
+| `pcm` | `@` | — |
+| `info` | `@c.drmp3dec_frame_info` | — |
 
 ```c
 DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 , int mp3_bytes , void * pcm , drmp3dec_frame_info * info )
@@ -861,10 +863,10 @@ Reads a frame from a low level decoder.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`drmp3dec_decode_frame`](../audio.lm2#L2190):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_decode_frame(dec := input_dec; mp3 := input_mp3; mp3_bytes := input_mp3_bytes; pcm := input_pcm; info := input_info)
+audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,11 +879,11 @@ Source: [dr_mp3.h:308](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `const float *` | Parameter of the source C declaration. |
-| `out` | `drmp3_int16 *` | Parameter of the source C declaration. |
-| `num_samples` | `size_t` | Parameter of the source C declaration. |
+| `in` | `c.lmx_media_dr_mp3_readonly_float_c182ccf8ae` | — |
+| `out` | `@c.drmp3_int16` | — |
+| `num_samples` | `size_t` | — |
 
 ```c
 DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size_t num_samples )
@@ -891,10 +893,10 @@ Helper for converting between f32 and s16.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drmp3dec_f32_to_s16`](../audio.lm2#L1910):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_f32_to_s16(in := input_in; out := input_out; num_samples := input_num_samples)
+audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -907,9 +909,9 @@ Source: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `drmp3dec *` | Parameter of the source C declaration. |
+| `dec` | `@c.drmp3dec` | — |
 
 ```c
 DRMP3_API void drmp3dec_init ( drmp3dec * dec )
@@ -919,10 +921,10 @@ Initializes a low level decoder.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`drmp3dec_init`](../audio.lm2#L2265):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_init(dec := input_dec)
+audio\dr_mp3\drmp3dec_init(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

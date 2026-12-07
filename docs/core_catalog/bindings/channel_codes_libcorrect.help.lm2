@@ -39,7 +39,7 @@ C99Help_channel_codes_libcorrect:
             unsigned: x 7
             return: int
             run:
-                return: code\channel\parity(x := x)
+                return: code\channel\parity(x)
     ---
     Tests:
         []char: file "channel_codes_libcorrect.help.lm2"
@@ -52,11 +52,11 @@ C99Help_channel_codes_libcorrect:
             return: int
             check:
                 unsigned: input00_00 7
-                int: actual00 C99Help_channel_codes_libcorrect\Examples\usage\run(x := input00_00)
+                int: actual00 C99Help_channel_codes_libcorrect\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 unsigned: input01_00 3
-                int: actual01 C99Help_channel_codes_libcorrect\Examples\usage\run(x := input01_00)
+                int: actual01 C99Help_channel_codes_libcorrect\Examples\usage\run(input01_00)
                 if: actual01 != (0)
                     return: 0
                 return: 1

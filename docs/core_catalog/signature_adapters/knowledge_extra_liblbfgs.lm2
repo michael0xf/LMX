@@ -9,7 +9,7 @@ C99CallbackAdapters_knowledge_extra_liblbfgs:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_liblbfgs\Callbacks\lbfgs_evaluate_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_liblbfgs\capi_1857895d2e49f824; sourceId := "capi_1857895d2e49f824"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_knowledge_extra_liblbfgs\Callbacks\lbfgs_evaluate_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_knowledge_extra_liblbfgs\capi_1857895d2e49f824, sourceId := "capi_1857895d2e49f824", context := context, owner := owner, lifetime := lifetime)
         ---
         lbfgs_progress_t:
             @C99Signatures_knowledge_extra_liblbfgs\Callbacks\lbfgs_progress_t: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_knowledge_extra_liblbfgs:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_liblbfgs\Callbacks\lbfgs_progress_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_liblbfgs\capi_c07ccf19d70fb4a5; sourceId := "capi_c07ccf19d70fb4a5"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_knowledge_extra_liblbfgs\Callbacks\lbfgs_progress_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_knowledge_extra_liblbfgs\capi_c07ccf19d70fb4a5, sourceId := "capi_c07ccf19d70fb4a5", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_knowledge_extra_liblbfgs:
     Callbacks:

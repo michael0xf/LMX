@@ -49,6 +49,27 @@ C99Native_systems_libssh2:
         lmx_systems_libssh2_unsigned_long_c80b636ed2:
             []char: source "unsigned long"
             []char: role "parameter"
+        lmx_systems_libssh2_int_LIBSSH2_SESSION_session_LIBSSH2_SK_SIG_INFO__2b95cfb49b:
+            []char: source "int ( * ) ( LIBSSH2_SESSION * session , LIBSSH2_SK_SIG_INFO * sig_info , const unsigned char * data , size_t data_len , int algorithm , uint8_t flags , const char * application , const unsigned char * key_handle , size_t handle_len , void * * abstract )"
+            []char: role "parameter"
+        lmx_systems_libssh2_int_LIBSSH2_SESSION_session_unsigned_char_sig_si_1d574d29e8:
+            []char: source "int ( * ) ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t * sig_len , const unsigned char * data , size_t data_len , void * * abstract )"
+            []char: role "parameter"
+        lmx_systems_libssh2_void_LIBSSH2_SESSION_session_char_newpw_int_newp_ea959c18c1:
+            []char: source "void ( * ) ( LIBSSH2_SESSION * session , char * * newpw , int * newpw_len , void * * abstract )"
+            []char: role "parameter"
+        lmx_systems_libssh2_void_readonly_char_name_int_name_len_readonly_ch_1c41b396ba:
+            []char: source "void ( * ) ( const char * name , int name_len , const char * instruction , int instruction_len , int num_prompts , const LIBSSH2_USERAUTH_KBDINT_PROMPT * prompts , LIBSSH2_USERAUTH_KBDINT_RESPONSE * responses , void * * abstract )"
+            []char: role "parameter"
+        lmx_systems_libssh2_void_size_t_count_void_abstract_e6592d1d3a:
+            []char: source "void * ( * ) ( size_t count , void * * abstract )"
+            []char: role "parameter"
+        lmx_systems_libssh2_void_void_ptr_size_t_count_void_abstract_05f0dbf36c:
+            []char: source "void * ( * ) ( void * ptr , size_t count , void * * abstract )"
+            []char: role "parameter"
+        lmx_systems_libssh2_void_void_ptr_void_abstract_e41d46a665:
+            []char: source "void ( * ) ( void * ptr , void * * abstract )"
+            []char: role "parameter"
     Entries:
         capi_f4a34fad7704030c:
             []char: symbol "libssh2_agent_connect"
@@ -1499,15 +1520,17 @@ C99Native_systems_libssh2:
             []char: resolution "retained_declaration"
             []char: return_source "LIBSSH2_SESSION *"
             size_t: line 646
+            Aliases:
+                []char: item0 "lmx_systems_libssh2_void_size_t_count_void_abstract_e6592d1d3a"
+                []char: item1 "lmx_systems_libssh2_void_void_ptr_void_abstract_e41d46a665"
+                []char: item2 "lmx_systems_libssh2_void_void_ptr_size_t_count_void_abstract_05f0dbf36c"
             Conditions:
                 []char: item0 "ifndef LIBSSH2_H"
                 []char: item1 "ifndef RC_INVOKED"
             Targets:
                 []char: item0 "LMX::libssh2"
             Requirements:
-                []char: item0 "argument my_alloc: compound C declarator needs source resolution"
-                []char: item1 "argument my_free: compound C declarator needs source resolution"
-                []char: item2 "argument my_realloc: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_3ec512da8f82916d:
             []char: symbol "libssh2_session_last_errno"
             []char: header "libssh2.h"
@@ -1865,7 +1888,7 @@ C99Native_systems_libssh2:
             Targets:
                 []char: item0 "LMX::libssh2"
             Requirements:
-                []char: item0 "argument buffer: unsupported C type specifier"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_0a968e5e684d38e2:
             []char: symbol "libssh2_sftp_rename_ex"
             []char: header "libssh2_sftp.h"
@@ -2155,13 +2178,14 @@ C99Native_systems_libssh2:
             size_t: line 795
             Aliases:
                 []char: item0 "lmx_systems_libssh2_readonly_char_b29abb2139"
+                []char: item1 "lmx_systems_libssh2_void_readonly_char_name_int_name_len_readonly_ch_1c41b396ba"
             Conditions:
                 []char: item0 "ifndef LIBSSH2_H"
                 []char: item1 "ifndef RC_INVOKED"
             Targets:
                 []char: item0 "LMX::libssh2"
             Requirements:
-                []char: item0 "argument response_callback: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_39c7acb5656ff490:
             []char: symbol "libssh2_userauth_list"
             []char: header "libssh2.h"
@@ -2191,13 +2215,14 @@ C99Native_systems_libssh2:
             size_t: line 717
             Aliases:
                 []char: item0 "lmx_systems_libssh2_readonly_char_b29abb2139"
+                []char: item1 "lmx_systems_libssh2_void_LIBSSH2_SESSION_session_char_newpw_int_newp_ea959c18c1"
             Conditions:
                 []char: item0 "ifndef LIBSSH2_H"
                 []char: item1 "ifndef RC_INVOKED"
             Targets:
                 []char: item0 "LMX::libssh2"
             Requirements:
-                []char: item0 "argument passwd_change_cb: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_80c74a563918c3b1:
             []char: symbol "libssh2_userauth_publickey"
             []char: header "libssh2.h"
@@ -2211,13 +2236,14 @@ C99Native_systems_libssh2:
             Aliases:
                 []char: item0 "lmx_systems_libssh2_readonly_char_b29abb2139"
                 []char: item1 "lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b"
+                []char: item2 "lmx_systems_libssh2_int_LIBSSH2_SESSION_session_unsigned_char_sig_si_1d574d29e8"
             Conditions:
                 []char: item0 "ifndef LIBSSH2_H"
                 []char: item1 "ifndef RC_INVOKED"
             Targets:
                 []char: item0 "LMX::libssh2"
             Requirements:
-                []char: item0 "argument sign_callback: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_4c6e8a25c016e258:
             []char: symbol "libssh2_userauth_publickey_fromfile_ex"
             []char: header "libssh2.h"
@@ -2265,13 +2291,14 @@ C99Native_systems_libssh2:
             Aliases:
                 []char: item0 "lmx_systems_libssh2_readonly_char_b29abb2139"
                 []char: item1 "lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b"
+                []char: item2 "lmx_systems_libssh2_int_LIBSSH2_SESSION_session_LIBSSH2_SK_SIG_INFO__2b95cfb49b"
             Conditions:
                 []char: item0 "ifndef LIBSSH2_H"
                 []char: item1 "ifndef RC_INVOKED"
             Targets:
                 []char: item0 "LMX::libssh2"
             Requirements:
-                []char: item0 "argument sign_callback: compound C declarator needs source resolution"
+                []char: item0 "source types are resolved; a native adapter body and its admission have not been generated for this retained contract"
         capi_9de08b4af9d25c94:
             []char: symbol "libssh2_version"
             []char: header "libssh2.h"

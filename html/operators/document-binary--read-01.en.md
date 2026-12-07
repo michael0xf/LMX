@@ -36,10 +36,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Enter an array for decoding in bounded mode.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L10100):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterArray(pCtx := input_pCtx; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -52,10 +52,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8459):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(pMe := input_pMe; uLabel := input_uLabel)
+  document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,10 +68,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9551):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(pMe := input_pMe; szLabel := input_szLabel)
+  document\binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -84,10 +84,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode some byte-string wrapped CBOR.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L9828):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterBstrWrapped(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pBstr := input_pBstr)
+  document\binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirement input_pBstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8693)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8693):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pBstr := input_pBstr)
+  document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLabel input_uTagRequirement input_pBstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,10 +112,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9220)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9220):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pBstr := input_pBstr)
+  document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pBstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +128,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Enter a map for decoding and searching.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L10126):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterMap(pCtx := input_pCtx; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,10 +144,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8436):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterMapFromMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,10 +160,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9528):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterMapFromMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Exit an array that has been enetered.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13170):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_ExitArray(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Exit some bstr-wrapped CBOR has been enetered.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13178):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_ExitBstrWrapped(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Exit a map that has been enetered.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L13188):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_ExitMap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,10 +222,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8862)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8862):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetArrayFromMapN(pCtx := input_pCtx; nLabel := input_nLabel; pItem := input_pItem; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,10 +236,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9427)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9427):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetArrayFromMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pItem := input_pItem; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +250,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8671)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8671):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64InMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pB64Text := input_pB64Text)
+  document\binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,10 +264,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9198)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9198):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64InMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pB64Text := input_pB64Text)
+  document\binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,10 +278,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L8679)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L8679):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64URLInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pB64Text := input_pB64Text)
+  document\binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,10 +292,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9206)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9206):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64URLInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pB64Text := input_pB64Text)
+  document\binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,10 +306,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L8620)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L8620):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; MantissaBuffer := input_MantissaBuffer; pMantissa := input_pMantissa; pbMantissaIsNegative := input_pbMantissaIsNegative; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,10 +320,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9456)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9456):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; MantissaBuffer := input_MantissaBuffer; pMantissa := input_pMantissa; pbMantissaIsNegative := input_pbMantissaIsNegative; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,10 +334,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L8838)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L8838):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pnMantissa := input_pnMantissa; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -348,10 +348,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9396)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9396):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pnMantissa := input_pnMantissa; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,10 +362,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L8790)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L8790):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBignumInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pValue := input_pValue; pbIsNegative := input_pbIsNegative)
+  document\binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_uTagRequirement input_pValue input_pbIsNegative)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -376,10 +376,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9142)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9142):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBignumInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pValue := input_pValue; pbIsNegative := input_pbIsNegative)
+  document\binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pValue input_pbIsNegative)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,10 +390,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L8757)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L8757):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pUUID := input_pUUID)
+  document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel input_uTagRequirement input_pUUID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -404,10 +404,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9284)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9284):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pUUID := input_pUUID)
+  document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pUUID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +418,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L8908)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L8908):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBoolInMapN(pCtx := input_pCtx; nLabel := input_nLabel; pbBool := input_pbBool)
+  document\binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pbBool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +434,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9298):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pbBool := input_pbBool)
+  document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_pbBool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8883)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8883):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetByteStringInMapN(pCtx := input_pCtx; nLabel := input_nLabel; pBytes := input_pBytes)
+  document\binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel input_pBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -462,10 +462,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9171)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9171):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetByteStringInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pBytes := input_pBytes)
+  document\binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel input_pBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -476,10 +476,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8707)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8707):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDateStringInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pDateString := input_pDateString)
+  document\binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,10 +490,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9234)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9234):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDateStringInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pDateString := input_pDateString)
+  document\binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,10 +504,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8715)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8715):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pDateString := input_pDateString)
+  document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,10 +518,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9242)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9242):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pDateString := input_pDateString)
+  document\binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,10 +532,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L8640)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L8640):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; MantissaBuffer := input_MantissaBuffer; pbMantissaIsNegative := input_pbMantissaIsNegative; pbIsNegative := input_pbIsNegative; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pbMantissaIsNegative input_pbIsNegative input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,10 +546,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9467)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9467):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; MantissaBuffer := input_MantissaBuffer; pMantissa := input_pMantissa; pbMantissaIsNegative := input_pbMantissaIsNegative; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -560,10 +560,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L8847)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L8847):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pnMantissa := input_pnMantissa; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,10 +574,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9412)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9412):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(pMe := input_pMe; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pnMantissa := input_pnMantissa; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -588,10 +588,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8573)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8573):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; pdValue := input_pdValue)
+  document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,10 +602,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9101)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9101):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; pdValue := input_pdValue)
+  document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,10 +616,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8581)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8581):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; pdValue := input_pdValue)
+  document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -630,10 +630,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9109)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9109):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; pdValue := input_pdValue)
+  document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -644,10 +644,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L8961)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L8961):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleInMapN(pCtx := input_pCtx; nLabel := input_nLabel; pdValue := input_pdValue)
+  document\binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_pdValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +658,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9480)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9480):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pdValue := input_pdValue)
+  document\binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel input_pdValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +674,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_spiffy_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L8821):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pnTime := input_pnTime)
+  document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnTime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,10 +690,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_spiffy_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9361):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pnTime := input_pnTime)
+  document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnTime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,10 +706,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L8806):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pnDays := input_pnDays)
+  document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnDays)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9346):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pnDays := input_pnDays)
+  document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnDays)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -736,10 +736,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8490)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8490):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -750,10 +750,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9030)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9030):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,10 +764,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8498)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8498):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -778,10 +778,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9038)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9038):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,10 +792,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8921)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8921):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64InMapN(pCtx := input_pCtx; nLabel := input_nLabel; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -806,10 +806,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9086)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9086):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64InMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,10 +822,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Get an item in map by label and type.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L8656):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetItemInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uQcborType := input_uQcborType; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,10 +838,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9158):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetItemInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uQcborType := input_uQcborType; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_uQcborType input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +854,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Get multiple labeled items from a CBOR map efficiently.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L10085):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetItemsInMap(pCtx := input_pCtx; pItemList := input_pItemList)
+  document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Get a group of labeled items all at once from a map with a callback.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L10142):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(pCtx := input_pCtx; pItemList := input_pItemList; pCallbackCtx := input_pCallbackCtx; pfCB := input_pfCB)
+  document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,10 +884,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L8774)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L8774):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pMessage := input_pMessage; pbIsTag257 := input_pbIsTag257)
+  document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel input_uTagRequirement input_pMessage input_pbIsTag257)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +898,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9126)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9126):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pMessage := input_pMessage; pbIsTag257 := input_pbIsTag257)
+  document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pMessage input_pbIsTag257)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -912,10 +912,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8870)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8870):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMapFromMapN(pCtx := input_pCtx; nLabel := input_nLabel; pItem := input_pItem; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,10 +926,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMapFromMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pItem := input_pItem; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,10 +940,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L8442)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L8442):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNullInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -954,10 +954,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9534)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9534):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNullInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,10 +968,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L8729)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L8729):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetRegexInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pRegex := input_pRegex)
+  document\binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_uTagRequirement input_pRegex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -982,10 +982,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9256)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9256):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetRegexInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pRegex := input_pRegex)
+  document\binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pRegex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,10 +998,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L8948):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetSimpleInMapN(pCtx := input_pCtx; nLabel := input_nLabel; puSimpleValue := input_puSimpleValue)
+  document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_puSimpleValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,10 +1014,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9330):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; puSimpleValue := input_puSimpleValue)
+  document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel input_puSimpleValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1028,10 +1028,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8895)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8895):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetTextStringInMapN(pCtx := input_pCtx; nLabel := input_nLabel; pText := input_pText)
+  document\binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel input_pText)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1042,10 +1042,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9183)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9183):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetTextStringInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pText := input_pText)
+  document\binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel input_pText)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,10 +1056,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8532)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8532):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1070,10 +1070,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9495)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9495):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1084,10 +1084,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8540)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8540):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1098,10 +1098,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9503)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9503):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1112,10 +1112,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8934)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8934):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64InMapN(pCtx := input_pCtx; nLabel := input_nLabel; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,10 +1126,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9516)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9516):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64InMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,10 +1140,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L8743)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L8743):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetURIInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; pURI := input_pURI)
+  document\binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTagRequirement input_pURI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,10 +1154,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9270)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9270):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetURIInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; pURI := input_pURI)
+  document\binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pURI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1168,10 +1168,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L8448)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L8448):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1182,10 +1182,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9540)
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9540):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,10 +1198,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L9751):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(pCtx := input_pCtx; uType := input_uType; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx input_uType input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,10 +1214,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L9689):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(pCtx := input_pCtx; uType := input_uType)
+  document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input_uType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1230,10 +1230,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8599):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; pdValue := input_pdValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,10 +1246,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9316):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; pdValue := input_pdValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1262,10 +1262,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8517):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1278,10 +1278,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9073):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1294,10 +1294,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8475):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(pCtx := input_pCtx; nLabel := input_nLabel; TagSpec := input_TagSpec; pString := input_pString)
+  document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input_nLabel input_TagSpec input_pString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1310,10 +1310,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9054):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; TagSpec := input_TagSpec; pString := input_pString)
+  document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx input_szLabel input_TagSpec input_pString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1326,10 +1326,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8558):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(pCtx := input_pCtx; nLabel := input_nLabel; uConvertTypes := input_uConvertTypes; puValue := input_puValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1342,10 +1342,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9379):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uConvertTypes := input_uConvertTypes; puValue := input_puValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1358,10 +1358,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads an array from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L2011):**
 
   ```lm2
-  document\binary\cmp\cmp_read_array(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_read_array(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1374,10 +1374,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a map from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L2025):**
 
   ```lm2
-  document\binary\cmp\cmp_read_map(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_read_map(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1390,10 +1390,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of an array, returning its element count.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L6083):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array(reader := input_reader)
+  document\binary\mpack\mpack_expect_array(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1404,10 +1404,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4882)
 
-  **Call shape:**
+  **Call shape [`mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4882):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_alloc_impl(reader := input_reader; element_size := input_element_size; max_count := input_max_count; out_count := input_out_count; allow_nil := input_allow_nil)
+  document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,10 +1420,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of an array of the exact size given.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L4170):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_match(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_expect_array_match(input_reader input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1436,10 +1436,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of an array with a number of elements at most `max_count`, returning its element count.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L4204):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_max(reader := input_reader; max_count := input_max_count)
+  document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1455,10 +1455,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Result:** `true` if an array was read successfully; `false` if nil was read
   or an error occurred.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4297):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_max_or_nil(reader := input_reader; max_count := input_max_count; count := input_count)
+  document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,10 +1474,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Result:** `true` if an array was read successfully; `false` if nil was read
   or an error occurred.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4555):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_or_nil(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1490,10 +1490,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of an array with a number of elements in the given range, returning its element count.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L4258):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_range(reader := input_reader; min_count := input_min_count; max_count := input_max_count)
+  document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1516,10 +1516,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a big float.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10003):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloat(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pnMantissa := input_pnMantissa; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1532,10 +1532,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a big float with a big number mantissa.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L9713):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatBig(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; MantissaBuffer := input_MantissaBuffer; pMantissa := input_pMantissa; pbMantissaIsNegative := input_pbMantissaIsNegative; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1548,10 +1548,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a big number.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L9939):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBignum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pValue := input_pValue; pbIsNegative := input_pbIsNegative)
+  document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,10 +1564,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a Boolean.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L10250):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBool(pCtx := input_pCtx; pbBool := input_pbBool)
+  document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1580,10 +1580,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a decimal fraction.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10019):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFraction(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pnMantissa := input_pnMantissa; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,10 +1596,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a decimal fraction with a big number mantissa.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L9737):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; MantissaBuffer := input_MantissaBuffer; pMantissa := input_pMantissa; pbMantissaIsNegative := input_pbMantissaIsNegative; pnExponent := input_pnExponent)
+  document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1612,10 +1612,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item into a double floating-point value.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L10305):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDouble(pCtx := input_pCtx; pValue := input_pValue)
+  document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1628,10 +1628,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item into a double floating-point with basic conversion.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L9651):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvert(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; pdValue := input_pdValue)
+  document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1644,10 +1644,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item as a double floating-point value with conversion.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9661):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; pdValue := input_pdValue)
+  document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1660,10 +1660,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item into a signed 64-bit integer.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L10264):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64(pCtx := input_pCtx; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1676,10 +1676,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item into a signed 64-bit integer with basic conversions.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9565):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64Convert(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1692,10 +1692,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item into a signed 64-bit integer with conversions.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9576):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue)
+  document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1708,10 +1708,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item into an unsigned 64-bit integer.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L10277):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64(pCtx := input_pCtx; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1724,10 +1724,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item as an unsigned 64-bit integer with basic conversions.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9609):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64Convert(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1740,10 +1740,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode next item into an unsigned 64-bit integer with conversions
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9620):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; puValue := input_puValue)
+  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertTypes input_puValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1756,10 +1756,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L9677):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; pValue := input_pValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uConvertTypes input_pValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1772,10 +1772,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9592):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; pnValue := input_pnValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1788,10 +1788,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9636):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(pCtx := input_pCtx; uConvertTypes := input_uConvertTypes; puValue := input_puValue; pItem := input_pItem)
+  document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue input_pItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,10 +1802,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L8188)
 
-  **Call shape:**
+  **Call shape [`QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L8188):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToInt16(src := input_src; dest := input_dest)
+  document\binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1823,10 +1823,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   When decoding an integer, the CBOR decoder will return the value as
   an int64_t unless the integer is in the range of `INT64_MAX` and
 
-  **Call shape:**
+  **Call shape [`QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L8203):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToInt32(src := input_src; dest := input_dest)
+  document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1837,10 +1837,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L8215)
 
-  **Call shape:**
+  **Call shape [`QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L8215):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToInt8(src := input_src; dest := input_dest)
+  document\binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1853,10 +1853,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   https://github.com/laurencelundblade/QCBOR/pull/243 For backwards compatibility
 
-  **Call shape:**
+  **Call shape [`QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L8228):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToUInt16(src := input_src; dest := input_dest)
+  document\binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1867,10 +1867,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L8240)
 
-  **Call shape:**
+  **Call shape [`QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L8240):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToUInt32(src := input_src; dest := input_dest)
+  document\binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1881,10 +1881,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L8252)
 
-  **Call shape:**
+  **Call shape [`QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L8252):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToUInt64(src := input_src; dest := input_dest)
+  document\binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1895,10 +1895,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L8264)
 
-  **Call shape:**
+  **Call shape [`QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L8264):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToUInt8(src := input_src; dest := input_dest)
+  document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1918,10 +1918,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L13464):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetDouble(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1941,10 +1941,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L13476):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetFloat(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,10 +1964,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L13412):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetUint16(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,10 +1987,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L13424):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetUint32(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2010,10 +2010,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L13436):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetUint64(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2024,10 +2024,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L14799)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L14799):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_boolean(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2038,10 +2038,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L14862)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L14862):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_double(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_double(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2052,10 +2052,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L14890)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L14890):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_float(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_float(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2066,10 +2066,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L14712)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L14712):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_half_float(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2082,10 +2082,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Retrieves the CBOR half-precision floating point (16-bit) value that \a value points to, converts it to the float and store it in `result.` If the iterator `value` does not point to a half-precision floating point value, the behavior is undefined, so checking with \ref cbor_value_get_type or with `cbor_value_is_half_float` is recommended.
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L14900):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_half_float_as_float(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,10 +2096,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L14912)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L14912):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_int(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_int(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2110,10 +2110,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L14811)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L14811):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_int64(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2126,10 +2126,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L14820):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_int64_checked(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2142,10 +2142,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L14921):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_int_checked(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2156,10 +2156,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L14832)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L14832):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_raw_integer(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2170,10 +2170,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L14838)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L14838):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_uint64(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2186,10 +2186,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a boolean from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1630):**
 
   ```lm2
-  document\binary\cmp\cmp_read_bool(ctx := input_ctx; b := input_b)
+  document\binary\cmp\cmp_read_bool(input_ctx input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2202,10 +2202,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a boolean as an unsigned char from the backend; this is useful if your application uses a different boolean type.
 
-  **Call shape:**
+  **Call shape [`cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L2077):**
 
   ```lm2
-  document\binary\cmp\cmp_read_bool_as_u8(ctx := input_ctx; b := input_b)
+  document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2218,10 +2218,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a floating point value (either single or double-precision) from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L2135):**
 
   ```lm2
-  document\binary\cmp\cmp_read_decimal(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_read_decimal(input_ctx input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2232,10 +2232,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L2141)
 
-  **Call shape:**
+  **Call shape [`cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L2141):**
 
   ```lm2
-  document\binary\cmp\cmp_read_double(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_read_double(input_ctx input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2246,10 +2246,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L2153)
 
-  **Call shape:**
+  **Call shape [`cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L2153):**
 
   ```lm2
-  document\binary\cmp\cmp_read_float(ctx := input_ctx; f := input_f)
+  document\binary\cmp\cmp_read_float(input_ctx input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2262,10 +2262,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a signed integer that fits inside a signed int
 
-  **Call shape:**
+  **Call shape [`cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1709):**
 
   ```lm2
-  document\binary\cmp\cmp_read_int(ctx := input_ctx; i := input_i)
+  document\binary\cmp\cmp_read_int(input_ctx input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2278,10 +2278,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a signed integer
 
-  **Call shape:**
+  **Call shape [`cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1728):**
 
   ```lm2
-  document\binary\cmp\cmp_read_integer(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_read_integer(input_ctx input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2292,10 +2292,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1689)
 
-  **Call shape:**
+  **Call shape [`cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1689):**
 
   ```lm2
-  document\binary\cmp\cmp_read_s16(ctx := input_ctx; s := input_s)
+  document\binary\cmp\cmp_read_s16(input_ctx input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2306,10 +2306,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1715)
 
-  **Call shape:**
+  **Call shape [`cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1715):**
 
   ```lm2
-  document\binary\cmp\cmp_read_s32(ctx := input_ctx; i := input_i)
+  document\binary\cmp\cmp_read_s32(input_ctx input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2320,10 +2320,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1746)
 
-  **Call shape:**
+  **Call shape [`cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1746):**
 
   ```lm2
-  document\binary\cmp\cmp_read_s64(ctx := input_ctx; l := input_l)
+  document\binary\cmp\cmp_read_s64(input_ctx input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2334,10 +2334,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1771)
 
-  **Call shape:**
+  **Call shape [`cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1771):**
 
   ```lm2
-  document\binary\cmp\cmp_read_s8(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_read_s8(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2348,10 +2348,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1973)
 
-  **Call shape:**
+  **Call shape [`cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1973):**
 
   ```lm2
-  document\binary\cmp\cmp_read_u16(ctx := input_ctx; s := input_s)
+  document\binary\cmp\cmp_read_u16(input_ctx input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2362,10 +2362,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1992)
 
-  **Call shape:**
+  **Call shape [`cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1992):**
 
   ```lm2
-  document\binary\cmp\cmp_read_u32(ctx := input_ctx; i := input_i)
+  document\binary\cmp\cmp_read_u32(input_ctx input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2376,10 +2376,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L2044)
 
-  **Call shape:**
+  **Call shape [`cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L2044):**
 
   ```lm2
-  document\binary\cmp\cmp_read_u64(ctx := input_ctx; l := input_l)
+  document\binary\cmp\cmp_read_u64(input_ctx input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,10 +2390,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L2094)
 
-  **Call shape:**
+  **Call shape [`cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L2094):**
 
   ```lm2
-  document\binary\cmp\cmp_read_u8(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_read_u8(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2406,10 +2406,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads an unsigned integer that fits inside an unsigned int
 
-  **Call shape:**
+  **Call shape [`cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1999):**
 
   ```lm2
-  document\binary\cmp\cmp_read_uint(ctx := input_ctx; i := input_i)
+  document\binary\cmp\cmp_read_uint(input_ctx input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2422,10 +2422,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads an unsigned integer
 
-  **Call shape:**
+  **Call shape [`cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2056):**
 
   ```lm2
-  document\binary\cmp\cmp_read_uinteger(ctx := input_ctx; u := input_u)
+  document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2438,10 +2438,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a boolean.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L5964):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bool(reader := input_reader)
+  document\binary\mpack\mpack_expect_bool(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2454,10 +2454,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a number, returning the value as a double. The underlying value can be an integer, float or double; the value is converted to a double.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L6150):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_double(reader := input_reader)
+  document\binary\mpack\mpack_expect_double(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2470,10 +2470,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a number, ensuring that it falls within the given range and returning the value as a double. The underlying value can be an integer, float or double; the value is converted to a double.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L4390):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_double_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2486,10 +2486,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a double. The underlying value must be a float or double, not an integer. This ensures no loss of precision can occur.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L6157):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_double_strict(reader := input_reader)
+  document\binary\mpack\mpack_expect_double_strict(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2502,10 +2502,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a number, returning the value as a float. The underlying value can be an integer, float or double; the value is converted to a float.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L6168):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_float(reader := input_reader)
+  document\binary\mpack\mpack_expect_float(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2518,10 +2518,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a number, ensuring that it falls within the given range and returning the value as a float. The underlying value can be an integer, float or double; the value is converted to a float.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L4406):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_float_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2534,10 +2534,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a float. The underlying value must be a float, not a double or an integer. This ensures no loss of precision can occur.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L6175):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_float_strict(reader := input_reader)
+  document\binary\mpack\mpack_expect_float_strict(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2560,10 +2560,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a UUID.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L9903):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBinaryUUID(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pUUID := input_pUUID)
+  document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2576,10 +2576,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a byte string
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L10223):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetByteString(pCtx := input_pCtx; pBytes := input_pBytes)
+  document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2592,10 +2592,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a date string.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L9844):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDateString(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pDateString := input_pDateString)
+  document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2608,10 +2608,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a date-only string.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L9855):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDaysString(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pDateString := input_pDateString)
+  document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2624,10 +2624,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as an epoch date.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L9980):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDate(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pnTime := input_pnTime)
+  document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2640,10 +2640,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as an days-count epoch date.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L9957):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDays(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pnDays := input_pnDays)
+  document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2656,10 +2656,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a MIME message.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L9923):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMIMEMessage(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pMessage := input_pMessage; pbIsTag257 := input_pbIsTag257)
+  document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2678,10 +2678,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   doesn't set the internal decoding error and will attempt to decode
   even if the decoder is in the error state.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L10035):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNext(pCtx := input_pCtx; pDecodedItem := input_pDecodedItem)
+  document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2719,10 +2719,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   QCBOR_ERR_TOO_MANY_TAGS if the array in `pTagList` is too small to
   hold all the tags for the item.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L10184):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNextWithTags(pCtx := input_pCtx; pDecodedItem := input_pDecodedItem; pTagList := input_pTagList)
+  document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2746,10 +2746,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Deep tag nesting is rare so this implementation imposes a limit of
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L8980):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNthTag(pCtx := input_pCtx; pItem := input_pItem; uIndex := input_uIndex)
+  document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2772,10 +2772,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   QCBORDecode_PeekNext(), QCBORDecode_VPeekNext() or
   QCBORDecode_VGetNextConsume() but these all return a
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L8281):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNthTagOfLast(pCtx := input_pCtx; uIndex := input_uIndex)
+  document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2788,10 +2788,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a null.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L13195):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNull(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2804,10 +2804,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a CBOR simple value.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L10292):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetSimple(pCtx := input_pCtx; puSimpleValue := input_puSimpleValue)
+  document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2820,10 +2820,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a text string.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L10236):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetTextString(pCtx := input_pCtx; pText := input_pText)
+  document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2836,10 +2836,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a URI.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L9887):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetURI(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pURI := input_pURI)
+  document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2852,10 +2852,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Decode the next item as a CBOR "undefined" item.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L13202):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUndefined(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2885,10 +2885,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   add new tags to the internal list so they can be checked for with
   this function.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L9002):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_IsTagged(pCtx := input_pCtx; pItem := input_pItem; uTag := input_uTag)
+  document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2901,10 +2901,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Get the next data item without consuming it without use of internal error state.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L10043):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_PeekNext(pCtx := input_pCtx; pDecodedItem := input_pDecodedItem)
+  document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2917,10 +2917,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L8312):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetMIME(uTagRequirement := input_uTagRequirement; pItem := input_pItem; pMessage := input_pMessage; pbIsTag257 := input_pbIsTag257)
+  document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pItem input_pMessage input_pbIsTag257)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2933,10 +2933,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L8366):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetTaggedString(pCtx := input_pCtx; TagSpec := input_TagSpec; pBstr := input_pBstr)
+  document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSpec input_pBstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2949,10 +2949,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Deprecated -- Configure list of caller-selected tags to be recognized.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L9015):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(pCtx := input_pCtx; pTagList := input_pTagList)
+  document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2975,6 +2975,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L10054):**
+
+  ```lm2
+  document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [qcbor_decode.c:2762](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2762) · [qcbor_decode.h:799](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L799)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0abfc7e49af93ae4).
@@ -2983,10 +2991,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Get the next item, fully consuming it if it is a map or array.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L10061):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_VGetNextConsume(pCtx := input_pCtx; pDecodedItem := input_pDecodedItem)
+  document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2999,10 +3007,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Get the next data item without consuming it.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L10074):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_VPeekNext(pCtx := input_pCtx; pDecodedItem := input_pDecodedItem)
+  document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3029,10 +3037,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   UsefulInputBuf_GetBytes() returns `NULL` *or the `ptr` from
   UsefulInputBuf_GetUsefulBuf() is `NULL.`
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L13452):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetByte(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3055,10 +3063,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   This advances the position cursor by `uNum` bytes.
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L12722):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf := input_pUInBuf; uNum := input_uNum)
+  document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3073,10 +3081,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **Result:** the length of the plain text string
 
-  **Call shape:**
+  **Call shape [`apr_base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L543):**
 
   ```lm2
-  document\binary\apr_util\base64_decode_binary(plain_dst := input_plain_dst; coded_src := input_coded_src)
+  document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3087,10 +3095,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L14636)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L14636):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_byte_string_chunk(value := input_value; bufferptr := input_bufferptr; len := input_len; next := input_next)
+  document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3101,10 +3109,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L14479)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L14479):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_next_byte(it := input_it)
+  document\binary\tinycbor\cbor_value_get_next_byte(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3115,10 +3123,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14850)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14850):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_simple_type(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3129,10 +3137,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L14933)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L14933):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_string_chunk_size(value := input_value; len := input_len)
+  document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3143,10 +3151,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L14965)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L14965):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_string_length(value := input_value; length := input_length)
+  document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3157,10 +3165,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L14772)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L14772):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_tag(value := input_value; result := input_result)
+  document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3171,10 +3179,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L14685)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L14685):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_text_string_chunk(value := input_value; bufferptr := input_bufferptr; len := input_len; next := input_next)
+  document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3187,10 +3195,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads packed binary data from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1617):**
 
   ```lm2
-  document\binary\cmp\cmp_read_bin(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3203,10 +3211,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the size of packed binary data from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L2018):**
 
   ```lm2
-  document\binary\cmp\cmp_read_bin_size(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3219,10 +3227,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads an extended type from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1923):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3233,10 +3241,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1884)
 
-  **Call shape:**
+  **Call shape [`cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1884):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext16(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3247,10 +3255,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1868)
 
-  **Call shape:**
+  **Call shape [`cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1868):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext16_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3261,10 +3269,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1931)
 
-  **Call shape:**
+  **Call shape [`cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1931):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext32(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3275,10 +3283,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1898)
 
-  **Call shape:**
+  **Call shape [`cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1898):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext32_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3289,10 +3297,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1961)
 
-  **Call shape:**
+  **Call shape [`cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1961):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext8(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3303,10 +3311,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1945)
 
-  **Call shape:**
+  **Call shape [`cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1945):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext8_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3319,10 +3327,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the extended type's marker from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1906):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3333,10 +3341,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1826)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1826):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext1(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3347,10 +3355,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1833)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1833):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext16(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3361,10 +3369,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1788)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1788):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext16_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3375,10 +3383,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1794)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1794):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext1_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3389,10 +3397,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1840)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1840):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext2(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3403,10 +3411,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1800)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1800):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext2_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3417,10 +3425,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1847)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1847):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext4(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3431,10 +3439,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1806)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1806):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext4_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3445,10 +3453,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1854)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1854):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext8(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3459,10 +3467,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
 - [`document\binary\cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1812)
 
-  **Call shape:**
+  **Call shape [`cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1812):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext8_marker(ctx := input_ctx; type := input_type)
+  document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3475,10 +3483,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   "Reads" (more like "skips") a NULL value from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L2180):**
 
   ```lm2
-  document\binary\cmp\cmp_read_nil(ctx := input_ctx)
+  document\binary\cmp\cmp_read_nil(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3491,10 +3499,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a string from the backend; according to the spec, the string's data ought to be encoded using UTF-8,
 
-  **Call shape:**
+  **Call shape [`cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L2122):**
 
   ```lm2
-  document\binary\cmp\cmp_read_str(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3507,10 +3515,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a string's size from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L2032):**
 
   ```lm2
-  document\binary\cmp\cmp_read_str_size(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_read_str_size(input_ctx input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3523,10 +3531,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   mpack_done_bin(mpack_reader_t* reader)
 
-  **Call shape:**
+  **Call shape [`mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L6227):**
 
   ```lm2
-  document\binary\mpack\mpack_done_bin(reader := input_reader)
+  document\binary\mpack\mpack_done_bin(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3539,10 +3547,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   mpack_done_ext(mpack_reader_t* reader)
 
-  **Call shape:**
+  **Call shape [`mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L6233):**
 
   ```lm2
-  document\binary\mpack\mpack_done_ext(reader := input_reader)
+  document\binary\mpack\mpack_done_ext(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3555,10 +3563,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   mpack_done_str(mpack_reader_t* reader)
 
-  **Call shape:**
+  **Call shape [`mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L6245):**
 
   ```lm2
-  document\binary\mpack\mpack_done_str(reader := input_reader)
+  document\binary\mpack\mpack_done_str(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3571,10 +3579,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of a binary blob, returning its size in bytes.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L6089):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin(reader := input_reader)
+  document\binary\mpack\mpack_expect_bin(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3587,10 +3595,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a binary blob with the given total maximum size, allocating storage for it.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4897):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_alloc(reader := input_reader; maxsize := input_maxsize; size := input_size)
+  document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3603,10 +3611,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a binary blob into the given buffer, returning its size in bytes.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L4615):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_buf(reader := input_reader; buf := input_buf; size := input_size)
+  document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3619,10 +3627,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of a binary blob, raising an error if its length is not at most the given number of bytes.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L4235):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_max(reader := input_reader; maxsize := input_maxsize)
+  document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3635,10 +3643,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of a binary blob, raising an error if its length is not exactly the given number of bytes.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L4177):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_size(reader := input_reader; count := input_count)
+  document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3651,10 +3659,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a binary blob with the exact given size into the given buffer.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4578):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_size_buf(reader := input_reader; buf := input_buf; size := input_size)
+  document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3667,10 +3675,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a string into the given buffer, ensures it has no null bytes, and adds a null-terminator at the end.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L4628):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_cstr(reader := input_reader; buf := input_buf; size := input_size)
+  document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3683,10 +3691,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a string with the given total maximum size (including space for a null-terminator), allocates storage for it, ensures it has no null-bytes, and adds a null-terminator at the end. You assume ownership of the returned pointer if reading succeeds.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4827):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_cstr_alloc(reader := input_reader; maxsize := input_maxsize)
+  document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3699,10 +3707,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads a string, ensuring it exactly matches the given null-terminated string.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L3935):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_cstr_match(reader := input_reader; cstr := input_cstr)
+  document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3715,10 +3723,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of an extension blob, returning its size in bytes and placing the type into `type.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L4475):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext(reader := input_reader; type := input_type)
+  document\binary\mpack\mpack_expect_ext(input_reader input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3731,10 +3739,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads an extension blob with the given total maximum size, allocating storage for it, and placing the type into `type.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4540):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext_alloc(reader := input_reader; type := input_type; maxsize := input_maxsize; size := input_size)
+  document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3747,10 +3755,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads an extension blob into the given buffer, returning its size in bytes and placing the type into `type.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4522):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext_buf(reader := input_reader; type := input_type; buf := input_buf; size := input_size)
+  document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3763,10 +3771,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of an extension blob, raising an error if its length is not at most the given number of bytes and placing the type into `type.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4505):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext_max(reader := input_reader; type := input_type; maxsize := input_maxsize)
+  document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3779,10 +3787,10 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Reads the start of an extension blob, raising an error if its length is not exactly the given number of bytes and placing the type into `type.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4490):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext_size(reader := input_reader; type := input_type; count := input_count)
+  document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3806,7 +3814,7 @@ Examples:
         c.uint32_t: uIndex
         return: c.uint64_t
         run:
-            return: document\binary\QCBORDecode_GetNthTag(pCtx := pCtx; pItem := pItem; uIndex := uIndex)
+            return: document\binary\QCBORDecode_GetNthTag(pCtx pItem uIndex)
 ```
 
 Native inputs of this example:
@@ -3850,10 +3858,10 @@ Test execution status: `NOT_RUN`.
   the end of the CBOR input bytes (not the end of an entered array or
   map).
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13097):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EndCheck(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3871,10 +3879,10 @@ Test execution status: `NOT_RUN`.
   This returns the same as QCBORDecode_GetError() and also resets the
   error state to `QCBOR_SUCCESS`.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L13116):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetAndResetError(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3887,10 +3895,10 @@ Test execution status: `NOT_RUN`.
 
   Get the encoded bytes that make up an array.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L10200):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetArray(pCtx := input_pCtx; pItem := input_pItem; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3903,10 +3911,10 @@ Test execution status: `NOT_RUN`.
 
   Decode the next item as base64 encoded text.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L9785):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pB64Text := input_pB64Text)
+  document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3919,10 +3927,10 @@ Test execution status: `NOT_RUN`.
 
   Decode the next item as base64URL encoded text.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L9797):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64URL(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pB64Text := input_pB64Text)
+  document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3958,10 +3966,10 @@ Test execution status: `NOT_RUN`.
   QCBORDecode_GetAndResetError() may be called after these data items
   are fetched.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L13131):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetError(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_GetError(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3974,10 +3982,10 @@ Test execution status: `NOT_RUN`.
 
   Get the bytes that make up a map.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L10209):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMap(pCtx := input_pCtx; pItem := input_pItem; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3990,10 +3998,10 @@ Test execution status: `NOT_RUN`.
 
   Decode the next item as a regular expression.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L9871):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetRegex(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; pRegex := input_pRegex)
+  document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4006,10 +4014,10 @@ Test execution status: `NOT_RUN`.
 
   Initialize the CBOR decoder context.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L8392):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Init(pCtx := input_pCtx; EncodedCBOR := input_EncodedCBOR; nMode := input_nMode)
+  document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4024,10 +4032,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** `true` if the error code indicates non-well-formed CBOR.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L7827):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_IsNotWellFormedError(uErr := input_uErr)
+  document\binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4054,10 +4062,10 @@ Test execution status: `NOT_RUN`.
 
   The unrecoverable errors are a range of the errors in
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L7840):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_IsUnrecoverableError(uErr := input_uErr)
+  document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4070,10 +4078,10 @@ Test execution status: `NOT_RUN`.
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L9767):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(pCtx := input_pCtx; uType := input_uType; pItem := input_pItem; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType input_pItem input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4086,10 +4094,10 @@ Test execution status: `NOT_RUN`.
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10159):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(pCtx := input_pCtx; pTarget := input_pTarget; pItem := input_pItem; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4106,10 +4114,10 @@ Test execution status: `NOT_RUN`.
 
   A simple convenience method, should it be useful to get the original input back.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13143):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_RetrieveUndecodedInput(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4122,10 +4130,10 @@ Test execution status: `NOT_RUN`.
 
   Reset traversal cursor to start of map, array, byte-string wrapped CBOR or start of input.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L13212):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Rewind(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4138,10 +4146,10 @@ Test execution status: `NOT_RUN`.
 
   Manually set error condition, or set user-defined error.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L8329):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_SetError(pCtx := input_pCtx; uError := input_uError)
+  document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4191,10 +4199,10 @@ Test execution status: `NOT_RUN`.
   See also QCBORDecode_SetUpAllocator() to set up a custom allocator
   if this one isn't sufficient.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L8424):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_SetMemPool(pCtx := input_pCtx; MemPool := input_MemPool; bAllStrings := input_bAllStrings)
+  document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4207,10 +4215,10 @@ Test execution status: `NOT_RUN`.
 
   Sets up a custom string allocator for indefinite-length strings
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L8352):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_SetUpAllocator(pCtx := input_pCtx; pfAllocateFunction := input_pfAllocateFunction; pAllocateContext := input_pAllocateContext; bAllStrings := input_bAllStrings)
+  document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4233,10 +4241,10 @@ Test execution status: `NOT_RUN`.
 
   If the decoder is in error state from previous decoding,
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13157):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Tell(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4254,10 +4262,10 @@ Test execution status: `NOT_RUN`.
   This returns the length of the input buffer set by
   UsefulInputBuf_Init() or UsefulInputBuf_SetBufferLength().
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13513):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4292,10 +4300,10 @@ Test execution status: `NOT_RUN`.
   In some cases UsefulInputBuf_GetUsefulBuf() or
   UsefulInputBuf_GetBytes() can stand in for this because they return
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L13494):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetError(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4314,10 +4322,10 @@ Test execution status: `NOT_RUN`.
   pointer and length for them as a `UsefulBufC`. The length
   returned will always be `uNum.` The position cursor is advanced by
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12707):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(pUInBuf := input_pUInBuf; uNum := input_uNum)
+  document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4334,10 +4342,10 @@ Test execution status: `NOT_RUN`.
 
   A simple convenience method, should it be useful to get the original input back.
 
-  **Call shape:**
+  **Call shape [`UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13400):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(pUInBuf := input_pUInBuf)
+  document\binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4359,10 +4367,10 @@ Test execution status: `NOT_RUN`.
   Generally, there is no need to call this for most uses of @ref
   UsefulOutBuf.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L13600):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_GetEndPosition(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4388,10 +4396,10 @@ Test execution status: `NOT_RUN`.
   - current position is off end of buffer (probably corrupted or uninitialized)
   - detect corruption / uninitialized by bad magic number
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L13579):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_GetError(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4424,10 +4432,10 @@ Test execution status: `NOT_RUN`.
   Warning: this bypasses the buffer safety provided by
   UsefulOutBuf!
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L13538):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_GetOutPlace(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4442,10 +4450,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** the length of the plain text string
 
-  **Call shape:**
+  **Call shape [`apr_base64_decode`](../../docs/core_catalog/bindings/document.lm2#L557):**
 
   ```lm2
-  document\binary\apr_util\base64_decode(plain_dst := input_plain_dst; coded_src := input_coded_src)
+  document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4460,10 +4468,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** the maximum required buffer length for the plain text string
 
-  **Call shape:**
+  **Call shape [`apr_base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L517):**
 
   ```lm2
-  document\binary\apr_util\base64_decode_len(coded_src := input_coded_src)
+  document\binary\apr_util\base64_decode_len(input_coded_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4474,10 +4482,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L14981)
 
-  **Call shape:**
+  **Call shape [`cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L14981):**
 
   ```lm2
-  document\binary\tinycbor\cbor_parser_init_reader(ops := input_ops; parser := input_parser; it := input_it; token := input_token)
+  document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4488,10 +4496,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L14953)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L14953):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_array_length(value := input_value; length := input_length)
+  document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4502,10 +4510,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L14959)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L14959):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_map_length(value := input_value; length := input_length)
+  document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4516,10 +4524,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L14488)
 
-  **Call shape:**
+  **Call shape [`cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L14488):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_type(value := input_value)
+  document\binary\tinycbor\cbor_value_get_type(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4532,10 +4540,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a signed integer that fits inside a signed char
 
-  **Call shape:**
+  **Call shape [`cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1759):**
 
   ```lm2
-  document\binary\cmp\cmp_read_char(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_read_char(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4548,10 +4556,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a signed integer that fits inside a signed long
 
-  **Call shape:**
+  **Call shape [`cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1735):**
 
   ```lm2
-  document\binary\cmp\cmp_read_long(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_read_long(input_ctx input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4562,10 +4570,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1765)
 
-  **Call shape:**
+  **Call shape [`cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1765):**
 
   ```lm2
-  document\binary\cmp\cmp_read_nfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_read_nfix(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4578,10 +4586,10 @@ Test execution status: `NOT_RUN`.
 
   Reads an object from the backend
 
-  **Call shape:**
+  **Call shape [`cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1643):**
 
   ```lm2
-  document\binary\cmp\cmp_read_object(ctx := input_ctx; obj := input_obj)
+  document\binary\cmp\cmp_read_object(input_ctx input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4592,10 +4600,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L2088)
 
-  **Call shape:**
+  **Call shape [`cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L2088):**
 
   ```lm2
-  document\binary\cmp\cmp_read_pfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_read_pfix(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4606,10 +4614,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1777)
 
-  **Call shape:**
+  **Call shape [`cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1777):**
 
   ```lm2
-  document\binary\cmp\cmp_read_sfix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_read_sfix(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4622,10 +4630,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a signed integer that fits inside a signed short
 
-  **Call shape:**
+  **Call shape [`cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1696):**
 
   ```lm2
-  document\binary\cmp\cmp_read_short(ctx := input_ctx; s := input_s)
+  document\binary\cmp\cmp_read_short(input_ctx input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4638,10 +4646,10 @@ Test execution status: `NOT_RUN`.
 
   Reads an unsigned integer that fits inside an unsigned char
 
-  **Call shape:**
+  **Call shape [`cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L2101):**
 
   ```lm2
-  document\binary\cmp\cmp_read_uchar(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_read_uchar(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4652,10 +4660,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L2107)
 
-  **Call shape:**
+  **Call shape [`cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L2107):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ufix(ctx := input_ctx; c := input_c)
+  document\binary\cmp\cmp_read_ufix(input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4668,10 +4676,10 @@ Test execution status: `NOT_RUN`.
 
   Reads an unsigned integer that fits inside an unsigned long
 
-  **Call shape:**
+  **Call shape [`cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L2063):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ulong(ctx := input_ctx; u := input_u)
+  document\binary\cmp\cmp_read_ulong(input_ctx input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4684,10 +4692,10 @@ Test execution status: `NOT_RUN`.
 
   Reads an unsigned integer that fits inside an unsigned short
 
-  **Call shape:**
+  **Call shape [`cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1980):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ushort(ctx := input_ctx; s := input_s)
+  document\binary\cmp\cmp_read_ushort(input_ctx input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4700,10 +4708,10 @@ Test execution status: `NOT_RUN`.
 
   Reads and discards the next object. This will read and discard all contained data as well if it is a compound type.
 
-  **Call shape:**
+  **Call shape [`mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L6215):**
 
   ```lm2
-  document\binary\mpack\mpack_discard(reader := input_reader)
+  document\binary\mpack\mpack_discard(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4716,10 +4724,10 @@ Test execution status: `NOT_RUN`.
 
   Finishes reading an array.
 
-  **Call shape:**
+  **Call shape [`mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L6221):**
 
   ```lm2
-  document\binary\mpack\mpack_done_array(reader := input_reader)
+  document\binary\mpack\mpack_done_array(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4732,10 +4740,10 @@ Test execution status: `NOT_RUN`.
 
   mpack_done_map(mpack_reader_t* reader)
 
-  **Call shape:**
+  **Call shape [`mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L6239):**
 
   ```lm2
-  document\binary\mpack\mpack_done_map(reader := input_reader)
+  document\binary\mpack\mpack_done_map(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4748,10 +4756,10 @@ Test execution status: `NOT_RUN`.
 
   Finishes reading the given type.
 
-  **Call shape:**
+  **Call shape [`mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L4130):**
 
   ```lm2
-  document\binary\mpack\mpack_done_type(reader := input_reader; type := input_type)
+  document\binary\mpack\mpack_done_type(input_reader input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4777,6 +4785,14 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L4015):**
+
+  ```lm2
+  document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mpack-expect.h:1349](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1349) · [mpack-expect.h:1381](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a7aff0bee924c185).
@@ -4799,6 +4815,14 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L4025):**
+
+  ```lm2
+  document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mpack-expect.h:1383](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1383) · [mpack-expect.h:1416](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d666452d7ad60b87).
@@ -4807,10 +4831,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a boolean, raising `mpack_error_type` if its value is not `false.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L6251):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_false(reader := input_reader)
+  document\binary\mpack\mpack_expect_false(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4823,10 +4847,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 16-bit signed integer.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L5974):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i16(reader := input_reader)
+  document\binary\mpack\mpack_expect_i16(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4839,10 +4863,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 16-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3783):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i16_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4855,10 +4879,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 16-bit signed integer, ensuring that it falls within the given range.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3798):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i16_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4871,10 +4895,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 32-bit signed integer.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L5984):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i32(reader := input_reader)
+  document\binary\mpack\mpack_expect_i32(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4887,10 +4911,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 32-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3811):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i32_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4903,10 +4927,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 32-bit signed integer, ensuring that it falls within the given range.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3826):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i32_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4919,10 +4943,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 64-bit signed integer.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L5994):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i64(reader := input_reader)
+  document\binary\mpack\mpack_expect_i64(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4935,10 +4959,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 64-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3839):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i64_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4951,10 +4975,10 @@ Test execution status: `NOT_RUN`.
 
   Reads a 64-bit signed integer, ensuring that it falls within the given range.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3865):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i64_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4967,10 +4991,10 @@ Test execution status: `NOT_RUN`.
 
   Reads an 8-bit signed integer.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L6010):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i8(reader := input_reader)
+  document\binary\mpack\mpack_expect_i8(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4983,10 +5007,10 @@ Test execution status: `NOT_RUN`.
 
   Reads an 8-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3878):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i8_max(reader := input_reader; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4999,10 +5023,10 @@ Test execution status: `NOT_RUN`.
 
   Reads an 8-bit signed integer, ensuring that it falls within the given range.
 
-  **Call shape:**
+  **Call shape [`mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3893):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i8_range(reader := input_reader; min_value := input_min_value; max_value := input_max_value)
+  document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5027,10 +5051,10 @@ Test execution status: `NOT_RUN`.
   error state, the same one returned by QCBORDecode_GetError().  This
   performs final checks at the end of the decode, and may also return
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13108):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Finish(pCtx := input_pCtx)
+  document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5061,10 +5085,10 @@ Test execution status: `NOT_RUN`.
   bytes not decoded, but this only works on CBOR sequences when the
   decoding stopped with no open arrays, maps or byte strings.
 
-  **Call shape:**
+  **Call shape [`QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L10326):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_PartialFinish(pCtx := input_pCtx; puConsumed := input_puConsumed)
+  document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -118,7 +118,7 @@ ProducerMessage:
     ---
     start:
         throws: copy(@foldl\throws) copy(@record\throws) copy(@partial\throws)
-        foldl(items; (0 record); partial(@Send\send; (worker)))
+        foldl(items, (0 record), partial(@Send\send, (worker)))
         post:
             ask:
                 worker\Finish\finish()

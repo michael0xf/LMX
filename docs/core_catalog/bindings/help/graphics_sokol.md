@@ -4,6 +4,8 @@ Pinned source version: `09558a100857`. License: zlib.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_d8a3397a06caea26"></a>
 ## `lmx_sokol_compiled_backend`
 
@@ -19,7 +21,7 @@ The compiled API, queryable before the host creates a context/device. Upstream s
 
 **Native result:** `sg_backend`.
 
-**Call shape:**
+**Call shape [`lmx_sokol_compiled_backend`](../image.lm2#L54236):**
 
 ```lm2
 image\gpu\sokol\lmx_sokol_compiled_backend()
@@ -45,7 +47,7 @@ acquire swapchain info for the next swapchain render pass, call exactly once per
 
 **Native result:** `sapp_swapchain`.
 
-**Call shape:**
+**Call shape [`sapp_acquire_swapchain`](../image.lm2#L54161):**
 
 ```lm2
 image\gpu\sokol\sapp_acquire_swapchain()
@@ -71,7 +73,7 @@ Android: get native activity handle
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_android_get_native_activity`](../image.lm2#L53990):**
 
 ```lm2
 image\gpu\sokol\sapp_android_get_native_activity()
@@ -97,7 +99,7 @@ Android: get native window handle
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_android_get_native_window`](../image.lm2#L53996):**
 
 ```lm2
 image\gpu\sokol\sapp_android_get_native_window()
@@ -113,10 +115,10 @@ Source: [sokol_app.h:2318](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cursor` | `sapp_mouse_cursor` | Parameter of the source C declaration. |
-| `desc` | `const sapp_image_desc *` | Parameter of the source C declaration. |
+| `cursor` | `c.sapp_mouse_cursor` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sapp_image_desc_1d1b94502a` | — |
 
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_bind_mouse_cursor_image ( sapp_mouse_cursor cursor , const sapp_image_desc * desc )
@@ -126,10 +128,10 @@ associate a custom mouse cursor image to a sapp_mouse_cursor enum entry
 
 **Native result:** `sapp_mouse_cursor`.
 
-**Call shape:**
+**Call shape [`sapp_bind_mouse_cursor_image`](../image.lm2#L53029):**
 
 ```lm2
-image\gpu\sokol\sapp_bind_mouse_cursor_image(cursor := input_cursor; desc := input_desc)
+image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,7 +154,7 @@ cancel a pending quit (when SAPP_EVENTTYPE_QUIT_REQUESTED has been received)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_cancel_quit`](../image.lm2#L54511):**
 
 ```lm2
 image\gpu\sokol\sapp_cancel_quit()
@@ -178,7 +180,7 @@ get default framebuffer color pixel format
 
 **Native result:** `sapp_pixel_format`.
 
-**Call shape:**
+**Call shape [`sapp_color_format`](../image.lm2#L54146):**
 
 ```lm2
 image\gpu\sokol\sapp_color_format()
@@ -204,7 +206,7 @@ call from inside event callback to consume the current event (don't forward to p
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_consume_event`](../image.lm2#L54517):**
 
 ```lm2
 image\gpu\sokol\sapp_consume_event()
@@ -230,7 +232,7 @@ D3D11: get pointer to IDXGISwapChain object
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_d3d11_get_swap_chain`](../image.lm2#L54002):**
 
 ```lm2
 image\gpu\sokol\sapp_d3d11_get_swap_chain()
@@ -256,7 +258,7 @@ get default framebuffer depth pixel format
 
 **Native result:** `sapp_pixel_format`.
 
-**Call shape:**
+**Call shape [`sapp_depth_format`](../image.lm2#L54152):**
 
 ```lm2
 image\gpu\sokol\sapp_depth_format()
@@ -282,7 +284,7 @@ returns the dpi scaling factor (window pixels to framebuffer pixels)
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`sapp_dpi_scale`](../image.lm2#L54414):**
 
 ```lm2
 image\gpu\sokol\sapp_dpi_scale()
@@ -308,7 +310,7 @@ EGL: get EGLContext object
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_egl_get_context`](../image.lm2#L54008):**
 
 ```lm2
 image\gpu\sokol\sapp_egl_get_context()
@@ -334,7 +336,7 @@ EGL: get EGLDisplay object
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_egl_get_display`](../image.lm2#L54014):**
 
 ```lm2
 image\gpu\sokol\sapp_egl_get_display()
@@ -360,7 +362,7 @@ get the current frame counter (for comparison with sapp_event.frame_count)
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`sapp_frame_count`](../image.lm2#L54385):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_count()
@@ -386,7 +388,7 @@ get an averaged/smoothed frame duration in seconds
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`sapp_frame_duration`](../image.lm2#L54399):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_duration()
@@ -412,7 +414,7 @@ get 'raw' unfiltered frame duration in seconds
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`sapp_frame_duration_unfiltered`](../image.lm2#L54405):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_duration_unfiltered()
@@ -438,7 +440,7 @@ read string from clipboard (usually during SAPP_EVENTTYPE_CLIPBOARD_PASTED)
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`sapp_get_clipboard_string`](../image.lm2#L53981):**
 
 ```lm2
 image\gpu\sokol\sapp_get_clipboard_string()
@@ -454,9 +456,9 @@ Source: [sokol_app.h:2267](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `index` | `int` | Parameter of the source C declaration. |
+| `index` | `int` | — |
 
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_dropped_file_path ( int index )
@@ -466,10 +468,10 @@ gets the dropped file paths
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`sapp_get_dropped_file_path`](../image.lm2#L52879):**
 
 ```lm2
-image\gpu\sokol\sapp_get_dropped_file_path(index := input_index)
+image\gpu\sokol\sapp_get_dropped_file_path(input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,7 +494,7 @@ get runtime environment information
 
 **Native result:** `sapp_environment`.
 
-**Call shape:**
+**Call shape [`sapp_get_environment`](../image.lm2#L54128):**
 
 ```lm2
 image\gpu\sokol\sapp_get_environment()
@@ -518,7 +520,7 @@ get current mouse cursor type
 
 **Native result:** `sapp_mouse_cursor`.
 
-**Call shape:**
+**Call shape [`sapp_get_mouse_cursor`](../image.lm2#L54137):**
 
 ```lm2
 image\gpu\sokol\sapp_get_mouse_cursor()
@@ -544,7 +546,7 @@ gets the total number of dropped files (after an SAPP_EVENTTYPE_FILES_DROPPED ev
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sapp_get_num_dropped_files`](../image.lm2#L54435):**
 
 ```lm2
 image\gpu\sokol\sapp_get_num_dropped_files()
@@ -570,7 +572,7 @@ GL: get major version
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sapp_gl_get_major_version`](../image.lm2#L54441):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_get_major_version()
@@ -596,7 +598,7 @@ GL: get minor version
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sapp_gl_get_minor_version`](../image.lm2#L54447):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_get_minor_version()
@@ -622,7 +624,7 @@ GL: return true if the context is GLES
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sapp_gl_is_gles`](../image.lm2#L53914):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_is_gles()
@@ -648,7 +650,7 @@ returns the current framebuffer height in pixels
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sapp_height`](../image.lm2#L54453):**
 
 ```lm2
 image\gpu\sokol\sapp_height()
@@ -674,7 +676,7 @@ same as sapp_height(), but returns float
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`sapp_heightf`](../image.lm2#L54420):**
 
 ```lm2
 image\gpu\sokol\sapp_heightf()
@@ -700,7 +702,7 @@ returns true when high_dpi was requested and actually running in a high-dpi scen
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sapp_high_dpi`](../image.lm2#L53920):**
 
 ```lm2
 image\gpu\sokol\sapp_high_dpi()
@@ -716,9 +718,9 @@ Source: [sokol_app.h:2219](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ask` | `bool` | Parameter of the source C declaration. |
+| `ask` | `c.bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_html5_ask_leave_site ( bool ask )
@@ -728,10 +730,10 @@ HTML5: enable or disable the hardwired "Leave Site?" dialog box
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_html5_ask_leave_site`](../image.lm2#L50703):**
 
 ```lm2
-image\gpu\sokol\sapp_html5_ask_leave_site(ask := input_ask)
+image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,9 +746,9 @@ Source: [sokol_app.h:2286](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `request` | `const sapp_html5_fetch_request *` | Parameter of the source C declaration. |
+| `request` | `c.lmx_graphics_sokol_readonly_sapp_html5_fetch_request_9561640eb5` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_html5_fetch_dropped_file ( const sapp_html5_fetch_request * request )
@@ -756,10 +758,10 @@ HTML5: asynchronously load the content of a dropped file
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_html5_fetch_dropped_file`](../image.lm2#L50875):**
 
 ```lm2
-image\gpu\sokol\sapp_html5_fetch_dropped_file(request := input_request)
+image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -772,9 +774,9 @@ Source: [sokol_app.h:2290](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `index` | `int` | Parameter of the source C declaration. |
+| `index` | `int` | — |
 
 ```c
 SOKOL_APP_API_DECL uint32_t sapp_html5_get_dropped_file_size ( int index )
@@ -784,10 +786,10 @@ HTML5: get byte size of a dropped file
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`sapp_html5_get_dropped_file_size`](../image.lm2#L52901):**
 
 ```lm2
-image\gpu\sokol\sapp_html5_get_dropped_file_size(index := input_index)
+image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -810,7 +812,7 @@ iOS: get bridged pointer to iOS UIWindow
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_ios_get_window`](../image.lm2#L54020):**
 
 ```lm2
 image\gpu\sokol\sapp_ios_get_window()
@@ -836,7 +838,7 @@ query fullscreen mode
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sapp_is_fullscreen`](../image.lm2#L53926):**
 
 ```lm2
 image\gpu\sokol\sapp_is_fullscreen()
@@ -862,7 +864,7 @@ returns true after sokol-app has been initialized
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sapp_isvalid`](../image.lm2#L53932):**
 
 ```lm2
 image\gpu\sokol\sapp_isvalid()
@@ -888,7 +890,7 @@ return true if the mobile device onscreen keyboard is currently shown
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sapp_keyboard_shown`](../image.lm2#L53938):**
 
 ```lm2
 image\gpu\sokol\sapp_keyboard_shown()
@@ -904,9 +906,9 @@ Source: [sokol_app.h:2225](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lock` | `bool` | Parameter of the source C declaration. |
+| `lock` | `c.bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_lock_mouse ( bool lock )
@@ -916,10 +918,10 @@ enable/disable mouse-pointer-lock mode
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_lock_mouse`](../image.lm2#L50712):**
 
 ```lm2
-image\gpu\sokol\sapp_lock_mouse(lock := input_lock)
+image\gpu\sokol\sapp_lock_mouse(input_lock)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -942,7 +944,7 @@ macOS: get bridged pointer to macOS NSWindow
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_macos_get_window`](../image.lm2#L54026):**
 
 ```lm2
 image\gpu\sokol\sapp_macos_get_window()
@@ -968,7 +970,7 @@ return true if in mouse-pointer-lock mode (this may toggle a few frames later)
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sapp_mouse_locked`](../image.lm2#L53944):**
 
 ```lm2
 image\gpu\sokol\sapp_mouse_locked()
@@ -994,7 +996,7 @@ show or hide the mouse cursor
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sapp_mouse_shown`](../image.lm2#L53950):**
 
 ```lm2
 image\gpu\sokol\sapp_mouse_shown()
@@ -1020,7 +1022,7 @@ return a copy of the sapp_desc structure
 
 **Native result:** `sapp_desc`.
 
-**Call shape:**
+**Call shape [`sapp_query_desc`](../image.lm2#L54119):**
 
 ```lm2
 image\gpu\sokol\sapp_query_desc()
@@ -1046,7 +1048,7 @@ initiate a "hard quit" (quit application without sending SAPP_EVENTTYPE_QUIT_REQ
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_quit`](../image.lm2#L54523):**
 
 ```lm2
 image\gpu\sokol\sapp_quit()
@@ -1072,7 +1074,7 @@ initiate a "soft quit" (sends SAPP_EVENTTYPE_QUIT_REQUESTED)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_request_quit`](../image.lm2#L54529):**
 
 ```lm2
 image\gpu\sokol\sapp_request_quit()
@@ -1088,9 +1090,9 @@ Source: [sokol_app.h:2251](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sapp_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sapp_desc_55971cdac7` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_run ( const sapp_desc * desc )
@@ -1100,10 +1102,10 @@ special run-function for SOKOL_NO_ENTRY (in standard mode this is an empty stub)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_run`](../image.lm2#L50865):**
 
 ```lm2
-image\gpu\sokol\sapp_run(desc := input_desc)
+image\gpu\sokol\sapp_run(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,7 +1128,7 @@ get default framebuffer sample count
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sapp_sample_count`](../image.lm2#L54459):**
 
 ```lm2
 image\gpu\sokol\sapp_sample_count()
@@ -1142,9 +1144,9 @@ Source: [sokol_app.h:2217](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_clipboard_string ( const char * str )
@@ -1154,10 +1156,10 @@ write string into clipboard
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_set_clipboard_string`](../image.lm2#L50805):**
 
 ```lm2
-image\gpu\sokol\sapp_set_clipboard_string(str := input_str)
+image\gpu\sokol\sapp_set_clipboard_string(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1170,9 +1172,9 @@ Source: [sokol_app.h:2265](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `icon_desc` | `const sapp_icon_desc *` | Parameter of the source C declaration. |
+| `icon_desc` | `c.lmx_graphics_sokol_readonly_sapp_icon_desc_73a5b89661` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_icon ( const sapp_icon_desc * icon_desc )
@@ -1182,10 +1184,10 @@ set the window icon (only on Windows and Linux)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_set_icon`](../image.lm2#L50885):**
 
 ```lm2
-image\gpu\sokol\sapp_set_icon(icon_desc := input_icon_desc)
+image\gpu\sokol\sapp_set_icon(input_icon_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,9 +1200,9 @@ Source: [sokol_app.h:2271](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cursor` | `sapp_mouse_cursor` | Parameter of the source C declaration. |
+| `cursor` | `c.sapp_mouse_cursor` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_mouse_cursor ( sapp_mouse_cursor cursor )
@@ -1210,10 +1212,10 @@ set mouse cursor type
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_set_mouse_cursor`](../image.lm2#L51300):**
 
 ```lm2
-image\gpu\sokol\sapp_set_mouse_cursor(cursor := input_cursor)
+image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1226,9 +1228,9 @@ Source: [sokol_app.h:2239](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_window_title ( const char * str )
@@ -1238,10 +1240,10 @@ set the window title (only on desktop platforms)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_set_window_title`](../image.lm2#L50811):**
 
 ```lm2
-image\gpu\sokol\sapp_set_window_title(str := input_str)
+image\gpu\sokol\sapp_set_window_title(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1254,9 +1256,9 @@ Source: [sokol_app.h:2269](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `show` | `bool` | Parameter of the source C declaration. |
+| `show` | `c.bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_show_keyboard ( bool show )
@@ -1266,10 +1268,10 @@ show or hide the mobile device onscreen keyboard
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_show_keyboard`](../image.lm2#L50721):**
 
 ```lm2
-image\gpu\sokol\sapp_show_keyboard(show := input_show)
+image\gpu\sokol\sapp_show_keyboard(input_show)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1282,9 +1284,9 @@ Source: [sokol_app.h:2223](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `show` | `bool` | Parameter of the source C declaration. |
+| `show` | `c.bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_show_mouse ( bool show )
@@ -1294,10 +1296,10 @@ show or hide the mouse cursor
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_show_mouse`](../image.lm2#L50727):**
 
 ```lm2
-image\gpu\sokol\sapp_show_mouse(show := input_show)
+image\gpu\sokol\sapp_show_mouse(input_show)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,7 +1322,7 @@ toggle fullscreen mode
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_toggle_fullscreen`](../image.lm2#L54535):**
 
 ```lm2
 image\gpu\sokol\sapp_toggle_fullscreen()
@@ -1336,9 +1338,9 @@ Source: [sokol_app.h:2229](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cursor` | `sapp_mouse_cursor` | Parameter of the source C declaration. |
+| `cursor` | `c.sapp_mouse_cursor` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_unbind_mouse_cursor_image ( sapp_mouse_cursor cursor )
@@ -1348,10 +1350,10 @@ restore the sapp_mouse_cursor enum entry to it's default system appearance
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sapp_unbind_mouse_cursor_image`](../image.lm2#L51306):**
 
 ```lm2
-image\gpu\sokol\sapp_unbind_mouse_cursor_image(cursor := input_cursor)
+image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1374,7 +1376,7 @@ return the userdata pointer optionally provided in sapp_desc
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`sapp_userdata`](../image.lm2#L54503):**
 
 ```lm2
 image\gpu\sokol\sapp_userdata()
@@ -1400,7 +1402,7 @@ returns the current framebuffer width in pixels
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sapp_width`](../image.lm2#L54465):**
 
 ```lm2
 image\gpu\sokol\sapp_width()
@@ -1426,7 +1428,7 @@ same as sapp_width(), but returns float
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`sapp_widthf`](../image.lm2#L54426):**
 
 ```lm2
 image\gpu\sokol\sapp_widthf()
@@ -1452,7 +1454,7 @@ Win32: get the HWND window handle
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_win32_get_hwnd`](../image.lm2#L54032):**
 
 ```lm2
 image\gpu\sokol\sapp_win32_get_hwnd()
@@ -1478,7 +1480,7 @@ X11: get Display
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_x11_get_display`](../image.lm2#L54038):**
 
 ```lm2
 image\gpu\sokol\sapp_x11_get_display()
@@ -1504,7 +1506,7 @@ X11: get Window
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sapp_x11_get_window`](../image.lm2#L54044):**
 
 ```lm2
 image\gpu\sokol\sapp_x11_get_window()
@@ -1520,9 +1522,9 @@ Source: [sokol_app.h:2311](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const char *` | Parameter of the source C declaration. |
+| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_boolean ( const char * key )
@@ -1532,10 +1534,10 @@ return true if key's value is "true", "yes", "on" or an existing key has no valu
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sargs_boolean`](../image.lm2#L50750):**
 
 ```lm2
-image\gpu\sokol\sargs_boolean(key := input_key)
+image\gpu\sokol\sargs_boolean(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1548,10 +1550,10 @@ Source: [sokol_args.h:350](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const char *` | Parameter of the source C declaration. |
-| `val` | `const char *` | Parameter of the source C declaration. |
+| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `val` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_equals ( const char * key , const char * val )
@@ -1561,10 +1563,10 @@ return true if val arg matches the value associated with key
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sargs_equals`](../image.lm2#L50788):**
 
 ```lm2
-image\gpu\sokol\sargs_equals(key := input_key; val := input_val)
+image\gpu\sokol\sargs_equals(input_key input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,9 +1579,9 @@ Source: [sokol_args.h:348](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const char *` | Parameter of the source C declaration. |
+| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_exists ( const char * key )
@@ -1589,10 +1591,10 @@ test if an argument exists by key name
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sargs_exists`](../image.lm2#L50756):**
 
 ```lm2
-image\gpu\sokol\sargs_exists(key := input_key)
+image\gpu\sokol\sargs_exists(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,9 +1607,9 @@ Source: [sokol_args.h:342](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const char *` | Parameter of the source C declaration. |
+| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_ARGS_API_DECL int sargs_find ( const char * key )
@@ -1617,10 +1619,10 @@ get index of arg by key name, return -1 if not exists
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sargs_find`](../image.lm2#L50776):**
 
 ```lm2
-image\gpu\sokol\sargs_find(key := input_key)
+image\gpu\sokol\sargs_find(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1643,7 +1645,7 @@ true between sargs_setup() and sargs_shutdown()
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sargs_isvalid`](../image.lm2#L53956):**
 
 ```lm2
 image\gpu\sokol\sargs_isvalid()
@@ -1659,9 +1661,9 @@ Source: [sokol_args.h:340](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `index` | `int` | Parameter of the source C declaration. |
+| `index` | `int` | — |
 
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_key_at ( int index )
@@ -1671,10 +1673,10 @@ get key name of argument at index, or empty string
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`sargs_key_at`](../image.lm2#L52885):**
 
 ```lm2
-image\gpu\sokol\sargs_key_at(index := input_index)
+image\gpu\sokol\sargs_key_at(input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1697,7 +1699,7 @@ get number of parsed arguments
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sargs_num_args`](../image.lm2#L54471):**
 
 ```lm2
 image\gpu\sokol\sargs_num_args()
@@ -1713,9 +1715,9 @@ Source: [sokol_args.h:354](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sargs_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sargs_desc_7aa471f577` | — |
 
 ```c
 SOKOL_ARGS_API_DECL void sargs_setup ( const sargs_desc * desc )
@@ -1725,10 +1727,10 @@ setup sokol-args
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sargs_setup`](../image.lm2#L50895):**
 
 ```lm2
-image\gpu\sokol\sargs_setup(desc := input_desc)
+image\gpu\sokol\sargs_setup(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,7 +1753,7 @@ shutdown sokol-args
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sargs_shutdown`](../image.lm2#L54541):**
 
 ```lm2
 image\gpu\sokol\sargs_shutdown()
@@ -1767,9 +1769,9 @@ Source: [sokol_args.h:338](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const char *` | Parameter of the source C declaration. |
+| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value ( const char * key )
@@ -1779,10 +1781,10 @@ get value by key name, return empty string if key doesn't exist or an existing k
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`sargs_value`](../image.lm2#L50766):**
 
 ```lm2
-image\gpu\sokol\sargs_value(key := input_key)
+image\gpu\sokol\sargs_value(input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1795,9 +1797,9 @@ Source: [sokol_args.h:344](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `index` | `int` | Parameter of the source C declaration. |
+| `index` | `int` | — |
 
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_at ( int index )
@@ -1807,10 +1809,10 @@ get value string of argument at index, or empty string
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`sargs_value_at`](../image.lm2#L52891):**
 
 ```lm2
-image\gpu\sokol\sargs_value_at(index := input_index)
+image\gpu\sokol\sargs_value_at(input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1823,10 +1825,10 @@ Source: [sokol_args.h:358](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const char *` | Parameter of the source C declaration. |
-| `def` | `const char *` | Parameter of the source C declaration. |
+| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `def` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_def ( const char * key , const char * def )
@@ -1836,10 +1838,10 @@ get value by key name, return provided default if key doesn't exist or has no va
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`sargs_value_def`](../image.lm2#L50740):**
 
 ```lm2
-image\gpu\sokol\sargs_value_def(key := input_key; def := input_def)
+image\gpu\sokol\sargs_value_def(input_key input_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1852,10 +1854,10 @@ Source: [sokol_args.h:346](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `bindings` | `const sg_bindings *` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `bindings` | `c.lmx_graphics_sokol_readonly_sg_bindings_a76120c609` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_bindings ( scb_cmdbuf cb , const sg_bindings * bindings )
@@ -1865,10 +1867,10 @@ record apply bindings command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_apply_bindings`](../image.lm2#L53041):**
 
 ```lm2
-image\gpu\sokol\scb_apply_bindings(cb := input_cb; bindings := input_bindings)
+image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1881,10 +1883,10 @@ Source: [sokol_cmdbuf.h:427](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_pipeline ( scb_cmdbuf cb , sg_pipeline pip )
@@ -1894,10 +1896,10 @@ record apply pipeline command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_apply_pipeline`](../image.lm2#L53075):**
 
 ```lm2
-image\gpu\sokol\scb_apply_pipeline(cb := input_cb; pip := input_pip)
+image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1910,14 +1912,14 @@ Source: [sokol_cmdbuf.h:425](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rect ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
@@ -1927,10 +1929,10 @@ record apply-scissor-rect command (integer variant)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_apply_scissor_rect`](../image.lm2#L53171):**
 
 ```lm2
-image\gpu\sokol\scb_apply_scissor_rect(cb := input_cb; x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1943,14 +1945,14 @@ Source: [sokol_cmdbuf.h:421](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `width` | `float` | Parameter of the source C declaration. |
-| `height` | `float` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `width` | `float` | — |
+| `height` | `float` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rectf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
@@ -1960,10 +1962,10 @@ record apply-scissor-rect command (float variant)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_apply_scissor_rectf`](../image.lm2#L53095):**
 
 ```lm2
-image\gpu\sokol\scb_apply_scissor_rectf(cb := input_cb; x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1976,11 +1978,11 @@ Source: [sokol_cmdbuf.h:423](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `ub_slot` | `int` | Parameter of the source C declaration. |
-| `data` | `const sg_range *` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `ub_slot` | `int` | — |
+| `data` | `c.lmx_graphics_sokol_readonly_sg_range_43a32c6b6a` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_uniforms ( scb_cmdbuf cb , int ub_slot , const sg_range * data )
@@ -1990,10 +1992,10 @@ record apply uniforms command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_apply_uniforms`](../image.lm2#L53120):**
 
 ```lm2
-image\gpu\sokol\scb_apply_uniforms(cb := input_cb; ub_slot := input_ub_slot; data := input_data)
+image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2006,14 +2008,14 @@ Source: [sokol_cmdbuf.h:429](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewport ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
@@ -2023,10 +2025,10 @@ record apply-viewport command (integer variant)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_apply_viewport`](../image.lm2#L53182):**
 
 ```lm2
-image\gpu\sokol\scb_apply_viewport(cb := input_cb; x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2039,14 +2041,14 @@ Source: [sokol_cmdbuf.h:417](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `width` | `float` | Parameter of the source C declaration. |
-| `height` | `float` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `width` | `float` | — |
+| `height` | `float` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewportf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
@@ -2056,10 +2058,10 @@ record apply-viewport command (float variant)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_apply_viewportf`](../image.lm2#L53106):**
 
 ```lm2
-image\gpu\sokol\scb_apply_viewportf(cb := input_cb; x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2072,9 +2074,9 @@ Source: [sokol_cmdbuf.h:419](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_destroy_cmdbuf ( scb_cmdbuf cb )
@@ -2084,10 +2086,10 @@ destroy cmdbuf object
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_destroy_cmdbuf`](../image.lm2#L51336):**
 
 ```lm2
-image\gpu\sokol\scb_destroy_cmdbuf(cb := input_cb)
+image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2100,12 +2102,12 @@ Source: [sokol_cmdbuf.h:410](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `num_groups_x` | `int` | Parameter of the source C declaration. |
-| `num_groups_y` | `int` | Parameter of the source C declaration. |
-| `num_groups_z` | `int` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `num_groups_x` | `int` | — |
+| `num_groups_y` | `int` | — |
+| `num_groups_z` | `int` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_dispatch ( scb_cmdbuf cb , int num_groups_x , int num_groups_y , int num_groups_z )
@@ -2115,10 +2117,10 @@ record dispatch command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_dispatch`](../image.lm2#L53151):**
 
 ```lm2
-image\gpu\sokol\scb_dispatch(cb := input_cb; num_groups_x := input_num_groups_x; num_groups_y := input_num_groups_y; num_groups_z := input_num_groups_z)
+image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2131,11 +2133,11 @@ Source: [sokol_cmdbuf.h:437](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
-| `offset` | `int` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `buf` | `c.sg_buffer` | — |
+| `offset` | `int` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_dispatch_indirect ( scb_cmdbuf cb , sg_buffer buf , int offset )
@@ -2145,10 +2147,10 @@ record dispatch-indirect command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_dispatch_indirect`](../image.lm2#L53055):**
 
 ```lm2
-image\gpu\sokol\scb_dispatch_indirect(cb := input_cb; buf := input_buf; offset := input_offset)
+image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2161,12 +2163,12 @@ Source: [sokol_cmdbuf.h:439](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `base_element` | `int` | Parameter of the source C declaration. |
-| `num_elements` | `int` | Parameter of the source C declaration. |
-| `num_instances` | `int` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `base_element` | `int` | — |
+| `num_elements` | `int` | — |
+| `num_instances` | `int` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw ( scb_cmdbuf cb , int base_element , int num_elements , int num_instances )
@@ -2176,10 +2178,10 @@ record draw command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_draw`](../image.lm2#L53136):**
 
 ```lm2
-image\gpu\sokol\scb_draw(cb := input_cb; base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances)
+image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2192,14 +2194,14 @@ Source: [sokol_cmdbuf.h:431](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `base_element` | `int` | Parameter of the source C declaration. |
-| `num_elements` | `int` | Parameter of the source C declaration. |
-| `num_instances` | `int` | Parameter of the source C declaration. |
-| `base_vertex` | `int` | Parameter of the source C declaration. |
-| `base_instance` | `int` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `base_element` | `int` | — |
+| `num_elements` | `int` | — |
+| `num_instances` | `int` | — |
+| `base_vertex` | `int` | — |
+| `base_instance` | `int` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw_ex ( scb_cmdbuf cb , int base_element , int num_elements , int num_instances , int base_vertex , int base_instance )
@@ -2209,10 +2211,10 @@ record draw-ex command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_draw_ex`](../image.lm2#L53202):**
 
 ```lm2
-image\gpu\sokol\scb_draw_ex(cb := input_cb; base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances; base_vertex := input_base_vertex; base_instance := input_base_instance)
+image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2225,11 +2227,11 @@ Source: [sokol_cmdbuf.h:433](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
-| `offset` | `int` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
+| `buf` | `c.sg_buffer` | — |
+| `offset` | `int` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw_indirect ( scb_cmdbuf cb , sg_buffer buf , int offset )
@@ -2239,10 +2241,10 @@ record draw-indirect command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_draw_indirect`](../image.lm2#L53063):**
 
 ```lm2
-image\gpu\sokol\scb_draw_indirect(cb := input_cb; buf := input_buf; offset := input_offset)
+image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2255,9 +2257,9 @@ Source: [sokol_cmdbuf.h:435](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const scb_cmdbuf_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_scb_cmdbuf_desc_34629b9c6d` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf scb_make_cmdbuf ( const scb_cmdbuf_desc * desc )
@@ -2267,10 +2269,10 @@ create a cmdbuf object
 
 **Native result:** `scb_cmdbuf`.
 
-**Call shape:**
+**Call shape [`scb_make_cmdbuf`](../image.lm2#L50906):**
 
 ```lm2
-image\gpu\sokol\scb_make_cmdbuf(desc := input_desc)
+image\gpu\sokol\scb_make_cmdbuf(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2283,9 +2285,9 @@ Source: [sokol_cmdbuf.h:408](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf_info scb_query_cmdbuf_info ( scb_cmdbuf cb )
@@ -2295,10 +2297,10 @@ query current command buffer properties
 
 **Native result:** `scb_cmdbuf_info`.
 
-**Call shape:**
+**Call shape [`scb_query_cmdbuf_info`](../image.lm2#L51317):**
 
 ```lm2
-image\gpu\sokol\scb_query_cmdbuf_info(cb := input_cb)
+image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2311,9 +2313,9 @@ Source: [sokol_cmdbuf.h:444](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_resource_state scb_query_cmdbuf_state ( scb_cmdbuf cb )
@@ -2323,10 +2325,10 @@ query command buffer resource state (valid, failed, invalid)
 
 **Native result:** `scb_resource_state`.
 
-**Call shape:**
+**Call shape [`scb_query_cmdbuf_state`](../image.lm2#L51327):**
 
 ```lm2
-image\gpu\sokol\scb_query_cmdbuf_state(cb := input_cb)
+image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2339,9 +2341,9 @@ Source: [sokol_cmdbuf.h:442](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_reset ( scb_cmdbuf cb )
@@ -2351,10 +2353,10 @@ reset a recorded command buffer, discarding its content
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_reset`](../image.lm2#L51342):**
 
 ```lm2
-image\gpu\sokol\scb_reset(cb := input_cb)
+image\gpu\sokol\scb_reset(input_cb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2367,9 +2369,9 @@ Source: [sokol_cmdbuf.h:414](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const scb_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_scb_desc_a268548ee7` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_setup ( const scb_desc * desc )
@@ -2379,10 +2381,10 @@ setup sokol-cmdbuf
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_setup`](../image.lm2#L50916):**
 
 ```lm2
-image\gpu\sokol\scb_setup(desc := input_desc)
+image\gpu\sokol\scb_setup(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2405,7 +2407,7 @@ shutdown sokol-cmdbuf
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_shutdown`](../image.lm2#L54547):**
 
 ```lm2
 image\gpu\sokol\scb_shutdown()
@@ -2421,9 +2423,9 @@ Source: [sokol_cmdbuf.h:405](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `scb_cmdbuf` | Parameter of the source C declaration. |
+| `cb` | `c.scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_submit ( scb_cmdbuf cb )
@@ -2433,10 +2435,10 @@ submit command buffer to sokol-gfx and rewind the command buffer (call inside a 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`scb_submit`](../image.lm2#L51348):**
 
 ```lm2
-image\gpu\sokol\scb_submit(cb := input_cb)
+image\gpu\sokol\scb_submit(input_cb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2449,10 +2451,10 @@ Source: [sokol_cmdbuf.h:412](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `float` | Parameter of the source C declaration. |
-| `h` | `float` | Parameter of the source C declaration. |
+| `w` | `float` | — |
+| `h` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_canvas ( float w , float h )
@@ -2462,10 +2464,10 @@ set a new virtual canvas size in screen pixels
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_canvas`](../image.lm2#L52576):**
 
 ```lm2
-image\gpu\sokol\sdtx_canvas(w := input_w; h := input_h)
+image\gpu\sokol\sdtx_canvas(input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2478,9 +2480,9 @@ Source: [sokol_debugtext.h:727](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `uint32_t` | Parameter of the source C declaration. |
+| `rgba` | `c.uint32_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color1i ( uint32_t rgba )
@@ -2488,10 +2490,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color1i ( uint32_t rgba )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_color1i`](../image.lm2#L52187):**
 
 ```lm2
-image\gpu\sokol\sdtx_color1i(rgba := input_rgba)
+image\gpu\sokol\sdtx_color1i(input_rgba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2506,11 +2508,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color3b ( uint8_t r , uint8_t g , uint8_t b )
@@ -2520,10 +2522,10 @@ set the current text color
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_color3b`](../image.lm2#L52273):**
 
 ```lm2
-image\gpu\sokol\sdtx_color3b(r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2536,11 +2538,11 @@ Source: [sokol_debugtext.h:743](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color3f ( float r , float g , float b )
@@ -2548,10 +2550,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color3f ( float r , float g , float b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_color3f`](../image.lm2#L52500):**
 
 ```lm2
-image\gpu\sokol\sdtx_color3f(r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2566,12 +2568,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -2579,10 +2581,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color4b ( uint8_t r , uint8_t g , uint8_t b ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_color4b`](../image.lm2#L52332):**
 
 ```lm2
-image\gpu\sokol\sdtx_color4b(r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2597,12 +2599,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `a` | `float` | Parameter of the source C declaration. |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color4f ( float r , float g , float b , float a )
@@ -2610,10 +2612,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color4f ( float r , float g , float b , float
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_color4f`](../image.lm2#L52537):**
 
 ```lm2
-image\gpu\sokol\sdtx_color4f(r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2628,9 +2630,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sdtx_context` | Parameter of the source C declaration. |
+| `ctx` | `c.sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw ( sdtx_context ctx )
@@ -2638,10 +2640,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw ( sdtx_context ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_context_draw`](../image.lm2#L51357):**
 
 ```lm2
-image\gpu\sokol\sdtx_context_draw(ctx := input_ctx)
+image\gpu\sokol\sdtx_context_draw(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2656,10 +2658,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sdtx_context` | Parameter of the source C declaration. |
-| `layer_id` | `int` | Parameter of the source C declaration. |
+| `ctx` | `c.sdtx_context` | — |
+| `layer_id` | `int` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw_layer ( sdtx_context ctx , int layer_id )
@@ -2667,10 +2669,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw_layer ( sdtx_context ctx , int l
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_context_draw_layer`](../image.lm2#L53213):**
 
 ```lm2
-image\gpu\sokol\sdtx_context_draw_layer(ctx := input_ctx; layer_id := input_layer_id)
+image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2693,7 +2695,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_crlf ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_crlf`](../image.lm2#L54552):**
 
 ```lm2
 image\gpu\sokol\sdtx_crlf()
@@ -2719,7 +2721,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_default_context ( void )
 
 **Native result:** `sdtx_context`.
 
-**Call shape:**
+**Call shape [`sdtx_default_context`](../image.lm2#L54169):**
 
 ```lm2
 image\gpu\sokol\sdtx_default_context()
@@ -2737,9 +2739,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sdtx_context` | Parameter of the source C declaration. |
+| `ctx` | `c.sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_destroy_context ( sdtx_context ctx )
@@ -2747,10 +2749,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_destroy_context ( sdtx_context ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_destroy_context`](../image.lm2#L51362):**
 
 ```lm2
-image\gpu\sokol\sdtx_destroy_context(ctx := input_ctx)
+image\gpu\sokol\sdtx_destroy_context(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2775,7 +2777,7 @@ drawing functions (call inside sokol-gfx render pass)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_draw`](../image.lm2#L54558):**
 
 ```lm2
 image\gpu\sokol\sdtx_draw()
@@ -2791,9 +2793,9 @@ Source: [sokol_debugtext.h:715](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer_id` | `int` | Parameter of the source C declaration. |
+| `layer_id` | `int` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_draw_layer ( int layer_id )
@@ -2801,10 +2803,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_draw_layer ( int layer_id )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_draw_layer`](../image.lm2#L52909):**
 
 ```lm2
-image\gpu\sokol\sdtx_draw_layer(layer_id := input_layer_id)
+image\gpu\sokol\sdtx_draw_layer(input_layer_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2819,9 +2821,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font_index` | `int` | Parameter of the source C declaration. |
+| `font_index` | `int` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_font ( int font_index )
@@ -2831,10 +2833,10 @@ switch to a different font
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_font`](../image.lm2#L52869):**
 
 ```lm2
-image\gpu\sokol\sdtx_font(font_index := input_font_index)
+image\gpu\sokol\sdtx_font(input_font_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2855,7 +2857,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_c64 ( void )
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape:**
+**Call shape [`sdtx_font_c64`](../image.lm2#L54182):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_c64()
@@ -2881,7 +2883,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_cpc ( void )
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape:**
+**Call shape [`sdtx_font_cpc`](../image.lm2#L54187):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_cpc()
@@ -2909,7 +2911,7 @@ builtin font data (use to populate sdtx_desc.font[])
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape:**
+**Call shape [`sdtx_font_kc853`](../image.lm2#L54193):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_kc853()
@@ -2933,7 +2935,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc854 ( void )
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape:**
+**Call shape [`sdtx_font_kc854`](../image.lm2#L54198):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_kc854()
@@ -2959,7 +2961,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_oric ( void )
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape:**
+**Call shape [`sdtx_font_oric`](../image.lm2#L54203):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_oric()
@@ -2985,7 +2987,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_z1013 ( void )
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape:**
+**Call shape [`sdtx_font_z1013`](../image.lm2#L54208):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_z1013()
@@ -3013,7 +3015,7 @@ language bindings helper: get the internal printf format buffer
 
 **Native result:** `sdtx_range`.
 
-**Call shape:**
+**Call shape [`sdtx_get_cleared_fmt_buffer`](../image.lm2#L54217):**
 
 ```lm2
 image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
@@ -3037,7 +3039,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_get_context ( void )
 
 **Native result:** `sdtx_context`.
 
-**Call shape:**
+**Call shape [`sdtx_get_context`](../image.lm2#L54174):**
 
 ```lm2
 image\gpu\sokol\sdtx_get_context()
@@ -3065,7 +3067,7 @@ cursor movement functions (relative to origin in character grid coordinates)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_home`](../image.lm2#L54564):**
 
 ```lm2
 image\gpu\sokol\sdtx_home()
@@ -3081,9 +3083,9 @@ Source: [sokol_debugtext.h:733](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer_id` | `int` | Parameter of the source C declaration. |
+| `layer_id` | `int` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_layer ( int layer_id )
@@ -3093,10 +3095,10 @@ switch render layer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_layer`](../image.lm2#L52915):**
 
 ```lm2
-image\gpu\sokol\sdtx_layer(layer_id := input_layer_id)
+image\gpu\sokol\sdtx_layer(input_layer_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3109,9 +3111,9 @@ Source: [sokol_debugtext.h:721](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sdtx_context_desc_t *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sdtx_context_desc_t_2f5ab10f29` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_make_context ( const sdtx_context_desc_t * desc )
@@ -3121,10 +3123,10 @@ context functions
 
 **Native result:** `sdtx_context`.
 
-**Call shape:**
+**Call shape [`sdtx_make_context`](../image.lm2#L50927):**
 
 ```lm2
-image\gpu\sokol\sdtx_make_context(desc := input_desc)
+image\gpu\sokol\sdtx_make_context(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3137,10 +3139,10 @@ Source: [sokol_debugtext.h:708](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dx` | `float` | Parameter of the source C declaration. |
-| `dy` | `float` | Parameter of the source C declaration. |
+| `dx` | `float` | — |
+| `dy` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_move ( float dx , float dy )
@@ -3148,10 +3150,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move ( float dx , float dy )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_move`](../image.lm2#L52384):**
 
 ```lm2
-image\gpu\sokol\sdtx_move(dx := input_dx; dy := input_dy)
+image\gpu\sokol\sdtx_move(input_dx input_dy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3166,9 +3168,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dx` | `float` | Parameter of the source C declaration. |
+| `dx` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_move_x ( float dx )
@@ -3176,10 +3178,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move_x ( float dx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_move_x`](../image.lm2#L52392):**
 
 ```lm2
-image\gpu\sokol\sdtx_move_x(dx := input_dx)
+image\gpu\sokol\sdtx_move_x(input_dx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3194,9 +3196,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dy` | `float` | Parameter of the source C declaration. |
+| `dy` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_move_y ( float dy )
@@ -3204,10 +3206,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move_y ( float dy )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_move_y`](../image.lm2#L52400):**
 
 ```lm2
-image\gpu\sokol\sdtx_move_y(dy := input_dy)
+image\gpu\sokol\sdtx_move_y(input_dy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3222,10 +3224,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_origin ( float x , float y )
@@ -3235,10 +3237,10 @@ set a new origin in character grid coordinates
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_origin`](../image.lm2#L52595):**
 
 ```lm2
-image\gpu\sokol\sdtx_origin(x := input_x; y := input_y)
+image\gpu\sokol\sdtx_origin(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3251,10 +3253,10 @@ Source: [sokol_debugtext.h:730](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_pos ( float x , float y )
@@ -3262,10 +3264,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos ( float x , float y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_pos`](../image.lm2#L52601):**
 
 ```lm2
-image\gpu\sokol\sdtx_pos(x := input_x; y := input_y)
+image\gpu\sokol\sdtx_pos(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3280,9 +3282,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_x ( float x )
@@ -3290,10 +3292,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_x ( float x )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_pos_x`](../image.lm2#L52584):**
 
 ```lm2
-image\gpu\sokol\sdtx_pos_x(x := input_x)
+image\gpu\sokol\sdtx_pos_x(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3308,9 +3310,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `y` | `float` | Parameter of the source C declaration. |
+| `y` | `float` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_y ( float y )
@@ -3318,10 +3320,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_y ( float y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_pos_y`](../image.lm2#L52831):**
 
 ```lm2
-image\gpu\sokol\sdtx_pos_y(y := input_y)
+image\gpu\sokol\sdtx_pos_y(input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3336,12 +3338,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `fmt` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL int sdtx_printf ( const char * fmt , ... ) SOKOL_DEBUGTEXT_PRINTF_ATTR
@@ -3349,7 +3351,7 @@ SOKOL_DEBUGTEXT_API_DECL int sdtx_printf ( const char * fmt , ... ) SOKOL_DEBUGT
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `sdtx_printf`:** variadic arguments require a finite typed specialization
 
 Source: [sokol_debugtext.h:754](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L754)
 
@@ -3361,9 +3363,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `char` | Parameter of the source C declaration. |
+| `c` | `char` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_putc ( char c )
@@ -3373,10 +3375,10 @@ text rendering
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_putc`](../image.lm2#L52350):**
 
 ```lm2
-image\gpu\sokol\sdtx_putc(c := input_c)
+image\gpu\sokol\sdtx_putc(input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3389,10 +3391,10 @@ Source: [sokol_debugtext.h:750](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `len` | `int` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_putr ( const char * str , int len )
@@ -3400,10 +3402,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_putr ( const char * str , int len )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_putr`](../image.lm2#L52983):**
 
 ```lm2
-image\gpu\sokol\sdtx_putr(str := input_str; len := input_len)
+image\gpu\sokol\sdtx_putr(input_str input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3418,9 +3420,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_puts ( const char * str )
@@ -3428,10 +3430,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_puts ( const char * str )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_puts`](../image.lm2#L50816):**
 
 ```lm2
-image\gpu\sokol\sdtx_puts(str := input_str)
+image\gpu\sokol\sdtx_puts(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3446,9 +3448,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sdtx_context` | Parameter of the source C declaration. |
+| `ctx` | `c.sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_set_context ( sdtx_context ctx )
@@ -3456,10 +3458,10 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_set_context ( sdtx_context ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_set_context`](../image.lm2#L51367):**
 
 ```lm2
-image\gpu\sokol\sdtx_set_context(ctx := input_ctx)
+image\gpu\sokol\sdtx_set_context(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3474,9 +3476,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sdtx_desc_t *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sdtx_desc_t_3fb37490ff` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_setup ( const sdtx_desc_t * desc )
@@ -3486,10 +3488,10 @@ initialization/shutdown
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_setup`](../image.lm2#L50937):**
 
 ```lm2
-image\gpu\sokol\sdtx_setup(desc := input_desc)
+image\gpu\sokol\sdtx_setup(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3510,7 +3512,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sdtx_shutdown`](../image.lm2#L54569):**
 
 ```lm2
 image\gpu\sokol\sdtx_shutdown()
@@ -3528,10 +3530,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `args` | `va_list` | Parameter of the source C declaration. |
+| `fmt` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL int sdtx_vprintf ( const char * fmt , va_list args )
@@ -3539,10 +3541,10 @@ SOKOL_DEBUGTEXT_API_DECL int sdtx_vprintf ( const char * fmt , va_list args )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sdtx_vprintf`](../image.lm2#L52972):**
 
 ```lm2
-image\gpu\sokol\sdtx_vprintf(fmt := input_fmt; args := input_args)
+image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3557,9 +3559,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `sfb_framebuffer` | Parameter of the source C declaration. |
+| `fb` | `c.sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_destroy_framebuffer ( sfb_framebuffer fb )
@@ -3569,10 +3571,10 @@ destroy framebuffer object
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfb_destroy_framebuffer`](../image.lm2#L51407):**
 
 ```lm2
-image\gpu\sokol\sfb_destroy_framebuffer(fb := input_fb)
+image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3585,9 +3587,9 @@ Source: [sokol_framebuffer.h:538](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sfb_framebuffer_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sfb_framebuffer_desc_77e2c1b326` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer sfb_make_framebuffer ( const sfb_framebuffer_desc * desc )
@@ -3597,10 +3599,10 @@ create a framebuffer object
 
 **Native result:** `sfb_framebuffer`.
 
-**Call shape:**
+**Call shape [`sfb_make_framebuffer`](../image.lm2#L50958):**
 
 ```lm2
-image\gpu\sokol\sfb_make_framebuffer(desc := input_desc)
+image\gpu\sokol\sfb_make_framebuffer(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3613,9 +3615,9 @@ Source: [sokol_framebuffer.h:536](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `sfb_framebuffer` | Parameter of the source C declaration. |
+| `fb` | `c.sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_desc sfb_query_framebuffer_desc ( sfb_framebuffer fb )
@@ -3625,10 +3627,10 @@ query the framebuffer desc, with default values patched in
 
 **Native result:** `sfb_framebuffer_desc`.
 
-**Call shape:**
+**Call shape [`sfb_query_framebuffer_desc`](../image.lm2#L51378):**
 
 ```lm2
-image\gpu\sokol\sfb_query_framebuffer_desc(fb := input_fb)
+image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3641,9 +3643,9 @@ Source: [sokol_framebuffer.h:553](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `sfb_framebuffer` | Parameter of the source C declaration. |
+| `fb` | `c.sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_info sfb_query_framebuffer_info ( sfb_framebuffer fb )
@@ -3653,10 +3655,10 @@ query current framebuffer properties
 
 **Native result:** `sfb_framebuffer_info`.
 
-**Call shape:**
+**Call shape [`sfb_query_framebuffer_info`](../image.lm2#L51388):**
 
 ```lm2
-image\gpu\sokol\sfb_query_framebuffer_info(fb := input_fb)
+image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3669,9 +3671,9 @@ Source: [sokol_framebuffer.h:551](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `sfb_framebuffer` | Parameter of the source C declaration. |
+| `fb` | `c.sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_resource_state sfb_query_framebuffer_state ( sfb_framebuffer fb )
@@ -3681,10 +3683,10 @@ query framebuffer resource state (valid or failed)
 
 **Native result:** `sfb_resource_state`.
 
-**Call shape:**
+**Call shape [`sfb_query_framebuffer_state`](../image.lm2#L51398):**
 
 ```lm2
-image\gpu\sokol\sfb_query_framebuffer_state(fb := input_fb)
+image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3697,9 +3699,9 @@ Source: [sokol_framebuffer.h:549](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `sfb_framebuffer` | Parameter of the source C declaration. |
+| `fb` | `c.sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render ( sfb_framebuffer fb )
@@ -3709,10 +3711,10 @@ draw framebuffer content with default shader (must be called inside a sokol-gfx 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfb_render`](../image.lm2#L51413):**
 
 ```lm2
-image\gpu\sokol\sfb_render(fb := input_fb)
+image\gpu\sokol\sfb_render(input_fb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3725,10 +3727,10 @@ Source: [sokol_framebuffer.h:544](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `sfb_framebuffer` | Parameter of the source C declaration. |
-| `desc` | `const sfb_render_desc *` | Parameter of the source C declaration. |
+| `fb` | `c.sfb_framebuffer` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sfb_render_desc_2a58c74cb5` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render_ex ( sfb_framebuffer fb , const sfb_render_desc * desc )
@@ -3738,10 +3740,10 @@ draw framebuffer content with injected shader (must be called inside a sokol-gfx
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfb_render_ex`](../image.lm2#L53225):**
 
 ```lm2
-image\gpu\sokol\sfb_render_ex(fb := input_fb; desc := input_desc)
+image\gpu\sokol\sfb_render_ex(input_fb input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3754,10 +3756,10 @@ Source: [sokol_framebuffer.h:546](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `sfb_framebuffer` | Parameter of the source C declaration. |
-| `desc` | `const sfb_resize_desc *` | Parameter of the source C declaration. |
+| `fb` | `c.sfb_framebuffer` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sfb_resize_desc_523bcd4d90` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL bool sfb_resize ( sfb_framebuffer fb , const sfb_resize_desc * desc )
@@ -3767,10 +3769,10 @@ resize internal images (no-op if resize isn't needed), return true when images h
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sfb_resize`](../image.lm2#L53238):**
 
 ```lm2
-image\gpu\sokol\sfb_resize(fb := input_fb; desc := input_desc)
+image\gpu\sokol\sfb_resize(input_fb input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3783,9 +3785,9 @@ Source: [sokol_framebuffer.h:540](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sfb_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sfb_desc_d9908c4820` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_setup ( const sfb_desc * desc )
@@ -3795,10 +3797,10 @@ setup sokol-framebuffer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfb_setup`](../image.lm2#L50947):**
 
 ```lm2
-image\gpu\sokol\sfb_setup(desc := input_desc)
+image\gpu\sokol\sfb_setup(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3821,7 +3823,7 @@ shutdown sokol-framebuffer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfb_shutdown`](../image.lm2#L54575):**
 
 ```lm2
 image\gpu\sokol\sfb_shutdown()
@@ -3837,10 +3839,10 @@ Source: [sokol_framebuffer.h:533](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `sfb_framebuffer` | Parameter of the source C declaration. |
-| `desc` | `const sfb_update_desc *` | Parameter of the source C declaration. |
+| `fb` | `c.sfb_framebuffer` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sfb_update_desc_db872bdb1b` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_update ( sfb_framebuffer fb , const sfb_update_desc * desc )
@@ -3850,10 +3852,10 @@ update framebuffer and/or color palette content (must be called outside any soko
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfb_update`](../image.lm2#L53250):**
 
 ```lm2
-image\gpu\sokol\sfb_update(fb := input_fb; desc := input_desc)
+image\gpu\sokol\sfb_update(input_fb input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3866,10 +3868,10 @@ Source: [sokol_framebuffer.h:542](https://github.com/floooh/sokol/blob/09558a100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `sfetch_handle_t` | Parameter of the source C declaration. |
-| `buffer` | `sfetch_range_t` | Parameter of the source C declaration. |
+| `h` | `c.sfetch_handle_t` | — |
+| `buffer` | `c.sfetch_range_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_bind_buffer ( sfetch_handle_t h , sfetch_range_t buffer )
@@ -3879,10 +3881,10 @@ bind a data buffer to a request (request must not currently have a buffer bound,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfetch_bind_buffer`](../image.lm2#L53263):**
 
 ```lm2
-image\gpu\sokol\sfetch_bind_buffer(h := input_h; buffer := input_buffer)
+image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3895,9 +3897,9 @@ Source: [sokol_fetch.h:1105](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `sfetch_handle_t` | Parameter of the source C declaration. |
+| `h` | `c.sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_cancel ( sfetch_handle_t h )
@@ -3907,10 +3909,10 @@ cancel a request that's in flight (will call response callback with .cancelled +
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfetch_cancel`](../image.lm2#L51444):**
 
 ```lm2
-image\gpu\sokol\sfetch_cancel(h := input_h)
+image\gpu\sokol\sfetch_cancel(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3923,9 +3925,9 @@ Source: [sokol_fetch.h:1109](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `sfetch_handle_t` | Parameter of the source C declaration. |
+| `h` | `c.sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_continue ( sfetch_handle_t h )
@@ -3935,10 +3937,10 @@ continue a paused request
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfetch_continue`](../image.lm2#L51450):**
 
 ```lm2
-image\gpu\sokol\sfetch_continue(h := input_h)
+image\gpu\sokol\sfetch_continue(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3961,7 +3963,7 @@ get the desc struct that was passed to sfetch_setup()
 
 **Native result:** `sfetch_desc_t`.
 
-**Call shape:**
+**Call shape [`sfetch_desc`](../image.lm2#L54226):**
 
 ```lm2
 image\gpu\sokol\sfetch_desc()
@@ -3987,7 +3989,7 @@ do per-frame work, moves requests into and out of IO threads, and invokes respon
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfetch_dowork`](../image.lm2#L54581):**
 
 ```lm2
 image\gpu\sokol\sfetch_dowork()
@@ -4003,9 +4005,9 @@ Source: [sokol_fetch.h:1102](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `sfetch_handle_t` | Parameter of the source C declaration. |
+| `h` | `c.sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_handle_valid ( sfetch_handle_t h )
@@ -4015,10 +4017,10 @@ return true if a handle is valid *and* the request is alive
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sfetch_handle_valid`](../image.lm2#L51424):**
 
 ```lm2
-image\gpu\sokol\sfetch_handle_valid(h := input_h)
+image\gpu\sokol\sfetch_handle_valid(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4041,7 +4043,7 @@ return the value of the SFETCH_MAX_PATH implementation config value
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sfetch_max_path`](../image.lm2#L54477):**
 
 ```lm2
 image\gpu\sokol\sfetch_max_path()
@@ -4067,7 +4069,7 @@ return the max userdata size in number of bytes (SFETCH_MAX_USERDATA_UINT64 * si
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sfetch_max_userdata_bytes`](../image.lm2#L54483):**
 
 ```lm2
 image\gpu\sokol\sfetch_max_userdata_bytes()
@@ -4083,9 +4085,9 @@ Source: [sokol_fetch.h:1093](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `sfetch_handle_t` | Parameter of the source C declaration. |
+| `h` | `c.sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_pause ( sfetch_handle_t h )
@@ -4095,10 +4097,10 @@ pause a request (will call response callback each frame with .paused)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfetch_pause`](../image.lm2#L51456):**
 
 ```lm2
-image\gpu\sokol\sfetch_pause(h := input_h)
+image\gpu\sokol\sfetch_pause(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4111,9 +4113,9 @@ Source: [sokol_fetch.h:1111](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `request` | `const sfetch_request_t *` | Parameter of the source C declaration. |
+| `request` | `c.lmx_graphics_sokol_readonly_sfetch_request_t_e9559b5bf5` | — |
 
 ```c
 SOKOL_FETCH_API_DECL sfetch_handle_t sfetch_send ( const sfetch_request_t * request )
@@ -4123,10 +4125,10 @@ send a fetch-request, get handle to request back
 
 **Native result:** `sfetch_handle_t`.
 
-**Call shape:**
+**Call shape [`sfetch_send`](../image.lm2#L50979):**
 
 ```lm2
-image\gpu\sokol\sfetch_send(request := input_request)
+image\gpu\sokol\sfetch_send(input_request)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4139,9 +4141,9 @@ Source: [sokol_fetch.h:1098](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sfetch_desc_t *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sfetch_desc_t_e8fa3794b7` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_setup ( const sfetch_desc_t * desc )
@@ -4151,10 +4153,10 @@ setup sokol-fetch (can be called on multiple threads)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfetch_setup`](../image.lm2#L50968):**
 
 ```lm2
-image\gpu\sokol\sfetch_setup(desc := input_desc)
+image\gpu\sokol\sfetch_setup(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4177,7 +4179,7 @@ discard a sokol-fetch context
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sfetch_shutdown`](../image.lm2#L54587):**
 
 ```lm2
 image\gpu\sokol\sfetch_shutdown()
@@ -4193,9 +4195,9 @@ Source: [sokol_fetch.h:1087](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `sfetch_handle_t` | Parameter of the source C declaration. |
+| `h` | `c.sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void * sfetch_unbind_buffer ( sfetch_handle_t h )
@@ -4205,10 +4207,10 @@ clear the 'buffer binding' of a request, returns previous buffer pointer (can be
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`sfetch_unbind_buffer`](../image.lm2#L51435):**
 
 ```lm2
-image\gpu\sokol\sfetch_unbind_buffer(h := input_h)
+image\gpu\sokol\sfetch_unbind_buffer(input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4231,7 +4233,7 @@ return true if sokol-fetch has been setup
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sfetch_valid`](../image.lm2#L53962):**
 
 ```lm2
 image\gpu\sokol\sfetch_valid()
@@ -4247,9 +4249,9 @@ Source: [sokol_fetch.h:1089](https://github.com/floooh/sokol/blob/09558a10085705
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `sg_commit_listener` | Parameter of the source C declaration. |
+| `listener` | `c.sg_commit_listener` | — |
 
 ```c
 SOKOL_GFX_API_DECL bool sg_add_commit_listener ( sg_commit_listener listener )
@@ -4257,10 +4259,10 @@ SOKOL_GFX_API_DECL bool sg_add_commit_listener ( sg_commit_listener listener )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sg_add_commit_listener`](../image.lm2#L51584):**
 
 ```lm2
-image\gpu\sokol\sg_add_commit_listener(listener := input_listener)
+image\gpu\sokol\sg_add_commit_listener(input_listener)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4285,7 +4287,7 @@ separate resource allocation and initialization (for async setup)
 
 **Native result:** `sg_buffer`.
 
-**Call shape:**
+**Call shape [`sg_alloc_buffer`](../image.lm2#L54250):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_buffer()
@@ -4309,7 +4311,7 @@ SOKOL_GFX_API_DECL sg_image sg_alloc_image ( void )
 
 **Native result:** `sg_image`.
 
-**Call shape:**
+**Call shape [`sg_alloc_image`](../image.lm2#L54283):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_image()
@@ -4335,7 +4337,7 @@ SOKOL_GFX_API_DECL sg_pipeline sg_alloc_pipeline ( void )
 
 **Native result:** `sg_pipeline`.
 
-**Call shape:**
+**Call shape [`sg_alloc_pipeline`](../image.lm2#L54307):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_pipeline()
@@ -4361,7 +4363,7 @@ SOKOL_GFX_API_DECL sg_sampler sg_alloc_sampler ( void )
 
 **Native result:** `sg_sampler`.
 
-**Call shape:**
+**Call shape [`sg_alloc_sampler`](../image.lm2#L54315):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_sampler()
@@ -4387,7 +4389,7 @@ SOKOL_GFX_API_DECL sg_shader sg_alloc_shader ( void )
 
 **Native result:** `sg_shader`.
 
-**Call shape:**
+**Call shape [`sg_alloc_shader`](../image.lm2#L54323):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_shader()
@@ -4413,7 +4415,7 @@ SOKOL_GFX_API_DECL sg_view sg_alloc_view ( void )
 
 **Native result:** `sg_view`.
 
-**Call shape:**
+**Call shape [`sg_alloc_view`](../image.lm2#L54347):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_view()
@@ -4431,9 +4433,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bindings` | `const sg_bindings *` | Parameter of the source C declaration. |
+| `bindings` | `c.lmx_graphics_sokol_readonly_sg_bindings_a76120c609` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_bindings ( const sg_bindings * bindings )
@@ -4441,10 +4443,10 @@ SOKOL_GFX_API_DECL void sg_apply_bindings ( const sg_bindings * bindings )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_apply_bindings`](../image.lm2#L50988):**
 
 ```lm2
-image\gpu\sokol\sg_apply_bindings(bindings := input_bindings)
+image\gpu\sokol\sg_apply_bindings(input_bindings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4459,9 +4461,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_pipeline ( sg_pipeline pip )
@@ -4469,10 +4471,10 @@ SOKOL_GFX_API_DECL void sg_apply_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_apply_pipeline`](../image.lm2#L51807):**
 
 ```lm2
-image\gpu\sokol\sg_apply_pipeline(pip := input_pip)
+image\gpu\sokol\sg_apply_pipeline(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4487,13 +4489,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_scissor_rect ( int x , int y , int width , int height , bool origin_top_left )
@@ -4501,10 +4503,10 @@ SOKOL_GFX_API_DECL void sg_apply_scissor_rect ( int x , int y , int width , int 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_apply_scissor_rect`](../image.lm2#L53827):**
 
 ```lm2
-image\gpu\sokol\sg_apply_scissor_rect(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4519,13 +4521,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `width` | `float` | Parameter of the source C declaration. |
-| `height` | `float` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `width` | `float` | — |
+| `height` | `float` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_scissor_rectf ( float x , float y , float width , float height , bool origin_top_left )
@@ -4533,10 +4535,10 @@ SOKOL_GFX_API_DECL void sg_apply_scissor_rectf ( float x , float y , float width
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_apply_scissor_rectf`](../image.lm2#L53609):**
 
 ```lm2
-image\gpu\sokol\sg_apply_scissor_rectf(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4551,10 +4553,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ub_slot` | `int` | Parameter of the source C declaration. |
-| `data` | `const sg_range *` | Parameter of the source C declaration. |
+| `ub_slot` | `int` | — |
+| `data` | `c.lmx_graphics_sokol_readonly_sg_range_43a32c6b6a` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_uniforms ( int ub_slot , const sg_range * data )
@@ -4562,10 +4564,10 @@ SOKOL_GFX_API_DECL void sg_apply_uniforms ( int ub_slot , const sg_range * data 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_apply_uniforms`](../image.lm2#L53770):**
 
 ```lm2
-image\gpu\sokol\sg_apply_uniforms(ub_slot := input_ub_slot; data := input_data)
+image\gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4580,13 +4582,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_viewport ( int x , int y , int width , int height , bool origin_top_left )
@@ -4594,10 +4596,10 @@ SOKOL_GFX_API_DECL void sg_apply_viewport ( int x , int y , int width , int heig
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_apply_viewport`](../image.lm2#L53836):**
 
 ```lm2
-image\gpu\sokol\sg_apply_viewport(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4612,13 +4614,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `width` | `float` | Parameter of the source C declaration. |
-| `height` | `float` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `width` | `float` | — |
+| `height` | `float` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_viewportf ( float x , float y , float width , float height , bool origin_top_left )
@@ -4626,10 +4628,10 @@ SOKOL_GFX_API_DECL void sg_apply_viewportf ( float x , float y , float width , f
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_apply_viewportf`](../image.lm2#L53618):**
 
 ```lm2
-image\gpu\sokol\sg_apply_viewportf(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4644,9 +4646,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pass` | `const sg_pass *` | Parameter of the source C declaration. |
+| `pass` | `c.lmx_graphics_sokol_readonly_sg_pass_4e061e23ac` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_begin_pass ( const sg_pass * pass )
@@ -4656,10 +4658,10 @@ render and compute functions
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_begin_pass`](../image.lm2#L51075):**
 
 ```lm2
-image\gpu\sokol\sg_begin_pass(pass := input_pass)
+image\gpu\sokol\sg_begin_pass(input_pass)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4672,11 +4674,11 @@ Source: [sokol_gfx.h:6310](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `color_a` | `const sg_color *` | Parameter of the source C declaration. |
-| `color_b` | `const sg_color *` | Parameter of the source C declaration. |
-| `amount` | `float` | Parameter of the source C declaration. |
+| `color_a` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `color_b` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `amount` | `float` | — |
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_lerp ( const sg_color * color_a , const sg_color * color_b , float amount )
@@ -4684,10 +4686,10 @@ SOKOL_COLOR_API_DECL sg_color sg_color_lerp ( const sg_color * color_a , const s
 
 **Native result:** `sg_color`.
 
-**Call shape:**
+**Call shape [`sg_color_lerp`](../image.lm2#L52997):**
 
 ```lm2
-image\gpu\sokol\sg_color_lerp(color_a := input_color_a; color_b := input_color_b; amount := input_amount)
+image\gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4702,11 +4704,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `color_a` | `const sg_color *` | Parameter of the source C declaration. |
-| `color_b` | `const sg_color *` | Parameter of the source C declaration. |
-| `amount` | `float` | Parameter of the source C declaration. |
+| `color_a` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `color_b` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `amount` | `float` | — |
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_lerp_precise ( const sg_color * color_a , const sg_color * color_b , float amount )
@@ -4714,10 +4716,10 @@ SOKOL_COLOR_API_DECL sg_color sg_color_lerp_precise ( const sg_color * color_a ,
 
 **Native result:** `sg_color`.
 
-**Call shape:**
+**Call shape [`sg_color_lerp_precise`](../image.lm2#L53004):**
 
 ```lm2
-image\gpu\sokol\sg_color_lerp_precise(color_a := input_color_a; color_b := input_color_b; amount := input_amount)
+image\gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4732,10 +4734,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `color` | `const sg_color *` | Parameter of the source C declaration. |
-| `scale` | `float` | Parameter of the source C declaration. |
+| `color` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `scale` | `float` | — |
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_multiply ( const sg_color * color , float scale )
@@ -4743,10 +4745,10 @@ SOKOL_COLOR_API_DECL sg_color sg_color_multiply ( const sg_color * color , float
 
 **Native result:** `sg_color`.
 
-**Call shape:**
+**Call shape [`sg_color_multiply`](../image.lm2#L53016):**
 
 ```lm2
-image\gpu\sokol\sg_color_multiply(color := input_color; scale := input_scale)
+image\gpu\sokol\sg_color_multiply(input_color input_scale)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4769,7 +4771,7 @@ SOKOL_GFX_API_DECL void sg_commit ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_commit`](../image.lm2#L54592):**
 
 ```lm2
 image\gpu\sokol\sg_commit()
@@ -4787,9 +4789,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_copy_buffer_to_buffer_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_buffer_to_buffer_desc_03b5706a16` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_buffer_to_buffer ( const sg_copy_buffer_to_buffer_desc * desc )
@@ -4797,10 +4799,10 @@ SOKOL_GFX_API_DECL void sg_copy_buffer_to_buffer ( const sg_copy_buffer_to_buffe
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_copy_buffer_to_buffer`](../image.lm2#L51018):**
 
 ```lm2
-image\gpu\sokol\sg_copy_buffer_to_buffer(desc := input_desc)
+image\gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4815,9 +4817,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_copy_buffer_to_image_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_buffer_to_image_desc_38bf6dd1f5` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_buffer_to_image ( const sg_copy_buffer_to_image_desc * desc )
@@ -4825,10 +4827,10 @@ SOKOL_GFX_API_DECL void sg_copy_buffer_to_image ( const sg_copy_buffer_to_image_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_copy_buffer_to_image`](../image.lm2#L51027):**
 
 ```lm2
-image\gpu\sokol\sg_copy_buffer_to_image(desc := input_desc)
+image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4843,9 +4845,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_copy_image_to_image_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_image_to_image_desc_b3dfb80650` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_image_to_image ( const sg_copy_image_to_image_desc * desc )
@@ -4853,10 +4855,10 @@ SOKOL_GFX_API_DECL void sg_copy_image_to_image ( const sg_copy_image_to_image_de
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_copy_image_to_image`](../image.lm2#L51036):**
 
 ```lm2
-image\gpu\sokol\sg_copy_image_to_image(desc := input_desc)
+image\gpu\sokol\sg_copy_image_to_image(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4881,7 +4883,7 @@ D3D11: return ID3D11Device
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_d3d11_device`](../image.lm2#L54050):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_device()
@@ -4907,7 +4909,7 @@ D3D11: return ID3D11DeviceContext
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_d3d11_device_context`](../image.lm2#L54056):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_device_context()
@@ -4923,9 +4925,9 @@ Source: [sokol_gfx.h:6548](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_buffer_info sg_d3d11_query_buffer_info ( sg_buffer buf )
@@ -4935,10 +4937,10 @@ D3D11: get internal buffer resource objects
 
 **Native result:** `sg_d3d11_buffer_info`.
 
-**Call shape:**
+**Call shape [`sg_d3d11_query_buffer_info`](../image.lm2#L51496):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_buffer_info(buf := input_buf)
+image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4951,9 +4953,9 @@ Source: [sokol_gfx.h:6550](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_image_info sg_d3d11_query_image_info ( sg_image img )
@@ -4963,10 +4965,10 @@ D3D11: get internal image resource objects
 
 **Native result:** `sg_d3d11_image_info`.
 
-**Call shape:**
+**Call shape [`sg_d3d11_query_image_info`](../image.lm2#L51600):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_image_info(img := input_img)
+image\gpu\sokol\sg_d3d11_query_image_info(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4979,9 +4981,9 @@ Source: [sokol_gfx.h:6552](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_pipeline_info sg_d3d11_query_pipeline_info ( sg_pipeline pip )
@@ -4991,10 +4993,10 @@ D3D11: get internal pipeline resource objects
 
 **Native result:** `sg_d3d11_pipeline_info`.
 
-**Call shape:**
+**Call shape [`sg_d3d11_query_pipeline_info`](../image.lm2#L51752):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_pipeline_info(pip := input_pip)
+image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5007,9 +5009,9 @@ Source: [sokol_gfx.h:6558](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_sampler_info sg_d3d11_query_sampler_info ( sg_sampler smp )
@@ -5019,10 +5021,10 @@ D3D11: get internal sampler resource objects
 
 **Native result:** `sg_d3d11_sampler_info`.
 
-**Call shape:**
+**Call shape [`sg_d3d11_query_sampler_info`](../image.lm2#L51848):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_sampler_info(smp := input_smp)
+image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5035,9 +5037,9 @@ Source: [sokol_gfx.h:6554](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_shader_info sg_d3d11_query_shader_info ( sg_shader shd )
@@ -5047,10 +5049,10 @@ D3D11: get internal shader resource objects
 
 **Native result:** `sg_d3d11_shader_info`.
 
-**Call shape:**
+**Call shape [`sg_d3d11_query_shader_info`](../image.lm2#L51939):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_shader_info(shd := input_shd)
+image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5063,9 +5065,9 @@ Source: [sokol_gfx.h:6556](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_view_info sg_d3d11_query_view_info ( sg_view view )
@@ -5075,10 +5077,10 @@ D3D11: get internal view resource objects
 
 **Native result:** `sg_d3d11_view_info`.
 
-**Call shape:**
+**Call shape [`sg_d3d11_query_view_info`](../image.lm2#L52039):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_view_info(view := input_view)
+image\gpu\sokol\sg_d3d11_query_view_info(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5091,9 +5093,9 @@ Source: [sokol_gfx.h:6560](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_buffer ( sg_buffer buf )
@@ -5101,10 +5103,10 @@ SOKOL_GFX_API_DECL void sg_dealloc_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_dealloc_buffer`](../image.lm2#L51554):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_buffer(buf := input_buf)
+image\gpu\sokol\sg_dealloc_buffer(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5119,9 +5121,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_image ( sg_image img )
@@ -5129,10 +5131,10 @@ SOKOL_GFX_API_DECL void sg_dealloc_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_dealloc_image`](../image.lm2#L51721):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_image(img := input_img)
+image\gpu\sokol\sg_dealloc_image(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5147,9 +5149,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_pipeline ( sg_pipeline pip )
@@ -5157,10 +5159,10 @@ SOKOL_GFX_API_DECL void sg_dealloc_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_dealloc_pipeline`](../image.lm2#L51812):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_pipeline(pip := input_pip)
+image\gpu\sokol\sg_dealloc_pipeline(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5175,9 +5177,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_sampler ( sg_sampler smp )
@@ -5185,10 +5187,10 @@ SOKOL_GFX_API_DECL void sg_dealloc_sampler ( sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_dealloc_sampler`](../image.lm2#L51913):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_sampler(smp := input_smp)
+image\gpu\sokol\sg_dealloc_sampler(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5203,9 +5205,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_shader ( sg_shader shd )
@@ -5213,10 +5215,10 @@ SOKOL_GFX_API_DECL void sg_dealloc_shader ( sg_shader shd )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_dealloc_shader`](../image.lm2#L52004):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_shader(shd := input_shd)
+image\gpu\sokol\sg_dealloc_shader(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5231,9 +5233,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_view ( sg_view view )
@@ -5241,10 +5243,10 @@ SOKOL_GFX_API_DECL void sg_dealloc_view ( sg_view view )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_dealloc_view`](../image.lm2#L52112):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_view(view := input_view)
+image\gpu\sokol\sg_dealloc_view(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5259,9 +5261,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_buffer ( sg_buffer buf )
@@ -5269,10 +5271,10 @@ SOKOL_GFX_API_DECL void sg_destroy_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_destroy_buffer`](../image.lm2#L51559):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_buffer(buf := input_buf)
+image\gpu\sokol\sg_destroy_buffer(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5287,9 +5289,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_image ( sg_image img )
@@ -5297,10 +5299,10 @@ SOKOL_GFX_API_DECL void sg_destroy_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_destroy_image`](../image.lm2#L51726):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_image(img := input_img)
+image\gpu\sokol\sg_destroy_image(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5315,9 +5317,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_pipeline ( sg_pipeline pip )
@@ -5325,10 +5327,10 @@ SOKOL_GFX_API_DECL void sg_destroy_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_destroy_pipeline`](../image.lm2#L51817):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_pipeline(pip := input_pip)
+image\gpu\sokol\sg_destroy_pipeline(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5343,9 +5345,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_sampler ( sg_sampler smp )
@@ -5353,10 +5355,10 @@ SOKOL_GFX_API_DECL void sg_destroy_sampler ( sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_destroy_sampler`](../image.lm2#L51918):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_sampler(smp := input_smp)
+image\gpu\sokol\sg_destroy_sampler(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5371,9 +5373,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_shader ( sg_shader shd )
@@ -5381,10 +5383,10 @@ SOKOL_GFX_API_DECL void sg_destroy_shader ( sg_shader shd )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_destroy_shader`](../image.lm2#L52009):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_shader(shd := input_shd)
+image\gpu\sokol\sg_destroy_shader(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5399,9 +5401,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_view ( sg_view view )
@@ -5409,10 +5411,10 @@ SOKOL_GFX_API_DECL void sg_destroy_view ( sg_view view )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_destroy_view`](../image.lm2#L52117):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_view(view := input_view)
+image\gpu\sokol\sg_destroy_view(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5435,7 +5437,7 @@ SOKOL_GFX_API_DECL void sg_disable_stats ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_disable_stats`](../image.lm2#L54597):**
 
 ```lm2
 image\gpu\sokol\sg_disable_stats()
@@ -5453,11 +5455,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num_groups_x` | `int` | Parameter of the source C declaration. |
-| `num_groups_y` | `int` | Parameter of the source C declaration. |
-| `num_groups_z` | `int` | Parameter of the source C declaration. |
+| `num_groups_x` | `int` | — |
+| `num_groups_y` | `int` | — |
+| `num_groups_z` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dispatch ( int num_groups_x , int num_groups_y , int num_groups_z )
@@ -5465,10 +5467,10 @@ SOKOL_GFX_API_DECL void sg_dispatch ( int num_groups_x , int num_groups_y , int 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_dispatch`](../image.lm2#L52937):**
 
 ```lm2
-image\gpu\sokol\sg_dispatch(num_groups_x := input_num_groups_x; num_groups_y := input_num_groups_y; num_groups_z := input_num_groups_z)
+image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5483,10 +5485,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
-| `offset` | `int` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
+| `offset` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dispatch_indirect ( sg_buffer buf , int offset )
@@ -5494,10 +5496,10 @@ SOKOL_GFX_API_DECL void sg_dispatch_indirect ( sg_buffer buf , int offset )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_dispatch_indirect`](../image.lm2#L53285):**
 
 ```lm2
-image\gpu\sokol\sg_dispatch_indirect(buf := input_buf; offset := input_offset)
+image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5512,11 +5514,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base_element` | `int` | Parameter of the source C declaration. |
-| `num_elements` | `int` | Parameter of the source C declaration. |
-| `num_instances` | `int` | Parameter of the source C declaration. |
+| `base_element` | `int` | — |
+| `num_elements` | `int` | — |
+| `num_instances` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_draw ( int base_element , int num_elements , int num_instances )
@@ -5524,10 +5526,10 @@ SOKOL_GFX_API_DECL void sg_draw ( int base_element , int num_elements , int num_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_draw`](../image.lm2#L52860):**
 
 ```lm2
-image\gpu\sokol\sg_draw(base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances)
+image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5542,13 +5544,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base_element` | `int` | Parameter of the source C declaration. |
-| `num_elements` | `int` | Parameter of the source C declaration. |
-| `num_instances` | `int` | Parameter of the source C declaration. |
-| `base_vertex` | `int` | Parameter of the source C declaration. |
-| `base_instance` | `int` | Parameter of the source C declaration. |
+| `base_element` | `int` | — |
+| `num_elements` | `int` | — |
+| `num_instances` | `int` | — |
+| `base_vertex` | `int` | — |
+| `base_instance` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_draw_ex ( int base_element , int num_elements , int num_instances , int base_vertex , int base_instance )
@@ -5556,10 +5558,10 @@ SOKOL_GFX_API_DECL void sg_draw_ex ( int base_element , int num_elements , int n
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_draw_ex`](../image.lm2#L52848):**
 
 ```lm2
-image\gpu\sokol\sg_draw_ex(base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances; base_vertex := input_base_vertex; base_instance := input_base_instance)
+image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5574,10 +5576,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
-| `offset` | `int` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
+| `offset` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_draw_indirect ( sg_buffer buf , int offset )
@@ -5585,10 +5587,10 @@ SOKOL_GFX_API_DECL void sg_draw_indirect ( sg_buffer buf , int offset )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_draw_indirect`](../image.lm2#L53291):**
 
 ```lm2
-image\gpu\sokol\sg_draw_indirect(buf := input_buf; offset := input_offset)
+image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5613,7 +5615,7 @@ frame and total stats
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_enable_stats`](../image.lm2#L54603):**
 
 ```lm2
 image\gpu\sokol\sg_enable_stats()
@@ -5637,7 +5639,7 @@ SOKOL_GFX_API_DECL void sg_end_pass ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_end_pass`](../image.lm2#L54608):**
 
 ```lm2
 image\gpu\sokol\sg_end_pass()
@@ -5655,9 +5657,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_buffer ( sg_buffer buf )
@@ -5665,10 +5667,10 @@ SOKOL_GFX_API_DECL void sg_fail_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_fail_buffer`](../image.lm2#L51564):**
 
 ```lm2
-image\gpu\sokol\sg_fail_buffer(buf := input_buf)
+image\gpu\sokol\sg_fail_buffer(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5683,9 +5685,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_image ( sg_image img )
@@ -5693,10 +5695,10 @@ SOKOL_GFX_API_DECL void sg_fail_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_fail_image`](../image.lm2#L51731):**
 
 ```lm2
-image\gpu\sokol\sg_fail_image(img := input_img)
+image\gpu\sokol\sg_fail_image(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5711,9 +5713,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_pipeline ( sg_pipeline pip )
@@ -5721,10 +5723,10 @@ SOKOL_GFX_API_DECL void sg_fail_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_fail_pipeline`](../image.lm2#L51822):**
 
 ```lm2
-image\gpu\sokol\sg_fail_pipeline(pip := input_pip)
+image\gpu\sokol\sg_fail_pipeline(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5739,9 +5741,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_sampler ( sg_sampler smp )
@@ -5749,10 +5751,10 @@ SOKOL_GFX_API_DECL void sg_fail_sampler ( sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_fail_sampler`](../image.lm2#L51923):**
 
 ```lm2
-image\gpu\sokol\sg_fail_sampler(smp := input_smp)
+image\gpu\sokol\sg_fail_sampler(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5767,9 +5769,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_shader ( sg_shader shd )
@@ -5777,10 +5779,10 @@ SOKOL_GFX_API_DECL void sg_fail_shader ( sg_shader shd )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_fail_shader`](../image.lm2#L52014):**
 
 ```lm2
-image\gpu\sokol\sg_fail_shader(shd := input_shd)
+image\gpu\sokol\sg_fail_shader(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5795,9 +5797,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_view ( sg_view view )
@@ -5805,10 +5807,10 @@ SOKOL_GFX_API_DECL void sg_fail_view ( sg_view view )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_fail_view`](../image.lm2#L52122):**
 
 ```lm2
-image\gpu\sokol\sg_fail_view(view := input_view)
+image\gpu\sokol\sg_fail_view(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5823,9 +5825,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_buffer_info sg_gl_query_buffer_info ( sg_buffer buf )
@@ -5835,10 +5837,10 @@ GL: get internal buffer resource objects
 
 **Native result:** `sg_gl_buffer_info`.
 
-**Call shape:**
+**Call shape [`sg_gl_query_buffer_info`](../image.lm2#L51506):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_buffer_info(buf := input_buf)
+image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5851,9 +5853,9 @@ Source: [sokol_gfx.h:6605](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_image_info sg_gl_query_image_info ( sg_image img )
@@ -5863,10 +5865,10 @@ GL: get internal image resource objects
 
 **Native result:** `sg_gl_image_info`.
 
-**Call shape:**
+**Call shape [`sg_gl_query_image_info`](../image.lm2#L51610):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_image_info(img := input_img)
+image\gpu\sokol\sg_gl_query_image_info(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5879,9 +5881,9 @@ Source: [sokol_gfx.h:6607](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_sampler_info sg_gl_query_sampler_info ( sg_sampler smp )
@@ -5891,10 +5893,10 @@ GL: get internal sampler resource objects
 
 **Native result:** `sg_gl_sampler_info`.
 
-**Call shape:**
+**Call shape [`sg_gl_query_sampler_info`](../image.lm2#L51858):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_sampler_info(smp := input_smp)
+image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5907,9 +5909,9 @@ Source: [sokol_gfx.h:6609](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_shader_info sg_gl_query_shader_info ( sg_shader shd )
@@ -5919,10 +5921,10 @@ GL: get internal shader resource objects
 
 **Native result:** `sg_gl_shader_info`.
 
-**Call shape:**
+**Call shape [`sg_gl_query_shader_info`](../image.lm2#L51949):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_shader_info(shd := input_shd)
+image\gpu\sokol\sg_gl_query_shader_info(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5935,9 +5937,9 @@ Source: [sokol_gfx.h:6611](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_view_info sg_gl_query_view_info ( sg_view view )
@@ -5947,10 +5949,10 @@ GL: get internal view resource objects
 
 **Native result:** `sg_gl_view_info`.
 
-**Call shape:**
+**Call shape [`sg_gl_query_view_info`](../image.lm2#L52049):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_view_info(view := input_view)
+image\gpu\sokol\sg_gl_query_view_info(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5963,10 +5965,10 @@ Source: [sokol_gfx.h:6613](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
-| `desc` | `const sg_buffer_desc *` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_buffer ( sg_buffer buf , const sg_buffer_desc * desc )
@@ -5974,10 +5976,10 @@ SOKOL_GFX_API_DECL void sg_init_buffer ( sg_buffer buf , const sg_buffer_desc * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_init_buffer`](../image.lm2#L53274):**
 
 ```lm2
-image\gpu\sokol\sg_init_buffer(buf := input_buf; desc := input_desc)
+image\gpu\sokol\sg_init_buffer(input_buf input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5992,10 +5994,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
-| `desc` | `const sg_image_desc *` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_image ( sg_image img , const sg_image_desc * desc )
@@ -6003,10 +6005,10 @@ SOKOL_GFX_API_DECL void sg_init_image ( sg_image img , const sg_image_desc * des
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_init_image`](../image.lm2#L53302):**
 
 ```lm2
-image\gpu\sokol\sg_init_image(img := input_img; desc := input_desc)
+image\gpu\sokol\sg_init_image(input_img input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6021,10 +6023,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
-| `desc` | `const sg_pipeline_desc *` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_pipeline ( sg_pipeline pip , const sg_pipeline_desc * desc )
@@ -6032,10 +6034,10 @@ SOKOL_GFX_API_DECL void sg_init_pipeline ( sg_pipeline pip , const sg_pipeline_d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_init_pipeline`](../image.lm2#L53313):**
 
 ```lm2
-image\gpu\sokol\sg_init_pipeline(pip := input_pip; desc := input_desc)
+image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6050,10 +6052,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smg` | `sg_sampler` | Parameter of the source C declaration. |
-| `desc` | `const sg_sampler_desc *` | Parameter of the source C declaration. |
+| `smg` | `c.sg_sampler` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_sampler ( sg_sampler smg , const sg_sampler_desc * desc )
@@ -6061,10 +6063,10 @@ SOKOL_GFX_API_DECL void sg_init_sampler ( sg_sampler smg , const sg_sampler_desc
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_init_sampler`](../image.lm2#L53354):**
 
 ```lm2
-image\gpu\sokol\sg_init_sampler(smg := input_smg; desc := input_desc)
+image\gpu\sokol\sg_init_sampler(input_smg input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6079,10 +6081,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
-| `desc` | `const sg_shader_desc *` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_shader ( sg_shader shd , const sg_shader_desc * desc )
@@ -6090,10 +6092,10 @@ SOKOL_GFX_API_DECL void sg_init_shader ( sg_shader shd , const sg_shader_desc * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_init_shader`](../image.lm2#L53365):**
 
 ```lm2
-image\gpu\sokol\sg_init_shader(shd := input_shd; desc := input_desc)
+image\gpu\sokol\sg_init_shader(input_shd input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6108,10 +6110,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
-| `desc` | `const sg_view_desc *` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_view ( sg_view view , const sg_view_desc * desc )
@@ -6119,10 +6121,10 @@ SOKOL_GFX_API_DECL void sg_init_view ( sg_view view , const sg_view_desc * desc 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_init_view`](../image.lm2#L53376):**
 
 ```lm2
-image\gpu\sokol\sg_init_view(view := input_view; desc := input_desc)
+image\gpu\sokol\sg_init_view(input_view input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6137,9 +6139,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `trace_hooks` | `const sg_trace_hooks *` | Parameter of the source C declaration. |
+| `trace_hooks` | `c.lmx_graphics_sokol_readonly_sg_trace_hooks_ba162c1bec` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_trace_hooks sg_install_trace_hooks ( const sg_trace_hooks * trace_hooks )
@@ -6147,10 +6149,10 @@ SOKOL_GFX_API_DECL sg_trace_hooks sg_install_trace_hooks ( const sg_trace_hooks 
 
 **Native result:** `sg_trace_hooks`.
 
-**Call shape:**
+**Call shape [`sg_install_trace_hooks`](../image.lm2#L51152):**
 
 ```lm2
-image\gpu\sokol\sg_install_trace_hooks(trace_hooks := input_trace_hooks)
+image\gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6173,7 +6175,7 @@ SOKOL_GFX_API_DECL bool sg_isvalid ( void )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sg_isvalid`](../image.lm2#L53967):**
 
 ```lm2
 image\gpu\sokol\sg_isvalid()
@@ -6191,9 +6193,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_buffer_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_make_buffer ( const sg_buffer_desc * desc )
@@ -6203,10 +6205,10 @@ resource creation and destruction
 
 **Native result:** `sg_buffer`.
 
-**Call shape:**
+**Call shape [`sg_make_buffer`](../image.lm2#L50999):**
 
 ```lm2
-image\gpu\sokol\sg_make_buffer(desc := input_desc)
+image\gpu\sokol\sg_make_buffer(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6219,12 +6221,12 @@ Source: [sokol_gfx.h:6296](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 inline sg_color sg_make_color ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -6232,10 +6234,10 @@ inline sg_color sg_make_color ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 
 **Native result:** `sg_color`.
 
-**Call shape:**
+**Call shape [`sg_make_color`](../image.lm2#L52295):**
 
 ```lm2
-image\gpu\sokol\sg_make_color(r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sg_make_color(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6250,9 +6252,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `uint32_t` | Parameter of the source C declaration. |
+| `rgba` | `c.uint32_t` | — |
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_make_color_1i ( uint32_t rgba )
@@ -6260,10 +6262,10 @@ SOKOL_COLOR_API_DECL sg_color sg_make_color_1i ( uint32_t rgba )
 
 **Native result:** `sg_color`.
 
-**Call shape:**
+**Call shape [`sg_make_color_1i`](../image.lm2#L52179):**
 
 ```lm2
-image\gpu\sokol\sg_make_color_1i(rgba := input_rgba)
+image\gpu\sokol\sg_make_color_1i(input_rgba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6278,12 +6280,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_make_color_4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -6291,10 +6293,10 @@ SOKOL_COLOR_API_DECL sg_color sg_make_color_4b ( uint8_t r , uint8_t g , uint8_t
 
 **Native result:** `sg_color`.
 
-**Call shape:**
+**Call shape [`sg_make_color_4b`](../image.lm2#L52303):**
 
 ```lm2
-image\gpu\sokol\sg_make_color_4b(r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6309,9 +6311,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_image_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_image sg_make_image ( const sg_image_desc * desc )
@@ -6319,10 +6321,10 @@ SOKOL_GFX_API_DECL sg_image sg_make_image ( const sg_image_desc * desc )
 
 **Native result:** `sg_image`.
 
-**Call shape:**
+**Call shape [`sg_make_image`](../image.lm2#L51056):**
 
 ```lm2
-image\gpu\sokol\sg_make_image(desc := input_desc)
+image\gpu\sokol\sg_make_image(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6337,9 +6339,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_pipeline_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline sg_make_pipeline ( const sg_pipeline_desc * desc )
@@ -6347,10 +6349,10 @@ SOKOL_GFX_API_DECL sg_pipeline sg_make_pipeline ( const sg_pipeline_desc * desc 
 
 **Native result:** `sg_pipeline`.
 
-**Call shape:**
+**Call shape [`sg_make_pipeline`](../image.lm2#L51085):**
 
 ```lm2
-image\gpu\sokol\sg_make_pipeline(desc := input_desc)
+image\gpu\sokol\sg_make_pipeline(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6365,9 +6367,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_sampler_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler sg_make_sampler ( const sg_sampler_desc * desc )
@@ -6375,10 +6377,10 @@ SOKOL_GFX_API_DECL sg_sampler sg_make_sampler ( const sg_sampler_desc * desc )
 
 **Native result:** `sg_sampler`.
 
-**Call shape:**
+**Call shape [`sg_make_sampler`](../image.lm2#L51114):**
 
 ```lm2
-image\gpu\sokol\sg_make_sampler(desc := input_desc)
+image\gpu\sokol\sg_make_sampler(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6393,9 +6395,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_shader_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_shader sg_make_shader ( const sg_shader_desc * desc )
@@ -6403,10 +6405,10 @@ SOKOL_GFX_API_DECL sg_shader sg_make_shader ( const sg_shader_desc * desc )
 
 **Native result:** `sg_shader`.
 
-**Call shape:**
+**Call shape [`sg_make_shader`](../image.lm2#L51133):**
 
 ```lm2
-image\gpu\sokol\sg_make_shader(desc := input_desc)
+image\gpu\sokol\sg_make_shader(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6421,9 +6423,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_view_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_view sg_make_view ( const sg_view_desc * desc )
@@ -6431,10 +6433,10 @@ SOKOL_GFX_API_DECL sg_view sg_make_view ( const sg_view_desc * desc )
 
 **Native result:** `sg_view`.
 
-**Call shape:**
+**Call shape [`sg_make_view`](../image.lm2#L51162):**
 
 ```lm2
-image\gpu\sokol\sg_make_view(desc := input_desc)
+image\gpu\sokol\sg_make_view(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6459,7 +6461,7 @@ Metal: return __bridge-casted MTLCommandQueue
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_mtl_command_queue`](../image.lm2#L54062):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_command_queue()
@@ -6485,7 +6487,7 @@ Metal: return __bridge-casted MTLComputeCommandEncoder when inside compute pass 
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_mtl_compute_command_encoder`](../image.lm2#L54068):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_compute_command_encoder()
@@ -6511,7 +6513,7 @@ Metal: return __bridge-casted MTLDevice
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_mtl_device`](../image.lm2#L54074):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_device()
@@ -6527,9 +6529,9 @@ Source: [sokol_gfx.h:6563](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_buffer_info sg_mtl_query_buffer_info ( sg_buffer buf )
@@ -6539,10 +6541,10 @@ Metal: get internal __bridge-casted buffer resource objects
 
 **Native result:** `sg_mtl_buffer_info`.
 
-**Call shape:**
+**Call shape [`sg_mtl_query_buffer_info`](../image.lm2#L51516):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_buffer_info(buf := input_buf)
+image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6555,9 +6557,9 @@ Source: [sokol_gfx.h:6571](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_image_info sg_mtl_query_image_info ( sg_image img )
@@ -6567,10 +6569,10 @@ Metal: get internal __bridge-casted image resource objects
 
 **Native result:** `sg_mtl_image_info`.
 
-**Call shape:**
+**Call shape [`sg_mtl_query_image_info`](../image.lm2#L51656):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_image_info(img := input_img)
+image\gpu\sokol\sg_mtl_query_image_info(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6583,9 +6585,9 @@ Source: [sokol_gfx.h:6573](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_pipeline_info sg_mtl_query_pipeline_info ( sg_pipeline pip )
@@ -6595,10 +6597,10 @@ Metal: get internal __bridge-casted pipeline resource objects
 
 **Native result:** `sg_mtl_pipeline_info`.
 
-**Call shape:**
+**Call shape [`sg_mtl_query_pipeline_info`](../image.lm2#L51762):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_pipeline_info(pip := input_pip)
+image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6611,9 +6613,9 @@ Source: [sokol_gfx.h:6579](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_sampler_info sg_mtl_query_sampler_info ( sg_sampler smp )
@@ -6623,10 +6625,10 @@ Metal: get internal __bridge-casted sampler resource objects
 
 **Native result:** `sg_mtl_sampler_info`.
 
-**Call shape:**
+**Call shape [`sg_mtl_query_sampler_info`](../image.lm2#L51868):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_sampler_info(smp := input_smp)
+image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6639,9 +6641,9 @@ Source: [sokol_gfx.h:6575](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_shader_info sg_mtl_query_shader_info ( sg_shader shd )
@@ -6651,10 +6653,10 @@ Metal: get internal __bridge-casted shader resource objects
 
 **Native result:** `sg_mtl_shader_info`.
 
-**Call shape:**
+**Call shape [`sg_mtl_query_shader_info`](../image.lm2#L51959):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_shader_info(shd := input_shd)
+image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6677,7 +6679,7 @@ Metal: return __bridge-casted MTLRenderCommandEncoder when inside render pass (o
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_mtl_render_command_encoder`](../image.lm2#L54080):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_render_command_encoder()
@@ -6701,7 +6703,7 @@ SOKOL_GFX_API_DECL void sg_pop_debug_group ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_pop_debug_group`](../image.lm2#L54613):**
 
 ```lm2
 image\gpu\sokol\sg_pop_debug_group()
@@ -6719,9 +6721,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_push_debug_group ( const char * name )
@@ -6729,10 +6731,10 @@ SOKOL_GFX_API_DECL void sg_push_debug_group ( const char * name )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_push_debug_group`](../image.lm2#L50796):**
 
 ```lm2
-image\gpu\sokol\sg_push_debug_group(name := input_name)
+image\gpu\sokol\sg_push_debug_group(input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6755,7 +6757,7 @@ SOKOL_GFX_API_DECL sg_backend sg_query_backend ( void )
 
 **Native result:** `sg_backend`.
 
-**Call shape:**
+**Call shape [`sg_query_backend`](../image.lm2#L54241):**
 
 ```lm2
 image\gpu\sokol\sg_query_backend()
@@ -6773,9 +6775,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_buffer_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_defaults ( const sg_buffer_desc * desc )
@@ -6785,10 +6787,10 @@ get resource creation desc struct with their default values replaced
 
 **Native result:** `sg_buffer_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_buffer_defaults`](../image.lm2#L51009):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_defaults(desc := input_desc)
+image\gpu\sokol\sg_query_buffer_defaults(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6801,9 +6803,9 @@ Source: [sokol_gfx.h:6368](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_desc ( sg_buffer buf )
@@ -6813,10 +6815,10 @@ get desc structs matching a specific resource (NOTE that not all creation attrib
 
 **Native result:** `sg_buffer_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_buffer_desc`](../image.lm2#L51467):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_desc(buf := input_buf)
+image\gpu\sokol\sg_query_buffer_desc(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6829,9 +6831,9 @@ Source: [sokol_gfx.h:6361](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_info sg_query_buffer_info ( sg_buffer buf )
@@ -6841,10 +6843,10 @@ get runtime information about a resource
 
 **Native result:** `sg_buffer_info`.
 
-**Call shape:**
+**Call shape [`sg_query_buffer_info`](../image.lm2#L51477):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_info(buf := input_buf)
+image\gpu\sokol\sg_query_buffer_info(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6857,9 +6859,9 @@ Source: [sokol_gfx.h:6354](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL size_t sg_query_buffer_size ( sg_buffer buf )
@@ -6869,10 +6871,10 @@ assorted query functions
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`sg_query_buffer_size`](../image.lm2#L51546):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_size(buf := input_buf)
+image\gpu\sokol\sg_query_buffer_size(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6885,9 +6887,9 @@ Source: [sokol_gfx.h:6375](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_buffer_state ( sg_buffer buf )
@@ -6897,10 +6899,10 @@ get current state of a resource (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
 **Native result:** `sg_resource_state`.
 
-**Call shape:**
+**Call shape [`sg_query_buffer_state`](../image.lm2#L51526):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_state(buf := input_buf)
+image\gpu\sokol\sg_query_buffer_state(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6913,9 +6915,9 @@ Source: [sokol_gfx.h:6347](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_usage sg_query_buffer_usage ( sg_buffer buf )
@@ -6923,10 +6925,10 @@ SOKOL_GFX_API_DECL sg_buffer_usage sg_query_buffer_usage ( sg_buffer buf )
 
 **Native result:** `sg_buffer_usage`.
 
-**Call shape:**
+**Call shape [`sg_query_buffer_usage`](../image.lm2#L51486):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_usage(buf := input_buf)
+image\gpu\sokol\sg_query_buffer_usage(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6951,7 +6953,7 @@ getting information
 
 **Native result:** `sg_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_desc`](../image.lm2#L54259):**
 
 ```lm2
 image\gpu\sokol\sg_query_desc()
@@ -6975,7 +6977,7 @@ SOKOL_GFX_API_DECL sg_features sg_query_features ( void )
 
 **Native result:** `sg_features`.
 
-**Call shape:**
+**Call shape [`sg_query_features`](../image.lm2#L54275):**
 
 ```lm2
 image\gpu\sokol\sg_query_features()
@@ -6993,9 +6995,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_image_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_image_desc sg_query_image_defaults ( const sg_image_desc * desc )
@@ -7003,10 +7005,10 @@ SOKOL_GFX_API_DECL sg_image_desc sg_query_image_defaults ( const sg_image_desc *
 
 **Native result:** `sg_image_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_image_defaults`](../image.lm2#L51065):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_defaults(desc := input_desc)
+image\gpu\sokol\sg_query_image_defaults(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7021,9 +7023,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_image_desc sg_query_image_desc ( sg_image img )
@@ -7031,10 +7033,10 @@ SOKOL_GFX_API_DECL sg_image_desc sg_query_image_desc ( sg_image img )
 
 **Native result:** `sg_image_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_image_desc`](../image.lm2#L51619):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_desc(img := input_img)
+image\gpu\sokol\sg_query_image_desc(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7049,9 +7051,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_height ( sg_image img )
@@ -7059,10 +7061,10 @@ SOKOL_GFX_API_DECL int sg_query_image_height ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sg_query_image_height`](../image.lm2#L51693):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_height(img := input_img)
+image\gpu\sokol\sg_query_image_height(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7077,9 +7079,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_image_info sg_query_image_info ( sg_image img )
@@ -7087,10 +7089,10 @@ SOKOL_GFX_API_DECL sg_image_info sg_query_image_info ( sg_image img )
 
 **Native result:** `sg_image_info`.
 
-**Call shape:**
+**Call shape [`sg_query_image_info`](../image.lm2#L51628):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_info(img := input_img)
+image\gpu\sokol\sg_query_image_info(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7105,9 +7107,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_num_mipmaps ( sg_image img )
@@ -7115,10 +7117,10 @@ SOKOL_GFX_API_DECL int sg_query_image_num_mipmaps ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sg_query_image_num_mipmaps`](../image.lm2#L51698):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_num_mipmaps(img := input_img)
+image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7133,9 +7135,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_num_slices ( sg_image img )
@@ -7143,10 +7145,10 @@ SOKOL_GFX_API_DECL int sg_query_image_num_slices ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sg_query_image_num_slices`](../image.lm2#L51703):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_num_slices(img := input_img)
+image\gpu\sokol\sg_query_image_num_slices(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7161,9 +7163,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_pixel_format sg_query_image_pixelformat ( sg_image img )
@@ -7171,10 +7173,10 @@ SOKOL_GFX_API_DECL sg_pixel_format sg_query_image_pixelformat ( sg_image img )
 
 **Native result:** `sg_pixel_format`.
 
-**Call shape:**
+**Call shape [`sg_query_image_pixelformat`](../image.lm2#L51665):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_pixelformat(img := input_img)
+image\gpu\sokol\sg_query_image_pixelformat(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7189,9 +7191,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_sample_count ( sg_image img )
@@ -7199,10 +7201,10 @@ SOKOL_GFX_API_DECL int sg_query_image_sample_count ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sg_query_image_sample_count`](../image.lm2#L51708):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_sample_count(img := input_img)
+image\gpu\sokol\sg_query_image_sample_count(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7217,9 +7219,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_image_state ( sg_image img )
@@ -7227,10 +7229,10 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_image_state ( sg_image img )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape:**
+**Call shape [`sg_query_image_state`](../image.lm2#L51674):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_state(img := input_img)
+image\gpu\sokol\sg_query_image_state(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7245,9 +7247,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_image_type sg_query_image_type ( sg_image img )
@@ -7255,10 +7257,10 @@ SOKOL_GFX_API_DECL sg_image_type sg_query_image_type ( sg_image img )
 
 **Native result:** `sg_image_type`.
 
-**Call shape:**
+**Call shape [`sg_query_image_type`](../image.lm2#L51637):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_type(img := input_img)
+image\gpu\sokol\sg_query_image_type(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7273,9 +7275,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_image_usage sg_query_image_usage ( sg_image img )
@@ -7283,10 +7285,10 @@ SOKOL_GFX_API_DECL sg_image_usage sg_query_image_usage ( sg_image img )
 
 **Native result:** `sg_image_usage`.
 
-**Call shape:**
+**Call shape [`sg_query_image_usage`](../image.lm2#L51646):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_usage(img := input_img)
+image\gpu\sokol\sg_query_image_usage(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7301,9 +7303,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_width ( sg_image img )
@@ -7311,10 +7313,10 @@ SOKOL_GFX_API_DECL int sg_query_image_width ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sg_query_image_width`](../image.lm2#L51713):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_width(img := input_img)
+image\gpu\sokol\sg_query_image_width(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7337,7 +7339,7 @@ SOKOL_GFX_API_DECL sg_limits sg_query_limits ( void )
 
 **Native result:** `sg_limits`.
 
-**Call shape:**
+**Call shape [`sg_query_limits`](../image.lm2#L54291):**
 
 ```lm2
 image\gpu\sokol\sg_query_limits()
@@ -7363,7 +7365,7 @@ SOKOL_GFX_API_DECL sg_pass_state sg_query_pass_state ( void )
 
 **Native result:** `sg_pass_state`.
 
-**Call shape:**
+**Call shape [`sg_query_pass_state`](../image.lm2#L54299):**
 
 ```lm2
 image\gpu\sokol\sg_query_pass_state()
@@ -7381,9 +7383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_pipeline_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_defaults ( const sg_pipeline_desc * desc )
@@ -7391,10 +7393,10 @@ SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_defaults ( const sg_pipeli
 
 **Native result:** `sg_pipeline_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_pipeline_defaults`](../image.lm2#L51094):**
 
 ```lm2
-image\gpu\sokol\sg_query_pipeline_defaults(desc := input_desc)
+image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7409,9 +7411,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_desc ( sg_pipeline pip )
@@ -7419,10 +7421,10 @@ SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_desc ( sg_pipeline pip )
 
 **Native result:** `sg_pipeline_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_pipeline_desc`](../image.lm2#L51771):**
 
 ```lm2
-image\gpu\sokol\sg_query_pipeline_desc(pip := input_pip)
+image\gpu\sokol\sg_query_pipeline_desc(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7437,9 +7439,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_info sg_query_pipeline_info ( sg_pipeline pip )
@@ -7447,10 +7449,10 @@ SOKOL_GFX_API_DECL sg_pipeline_info sg_query_pipeline_info ( sg_pipeline pip )
 
 **Native result:** `sg_pipeline_info`.
 
-**Call shape:**
+**Call shape [`sg_query_pipeline_info`](../image.lm2#L51780):**
 
 ```lm2
-image\gpu\sokol\sg_query_pipeline_info(pip := input_pip)
+image\gpu\sokol\sg_query_pipeline_info(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7465,9 +7467,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_pipeline_state ( sg_pipeline pip )
@@ -7475,10 +7477,10 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_pipeline_state ( sg_pipeline pip )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape:**
+**Call shape [`sg_query_pipeline_state`](../image.lm2#L51789):**
 
 ```lm2
-image\gpu\sokol\sg_query_pipeline_state(pip := input_pip)
+image\gpu\sokol\sg_query_pipeline_state(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7493,9 +7495,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `sg_pixel_format` | Parameter of the source C declaration. |
+| `fmt` | `c.sg_pixel_format` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_pixelformat_info sg_query_pixelformat ( sg_pixel_format fmt )
@@ -7503,10 +7505,10 @@ SOKOL_GFX_API_DECL sg_pixelformat_info sg_query_pixelformat ( sg_pixel_format fm
 
 **Native result:** `sg_pixelformat_info`.
 
-**Call shape:**
+**Call shape [`sg_query_pixelformat`](../image.lm2#L51837):**
 
 ```lm2
-image\gpu\sokol\sg_query_pixelformat(fmt := input_fmt)
+image\gpu\sokol\sg_query_pixelformat(input_fmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7521,11 +7523,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `sg_pixel_format` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `row_align_bytes` | `int` | Parameter of the source C declaration. |
+| `fmt` | `c.sg_pixel_format` | — |
+| `width` | `int` | — |
+| `row_align_bytes` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_row_pitch ( sg_pixel_format fmt , int width , int row_align_bytes )
@@ -7533,10 +7535,10 @@ SOKOL_GFX_API_DECL int sg_query_row_pitch ( sg_pixel_format fmt , int width , in
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sg_query_row_pitch`](../image.lm2#L53327):**
 
 ```lm2
-image\gpu\sokol\sg_query_row_pitch(fmt := input_fmt; width := input_width; row_align_bytes := input_row_align_bytes)
+image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7551,9 +7553,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_sampler_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_defaults ( const sg_sampler_desc * desc )
@@ -7561,10 +7563,10 @@ SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_defaults ( const sg_sampler_
 
 **Native result:** `sg_sampler_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_sampler_defaults`](../image.lm2#L51123):**
 
 ```lm2
-image\gpu\sokol\sg_query_sampler_defaults(desc := input_desc)
+image\gpu\sokol\sg_query_sampler_defaults(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7579,9 +7581,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_desc ( sg_sampler smp )
@@ -7589,10 +7591,10 @@ SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_desc ( sg_sampler smp )
 
 **Native result:** `sg_sampler_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_sampler_desc`](../image.lm2#L51886):**
 
 ```lm2
-image\gpu\sokol\sg_query_sampler_desc(smp := input_smp)
+image\gpu\sokol\sg_query_sampler_desc(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7607,9 +7609,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_info sg_query_sampler_info ( sg_sampler smp )
@@ -7617,10 +7619,10 @@ SOKOL_GFX_API_DECL sg_sampler_info sg_query_sampler_info ( sg_sampler smp )
 
 **Native result:** `sg_sampler_info`.
 
-**Call shape:**
+**Call shape [`sg_query_sampler_info`](../image.lm2#L51895):**
 
 ```lm2
-image\gpu\sokol\sg_query_sampler_info(smp := input_smp)
+image\gpu\sokol\sg_query_sampler_info(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7635,9 +7637,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_sampler_state ( sg_sampler smp )
@@ -7645,10 +7647,10 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_sampler_state ( sg_sampler smp )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape:**
+**Call shape [`sg_query_sampler_state`](../image.lm2#L51877):**
 
 ```lm2
-image\gpu\sokol\sg_query_sampler_state(smp := input_smp)
+image\gpu\sokol\sg_query_sampler_state(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7663,9 +7665,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_shader_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_defaults ( const sg_shader_desc * desc )
@@ -7673,10 +7675,10 @@ SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_defaults ( const sg_shader_des
 
 **Native result:** `sg_shader_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_shader_defaults`](../image.lm2#L51142):**
 
 ```lm2
-image\gpu\sokol\sg_query_shader_defaults(desc := input_desc)
+image\gpu\sokol\sg_query_shader_defaults(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7691,9 +7693,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_desc ( sg_shader shd )
@@ -7701,10 +7703,10 @@ SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_desc ( sg_shader shd )
 
 **Native result:** `sg_shader_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_shader_desc`](../image.lm2#L51977):**
 
 ```lm2
-image\gpu\sokol\sg_query_shader_desc(shd := input_shd)
+image\gpu\sokol\sg_query_shader_desc(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7719,9 +7721,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_info sg_query_shader_info ( sg_shader shd )
@@ -7729,10 +7731,10 @@ SOKOL_GFX_API_DECL sg_shader_info sg_query_shader_info ( sg_shader shd )
 
 **Native result:** `sg_shader_info`.
 
-**Call shape:**
+**Call shape [`sg_query_shader_info`](../image.lm2#L51986):**
 
 ```lm2
-image\gpu\sokol\sg_query_shader_info(shd := input_shd)
+image\gpu\sokol\sg_query_shader_info(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7747,9 +7749,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_shader_state ( sg_shader shd )
@@ -7757,10 +7759,10 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_shader_state ( sg_shader shd )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape:**
+**Call shape [`sg_query_shader_state`](../image.lm2#L51968):**
 
 ```lm2
-image\gpu\sokol\sg_query_shader_state(shd := input_shd)
+image\gpu\sokol\sg_query_shader_state(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7783,7 +7785,7 @@ SOKOL_GFX_API_DECL sg_stats sg_query_stats ( void )
 
 **Native result:** `sg_stats`.
 
-**Call shape:**
+**Call shape [`sg_query_stats`](../image.lm2#L54331):**
 
 ```lm2
 image\gpu\sokol\sg_query_stats()
@@ -7801,12 +7803,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `sg_pixel_format` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `row_align_bytes` | `int` | Parameter of the source C declaration. |
+| `fmt` | `c.sg_pixel_format` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `row_align_bytes` | `int` | — |
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_surface_pitch ( sg_pixel_format fmt , int width , int height , int row_align_bytes )
@@ -7814,10 +7816,10 @@ SOKOL_GFX_API_DECL int sg_query_surface_pitch ( sg_pixel_format fmt , int width 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sg_query_surface_pitch`](../image.lm2#L53343):**
 
 ```lm2
-image\gpu\sokol\sg_query_surface_pitch(fmt := input_fmt; width := input_width; height := input_height; row_align_bytes := input_row_align_bytes)
+image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7832,9 +7834,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_query_view_buffer ( sg_view view )
@@ -7842,10 +7844,10 @@ SOKOL_GFX_API_DECL sg_buffer sg_query_view_buffer ( sg_view view )
 
 **Native result:** `sg_buffer`.
 
-**Call shape:**
+**Call shape [`sg_query_view_buffer`](../image.lm2#L52029):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_buffer(view := input_view)
+image\gpu\sokol\sg_query_view_buffer(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7860,9 +7862,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_view_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_view_desc sg_query_view_defaults ( const sg_view_desc * desc )
@@ -7870,10 +7872,10 @@ SOKOL_GFX_API_DECL sg_view_desc sg_query_view_defaults ( const sg_view_desc * de
 
 **Native result:** `sg_view_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_view_defaults`](../image.lm2#L51171):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_defaults(desc := input_desc)
+image\gpu\sokol\sg_query_view_defaults(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7888,9 +7890,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_view_desc sg_query_view_desc ( sg_view view )
@@ -7898,10 +7900,10 @@ SOKOL_GFX_API_DECL sg_view_desc sg_query_view_desc ( sg_view view )
 
 **Native result:** `sg_view_desc`.
 
-**Call shape:**
+**Call shape [`sg_query_view_desc`](../image.lm2#L52076):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_desc(view := input_view)
+image\gpu\sokol\sg_query_view_desc(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7916,9 +7918,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_image sg_query_view_image ( sg_view view )
@@ -7926,10 +7928,10 @@ SOKOL_GFX_API_DECL sg_image sg_query_view_image ( sg_view view )
 
 **Native result:** `sg_image`.
 
-**Call shape:**
+**Call shape [`sg_query_view_image`](../image.lm2#L52058):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_image(view := input_view)
+image\gpu\sokol\sg_query_view_image(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7944,9 +7946,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_view_info sg_query_view_info ( sg_view view )
@@ -7954,10 +7956,10 @@ SOKOL_GFX_API_DECL sg_view_info sg_query_view_info ( sg_view view )
 
 **Native result:** `sg_view_info`.
 
-**Call shape:**
+**Call shape [`sg_query_view_info`](../image.lm2#L52085):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_info(view := input_view)
+image\gpu\sokol\sg_query_view_info(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7972,9 +7974,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_view_state ( sg_view view )
@@ -7982,10 +7984,10 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_view_state ( sg_view view )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape:**
+**Call shape [`sg_query_view_state`](../image.lm2#L52067):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_state(view := input_view)
+image\gpu\sokol\sg_query_view_state(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8000,9 +8002,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_view_type sg_query_view_type ( sg_view view )
@@ -8010,10 +8012,10 @@ SOKOL_GFX_API_DECL sg_view_type sg_query_view_type ( sg_view view )
 
 **Native result:** `sg_view_type`.
 
-**Call shape:**
+**Call shape [`sg_query_view_type`](../image.lm2#L52094):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_type(view := input_view)
+image\gpu\sokol\sg_query_view_type(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8028,9 +8030,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `sg_commit_listener` | Parameter of the source C declaration. |
+| `listener` | `c.sg_commit_listener` | — |
 
 ```c
 SOKOL_GFX_API_DECL bool sg_remove_commit_listener ( sg_commit_listener listener )
@@ -8038,10 +8040,10 @@ SOKOL_GFX_API_DECL bool sg_remove_commit_listener ( sg_commit_listener listener 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sg_remove_commit_listener`](../image.lm2#L51589):**
 
 ```lm2
-image\gpu\sokol\sg_remove_commit_listener(listener := input_listener)
+image\gpu\sokol\sg_remove_commit_listener(input_listener)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8064,7 +8066,7 @@ SOKOL_GFX_API_DECL void sg_reset_state_cache ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_reset_state_cache`](../image.lm2#L54618):**
 
 ```lm2
 image\gpu\sokol\sg_reset_state_cache()
@@ -8082,9 +8084,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_seal_buffer ( sg_buffer buf )
@@ -8092,10 +8094,10 @@ SOKOL_GFX_API_DECL void sg_seal_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_seal_buffer`](../image.lm2#L51569):**
 
 ```lm2
-image\gpu\sokol\sg_seal_buffer(buf := input_buf)
+image\gpu\sokol\sg_seal_buffer(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8110,9 +8112,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_seal_image ( sg_image img )
@@ -8120,10 +8122,10 @@ SOKOL_GFX_API_DECL void sg_seal_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_seal_image`](../image.lm2#L51736):**
 
 ```lm2
-image\gpu\sokol\sg_seal_image(img := input_img)
+image\gpu\sokol\sg_seal_image(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8138,9 +8140,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_desc_0e42ccd4da` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_setup ( const sg_desc * desc )
@@ -8150,10 +8152,10 @@ setup and misc functions
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_setup`](../image.lm2#L51046):**
 
 ```lm2
-image\gpu\sokol\sg_setup(desc := input_desc)
+image\gpu\sokol\sg_setup(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8174,7 +8176,7 @@ SOKOL_GFX_API_DECL void sg_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_shutdown`](../image.lm2#L54623):**
 
 ```lm2
 image\gpu\sokol\sg_shutdown()
@@ -8200,7 +8202,7 @@ SOKOL_GFX_API_DECL bool sg_stats_enabled ( void )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sg_stats_enabled`](../image.lm2#L53972):**
 
 ```lm2
 image\gpu\sokol\sg_stats_enabled()
@@ -8218,9 +8220,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_buffer ( sg_buffer buf )
@@ -8228,10 +8230,10 @@ SOKOL_GFX_API_DECL void sg_uninit_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_uninit_buffer`](../image.lm2#L51574):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_buffer(buf := input_buf)
+image\gpu\sokol\sg_uninit_buffer(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8246,9 +8248,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_image ( sg_image img )
@@ -8256,10 +8258,10 @@ SOKOL_GFX_API_DECL void sg_uninit_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_uninit_image`](../image.lm2#L51741):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_image(img := input_img)
+image\gpu\sokol\sg_uninit_image(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8274,9 +8276,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_pipeline ( sg_pipeline pip )
@@ -8284,10 +8286,10 @@ SOKOL_GFX_API_DECL void sg_uninit_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_uninit_pipeline`](../image.lm2#L51827):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_pipeline(pip := input_pip)
+image\gpu\sokol\sg_uninit_pipeline(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8302,9 +8304,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_sampler ( sg_sampler smp )
@@ -8312,10 +8314,10 @@ SOKOL_GFX_API_DECL void sg_uninit_sampler ( sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_uninit_sampler`](../image.lm2#L51928):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_sampler(smp := input_smp)
+image\gpu\sokol\sg_uninit_sampler(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8330,9 +8332,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_shader ( sg_shader shd )
@@ -8340,10 +8342,10 @@ SOKOL_GFX_API_DECL void sg_uninit_shader ( sg_shader shd )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_uninit_shader`](../image.lm2#L52019):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_shader(shd := input_shd)
+image\gpu\sokol\sg_uninit_shader(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8358,9 +8360,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_view ( sg_view view )
@@ -8368,10 +8370,10 @@ SOKOL_GFX_API_DECL void sg_uninit_view ( sg_view view )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_uninit_view`](../image.lm2#L52127):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_view(view := input_view)
+image\gpu\sokol\sg_uninit_view(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8396,7 +8398,7 @@ WebGPU: return this frame's WGPUCommandEncoder
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_command_encoder`](../image.lm2#L54086):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_command_encoder()
@@ -8422,7 +8424,7 @@ WebGPU: return WGPUComputePassEncoder of current pass (returns 0 when outside pa
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_compute_pass_encoder`](../image.lm2#L54092):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_compute_pass_encoder()
@@ -8448,7 +8450,7 @@ WebGPU: return WGPUDevice object
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_device`](../image.lm2#L54098):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_device()
@@ -8464,9 +8466,9 @@ Source: [sokol_gfx.h:6582](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `sg_buffer` | Parameter of the source C declaration. |
+| `buf` | `c.sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_buffer_info sg_wgpu_query_buffer_info ( sg_buffer buf )
@@ -8476,10 +8478,10 @@ WebGPU: get internal buffer resource objects
 
 **Native result:** `sg_wgpu_buffer_info`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_query_buffer_info`](../image.lm2#L51536):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_buffer_info(buf := input_buf)
+image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8492,9 +8494,9 @@ Source: [sokol_gfx.h:6592](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `sg_image` | Parameter of the source C declaration. |
+| `img` | `c.sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_image_info sg_wgpu_query_image_info ( sg_image img )
@@ -8504,10 +8506,10 @@ WebGPU: get internal image resource objects
 
 **Native result:** `sg_wgpu_image_info`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_query_image_info`](../image.lm2#L51684):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_image_info(img := input_img)
+image\gpu\sokol\sg_wgpu_query_image_info(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8520,9 +8522,9 @@ Source: [sokol_gfx.h:6594](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sg_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_pipeline_info sg_wgpu_query_pipeline_info ( sg_pipeline pip )
@@ -8532,10 +8534,10 @@ WebGPU: get internal pipeline resource objects
 
 **Native result:** `sg_wgpu_pipeline_info`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_query_pipeline_info`](../image.lm2#L51799):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_pipeline_info(pip := input_pip)
+image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8548,9 +8550,9 @@ Source: [sokol_gfx.h:6600](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_sampler_info sg_wgpu_query_sampler_info ( sg_sampler smp )
@@ -8560,10 +8562,10 @@ WebGPU: get internal sampler resource objects
 
 **Native result:** `sg_wgpu_sampler_info`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_query_sampler_info`](../image.lm2#L51905):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_sampler_info(smp := input_smp)
+image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8576,9 +8578,9 @@ Source: [sokol_gfx.h:6596](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `sg_shader` | Parameter of the source C declaration. |
+| `shd` | `c.sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_shader_info sg_wgpu_query_shader_info ( sg_shader shd )
@@ -8588,10 +8590,10 @@ WebGPU: get internal shader resource objects
 
 **Native result:** `sg_wgpu_shader_info`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_query_shader_info`](../image.lm2#L51996):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_shader_info(shd := input_shd)
+image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8604,9 +8606,9 @@ Source: [sokol_gfx.h:6598](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `sg_view` | Parameter of the source C declaration. |
+| `view` | `c.sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_view_info sg_wgpu_query_view_info ( sg_view view )
@@ -8616,10 +8618,10 @@ WebGPU: get internal view resource objects
 
 **Native result:** `sg_wgpu_view_info`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_query_view_info`](../image.lm2#L52104):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_view_info(view := input_view)
+image\gpu\sokol\sg_wgpu_query_view_info(input_view)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8642,7 +8644,7 @@ WebGPU: return WGPUQueue object
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_queue`](../image.lm2#L54104):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_queue()
@@ -8668,7 +8670,7 @@ WebGPU: return WGPURenderPassEncoder of current pass (returns 0 when outside pas
 
 **Native result:** `const void *`.
 
-**Call shape:**
+**Call shape [`sg_wgpu_render_pass_encoder`](../image.lm2#L54110):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_render_pass_encoder()
@@ -8684,9 +8686,9 @@ Source: [sokol_gfx.h:6588](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_write_buffer_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_buffer_transient ( const sg_write_buffer_desc * desc )
@@ -8696,10 +8698,10 @@ resource update functions (wip new resource update api)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_write_buffer_transient`](../image.lm2#L51181):**
 
 ```lm2
-image\gpu\sokol\sg_write_buffer_transient(desc := input_desc)
+image\gpu\sokol\sg_write_buffer_transient(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8712,9 +8714,9 @@ Source: [sokol_gfx.h:6327](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_write_buffer_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_buffer_unsealed ( const sg_write_buffer_desc * desc )
@@ -8722,10 +8724,10 @@ SOKOL_GFX_API_DECL void sg_write_buffer_unsealed ( const sg_write_buffer_desc * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_write_buffer_unsealed`](../image.lm2#L51186):**
 
 ```lm2
-image\gpu\sokol\sg_write_buffer_unsealed(desc := input_desc)
+image\gpu\sokol\sg_write_buffer_unsealed(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8740,9 +8742,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_write_image_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_image_transient ( const sg_write_image_desc * desc )
@@ -8750,10 +8752,10 @@ SOKOL_GFX_API_DECL void sg_write_image_transient ( const sg_write_image_desc * d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_write_image_transient`](../image.lm2#L51195):**
 
 ```lm2
-image\gpu\sokol\sg_write_image_transient(desc := input_desc)
+image\gpu\sokol\sg_write_image_transient(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8768,9 +8770,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_write_image_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_image_unsealed ( const sg_write_image_desc * desc )
@@ -8778,10 +8780,10 @@ SOKOL_GFX_API_DECL void sg_write_image_unsealed ( const sg_write_image_desc * de
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sg_write_image_unsealed`](../image.lm2#L51200):**
 
 ```lm2
-image\gpu\sokol\sg_write_image_unsealed(desc := input_desc)
+image\gpu\sokol\sg_write_image_unsealed(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8804,7 +8806,7 @@ SOKOL_GL_API_DECL void sgl_begin_line_strip ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_begin_line_strip`](../image.lm2#L54628):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_line_strip()
@@ -8830,7 +8832,7 @@ SOKOL_GL_API_DECL void sgl_begin_lines ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_begin_lines`](../image.lm2#L54633):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_lines()
@@ -8858,7 +8860,7 @@ define primitives, each begin/end is one draw command
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_begin_points`](../image.lm2#L54639):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_points()
@@ -8882,7 +8884,7 @@ SOKOL_GL_API_DECL void sgl_begin_quads ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_begin_quads`](../image.lm2#L54644):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_quads()
@@ -8908,7 +8910,7 @@ SOKOL_GL_API_DECL void sgl_begin_triangle_strip ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_begin_triangle_strip`](../image.lm2#L54649):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_triangle_strip()
@@ -8934,7 +8936,7 @@ SOKOL_GL_API_DECL void sgl_begin_triangles ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_begin_triangles`](../image.lm2#L54654):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_triangles()
@@ -8952,9 +8954,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `uint32_t` | Parameter of the source C declaration. |
+| `rgba` | `c.uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c1i ( uint32_t rgba )
@@ -8962,10 +8964,10 @@ SOKOL_GL_API_DECL void sgl_c1i ( uint32_t rgba )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_c1i`](../image.lm2#L52192):**
 
 ```lm2
-image\gpu\sokol\sgl_c1i(rgba := input_rgba)
+image\gpu\sokol\sgl_c1i(input_rgba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8980,11 +8982,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c3b ( uint8_t r , uint8_t g , uint8_t b )
@@ -8992,10 +8994,10 @@ SOKOL_GL_API_DECL void sgl_c3b ( uint8_t r , uint8_t g , uint8_t b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_c3b`](../image.lm2#L52280):**
 
 ```lm2
-image\gpu\sokol\sgl_c3b(r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_c3b(input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9010,11 +9012,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c3f ( float r , float g , float b )
@@ -9022,10 +9024,10 @@ SOKOL_GL_API_DECL void sgl_c3f ( float r , float g , float b )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_c3f`](../image.lm2#L52507):**
 
 ```lm2
-image\gpu\sokol\sgl_c3f(r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_c3f(input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9040,12 +9042,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -9053,10 +9055,10 @@ SOKOL_GL_API_DECL void sgl_c4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_c4b`](../image.lm2#L52340):**
 
 ```lm2
-image\gpu\sokol\sgl_c4b(r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9071,12 +9073,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `a` | `float` | Parameter of the source C declaration. |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c4f ( float r , float g , float b , float a )
@@ -9084,10 +9086,10 @@ SOKOL_GL_API_DECL void sgl_c4f ( float r , float g , float b , float a )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_c4f`](../image.lm2#L52545):**
 
 ```lm2
-image\gpu\sokol\sgl_c4f(r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9102,9 +9104,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sgl_context` | Parameter of the source C declaration. |
+| `ctx` | `c.sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_context_draw ( sgl_context ctx )
@@ -9112,10 +9114,10 @@ SOKOL_GL_API_DECL void sgl_context_draw ( sgl_context ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_context_draw`](../image.lm2#L52145):**
 
 ```lm2
-image\gpu\sokol\sgl_context_draw(ctx := input_ctx)
+image\gpu\sokol\sgl_context_draw(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9130,10 +9132,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sgl_context` | Parameter of the source C declaration. |
-| `layer_id` | `int` | Parameter of the source C declaration. |
+| `ctx` | `c.sgl_context` | — |
+| `layer_id` | `int` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_context_draw_layer ( sgl_context ctx , int layer_id )
@@ -9141,10 +9143,10 @@ SOKOL_GL_API_DECL void sgl_context_draw_layer ( sgl_context ctx , int layer_id )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_context_draw_layer`](../image.lm2#L53410):**
 
 ```lm2
-image\gpu\sokol\sgl_context_draw_layer(ctx := input_ctx; layer_id := input_layer_id)
+image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9159,9 +9161,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sgl_context` | Parameter of the source C declaration. |
+| `ctx` | `c.sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL sgl_error_t sgl_context_error ( sgl_context ctx )
@@ -9169,10 +9171,10 @@ SOKOL_GL_API_DECL sgl_error_t sgl_context_error ( sgl_context ctx )
 
 **Native result:** `sgl_error_t`.
 
-**Call shape:**
+**Call shape [`sgl_context_error`](../image.lm2#L52137):**
 
 ```lm2
-image\gpu\sokol\sgl_context_error(ctx := input_ctx)
+image\gpu\sokol\sgl_context_error(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9187,10 +9189,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sgl_context` | Parameter of the source C declaration. |
-| `desc` | `const sg_pipeline_desc *` | Parameter of the source C declaration. |
+| `ctx` | `c.sgl_context` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
 
 ```c
 SOKOL_GL_API_DECL sgl_pipeline sgl_context_make_pipeline ( sgl_context ctx , const sg_pipeline_desc * desc )
@@ -9198,10 +9200,10 @@ SOKOL_GL_API_DECL sgl_pipeline sgl_context_make_pipeline ( sgl_context ctx , con
 
 **Native result:** `sgl_pipeline`.
 
-**Call shape:**
+**Call shape [`sgl_context_make_pipeline`](../image.lm2#L53399):**
 
 ```lm2
-image\gpu\sokol\sgl_context_make_pipeline(ctx := input_ctx; desc := input_desc)
+image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9224,7 +9226,7 @@ SOKOL_GL_API_DECL sgl_context sgl_default_context ( void )
 
 **Native result:** `sgl_context`.
 
-**Call shape:**
+**Call shape [`sgl_default_context`](../image.lm2#L54355):**
 
 ```lm2
 image\gpu\sokol\sgl_default_context()
@@ -9252,7 +9254,7 @@ render state functions
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_defaults`](../image.lm2#L54660):**
 
 ```lm2
 image\gpu\sokol\sgl_defaults()
@@ -9268,9 +9270,9 @@ Source: [sokol_gl.h:861](https://github.com/floooh/sokol/blob/09558a10085705e664
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rad` | `float` | Parameter of the source C declaration. |
+| `rad` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL float sgl_deg ( float rad )
@@ -9278,10 +9280,10 @@ SOKOL_GL_API_DECL float sgl_deg ( float rad )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`sgl_deg`](../image.lm2#L52475):**
 
 ```lm2
-image\gpu\sokol\sgl_deg(rad := input_rad)
+image\gpu\sokol\sgl_deg(input_rad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9296,9 +9298,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sgl_context` | Parameter of the source C declaration. |
+| `ctx` | `c.sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_destroy_context ( sgl_context ctx )
@@ -9306,10 +9308,10 @@ SOKOL_GL_API_DECL void sgl_destroy_context ( sgl_context ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_destroy_context`](../image.lm2#L52150):**
 
 ```lm2
-image\gpu\sokol\sgl_destroy_context(ctx := input_ctx)
+image\gpu\sokol\sgl_destroy_context(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9324,9 +9326,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sgl_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sgl_pipeline` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_destroy_pipeline ( sgl_pipeline pip )
@@ -9334,10 +9336,10 @@ SOKOL_GL_API_DECL void sgl_destroy_pipeline ( sgl_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_destroy_pipeline`](../image.lm2#L52164):**
 
 ```lm2
-image\gpu\sokol\sgl_destroy_pipeline(pip := input_pip)
+image\gpu\sokol\sgl_destroy_pipeline(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9360,7 +9362,7 @@ SOKOL_GL_API_DECL void sgl_disable_texture ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_disable_texture`](../image.lm2#L54665):**
 
 ```lm2
 image\gpu\sokol\sgl_disable_texture()
@@ -9388,7 +9390,7 @@ draw recorded commands (call inside a sokol-gfx render pass)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_draw`](../image.lm2#L54671):**
 
 ```lm2
 image\gpu\sokol\sgl_draw()
@@ -9404,9 +9406,9 @@ Source: [sokol_gl.h:850](https://github.com/floooh/sokol/blob/09558a10085705e664
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer_id` | `int` | Parameter of the source C declaration. |
+| `layer_id` | `int` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_draw_layer ( int layer_id )
@@ -9414,10 +9416,10 @@ SOKOL_GL_API_DECL void sgl_draw_layer ( int layer_id )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_draw_layer`](../image.lm2#L52920):**
 
 ```lm2
-image\gpu\sokol\sgl_draw_layer(layer_id := input_layer_id)
+image\gpu\sokol\sgl_draw_layer(input_layer_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9440,7 +9442,7 @@ SOKOL_GL_API_DECL void sgl_enable_texture ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_enable_texture`](../image.lm2#L54676):**
 
 ```lm2
 image\gpu\sokol\sgl_enable_texture()
@@ -9466,7 +9468,7 @@ SOKOL_GL_API_DECL void sgl_end ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_end`](../image.lm2#L54681):**
 
 ```lm2
 image\gpu\sokol\sgl_end()
@@ -9492,7 +9494,7 @@ SOKOL_GL_API_DECL sgl_error_t sgl_error ( void )
 
 **Native result:** `sgl_error_t`.
 
-**Call shape:**
+**Call shape [`sgl_error`](../image.lm2#L54368):**
 
 ```lm2
 image\gpu\sokol\sgl_error()
@@ -9510,14 +9512,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `t` | `float` | Parameter of the source C declaration. |
-| `n` | `float` | Parameter of the source C declaration. |
-| `f` | `float` | Parameter of the source C declaration. |
+| `l` | `float` | — |
+| `r` | `float` | — |
+| `b` | `float` | — |
+| `t` | `float` | — |
+| `n` | `float` | — |
+| `f` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_frustum ( float l , float r , float b , float t , float n , float f )
@@ -9525,10 +9527,10 @@ SOKOL_GL_API_DECL void sgl_frustum ( float l , float r , float b , float t , flo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_frustum`](../image.lm2#L52456):**
 
 ```lm2
-image\gpu\sokol\sgl_frustum(l := input_l; r := input_r; b := input_b; t := input_t; n := input_n; f := input_f)
+image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9551,7 +9553,7 @@ SOKOL_GL_API_DECL sgl_context sgl_get_context ( void )
 
 **Native result:** `sgl_context`.
 
-**Call shape:**
+**Call shape [`sgl_get_context`](../image.lm2#L54360):**
 
 ```lm2
 image\gpu\sokol\sgl_get_context()
@@ -9569,9 +9571,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `layer_id` | `int` | Parameter of the source C declaration. |
+| `layer_id` | `int` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_layer ( int layer_id )
@@ -9579,10 +9581,10 @@ SOKOL_GL_API_DECL void sgl_layer ( int layer_id )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_layer`](../image.lm2#L52925):**
 
 ```lm2
-image\gpu\sokol\sgl_layer(layer_id := input_layer_id)
+image\gpu\sokol\sgl_layer(input_layer_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9607,7 +9609,7 @@ pipeline stack functions
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_load_default_pipeline`](../image.lm2#L54687):**
 
 ```lm2
 image\gpu\sokol\sgl_load_default_pipeline()
@@ -9631,7 +9633,7 @@ SOKOL_GL_API_DECL void sgl_load_identity ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_load_identity`](../image.lm2#L54692):**
 
 ```lm2
 image\gpu\sokol\sgl_load_identity()
@@ -9649,9 +9651,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const float [ 16 ]` | Parameter of the source C declaration. |
+| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_matrix ( const float m [ 16 ] )
@@ -9659,10 +9661,10 @@ SOKOL_GL_API_DECL void sgl_load_matrix ( const float m [ 16 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_load_matrix`](../image.lm2#L50840):**
 
 ```lm2
-image\gpu\sokol\sgl_load_matrix(m := input_m)
+image\gpu\sokol\sgl_load_matrix(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9677,9 +9679,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `sgl_pipeline` | Parameter of the source C declaration. |
+| `pip` | `c.sgl_pipeline` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_pipeline ( sgl_pipeline pip )
@@ -9687,10 +9689,10 @@ SOKOL_GL_API_DECL void sgl_load_pipeline ( sgl_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_load_pipeline`](../image.lm2#L52169):**
 
 ```lm2
-image\gpu\sokol\sgl_load_pipeline(pip := input_pip)
+image\gpu\sokol\sgl_load_pipeline(input_pip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9705,9 +9707,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const float [ 16 ]` | Parameter of the source C declaration. |
+| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_transpose_matrix ( const float m [ 16 ] )
@@ -9715,10 +9717,10 @@ SOKOL_GL_API_DECL void sgl_load_transpose_matrix ( const float m [ 16 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_load_transpose_matrix`](../image.lm2#L50845):**
 
 ```lm2
-image\gpu\sokol\sgl_load_transpose_matrix(m := input_m)
+image\gpu\sokol\sgl_load_transpose_matrix(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9733,17 +9735,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `eye_x` | `float` | Parameter of the source C declaration. |
-| `eye_y` | `float` | Parameter of the source C declaration. |
-| `eye_z` | `float` | Parameter of the source C declaration. |
-| `center_x` | `float` | Parameter of the source C declaration. |
-| `center_y` | `float` | Parameter of the source C declaration. |
-| `center_z` | `float` | Parameter of the source C declaration. |
-| `up_x` | `float` | Parameter of the source C declaration. |
-| `up_y` | `float` | Parameter of the source C declaration. |
-| `up_z` | `float` | Parameter of the source C declaration. |
+| `eye_x` | `float` | — |
+| `eye_y` | `float` | — |
+| `eye_z` | `float` | — |
+| `center_x` | `float` | — |
+| `center_y` | `float` | — |
+| `center_z` | `float` | — |
+| `up_x` | `float` | — |
+| `up_y` | `float` | — |
+| `up_z` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_lookat ( float eye_x , float eye_y , float eye_z , float center_x , float center_y , float center_z , float up_x , float up_y , float up_z )
@@ -9751,10 +9753,10 @@ SOKOL_GL_API_DECL void sgl_lookat ( float eye_x , float eye_y , float eye_z , fl
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_lookat`](../image.lm2#L52424):**
 
 ```lm2
-image\gpu\sokol\sgl_lookat(eye_x := input_eye_x; eye_y := input_eye_y; eye_z := input_eye_z; center_x := input_center_x; center_y := input_center_y; center_z := input_center_z; up_x := input_up_x; up_y := input_up_y; up_z := input_up_z)
+image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9769,9 +9771,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sgl_context_desc_t *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sgl_context_desc_t_6918ff19c3` | — |
 
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_make_context ( const sgl_context_desc_t * desc )
@@ -9781,10 +9783,10 @@ context functions
 
 **Native result:** `sgl_context`.
 
-**Call shape:**
+**Call shape [`sgl_make_context`](../image.lm2#L51211):**
 
 ```lm2
-image\gpu\sokol\sgl_make_context(desc := input_desc)
+image\gpu\sokol\sgl_make_context(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9797,9 +9799,9 @@ Source: [sokol_gl.h:839](https://github.com/floooh/sokol/blob/09558a10085705e664
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sg_pipeline_desc *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
 
 ```c
 SOKOL_GL_API_DECL sgl_pipeline sgl_make_pipeline ( const sg_pipeline_desc * desc )
@@ -9809,10 +9811,10 @@ create and destroy pipeline objects
 
 **Native result:** `sgl_pipeline`.
 
-**Call shape:**
+**Call shape [`sgl_make_pipeline`](../image.lm2#L51104):**
 
 ```lm2
-image\gpu\sokol\sgl_make_pipeline(desc := input_desc)
+image\gpu\sokol\sgl_make_pipeline(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9835,7 +9837,7 @@ matrix stack functions
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_matrix_mode_modelview`](../image.lm2#L54698):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_modelview()
@@ -9859,7 +9861,7 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_projection ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_matrix_mode_projection`](../image.lm2#L54703):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_projection()
@@ -9885,7 +9887,7 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_texture ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_matrix_mode_texture`](../image.lm2#L54708):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_texture()
@@ -9903,9 +9905,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const float [ 16 ]` | Parameter of the source C declaration. |
+| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_mult_matrix ( const float m [ 16 ] )
@@ -9913,10 +9915,10 @@ SOKOL_GL_API_DECL void sgl_mult_matrix ( const float m [ 16 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_mult_matrix`](../image.lm2#L50850):**
 
 ```lm2
-image\gpu\sokol\sgl_mult_matrix(m := input_m)
+image\gpu\sokol\sgl_mult_matrix(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9931,9 +9933,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const float [ 16 ]` | Parameter of the source C declaration. |
+| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_mult_transpose_matrix ( const float m [ 16 ] )
@@ -9941,10 +9943,10 @@ SOKOL_GL_API_DECL void sgl_mult_transpose_matrix ( const float m [ 16 ] )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_mult_transpose_matrix`](../image.lm2#L50855):**
 
 ```lm2
-image\gpu\sokol\sgl_mult_transpose_matrix(m := input_m)
+image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9967,7 +9969,7 @@ SOKOL_GL_API_DECL int sgl_num_commands ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sgl_num_commands`](../image.lm2#L54488):**
 
 ```lm2
 image\gpu\sokol\sgl_num_commands()
@@ -9995,7 +9997,7 @@ get information about recorded vertices and commands in current context
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sgl_num_vertices`](../image.lm2#L54494):**
 
 ```lm2
 image\gpu\sokol\sgl_num_vertices()
@@ -10011,14 +10013,14 @@ Source: [sokol_gl.h:846](https://github.com/floooh/sokol/blob/09558a10085705e664
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `t` | `float` | Parameter of the source C declaration. |
-| `n` | `float` | Parameter of the source C declaration. |
-| `f` | `float` | Parameter of the source C declaration. |
+| `l` | `float` | — |
+| `r` | `float` | — |
+| `b` | `float` | — |
+| `t` | `float` | — |
+| `n` | `float` | — |
+| `f` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_ortho ( float l , float r , float b , float t , float n , float f )
@@ -10026,10 +10028,10 @@ SOKOL_GL_API_DECL void sgl_ortho ( float l , float r , float b , float t , float
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_ortho`](../image.lm2#L52466):**
 
 ```lm2
-image\gpu\sokol\sgl_ortho(l := input_l; r := input_r; b := input_b; t := input_t; n := input_n; f := input_f)
+image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10044,12 +10046,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fov_y` | `float` | Parameter of the source C declaration. |
-| `aspect` | `float` | Parameter of the source C declaration. |
-| `z_near` | `float` | Parameter of the source C declaration. |
-| `z_far` | `float` | Parameter of the source C declaration. |
+| `fov_y` | `float` | — |
+| `aspect` | `float` | — |
+| `z_near` | `float` | — |
+| `z_far` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_perspective ( float fov_y , float aspect , float z_near , float z_far )
@@ -10057,10 +10059,10 @@ SOKOL_GL_API_DECL void sgl_perspective ( float fov_y , float aspect , float z_ne
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_perspective`](../image.lm2#L52438):**
 
 ```lm2
-image\gpu\sokol\sgl_perspective(fov_y := input_fov_y; aspect := input_aspect; z_near := input_z_near; z_far := input_z_far)
+image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10075,9 +10077,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `float` | Parameter of the source C declaration. |
+| `s` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_point_size ( float s )
@@ -10085,10 +10087,10 @@ SOKOL_GL_API_DECL void sgl_point_size ( float s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_point_size`](../image.lm2#L52553):**
 
 ```lm2
-image\gpu\sokol\sgl_point_size(s := input_s)
+image\gpu\sokol\sgl_point_size(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10111,7 +10113,7 @@ SOKOL_GL_API_DECL void sgl_pop_matrix ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_pop_matrix`](../image.lm2#L54713):**
 
 ```lm2
 image\gpu\sokol\sgl_pop_matrix()
@@ -10137,7 +10139,7 @@ SOKOL_GL_API_DECL void sgl_pop_pipeline ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_pop_pipeline`](../image.lm2#L54718):**
 
 ```lm2
 image\gpu\sokol\sgl_pop_pipeline()
@@ -10163,7 +10165,7 @@ SOKOL_GL_API_DECL void sgl_push_matrix ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_push_matrix`](../image.lm2#L54723):**
 
 ```lm2
 image\gpu\sokol\sgl_push_matrix()
@@ -10189,7 +10191,7 @@ SOKOL_GL_API_DECL void sgl_push_pipeline ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_push_pipeline`](../image.lm2#L54728):**
 
 ```lm2
 image\gpu\sokol\sgl_push_pipeline()
@@ -10207,9 +10209,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `deg` | `float` | Parameter of the source C declaration. |
+| `deg` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL float sgl_rad ( float deg )
@@ -10217,10 +10219,10 @@ SOKOL_GL_API_DECL float sgl_rad ( float deg )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`sgl_rad`](../image.lm2#L52374):**
 
 ```lm2
-image\gpu\sokol\sgl_rad(deg := input_deg)
+image\gpu\sokol\sgl_rad(input_deg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10235,12 +10237,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `angle_rad` | `float` | Parameter of the source C declaration. |
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
+| `angle_rad` | `float` | — |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_rotate ( float angle_rad , float x , float y , float z )
@@ -10248,10 +10250,10 @@ SOKOL_GL_API_DECL void sgl_rotate ( float angle_rad , float x , float y , float 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_rotate`](../image.lm2#L52365):**
 
 ```lm2
-image\gpu\sokol\sgl_rotate(angle_rad := input_angle_rad; x := input_x; y := input_y; z := input_z)
+image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10266,11 +10268,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_scale ( float x , float y , float z )
@@ -10278,10 +10280,10 @@ SOKOL_GL_API_DECL void sgl_scale ( float x , float y , float z )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_scale`](../image.lm2#L52709):**
 
 ```lm2
-image\gpu\sokol\sgl_scale(x := input_x; y := input_y; z := input_z)
+image\gpu\sokol\sgl_scale(input_x input_y input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10296,13 +10298,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_scissor_rect ( int x , int y , int w , int h , bool origin_top_left )
@@ -10310,10 +10312,10 @@ SOKOL_GL_API_DECL void sgl_scissor_rect ( int x , int y , int w , int h , bool o
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_scissor_rect`](../image.lm2#L53802):**
 
 ```lm2
-image\gpu\sokol\sgl_scissor_rect(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10328,13 +10330,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `w` | `float` | Parameter of the source C declaration. |
-| `h` | `float` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `w` | `float` | — |
+| `h` | `float` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_scissor_rectf ( float x , float y , float w , float h , bool origin_top_left )
@@ -10342,10 +10344,10 @@ SOKOL_GL_API_DECL void sgl_scissor_rectf ( float x , float y , float w , float h
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_scissor_rectf`](../image.lm2#L53584):**
 
 ```lm2
-image\gpu\sokol\sgl_scissor_rectf(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10360,9 +10362,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `sgl_context` | Parameter of the source C declaration. |
+| `ctx` | `c.sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_set_context ( sgl_context ctx )
@@ -10370,10 +10372,10 @@ SOKOL_GL_API_DECL void sgl_set_context ( sgl_context ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_set_context`](../image.lm2#L52155):**
 
 ```lm2
-image\gpu\sokol\sgl_set_context(ctx := input_ctx)
+image\gpu\sokol\sgl_set_context(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10388,9 +10390,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `const sgl_desc_t *` | Parameter of the source C declaration. |
+| `desc` | `c.lmx_graphics_sokol_readonly_sgl_desc_t_9454b1aa23` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_setup ( const sgl_desc_t * desc )
@@ -10400,10 +10402,10 @@ setup/shutdown/misc
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_setup`](../image.lm2#L51221):**
 
 ```lm2
-image\gpu\sokol\sgl_setup(desc := input_desc)
+image\gpu\sokol\sgl_setup(input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10424,7 +10426,7 @@ SOKOL_GL_API_DECL void sgl_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_shutdown`](../image.lm2#L54733):**
 
 ```lm2
 image\gpu\sokol\sgl_shutdown()
@@ -10442,10 +10444,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
+| `u` | `float` | — |
+| `v` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_t2f ( float u , float v )
@@ -10455,10 +10457,10 @@ these functions only set the internal 'current texcoord / color / point size' (v
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_t2f`](../image.lm2#L52565):**
 
 ```lm2
-image\gpu\sokol\sgl_t2f(u := input_u; v := input_v)
+image\gpu\sokol\sgl_t2f(input_u input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10471,10 +10473,10 @@ Source: [sokol_gl.h:897](https://github.com/floooh/sokol/blob/09558a10085705e664
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tex_view` | `sg_view` | Parameter of the source C declaration. |
-| `smp` | `sg_sampler` | Parameter of the source C declaration. |
+| `tex_view` | `c.sg_view` | — |
+| `smp` | `c.sg_sampler` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_texture ( sg_view tex_view , sg_sampler smp )
@@ -10482,10 +10484,10 @@ SOKOL_GL_API_DECL void sgl_texture ( sg_view tex_view , sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_texture`](../image.lm2#L53387):**
 
 ```lm2
-image\gpu\sokol\sgl_texture(tex_view := input_tex_view; smp := input_smp)
+image\gpu\sokol\sgl_texture(input_tex_view input_smp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10500,11 +10502,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_translate ( float x , float y , float z )
@@ -10512,10 +10514,10 @@ SOKOL_GL_API_DECL void sgl_translate ( float x , float y , float z )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_translate`](../image.lm2#L52716):**
 
 ```lm2
-image\gpu\sokol\sgl_translate(x := input_x; y := input_y; z := input_z)
+image\gpu\sokol\sgl_translate(input_x input_y input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10530,10 +10532,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f ( float x , float y )
@@ -10541,10 +10543,10 @@ SOKOL_GL_API_DECL void sgl_v2f ( float x , float y )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f`](../image.lm2#L52607):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f(x := input_x; y := input_y)
+image\gpu\sokol\sgl_v2f(input_x input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10559,11 +10561,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `rgba` | `uint32_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `rgba` | `c.uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c1i ( float x , float y , uint32_t rgba )
@@ -10571,10 +10573,10 @@ SOKOL_GL_API_DECL void sgl_v2f_c1i ( float x , float y , uint32_t rgba )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_c1i`](../image.lm2#L53476):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c1i(x := input_x; y := input_y; rgba := input_rgba)
+image\gpu\sokol\sgl_v2f_c1i(input_x input_y input_rgba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10589,13 +10591,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c3b ( float x , float y , uint8_t r , uint8_t g , uint8_t b )
@@ -10603,10 +10605,10 @@ SOKOL_GL_API_DECL void sgl_v2f_c3b ( float x , float y , uint8_t r , uint8_t g ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_c3b`](../image.lm2#L53493):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c3b(x := input_x; y := input_y; r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_v2f_c3b(input_x input_y input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10621,13 +10623,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c3f ( float x , float y , float r , float g , float b )
@@ -10635,10 +10637,10 @@ SOKOL_GL_API_DECL void sgl_v2f_c3f ( float x , float y , float r , float g , flo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_c3f`](../image.lm2#L52623):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c3f(x := input_x; y := input_y; r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_v2f_c3f(input_x input_y input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10653,14 +10655,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c4b ( float x , float y , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -10668,10 +10670,10 @@ SOKOL_GL_API_DECL void sgl_v2f_c4b ( float x , float y , uint8_t r , uint8_t g ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_c4b`](../image.lm2#L53512):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c4b(x := input_x; y := input_y; r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_v2f_c4b(input_x input_y input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10686,14 +10688,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `a` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c4f ( float x , float y , float r , float g , float b , float a )
@@ -10701,10 +10703,10 @@ SOKOL_GL_API_DECL void sgl_v2f_c4f ( float x , float y , float r , float g , flo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_c4f`](../image.lm2#L52641):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c4f(x := input_x; y := input_y; r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_v2f_c4f(input_x input_y input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10719,12 +10721,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f ( float x , float y , float u , float v )
@@ -10732,10 +10734,10 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f ( float x , float y , float u , float v )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_t2f`](../image.lm2#L52655):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f(x := input_x; y := input_y; u := input_u; v := input_v)
+image\gpu\sokol\sgl_v2f_t2f(input_x input_y input_u input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10750,13 +10752,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `rgba` | `uint32_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `rgba` | `c.uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c1i ( float x , float y , float u , float v , uint32_t rgba )
@@ -10764,10 +10766,10 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c1i ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_t2f_c1i`](../image.lm2#L53635):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c1i(x := input_x; y := input_y; u := input_u; v := input_v; rgba := input_rgba)
+image\gpu\sokol\sgl_v2f_t2f_c1i(input_x input_y input_u input_v input_rgba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10782,15 +10784,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c3b ( float x , float y , float u , float v , uint8_t r , uint8_t g , uint8_t b )
@@ -10798,10 +10800,10 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c3b ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_t2f_c3b`](../image.lm2#L53656):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c3b(x := input_x; y := input_y; u := input_u; v := input_v; r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_v2f_t2f_c3b(input_x input_y input_u input_v input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10816,15 +10818,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c3f ( float x , float y , float u , float v , float r , float g , float b )
@@ -10832,10 +10834,10 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c3f ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_t2f_c3f`](../image.lm2#L52675):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c3f(x := input_x; y := input_y; u := input_u; v := input_v; r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_v2f_t2f_c3f(input_x input_y input_u input_v input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10850,16 +10852,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c4b ( float x , float y , float u , float v , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -10867,10 +10869,10 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c4b ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_t2f_c4b`](../image.lm2#L53679):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c4b(x := input_x; y := input_y; u := input_u; v := input_v; r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_v2f_t2f_c4b(input_x input_y input_u input_v input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10885,16 +10887,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `a` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c4f ( float x , float y , float u , float v , float r , float g , float b , float a )
@@ -10902,10 +10904,10 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c4f ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v2f_t2f_c4f`](../image.lm2#L52697):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c4f(x := input_x; y := input_y; u := input_u; v := input_v; r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_v2f_t2f_c4f(input_x input_y input_u input_v input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10920,11 +10922,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f ( float x , float y , float z )
@@ -10932,10 +10934,10 @@ SOKOL_GL_API_DECL void sgl_v3f ( float x , float y , float z )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f`](../image.lm2#L52723):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f(x := input_x; y := input_y; z := input_z)
+image\gpu\sokol\sgl_v3f(input_x input_y input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10950,12 +10952,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `rgba` | `uint32_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `rgba` | `c.uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c1i ( float x , float y , float z , uint32_t rgba )
@@ -10963,10 +10965,10 @@ SOKOL_GL_API_DECL void sgl_v3f_c1i ( float x , float y , float z , uint32_t rgba
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_c1i`](../image.lm2#L53527):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c1i(x := input_x; y := input_y; z := input_z; rgba := input_rgba)
+image\gpu\sokol\sgl_v3f_c1i(input_x input_y input_z input_rgba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10981,14 +10983,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c3b ( float x , float y , float z , uint8_t r , uint8_t g , uint8_t b )
@@ -10996,10 +10998,10 @@ SOKOL_GL_API_DECL void sgl_v3f_c3b ( float x , float y , float z , uint8_t r , u
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_c3b`](../image.lm2#L53546):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c3b(x := input_x; y := input_y; z := input_z; r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_v3f_c3b(input_x input_y input_z input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11014,14 +11016,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c3f ( float x , float y , float z , float r , float g , float b )
@@ -11029,10 +11031,10 @@ SOKOL_GL_API_DECL void sgl_v3f_c3f ( float x , float y , float z , float r , flo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_c3f`](../image.lm2#L52741):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c3f(x := input_x; y := input_y; z := input_z; r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_v3f_c3f(input_x input_y input_z input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11047,15 +11049,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c4b ( float x , float y , float z , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -11063,10 +11065,10 @@ SOKOL_GL_API_DECL void sgl_v3f_c4b ( float x , float y , float z , uint8_t r , u
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_c4b`](../image.lm2#L53567):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c4b(x := input_x; y := input_y; z := input_z; r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_v3f_c4b(input_x input_y input_z input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11081,15 +11083,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `a` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c4f ( float x , float y , float z , float r , float g , float b , float a )
@@ -11097,10 +11099,10 @@ SOKOL_GL_API_DECL void sgl_v3f_c4f ( float x , float y , float z , float r , flo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_c4f`](../image.lm2#L52761):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c4f(x := input_x; y := input_y; z := input_z; r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_v3f_c4f(input_x input_y input_z input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11115,13 +11117,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f ( float x , float y , float z , float u , float v )
@@ -11129,10 +11131,10 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f ( float x , float y , float z , float u , flo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_t2f`](../image.lm2#L52777):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f(x := input_x; y := input_y; z := input_z; u := input_u; v := input_v)
+image\gpu\sokol\sgl_v3f_t2f(input_x input_y input_z input_u input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11147,14 +11149,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `rgba` | `uint32_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `rgba` | `c.uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c1i ( float x , float y , float z , float u , float v , uint32_t rgba )
@@ -11162,10 +11164,10 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c1i ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_t2f_c1i`](../image.lm2#L53698):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c1i(x := input_x; y := input_y; z := input_z; u := input_u; v := input_v; rgba := input_rgba)
+image\gpu\sokol\sgl_v3f_t2f_c1i(input_x input_y input_z input_u input_v input_rgba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11180,16 +11182,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c3b ( float x , float y , float z , float u , float v , uint8_t r , uint8_t g , uint8_t b )
@@ -11197,10 +11199,10 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c3b ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_t2f_c3b`](../image.lm2#L53721):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c3b(x := input_x; y := input_y; z := input_z; u := input_u; v := input_v; r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_v3f_t2f_c3b(input_x input_y input_z input_u input_v input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11215,16 +11217,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c3f ( float x , float y , float z , float u , float v , float r , float g , float b )
@@ -11232,10 +11234,10 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c3f ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_t2f_c3f`](../image.lm2#L52799):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c3f(x := input_x; y := input_y; z := input_z; u := input_u; v := input_v; r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sgl_v3f_t2f_c3f(input_x input_y input_z input_u input_v input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11250,17 +11252,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c4b ( float x , float y , float z , float u , float v , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -11268,10 +11270,10 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c4b ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_t2f_c4b`](../image.lm2#L53746):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c4b(x := input_x; y := input_y; z := input_z; u := input_u; v := input_v; r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_v3f_t2f_c4b(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11286,17 +11288,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `z` | `float` | Parameter of the source C declaration. |
-| `u` | `float` | Parameter of the source C declaration. |
-| `v` | `float` | Parameter of the source C declaration. |
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `a` | `float` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `u` | `float` | — |
+| `v` | `float` | — |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c4f ( float x , float y , float z , float u , float v , float r , float g , float b , float a )
@@ -11304,10 +11306,10 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c4f ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_v3f_t2f_c4f`](../image.lm2#L52823):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c4f(x := input_x; y := input_y; z := input_z; u := input_u; v := input_v; r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sgl_v3f_t2f_c4f(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11322,13 +11324,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `int` | Parameter of the source C declaration. |
-| `y` | `int` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_viewport ( int x , int y , int w , int h , bool origin_top_left )
@@ -11336,10 +11338,10 @@ SOKOL_GL_API_DECL void sgl_viewport ( int x , int y , int w , int h , bool origi
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_viewport`](../image.lm2#L53811):**
 
 ```lm2
-image\gpu\sokol\sgl_viewport(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11354,13 +11356,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `float` | Parameter of the source C declaration. |
-| `y` | `float` | Parameter of the source C declaration. |
-| `w` | `float` | Parameter of the source C declaration. |
-| `h` | `float` | Parameter of the source C declaration. |
-| `origin_top_left` | `bool` | Parameter of the source C declaration. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `w` | `float` | — |
+| `h` | `float` | — |
+| `origin_top_left` | `c.bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_viewportf ( float x , float y , float w , float h , bool origin_top_left )
@@ -11368,10 +11370,10 @@ SOKOL_GL_API_DECL void sgl_viewportf ( float x , float y , float w , float h , b
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sgl_viewportf`](../image.lm2#L53593):**
 
 ```lm2
-image\gpu\sokol\sgl_viewportf(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11394,7 +11396,7 @@ SOKOL_GLUE_API_DECL sg_environment sglue_environment ( void )
 
 **Native result:** `sg_environment`.
 
-**Call shape:**
+**Call shape [`sglue_environment`](../image.lm2#L54267):**
 
 ```lm2
 image\gpu\sokol\sglue_environment()
@@ -11420,7 +11422,7 @@ SOKOL_GLUE_API_DECL sg_swapchain sglue_swapchain ( void )
 
 **Native result:** `sg_swapchain`.
 
-**Call shape:**
+**Call shape [`sglue_swapchain`](../image.lm2#L54339):**
 
 ```lm2
 image\gpu\sokol\sglue_swapchain()
@@ -11438,11 +11440,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `desc` | `const slbx_letterbox_desc *` | Parameter of the source C declaration. |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `desc` | `c.lmx_graphics_sokol_readonly_slbx_letterbox_desc_31ddf76502` | — |
 
 ```c
 SOKOL_LETTERBOX_API_DECL slbx_viewport slbx_letterbox ( int width , int height , const slbx_letterbox_desc * desc )
@@ -11452,10 +11454,10 @@ compute viewport for 'letterboxing' fixed-aspect content in a variable-aspect fr
 
 **Native result:** `slbx_viewport`.
 
-**Call shape:**
+**Call shape [`slbx_letterbox`](../image.lm2#L53785):**
 
 ```lm2
-image\gpu\sokol\slbx_letterbox(width := input_width; height := input_height; desc := input_desc)
+image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11468,15 +11470,15 @@ Source: [sokol_letterbox.h:173](https://github.com/floooh/sokol/blob/09558a10085
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `const char *` | Parameter of the source C declaration. |
-| `log_level` | `uint32_t` | Parameter of the source C declaration. |
-| `log_item` | `uint32_t` | Parameter of the source C declaration. |
-| `message` | `const char *` | Parameter of the source C declaration. |
-| `line_nr` | `uint32_t` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `tag` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `log_level` | `c.uint32_t` | — |
+| `log_item` | `c.uint32_t` | — |
+| `message` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `line_nr` | `c.uint32_t` | — |
+| `filename` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `user_data` | `@` | — |
 
 ```c
 SOKOL_LOG_API_DECL void slog_func ( const char * tag , uint32_t log_level , uint32_t log_item , const char * message , uint32_t line_nr , const char * filename , void * user_data )
@@ -11492,10 +11494,10 @@ saudio_setup(&(saudio_desc){
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`slog_func`](../image.lm2#L52960):**
 
 ```lm2
-image\gpu\sokol\slog_func(tag := input_tag; log_level := input_log_level; log_item := input_log_item; message := input_message; line_nr := input_line_nr; filename := input_filename; user_data := input_user_data)
+image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11508,10 +11510,10 @@ Source: [sokol_log.h:124](https://github.com/floooh/sokol/blob/09558a10085705e66
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `size` | `size_t` | — |
+| `user_data` | `@` | — |
 
 ```c
 SOKOL_MEMTRACK_API_DECL void * smemtrack_alloc ( size_t size , void * user_data )
@@ -11519,10 +11521,10 @@ SOKOL_MEMTRACK_API_DECL void * smemtrack_alloc ( size_t size , void * user_data 
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`smemtrack_alloc`](../image.lm2#L53904):**
 
 ```lm2
-image\gpu\sokol\smemtrack_alloc(size := input_size; user_data := input_user_data)
+image\gpu\sokol\smemtrack_alloc(input_size input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11537,10 +11539,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `user_data` | `@` | — |
 
 ```c
 SOKOL_MEMTRACK_API_DECL void smemtrack_free ( void * ptr , void * user_data )
@@ -11548,10 +11550,10 @@ SOKOL_MEMTRACK_API_DECL void smemtrack_free ( void * ptr , void * user_data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`smemtrack_free`](../image.lm2#L54749):**
 
 ```lm2
-image\gpu\sokol\smemtrack_free(ptr := input_ptr; user_data := input_user_data)
+image\gpu\sokol\smemtrack_free(input_ptr input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11574,7 +11576,7 @@ SOKOL_MEMTRACK_API_DECL smemtrack_info_t smemtrack_info ( void )
 
 **Native result:** `smemtrack_info_t`.
 
-**Call shape:**
+**Call shape [`smemtrack_info`](../image.lm2#L54376):**
 
 ```lm2
 image\gpu\sokol\smemtrack_info()
@@ -11592,10 +11594,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `argc` | `int` | Parameter of the source C declaration. |
-| `argv` | `char * [ ]` | Parameter of the source C declaration. |
+| `argc` | `int` | — |
+| `argv` | `c.lmx_graphics_sokol_char_b7647c840a` | — |
 
 ```c
 extern sapp_desc sokol_main ( int argc , char * argv [ ] )
@@ -11605,10 +11607,10 @@ this is just a stub so the linker doesn't complain
 
 **Native result:** `sapp_desc`.
 
-**Call shape:**
+**Call shape [`sokol_main`](../image.lm2#L53759):**
 
 ```lm2
-image\gpu\sokol\sokol_main(argc := input_argc; argv := input_argv)
+image\gpu\sokol\sokol_main(input_argc input_argv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11621,10 +11623,10 @@ Source: [sokol_app.h:14565](https://github.com/floooh/sokol/blob/09558a10085705e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tiles` | `uint32_t` | Parameter of the source C declaration. |
-| `vertex_size` | `size_t` | Parameter of the source C declaration. |
+| `tiles` | `c.uint32_t` | — |
+| `vertex_size` | `size_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_box_sizes ( uint32_t tiles , size_t vertex_size )
@@ -11632,10 +11634,10 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_box_sizes ( uint32_t tiles , size_t v
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape:**
+**Call shape [`sshape_box_sizes`](../image.lm2#L53456):**
 
 ```lm2
-image\gpu\sokol\sshape_box_sizes(tiles := input_tiles; vertex_size := input_vertex_size)
+image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11650,10 +11652,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `sshape_state_t *` | Parameter of the source C declaration. |
-| `params` | `const sshape_box_t *` | Parameter of the source C declaration. |
+| `state` | `@c.sshape_state_t` | — |
+| `params` | `c.lmx_graphics_sokol_readonly_sshape_box_t_860a8fee72` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_box ( sshape_state_t * state , const sshape_box_t * params )
@@ -11661,10 +11663,10 @@ SOKOL_SHAPE_API_DECL void sshape_build_box ( sshape_state_t * state , const ssha
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sshape_build_box`](../image.lm2#L53847):**
 
 ```lm2
-image\gpu\sokol\sshape_build_box(state := input_state; params := input_params)
+image\gpu\sokol\sshape_build_box(input_state input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11679,10 +11681,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `sshape_state_t *` | Parameter of the source C declaration. |
-| `params` | `const sshape_cylinder_t *` | Parameter of the source C declaration. |
+| `state` | `@c.sshape_state_t` | — |
+| `params` | `c.lmx_graphics_sokol_readonly_sshape_cylinder_t_197ea0e2e1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_cylinder ( sshape_state_t * state , const sshape_cylinder_t * params )
@@ -11690,10 +11692,10 @@ SOKOL_SHAPE_API_DECL void sshape_build_cylinder ( sshape_state_t * state , const
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sshape_build_cylinder`](../image.lm2#L53858):**
 
 ```lm2
-image\gpu\sokol\sshape_build_cylinder(state := input_state; params := input_params)
+image\gpu\sokol\sshape_build_cylinder(input_state input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11708,10 +11710,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `sshape_state_t *` | Parameter of the source C declaration. |
-| `params` | `const sshape_plane_t *` | Parameter of the source C declaration. |
+| `state` | `@c.sshape_state_t` | — |
+| `params` | `c.lmx_graphics_sokol_readonly_sshape_plane_t_2d5f0260d2` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_plane ( sshape_state_t * state , const sshape_plane_t * params )
@@ -11721,10 +11723,10 @@ shape builder functions
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sshape_build_plane`](../image.lm2#L53870):**
 
 ```lm2
-image\gpu\sokol\sshape_build_plane(state := input_state; params := input_params)
+image\gpu\sokol\sshape_build_plane(input_state input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11737,10 +11739,10 @@ Source: [sokol_shape.h:529](https://github.com/floooh/sokol/blob/09558a10085705e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `sshape_state_t *` | Parameter of the source C declaration. |
-| `params` | `const sshape_sphere_t *` | Parameter of the source C declaration. |
+| `state` | `@c.sshape_state_t` | — |
+| `params` | `c.lmx_graphics_sokol_readonly_sshape_sphere_t_3504b77cd1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_sphere ( sshape_state_t * state , const sshape_sphere_t * params )
@@ -11748,10 +11750,10 @@ SOKOL_SHAPE_API_DECL void sshape_build_sphere ( sshape_state_t * state , const s
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sshape_build_sphere`](../image.lm2#L53881):**
 
 ```lm2
-image\gpu\sokol\sshape_build_sphere(state := input_state; params := input_params)
+image\gpu\sokol\sshape_build_sphere(input_state input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11766,10 +11768,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `sshape_state_t *` | Parameter of the source C declaration. |
-| `params` | `const sshape_torus_t *` | Parameter of the source C declaration. |
+| `state` | `@c.sshape_state_t` | — |
+| `params` | `c.lmx_graphics_sokol_readonly_sshape_torus_t_ab834feb38` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_torus ( sshape_state_t * state , const sshape_torus_t * params )
@@ -11777,10 +11779,10 @@ SOKOL_SHAPE_API_DECL void sshape_build_torus ( sshape_state_t * state , const ss
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sshape_build_torus`](../image.lm2#L53892):**
 
 ```lm2
-image\gpu\sokol\sshape_build_torus(state := input_state; params := input_params)
+image\gpu\sokol\sshape_build_torus(input_state input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11795,11 +11797,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_3b ( uint8_t r , uint8_t g , uint8_t b )
@@ -11807,10 +11809,10 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_3b ( uint8_t r , uint8_t g , uint8_t 
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`sshape_color_3b`](../image.lm2#L52260):**
 
 ```lm2
-image\gpu\sokol\sshape_color_3b(r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11825,11 +11827,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_3f ( float r , float g , float b )
@@ -11837,10 +11839,10 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_3f ( float r , float g , float b )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`sshape_color_3f`](../image.lm2#L52488):**
 
 ```lm2
-image\gpu\sokol\sshape_color_3f(r := input_r; g := input_g; b := input_b)
+image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11855,12 +11857,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `uint8_t` | Parameter of the source C declaration. |
-| `g` | `uint8_t` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
-| `a` | `uint8_t` | Parameter of the source C declaration. |
+| `r` | `c.uint8_t` | — |
+| `g` | `c.uint8_t` | — |
+| `b` | `c.uint8_t` | — |
+| `a` | `c.uint8_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -11868,10 +11870,10 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_4b ( uint8_t r , uint8_t g , uint8_t 
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`sshape_color_4b`](../image.lm2#L52318):**
 
 ```lm2
-image\gpu\sokol\sshape_color_4b(r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11886,12 +11888,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `float` | Parameter of the source C declaration. |
-| `g` | `float` | Parameter of the source C declaration. |
-| `b` | `float` | Parameter of the source C declaration. |
-| `a` | `float` | Parameter of the source C declaration. |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_4f ( float r , float g , float b , float a )
@@ -11901,10 +11903,10 @@ helper functions to build packed color value from floats or bytes
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`sshape_color_4f`](../image.lm2#L52523):**
 
 ```lm2
-image\gpu\sokol\sshape_color_4f(r := input_r; g := input_g; b := input_b; a := input_a)
+image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11917,9 +11919,9 @@ Source: [sokol_shape.h:556](https://github.com/floooh/sokol/blob/09558a10085705e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const sshape_state_t *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_color_vertex_attr_state ( const sshape_state_t * state )
@@ -11927,10 +11929,10 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_color_vertex_attr_state ( const
 
 **Native result:** `sg_vertex_attr_state`.
 
-**Call shape:**
+**Call shape [`sshape_color_vertex_attr_state`](../image.lm2#L51256):**
 
 ```lm2
-image\gpu\sokol\sshape_color_vertex_attr_state(state := input_state)
+image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11945,11 +11947,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `slices` | `uint32_t` | Parameter of the source C declaration. |
-| `stacks` | `uint32_t` | Parameter of the source C declaration. |
-| `vertex_size` | `size_t` | Parameter of the source C declaration. |
+| `slices` | `c.uint32_t` | — |
+| `stacks` | `c.uint32_t` | — |
+| `vertex_size` | `size_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_cylinder_sizes ( uint32_t slices , uint32_t stacks , size_t vertex_size )
@@ -11957,10 +11959,10 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_cylinder_sizes ( uint32_t slices , ui
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape:**
+**Call shape [`sshape_cylinder_sizes`](../image.lm2#L53437):**
 
 ```lm2
-image\gpu\sokol\sshape_cylinder_sizes(slices := input_slices; stacks := input_stacks; vertex_size := input_vertex_size)
+image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11975,9 +11977,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const sshape_state_t *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_element_range_t sshape_element_range ( const sshape_state_t * state )
@@ -11987,10 +11989,10 @@ extract sokol-gfx desc structs and primitive ranges from build state
 
 **Native result:** `sshape_element_range_t`.
 
-**Call shape:**
+**Call shape [`sshape_element_range`](../image.lm2#L51290):**
 
 ```lm2
-image\gpu\sokol\sshape_element_range(state := input_state)
+image\gpu\sokol\sshape_element_range(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12003,9 +12005,9 @@ Source: [sokol_shape.h:546](https://github.com/floooh/sokol/blob/09558a10085705e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const sshape_state_t *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_index_buffer_desc ( const sshape_state_t * state )
@@ -12013,10 +12015,10 @@ SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_index_buffer_desc ( const sshape_stat
 
 **Native result:** `sg_buffer_desc`.
 
-**Call shape:**
+**Call shape [`sshape_index_buffer_desc`](../image.lm2#L51242):**
 
 ```lm2
-image\gpu\sokol\sshape_index_buffer_desc(state := input_state)
+image\gpu\sokol\sshape_index_buffer_desc(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12031,9 +12033,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const float [ 16 ]` | Parameter of the source C declaration. |
+| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4 ( const float m [ 16 ] )
@@ -12043,10 +12045,10 @@ adapter function for filling matrix struct from generic float[16] array
 
 **Native result:** `sshape_mat4_t`.
 
-**Call shape:**
+**Call shape [`sshape_mat4`](../image.lm2#L50827):**
 
 ```lm2
-image\gpu\sokol\sshape_mat4(m := input_m)
+image\gpu\sokol\sshape_mat4(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12059,9 +12061,9 @@ Source: [sokol_shape.h:562](https://github.com/floooh/sokol/blob/09558a10085705e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `const float [ 16 ]` | Parameter of the source C declaration. |
+| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4_transpose ( const float m [ 16 ] )
@@ -12069,10 +12071,10 @@ SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4_transpose ( const float m [ 16 ] 
 
 **Native result:** `sshape_mat4_t`.
 
-**Call shape:**
+**Call shape [`sshape_mat4_transpose`](../image.lm2#L50832):**
 
 ```lm2
-image\gpu\sokol\sshape_mat4_transpose(m := input_m)
+image\gpu\sokol\sshape_mat4_transpose(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12087,9 +12089,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const sshape_state_t *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_normal_vertex_attr_state ( const sshape_state_t * state )
@@ -12097,10 +12099,10 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_normal_vertex_attr_state ( cons
 
 **Native result:** `sg_vertex_attr_state`.
 
-**Call shape:**
+**Call shape [`sshape_normal_vertex_attr_state`](../image.lm2#L51261):**
 
 ```lm2
-image\gpu\sokol\sshape_normal_vertex_attr_state(state := input_state)
+image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12115,10 +12117,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tiles` | `uint32_t` | Parameter of the source C declaration. |
-| `vertex_size` | `size_t` | Parameter of the source C declaration. |
+| `tiles` | `c.uint32_t` | — |
+| `vertex_size` | `size_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_plane_sizes ( uint32_t tiles , size_t vertex_size )
@@ -12128,10 +12130,10 @@ query required vertex- and index-buffer sizes in bytes
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape:**
+**Call shape [`sshape_plane_sizes`](../image.lm2#L53463):**
 
 ```lm2
-image\gpu\sokol\sshape_plane_sizes(tiles := input_tiles; vertex_size := input_vertex_size)
+image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12144,9 +12146,9 @@ Source: [sokol_shape.h:539](https://github.com/floooh/sokol/blob/09558a10085705e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const sshape_state_t *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_position_vertex_attr_state ( const sshape_state_t * state )
@@ -12154,10 +12156,10 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_position_vertex_attr_state ( co
 
 **Native result:** `sg_vertex_attr_state`.
 
-**Call shape:**
+**Call shape [`sshape_position_vertex_attr_state`](../image.lm2#L51266):**
 
 ```lm2
-image\gpu\sokol\sshape_position_vertex_attr_state(state := input_state)
+image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12172,11 +12174,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `slices` | `uint32_t` | Parameter of the source C declaration. |
-| `stacks` | `uint32_t` | Parameter of the source C declaration. |
-| `vertex_size` | `size_t` | Parameter of the source C declaration. |
+| `slices` | `c.uint32_t` | — |
+| `stacks` | `c.uint32_t` | — |
+| `vertex_size` | `size_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_sphere_sizes ( uint32_t slices , uint32_t stacks , size_t vertex_size )
@@ -12184,10 +12186,10 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_sphere_sizes ( uint32_t slices , uint
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape:**
+**Call shape [`sshape_sphere_sizes`](../image.lm2#L53444):**
 
 ```lm2
-image\gpu\sokol\sshape_sphere_sizes(slices := input_slices; stacks := input_stacks; vertex_size := input_vertex_size)
+image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12202,9 +12204,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const sshape_state_t *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_texcoord_vertex_attr_state ( const sshape_state_t * state )
@@ -12212,10 +12214,10 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_texcoord_vertex_attr_state ( co
 
 **Native result:** `sg_vertex_attr_state`.
 
-**Call shape:**
+**Call shape [`sshape_texcoord_vertex_attr_state`](../image.lm2#L51271):**
 
 ```lm2
-image\gpu\sokol\sshape_texcoord_vertex_attr_state(state := input_state)
+image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12230,11 +12232,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sides` | `uint32_t` | Parameter of the source C declaration. |
-| `rings` | `uint32_t` | Parameter of the source C declaration. |
-| `vertex_size` | `size_t` | Parameter of the source C declaration. |
+| `sides` | `c.uint32_t` | — |
+| `rings` | `c.uint32_t` | — |
+| `vertex_size` | `size_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_torus_sizes ( uint32_t sides , uint32_t rings , size_t vertex_size )
@@ -12242,10 +12244,10 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_torus_sizes ( uint32_t sides , uint32
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape:**
+**Call shape [`sshape_torus_sizes`](../image.lm2#L53424):**
 
 ```lm2
-image\gpu\sokol\sshape_torus_sizes(sides := input_sides; rings := input_rings; vertex_size := input_vertex_size)
+image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12260,9 +12262,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const sshape_state_t *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_vertex_buffer_desc ( const sshape_state_t * state )
@@ -12270,10 +12272,10 @@ SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_vertex_buffer_desc ( const sshape_sta
 
 **Native result:** `sg_buffer_desc`.
 
-**Call shape:**
+**Call shape [`sshape_vertex_buffer_desc`](../image.lm2#L51247):**
 
 ```lm2
-image\gpu\sokol\sshape_vertex_buffer_desc(state := input_state)
+image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12288,9 +12290,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const sshape_state_t *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_buffer_layout_state sshape_vertex_buffer_layout_state ( const sshape_state_t * state )
@@ -12298,10 +12300,10 @@ SOKOL_SHAPE_API_DECL sg_vertex_buffer_layout_state sshape_vertex_buffer_layout_s
 
 **Native result:** `sg_vertex_buffer_layout_state`.
 
-**Call shape:**
+**Call shape [`sshape_vertex_buffer_layout_state`](../image.lm2#L51280):**
 
 ```lm2
-image\gpu\sokol\sshape_vertex_buffer_layout_state(state := input_state)
+image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12316,9 +12318,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `components` | `const sshape_optional_components_t *` | Parameter of the source C declaration. |
+| `components` | `c.lmx_graphics_sokol_readonly_sshape_optional_components_t_8942165b94` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL size_t sshape_vertex_size ( const sshape_optional_components_t * components )
@@ -12328,10 +12330,10 @@ compute size of vertex given optional components
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`sshape_vertex_size`](../image.lm2#L51232):**
 
 ```lm2
-image\gpu\sokol\sshape_vertex_size(components := input_components)
+image\gpu\sokol\sshape_vertex_size(input_components)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12344,10 +12346,10 @@ Source: [sokol_shape.h:536](https://github.com/floooh/sokol/blob/09558a10085705e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `new_ticks` | `uint64_t` | Parameter of the source C declaration. |
-| `old_ticks` | `uint64_t` | Parameter of the source C declaration. |
+| `new_ticks` | `c.uint64_t` | — |
+| `old_ticks` | `c.uint64_t` | — |
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_diff ( uint64_t new_ticks , uint64_t old_ticks )
@@ -12355,10 +12357,10 @@ SOKOL_TIME_API_DECL uint64_t stm_diff ( uint64_t new_ticks , uint64_t old_ticks 
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`stm_diff`](../image.lm2#L52213):**
 
 ```lm2
-image\gpu\sokol\stm_diff(new_ticks := input_new_ticks; old_ticks := input_old_ticks)
+image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12373,9 +12375,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `last_time` | `uint64_t *` | Parameter of the source C declaration. |
+| `last_time` | `@c.uint64_t` | — |
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_laptime ( uint64_t * last_time )
@@ -12383,10 +12385,10 @@ SOKOL_TIME_API_DECL uint64_t stm_laptime ( uint64_t * last_time )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`stm_laptime`](../image.lm2#L54759):**
 
 ```lm2
-image\gpu\sokol\stm_laptime(last_time := input_last_time)
+image\gpu\sokol\stm_laptime(input_last_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12401,9 +12403,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ticks` | `uint64_t` | Parameter of the source C declaration. |
+| `ticks` | `c.uint64_t` | — |
 
 ```c
 SOKOL_TIME_API_DECL double stm_ms ( uint64_t ticks )
@@ -12411,10 +12413,10 @@ SOKOL_TIME_API_DECL double stm_ms ( uint64_t ticks )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`stm_ms`](../image.lm2#L52231):**
 
 ```lm2
-image\gpu\sokol\stm_ms(ticks := input_ticks)
+image\gpu\sokol\stm_ms(input_ticks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12437,7 +12439,7 @@ SOKOL_TIME_API_DECL uint64_t stm_now ( void )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`stm_now`](../image.lm2#L54390):**
 
 ```lm2
 image\gpu\sokol\stm_now()
@@ -12455,9 +12457,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ticks` | `uint64_t` | Parameter of the source C declaration. |
+| `ticks` | `c.uint64_t` | — |
 
 ```c
 SOKOL_TIME_API_DECL double stm_ns ( uint64_t ticks )
@@ -12465,10 +12467,10 @@ SOKOL_TIME_API_DECL double stm_ns ( uint64_t ticks )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`stm_ns`](../image.lm2#L52236):**
 
 ```lm2
-image\gpu\sokol\stm_ns(ticks := input_ticks)
+image\gpu\sokol\stm_ns(input_ticks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12483,9 +12485,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `frame_ticks` | `uint64_t` | Parameter of the source C declaration. |
+| `frame_ticks` | `c.uint64_t` | — |
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_round_to_common_refresh_rate ( uint64_t frame_ticks )
@@ -12493,10 +12495,10 @@ SOKOL_TIME_API_DECL uint64_t stm_round_to_common_refresh_rate ( uint64_t frame_t
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`stm_round_to_common_refresh_rate`](../image.lm2#L52202):**
 
 ```lm2
-image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks := input_frame_ticks)
+image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12511,9 +12513,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ticks` | `uint64_t` | Parameter of the source C declaration. |
+| `ticks` | `c.uint64_t` | — |
 
 ```c
 SOKOL_TIME_API_DECL double stm_sec ( uint64_t ticks )
@@ -12521,10 +12523,10 @@ SOKOL_TIME_API_DECL double stm_sec ( uint64_t ticks )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`stm_sec`](../image.lm2#L52241):**
 
 ```lm2
-image\gpu\sokol\stm_sec(ticks := input_ticks)
+image\gpu\sokol\stm_sec(input_ticks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12547,7 +12549,7 @@ SOKOL_TIME_API_DECL void stm_setup ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stm_setup`](../image.lm2#L54738):**
 
 ```lm2
 image\gpu\sokol\stm_setup()
@@ -12565,9 +12567,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `start_ticks` | `uint64_t` | Parameter of the source C declaration. |
+| `start_ticks` | `c.uint64_t` | — |
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_since ( uint64_t start_ticks )
@@ -12575,10 +12577,10 @@ SOKOL_TIME_API_DECL uint64_t stm_since ( uint64_t start_ticks )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`stm_since`](../image.lm2#L52222):**
 
 ```lm2
-image\gpu\sokol\stm_since(start_ticks := input_start_ticks)
+image\gpu\sokol\stm_since(input_start_ticks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12593,9 +12595,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ticks` | `uint64_t` | Parameter of the source C declaration. |
+| `ticks` | `c.uint64_t` | — |
 
 ```c
 SOKOL_TIME_API_DECL double stm_us ( uint64_t ticks )
@@ -12603,10 +12605,10 @@ SOKOL_TIME_API_DECL double stm_us ( uint64_t ticks )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`stm_us`](../image.lm2#L52246):**
 
 ```lm2
-image\gpu\sokol\stm_us(ticks := input_ticks)
+image\gpu\sokol\stm_us(input_ticks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

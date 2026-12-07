@@ -40,10 +40,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** Initialized DmtxDecode struct
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L712):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeCreate(img := input_img; scale := input_scale)
+  image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -54,15 +54,15 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
 - [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L607)
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L607):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(dec := input_dec; totalBytes := input_totalBytes; headerBytes := input_headerBytes; style := input_style)
+  image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L580)
+  Source: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L580) · [dmtx.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_237c9a7a3cd8cfe4).
 
@@ -72,10 +72,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L455):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeSetProp(dec := input_dec; prop := input_prop; value := input_value)
+  image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,7 +90,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** Initialized DmtxEncode struct
 
-  **Call shape:**
+  **Call shape [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L979):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeCreate()
@@ -104,10 +104,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
 - [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L637)
 
-  **Call shape:**
+  **Call shape [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L637):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDataMatrix(enc := input_enc; n := input_n; s := input_s; bReaderProgramming := input_bReaderProgramming)
+  image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape:**
+  **Call shape [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L653):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDataMosaic(enc := input_enc; n := input_n; s := input_s)
+  image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,10 +140,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1055):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDestroy(enc := input_enc)
+  image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,10 +158,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** value
 
-  **Call shape:**
+  **Call shape [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L621):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeGetProp(enc := input_enc; prop := input_prop)
+  image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape:**
+  **Call shape [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L669):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeSetProp(enc := input_enc; prop := input_prop; value := input_value)
+  image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -194,10 +194,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** XXX
 
-  **Call shape:**
+  **Call shape [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L332):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageCreate(pxl := input_pxl; width := input_width; height := input_height; pack := input_pack)
+  image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -212,10 +212,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** pixel byte offset
 
-  **Call shape:**
+  **Call shape [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L756):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetByteOffset(img := input_img; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +226,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
 - [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L726)
 
-  **Call shape:**
+  **Call shape [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L726):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetChannel(img := input_img; channelStart := input_channelStart; bitsPerChannel := input_bitsPerChannel)
+  image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
 - [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L792)
 
-  **Call shape:**
+  **Call shape [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L792):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetPixelValue(img := input_img; x := input_x; y := input_y; channel := input_channel; value := input_value)
+  image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,10 +258,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** image width
 
-  **Call shape:**
+  **Call shape [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L741):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetProp(img := input_img; prop := input_prop; value := input_value)
+  image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,10 +276,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** Address of allocated memory
 
-  **Call shape:**
+  **Call shape [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L174):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMessageCreate(sizeIdx := input_sizeIdx; symbolFormat := input_symbolFormat)
+  image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,10 +294,10 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Result:** Initialized DmtxRegion struct
 
-  **Call shape:**
+  **Call shape [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1021):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionCreate(reg := input_reg)
+  image\barcode\libdmtx\dmtxRegionCreate(input_reg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,10 +325,10 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1043):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeDestroy(dec := input_dec)
+  image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,10 +343,10 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   **Result:** Scaled pixel offset
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L470):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetCache(dec := input_dec; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,15 +357,15 @@ Recognition locates a code region in the image, determines its geometry and deco
 
 - [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L503)
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L503):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetPixelValue(dec := input_dec; x := input_x; y := input_y; channel := input_channel; value := input_value)
+  image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L576)
+  Source: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L576) · [dmtx.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L576)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_68c8e11bf2195c81).
 
@@ -375,10 +375,10 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   **Result:** value
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L439):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetProp(dec := input_dec; prop := input_prop)
+  image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,10 +393,10 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   **Result:** Decoded message
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L551):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeMatrixRegion(dec := input_dec; reg := input_reg; fix := input_fix)
+  image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,10 +411,10 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   **Result:** Decoded message
 
-  **Call shape:**
+  **Call shape [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L560):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeMosaicRegion(dec := input_dec; reg := input_reg; fix := input_fix)
+  image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,10 +429,10 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   **Result:** Decoded message (msg pointer) or NULL in case of failure.
 
-  **Call shape:**
+  **Call shape [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L348):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodePopulatedArray(sizeIdx := input_sizeIdx; msg := input_msg; fix := input_fix)
+  image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,10 +447,10 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   **Result:** Detected region (if any)
 
-  **Call shape:**
+  **Call shape [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L485):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionScanPixel(dec := input_dec; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,10 +477,10 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   **Result:** Attribute value
 
-  **Call shape:**
+  **Call shape [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L161):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx := input_sizeIdx; blockIdx := input_blockIdx)
+  image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,10 +495,10 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   **Result:** Attribute value
 
-  **Call shape:**
+  **Call shape [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L135):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxGetSymbolAttribute(attribute := input_attribute; sizeIdx := input_sizeIdx)
+  image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,10 +511,10 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   dmtxsymbol.c
 
-  **Call shape:**
+  **Call shape [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L827):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxSymbolModuleStatus(mapping := input_mapping; sizeIdx := input_sizeIdx; row := input_row; col := input_col)
+  image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -529,10 +529,10 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   **Result:** sizeIdx value
 
-  **Call shape:**
+  **Call shape [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L148):**
 
   ```lm2
-  image\barcode\libdmtx\getSizeIdxFromSymbolDimension(rows := input_rows; cols := input_cols)
+  image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,10 +559,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L883)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L883):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Add(vOut := input_vOut; v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -575,10 +575,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   dmtxvector2.c
 
-  **Call shape:**
+  **Call shape [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L917):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2AddTo(v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +589,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L106)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L106):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Cross(v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,10 +603,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L112)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L112):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Dot(v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +617,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L121)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L121):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Mag(v := input_v)
+  image\barcode\libdmtx\dmtxVector2Mag(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,10 +631,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1031)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1031):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Norm(v := input_v)
+  image\barcode\libdmtx\dmtxVector2Norm(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +645,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L904)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L904):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Scale(vOut := input_vOut; v := input_v; s := input_s)
+  image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,10 +659,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L935)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L935):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2ScaleBy(v := input_v; s := input_s)
+  image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,10 +673,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L890)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L890):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Sub(vOut := input_vOut; v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +687,10 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
 - [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L923)
 
-  **Call shape:**
+  **Call shape [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L923):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2SubFrom(v1 := input_v1; v2 := input_v2)
+  image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -712,7 +712,7 @@ Examples:
         c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
         return: double
         run:
-            return: image\barcode\dmtxVector2Mag(v := v)
+            return: image\barcode\dmtxVector2Mag(v)
 ```
 
 Native inputs of this example:
@@ -745,10 +745,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L42):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Copy(m0 := input_m0; m1 := input_m1)
+  image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +776,10 @@ Test execution status: `NOT_RUN`.
   +----*     +--+ /           +----*
   (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L75):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Identity(m := input_m)
+  image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,10 +794,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L250):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewSide(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+  image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +812,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L260):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+  image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,10 +847,10 @@ Test execution status: `NOT_RUN`.
   +----+                         +----+
   (0,0)    (sz,0)                (0,0)    (sz,0)
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L272):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewTop(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+  image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,10 +865,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L282):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(m := input_m; b0 := input_b0; b1 := input_b1; sz := input_sz)
+  image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,10 +883,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L64):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Multiply(mOut := input_mOut; m0 := input_m0; m1 := input_m1)
+  image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,10 +901,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L50):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3MultiplyBy(m0 := input_m0; m1 := input_m1)
+  image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,10 +919,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L82):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Print(m := input_m)
+  image\barcode\libdmtx\dmtxMatrix3Print(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +949,10 @@ Test execution status: `NOT_RUN`.
   +----*                        `+  - - - - - -
   (0,0)     (1,0)                     (0,0)
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L188):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Rotate(m := input_m; angle := input_angle)
+  image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -980,10 +980,10 @@ Test execution status: `NOT_RUN`.
   +----*       `                 +----+--*
   (0,0)     (1,0)                (0,0)            (sx,0)
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L218):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Scale(m := input_m; sx := input_sx; sy := input_sy)
+  image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ Test execution status: `NOT_RUN`.
   m = | shx  0    0 |
   | 0    0    1 |
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L203):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Shear(m := input_m; shx := input_shx; shy := input_shy)
+  image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1033,10 +1033,10 @@ Test execution status: `NOT_RUN`.
   +----*       `                 +----+
   (0,0)     (1,0)                (0,0)     (1,0)
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L233):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Translate(m := input_m; tx := input_tx; ty := input_ty)
+  image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,10 +1051,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L951):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3VMultiply(vOut := input_vOut; vIn := input_vIn; m := input_m)
+  image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,10 +1069,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape:**
+  **Call shape [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L841):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(v := input_v; m := input_m)
+  image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,10 +1097,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** Adjusted time
 
-  **Call shape:**
+  **Call shape [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L296):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeAdd(t := input_t; msec := input_msec)
+  image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1115,10 +1115,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** 1 (true) | 0 (false)
 
-  **Call shape:**
+  **Call shape [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L94):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeExceeded(timeout := input_timeout)
+  image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,7 +1131,7 @@ Test execution status: `NOT_RUN`.
 
   dmtxtime.c
 
-  **Call shape:**
+  **Call shape [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L969):**
 
   ```lm2
   image\barcode\libdmtx\dmtxTimeNow()
@@ -1160,10 +1160,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** DmtxTrue | DmtxFalse
 
-  **Call shape:**
+  **Call shape [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L685):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageContainsFloat(img := input_img; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1178,10 +1178,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** DmtxTrue | DmtxFalse
 
-  **Call shape:**
+  **Call shape [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L774):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageContainsInt(img := input_img; margin := input_margin; x := input_x; y := input_y)
+  image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1196,10 +1196,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** DmtxFail | DmtxPass
 
-  **Call shape:**
+  **Call shape [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1067):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageDestroy(img := input_img)
+  image\barcode\libdmtx\dmtxImageDestroy(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1210,15 +1210,15 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L810)
 
-  **Call shape:**
+  **Call shape [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L810):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetPixelValue(img := input_img; x := input_x; y := input_y; channel := input_channel; value := input_value)
+  image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L603)
+  Source: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L603) · [dmtx.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_d9b8083b7747732c).
 
@@ -1228,10 +1228,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** image width
 
-  **Call shape:**
+  **Call shape [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L699):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetProp(img := input_img; prop := input_prop)
+  image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1255,10 +1255,10 @@ Test execution status: `NOT_RUN`.
 
   dmtxbytelist.c
 
-  **Call shape:**
+  **Call shape [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L425):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListBuild(storage := input_storage; capacity := input_capacity)
+  image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1269,10 +1269,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1009)
 
-  **Call shape:**
+  **Call shape [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1009):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListClear(list := input_list)
+  image\barcode\libdmtx\dmtxByteListClear(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1283,10 +1283,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L374)
 
-  **Call shape:**
+  **Call shape [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L374):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListCopy(dst := input_dst; src := input_src; passFail := input_passFail)
+  image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1297,10 +1297,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1001)
 
-  **Call shape:**
+  **Call shape [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1001):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListHasCapacity(list := input_list)
+  image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1311,10 +1311,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L389)
 
-  **Call shape:**
+  **Call shape [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L389):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListInit(list := input_list; length := input_length; value := input_value; passFail := input_passFail)
+  image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1325,10 +1325,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L401)
 
-  **Call shape:**
+  **Call shape [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L401):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPop(list := input_list; passFail := input_passFail)
+  image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1339,10 +1339,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L412)
 
-  **Call shape:**
+  **Call shape [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L412):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPrint(list := input_list; prefix := input_prefix)
+  image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1353,10 +1353,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L361)
 
-  **Call shape:**
+  **Call shape [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L361):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPush(list := input_list; value := input_value; passFail := input_passFail)
+  image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1378,10 +1378,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L308)
 
-  **Call shape:**
+  **Call shape [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L308):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDistanceAlongRay2(r := input_r; q := input_q)
+  image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1392,10 +1392,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L314)
 
-  **Call shape:**
+  **Call shape [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L314):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDistanceFromRay2(r := input_r; q := input_q)
+  image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1406,10 +1406,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L869)
 
-  **Call shape:**
+  **Call shape [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L869):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxPointAlongRay2(point := input_point; r := input_r; t := input_t)
+  image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,10 +1420,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L855)
 
-  **Call shape:**
+  **Call shape [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L855):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRay2Intersect(point := input_point; p0 := input_p0; p1 := input_p1)
+  image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1449,10 +1449,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1091):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionDestroy(reg := input_reg)
+  image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,10 +1467,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** Detected region (if found)
 
-  **Call shape:**
+  **Call shape [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L591):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionFindNext(dec := input_dec; timeout := input_timeout)
+  image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1485,10 +1485,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** Detected region (if found)
 
-  **Call shape:**
+  **Call shape [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L577):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionFindNextDeterministic(dec := input_dec; constraint := input_constraint)
+  image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1499,10 +1499,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L535)
 
-  **Call shape:**
+  **Call shape [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L535):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionUpdateCorners(dec := input_dec; reg := input_reg; p00 := input_p00; p10 := input_p10; p11 := input_p11; p01 := input_p01)
+  image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1513,10 +1513,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L515)
 
-  **Call shape:**
+  **Call shape [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L515):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionUpdateXfrms(dec := input_dec; reg := input_reg)
+  image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1536,7 +1536,7 @@ Test execution status: `NOT_RUN`.
 
 - [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L960)
 
-  **Call shape:**
+  **Call shape [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L960):**
 
   ```lm2
   image\barcode\libdmtx\dmtxHasReaderProgramming()
@@ -1554,10 +1554,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** void
 
-  **Call shape:**
+  **Call shape [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1079):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMessageDestroy(msg := input_msg)
+  image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1570,7 +1570,7 @@ Test execution status: `NOT_RUN`.
 
   Use #include to merge the individual .c source files into a single combined file during preprocessing. This allows the project to be organized in files of like-functionality while still keeping a clean namespace. Specifically, internal functions can be static without losing the ability to access them "externally" from the other source files in this list.
 
-  **Call shape:**
+  **Call shape [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L991):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVersion()

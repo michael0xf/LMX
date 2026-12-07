@@ -9,7 +9,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_AttlistDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_99fa9555fe219501; sourceId := "capi_99fa9555fe219501"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_AttlistDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_99fa9555fe219501, sourceId := "capi_99fa9555fe219501", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_CharacterDataHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_CharacterDataHandler: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_CharacterDataHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_e2c4c63bb118de40; sourceId := "capi_e2c4c63bb118de40"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_CharacterDataHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_e2c4c63bb118de40, sourceId := "capi_e2c4c63bb118de40", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_CommentHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_CommentHandler: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_CommentHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_ff24fb4c3d69b02b; sourceId := "capi_ff24fb4c3d69b02b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_CommentHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_ff24fb4c3d69b02b, sourceId := "capi_ff24fb4c3d69b02b", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_DefaultHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_DefaultHandler: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_DefaultHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_b11d1dc3d2fe6b70; sourceId := "capi_b11d1dc3d2fe6b70"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_DefaultHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_b11d1dc3d2fe6b70, sourceId := "capi_b11d1dc3d2fe6b70", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_ElementDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_ElementDeclHandler: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_ElementDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_78c81eac453a7fcb; sourceId := "capi_78c81eac453a7fcb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_ElementDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_78c81eac453a7fcb, sourceId := "capi_78c81eac453a7fcb", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_EndCdataSectionHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_EndCdataSectionHandler: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EndCdataSectionHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_9d10b2a7fa66c35b; sourceId := "capi_9d10b2a7fa66c35b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EndCdataSectionHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_9d10b2a7fa66c35b, sourceId := "capi_9d10b2a7fa66c35b", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_EndDoctypeDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_EndDoctypeDeclHandler: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EndDoctypeDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_c5c6aab7f4b7fa30; sourceId := "capi_c5c6aab7f4b7fa30"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EndDoctypeDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_c5c6aab7f4b7fa30, sourceId := "capi_c5c6aab7f4b7fa30", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_EndElementHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_EndElementHandler: target
@@ -86,7 +86,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EndElementHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_e0fc6df554c6f4a0; sourceId := "capi_e0fc6df554c6f4a0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EndElementHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_e0fc6df554c6f4a0, sourceId := "capi_e0fc6df554c6f4a0", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_EndNamespaceDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_EndNamespaceDeclHandler: target
@@ -97,7 +97,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EndNamespaceDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_a889fec00a9f66e3; sourceId := "capi_a889fec00a9f66e3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EndNamespaceDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_a889fec00a9f66e3, sourceId := "capi_a889fec00a9f66e3", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_EntityDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_EntityDeclHandler: target
@@ -108,7 +108,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EntityDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_79f66760387a4bb7; sourceId := "capi_79f66760387a4bb7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_EntityDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_79f66760387a4bb7, sourceId := "capi_79f66760387a4bb7", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_ExternalEntityRefHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_ExternalEntityRefHandler: target
@@ -119,7 +119,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_ExternalEntityRefHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_803f8d018781d98a; sourceId := "capi_803f8d018781d98a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_ExternalEntityRefHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_803f8d018781d98a, sourceId := "capi_803f8d018781d98a", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_NotStandaloneHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_NotStandaloneHandler: target
@@ -130,7 +130,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_NotStandaloneHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_9f2ee083af3cb5b2; sourceId := "capi_9f2ee083af3cb5b2"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_NotStandaloneHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_9f2ee083af3cb5b2, sourceId := "capi_9f2ee083af3cb5b2", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_NotationDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_NotationDeclHandler: target
@@ -141,7 +141,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_NotationDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_a3d54dc70e092507; sourceId := "capi_a3d54dc70e092507"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_NotationDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_a3d54dc70e092507, sourceId := "capi_a3d54dc70e092507", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_ProcessingInstructionHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_ProcessingInstructionHandler: target
@@ -152,7 +152,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_ProcessingInstructionHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_5486ae3e9520b6d5; sourceId := "capi_5486ae3e9520b6d5"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_ProcessingInstructionHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_5486ae3e9520b6d5, sourceId := "capi_5486ae3e9520b6d5", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_SkippedEntityHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_SkippedEntityHandler: target
@@ -163,7 +163,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_SkippedEntityHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_cf8ac0dbb4363c20; sourceId := "capi_cf8ac0dbb4363c20"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_SkippedEntityHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_cf8ac0dbb4363c20, sourceId := "capi_cf8ac0dbb4363c20", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_StartCdataSectionHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_StartCdataSectionHandler: target
@@ -174,7 +174,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_StartCdataSectionHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_8a8ffd4d4fd2b7d3; sourceId := "capi_8a8ffd4d4fd2b7d3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_StartCdataSectionHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_8a8ffd4d4fd2b7d3, sourceId := "capi_8a8ffd4d4fd2b7d3", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_StartDoctypeDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_StartDoctypeDeclHandler: target
@@ -185,7 +185,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_StartDoctypeDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_e1228769045e95e8; sourceId := "capi_e1228769045e95e8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_StartDoctypeDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_e1228769045e95e8, sourceId := "capi_e1228769045e95e8", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_StartElementHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_StartElementHandler: target
@@ -196,7 +196,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_StartElementHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_4a39dfa9b6bcd19a; sourceId := "capi_4a39dfa9b6bcd19a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_StartElementHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_4a39dfa9b6bcd19a, sourceId := "capi_4a39dfa9b6bcd19a", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_StartNamespaceDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_StartNamespaceDeclHandler: target
@@ -207,7 +207,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_StartNamespaceDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_65105bfb592fa9c3; sourceId := "capi_65105bfb592fa9c3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_StartNamespaceDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_65105bfb592fa9c3, sourceId := "capi_65105bfb592fa9c3", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_UnknownEncodingHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_UnknownEncodingHandler: target
@@ -218,7 +218,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_UnknownEncodingHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_50dbf5ae659eb433; sourceId := "capi_50dbf5ae659eb433"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_UnknownEncodingHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_50dbf5ae659eb433, sourceId := "capi_50dbf5ae659eb433", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_UnparsedEntityDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_UnparsedEntityDeclHandler: target
@@ -229,7 +229,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_UnparsedEntityDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_399730a287c8d68e; sourceId := "capi_399730a287c8d68e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_UnparsedEntityDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_399730a287c8d68e, sourceId := "capi_399730a287c8d68e", context := context, owner := owner, lifetime := lifetime)
         ---
         XML_XmlDeclHandler:
             @C99Signatures_xlsxio_expat\Callbacks\XML_XmlDeclHandler: target
@@ -240,7 +240,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_XmlDeclHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_1a2dff096ff315cf; sourceId := "capi_1a2dff096ff315cf"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\XML_XmlDeclHandler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_1a2dff096ff315cf, sourceId := "capi_1a2dff096ff315cf", context := context, owner := owner, lifetime := lifetime)
         ---
         convert:
             @C99Signatures_xlsxio_expat\Callbacks\convert: target
@@ -251,7 +251,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\convert; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_6e8ffcc7f5e16b6c; sourceId := "capi_6e8ffcc7f5e16b6c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\convert, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_6e8ffcc7f5e16b6c, sourceId := "capi_6e8ffcc7f5e16b6c", context := context, owner := owner, lifetime := lifetime)
         ---
         free_fcn:
             @C99Signatures_xlsxio_expat\Callbacks\free_fcn: target
@@ -262,7 +262,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\free_fcn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_fdb7a52c2d149013; sourceId := "capi_fdb7a52c2d149013"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\free_fcn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_fdb7a52c2d149013, sourceId := "capi_fdb7a52c2d149013", context := context, owner := owner, lifetime := lifetime)
         ---
         malloc_fcn:
             @C99Signatures_xlsxio_expat\Callbacks\malloc_fcn: target
@@ -273,7 +273,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\malloc_fcn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_6176b3ee541dc97e; sourceId := "capi_6176b3ee541dc97e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\malloc_fcn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_6176b3ee541dc97e, sourceId := "capi_6176b3ee541dc97e", context := context, owner := owner, lifetime := lifetime)
         ---
         realloc_fcn:
             @C99Signatures_xlsxio_expat\Callbacks\realloc_fcn: target
@@ -284,7 +284,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\realloc_fcn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_864175722d700746; sourceId := "capi_864175722d700746"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\realloc_fcn, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_864175722d700746, sourceId := "capi_864175722d700746", context := context, owner := owner, lifetime := lifetime)
         ---
         release:
             @C99Signatures_xlsxio_expat\Callbacks\release: target
@@ -295,7 +295,7 @@ C99CallbackAdapters_xlsxio_expat:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_xlsxio_expat\Callbacks\release; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_expat\capi_1d74898fab75fc60; sourceId := "capi_1d74898fab75fc60"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_xlsxio_expat\Callbacks\release, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_xlsxio_expat\capi_1d74898fab75fc60, sourceId := "capi_1d74898fab75fc60", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_xlsxio_expat:
     Callbacks:

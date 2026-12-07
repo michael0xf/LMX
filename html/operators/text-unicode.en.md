@@ -36,10 +36,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
 - [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646)
 
-  **Call shape:**
+  **Call shape [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646):**
 
   ```lm2
-  text\unicode\gb\utf8_decode(str := input_str; str_len := input_str_len; codepoint := input_codepoint)
+  text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
 - [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609)
 
-  **Call shape:**
+  **Call shape [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609):**
 
   ```lm2
-  text\unicode\gb\utf8_encode_rune(buf := input_buf; r := input_r)
+  text\unicode\gb\utf8_encode_rune(input_buf input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L8661):**
 
   ```lm2
-  text\unicode\gb\utf8_to_ucs2(buffer := input_buffer; len := input_len; str := input_str)
+  text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
 - [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597)
 
-  **Call shape:**
+  **Call shape [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597):**
 
   ```lm2
-  text\unicode\gb\utf8_to_ucs2_buf(str := input_str)
+  text\unicode\gb\utf8_to_ucs2_buf(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,10 +102,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   Call this with a source length of 0 to flush any buffers.
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L9053):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_decode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+  text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   source, sourcelen, dest and destlen will be updated appropriately on exit
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L9065):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_encode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+  text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,10 +140,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8845):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+  text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,10 +158,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8855):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+  text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **Result:** Pointer to current item, or NULL if no more
 
-  **Call shape:**
+  **Call shape [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L8802):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_iterate(vector := input_vector; ctx := input_ctx)
+  text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,10 +206,10 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape:**
+  **Call shape [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L9820):**
 
   ```lm2
-  text\unicode\sdl\wcscasecmp(str1 := input_str1; str2 := input_str2)
+  text\unicode\sdl\wcscasecmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +226,10 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape:**
+  **Call shape [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L9977):**
 
   ```lm2
-  text\unicode\sdl\wcsncasecmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
 - [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswlower(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,10 +254,10 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
 - [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswupper(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -268,10 +268,10 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
 - [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_towlower(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,10 +282,10 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
 - [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_towupper(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,10 +308,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   The purpose of apr_xlate_conv_char is to translate one character at a time. This needs to be written carefully so that it works with double-byte character sets.
 
-  **Call shape:**
+  **Call shape [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L8401):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_char(convset := input_convset; inchar := input_inchar; outchar := input_outchar)
+  text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,7 +324,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
-  **Call shape:**
+  **Call shape [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L9714):**
 
   ```lm2
   text\unicode\libunibreak\init_graphemebreak()
@@ -338,10 +338,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
 - [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswalpha(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,10 +352,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
 - [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswdigit(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +366,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
 - [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswspace(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -380,10 +380,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
 - [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswxdigit(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
 - [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wcswidth(text := input_text; count := input_count)
+  text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,10 +408,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
 - [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wcwidth(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,10 +429,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   PARSERUTILS_NOMEM on memory exhaustion,
   PARSERUTILS_BADENCODING on unsupported charset
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L8747):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_create(charset := input_charset; codec := input_codec)
+  text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,10 +447,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L9312):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_destroy(codec := input_codec)
+  text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -465,10 +465,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L9319):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_reset(codec := input_codec)
+  text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,10 +483,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L9081):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_setopt(codec := input_codec; type := input_type; params := input_params)
+  text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -501,10 +501,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** The MIB enum value, or 0 if not found
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L8761):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias := input_alias; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,10 +519,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** true if a Unicode variant, false otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L8700):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(mibenum := input_mibenum)
+  text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,10 +537,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** Pointer to canonical name, or NULL if not found
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L8711):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum := input_mibenum)
+  text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +555,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8917):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(s := input_s; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -573,10 +573,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8966):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -591,10 +591,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L8941):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_length(s := input_s; max := input_max; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,10 +609,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L8873):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,10 +627,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8883):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +645,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L8818):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+  text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -663,10 +663,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8925):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(s := input_s; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -681,10 +681,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8982):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,10 +699,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L8950):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_length(s := input_s; max := input_max; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,10 +717,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L8893):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -735,10 +735,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8903):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -753,10 +753,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L8827):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+  text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,10 +775,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   PARSERUTILS_BADENCODING if the encoding is unsupported,
   PARSERUTILS_NOMEM on memory exhaustion.
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L9124):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_change_charset(stream := input_stream; enc := input_enc; source := input_source)
+  text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -793,10 +793,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Result:** Pointer to charset name (constant; do not free)
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L9138):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_read_charset(stream := input_stream; source := input_source)
+  text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -809,10 +809,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   Sets the grapheme breaking information for a UTF-16 input string.
 
-  **Call shape:**
+  **Call shape [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9522):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -825,10 +825,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   Sets the grapheme breaking information for a UTF-32 input string.
 
-  **Call shape:**
+  **Call shape [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9560):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,10 +841,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   Sets the grapheme breaking information for a UTF-8 input string.
 
-  **Call shape:**
+  **Call shape [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9616):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -860,10 +860,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape:**
+  **Call shape [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L9653):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf16(sv := input_sv; len := input_len; ip := input_ip)
+  text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -879,10 +879,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape:**
+  **Call shape [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L9662):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf32(sv := input_sv; len := input_len; ip := input_ip)
+  text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +898,10 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape:**
+  **Call shape [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L9671):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf8(sv := input_sv; len := input_len; ip := input_ip)
+  text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -924,7 +924,7 @@ Examples:
         size_t: len
         return: c.uint16_t
         run:
-            return: text\unicode\parserutils_charset_mibenum_from_name(alias := alias; len := len)
+            return: text\unicode\parserutils_charset_mibenum_from_name(alias len)
 ```
 
 Native inputs of this example:
@@ -959,10 +959,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** the first byte past the newly-written UTF-8 sequence.
 
-  **Call shape:**
+  **Call shape [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L9885):**
 
   ```lm2
-  text\unicode\sdl\UCS4ToUTF8(codepoint := input_codepoint; dst := input_dst)
+  text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -977,10 +977,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** the number of conversions on success, or a negative error code.
 
-  **Call shape:**
+  **Call shape [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L9871):**
 
   ```lm2
-  text\unicode\sdl\iconv(cd := input_cd; inbuf := input_inbuf; inbytesleft := input_inbytesleft; outbuf := input_outbuf; outbytesleft := input_outbytesleft)
+  text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,10 +995,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** 0 on success, or -1 on failure.
 
-  **Call shape:**
+  **Call shape [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L9767):**
 
   ```lm2
-  text\unicode\sdl\iconv_close(cd := input_cd)
+  text\unicode\sdl\iconv_close(input_cd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,10 +1014,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** a handle that must be freed with SDL_iconv_close, or
   SDL_ICONV_ERROR on failure.
 
-  **Call shape:**
+  **Call shape [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L9792):**
 
   ```lm2
-  text\unicode\sdl\iconv_open(tocode := input_tocode; fromcode := input_fromcode)
+  text\unicode\sdl\iconv_open(input_tocode input_fromcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,10 +1032,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** a new string, converted to the new encoding, or NULL on error.
 
-  **Call shape:**
+  **Call shape [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L9917):**
 
   ```lm2
-  text\unicode\sdl\iconv_string(tocode := input_tocode; fromcode := input_fromcode; inbuf := input_inbuf; inbytesleft := input_inbytesleft)
+  text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1048,10 +1048,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Convert a buffer of text from one codepage to another.
 
-  **Call shape:**
+  **Call shape [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L8372):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_buffer(convset := input_convset; inbuf := input_inbuf; inbytes_left := input_inbytes_left; outbuf := input_outbuf; outbytes_left := input_outbytes_left)
+  text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1064,10 +1064,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Convert a single-byte character from one charset to another.
 
-  **Call shape:**
+  **Call shape [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L8385):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_byte(convset := input_convset; inchar := input_inchar)
+  text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1090,10 +1090,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** the previous Unicode codepoint in the string.
 
-  **Call shape:**
+  **Call shape [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L9899):**
 
   ```lm2
-  text\unicode\sdl\StepBackUTF8(start := input_start; pstr := input_pstr)
+  text\unicode\sdl\StepBackUTF8(input_start input_pstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1108,10 +1108,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** the first Unicode codepoint in the string.
 
-  **Call shape:**
+  **Call shape [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L9945):**
 
   ```lm2
-  text\unicode\sdl\StepUTF8(pstr := input_pstr; pslen := input_pslen)
+  text\unicode\sdl\StepUTF8(input_pstr input_pslen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,7 +1126,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** the number of bytes written, excluding the null terminator.
 
-  **Call form:** argument dst: compound C declarator needs source resolution
+  **Call form `SDL_utf8strlcpy`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_stdinc.h:3092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3092) · [SDL_stdinc.h:3118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3118)
 
@@ -1139,10 +1139,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** The length (in codepoints, excluding the null terminator) of
   `src`.
 
-  **Call shape:**
+  **Call shape [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L9779):**
 
   ```lm2
-  text\unicode\sdl\utf8strlen(str := input_str)
+  text\unicode\sdl\utf8strlen(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,10 +1158,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** The length (in codepoints, excluding the null terminator) of `src`
   but never more than `maxlen`.
 
-  **Call shape:**
+  **Call shape [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L9931):**
 
   ```lm2
-  text\unicode\sdl\utf8strnlen(str := input_str; bytes := input_bytes)
+  text\unicode\sdl\utf8strnlen(input_str input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1177,10 +1177,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** the length (in wchar_t values, excluding the null terminator) of
   `wstr`.
 
-  **Call shape:**
+  **Call shape [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L9851):**
 
   ```lm2
-  text\unicode\sdl\wcslen(wstr := input_wstr)
+  text\unicode\sdl\wcslen(input_wstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1196,10 +1196,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** the length (in wide characters, excluding the null terminator) of
   `wstr` but never more than `maxlen`.
 
-  **Call shape:**
+  **Call shape [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L10019):**
 
   ```lm2
-  text\unicode\sdl\wcsnlen(wstr := input_wstr; maxlen := input_maxlen)
+  text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1210,10 +1210,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632)
 
-  **Call shape:**
+  **Call shape [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632):**
 
   ```lm2
-  text\unicode\gb\utf8_codepoint_size(str := input_str; str_len := input_str_len)
+  text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1226,10 +1226,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape:**
+  **Call shape [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L8588):**
 
   ```lm2
-  text\unicode\gb\utf8_strlen(str := input_str)
+  text\unicode\gb\utf8_strlen(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,10 +1240,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621)
 
-  **Call shape:**
+  **Call shape [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621):**
 
   ```lm2
-  text\unicode\gb\utf8_strnlen(str := input_str; max_len := input_max_len)
+  text\unicode\gb\utf8_strnlen(input_str input_max_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1256,10 +1256,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Sets the line breaking information for a UTF-8 input string.
 
-  **Call shape:**
+  **Call shape [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9626):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1275,10 +1275,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** The number of entries in brks filled. This is equal to
   the number of code-points in the source string.
 
-  **Call shape:**
+  **Call shape [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9599):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1291,10 +1291,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Sets the word breaking information for a UTF-8 input string.
 
-  **Call shape:**
+  **Call shape [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9636):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,10 +1315,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L8998):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_append(buffer := input_buffer; data := input_data; len := input_len)
+  text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1329,9 +1329,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `parserutils_buffer_appendv`:** variadic arguments require a finite typed specialization
 
-  Source: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33)
+  Source: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33) · [buffer.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libparserutils/src/utils/buffer.c#L139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a).
 
@@ -1343,10 +1343,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters,
   PARSERUTILS_NOMEM on memory exhausion
 
-  **Call shape:**
+  **Call shape [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L9392):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_create(buffer := input_buffer)
+  text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1361,10 +1361,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L9288):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_destroy(buffer := input_buffer)
+  text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1379,10 +1379,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L9032):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_discard(buffer := input_buffer; offset := input_offset; len := input_len)
+  text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1397,10 +1397,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L9295):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_grow(buffer := input_buffer)
+  text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1415,10 +1415,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L9016):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_insert(buffer := input_buffer; offset := input_offset; data := input_data; len := input_len)
+  text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1429,10 +1429,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300)
 
-  **Call shape:**
+  **Call shape [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_randomise(buffer := input_buffer)
+  text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1445,10 +1445,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Advance the stream's current position
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L9150):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_advance(stream := input_stream; bytes := input_bytes)
+  text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,10 +1463,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L9097):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_append(stream := input_stream; data := input_data; len := input_len)
+  text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,10 +1488,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   (i.e. the default fallback encoding). Beyond this, no further
   interpretation is made upon the encoding source.
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L8732):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_create(enc := input_enc; encsrc := input_encsrc; csdetect := input_csdetect; stream := input_stream)
+  text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,10 +1506,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L9331):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_destroy(stream := input_stream)
+  text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,10 +1524,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L9106):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_insert(stream := input_stream; data := input_data; len := input_len)
+  text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1553,10 +1553,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   the data pointed to. Thus, any attempt to dereference the pointer after
   advancing past the data it points to is a bug.
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L9173):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_peek(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+  text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1582,10 +1582,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   the data pointed to. Thus, any attempt to dereference the pointer after
   advancing past the data it points to is a bug.
 
-  **Call shape:**
+  **Call shape [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L9188):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_peek_slow(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+  text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1600,10 +1600,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L9230):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_append(vector := input_vector; item := input_item)
+  text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1618,10 +1618,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L9366):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_clear(vector := input_vector)
+  text\unicode\libparserutils\parserutils_vector_clear(input_vector)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1638,10 +1638,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters,
   PARSERUTILS_NOMEM on memory exhaustion
 
-  **Call shape:**
+  **Call shape [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L9276):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_create(item_size := input_item_size; chunk_size := input_chunk_size; vector := input_vector)
+  text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1656,10 +1656,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L9373):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_destroy(vector := input_vector)
+  text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1674,10 +1674,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L9244):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_get_length(vector := input_vector; length := input_length)
+  text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1692,10 +1692,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** Pointer to item, or NULL if no more
 
-  **Call shape:**
+  **Call shape [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L8788):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_peek(vector := input_vector; ctx := input_ctx)
+  text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,10 +1710,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L9380):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_remove_last(vector := input_vector)
+  text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1738,10 +1738,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape:**
+  **Call shape [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L9829):**
 
   ```lm2
-  text\unicode\sdl\wcscmp(str1 := input_str1; str2 := input_str2)
+  text\unicode\sdl\wcscmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1756,10 +1756,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** a pointer to the newly-allocated wide string.
 
-  **Call shape:**
+  **Call shape [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L9840):**
 
   ```lm2
-  text\unicode\sdl\wcsdup(wstr := input_wstr)
+  text\unicode\sdl\wcsdup(input_wstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1775,7 +1775,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** the length (in wide characters, excluding the null terminator) of
   the string in `dst` plus the length of `src`.
 
-  **Call form:** argument dst: compound C declarator needs source resolution
+  **Call form `SDL_wcslcat`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_stdinc.h:2778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2778) · [SDL_stdinc.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2805)
 
@@ -1788,7 +1788,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** the length (in wide characters, excluding the null terminator) of
   `src`.
 
-  **Call form:** argument dst: compound C declarator needs source resolution
+  **Call form `SDL_wcslcpy`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
   Source: [SDL_stdinc.h:2751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2751) · [SDL_stdinc.h:2776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2776)
 
@@ -1802,10 +1802,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape:**
+  **Call shape [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L9987):**
 
   ```lm2
-  text\unicode\sdl\wcsncmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1821,10 +1821,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape:**
+  **Call shape [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L9961):**
 
   ```lm2
-  text\unicode\sdl\wcsnstr(haystack := input_haystack; needle := input_needle; maxlen := input_maxlen)
+  text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1840,10 +1840,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape:**
+  **Call shape [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L9806):**
 
   ```lm2
-  text\unicode\sdl\wcsstr(haystack := input_haystack; needle := input_needle)
+  text\unicode\sdl\wcsstr(input_haystack input_needle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1858,10 +1858,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** the parsed `long`, or 0 if no number could be parsed.
 
-  **Call shape:**
+  **Call shape [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L10005):**
 
   ```lm2
-  text\unicode\sdl\wcstol(str := input_str; endp := input_endp; base := input_base)
+  text\unicode\sdl\wcstol(input_str input_endp input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1874,10 +1874,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Close a codepage translation handle.
 
-  **Call shape:**
+  **Call shape [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L8442):**
 
   ```lm2
-  text\unicode\apr_util\xlate_close(convset := input_convset)
+  text\unicode\apr_util\xlate_close(input_convset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1890,10 +1890,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Set up for converting text from one charset to another.
 
-  **Call shape:**
+  **Call shape [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L8431):**
 
   ```lm2
-  text\unicode\apr_util\xlate_open(convset := input_convset; topage := input_topage; frompage := input_frompage; pool := input_pool)
+  text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1906,10 +1906,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Find out whether or not the specified conversion is single-byte-only.
 
-  **Call shape:**
+  **Call shape [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L8414):**
 
   ```lm2
-  text\unicode\apr_util\xlate_sb_get(convset := input_convset; onoff := input_onoff)
+  text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1922,7 +1922,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Does nothing. This is kept for binary compatibility.
 
-  **Call shape:**
+  **Call shape [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L9720):**
 
   ```lm2
   text\unicode\libunibreak\init_linebreak()
@@ -1938,7 +1938,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
-  **Call shape:**
+  **Call shape [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L9726):**
 
   ```lm2
   text\unicode\libunibreak\init_wordbreak()
@@ -1957,10 +1957,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** one of #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
   #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR
 
-  **Call shape:**
+  **Call shape [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L9705):**
 
   ```lm2
-  text\unicode\libunibreak\is_line_breakable(char1 := input_char1; char2 := input_char2; lang := input_lang)
+  text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1971,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswalnum(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1985,10 +1985,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswblank(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1999,10 +1999,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswcntrl(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2013,10 +2013,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswgraph(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2027,10 +2027,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswprint(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2041,10 +2041,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529)
 
-  **Call shape:**
+  **Call shape [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswpunct(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2059,10 +2059,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** Error code, or PARSERUTILS_OK if unknown
 
-  **Call shape:**
+  **Call shape [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L8774):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_error_from_string(str := input_str; len := input_len)
+  text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2077,10 +2077,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** Pointer to string representation of error, or NULL if unknown.
 
-  **Call shape:**
+  **Call shape [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L8688):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_error_to_string(error := input_error)
+  text\unicode\libparserutils\parserutils_error_to_string(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2097,10 +2097,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters
   PARSERUTILS_NOMEM on memory exhaustion
 
-  **Call shape:**
+  **Call shape [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L9260):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_create(item_size := input_item_size; chunk_size := input_chunk_size; stack := input_stack)
+  text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2115,10 +2115,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L9343):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_destroy(stack := input_stack)
+  text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2133,10 +2133,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** Pointer to item on stack, or NULL if none
 
-  **Call shape:**
+  **Call shape [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L9354):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_get_current(stack := input_stack)
+  text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2151,10 +2151,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L9216):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_pop(stack := input_stack; item := input_item)
+  text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2169,10 +2169,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L9202):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_push(stack := input_stack; item := input_item)
+  text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2185,10 +2185,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Sets the line breaking information for a UTF-16 input string.
 
-  **Call shape:**
+  **Call shape [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9532):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2204,10 +2204,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** The number of entries in brks filled. This is equal to
   the number of code-points in the source string.
 
-  **Call shape:**
+  **Call shape [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9505):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2220,10 +2220,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Sets the line breaking information for a UTF-32 input string.
 
-  **Call shape:**
+  **Call shape [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9570):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,10 +2236,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Sets the word breaking information for a UTF-16 input string.
 
-  **Call shape:**
+  **Call shape [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9542):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2252,10 +2252,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Sets the word breaking information for a UTF-32 input string.
 
-  **Call shape:**
+  **Call shape [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9580):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2266,10 +2266,10 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
 - [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687)
 
-  **Call shape:**
+  **Call shape [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687):**
 
   ```lm2
-  text\unicode\libunibreak\ub_bsearch(ch := input_ch; ptr := input_ptr; count := input_count; size := input_size)
+  text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2293,7 +2293,7 @@ Examples:
         c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
         return: int
         run:
-            return: text\unicode\is_line_breakable(char1 := char1; char2 := char2; lang := lang)
+            return: text\unicode\is_line_breakable(char1 char2 lang)
 ```
 
 Native inputs of this example:

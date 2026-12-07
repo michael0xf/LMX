@@ -29,9 +29,9 @@ FxEquals:
         @: heldSecond second
         @: heldProjection projection
         @: heldSame same
-        @: a FxProjectValue\get(heldFirst; heldProjection)
-        @: b FxProjectValue\get(heldSecond; heldProjection)
-        return: FxValueSame\test(a; b; heldSame)
+        @: a FxProjectValue\get(heldFirst heldProjection)
+        @: b FxProjectValue\get(heldSecond heldProjection)
+        return: FxValueSame\test(a b heldSame)
 ```
 
 The exact current definition of FxEquals is extracted from the shared core. Clients use its canonical name and explicit domain arguments; there is no second algorithm in a local module. Shared dependencies are listed and counted once in the [registry](../COMMON_OPERATION_DEPENDENCIES.md). The modified LMX source has not been executed.
@@ -93,7 +93,7 @@ Python uses the basic immutable tuple, prohibits an instance dictionary through 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 299 | 15 |
+| LMX | 295 | 15 |
 | Python | 268 | 10 |
 | C# | 335 | 10 |
 

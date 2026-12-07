@@ -44,7 +44,7 @@ C99Help_media_pl_mpeg:
             @c.plm_buffer_t: self
             return: size_t
             run:
-                return: video\plm_buffer_get_remaining(self := self)
+                return: video\plm_buffer_get_remaining(self)
     ---
     Tests:
         []char: file "media_pl_mpeg.help.lm2"
@@ -58,7 +58,7 @@ C99Help_media_pl_mpeg:
             return: int
             check:
                 @c.plm_buffer_t: input00_00 self
-                size_t: actual00 C99Help_media_pl_mpeg\Examples\usage\run(self := input00_00)
+                size_t: actual00 C99Help_media_pl_mpeg\Examples\usage\run(input00_00)
                 if: actual00 != (4)
                     return: 0
                 return: 1

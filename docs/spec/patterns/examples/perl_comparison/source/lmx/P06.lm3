@@ -5,4 +5,4 @@ Example:
     return: @
     run:
         throws: copy(@select\throws)
-        return: (select(items; positions); select(labels; positions))
+        return: (select(items positions); select(labels positions))

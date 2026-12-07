@@ -81,7 +81,7 @@ python -B lmx-dev/bootstrap/check_kernel_draft.py --target-os win --data-model l
 Первая попытка (`…013403…`) дала `indeterminate`: проверка устаревания в службе сравнивала явную цель с целью манифеста;
 исправлено до коммита `a7faad81e`, регрессия `test_a_check_with_an_explicit_target_is_not_reported_stale`. Две вещи,
 найденные именно сборкой под Windows: члены `stdout`/`stderr` записи `ExecutorExitFields` — макросы C (переименованы
-в `standard_output`/`standard_error`), а `c._getcwd` и `CreateThread(0; 0; …)` требуют описанного ABI и аргументов NULL.
+в `standard_output`/`standard_error`), а `c._getcwd` и `CreateThread(0, 0, …)` требуют описанного ABI и аргументов NULL.
 
 <a id="review-fix-counters"></a>
 ### Счётчики `measure_c.py` по пакетам проекта исправлений

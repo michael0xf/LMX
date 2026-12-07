@@ -45,10 +45,10 @@
 
   **Результат:** объем оставшегося пространства в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3048):**
 
   ```lm2
-  fs\sdl\GetStorageSpaceRemaining(storage := input_storage)
+  fs\sdl\GetStorageSpaceRemaining(input_storage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -61,10 +61,10 @@
 
   Запускает проверку целостности данной файловой системы.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L3625):**
 
   ```lm2
-  fs\spiffs\SPIFFS_check(fs := input_fs)
+  fs\spiffs\SPIFFS_check(input_fs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@
 
   Форматирует всю файловую систему. Все данные будут потеряны. Файловая система не должна быть смонтирована при вызове этого метода.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L3637):**
 
   ```lm2
-  fs\spiffs\SPIFFS_format(fs := input_fs)
+  fs\spiffs\SPIFFS_format(input_fs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,10 +93,10 @@
 
   Попытается освободить место для заданного количества byte в файловой системе путем перемещения страниц и стирания блоков. Если это физически невозможно, err_no будет установлен на SPIFFS_ERR_FULL. Если такое количество (или больше) свободного места уже есть, SPIFFS_gc автоматически вернется. Рекомендуется вызвать SPIFFS_info перед вызовом этого method, чтобы определить, какое количество byte нужно передать.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L3568):**
 
   ```lm2
-  fs\spiffs\SPIFFS_gc(fs := input_fs; size := input_size)
+  fs\spiffs\SPIFFS_gc(input_fs input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,10 +109,10 @@
 
   Пытается найти блок, в котором удалено большинство или все страницы, и стереть этот блок, если он найден. Не заботится о выравнивании износа. Не перемещает страницы. Если parameter max_free_pages установлен на 0, будут выбраны только блоки только с удаленными страницами.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L3499):**
 
   ```lm2
-  fs\spiffs\SPIFFS_gc_quick(fs := input_fs; max_free_pages := input_max_free_pages)
+  fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,10 +125,10 @@
 
   Инициализирует динамические parameter файловой системы и монтирует файловую систему. Если SPIFFS_USE_MAGIC включен, монтирование может завершиться неудачно с SPIFFS_ERR_NOT_A_FS, если флэш-память не содержит распознаваемой файловой системы. В этом случае перед перемонтированием необходимо вызвать SPIFFS_format.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3596):**
 
   ```lm2
-  fs\spiffs\SPIFFS_mount(fs := input_fs; config := input_config; work := input_work; fd_space := input_fd_space; fd_space_size := input_fd_space_size; cache := input_cache; cache_size := input_cache_size; check_cb_f := input_check_cb_f)
+  fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -141,10 +141,10 @@
 
   Возвращает ненулевое значение, если spiffs смонтирован, или ноль, если он не смонтирован.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L3653):**
 
   ```lm2
-  fs\spiffs\SPIFFS_mounted(fs := input_fs)
+  fs\spiffs\SPIFFS_mounted(input_fs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,10 +157,10 @@
 
   Специальная function. Это принимает структуру конфигурации spiffs и возвращает количество блоков, в которых была отформатирована эта файловая система. Эта function полагается на то, что в данной структуре конфигурации правильно установлена следующая информация:
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L3691):**
 
   ```lm2
-  fs\spiffs\SPIFFS_probe_fs(config := input_config)
+  fs\spiffs\SPIFFS_probe_fs(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -173,10 +173,10 @@
 
   Размонтирует файловую систему. Все file handle будут очищены от всех кэшированных записей и закрыты.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3668):**
 
   ```lm2
-  fs\spiffs\SPIFFS_unmount(fs := input_fs)
+  fs\spiffs\SPIFFS_unmount(input_fs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -189,10 +189,10 @@
 
   Распечатывает визуализацию файловой системы.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L3643):**
 
   ```lm2
-  fs\spiffs\SPIFFS_vis(fs := input_fs)
+  fs\spiffs\SPIFFS_vis(input_fs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,7 +205,7 @@
 
   Прототипы function управления дисками
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `disk_initialize`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
   Источник: [diskio.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L26) · [diskio.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L29)
 
@@ -213,33 +213,33 @@
 
 - [`fs\disk_ioctl`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500)
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `disk_ioctl`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
-  Источник: [diskio.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L33)
+  Источник: [diskio.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L33) · [diskio.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.c#L205)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_f3e0a702e5211500).
 
 - [`fs\disk_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3)
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `disk_read`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
-  Источник: [diskio.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L31)
+  Источник: [diskio.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L31) · [diskio.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.c#L105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_53c49a3680375bd3).
 
 - [`fs\disk_status`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266)
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `disk_status`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
-  Источник: [diskio.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L30)
+  Источник: [diskio.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L30) · [diskio.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.c#L28)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_0445fa7edc9e5266).
 
 - [`fs\disk_write`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24)
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `disk_write`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
-  Источник: [diskio.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L32)
+  Источник: [diskio.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L32) · [diskio.c:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.c#L155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_7de8397035465e24).
 
@@ -247,10 +247,10 @@
 
   Получить количество свободных кластеров на диске
 
-  **Форма вызова:**
+  **Форма вызова [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1311):**
 
   ```lm2
-  fs\fatfs\f_getfree(path := input_path; nclst := input_nclst; fatfs := input_fatfs)
+  fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +263,10 @@
 
   Получить метку тома
 
-  **Форма вызова:**
+  **Форма вызова [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1352):**
 
   ```lm2
-  fs\fatfs\f_getlabel(path := input_path; label := input_label; vsn := input_vsn)
+  fs\fatfs\f_getlabel(input_path input_label input_vsn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +279,10 @@
 
   Создайте том FAT.
 
-  **Форма вызова:**
+  **Форма вызова [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1283):**
 
   ```lm2
-  fs\fatfs\f_mkfs(path := input_path; opt := input_opt; work := input_work; len := input_len)
+  fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -295,10 +295,10 @@
 
   Подключить/отключить логический диск
 
-  **Форма вызова:**
+  **Форма вызова [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1417):**
 
   ```lm2
-  fs\fatfs\f_mount(fs := input_fs; path := input_path; opt := input_opt)
+  fs\fatfs\f_mount(input_fs input_path input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -311,10 +311,10 @@
 
   Установить метку тома
 
-  **Форма вызова:**
+  **Форма вызова [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1125):**
 
   ```lm2
-  fs\fatfs\f_setlabel(label := input_label)
+  fs\fatfs\f_setlabel(input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,10 +327,10 @@
 
   Отформатируйте блочное устройство с помощью Littlefs.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2301):**
 
   ```lm2
-  fs\littlefs\lfs_format(lfs := input_lfs; config := input_config)
+  fs\littlefs\lfs_format(input_lfs input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -343,10 +343,10 @@
 
   Попробуйте любую работу по уборке
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2577):**
 
   ```lm2
-  fs\littlefs\lfs_fs_gc(lfs := input_lfs)
+  fs\littlefs\lfs_fs_gc(input_lfs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -359,10 +359,10 @@
 
   Увеличивает файловую систему до нового размера, обновляя суперблок новым количеством блоков.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2158):**
 
   ```lm2
-  fs\littlefs\lfs_fs_grow(lfs := input_lfs; block_count := input_block_count)
+  fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +375,10 @@
 
   Попытайтесь сделать файловую систему согласованной и готовой к записи.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2583):**
 
   ```lm2
-  fs\littlefs\lfs_fs_mkconsistent(lfs := input_lfs)
+  fs\littlefs\lfs_fs_mkconsistent(input_lfs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -391,10 +391,10 @@
 
   Пройти через все блоки, используемые файловой системой.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2173):**
 
   ```lm2
-  fs\littlefs\lfs_fs_traverse(lfs := input_lfs; cb := input_cb; data := input_data)
+  fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -407,10 +407,10 @@
 
   Попытки перенести предыдущую версию Littlefs
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2289):**
 
   ```lm2
-  fs\littlefs\lfs_migrate(lfs := input_lfs; cfg := input_cfg)
+  fs\littlefs\lfs_migrate(input_lfs input_cfg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,10 +423,10 @@
 
   Крепится немного
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2308):**
 
   ```lm2
-  fs\littlefs\lfs_mount(lfs := input_lfs; config := input_config)
+  fs\littlefs\lfs_mount(input_lfs input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,10 +439,10 @@
 
   Размонтирует немногоfs
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2589):**
 
   ```lm2
-  fs\littlefs\lfs_unmount(lfs := input_lfs)
+  fs\littlefs\lfs_unmount(input_lfs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,7 +468,7 @@
 
   **Результат:** абсолютный путь в UTF-8 encoding к каталогу данных приложения. NULL будет возвращен в случае ошибки или, если платформа не реализует эту функцию, вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3025):**
 
   ```lm2
   fs\sdl\GetBasePath()
@@ -486,10 +486,10 @@
 
   **Результат:** true в случае успеха или false, если файл не существует или произошел другой сбой; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2856):**
 
   ```lm2
-  fs\sdl\GetPathInfo(path := input_path; info := input_info)
+  fs\sdl\GetPathInfo(input_path input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,10 +504,10 @@
 
   **Результат:** string UTF-8  каталога пользователя в нотации, зависящей от платформы. NULL, если возникла проблема (не удалось создать каталог и т. д.). Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L2731):**
 
   ```lm2
-  fs\sdl\GetPrefPath(org := input_org; app := input_app)
+  fs\sdl\GetPrefPath(input_org input_app)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -522,10 +522,10 @@
 
   **Результат:** true в случае успеха или false, если файл не существует или произошел другой сбой; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2896):**
 
   ```lm2
-  fs\sdl\GetStoragePathInfo(storage := input_storage; path := input_path; info := input_info)
+  fs\sdl\GetStoragePathInfo(input_storage input_path input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,10 +540,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L2749):**
 
   ```lm2
-  fs\sdl\RemovePath(path := input_path)
+  fs\sdl\RemovePath(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -558,10 +558,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2979):**
 
   ```lm2
-  fs\sdl\RemoveStoragePath(storage := input_storage; path := input_path)
+  fs\sdl\RemoveStoragePath(input_storage input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,10 +576,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L2717):**
 
   ```lm2
-  fs\sdl\RenamePath(oldpath := input_oldpath; newpath := input_newpath)
+  fs\sdl\RenamePath(input_oldpath input_newpath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,10 +594,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2957):**
 
   ```lm2
-  fs\sdl\RenameStoragePath(storage := input_storage; oldpath := input_oldpath; newpath := input_newpath)
+  fs\sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,10 +610,10 @@
 
   Определите кодировку, используемую внутри function FilePath. Используйте apr_os_locale_encoding() и/или apr_os_default_encoding(), чтобы получить имя кодировки пути, если оно не UTF-8..
 
-  **Форма вызова:**
+  **Форма вызова [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L584):**
 
   ```lm2
-  fs\apr\filepath_encoding(style := input_style; p := input_p)
+  fs\apr\filepath_encoding(input_style input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -626,10 +626,10 @@
 
   Вернуть путь к файлу по умолчанию (для относительных имен файлов)
 
-  **Форма вызова:**
+  **Форма вызова [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L833):**
 
   ```lm2
-  fs\apr\filepath_get(path := input_path; flags := input_flags; p := input_p)
+  fs\apr\filepath_get(input_path input_flags input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +642,10 @@
 
   Объединить список компонентов пути поиска в один путь поиска. string emtpy в исходном array игнорируются. разделитель путей в `liststr` зависит от системы; например, ':' в Unix, ';' в Windows и т. д.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L871):**
 
   ```lm2
-  fs\apr\filepath_list_merge(liststr := input_liststr; pathelts := input_pathelts; p := input_p)
+  fs\apr\filepath_list_merge(input_liststr input_pathelts input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,10 +658,10 @@
 
   Разделение пути поиска на отдельные компоненты. Пустые компоненты пути не становятся частью `pathelts.`. Разделитель путей в `liststr` зависит от системы; например, ':' в Unix, ';' в Windows и т. д.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L615):**
 
   ```lm2
-  fs\apr\filepath_list_split(pathelts := input_pathelts; liststr := input_liststr; p := input_p)
+  fs\apr\filepath_list_split(input_pathelts input_liststr input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,10 +674,10 @@
 
   Объедините дополнительный путь к файлу с ранее обработанным корневым путем, если задан flag APR_FILEPATH_TRUENAME, а путь добавления содержит подстановочные знаки ('*', '?') на платформах, которые не поддерживают такие символы в именах файлов, пути будут объединены, но код результата будет APR_EPATHWILD, и все последующие сегменты не будут отражать истинные имена файлов, включая подстановочные знаки и последующие сегменты.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L855):**
 
   ```lm2
-  fs\apr\filepath_merge(newpath := input_newpath; rootpath := input_rootpath; addpath := input_addpath; flags := input_flags; p := input_p)
+  fs\apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,10 +690,10 @@
 
   Извлеките корневой путь из заданного пути к файлу при возврате, путь к файлу указывает на первый некорневой символ в данном пути к файлу. В простейшем примере при заданном пути к файлу "/foo" возвращается корневой путь "/", а путь к файлу указывает на "foo". Это гораздо сложнее на других платформах, которые канонизируют корневую форму до согласованного format с учетом flag APR_FILEPATH_TRUENAME, а также проверяют достоверность этого корня (например, что диск d:/ или сетевой ресурс //machine/foovol/). function возвращает APR_ERELATIVE, если путь к файлу не является корневым (ошибка), APR_EINCOMPLETE, если корневой путь неоднозначен (но потенциально законен, например, "/" в Windows является неполным, поскольку не указана буква диска), или APR_EBADPATH, если корень просто недействителен. APR_SUCCESS возвращается, если путь к файлу является абсолютным.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L41):**
 
   ```lm2
-  fs\apr\filepath_root(rootpath := input_rootpath; filepath := input_filepath; flags := input_flags; p := input_p)
+  fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -706,10 +706,10 @@
 
   Установите путь к файлу по умолчанию (для относительных имен файлов)
 
-  **Форма вызова:**
+  **Форма вызова [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L226):**
 
   ```lm2
-  fs\apr\filepath_set(path := input_path; p := input_p)
+  fs\apr\filepath_set(input_path input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -735,10 +735,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2742):**
 
   ```lm2
-  fs\sdl\CreateDirectory(path := input_path)
+  fs\sdl\CreateDirectory(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,10 +753,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2971):**
 
   ```lm2
-  fs\sdl\CreateStorageDirectory(storage := input_storage; path := input_path)
+  fs\sdl\CreateStorageDirectory(input_storage input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -771,10 +771,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2791):**
 
   ```lm2
-  fs\sdl\EnumerateDirectory(path := input_path; callback := input_callback; userdata := input_userdata)
+  fs\sdl\EnumerateDirectory(input_path input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,10 +789,10 @@
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2914):**
 
   ```lm2
-  fs\sdl\EnumerateStorageDirectory(storage := input_storage; path := input_path; callback := input_callback; userdata := input_userdata)
+  fs\sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -807,7 +807,7 @@
 
   **Результат:** string UTF-8  текущего рабочего каталога в нотации, зависящей от платформы. NULL, если есть проблемы. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3036):**
 
   ```lm2
   fs\sdl\GetCurrentDirectory()
@@ -825,10 +825,10 @@
 
   **Результат:** array string в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2824):**
 
   ```lm2
-  fs\sdl\GlobDirectory(path := input_path; pattern := input_pattern; flags := input_flags; count := input_count)
+  fs\sdl\GlobDirectory(input_path input_pattern input_flags input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -843,10 +843,10 @@
 
   **Результат:** array string в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации. Вызывающая сторона должна передать возвращенный pointer на SDL_free, когда закончит с ним. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2878):**
 
   ```lm2
-  fs\sdl\GlobStorageDirectory(storage := input_storage; path := input_path; pattern := input_pattern; flags := input_flags; count := input_count)
+  fs\sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -859,10 +859,10 @@
 
   Открывает файл по указанной записи каталога. В целях оптимизации при обходе файловой системы с помощью SPIFFS_readdir обычному SPIFFS_open потребуется снова пройти через файловую систему, чтобы найти файл, в то время как SPIFFS_open_by_dirent уже знает, где находится файл.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3263):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open_by_dirent(fs := input_fs; e := input_e; flags := input_flags; mode := input_mode)
+  fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -875,10 +875,10 @@
 
   закрыть указанный каталог.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L882):**
 
   ```lm2
-  fs\apr\dir_close(thedir := input_thedir)
+  fs\apr\dir_close(input_thedir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,10 +891,10 @@
 
   Создайте новый каталог в файловой системе.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L116):**
 
   ```lm2
-  fs\apr\dir_make(path := input_path; perm := input_perm; pool := input_pool)
+  fs\apr\dir_make(input_path input_perm input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -907,10 +907,10 @@
 
   Создает новый каталог в файловой системе, но ведет себя как «mkdir -p». Создает промежуточные каталоги по мере необходимости. Об ошибке не будет сообщено, если PATH уже существует.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L125):**
 
   ```lm2
-  fs\apr\dir_make_recursive(path := input_path; perm := input_perm; pool := input_pool)
+  fs\apr\dir_make_recursive(input_path input_perm input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -923,10 +923,10 @@
 
   Откройте указанный каталог.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L630):**
 
   ```lm2
-  fs\apr\dir_open(new_dir := input_new_dir; dirname := input_dirname; pool := input_pool)
+  fs\apr\dir_open(input_new_dir input_dirname input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -939,10 +939,10 @@
 
   Прочитайте следующую запись из указанного каталога. Никакой порядок прочитанных записей не гарантируется.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L508):**
 
   ```lm2
-  fs\apr\dir_read(finfo := input_finfo; wanted := input_wanted; thedir := input_thedir)
+  fs\apr\dir_read(input_finfo input_wanted input_thedir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -955,10 +955,10 @@
 
   Удалить каталог из файловой системы. Удаление используемого каталога (например, текущего рабочего каталога, или во время apr_dir_read, или с открытым файлом) не является переносимым.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L239):**
 
   ```lm2
-  fs\apr\dir_remove(path := input_path; pool := input_pool)
+  fs\apr\dir_remove(input_path input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,10 +971,10 @@
 
   Перемотка каталога к первой записи.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L888):**
 
   ```lm2
-  fs\apr\dir_rewind(thedir := input_thedir)
+  fs\apr\dir_rewind(input_thedir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +987,10 @@
 
   Найдите существующий каталог, подходящий в качестве места временного хранения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L67):**
 
   ```lm2
-  fs\apr\temp_dir_get(temp_dir := input_temp_dir; p := input_p)
+  fs\apr\temp_dir_get(input_temp_dir input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,10 +1003,10 @@
 
   Изменить текущий каталог
 
-  **Форма вызова:**
+  **Форма вызова [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1147):**
 
   ```lm2
-  fs\fatfs\f_chdir(path := input_path)
+  fs\fatfs\f_chdir(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1019,10 +1019,10 @@
 
   Изменить текущий диск
 
-  **Форма вызова:**
+  **Форма вызова [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1153):**
 
   ```lm2
-  fs\fatfs\f_chdrive(path := input_path)
+  fs\fatfs\f_chdrive(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1035,10 +1035,10 @@
 
   Найти первый файл
 
-  **Форма вызова:**
+  **Форма вызова [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1402):**
 
   ```lm2
-  fs\fatfs\f_findfirst(dp := input_dp; fno := input_fno; path := input_path; pattern := input_pattern)
+  fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,10 +1051,10 @@
 
   Найти следующий файл
 
-  **Форма вызова:**
+  **Форма вызова [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1378):**
 
   ```lm2
-  fs\fatfs\f_findnext(dp := input_dp; fno := input_fno)
+  fs\fatfs\f_findnext(input_dp input_fno)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,10 +1067,10 @@
 
   Создать подкаталог
 
-  **Форма вызова:**
+  **Форма вызова [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1159):**
 
   ```lm2
-  fs\fatfs\f_mkdir(path := input_path)
+  fs\fatfs\f_mkdir(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1083,10 +1083,10 @@
 
   Закрыть каталог
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2346):**
 
   ```lm2
-  fs\littlefs\lfs_dir_close(lfs := input_lfs; dir := input_dir)
+  fs\littlefs\lfs_dir_close(input_lfs input_dir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1099,10 @@
 
   Открыть каталог
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2383):**
 
   ```lm2
-  fs\littlefs\lfs_dir_open(lfs := input_lfs; dir := input_dir; path := input_path)
+  fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1115,10 +1115,10 @@
 
   Прочитать запись в каталоге
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2398):**
 
   ```lm2
-  fs\littlefs\lfs_dir_read(lfs := input_lfs; dir := input_dir; info := input_info)
+  fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1131,10 +1131,10 @@
 
   Измените положение каталога на начало каталога
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2353):**
 
   ```lm2
-  fs\littlefs\lfs_dir_rewind(lfs := input_lfs; dir := input_dir)
+  fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1147,10 +1147,10 @@
 
   Изменить положение каталога
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2368):**
 
   ```lm2
-  fs\littlefs\lfs_dir_seek(lfs := input_lfs; dir := input_dir; off := input_off)
+  fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1163,10 +1163,10 @@
 
   Вернуть позицию каталога
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2334):**
 
   ```lm2
-  fs\littlefs\lfs_dir_tell(lfs := input_lfs; dir := input_dir)
+  fs\littlefs\lfs_dir_tell(input_lfs input_dir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1179,10 +1179,10 @@
 
   Создать каталог
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2186):**
 
   ```lm2
-  fs\littlefs\lfs_mkdir(lfs := input_lfs; path := input_path)
+  fs\littlefs\lfs_mkdir(input_lfs input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1208,10 +1208,10 @@
 
   Создайте именованный канал.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L102):**
 
   ```lm2
-  fs\apr\file_namedpipe_create(filename := input_filename; perm := input_perm; pool := input_pool)
+  fs\apr\file_namedpipe_create(input_filename input_perm input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1224,10 +1224,10 @@
 
   открыть стандартную ошибку в виде pointer файла APR с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L646):**
 
   ```lm2
-  fs\apr\file_open_flags_stderr(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1240,10 +1240,10 @@
 
   откройте стандартный ввод как pointer файла apr с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L655):**
 
   ```lm2
-  fs\apr\file_open_flags_stdin(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1256,10 +1256,10 @@
 
   откройте стандартный вывод как pointer файла apr с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L664):**
 
   ```lm2
-  fs\apr\file_open_flags_stdout(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1272,10 +1272,10 @@
 
   Открыть стандартную ошибку как pointer файла apr. Единственная причина существования function apr_file_open_std* заключается в том, что в Windows не всегда есть stderr/out/in. Обычно это проблема новых версий Windows и служб.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L726):**
 
   ```lm2
-  fs\apr\file_open_stderr(thefile := input_thefile; pool := input_pool)
+  fs\apr\file_open_stderr(input_thefile input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1288,10 +1288,10 @@
 
   откройте стандартный ввод как pointer файла apr. См. примечания к apr_file_open_stderr().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L733):**
 
   ```lm2
-  fs\apr\file_open_stdin(thefile := input_thefile; pool := input_pool)
+  fs\apr\file_open_stdin(input_thefile input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1304,10 +1304,10 @@
 
   откройте стандартный вывод как pointer файла apr. См. примечания к apr_file_open_stderr().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L740):**
 
   ```lm2
-  fs\apr\file_open_stdout(thefile := input_thefile; pool := input_pool)
+  fs\apr\file_open_stdout(input_thefile input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1320,10 +1320,10 @@
 
   Создайте анонимный канал. По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L818):**
 
   ```lm2
-  fs\apr\file_pipe_create(in := input_in; out := input_out; pool := input_pool)
+  fs\apr\file_pipe_create(input_in input_out input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1336,10 +1336,10 @@
 
   Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение. Используйте эту function вместо apr_file_pipe_create() для создания каналов, в которых на одном или обоих концах требуется неблокирующая семантика.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L800):**
 
   ```lm2
-  fs\apr\file_pipe_create_ex(in := input_in; out := input_out; blocking := input_blocking; pool := input_pool)
+  fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1352,10 +1352,10 @@
 
   Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout, помещая каждую сторону канала в отдельный пул. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение. Используйте эту function вместо apr_file_pipe_create() для создания каналов, в которых на одном или обоих концах требуется неблокирующая семантика.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L780):**
 
   ```lm2
-  fs\apr\file_pipe_create_pools(in := input_in; out := input_out; blocking := input_blocking; pool_in := input_pool_in; pool_out := input_pool_out)
+  fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,10 +1366,10 @@
 
 - [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L1682)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L1682):**
 
   ```lm2
-  fs\gb\file_get_standard(std := input_std)
+  fs\gb\file_get_standard(input_std)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1392,10 +1392,10 @@
 
   **Результат:** true, если контейнер был освобожден без ошибок, в противном случае — false; вызовите SDL_GetError() для получения дополнительной информации. Даже если function вернет ошибку, данные контейнера будут освобождены; ошибка носит исключительно информационный характер.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3061):**
 
   ```lm2
-  fs\sdl\CloseStorage(storage := input_storage)
+  fs\sdl\CloseStorage(input_storage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1410,10 +1410,10 @@
 
   **Результат:** либо string C с нулевым завершением, содержащая полный путь к папке, либо NULL, если произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L2695):**
 
   ```lm2
-  fs\sdl\GetUserFolder(folder := input_folder)
+  fs\sdl\GetUserFolder(input_folder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1428,10 +1428,10 @@
 
   **Результат:** контейнер хранения файловой системы в случае успеха или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L2760):**
 
   ```lm2
-  fs\sdl\OpenFileStorage(path := input_path)
+  fs\sdl\OpenFileStorage(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1446,10 +1446,10 @@
 
   **Результат:** контейнер хранения в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L2775):**
 
   ```lm2
-  fs\sdl\OpenStorage(iface := input_iface; userdata := input_userdata)
+  fs\sdl\OpenStorage(input_iface input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1464,10 +1464,10 @@
 
   **Результат:** контейнер для хранения титров в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L2805):**
 
   ```lm2
-  fs\sdl\OpenTitleStorage(override := input_override; props := input_props)
+  fs\sdl\OpenTitleStorage(input_override input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1482,10 +1482,10 @@
 
   **Результат:** контейнер пользовательского storage в случае успеха или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L2840):**
 
   ```lm2
-  fs\sdl\OpenUserStorage(org := input_org; app := input_app; props := input_props)
+  fs\sdl\OpenUserStorage(input_org input_app input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1506,10 +1506,10 @@
 
   Закрывает дескриптор файла. Если есть ожидающие операции записи, они завершаются перед закрытием.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3276):**
 
   ```lm2
-  fs\spiffs\SPIFFS_close(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_close(input_fs input_fh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1522,10 +1522,10 @@
 
   Закрывает stream каталога
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L3679):**
 
   ```lm2
-  fs\spiffs\SPIFFS_closedir(d := input_d)
+  fs\spiffs\SPIFFS_closedir(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1538,10 +1538,10 @@
 
   Создает новый файл.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3162):**
 
   ```lm2
-  fs\spiffs\SPIFFS_creat(fs := input_fs; path := input_path; mode := input_mode)
+  fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1554,10 +1554,10 @@
 
   Открывает/создает файл.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3227):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open(fs := input_fs; path := input_path; flags := input_flags; mode := input_mode)
+  fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1570,10 +1570,10 @@
 
   Открывает файл по заданному index страницы. В целях оптимизации файл открывается путем прямого указания index страницы во флэш-памяти spi. Если index страницы не указывает на заголовок файла, возвращается SPIFFS_ERR_NOT_A_FILE.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L3484):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open_by_page(fs := input_fs; page_ix := input_page_ix; flags := input_flags; mode := input_mode)
+  fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1586,10 +1586,10 @@
 
   Открывает stream каталога, соответствующий данному имени. stream располагается в первой записи каталога. В водородных сборках argument имени игнорируется, поскольку водородные сборки всегда соответствуют плоской файловой structure — без каталогов.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3179):**
 
   ```lm2
-  fs\spiffs\SPIFFS_opendir(fs := input_fs; name := input_name; d := input_d)
+  fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1602,10 +1602,10 @@
 
   Закройте указанный файл.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L910):**
 
   ```lm2
-  fs\apr\file_close(file := input_file)
+  fs\apr\file_close(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1618,10 +1618,10 @@
 
   Дублируйте указанный file descriptor. *new_file должен указывать на действительный apr_file_t или указывать на NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L701):**
 
   ```lm2
-  fs\apr\file_dup(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  fs\apr\file_dup(input_new_file input_old_file input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1634,10 +1634,10 @@
 
   Дублируйте указанный file descriptor и закройте исходный new_file, который должен указывать на действительный apr_file_t. Это не может быть NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L463):**
 
   ```lm2
-  fs\apr\file_dup2(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  fs\apr\file_dup2(input_new_file input_old_file input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1650,10 +1650,10 @@
 
   Открыть временный файл
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L758):**
 
   ```lm2
-  fs\apr\file_mktemp(fp := input_fp; templ := input_templ; flags := input_flags; p := input_p)
+  fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1666,10 +1666,10 @@
 
   Откройте указанный файл. #APR_FOPEN_READ открыт для чтения #APR_FOPEN_WRITE открыт для записи #APR_FOPEN_CREATE создать файл, если его нет #APR_FOPEN_APPEND ptr файла устанавливается на конец перед всеми операциями записи #APR_FOPEN_TRUNCATE установить длину в ноль, если файл существует #APR_FOPEN_BINARY не текстовый файл #APR_FOPEN_BUFFERED буферизируйте данные. По умолчанию — без буферизации #APR_FOPEN_EXCL возвращает ошибку, если #APR_FOPEN_CREATE и файл существует #APR_FOPEN_DELONCLOSE удалить файл после закрытия #APR_FOPEN_XTHREAD Платформо-зависимый тег для открытия файла для использования в нескольких thread #APR_FOPEN_SHARELOCK Платформо-зависимая поддержка для блокировки чтения/записи более высокого уровня для поддержки записи между процессом/машинами #APR_FOPEN_NOCLEANUP Не регистрировать очистку с пулом, переданным в argument `pool` (см. ниже). #APR_FOPEN_SENDFILE_ENABLED Открыть с соответствующей семантикой платформы для операции отправки файла. Только рекомендация, apr_socket_sendfile не проверяет этот flag #APR_FOPEN_LARGEFILE flag зависимости от платформы для включения поддержки больших файлов, см. предупреждение ниже #APR_FOPEN_SPARSE flag зависимости от платформы для включения поддержки разреженных файлов, см. предупреждение ниже #APR_FOPEN_NONBLOCK flag зависимости от платформы для включения неблокирующего файла io Если параметр #APR_FPROT_OS_DEFAULT и файл создается, соответствующий будут использоваться разрешения по умолчанию. По умолчанию возвращаемый file descriptor не будет наследоваться дочерними процессами, созданными apr_proc_create(). Это можно изменить с помощью apr_file_inherit_set().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L686):**
 
   ```lm2
-  fs\apr\file_open(newf := input_newf; fname := input_fname; flag := input_flag; perm := input_perm; pool := input_pool)
+  fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1682,10 +1682,10 @@
 
   Закрыть открытый файловый object
 
-  **Форма вызова:**
+  **Форма вызова [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1581):**
 
   ```lm2
-  fs\fatfs\f_close(fp := input_fp)
+  fs\fatfs\f_close(input_fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1698,10 +1698,10 @@
 
   Закрыть открытый каталог
 
-  **Форма вызова:**
+  **Форма вызова [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1570):**
 
   ```lm2
-  fs\fatfs\f_closedir(dp := input_dp)
+  fs\fatfs\f_closedir(input_dp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1714,10 +1714,10 @@
 
   Открыть или создать файл
 
-  **Форма вызова:**
+  **Форма вызова [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1477):**
 
   ```lm2
-  fs\fatfs\f_open(fp := input_fp; path := input_path; mode := input_mode)
+  fs\fatfs\f_open(input_fp input_path input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1730,10 +1730,10 @@
 
   Открыть каталог
 
-  **Форма вызова:**
+  **Форма вызова [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1365):**
 
   ```lm2
-  fs\fatfs\f_opendir(dp := input_dp; path := input_path)
+  fs\fatfs\f_opendir(input_dp input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1744,10 +1744,10 @@
 
 - [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1947)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1947):**
 
   ```lm2
-  fs\gb\file_close(file := input_file)
+  fs\gb\file_close(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1758,10 +1758,10 @@
 
 - [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L1826)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L1826):**
 
   ```lm2
-  fs\gb\file_create(file := input_file; filename := input_filename)
+  fs\gb\file_create(input_file input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1772,10 +1772,10 @@
 
 - [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L1832)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L1832):**
 
   ```lm2
-  fs\gb\file_open(file := input_file; filename := input_filename)
+  fs\gb\file_open(input_file input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1786,10 +1786,10 @@
 
 - [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L1780)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L1780):**
 
   ```lm2
-  fs\gb\file_open_mode(file := input_file; mode := input_mode; filename := input_filename)
+  fs\gb\file_open_mode(input_file input_mode input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1802,10 +1802,10 @@
 
   Закрыть файл
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2430):**
 
   ```lm2
-  fs\littlefs\lfs_file_close(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_close(input_lfs input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1818,10 +1818,10 @@
 
   Открыть файл
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2510):**
 
   ```lm2
-  fs\littlefs\lfs_file_open(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags)
+  fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1834,10 +1834,10 @@
 
   Открыть файл с дополнительной конфигурацией
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2529):**
 
   ```lm2
-  fs\littlefs\lfs_file_opencfg(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags; config := input_config)
+  fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1858,10 +1858,10 @@
 
   Регистрирует callback, которая отслеживает операции с заголовками файлов. Обратите внимание, что этот callback вызывается из внутренних механизмов spiffs. Любые операции с фактической файловой системой, из которой выполняется callback в этом callback, наверняка все испортят - не делайте этого. Это можно использовать для отслеживания местонахождения файлов и их перемещения во время garbage collection, что, в свою очередь, можно использовать для построения таблиц местоположений в оперативной памяти. При использовании совместно с SPIFFS_open_by_page это может повысить производительность при открытии большого количества файлов. Должен быть вызван после монтирования.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L3396):**
 
   ```lm2
-  fs\spiffs\SPIFFS_set_file_callback_func(fs := input_fs; cb_func := input_cb_func)
+  fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1874,10 +1874,10 @@
 
   Добавить указанный файл в другой файл. Новый файл не обязательно должен существовать, он будет создан при необходимости. Обратите внимание, что расширенные разрешения файловой системы, такие как списки ACL, не дублируются этим API. Целевые разрешения (включая дублирование разрешений исходного файла) назначаются только в том случае, если целевой файл еще не существует.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L189):**
 
   ```lm2
-  fs\apr\file_append(from_path := input_from_path; to_path := input_to_path; perms := input_perms; pool := input_pool)
+  fs\apr\file_append(input_from_path input_to_path input_perms input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1890,10 +1890,10 @@
 
   Установить атрибуты указанного файла. #APR_FILE_ATTR_READONLY — сделать файл доступным только для чтения. #APR_FILE_ATTR_EXECUTABLE — сделать файл исполняемым. #APR_FILE_ATTR_HIDDEN — сделать файл скрытым. Эту function следует использовать вместо явного манипулирования разрешениями файла, поскольку операции по предоставлению этих атрибутов зависят от платформы и могут включать в себя нечто большее, чем просто установку bit разрешений.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L87):**
 
   ```lm2
-  fs\apr\file_attrs_set(fname := input_fname; attributes := input_attributes; attr_mask := input_attr_mask; pool := input_pool)
+  fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,10 +1906,10 @@
 
   Дать указанному file handle apr новый buffer. Можно добавить buffer к ранее небуферизованным file handle, flag #APR_FOPEN_BUFFERED будет добавлен к flag file handle. Аналогично, с argument buffer=NULL и bufsize=0 можно сделать ранее буферизованный file handle небуферизованным.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L493):**
 
   ```lm2
-  fs\apr\file_buffer_set(thefile := input_thefile; buffer := input_buffer; bufsize := input_bufsize)
+  fs\apr\file_buffer_set(input_thefile input_buffer input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1922,10 +1922,10 @@
 
   Возвращает данные, связанные с текущим файлом.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L599):**
 
   ```lm2
-  fs\apr\file_data_get(data := input_data; key := input_key; file := input_file)
+  fs\apr\file_data_get(input_data input_key input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1938,10 +1938,10 @@
 
   Установите данные, связанные с текущим файлом.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L429):**
 
   ```lm2
-  fs\apr\file_data_set(file := input_file; data := input_data; key := input_key; cleanup := input_cleanup)
+  fs\apr\file_data_set(input_file input_data input_key input_cleanup)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1956,10 +1956,10 @@
 
   **Результат:** apr_int32_t flag
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L900):**
 
   ```lm2
-  fs\apr\file_flags_get(f := input_f)
+  fs\apr\file_flags_get(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1972,10 +1972,10 @@
 
   вернуть имя текущего файла.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L54):**
 
   ```lm2
-  fs\apr\file_name_get(new_path := input_new_path; thefile := input_thefile)
+  fs\apr\file_name_get(input_new_path input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1988,10 +1988,10 @@
 
   установить bit разрешения указанного файла.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L138):**
 
   ```lm2
-  fs\apr\file_perms_set(fname := input_fname; perms := input_perms)
+  fs\apr\file_perms_set(input_fname input_perms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2004,10 +2004,10 @@
 
   Переместить указанный file descriptor в новый пул. В отличие от apr_file_dup2(), эта function не выполняет операцию OS dup() над базовым descriptor; он просто перемещает оболочку descriptor apr_file_t в новый пул. Новый пул не обязательно должен быть предком пула old_file. После вызова этой function old_file использовать нельзя.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L711):**
 
   ```lm2
-  fs\apr\file_setaside(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  fs\apr\file_setaside(input_new_file input_old_file input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2020,10 +2020,10 @@
 
   Усечь длину файла до указанного offset. offset файла для чтения/записи изменяется на offset.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L293):**
 
   ```lm2
-  fs\apr\file_trunc(fp := input_fp; offset := input_offset)
+  fs\apr\file_trunc(input_fp input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2036,10 +2036,10 @@
 
   Разделите физический диск на несколько разделов
 
-  **Форма вызова:**
+  **Форма вызова [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1212):**
 
   ```lm2
-  fs\fatfs\f_fdisk(pdrv := input_pdrv; ptbl := input_ptbl; work := input_work)
+  fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2052,10 +2052,10 @@
 
   Установить текущую кодовую страницу
 
-  **Форма вызова:**
+  **Форма вызова [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1114):**
 
   ```lm2
-  fs\fatfs\f_setcp(cp := input_cp)
+  fs\fatfs\f_setcp(input_cp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2066,10 +2066,10 @@
 
 - [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L1984)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L1984):**
 
   ```lm2
-  fs\gb\file_free_contents(fc := input_fc)
+  fs\gb\file_free_contents(input_fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2080,10 +2080,10 @@
 
 - [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L1938)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L1938):**
 
   ```lm2
-  fs\gb\file_has_changed(file := input_file)
+  fs\gb\file_has_changed(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2094,10 +2094,10 @@
 
 - [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L1694)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L1694):**
 
   ```lm2
-  fs\gb\file_move(existing_filename := input_existing_filename; new_filename := input_new_filename)
+  fs\gb\file_move(input_existing_filename input_new_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2108,10 +2108,10 @@
 
 - [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L1975)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L1975):**
 
   ```lm2
-  fs\gb\file_name(file := input_file)
+  fs\gb\file_name(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2122,10 +2122,10 @@
 
 - [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L1766)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L1766):**
 
   ```lm2
-  fs\gb\file_new(file := input_file; fd := input_fd; ops := input_ops; filename := input_filename)
+  fs\gb\file_new(input_file input_fd input_ops input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2136,10 +2136,10 @@
 
 - [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L1792)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L1792):**
 
   ```lm2
-  fs\gb\file_skip(file := input_file; bytes := input_bytes)
+  fs\gb\file_skip(input_file input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2166,10 +2166,10 @@
 
   **Результат:** true, если файл был прочитан, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2997):**
 
   ```lm2
-  fs\sdl\ReadStorageFile(storage := input_storage; path := input_path; destination := input_destination; length := input_length)
+  fs\sdl\ReadStorageFile(input_storage input_path input_destination input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2184,10 +2184,10 @@
 
   **Результат:** true, если контейнер готов, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3068):**
 
   ```lm2
-  fs\sdl\StorageReady(storage := input_storage)
+  fs\sdl\StorageReady(input_storage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2200,10 +2200,10 @@
 
   Проверьте, достиг ли EOF.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3283):**
 
   ```lm2
-  fs\spiffs\SPIFFS_eof(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_eof(input_fs input_fh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2216,10 +2216,10 @@
 
   Перемещает offset файла чтения/записи. Результирующее offset возвращается или отрицательное в случае ошибки. Таким образом, lseek(fs, fd, 0, SPIFFS_SEEK_CUR)  вернет текущее offset.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L3349):**
 
   ```lm2
-  fs\spiffs\SPIFFS_lseek(fs := input_fs; fh := input_fh; offs := input_offs; whence := input_whence)
+  fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2234,10 +2234,10 @@
 
   **Результат:** количество прочитанных byte или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L3414):**
 
   ```lm2
-  fs\spiffs\SPIFFS_read(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+  fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2252,10 +2252,10 @@
 
   **Результат:** null, если ошибка или конец stream, иначе возвращается указанный адрес
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3134):**
 
   ```lm2
-  fs\spiffs\SPIFFS_readdir(d := input_d; e := input_e)
+  fs\spiffs\SPIFFS_readdir(input_d input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2268,10 +2268,10 @@
 
   Получить позицию в файле.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3314):**
 
   ```lm2
-  fs\spiffs\SPIFFS_tell(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_tell(input_fs input_fh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2284,10 +2284,10 @@
 
   Мы находимся в конце файла. Возвращает #APR_EOF, если мы находимся в конце файла, в противном случае — #APR_SUCCESS.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L920):**
 
   ```lm2
-  fs\apr\file_eof(fptr := input_fptr)
+  fs\apr\file_eof(input_fptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2300,10 +2300,10 @@
 
   Прочитать символ из указанного файла.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L570):**
 
   ```lm2
-  fs\apr\file_getc(ch := input_ch; thefile := input_thefile)
+  fs\apr\file_getc(input_ch input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2316,10 +2316,10 @@
 
   Прочитать строку из указанного файла. buffer будет завершен NUL, если в нем сохранены какие-либо символы. Новая строка в конце строки не будет удалена.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L557):**
 
   ```lm2
-  fs\apr\file_gets(str := input_str; len := input_len; thefile := input_thefile)
+  fs\apr\file_gets(input_str input_len input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2332,10 +2332,10 @@
 
   Считать данные из указанного файла. apr_file_read() прочитает указанное количество byte, но не больше. Если данных недостаточно для заполнения этого количества byte, считываются все доступные данные. Третий argument изменен, чтобы отразить количество прочитанных byte. Если char был возвращен в stream через ungetc, это будет первый возвращенный символ.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L447):**
 
   ```lm2
-  fs\apr\file_read(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes)
+  fs\apr\file_read(input_thefile input_buf input_nbytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2348,10 +2348,10 @@
 
   Считайте данные из указанного файла, гарантируя, что buffer заполнен перед возвратом. apr_file_read_full() прочитает указанное количество byte, но не больше. Если данных недостаточно для заполнения этого количества byte, процесс/поток будет заблокирован до тех пор, пока они не станут доступны или не будет достигнут EOF. Если char был возвращен в поток через ungetc, это будет первый возвращенный символ.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L412):**
 
   ```lm2
-  fs\apr\file_read_full(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes; bytes_read := input_bytes_read)
+  fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2364,10 +2364,10 @@
 
   Переместить offset файла чтения/записи на указанный byte внутри файла. #APR_SET — установить offset на offset #APR_CUR — добавить offset к текущей позиции #APR_END — добавить offset к текущему размеру файла Третий argument изменяется и становится offset, на которое фактически переместился pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L310):**
 
   ```lm2
-  fs\apr\file_seek(thefile := input_thefile; where := input_where; offset := input_offset)
+  fs\apr\file_seek(input_thefile input_where input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2380,10 +2380,10 @@
 
   Поместите символ обратно в указанный stream.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L266):**
 
   ```lm2
-  fs\apr\file_ungetc(ch := input_ch; thefile := input_thefile)
+  fs\apr\file_ungetc(input_ch input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2396,10 +2396,10 @@
 
   Получить текущий каталог
 
-  **Форма вызова:**
+  **Форма вызова [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1524):**
 
   ```lm2
-  fs\fatfs\f_getcwd(buff := input_buff; len := input_len)
+  fs\fatfs\f_getcwd(input_buff input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2412,10 +2412,10 @@
 
   Получить string из файла
 
-  **Форма вызова:**
+  **Форма вызова [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1539):**
 
   ```lm2
-  fs\fatfs\f_gets(buff := input_buff; len := input_len; fp := input_fp)
+  fs\fatfs\f_gets(input_buff input_len input_fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2428,10 +2428,10 @@
 
   Переместить pointer файла файлового object
 
-  **Форма вызова:**
+  **Форма вызова [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1430):**
 
   ```lm2
-  fs\fatfs\f_lseek(fp := input_fp; ofs := input_ofs)
+  fs\fatfs\f_lseek(input_fp input_ofs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2444,10 +2444,10 @@
 
   Чтение данных из файла
 
-  **Форма вызова:**
+  **Форма вызова [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1511):**
 
   ```lm2
-  fs\fatfs\f_read(fp := input_fp; buff := input_buff; btr := input_btr; br := input_br)
+  fs\fatfs\f_read(input_fp input_buff input_btr input_br)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2460,10 +2460,10 @@
 
   Чтение элемента каталога
 
-  **Форма вызова:**
+  **Форма вызова [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1385):**
 
   ```lm2
-  fs\fatfs\f_readdir(dp := input_dp; fno := input_fno)
+  fs\fatfs\f_readdir(input_dp input_fno)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2474,10 +2474,10 @@
 
 - [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L1894)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L1894):**
 
   ```lm2
-  fs\gb\file_read(file := input_file; buffer := input_buffer; size := input_size)
+  fs\gb\file_read(input_file input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2488,10 +2488,10 @@
 
 - [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L1910)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L1910):**
 
   ```lm2
-  fs\gb\file_read_at(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset)
+  fs\gb\file_read_at(input_file input_buffer input_size input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2502,10 +2502,10 @@
 
 - [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1928)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1928):**
 
   ```lm2
-  fs\gb\file_read_at_check(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset; bytes_read := input_bytes_read)
+  fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2516,10 +2516,10 @@
 
 - [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L1736)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L1736):**
 
   ```lm2
-  fs\gb\file_read_contents(a := input_a; zero_terminate := input_zero_terminate; filepath := input_filepath)
+  fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2530,10 +2530,10 @@
 
 - [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L1803)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L1803):**
 
   ```lm2
-  fs\gb\file_seek(file := input_file; offset := input_offset)
+  fs\gb\file_seek(input_file input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2544,10 +2544,10 @@
 
 - [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L1956)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L1956):**
 
   ```lm2
-  fs\gb\file_seek_to_end(file := input_file)
+  fs\gb\file_seek_to_end(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2558,10 +2558,10 @@
 
 - [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L1966)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L1966):**
 
   ```lm2
-  fs\gb\file_tell(file := input_file)
+  fs\gb\file_tell(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2574,10 +2574,10 @@
 
   Чтение данных из файла
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2546):**
 
   ```lm2
-  fs\littlefs\lfs_file_read(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2590,10 +2590,10 @@
 
   Измените положение файла на начало файла
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2437):**
 
   ```lm2
-  fs\littlefs\lfs_file_rewind(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_rewind(input_lfs input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2606,10 +2606,10 @@
 
   Изменить положение файла
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2476):**
 
   ```lm2
-  fs\littlefs\lfs_file_seek(lfs := input_lfs; file := input_file; off := input_off; whence := input_whence)
+  fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2622,10 +2622,10 @@
 
   Вернуть позицию файла
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2418):**
 
   ```lm2
-  fs\littlefs\lfs_file_tell(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_tell(input_lfs input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2650,7 +2650,7 @@ Examples:
         c.s32_t: len
         return: c.s32_t
         run:
-            return: fs\SPIFFS_read(fs := fs; fh := fh; buf := buf; len := len)
+            return: fs\SPIFFS_read(fs fh buf len)
 ```
 
 Нативные входы этого примера:
@@ -2696,7 +2696,7 @@ Examples:
         @c.UINT: br
         return: c.FRESULT
         run:
-            return: fs\f_read(fp := fp; buff := buff; btr := btr; br := br)
+            return: fs\f_read(fp buff btr br)
 ```
 
 Нативные входы этого примера:
@@ -2745,10 +2745,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L2709):**
 
   ```lm2
-  fs\sdl\CopyFile(oldpath := input_oldpath; newpath := input_newpath)
+  fs\sdl\CopyFile(input_oldpath input_newpath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2763,10 +2763,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2948):**
 
   ```lm2
-  fs\sdl\CopyStorageFile(storage := input_storage; oldpath := input_oldpath; newpath := input_newpath)
+  fs\sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2781,10 +2781,10 @@ Examples:
 
   **Результат:** true, если файл был записан, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2932):**
 
   ```lm2
-  fs\sdl\WriteStorageFile(storage := input_storage; path := input_path; source := input_source; length := input_length)
+  fs\sdl\WriteStorageFile(input_storage input_path input_source input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2797,10 +2797,10 @@ Examples:
 
   Сбрасывает все ожидающие операции записи из cache для данного файла.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3290):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fflush(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_fflush(input_fs input_fh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2813,10 +2813,10 @@ Examples:
 
   Удаляет файл по дескриптору файла
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3297):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fremove(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_fremove(input_fs input_fh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2831,10 +2831,10 @@ Examples:
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L3365):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ftruncate(fs := input_fs; fh := input_fh; new_size := input_new_size)
+  fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2847,10 +2847,10 @@ Examples:
 
   Удаляет файл по пути
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3147):**
 
   ```lm2
-  fs\spiffs\SPIFFS_remove(fs := input_fs; path := input_path)
+  fs\spiffs\SPIFFS_remove(input_fs input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2863,10 +2863,10 @@ Examples:
 
   Переименовывает файл
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3242):**
 
   ```lm2
-  fs\spiffs\SPIFFS_rename(fs := input_fs; old := input_old; newPath := input_newPath)
+  fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2881,10 +2881,10 @@ Examples:
 
   **Результат:** количество записанных byte или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L3424):**
 
   ```lm2
-  fs\spiffs\SPIFFS_write(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+  fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2897,10 +2897,10 @@ Examples:
 
   Скопируйте указанный файл в другой файл. Новый файл не обязательно должен существовать, он будет создан при необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L200):**
 
   ```lm2
-  fs\apr\file_copy(from_path := input_from_path; to_path := input_to_path; perms := input_perms; pool := input_pool)
+  fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2913,10 +2913,10 @@ Examples:
 
   Перенесите все измененные данные файла на диск.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L940):**
 
   ```lm2
-  fs\apr\file_datasync(thefile := input_thefile)
+  fs\apr\file_datasync(input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2929,10 +2929,10 @@ Examples:
 
   Очистите buffer файла.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L946):**
 
   ```lm2
-  fs\apr\file_flush(thefile := input_thefile)
+  fs\apr\file_flush(input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2945,10 +2945,10 @@ Examples:
 
   Создайте жесткую ссылку на указанный файл. Оба файла должны находиться на одном устройстве.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L20):**
 
   ```lm2
-  fs\apr\file_link(from_path := input_from_path; to_path := input_to_path)
+  fs\apr\file_link(input_from_path input_to_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2963,7 +2963,7 @@ Examples:
 
   **Результат:** Количество записанных byte
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `apr_file_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [apr_file_io.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L836) · [apr_file_io.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L843)
 
@@ -2973,10 +2973,10 @@ Examples:
 
   Записать символ в указанный файл.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L259):**
 
   ```lm2
-  fs\apr\file_putc(ch := input_ch; thefile := input_thefile)
+  fs\apr\file_putc(input_ch input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2989,10 +2989,10 @@ Examples:
 
   Запишите string в указанный файл.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L213):**
 
   ```lm2
-  fs\apr\file_puts(str := input_str; thefile := input_thefile)
+  fs\apr\file_puts(input_str input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3005,10 +3005,10 @@ Examples:
 
   Удалить указанный файл. Если файл открыт, он не будет удален, пока не будут закрыты все instance.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L246):**
 
   ```lm2
-  fs\apr\file_remove(path := input_path; pool := input_pool)
+  fs\apr\file_remove(input_path input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3021,10 +3021,10 @@ Examples:
 
   Переименуйте указанный файл.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L168):**
 
   ```lm2
-  fs\apr\file_rename(from_path := input_from_path; to_path := input_to_path; pool := input_pool)
+  fs\apr\file_rename(input_from_path input_to_path input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3037,10 +3037,10 @@ Examples:
 
   Перенесите все измененные данные и метаданные файла на диск.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L952):**
 
   ```lm2
-  fs\apr\file_sync(thefile := input_thefile)
+  fs\apr\file_sync(input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3053,10 +3053,10 @@ Examples:
 
   Записать данные в указанный файл. apr_file_write() будет записывать указанное количество byte, но не больше. Если OS не может записать столько byte, он запишет столько, сколько сможет. Третий argument изменен, чтобы отразить * количество записанных byte.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L377):**
 
   ```lm2
-  fs\apr\file_write(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes)
+  fs\apr\file_write(input_thefile input_buf input_nbytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3069,10 +3069,10 @@ Examples:
 
   Запишите данные в указанный файл, гарантируя, что все данные записаны перед возвратом. apr_file_write_full() будет записывать указанное количество byte, но не больше. Если OS не может записать такое количество byte, процесс/thread будет заблокирован до тех пор, пока они не смогут быть записаны. Исключительная ошибка, такая как "out of space" или "pipe closed", завершится ошибкой.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L360):**
 
   ```lm2
-  fs\apr\file_write_full(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes; bytes_written := input_bytes_written)
+  fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3085,10 +3085,10 @@ Examples:
 
   Записать данные из array iovec в указанный файл. Возможна запись как byte, так и возврат ошибки. #APR_EINTR никогда не возвращается.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L329):**
 
   ```lm2
-  fs\apr\file_writev(thefile := input_thefile; vec := input_vec; nvec := input_nvec; nbytes := input_nbytes)
+  fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3101,10 +3101,10 @@ Examples:
 
   Запишите данные из array iovec в указанный файл, гарантируя, что все данные записаны перед возвратом. apr_file_writev_full() доступен, даже если базовая операционная система не поддерживает writev().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L340):**
 
   ```lm2
-  fs\apr\file_writev_full(thefile := input_thefile; vec := input_vec; nvec := input_nvec; nbytes := input_nbytes)
+  fs\apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3117,10 +3117,10 @@ Examples:
 
   Выделить файлу непрерывный блок
 
-  **Форма вызова:**
+  **Форма вызова [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1445):**
 
   ```lm2
-  fs\fatfs\f_expand(fp := input_fp; fsz := input_fsz; opt := input_opt)
+  fs\fatfs\f_expand(input_fp input_fsz input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3133,10 +3133,10 @@ Examples:
 
   Пересылать данные в stream
 
-  **Форма вызова:**
+  **Форма вызова [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1462):**
 
   ```lm2
-  fs\fatfs\f_forward(fp := input_fp; func := input_func; btf := input_btf; bf := input_bf)
+  fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3149,7 +3149,7 @@ Examples:
 
   Поместите форматированную string в файл
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `f_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [ff.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L355) · [ff.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L355)
 
@@ -3159,10 +3159,10 @@ Examples:
 
   Поместить символ в файл
 
-  **Форма вызова:**
+  **Форма вызова [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1238):**
 
   ```lm2
-  fs\fatfs\f_putc(c := input_c; fp := input_fp)
+  fs\fatfs\f_putc(input_c input_fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3175,10 +3175,10 @@ Examples:
 
   Поместите string в файл
 
-  **Форма вызова:**
+  **Форма вызова [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1324):**
 
   ```lm2
-  fs\fatfs\f_puts(str := input_str; cp := input_cp)
+  fs\fatfs\f_puts(input_str input_cp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3191,10 +3191,10 @@ Examples:
 
   Переименовать/переместить файл или каталог
 
-  **Форма вызова:**
+  **Форма вызова [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1137):**
 
   ```lm2
-  fs\fatfs\f_rename(path_old := input_path_old; path_new := input_path_new)
+  fs\fatfs\f_rename(input_path_old input_path_new)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3207,10 +3207,10 @@ Examples:
 
   Очистить кэшированные данные записывающего файла
 
-  **Форма вызова:**
+  **Форма вызова [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1587):**
 
   ```lm2
-  fs\fatfs\f_sync(fp := input_fp)
+  fs\fatfs\f_sync(input_fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3223,10 +3223,10 @@ Examples:
 
   Обрезать файл
 
-  **Форма вызова:**
+  **Форма вызова [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1593):**
 
   ```lm2
-  fs\fatfs\f_truncate(fp := input_fp)
+  fs\fatfs\f_truncate(input_fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3239,10 +3239,10 @@ Examples:
 
   Удалить существующий файл или каталог
 
-  **Форма вызова:**
+  **Форма вызова [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1165):**
 
   ```lm2
-  fs\fatfs\f_unlink(path := input_path)
+  fs\fatfs\f_unlink(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3255,10 +3255,10 @@ Examples:
 
   Записать данные в файл
 
-  **Форма вызова:**
+  **Форма вызова [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1494):**
 
   ```lm2
-  fs\fatfs\f_write(fp := input_fp; buff := input_buff; btw := input_btw; bw := input_bw)
+  fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3269,10 +3269,10 @@ Examples:
 
 - [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L1750)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L1750):**
 
   ```lm2
-  fs\gb\file_copy(existing_filename := input_existing_filename; new_filename := input_new_filename; fail_if_exists := input_fail_if_exists)
+  fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3283,10 +3283,10 @@ Examples:
 
 - [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L1703)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L1703):**
 
   ```lm2
-  fs\gb\file_remove(filename := input_filename)
+  fs\gb\file_remove(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3297,10 +3297,10 @@ Examples:
 
 - [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1814)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1814):**
 
   ```lm2
-  fs\gb\file_truncate(file := input_file; size := input_size)
+  fs\gb\file_truncate(input_file input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3311,10 +3311,10 @@ Examples:
 
 - [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L1864)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L1864):**
 
   ```lm2
-  fs\gb\file_write(file := input_file; buffer := input_buffer; size := input_size)
+  fs\gb\file_write(input_file input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3325,10 +3325,10 @@ Examples:
 
 - [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L1880)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L1880):**
 
   ```lm2
-  fs\gb\file_write_at(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset)
+  fs\gb\file_write_at(input_file input_buffer input_size input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3339,10 +3339,10 @@ Examples:
 
 - [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1850)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1850):**
 
   ```lm2
-  fs\gb\file_write_at_check(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset; bytes_written := input_bytes_written)
+  fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3355,10 +3355,10 @@ Examples:
 
   Синхронизировать файл в storage
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2444):**
 
   ```lm2
-  fs\littlefs\lfs_file_sync(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_sync(input_lfs input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3371,10 +3371,10 @@ Examples:
 
   Усекает размер файла до указанного размера
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2459):**
 
   ```lm2
-  fs\littlefs\lfs_file_truncate(lfs := input_lfs; file := input_file; size := input_size)
+  fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3387,10 +3387,10 @@ Examples:
 
   Записать данные в файл
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2493):**
 
   ```lm2
-  fs\littlefs\lfs_file_write(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3403,10 +3403,10 @@ Examples:
 
   Удаляет файл или каталог
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2193):**
 
   ```lm2
-  fs\littlefs\lfs_remove(lfs := input_lfs; path := input_path)
+  fs\littlefs\lfs_remove(input_lfs input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3419,10 +3419,10 @@ Examples:
 
   Удаляет пользовательский атрибут
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2208):**
 
   ```lm2
-  fs\littlefs\lfs_removeattr(lfs := input_lfs; path := input_path; type := input_type)
+  fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3435,10 +3435,10 @@ Examples:
 
   Переименуйте или переместите файл или каталог
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2223):**
 
   ```lm2
-  fs\littlefs\lfs_rename(lfs := input_lfs; oldpath := input_oldpath; newpath := input_newpath)
+  fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3464,10 +3464,10 @@ Examples:
 
   **Результат:** true, если файл может быть запрошен, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3013):**
 
   ```lm2
-  fs\sdl\GetStorageFileSize(storage := input_storage; path := input_path; length := input_length)
+  fs\sdl\GetStorageFileSize(input_storage input_path input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3480,10 +3480,10 @@ Examples:
 
   Получает статус файла по дескриптору файла
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L3464):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fstat(fs := input_fs; fh := input_fh; s := input_s)
+  fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3496,10 +3496,10 @@ Examples:
 
   Обновляет метаданные файла
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L3329):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fupdate_meta(fs := input_fs; fh := input_fh; meta := input_meta)
+  fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3512,10 +3512,10 @@ Examples:
 
   Возвращает общее количество доступных byte и количество использованных byte. Это приблизительная оценка, которая зависит от того, много ли файлов с небольшим количеством данных или мало файлов с большим количеством данных. NB: Если использованное количество byte превышает общее количество byte, должен запуститься SPIFFS_check. Это указывает на потерю мощности в разгар событий. В худшем случае (повторяющиеся сбои питания при исправлении или сборке мусора) вам, возможно, придется удалить некоторые файлы.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3614):**
 
   ```lm2
-  fs\spiffs\SPIFFS_info(fs := input_fs; total := input_total; used := input_used)
+  fs\spiffs\SPIFFS_info(input_fs input_total input_used)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3528,10 +3528,10 @@ Examples:
 
   Получает статус файла по пути
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3194):**
 
   ```lm2
-  fs\spiffs\SPIFFS_stat(fs := input_fs; path := input_path; s := input_s)
+  fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3544,10 +3544,10 @@ Examples:
 
   Обновляет метаданные файла
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3209):**
 
   ```lm2
-  fs\spiffs\SPIFFS_update_meta(fs := input_fs; name := input_name; meta := input_meta)
+  fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3560,10 +3560,10 @@ Examples:
 
   Получить размер любого buffer для указанного file handle apr.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L930):**
 
   ```lm2
-  fs\apr\file_buffer_size_get(thefile := input_thefile)
+  fs\apr\file_buffer_size_get(input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3576,10 +3576,10 @@ Examples:
 
   получить статистику указанного файла.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L523):**
 
   ```lm2
-  fs\apr\file_info_get(finfo := input_finfo; wanted := input_wanted; thefile := input_thefile)
+  fs\apr\file_info_get(input_finfo input_wanted input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3592,10 +3592,10 @@ Examples:
 
   Установить lock указанного открытого файла. lock может быть рекомендательной или принудительной, по усмотрению платформы. lock применяется к файлу в целом, а не к определенному диапазону. lock устанавливаются для каждого thread/процесса; вторая lock того же thread не будет блокироваться.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L392):**
 
   ```lm2
-  fs\apr\file_lock(thefile := input_thefile; type := input_type)
+  fs\apr\file_lock(input_thefile input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3608,10 +3608,10 @@ Examples:
 
   Установите время указанного файла.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L153):**
 
   ```lm2
-  fs\apr\file_mtime_set(fname := input_fname; mtime := input_mtime; pool := input_pool)
+  fs\apr\file_mtime_set(input_fname input_mtime input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3624,10 +3624,10 @@ Examples:
 
   Получите значение timeout для канала или управляйте состоянием блокировки.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L476):**
 
   ```lm2
-  fs\apr\file_pipe_timeout_get(thepipe := input_thepipe; timeout := input_timeout)
+  fs\apr\file_pipe_timeout_get(input_thepipe input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3640,10 +3640,10 @@ Examples:
 
   Установите значение timeout для канала или управляйте состоянием блокировки.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L280):**
 
   ```lm2
-  fs\apr\file_pipe_timeout_set(thepipe := input_thepipe; timeout := input_timeout)
+  fs\apr\file_pipe_timeout_set(input_thepipe input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3656,10 +3656,10 @@ Examples:
 
   Удалите все недействующие lock файла.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L958):**
 
   ```lm2
-  fs\apr\file_unlock(thefile := input_thefile)
+  fs\apr\file_unlock(input_thefile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3672,10 +3672,10 @@ Examples:
 
   получить статистику указанного файла. Файл указывается по имени вместо использования предварительно открытого файла.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L541):**
 
   ```lm2
-  fs\apr\stat(finfo := input_finfo; fname := input_fname; wanted := input_wanted; pool := input_pool)
+  fs\apr\stat(input_finfo input_fname input_wanted input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3688,10 +3688,10 @@ Examples:
 
   Изменить атрибут файла/каталога
 
-  **Форма вызова:**
+  **Форма вызова [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1266):**
 
   ```lm2
-  fs\fatfs\f_chmod(path := input_path; attr := input_attr; mask := input_mask)
+  fs\fatfs\f_chmod(input_path input_attr input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3704,10 +3704,10 @@ Examples:
 
   Получить статус файла
 
-  **Форма вызова:**
+  **Форма вызова [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1337):**
 
   ```lm2
-  fs\fatfs\f_stat(path := input_path; fno := input_fno)
+  fs\fatfs\f_stat(input_path input_fno)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3720,10 +3720,10 @@ Examples:
 
   Изменить timestamp файла/каталога
 
-  **Форма вызова:**
+  **Форма вызова [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1296):**
 
   ```lm2
-  fs\fatfs\f_utime(path := input_path; fno := input_fno)
+  fs\fatfs\f_utime(input_path input_fno)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3736,10 +3736,10 @@ Examples:
 
   Должны ли они иметь разные имена, поскольку они не принимают gbFile * ???
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L1713):**
 
   ```lm2
-  fs\gb\file_exists(filepath := input_filepath)
+  fs\gb\file_exists(input_filepath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3750,10 +3750,10 @@ Examples:
 
 - [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L1722)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L1722):**
 
   ```lm2
-  fs\gb\file_last_write_time(filepath := input_filepath)
+  fs\gb\file_last_write_time(input_filepath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3764,10 +3764,10 @@ Examples:
 
 - [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L1961)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L1961):**
 
   ```lm2
-  fs\gb\file_size(file := input_file)
+  fs\gb\file_size(input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3780,7 +3780,7 @@ Examples:
 
   function RTC (предоставляется пользователем)
 
-  **Форма вызова:**
+  **Форма вызова [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1549):**
 
   ```lm2
   fs\fatfs\get_fattime()
@@ -3796,10 +3796,10 @@ Examples:
 
   Вернуть размер файла
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2411):**
 
   ```lm2
-  fs\littlefs\lfs_file_size(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_size(input_lfs input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3812,10 +3812,10 @@ Examples:
 
   Находит текущий размер файловой системы
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2567):**
 
   ```lm2
-  fs\littlefs\lfs_fs_size(lfs := input_lfs)
+  fs\littlefs\lfs_fs_size(input_lfs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3828,10 +3828,10 @@ Examples:
 
   Операции файловой системы на уровне файловой системы
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2321):**
 
   ```lm2
-  fs\littlefs\lfs_fs_stat(lfs := input_lfs; fsinfo := input_fsinfo)
+  fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3844,10 +3844,10 @@ Examples:
 
   Получить пользовательский атрибут
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2257):**
 
   ```lm2
-  fs\littlefs\lfs_getattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3860,10 +3860,10 @@ Examples:
 
   Установить пользовательские атрибуты
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2276):**
 
   ```lm2
-  fs\littlefs\lfs_setattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3876,10 +3876,10 @@ Examples:
 
   Найти информацию о файле или каталоге
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2238):**
 
   ```lm2
-  fs\littlefs\lfs_stat(lfs := input_lfs; path := input_path; info := input_info)
+  fs\littlefs\lfs_stat(input_lfs input_path input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3902,10 +3902,10 @@ Examples:
 
   Возвращает количество byte, необходимое для buffer cache, учитывая количество страниц cache.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L3553):**
 
   ```lm2
-  fs\spiffs\SPIFFS_buffer_bytes_for_cache(fs := input_fs; num_pages := input_num_pages)
+  fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3918,10 +3918,10 @@ Examples:
 
   Возвращает количество byte, необходимое для buffer file descriptor при заданном количестве file descriptor.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L3541):**
 
   ```lm2
-  fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(fs := input_fs; num_descs := input_num_descs)
+  fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3936,10 +3936,10 @@ Examples:
 
   **Результат:** необходимое количество элементов в array spiffs_page_ix, необходимое для отображения заданного количества byte в файле
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L3514):**
 
   ```lm2
-  fs\spiffs\SPIFFS_bytes_to_ix_map_entries(fs := input_fs; bytes := input_bytes)
+  fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3952,10 +3952,10 @@ Examples:
 
   Удаляет последнюю ошибку.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L3662):**
 
   ```lm2
-  fs\spiffs\SPIFFS_clearerr(fs := input_fs)
+  fs\spiffs\SPIFFS_clearerr(input_fs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3968,10 +3968,10 @@ Examples:
 
   Возвращает последнюю ошибку последней операции с файлом.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L3631):**
 
   ```lm2
-  fs\spiffs\SPIFFS_errno(fs := input_fs)
+  fs\spiffs\SPIFFS_errno(input_fs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3984,10 +3984,10 @@ Examples:
 
   Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array. Можно сопоставить весь файл или только его части. Карта index будет охватывать содержимое файла от offset argument до argument (offset+длина) включительно. Допустимо отображать более длинный диапазон, чем текущий размер файла. Карта будет заполняться по мере роста файла. При сборке мусора и перемещении страниц данных файла array карт будет автоматически обновляться. Не изменяйте array карты, поскольку он содержит ссылки на страницы данных. Изменение его извне приведет к повреждению любых будущих показаний с использованием этого file descriptor. Карта больше не будет использоваться, когда file descriptor закрыт или файл не сопоставлен. Это может быть полезно для получения более быстрого и более детерминированного времени при чтении больших файлов или при поиске и чтении большого количества файлов в файле.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L3449):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_map(fs := input_fs; fh := input_fh; map := input_map; offset := input_offset; len := input_len; map_buf := input_map_buf)
+  fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4002,10 +4002,10 @@ Examples:
 
   **Результат:** количество данных файла в byte, которые могут быть сопоставлены с учетом buffer карты, имеющего заданное количество записей spiffs_page_ix
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L3529):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_map_entries_to_bytes(fs := input_fs; map_page_ix_entries := input_map_page_ix_entries)
+  fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4018,10 +4018,10 @@ Examples:
 
   Перемещает offset для карты index, заданной в function SPIFFS_ix_map. Части или весь buffer карты будут перезаселены.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L3380):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_remap(fs := input_fs; fh := input_fh; offs := input_offs)
+  fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4034,10 +4034,10 @@ Examples:
 
   Отменяет поиск по index из этого дескриптора файла. Все последующие чтения будут проходить как обычно, требуя чтения index первого уровня с физического носителя. Карта и buffer карты, заданные в function SPIFFS_ix_map, больше не будут ссылаться на spiffs. Нет строгой необходимости отменять сопоставление файла перед его закрытием, поскольку закрытие файла автоматически отменяет сопоставление.
 
-  **Форма вызова:**
+  **Форма вызова [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3307):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_unmap(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4050,10 +4050,10 @@ Examples:
 
   Выделить блок memory
 
-  **Форма вызова:**
+  **Форма вызова [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1103):**
 
   ```lm2
-  fs\fatfs\ff_memalloc(msize := input_msize)
+  fs\fatfs\ff_memalloc(input_msize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4066,10 +4066,10 @@ Examples:
 
   Свободный блок memory
 
-  **Форма вызова:**
+  **Форма вызова [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1559):**
 
   ```lm2
-  fs\fatfs\ff_memfree(mblock := input_mblock)
+  fs\fatfs\ff_memfree(input_mblock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4082,10 +4082,10 @@ Examples:
 
   Создать object синхронизации
 
-  **Форма вызова:**
+  **Форма вызова [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1176):**
 
   ```lm2
-  fs\fatfs\ff_mutex_create(vol := input_vol)
+  fs\fatfs\ff_mutex_create(input_vol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4098,10 +4098,10 @@ Examples:
 
   Удаление object синхронизации
 
-  **Форма вызова:**
+  **Форма вызова [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1191):**
 
   ```lm2
-  fs\fatfs\ff_mutex_delete(vol := input_vol)
+  fs\fatfs\ff_mutex_delete(input_vol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4114,10 +4114,10 @@ Examples:
 
   Разблокировать object синхронизации
 
-  **Форма вызова:**
+  **Форма вызова [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1197):**
 
   ```lm2
-  fs\fatfs\ff_mutex_give(vol := input_vol)
+  fs\fatfs\ff_mutex_give(input_vol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4130,10 +4130,10 @@ Examples:
 
   Заблокировать object синхронизации
 
-  **Форма вызова:**
+  **Форма вызова [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1182):**
 
   ```lm2
-  fs\fatfs\ff_mutex_take(vol := input_vol)
+  fs\fatfs\ff_mutex_take(input_vol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4146,10 +4146,10 @@ Examples:
 
   function поддержки LFN (определены в ffunicode.c)
 
-  **Форма вызова:**
+  **Форма вызова [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1251):**
 
   ```lm2
-  fs\fatfs\ff_oem2uni(oem := input_oem; cp := input_cp)
+  fs\fatfs\ff_oem2uni(input_oem input_cp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4162,10 +4162,10 @@ Examples:
 
   Преобразование кода Unicode в OEM
 
-  **Форма вызова:**
+  **Форма вызова [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1225):**
 
   ```lm2
-  fs\fatfs\ff_uni2oem(uni := input_uni; cp := input_cp)
+  fs\fatfs\ff_uni2oem(input_uni input_cp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4178,10 +4178,10 @@ Examples:
 
   Преобразование верхнего регистра Юникода
 
-  **Форма вызова:**
+  **Форма вызова [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1092):**
 
   ```lm2
-  fs\fatfs\ff_wtoupper(uni := input_uni)
+  fs\fatfs\ff_wtoupper(input_uni)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4194,10 +4194,10 @@ Examples:
 
   Выровнять по ближайшему размеру, кратному размеру
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L2093):**
 
   ```lm2
-  fs\littlefs\lfs_aligndown(a := input_a; alignment := input_alignment)
+  fs\littlefs\lfs_aligndown(input_a input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4208,10 +4208,10 @@ Examples:
 
 - [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L2099)
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L2099):**
 
   ```lm2
-  fs\littlefs\lfs_alignup(a := input_a; alignment := input_alignment)
+  fs\littlefs\lfs_alignup(input_a input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4224,10 +4224,10 @@ Examples:
 
   Программная реализация CRC с небольшой справочной таблицей
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2145):**
 
   ```lm2
-  fs\littlefs\lfs_crc(crc := input_crc; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_crc(input_crc input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4240,10 +4240,10 @@ Examples:
 
   Подсчитайте количество конечных двоичных нулей в lfs_ctz(0) , может быть неопределенным.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2047):**
 
   ```lm2
-  fs\littlefs\lfs_ctz(a := input_a)
+  fs\littlefs\lfs_ctz(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4256,10 +4256,10 @@ Examples:
 
   Освободить memory, используется только в том случае, если buffer не предоставлены Littlefs.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2556):**
 
   ```lm2
-  fs\littlefs\lfs_free(p := input_p)
+  fs\littlefs\lfs_free(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4272,10 +4272,10 @@ Examples:
 
   Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2053):**
 
   ```lm2
-  fs\littlefs\lfs_frombe32(a := input_a)
+  fs\littlefs\lfs_frombe32(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4288,10 +4288,10 @@ Examples:
 
   Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2059):**
 
   ```lm2
-  fs\littlefs\lfs_fromle32(a := input_a)
+  fs\littlefs\lfs_fromle32(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4304,10 +4304,10 @@ Examples:
 
   Выделить memory, используется только в том случае, если для Littlefs не предоставлены buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2600):**
 
   ```lm2
-  fs\littlefs\lfs_malloc(size := input_size)
+  fs\littlefs\lfs_malloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4320,10 +4320,10 @@ Examples:
 
   Встроенные function могут быть заменены более эффективными реализациями, специфичными для конкретной цепочки инструментов. LFS_NO_INTRINSICS возвращается к более дорогой базовой реализации C для целей отладки.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L2112):**
 
   ```lm2
-  fs\littlefs\lfs_max(a := input_a; b := input_b)
+  fs\littlefs\lfs_max(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4334,10 +4334,10 @@ Examples:
 
 - [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L2118)
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L2118):**
 
   ```lm2
-  fs\littlefs\lfs_min(a := input_a; b := input_b)
+  fs\littlefs\lfs_min(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4350,10 +4350,10 @@ Examples:
 
   Найдите наименьшую степень 2, большую или равную
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2065):**
 
   ```lm2
-  fs\littlefs\lfs_npw2(a := input_a)
+  fs\littlefs\lfs_npw2(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4366,10 +4366,10 @@ Examples:
 
   Посчитайте количество двоичных единиц в
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2071):**
 
   ```lm2
-  fs\littlefs\lfs_popc(a := input_a)
+  fs\littlefs\lfs_popc(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4382,10 +4382,10 @@ Examples:
 
   Найдите сравнение последовательностей a и b, это расстояние между a и b, игнорируя переполнение.
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L2130):**
 
   ```lm2
-  fs\littlefs\lfs_scmp(a := input_a; b := input_b)
+  fs\littlefs\lfs_scmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4396,10 +4396,10 @@ Examples:
 
 - [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2076)
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2076):**
 
   ```lm2
-  fs\littlefs\lfs_tobe32(a := input_a)
+  fs\littlefs\lfs_tobe32(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4410,10 +4410,10 @@ Examples:
 
 - [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2081)
 
-  **Форма вызова:**
+  **Форма вызова [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2081):**
 
   ```lm2
-  fs\littlefs\lfs_tole32(a := input_a)
+  fs\littlefs\lfs_tole32(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4437,7 +4437,7 @@ Examples:
         size_t: size
         return: c.uint32_t
         run:
-            return: fs\lfs_crc(crc := crc; buffer := buffer; size := size)
+            return: fs\lfs_crc(crc buffer size)
 ```
 
 Нативные входы этого примера:

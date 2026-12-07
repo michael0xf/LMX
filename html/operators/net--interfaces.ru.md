@@ -29,10 +29,10 @@
 
 - [`net\acd_add`](../../docs/core_catalog/bindings/net.lm2#L17722)
 
-  **Форма вызова:**
+  **Форма вызова [`acd_add`](../../docs/core_catalog/bindings/net.lm2#L17722):**
 
   ```lm2
-  net\lwip\acd_add(netif := input_netif; acd := input_acd; acd_conflict_callback := input_acd_conflict_callback)
+  net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -43,10 +43,10 @@
 
 - [`net\acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15797)
 
-  **Форма вызова:**
+  **Форма вызова [`acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15797):**
 
   ```lm2
-  net\lwip\acd_network_changed_link_down(netif := input_netif)
+  net\lwip\acd_network_changed_link_down(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -57,10 +57,10 @@
 
 - [`net\acd_remove`](../../docs/core_catalog/bindings/net.lm2#L17883)
 
-  **Форма вызова:**
+  **Форма вызова [`acd_remove`](../../docs/core_catalog/bindings/net.lm2#L17883):**
 
   ```lm2
-  net\lwip\acd_remove(netif := input_netif; acd := input_acd)
+  net\lwip\acd_remove(input_netif input_acd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -71,10 +71,10 @@
 
 - [`net\acd_start`](../../docs/core_catalog/bindings/net.lm2#L17708)
 
-  **Форма вызова:**
+  **Форма вызова [`acd_start`](../../docs/core_catalog/bindings/net.lm2#L17708):**
 
   ```lm2
-  net\lwip\acd_start(netif := input_netif; acd := input_acd; ipaddr := input_ipaddr)
+  net\lwip\acd_start(input_netif input_acd input_ipaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -85,10 +85,10 @@
 
 - [`net\acd_stop`](../../docs/core_catalog/bindings/net.lm2#L15527)
 
-  **Форма вызова:**
+  **Форма вызова [`acd_stop`](../../docs/core_catalog/bindings/net.lm2#L15527):**
 
   ```lm2
-  net\lwip\acd_stop(acd := input_acd)
+  net\lwip\acd_stop(input_acd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,7 +101,7 @@
 
   Должен вызываться в цикле каждые ACD_TMR_INTERVAL миллисекунды.
 
-  **Форма вызова:**
+  **Форма вызова [`acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L20716):**
 
   ```lm2
   net\lwip\acd_tmr()
@@ -117,10 +117,10 @@
 
   для внутреннего использования lwIP с помощью ip4.c
 
-  **Форма вызова:**
+  **Форма вызова [`autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L17943):**
 
   ```lm2
-  net\lwip\autoip_accept_packet(netif := input_netif; addr := input_addr)
+  net\lwip\autoip_accept_packet(input_netif input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
 
   Обработать возможное изменение конфигурации сети: соединение отключено.
 
-  **Форма вызова:**
+  **Форма вызова [`autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L15803):**
 
   ```lm2
-  net\lwip\autoip_network_changed_link_down(netif := input_netif)
+  net\lwip\autoip_network_changed_link_down(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,10 +149,10 @@
 
   Обработать возможное изменение конфигурации сети: подключиться
 
-  **Форма вызова:**
+  **Форма вызова [`autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L15809):**
 
   ```lm2
-  net\lwip\autoip_network_changed_link_up(netif := input_netif)
+  net\lwip\autoip_network_changed_link_up(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@
 
 - [`net\autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L15814)
 
-  **Форма вызова:**
+  **Форма вызова [`autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L15814):**
 
   ```lm2
-  net\lwip\autoip_remove_struct(netif := input_netif)
+  net\lwip\autoip_remove_struct(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,10 +177,10 @@
 
 - [`net\autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17894)
 
-  **Форма вызова:**
+  **Форма вызова [`autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17894):**
 
   ```lm2
-  net\lwip\autoip_set_struct(netif := input_netif; autoip := input_autoip)
+  net\lwip\autoip_set_struct(input_netif input_autoip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,10 +191,10 @@
 
 - [`net\autoip_start`](../../docs/core_catalog/bindings/net.lm2#L15729)
 
-  **Форма вызова:**
+  **Форма вызова [`autoip_start`](../../docs/core_catalog/bindings/net.lm2#L15729):**
 
   ```lm2
-  net\lwip\autoip_start(netif := input_netif)
+  net\lwip\autoip_start(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,10 +205,10 @@
 
 - [`net\autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L15734)
 
-  **Форма вызова:**
+  **Форма вызова [`autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L15734):**
 
   ```lm2
-  net\lwip\autoip_stop(netif := input_netif)
+  net\lwip\autoip_stop(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -221,10 +221,10 @@
 
   Удалите структуру dhcp6, ранее установленную в netif, с помощью dhcp6_set_struct().
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L15820):**
 
   ```lm2
-  net\lwip\dhcp6_cleanup(netif := input_netif)
+  net\lwip\dhcp6_cleanup(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -235,10 +235,10 @@
 
 - [`net\dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L15825)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L15825):**
 
   ```lm2
-  net\lwip\dhcp6_disable(netif := input_netif)
+  net\lwip\dhcp6_disable(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +249,10 @@
 
 - [`net\dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L15739)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L15739):**
 
   ```lm2
-  net\lwip\dhcp6_enable_stateful(netif := input_netif)
+  net\lwip\dhcp6_enable_stateful(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +263,10 @@
 
 - [`net\dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L15744)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L15744):**
 
   ```lm2
-  net\lwip\dhcp6_enable_stateless(netif := input_netif)
+  net\lwip\dhcp6_enable_stateless(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +279,10 @@
 
   Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP6_MAX_NTP_SERVERS.
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L19997):**
 
   ```lm2
-  net\lwip\dhcp6_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_server_addrs := input_ntp_server_addrs)
+  net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,10 +293,10 @@
 
 - [`net\dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L18035)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L18035):**
 
   ```lm2
-  net\lwip\dhcp6_set_struct(netif := input_netif; dhcp6 := input_dhcp6)
+  net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -309,7 +309,7 @@
 
   Обработка timeout DHCPv6 (эта function должна вызываться каждые 500 мс, см. `DHCP6_TIMER_MSECS`).
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20727):**
 
   ```lm2
   net\lwip\dhcp6_tmr()
@@ -325,10 +325,10 @@
 
   Удалите структуру dhcp, ранее установленную в netif, с помощью dhcp_set_struct().
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L15831):**
 
   ```lm2
-  net\lwip\dhcp_cleanup(netif := input_netif)
+  net\lwip\dhcp_cleanup(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -341,7 +341,7 @@
 
   звонить каждую минуту
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L20733):**
 
   ```lm2
   net\lwip\dhcp_coarse_tmr()
@@ -357,7 +357,7 @@
 
   звонить каждые полсекунды
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L20739):**
 
   ```lm2
   net\lwip\dhcp_fine_tmr()
@@ -371,10 +371,10 @@
 
 - [`net\dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L15836)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L15836):**
 
   ```lm2
-  net\lwip\dhcp_inform(netif := input_netif)
+  net\lwip\dhcp_inform(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,10 +387,10 @@
 
   Обработайте возможные изменения в конфигурации сети.
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L15842):**
 
   ```lm2
-  net\lwip\dhcp_network_changed_link_up(netif := input_netif)
+  net\lwip\dhcp_network_changed_link_up(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,10 +401,10 @@
 
 - [`net\dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L15749)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L15749):**
 
   ```lm2
-  net\lwip\dhcp_release(netif := input_netif)
+  net\lwip\dhcp_release(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -415,10 +415,10 @@
 
 - [`net\dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L15847)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L15847):**
 
   ```lm2
-  net\lwip\dhcp_release_and_stop(netif := input_netif)
+  net\lwip\dhcp_release_and_stop(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,10 +429,10 @@
 
 - [`net\dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L15754)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L15754):**
 
   ```lm2
-  net\lwip\dhcp_renew(netif := input_netif)
+  net\lwip\dhcp_renew(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -445,10 +445,10 @@
 
   Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP_MAX_NTP_SERVERS.
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L19984):**
 
   ```lm2
-  net\lwip\dhcp_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_server_addrs := input_ntp_server_addrs)
+  net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -459,10 +459,10 @@
 
 - [`net\dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17858)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L17858):**
 
   ```lm2
-  net\lwip\dhcp_set_struct(netif := input_netif; dhcp := input_dhcp)
+  net\lwip\dhcp_set_struct(input_netif input_dhcp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -477,10 +477,10 @@
   - ERR_OK - Нет ошибки
   - ERR_MEM - Недостаточно memory
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L15760):**
 
   ```lm2
-  net\lwip\dhcp_start(netif := input_netif)
+  net\lwip\dhcp_start(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -491,15 +491,15 @@
 
 - [`net\dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L15852)
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L15852):**
 
   ```lm2
-  net\lwip\dhcp_stop(netif := input_netif)
+  net\lwip\dhcp_stop(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L129)
+  Источник: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L129) · [dhcp.c:1413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/dhcp.c#L1413)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bcf8de7c1f1bd33e).
 
@@ -518,10 +518,10 @@
 
   Обрабатывает каждый входящий packet ARP, вызываемый etharp_input().
 
-  **Форма вызова:**
+  **Форма вызова [`acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L18047):**
 
   ```lm2
-  net\lwip\acd_arp_reply(netif := input_netif; hdr := input_hdr)
+  net\lwip\acd_arp_reply(input_netif input_hdr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,10 +534,10 @@
 
   Эта function вызывается из модуля nd6 при получении сообщения RA. Она запускает запросы DHCPv6 (если включено).
 
-  **Форма вызова:**
+  **Форма вызова [`dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L18224):**
 
   ```lm2
-  net\lwip\dhcp6_nd6_ra_trigger(netif := input_netif; managed_addr_config := input_managed_addr_config; other_config := input_other_config)
+  net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,10 +552,10 @@
 
   **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L17986):**
 
   ```lm2
-  net\lwip\etharp_acd_announce(netif := input_netif; ipaddr := input_ipaddr)
+  net\lwip\etharp_acd_announce(input_netif input_ipaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -570,10 +570,10 @@
 
   **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L17995):**
 
   ```lm2
-  net\lwip\etharp_acd_probe(netif := input_netif; ipaddr := input_ipaddr)
+  net\lwip\etharp_acd_probe(input_netif input_ipaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,10 +588,10 @@
 
   **Результат:** См. return value etharp_add_static_entry.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L16723):**
 
   ```lm2
-  net\lwip\etharp_add_static_entry(ipaddr := input_ipaddr; ethaddr := input_ethaddr)
+  net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,10 +604,10 @@
 
   Для сетевых интерфейсов Ethernet мы можем захотеть отправить "gratuitous ARP"; это packet ARP, отправленный узлом для того, чтобы заставить другие узлы спонтанно обновить запись в своем cache ARP. Из RFC 3220 "IP Mobility Support for IPv4"  раздела 4.6.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L15860):**
 
   ```lm2
-  net\lwip\etharp_cleanup_netif(netif := input_netif)
+  net\lwip\etharp_cleanup_netif(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,10 +622,10 @@
 
   **Результат:** 1 для действительного index, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L20600):**
 
   ```lm2
-  net\lwip\etharp_get_entry(i := input_i; ipaddr := input_ipaddr; netif := input_netif; eth_ret := input_eth_ret)
+  net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,10 +638,10 @@
 
   Отвечает на запросы ARP к нам. После того как ARP ответит нам, добавьте запись в cache для отправки packet IP, находящихся в очереди. Обновляет cache с помощью отслеживаемых пар адресов.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_input`](../../docs/core_catalog/bindings/net.lm2#L18808):**
 
   ```lm2
-  net\lwip\etharp_input(p := input_p; netif := input_netif)
+  net\lwip\etharp_input(input_p input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -656,10 +656,10 @@
 
   **Результат:** - ERR_RTE Нет маршрута к месту назначения (нет шлюза к внешним сетям) или type возвращаемого значения etharp_query() или ethernet_output().
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_output`](../../docs/core_catalog/bindings/net.lm2#L17681):**
 
   ```lm2
-  net\lwip\etharp_output(netif := input_netif; q := input_q; ipaddr := input_ipaddr)
+  net\lwip\etharp_output(input_netif input_q input_ipaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,10 +678,10 @@
   - ERR_RTE Нет маршрута до пункта назначения (нет шлюза во внешние сети).
   - ERR_ARG Указан неодноадресный адрес, он не появится в cache ARP.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_query`](../../docs/core_catalog/bindings/net.lm2#L17742):**
 
   ```lm2
-  net\lwip\etharp_query(netif := input_netif; ipaddr := input_ipaddr; q := input_q)
+  net\lwip\etharp_query(input_netif input_ipaddr input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,10 +696,10 @@
 
   **Результат:** ERR_OK: запись удалена ERR_MEM: запись не найдена ERR_ARG: запись была не статической, а динамической
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L15386):**
 
   ```lm2
-  net\lwip\etharp_remove_static_entry(ipaddr := input_ipaddr)
+  net\lwip\etharp_remove_static_entry(input_ipaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -714,10 +714,10 @@
 
   **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_request`](../../docs/core_catalog/bindings/net.lm2#L18004):**
 
   ```lm2
-  net\lwip\etharp_request(netif := input_netif; ipaddr := input_ipaddr)
+  net\lwip\etharp_request(input_netif input_ipaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,7 +730,7 @@
 
   Очищает просроченные записи в таблице ARP.
 
-  **Форма вызова:**
+  **Форма вызова [`etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L20758):**
 
   ```lm2
   net\lwip\etharp_tmr()
@@ -746,10 +746,10 @@
 
   ARP (для atTable и ipNetToMediaTable)
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18252):**
 
   ```lm2
-  net\lwip\mib2_add_arp_entry(ni := input_ni; ip := input_ip)
+  net\lwip\mib2_add_arp_entry(input_ni input_ip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,10 +760,10 @@
 
 - [`net\mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18258)
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L18258):**
 
   ```lm2
-  net\lwip\mib2_remove_arp_entry(ni := input_ni; ip := input_ip)
+  net\lwip\mib2_remove_arp_entry(input_ni input_ip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,10 +776,10 @@
 
   Состояние записи локального адреса IPv6 скоро изменится. При необходимости присоединитесь к группе многоадресной рассылки запрошенного узла для данного адреса или покиньте ее.
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L18186):**
 
   ```lm2
-  net\lwip\nd6_adjust_mld_membership(netif := input_netif; addr_idx := input_addr_idx; new_state := input_new_state)
+  net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,10 +792,10 @@
 
   Удалите все префиксы, neighbor_cache и записи маршрутизатора указанного netif.
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L15878):**
 
   ```lm2
-  net\lwip\nd6_cleanup_netif(netif := input_netif)
+  net\lwip\nd6_cleanup_netif(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,7 +808,7 @@
 
   Очистите cache назначения.
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L20828):**
 
   ```lm2
   net\lwip\nd6_clear_destination_cache()
@@ -826,10 +826,10 @@
 
   **Результат:** netif, который будет использоваться для назначения, или NULL, если ничего не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L15423):**
 
   ```lm2
-  net\lwip\nd6_find_route(ip6addr := input_ip6addr)
+  net\lwip\nd6_find_route(input_ip6addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -844,10 +844,10 @@
 
   **Результат:** Путь MTU, если он известен, или MTU по умолчанию для netif.
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L16779):**
 
   ```lm2
-  net\lwip\nd6_get_destination_mtu(ip6addr := input_ip6addr; netif := input_netif)
+  net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -860,10 +860,10 @@
 
   Обработать входящее сообщение об обнаружении соседа
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_input`](../../docs/core_catalog/bindings/net.lm2#L18789):**
 
   ```lm2
-  net\lwip\nd6_input(p := input_p; inp := input_inp)
+  net\lwip\nd6_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,10 +876,10 @@
 
   Предоставьте процессу обнаружения соседей подсказку о том, что пункт назначения доступен. Вызывается tcp_receive при получении или отправке ACK (согласно RFC). Это полезно, чтобы избежать отправки сообщений NS каждые 30 секунд.
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L15434):**
 
   ```lm2
-  net\lwip\nd6_reachability_hint(ip6addr := input_ip6addr)
+  net\lwip\nd6_reachability_hint(input_ip6addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -892,10 +892,10 @@
 
   Netif был добавлен, настроен или повторно подключен (подключение)
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L15884):**
 
   ```lm2
-  net\lwip\nd6_restart_netif(netif := input_netif)
+  net\lwip\nd6_restart_netif(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,7 +908,7 @@
 
   Периодический таймер для function обнаружения соседей:
 
-  **Форма вызова:**
+  **Форма вызова [`nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20834):**
 
   ```lm2
   net\lwip\nd6_tmr()
@@ -922,10 +922,10 @@
 
 - [`net\netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L16749)
 
-  **Форма вызова:**
+  **Форма вызова [`netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L16749):**
 
   ```lm2
-  net\lwip\netifapi_arp_add(ipaddr := input_ipaddr; ethaddr := input_ethaddr; type := input_type)
+  net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -936,10 +936,10 @@
 
 - [`net\netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L16735)
 
-  **Форма вызова:**
+  **Форма вызова [`netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L16735):**
 
   ```lm2
-  net\lwip\netifapi_arp_remove(ipaddr := input_ipaddr; type := input_type)
+  net\lwip\netifapi_arp_remove(input_ipaddr input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -966,10 +966,10 @@
 
   **Результат:** - ERR_OK или return value `nd6_get_next_hop_addr_or_queue`.
 
-  **Форма вызова:**
+  **Форма вызова [`ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L17758):**
 
   ```lm2
-  net\lwip\ethip6_output(netif := input_netif; q := input_q; ip6addr := input_ip6addr)
+  net\lwip\ethip6_output(input_netif input_q input_ip6addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -984,10 +984,10 @@
 
   **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_route`](../../docs/core_catalog/bindings/net.lm2#L15356):**
 
   ```lm2
-  net\lwip\ip4_route(dest := input_dest)
+  net\lwip\ip4_route(input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1000,10 +1000,10 @@
 
   Маршрутизация IPv4 на основе источника должна быть полностью реализована в LWIP_HOOK_IP4_ROUTE_SRC(). Эта function предоставляет только parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L15399):**
 
   ```lm2
-  net\lwip\ip4_route_src(src := input_src; dest := input_dest)
+  net\lwip\ip4_route_src(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1014,10 +1014,10 @@
 
 - [`net\ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L15720)
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L15720):**
 
   ```lm2
-  net\lwip\ip4_set_default_multicast_netif(default_multicast_netif := input_default_multicast_netif)
+  net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,10 +1032,10 @@
 
   **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_route`](../../docs/core_catalog/bindings/net.lm2#L15450):**
 
   ```lm2
-  net\lwip\ip6_route(src := input_src; dest := input_dest)
+  net\lwip\ip6_route(input_src input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,10 +1048,10 @@
 
   IP
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L15931):**
 
   ```lm2
-  net\lwip\mib2_add_ip4(ni := input_ni)
+  net\lwip\mib2_add_ip4(input_ni)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,10 +1062,10 @@
 
 - [`net\mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20018)
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20018):**
 
   ```lm2
-  net\lwip\mib2_add_route_ip4(dflt := input_dflt; ni := input_ni)
+  net\lwip\mib2_add_route_ip4(input_dflt input_ni)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1078,10 +1078,10 @@
 
   сетевой интерфейс
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L15937):**
 
   ```lm2
-  net\lwip\mib2_netif_added(ni := input_ni)
+  net\lwip\mib2_netif_added(input_ni)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1092,10 +1092,10 @@
 
 - [`net\mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L15942)
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L15942):**
 
   ```lm2
-  net\lwip\mib2_netif_removed(ni := input_ni)
+  net\lwip\mib2_netif_removed(input_ni)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1106,10 +1106,10 @@
 
 - [`net\mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L15947)
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L15947):**
 
   ```lm2
-  net\lwip\mib2_remove_ip4(ni := input_ni)
+  net\lwip\mib2_remove_ip4(input_ni)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1120,10 +1120,10 @@
 
 - [`net\mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20024)
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L20024):**
 
   ```lm2
-  net\lwip\mib2_remove_route_ip4(dflt := input_dflt; ni := input_ni)
+  net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1136,10 +1136,10 @@
 
   UDP
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L16152):**
 
   ```lm2
-  net\lwip\mib2_udp_bind(pcb := input_pcb)
+  net\lwip\mib2_udp_bind(input_pcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1150,10 +1150,10 @@
 
 - [`net\mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L16157)
 
-  **Форма вызова:**
+  **Форма вызова [`mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L16157):**
 
   ```lm2
-  net\lwip\mib2_udp_unbind(pcb := input_pcb)
+  net\lwip\mib2_udp_unbind(input_pcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,10 +1164,10 @@
 
 - [`net\netif_add`](../../docs/core_catalog/bindings/net.lm2#L17664)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_add`](../../docs/core_catalog/bindings/net.lm2#L17664):**
 
   ```lm2
-  net\lwip\netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw; state := input_state; init := input_init; input := input_input)
+  net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1178,10 +1178,10 @@
 
 - [`net\netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20472)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20472):**
 
   ```lm2
-  net\lwip\netif_add_ext_callback(callback := input_callback; fn := input_fn)
+  net\lwip\netif_add_ext_callback(input_callback input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1192,7 +1192,7 @@
 
 - [`net\netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L20694)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L20694):**
 
   ```lm2
   net\lwip\netif_alloc_client_data_id()
@@ -1208,10 +1208,10 @@
 
   Возвращает сетевой интерфейс по его имени. Имя имеет вид "et0", где первые две буквы — это field "name" в structure netif, а цифра — в field num в той же structure.
 
-  **Форма вызова:**
+  **Форма вызова [`netif_find`](../../docs/core_catalog/bindings/net.lm2#L15310):**
 
   ```lm2
-  net\lwip\netif_find(name := input_name)
+  net\lwip\netif_find(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1222,10 +1222,10 @@
 
 - [`net\netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L16306)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L16306):**
 
   ```lm2
-  net\lwip\netif_get_by_index(idx := input_idx)
+  net\lwip\netif_get_by_index(input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1236,7 +1236,7 @@
 
 - [`net\netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L20630)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L20630):**
 
   ```lm2
   net\lwip\netif_get_loopif()
@@ -1250,10 +1250,10 @@
 
 - [`net\netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20048)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20048):**
 
   ```lm2
-  net\lwip\netif_index_to_name(idx := input_idx; name := input_name)
+  net\lwip\netif_index_to_name(input_idx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1264,7 +1264,7 @@
 
 - [`net\netif_init`](../../docs/core_catalog/bindings/net.lm2#L20849)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_init`](../../docs/core_catalog/bindings/net.lm2#L20849):**
 
   ```lm2
   net\lwip\netif_init()
@@ -1278,10 +1278,10 @@
 
 - [`net\netif_input`](../../docs/core_catalog/bindings/net.lm2#L18751)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_input`](../../docs/core_catalog/bindings/net.lm2#L18751):**
 
   ```lm2
-  net\lwip\netif_input(p := input_p; inp := input_inp)
+  net\lwip\netif_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1294,10 +1294,10 @@
 
   Вызвать расширенное событие состояния netif
 
-  **Форма вызова:**
+  **Форма вызова [`netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L18092):**
 
   ```lm2
-  net\lwip\netif_invoke_ext_callback(netif := input_netif; reason := input_reason; args := input_args)
+  net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1310,10 +1310,10 @@
 
   **Результат:** ERR_OK, если packet отправлен. ERR_MEM, если не удалось выделить pbuf, используемый для копирования packet.
 
-  **Форма вызова:**
+  **Форма вызова [`netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L18060):**
 
   ```lm2
-  net\lwip\netif_loop_output(netif := input_netif; p := input_p)
+  net\lwip\netif_loop_output(input_netif input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1324,10 +1324,10 @@
 
 - [`net\netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L15319)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L15319):**
 
   ```lm2
-  net\lwip\netif_name_to_index(name := input_name)
+  net\lwip\netif_name_to_index(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1340,10 +1340,10 @@
 
   Вызовите netif_poll() в основном цикле вашего приложения. Это сделано для предотвращения повторного входа в нереентерабельные function, такие как tcp_input(). packet, переданные в netif_loop_output(), помещаются в список, который передается в netif->input() с помощью netif_poll().
 
-  **Форма вызова:**
+  **Форма вызова [`netif_poll`](../../docs/core_catalog/bindings/net.lm2#L15892):**
 
   ```lm2
-  net\lwip\netif_poll(netif := input_netif)
+  net\lwip\netif_poll(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1356,7 +1356,7 @@
 
   Вызывает netif_poll() для каждого нетифа в netif_list.
 
-  **Форма вызова:**
+  **Форма вызова [`netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L20855):**
 
   ```lm2
   net\lwip\netif_poll_all()
@@ -1370,10 +1370,10 @@
 
 - [`net\netif_remove`](../../docs/core_catalog/bindings/net.lm2#L15897)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_remove`](../../docs/core_catalog/bindings/net.lm2#L15897):**
 
   ```lm2
-  net\lwip\netif_remove(netif := input_netif)
+  net\lwip\netif_remove(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1384,10 +1384,10 @@
 
 - [`net\netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20949)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20949):**
 
   ```lm2
-  net\lwip\netif_remove_ext_callback(callback := input_callback)
+  net\lwip\netif_remove_ext_callback(input_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1398,10 +1398,10 @@
 
 - [`net\netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L15902)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L15902):**
 
   ```lm2
-  net\lwip\netif_set_default(netif := input_netif)
+  net\lwip\netif_set_default(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1412,10 +1412,10 @@
 
 - [`net\netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L15907)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L15907):**
 
   ```lm2
-  net\lwip\netif_set_down(netif := input_netif)
+  net\lwip\netif_set_down(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1426,10 +1426,10 @@
 
 - [`net\netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L17972)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L17972):**
 
   ```lm2
-  net\lwip\netif_set_gw(netif := input_netif; gw := input_gw)
+  net\lwip\netif_set_gw(input_netif input_gw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1442,10 +1442,10 @@
 
   Спросить, активна ли ссылка
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L18104):**
 
   ```lm2
-  net\lwip\netif_set_link_callback(netif := input_netif; link_callback := input_link_callback)
+  net\lwip\netif_set_link_callback(input_netif input_link_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1456,10 +1456,10 @@
 
 - [`net\netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L15912)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L15912):**
 
   ```lm2
-  net\lwip\netif_set_link_down(netif := input_netif)
+  net\lwip\netif_set_link_down(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1470,10 +1470,10 @@
 
 - [`net\netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L15917)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L15917):**
 
   ```lm2
-  net\lwip\netif_set_link_up(netif := input_netif)
+  net\lwip\netif_set_link_up(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,10 +1484,10 @@
 
 - [`net\netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L18024)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L18024):**
 
   ```lm2
-  net\lwip\netif_set_netmask(netif := input_netif; netmask := input_netmask)
+  net\lwip\netif_set_netmask(input_netif input_netmask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1498,10 +1498,10 @@
 
 - [`net\netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L18114)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L18114):**
 
   ```lm2
-  net\lwip\netif_set_remove_callback(netif := input_netif; remove_callback := input_remove_callback)
+  net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1512,10 +1512,10 @@
 
 - [`net\netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L18124)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L18124):**
 
   ```lm2
-  net\lwip\netif_set_status_callback(netif := input_netif; status_callback := input_status_callback)
+  net\lwip\netif_set_status_callback(input_netif input_status_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1526,10 +1526,10 @@
 
 - [`net\netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L15922)
 
-  **Форма вызова:**
+  **Форма вызова [`netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L15922):**
 
   ```lm2
-  net\lwip\netif_set_up(netif := input_netif)
+  net\lwip\netif_set_up(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1540,10 +1540,10 @@
 
 - [`net\netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L17643)
 
-  **Форма вызова:**
+  **Форма вызова [`netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L17643):**
 
   ```lm2
-  net\lwip\netifapi_netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw; state := input_state; init := input_init; input := input_input)
+  net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1554,10 +1554,10 @@
 
 - [`net\netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L18138)
 
-  **Форма вызова:**
+  **Форма вызова [`netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L18138):**
 
   ```lm2
-  net\lwip\netifapi_netif_common(netif := input_netif; voidfunc := input_voidfunc; errtfunc := input_errtfunc)
+  net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,10 +1568,10 @@
 
 - [`net\netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20059)
 
-  **Форма вызова:**
+  **Форма вызова [`netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L20059):**
 
   ```lm2
-  net\lwip\netifapi_netif_index_to_name(index := input_index; name := input_name)
+  net\lwip\netifapi_netif_index_to_name(input_index input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1582,10 +1582,10 @@
 
 - [`net\netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L16708)
 
-  **Форма вызова:**
+  **Форма вызова [`netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L16708):**
 
   ```lm2
-  net\lwip\netifapi_netif_name_to_index(name := input_name; index := input_index)
+  net\lwip\netifapi_netif_name_to_index(input_name input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1596,10 +1596,10 @@
 
 - [`net\raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19196)
 
-  **Форма вызова:**
+  **Форма вызова [`raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19196):**
 
   ```lm2
-  net\lwip\raw_bind_netif(pcb := input_pcb; netif := input_netif)
+  net\lwip\raw_bind_netif(input_pcb input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1610,10 +1610,10 @@
 
 - [`net\tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19276)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19276):**
 
   ```lm2
-  net\lwip\tcp_bind_netif(pcb := input_pcb; netif := input_netif)
+  net\lwip\tcp_bind_netif(input_pcb input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1624,10 +1624,10 @@
 
 - [`net\udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19614)
 
-  **Форма вызова:**
+  **Форма вызова [`udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L19614):**
 
   ```lm2
-  net\lwip\udp_bind_netif(pcb := input_pcb; netif := input_netif)
+  net\lwip\udp_bind_netif(input_pcb input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1650,7 +1650,7 @@
 
   Прототипы
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_init`](../../docs/core_catalog/bindings/net.lm2#L20764):**
 
   ```lm2
   net\lwip\igmp_init()
@@ -1666,10 +1666,10 @@
 
   Вызывается из ip_input(), если получен новый packet IGMP.
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_input`](../../docs/core_catalog/bindings/net.lm2#L18272):**
 
   ```lm2
-  net\lwip\igmp_input(p := input_p; inp := input_inp; dest := input_dest)
+  net\lwip\igmp_input(input_p input_inp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1682,10 +1682,10 @@
 
   **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L15368):**
 
   ```lm2
-  net\lwip\igmp_joingroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
+  net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1698,10 +1698,10 @@
 
   **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17955):**
 
   ```lm2
-  net\lwip\igmp_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+  net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1714,10 +1714,10 @@
 
   **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L15375):**
 
   ```lm2
-  net\lwip\igmp_leavegroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
+  net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1730,10 +1730,10 @@
 
   **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17962):**
 
   ```lm2
-  net\lwip\igmp_leavegroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+  net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1748,10 +1748,10 @@
 
   **Результат:** структура igmp_group*, если группа найдена, NULL, если группа не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L17931):**
 
   ```lm2
-  net\lwip\igmp_lookfor_group(ifp := input_ifp; addr := input_addr)
+  net\lwip\igmp_lookfor_group(input_ifp input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1764,10 +1764,10 @@
 
   Сообщить о членстве в IGMP для этого интерфейса
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L15866):**
 
   ```lm2
-  net\lwip\igmp_report_groups(netif := input_netif)
+  net\lwip\igmp_report_groups(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1780,10 +1780,10 @@
 
   Запустить обработку IGMP на интерфейсе.
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_start`](../../docs/core_catalog/bindings/net.lm2#L15766):**
 
   ```lm2
-  net\lwip\igmp_start(netif := input_netif)
+  net\lwip\igmp_start(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1796,10 +1796,10 @@
 
   Остановить обработку IGMP на интерфейсе.
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L15772):**
 
   ```lm2
-  net\lwip\igmp_stop(netif := input_netif)
+  net\lwip\igmp_stop(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1812,7 +1812,7 @@
 
   function таймера igmp (как для NO_SYS=1 , так и для =0) должна вызываться каждые миллисекунды IGMP_TMR_INTERVAL (по умолчанию 100 мс).
 
-  **Форма вызова:**
+  **Форма вызова [`igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L20771):**
 
   ```lm2
   net\lwip\igmp_tmr()
@@ -1828,10 +1828,10 @@
 
   Обработать входное сообщение MLD. Вызывается icmp6_input.
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_input`](../../docs/core_catalog/bindings/net.lm2#L18782):**
 
   ```lm2
-  net\lwip\mld6_input(p := input_p; inp := input_inp)
+  net\lwip\mld6_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1844,10 +1844,10 @@
 
   **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L15463):**
 
   ```lm2
-  net\lwip\mld6_joingroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
+  net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1860,10 +1860,10 @@
 
   **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17826):**
 
   ```lm2
-  net\lwip\mld6_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+  net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1876,10 +1876,10 @@
 
   **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L15471):**
 
   ```lm2
-  net\lwip\mld6_leavegroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
+  net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1892,10 +1892,10 @@
 
   **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L17833):**
 
   ```lm2
-  net\lwip\mld6_leavegroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+  net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1910,10 +1910,10 @@
 
   **Результат:** структура mld_group*, если группа найдена, NULL, если группа не найдена.
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L17802):**
 
   ```lm2
-  net\lwip\mld6_lookfor_group(ifp := input_ifp; addr := input_addr)
+  net\lwip\mld6_lookfor_group(input_ifp input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1926,10 +1926,10 @@
 
   Сообщить о членстве в MLD для этого интерфейса
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L15872):**
 
   ```lm2
-  net\lwip\mld6_report_groups(netif := input_netif)
+  net\lwip\mld6_report_groups(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1942,10 +1942,10 @@
 
   Остановить обработку MLD на интерфейсе.
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L15778):**
 
   ```lm2
-  net\lwip\mld6_stop(netif := input_netif)
+  net\lwip\mld6_stop(input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1958,7 +1958,7 @@
 
   Периодический таймер для обработки MLD. Должен вызываться каждые MLD6_TMR_INTERVAL миллисекунды (100).
 
-  **Форма вызова:**
+  **Форма вызова [`mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L20822):**
 
   ```lm2
   net\lwip\mld6_tmr()
@@ -1972,10 +1972,10 @@
 
 - [`net\stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L19232)
 
-  **Форма вызова:**
+  **Форма вызова [`stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L19232):**
 
   ```lm2
-  net\lwip\stats_display_igmp(igmp := input_igmp; name := input_name)
+  net\lwip\stats_display_igmp(input_igmp input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

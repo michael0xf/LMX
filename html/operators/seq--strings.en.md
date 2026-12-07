@@ -33,10 +33,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   csview is a non-zero-terminated string view.
 
-  **Call shape:**
+  **Call shape [`csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L5528):**
 
   ```lm2
-  seq\stc\csview_advance(it := input_it; u8pos := input_u8pos)
+  seq\stc\csview_advance(input_it input_u8pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,10 +49,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   utf8 iterator
 
-  **Call shape:**
+  **Call shape [`csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L5113):**
 
   ```lm2
-  seq\stc\csview_begin(self := input_self)
+  seq\stc\csview_begin(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,10 +63,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6311)
 
-  **Call shape:**
+  **Call shape [`csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6311):**
 
   ```lm2
-  seq\stc\csview_clear(self := input_self)
+  seq\stc\csview_clear(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -79,10 +79,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   ---- Container helper functions ----
 
-  **Call shape:**
+  **Call shape [`csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L5156):**
 
   ```lm2
-  seq\stc\csview_cmp(x := input_x; y := input_y)
+  seq\stc\csview_cmp(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L5454)
 
-  **Call shape:**
+  **Call shape [`csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L5454):**
 
   ```lm2
-  seq\stc\csview_contains(sv := input_sv; str := input_str)
+  seq\stc\csview_contains(input_sv input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,10 +107,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_end`](../../docs/core_catalog/bindings/seq.lm2#L5118)
 
-  **Call shape:**
+  **Call shape [`csview_end`](../../docs/core_catalog/bindings/seq.lm2#L5118):**
 
   ```lm2
-  seq\stc\csview_end(self := input_self)
+  seq\stc\csview_end(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L5460)
 
-  **Call shape:**
+  **Call shape [`csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L5460):**
 
   ```lm2
-  seq\stc\csview_ends_with(sv := input_sv; str := input_str)
+  seq\stc\csview_ends_with(input_sv input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +135,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L5138)
 
-  **Call shape:**
+  **Call shape [`csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L5138):**
 
   ```lm2
-  seq\stc\csview_eq(x := input_x; y := input_y)
+  seq\stc\csview_eq(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L5466)
 
-  **Call shape:**
+  **Call shape [`csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L5466):**
 
   ```lm2
-  seq\stc\csview_equals(sv := input_sv; str := input_str)
+  seq\stc\csview_equals(input_sv input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L4949)
 
-  **Call shape:**
+  **Call shape [`csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L4949):**
 
   ```lm2
-  seq\stc\csview_equals_sv(sv1 := input_sv1; sv2 := input_sv2)
+  seq\stc\csview_equals_sv(input_sv1 input_sv2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,10 +177,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_find`](../../docs/core_catalog/bindings/seq.lm2#L5501)
 
-  **Call shape:**
+  **Call shape [`csview_find`](../../docs/core_catalog/bindings/seq.lm2#L5501):**
 
   ```lm2
-  seq\stc\csview_find(sv := input_sv; str := input_str)
+  seq\stc\csview_find(input_sv input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,10 +191,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L4967)
 
-  **Call shape:**
+  **Call shape [`csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L4967):**
 
   ```lm2
-  seq\stc\csview_find_sv(sv := input_sv; search := input_search)
+  seq\stc\csview_find_sv(input_sv input_search)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,10 +205,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5072)
 
-  **Call shape:**
+  **Call shape [`csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5072):**
 
   ```lm2
-  seq\stc\csview_from(str := input_str)
+  seq\stc\csview_from(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,10 +219,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L5162)
 
-  **Call shape:**
+  **Call shape [`csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L5162):**
 
   ```lm2
-  seq\stc\csview_icmp(x := input_x; y := input_y)
+  seq\stc\csview_icmp(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -233,10 +233,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L5472)
 
-  **Call shape:**
+  **Call shape [`csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L5472):**
 
   ```lm2
-  seq\stc\csview_iends_with(sv := input_sv; str := input_str)
+  seq\stc\csview_iends_with(input_sv input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,10 +247,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L5144)
 
-  **Call shape:**
+  **Call shape [`csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L5144):**
 
   ```lm2
-  seq\stc\csview_ieq(x := input_x; y := input_y)
+  seq\stc\csview_ieq(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -261,10 +261,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L5478)
 
-  **Call shape:**
+  **Call shape [`csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L5478):**
 
   ```lm2
-  seq\stc\csview_iequals(sv := input_sv; str := input_str)
+  seq\stc\csview_iequals(input_sv input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,10 +277,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   ---- case insensitive ----
 
-  **Call shape:**
+  **Call shape [`csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L4956):**
 
   ```lm2
-  seq\stc\csview_iequals_sv(sv1 := input_sv1; sv2 := input_sv2)
+  seq\stc\csview_iequals_sv(input_sv1 input_sv2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,10 +291,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L4976)
 
-  **Call shape:**
+  **Call shape [`csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L4976):**
 
   ```lm2
-  seq\stc\csview_is_empty(sv := input_sv)
+  seq\stc\csview_is_empty(input_sv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -305,10 +305,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L5484)
 
-  **Call shape:**
+  **Call shape [`csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L5484):**
 
   ```lm2
-  seq\stc\csview_istarts_with(sv := input_sv; str := input_str)
+  seq\stc\csview_istarts_with(input_sv input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -319,10 +319,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_next`](../../docs/core_catalog/bindings/seq.lm2#L6320)
 
-  **Call shape:**
+  **Call shape [`csview_next`](../../docs/core_catalog/bindings/seq.lm2#L6320):**
 
   ```lm2
-  seq\stc\csview_next(it := input_it)
+  seq\stc\csview_next(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,10 +333,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_size`](../../docs/core_catalog/bindings/seq.lm2#L4990)
 
-  **Call shape:**
+  **Call shape [`csview_size`](../../docs/core_catalog/bindings/seq.lm2#L4990):**
 
   ```lm2
-  seq\stc\csview_size(sv := input_sv)
+  seq\stc\csview_size(input_sv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,10 +347,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L5403)
 
-  **Call shape:**
+  **Call shape [`csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L5403):**
 
   ```lm2
-  seq\stc\csview_slice(sv := input_sv; p1 := input_p1; p2 := input_p2)
+  seq\stc\csview_slice(input_sv input_p1 input_p2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +361,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L5490)
 
-  **Call shape:**
+  **Call shape [`csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L5490):**
 
   ```lm2
-  seq\stc\csview_starts_with(sv := input_sv; str := input_str)
+  seq\stc\csview_starts_with(input_sv input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,10 +375,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L5416)
 
-  **Call shape:**
+  **Call shape [`csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L5416):**
 
   ```lm2
-  seq\stc\csview_subview(sv := input_sv; pos := input_pos; len := input_len)
+  seq\stc\csview_subview(input_sv input_pos input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +389,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L5429)
 
-  **Call shape:**
+  **Call shape [`csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L5429):**
 
   ```lm2
-  seq\stc\csview_subview_pro(sv := input_sv; pos := input_pos; n := input_n)
+  seq\stc\csview_subview_pro(input_sv input_pos input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,10 +403,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L5367)
 
-  **Call shape:**
+  **Call shape [`csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L5367):**
 
   ```lm2
-  seq\stc\csview_tail(sv := input_sv; len := input_len)
+  seq\stc\csview_tail(input_sv input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -417,10 +417,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_token`](../../docs/core_catalog/bindings/seq.lm2#L5515)
 
-  **Call shape:**
+  **Call shape [`csview_token`](../../docs/core_catalog/bindings/seq.lm2#L5515):**
 
   ```lm2
-  seq\stc\csview_token(sv := input_sv; sep := input_sep; pos := input_pos)
+  seq\stc\csview_token(input_sv input_sep input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,10 +431,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L4928)
 
-  **Call shape:**
+  **Call shape [`csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L4928):**
 
   ```lm2
-  seq\stc\csview_trim(sv := input_sv)
+  seq\stc\csview_trim(input_sv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,10 +445,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L4933)
 
-  **Call shape:**
+  **Call shape [`csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L4933):**
 
   ```lm2
-  seq\stc\csview_trim_end(sv := input_sv)
+  seq\stc\csview_trim_end(input_sv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -459,10 +459,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L4938)
 
-  **Call shape:**
+  **Call shape [`csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L4938):**
 
   ```lm2
-  seq\stc\csview_trim_start(sv := input_sv)
+  seq\stc\csview_trim_start(input_sv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +473,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L5389)
 
-  **Call shape:**
+  **Call shape [`csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L5389):**
 
   ```lm2
-  seq\stc\csview_u8_at(sv := input_sv; u8pos := input_u8pos)
+  seq\stc\csview_u8_at(input_sv input_u8pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -489,10 +489,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   utf8
 
-  **Call shape:**
+  **Call shape [`csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L5590):**
 
   ```lm2
-  seq\stc\csview_u8_from(str := input_str; u8pos := input_u8pos; u8len := input_u8len)
+  seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,10 +503,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L4995)
 
-  **Call shape:**
+  **Call shape [`csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L4995):**
 
   ```lm2
-  seq\stc\csview_u8_size(sv := input_sv)
+  seq\stc\csview_u8_size(input_sv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -517,10 +517,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L5442)
 
-  **Call shape:**
+  **Call shape [`csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L5442):**
 
   ```lm2
-  seq\stc\csview_u8_subview(sv := input_sv; u8pos := input_u8pos; u8len := input_u8len)
+  seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -531,10 +531,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L5378)
 
-  **Call shape:**
+  **Call shape [`csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L5378):**
 
   ```lm2
-  seq\stc\csview_u8_tail(sv := input_sv; u8len := input_u8len)
+  seq\stc\csview_u8_tail(input_sv input_u8len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -545,10 +545,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L4981)
 
-  **Call shape:**
+  **Call shape [`csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L4981):**
 
   ```lm2
-  seq\stc\csview_u8_valid(sv := input_sv)
+  seq\stc\csview_u8_valid(input_sv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,10 +559,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L5575)
 
-  **Call shape:**
+  **Call shape [`csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L5575):**
 
   ```lm2
-  seq\stc\csview_with_n(str := input_str; n := input_n)
+  seq\stc\csview_with_n(input_str input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -573,10 +573,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L5940)
 
-  **Call shape:**
+  **Call shape [`zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L5940):**
 
   ```lm2
-  seq\stc\zsview_advance(it := input_it; u8pos := input_u8pos)
+  seq\stc\zsview_advance(input_it input_u8pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +589,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   utf8 iterator
 
-  **Call shape:**
+  **Call shape [`zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L5173):**
 
   ```lm2
-  seq\stc\zsview_begin(self := input_self)
+  seq\stc\zsview_begin(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,10 +603,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6329)
 
-  **Call shape:**
+  **Call shape [`zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6329):**
 
   ```lm2
-  seq\stc\zsview_clear(self := input_self)
+  seq\stc\zsview_clear(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +617,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L5216)
 
-  **Call shape:**
+  **Call shape [`zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L5216):**
 
   ```lm2
-  seq\stc\zsview_cmp(x := input_x; y := input_y)
+  seq\stc\zsview_cmp(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,10 +631,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L5891)
 
-  **Call shape:**
+  **Call shape [`zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L5891):**
 
   ```lm2
-  seq\stc\zsview_contains(zs := input_zs; str := input_str)
+  seq\stc\zsview_contains(input_zs input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +645,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L5178)
 
-  **Call shape:**
+  **Call shape [`zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L5178):**
 
   ```lm2
-  seq\stc\zsview_end(self := input_self)
+  seq\stc\zsview_end(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,10 +659,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L5897)
 
-  **Call shape:**
+  **Call shape [`zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L5897):**
 
   ```lm2
-  seq\stc\zsview_ends_with(zs := input_zs; str := input_str)
+  seq\stc\zsview_ends_with(input_zs input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,10 +673,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L5199)
 
-  **Call shape:**
+  **Call shape [`zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L5199):**
 
   ```lm2
-  seq\stc\zsview_eq(x := input_x; y := input_y)
+  seq\stc\zsview_eq(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +687,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L5903)
 
-  **Call shape:**
+  **Call shape [`zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L5903):**
 
   ```lm2
-  seq\stc\zsview_equals(zs := input_zs; str := input_str)
+  seq\stc\zsview_equals(input_zs input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +701,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L5880)
 
-  **Call shape:**
+  **Call shape [`zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L5880):**
 
   ```lm2
-  seq\stc\zsview_find(zs := input_zs; search := input_search)
+  seq\stc\zsview_find(input_zs input_search)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,10 +717,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   zsview is a zero-terminated string view.
 
-  **Call shape:**
+  **Call shape [`zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5082):**
 
   ```lm2
-  seq\stc\zsview_from(str := input_str)
+  seq\stc\zsview_from(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,10 +731,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L5807)
 
-  **Call shape:**
+  **Call shape [`zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L5807):**
 
   ```lm2
-  seq\stc\zsview_from_pos(zs := input_zs; pos := input_pos)
+  seq\stc\zsview_from_pos(input_zs input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,10 +745,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L5222)
 
-  **Call shape:**
+  **Call shape [`zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L5222):**
 
   ```lm2
-  seq\stc\zsview_icmp(x := input_x; y := input_y)
+  seq\stc\zsview_icmp(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +759,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L5909)
 
-  **Call shape:**
+  **Call shape [`zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L5909):**
 
   ```lm2
-  seq\stc\zsview_iends_with(zs := input_zs; str := input_str)
+  seq\stc\zsview_iends_with(input_zs input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -773,10 +773,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L5205)
 
-  **Call shape:**
+  **Call shape [`zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L5205):**
 
   ```lm2
-  seq\stc\zsview_ieq(x := input_x; y := input_y)
+  seq\stc\zsview_ieq(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,10 +789,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   ---- case insensitive ----
 
-  **Call shape:**
+  **Call shape [`zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L5916):**
 
   ```lm2
-  seq\stc\zsview_iequals(zs := input_zs; str := input_str)
+  seq\stc\zsview_iequals(input_zs input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L5309)
 
-  **Call shape:**
+  **Call shape [`zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L5309):**
 
   ```lm2
-  seq\stc\zsview_is_empty(zs := input_zs)
+  seq\stc\zsview_is_empty(input_zs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,10 +817,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L5922)
 
-  **Call shape:**
+  **Call shape [`zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L5922):**
 
   ```lm2
-  seq\stc\zsview_istarts_with(zs := input_zs; str := input_str)
+  seq\stc\zsview_istarts_with(input_zs input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -831,10 +831,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L6338)
 
-  **Call shape:**
+  **Call shape [`zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L6338):**
 
   ```lm2
-  seq\stc\zsview_next(it := input_it)
+  seq\stc\zsview_next(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,10 +845,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L5332)
 
-  **Call shape:**
+  **Call shape [`zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L5332):**
 
   ```lm2
-  seq\stc\zsview_size(zs := input_zs)
+  seq\stc\zsview_size(input_zs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,10 +859,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L5928)
 
-  **Call shape:**
+  **Call shape [`zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L5928):**
 
   ```lm2
-  seq\stc\zsview_starts_with(zs := input_zs; str := input_str)
+  seq\stc\zsview_starts_with(input_zs input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -873,10 +873,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L5855)
 
-  **Call shape:**
+  **Call shape [`zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L5855):**
 
   ```lm2
-  seq\stc\zsview_subview(zs := input_zs; pos := input_pos; len := input_len)
+  seq\stc\zsview_subview(input_zs input_pos input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -887,10 +887,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L5323)
 
-  **Call shape:**
+  **Call shape [`zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L5323):**
 
   ```lm2
-  seq\stc\zsview_sv(zs := input_zs)
+  seq\stc\zsview_sv(input_zs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,10 +901,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L5796)
 
-  **Call shape:**
+  **Call shape [`zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L5796):**
 
   ```lm2
-  seq\stc\zsview_tail(zs := input_zs; len := input_len)
+  seq\stc\zsview_tail(input_zs input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,10 +915,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L5841)
 
-  **Call shape:**
+  **Call shape [`zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L5841):**
 
   ```lm2
-  seq\stc\zsview_u8_at(zs := input_zs; u8pos := input_u8pos)
+  seq\stc\zsview_u8_at(input_zs input_u8pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +931,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   utf8
 
-  **Call shape:**
+  **Call shape [`zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L5830):**
 
   ```lm2
-  seq\stc\zsview_u8_from_pos(zs := input_zs; u8pos := input_u8pos)
+  seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,10 +945,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L5337)
 
-  **Call shape:**
+  **Call shape [`zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L5337):**
 
   ```lm2
-  seq\stc\zsview_u8_size(zs := input_zs)
+  seq\stc\zsview_u8_size(input_zs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,10 +959,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L5868)
 
-  **Call shape:**
+  **Call shape [`zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L5868):**
 
   ```lm2
-  seq\stc\zsview_u8_subview(zs := input_zs; u8pos := input_u8pos; u8len := input_u8len)
+  seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +973,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L5818)
 
-  **Call shape:**
+  **Call shape [`zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L5818):**
 
   ```lm2
-  seq\stc\zsview_u8_tail(zs := input_zs; u8len := input_u8len)
+  seq\stc\zsview_u8_tail(input_zs input_u8len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -987,10 +987,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L5314)
 
-  **Call shape:**
+  **Call shape [`zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L5314):**
 
   ```lm2
-  seq\stc\zsview_u8_valid(zs := input_zs)
+  seq\stc\zsview_u8_valid(input_zs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1009,10 +1009,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   number of capture groups in a regex pattern, excluding the full match capture (0)
 
-  **Call shape:**
+  **Call shape [`cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L5102):**
 
   ```lm2
-  seq\stc\cregex_captures(re := input_re)
+  seq\stc\cregex_captures(input_re)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1023,10 +1023,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6153)
 
-  **Call shape:**
+  **Call shape [`cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6153):**
 
   ```lm2
-  seq\stc\cregex_compile(re := input_re; pattern := input_pattern)
+  seq\stc\cregex_compile(input_re input_pattern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,10 +1039,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   compile a regex from a pattern. return CREG_OK, or negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6168):**
 
   ```lm2
-  seq\stc\cregex_compile_pro(re := input_re; pattern := input_pattern; cflags := input_cflags)
+  seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1055,10 +1055,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   destroy regex
 
-  **Call shape:**
+  **Call shape [`cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L6302):**
 
   ```lm2
-  seq\stc\cregex_drop(re := input_re)
+  seq\stc\cregex_drop(input_re)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,10 +1069,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5063)
 
-  **Call shape:**
+  **Call shape [`cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5063):**
 
   ```lm2
-  seq\stc\cregex_from(pattern := input_pattern)
+  seq\stc\cregex_from(input_pattern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,10 +1083,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L5741)
 
-  **Call shape:**
+  **Call shape [`cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L5741):**
 
   ```lm2
-  seq\stc\cregex_is_match(re := input_re; input := input_input)
+  seq\stc\cregex_is_match(input_re input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1099,10 +1099,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   construct and return a regex from a pattern. return CREG_OK, or negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L5634):**
 
   ```lm2
-  seq\stc\cregex_make(pattern := input_pattern; cflags := input_cflags)
+  seq\stc\cregex_make(input_pattern input_cflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1113,10 +1113,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L5705)
 
-  **Call shape:**
+  **Call shape [`cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L5705):**
 
   ```lm2
-  seq\stc\cregex_match(re := input_re; input := input_input; match := input_match)
+  seq\stc\cregex_match(input_re input_input input_match)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1129,10 +1129,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   match + compile RE pattern
 
-  **Call shape:**
+  **Call shape [`cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L5621):**
 
   ```lm2
-  seq\stc\cregex_match_aio(pattern := input_pattern; input := input_input; match := input_match)
+  seq\stc\cregex_match_aio(input_pattern input_input input_match)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,10 +1143,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L5712)
 
-  **Call shape:**
+  **Call shape [`cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L5712):**
 
   ```lm2
-  seq\stc\cregex_match_next(re := input_re; input := input_input; match := input_match)
+  seq\stc\cregex_match_next(input_re input_input input_match)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1157,10 +1157,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L5648)
 
-  **Call shape:**
+  **Call shape [`cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L5648):**
 
   ```lm2
-  seq\stc\cregex_match_next_sv(re := input_re; input := input_input; match := input_match)
+  seq\stc\cregex_match_next_sv(input_re input_input input_match)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,10 +1173,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   return CREG_OK, CREG_NOMATCH or CREG_MATCHERROR.
 
-  **Call shape:**
+  **Call shape [`cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L5729):**
 
   ```lm2
-  seq\stc\cregex_match_pro(re := input_re; input := input_input; match := input_match; mflags := input_mflags)
+  seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,10 +1187,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L5655)
 
-  **Call shape:**
+  **Call shape [`cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L5655):**
 
   ```lm2
-  seq\stc\cregex_match_sv(re := input_re; input := input_input; match := input_match)
+  seq\stc\cregex_match_sv(input_re input_input input_match)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1203,10 +1203,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   replace const char* input with replace using regular expression pattern
 
-  **Call shape:**
+  **Call shape [`cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L5691):**
 
   ```lm2
-  seq\stc\cregex_replace(re := input_re; input := input_input; replace := input_replace)
+  seq\stc\cregex_replace(input_re input_input input_replace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1217,10 +1217,10 @@ A string view describes a range without copying, while a mutable string owns its
 
 - [`seq\cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5054)
 
-  **Call shape:**
+  **Call shape [`cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5054):**
 
   ```lm2
-  seq\stc\cregex_replace_aio(pattern := input_pattern; input := input_input; replace := input_replace)
+  seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1233,10 +1233,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   replace + compile RE pattern, and extra arguments
 
-  **Call shape:**
+  **Call shape [`cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L5563):**
 
   ```lm2
-  seq\stc\cregex_replace_aio_pro(pattern := input_pattern; input := input_input; replace := input_replace; count := input_count; transform := input_transform; crflags := input_crflags)
+  seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,10 +1249,10 @@ A string view describes a range without copying, while a mutable string owns its
 
   replace csview input with replace using regular expression pattern
 
-  **Call shape:**
+  **Call shape [`cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L5676):**
 
   ```lm2
-  seq\stc\cregex_replace_pro(re := input_re; input := input_input; replace := input_replace; count := input_count; transform := input_transform; rflags := input_rflags)
+  seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,7 +1274,7 @@ Examples:
         c.lmx_base_stc_readonly_cregex_ffa9f507e9: re
         return: int
         run:
-            return: seq\cregex_captures(re := re)
+            return: seq\cregex_captures(re)
 ```
 
 Native inputs of this example:
@@ -1307,10 +1307,10 @@ Test execution status: `NOT_RUN`.
   **Result:** the value of the property, or `default_value` if it is not set or
   not a string property.
 
-  **Call shape:**
+  **Call shape [`SDL_GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L4520):**
 
   ```lm2
-  seq\sdl\GetStringProperty(props := input_props; name := input_name; default_value := input_default_value)
+  seq\sdl\GetStringProperty(input_props input_name input_default_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1325,10 +1325,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** A string containing all of the data in the array.
 
-  **Call shape:**
+  **Call shape [`apr_array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L199):**
 
   ```lm2
-  seq\apr\array_pstrcat(p := input_p; arr := input_arr; sep := input_sep)
+  seq\apr\array_pstrcat(input_p input_arr input_sep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1339,10 +1339,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kgetline`](../../docs/core_catalog/bindings/seq.lm2#L3427)
 
-  **Call shape:**
+  **Call shape [`kgetline`](../../docs/core_catalog/bindings/seq.lm2#L3427):**
 
   ```lm2
-  seq\klib\kgetline(s := input_s; fgets := input_fgets; fp := input_fp)
+  seq\klib\kgetline(input_s input_fgets input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1353,10 +1353,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L2815)
 
-  **Call shape:**
+  **Call shape [`kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L2815):**
 
   ```lm2
-  seq\klib\kmemmem(_str := input__str; n := input_n; _pat := input__pat; m := input_m; _prep := input__prep)
+  seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1367,10 +1367,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kputc`](../../docs/core_catalog/bindings/seq.lm2#L2988)
 
-  **Call shape:**
+  **Call shape [`kputc`](../../docs/core_catalog/bindings/seq.lm2#L2988):**
 
   ```lm2
-  seq\klib\kputc(c := input_c; s := input_s)
+  seq\klib\kputc(input_c input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1381,10 +1381,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kputc_`](../../docs/core_catalog/bindings/seq.lm2#L2994)
 
-  **Call shape:**
+  **Call shape [`kputc_`](../../docs/core_catalog/bindings/seq.lm2#L2994):**
 
   ```lm2
-  seq\klib\kputc_(c := input_c; s := input_s)
+  seq\klib\kputc_(input_c input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,10 +1395,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kputl`](../../docs/core_catalog/bindings/seq.lm2#L2880)
 
-  **Call shape:**
+  **Call shape [`kputl`](../../docs/core_catalog/bindings/seq.lm2#L2880):**
 
   ```lm2
-  seq\klib\kputl(c := input_c; s := input_s)
+  seq\klib\kputl(input_c input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,10 +1409,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kputs`](../../docs/core_catalog/bindings/seq.lm2#L2518)
 
-  **Call shape:**
+  **Call shape [`kputs`](../../docs/core_catalog/bindings/seq.lm2#L2518):**
 
   ```lm2
-  seq\klib\kputs(p := input_p; s := input_s)
+  seq\klib\kputs(input_p input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,10 +1423,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kputsn`](../../docs/core_catalog/bindings/seq.lm2#L2506)
 
-  **Call shape:**
+  **Call shape [`kputsn`](../../docs/core_catalog/bindings/seq.lm2#L2506):**
 
   ```lm2
-  seq\klib\kputsn(p := input_p; l := input_l; s := input_s)
+  seq\klib\kputsn(input_p input_l input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1437,10 +1437,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L2829)
 
-  **Call shape:**
+  **Call shape [`kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L2829):**
 
   ```lm2
-  seq\klib\kputsn_(p := input_p; l := input_l; s := input_s)
+  seq\klib\kputsn_(input_p input_l input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,10 +1451,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kputuw`](../../docs/core_catalog/bindings/seq.lm2#L3508)
 
-  **Call shape:**
+  **Call shape [`kputuw`](../../docs/core_catalog/bindings/seq.lm2#L3508):**
 
   ```lm2
-  seq\klib\kputuw(c := input_c; s := input_s)
+  seq\klib\kputuw(input_c input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1465,10 +1465,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kputw`](../../docs/core_catalog/bindings/seq.lm2#L3000)
 
-  **Call shape:**
+  **Call shape [`kputw`](../../docs/core_catalog/bindings/seq.lm2#L3000):**
 
   ```lm2
-  seq\klib\kputw(c := input_c; s := input_s)
+  seq\klib\kputw(input_c input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1479,10 +1479,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\ks_len`](../../docs/core_catalog/bindings/seq.lm2#L3793)
 
-  **Call shape:**
+  **Call shape [`ks_len`](../../docs/core_catalog/bindings/seq.lm2#L3793):**
 
   ```lm2
-  seq\klib\ks_len(s := input_s)
+  seq\klib\ks_len(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1495,10 +1495,10 @@ Test execution status: `NOT_RUN`.
 
   Give ownership of the underlying buffer away to something else (making that something else responsible for freeing it), leaving the kstring_t empty and ready to be used again, or ready to go out of scope without needing free(str.s) to prevent a memory leak.
 
-  **Call shape:**
+  **Call shape [`ks_release`](../../docs/core_catalog/bindings/seq.lm2#L3779):**
 
   ```lm2
-  seq\klib\ks_release(s := input_s)
+  seq\klib\ks_release(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1509,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L3439)
 
-  **Call shape:**
+  **Call shape [`ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L3439):**
 
   ```lm2
-  seq\klib\ks_resize(s := input_s; size := input_size)
+  seq\klib\ks_resize(input_s input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,10 +1523,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\ks_str`](../../docs/core_catalog/bindings/seq.lm2#L3784)
 
-  **Call shape:**
+  **Call shape [`ks_str`](../../docs/core_catalog/bindings/seq.lm2#L3784):**
 
   ```lm2
-  seq\klib\ks_str(s := input_s)
+  seq\klib\ks_str(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1539,10 +1539,10 @@ Test execution status: `NOT_RUN`.
 
   Returns 's' split by delimiter, with *n being the number of components; NULL on failue.
 
-  **Call shape:**
+  **Call shape [`ksplit`](../../docs/core_catalog/bindings/seq.lm2#L3413):**
 
   ```lm2
-  seq\klib\ksplit(s := input_s; delimiter := input_delimiter; n := input_n)
+  seq\klib\ksplit(input_s input_delimiter input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1555,10 +1555,10 @@ Test execution status: `NOT_RUN`.
 
   s MUST BE a null terminated string; l = strlen(s)
 
-  **Call shape:**
+  **Call shape [`ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3496):**
 
   ```lm2
-  seq\klib\ksplit_core(s := input_s; delimiter := input_delimiter; _max := input__max; _offsets := input__offsets)
+  seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1569,7 +1569,7 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\ksprintf`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_592a35fedc146d3e)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `ksprintf`:** variadic arguments require a finite typed specialization
 
   Source: [kstring.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L73)
 
@@ -1577,10 +1577,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L2492)
 
-  **Call shape:**
+  **Call shape [`kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L2492):**
 
   ```lm2
-  seq\klib\kstrnstr(str := input_str; pat := input_pat; n := input_n; _prep := input__prep)
+  seq\klib\kstrnstr(input_str input_pat input_n input__prep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1591,10 +1591,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L2476)
 
-  **Call shape:**
+  **Call shape [`kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L2476):**
 
   ```lm2
-  seq\klib\kstrstr(str := input_str; pat := input_pat; _prep := input__prep)
+  seq\klib\kstrstr(input_str input_pat input__prep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1607,10 +1607,10 @@ Test execution status: `NOT_RUN`.
 
   kstrtok() is similar to strtok_r() except that str is not modified and both str and sep can be NULL. For efficiency, it is actually recommended to set both to NULL in the subsequent calls if sep is not changed.
 
-  **Call shape:**
+  **Call shape [`kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L2462):**
 
   ```lm2
-  seq\klib\kstrtok(str := input_str; sep := input_sep; aux := input_aux)
+  seq\klib\kstrtok(input_str input_sep input_aux)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1621,10 +1621,10 @@ Test execution status: `NOT_RUN`.
 
 - [`seq\kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L3398)
 
-  **Call shape:**
+  **Call shape [`kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L3398):**
 
   ```lm2
-  seq\klib\kvsprintf(s := input_s; fmt := input_fmt; ap := input_ap)
+  seq\klib\kvsprintf(input_s input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,10 +1637,10 @@ Test execution status: `NOT_RUN`.
 
   LMX adapter, MIT. Private ISO C99 replacement for the POSIX strdup calls. Upstream source is included by the wrapper only after standard headers.
 
-  **Call shape:**
+  **Call shape [`lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2186):**
 
   ```lm2
-  seq\klib\lmx_klib_strdup(s := input_s)
+  seq\klib\lmx_klib_strdup(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1655,10 +1655,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** >= 0 if succeed, < 0 if fail.
 
-  **Call shape:**
+  **Call shape [`ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4209):**
 
   ```lm2
-  seq\netcdf\ncproplistaddstring(plist := input_plist; key := input_key; str := input_str)
+  seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

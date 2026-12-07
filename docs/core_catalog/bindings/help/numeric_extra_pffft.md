@@ -4,18 +4,20 @@ Pinned source version: `snapshot bffd965c3b07`. License: BSD-like NCAR/UCAR (3 c
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_8e7e537cd920f1cf"></a>
 ## `pffastconv_apply`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `PFFASTCONV_Setup *` | Parameter of the source C declaration. |
-| `input` | `const float *` | Parameter of the source C declaration. |
-| `inputLen` | `int` | Parameter of the source C declaration. |
-| `output` | `float *` | Parameter of the source C declaration. |
-| `applyFlush` | `int` | Parameter of the source C declaration. |
+| `s` | `@c.PFFASTCONV_Setup` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `inputLen` | `int` | — |
+| `output` | `@float` | — |
+| `applyFlush` | `int` | — |
 
 ```c
 PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * input , int inputLen , float * output , int applyFlush )
@@ -46,10 +48,10 @@ input[].
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffastconv_apply`](../math.lm2#L38124):**
 
 ```lm2
-math\transform\pffft\pffastconv_apply(s := input_s; input := input_input; inputLen := input_inputLen; output := input_output; applyFlush := input_applyFlush)
+math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,9 +64,9 @@ Source: [pffastconv.h:149](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PFFASTCONV_Setup *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PFFASTCONV_Setup` | — |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
@@ -72,10 +74,10 @@ PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffastconv_destroy_setup`](../math.lm2#L38171):**
 
 ```lm2
-math\transform\pffft\pffastconv_destroy_setup(arg1 := input_arg1)
+math\transform\pffft\pffastconv_destroy_setup(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,9 +92,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@` | — |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_free ( void * )
@@ -100,10 +102,10 @@ PFFASTCONV_EXPORT void pffastconv_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffastconv_free`](../math.lm2#L38152):**
 
 ```lm2
-math\transform\pffft\pffastconv_free(arg1 := input_arg1)
+math\transform\pffft\pffastconv_free(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,9 +120,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nb_bytes` | `size_t` | Parameter of the source C declaration. |
+| `nb_bytes` | `size_t` | — |
 
 ```c
 PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
@@ -130,10 +132,10 @@ detect compiler flavour
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`pffastconv_malloc`](../math.lm2#L38200):**
 
 ```lm2
-math\transform\pffft\pffastconv_malloc(nb_bytes := input_nb_bytes)
+math\transform\pffft\pffastconv_malloc(input_nb_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,12 +148,12 @@ Source: [pffastconv.c:18](https://github.com/marton78/pffft/blob/bffd965c3b07acf
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filterCoeffs` | `const float *` | Parameter of the source C declaration. |
-| `filterLen` | `int` | Parameter of the source C declaration. |
-| `blockLen` | `int *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `filterCoeffs` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `filterLen` | `int` | — |
+| `blockLen` | `@int` | — |
+| `flags` | `int` | — |
 
 ```c
 PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filterCoeffs , int filterLen , int * blockLen , int flags )
@@ -166,10 +168,10 @@ or concurrent threads.
 
 **Native result:** `PFFASTCONV_Setup *`.
 
-**Call shape:**
+**Call shape [`pffastconv_new_setup`](../math.lm2#L38033):**
 
 ```lm2
-math\transform\pffft\pffastconv_new_setup(filterCoeffs := input_filterCoeffs; filterLen := input_filterLen; blockLen := input_blockLen; flags := input_flags)
+math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,7 +194,7 @@ return 4 or 1 wether support SSE/Altivec instructions was enabled when building 
 
 **Native result:** `int`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `pffastconv_simd_size`:** C99 f() does not establish the argument contract
 
 Source: [pffastconv.h:179](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L179) · [pffastconv.h:180](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L180)
 
@@ -202,9 +204,9 @@ Source: [pffastconv.h:179](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@` | — |
 
 ```c
 PFFFT_EXPORT void pffft_aligned_free ( void * )
@@ -212,10 +214,10 @@ PFFFT_EXPORT void pffft_aligned_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffft_aligned_free`](../math.lm2#L38157):**
 
 ```lm2
-math\transform\pffft\pffft_aligned_free(arg1 := input_arg1)
+math\transform\pffft\pffft_aligned_free(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -230,9 +232,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nb_bytes` | `size_t` | Parameter of the source C declaration. |
+| `nb_bytes` | `size_t` | — |
 
 ```c
 PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
@@ -242,10 +244,10 @@ the float buffers must have the correct alignment (16-byte boundary on intel and
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`pffft_aligned_malloc`](../math.lm2#L38207):**
 
 ```lm2
-math\transform\pffft\pffft_aligned_malloc(nb_bytes := input_nb_bytes)
+math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,9 +260,9 @@ Source: [pffft.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PFFFT_Setup *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PFFFT_Setup` | — |
 
 ```c
 PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
@@ -268,10 +270,10 @@ PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffft_destroy_setup`](../math.lm2#L38189):**
 
 ```lm2
-math\transform\pffft\pffft_destroy_setup(arg1 := input_arg1)
+math\transform\pffft\pffft_destroy_setup(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -286,9 +288,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
+| `N` | `int` | — |
 
 ```c
 PFFFT_EXPORT int pffft_is_power_of_two ( int N )
@@ -298,10 +300,10 @@ simple helper to determine if power of 2 - returns bool
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffft_is_power_of_two`](../math.lm2#L37679):**
 
 ```lm2
-math\transform\pffft\pffft_is_power_of_two(N := input_N)
+math\transform\pffft\pffft_is_power_of_two(input_N)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,10 +316,10 @@ Source: [pffft.h:299](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `cplx` | `pffft_transform_t` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `cplx` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
@@ -327,10 +329,10 @@ simple helper to determine size N is valid - factorizable to pffft_min_fft_size(
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffft_is_valid_size`](../math.lm2#L38047):**
 
 ```lm2
-math\transform\pffft\pffft_is_valid_size(N := input_N; cplx := input_cplx)
+math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,9 +345,9 @@ Source: [pffft.h:302](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `transform` | `pffft_transform_t` | Parameter of the source C declaration. |
+| `transform` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
@@ -355,10 +357,10 @@ simple helper to get minimum possible fft size
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffft_min_fft_size`](../math.lm2#L37662):**
 
 ```lm2
-math\transform\pffft\pffft_min_fft_size(transform := input_transform)
+math\transform\pffft\pffft_min_fft_size(input_transform)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,10 +373,10 @@ Source: [pffft.h:291](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `cplx` | `pffft_transform_t` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `cplx` | `c.pffft_transform_t` | — |
 | `higher` | `int` | bool-flag to find nearest higher value; else lower. |
 
 ```c
@@ -385,10 +387,10 @@ determine nearest valid transform size (by brute-force testing) - factorizable t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffft_nearest_transform_size`](../math.lm2#L38096):**
 
 ```lm2
-math\transform\pffft\pffft_nearest_transform_size(N := input_N; cplx := input_cplx; higher := input_higher)
+math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,10 +403,10 @@ Source: [pffft.h:308](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `transform` | `pffft_transform_t` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `transform` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform )
@@ -414,10 +416,10 @@ prepare for performing transforms of size N -- the returned PFFFT_Setup structur
 
 **Native result:** `PFFFT_Setup *`.
 
-**Call shape:**
+**Call shape [`pffft_new_setup`](../math.lm2#L38080):**
 
 ```lm2
-math\transform\pffft\pffft_new_setup(N := input_N; transform := input_transform)
+math\transform\pffft\pffft_new_setup(input_N input_transform)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,9 +432,9 @@ Source: [pffft.h:129](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
+| `N` | `int` | — |
 
 ```c
 PFFFT_EXPORT int pffft_next_power_of_two ( int N )
@@ -442,10 +444,10 @@ simple helper to determine next power of 2 - without inexact/rounding floating p
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffft_next_power_of_two`](../math.lm2#L37685):**
 
 ```lm2
-math\transform\pffft\pffft_next_power_of_two(N := input_N)
+math\transform\pffft\pffft_next_power_of_two(input_N)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -468,7 +470,7 @@ return string identifier of used architecture (SSE/NEON/Altivec/..)
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`pffft_simd_arch`](../math.lm2#L38134):**
 
 ```lm2
 math\transform\pffft\pffft_simd_arch()
@@ -494,7 +496,7 @@ return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when buil
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffft_simd_size`](../math.lm2#L38143):**
 
 ```lm2
 math\transform\pffft\pffft_simd_size()
@@ -510,13 +512,13 @@ Source: [pffft.h:282](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `input` | `const float *` | Parameter of the source C declaration. |
-| `output` | `float *` | Parameter of the source C declaration. |
-| `work` | `float *` | Parameter of the source C declaration. |
-| `direction` | `pffft_direction_t` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `output` | `@float` | — |
+| `work` | `@float` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -551,10 +553,10 @@ input and output may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffft_transform`](../math.lm2#L37877):**
 
 ```lm2
-math\transform\pffft\pffft_transform(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -567,13 +569,13 @@ Source: [pffft.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `input` | `const float *` | Parameter of the source C declaration. |
-| `output` | `float *` | Parameter of the source C declaration. |
-| `work` | `float *` | Parameter of the source C declaration. |
-| `direction` | `pffft_direction_t` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `output` | `@float` | — |
+| `work` | `@float` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -585,10 +587,10 @@ input and output may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffft_transform_ordered`](../math.lm2#L37888):**
 
 ```lm2
-math\transform\pffft\pffft_transform_ordered(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,12 +603,12 @@ Source: [pffft.h:171](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `in` | `const float *` | Parameter of the source C declaration. |
-| `out` | `float *` | Parameter of the source C declaration. |
-| `scaling` | `float` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `in` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `out` | `@float` | — |
+| `scaling` | `float` | — |
 
 ```c
 PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * in , float * out , float scaling )
@@ -632,10 +634,10 @@ PFFFT_REAL.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffft_zconvert_zp`](../math.lm2#L37977):**
 
 ```lm2
-math\transform\pffft\pffft_zconvert_zp(setup := input_setup; in := input_in; out := input_out; scaling := input_scaling)
+math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -648,12 +650,12 @@ Source: [pffft.h:236](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `dft_a` | `const float *` | Parameter of the source C declaration. |
-| `dft_b` | `const float *` | Parameter of the source C declaration. |
-| `dft_ab` | `float *` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab )
@@ -667,10 +669,10 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffft_zconvolve`](../math.lm2#L37996):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab)
+math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -683,13 +685,13 @@ Source: [pffft.h:222](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `dft_a` | `const float *` | Parameter of the source C declaration. |
-| `dft_b` | `const float *` | Parameter of the source C declaration. |
-| `dft_ab` | `float *` | Parameter of the source C declaration. |
-| `scaling` | `float` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
+| `scaling` | `float` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -703,10 +705,10 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffft_zconvolve_accumulate`](../math.lm2#L37944):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_accumulate(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,13 +721,13 @@ Source: [pffft.h:194](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `dft_a` | `const float *` | Parameter of the source C declaration. |
-| `dft_b` | `const float *` | Parameter of the source C declaration. |
-| `dft_ab` | `float *` | Parameter of the source C declaration. |
-| `scaling` | `float` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
+| `scaling` | `float` | — |
 
 ```c
 PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -737,10 +739,10 @@ deprecated synonym for pffft_zconvolve_scale() -- kept for ABI compatibility
 
 **Native result:** `void PFFFT_DEPRECATED`.
 
-**Call shape:**
+**Call shape [`pffft_zconvolve_no_accu`](../math.lm2#L37924):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_no_accu(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -753,13 +755,13 @@ Source: [pffft.c:139](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `dft_a` | `const float *` | Parameter of the source C declaration. |
-| `dft_b` | `const float *` | Parameter of the source C declaration. |
-| `dft_ab` | `float *` | Parameter of the source C declaration. |
-| `scaling` | `float` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
+| `scaling` | `float` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -773,10 +775,10 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffft_zconvolve_scale`](../math.lm2#L37957):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_scale(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,12 +791,12 @@ Source: [pffft.h:208](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `dft_x` | `const float *` | Parameter of the source C declaration. |
-| `dft_hzp` | `const float *` | Parameter of the source C declaration. |
-| `dft_ab` | `float *` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_x` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_hzp` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
 
 ```c
 PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * dft_x , const float * dft_hzp , float * dft_ab )
@@ -807,10 +809,10 @@ PFFFT_REAL.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffft_zconvolve_zp`](../math.lm2#L38015):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_zp(setup := input_setup; dft_x := input_dft_x; dft_hzp := input_dft_hzp; dft_ab := input_dft_ab)
+math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -823,12 +825,12 @@ Source: [pffft.h:263](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Parameter of the source C declaration. |
-| `input` | `const float *` | Parameter of the source C declaration. |
-| `output` | `float *` | Parameter of the source C declaration. |
-| `direction` | `pffft_direction_t` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `output` | `@float` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )
@@ -845,10 +847,10 @@ input and output should not alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffft_zreorder`](../math.lm2#L37905):**
 
 ```lm2
-math\transform\pffft\pffft_zreorder(setup := input_setup; input := input_input; output := input_output; direction := input_direction)
+math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,9 +863,9 @@ Source: [pffft.h:180](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_aligned_free ( void * )
@@ -871,10 +873,10 @@ PFFFT_EXPORT void pffftd_aligned_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffftd_aligned_free`](../math.lm2#L38162):**
 
 ```lm2
-math\transform\pffft\pffftd_aligned_free(arg1 := input_arg1)
+math\transform\pffft\pffftd_aligned_free(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,9 +891,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nb_bytes` | `size_t` | Parameter of the source C declaration. |
+| `nb_bytes` | `size_t` | — |
 
 ```c
 PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
@@ -901,10 +903,10 @@ the double buffers must have the correct alignment (32-byte boundary on intel an
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`pffftd_aligned_malloc`](../math.lm2#L38214):**
 
 ```lm2
-math\transform\pffft\pffftd_aligned_malloc(nb_bytes := input_nb_bytes)
+math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,9 +919,9 @@ Source: [pffft_double.h:307](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PFFFTD_Setup *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PFFFTD_Setup` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
@@ -927,10 +929,10 @@ PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffftd_destroy_setup`](../math.lm2#L38180):**
 
 ```lm2
-math\transform\pffft\pffftd_destroy_setup(arg1 := input_arg1)
+math\transform\pffft\pffftd_destroy_setup(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,9 +947,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
+| `N` | `int` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
@@ -957,10 +959,10 @@ simple helper to determine if power of 2 - returns bool
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffftd_is_power_of_two`](../math.lm2#L37691):**
 
 ```lm2
-math\transform\pffft\pffftd_is_power_of_two(N := input_N)
+math\transform\pffft\pffftd_is_power_of_two(input_N)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +975,10 @@ Source: [pffft_double.h:303](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `cplx` | `pffft_transform_t` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `cplx` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
@@ -986,10 +988,10 @@ simple helper to determine size N is valid - factorizable to pffft_min_fft_size(
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffftd_is_valid_size`](../math.lm2#L38054):**
 
 ```lm2
-math\transform\pffft\pffftd_is_valid_size(N := input_N; cplx := input_cplx)
+math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,9 +1004,9 @@ Source: [pffft_double.h:283](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `transform` | `pffft_transform_t` | Parameter of the source C declaration. |
+| `transform` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
@@ -1014,10 +1016,10 @@ simple helper to get minimum possible fft size
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffftd_min_fft_size`](../math.lm2#L37668):**
 
 ```lm2
-math\transform\pffft\pffftd_min_fft_size(transform := input_transform)
+math\transform\pffft\pffftd_min_fft_size(input_transform)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,10 +1032,10 @@ Source: [pffft_double.h:280](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `cplx` | `pffft_transform_t` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `cplx` | `c.pffft_transform_t` | — |
 | `higher` | `int` | bool-flag to find nearest higher value; else lower. |
 
 ```c
@@ -1044,10 +1046,10 @@ determine nearest valid transform size (by brute-force testing) - factorizable t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffftd_nearest_transform_size`](../math.lm2#L38105):**
 
 ```lm2
-math\transform\pffft\pffftd_nearest_transform_size(N := input_N; cplx := input_cplx; higher := input_higher)
+math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1060,10 +1062,10 @@ Source: [pffft_double.h:288](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `transform` | `pffft_transform_t` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `transform` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transform )
@@ -1073,10 +1075,10 @@ prepare for performing transforms of size N -- the returned PFFFTD_Setup structu
 
 **Native result:** `PFFFTD_Setup *`.
 
-**Call shape:**
+**Call shape [`pffftd_new_setup`](../math.lm2#L38067):**
 
 ```lm2
-math\transform\pffft\pffftd_new_setup(N := input_N; transform := input_transform)
+math\transform\pffft\pffftd_new_setup(input_N input_transform)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,9 +1091,9 @@ Source: [pffft_double.h:134](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
+| `N` | `int` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
@@ -1101,10 +1103,10 @@ simple helper to determine next power of 2 - without inexact/rounding floating p
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffftd_next_power_of_two`](../math.lm2#L37697):**
 
 ```lm2
-math\transform\pffft\pffftd_next_power_of_two(N := input_N)
+math\transform\pffft\pffftd_next_power_of_two(input_N)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1127,7 +1129,7 @@ return string identifier of used architecture (AVX/..)
 
 **Native result:** `const char *`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `pffftd_simd_arch`:** C99 f() does not establish the argument contract
 
 Source: [pffft_double.h:277](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L277) · [pffft_double.h:278](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L278)
 
@@ -1147,7 +1149,7 @@ return 4 or 1 wether support AVX instructions was enabled when building pffft-do
 
 **Native result:** `int`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `pffftd_simd_size`:** C99 f() does not establish the argument contract
 
 Source: [pffft_double.h:274](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L274) · [pffft_double.h:275](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L275)
 
@@ -1157,13 +1159,13 @@ Source: [pffft_double.h:274](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `input` | `const double *` | Parameter of the source C declaration. |
-| `output` | `double *` | Parameter of the source C declaration. |
-| `work` | `double *` | Parameter of the source C declaration. |
-| `direction` | `pffft_direction_t` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `output` | `@double` | — |
+| `work` | `@double` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1185,10 +1187,10 @@ input and output may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffftd_transform`](../math.lm2#L37738):**
 
 ```lm2
-math\transform\pffft\pffftd_transform(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,13 +1203,13 @@ Source: [pffft_double.h:141](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `input` | `const double *` | Parameter of the source C declaration. |
-| `output` | `double *` | Parameter of the source C declaration. |
-| `work` | `double *` | Parameter of the source C declaration. |
-| `direction` | `pffft_direction_t` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `output` | `@double` | — |
+| `work` | `@double` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1219,10 +1221,10 @@ input and output may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffftd_transform_ordered`](../math.lm2#L37749):**
 
 ```lm2
-math\transform\pffft\pffftd_transform_ordered(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1235,12 +1237,12 @@ Source: [pffft_double.h:163](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `in` | `const double *` | Parameter of the source C declaration. |
-| `out` | `double *` | Parameter of the source C declaration. |
-| `scaling` | `double` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `in` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `out` | `@double` | — |
+| `scaling` | `double` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double * in , double * out , double scaling )
@@ -1266,10 +1268,10 @@ PFFFT_REAL.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffftd_zconvert_zp`](../math.lm2#L37717):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvert_zp(setup := input_setup; in := input_in; out := input_out; scaling := input_scaling)
+math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1282,12 +1284,12 @@ Source: [pffft_double.h:228](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `dft_a` | `const double *` | Parameter of the source C declaration. |
-| `dft_b` | `const double *` | Parameter of the source C declaration. |
-| `dft_ab` | `double *` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab )
@@ -1301,10 +1303,10 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffftd_zconvolve`](../math.lm2#L37768):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab)
+math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1317,13 +1319,13 @@ Source: [pffft_double.h:214](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `dft_a` | `const double *` | Parameter of the source C declaration. |
-| `dft_b` | `const double *` | Parameter of the source C declaration. |
-| `dft_ab` | `double *` | Parameter of the source C declaration. |
-| `scaling` | `double` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
+| `scaling` | `double` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1337,10 +1339,10 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffftd_zconvolve_accumulate`](../math.lm2#L37826):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_accumulate(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1353,13 +1355,13 @@ Source: [pffft_double.h:186](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `dft_a` | `const double *` | Parameter of the source C declaration. |
-| `dft_b` | `const double *` | Parameter of the source C declaration. |
-| `dft_ab` | `double *` | Parameter of the source C declaration. |
-| `scaling` | `double` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
+| `scaling` | `double` | — |
 
 ```c
 PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1371,10 +1373,10 @@ deprecated synonym for pffftd_zconvolve_scale() -- kept for ABI compatibility
 
 **Native result:** `void PFFFT_DEPRECATED`.
 
-**Call shape:**
+**Call shape [`pffftd_zconvolve_no_accu`](../math.lm2#L37806):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_no_accu(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1387,13 +1389,13 @@ Source: [pffft_double.c:150](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `dft_a` | `const double *` | Parameter of the source C declaration. |
-| `dft_b` | `const double *` | Parameter of the source C declaration. |
-| `dft_ab` | `double *` | Parameter of the source C declaration. |
-| `scaling` | `double` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
+| `scaling` | `double` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1407,10 +1409,10 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffftd_zconvolve_scale`](../math.lm2#L37839):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_scale(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,12 +1425,12 @@ Source: [pffft_double.h:200](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `dft_x` | `const double *` | Parameter of the source C declaration. |
-| `dft_hzp` | `const double *` | Parameter of the source C declaration. |
-| `dft_ab` | `double *` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_x` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_hzp` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double * dft_x , const double * dft_hzp , double * dft_ab )
@@ -1441,10 +1443,10 @@ PFFFT_REAL.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pffftd_zconvolve_zp`](../math.lm2#L37787):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_zp(setup := input_setup; dft_x := input_dft_x; dft_hzp := input_dft_hzp; dft_ab := input_dft_ab)
+math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1457,12 +1459,12 @@ Source: [pffft_double.h:255](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Parameter of the source C declaration. |
-| `input` | `const double *` | Parameter of the source C declaration. |
-| `output` | `double *` | Parameter of the source C declaration. |
-| `direction` | `pffft_direction_t` | Parameter of the source C declaration. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `output` | `@double` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )
@@ -1479,10 +1481,10 @@ input and output should not alias.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pffftd_zreorder`](../math.lm2#L37856):**
 
 ```lm2
-math\transform\pffft\pffftd_zreorder(setup := input_setup; input := input_input; output := input_output; direction := input_direction)
+math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -34,10 +34,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Returns MA_AT_END if no more pages available.
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44494):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_read_pcm_frames(pPagedAudioBuffer := input_pPagedAudioBuffer; pFramesOut := input_pFramesOut; frameCount := input_frameCount; pFramesRead := input_pFramesRead)
+  audio\miniaudio\ma_paged_audio_buffer_read_pcm_frames(input_pPagedAudioBuffer input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Always copies the data. Doesn't make sense to use this otherwise. Use ma_audio_buffer_uninit_and_free() to uninit.
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_alloc_and_init`](../../docs/core_catalog/bindings/audio.lm2#L38531):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_alloc_and_init(pConfig := input_pConfig; ppAudioBuffer := input_ppAudioBuffer)
+  audio\miniaudio\ma_audio_buffer_alloc_and_init(input_pConfig input_ppAudioBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_at_end`](../../docs/core_catalog/bindings/audio.lm2#L37167)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_at_end`](../../docs/core_catalog/bindings/audio.lm2#L37167):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_at_end(pAudioBuffer := input_pAudioBuffer)
+  audio\miniaudio\ma_audio_buffer_at_end(input_pAudioBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,10 +78,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41166)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41166):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_config_init(format := input_format; channels := input_channels; sizeInFrames := input_sizeInFrames; pData := input_pData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_audio_buffer_config_init(input_format input_channels input_sizeInFrames input_pData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,10 +92,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L38477)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L38477):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_get_available_frames(pAudioBuffer := input_pAudioBuffer; pAvailableFrames := input_pAvailableFrames)
+  audio\miniaudio\ma_audio_buffer_get_available_frames(input_pAudioBuffer input_pAvailableFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L38488)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L38488):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_get_cursor_in_pcm_frames(pAudioBuffer := input_pAudioBuffer; pCursor := input_pCursor)
+  audio\miniaudio\ma_audio_buffer_get_cursor_in_pcm_frames(input_pAudioBuffer input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -120,10 +120,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L38499)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L38499):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(pAudioBuffer := input_pAudioBuffer; pLength := input_pLength)
+  audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(input_pAudioBuffer input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,10 +134,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L38511)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L38511):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_init(pConfig := input_pConfig; pAudioBuffer := input_pAudioBuffer)
+  audio\miniaudio\ma_audio_buffer_init(input_pConfig input_pAudioBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +148,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L38517)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L38517):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_init_copy(pConfig := input_pConfig; pAudioBuffer := input_pAudioBuffer)
+  audio\miniaudio\ma_audio_buffer_init_copy(input_pConfig input_pAudioBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_map`](../../docs/core_catalog/bindings/audio.lm2#L42042)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_map`](../../docs/core_catalog/bindings/audio.lm2#L42042):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_map(pAudioBuffer := input_pAudioBuffer; ppFramesOut := input_ppFramesOut; pFrameCount := input_pFrameCount)
+  audio\miniaudio\ma_audio_buffer_map(input_pAudioBuffer input_ppFramesOut input_pFrameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_at_end`](../../docs/core_catalog/bindings/audio.lm2#L37177)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_at_end`](../../docs/core_catalog/bindings/audio.lm2#L37177):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_at_end(pAudioBufferRef := input_pAudioBufferRef)
+  audio\miniaudio\ma_audio_buffer_ref_at_end(input_pAudioBufferRef)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,10 +190,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L38543)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L38543):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_get_available_frames(pAudioBufferRef := input_pAudioBufferRef; pAvailableFrames := input_pAvailableFrames)
+  audio\miniaudio\ma_audio_buffer_ref_get_available_frames(input_pAudioBufferRef input_pAvailableFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -204,10 +204,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L38554)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L38554):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_get_cursor_in_pcm_frames(pAudioBufferRef := input_pAudioBufferRef; pCursor := input_pCursor)
+  audio\miniaudio\ma_audio_buffer_ref_get_cursor_in_pcm_frames(input_pAudioBufferRef input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L38565)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L38565):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_get_length_in_pcm_frames(pAudioBufferRef := input_pAudioBufferRef; pLength := input_pLength)
+  audio\miniaudio\ma_audio_buffer_ref_get_length_in_pcm_frames(input_pAudioBufferRef input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,10 +232,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_init`](../../docs/core_catalog/bindings/audio.lm2#L40736)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_init`](../../docs/core_catalog/bindings/audio.lm2#L40736):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_init(format := input_format; channels := input_channels; pData := input_pData; sizeInFrames := input_sizeInFrames; pAudioBufferRef := input_pAudioBufferRef)
+  audio\miniaudio\ma_audio_buffer_ref_init(input_format input_channels input_pData input_sizeInFrames input_pAudioBufferRef)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +246,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_map`](../../docs/core_catalog/bindings/audio.lm2#L42056)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_map`](../../docs/core_catalog/bindings/audio.lm2#L42056):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_map(pAudioBufferRef := input_pAudioBufferRef; ppFramesOut := input_ppFramesOut; pFrameCount := input_pFrameCount)
+  audio\miniaudio\ma_audio_buffer_ref_map(input_pAudioBufferRef input_ppFramesOut input_pFrameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -260,10 +260,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L42012)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L42012):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(pAudioBufferRef := input_pAudioBufferRef; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(input_pAudioBufferRef input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,10 +274,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_set_data`](../../docs/core_catalog/bindings/audio.lm2#L41988)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_set_data`](../../docs/core_catalog/bindings/audio.lm2#L41988):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_set_data(pAudioBufferRef := input_pAudioBufferRef; pData := input_pData; sizeInFrames := input_sizeInFrames)
+  audio\miniaudio\ma_audio_buffer_ref_set_data(input_pAudioBufferRef input_pData input_sizeInFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_ref_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47339)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47339):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_uninit(pAudioBufferRef := input_pAudioBufferRef)
+  audio\miniaudio\ma_audio_buffer_ref_uninit(input_pAudioBufferRef)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,10 +304,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Returns MA_AT_END if the end has been reached. This should be considered successful.
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_ref_unmap`](../../docs/core_catalog/bindings/audio.lm2#L42001):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_unmap(pAudioBufferRef := input_pAudioBufferRef; frameCount := input_frameCount)
+  audio\miniaudio\ma_audio_buffer_ref_unmap(input_pAudioBufferRef input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L41958)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L41958):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_seek_to_pcm_frame(pAudioBuffer := input_pAudioBuffer; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_audio_buffer_seek_to_pcm_frame(input_pAudioBuffer input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,10 +332,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47325)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47325):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_uninit(pAudioBuffer := input_pAudioBuffer)
+  audio\miniaudio\ma_audio_buffer_uninit(input_pAudioBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +346,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_audio_buffer_uninit_and_free`](../../docs/core_catalog/bindings/audio.lm2#L47330)
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_uninit_and_free`](../../docs/core_catalog/bindings/audio.lm2#L47330):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_uninit_and_free(pAudioBuffer := input_pAudioBuffer)
+  audio\miniaudio\ma_audio_buffer_uninit_and_free(input_pAudioBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,10 +362,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Returns MA_AT_END if the end has been reached. This should be considered successful.
 
-  **Call shape:**
+  **Call shape [`ma_audio_buffer_unmap`](../../docs/core_catalog/bindings/audio.lm2#L41947):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_unmap(pAudioBuffer := input_pAudioBuffer; frameCount := input_frameCount)
+  audio\miniaudio\ma_audio_buffer_unmap(input_pAudioBuffer input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -376,10 +376,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47816)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47816):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_config_init(pData := input_pData)
+  audio\miniaudio\ma_paged_audio_buffer_config_init(input_pData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,10 +390,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_allocate_and_append_page`](../../docs/core_catalog/bindings/audio.lm2#L44421)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_allocate_and_append_page`](../../docs/core_catalog/bindings/audio.lm2#L44421):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_allocate_and_append_page(pData := input_pData; pageSizeInFrames := input_pageSizeInFrames; pInitialData := input_pInitialData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_paged_audio_buffer_data_allocate_and_append_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -404,10 +404,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_allocate_page`](../../docs/core_catalog/bindings/audio.lm2#L44439)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_allocate_page`](../../docs/core_catalog/bindings/audio.lm2#L44439):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_allocate_page(pData := input_pData; pageSizeInFrames := input_pageSizeInFrames; pInitialData := input_pInitialData; pAllocationCallbacks := input_pAllocationCallbacks; ppPage := input_ppPage)
+  audio\miniaudio\ma_paged_audio_buffer_data_allocate_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks input_ppPage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +418,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_append_page`](../../docs/core_catalog/bindings/audio.lm2#L44465)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_append_page`](../../docs/core_catalog/bindings/audio.lm2#L44465):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_append_page(pData := input_pData; pPage := input_pPage)
+  audio\miniaudio\ma_paged_audio_buffer_data_append_page(input_pData input_pPage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -432,10 +432,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_free_page`](../../docs/core_catalog/bindings/audio.lm2#L44453)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_free_page`](../../docs/core_catalog/bindings/audio.lm2#L44453):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_free_page(pData := input_pData; pPage := input_pPage; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_paged_audio_buffer_data_free_page(input_pData input_pPage input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -446,10 +446,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_get_head`](../../docs/core_catalog/bindings/audio.lm2#L47825)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_get_head`](../../docs/core_catalog/bindings/audio.lm2#L47825):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_get_head(pData := input_pData)
+  audio\miniaudio\ma_paged_audio_buffer_data_get_head(input_pData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -460,10 +460,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44477)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44477):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_get_length_in_pcm_frames(pData := input_pData; pLength := input_pLength)
+  audio\miniaudio\ma_paged_audio_buffer_data_get_length_in_pcm_frames(input_pData input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,10 +474,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_get_tail`](../../docs/core_catalog/bindings/audio.lm2#L47830)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_get_tail`](../../docs/core_catalog/bindings/audio.lm2#L47830):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_get_tail(pData := input_pData)
+  audio\miniaudio\ma_paged_audio_buffer_data_get_tail(input_pData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,10 +488,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_init`](../../docs/core_catalog/bindings/audio.lm2#L41222)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_init`](../../docs/core_catalog/bindings/audio.lm2#L41222):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_init(format := input_format; channels := input_channels; pData := input_pData)
+  audio\miniaudio\ma_paged_audio_buffer_data_init(input_format input_channels input_pData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,10 +502,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_data_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44405)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_data_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44405):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_uninit(pData := input_pData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_paged_audio_buffer_data_uninit(input_pData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,10 +516,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44506)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44506):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_get_cursor_in_pcm_frames(pPagedAudioBuffer := input_pPagedAudioBuffer; pCursor := input_pCursor)
+  audio\miniaudio\ma_paged_audio_buffer_get_cursor_in_pcm_frames(input_pPagedAudioBuffer input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,10 +530,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44517)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44517):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_get_length_in_pcm_frames(pPagedAudioBuffer := input_pPagedAudioBuffer; pLength := input_pLength)
+  audio\miniaudio\ma_paged_audio_buffer_get_length_in_pcm_frames(input_pPagedAudioBuffer input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,10 +544,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L40056)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L40056):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_init(pConfig := input_pConfig; pPagedAudioBuffer := input_pPagedAudioBuffer)
+  audio\miniaudio\ma_paged_audio_buffer_init(input_pConfig input_pPagedAudioBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -558,10 +558,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44394)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44394):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_seek_to_pcm_frame(pPagedAudioBuffer := input_pPagedAudioBuffer; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_paged_audio_buffer_seek_to_pcm_frame(input_pPagedAudioBuffer input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -572,10 +572,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_paged_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47806)
 
-  **Call shape:**
+  **Call shape [`ma_paged_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47806):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_uninit(pPagedAudioBuffer := input_pPagedAudioBuffer)
+  audio\miniaudio\ma_paged_audio_buffer_uninit(input_pPagedAudioBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -591,10 +591,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\cs_free_audio_source`](../../docs/core_catalog/bindings/audio.lm2#L1148)
 
-  **Call shape:**
+  **Call shape [`cs_free_audio_source`](../../docs/core_catalog/bindings/audio.lm2#L1148):**
 
   ```lm2
-  audio\cute_sound\cs_free_audio_source(audio := input_audio)
+  audio\cute_sound\cs_free_audio_source(input_audio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,10 +616,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Calculates an appropriate buffer size from a descriptor, native sample rate and performance profile.
 
-  **Call shape:**
+  **Call shape [`ma_calculate_buffer_size_in_frames_from_descriptor`](../../docs/core_catalog/bindings/audio.lm2#L39064):**
 
   ```lm2
-  audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(pDescriptor := input_pDescriptor; nativeSampleRate := input_nativeSampleRate; performanceProfile := input_performanceProfile)
+  audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,10 +632,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Calculates a buffer size in frames from the specified number of milliseconds and sample rate.
 
-  **Call shape:**
+  **Call shape [`ma_calculate_buffer_size_in_frames_from_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L38282):**
 
   ```lm2
-  audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(bufferSizeInMilliseconds := input_bufferSizeInMilliseconds; sampleRate := input_sampleRate)
+  audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(input_bufferSizeInMilliseconds input_sampleRate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -648,10 +648,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Calculates a buffer size in milliseconds (rounded up) from the specified number of frames and sample rate.
 
-  **Call shape:**
+  **Call shape [`ma_calculate_buffer_size_in_milliseconds_from_frames`](../../docs/core_catalog/bindings/audio.lm2#L38270):**
 
   ```lm2
-  audio\miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(bufferSizeInFrames := input_bufferSizeInFrames; sampleRate := input_sampleRate)
+  audio\miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(input_bufferSizeInFrames input_sampleRate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,7 +673,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47188)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47188):**
 
   ```lm2
   audio\miniaudio\ma_data_source_config_init()
@@ -687,10 +687,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_current`](../../docs/core_catalog/bindings/audio.lm2#L37250)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_current`](../../docs/core_catalog/bindings/audio.lm2#L37250):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_current(pDataSource := input_pDataSource)
+  audio\miniaudio\ma_data_source_get_current(input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +701,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42542)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42542):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_cursor_in_pcm_frames(pDataSource := input_pDataSource; pCursor := input_pCursor)
+  audio\miniaudio\ma_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,10 +715,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L42566)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L42566):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_cursor_in_seconds(pDataSource := input_pDataSource; pCursor := input_pCursor)
+  audio\miniaudio\ma_data_source_get_cursor_in_seconds(input_pDataSource input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -729,10 +729,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L42530)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L42530):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_data_format(pDataSource := input_pDataSource; pFormat := input_pFormat; pChannels := input_pChannels; pSampleRate := input_pSampleRate; pChannelMap := input_pChannelMap; channelMapCap := input_channelMapCap)
+  audio\miniaudio\ma_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,10 +745,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Returns MA_NOT_IMPLEMENTED if the length is unknown or cannot be determined. Decoders can return this.
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42554):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_length_in_pcm_frames(pDataSource := input_pDataSource; pLength := input_pLength)
+  audio\miniaudio\ma_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +759,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L42577)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L42577):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_length_in_seconds(pDataSource := input_pDataSource; pLength := input_pLength)
+  audio\miniaudio\ma_data_source_get_length_in_seconds(input_pDataSource input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -773,10 +773,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L39011)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L39011):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_loop_point_in_pcm_frames(pDataSource := input_pDataSource; pLoopBegInFrames := input_pLoopBegInFrames; pLoopEndInFrames := input_pLoopEndInFrames)
+  audio\miniaudio\ma_data_source_get_loop_point_in_pcm_frames(input_pDataSource input_pLoopBegInFrames input_pLoopEndInFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,10 +787,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_next`](../../docs/core_catalog/bindings/audio.lm2#L37255)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_next`](../../docs/core_catalog/bindings/audio.lm2#L37255):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_next(pDataSource := input_pDataSource)
+  audio\miniaudio\ma_data_source_get_next(input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -801,10 +801,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L37241)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L37241):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_next_callback(pDataSource := input_pDataSource)
+  audio\miniaudio\ma_data_source_get_next_callback(input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -815,10 +815,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_get_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L39023)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_get_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L39023):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_range_in_pcm_frames(pDataSource := input_pDataSource; pRangeBegInFrames := input_pRangeBegInFrames; pRangeEndInFrames := input_pRangeEndInFrames)
+  audio\miniaudio\ma_data_source_get_range_in_pcm_frames(input_pDataSource input_pRangeBegInFrames input_pRangeEndInFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,10 +829,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L39035)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L39035):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_init(pConfig := input_pConfig; pDataSource := input_pDataSource)
+  audio\miniaudio\ma_data_source_init(input_pConfig input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -843,10 +843,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37232)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37232):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_is_looping(pDataSource := input_pDataSource)
+  audio\miniaudio\ma_data_source_is_looping(input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,6 +877,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_data_source_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47422):**
+
+  ```lm2
+  audio\miniaudio\ma_data_source_node_config_init(input_pDataSource)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10877) · [node_graph.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_75c57f33593d66df).
@@ -903,16 +911,24 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_data_source_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44079):**
+
+  ```lm2
+  audio\miniaudio\ma_data_source_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDataSourceNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10886) · [node_graph.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_95a4a5ad579f55ff).
 
 - [`audio\ma_data_source_node_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L47440)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_node_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L47440):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_node_is_looping(pDataSourceNode := input_pDataSourceNode)
+  audio\miniaudio\ma_data_source_node_is_looping(input_pDataSourceNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -923,10 +939,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_node_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L42493)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_node_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L42493):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_node_set_looping(pDataSourceNode := input_pDataSourceNode; isLooping := input_isLooping)
+  audio\miniaudio\ma_data_source_node_set_looping(input_pDataSourceNode input_isLooping)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,6 +973,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_data_source_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42481):**
+
+  ```lm2
+  audio\miniaudio\ma_data_source_node_uninit(input_pDataSourceNode input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10887) · [node_graph.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ca824ca2262fddea).
@@ -965,10 +989,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Can only seek forward. Equivalent to ma_data_source_read_pcm_frames(pDataSource, NULL, frameCount, &framesRead);
 
-  **Call shape:**
+  **Call shape [`ma_data_source_seek_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42442):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_seek_pcm_frames(pDataSource := input_pDataSource; frameCount := input_frameCount; pFramesSeeked := input_pFramesSeeked)
+  audio\miniaudio\ma_data_source_seek_pcm_frames(input_pDataSource input_frameCount input_pFramesSeeked)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,10 +1005,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Can only seek forward. Abstraction to ma_data_source_seek_pcm_frames()
 
-  **Call shape:**
+  **Call shape [`ma_data_source_seek_seconds`](../../docs/core_catalog/bindings/audio.lm2#L42470):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_seek_seconds(pDataSource := input_pDataSource; secondCount := input_secondCount; pSecondsSeeked := input_pSecondsSeeked)
+  audio\miniaudio\ma_data_source_seek_seconds(input_pDataSource input_secondCount input_pSecondsSeeked)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,10 +1019,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L42400)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L42400):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_seek_to_pcm_frame(pDataSource := input_pDataSource; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1011,10 +1035,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Abstraction to ma_data_source_seek_to_pcm_frame()
 
-  **Call shape:**
+  **Call shape [`ma_data_source_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L42455):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_seek_to_second(pDataSource := input_pDataSource; seekPointInSeconds := input_seekPointInSeconds)
+  audio\miniaudio\ma_data_source_seek_to_second(input_pDataSource input_seekPointInSeconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1025,10 +1049,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_set_current`](../../docs/core_catalog/bindings/audio.lm2#L47402)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_set_current`](../../docs/core_catalog/bindings/audio.lm2#L47402):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_current(pDataSource := input_pDataSource; pCurrentDataSource := input_pCurrentDataSource)
+  audio\miniaudio\ma_data_source_set_current(input_pDataSource input_pCurrentDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,10 +1063,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_set_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42414)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_set_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42414):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_loop_point_in_pcm_frames(pDataSource := input_pDataSource; loopBegInFrames := input_loopBegInFrames; loopEndInFrames := input_loopEndInFrames)
+  audio\miniaudio\ma_data_source_set_loop_point_in_pcm_frames(input_pDataSource input_loopBegInFrames input_loopEndInFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1077,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L42376)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L42376):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_looping(pDataSource := input_pDataSource; isLooping := input_isLooping)
+  audio\miniaudio\ma_data_source_set_looping(input_pDataSource input_isLooping)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,10 +1091,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_set_next`](../../docs/core_catalog/bindings/audio.lm2#L47413)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_set_next`](../../docs/core_catalog/bindings/audio.lm2#L47413):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_next(pDataSource := input_pDataSource; pNextDataSource := input_pNextDataSource)
+  audio\miniaudio\ma_data_source_set_next(input_pDataSource input_pNextDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1081,10 +1105,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_set_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L42388)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_set_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L42388):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_next_callback(pDataSource := input_pDataSource; onGetNext := input_onGetNext)
+  audio\miniaudio\ma_data_source_set_next_callback(input_pDataSource input_onGetNext)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1119,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_set_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42427)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_set_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42427):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_range_in_pcm_frames(pDataSource := input_pDataSource; rangeBegInFrames := input_rangeBegInFrames; rangeEndInFrames := input_rangeEndInFrames)
+  audio\miniaudio\ma_data_source_set_range_in_pcm_frames(input_pDataSource input_rangeBegInFrames input_rangeEndInFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1133,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47430)
 
-  **Call shape:**
+  **Call shape [`ma_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47430):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_uninit(pDataSource := input_pDataSource)
+  audio\miniaudio\ma_data_source_uninit(input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,10 +1160,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_duplex_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L40837)
 
-  **Call shape:**
+  **Call shape [`ma_duplex_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L40837):**
 
   ```lm2
-  audio\miniaudio\ma_duplex_rb_init(captureFormat := input_captureFormat; captureChannels := input_captureChannels; sampleRate := input_sampleRate; captureInternalSampleRate := input_captureInternalSampleRate; captureInternalPeriodSizeInFrames := input_captureInternalPeriodSizeInFrames; pAllocationCallbacks := input_pAllocationCallbacks; pRB := input_pRB)
+  audio\miniaudio\ma_duplex_rb_init(input_captureFormat input_captureChannels input_sampleRate input_captureInternalSampleRate input_captureInternalPeriodSizeInFrames input_pAllocationCallbacks input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1150,10 +1174,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_duplex_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47507)
 
-  **Call shape:**
+  **Call shape [`ma_duplex_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47507):**
 
   ```lm2
-  audio\miniaudio\ma_duplex_rb_uninit(pRB := input_pRB)
+  audio\miniaudio\ma_duplex_rb_uninit(input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1164,10 +1188,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_acquire_read`](../../docs/core_catalog/bindings/audio.lm2#L44772)
 
-  **Call shape:**
+  **Call shape [`ma_rb_acquire_read`](../../docs/core_catalog/bindings/audio.lm2#L44772):**
 
   ```lm2
-  audio\miniaudio\ma_rb_acquire_read(pRB := input_pRB; pSizeInBytes := input_pSizeInBytes; ppBufferOut := input_ppBufferOut)
+  audio\miniaudio\ma_rb_acquire_read(input_pRB input_pSizeInBytes input_ppBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1178,10 +1202,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_acquire_write`](../../docs/core_catalog/bindings/audio.lm2#L44779)
 
-  **Call shape:**
+  **Call shape [`ma_rb_acquire_write`](../../docs/core_catalog/bindings/audio.lm2#L44779):**
 
   ```lm2
-  audio\miniaudio\ma_rb_acquire_write(pRB := input_pRB; pSizeInBytes := input_pSizeInBytes; ppBufferOut := input_ppBufferOut)
+  audio\miniaudio\ma_rb_acquire_write(input_pRB input_pSizeInBytes input_ppBufferOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,10 +1216,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_available_read`](../../docs/core_catalog/bindings/audio.lm2#L47908)
 
-  **Call shape:**
+  **Call shape [`ma_rb_available_read`](../../docs/core_catalog/bindings/audio.lm2#L47908):**
 
   ```lm2
-  audio\miniaudio\ma_rb_available_read(pRB := input_pRB)
+  audio\miniaudio\ma_rb_available_read(input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1206,10 +1230,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_available_write`](../../docs/core_catalog/bindings/audio.lm2#L47913)
 
-  **Call shape:**
+  **Call shape [`ma_rb_available_write`](../../docs/core_catalog/bindings/audio.lm2#L47913):**
 
   ```lm2
-  audio\miniaudio\ma_rb_available_write(pRB := input_pRB)
+  audio\miniaudio\ma_rb_available_write(input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,10 +1244,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_commit_read`](../../docs/core_catalog/bindings/audio.lm2#L44808)
 
-  **Call shape:**
+  **Call shape [`ma_rb_commit_read`](../../docs/core_catalog/bindings/audio.lm2#L44808):**
 
   ```lm2
-  audio\miniaudio\ma_rb_commit_read(pRB := input_pRB; sizeInBytes := input_sizeInBytes)
+  audio\miniaudio\ma_rb_commit_read(input_pRB input_sizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1234,10 +1258,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_commit_write`](../../docs/core_catalog/bindings/audio.lm2#L44814)
 
-  **Call shape:**
+  **Call shape [`ma_rb_commit_write`](../../docs/core_catalog/bindings/audio.lm2#L44814):**
 
   ```lm2
-  audio\miniaudio\ma_rb_commit_write(pRB := input_pRB; sizeInBytes := input_sizeInBytes)
+  audio\miniaudio\ma_rb_commit_write(input_pRB input_sizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,10 +1272,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_get_subbuffer_offset`](../../docs/core_catalog/bindings/audio.lm2#L44825)
 
-  **Call shape:**
+  **Call shape [`ma_rb_get_subbuffer_offset`](../../docs/core_catalog/bindings/audio.lm2#L44825):**
 
   ```lm2
-  audio\miniaudio\ma_rb_get_subbuffer_offset(pRB := input_pRB; subbufferIndex := input_subbufferIndex)
+  audio\miniaudio\ma_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1262,10 +1286,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_get_subbuffer_ptr`](../../docs/core_catalog/bindings/audio.lm2#L44839)
 
-  **Call shape:**
+  **Call shape [`ma_rb_get_subbuffer_ptr`](../../docs/core_catalog/bindings/audio.lm2#L44839):**
 
   ```lm2
-  audio\miniaudio\ma_rb_get_subbuffer_ptr(pRB := input_pRB; subbufferIndex := input_subbufferIndex; pBuffer := input_pBuffer)
+  audio\miniaudio\ma_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1276,10 +1300,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_get_subbuffer_size`](../../docs/core_catalog/bindings/audio.lm2#L47922)
 
-  **Call shape:**
+  **Call shape [`ma_rb_get_subbuffer_size`](../../docs/core_catalog/bindings/audio.lm2#L47922):**
 
   ```lm2
-  audio\miniaudio\ma_rb_get_subbuffer_size(pRB := input_pRB)
+  audio\miniaudio\ma_rb_get_subbuffer_size(input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1290,10 +1314,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_get_subbuffer_stride`](../../docs/core_catalog/bindings/audio.lm2#L47927)
 
-  **Call shape:**
+  **Call shape [`ma_rb_get_subbuffer_stride`](../../docs/core_catalog/bindings/audio.lm2#L47927):**
 
   ```lm2
-  audio\miniaudio\ma_rb_get_subbuffer_stride(pRB := input_pRB)
+  audio\miniaudio\ma_rb_get_subbuffer_stride(input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,10 +1328,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L47118)
 
-  **Call shape:**
+  **Call shape [`ma_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L47118):**
 
   ```lm2
-  audio\miniaudio\ma_rb_init(bufferSizeInBytes := input_bufferSizeInBytes; pOptionalPreallocatedBuffer := input_pOptionalPreallocatedBuffer; pAllocationCallbacks := input_pAllocationCallbacks; pRB := input_pRB)
+  audio\miniaudio\ma_rb_init(input_bufferSizeInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1318,10 +1342,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47153)
 
-  **Call shape:**
+  **Call shape [`ma_rb_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47153):**
 
   ```lm2
-  audio\miniaudio\ma_rb_init_ex(subbufferSizeInBytes := input_subbufferSizeInBytes; subbufferCount := input_subbufferCount; subbufferStrideInBytes := input_subbufferStrideInBytes; pOptionalPreallocatedBuffer := input_pOptionalPreallocatedBuffer; pAllocationCallbacks := input_pAllocationCallbacks; pRB := input_pRB)
+  audio\miniaudio\ma_rb_init_ex(input_subbufferSizeInBytes input_subbufferCount input_subbufferStrideInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1358,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Returns the distance between the write pointer and the read pointer. Should never be negative for a correct program. Will return the number of bytes that can be read before the read pointer hits the write pointer.
 
-  **Call shape:**
+  **Call shape [`ma_rb_pointer_distance`](../../docs/core_catalog/bindings/audio.lm2#L47899):**
 
   ```lm2
-  audio\miniaudio\ma_rb_pointer_distance(pRB := input_pRB)
+  audio\miniaudio\ma_rb_pointer_distance(input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1348,10 +1372,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_reset`](../../docs/core_catalog/bindings/audio.lm2#L47935)
 
-  **Call shape:**
+  **Call shape [`ma_rb_reset`](../../docs/core_catalog/bindings/audio.lm2#L47935):**
 
   ```lm2
-  audio\miniaudio\ma_rb_reset(pRB := input_pRB)
+  audio\miniaudio\ma_rb_reset(input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1362,10 +1386,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_seek_read`](../../docs/core_catalog/bindings/audio.lm2#L44791)
 
-  **Call shape:**
+  **Call shape [`ma_rb_seek_read`](../../docs/core_catalog/bindings/audio.lm2#L44791):**
 
   ```lm2
-  audio\miniaudio\ma_rb_seek_read(pRB := input_pRB; offsetInBytes := input_offsetInBytes)
+  audio\miniaudio\ma_rb_seek_read(input_pRB input_offsetInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1376,10 +1400,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_seek_write`](../../docs/core_catalog/bindings/audio.lm2#L44797)
 
-  **Call shape:**
+  **Call shape [`ma_rb_seek_write`](../../docs/core_catalog/bindings/audio.lm2#L44797):**
 
   ```lm2
-  audio\miniaudio\ma_rb_seek_write(pRB := input_pRB; offsetInBytes := input_offsetInBytes)
+  audio\miniaudio\ma_rb_seek_write(input_pRB input_offsetInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1390,10 +1414,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47940)
 
-  **Call shape:**
+  **Call shape [`ma_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47940):**
 
   ```lm2
-  audio\miniaudio\ma_rb_uninit(pRB := input_pRB)
+  audio\miniaudio\ma_rb_uninit(input_pRB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1416,7 +1440,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47228)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47228):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_config_init()
@@ -1430,10 +1454,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L45317)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L45317):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_get_available_frames(pDataBuffer := input_pDataBuffer; pAvailableFrames := input_pAvailableFrames)
+  audio\miniaudio\ma_resource_manager_data_buffer_get_available_frames(input_pDataBuffer input_pAvailableFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1444,10 +1468,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45328)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45328):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames(pDataBuffer := input_pDataBuffer; pCursor := input_pCursor)
+  audio\miniaudio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames(input_pDataBuffer input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,10 +1482,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L45305)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L45305):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_get_data_format(pDataBuffer := input_pDataBuffer; pFormat := input_pFormat; pChannels := input_pChannels; pSampleRate := input_pSampleRate; pChannelMap := input_pChannelMap; channelMapCap := input_channelMapCap)
+  audio\miniaudio\ma_resource_manager_data_buffer_get_data_format(input_pDataBuffer input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1472,10 +1496,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45339)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45339):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(pDataBuffer := input_pDataBuffer; pLength := input_pLength)
+  audio\miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(input_pDataBuffer input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1486,10 +1510,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L44954)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L44954):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_init(pResourceManager := input_pResourceManager; pFilePath := input_pFilePath; flags := input_flags; pNotifications := input_pNotifications; pDataBuffer := input_pDataBuffer)
+  audio\miniaudio\ma_resource_manager_data_buffer_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1500,10 +1524,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L45101)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L45101):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_init_copy(pResourceManager := input_pResourceManager; pExistingDataBuffer := input_pExistingDataBuffer; pDataBuffer := input_pDataBuffer)
+  audio\miniaudio\ma_resource_manager_data_buffer_init_copy(input_pResourceManager input_pExistingDataBuffer input_pDataBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1516,10 +1540,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Data Buffers.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45073):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_init_ex(pResourceManager := input_pResourceManager; pConfig := input_pConfig; pDataBuffer := input_pDataBuffer)
+  audio\miniaudio\ma_resource_manager_data_buffer_init_ex(input_pResourceManager input_pConfig input_pDataBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1530,10 +1554,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_init_w`](../../docs/core_catalog/bindings/audio.lm2#L45156)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_init_w`](../../docs/core_catalog/bindings/audio.lm2#L45156):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_init_w(pResourceManager := input_pResourceManager; pFilePath := input_pFilePath; flags := input_flags; pNotifications := input_pNotifications; pDataBuffer := input_pDataBuffer)
+  audio\miniaudio\ma_resource_manager_data_buffer_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1544,10 +1568,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37629)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37629):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_is_looping(pDataBuffer := input_pDataBuffer)
+  audio\miniaudio\ma_resource_manager_data_buffer_is_looping(input_pDataBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1558,10 +1582,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_result`](../../docs/core_catalog/bindings/audio.lm2#L37638)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_result`](../../docs/core_catalog/bindings/audio.lm2#L37638):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_result(pDataBuffer := input_pDataBuffer)
+  audio\miniaudio\ma_resource_manager_data_buffer_result(input_pDataBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1572,10 +1596,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L45269)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L45269):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_seek_to_pcm_frame(pDataBuffer := input_pDataBuffer; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_resource_manager_data_buffer_seek_to_pcm_frame(input_pDataBuffer input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1586,10 +1610,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L45257)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L45257):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_set_looping(pDataBuffer := input_pDataBuffer; isLooping := input_isLooping)
+  audio\miniaudio\ma_resource_manager_data_buffer_set_looping(input_pDataBuffer input_isLooping)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1600,10 +1624,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47996)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47996):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_uninit(pDataBuffer := input_pDataBuffer)
+  audio\miniaudio\ma_resource_manager_data_buffer_uninit(input_pDataBuffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1614,7 +1638,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47236)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47236):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_data_source_config_init()
@@ -1628,10 +1652,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L45411)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L45411):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_get_available_frames(pDataSource := input_pDataSource; pAvailableFrames := input_pAvailableFrames)
+  audio\miniaudio\ma_resource_manager_data_source_get_available_frames(input_pDataSource input_pAvailableFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1642,10 +1666,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45422)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45422):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_get_cursor_in_pcm_frames(pDataSource := input_pDataSource; pCursor := input_pCursor)
+  audio\miniaudio\ma_resource_manager_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1656,10 +1680,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L45399)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L45399):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_get_data_format(pDataSource := input_pDataSource; pFormat := input_pFormat; pChannels := input_pChannels; pSampleRate := input_pSampleRate; pChannelMap := input_pChannelMap; channelMapCap := input_channelMapCap)
+  audio\miniaudio\ma_resource_manager_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1670,10 +1694,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45433)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45433):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_get_length_in_pcm_frames(pDataSource := input_pDataSource; pLength := input_pLength)
+  audio\miniaudio\ma_resource_manager_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1684,10 +1708,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L45030)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L45030):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_init(pResourceManager := input_pResourceManager; pName := input_pName; flags := input_flags; pNotifications := input_pNotifications; pDataSource := input_pDataSource)
+  audio\miniaudio\ma_resource_manager_data_source_init(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1698,10 +1722,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L45087)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L45087):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_init_copy(pResourceManager := input_pResourceManager; pExistingDataSource := input_pExistingDataSource; pDataSource := input_pDataSource)
+  audio\miniaudio\ma_resource_manager_data_source_init_copy(input_pResourceManager input_pExistingDataSource input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1714,10 +1738,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Data Sources.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45058):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_init_ex(pResourceManager := input_pResourceManager; pConfig := input_pConfig; pDataSource := input_pDataSource)
+  audio\miniaudio\ma_resource_manager_data_source_init_ex(input_pResourceManager input_pConfig input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1728,10 +1752,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_init_w`](../../docs/core_catalog/bindings/audio.lm2#L45188)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_init_w`](../../docs/core_catalog/bindings/audio.lm2#L45188):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_init_w(pResourceManager := input_pResourceManager; pName := input_pName; flags := input_flags; pNotifications := input_pNotifications; pDataSource := input_pDataSource)
+  audio\miniaudio\ma_resource_manager_data_source_init_w(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1742,10 +1766,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37648)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37648):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_is_looping(pDataSource := input_pDataSource)
+  audio\miniaudio\ma_resource_manager_data_source_is_looping(input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1756,10 +1780,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_result`](../../docs/core_catalog/bindings/audio.lm2#L37657)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_result`](../../docs/core_catalog/bindings/audio.lm2#L37657):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_result(pDataSource := input_pDataSource)
+  audio\miniaudio\ma_resource_manager_data_source_result(input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1770,10 +1794,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L45363)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L45363):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_seek_to_pcm_frame(pDataSource := input_pDataSource; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_resource_manager_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1784,10 +1808,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L45351)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L45351):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_set_looping(pDataSource := input_pDataSource; isLooping := input_isLooping)
+  audio\miniaudio\ma_resource_manager_data_source_set_looping(input_pDataSource input_isLooping)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1798,10 +1822,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48006)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48006):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_uninit(pDataSource := input_pDataSource)
+  audio\miniaudio\ma_resource_manager_data_source_uninit(input_pDataSource)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1812,10 +1836,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L45505)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L45505):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_get_available_frames(pDataStream := input_pDataStream; pAvailableFrames := input_pAvailableFrames)
+  audio\miniaudio\ma_resource_manager_data_stream_get_available_frames(input_pDataStream input_pAvailableFrames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1826,10 +1850,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45516)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45516):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames(pDataStream := input_pDataStream; pCursor := input_pCursor)
+  audio\miniaudio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames(input_pDataStream input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1840,10 +1864,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L45493)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L45493):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_get_data_format(pDataStream := input_pDataStream; pFormat := input_pFormat; pChannels := input_pChannels; pSampleRate := input_pSampleRate; pChannelMap := input_pChannelMap; channelMapCap := input_channelMapCap)
+  audio\miniaudio\ma_resource_manager_data_stream_get_data_format(input_pDataStream input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1854,10 +1878,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45527)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45527):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_get_length_in_pcm_frames(pDataStream := input_pDataStream; pLength := input_pLength)
+  audio\miniaudio\ma_resource_manager_data_stream_get_length_in_pcm_frames(input_pDataStream input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1868,10 +1892,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_init`](../../docs/core_catalog/bindings/audio.lm2#L45012)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_init`](../../docs/core_catalog/bindings/audio.lm2#L45012):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_init(pResourceManager := input_pResourceManager; pFilePath := input_pFilePath; flags := input_flags; pNotifications := input_pNotifications; pDataStream := input_pDataStream)
+  audio\miniaudio\ma_resource_manager_data_stream_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1884,10 +1908,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Data Streams.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45116):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_init_ex(pResourceManager := input_pResourceManager; pConfig := input_pConfig; pDataStream := input_pDataStream)
+  audio\miniaudio\ma_resource_manager_data_stream_init_ex(input_pResourceManager input_pConfig input_pDataStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1898,10 +1922,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_init_w`](../../docs/core_catalog/bindings/audio.lm2#L45222)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_init_w`](../../docs/core_catalog/bindings/audio.lm2#L45222):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_init_w(pResourceManager := input_pResourceManager; pFilePath := input_pFilePath; flags := input_flags; pNotifications := input_pNotifications; pDataStream := input_pDataStream)
+  audio\miniaudio\ma_resource_manager_data_stream_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1912,10 +1936,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37667)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L37667):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_is_looping(pDataStream := input_pDataStream)
+  audio\miniaudio\ma_resource_manager_data_stream_is_looping(input_pDataStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1926,10 +1950,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_result`](../../docs/core_catalog/bindings/audio.lm2#L37676)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_result`](../../docs/core_catalog/bindings/audio.lm2#L37676):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_result(pDataStream := input_pDataStream)
+  audio\miniaudio\ma_resource_manager_data_stream_result(input_pDataStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1940,10 +1964,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L45457)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L45457):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_seek_to_pcm_frame(pDataStream := input_pDataStream; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_resource_manager_data_stream_seek_to_pcm_frame(input_pDataStream input_frameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1954,10 +1978,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L45445)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L45445):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_set_looping(pDataStream := input_pDataStream; isLooping := input_isLooping)
+  audio\miniaudio\ma_resource_manager_data_stream_set_looping(input_pDataStream input_isLooping)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1968,10 +1992,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_data_stream_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48016)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_data_stream_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48016):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_uninit(pDataStream := input_pDataStream)
+  audio\miniaudio\ma_resource_manager_data_stream_uninit(input_pDataStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1982,10 +2006,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47978)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47978):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_get_log(pResourceManager := input_pResourceManager)
+  audio\miniaudio\ma_resource_manager_get_log(input_pResourceManager)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1998,10 +2022,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Init.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_init`](../../docs/core_catalog/bindings/audio.lm2#L40229):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_init(pConfig := input_pConfig; pResourceManager := input_pResourceManager)
+  audio\miniaudio\ma_resource_manager_init(input_pConfig input_pResourceManager)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2012,10 +2036,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_next_job`](../../docs/core_catalog/bindings/audio.lm2#L45539)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_next_job`](../../docs/core_catalog/bindings/audio.lm2#L45539):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_next_job(pResourceManager := input_pResourceManager; pJob := input_pJob)
+  audio\miniaudio\ma_resource_manager_next_job(input_pResourceManager input_pJob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2026,7 +2050,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_pipeline_notifications_init`](../../docs/core_catalog/bindings/audio.lm2#L47244)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_pipeline_notifications_init`](../../docs/core_catalog/bindings/audio.lm2#L47244):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_pipeline_notifications_init()
@@ -2042,10 +2066,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Job management.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_post_job`](../../docs/core_catalog/bindings/audio.lm2#L45043):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_post_job(pResourceManager := input_pResourceManager; pJob := input_pJob)
+  audio\miniaudio\ma_resource_manager_post_job(input_pResourceManager input_pJob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2058,10 +2082,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Helper for posting a quit job.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_post_job_quit`](../../docs/core_catalog/bindings/audio.lm2#L47962):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_post_job_quit(pResourceManager := input_pResourceManager)
+  audio\miniaudio\ma_resource_manager_post_job_quit(input_pResourceManager)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2074,10 +2098,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   DEPRECATED. Use ma_job_process(). Will be removed in version 0.12.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_process_job`](../../docs/core_catalog/bindings/audio.lm2#L45546):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_process_job(pResourceManager := input_pResourceManager; pJob := input_pJob)
+  audio\miniaudio\ma_resource_manager_process_job(input_pResourceManager input_pJob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2090,10 +2114,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Returns MA_CANCELLED if a MA_JOB_TYPE_QUIT job is found. In non-blocking mode, returns MA_NO_DATA_AVAILABLE if no jobs are available.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_process_next_job`](../../docs/core_catalog/bindings/audio.lm2#L47969):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_process_next_job(pResourceManager := input_pResourceManager)
+  audio\miniaudio\ma_resource_manager_process_next_job(input_pResourceManager)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2106,10 +2130,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   Registration.
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_register_file`](../../docs/core_catalog/bindings/audio.lm2#L44913):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_file(pResourceManager := input_pResourceManager; pFilePath := input_pFilePath; flags := input_flags)
+  audio\miniaudio\ma_resource_manager_register_file(input_pResourceManager input_pFilePath input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2120,10 +2144,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_register_file_w`](../../docs/core_catalog/bindings/audio.lm2#L45170)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_register_file_w`](../../docs/core_catalog/bindings/audio.lm2#L45170):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_file_w(pResourceManager := input_pResourceManager; pFilePath := input_pFilePath; flags := input_flags)
+  audio\miniaudio\ma_resource_manager_register_file_w(input_pResourceManager input_pFilePath input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2134,10 +2158,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47986)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47986):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_uninit(pResourceManager := input_pResourceManager)
+  audio\miniaudio\ma_resource_manager_uninit(input_pResourceManager)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2148,10 +2172,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_unregister_data`](../../docs/core_catalog/bindings/audio.lm2#L44936)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_unregister_data`](../../docs/core_catalog/bindings/audio.lm2#L44936):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_unregister_data(pResourceManager := input_pResourceManager; pName := input_pName)
+  audio\miniaudio\ma_resource_manager_unregister_data(input_pResourceManager input_pName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,10 +2186,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_unregister_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45245)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_unregister_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45245):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_unregister_data_w(pResourceManager := input_pResourceManager; pName := input_pName)
+  audio\miniaudio\ma_resource_manager_unregister_data_w(input_pResourceManager input_pName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2176,10 +2200,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_unregister_file`](../../docs/core_catalog/bindings/audio.lm2#L44925)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_unregister_file`](../../docs/core_catalog/bindings/audio.lm2#L44925):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_unregister_file(pResourceManager := input_pResourceManager; pFilePath := input_pFilePath)
+  audio\miniaudio\ma_resource_manager_unregister_file(input_pResourceManager input_pFilePath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2190,10 +2214,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 - [`audio\ma_resource_manager_unregister_file_w`](../../docs/core_catalog/bindings/audio.lm2#L45234)
 
-  **Call shape:**
+  **Call shape [`ma_resource_manager_unregister_file_w`](../../docs/core_catalog/bindings/audio.lm2#L45234):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_unregister_file_w(pResourceManager := input_pResourceManager; pFilePath := input_pFilePath)
+  audio\miniaudio\ma_resource_manager_unregister_file_w(input_pResourceManager input_pFilePath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

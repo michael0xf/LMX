@@ -1,0 +1,29 @@
+MoneyLibrary:
+    immutable: Money:
+        int: cents 100
+        int: currency 840
+    Equality:
+        copy: FxPreparedOperands
+        const: int: PRIORITY sys\priority("+")
+        return: int
+        equals:
+            throws: OperandArity
+            @: a \left
+            @: b \right
+            return: a\cents = b\cents && a\currency = b\currency
+
+MoneyFields:
+    @: value
+    return: @
+    select:
+        return: (value\cents; value\currency)
+
+Demo:
+    return: int
+    run:
+        throws: copy(@FxThrows\predicate) FxRecordArity
+        @: money MoneyLibrary\immutable\Money
+        @: first (copy(money))
+        @: second (copy(money))
+        @: third (merge(money; immutable: (int: currency 978)))
+        return: equals(first, second, @MoneyFields\select) * 10 + equals(first, third, @MoneyFields\select)

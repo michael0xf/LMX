@@ -34,10 +34,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** новый altcp_pcb или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20461):**
 
   ```lm2
-  net\lwip\altcp_new_ip_type(allocator := input_allocator; ip_type := input_ip_type)
+  net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,10 +48,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315):**
 
   ```lm2
-  net\lwip\altcp_tcp_new_ip_type(ip_type := input_ip_type)
+  net\lwip\altcp_tcp_new_ip_type(input_ip_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -64,10 +64,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   Распечатайте заголовок IP с помощью LWIP_DEBUGF.
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16030):**
 
   ```lm2
-  net\lwip\ip4_debug_print(p := input_p)
+  net\lwip\ip4_debug_print(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -82,10 +82,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L18287):**
 
   ```lm2
-  net\lwip\ip4_frag(p := input_p; netif := input_netif; dest := input_dest)
+  net\lwip\ip4_frag(input_p input_netif input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -100,10 +100,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_input`](../../docs/core_catalog/bindings/net.lm2#L18728):**
 
   ```lm2
-  net\lwip\ip4_input(p := input_p; inp := input_inp)
+  net\lwip\ip4_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -118,10 +118,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_output`](../../docs/core_catalog/bindings/net.lm2#L18396):**
 
   ```lm2
-  net\lwip\ip4_output(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto)
+  net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -136,10 +136,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18591):**
 
   ```lm2
-  net\lwip\ip4_output_hinted(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif_hint := input_netif_hint)
+  net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,10 +155,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   **Результат:** ERR_OK, если packet был отправлен OK
   ERR_BUF if p недостаточно места для IP/LINK headers возвращает ошибки, возвращаемые netif->output
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L18552):**
 
   ```lm2
-  net\lwip\ip4_output_if(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
+  net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -171,10 +171,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   То же, что ip_output_if(), но с возможностью включения опций IP:
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L18332):**
 
   ```lm2
-  net\lwip\ip4_output_if_opt(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
+  net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -187,10 +187,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   То же, что и ip_output_if_opt(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L18346):**
 
   ```lm2
-  net\lwip\ip4_output_if_opt_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
+  net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -203,10 +203,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   То же, что и ip_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18564):**
 
   ```lm2
-  net\lwip\ip4_output_if_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
+  net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -221,10 +221,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** NULL, если сборка неполная, ? иначе
 
-  **Форма вызова:**
+  **Форма вызова [`ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L15985):**
 
   ```lm2
-  net\lwip\ip4_reass(p := input_p)
+  net\lwip\ip4_reass(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,10 +237,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   Распечатайте заголовок IPv6, используя LWIP_DEBUGF.
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16036):**
 
   ```lm2
-  net\lwip\ip6_debug_print(p := input_p)
+  net\lwip\ip6_debug_print(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +255,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L18522):**
 
   ```lm2
-  net\lwip\ip6_frag(p := input_p; netif := input_netif; dest := input_dest)
+  net\lwip\ip6_frag(input_p input_netif input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,10 +273,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_input`](../../docs/core_catalog/bindings/net.lm2#L18739):**
 
   ```lm2
-  net\lwip\ip6_input(p := input_p; inp := input_inp)
+  net\lwip\ip6_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +291,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK, если был добавлен пошаговый заголовок, ERR_* в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L19079):**
 
   ```lm2
-  net\lwip\ip6_options_add_hbh_ra(p := input_p; nexth := input_nexth; value := input_value)
+  net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -309,10 +309,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_output`](../../docs/core_catalog/bindings/net.lm2#L18371):**
 
   ```lm2
-  net\lwip\ip6_output(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth)
+  net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,10 +327,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18423):**
 
   ```lm2
-  net\lwip\ip6_output_hinted(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif_hint := input_netif_hint)
+  net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,10 +346,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   **Результат:** ERR_OK, если packet был отправлен OK
   ERR_BUF if p недостаточно места для заголовков IPv6/LINK, возвращает ошибки, возвращаемые netif->output_ip6
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L18682):**
 
   ```lm2
-  net\lwip\ip6_output_if(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
+  net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   То же, что и ip6_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18694):**
 
   ```lm2
-  net\lwip\ip6_output_if_src(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
+  net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,10 +380,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** NULL, если сборка не завершена, pbuf указывает на заголовок IPv6, если сборка завершена.
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L15992):**
 
   ```lm2
-  net\lwip\ip6_reass(p := input_p)
+  net\lwip\ip6_reass(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,7 +394,7 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776)
 
-  **Форма вызова:**
+  **Форма вызова [`ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776):**
 
   ```lm2
   net\lwip\ip6_reass_tmr()
@@ -408,10 +408,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745)
 
-  **Форма вызова:**
+  **Форма вызова [`ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745):**
 
   ```lm2
-  net\lwip\ip_input(p := input_p; inp := input_inp)
+  net\lwip\ip_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,7 +422,7 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781)
 
-  **Форма вызова:**
+  **Форма вызова [`ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781):**
 
   ```lm2
   net\lwip\ip_reass_init()
@@ -438,7 +438,7 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   Соберите базовую function таймера для NO_SYS == 0  и 1 (!).
 
-  **Форма вызова:**
+  **Форма вызова [`ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20787):**
 
   ```lm2
   net\lwip\ip_reass_tmr()
@@ -452,10 +452,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347)
 
-  **Форма вызова:**
+  **Форма вызова [`raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347):**
 
   ```lm2
-  net\lwip\raw_new_ip_type(type := input_type; proto := input_proto)
+  net\lwip\raw_new_ip_type(input_type input_proto)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16358):**
 
   ```lm2
-  net\lwip\tcp_new_ip_type(type := input_type)
+  net\lwip\tcp_new_ip_type(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +484,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** UDP PCB , который был создан. NULL, если не удалось выделить structure данных PCB.
 
-  **Форма вызова:**
+  **Форма вызова [`udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16369):**
 
   ```lm2
-  net\lwip\udp_new_ip_type(type := input_type)
+  net\lwip\udp_new_ip_type(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -511,10 +511,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L2995)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L2995):**
 
   ```lm2
-  net\cute_net\cn_client_free_packet(client := input_client; packet := input_packet)
+  net\cute_net\cn_client_free_packet(input_client input_packet)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -525,10 +525,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229):**
 
   ```lm2
-  net\cute_net\cn_client_get_packet_loss_estimate(client := input_client)
+  net\cute_net\cn_client_get_packet_loss_estimate(input_client)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -541,10 +541,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   Возвращает packet с сервера, если он доступен. Вы должны освободить этот packet, когда закончите, позвонив по `cn_client_free_packet`.
 
-  **Форма вызова:**
+  **Форма вызова [`cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3013):**
 
   ```lm2
-  net\cute_net\cn_client_pop_packet(client := input_client; packet := input_packet; size := input_size; was_sent_reliably := input_was_sent_reliably)
+  net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,10 +555,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178):**
 
   ```lm2
-  net\cute_net\cn_server_free_packet(server := input_server; client_index := input_client_index; data := input_data)
+  net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,10 +569,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146):**
 
   ```lm2
-  net\cute_net\cn_server_get_packet_loss_estimate(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,10 +587,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** packet в случае успеха, NULL в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L6757):**
 
   ```lm2
-  net\enet\enet_packet_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -603,10 +603,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   Уничтожает packet и освобождает его данные.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L7258):**
 
   ```lm2
-  net\enet\enet_packet_destroy(arg1 := input_arg1)
+  net\enet\enet_packet_destroy(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -621,10 +621,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L6937):**
 
   ```lm2
-  net\enet\enet_packet_resize(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_packet_resize(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,10 +637,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   Отправьте packet icmpv6 «слишком большой».
 
-  **Форма вызова:**
+  **Форма вызова [`icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L18935):**
 
   ```lm2
-  net\lwip\icmp6_packet_too_big(p := input_p; mtu := input_mtu)
+  net\lwip\icmp6_packet_too_big(input_p input_mtu)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +651,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555)
 
-  **Форма вызова:**
+  **Форма вызова [`netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555):**
 
   ```lm2
-  net\lwip\netconn_recv_tcp_pbuf(conn := input_conn; new_buf := input_new_buf)
+  net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,10 +665,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444)
 
-  **Форма вызова:**
+  **Форма вызова [`netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444):**
 
   ```lm2
-  net\lwip\netconn_recv_tcp_pbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
+  net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -683,10 +683,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** выделенный pbuf. Если выделено несколько pbuf, это первый pbuf в цепочке pbuf.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19780):**
 
   ```lm2
-  net\lwip\pbuf_alloc(l := input_l; length := input_length; type := input_type)
+  net\lwip\pbuf_alloc(input_l input_length input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,10 +699,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** выделенный pbuf.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20428):**
 
   ```lm2
-  net\lwip\pbuf_alloc_reference(payload := input_payload; length := input_length; type := input_type)
+  net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -713,10 +713,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804)
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804):**
 
   ```lm2
-  net\lwip\pbuf_alloced_custom(l := input_l; length := input_length; type := input_type; p := input_p; payload_mem := input_payload_mem; payload_mem_len := input_payload_mem_len)
+  net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,10 +727,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958)
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958):**
 
   ```lm2
-  net\lwip\pbuf_cat(head := input_head; tail := input_tail)
+  net\lwip\pbuf_cat(input_head input_tail)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,10 +741,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964)
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964):**
 
   ```lm2
-  net\lwip\pbuf_chain(head := input_head; tail := input_tail)
+  net\lwip\pbuf_chain(input_head input_tail)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +759,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** количество pbuf в цепочке
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L15517):**
 
   ```lm2
-  net\lwip\pbuf_clen(p := input_p)
+  net\lwip\pbuf_clen(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,10 +775,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** новый pbuf или NULL, если выделение не удалось
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19756):**
 
   ```lm2
-  net\lwip\pbuf_clone(l := input_l; type := input_type; p := input_p)
+  net\lwip\pbuf_clone(input_l input_type input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,10 +791,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** новый одиночный pbuf (p->следующий — NULL) или старый pbuf, если выделение не удалось
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L18821):**
 
   ```lm2
-  net\lwip\pbuf_coalesce(p := input_p; layer := input_layer)
+  net\lwip\pbuf_coalesce(input_p input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +808,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   **Результат:** ERR_OK, если pbuf был скопирован. ERR_ARG, если один из pbufs — NULL или p_to недостаточно велик, чтобы вместить p_from
   ERR_VAL , если какой-либо из pbufs является частью queue.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L18437):**
 
   ```lm2
-  net\lwip\pbuf_copy(p_to := input_p_to; p_from := input_p_from)
+  net\lwip\pbuf_copy(input_p_to input_p_from)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -824,10 +824,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** количество скопированных byte или 0 в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L16926):**
 
   ```lm2
-  net\lwip\pbuf_copy_partial(p := input_p; dataptr := input_dataptr; len := input_len; offset := input_offset)
+  net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,10 +840,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK, если были скопированы byte copy_len. ERR_ARG, если один из pbufs — NULL или p_from короче, чем copy_len, или p_to недостаточно велик, чтобы хранить copy_len по offset. ERR_VAL, если какой-либо из pbufs является частью queue.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L18305):**
 
   ```lm2
-  net\lwip\pbuf_copy_partial_pbuf(p_to := input_p_to; p_from := input_p_from; copy_len := input_copy_len; offset := input_offset)
+  net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,10 +858,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** остаток цепочки pbuf или NULL, если он был освобожден.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L15999):**
 
   ```lm2
-  net\lwip\pbuf_dechain(p := input_p)
+  net\lwip\pbuf_dechain(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,10 +876,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK в случае успеха, еще одна ошибка, если данные не помещаются в (первый) pbuf (queue pbuf нет!)
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L18894):**
 
   ```lm2
-  net\lwip\pbuf_fill_chksum(p := input_p; start_offset := input_start_offset; dataptr := input_dataptr; len := input_len; chksum := input_chksum)
+  net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -894,10 +894,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** количество pbuf, которые были освобождены от головы цепочки.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L16021):**
 
   ```lm2
-  net\lwip\pbuf_free(p := input_p)
+  net\lwip\pbuf_free(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,10 +910,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   освободить pbufs или memory heap из другого context без блокировки
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L15974):**
 
   ```lm2
-  net\lwip\pbuf_free_callback(p := input_p)
+  net\lwip\pbuf_free_callback(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,7 +926,7 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   Попытайтесь освободить часть memory из находящихся в очереди сегментов TCP, находящихся в очереди, если у нас закончились pbufs пула. Лучше отдать приоритет новым packet, если они заканчиваются.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L20862):**
 
   ```lm2
   net\lwip\pbuf_free_ooseq()
@@ -942,10 +942,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** byte по offset в p OR ZERO IF 'offset' >= p->tot_len
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L16874):**
 
   ```lm2
-  net\lwip\pbuf_get_at(p := input_p; offset := input_offset)
+  net\lwip\pbuf_get_at(input_p input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -960,10 +960,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   — pointer на 'buffer', если данные не были смежными и их нужно было скопировать
   - NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L16908):**
 
   ```lm2
-  net\lwip\pbuf_get_contiguous(p := input_p; buffer := input_buffer; bufsize := input_bufsize; len := input_len; offset := input_offset)
+  net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -976,10 +976,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ноль, если равно, и ненулевое в противном случае (0xffff, если p слишком короткое, diffoffset+1 в противном случае)
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L16861):**
 
   ```lm2
-  net\lwip\pbuf_memcmp(p := input_p; offset := input_offset; s2 := input_s2; n := input_n)
+  net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -992,10 +992,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L16844):**
 
   ```lm2
-  net\lwip\pbuf_memfind(p := input_p; mem := input_mem; mem_len := input_mem_len; start_offset := input_start_offset)
+  net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1006,10 +1006,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907)
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907):**
 
   ```lm2
-  net\lwip\pbuf_put_at(p := input_p; offset := input_offset; data := input_data)
+  net\lwip\pbuf_put_at(input_p input_offset input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1020,10 +1020,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860)
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860):**
 
   ```lm2
-  net\lwip\pbuf_realloc(p := input_p; size := input_size)
+  net\lwip\pbuf_realloc(input_p input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,10 +1034,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041)
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041):**
 
   ```lm2
-  net\lwip\pbuf_ref(p := input_p)
+  net\lwip\pbuf_ref(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,10 +1050,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** pbuf в queue со offset или NULL, если offset слишком велико
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L18922):**
 
   ```lm2
-  net\lwip\pbuf_skip(in := input_in; in_offset := input_in_offset; out_offset := input_out_offset)
+  net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,10 +1066,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   Этот method изменяет «цепочку pbuf», так что ее общая длина становится меньше 64 КБ. Оставшаяся часть исходной цепочки pbuf хранится в *rest. Эта function никогда не создает новые pbufs, а разбивает существующую цепочку на две части. tot_len модифицированной queue packet, скорее всего, будет меньше 64 КБ. «queue packet» не поддерживаются этой function.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L18651):**
 
   ```lm2
-  net\lwip\pbuf_split_64k(p := input_p; rest := input_rest)
+  net\lwip\pbuf_split_64k(input_p input_rest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1084,10 +1084,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L16826):**
 
   ```lm2
-  net\lwip\pbuf_strstr(p := input_p; substr := input_substr)
+  net\lwip\pbuf_strstr(input_p input_substr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,10 +1100,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L18606):**
 
   ```lm2
-  net\lwip\pbuf_take(buf := input_buf; dataptr := input_dataptr; len := input_len)
+  net\lwip\pbuf_take(input_buf input_dataptr input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,10 +1116,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** ERR_OK в случае успеха, ERR_MEM, если pbuf недостаточно велик.
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L18711):**
 
   ```lm2
-  net\lwip\pbuf_take_at(buf := input_buf; dataptr := input_dataptr; len := input_len; offset := input_offset)
+  net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1132,10 +1132,10 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **Результат:** byte со offset в p [0..0xFF] OR отрицательный, если 'offset' >= p->tot_len
 
-  **Форма вызова:**
+  **Форма вызова [`pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L16886):**
 
   ```lm2
-  net\lwip\pbuf_try_get_at(p := input_p; offset := input_offset)
+  net\lwip\pbuf_try_get_at(input_p input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1157,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Отправьте packet icmpv6 «пункт назначения недоступен».
 
-  **Форма вызова:**
+  **Форма вызова [`icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18464):**
 
   ```lm2
-  net\lwip\icmp6_dest_unreach(p := input_p; c := input_c)
+  net\lwip\icmp6_dest_unreach(input_p input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1173,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Обработать входное сообщение ICMPv6. Вызывается ip6_input.
 
-  **Форма вызова:**
+  **Форма вызова [`icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L18768):**
 
   ```lm2
-  net\lwip\icmp6_input(p := input_p; inp := input_inp)
+  net\lwip\icmp6_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,10 +1189,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Отправьте packet icmpv6 «проблема с parameter».
 
-  **Форма вызова:**
+  **Форма вызова [`icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L18492):**
 
   ```lm2
-  net\lwip\icmp6_param_problem(p := input_p; c := input_c; pointer := input_pointer)
+  net\lwip\icmp6_param_problem(input_p input_c input_pointer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1205,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Отправьте packet icmpv6 «время превышено».
 
-  **Форма вызова:**
+  **Форма вызова [`icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18477):**
 
   ```lm2
-  net\lwip\icmp6_time_exceeded(p := input_p; c := input_c)
+  net\lwip\icmp6_time_exceeded(input_p input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,10 +1221,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Отправьте packet icmp «пункт назначения недоступен», вызываемый из ip_input(), если протокол транспортного уровня неизвестен, и из udp_input(), если локальный порт не привязан.
 
-  **Форма вызова:**
+  **Форма вызова [`icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18506):**
 
   ```lm2
-  net\lwip\icmp_dest_unreach(p := input_p; t := input_t)
+  net\lwip\icmp_dest_unreach(input_p input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,10 +1237,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Обрабатывает входные packet ICMP, вызываемые из ip_input().
 
-  **Форма вызова:**
+  **Форма вызова [`icmp_input`](../../docs/core_catalog/bindings/net.lm2#L18775):**
 
   ```lm2
-  net\lwip\icmp_input(p := input_p; inp := input_inp)
+  net\lwip\icmp_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,10 +1253,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Отправьте packet «превышено время», вызываемый из ip_forward(), если TTL равен 0.
 
-  **Форма вызова:**
+  **Форма вызова [`icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18619):**
 
   ```lm2
-  net\lwip\icmp_time_exceeded(p := input_p; t := input_t)
+  net\lwip\icmp_time_exceeded(input_p input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1269,10 +1269,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Это может быть #определено для stricmp() или strcasecmp() в зависимости от вашей платформы.
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L15331):**
 
   ```lm2
-  net\lwip\lwip_stricmp(str1 := input_str1; str2 := input_str2)
+  net\lwip\lwip_stricmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1285,10 @@ ICMP обрабатывает служебные ответы и сообщен�
 
   Это может быть #определено для strnicmp() или strncasecmp() в зависимости от вашей платформы.
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L16507):**
 
   ```lm2
-  net\lwip\lwip_strnicmp(str1 := input_str1; str2 := input_str2; len := input_len)
+  net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

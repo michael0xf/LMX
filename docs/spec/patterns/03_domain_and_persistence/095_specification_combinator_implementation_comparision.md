@@ -35,7 +35,7 @@ FxAllOfEngine:
         int: i 0
         while: i < length(activeState\predicates)
             @: predicate \activeState\predicates[i]
-            @: flag FxApplyPlaces\apply(predicate; activeFrame)
+            @: flag FxApplyPlaces\apply(predicate activeFrame)
             if: FxSeqPredicate\truth(flag) = 0
                 return: (0 FxRecordOperands\record)
             i += 1
@@ -56,7 +56,7 @@ FxAllOf:
                 throw: FxArity()
             @: first \values[0]
             @: info FxKernel\signature(first)
-            selected := FxSignatures\make(info\inputTypes; integerType)
+            selected := FxSignatures\make(info\inputTypes integerType)
             policy := FxFullPolicy\make(first)
         else:
             policy := FxOwnPolicy\make(selected)
@@ -79,11 +79,11 @@ FxAllOf:
                 if: \info\inputTypes[position] != \shape\inputTypes[position]
                     throw: FxTypeToken()
                 position += 1
-            failures := FxFailures\union(failures; info\throws)
+            failures := FxFailures\union(failures info\throws)
             i += 1
         @: state (@: predicates 0)
         state\predicates := values
-        return: FxWrap\make(selected; @FxAllOfEngine\run; state; failures; policy)
+        return: FxWrap\make(selected, @FxAllOfEngine\run, state, failures, policy)
 ```
 
 Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.
@@ -136,7 +136,7 @@ LMX явно строит сохраняемый граф и выбирает в
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1561 | 64 |
+| LMX | 1558 | 64 |
 | Python | 83 | 4 |
 | C# | 176 | 8 |
 

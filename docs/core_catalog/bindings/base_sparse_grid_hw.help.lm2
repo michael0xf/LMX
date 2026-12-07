@@ -39,7 +39,7 @@ C99Help_base_sparse_grid_hw:
             int: l 3
             return: int
             run:
-                return: math\integrate\lmx_sparse_cce_order(l := l)
+                return: math\integrate\lmx_sparse_cce_order(l)
     ---
     Tests:
         []char: file "base_sparse_grid_hw.help.lm2"
@@ -52,11 +52,11 @@ C99Help_base_sparse_grid_hw:
             return: int
             check:
                 int: input00_00 3
-                int: actual00 C99Help_base_sparse_grid_hw\Examples\usage\run(l := input00_00)
+                int: actual00 C99Help_base_sparse_grid_hw\Examples\usage\run(input00_00)
                 if: actual00 != (5)
                     return: 0
                 int: input01_00 1
-                int: actual01 C99Help_base_sparse_grid_hw\Examples\usage\run(l := input01_00)
+                int: actual01 C99Help_base_sparse_grid_hw\Examples\usage\run(input01_00)
                 if: actual01 != (1)
                     return: 0
                 return: 1

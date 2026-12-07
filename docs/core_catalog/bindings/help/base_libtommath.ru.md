@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_7bf0305c58d102b4"></a>
 ## `mp_2expt`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `int` | — |
 
 ```c
 mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
@@ -26,10 +28,10 @@ mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_2expt`](../number.lm2#L2773):**
 
 ```lm2
-number\bigint\libtommath\op_2expt(a := input_a; b := input_b)
+number\bigint\libtommath\op_2expt(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -42,10 +44,10 @@ number\bigint\libtommath\op_2expt(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
@@ -59,10 +61,10 @@ mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_abs`](../number.lm2#L2288):**
 
 ```lm2
-number\bigint\libtommath\abs(a := input_a; b := input_b)
+number\bigint\libtommath\abs(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,11 +77,11 @@ number\bigint\libtommath\abs(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -91,10 +93,10 @@ mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_add`](../number.lm2#L1888):**
 
 ```lm2
-number\bigint\libtommath\add(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\add(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,11 +109,11 @@ number\bigint\libtommath\add(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -123,10 +125,10 @@ mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_add_d`](../number.lm2#L2061):**
 
 ```lm2
-number\bigint\libtommath\add_d(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\add_d(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -139,12 +141,12 @@ number\bigint\libtommath\add_d(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `const mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `d` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_addmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -154,10 +156,10 @@ d = a + b (по модулю c)
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_addmod`](../number.lm2#L1829):**
 
 ```lm2
-number\bigint\libtommath\addmod(a := input_a; b := input_b; c := input_c; d := input_d)
+number\bigint\libtommath\addmod(input_a input_b input_c input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -170,11 +172,11 @@ number\bigint\libtommath\addmod(a := input_a; b := input_b; c := input_c; d := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -184,10 +186,10 @@ mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_and`](../number.lm2#L1896):**
 
 ```lm2
-number\bigint\libtommath\and(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\and(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,9 +202,9 @@ number\bigint\libtommath\and(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
 
 ```c
 void mp_clamp ( mp_int * a )
@@ -216,10 +218,10 @@ void mp_clamp ( mp_int * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_clamp`](../number.lm2#L2891):**
 
 ```lm2
-number\bigint\libtommath\clamp(a := input_a)
+number\bigint\libtommath\clamp(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -232,9 +234,9 @@ number\bigint\libtommath\clamp(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
 
 ```c
 void mp_clear ( mp_int * a )
@@ -246,10 +248,10 @@ void mp_clear ( mp_int * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_clear`](../number.lm2#L2897):**
 
 ```lm2
-number\bigint\libtommath\clear(a := input_a)
+number\bigint\libtommath\clear(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,12 +264,12 @@ number\bigint\libtommath\clear(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mp` | `mp_int *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `mp` | `@c.mp_int` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
@@ -277,7 +279,7 @@ void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `mp_clear_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tommath.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L276) · [tommath.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L277)
 
@@ -287,10 +289,10 @@ void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
@@ -302,10 +304,10 @@ mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_ord`.
 
-**Форма вызова:**
+**Форма вызова [`mp_cmp`](../number.lm2#L1711):**
 
 ```lm2
-number\bigint\libtommath\cmp(a := input_a; b := input_b)
+number\bigint\libtommath\cmp(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,10 +320,10 @@ number\bigint\libtommath\cmp(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
 
 ```c
 mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
@@ -333,10 +335,10 @@ mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
 
 **Native result:** `mp_ord`.
 
-**Форма вызова:**
+**Форма вызова [`mp_cmp_d`](../number.lm2#L2014):**
 
 ```lm2
-number\bigint\libtommath\cmp_d(a := input_a; b := input_b)
+number\bigint\libtommath\cmp_d(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,10 +351,10 @@ number\bigint\libtommath\cmp_d(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
@@ -364,10 +366,10 @@ mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_ord`.
 
-**Форма вызова:**
+**Форма вызова [`mp_cmp_mag`](../number.lm2#L1718):**
 
 ```lm2
-number\bigint\libtommath\cmp_mag(a := input_a; b := input_b)
+number\bigint\libtommath\cmp_mag(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,9 +382,9 @@ number\bigint\libtommath\cmp_mag(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 int mp_cnt_lsb ( const mp_int * a ) MP_WUR
@@ -392,10 +394,10 @@ int mp_cnt_lsb ( const mp_int * a ) MP_WUR
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_cnt_lsb`](../number.lm2#L1677):**
 
 ```lm2
-number\bigint\libtommath\cnt_lsb(a := input_a)
+number\bigint\libtommath\cnt_lsb(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,10 +410,10 @@ number\bigint\libtommath\cnt_lsb(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_complement ( const mp_int * a , mp_int * b ) MP_WUR
@@ -423,10 +425,10 @@ b = ~a (побитовое нет, два дополнения)
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_complement`](../number.lm2#L2295):**
 
 ```lm2
-number\bigint\libtommath\complement(a := input_a; b := input_b)
+number\bigint\libtommath\complement(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,10 +441,10 @@ number\bigint\libtommath\complement(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR
@@ -452,10 +454,10 @@ mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_copy`](../number.lm2#L2302):**
 
 ```lm2
-number\bigint\libtommath\copy(a := input_a; b := input_b)
+number\bigint\libtommath\copy(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,9 +470,9 @@ number\bigint\libtommath\copy(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 int mp_count_bits ( const mp_int * a ) MP_WUR
@@ -482,10 +484,10 @@ int mp_count_bits ( const mp_int * a ) MP_WUR
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp_count_bits`](../number.lm2#L1683):**
 
 ```lm2
-number\bigint\libtommath\count_bits(a := input_a)
+number\bigint\libtommath\count_bits(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,9 +500,9 @@ number\bigint\libtommath\count_bits(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_decr ( mp_int * a ) MP_WUR
@@ -510,10 +512,10 @@ mp_err mp_decr ( mp_int * a ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_decr`](../number.lm2#L2864):**
 
 ```lm2
-number\bigint\libtommath\decr(a := input_a)
+number\bigint\libtommath\decr(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -526,12 +528,12 @@ number\bigint\libtommath\decr(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
+| `d` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_div ( const mp_int * a , const mp_int * b , mp_int * c , mp_int * d ) MP_WUR
@@ -541,10 +543,10 @@ a/b => cb + d == а
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_div`](../number.lm2#L1758):**
 
 ```lm2
-number\bigint\libtommath\div(a := input_a; b := input_b; c := input_c; d := input_d)
+number\bigint\libtommath\div(input_a input_b input_c input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -557,10 +559,10 @@ number\bigint\libtommath\div(a := input_a; b := input_b; c := input_c; d := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR
@@ -570,10 +572,10 @@ mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_div_2`](../number.lm2#L2309):**
 
 ```lm2
-number\bigint\libtommath\div_2(a := input_a; b := input_b)
+number\bigint\libtommath\div_2(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -586,12 +588,12 @@ number\bigint\libtommath\div_2(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `int` | — |
+| `c` | `@c.mp_int` | — |
+| `d` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_div_2d ( const mp_int * a , int b , mp_int * c , mp_int * d ) MP_WUR
@@ -603,10 +605,10 @@ c = a / 2**b, реализовано как c = a >> b
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_div_2d`](../number.lm2#L2172):**
 
 ```lm2
-number\bigint\libtommath\div_2d(a := input_a; b := input_b; c := input_c; d := input_d)
+number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,11 +621,11 @@ number\bigint\libtommath\div_2d(a := input_a; b := input_b; c := input_c; d := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_digit *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
+| `d` | `@c.mp_digit` | — |
 
 ```c
 MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_digit * d ) MP_WUR
@@ -633,7 +635,7 @@ MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_
 
 **Native result:** `MP_DEPRECATED ( mp_div_d ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_div_3`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L405) · [tommath.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L406)
 
@@ -643,12 +645,12 @@ MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_digit *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_int` | — |
+| `d` | `@c.mp_digit` | — |
 
 ```c
 mp_err mp_div_d ( const mp_int * a , mp_digit b , mp_int * c , mp_digit * d ) MP_WUR
@@ -660,10 +662,10 @@ a/b => cb + d == а
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_div_d`](../number.lm2#L2031):**
 
 ```lm2
-number\bigint\libtommath\div_d(a := input_a; b := input_b; c := input_c; d := input_d)
+number\bigint\libtommath\div_d(input_a input_b input_c input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,9 +678,9 @@ number\bigint\libtommath\div_d(a := input_a; b := input_b; c := input_c; d := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
@@ -690,10 +692,10 @@ mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_dr_is_modulus`](../number.lm2#L1615):**
 
 ```lm2
-number\bigint\libtommath\dr_is_modulus(a := input_a)
+number\bigint\libtommath\dr_is_modulus(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -706,11 +708,11 @@ number\bigint\libtommath\dr_is_modulus(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mp_int *` | Параметр исходного C-объявления. |
-| `n` | `const mp_int *` | Параметр исходного C-объявления. |
-| `k` | `mp_digit` | Параметр исходного C-объявления. |
+| `x` | `@c.mp_int` | — |
+| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `k` | `c.mp_digit` | — |
 
 ```c
 mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
@@ -732,10 +734,10 @@ mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_dr_reduce`](../number.lm2#L2572):**
 
 ```lm2
-number\bigint\libtommath\dr_reduce(x := input_x; n := input_n; k := input_k)
+number\bigint\libtommath\dr_reduce(input_x input_n input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -748,10 +750,10 @@ number\bigint\libtommath\dr_reduce(x := input_x; n := input_n; k := input_k)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_digit *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `d` | `@c.mp_digit` | — |
 
 ```c
 void mp_dr_setup ( const mp_int * a , mp_digit * d )
@@ -763,10 +765,10 @@ void mp_dr_setup ( const mp_int * a , mp_digit * d )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_dr_setup`](../number.lm2#L2263):**
 
 ```lm2
-number\bigint\libtommath\dr_setup(a := input_a; d := input_d)
+number\bigint\libtommath\dr_setup(input_a input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -779,9 +781,9 @@ number\bigint\libtommath\dr_setup(a := input_a; d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `mp_err` | Параметр исходного C-объявления. |
+| `code` | `c.mp_err` | — |
 
 ```c
 const char * mp_error_to_string ( mp_err code ) MP_WUR
@@ -793,10 +795,10 @@ error code в string char*
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`mp_error_to_string`](../number.lm2#L1729):**
 
 ```lm2
-number\bigint\libtommath\error_to_string(code := input_code)
+number\bigint\libtommath\error_to_string(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +811,10 @@ number\bigint\libtommath\error_to_string(code := input_code)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `@c.mp_int` | — |
 
 ```c
 void mp_exch ( mp_int * a , mp_int * b )
@@ -824,10 +826,10 @@ void mp_exch ( mp_int * a , mp_int * b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_exch`](../number.lm2#L2914):**
 
 ```lm2
-number\bigint\libtommath\exch(a := input_a; b := input_b)
+number\bigint\libtommath\exch(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,15 +842,15 @@ number\bigint\libtommath\exch(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rop` | `void *` | Параметр исходного C-объявления. |
-| `countp` | `size_t *` | Параметр исходного C-объявления. |
-| `order` | `int` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `endian` | `int` | Параметр исходного C-объявления. |
-| `nails` | `size_t` | Параметр исходного C-объявления. |
-| `op` | `const mp_int *` | Параметр исходного C-объявления. |
+| `rop` | `@` | — |
+| `countp` | `@size_t` | — |
+| `order` | `int` | — |
+| `size` | `size_t` | — |
+| `endian` | `int` | — |
+| `nails` | `size_t` | — |
+| `op` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int order , size_t size , int endian , size_t nails , const mp_int * op ) MP_WUR
@@ -858,7 +860,7 @@ MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int 
 
 **Native result:** `MP_DEPRECATED ( mp_pack ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_export`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L373) · [tommath.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L374)
 
@@ -868,11 +870,11 @@ MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -880,7 +882,7 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d ( const mp_int * a , mp_digit b , m
 
 **Native result:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_expt_d`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L560)
 
@@ -892,12 +894,12 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d ( const mp_int * a , mp_digit b , m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
-| `fast` | `int` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_int` | — |
+| `fast` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b , mp_int * c , int fast ) MP_WUR
@@ -905,7 +907,7 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b 
 
 **Native result:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_expt_d_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561)
 
@@ -917,11 +919,11 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `int` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -933,10 +935,10 @@ mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_expt_n`](../number.lm2#L2123):**
 
 ```lm2
-number\bigint\libtommath\expt_n(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\expt_n(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,11 +951,11 @@ number\bigint\libtommath\expt_n(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `uint32_t` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.uint32_t` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b , mp_int * c ) MP_WUR
@@ -961,7 +963,7 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b ,
 
 **Native result:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_expt_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L559)
 
@@ -973,12 +975,12 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b ,
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `G` | `const mp_int *` | Параметр исходного C-объявления. |
-| `X` | `const mp_int *` | Параметр исходного C-объявления. |
-| `P` | `const mp_int *` | Параметр исходного C-объявления. |
-| `Y` | `mp_int *` | Параметр исходного C-объявления. |
+| `G` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `X` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `P` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `Y` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_exptmod ( const mp_int * G , const mp_int * X , const mp_int * P , mp_int * Y ) MP_WUR
@@ -990,10 +992,10 @@ Y = G**X (мод. P)
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_exptmod`](../number.lm2#L1813):**
 
 ```lm2
-number\bigint\libtommath\exptmod(G := input_G; X := input_X; P := input_P; Y := input_Y)
+number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1006,13 +1008,13 @@ number\bigint\libtommath\exptmod(G := input_G; X := input_X; P := input_P; Y := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `U1` | `mp_int *` | Параметр исходного C-объявления. |
-| `U2` | `mp_int *` | Параметр исходного C-объявления. |
-| `U3` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `U1` | `@c.mp_int` | — |
+| `U2` | `@c.mp_int` | — |
+| `U3` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int * U2 , mp_int * U3 ) MP_WUR
@@ -1024,10 +1026,10 @@ mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_exteuclid`](../number.lm2#L2001):**
 
 ```lm2
-number\bigint\libtommath\exteuclid(a := input_a; b := input_b; U1 := input_U1; U2 := input_U2; U3 := input_U3)
+number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1040,11 +1042,11 @@ number\bigint\libtommath\exteuclid(a := input_a; b := input_b; U1 := input_U1; U
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
-| `stream` | `FILE *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `radix` | `int` | — |
+| `stream` | `@c.FILE` | — |
 
 ```c
 mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR
@@ -1054,10 +1056,10 @@ mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_fread`](../number.lm2#L2830):**
 
 ```lm2
-number\bigint\libtommath\fread(a := input_a; radix := input_radix; stream := input_stream)
+number\bigint\libtommath\fread(input_a input_radix input_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1070,11 +1072,11 @@ number\bigint\libtommath\fread(a := input_a; radix := input_radix; stream := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `buf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `buf` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `size` | `size_t` | — |
 
 ```c
 mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR
@@ -1084,10 +1086,10 @@ mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_from_sbin`](../number.lm2#L2587):**
 
 ```lm2
-number\bigint\libtommath\from_sbin(a := input_a; buf := input_buf; size := input_size)
+number\bigint\libtommath\from_sbin(input_a input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,11 +1102,11 @@ number\bigint\libtommath\from_sbin(a := input_a; buf := input_buf; size := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `buf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `buf` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `size` | `size_t` | — |
 
 ```c
 mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR
@@ -1114,10 +1116,10 @@ mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_from_ubin`](../number.lm2#L2595):**
 
 ```lm2
-number\bigint\libtommath\from_ubin(a := input_a; buf := input_buf; size := input_size)
+number\bigint\libtommath\from_ubin(input_a input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,11 +1132,11 @@ number\bigint\libtommath\from_ubin(a := input_a; buf := input_buf; size := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
-| `stream` | `FILE *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `radix` | `int` | — |
+| `stream` | `@c.FILE` | — |
 
 ```c
 mp_err mp_fwrite ( const mp_int * a , int radix , FILE * stream ) MP_WUR
@@ -1142,10 +1144,10 @@ mp_err mp_fwrite ( const mp_int * a , int radix , FILE * stream ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_fwrite`](../number.lm2#L2091):**
 
 ```lm2
-number\bigint\libtommath\fwrite(a := input_a; radix := input_radix; stream := input_stream)
+number\bigint\libtommath\fwrite(input_a input_radix input_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1160,11 +1162,11 @@ number\bigint\libtommath\fwrite(a := input_a; radix := input_radix; stream := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -1176,10 +1178,10 @@ mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_gcd`](../number.lm2#L1904):**
 
 ```lm2
-number\bigint\libtommath\gcd(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\gcd(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1192,10 +1194,10 @@ number\bigint\libtommath\gcd(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `int` | — |
 
 ```c
 MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WUR
@@ -1205,7 +1207,7 @@ MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WU
 
 **Native result:** `MP_DEPRECATED ( s_mp_get_bit ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_get_bit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L444) · [tommath.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L448)
 
@@ -1215,9 +1217,9 @@ MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WU
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 double mp_get_double ( const mp_int * a ) MP_WUR
@@ -1227,10 +1229,10 @@ double mp_get_double ( const mp_int * a ) MP_WUR
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`mp_get_double`](../number.lm2#L1667):**
 
 ```lm2
-number\bigint\libtommath\get_double(a := input_a)
+number\bigint\libtommath\get_double(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1243,9 +1245,9 @@ number\bigint\libtommath\get_double(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 int32_t mp_get_i32 ( const mp_int * a ) MP_WUR
@@ -1255,10 +1257,10 @@ int32_t mp_get_i32 ( const mp_int * a ) MP_WUR
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_get_i32`](../number.lm2#L1576):**
 
 ```lm2
-number\bigint\libtommath\get_i32(a := input_a)
+number\bigint\libtommath\get_i32(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1271,9 +1273,9 @@ number\bigint\libtommath\get_i32(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 int64_t mp_get_i64 ( const mp_int * a ) MP_WUR
@@ -1283,10 +1285,10 @@ int64_t mp_get_i64 ( const mp_int * a ) MP_WUR
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_get_i64`](../number.lm2#L1586):**
 
 ```lm2
-number\bigint\libtommath\get_i64(a := input_a)
+number\bigint\libtommath\get_i64(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1299,9 +1301,9 @@ number\bigint\libtommath\get_i64(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const mp_int * a ) MP_WUR
@@ -1311,7 +1313,7 @@ MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const m
 
 **Native result:** `MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_get_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L354) · [tommath.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L355)
 
@@ -1321,9 +1323,9 @@ MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 long mp_get_l ( const mp_int * a ) MP_WUR
@@ -1333,10 +1335,10 @@ long mp_get_l ( const mp_int * a ) MP_WUR
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`mp_get_l`](../number.lm2#L1605):**
 
 ```lm2
-number\bigint\libtommath\get_l(a := input_a)
+number\bigint\libtommath\get_l(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1349,9 +1351,9 @@ number\bigint\libtommath\get_l(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
@@ -1361,7 +1363,7 @@ MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
 
 **Native result:** `MP_DEPRECATED ( mp_get_i64 ) long long`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_get_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L340) · [tommath.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L341)
 
@@ -1371,9 +1373,9 @@ MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long mp_get_long ( const mp_int * a ) MP_WUR
@@ -1381,7 +1383,7 @@ MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long mp_get_long ( const mp
 
 **Native result:** `MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_get_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L356)
 
@@ -1393,9 +1395,9 @@ MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long mp_get_long ( const mp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_long ( const mp_int * a ) MP_WUR
@@ -1403,7 +1405,7 @@ MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_lon
 
 **Native result:** `MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_get_long_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L357)
 
@@ -1415,9 +1417,9 @@ MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_lon
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR
@@ -1427,10 +1429,10 @@ uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_get_mag_u32`](../number.lm2#L1648):**
 
 ```lm2
-number\bigint\libtommath\get_mag_u32(a := input_a)
+number\bigint\libtommath\get_mag_u32(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,9 +1445,9 @@ number\bigint\libtommath\get_mag_u32(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 uint64_t mp_get_mag_u64 ( const mp_int * a ) MP_WUR
@@ -1453,10 +1455,10 @@ uint64_t mp_get_mag_u64 ( const mp_int * a ) MP_WUR
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_get_mag_u64`](../number.lm2#L1657):**
 
 ```lm2
-number\bigint\libtommath\get_mag_u64(a := input_a)
+number\bigint\libtommath\get_mag_u64(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1471,9 +1473,9 @@ number\bigint\libtommath\get_mag_u64(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 unsigned long mp_get_mag_ul ( const mp_int * a ) MP_WUR
@@ -1481,10 +1483,10 @@ unsigned long mp_get_mag_ul ( const mp_int * a ) MP_WUR
 
 **Native result:** `unsigned long`.
 
-**Форма вызова:**
+**Форма вызова [`mp_get_mag_ul`](../number.lm2#L1595):**
 
 ```lm2
-number\bigint\libtommath\get_mag_ul(a := input_a)
+number\bigint\libtommath\get_mag_ul(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1499,9 +1501,9 @@ number\bigint\libtommath\get_mag_ul(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_int * a ) MP_WUR
@@ -1509,7 +1511,7 @@ MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_in
 
 **Native result:** `MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_get_mag_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L328)
 
@@ -1521,10 +1523,10 @@ MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `size` | `int` | — |
 
 ```c
 mp_err mp_grow ( mp_int * a , int size ) MP_WUR
@@ -1536,10 +1538,10 @@ mp_err mp_grow ( mp_int * a , int size ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_grow`](../number.lm2#L2747):**
 
 ```lm2
-number\bigint\libtommath\grow(a := input_a; size := input_size)
+number\bigint\libtommath\grow(input_a input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1552,15 +1554,15 @@ number\bigint\libtommath\grow(a := input_a; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rop` | `mp_int *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
-| `order` | `int` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `endian` | `int` | Параметр исходного C-объявления. |
-| `nails` | `size_t` | Параметр исходного C-объявления. |
-| `op` | `const void *` | Параметр исходного C-объявления. |
+| `rop` | `@c.mp_int` | — |
+| `count` | `size_t` | — |
+| `order` | `int` | — |
+| `size` | `size_t` | — |
+| `endian` | `int` | — |
+| `nails` | `size_t` | — |
+| `op` | `c.lmx_base_libtommath_readonly_void_00d8f63b14` | — |
 
 ```c
 MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int order , size_t size , int endian , size_t nails , const void * op ) MP_WUR
@@ -1570,7 +1572,7 @@ MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int
 
 **Native result:** `MP_DEPRECATED ( mp_unpack ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_import`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L377) · [tommath.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L378)
 
@@ -1580,9 +1582,9 @@ MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_incr ( mp_int * a ) MP_WUR
@@ -1592,10 +1594,10 @@ mp_err mp_incr ( mp_int * a ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_incr`](../number.lm2#L2870):**
 
 ```lm2
-number\bigint\libtommath\incr(a := input_a)
+number\bigint\libtommath\incr(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1608,9 +1610,9 @@ number\bigint\libtommath\incr(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_init ( mp_int * a ) MP_WUR
@@ -1622,10 +1624,10 @@ mp_err mp_init ( mp_int * a ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init`](../number.lm2#L2876):**
 
 ```lm2
-number\bigint\libtommath\init(a := input_a)
+number\bigint\libtommath\init(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1638,10 +1640,10 @@ number\bigint\libtommath\init(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
@@ -1653,10 +1655,10 @@ mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_copy`](../number.lm2#L2485):**
 
 ```lm2
-number\bigint\libtommath\init_copy(a := input_a; b := input_b)
+number\bigint\libtommath\init_copy(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,10 +1671,10 @@ number\bigint\libtommath\init_copy(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int32_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.int32_t` | — |
 
 ```c
 mp_err mp_init_i32 ( mp_int * a , int32_t b ) MP_WUR
@@ -1680,10 +1682,10 @@ mp_err mp_init_i32 ( mp_int * a , int32_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_i32`](../number.lm2#L2425):**
 
 ```lm2
-number\bigint\libtommath\init_i32(a := input_a; b := input_b)
+number\bigint\libtommath\init_i32(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1698,10 +1700,10 @@ number\bigint\libtommath\init_i32(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int64_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.int64_t` | — |
 
 ```c
 mp_err mp_init_i64 ( mp_int * a , int64_t b ) MP_WUR
@@ -1709,10 +1711,10 @@ mp_err mp_init_i64 ( mp_int * a , int64_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_i64`](../number.lm2#L2447):**
 
 ```lm2
-number\bigint\libtommath\init_i64(a := input_a; b := input_b)
+number\bigint\libtommath\init_i64(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1727,10 +1729,10 @@ number\bigint\libtommath\init_i64(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.long` | — |
 
 ```c
 mp_err mp_init_l ( mp_int * a , long b ) MP_WUR
@@ -1738,10 +1740,10 @@ mp_err mp_init_l ( mp_int * a , long b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_l`](../number.lm2#L2630):**
 
 ```lm2
-number\bigint\libtommath\init_l(a := input_a; b := input_b)
+number\bigint\libtommath\init_l(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1756,10 +1758,10 @@ number\bigint\libtommath\init_l(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `long long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_long_long_8df8092af5` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_WUR
@@ -1767,7 +1769,7 @@ MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_
 
 **Native result:** `MP_DEPRECATED ( mp_init_i64 ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_init_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L343)
 
@@ -1779,12 +1781,12 @@ MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mp` | `mp_int *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `mp` | `@c.mp_int` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
@@ -1794,7 +1796,7 @@ mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `mp_init_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [tommath.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L273) · [tommath.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L274)
 
@@ -1804,10 +1806,10 @@ mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.mp_digit` | — |
 
 ```c
 mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR
@@ -1817,10 +1819,10 @@ mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_set`](../number.lm2#L2653):**
 
 ```lm2
-number\bigint\libtommath\init_set(a := input_a; b := input_b)
+number\bigint\libtommath\init_set(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1833,10 +1835,10 @@ number\bigint\libtommath\init_set(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long b ) MP_WUR
@@ -1844,7 +1846,7 @@ MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long
 
 **Native result:** `MP_DEPRECATED ( mp_init_ul ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_init_set_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L361)
 
@@ -1856,10 +1858,10 @@ MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `size` | `int` | — |
 
 ```c
 mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
@@ -1871,10 +1873,10 @@ mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_size`](../number.lm2#L2754):**
 
 ```lm2
-number\bigint\libtommath\init_size(a := input_a; size := input_size)
+number\bigint\libtommath\init_size(input_a input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1887,10 +1889,10 @@ number\bigint\libtommath\init_size(a := input_a; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.uint32_t` | — |
 
 ```c
 mp_err mp_init_u32 ( mp_int * a , uint32_t b ) MP_WUR
@@ -1898,10 +1900,10 @@ mp_err mp_init_u32 ( mp_int * a , uint32_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_u32`](../number.lm2#L2676):**
 
 ```lm2
-number\bigint\libtommath\init_u32(a := input_a; b := input_b)
+number\bigint\libtommath\init_u32(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1916,10 +1918,10 @@ number\bigint\libtommath\init_u32(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `uint64_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.uint64_t` | — |
 
 ```c
 mp_err mp_init_u64 ( mp_int * a , uint64_t b ) MP_WUR
@@ -1927,10 +1929,10 @@ mp_err mp_init_u64 ( mp_int * a , uint64_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_u64`](../number.lm2#L2699):**
 
 ```lm2
-number\bigint\libtommath\init_u64(a := input_a; b := input_b)
+number\bigint\libtommath\init_u64(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1945,10 +1947,10 @@ number\bigint\libtommath\init_u64(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
 
 ```c
 mp_err mp_init_ul ( mp_int * a , unsigned long b ) MP_WUR
@@ -1956,10 +1958,10 @@ mp_err mp_init_ul ( mp_int * a , unsigned long b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_init_ul`](../number.lm2#L2607):**
 
 ```lm2
-number\bigint\libtommath\init_ul(a := input_a; b := input_b)
+number\bigint\libtommath\init_ul(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1974,10 +1976,10 @@ number\bigint\libtommath\init_ul(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned long long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long long b ) MP_WUR
@@ -1985,7 +1987,7 @@ MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long lo
 
 **Native result:** `MP_DEPRECATED ( mp_init_u64 ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_init_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L348)
 
@@ -1997,11 +1999,11 @@ MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long lo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_invmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2013,10 +2015,10 @@ hac 14.61, стр. 608
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_invmod`](../number.lm2#L1912):**
 
 ```lm2
-number\bigint\libtommath\invmod(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\invmod(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2029,10 +2031,10 @@ number\bigint\libtommath\invmod(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `const mp_int *` | Параметр исходного C-объявления. |
-| `ret` | `mp_bool *` | Параметр исходного C-объявления. |
+| `arg` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `ret` | `@c.mp_bool` | — |
 
 ```c
 mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
@@ -2044,10 +2046,10 @@ mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_is_square`](../number.lm2#L2239):**
 
 ```lm2
-number\bigint\libtommath\is_square(arg := input_arg; ret := input_ret)
+number\bigint\libtommath\is_square(input_arg input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2060,9 +2062,9 @@ number\bigint\libtommath\is_square(arg := input_arg; ret := input_ret)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_bool mp_iseven ( const mp_int * a ) MP_WUR
@@ -2072,10 +2074,10 @@ mp_bool mp_iseven ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_iseven`](../number.lm2#L1621):**
 
 ```lm2
-number\bigint\libtommath\iseven(a := input_a)
+number\bigint\libtommath\iseven(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2088,9 +2090,9 @@ number\bigint\libtommath\iseven(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_bool mp_isodd ( const mp_int * a ) MP_WUR
@@ -2098,10 +2100,10 @@ mp_bool mp_isodd ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_isodd`](../number.lm2#L1626):**
 
 ```lm2
-number\bigint\libtommath\isodd(a := input_a)
+number\bigint\libtommath\isodd(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2116,11 +2118,11 @@ number\bigint\libtommath\isodd(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `n` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@int` | — |
 
 ```c
 MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_int * n , int * c ) MP_WUR
@@ -2130,7 +2132,7 @@ MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_in
 
 **Native result:** `MP_DEPRECATED ( mp_kronecker ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_jacobi`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L581) · [tommath.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L582)
 
@@ -2140,11 +2142,11 @@ MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `p` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `p` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@int` | — |
 
 ```c
 mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
@@ -2158,10 +2160,10 @@ mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_kronecker`](../number.lm2#L1796):**
 
 ```lm2
-number\bigint\libtommath\kronecker(a := input_a; p := input_p; c := input_c)
+number\bigint\libtommath\kronecker(input_a input_p input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2174,11 +2176,11 @@ number\bigint\libtommath\kronecker(a := input_a; p := input_p; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_lcm ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2190,10 +2192,10 @@ c = [a, b] или (a*b)/(a, b)
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_lcm`](../number.lm2#L1920):**
 
 ```lm2
-number\bigint\libtommath\lcm(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\lcm(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2206,11 +2208,11 @@ number\bigint\libtommath\lcm(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `base` | `int` | Параметр исходного C-объявления. |
-| `c` | `int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `base` | `int` | — |
+| `c` | `@int` | — |
 
 ```c
 mp_err mp_log_n ( const mp_int * a , int base , int * c ) MP_WUR
@@ -2220,10 +2222,10 @@ integer логарифм по основанию integer
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_log_n`](../number.lm2#L2187):**
 
 ```lm2
-number\bigint\libtommath\log_n(a := input_a; base := input_base; c := input_c)
+number\bigint\libtommath\log_n(input_a input_base input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2236,11 +2238,11 @@ number\bigint\libtommath\log_n(a := input_a; base := input_base; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `base` | `uint32_t` | Параметр исходного C-объявления. |
-| `c` | `uint32_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `base` | `c.uint32_t` | — |
+| `c` | `@c.uint32_t` | — |
 
 ```c
 MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base , uint32_t * c ) MP_WUR
@@ -2248,7 +2250,7 @@ MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base 
 
 **Native result:** `MP_DEPRECATED ( mp_log_n ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_log_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L555)
 
@@ -2260,10 +2262,10 @@ MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `int` | — |
 
 ```c
 mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
@@ -2275,10 +2277,10 @@ mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_lshd`](../number.lm2#L2766):**
 
 ```lm2
-number\bigint\libtommath\lshd(a := input_a; b := input_b)
+number\bigint\libtommath\lshd(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2291,11 +2293,11 @@ number\bigint\libtommath\lshd(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_mod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2307,10 +2309,10 @@ c = a mod b, 0 <= c < b, если b > 0, b < c <= 0, если b < 0
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mod`](../number.lm2#L1928):**
 
 ```lm2
-number\bigint\libtommath\mod(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\mod(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2323,11 +2325,11 @@ number\bigint\libtommath\mod(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `int` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_mod_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -2339,10 +2341,10 @@ c = мод 2**b
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mod_2d`](../number.lm2#L2131):**
 
 ```lm2
-number\bigint\libtommath\mod_2d(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\mod_2d(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2355,11 +2357,11 @@ number\bigint\libtommath\mod_2d(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_digit *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_digit` | — |
 
 ```c
 mp_err mp_mod_d ( const mp_int * a , mp_digit b , mp_digit * c ) MP_WUR
@@ -2369,10 +2371,10 @@ c = a mod b, 0 <= c < b
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mod_d`](../number.lm2#L2046):**
 
 ```lm2
-number\bigint\libtommath\mod_d(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\mod_d(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2385,10 +2387,10 @@ number\bigint\libtommath\mod_d(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_err mp_montgomery_calc_normalization ( mp_int * a , const mp_int * b ) MP_WUR
@@ -2402,10 +2404,10 @@ method немного модифицирован для безусловного
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_montgomery_calc_normalization`](../number.lm2#L2493):**
 
 ```lm2
-number\bigint\libtommath\montgomery_calc_normalization(a := input_a; b := input_b)
+number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2418,11 +2420,11 @@ number\bigint\libtommath\montgomery_calc_normalization(a := input_a; b := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mp_int *` | Параметр исходного C-объявления. |
-| `n` | `const mp_int *` | Параметр исходного C-объявления. |
-| `rho` | `mp_digit` | Параметр исходного C-объявления. |
+| `x` | `@c.mp_int` | — |
+| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `rho` | `c.mp_digit` | — |
 
 ```c
 mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_WUR
@@ -2434,10 +2436,10 @@ mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_montgomery_reduce`](../number.lm2#L2558):**
 
 ```lm2
-number\bigint\libtommath\montgomery_reduce(x := input_x; n := input_n; rho := input_rho)
+number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2450,10 +2452,10 @@ number\bigint\libtommath\montgomery_reduce(x := input_x; n := input_n; rho := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `const mp_int *` | Параметр исходного C-объявления. |
-| `rho` | `mp_digit *` | Параметр исходного C-объявления. |
+| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `rho` | `@c.mp_digit` | — |
 
 ```c
 mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
@@ -2465,10 +2467,10 @@ mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_montgomery_setup`](../number.lm2#L2275):**
 
 ```lm2
-number\bigint\libtommath\montgomery_setup(n := input_n; rho := input_rho)
+number\bigint\libtommath\montgomery_setup(input_n input_rho)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2481,11 +2483,11 @@ number\bigint\libtommath\montgomery_setup(n := input_n; rho := input_rho)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2497,10 +2499,10 @@ mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mul`](../number.lm2#L1936):**
 
 ```lm2
-number\bigint\libtommath\mul(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\mul(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2513,10 +2515,10 @@ number\bigint\libtommath\mul(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR
@@ -2526,10 +2528,10 @@ mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mul_2`](../number.lm2#L2316):**
 
 ```lm2
-number\bigint\libtommath\mul_2(a := input_a; b := input_b)
+number\bigint\libtommath\mul_2(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2542,11 +2544,11 @@ number\bigint\libtommath\mul_2(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `int` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_mul_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -2558,10 +2560,10 @@ c = a * 2**b, реализовано как c = a << b
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mul_2d`](../number.lm2#L2139):**
 
 ```lm2
-number\bigint\libtommath\mul_2d(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\mul_2d(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2574,11 +2576,11 @@ number\bigint\libtommath\mul_2d(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -2590,10 +2592,10 @@ mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mul_d`](../number.lm2#L2069):**
 
 ```lm2
-number\bigint\libtommath\mul_d(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\mul_d(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2606,12 +2608,12 @@ number\bigint\libtommath\mul_d(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `const mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `d` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_mulmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -2621,10 +2623,10 @@ d = a * b (модуль c)
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_mulmod`](../number.lm2#L1838):**
 
 ```lm2
-number\bigint\libtommath\mulmod(a := input_a; b := input_b; c := input_c; d := input_d)
+number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2637,11 +2639,11 @@ number\bigint\libtommath\mulmod(a := input_a; b := input_b; c := input_c; d := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -2649,7 +2651,7 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root ( const mp_int * a , mp_digit b , m
 
 **Native result:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_n_root`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L569)
 
@@ -2661,12 +2663,12 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root ( const mp_int * a , mp_digit b , m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
-| `fast` | `int` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_int` | — |
+| `fast` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b , mp_int * c , int fast ) MP_WUR
@@ -2674,7 +2676,7 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b 
 
 **Native result:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_n_root_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570)
 
@@ -2686,10 +2688,10 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR
@@ -2699,10 +2701,10 @@ mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_neg`](../number.lm2#L2323):**
 
 ```lm2
-number\bigint\libtommath\neg(a := input_a; b := input_b)
+number\bigint\libtommath\neg(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2715,11 +2717,11 @@ number\bigint\libtommath\neg(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2729,10 +2731,10 @@ mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_or`](../number.lm2#L1944):**
 
 ```lm2
-number\bigint\libtommath\or(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\or(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2745,16 +2747,16 @@ number\bigint\libtommath\or(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rop` | `void *` | Параметр исходного C-объявления. |
-| `maxcount` | `size_t` | Параметр исходного C-объявления. |
-| `written` | `size_t *` | Параметр исходного C-объявления. |
-| `order` | `mp_order` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `endian` | `mp_endian` | Параметр исходного C-объявления. |
-| `nails` | `size_t` | Параметр исходного C-объявления. |
-| `op` | `const mp_int *` | Параметр исходного C-объявления. |
+| `rop` | `@` | — |
+| `maxcount` | `size_t` | — |
+| `written` | `@size_t` | — |
+| `order` | `c.mp_order` | — |
+| `size` | `size_t` | — |
+| `endian` | `c.mp_endian` | — |
+| `nails` | `size_t` | — |
+| `op` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order order , size_t size , mp_endian endian , size_t nails , const mp_int * op ) MP_WUR
@@ -2764,10 +2766,10 @@ mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order orde
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_pack`](../number.lm2#L2413):**
 
 ```lm2
-number\bigint\libtommath\pack(rop := input_rop; maxcount := input_maxcount; written := input_written; order := input_order; size := input_size; endian := input_endian; nails := input_nails; op := input_op)
+number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2780,11 +2782,11 @@ number\bigint\libtommath\pack(rop := input_rop; maxcount := input_maxcount; writ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `nails` | `size_t` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `nails` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR
@@ -2794,10 +2796,10 @@ size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_pack_count`](../number.lm2#L2388):**
 
 ```lm2
-number\bigint\libtommath\pack_count(a := input_a; nails := input_nails; size := input_size)
+number\bigint\libtommath\pack_count(input_a input_nails input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2810,11 +2812,11 @@ number\bigint\libtommath\pack_count(a := input_a; nails := input_nails; size := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `result` | `mp_bool *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `result` | `@c.mp_bool` | — |
 
 ```c
 mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR
@@ -2830,10 +2832,10 @@ mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result 
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_prime_fermat`](../number.lm2#L1773):**
 
 ```lm2
-number\bigint\libtommath\prime_fermat(a := input_a; b := input_b; result := input_result)
+number\bigint\libtommath\prime_fermat(input_a input_b input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2846,10 +2848,10 @@ number\bigint\libtommath\prime_fermat(a := input_a; b := input_b; result := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `const mp_int *` | Параметр исходного C-объявления. |
-| `result` | `mp_bool *` | Параметр исходного C-объявления. |
+| `N` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `result` | `@c.mp_bool` | — |
 
 ```c
 mp_err mp_prime_frobenius_underwood ( const mp_int * N , mp_bool * result ) MP_WUR
@@ -2863,10 +2865,10 @@ TODO: Оба значения меньше N^(1/4),  пришлось бы ис�
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_prime_frobenius_underwood`](../number.lm2#L2215):**
 
 ```lm2
-number\bigint\libtommath\prime_frobenius_underwood(N := input_N; result := input_result)
+number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2879,10 +2881,10 @@ number\bigint\libtommath\prime_frobenius_underwood(N := input_N; result := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `result` | `mp_bool *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `result` | `@c.mp_bool` | — |
 
 ```c
 MP_DEPRECATED ( mp_prime_is_prime ) mp_err mp_prime_is_divisible ( const mp_int * a , mp_bool * result ) MP_WUR
@@ -2892,7 +2894,7 @@ result=1, если a делится на одно из первых просты
 
 **Native result:** `MP_DEPRECATED ( mp_prime_is_prime ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_prime_is_divisible`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L651) · [tommath.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L652)
 
@@ -2902,11 +2904,11 @@ result=1, если a делится на одно из первых просты
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `t` | `int` | Параметр исходного C-объявления. |
-| `result` | `mp_bool *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `t` | `int` | — |
+| `result` | `@c.mp_bool` | — |
 
 ```c
 mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
@@ -2918,10 +2920,10 @@ mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_prime_is_prime`](../number.lm2#L2108):**
 
 ```lm2
-number\bigint\libtommath\prime_is_prime(a := input_a; t := input_t; result := input_result)
+number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2934,11 +2936,11 @@ number\bigint\libtommath\prime_is_prime(a := input_a; t := input_t; result := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `result` | `mp_bool *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `result` | `@c.mp_bool` | — |
 
 ```c
 mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR
@@ -2953,10 +2955,10 @@ mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * r
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_prime_miller_rabin`](../number.lm2#L1781):**
 
 ```lm2
-number\bigint\libtommath\prime_miller_rabin(a := input_a; b := input_b; result := input_result)
+number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2969,11 +2971,11 @@ number\bigint\libtommath\prime_miller_rabin(a := input_a; b := input_b; result :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `t` | `int` | Параметр исходного C-объявления. |
-| `bbs_style` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `t` | `int` | — |
+| `bbs_style` | `int` | — |
 
 ```c
 mp_err mp_prime_next_prime ( mp_int * a , int t , int bbs_style ) MP_WUR
@@ -2985,10 +2987,10 @@ bbs_style = 1  означает, что штрих должен соответс
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_prime_next_prime`](../number.lm2#L2799):**
 
 ```lm2
-number\bigint\libtommath\prime_next_prime(a := input_a; t := input_t; bbs_style := input_bbs_style)
+number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3001,9 +3003,9 @@ number\bigint\libtommath\prime_next_prime(a := input_a; t := input_t; bbs_style 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `int` | Параметр исходного C-объявления. |
+| `size` | `int` | — |
 
 ```c
 int mp_prime_rabin_miller_trials ( int size ) MP_WUR
@@ -3023,10 +3025,10 @@ number\bigint\libtommath\prime_rabin_miller_trials(2048)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 6. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`mp_prime_rabin_miller_trials`](../number.lm2#L1741):**
 
 ```lm2
-number\bigint\libtommath\prime_rabin_miller_trials(size := input_size)
+number\bigint\libtommath\prime_rabin_miller_trials(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3039,12 +3041,12 @@ number\bigint\libtommath\prime_rabin_miller_trials(size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `t` | `int` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `t` | `int` | — |
+| `size` | `int` | — |
+| `flags` | `int` | — |
 
 ```c
 mp_err mp_prime_rand ( mp_int * a , int t , int size , int flags ) MP_WUR
@@ -3052,10 +3054,10 @@ mp_err mp_prime_rand ( mp_int * a , int t , int size , int flags ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_prime_rand`](../number.lm2#L2815):**
 
 ```lm2
-number\bigint\libtommath\prime_rand(a := input_a; t := input_t; size := input_size; flags := input_flags)
+number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3070,14 +3072,14 @@ number\bigint\libtommath\prime_rand(a := input_a; t := input_t; size := input_si
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `t` | `int` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `cb` | `private_mp_prime_callback` | Параметр исходного C-объявления. |
-| `dat` | `void *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `t` | `int` | — |
+| `size` | `int` | — |
+| `flags` | `int` | — |
+| `cb` | `c.private_mp_prime_callback` | — |
+| `dat` | `@` | — |
 
 ```c
 MP_DEPRECATED ( mp_prime_rand ) mp_err mp_prime_random_ex ( mp_int * a , int t , int size , int flags , private_mp_prime_callback cb , void * dat ) MP_WUR
@@ -3095,7 +3097,7 @@ MP_PRIME_2MSB_ON  -  сделать второй старший bit единиц
 
 **Native result:** `MP_DEPRECATED ( mp_prime_rand ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_prime_random_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L713) · [tommath.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L726)
 
@@ -3105,10 +3107,10 @@ MP_PRIME_2MSB_ON  -  сделать второй старший bit единиц
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `result` | `mp_bool *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `result` | `@c.mp_bool` | — |
 
 ```c
 mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) MP_WUR
@@ -3118,10 +3120,10 @@ mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) M
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_prime_strong_lucas_selfridge`](../number.lm2#L2227):**
 
 ```lm2
-number\bigint\libtommath\prime_strong_lucas_selfridge(a := input_a; result := input_result)
+number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3134,11 +3136,11 @@ number\bigint\libtommath\prime_strong_lucas_selfridge(a := input_a; result := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
-| `size` | `int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `radix` | `int` | — |
+| `size` | `@int` | — |
 
 ```c
 mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR
@@ -3148,10 +3150,10 @@ mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_radix_size`](../number.lm2#L2201):**
 
 ```lm2
-number\bigint\libtommath\radix_size(a := input_a; radix := input_radix; size := input_size)
+number\bigint\libtommath\radix_size(input_a input_radix input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3164,10 +3166,10 @@ number\bigint\libtommath\radix_size(a := input_a; radix := input_radix; size := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `digits` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `digits` | `int` | — |
 
 ```c
 mp_err mp_rand ( mp_int * a , int digits ) MP_WUR
@@ -3177,10 +3179,10 @@ mp_err mp_rand ( mp_int * a , int digits ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rand`](../number.lm2#L2735):**
 
 ```lm2
-number\bigint\libtommath\rand(a := input_a; digits := input_digits)
+number\bigint\libtommath\rand(input_a input_digits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3193,9 +3195,9 @@ number\bigint\libtommath\rand(a := input_a; digits := input_digits)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_digit *` | Параметр исходного C-объявления. |
+| `r` | `@c.mp_digit` | — |
 
 ```c
 MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
@@ -3205,7 +3207,7 @@ MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
 
 **Native result:** `MP_DEPRECATED ( mp_rand ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_rand_digit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L427) · [tommath.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L428)
 
@@ -3215,9 +3217,9 @@ MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `mp_err ( * ) ( void * out , size_t size )` | Параметр исходного C-объявления. |
+| `source` | `c.lmx_base_libtommath_mp_err_void_out_size_t_size_257cf2d136` | — |
 
 ```c
 void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )
@@ -3227,10 +3229,10 @@ void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rand_source`](../number.lm2#L1565):**
 
 ```lm2
-number\bigint\libtommath\rand_source(source := input_source)
+number\bigint\libtommath\rand_source(input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3243,11 +3245,11 @@ number\bigint\libtommath\rand_source(source := input_source)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `str` | `c.lmx_base_libtommath_readonly_char_79fef0e48a` | — |
+| `radix` | `int` | — |
 
 ```c
 mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR
@@ -3257,10 +3259,10 @@ mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_read_radix`](../number.lm2#L2472):**
 
 ```lm2
-number\bigint\libtommath\read_radix(a := input_a; str := input_str; radix := input_radix)
+number\bigint\libtommath\read_radix(input_a input_str input_radix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3273,11 +3275,11 @@ number\bigint\libtommath\read_radix(a := input_a; str := input_str; radix := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `c` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `c` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_from_sbin ) mp_err mp_read_signed_bin ( mp_int * a , const unsigned char * b , int c ) MP_WUR
@@ -3285,7 +3287,7 @@ MP_DEPRECATED ( mp_from_sbin ) mp_err mp_read_signed_bin ( mp_int * a , const un
 
 **Native result:** `MP_DEPRECATED ( mp_from_sbin ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_read_signed_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L740)
 
@@ -3297,11 +3299,11 @@ MP_DEPRECATED ( mp_from_sbin ) mp_err mp_read_signed_bin ( mp_int * a , const un
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `c` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `c` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const unsigned char * b , int c ) MP_WUR
@@ -3309,7 +3311,7 @@ MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const 
 
 **Native result:** `MP_DEPRECATED ( mp_from_ubin ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_read_unsigned_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L735)
 
@@ -3321,11 +3323,11 @@ MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mp_int *` | Параметр исходного C-объявления. |
-| `m` | `const mp_int *` | Параметр исходного C-объявления. |
-| `mu` | `const mp_int *` | Параметр исходного C-объявления. |
+| `x` | `@c.mp_int` | — |
+| `m` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `mu` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
@@ -3340,10 +3342,10 @@ mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_reduce`](../number.lm2#L2529):**
 
 ```lm2
-number\bigint\libtommath\reduce(x := input_x; m := input_m; mu := input_mu)
+number\bigint\libtommath\reduce(input_x input_m input_mu)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3356,11 +3358,11 @@ number\bigint\libtommath\reduce(x := input_x; m := input_m; mu := input_mu)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `n` | `const mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_digit` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `d` | `c.mp_digit` | — |
 
 ```c
 mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
@@ -3372,10 +3374,10 @@ mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_reduce_2k`](../number.lm2#L2544):**
 
 ```lm2
-number\bigint\libtommath\reduce_2k(a := input_a; n := input_n; d := input_d)
+number\bigint\libtommath\reduce_2k(input_a input_n input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3388,11 +3390,11 @@ number\bigint\libtommath\reduce_2k(a := input_a; n := input_n; d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `n` | `const mp_int *` | Параметр исходного C-объявления. |
-| `d` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `d` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WUR
@@ -3404,10 +3406,10 @@ mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WU
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_reduce_2k_l`](../number.lm2#L2515):**
 
 ```lm2
-number\bigint\libtommath\reduce_2k_l(a := input_a; n := input_n; d := input_d)
+number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3420,10 +3422,10 @@ number\bigint\libtommath\reduce_2k_l(a := input_a; n := input_n; d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_digit *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `d` | `@c.mp_digit` | — |
 
 ```c
 mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
@@ -3435,10 +3437,10 @@ mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_reduce_2k_setup`](../number.lm2#L2252):**
 
 ```lm2
-number\bigint\libtommath\reduce_2k_setup(a := input_a; d := input_d)
+number\bigint\libtommath\reduce_2k_setup(input_a input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3451,10 +3453,10 @@ number\bigint\libtommath\reduce_2k_setup(a := input_a; d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `d` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
@@ -3466,10 +3468,10 @@ mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_reduce_2k_setup_l`](../number.lm2#L2342):**
 
 ```lm2
-number\bigint\libtommath\reduce_2k_setup_l(a := input_a; d := input_d)
+number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3482,9 +3484,9 @@ number\bigint\libtommath\reduce_2k_setup_l(a := input_a; d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
@@ -3496,10 +3498,10 @@ mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_reduce_is_2k`](../number.lm2#L1632):**
 
 ```lm2
-number\bigint\libtommath\reduce_is_2k(a := input_a)
+number\bigint\libtommath\reduce_is_2k(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3512,9 +3514,9 @@ number\bigint\libtommath\reduce_is_2k(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
@@ -3526,10 +3528,10 @@ mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Форма вызова:**
+**Форма вызова [`mp_reduce_is_2k_l`](../number.lm2#L1638):**
 
 ```lm2
-number\bigint\libtommath\reduce_is_2k_l(a := input_a)
+number\bigint\libtommath\reduce_is_2k_l(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3542,10 +3544,10 @@ number\bigint\libtommath\reduce_is_2k_l(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
@@ -3557,10 +3559,10 @@ mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_reduce_setup`](../number.lm2#L2500):**
 
 ```lm2
-number\bigint\libtommath\reduce_setup(a := input_a; b := input_b)
+number\bigint\libtommath\reduce_setup(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3573,11 +3575,11 @@ number\bigint\libtommath\reduce_setup(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `int` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -3595,10 +3597,10 @@ mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_root_n`](../number.lm2#L2147):**
 
 ```lm2
-number\bigint\libtommath\root_n(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\root_n(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3611,11 +3613,11 @@ number\bigint\libtommath\root_n(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `uint32_t` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.uint32_t` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b , mp_int * c ) MP_WUR
@@ -3623,7 +3625,7 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b ,
 
 **Native result:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_root_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L568)
 
@@ -3635,10 +3637,10 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b ,
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `int` | — |
 
 ```c
 void mp_rshd ( mp_int * a , int b )
@@ -3650,10 +3652,10 @@ void mp_rshd ( mp_int * a , int b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_rshd`](../number.lm2#L2784):**
 
 ```lm2
-number\bigint\libtommath\rshd(a := input_a; b := input_b)
+number\bigint\libtommath\rshd(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3666,9 +3668,9 @@ number\bigint\libtommath\rshd(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 size_t mp_sbin_size ( const mp_int * a ) MP_WUR
@@ -3678,10 +3680,10 @@ size_t mp_sbin_size ( const mp_int * a ) MP_WUR
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_sbin_size`](../number.lm2#L1693):**
 
 ```lm2
-number\bigint\libtommath\sbin_size(a := input_a)
+number\bigint\libtommath\sbin_size(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3694,10 +3696,10 @@ number\bigint\libtommath\sbin_size(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.mp_digit` | — |
 
 ```c
 void mp_set ( mp_int * a , mp_digit b )
@@ -3709,10 +3711,10 @@ void mp_set ( mp_int * a , mp_digit b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_set`](../number.lm2#L2664):**
 
 ```lm2
-number\bigint\libtommath\set(a := input_a; b := input_b)
+number\bigint\libtommath\set(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3725,10 +3727,10 @@ number\bigint\libtommath\set(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `double` | — |
 
 ```c
 mp_err mp_set_double ( mp_int * a , double b ) MP_WUR
@@ -3736,10 +3738,10 @@ mp_err mp_set_double ( mp_int * a , double b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_set_double`](../number.lm2#L2722):**
 
 ```lm2
-number\bigint\libtommath\set_double(a := input_a; b := input_b)
+number\bigint\libtommath\set_double(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3754,10 +3756,10 @@ number\bigint\libtommath\set_double(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int32_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.int32_t` | — |
 
 ```c
 void mp_set_i32 ( mp_int * a , int32_t b )
@@ -3765,10 +3767,10 @@ void mp_set_i32 ( mp_int * a , int32_t b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_set_i32`](../number.lm2#L2435):**
 
 ```lm2
-number\bigint\libtommath\set_i32(a := input_a; b := input_b)
+number\bigint\libtommath\set_i32(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3783,10 +3785,10 @@ number\bigint\libtommath\set_i32(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int64_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.int64_t` | — |
 
 ```c
 void mp_set_i64 ( mp_int * a , int64_t b )
@@ -3794,10 +3796,10 @@ void mp_set_i64 ( mp_int * a , int64_t b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_set_i64`](../number.lm2#L2457):**
 
 ```lm2
-number\bigint\libtommath\set_i64(a := input_a; b := input_b)
+number\bigint\libtommath\set_i64(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3812,10 +3814,10 @@ number\bigint\libtommath\set_i64(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )
@@ -3823,7 +3825,7 @@ MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )
 
 **Native result:** `MP_DEPRECATED ( mp_set_ul ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_set_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L358)
 
@@ -3835,10 +3837,10 @@ MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.long` | — |
 
 ```c
 void mp_set_l ( mp_int * a , long b )
@@ -3846,10 +3848,10 @@ void mp_set_l ( mp_int * a , long b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_set_l`](../number.lm2#L2640):**
 
 ```lm2
-number\bigint\libtommath\set_l(a := input_a; b := input_b)
+number\bigint\libtommath\set_l(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3864,10 +3866,10 @@ number\bigint\libtommath\set_l(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `long long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_long_long_8df8092af5` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )
@@ -3875,7 +3877,7 @@ MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )
 
 **Native result:** `MP_DEPRECATED ( mp_set_i64 ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_set_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L342)
 
@@ -3887,10 +3889,10 @@ MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )
@@ -3898,7 +3900,7 @@ MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )
 
 **Native result:** `MP_DEPRECATED ( mp_set_ul ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_set_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L359)
 
@@ -3910,10 +3912,10 @@ MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned long long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned long long b )
@@ -3921,7 +3923,7 @@ MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned lon
 
 **Native result:** `MP_DEPRECATED ( mp_set_ull ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_set_long_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L360)
 
@@ -3933,10 +3935,10 @@ MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned lon
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.uint32_t` | — |
 
 ```c
 void mp_set_u32 ( mp_int * a , uint32_t b )
@@ -3946,10 +3948,10 @@ void mp_set_u32 ( mp_int * a , uint32_t b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_set_u32`](../number.lm2#L2687):**
 
 ```lm2
-number\bigint\libtommath\set_u32(a := input_a; b := input_b)
+number\bigint\libtommath\set_u32(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3962,10 +3964,10 @@ number\bigint\libtommath\set_u32(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `uint64_t` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.uint64_t` | — |
 
 ```c
 void mp_set_u64 ( mp_int * a , uint64_t b )
@@ -3975,10 +3977,10 @@ void mp_set_u64 ( mp_int * a , uint64_t b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_set_u64`](../number.lm2#L2710):**
 
 ```lm2
-number\bigint\libtommath\set_u64(a := input_a; b := input_b)
+number\bigint\libtommath\set_u64(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3991,10 +3993,10 @@ number\bigint\libtommath\set_u64(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
 
 ```c
 void mp_set_ul ( mp_int * a , unsigned long b )
@@ -4004,10 +4006,10 @@ void mp_set_ul ( mp_int * a , unsigned long b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_set_ul`](../number.lm2#L2618):**
 
 ```lm2
-number\bigint\libtommath\set_ul(a := input_a; b := input_b)
+number\bigint\libtommath\set_ul(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4020,10 +4022,10 @@ number\bigint\libtommath\set_ul(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned long long` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b )
@@ -4033,7 +4035,7 @@ MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b
 
 **Native result:** `MP_DEPRECATED ( mp_set_u64 ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_set_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L345) · [tommath.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L347)
 
@@ -4043,9 +4045,9 @@ MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_shrink ( mp_int * a ) MP_WUR
@@ -4057,10 +4059,10 @@ mp_err mp_shrink ( mp_int * a ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_shrink`](../number.lm2#L2882):**
 
 ```lm2
-number\bigint\libtommath\shrink(a := input_a)
+number\bigint\libtommath\shrink(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4073,9 +4075,9 @@ number\bigint\libtommath\shrink(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WUR
@@ -4083,7 +4085,7 @@ MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WU
 
 **Native result:** `MP_DEPRECATED ( mp_sbin_size ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_signed_bin_size`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L739)
 
@@ -4095,11 +4097,11 @@ MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WU
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `int` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -4109,10 +4111,10 @@ mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_signed_rsh`](../number.lm2#L2155):**
 
 ```lm2
-number\bigint\libtommath\signed_rsh(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\signed_rsh(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4125,10 +4127,10 @@ number\bigint\libtommath\signed_rsh(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
@@ -4140,10 +4142,10 @@ mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_sqr`](../number.lm2#L2330):**
 
 ```lm2
-number\bigint\libtommath\sqr(a := input_a; b := input_b)
+number\bigint\libtommath\sqr(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4156,11 +4158,11 @@ number\bigint\libtommath\sqr(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4170,10 +4172,10 @@ mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_sqrmod`](../number.lm2#L1952):**
 
 ```lm2
-number\bigint\libtommath\sqrmod(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\sqrmod(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4186,10 +4188,10 @@ number\bigint\libtommath\sqrmod(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `const mp_int *` | Параметр исходного C-объявления. |
-| `ret` | `mp_int *` | Параметр исходного C-объявления. |
+| `arg` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `ret` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
@@ -4201,10 +4203,10 @@ mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_sqrt`](../number.lm2#L2354):**
 
 ```lm2
-number\bigint\libtommath\sqrt(arg := input_arg; ret := input_ret)
+number\bigint\libtommath\sqrt(input_arg input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4217,11 +4219,11 @@ number\bigint\libtommath\sqrt(arg := input_arg; ret := input_ret)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `const mp_int *` | Параметр исходного C-объявления. |
-| `prime` | `const mp_int *` | Параметр исходного C-объявления. |
-| `ret` | `mp_int *` | Параметр исходного C-объявления. |
+| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `prime` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `ret` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_sqrtmod_prime ( const mp_int * n , const mp_int * prime , mp_int * ret ) MP_WUR
@@ -4234,10 +4236,10 @@ https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_sqrtmod_prime`](../number.lm2#L1982):**
 
 ```lm2
-number\bigint\libtommath\sqrtmod_prime(n := input_n; prime := input_prime; ret := input_ret)
+number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4250,11 +4252,11 @@ number\bigint\libtommath\sqrtmod_prime(n := input_n; prime := input_prime; ret :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4266,10 +4268,10 @@ mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_sub`](../number.lm2#L1960):**
 
 ```lm2
-number\bigint\libtommath\sub(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\sub(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4282,11 +4284,11 @@ number\bigint\libtommath\sub(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `mp_digit` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.mp_digit` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -4298,10 +4300,10 @@ mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_sub_d`](../number.lm2#L2077):**
 
 ```lm2
-number\bigint\libtommath\sub_d(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\sub_d(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4314,12 +4316,12 @@ number\bigint\libtommath\sub_d(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `const mp_int *` | Параметр исходного C-объявления. |
-| `d` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `d` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_submod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -4329,10 +4331,10 @@ d = a - b (по модулю c)
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_submod`](../number.lm2#L1847):**
 
 ```lm2
-number\bigint\libtommath\submod(a := input_a; b := input_b; c := input_c; d := input_d)
+number\bigint\libtommath\submod(input_a input_b input_c input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4345,11 +4347,11 @@ number\bigint\libtommath\submod(a := input_a; b := input_b; c := input_c; d := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_and ) mp_err mp_tc_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4359,7 +4361,7 @@ c = a AND b (двоичное дополнение)
 
 **Native result:** `MP_DEPRECATED ( mp_and ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_tc_and`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L458) · [tommath.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L459)
 
@@ -4369,11 +4371,11 @@ c = a AND b (двоичное дополнение)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `int` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -4383,7 +4385,7 @@ MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b ,
 
 **Native result:** `MP_DEPRECATED ( mp_signed_rsh ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_tc_div_2d`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L465) · [tommath.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L466)
 
@@ -4393,11 +4395,11 @@ MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b ,
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_or ) mp_err mp_tc_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4407,7 +4409,7 @@ c = a OR b (двоичное дополнение)
 
 **Native result:** `MP_DEPRECATED ( mp_or ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_tc_or`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L454) · [tommath.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L455)
 
@@ -4417,11 +4419,11 @@ c = a OR b (двоичное дополнение)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_xor ) mp_err mp_tc_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4431,7 +4433,7 @@ c = a XOR b (двоичное дополнение)
 
 **Native result:** `MP_DEPRECATED ( mp_xor ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_tc_xor`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L450) · [tommath.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L451)
 
@@ -4441,13 +4443,13 @@ c = a XOR b (двоичное дополнение)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `maxlen` | `size_t` | Параметр исходного C-объявления. |
-| `written` | `size_t *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `str` | `@char` | — |
+| `maxlen` | `size_t` | — |
+| `written` | `@size_t` | — |
+| `radix` | `int` | — |
 
 ```c
 mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * written , int radix ) MP_WUR
@@ -4459,10 +4461,10 @@ mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * wr
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_to_radix`](../number.lm2#L2373):**
 
 ```lm2
-number\bigint\libtommath\to_radix(a := input_a; str := input_str; maxlen := input_maxlen; written := input_written; radix := input_radix)
+number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4475,12 +4477,12 @@ number\bigint\libtommath\to_radix(a := input_a; str := input_str; maxlen := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `buf` | `unsigned char *` | Параметр исходного C-объявления. |
-| `maxlen` | `size_t` | Параметр исходного C-объявления. |
-| `written` | `size_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `buf` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `maxlen` | `size_t` | — |
+| `written` | `@size_t` | — |
 
 ```c
 mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR
@@ -4490,10 +4492,10 @@ mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , siz
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_to_sbin`](../number.lm2#L1864):**
 
 ```lm2
-number\bigint\libtommath\to_sbin(a := input_a; buf := input_buf; maxlen := input_maxlen; written := input_written)
+number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4506,10 +4508,10 @@ number\bigint\libtommath\to_sbin(a := input_a; buf := input_buf; maxlen := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned char *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsigned char * b ) MP_WUR
@@ -4517,7 +4519,7 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsign
 
 **Native result:** `MP_DEPRECATED ( mp_to_sbin ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_to_signed_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L741)
 
@@ -4529,11 +4531,11 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsign
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned char *` | Параметр исходного C-объявления. |
-| `outlen` | `unsigned long *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `outlen` | `c.lmx_base_libtommath_unsigned_long_4342aa1d40` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR
@@ -4541,7 +4543,7 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsi
 
 **Native result:** `MP_DEPRECATED ( mp_to_sbin ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_to_signed_bin_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L742)
 
@@ -4553,12 +4555,12 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `buf` | `unsigned char *` | Параметр исходного C-объявления. |
-| `maxlen` | `size_t` | Параметр исходного C-объявления. |
-| `written` | `size_t *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `buf` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `maxlen` | `size_t` | — |
+| `written` | `@size_t` | — |
 
 ```c
 mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR
@@ -4568,10 +4570,10 @@ mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , siz
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_to_ubin`](../number.lm2#L1873):**
 
 ```lm2
-number\bigint\libtommath\to_ubin(a := input_a; buf := input_buf; maxlen := input_maxlen; written := input_written)
+number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4584,10 +4586,10 @@ number\bigint\libtommath\to_ubin(a := input_a; buf := input_buf; maxlen := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned char *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsigned char * b ) MP_WUR
@@ -4595,7 +4597,7 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsi
 
 **Native result:** `MP_DEPRECATED ( mp_to_ubin ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_to_unsigned_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L736)
 
@@ -4607,11 +4609,11 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `unsigned char *` | Параметр исходного C-объявления. |
-| `outlen` | `unsigned long *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `outlen` | `c.lmx_base_libtommath_unsigned_long_4342aa1d40` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR
@@ -4619,7 +4621,7 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , un
 
 **Native result:** `MP_DEPRECATED ( mp_to_ubin ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_to_unsigned_bin_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L737)
 
@@ -4631,11 +4633,11 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , un
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `str` | `@char` | — |
+| `radix` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix ( const mp_int * a , char * str , int radix ) MP_WUR
@@ -4643,7 +4645,7 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix ( const mp_int * a , char * str 
 
 **Native result:** `MP_DEPRECATED ( mp_to_radix ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_toradix`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L753)
 
@@ -4655,12 +4657,12 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix ( const mp_int * a , char * str 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `radix` | `int` | Параметр исходного C-объявления. |
-| `maxlen` | `int` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `str` | `@char` | — |
+| `radix` | `int` | — |
+| `maxlen` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * str , int radix , int maxlen ) MP_WUR
@@ -4668,7 +4670,7 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * st
 
 **Native result:** `MP_DEPRECATED ( mp_to_radix ) mp_err`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_toradix_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L754)
 
@@ -4680,9 +4682,9 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 size_t mp_ubin_size ( const mp_int * a ) MP_WUR
@@ -4692,10 +4694,10 @@ size_t mp_ubin_size ( const mp_int * a ) MP_WUR
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp_ubin_size`](../number.lm2#L1699):**
 
 ```lm2
-number\bigint\libtommath\ubin_size(a := input_a)
+number\bigint\libtommath\ubin_size(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4708,15 +4710,15 @@ number\bigint\libtommath\ubin_size(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rop` | `mp_int *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
-| `order` | `mp_order` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `endian` | `mp_endian` | Параметр исходного C-объявления. |
-| `nails` | `size_t` | Параметр исходного C-объявления. |
-| `op` | `const void *` | Параметр исходного C-объявления. |
+| `rop` | `@c.mp_int` | — |
+| `count` | `size_t` | — |
+| `order` | `c.mp_order` | — |
+| `size` | `size_t` | — |
+| `endian` | `c.mp_endian` | — |
+| `nails` | `size_t` | — |
+| `op` | `c.lmx_base_libtommath_readonly_void_00d8f63b14` | — |
 
 ```c
 mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , mp_endian endian , size_t nails , const void * op ) MP_WUR
@@ -4729,10 +4731,10 @@ mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , 
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_unpack`](../number.lm2#L2853):**
 
 ```lm2
-number\bigint\libtommath\unpack(rop := input_rop; count := input_count; order := input_order; size := input_size; endian := input_endian; nails := input_nails; op := input_op)
+number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4745,9 +4747,9 @@ number\bigint\libtommath\unpack(rop := input_rop; count := input_count; order :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
 
 ```c
 MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_WUR
@@ -4755,7 +4757,7 @@ MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_
 
 **Native result:** `MP_DEPRECATED ( mp_ubin_size ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `mp_unsigned_bin_size`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [tommath.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L734)
 
@@ -4767,11 +4769,11 @@ MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const mp_int *` | Параметр исходного C-объявления. |
-| `b` | `const mp_int *` | Параметр исходного C-объявления. |
-| `c` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `c` | `@c.mp_int` | — |
 
 ```c
 mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4781,10 +4783,10 @@ mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Форма вызова:**
+**Форма вызова [`mp_xor`](../number.lm2#L1968):**
 
 ```lm2
-number\bigint\libtommath\xor(a := input_a; b := input_b; c := input_c)
+number\bigint\libtommath\xor(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4797,9 +4799,9 @@ number\bigint\libtommath\xor(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int *` | Параметр исходного C-объявления. |
+| `a` | `@c.mp_int` | — |
 
 ```c
 void mp_zero ( mp_int * a )
@@ -4809,10 +4811,10 @@ void mp_zero ( mp_int * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp_zero`](../number.lm2#L2903):**
 
 ```lm2
-number\bigint\libtommath\zero(a := input_a)
+number\bigint\libtommath\zero(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

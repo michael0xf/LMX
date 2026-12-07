@@ -4,15 +4,17 @@ Pinned source version: `0.95 header API; untagged snapshot`. License: BSD-2-Clau
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_e89b0a52ecf8cbb8"></a>
 ## `sljit_alloc_memory`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `size` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `size` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * compiler , sljit_s32 size )
@@ -22,10 +24,10 @@ Allocate a small amount of memory. The size must be <= 64 bytes on 32 bit, and <
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Call shape:**
+**Call shape [`sljit_alloc_memory`](../code.lm2#L931):**
 
 ```lm2
-code\jit\sljit\sljit_alloc_memory(compiler := input_compiler; size := input_size)
+code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,11 +40,11 @@ Source: [sljitLir.h:690](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `start_size` | `sljit_uw` | Parameter of the source C declaration. |
-| `max_size` | `sljit_uw` | Parameter of the source C declaration. |
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
+| `start_size` | `c.sljit_uw` | — |
+| `max_size` | `c.sljit_uw` | — |
+| `allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( sljit_uw start_size , sljit_uw max_size , void * allocator_data )
@@ -52,10 +54,10 @@ Allocates a new stack. Returns NULL if unsuccessful. Note: see sljit_create_comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC`.
 
-**Call shape:**
+**Call shape [`sljit_allocate_stack`](../code.lm2#L1964):**
 
 ```lm2
-code\jit\sljit\sljit_allocate_stack(start_size := input_start_size; max_size := input_max_size; allocator_data := input_allocator_data)
+code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,9 +70,9 @@ Source: [sljitLir.h:2714](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
+| `type` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )
@@ -85,10 +87,10 @@ Otherwise it returns zero.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_cmp_info`](../code.lm2#L889):**
 
 ```lm2
-code\jit\sljit\sljit_cmp_info(type := input_type)
+code\jit\sljit\sljit_cmp_info(input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,9 +103,9 @@ Source: [sljitLir.h:818](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_compiler * compiler )
@@ -113,10 +115,10 @@ Returns the allocator data passed to sljit_create_compiler.
 
 **Native result:** `SLJIT_INLINE void *`.
 
-**Call shape:**
+**Call shape [`sljit_compiler_get_allocator_data`](../code.lm2#L734):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_get_allocator_data(compiler := input_compiler)
+code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,9 +131,9 @@ Source: [sljitLir.h:701](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE void * sljit_compiler_get_user_data ( struct sljit_compiler * compiler )
@@ -139,10 +141,10 @@ static SLJIT_INLINE void * sljit_compiler_get_user_data ( struct sljit_compiler 
 
 **Native result:** `SLJIT_INLINE void *`.
 
-**Call shape:**
+**Call shape [`sljit_compiler_get_user_data`](../code.lm2#L739):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_get_user_data(compiler := input_compiler)
+code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +159,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `user_data` | `@` | — |
 
 ```c
 static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * compiler , void * user_data )
@@ -170,10 +172,10 @@ Sets/get the user data for a compiler.
 
 **Native result:** `SLJIT_INLINE void`.
 
-**Call shape:**
+**Call shape [`sljit_compiler_set_user_data`](../code.lm2#L1802):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_set_user_data(compiler := input_compiler; user_data := input_user_data)
+code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,10 +188,10 @@ Source: [sljitLir.h:703](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `verbose` | `FILE *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `verbose` | `@c.FILE` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * compiler , FILE * verbose )
@@ -199,10 +201,10 @@ Passing NULL disables verbose.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_compiler_verbose`](../code.lm2#L1831):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_verbose(compiler := input_compiler; verbose := input_verbose)
+code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,9 +217,9 @@ Source: [sljitLir.h:708](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
+| `allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * allocator_data )
@@ -229,10 +231,10 @@ Returns NULL if failed.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
-**Call shape:**
+**Call shape [`sljit_create_compiler`](../code.lm2#L2035):**
 
 ```lm2
-code\jit\sljit\sljit_create_compiler(allocator_data := input_allocator_data)
+code\jit\sljit\sljit_create_compiler(input_allocator_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,12 +247,12 @@ Source: [sljitLir.h:663](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `sljit_uw *` | Parameter of the source C declaration. |
-| `size` | `sljit_uw` | Parameter of the source C declaration. |
-| `options` | `sljit_s32` | Parameter of the source C declaration. |
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
+| `buffer` | `@c.sljit_uw` | — |
+| `size` | `c.sljit_uw` | — |
+| `options` | `c.sljit_s32` | — |
+| `allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_deserialize_compiler ( sljit_uw * buffer , sljit_uw size , sljit_s32 options , void * allocator_data )
@@ -280,10 +282,10 @@ information cannot be deserialized.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
-**Call shape:**
+**Call shape [`sljit_deserialize_compiler`](../code.lm2#L1982):**
 
 ```lm2
-code\jit\sljit\sljit_deserialize_compiler(buffer := input_buffer; size := input_size; options := input_options; allocator_data := input_allocator_data)
+code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,11 +298,11 @@ Source: [sljitLir.h:2637](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `alignment` | `sljit_s32` | Parameter of the source C declaration. |
-| `buffers` | `struct sljit_read_only_buffer *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `alignment` | `c.sljit_s32` | — |
+| `buffers` | `c.lmx_base_sljit_struct_sljit_read_only_buffer_f59aae9795` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_aligned_label ( struct sljit_compiler * compiler , sljit_s32 alignment , struct sljit_read_only_buffer * buffers )
@@ -334,10 +336,10 @@ Note: the constant pool (if present) may be stored before the label.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_aligned_label`](../code.lm2#L1263):**
 
 ```lm2
-code\jit\sljit\sljit_emit_aligned_label(compiler := input_compiler; alignment := input_alignment; buffers := input_buffers)
+code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,12 +352,12 @@ Source: [sljitLir.h:1681](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst_reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `mem_reg` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst_reg` | `c.sljit_s32` | — |
+| `mem_reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_load ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 mem_reg )
@@ -382,10 +384,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_atomic_load`](../code.lm2#L1167):**
 
 ```lm2
-code\jit\sljit\sljit_emit_atomic_load(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; mem_reg := input_mem_reg)
+code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -398,13 +400,13 @@ Source: [sljitLir.h:2378](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `src_reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `mem_reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `temp_reg` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `src_reg` | `c.sljit_s32` | — |
+| `mem_reg` | `c.sljit_s32` | — |
+| `temp_reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_store ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src_reg , sljit_s32 mem_reg , sljit_s32 temp_reg )
@@ -428,10 +430,10 @@ is updated with a new value. Otherwise the memory is unchanged.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_atomic_store`](../code.lm2#L1715):**
 
 ```lm2
-code\jit\sljit\sljit_emit_atomic_store(compiler := input_compiler; op := input_op; src_reg := input_src_reg; mem_reg := input_mem_reg; temp_reg := input_temp_reg)
+code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -444,11 +446,11 @@ Source: [sljitLir.h:2405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `arg_types` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `arg_types` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_call ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types )
@@ -460,10 +462,10 @@ Flags: destroy all flags.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_call`](../code.lm2#L1466):**
 
 ```lm2
-code\jit\sljit\sljit_emit_call(compiler := input_compiler; type := input_type; arg_types := input_arg_types)
+code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -476,14 +478,14 @@ Source: [sljitLir.h:1858](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_cmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -495,10 +497,10 @@ Flags: may destroy flags.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_cmp`](../code.lm2#L1406):**
 
 ```lm2
-code\jit\sljit\sljit_emit_cmp(compiler := input_compiler; type := input_type; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,13 +513,13 @@ Source: [sljitLir.h:1866](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `init_value` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `init_value` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_const * sljit_emit_const ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_sw init_value )
@@ -535,10 +537,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_const`](../code.lm2#L1006):**
 
 ```lm2
-code\jit\sljit\sljit_emit_const(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; init_value := input_init_value)
+code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,14 +553,14 @@ Source: [sljitLir.h:2440](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `options` | `sljit_s32` | Parameter of the source C declaration. |
-| `arg_types` | `sljit_s32` | Parameter of the source C declaration. |
-| `scratches` | `sljit_s32` | Parameter of the source C declaration. |
-| `saveds` | `sljit_s32` | Parameter of the source C declaration. |
-| `local_size` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `options` | `c.sljit_s32` | — |
+| `arg_types` | `c.sljit_s32` | — |
+| `scratches` | `c.sljit_s32` | — |
+| `saveds` | `c.sljit_s32` | — |
+| `local_size` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_enter ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )
@@ -568,10 +570,10 @@ The local_size must be >= 0 and <= SLJIT_MAX_LOCAL_SIZE.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_enter`](../code.lm2#L1204):**
 
 ```lm2
-code\jit\sljit\sljit_emit_enter(compiler := input_compiler; options := input_options; arg_types := input_arg_types; scratches := input_scratches; saveds := input_saveds; local_size := input_local_size)
+code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,14 +586,14 @@ Source: [sljitLir.h:934](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_fcmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -604,10 +606,10 @@ Note: when any operand is NaN the behaviour depends on the comparison type.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fcmp`](../code.lm2#L1420):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fcmp(compiler := input_compiler; type := input_type; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -620,12 +622,12 @@ Source: [sljitLir.h:1879](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `freg` | `sljit_s32` | Parameter of the source C declaration. |
-| `reg` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `freg` | `c.sljit_s32` | — |
+| `reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 freg , sljit_s32 reg )
@@ -639,10 +641,10 @@ reg must be a register or register pair
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fcopy`](../code.lm2#L1183):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fcopy(compiler := input_compiler; op := input_op; freg := input_freg; reg := input_reg)
+code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,13 +657,13 @@ Source: [sljitLir.h:1656](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `freg` | `sljit_s32` | Parameter of the source C declaration. |
-| `mem` | `sljit_s32` | Parameter of the source C declaration. |
-| `memw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `freg` | `c.sljit_s32` | — |
+| `mem` | `c.sljit_s32` | — |
+| `memw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )
@@ -681,10 +683,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fmem`](../code.lm2#L1590):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fmem(compiler := input_compiler; type := input_type; freg := input_freg; mem := input_mem; memw := input_memw)
+code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,13 +699,13 @@ Source: [sljitLir.h:2104](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `freg` | `sljit_s32` | Parameter of the source C declaration. |
-| `mem` | `sljit_s32` | Parameter of the source C declaration. |
-| `memw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `freg` | `c.sljit_s32` | — |
+| `mem` | `c.sljit_s32` | — |
+| `memw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )
@@ -721,10 +723,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fmem_update`](../code.lm2#L1600):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fmem_update(compiler := input_compiler; type := input_type; freg := input_freg; mem := input_mem; memw := input_memw)
+code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,14 +739,14 @@ Source: [sljitLir.h:2120](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )
@@ -754,10 +756,10 @@ Flags: - (may destroy flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fop1`](../code.lm2#L1350):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop1(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,16 +772,16 @@ Source: [sljitLir.h:1578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -789,10 +791,10 @@ Flags: - (may destroy flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fop2`](../code.lm2#L1536):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop2(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -805,15 +807,15 @@ Source: [sljitLir.h:1598](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst_freg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst_freg` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -823,10 +825,10 @@ Similar to sljit_emit_fop2, except the destination is always a register.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fop2r`](../code.lm2#L1048):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop2r(compiler := input_compiler; op := input_op; dst_freg := input_dst_freg; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -839,14 +841,14 @@ Source: [sljitLir.h:1614](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst_freg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2_freg` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `dst_freg` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2_freg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fselect ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_freg )
@@ -867,10 +869,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fselect`](../code.lm2#L1286):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fselect(compiler := input_compiler; type := input_type; dst_freg := input_dst_freg; src1 := input_src1; src1w := input_src1w; src2_freg := input_src2_freg)
+code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,11 +885,11 @@ Source: [sljitLir.h:2000](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `freg` | `sljit_s32` | Parameter of the source C declaration. |
-| `value` | `sljit_f32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `freg` | `c.sljit_s32` | — |
+| `value` | `c.sljit_f32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f32 value )
@@ -897,10 +899,10 @@ Sets a floating point register to an immediate value.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fset32`](../code.lm2#L1435):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fset32(compiler := input_compiler; freg := input_freg; value := input_value)
+code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,11 +915,11 @@ Source: [sljitLir.h:1620](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `freg` | `sljit_s32` | Parameter of the source C declaration. |
-| `value` | `sljit_f64` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `freg` | `c.sljit_s32` | — |
+| `value` | `c.sljit_f64` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f64 value )
@@ -925,10 +927,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_fset64`](../code.lm2#L1449):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fset64(compiler := input_compiler; freg := input_freg; value := input_value)
+code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,13 +945,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `arg_types` | `sljit_s32` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `arg_types` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types , sljit_s32 src , sljit_sw srcw )
@@ -961,10 +963,10 @@ Flags: destroy all flags.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_icall`](../code.lm2#L1572):**
 
 ```lm2
-code\jit\sljit\sljit_emit_icall(compiler := input_compiler; type := input_type; arg_types := input_arg_types; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -977,12 +979,12 @@ Source: [sljitLir.h:1929](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src , sljit_sw srcw )
@@ -994,10 +996,10 @@ Flags: does not modify flags.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_ijump`](../code.lm2#L1147):**
 
 ```lm2
-code\jit\sljit\sljit_emit_ijump(compiler := input_compiler; type := input_type; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,10 +1012,10 @@ Source: [sljitLir.h:1921](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_jump ( struct sljit_compiler * compiler , sljit_s32 type )
@@ -1025,10 +1027,10 @@ Flags: does not modify flags.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_jump`](../code.lm2#L944):**
 
 ```lm2
-code\jit\sljit\sljit_emit_jump(compiler := input_compiler; type := input_type)
+code\jit\sljit\sljit_emit_jump(input_compiler input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1041,9 +1043,9 @@ Source: [sljitLir.h:1851](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_compiler * compiler )
@@ -1053,10 +1055,10 @@ Emits a label which can be the target of jump / mov_addr instructions.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_label`](../code.lm2#L640):**
 
 ```lm2
-code\jit\sljit\sljit_emit_label(compiler := input_compiler)
+code\jit\sljit\sljit_emit_label(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,13 +1071,13 @@ Source: [sljitLir.h:1667](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `mem` | `sljit_s32` | Parameter of the source C declaration. |
-| `memw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `reg` | `c.sljit_s32` | — |
+| `mem` | `c.sljit_s32` | — |
+| `memw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )
@@ -1112,10 +1114,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_mem`](../code.lm2#L1618):**
 
 ```lm2
-code\jit\sljit\sljit_emit_mem(compiler := input_compiler; type := input_type; reg := input_reg; mem := input_mem; memw := input_memw)
+code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1128,13 +1130,13 @@ Source: [sljitLir.h:2051](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `mem` | `sljit_s32` | Parameter of the source C declaration. |
-| `memw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `reg` | `c.sljit_s32` | — |
+| `mem` | `c.sljit_s32` | — |
+| `memw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )
@@ -1151,10 +1153,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_mem_update`](../code.lm2#L1630):**
 
 ```lm2
-code\jit\sljit\sljit_emit_mem_update(compiler := input_compiler; type := input_type; reg := input_reg; mem := input_mem; memw := input_memw)
+code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1167,10 +1169,10 @@ Source: [sljitLir.h:2083](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op0 ( struct sljit_compiler * compiler , sljit_s32 op )
@@ -1180,10 +1182,10 @@ Flags: - (may destroy flags) Skip stack frames before return when Intel Control-
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op0`](../code.lm2#L916):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op0(compiler := input_compiler; op := input_op)
+code\jit\sljit\sljit_emit_op0(input_compiler input_op)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1196,14 +1198,14 @@ Source: [sljitLir.h:1224](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )
@@ -1215,10 +1217,10 @@ LEVAL will be defined later with different parameters as needed
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op1`](../code.lm2#L1363):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op1(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,16 +1233,16 @@ Source: [sljitNativeS390X.c:2118](https://github.com/zherczeg/sljit/blob/23d64b7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1250,10 +1252,10 @@ Flags: - (may destroy flags) Let bit_length be the length of the rotate operatio
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op2`](../code.lm2#L1550):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1266,17 +1268,17 @@ Source: [sljitLir.h:1394](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
-| `shift_arg` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
+| `shift_arg` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2_shift ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w , sljit_sw shift_arg )
@@ -1290,10 +1292,10 @@ Flags: - (may destroy flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op2_shift`](../code.lm2#L1245):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2_shift(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w; shift_arg := input_shift_arg)
+code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,16 +1308,16 @@ Source: [sljitLir.h:1477](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op2cmpz ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1334,10 +1336,10 @@ zero flag is undefined.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op2cmpz`](../code.lm2#L1512):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2cmpz(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,15 +1352,15 @@ Source: [sljitLir.h:1897](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst_reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst_reg` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1368,10 +1370,10 @@ Similar to sljit_emit_fop2, except the destination is always a register.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op2r`](../code.lm2#L1070):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2r(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,14 +1386,14 @@ Source: [sljitLir.h:1419](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2u ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1401,10 +1403,10 @@ The sljit_emit_op2u function is the same as sljit_emit_op2 except the result is 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op2u`](../code.lm2#L1383):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2u(compiler := input_compiler; op := input_op; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1417,12 +1419,12 @@ Source: [sljitLir.h:1405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )
@@ -1432,10 +1434,10 @@ Store the value of a label (see: sljit_set_label / sljit_set_target) Flags: - (d
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op_addr`](../code.lm2#L1104):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_addr(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw)
+code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1448,11 +1450,11 @@ Source: [sljitLir.h:2463](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `instruction` | `void *` | Parameter of the source C declaration. |
-| `size` | `sljit_u32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `instruction` | `@` | — |
+| `size` | `c.sljit_u32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_custom ( struct sljit_compiler * compiler , void * instruction , sljit_u32 size )
@@ -1468,10 +1470,10 @@ Otherwise: size must be 4 and instruction argument must be 4 byte aligned.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op_custom`](../code.lm2#L1818):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_custom(compiler := input_compiler; instruction := input_instruction; size := input_size)
+code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1484,12 +1486,12 @@ Source: [sljitLir.h:2529](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )
@@ -1499,10 +1501,10 @@ Copies the return address into dst. The return address is the address where the 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op_dst`](../code.lm2#L1088):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_dst(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw)
+code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1515,13 +1517,13 @@ Source: [sljitLir.h:1532](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `type` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_flags ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 type )
@@ -1539,10 +1541,10 @@ Flags: Z (may destroy flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op_flags`](../code.lm2#L1329):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_flags(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; type := input_type)
+code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1555,12 +1557,12 @@ Source: [sljitLir.h:1939](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )
@@ -1570,10 +1572,10 @@ Prefetch a value which is only used once (and can be discarded afterwards) Note:
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_op_src`](../code.lm2#L1122):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_src(compiler := input_compiler; op := input_op; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1586,12 +1588,12 @@ Source: [sljitLir.h:1518](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )
@@ -1599,10 +1601,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_return`](../code.lm2#L1130):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return(compiler := input_compiler; op := input_op; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1617,11 +1619,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler * compiler , sljit_s32 src , sljit_sw srcw )
@@ -1631,10 +1633,10 @@ Restores the saved registers and free the stack area, then the execution continu
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_return_to`](../code.lm2#L1484):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return_to(compiler := input_compiler; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1647,9 +1649,9 @@ Source: [sljitLir.h:970](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compiler * compiler )
@@ -1659,10 +1661,10 @@ Return to the caller function. The sljit_emit_return_void function does not retu
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_return_void`](../code.lm2#L630):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return_void(compiler := input_compiler)
+code\jit\sljit\sljit_emit_return_void(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1675,14 +1677,14 @@ Source: [sljitLir.h:958](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst_reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1w` | `sljit_sw` | Parameter of the source C declaration. |
-| `src2_reg` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `dst_reg` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2_reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_select ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_reg )
@@ -1722,10 +1724,10 @@ When SLJIT_COMPARE_SELECT is specified: - (may destroy flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_select`](../code.lm2#L1308):**
 
 ```lm2
-code\jit\sljit\sljit_emit_select(compiler := input_compiler; type := input_type; dst_reg := input_dst_reg; src1 := input_src1; src1w := input_src1w; src2_reg := input_src2_reg)
+code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1738,15 +1740,15 @@ Source: [sljitLir.h:1961](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst_reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1_reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2_reg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src3` | `sljit_s32` | Parameter of the source C declaration. |
-| `src3w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst_reg` | `c.sljit_s32` | — |
+| `src1_reg` | `c.sljit_s32` | — |
+| `src2_reg` | `c.sljit_s32` | — |
+| `src3` | `c.sljit_s32` | — |
+| `src3w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1_reg , sljit_s32 src2_reg , sljit_s32 src3 , sljit_sw src3w )
@@ -1756,10 +1758,10 @@ The src3 operand contains a non-zero value. Improves the generated code on certa
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_shift_into`](../code.lm2#L1757):**
 
 ```lm2
-code\jit\sljit\sljit_emit_shift_into(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; src1_reg := input_src1_reg; src2_reg := input_src2_reg; src3 := input_src3; src3w := input_src3w)
+code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1772,13 +1774,13 @@ Source: [sljitLir.h:1459](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `vreg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_extend ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )
@@ -1801,10 +1803,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_simd_extend`](../code.lm2#L1667):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_extend(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1817,14 +1819,14 @@ Source: [sljitLir.h:2295](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `vreg` | `sljit_s32` | Parameter of the source C declaration. |
-| `lane_index` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcdst` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcdstw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `lane_index` | `c.sljit_s32` | — |
+| `srcdst` | `c.sljit_s32` | — |
+| `srcdstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 lane_index , sljit_s32 srcdst , sljit_sw srcdstw )
@@ -1856,10 +1858,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_simd_lane_mov`](../code.lm2#L986):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_lane_mov(compiler := input_compiler; type := input_type; vreg := input_vreg; lane_index := input_lane_index; srcdst := input_srcdst; srcdstw := input_srcdstw)
+code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1872,13 +1874,13 @@ Source: [sljitLir.h:2234](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `vreg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `src_lane_index` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `src_lane_index` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_s32 src_lane_index )
@@ -1900,10 +1902,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_simd_lane_replicate`](../code.lm2#L1733):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_lane_replicate(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; src_lane_index := input_src_lane_index)
+code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1916,13 +1918,13 @@ Source: [sljitLir.h:2265](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `vreg` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcdst` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcdstw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `srcdst` | `c.sljit_s32` | — |
+| `srcdstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 srcdst , sljit_sw srcdstw )
@@ -1948,10 +1950,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_simd_mov`](../code.lm2#L1695):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_mov(compiler := input_compiler; type := input_type; vreg := input_vreg; srcdst := input_srcdst; srcdstw := input_srcdstw)
+code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,14 +1966,14 @@ Source: [sljitLir.h:2183](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst_vreg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src1_vreg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2` | `sljit_s32` | Parameter of the source C declaration. |
-| `src2w` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `dst_vreg` | `c.sljit_s32` | — |
+| `src1_vreg` | `c.sljit_s32` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_op2 ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_vreg , sljit_s32 src1_vreg , sljit_s32 src2 , sljit_sw src2w )
@@ -1994,10 +1996,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_simd_op2`](../code.lm2#L965):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_op2(compiler := input_compiler; type := input_type; dst_vreg := input_dst_vreg; src1_vreg := input_src1_vreg; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2010,13 +2012,13 @@ Source: [sljitLir.h:2346](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `vreg` | `sljit_s32` | Parameter of the source C declaration. |
-| `src` | `sljit_s32` | Parameter of the source C declaration. |
-| `srcw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )
@@ -2041,10 +2043,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_simd_replicate`](../code.lm2#L1677):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_replicate(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2057,13 +2059,13 @@ Source: [sljitLir.h:2205](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `vreg` | `sljit_s32` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_sign ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 dst , sljit_sw dstw )
@@ -2084,10 +2086,10 @@ Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_emit_simd_sign`](../code.lm2#L1648):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_sign(compiler := input_compiler; type := input_type; vreg := input_vreg; dst := input_dst; dstw := input_dstw)
+code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2100,10 +2102,10 @@ Source: [sljitLir.h:2317](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `void *` | Parameter of the source C declaration. |
-| `exec_allocator_data` | `void *` | Parameter of the source C declaration. |
+| `code` | `@` | — |
+| `exec_allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_code ( void * code , void * exec_allocator_data )
@@ -2113,10 +2115,10 @@ Free executable code.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_free_code`](../code.lm2#L2047):**
 
 ```lm2
-code\jit\sljit\sljit_free_code(code := input_code; exec_allocator_data := input_exec_allocator_data)
+code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2129,9 +2131,9 @@ Source: [sljitLir.h:733](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * compiler )
@@ -2141,10 +2143,10 @@ Frees everything except the compiled machine code.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_free_compiler`](../code.lm2#L650):**
 
 ```lm2
-code\jit\sljit\sljit_free_compiler(compiler := input_compiler)
+code\jit\sljit\sljit_free_compiler(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2157,10 +2159,10 @@ Source: [sljitLir.h:672](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stack` | `struct sljit_stack *` | Parameter of the source C declaration. |
-| `allocator_data` | `void *` | Parameter of the source C declaration. |
+| `stack` | `c.lmx_base_sljit_struct_sljit_stack_3d5ac2aa22` | — |
+| `allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC sljit_free_stack ( struct sljit_stack * stack , void * allocator_data )
@@ -2168,10 +2170,10 @@ SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC sljit_free_stack ( struct sljit_stack *
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC`.
 
-**Call shape:**
+**Call shape [`sljit_free_stack`](../code.lm2#L1869):**
 
 ```lm2
-code\jit\sljit\sljit_free_stack(stack := input_stack; allocator_data := input_allocator_data)
+code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2196,7 +2198,7 @@ Free unused executable memory. The allocator keeps some free memory around to re
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_free_unused_memory_exec`](../code.lm2#L2022):**
 
 ```lm2
 code\jit\sljit\sljit_free_unused_memory_exec()
@@ -2212,11 +2214,11 @@ Source: [sljitLir.h:2776](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `options` | `sljit_s32` | Parameter of the source C declaration. |
-| `exec_allocator_data` | `void *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `options` | `c.sljit_s32` | — |
+| `exec_allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * compiler , sljit_s32 options , void * exec_allocator_data )
@@ -2230,10 +2232,10 @@ SLJIT_MALLOC_FREE functions
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Call shape:**
+**Call shape [`sljit_generate_code`](../code.lm2#L1773):**
 
 ```lm2
-code\jit\sljit\sljit_generate_code(compiler := input_compiler; options := input_options; exec_allocator_data := input_exec_allocator_data)
+code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2246,9 +2248,9 @@ Source: [sljitLir.h:724](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler * compiler )
@@ -2258,10 +2260,10 @@ Returns the current error code. If an error occurres, future calls which uses th
 
 **Native result:** `SLJIT_INLINE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_get_compiler_error`](../code.lm2#L700):**
 
 ```lm2
-code\jit\sljit\sljit_get_compiler_error(compiler := input_compiler)
+code\jit\sljit\sljit_get_compiler_error(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2274,9 +2276,9 @@ Source: [sljitLir.h:675](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `const_` | `struct sljit_const *` | Parameter of the source C declaration. |
+| `const_` | `c.lmx_base_sljit_struct_sljit_const_04ca580cf1` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_const_addr ( struct sljit_const * const_ )
@@ -2284,10 +2286,10 @@ static SLJIT_INLINE sljit_uw sljit_get_const_addr ( struct sljit_const * const_ 
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape:**
+**Call shape [`sljit_get_const_addr`](../code.lm2#L758):**
 
 ```lm2
-code\jit\sljit\sljit_get_const_addr(const_ := input_const_)
+code\jit\sljit\sljit_get_const_addr(input_const_)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2302,9 +2304,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler * compiler )
@@ -2316,10 +2318,10 @@ Before a successful code generation, this function returns with 0.
 
 **Native result:** `SLJIT_INLINE sljit_sw`.
 
-**Call shape:**
+**Call shape [`sljit_get_executable_offset`](../code.lm2#L713):**
 
 ```lm2
-code\jit\sljit\sljit_get_executable_offset(compiler := input_compiler)
+code\jit\sljit\sljit_get_executable_offset(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2332,9 +2334,9 @@ Source: [sljitLir.h:737](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_const * sljit_get_first_const ( struct sljit_compiler * compiler )
@@ -2342,10 +2344,10 @@ static SLJIT_INLINE struct sljit_const * sljit_get_first_const ( struct sljit_co
 
 **Native result:** `SLJIT_INLINE struct sljit_const *`.
 
-**Call shape:**
+**Call shape [`sljit_get_first_const`](../code.lm2#L667):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_const(compiler := input_compiler)
+code\jit\sljit\sljit_get_first_const(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2360,9 +2362,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_jump * sljit_get_first_jump ( struct sljit_compiler * compiler )
@@ -2370,10 +2372,10 @@ static SLJIT_INLINE struct sljit_jump * sljit_get_first_jump ( struct sljit_comp
 
 **Native result:** `SLJIT_INLINE struct sljit_jump *`.
 
-**Call shape:**
+**Call shape [`sljit_get_first_jump`](../code.lm2#L676):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_jump(compiler := input_compiler)
+code\jit\sljit\sljit_get_first_jump(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2388,9 +2390,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_get_first_label ( struct sljit_compiler * compiler )
@@ -2400,10 +2402,10 @@ Label/jump/const enumeration functions. The items in each group are enumerated i
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Call shape:**
+**Call shape [`sljit_get_first_label`](../code.lm2#L688):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_label(compiler := input_compiler)
+code\jit\sljit\sljit_get_first_label(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2416,9 +2418,9 @@ Source: [sljitLir.h:2572](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compiler * compiler )
@@ -2430,10 +2432,10 @@ Before a successful code generation, this function returns with 0.
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape:**
+**Call shape [`sljit_get_generated_code_size`](../code.lm2#L724):**
 
 ```lm2
-code\jit\sljit\sljit_get_generated_code_size(compiler := input_compiler)
+code\jit\sljit\sljit_get_generated_code_size(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2446,9 +2448,9 @@ Source: [sljitLir.h:748](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )
@@ -2458,10 +2460,10 @@ Returns the address of jump and const instructions after sljit_generate_code is 
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape:**
+**Call shape [`sljit_get_jump_addr`](../code.lm2#L811):**
 
 ```lm2
-code\jit\sljit\sljit_get_jump_addr(jump := input_jump)
+code\jit\sljit\sljit_get_jump_addr(input_jump)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2474,9 +2476,9 @@ Source: [sljitLir.h:2483](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `label` | `struct sljit_label *` | Parameter of the source C declaration. |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_label_abs_addr ( struct sljit_label * label )
@@ -2484,10 +2486,10 @@ static SLJIT_INLINE sljit_uw sljit_get_label_abs_addr ( struct sljit_label * lab
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape:**
+**Call shape [`sljit_get_label_abs_addr`](../code.lm2#L847):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_abs_addr(label := input_label)
+code\jit\sljit\sljit_get_label_abs_addr(input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2502,9 +2504,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `label` | `struct sljit_label *` | Parameter of the source C declaration. |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )
@@ -2518,10 +2520,10 @@ for reading memory.
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape:**
+**Call shape [`sljit_get_label_addr`](../code.lm2#L854):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_addr(label := input_label)
+code\jit\sljit\sljit_get_label_addr(input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2534,9 +2536,9 @@ Source: [sljitLir.h:2468](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `label` | `struct sljit_label *` | Parameter of the source C declaration. |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * label )
@@ -2550,10 +2552,10 @@ if no code is generated since the last sljit_emit_label() call.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw`.
 
-**Call shape:**
+**Call shape [`sljit_get_label_index`](../code.lm2#L829):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_index(label := input_label)
+code\jit\sljit\sljit_get_label_index(input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2566,12 +2568,12 @@ Source: [sljitLir.h:2585](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `dst` | `sljit_s32` | Parameter of the source C declaration. |
-| `dstw` | `sljit_sw` | Parameter of the source C declaration. |
-| `offset` | `sljit_sw` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_local_base ( struct sljit_compiler * compiler , sljit_s32 dst , sljit_sw dstw , sljit_sw offset )
@@ -2586,10 +2588,10 @@ Flags: - (may destroy flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_get_local_base`](../code.lm2#L1025):**
 
 ```lm2
-code\jit\sljit\sljit_get_local_base(compiler := input_compiler; dst := input_dst; dstw := input_dstw; offset := input_offset)
+code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2602,9 +2604,9 @@ Source: [sljitLir.h:2427](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `const_` | `struct sljit_const *` | Parameter of the source C declaration. |
+| `const_` | `c.lmx_base_sljit_struct_sljit_const_04ca580cf1` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_const * sljit_get_next_const ( struct sljit_const * const_ )
@@ -2612,10 +2614,10 @@ static SLJIT_INLINE struct sljit_const * sljit_get_next_const ( struct sljit_con
 
 **Native result:** `SLJIT_INLINE struct sljit_const *`.
 
-**Call shape:**
+**Call shape [`sljit_get_next_const`](../code.lm2#L749):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_const(const_ := input_const_)
+code\jit\sljit\sljit_get_next_const(input_const_)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2630,9 +2632,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_jump * sljit_get_next_jump ( struct sljit_jump * jump )
@@ -2640,10 +2642,10 @@ static SLJIT_INLINE struct sljit_jump * sljit_get_next_jump ( struct sljit_jump 
 
 **Native result:** `SLJIT_INLINE struct sljit_jump *`.
 
-**Call shape:**
+**Call shape [`sljit_get_next_jump`](../code.lm2#L790):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_jump(jump := input_jump)
+code\jit\sljit\sljit_get_next_jump(input_jump)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2658,9 +2660,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `label` | `struct sljit_label *` | Parameter of the source C declaration. |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_get_next_label ( struct sljit_label * label )
@@ -2668,10 +2670,10 @@ static SLJIT_INLINE struct sljit_label * sljit_get_next_label ( struct sljit_lab
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Call shape:**
+**Call shape [`sljit_get_next_label`](../code.lm2#L838):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_label(label := input_label)
+code\jit\sljit\sljit_get_next_label(input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2696,7 +2698,7 @@ Get the human readable name of the platform. Can be useful on platforms like ARM
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE const char *`.
 
-**Call shape:**
+**Call shape [`sljit_get_platform_name`](../code.lm2#L2011):**
 
 ```lm2
 code\jit\sljit\sljit_get_platform_name()
@@ -2712,10 +2714,10 @@ Source: [sljitLir.h:2668](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `sljit_s32` | Parameter of the source C declaration. |
-| `reg` | `sljit_s32` | Parameter of the source C declaration. |
+| `type` | `c.sljit_s32` | — |
+| `reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_register_index ( sljit_s32 type , sljit_s32 reg )
@@ -2737,10 +2739,10 @@ registers on x86-32 or unsupported simd registers.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_get_register_index`](../code.lm2#L877):**
 
 ```lm2
-code\jit\sljit\sljit_get_register_index(type := input_type; reg := input_reg)
+code\jit\sljit\sljit_get_register_index(input_type input_reg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2753,9 +2755,9 @@ Source: [sljitLir.h:2512](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `feature_type` | `sljit_s32` | Parameter of the source C declaration. |
+| `feature_type` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_has_cpu_feature ( sljit_s32 feature_type )
@@ -2763,10 +2765,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_has_cpu_feature ( sljit_s32 feature_typ
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_has_cpu_feature`](../code.lm2#L864):**
 
 ```lm2
-code\jit\sljit\sljit_has_cpu_feature(feature_type := input_feature_type)
+code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2781,9 +2783,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_jump_get_label ( struct sljit_jump * jump )
@@ -2791,10 +2793,10 @@ static SLJIT_INLINE struct sljit_label * sljit_jump_get_label ( struct sljit_jum
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Call shape:**
+**Call shape [`sljit_jump_get_label`](../code.lm2#L799):**
 
 ```lm2
-code\jit\sljit\sljit_jump_get_label(jump := input_jump)
+code\jit\sljit\sljit_jump_get_label(input_jump)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2809,9 +2811,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_jump_get_target ( struct sljit_jump * jump )
@@ -2819,10 +2821,10 @@ static SLJIT_INLINE sljit_uw sljit_jump_get_target ( struct sljit_jump * jump )
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape:**
+**Call shape [`sljit_jump_get_target`](../code.lm2#L816):**
 
 ```lm2
-code\jit\sljit\sljit_jump_get_target(jump := input_jump)
+code\jit\sljit\sljit_jump_get_target(input_jump)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2837,9 +2839,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_label ( struct sljit_jump * jump )
@@ -2849,10 +2851,10 @@ The sljit_jump_has_label() and sljit_jump_has_target() functions returns non-zer
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_jump_has_label`](../code.lm2#L771):**
 
 ```lm2
-code\jit\sljit\sljit_jump_has_label(jump := input_jump)
+code\jit\sljit\sljit_jump_has_label(input_jump)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2865,9 +2867,9 @@ Source: [sljitLir.h:2596](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_target ( struct sljit_jump * jump )
@@ -2875,10 +2877,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_target ( struct sljit_jump * j
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_jump_has_target`](../code.lm2#L776):**
 
 ```lm2
-code\jit\sljit\sljit_jump_has_target(jump := input_jump)
+code\jit\sljit\sljit_jump_has_target(input_jump)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2893,9 +2895,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_is_mov_addr ( struct sljit_jump * jump )
@@ -2903,10 +2905,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_is_mov_addr ( struct sljit_jump * 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_jump_is_mov_addr`](../code.lm2#L781):**
 
 ```lm2
-code\jit\sljit\sljit_jump_is_mov_addr(jump := input_jump)
+code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2921,11 +2923,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `sljit_uw` | Parameter of the source C declaration. |
-| `size` | `sljit_uw` | Parameter of the source C declaration. |
-| `executable_offset` | `sljit_sw` | Parameter of the source C declaration. |
+| `addr` | `c.sljit_uw` | — |
+| `size` | `c.sljit_uw` | — |
+| `executable_offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_read_only_buffer_end_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )
@@ -2933,10 +2935,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_read_only_buffer_end_writing ( sljit_uw addr
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_read_only_buffer_end_writing`](../code.lm2#L1948):**
 
 ```lm2
-code\jit\sljit\sljit_read_only_buffer_end_writing(addr := input_addr; size := input_size; executable_offset := input_executable_offset)
+code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2951,11 +2953,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `sljit_uw` | Parameter of the source C declaration. |
-| `size` | `sljit_uw` | Parameter of the source C declaration. |
-| `executable_offset` | `sljit_sw` | Parameter of the source C declaration. |
+| `addr` | `c.sljit_uw` | — |
+| `size` | `c.sljit_uw` | — |
+| `executable_offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )
@@ -2965,10 +2967,10 @@ Only a single buffer is writable at a time, so sljit_read_only_buffer_end_writin
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Call shape:**
+**Call shape [`sljit_read_only_buffer_start_writing`](../code.lm2#L1935):**
 
 ```lm2
-code\jit\sljit\sljit_read_only_buffer_start_writing(addr := input_addr; size := input_size; executable_offset := input_executable_offset)
+code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2981,11 +2983,11 @@ Source: [sljitLir.h:2496](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `options` | `sljit_s32` | Parameter of the source C declaration. |
-| `size` | `sljit_uw *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `options` | `c.sljit_s32` | — |
+| `size` | `@c.sljit_uw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_uw * sljit_serialize_compiler ( struct sljit_compiler * compiler , sljit_s32 options , sljit_uw * size )
@@ -3010,10 +3012,10 @@ sizeof(sljit_uw).
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw *`.
 
-**Call shape:**
+**Call shape [`sljit_serialize_compiler`](../code.lm2#L1790):**
 
 ```lm2
-code\jit\sljit\sljit_serialize_compiler(compiler := input_compiler; options := input_options; size := input_size)
+code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3026,9 +3028,9 @@ Source: [sljitLir.h:2612](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_compiler * compiler )
@@ -3038,10 +3040,10 @@ Sets the compiler error code to SLJIT_ERR_ALLOC_FAILED except if an error was de
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_set_compiler_memory_error`](../code.lm2#L658):**
 
 ```lm2
-code\jit\sljit\sljit_set_compiler_memory_error(compiler := input_compiler)
+code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3054,12 +3056,12 @@ Source: [sljitLir.h:682](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `sljit_uw` | Parameter of the source C declaration. |
-| `op` | `sljit_s32` | Parameter of the source C declaration. |
-| `new_constant` | `sljit_sw` | Parameter of the source C declaration. |
-| `executable_offset` | `sljit_sw` | Parameter of the source C declaration. |
+| `addr` | `c.sljit_uw` | — |
+| `op` | `c.sljit_s32` | — |
+| `new_constant` | `c.sljit_sw` | — |
+| `executable_offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , sljit_sw new_constant , sljit_sw executable_offset )
@@ -3069,10 +3071,10 @@ The op opcode must be set to the same value that was passed to sljit_emit_const.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_set_const`](../code.lm2#L1904):**
 
 ```lm2
-code\jit\sljit\sljit_set_const(addr := input_addr; op := input_op; new_constant := input_new_constant; executable_offset := input_executable_offset)
+code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3085,14 +3087,14 @@ Source: [sljitLir.h:2493](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `options` | `sljit_s32` | Parameter of the source C declaration. |
-| `arg_types` | `sljit_s32` | Parameter of the source C declaration. |
-| `scratches` | `sljit_s32` | Parameter of the source C declaration. |
-| `saveds` | `sljit_s32` | Parameter of the source C declaration. |
-| `local_size` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `options` | `c.sljit_s32` | — |
+| `arg_types` | `c.sljit_s32` | — |
+| `scratches` | `c.sljit_s32` | — |
+| `saveds` | `c.sljit_s32` | — |
+| `local_size` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_set_context ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )
@@ -3108,10 +3110,10 @@ the previous context.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape:**
+**Call shape [`sljit_set_context`](../code.lm2#L1218):**
 
 ```lm2
-code\jit\sljit\sljit_set_context(compiler := input_compiler; options := input_options; arg_types := input_arg_types; scratches := input_scratches; saveds := input_saveds; local_size := input_local_size)
+code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3124,10 +3126,10 @@ Source: [sljitLir.h:941](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Parameter of the source C declaration. |
-| `current_flags` | `sljit_s32` | Parameter of the source C declaration. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `current_flags` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_current_flags ( struct sljit_compiler * compiler , sljit_s32 current_flags )
@@ -3140,10 +3142,10 @@ SLJIT_CURRENT_FLAGS_* constants.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_set_current_flags`](../code.lm2#L903):**
 
 ```lm2
-code\jit\sljit\sljit_set_current_flags(compiler := input_compiler; current_flags := input_current_flags)
+code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3156,12 +3158,12 @@ Source: [sljitLir.h:2558](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func_ptr` | `void * *` | Parameter of the source C declaration. |
-| `context` | `struct sljit_function_context *` | Parameter of the source C declaration. |
-| `addr` | `sljit_uw` | Parameter of the source C declaration. |
-| `func` | `void ( * ) ( void )` | Parameter of the source C declaration. |
+| `func_ptr` | `@@` | — |
+| `context` | `c.lmx_base_sljit_struct_sljit_function_context_b731d47ab0` | — |
+| `addr` | `c.sljit_uw` | — |
+| `func` | `c.lmx_base_sljit_void_void_30956c1c07` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , struct sljit_function_context * context , sljit_uw addr , void ( * func ) ( void ) )
@@ -3173,10 +3175,10 @@ shift > 0
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_set_function_context`](../code.lm2#L2000):**
 
 ```lm2
-code\jit\sljit\sljit_set_function_context(func_ptr := input_func_ptr; context := input_context; addr := input_addr; func := input_func)
+code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3189,11 +3191,11 @@ Source: [sljitNativePPC_common.c:270](https://github.com/zherczeg/sljit/blob/23d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `sljit_uw` | Parameter of the source C declaration. |
-| `new_target` | `sljit_uw` | Parameter of the source C declaration. |
-| `executable_offset` | `sljit_sw` | Parameter of the source C declaration. |
+| `addr` | `c.sljit_uw` | — |
+| `new_target` | `c.sljit_uw` | — |
+| `executable_offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new_target , sljit_sw executable_offset )
@@ -3203,10 +3205,10 @@ Only the address and executable offset are required to perform dynamic code modi
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_set_jump_addr`](../code.lm2#L1920):**
 
 ```lm2
-code\jit\sljit\sljit_set_jump_addr(addr := input_addr; new_target := input_new_target; executable_offset := input_executable_offset)
+code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3219,10 +3221,10 @@ Source: [sljitLir.h:2490](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
-| `label` | `struct sljit_label *` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struct sljit_label * label )
@@ -3232,10 +3234,10 @@ Set the destination of the jump to this label.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_set_label`](../code.lm2#L1844):**
 
 ```lm2
-code\jit\sljit\sljit_set_label(jump := input_jump; label := input_label)
+code\jit\sljit\sljit_set_label(input_jump input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3248,10 +3250,10 @@ Source: [sljitLir.h:1916](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Parameter of the source C declaration. |
-| `target` | `sljit_uw` | Parameter of the source C declaration. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `target` | `c.sljit_uw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , sljit_uw target )
@@ -3261,10 +3263,10 @@ Set the destination address of the jump to this label.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape:**
+**Call shape [`sljit_set_target`](../code.lm2#L1857):**
 
 ```lm2
-code\jit\sljit\sljit_set_target(jump := input_jump; target := input_target)
+code\jit\sljit\sljit_set_target(input_jump input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3277,11 +3279,11 @@ Source: [sljitLir.h:1918](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stack` | `struct sljit_stack *` | Parameter of the source C declaration. |
-| `new_start` | `sljit_u8 *` | Parameter of the source C declaration. |
-| `extra_allocation` | `sljit_uw` | Parameter of the source C declaration. |
+| `stack` | `c.lmx_base_sljit_struct_sljit_stack_3d5ac2aa22` | — |
+| `new_start` | `@c.sljit_u8` | — |
+| `extra_allocation` | `c.sljit_uw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC sljit_stack_resize ( struct sljit_stack * stack , sljit_u8 * new_start , sljit_uw extra_allocation )
@@ -3307,10 +3309,10 @@ Note: min_start <= start_location <= new_start
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC`.
 
-**Call shape:**
+**Call shape [`sljit_stack_resize`](../code.lm2#L1887):**
 
 ```lm2
-code\jit\sljit\sljit_stack_resize(stack := input_stack; new_start := input_new_start; extra_allocation := input_extra_allocation)
+code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

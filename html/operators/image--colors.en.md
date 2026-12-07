@@ -51,10 +51,10 @@ Red:
   there wasn't enough memory); call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L66201):**
 
   ```lm2
-  image\sdl\CreatePalette(ncolors := input_ncolors)
+  image\sdl\CreatePalette(input_ncolors)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,10 +71,10 @@ Red:
   the surface didn't have an index format); call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67478):**
 
   ```lm2
-  image\sdl\CreateSurfacePalette(surface := input_surface)
+  image\sdl\CreateSurfacePalette(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,10 +87,10 @@ Red:
 
   Free a palette created with SDL_CreatePalette().
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L67387):**
 
   ```lm2
-  image\sdl\DestroyPalette(palette := input_palette)
+  image\sdl\DestroyPalette(input_palette)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ Red:
   **Result:** a pointer to the palette used by the surface, or NULL if there is
   no palette used.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67485):**
 
   ```lm2
-  image\sdl\GetSurfacePalette(surface := input_surface)
+  image\sdl\GetSurfacePalette(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +125,10 @@ Red:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L66685):**
 
   ```lm2
-  image\sdl\SetPaletteColors(palette := input_palette; colors := input_colors; firstcolor := input_firstcolor; ncolors := input_ncolors)
+  image\sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,10 +144,10 @@ Red:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67302):**
 
   ```lm2
-  image\sdl\SetSurfacePalette(surface := input_surface; palette := input_palette)
+  image\sdl\SetSurfacePalette(input_surface input_palette)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,10 +160,10 @@ Red:
 
   converts paletted image into a standard RGBA image call free on cp_image_t::pix when done
 
-  **Call shape:**
+  **Call shape [`cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2166):**
 
   ```lm2
-  image\cute_png\cp_depallete_indexed_image(img := input_img)
+  image\cute_png\cp_depallete_indexed_image(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Red:
 
   only returns true if there is a palette and there is a value in the palette with alpha < 255. Loops through the palette to check this.
 
-  **Call shape:**
+  **Call shape [`lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L63545):**
 
   ```lm2
-  image\lodepng\lodepng_has_palette_alpha(info := input_info)
+  image\lodepng\lodepng_has_palette_alpha(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ Red:
 
   has it got a palette? (only colortype 3)
 
-  **Call shape:**
+  **Call shape [`lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L63563):**
 
   ```lm2
-  image\lodepng\lodepng_is_palette_type(info := input_info)
+  image\lodepng\lodepng_is_palette_type(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ Red:
 
   add 1 color to the palette
 
-  **Call shape:**
+  **Call shape [`lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L64177):**
 
   ```lm2
-  image\lodepng\lodepng_palette_add(info := input_info; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,10 +222,10 @@ Red:
 
 - [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381)
 
-  **Call shape:**
+  **Call shape [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381):**
 
   ```lm2
-  image\lodepng\lodepng_palette_clear(info := input_info)
+  image\lodepng\lodepng_palette_clear(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -253,10 +253,10 @@ Red:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L66223):**
 
   ```lm2
-  image\sdl\GetMasksForPixelFormat(format := input_format; bpp := input_bpp; Rmask := input_Rmask; Gmask := input_Gmask; Bmask := input_Bmask; Amask := input_Amask)
+  image\sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ Red:
   **Result:** a pointer to a SDL_PixelFormatDetails structure or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L66074):**
 
   ```lm2
-  image\sdl\GetPixelFormatDetails(format := input_format)
+  image\sdl\GetPixelFormatDetails(input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,10 +291,10 @@ Red:
   **Result:** the SDL_PixelFormat value corresponding to the format masks, or
   SDL_PIXELFORMAT_UNKNOWN if there isn't a match.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L66510):**
 
   ```lm2
-  image\sdl\GetPixelFormatForMasks(bpp := input_bpp; Rmask := input_Rmask; Gmask := input_Gmask; Bmask := input_Bmask; Amask := input_Amask)
+  image\sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,10 +310,10 @@ Red:
   **Result:** the human readable name of the specified pixel format or
   "SDL_PIXELFORMAT_UNKNOWN" if the format isn't recognized.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L66086):**
 
   ```lm2
-  image\sdl\GetPixelFormatName(format := input_format)
+  image\sdl\GetPixelFormatName(input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,10 +324,10 @@ Red:
 
 - [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370)
 
-  **Call shape:**
+  **Call shape [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_cleanup(info := input_info)
+  image\lodepng\lodepng_color_mode_cleanup(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -340,10 +340,10 @@ Red:
 
   return value is error code (0 means no error)
 
-  **Call shape:**
+  **Call shape [`lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L64158):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_copy(dest := input_dest; source := input_source)
+  image\lodepng\lodepng_color_mode_copy(input_dest input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -356,10 +356,10 @@ Red:
 
   init, cleanup and copy functions to use with this struct
 
-  **Call shape:**
+  **Call shape [`lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L64376):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_init(info := input_info)
+  image\lodepng\lodepng_color_mode_init(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +372,10 @@ Red:
 
   Makes a temporary LodePNGColorMode that does not need cleanup (no palette)
 
-  **Call shape:**
+  **Call shape [`lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L63671):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_make(colortype := input_colortype; bitdepth := input_bitdepth)
+  image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,10 +388,10 @@ Red:
 
   get the total amount of bits per pixel, based on colortype and bitdepth in the struct
 
-  **Call shape:**
+  **Call shape [`lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L63531):**
 
   ```lm2
-  image\lodepng\lodepng_get_bpp(info := input_info)
+  image\lodepng\lodepng_get_bpp(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -404,10 +404,10 @@ Red:
 
   get the amount of color channels used, based on colortype in the struct. If a palette is used, it counts as 1 channel.
 
-  **Call shape:**
+  **Call shape [`lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L63538):**
 
   ```lm2
-  image\lodepng\lodepng_get_channels(info := input_info)
+  image\lodepng\lodepng_get_channels(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,10 +420,10 @@ Red:
 
   Returns the byte size of a raw image buffer with given width, height and color mode
 
-  **Call shape:**
+  **Call shape [`lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L64361):**
 
   ```lm2
-  image\lodepng\lodepng_get_raw_size(w := input_w; h := input_h; color := input_color)
+  image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,7 +445,7 @@ Examples:
         c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
         return: unsigned
         run:
-            return: image\lodepng_get_bpp(info := info)
+            return: image\lodepng_get_bpp(info)
 ```
 
 Native inputs of this example:
@@ -489,10 +489,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L66616):**
 
   ```lm2
-  image\sdl\ConvertPixels(width := input_width; height := input_height; src_format := input_src_format; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst := input_dst; dst_pitch := input_dst_pitch)
+  image\sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,10 +508,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66561):**
 
   ```lm2
-  image\sdl\ConvertPixelsAndColorspace(width := input_width; height := input_height; src_format := input_src_format; src_colorspace := input_src_colorspace; src_properties := input_src_properties; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst_colorspace := input_dst_colorspace; dst_properties := input_dst_properties; dst := input_dst; dst_pitch := input_dst_pitch)
+  image\sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +527,10 @@ Test execution status: `NOT_RUN`.
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L66742):**
 
   ```lm2
-  image\sdl\ConvertSurface(surface := input_surface; format := input_format)
+  image\sdl\ConvertSurface(input_surface input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,10 +546,10 @@ Test execution status: `NOT_RUN`.
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66763):**
 
   ```lm2
-  image\sdl\ConvertSurfaceAndColorspace(surface := input_surface; format := input_format; palette := input_palette; colorspace := input_colorspace; props := input_props)
+  image\sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,10 +562,10 @@ Test execution status: `NOT_RUN`.
 
   Get RGB values from a pixel in the specified format.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRGB`](../../docs/core_catalog/bindings/image.lm2#L66243):**
 
   ```lm2
-  image\sdl\GetRGB(pixelvalue := input_pixelvalue; format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b)
+  image\sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -578,10 +578,10 @@ Test execution status: `NOT_RUN`.
 
   Get RGBA values from a pixel in the specified format.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L66265):**
 
   ```lm2
-  image\sdl\GetRGBA(pixelvalue := input_pixelvalue; format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +597,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L67344):**
 
   ```lm2
-  image\sdl\GetSurfaceAlphaMod(surface := input_surface; alpha := input_alpha)
+  image\sdl\GetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -615,10 +615,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** a pixel value.
 
-  **Call shape:**
+  **Call shape [`SDL_MapRGB`](../../docs/core_catalog/bindings/image.lm2#L66378):**
 
   ```lm2
-  image\sdl\MapRGB(format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b)
+  image\sdl\MapRGB(input_format input_palette input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -633,10 +633,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** a pixel value.
 
-  **Call shape:**
+  **Call shape [`SDL_MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L66400):**
 
   ```lm2
-  image\sdl\MapRGBA(format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -651,10 +651,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** a pixel value.
 
-  **Call shape:**
+  **Call shape [`SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L66795):**
 
   ```lm2
-  image\sdl\MapSurfaceRGB(surface := input_surface; r := input_r; g := input_g; b := input_b)
+  image\sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,10 +669,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** a pixel value.
 
-  **Call shape:**
+  **Call shape [`SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L66832):**
 
   ```lm2
-  image\sdl\MapSurfaceRGBA(surface := input_surface; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,10 +688,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L66590):**
 
   ```lm2
-  image\sdl\PremultiplyAlpha(width := input_width; height := input_height; src_format := input_src_format; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst := input_dst; dst_pitch := input_dst_pitch; linear := input_linear)
+  image\sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -707,10 +707,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L66860):**
 
   ```lm2
-  image\sdl\PremultiplySurfaceAlpha(surface := input_surface; linear := input_linear)
+  image\sdl\PremultiplySurfaceAlpha(input_surface input_linear)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -726,10 +726,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L66777):**
 
   ```lm2
-  image\sdl\SetSurfaceAlphaMod(surface := input_surface; alpha := input_alpha)
+  image\sdl\SetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,10 +742,10 @@ Test execution status: `NOT_RUN`.
 
   Fills in 'matrix' for the given YUVColorSpace.
 
-  **Call shape:**
+  **Call shape [`SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61161):**
 
   ```lm2
-  image\libwebp\SharpYuvComputeConversionMatrix(yuv_color_space := input_yuv_color_space; matrix := input_matrix)
+  image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -758,10 +758,10 @@ Test execution status: `NOT_RUN`.
 
   Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling. This is slower than standard downsampling (averaging of 4 UV values). Assumes that the image will be upsampled using a bilinear filter. If nearest neighbor is used instead, the upsampled image might look worse than with standard downsampling. r_ptr, g_ptr, b_ptr: pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. r, g and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. r, g, and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. Note: 16 bit input is truncated to 14 bits before conversion to yuv. y_ptr, u_ptr, v_ptr: pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. y_stride, u_stride, v_stride: distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. width, height: width and height of the image in pixels depend on the input's rgb_bit_depth. This function calls SharpYuvConvertWithOptions with a default transfer function of kSharpYuvTransferFunctionSrgb.
 
-  **Call shape:**
+  **Call shape [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L62179):**
 
   ```lm2
-  image\libwebp\SharpYuvConvert(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; yuv_matrix := input_yuv_matrix)
+  image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -772,10 +772,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219)
 
-  **Call shape:**
+  **Call shape [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219):**
 
   ```lm2
-  image\libwebp\SharpYuvConvertWithOptions(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; options := input_options)
+  image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,10 +788,10 @@ Test execution status: `NOT_RUN`.
 
   Returns a pointer to a matrix for one of the predefined colorspaces.
 
-  **Call shape:**
+  **Call shape [`SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61022):**
 
   ```lm2
-  image\libwebp\SharpYuvGetConversionMatrix(matrix_type := input_matrix_type)
+  image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -804,7 +804,7 @@ Test execution status: `NOT_RUN`.
 
   Returns the library's version number, packed in hexadecimal. See SHARPYUV_VERSION.
 
-  **Call shape:**
+  **Call shape [`SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L62882):**
 
   ```lm2
   image\libwebp\SharpYuvGetVersion()
@@ -820,10 +820,10 @@ Test execution status: `NOT_RUN`.
 
   Should always be called, to initialize a fresh SharpYuvOptions structure before modification. SharpYuvOptionsInit() must have succeeded before using the 'options' object.
 
-  **Call shape:**
+  **Call shape [`SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L61190):**
 
   ```lm2
-  image\libwebp\SharpYuvOptionsInit(yuv_matrix := input_yuv_matrix; options := input_options)
+  image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -836,10 +836,10 @@ Test execution status: `NOT_RUN`.
 
   Internal, version-checked, entry point
 
-  **Call shape:**
+  **Call shape [`SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L61176):**
 
   ```lm2
-  image\libwebp\SharpYuvOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -852,10 +852,10 @@ Test execution status: `NOT_RUN`.
 
   Pre-process the pixels to transform the image data to a premultiplied alpha format. Resource: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
-  **Call shape:**
+  **Call shape [`cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2155):**
 
   ```lm2
-  image\cute_png\cp_premultiply(img := input_img)
+  image\cute_png\cp_premultiply(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,10 +868,10 @@ Test execution status: `NOT_RUN`.
 
   Check if the given color info indicates the possibility of having non-opaque pixels in the PNG image. Returns true if the image can have translucent or invisible pixels (it still be opaque if it doesn't use such pixels). Returns false if the image can only have opaque pixels. In detail, it returns true only if it's a color type with alpha, or has a palette with non-opaque values, or if "key_defined" is true.
 
-  **Call shape:**
+  **Call shape [`lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L63525):**
 
   ```lm2
-  image\lodepng\lodepng_can_have_alpha(info := input_info)
+  image\lodepng\lodepng_can_have_alpha(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,10 +884,10 @@ Test execution status: `NOT_RUN`.
 
   Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type. See the reference manual at the end of this header file to see which color conversions are supported. return value = LodePNG error code (0 if all went ok, an error if the conversion isn't supported) The out buffer must have size (w * h * bpp + 7) / 8, where bpp is the bits per pixel of the output color type (lodepng_get_bpp). For < 8 bpp images, there should not be padding bits at the end of scanlines. For 16-bit per channel colors, uses big endian format like PNG does. Return value is LodePNG error code
 
-  **Call shape:**
+  **Call shape [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L63827):**
 
   ```lm2
-  image\lodepng\lodepng_convert(out := input_out; in := input_in; mode_out := input_mode_out; mode_in := input_mode_in; w := input_w; h := input_h)
+  image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,10 +900,10 @@ Test execution status: `NOT_RUN`.
 
   has it got an alpha channel? (only colortype 2 or 6)
 
-  **Call shape:**
+  **Call shape [`lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L63551):**
 
   ```lm2
-  image\lodepng\lodepng_is_alpha_type(info := input_info)
+  image\lodepng\lodepng_is_alpha_type(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -916,10 +916,10 @@ Test execution status: `NOT_RUN`.
 
   indicate whether we should process iphone images back to canonical format, or just pass them through "as-is"
 
-  **Call shape:**
+  **Call shape [`stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L67994):**
 
   ```lm2
-  image\stb\stbi_convert_iphone_png_to_rgb(flag_true_if_should_convert := input_flag_true_if_should_convert)
+  image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +930,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167)
 
-  **Call shape:**
+  **Call shape [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167):**
 
   ```lm2
-  image\stb\stbi_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
+  image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -944,10 +944,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966)
 
-  **Call shape:**
+  **Call shape [`stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966):**
 
   ```lm2
-  image\stb\stbi_hdr_to_ldr_gamma(gamma := input_gamma)
+  image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,10 +958,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971)
 
-  **Call shape:**
+  **Call shape [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971):**
 
   ```lm2
-  image\stb\stbi_ldr_to_hdr_gamma(gamma := input_gamma)
+  image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -974,7 +974,7 @@ Test execution status: `NOT_RUN`.
 
   Returns the (currently GLSL-only) fragment shader. You can override the lighting and fogging calculations by appending data to the end of these; see the #define documentation for more information.
 
-  **Call shape:**
+  **Call shape [`stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L70238):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader_alpha_only()
@@ -990,10 +990,10 @@ Test execution status: `NOT_RUN`.
 
   Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
 
-  **Call shape:**
+  **Call shape [`tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L73416):**
 
   ```lm2
-  image\tpng\tpng_get_rgba(rawData := input_rawData; rawSize := input_rawSize; w := input_w; h := input_h)
+  image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1004,10 +1004,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999)
 
-  **Call shape:**
+  **Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999):**
 
   ```lm2
-  image\stb\stbi_convert_iphone_png_to_rgb_thread(flag_true_if_should_convert := input_flag_true_if_should_convert)
+  image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,7 +1032,7 @@ Examples:
         @c.uint32_t: h
         return: @c.uint8_t
         run:
-            return: image\tpng_get_rgba(rawData := rawData; rawSize := rawSize; w := w; h := h)
+            return: image\tpng_get_rgba(rawData rawSize w h)
 ```
 
 Native inputs of this example:
@@ -1076,10 +1076,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L67330):**
 
   ```lm2
-  image\sdl\GetSurfaceColorKey(surface := input_surface; key := input_key)
+  image\sdl\GetSurfaceColorKey(input_surface input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1095,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L67362):**
 
   ```lm2
-  image\sdl\GetSurfaceColorMod(surface := input_surface; r := input_r; g := input_g; b := input_b)
+  image\sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,10 +1114,10 @@ Test execution status: `NOT_RUN`.
   **Result:** the colorspace used by the surface, or SDL_COLORSPACE_UNKNOWN if
   the surface is NULL.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L67423):**
 
   ```lm2
-  image\sdl\GetSurfaceColorspace(surface := input_surface)
+  image\sdl\GetSurfaceColorspace(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,10 +1133,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L66876):**
 
   ```lm2
-  image\sdl\SetSurfaceColorKey(surface := input_surface; enabled := input_enabled; key := input_key)
+  image\sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,10 +1152,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L66812):**
 
   ```lm2
-  image\sdl\SetSurfaceColorMod(surface := input_surface; r := input_r; g := input_g; b := input_b)
+  image\sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,10 +1171,10 @@ Test execution status: `NOT_RUN`.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L66713):**
 
   ```lm2
-  image\sdl\SetSurfaceColorspace(surface := input_surface; colorspace := input_colorspace)
+  image\sdl\SetSurfaceColorspace(input_surface input_colorspace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1189,10 +1189,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** true if the surface has a color key, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L67459):**
 
   ```lm2
-  image\sdl\SurfaceHasColorKey(surface := input_surface)
+  image\sdl\SurfaceHasColorKey(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,10 +1214,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L64390)
 
-  **Call shape:**
+  **Call shape [`lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L64390):**
 
   ```lm2
-  image\lodepng\lodepng_color_stats_init(stats := input_stats)
+  image\lodepng\lodepng_color_stats_init(input_stats)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1230,10 +1230,10 @@ Test execution status: `NOT_RUN`.
 
   Get a LodePNGColorStats of the image. The stats must already have been inited. Returns error code (e.g. alloc fail) or 0 if ok.
 
-  **Call shape:**
+  **Call shape [`lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L64197):**
 
   ```lm2
-  image\lodepng\lodepng_compute_color_stats(stats := input_stats; image := input_image; w := input_w; h := input_h; mode_in := input_mode_in)
+  image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,7 +1246,7 @@ Test execution status: `NOT_RUN`.
 
   njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or 0 if it is a grayscale image. If njDecode() failed, the result of njGetWidth() is undefined.
 
-  **Call shape:**
+  **Call shape [`njIsColor`](../../docs/core_catalog/bindings/image.lm2#L64800):**
 
   ```lm2
   image\nanojpeg\njIsColor()
@@ -1262,10 +1262,10 @@ Test execution status: `NOT_RUN`.
 
   is it a grayscale type? (only colortype 0 or 4)
 
-  **Call shape:**
+  **Call shape [`lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L63557):**
 
   ```lm2
-  image\lodepng\lodepng_is_greyscale_type(info := input_info)
+  image\lodepng\lodepng_is_greyscale_type(input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,6 +1306,14 @@ Test execution status: `NOT_RUN`.
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+
+  **Call shape [`olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L65252):**
+
+  ```lm2
+  image\olive\olivec_blend_color(input_c1 input_c2)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L527) · [olive.c:418](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418)
 

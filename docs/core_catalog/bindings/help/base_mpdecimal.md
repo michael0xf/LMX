@@ -4,16 +4,18 @@ Pinned source version: `4.0.1`. License: BSD-2-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_54c0703bc5f4dc8d"></a>
 ## `mpd_abs`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_abs ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -21,10 +23,10 @@ void mpd_abs ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_abs`](../number.lm2#L8892):**
 
 ```lm2
-number\decimal\mpdecimal\abs(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\abs(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,10 +41,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 mpd_uint_t mpd_abs_uint ( const mpd_t * a , mpd_context_t * ctx )
@@ -50,10 +52,10 @@ mpd_uint_t mpd_abs_uint ( const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_abs_uint`](../number.lm2#L6955):**
 
 ```lm2
-number\decimal\mpdecimal\abs_uint(a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\abs_uint(input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,12 +70,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_add ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -81,10 +83,10 @@ void mpd_add ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_add`](../number.lm2#L7724):**
 
 ```lm2
-number\decimal\mpdecimal\add(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\add(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,12 +101,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_add_i32 ( mpd_t * result , const mpd_t * a , int32_t b , mpd_context_t * ctx )
@@ -112,10 +114,10 @@ void mpd_add_i32 ( mpd_t * result , const mpd_t * a , int32_t b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_add_i32`](../number.lm2#L7567):**
 
 ```lm2
-number\decimal\mpdecimal\add_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\add_i32(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -130,12 +132,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_add_i64 ( mpd_t * result , const mpd_t * a , int64_t b , mpd_context_t * ctx )
@@ -143,10 +145,10 @@ void mpd_add_i64 ( mpd_t * result , const mpd_t * a , int64_t b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_add_i64`](../number.lm2#L7433):**
 
 ```lm2
-number\decimal\mpdecimal\add_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\add_i64(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,12 +163,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_add_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , mpd_context_t * ctx )
@@ -174,10 +176,10 @@ void mpd_add_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , mpd_cont
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_add_ssize`](../number.lm2#L8439):**
 
 ```lm2
-number\decimal\mpdecimal\add_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\add_ssize(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,12 +194,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_add_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , mpd_context_t * ctx )
@@ -205,10 +207,10 @@ void mpd_add_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_add_u32`](../number.lm2#L8803):**
 
 ```lm2
-number\decimal\mpdecimal\add_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\add_u32(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,12 +225,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_add_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , mpd_context_t * ctx )
@@ -236,10 +238,10 @@ void mpd_add_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_add_u64`](../number.lm2#L8842):**
 
 ```lm2
-number\decimal\mpdecimal\add_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\add_u64(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,12 +256,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_uint_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_add_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , mpd_context_t * ctx )
@@ -267,10 +269,10 @@ void mpd_add_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , mpd_contex
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_add_uint`](../number.lm2#L8400):**
 
 ```lm2
-number\decimal\mpdecimal\add_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\add_uint(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,10 +287,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `flags` | `c.uint32_t` | — |
 
 ```c
 void mpd_addstatus_raise ( mpd_context_t * ctx , uint32_t flags )
@@ -296,10 +298,10 @@ void mpd_addstatus_raise ( mpd_context_t * ctx , uint32_t flags )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_addstatus_raise`](../number.lm2#L7164):**
 
 ```lm2
-number\decimal\mpdecimal\addstatus_raise(ctx := input_ctx; flags := input_flags)
+number\decimal\mpdecimal\addstatus_raise(input_ctx input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,9 +316,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 mpd_ssize_t mpd_adjexp ( const mpd_t * dec )
@@ -326,10 +328,10 @@ Adjusted exponent
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_adjexp`](../number.lm2#L6482):**
 
 ```lm2
-number\decimal\mpdecimal\adjexp(dec := input_dec)
+number\decimal\mpdecimal\adjexp(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -342,10 +344,10 @@ Source: [mpdecimal.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nmemb` | `mpd_size_t` | Parameter of the source C declaration. |
-| `size` | `mpd_size_t` | Parameter of the source C declaration. |
+| `nmemb` | `c.mpd_size_t` | — |
+| `size` | `c.mpd_size_t` | — |
 
 ```c
 void * mpd_alloc ( mpd_size_t nmemb , mpd_size_t size )
@@ -355,10 +357,10 @@ malloc with overflow checking
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mpd_alloc`](../number.lm2#L6671):**
 
 ```lm2
-number\decimal\mpdecimal\alloc(nmemb := input_nmemb; size := input_size)
+number\decimal\mpdecimal\alloc(input_nmemb input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,12 +373,12 @@ Source: [mpalloc.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_and ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -384,10 +386,10 @@ void mpd_and ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_and`](../number.lm2#L7732):**
 
 ```lm2
-number\decimal\mpdecimal\and(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\and(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,9 +404,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_arith_sign ( const mpd_t * dec )
@@ -414,10 +416,10 @@ int mpd_arith_sign ( const mpd_t * dec )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_arith_sign`](../number.lm2#L6518):**
 
 ```lm2
-number\decimal\mpdecimal\arith_sign(dec := input_dec)
+number\decimal\mpdecimal\arith_sign(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,9 +432,9 @@ Source: [mpdecimal.c:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 mpd_uint128_triple_t mpd_as_uint128_triple ( const mpd_t * a )
@@ -440,10 +442,10 @@ mpd_uint128_triple_t mpd_as_uint128_triple ( const mpd_t * a )
 
 **Native result:** `mpd_uint128_triple_t`.
 
-**Call shape:**
+**Call shape [`mpd_as_uint128_triple`](../number.lm2#L6436):**
 
 ```lm2
-number\decimal\mpdecimal\as_uint128_triple(a := input_a)
+number\decimal\mpdecimal\as_uint128_triple(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,9 +460,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_basiccontext ( mpd_context_t * ctx )
@@ -468,10 +470,10 @@ void mpd_basiccontext ( mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_basiccontext`](../number.lm2#L9755):**
 
 ```lm2
-number\decimal\mpdecimal\basiccontext(ctx := input_ctx)
+number\decimal\mpdecimal\basiccontext(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -486,10 +488,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nmemb` | `mpd_size_t` | Parameter of the source C declaration. |
-| `size` | `mpd_size_t` | Parameter of the source C declaration. |
+| `nmemb` | `c.mpd_size_t` | — |
+| `size` | `c.mpd_size_t` | — |
 
 ```c
 void * mpd_calloc ( mpd_size_t nmemb , mpd_size_t size )
@@ -499,10 +501,10 @@ calloc with overflow checking
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mpd_calloc`](../number.lm2#L6678):**
 
 ```lm2
-number\decimal\mpdecimal\calloc(nmemb := input_nmemb; size := input_size)
+number\decimal\mpdecimal\calloc(input_nmemb input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,10 +517,10 @@ Source: [mpalloc.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nmemb` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `nmemb` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * mpd_callocfunc_em ( size_t nmemb , size_t size )
@@ -528,10 +530,10 @@ emulate calloc if it is not available
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mpd_callocfunc_em`](../number.lm2#L9893):**
 
 ```lm2
-number\decimal\mpdecimal\callocfunc_em(nmemb := input_nmemb; size := input_size)
+number\decimal\mpdecimal\callocfunc_em(input_nmemb input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,11 +546,11 @@ Source: [mpalloc.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_canonical ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -556,10 +558,10 @@ void mpd_canonical ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_canonical`](../number.lm2#L8899):**
 
 ```lm2
-number\decimal\mpdecimal\canonical(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\canonical(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,11 +576,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_ceil ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -586,10 +588,10 @@ void mpd_ceil ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_ceil`](../number.lm2#L8906):**
 
 ```lm2
-number\decimal\mpdecimal\ceil(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\ceil(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -604,11 +606,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int mpd_check_nan ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -616,10 +618,10 @@ int mpd_check_nan ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_check_nan`](../number.lm2#L8880):**
 
 ```lm2
-number\decimal\mpdecimal\check_nan(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\check_nan(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,12 +636,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int mpd_check_nans ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -647,10 +649,10 @@ int mpd_check_nans ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_co
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_check_nans`](../number.lm2#L7694):**
 
 ```lm2
-number\decimal\mpdecimal\check_nans(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\check_nans(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,10 +667,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 const char * mpd_class ( const mpd_t * a , const mpd_context_t * ctx )
@@ -678,10 +680,10 @@ Class of an operand. Returns a pointer to the constant name.
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`mpd_class`](../number.lm2#L6858):**
 
 ```lm2
-number\decimal\mpdecimal\class(a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\class(input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,9 +696,9 @@ Source: [mpdecimal.c:2768](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_clear_flags ( mpd_t * result )
@@ -706,10 +708,10 @@ Clear flags, preserving memory attributes.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_clear_flags`](../number.lm2#L9794):**
 
 ```lm2
-number\decimal\mpdecimal\clear_flags(result := input_result)
+number\decimal\mpdecimal\clear_flags(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,11 +724,11 @@ Source: [mpdecimal.c:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int mpd_cmp ( const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -734,10 +736,10 @@ int mpd_cmp ( const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_cmp`](../number.lm2#L6799):**
 
 ```lm2
-number\decimal\mpdecimal\cmp(a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\cmp(input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -752,10 +754,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_cmp_total ( const mpd_t * a , const mpd_t * b )
@@ -765,10 +767,10 @@ Compare the operands using a total order.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_cmp_total`](../number.lm2#L6459):**
 
 ```lm2
-number\decimal\mpdecimal\cmp_total(a := input_a; b := input_b)
+number\decimal\mpdecimal\cmp_total(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,10 +783,10 @@ Source: [mpdecimal.c:2379](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_cmp_total_mag ( const mpd_t * a , const mpd_t * b )
@@ -794,10 +796,10 @@ Compare the magnitude of the operands using a total order.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_cmp_total_mag`](../number.lm2#L6466):**
 
 ```lm2
-number\decimal\mpdecimal\cmp_total_mag(a := input_a; b := input_b)
+number\decimal\mpdecimal\cmp_total_mag(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -810,12 +812,12 @@ Source: [mpdecimal.c:2442](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int mpd_compare ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -823,10 +825,10 @@ int mpd_compare ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_conte
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_compare`](../number.lm2#L7702):**
 
 ```lm2
-number\decimal\mpdecimal\compare(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\compare(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,12 +843,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int mpd_compare_signal ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -854,10 +856,10 @@ int mpd_compare_signal ( mpd_t * result , const mpd_t * a , const mpd_t * b , mp
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_compare_signal`](../number.lm2#L7710):**
 
 ```lm2
-number\decimal\mpdecimal\compare_signal(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\compare_signal(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,11 +874,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_compare_total ( mpd_t * result , const mpd_t * a , const mpd_t * b )
@@ -886,10 +888,10 @@ Compare a and b according to a total order, convert the usual integer result to 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_compare_total`](../number.lm2#L7607):**
 
 ```lm2
-number\decimal\mpdecimal\compare_total(result := input_result; a := input_a; b := input_b)
+number\decimal\mpdecimal\compare_total(input_result input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,11 +904,11 @@ Source: [mpdecimal.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_compare_total_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b )
@@ -916,10 +918,10 @@ Compare the magnitude of a and b according to a total order, convert the the usu
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_compare_total_mag`](../number.lm2#L7616):**
 
 ```lm2
-number\decimal\mpdecimal\compare_total_mag(result := input_result; a := input_a; b := input_b)
+number\decimal\mpdecimal\compare_total_mag(input_result input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -932,11 +934,11 @@ Source: [mpdecimal.c:2457](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_copy ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -944,10 +946,10 @@ void mpd_copy ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_copy`](../number.lm2#L8913):**
 
 ```lm2
-number\decimal\mpdecimal\copy(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\copy(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -962,11 +964,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_copy_abs ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -974,10 +976,10 @@ void mpd_copy_abs ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_copy_abs`](../number.lm2#L8920):**
 
 ```lm2
-number\decimal\mpdecimal\copy_abs(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\copy_abs(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -992,10 +994,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 void mpd_copy_flags ( mpd_t * result , const mpd_t * a )
@@ -1005,10 +1007,10 @@ Copy flags, preserving memory attributes of result.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_copy_flags`](../number.lm2#L7411):**
 
 ```lm2
-number\decimal\mpdecimal\copy_flags(result := input_result; a := input_a)
+number\decimal\mpdecimal\copy_flags(input_result input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,11 +1023,11 @@ Source: [mpdecimal.c:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_copy_negate ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -1033,10 +1035,10 @@ void mpd_copy_negate ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_copy_negate`](../number.lm2#L8927):**
 
 ```lm2
-number\decimal\mpdecimal\copy_negate(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\copy_negate(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,12 +1053,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_copy_sign ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -1064,10 +1066,10 @@ void mpd_copy_sign ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_copy_sign`](../number.lm2#L7740):**
 
 ```lm2
-number\decimal\mpdecimal\copy_sign(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\copy_sign(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1082,9 +1084,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_defaultcontext ( mpd_context_t * ctx )
@@ -1092,10 +1094,10 @@ void mpd_defaultcontext ( mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_defaultcontext`](../number.lm2#L9760):**
 
 ```lm2
-number\decimal\mpdecimal\defaultcontext(ctx := input_ctx)
+number\decimal\mpdecimal\defaultcontext(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1110,9 +1112,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `@c.mpd_t` | — |
 
 ```c
 void mpd_del ( mpd_t * dec )
@@ -1122,10 +1124,10 @@ Free a decimal
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_del`](../number.lm2#L9785):**
 
 ```lm2
-number\decimal\mpdecimal\del(dec := input_dec)
+number\decimal\mpdecimal\del(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1138,9 +1140,9 @@ Source: [mpdecimal.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_dflt_traphandler ( mpd_context_t * )
@@ -1148,10 +1150,10 @@ void mpd_dflt_traphandler ( mpd_context_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_dflt_traphandler`](../number.lm2#L9737):**
 
 ```lm2
-number\decimal\mpdecimal\dflt_traphandler(arg1 := input_arg1)
+number\decimal\mpdecimal\dflt_traphandler(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1166,9 +1168,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `digits` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `digits` | `c.mpd_ssize_t` | — |
 
 ```c
 mpd_ssize_t mpd_digits_to_size ( mpd_ssize_t digits )
@@ -1180,10 +1182,10 @@ Coefficient size needed to store 'digits'
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_digits_to_size`](../number.lm2#L6703):**
 
 ```lm2
-number\decimal\mpdecimal\digits_to_size(digits := input_digits)
+number\decimal\mpdecimal\digits_to_size(input_digits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1196,12 +1198,12 @@ Source: [mpdecimal.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `q` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_div ( mpd_t * q , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -1209,10 +1211,10 @@ void mpd_div ( mpd_t * q , const mpd_t * a , const mpd_t * b , mpd_context_t * c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_div`](../number.lm2#L7649):**
 
 ```lm2
-number\decimal\mpdecimal\div(q := input_q; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\div(input_q input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1227,12 +1229,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_div_i32 ( mpd_t * result , const mpd_t * a , int32_t b , mpd_context_t * ctx )
@@ -1240,10 +1242,10 @@ void mpd_div_i32 ( mpd_t * result , const mpd_t * a , int32_t b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_div_i32`](../number.lm2#L7575):**
 
 ```lm2
-number\decimal\mpdecimal\div_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\div_i32(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,12 +1260,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_div_i64 ( mpd_t * result , const mpd_t * a , int64_t b , mpd_context_t * ctx )
@@ -1271,10 +1273,10 @@ void mpd_div_i64 ( mpd_t * result , const mpd_t * a , int64_t b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_div_i64`](../number.lm2#L7441):**
 
 ```lm2
-number\decimal\mpdecimal\div_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\div_i64(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1289,12 +1291,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_div_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , mpd_context_t * ctx )
@@ -1302,10 +1304,10 @@ void mpd_div_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , mpd_cont
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_div_ssize`](../number.lm2#L8447):**
 
 ```lm2
-number\decimal\mpdecimal\div_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\div_ssize(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,12 +1322,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_div_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , mpd_context_t * ctx )
@@ -1333,10 +1335,10 @@ void mpd_div_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_div_u32`](../number.lm2#L8811):**
 
 ```lm2
-number\decimal\mpdecimal\div_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\div_u32(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1351,12 +1353,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_div_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , mpd_context_t * ctx )
@@ -1364,10 +1366,10 @@ void mpd_div_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_div_u64`](../number.lm2#L8850):**
 
 ```lm2
-number\decimal\mpdecimal\div_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\div_u64(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,12 +1384,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_uint_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_div_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , mpd_context_t * ctx )
@@ -1395,10 +1397,10 @@ void mpd_div_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , mpd_contex
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_div_uint`](../number.lm2#L8408):**
 
 ```lm2
-number\decimal\mpdecimal\div_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\div_uint(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1413,12 +1415,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `q` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_divint ( mpd_t * q , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -1426,10 +1428,10 @@ void mpd_divint ( mpd_t * q , const mpd_t * a , const mpd_t * b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_divint`](../number.lm2#L7657):**
 
 ```lm2
-number\decimal\mpdecimal\divint(q := input_q; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\divint(input_q input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1444,13 +1446,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `mpd_t *` | Parameter of the source C declaration. |
-| `r` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `q` | `@c.mpd_t` | — |
+| `r` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_divmod ( mpd_t * q , mpd_t * r , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -1458,10 +1460,10 @@ void mpd_divmod ( mpd_t * q , mpd_t * r , const mpd_t * a , const mpd_t * b , mp
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_divmod`](../number.lm2#L9542):**
 
 ```lm2
-number\decimal\mpdecimal\divmod(q := input_q; r := input_r; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\divmod(input_q input_r input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1476,9 +1478,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 mpd_ssize_t mpd_etiny ( const mpd_context_t * ctx )
@@ -1488,10 +1490,10 @@ Etiny
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_etiny`](../number.lm2#L6372):**
 
 ```lm2
-number\decimal\mpdecimal\etiny(ctx := input_ctx)
+number\decimal\mpdecimal\etiny(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1504,9 +1506,9 @@ Source: [mpdecimal.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 mpd_ssize_t mpd_etop ( const mpd_context_t * ctx )
@@ -1516,10 +1518,10 @@ Etop: used for folding down in IEEE clamping
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_etop`](../number.lm2#L6378):**
 
 ```lm2
-number\decimal\mpdecimal\etop(ctx := input_ctx)
+number\decimal\mpdecimal\etop(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1532,11 +1534,11 @@ Source: [mpdecimal.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_exp ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -1544,10 +1546,10 @@ void mpd_exp ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_exp`](../number.lm2#L8934):**
 
 ```lm2
-number\decimal\mpdecimal\exp(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\exp(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1562,9 +1564,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `exp` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `exp` | `c.mpd_ssize_t` | — |
 
 ```c
 int mpd_exp_digits ( mpd_ssize_t exp )
@@ -1576,10 +1578,10 @@ Number of digits in the exponent. Not defined for MPD_SSIZE_MIN.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_exp_digits`](../number.lm2#L6713):**
 
 ```lm2
-number\decimal\mpdecimal\exp_digits(exp := input_exp)
+number\decimal\mpdecimal\exp_digits(input_exp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1592,13 +1594,13 @@ Source: [mpdecimal.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rdata` | `uint16_t * *` | Parameter of the source C declaration. |
-| `rlen` | `size_t` | Parameter of the source C declaration. |
-| `base` | `uint32_t` | Parameter of the source C declaration. |
-| `src` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `rdata` | `@@c.uint16_t` | — |
+| `rlen` | `size_t` | — |
+| `base` | `c.uint32_t` | — |
+| `src` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 size_t mpd_export_u16 ( uint16_t * * rdata , size_t rlen , uint32_t base , const mpd_t * src , mpd_context_t * ctx )
@@ -1606,10 +1608,10 @@ size_t mpd_export_u16 ( uint16_t * * rdata , size_t rlen , uint32_t base , const
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`mpd_export_u16`](../number.lm2#L9620):**
 
 ```lm2
-number\decimal\mpdecimal\export_u16(rdata := input_rdata; rlen := input_rlen; base := input_base; src := input_src; ctx := input_ctx)
+number\decimal\mpdecimal\export_u16(input_rdata input_rlen input_base input_src input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1624,13 +1626,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rdata` | `uint32_t * *` | Parameter of the source C declaration. |
-| `rlen` | `size_t` | Parameter of the source C declaration. |
-| `base` | `uint32_t` | Parameter of the source C declaration. |
-| `src` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `rdata` | `@@c.uint32_t` | — |
+| `rlen` | `size_t` | — |
+| `base` | `c.uint32_t` | — |
+| `src` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 size_t mpd_export_u32 ( uint32_t * * rdata , size_t rlen , uint32_t base , const mpd_t * src , mpd_context_t * ctx )
@@ -1638,10 +1640,10 @@ size_t mpd_export_u32 ( uint32_t * * rdata , size_t rlen , uint32_t base , const
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`mpd_export_u32`](../number.lm2#L9659):**
 
 ```lm2
-number\decimal\mpdecimal\export_u32(rdata := input_rdata; rlen := input_rlen; base := input_base; src := input_src; ctx := input_ctx)
+number\decimal\mpdecimal\export_u32(input_rdata input_rlen input_base input_src input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1656,10 +1658,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_finalize ( mpd_t * result , mpd_context_t * ctx )
@@ -1667,10 +1669,10 @@ void mpd_finalize ( mpd_t * result , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_finalize`](../number.lm2#L9499):**
 
 ```lm2
-number\decimal\mpdecimal\finalize(result := input_result; ctx := input_ctx)
+number\decimal\mpdecimal\finalize(input_result input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1685,11 +1687,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_floor ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -1697,10 +1699,10 @@ void mpd_floor ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_floor`](../number.lm2#L8941):**
 
 ```lm2
-number\decimal\mpdecimal\floor(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\floor(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1715,13 +1717,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `c` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `c` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_fma ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_t * c , mpd_context_t * ctx )
@@ -1729,10 +1731,10 @@ void mpd_fma ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_fma`](../number.lm2#L7875):**
 
 ```lm2
-number\decimal\mpdecimal\fma(result := input_result; a := input_a; b := input_b; c := input_c; ctx := input_ctx)
+number\decimal\mpdecimal\fma(input_result input_a input_b input_c input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1747,11 +1749,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `fmt` | `c.lmx_base_mpdecimal_readonly_char_c659ed7647` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 char * mpd_format ( const mpd_t * dec , const char * fmt , mpd_context_t * ctx )
@@ -1761,10 +1763,10 @@ Signaling wrappers for the quiet functions in mpdecimal.c.
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`mpd_format`](../number.lm2#L6814):**
 
 ```lm2
-number\decimal\mpdecimal\format(dec := input_dec; fmt := input_fmt; ctx := input_ctx)
+number\decimal\mpdecimal\format(input_dec input_fmt input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1777,10 +1779,10 @@ Source: [mpsignal.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `FILE *` | Parameter of the source C declaration. |
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `file` | `@c.FILE` | — |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 void mpd_fprint ( FILE * file , const mpd_t * dec )
@@ -1792,10 +1794,10 @@ The following two functions are mainly intended for debugging.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_fprint`](../number.lm2#L7092):**
 
 ```lm2
-number\decimal\mpdecimal\fprint(file := input_file; dec := input_dec)
+number\decimal\mpdecimal\fprint(input_file input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1808,11 +1810,11 @@ Source: [io.c:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `triple` | `const mpd_uint128_triple_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `triple` | `c.lmx_base_mpdecimal_readonly_mpd_uint128_triple_t_299cfbeae4` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_from_uint128_triple ( mpd_t * result , const mpd_uint128_triple_t * triple , uint32_t * status )
@@ -1820,10 +1822,10 @@ int mpd_from_uint128_triple ( mpd_t * result , const mpd_uint128_triple_t * trip
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_from_uint128_triple`](../number.lm2#L9084):**
 
 ```lm2
-number\decimal\mpdecimal\from_uint128_triple(result := input_result; triple := input_triple; status := input_status)
+number\decimal\mpdecimal\from_uint128_triple(input_result input_triple input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1838,10 +1840,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int32_t mpd_get_i32 ( const mpd_t * a , mpd_context_t * ctx )
@@ -1849,10 +1851,10 @@ int32_t mpd_get_i32 ( const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`mpd_get_i32`](../number.lm2#L6921):**
 
 ```lm2
-number\decimal\mpdecimal\get_i32(a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\get_i32(input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1867,10 +1869,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int64_t mpd_get_i64 ( const mpd_t * a , mpd_context_t * ctx )
@@ -1878,10 +1880,10 @@ int64_t mpd_get_i64 ( const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `int64_t`.
 
-**Call shape:**
+**Call shape [`mpd_get_i64`](../number.lm2#L6932):**
 
 ```lm2
-number\decimal\mpdecimal\get_i64(a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\get_i64(input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1896,10 +1898,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 mpd_ssize_t mpd_get_ssize ( const mpd_t * a , mpd_context_t * ctx )
@@ -1909,10 +1911,10 @@ convert mpd to signed integer
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_get_ssize`](../number.lm2#L6944):**
 
 ```lm2
-number\decimal\mpdecimal\get_ssize(a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\get_ssize(input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,10 +1927,10 @@ Source: [mpsignal.c:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 uint32_t mpd_get_u32 ( const mpd_t * a , mpd_context_t * ctx )
@@ -1936,10 +1938,10 @@ uint32_t mpd_get_u32 ( const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`mpd_get_u32`](../number.lm2#L6972):**
 
 ```lm2
-number\decimal\mpdecimal\get_u32(a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\get_u32(input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1954,10 +1956,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 uint64_t mpd_get_u64 ( const mpd_t * a , mpd_context_t * ctx )
@@ -1965,10 +1967,10 @@ uint64_t mpd_get_u64 ( const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`mpd_get_u64`](../number.lm2#L6983):**
 
 ```lm2
-number\decimal\mpdecimal\get_u64(a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\get_u64(input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1983,10 +1985,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 mpd_uint_t mpd_get_uint ( const mpd_t * a , mpd_context_t * ctx )
@@ -1994,10 +1996,10 @@ mpd_uint_t mpd_get_uint ( const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_get_uint`](../number.lm2#L6961):**
 
 ```lm2
-number\decimal\mpdecimal\get_uint(a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\get_uint(input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2012,9 +2014,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 int mpd_getclamp ( const mpd_context_t * ctx )
@@ -2022,10 +2024,10 @@ int mpd_getclamp ( const mpd_context_t * ctx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_getclamp`](../number.lm2#L6416):**
 
 ```lm2
-number\decimal\mpdecimal\getclamp(ctx := input_ctx)
+number\decimal\mpdecimal\getclamp(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,9 +2042,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 int mpd_getcr ( const mpd_context_t * ctx )
@@ -2050,10 +2052,10 @@ int mpd_getcr ( const mpd_context_t * ctx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_getcr`](../number.lm2#L6421):**
 
 ```lm2
-number\decimal\mpdecimal\getcr(ctx := input_ctx)
+number\decimal\mpdecimal\getcr(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,9 +2070,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 mpd_ssize_t mpd_getemax ( const mpd_context_t * ctx )
@@ -2078,10 +2080,10 @@ mpd_ssize_t mpd_getemax ( const mpd_context_t * ctx )
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_getemax`](../number.lm2#L6383):**
 
 ```lm2
-number\decimal\mpdecimal\getemax(ctx := input_ctx)
+number\decimal\mpdecimal\getemax(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,9 +2098,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 mpd_ssize_t mpd_getemin ( const mpd_context_t * ctx )
@@ -2106,10 +2108,10 @@ mpd_ssize_t mpd_getemin ( const mpd_context_t * ctx )
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_getemin`](../number.lm2#L6388):**
 
 ```lm2
-number\decimal\mpdecimal\getemin(ctx := input_ctx)
+number\decimal\mpdecimal\getemin(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2124,9 +2126,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 mpd_ssize_t mpd_getprec ( const mpd_context_t * ctx )
@@ -2134,10 +2136,10 @@ mpd_ssize_t mpd_getprec ( const mpd_context_t * ctx )
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_getprec`](../number.lm2#L6393):**
 
 ```lm2
-number\decimal\mpdecimal\getprec(ctx := input_ctx)
+number\decimal\mpdecimal\getprec(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2152,9 +2154,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 int mpd_getround ( const mpd_context_t * ctx )
@@ -2162,10 +2164,10 @@ int mpd_getround ( const mpd_context_t * ctx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_getround`](../number.lm2#L6426):**
 
 ```lm2
-number\decimal\mpdecimal\getround(ctx := input_ctx)
+number\decimal\mpdecimal\getround(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2180,9 +2182,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 uint32_t mpd_getstatus ( const mpd_context_t * ctx )
@@ -2190,10 +2192,10 @@ uint32_t mpd_getstatus ( const mpd_context_t * ctx )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`mpd_getstatus`](../number.lm2#L6402):**
 
 ```lm2
-number\decimal\mpdecimal\getstatus(ctx := input_ctx)
+number\decimal\mpdecimal\getstatus(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2208,9 +2210,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 uint32_t mpd_gettraps ( const mpd_context_t * ctx )
@@ -2218,10 +2220,10 @@ uint32_t mpd_gettraps ( const mpd_context_t * ctx )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`mpd_gettraps`](../number.lm2#L6407):**
 
 ```lm2
-number\decimal\mpdecimal\gettraps(ctx := input_ctx)
+number\decimal\mpdecimal\gettraps(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,10 +2238,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `bits` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `bits` | `int` | — |
 
 ```c
 int mpd_ieee_context ( mpd_context_t * ctx , int bits )
@@ -2247,10 +2249,10 @@ int mpd_ieee_context ( mpd_context_t * ctx , int bits )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_ieee_context`](../number.lm2#L7176):**
 
 ```lm2
-number\decimal\mpdecimal\ieee_context(ctx := input_ctx; bits := input_bits)
+number\decimal\mpdecimal\ieee_context(input_ctx input_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2265,14 +2267,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `srcdata` | `const uint16_t *` | Parameter of the source C declaration. |
-| `srclen` | `size_t` | Parameter of the source C declaration. |
-| `srcsign` | `uint8_t` | Parameter of the source C declaration. |
-| `base` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `srcdata` | `c.lmx_base_mpdecimal_readonly_uint16_t_ef89c5af37` | — |
+| `srclen` | `size_t` | — |
+| `srcsign` | `c.uint8_t` | — |
+| `base` | `c.uint32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_import_u16 ( mpd_t * result , const uint16_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t base , mpd_context_t * ctx )
@@ -2280,10 +2282,10 @@ void mpd_import_u16 ( mpd_t * result , const uint16_t * srcdata , size_t srclen 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_import_u16`](../number.lm2#L9126):**
 
 ```lm2
-number\decimal\mpdecimal\import_u16(result := input_result; srcdata := input_srcdata; srclen := input_srclen; srcsign := input_srcsign; base := input_base; ctx := input_ctx)
+number\decimal\mpdecimal\import_u16(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2298,14 +2300,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `srcdata` | `const uint32_t *` | Parameter of the source C declaration. |
-| `srclen` | `size_t` | Parameter of the source C declaration. |
-| `srcsign` | `uint8_t` | Parameter of the source C declaration. |
-| `base` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `srcdata` | `c.lmx_base_mpdecimal_readonly_uint32_t_6182149a17` | — |
+| `srclen` | `size_t` | — |
+| `srcsign` | `c.uint8_t` | — |
+| `base` | `c.uint32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_import_u32 ( mpd_t * result , const uint32_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t base , mpd_context_t * ctx )
@@ -2313,10 +2315,10 @@ void mpd_import_u32 ( mpd_t * result , const uint32_t * srcdata , size_t srclen 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_import_u32`](../number.lm2#L9145):**
 
 ```lm2
-number\decimal\mpdecimal\import_u32(result := input_result; srcdata := input_srcdata; srclen := input_srclen; srcsign := input_srcsign; base := input_base; ctx := input_ctx)
+number\decimal\mpdecimal\import_u32(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2331,10 +2333,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `prec` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `prec` | `c.mpd_ssize_t` | — |
 
 ```c
 void mpd_init ( mpd_context_t * ctx , mpd_ssize_t prec )
@@ -2342,10 +2344,10 @@ void mpd_init ( mpd_context_t * ctx , mpd_ssize_t prec )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_init`](../number.lm2#L7136):**
 
 ```lm2
-number\decimal\mpdecimal\init(ctx := input_ctx; prec := input_prec)
+number\decimal\mpdecimal\init(input_ctx input_prec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2360,11 +2362,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_invert ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -2372,10 +2374,10 @@ void mpd_invert ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_invert`](../number.lm2#L8948):**
 
 ```lm2
-number\decimal\mpdecimal\invert(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\invert(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,11 +2392,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_invroot ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -2402,10 +2404,10 @@ void mpd_invroot ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_invroot`](../number.lm2#L8955):**
 
 ```lm2
-number\decimal\mpdecimal\invroot(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\invroot(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2420,9 +2422,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_iscanonical ( const mpd_t * dec )
@@ -2432,10 +2434,10 @@ Canonical
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_iscanonical`](../number.lm2#L6524):**
 
 ```lm2
-number\decimal\mpdecimal\iscanonical(dec := input_dec)
+number\decimal\mpdecimal\iscanonical(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2448,9 +2450,9 @@ Source: [mpdecimal.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isconst_data ( const mpd_t * dec )
@@ -2460,10 +2462,10 @@ Data of decimal is const
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isconst_data`](../number.lm2#L6530):**
 
 ```lm2
-number\decimal\mpdecimal\isconst_data(dec := input_dec)
+number\decimal\mpdecimal\isconst_data(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2476,9 +2478,9 @@ Source: [mpdecimal.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isdynamic ( const mpd_t * dec )
@@ -2488,10 +2490,10 @@ Dynamic decimal
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isdynamic`](../number.lm2#L6536):**
 
 ```lm2
-number\decimal\mpdecimal\isdynamic(dec := input_dec)
+number\decimal\mpdecimal\isdynamic(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2504,9 +2506,9 @@ Source: [mpdecimal.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isdynamic_data ( const mpd_t * dec )
@@ -2516,10 +2518,10 @@ Data of decimal is dynamic
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isdynamic_data`](../number.lm2#L6542):**
 
 ```lm2
-number\decimal\mpdecimal\isdynamic_data(dec := input_dec)
+number\decimal\mpdecimal\isdynamic_data(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2532,9 +2534,9 @@ Source: [mpdecimal.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_iseven ( const mpd_t * dec )
@@ -2546,10 +2548,10 @@ Even: Undefined for non-integers!
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_iseven`](../number.lm2#L6548):**
 
 ```lm2
-number\decimal\mpdecimal\iseven(dec := input_dec)
+number\decimal\mpdecimal\iseven(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2562,9 +2564,9 @@ Source: [mpdecimal.c:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isfinite ( const mpd_t * dec )
@@ -2574,10 +2576,10 @@ Finite
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isfinite`](../number.lm2#L6554):**
 
 ```lm2
-number\decimal\mpdecimal\isfinite(dec := input_dec)
+number\decimal\mpdecimal\isfinite(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2590,9 +2592,9 @@ Source: [mpdecimal.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isinfinite ( const mpd_t * dec )
@@ -2602,10 +2604,10 @@ Infinite
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isinfinite`](../number.lm2#L6560):**
 
 ```lm2
-number\decimal\mpdecimal\isinfinite(dec := input_dec)
+number\decimal\mpdecimal\isinfinite(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2618,9 +2620,9 @@ Source: [mpdecimal.c:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isinteger ( const mpd_t * dec )
@@ -2630,10 +2632,10 @@ Integer
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isinteger`](../number.lm2#L6566):**
 
 ```lm2
-number\decimal\mpdecimal\isinteger(dec := input_dec)
+number\decimal\mpdecimal\isinteger(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2646,9 +2648,9 @@ Source: [mpdecimal.c:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isnan ( const mpd_t * dec )
@@ -2658,10 +2660,10 @@ NaN
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isnan`](../number.lm2#L6572):**
 
 ```lm2
-number\decimal\mpdecimal\isnan(dec := input_dec)
+number\decimal\mpdecimal\isnan(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2674,9 +2676,9 @@ Source: [mpdecimal.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isnegative ( const mpd_t * dec )
@@ -2686,10 +2688,10 @@ Negative
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isnegative`](../number.lm2#L6578):**
 
 ```lm2
-number\decimal\mpdecimal\isnegative(dec := input_dec)
+number\decimal\mpdecimal\isnegative(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2702,10 +2704,10 @@ Source: [mpdecimal.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 int mpd_isnormal ( const mpd_t * dec , const mpd_context_t * ctx )
@@ -2715,10 +2717,10 @@ Normal
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isnormal`](../number.lm2#L6870):**
 
 ```lm2
-number\decimal\mpdecimal\isnormal(dec := input_dec; ctx := input_ctx)
+number\decimal\mpdecimal\isnormal(input_dec input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2731,9 +2733,9 @@ Source: [mpdecimal.c:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isodd ( const mpd_t * dec )
@@ -2745,10 +2747,10 @@ Odd decimal: Undefined for non-integers!
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isodd`](../number.lm2#L6584):**
 
 ```lm2
-number\decimal\mpdecimal\isodd(dec := input_dec)
+number\decimal\mpdecimal\isodd(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2761,9 +2763,9 @@ Source: [mpdecimal.c:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isoddcoeff ( const mpd_t * dec )
@@ -2775,10 +2777,10 @@ Odd coefficient
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isoddcoeff`](../number.lm2#L6590):**
 
 ```lm2
-number\decimal\mpdecimal\isoddcoeff(dec := input_dec)
+number\decimal\mpdecimal\isoddcoeff(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2791,9 +2793,9 @@ Source: [mpdecimal.c:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `word` | `mpd_uint_t` | Parameter of the source C declaration. |
+| `word` | `c.mpd_uint_t` | — |
 
 ```c
 int mpd_isoddword ( mpd_uint_t word )
@@ -2805,10 +2807,10 @@ Odd word
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isoddword`](../number.lm2#L6761):**
 
 ```lm2
-number\decimal\mpdecimal\isoddword(word := input_word)
+number\decimal\mpdecimal\isoddword(input_word)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2821,9 +2823,9 @@ Source: [mpdecimal.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_ispositive ( const mpd_t * dec )
@@ -2833,10 +2835,10 @@ Positive
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_ispositive`](../number.lm2#L6596):**
 
 ```lm2
-number\decimal\mpdecimal\ispositive(dec := input_dec)
+number\decimal\mpdecimal\ispositive(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2849,9 +2851,9 @@ Source: [mpdecimal.c:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isqnan ( const mpd_t * dec )
@@ -2861,10 +2863,10 @@ qNaN
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isqnan`](../number.lm2#L6602):**
 
 ```lm2
-number\decimal\mpdecimal\isqnan(dec := input_dec)
+number\decimal\mpdecimal\isqnan(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2877,9 +2879,9 @@ Source: [mpdecimal.c:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isshared_data ( const mpd_t * dec )
@@ -2889,10 +2891,10 @@ Data of decimal is shared
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isshared_data`](../number.lm2#L6608):**
 
 ```lm2
-number\decimal\mpdecimal\isshared_data(dec := input_dec)
+number\decimal\mpdecimal\isshared_data(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2905,9 +2907,9 @@ Source: [mpdecimal.c:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_issigned ( const mpd_t * dec )
@@ -2917,10 +2919,10 @@ Signed
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_issigned`](../number.lm2#L6614):**
 
 ```lm2
-number\decimal\mpdecimal\issigned(dec := input_dec)
+number\decimal\mpdecimal\issigned(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2933,9 +2935,9 @@ Source: [mpdecimal.c:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_issnan ( const mpd_t * dec )
@@ -2945,10 +2947,10 @@ sNaN
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_issnan`](../number.lm2#L6620):**
 
 ```lm2
-number\decimal\mpdecimal\issnan(dec := input_dec)
+number\decimal\mpdecimal\issnan(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2961,9 +2963,9 @@ Source: [mpdecimal.c:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isspecial ( const mpd_t * dec )
@@ -2973,10 +2975,10 @@ Special
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isspecial`](../number.lm2#L6626):**
 
 ```lm2
-number\decimal\mpdecimal\isspecial(dec := input_dec)
+number\decimal\mpdecimal\isspecial(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2989,9 +2991,9 @@ Source: [mpdecimal.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isstatic ( const mpd_t * dec )
@@ -3001,10 +3003,10 @@ Static decimal
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isstatic`](../number.lm2#L6632):**
 
 ```lm2
-number\decimal\mpdecimal\isstatic(dec := input_dec)
+number\decimal\mpdecimal\isstatic(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3017,9 +3019,9 @@ Source: [mpdecimal.c:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_isstatic_data ( const mpd_t * dec )
@@ -3029,10 +3031,10 @@ Data of decimal is static
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_isstatic_data`](../number.lm2#L6638):**
 
 ```lm2
-number\decimal\mpdecimal\isstatic_data(dec := input_dec)
+number\decimal\mpdecimal\isstatic_data(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3045,10 +3047,10 @@ Source: [mpdecimal.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
 
 ```c
 int mpd_issubnormal ( const mpd_t * dec , const mpd_context_t * ctx )
@@ -3058,10 +3060,10 @@ Subnormal
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_issubnormal`](../number.lm2#L6877):**
 
 ```lm2
-number\decimal\mpdecimal\issubnormal(dec := input_dec; ctx := input_ctx)
+number\decimal\mpdecimal\issubnormal(input_dec input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3074,9 +3076,9 @@ Source: [mpdecimal.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_iszero ( const mpd_t * dec )
@@ -3086,10 +3088,10 @@ Zero
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_iszero`](../number.lm2#L6644):**
 
 ```lm2
-number\decimal\mpdecimal\iszero(dec := input_dec)
+number\decimal\mpdecimal\iszero(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3102,9 +3104,9 @@ Source: [mpdecimal.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_iszerocoeff ( const mpd_t * dec )
@@ -3116,10 +3118,10 @@ Test for zero when specials have been ruled out already
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_iszerocoeff`](../number.lm2#L6650):**
 
 ```lm2
-number\decimal\mpdecimal\iszerocoeff(dec := input_dec)
+number\decimal\mpdecimal\iszerocoeff(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3132,11 +3134,11 @@ Source: [mpdecimal.c:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_ln ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -3144,10 +3146,10 @@ void mpd_ln ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_ln`](../number.lm2#L8962):**
 
 ```lm2
-number\decimal\mpdecimal\ln(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\ln(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3162,11 +3164,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_log10 ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -3174,10 +3176,10 @@ void mpd_log10 ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_log10`](../number.lm2#L8969):**
 
 ```lm2
-number\decimal\mpdecimal\log10(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\log10(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3192,11 +3194,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_logb ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -3204,10 +3206,10 @@ void mpd_logb ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_logb`](../number.lm2#L8976):**
 
 ```lm2
-number\decimal\mpdecimal\logb(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\logb(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3222,9 +3224,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `word` | `mpd_uint_t` | Parameter of the source C declaration. |
+| `word` | `c.mpd_uint_t` | — |
 
 ```c
 mpd_uint_t mpd_lsd ( mpd_uint_t word )
@@ -3236,10 +3238,10 @@ Least significant digit of a word
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_lsd`](../number.lm2#L6745):**
 
 ```lm2
-number\decimal\mpdecimal\lsd(word := input_word)
+number\decimal\mpdecimal\lsd(input_word)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3252,12 +3254,12 @@ Source: [mpdecimal.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `char *` | Parameter of the source C declaration. |
-| `nmemb` | `int` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
-| `flag_string` | `const char * [ ]` | Parameter of the source C declaration. |
+| `dest` | `@char` | — |
+| `nmemb` | `int` | — |
+| `flags` | `c.uint32_t` | — |
+| `flag_string` | `c.lmx_base_mpdecimal_readonly_char_c527168dc2` | — |
 
 ```c
 int mpd_lsnprint_flags ( char * dest , int nmemb , uint32_t flags , const char * flag_string [ ] )
@@ -3267,10 +3269,10 @@ print conditions to buffer, in list form
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_lsnprint_flags`](../number.lm2#L9586):**
 
 ```lm2
-number\decimal\mpdecimal\lsnprint_flags(dest := input_dest; nmemb := input_nmemb; flags := input_flags; flag_string := input_flag_string)
+number\decimal\mpdecimal\lsnprint_flags(input_dest input_nmemb input_flags input_flag_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3283,12 +3285,12 @@ Source: [io.c:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `char *` | Parameter of the source C declaration. |
-| `nmemb` | `int` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
-| `signal_string` | `const char * [ ]` | Parameter of the source C declaration. |
+| `dest` | `@char` | — |
+| `nmemb` | `int` | — |
+| `flags` | `c.uint32_t` | — |
+| `signal_string` | `c.lmx_base_mpdecimal_readonly_char_c527168dc2` | — |
 
 ```c
 int mpd_lsnprint_signals ( char * dest , int nmemb , uint32_t flags , const char * signal_string [ ] )
@@ -3298,10 +3300,10 @@ print signals to buffer, in list form
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_lsnprint_signals`](../number.lm2#L9602):**
 
 ```lm2
-number\decimal\mpdecimal\lsnprint_signals(dest := input_dest; nmemb := input_nmemb; flags := input_flags; signal_string := input_signal_string)
+number\decimal\mpdecimal\lsnprint_signals(input_dest input_nmemb input_flags input_signal_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3314,12 +3316,12 @@ Source: [io.c:1537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_max ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -3327,10 +3329,10 @@ void mpd_max ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_max`](../number.lm2#L7748):**
 
 ```lm2
-number\decimal\mpdecimal\max(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\max(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3345,12 +3347,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_max_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -3358,10 +3360,10 @@ void mpd_max_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_cont
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_max_mag`](../number.lm2#L7756):**
 
 ```lm2
-number\decimal\mpdecimal\max_mag(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\max_mag(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3376,10 +3378,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_maxcoeff ( mpd_t * result , mpd_context_t * ctx )
@@ -3387,10 +3389,10 @@ void mpd_maxcoeff ( mpd_t * result , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_maxcoeff`](../number.lm2#L9505):**
 
 ```lm2
-number\decimal\mpdecimal\maxcoeff(result := input_result; ctx := input_ctx)
+number\decimal\mpdecimal\maxcoeff(input_result input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3405,9 +3407,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_maxcontext ( mpd_context_t * ctx )
@@ -3415,10 +3417,10 @@ void mpd_maxcontext ( mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_maxcontext`](../number.lm2#L9765):**
 
 ```lm2
-number\decimal\mpdecimal\maxcontext(ctx := input_ctx)
+number\decimal\mpdecimal\maxcontext(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3433,12 +3435,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_min ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -3446,10 +3448,10 @@ void mpd_min ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_min`](../number.lm2#L7764):**
 
 ```lm2
-number\decimal\mpdecimal\min(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\min(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3464,12 +3466,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_min_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -3477,10 +3479,10 @@ void mpd_min_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_cont
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_min_mag`](../number.lm2#L7772):**
 
 ```lm2
-number\decimal\mpdecimal\min_mag(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\min_mag(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3495,9 +3497,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_minalloc ( mpd_t * result )
@@ -3507,10 +3509,10 @@ Reduce memory size for the coefficient to MPD_MINALLOC. In theory, realloc may f
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_minalloc`](../number.lm2#L9802):**
 
 ```lm2
-number\decimal\mpdecimal\minalloc(result := input_result)
+number\decimal\mpdecimal\minalloc(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3523,11 +3525,11 @@ Source: [mpdecimal.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_minus ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -3535,10 +3537,10 @@ void mpd_minus ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_minus`](../number.lm2#L8983):**
 
 ```lm2
-number\decimal\mpdecimal\minus(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\minus(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3553,9 +3555,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `word` | `mpd_uint_t` | Parameter of the source C declaration. |
+| `word` | `c.mpd_uint_t` | — |
 
 ```c
 mpd_uint_t mpd_msd ( mpd_uint_t word )
@@ -3567,10 +3569,10 @@ Most significant digit of a word
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_msd`](../number.lm2#L6751):**
 
 ```lm2
-number\decimal\mpdecimal\msd(word := input_word)
+number\decimal\mpdecimal\msd(input_word)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3583,9 +3585,9 @@ Source: [mpdecimal.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 mpd_uint_t mpd_msword ( const mpd_t * dec )
@@ -3595,10 +3597,10 @@ Most significant word
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_msword`](../number.lm2#L6498):**
 
 ```lm2
-number\decimal\mpdecimal\msword(dec := input_dec)
+number\decimal\mpdecimal\msword(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3611,12 +3613,12 @@ Source: [mpdecimal.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_mul ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -3624,10 +3626,10 @@ void mpd_mul ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_mul`](../number.lm2#L7780):**
 
 ```lm2
-number\decimal\mpdecimal\mul(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\mul(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3642,12 +3644,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_mul_i32 ( mpd_t * result , const mpd_t * a , int32_t b , mpd_context_t * ctx )
@@ -3655,10 +3657,10 @@ void mpd_mul_i32 ( mpd_t * result , const mpd_t * a , int32_t b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_mul_i32`](../number.lm2#L7583):**
 
 ```lm2
-number\decimal\mpdecimal\mul_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\mul_i32(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3673,12 +3675,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_mul_i64 ( mpd_t * result , const mpd_t * a , int64_t b , mpd_context_t * ctx )
@@ -3686,10 +3688,10 @@ void mpd_mul_i64 ( mpd_t * result , const mpd_t * a , int64_t b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_mul_i64`](../number.lm2#L7449):**
 
 ```lm2
-number\decimal\mpdecimal\mul_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\mul_i64(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3704,12 +3706,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_mul_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , mpd_context_t * ctx )
@@ -3717,10 +3719,10 @@ void mpd_mul_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , mpd_cont
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_mul_ssize`](../number.lm2#L8455):**
 
 ```lm2
-number\decimal\mpdecimal\mul_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\mul_ssize(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3735,12 +3737,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_mul_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , mpd_context_t * ctx )
@@ -3748,10 +3750,10 @@ void mpd_mul_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_mul_u32`](../number.lm2#L8819):**
 
 ```lm2
-number\decimal\mpdecimal\mul_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\mul_u32(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3766,12 +3768,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_mul_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , mpd_context_t * ctx )
@@ -3779,10 +3781,10 @@ void mpd_mul_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_mul_u64`](../number.lm2#L8858):**
 
 ```lm2
-number\decimal\mpdecimal\mul_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\mul_u64(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3797,12 +3799,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_uint_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_mul_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , mpd_context_t * ctx )
@@ -3810,10 +3812,10 @@ void mpd_mul_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , mpd_contex
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_mul_uint`](../number.lm2#L8416):**
 
 ```lm2
-number\decimal\mpdecimal\mul_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\mul_uint(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3828,9 +3830,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 mpd_t * mpd_new ( mpd_context_t * ctx )
@@ -3840,10 +3842,10 @@ Allocate new decimal. Caller can check for NULL or MPD_Malloc_error. Raises on e
 
 **Native result:** `mpd_t *`.
 
-**Call shape:**
+**Call shape [`mpd_new`](../number.lm2#L9747):**
 
 ```lm2
-number\decimal\mpdecimal\new(ctx := input_ctx)
+number\decimal\mpdecimal\new(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3856,11 +3858,11 @@ Source: [mpalloc.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_next_minus ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -3868,10 +3870,10 @@ void mpd_next_minus ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_next_minus`](../number.lm2#L8990):**
 
 ```lm2
-number\decimal\mpdecimal\next_minus(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\next_minus(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3886,11 +3888,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_next_plus ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -3898,10 +3900,10 @@ void mpd_next_plus ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_next_plus`](../number.lm2#L8997):**
 
 ```lm2
-number\decimal\mpdecimal\next_plus(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\next_plus(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3916,12 +3918,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_next_toward ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -3929,10 +3931,10 @@ void mpd_next_toward ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_next_toward`](../number.lm2#L7788):**
 
 ```lm2
-number\decimal\mpdecimal\next_toward(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\next_toward(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3947,12 +3949,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_or ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -3960,10 +3962,10 @@ void mpd_or ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_or`](../number.lm2#L7796):**
 
 ```lm2
-number\decimal\mpdecimal\or(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\or(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3978,11 +3980,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spec` | `mpd_spec_t *` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `caps` | `int` | Parameter of the source C declaration. |
+| `spec` | `@c.mpd_spec_t` | — |
+| `fmt` | `c.lmx_base_mpdecimal_readonly_char_c659ed7647` | — |
+| `caps` | `int` | — |
 
 ```c
 int mpd_parse_fmt_str ( mpd_spec_t * spec , const char * fmt , int caps )
@@ -3990,10 +3992,10 @@ int mpd_parse_fmt_str ( mpd_spec_t * spec , const char * fmt , int caps )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_parse_fmt_str`](../number.lm2#L7218):**
 
 ```lm2
-number\decimal\mpdecimal\parse_fmt_str(spec := input_spec; fmt := input_fmt; caps := input_caps)
+number\decimal\mpdecimal\parse_fmt_str(input_spec input_fmt input_caps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4008,11 +4010,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_plus ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -4020,10 +4022,10 @@ void mpd_plus ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_plus`](../number.lm2#L9004):**
 
 ```lm2
-number\decimal\mpdecimal\plus(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\plus(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4038,12 +4040,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `base` | `const mpd_t *` | Parameter of the source C declaration. |
-| `exp` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `base` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `exp` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_pow ( mpd_t * result , const mpd_t * base , const mpd_t * exp , mpd_context_t * ctx )
@@ -4051,10 +4053,10 @@ void mpd_pow ( mpd_t * result , const mpd_t * base , const mpd_t * exp , mpd_con
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_pow`](../number.lm2#L7858):**
 
 ```lm2
-number\decimal\mpdecimal\pow(result := input_result; base := input_base; exp := input_exp; ctx := input_ctx)
+number\decimal\mpdecimal\pow(input_result input_base input_exp input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4069,13 +4071,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `base` | `const mpd_t *` | Parameter of the source C declaration. |
-| `exp` | `const mpd_t *` | Parameter of the source C declaration. |
-| `mod` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `base` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `exp` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `mod` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_powmod ( mpd_t * result , const mpd_t * base , const mpd_t * exp , const mpd_t * mod , mpd_context_t * ctx )
@@ -4083,10 +4085,10 @@ void mpd_powmod ( mpd_t * result , const mpd_t * base , const mpd_t * exp , cons
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_powmod`](../number.lm2#L7891):**
 
 ```lm2
-number\decimal\mpdecimal\powmod(result := input_result; base := input_base; exp := input_exp; mod := input_mod; ctx := input_ctx)
+number\decimal\mpdecimal\powmod(input_result input_base input_exp input_mod input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4101,9 +4103,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 void mpd_print ( const mpd_t * dec )
@@ -4111,10 +4113,10 @@ void mpd_print ( const mpd_t * dec )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_print`](../number.lm2#L6658):**
 
 ```lm2
-number\decimal\mpdecimal\print(dec := input_dec)
+number\decimal\mpdecimal\print(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4129,12 +4131,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qabs ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -4144,10 +4146,10 @@ The absolute value of a. If a is negative, the result is the same as the result 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qabs`](../number.lm2#L8240):**
 
 ```lm2
-number\decimal\mpdecimal\qabs(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qabs(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4160,10 +4162,10 @@ Source: [mpdecimal.c:3285](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 mpd_uint_t mpd_qabs_uint ( const mpd_t * dec , uint32_t * status )
@@ -4173,10 +4175,10 @@ Same as above, but gets the absolute value, i.e. the sign is ignored.
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_qabs_uint`](../number.lm2#L7032):**
 
 ```lm2
-number\decimal\mpdecimal\qabs_uint(dec := input_dec; status := input_status)
+number\decimal\mpdecimal\qabs_uint(input_dec input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4189,13 +4191,13 @@ Source: [mpdecimal.c:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qadd ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -4205,10 +4207,10 @@ Add a and b.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qadd`](../number.lm2#L8047):**
 
 ```lm2
-number\decimal\mpdecimal\qadd(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qadd(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4221,13 +4223,13 @@ Source: [mpdecimal.c:3491](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qadd_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4237,10 +4239,10 @@ Add decimal and int32_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qadd_i32`](../number.lm2#L7475):**
 
 ```lm2
-number\decimal\mpdecimal\qadd_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qadd_i32(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4253,13 +4255,13 @@ Source: [mpdecimal.c:3609](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qadd_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4269,10 +4271,10 @@ Add decimal and int64_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qadd_i64`](../number.lm2#L7522):**
 
 ```lm2
-number\decimal\mpdecimal\qadd_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qadd_i64(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4285,13 +4287,13 @@ Source: [mpdecimal.c:3626](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qadd_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4301,10 +4303,10 @@ Add decimal and mpd_ssize_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qadd_ssize`](../number.lm2#L8568):**
 
 ```lm2
-number\decimal\mpdecimal\qadd_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qadd_ssize(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4317,13 +4319,13 @@ Source: [mpdecimal.c:3553](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qadd_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4333,10 +4335,10 @@ Add decimal and uint32_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qadd_u32`](../number.lm2#L8759):**
 
 ```lm2
-number\decimal\mpdecimal\qadd_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qadd_u32(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4349,13 +4351,13 @@ Source: [mpdecimal.c:3617](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qadd_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4365,10 +4367,10 @@ Add decimal and uint64_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qadd_u64`](../number.lm2#L8711):**
 
 ```lm2
-number\decimal\mpdecimal\qadd_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qadd_u64(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4381,13 +4383,13 @@ Source: [mpdecimal.c:3634](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_uint_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qadd_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4397,10 +4399,10 @@ Add decimal and mpd_uint_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qadd_uint`](../number.lm2#L8663):**
 
 ```lm2
-number\decimal\mpdecimal\qadd_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qadd_uint(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4413,13 +4415,13 @@ Source: [mpdecimal.c:3567](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qand ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -4429,10 +4431,10 @@ Logical And
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qand`](../number.lm2#L8057):**
 
 ```lm2
-number\decimal\mpdecimal\qand(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qand(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4445,12 +4447,12 @@ Source: [mpdecimal.c:2677](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qceil ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -4458,10 +4460,10 @@ void mpd_qceil ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qceil`](../number.lm2#L8248):**
 
 ```lm2
-number\decimal\mpdecimal\qceil(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qceil(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4476,12 +4478,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nanresult` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `nanresult` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcheck_nan ( mpd_t * nanresult , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -4495,10 +4497,10 @@ does not fit in MPD_MINALLOC.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcheck_nan`](../number.lm2#L8224):**
 
 ```lm2
-number\decimal\mpdecimal\qcheck_nan(nanresult := input_nanresult; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4511,13 +4513,13 @@ Source: [mpdecimal.c:1616](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nanresult` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `nanresult` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcheck_nans ( mpd_t * nanresult , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -4527,10 +4529,10 @@ Check if either operand is NaN, copy to result and return 1 if this is the case.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcheck_nans`](../number.lm2#L7950):**
 
 ```lm2
-number\decimal\mpdecimal\qcheck_nans(nanresult := input_nanresult; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qcheck_nans(input_nanresult input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4543,11 +4545,11 @@ Source: [mpdecimal.c:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcmp ( const mpd_t * a , const mpd_t * b , uint32_t * status )
@@ -4557,10 +4559,10 @@ Compare two values and return an integer result.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcmp`](../number.lm2#L6829):**
 
 ```lm2
-number\decimal\mpdecimal\qcmp(a := input_a; b := input_b; status := input_status)
+number\decimal\mpdecimal\qcmp(input_a input_b input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4573,13 +4575,13 @@ Source: [mpdecimal.c:2324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcompare ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -4589,10 +4591,10 @@ Compare a and b, convert the usual integer result to a decimal and store it in '
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcompare`](../number.lm2#L8020):**
 
 ```lm2
-number\decimal\mpdecimal\qcompare(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qcompare(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4605,13 +4607,13 @@ Source: [mpdecimal.c:2338](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcompare_signal ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -4621,10 +4623,10 @@ Same as mpd_compare(), but signal for all NaNs, i.e. also for quiet NaNs.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcompare_signal`](../number.lm2#L8030):**
 
 ```lm2
-number\decimal\mpdecimal\qcompare_signal(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qcompare_signal(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4637,11 +4639,11 @@ Source: [mpdecimal.c:2360](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcopy ( mpd_t * result , const mpd_t * a , uint32_t * status )
@@ -4651,10 +4653,10 @@ Copy a decimal. In case of an error, status is set to MPD_Malloc_error.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcopy`](../number.lm2#L9054):**
 
 ```lm2
-number\decimal\mpdecimal\qcopy(result := input_result; a := input_a; status := input_status)
+number\decimal\mpdecimal\qcopy(input_result input_a input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4667,11 +4669,11 @@ Source: [mpdecimal.c:1997](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcopy_abs ( mpd_t * result , const mpd_t * a , uint32_t * status )
@@ -4681,10 +4683,10 @@ Copy a decimal and set the sign to positive. In case of an error, the status is 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcopy_abs`](../number.lm2#L9062):**
 
 ```lm2
-number\decimal\mpdecimal\qcopy_abs(result := input_result; a := input_a; status := input_status)
+number\decimal\mpdecimal\qcopy_abs(input_result input_a input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4697,10 +4699,10 @@ Source: [mpdecimal.c:2075](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_qcopy_cxx ( mpd_t * result , const mpd_t * a )
@@ -4710,10 +4712,10 @@ Same as mpd_qcopy, but do not set the result to NaN on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcopy_cxx`](../number.lm2#L7400):**
 
 ```lm2
-number\decimal\mpdecimal\qcopy_cxx(result := input_result; a := input_a)
+number\decimal\mpdecimal\qcopy_cxx(input_result input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4726,11 +4728,11 @@ Source: [mpdecimal.c:2018](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcopy_negate ( mpd_t * result , const mpd_t * a , uint32_t * status )
@@ -4740,10 +4742,10 @@ Copy a decimal and negate the sign. In case of an error, the status is set to MP
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcopy_negate`](../number.lm2#L9070):**
 
 ```lm2
-number\decimal\mpdecimal\qcopy_negate(result := input_result; a := input_a; status := input_status)
+number\decimal\mpdecimal\qcopy_negate(input_result input_a input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4756,12 +4758,12 @@ Source: [mpdecimal.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qcopy_sign ( mpd_t * result , const mpd_t * a , const mpd_t * b , uint32_t * status )
@@ -4771,10 +4773,10 @@ Copy a decimal, setting the sign of the first operand to the sign of the second 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qcopy_sign`](../number.lm2#L7634):**
 
 ```lm2
-number\decimal\mpdecimal\qcopy_sign(result := input_result; a := input_a; b := input_b; status := input_status)
+number\decimal\mpdecimal\qcopy_sign(input_result input_a input_b input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4787,13 +4789,13 @@ Source: [mpdecimal.c:2103](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `q` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdiv ( mpd_t * q , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -4803,10 +4805,10 @@ Divide a by b.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdiv`](../number.lm2#L7967):**
 
 ```lm2
-number\decimal\mpdecimal\qdiv(q := input_q; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdiv(input_q input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4819,13 +4821,13 @@ Source: [mpdecimal.c:3875](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdiv_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4835,10 +4837,10 @@ Divide decimal by int32_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdiv_i32`](../number.lm2#L7485):**
 
 ```lm2
-number\decimal\mpdecimal\qdiv_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdiv_i32(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4851,13 +4853,13 @@ Source: [mpdecimal.c:4217](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdiv_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4867,10 +4869,10 @@ Divide decimal by int64_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdiv_i64`](../number.lm2#L7532):**
 
 ```lm2
-number\decimal\mpdecimal\qdiv_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdiv_i64(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4883,13 +4885,13 @@ Source: [mpdecimal.c:4234](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdiv_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4899,10 +4901,10 @@ Divide decimal by mpd_ssize_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdiv_ssize`](../number.lm2#L8578):**
 
 ```lm2
-number\decimal\mpdecimal\qdiv_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdiv_ssize(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4915,13 +4917,13 @@ Source: [mpdecimal.c:4189](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdiv_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4931,10 +4933,10 @@ Divide decimal by uint32_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdiv_u32`](../number.lm2#L8769):**
 
 ```lm2
-number\decimal\mpdecimal\qdiv_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdiv_u32(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4947,13 +4949,13 @@ Source: [mpdecimal.c:4225](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdiv_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4963,10 +4965,10 @@ Divide decimal by uint64_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdiv_u64`](../number.lm2#L8721):**
 
 ```lm2
-number\decimal\mpdecimal\qdiv_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdiv_u64(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4979,13 +4981,13 @@ Source: [mpdecimal.c:4242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_uint_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdiv_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -4995,10 +4997,10 @@ Divide decimal by mpd_uint_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdiv_uint`](../number.lm2#L8673):**
 
 ```lm2
-number\decimal\mpdecimal\qdiv_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdiv_uint(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5011,13 +5013,13 @@ Source: [mpdecimal.c:4203](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `q` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdivint ( mpd_t * q , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -5025,10 +5027,10 @@ void mpd_qdivint ( mpd_t * q , const mpd_t * a , const mpd_t * b , const mpd_con
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdivint`](../number.lm2#L7976):**
 
 ```lm2
-number\decimal\mpdecimal\qdivint(q := input_q; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdivint(input_q input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5043,14 +5045,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `mpd_t *` | Parameter of the source C declaration. |
-| `r` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `q` | `@c.mpd_t` | — |
+| `r` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qdivmod ( mpd_t * q , mpd_t * r , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -5060,10 +5062,10 @@ Integer division with remainder.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qdivmod`](../number.lm2#L9525):**
 
 ```lm2
-number\decimal\mpdecimal\qdivmod(q := input_q; r := input_r; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qdivmod(input_q input_r input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5076,12 +5078,12 @@ Source: [mpdecimal.c:4092](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qexp ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -5091,10 +5093,10 @@ exp(a)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qexp`](../number.lm2#L8257):**
 
 ```lm2
-number\decimal\mpdecimal\qexp(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qexp(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5107,13 +5109,13 @@ Source: [mpdecimal.c:4492](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rdata` | `uint16_t * *` | Parameter of the source C declaration. |
-| `rlen` | `size_t` | Parameter of the source C declaration. |
-| `base` | `uint32_t` | Parameter of the source C declaration. |
-| `src` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `rdata` | `@@c.uint16_t` | — |
+| `rlen` | `size_t` | — |
+| `base` | `c.uint32_t` | — |
+| `src` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 size_t mpd_qexport_u16 ( uint16_t * * rdata , size_t rlen , uint32_t base , const mpd_t * src , uint32_t * status )
@@ -5132,10 +5134,10 @@ rdata. In case of an error the caller must free rdata.
 **Result:** In case of success, the exact length of rdata, SIZE_MAX
 otherwise.
 
-**Call shape:**
+**Call shape [`mpd_qexport_u16`](../number.lm2#L9641):**
 
 ```lm2
-number\decimal\mpdecimal\qexport_u16(rdata := input_rdata; rlen := input_rlen; base := input_base; src := input_src; status := input_status)
+number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5148,13 +5150,13 @@ Source: [mpdecimal.c:8506](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rdata` | `uint32_t * *` | Parameter of the source C declaration. |
-| `rlen` | `size_t` | Parameter of the source C declaration. |
-| `base` | `uint32_t` | Parameter of the source C declaration. |
-| `src` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `rdata` | `@@c.uint32_t` | — |
+| `rlen` | `size_t` | — |
+| `base` | `c.uint32_t` | — |
+| `src` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 size_t mpd_qexport_u32 ( uint32_t * * rdata , size_t rlen , uint32_t base , const mpd_t * src , uint32_t * status )
@@ -5173,10 +5175,10 @@ rdata. In case of an error the caller must free rdata.
 **Result:** In case of success, the exact length of rdata, SIZE_MAX
 otherwise.
 
-**Call shape:**
+**Call shape [`mpd_qexport_u32`](../number.lm2#L9680):**
 
 ```lm2
-number\decimal\mpdecimal\qexport_u32(rdata := input_rdata; rlen := input_rlen; base := input_base; src := input_src; status := input_status)
+number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5189,11 +5191,11 @@ Source: [mpdecimal.c:8585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qfinalize ( mpd_t * result , const mpd_context_t * ctx , uint32_t * status )
@@ -5203,10 +5205,10 @@ Finalize all operations.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qfinalize`](../number.lm2#L7379):**
 
 ```lm2
-number\decimal\mpdecimal\qfinalize(result := input_result; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qfinalize(input_result input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5219,12 +5221,12 @@ Source: [mpdecimal.c:1963](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qfloor ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -5232,10 +5234,10 @@ void mpd_qfloor ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qfloor`](../number.lm2#L8265):**
 
 ```lm2
-number\decimal\mpdecimal\qfloor(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qfloor(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5250,14 +5252,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `c` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `c` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qfma ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_t * c , const mpd_context_t * ctx , uint32_t * status )
@@ -5267,10 +5269,10 @@ Fused multiply-add: (a * b) + c, with a single final rounding.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qfma`](../number.lm2#L7911):**
 
 ```lm2
-number\decimal\mpdecimal\qfma(result := input_result; a := input_a; b := input_b; c := input_c; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qfma(input_result input_a input_b input_c input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5283,12 +5285,12 @@ Source: [mpdecimal.c:4633](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `fmt` | `c.lmx_base_mpdecimal_readonly_char_c659ed7647` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 char * mpd_qformat ( const mpd_t * dec , const char * fmt , const mpd_context_t * ctx , uint32_t * status )
@@ -5296,10 +5298,10 @@ char * mpd_qformat ( const mpd_t * dec , const char * fmt , const mpd_context_t 
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`mpd_qformat`](../number.lm2#L6845):**
 
 ```lm2
-number\decimal\mpdecimal\qformat(dec := input_dec; fmt := input_fmt; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qformat(input_dec input_fmt input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5314,12 +5316,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `spec` | `const mpd_spec_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `spec` | `c.lmx_base_mpdecimal_readonly_mpd_spec_t_9699be14db` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 char * mpd_qformat_spec ( const mpd_t * dec , const mpd_spec_t * spec , const mpd_context_t * ctx , uint32_t * status )
@@ -5329,10 +5331,10 @@ Return the string representation of an mpd_t, formatted according to 'spec'. The
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`mpd_qformat_spec`](../number.lm2#L6785):**
 
 ```lm2
-number\decimal\mpdecimal\qformat_spec(dec := input_dec; spec := input_spec; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qformat_spec(input_dec input_spec input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5345,10 +5347,10 @@ Source: [io.c:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int32_t mpd_qget_i32 ( const mpd_t * dec , uint32_t * status )
@@ -5358,10 +5360,10 @@ quietly get an int32_t from a decimal
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`mpd_qget_i32`](../number.lm2#L6996):**
 
 ```lm2
-number\decimal\mpdecimal\qget_i32(dec := input_dec; status := input_status)
+number\decimal\mpdecimal\qget_i32(input_dec input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5374,10 +5376,10 @@ Source: [mpdecimal.c:1555](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int64_t mpd_qget_i64 ( const mpd_t * dec , uint32_t * status )
@@ -5387,10 +5389,10 @@ quietly get an int64_t from a decimal
 
 **Native result:** `int64_t`.
 
-**Call shape:**
+**Call shape [`mpd_qget_i64`](../number.lm2#L7008):**
 
 ```lm2
-number\decimal\mpdecimal\qget_i64(dec := input_dec; status := input_status)
+number\decimal\mpdecimal\qget_i64(input_dec input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5403,10 +5405,10 @@ Source: [mpdecimal.c:1529](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 mpd_ssize_t mpd_qget_ssize ( const mpd_t * dec , uint32_t * status )
@@ -5418,10 +5420,10 @@ quietly get an mpd_ssize_t from a decimal
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_qget_ssize`](../number.lm2#L7020):**
 
 ```lm2
-number\decimal\mpdecimal\qget_ssize(dec := input_dec; status := input_status)
+number\decimal\mpdecimal\qget_ssize(input_dec input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5434,10 +5436,10 @@ Source: [mpdecimal.c:1410](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 uint32_t mpd_qget_u32 ( const mpd_t * dec , uint32_t * status )
@@ -5447,10 +5449,10 @@ quietly get a uint32_t from a decimal
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`mpd_qget_u32`](../number.lm2#L7051):**
 
 ```lm2
-number\decimal\mpdecimal\qget_u32(dec := input_dec; status := input_status)
+number\decimal\mpdecimal\qget_u32(input_dec input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5463,10 +5465,10 @@ Source: [mpdecimal.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 uint64_t mpd_qget_u64 ( const mpd_t * dec , uint32_t * status )
@@ -5476,10 +5478,10 @@ quietly get a uint64_t from a decimal
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`mpd_qget_u64`](../number.lm2#L7063):**
 
 ```lm2
-number\decimal\mpdecimal\qget_u64(dec := input_dec; status := input_status)
+number\decimal\mpdecimal\qget_u64(input_dec input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5492,10 +5494,10 @@ Source: [mpdecimal.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 mpd_uint_t mpd_qget_uint ( const mpd_t * dec , uint32_t * status )
@@ -5505,10 +5507,10 @@ Sets Invalid_operation for: - specials - negative numbers (except negative zero)
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_qget_uint`](../number.lm2#L7039):**
 
 ```lm2
-number\decimal\mpdecimal\qget_uint(dec := input_dec; status := input_status)
+number\decimal\mpdecimal\qget_uint(input_dec input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5521,15 +5523,15 @@ Source: [mpdecimal.c:1390](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `srcdata` | `const uint16_t *` | Parameter of the source C declaration. |
-| `srclen` | `size_t` | Parameter of the source C declaration. |
-| `srcsign` | `uint8_t` | Parameter of the source C declaration. |
-| `srcbase` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `srcdata` | `c.lmx_base_mpdecimal_readonly_uint16_t_ef89c5af37` | — |
+| `srclen` | `size_t` | — |
+| `srcsign` | `c.uint8_t` | — |
+| `srcbase` | `c.uint32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qimport_u16 ( mpd_t * result , const uint16_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t srcbase , const mpd_context_t * ctx , uint32_t * status )
@@ -5539,10 +5541,10 @@ Converts a multiprecision integer with base <= UINT16_MAX+1 to an mpd_t. The lea
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qimport_u16`](../number.lm2#L9107):**
 
 ```lm2
-number\decimal\mpdecimal\qimport_u16(result := input_result; srcdata := input_srcdata; srclen := input_srclen; srcsign := input_srcsign; srcbase := input_srcbase; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qimport_u16(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5555,15 +5557,15 @@ Source: [mpdecimal.c:8679](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `srcdata` | `const uint32_t *` | Parameter of the source C declaration. |
-| `srclen` | `size_t` | Parameter of the source C declaration. |
-| `srcsign` | `uint8_t` | Parameter of the source C declaration. |
-| `srcbase` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `srcdata` | `c.lmx_base_mpdecimal_readonly_uint32_t_6182149a17` | — |
+| `srclen` | `size_t` | — |
+| `srcsign` | `c.uint8_t` | — |
+| `srcbase` | `c.uint32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qimport_u32 ( mpd_t * result , const uint32_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t srcbase , const mpd_context_t * ctx , uint32_t * status )
@@ -5573,10 +5575,10 @@ Converts a multiprecision integer with base <= UINT32_MAX to an mpd_t. The least
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qimport_u32`](../number.lm2#L9168):**
 
 ```lm2
-number\decimal\mpdecimal\qimport_u32(result := input_result; srcdata := input_srcdata; srclen := input_srclen; srcsign := input_srcsign; srcbase := input_srcbase; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qimport_u32(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5589,12 +5591,12 @@ Source: [mpdecimal.c:8733](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qinvert ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -5604,10 +5606,10 @@ Logical Xor
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qinvert`](../number.lm2#L8274):**
 
 ```lm2
-number\decimal\mpdecimal\qinvert(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qinvert(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5620,12 +5622,12 @@ Source: [mpdecimal.c:2800](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qinvroot ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -5633,10 +5635,10 @@ void mpd_qinvroot ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qinvroot`](../number.lm2#L8282):**
 
 ```lm2
-number\decimal\mpdecimal\qinvroot(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qinvroot(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5651,12 +5653,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qln ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -5666,10 +5668,10 @@ ln(a)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qln`](../number.lm2#L8291):**
 
 ```lm2
-number\decimal\mpdecimal\qln(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qln(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5682,11 +5684,11 @@ Source: [mpdecimal.c:5057](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `prec` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `prec` | `c.mpd_ssize_t` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qln10 ( mpd_t * result , mpd_ssize_t prec , uint32_t * status )
@@ -5699,10 +5701,10 @@ calculated separately using the fact that 23/10 < log(10) < 24/10.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qln10`](../number.lm2#L9286):**
 
 ```lm2
-number\decimal\mpdecimal\qln10(result := input_result; prec := input_prec; status := input_status)
+number\decimal\mpdecimal\qln10(input_result input_prec input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5715,12 +5717,12 @@ Source: [mpdecimal.c:4744](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qlog10 ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -5730,10 +5732,10 @@ log10(a)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qlog10`](../number.lm2#L8300):**
 
 ```lm2
-number\decimal\mpdecimal\qlog10(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qlog10(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5746,12 +5748,12 @@ Source: [mpdecimal.c:5249](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qlogb ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -5761,10 +5763,10 @@ Exponent of the magnitude of the most significant digit of the operand.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qlogb`](../number.lm2#L8309):**
 
 ```lm2
-number\decimal\mpdecimal\qlogb(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qlogb(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5777,13 +5779,13 @@ Source: [mpdecimal.c:2848](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmax ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -5793,10 +5795,10 @@ Maximum of the two operands. Attention: If one operand is a quiet NaN and the ot
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmax`](../number.lm2#L8068):**
 
 ```lm2
-number\decimal\mpdecimal\qmax(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5809,13 +5811,13 @@ Source: [mpdecimal.c:5410](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmax_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -5825,10 +5827,10 @@ Maximum magnitude: Same as mpd_max(), but compares the operands with their sign 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmax_mag`](../number.lm2#L8078):**
 
 ```lm2
-number\decimal\mpdecimal\qmax_mag(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmax_mag(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5841,11 +5843,11 @@ Source: [mpdecimal.c:5447](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmaxcoeff ( mpd_t * result , const mpd_context_t * ctx , uint32_t * status )
@@ -5855,10 +5857,10 @@ Set the coefficient to all nines.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmaxcoeff`](../number.lm2#L7387):**
 
 ```lm2
-number\decimal\mpdecimal\qmaxcoeff(result := input_result; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmaxcoeff(input_result input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5871,13 +5873,13 @@ Source: [mpdecimal.c:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmin ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -5887,10 +5889,10 @@ Minimum of the two operands. Attention: If one operand is a quiet NaN and the ot
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmin`](../number.lm2#L8089):**
 
 ```lm2
-number\decimal\mpdecimal\qmin(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5903,13 +5905,13 @@ Source: [mpdecimal.c:5483](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmin_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -5919,10 +5921,10 @@ Minimum magnitude: Same as mpd_min(), but compares the operands with their sign 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmin_mag`](../number.lm2#L8099):**
 
 ```lm2
-number\decimal\mpdecimal\qmin_mag(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmin_mag(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5935,12 +5937,12 @@ Source: [mpdecimal.c:5520](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qminus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -5950,10 +5952,10 @@ Like the minus operator.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qminus`](../number.lm2#L8318):**
 
 ```lm2
-number\decimal\mpdecimal\qminus(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qminus(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5966,13 +5968,13 @@ Source: [mpdecimal.c:6242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmul ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -5982,10 +5984,10 @@ Multiply a and b.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmul`](../number.lm2#L8109):**
 
 ```lm2
-number\decimal\mpdecimal\qmul(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmul(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5998,13 +6000,13 @@ Source: [mpdecimal.c:6133](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmul_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -6012,10 +6014,10 @@ void mpd_qmul_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_con
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmul_i32`](../number.lm2#L7494):**
 
 ```lm2
-number\decimal\mpdecimal\qmul_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmul_i32(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6030,13 +6032,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmul_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -6046,10 +6048,10 @@ Multiply decimal and int64_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmul_i64`](../number.lm2#L7542):**
 
 ```lm2
-number\decimal\mpdecimal\qmul_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmul_i64(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6062,13 +6064,13 @@ Source: [mpdecimal.c:6213](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmul_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -6078,10 +6080,10 @@ Multiply decimal and mpd_ssize_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmul_ssize`](../number.lm2#L8588):**
 
 ```lm2
-number\decimal\mpdecimal\qmul_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmul_ssize(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6094,13 +6096,13 @@ Source: [mpdecimal.c:6156](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmul_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -6108,10 +6110,10 @@ void mpd_qmul_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_co
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmul_u32`](../number.lm2#L8778):**
 
 ```lm2
-number\decimal\mpdecimal\qmul_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmul_u32(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6126,13 +6128,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmul_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -6142,10 +6144,10 @@ Multiply decimal and uint64_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmul_u64`](../number.lm2#L8731):**
 
 ```lm2
-number\decimal\mpdecimal\qmul_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmul_u64(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6158,13 +6160,13 @@ Source: [mpdecimal.c:6227](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_uint_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qmul_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -6174,10 +6176,10 @@ Multiply decimal and mpd_uint_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qmul_uint`](../number.lm2#L8683):**
 
 ```lm2
-number\decimal\mpdecimal\qmul_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qmul_uint(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6190,9 +6192,9 @@ Source: [mpdecimal.c:6170](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 mpd_t * mpd_qncopy ( const mpd_t * a )
@@ -6202,10 +6204,10 @@ Return a newly allocated copy of the operand. In case of an error, status is set
 
 **Native result:** `mpd_t *`.
 
-**Call shape:**
+**Call shape [`mpd_qncopy`](../number.lm2#L6447):**
 
 ```lm2
-number\decimal\mpdecimal\qncopy(a := input_a)
+number\decimal\mpdecimal\qncopy(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6228,7 +6230,7 @@ Allocate a new decimal with a coefficient of length MPD_MINALLOC. In case of an 
 
 **Native result:** `mpd_t *`.
 
-**Call shape:**
+**Call shape [`mpd_qnew`](../number.lm2#L9728):**
 
 ```lm2
 number\decimal\mpdecimal\qnew()
@@ -6244,9 +6246,9 @@ Source: [mpalloc.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nwords` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `nwords` | `c.mpd_ssize_t` | — |
 
 ```c
 mpd_t * mpd_qnew_size ( mpd_ssize_t nwords )
@@ -6256,10 +6258,10 @@ Allocate a new decimal with a coefficient of length 'nwords'. In case of an erro
 
 **Native result:** `mpd_t *`.
 
-**Call shape:**
+**Call shape [`mpd_qnew_size`](../number.lm2#L6734):**
 
 ```lm2
-number\decimal\mpdecimal\qnew_size(nwords := input_nwords)
+number\decimal\mpdecimal\qnew_size(input_nwords)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6272,12 +6274,12 @@ Source: [mpalloc.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qnext_minus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -6287,10 +6289,10 @@ The largest representable number that is smaller than the operand.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qnext_minus`](../number.lm2#L8327):**
 
 ```lm2
-number\decimal\mpdecimal\qnext_minus(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qnext_minus(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6303,12 +6305,12 @@ Source: [mpdecimal.c:6284](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qnext_plus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -6318,10 +6320,10 @@ The smallest representable number that is larger than the operand.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qnext_plus`](../number.lm2#L8336):**
 
 ```lm2
-number\decimal\mpdecimal\qnext_plus(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qnext_plus(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6334,13 +6336,13 @@ Source: [mpdecimal.c:6331](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qnext_toward ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -6350,10 +6352,10 @@ The number closest to the first operand that is in the direction towards the sec
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qnext_toward`](../number.lm2#L8119):**
 
 ```lm2
-number\decimal\mpdecimal\qnext_toward(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qnext_toward(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6366,13 +6368,13 @@ Source: [mpdecimal.c:6378](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qor ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -6382,10 +6384,10 @@ Logical Or
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qor`](../number.lm2#L8129):**
 
 ```lm2
-number\decimal\mpdecimal\qor(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qor(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6398,12 +6400,12 @@ Source: [mpdecimal.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qplus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -6413,10 +6415,10 @@ Like the plus operator.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qplus`](../number.lm2#L8345):**
 
 ```lm2
-number\decimal\mpdecimal\qplus(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qplus(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6429,13 +6431,13 @@ Source: [mpdecimal.c:6263](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `base` | `const mpd_t *` | Parameter of the source C declaration. |
-| `exp` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `base` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `exp` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qpow ( mpd_t * result , const mpd_t * base , const mpd_t * exp , const mpd_context_t * ctx , uint32_t * status )
@@ -6445,10 +6447,10 @@ The power function: base**exp
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qpow`](../number.lm2#L8207):**
 
 ```lm2
-number\decimal\mpdecimal\qpow(result := input_result; base := input_base; exp := input_exp; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qpow(input_result input_base input_exp input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6461,14 +6463,14 @@ Source: [mpdecimal.c:6849](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `base` | `const mpd_t *` | Parameter of the source C declaration. |
-| `exp` | `const mpd_t *` | Parameter of the source C declaration. |
-| `mod` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `base` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `exp` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `mod` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qpowmod ( mpd_t * result , const mpd_t * base , const mpd_t * exp , const mpd_t * mod , const mpd_context_t * ctx , uint32_t * status )
@@ -6478,10 +6480,10 @@ The powmod function: (base**exp) % mod
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qpowmod`](../number.lm2#L7930):**
 
 ```lm2
-number\decimal\mpdecimal\qpowmod(result := input_result; base := input_base; exp := input_exp; mod := input_mod; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qpowmod(input_result input_base input_exp input_mod input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6494,13 +6496,13 @@ Source: [mpdecimal.c:6970](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qquantize ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -6508,10 +6510,10 @@ void mpd_qquantize ( mpd_t * result , const mpd_t * a , const mpd_t * b , const 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qquantize`](../number.lm2#L8138):**
 
 ```lm2
-number\decimal\mpdecimal\qquantize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qquantize(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6526,12 +6528,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qreduce ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -6539,10 +6541,10 @@ void mpd_qreduce ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qreduce`](../number.lm2#L8353):**
 
 ```lm2
-number\decimal\mpdecimal\qreduce(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qreduce(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6557,13 +6559,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `r` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qrem ( mpd_t * r , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -6571,10 +6573,10 @@ void mpd_qrem ( mpd_t * r , const mpd_t * a , const mpd_t * b , const mpd_contex
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qrem`](../number.lm2#L7992):**
 
 ```lm2
-number\decimal\mpdecimal\qrem(r := input_r; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qrem(input_r input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6589,13 +6591,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `r` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qrem_near ( mpd_t * r , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -6603,10 +6605,10 @@ void mpd_qrem_near ( mpd_t * r , const mpd_t * a , const mpd_t * b , const mpd_c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qrem_near`](../number.lm2#L8001):**
 
 ```lm2
-number\decimal\mpdecimal\qrem_near(r := input_r; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qrem_near(input_r input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6621,13 +6623,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `exp` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `exp` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qrescale ( mpd_t * result , const mpd_t * a , mpd_ssize_t exp , const mpd_context_t * ctx , uint32_t * status )
@@ -6640,10 +6642,10 @@ result->digits <= MPD_MAX_PREC+1
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qrescale`](../number.lm2#L8616):**
 
 ```lm2
-number\decimal\mpdecimal\qrescale(result := input_result; a := input_a; exp := input_exp; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qrescale(input_result input_a input_exp input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6656,13 +6658,13 @@ Source: [mpdecimal.c:7394](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `exp` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `exp` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qrescale_fmt ( mpd_t * result , const mpd_t * a , mpd_ssize_t exp , const mpd_context_t * ctx , uint32_t * status )
@@ -6675,10 +6677,10 @@ result->digits <= MPD_MAX_PREC+1
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qrescale_fmt`](../number.lm2#L8627):**
 
 ```lm2
-number\decimal\mpdecimal\qrescale_fmt(result := input_result; a := input_a; exp := input_exp; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qrescale_fmt(input_result input_a input_exp input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6691,11 +6693,11 @@ Source: [mpdecimal.c:7414](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `nwords` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `nwords` | `c.mpd_ssize_t` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qresize ( mpd_t * result , mpd_ssize_t nwords , uint32_t * status )
@@ -6724,10 +6726,10 @@ The value of result is undefined (expected). Return 1.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qresize`](../number.lm2#L9264):**
 
 ```lm2
-number\decimal\mpdecimal\qresize(result := input_result; nwords := input_nwords; status := input_status)
+number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6740,11 +6742,11 @@ Source: [mpdecimal.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `nwords` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `nwords` | `c.mpd_ssize_t` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qresize_zero ( mpd_t * result , mpd_ssize_t nwords , uint32_t * status )
@@ -6754,10 +6756,10 @@ Same as mpd_qresize, but the complete coefficient (including the old memory area
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qresize_zero`](../number.lm2#L9272):**
 
 ```lm2
-number\decimal\mpdecimal\qresize_zero(result := input_result; nwords := input_nwords; status := input_status)
+number\decimal\mpdecimal\qresize_zero(input_result input_nwords input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6770,13 +6772,13 @@ Source: [mpdecimal.c:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qrotate ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -6786,10 +6788,10 @@ Rotate the coefficient of 'a' by 'b' digits. 'b' must be an integer with exponen
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qrotate`](../number.lm2#L8148):**
 
 ```lm2
-number\decimal\mpdecimal\qrotate(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qrotate(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6802,12 +6804,12 @@ Source: [mpdecimal.c:2961](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qround_to_int ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -6815,10 +6817,10 @@ void mpd_qround_to_int ( mpd_t * result , const mpd_t * a , const mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qround_to_int`](../number.lm2#L8361):**
 
 ```lm2
-number\decimal\mpdecimal\qround_to_int(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qround_to_int(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6833,12 +6835,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qround_to_intx ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -6846,10 +6848,10 @@ void mpd_qround_to_intx ( mpd_t * result , const mpd_t * a , const mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qround_to_intx`](../number.lm2#L8369):**
 
 ```lm2
-number\decimal\mpdecimal\qround_to_intx(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qround_to_intx(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6864,13 +6866,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qscaleb ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -6880,10 +6882,10 @@ b must be an integer with exponent 0 and in the range +-2*(emax + prec). XXX: In
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qscaleb`](../number.lm2#L8159):**
 
 ```lm2
-number\decimal\mpdecimal\qscaleb(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qscaleb(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6896,12 +6898,12 @@ Source: [mpdecimal.c:3036](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_i32 ( mpd_t * result , int32_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -6911,10 +6913,10 @@ quietly set a decimal from an int32_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_i32`](../number.lm2#L7234):**
 
 ```lm2
-number\decimal\mpdecimal\qset_i32(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qset_i32(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6927,12 +6929,12 @@ Source: [mpdecimal.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_i64 ( mpd_t * result , int64_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -6942,10 +6944,10 @@ quietly set a decimal from an int64_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_i64`](../number.lm2#L7279):**
 
 ```lm2
-number\decimal\mpdecimal\qset_i64(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qset_i64(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6958,11 +6960,11 @@ Source: [mpdecimal.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int64_t` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int64_t` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_i64_exact ( mpd_t * result , int64_t a , uint32_t * status )
@@ -6972,10 +6974,10 @@ quietly set a decimal from an int64_t, use a maxcontext for conversion
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_i64_exact`](../number.lm2#L7322):**
 
 ```lm2
-number\decimal\mpdecimal\qset_i64_exact(result := input_result; a := input_a; status := input_status)
+number\decimal\mpdecimal\qset_i64_exact(input_result input_a input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6988,12 +6990,12 @@ Source: [mpdecimal.c:1272](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_ssize ( mpd_t * result , mpd_ssize_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7005,10 +7007,10 @@ quietly set a decimal from an mpd_ssize_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_ssize`](../number.lm2#L9198):**
 
 ```lm2
-number\decimal\mpdecimal\qset_ssize(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7021,12 +7023,12 @@ Source: [mpdecimal.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mpd_t *` | Parameter of the source C declaration. |
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `@c.mpd_t` | — |
+| `s` | `c.lmx_base_mpdecimal_readonly_char_c659ed7647` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_string ( mpd_t * dec , const char * s , const mpd_context_t * ctx , uint32_t * status )
@@ -7038,10 +7040,10 @@ convert a character string to a decimal
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_string`](../number.lm2#L7338):**
 
 ```lm2
-number\decimal\mpdecimal\qset_string(dec := input_dec; s := input_s; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7054,11 +7056,11 @@ Source: [io.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mpd_t *` | Parameter of the source C declaration. |
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `dec` | `@c.mpd_t` | — |
+| `s` | `c.lmx_base_mpdecimal_readonly_char_c659ed7647` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_string_exact ( mpd_t * dec , const char * s , uint32_t * status )
@@ -7068,10 +7070,10 @@ convert a character string to a decimal, use a maxcontext for conversion
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_string_exact`](../number.lm2#L7365):**
 
 ```lm2
-number\decimal\mpdecimal\qset_string_exact(dec := input_dec; s := input_s; status := input_status)
+number\decimal\mpdecimal\qset_string_exact(input_dec input_s input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7084,12 +7086,12 @@ Source: [io.c:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_u32 ( mpd_t * result , uint32_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7099,10 +7101,10 @@ quietly set a decimal from a uint32_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_u32`](../number.lm2#L9349):**
 
 ```lm2
-number\decimal\mpdecimal\qset_u32(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qset_u32(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7115,12 +7117,12 @@ Source: [mpdecimal.c:1189](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_u64 ( mpd_t * result , uint64_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7130,10 +7132,10 @@ quietly set a decimal from a uint64_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_u64`](../number.lm2#L9408):**
 
 ```lm2
-number\decimal\mpdecimal\qset_u64(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qset_u64(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7146,11 +7148,11 @@ Source: [mpdecimal.c:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint64_t` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint64_t` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_u64_exact ( mpd_t * result , uint64_t a , uint32_t * status )
@@ -7160,10 +7162,10 @@ quietly set a decimal from a uint64_t, use a maxcontext for conversion
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_u64_exact`](../number.lm2#L9451):**
 
 ```lm2
-number\decimal\mpdecimal\qset_u64_exact(result := input_result; a := input_a; status := input_status)
+number\decimal\mpdecimal\qset_u64_exact(input_result input_a input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7176,12 +7178,12 @@ Source: [mpdecimal.c:1305](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.mpd_uint_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qset_uint ( mpd_t * result , mpd_uint_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7191,10 +7193,10 @@ quietly set a decimal from an mpd_uint_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qset_uint`](../number.lm2#L9302):**
 
 ```lm2
-number\decimal\mpdecimal\qset_uint(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qset_uint(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7207,10 +7209,10 @@ Source: [mpdecimal.c:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `c` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `c` | `int` | — |
 
 ```c
 int mpd_qsetclamp ( mpd_context_t * ctx , int c )
@@ -7218,10 +7220,10 @@ int mpd_qsetclamp ( mpd_context_t * ctx , int c )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qsetclamp`](../number.lm2#L7187):**
 
 ```lm2
-number\decimal\mpdecimal\qsetclamp(ctx := input_ctx; c := input_c)
+number\decimal\mpdecimal\qsetclamp(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7236,10 +7238,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `c` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `c` | `int` | — |
 
 ```c
 int mpd_qsetcr ( mpd_context_t * ctx , int c )
@@ -7247,10 +7249,10 @@ int mpd_qsetcr ( mpd_context_t * ctx , int c )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qsetcr`](../number.lm2#L7193):**
 
 ```lm2
-number\decimal\mpdecimal\qsetcr(ctx := input_ctx; c := input_c)
+number\decimal\mpdecimal\qsetcr(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7265,10 +7267,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `emax` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `emax` | `c.mpd_ssize_t` | — |
 
 ```c
 int mpd_qsetemax ( mpd_context_t * ctx , mpd_ssize_t emax )
@@ -7276,10 +7278,10 @@ int mpd_qsetemax ( mpd_context_t * ctx , mpd_ssize_t emax )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qsetemax`](../number.lm2#L7104):**
 
 ```lm2
-number\decimal\mpdecimal\qsetemax(ctx := input_ctx; emax := input_emax)
+number\decimal\mpdecimal\qsetemax(input_ctx input_emax)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7294,10 +7296,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `emin` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `emin` | `c.mpd_ssize_t` | — |
 
 ```c
 int mpd_qsetemin ( mpd_context_t * ctx , mpd_ssize_t emin )
@@ -7305,10 +7307,10 @@ int mpd_qsetemin ( mpd_context_t * ctx , mpd_ssize_t emin )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qsetemin`](../number.lm2#L7115):**
 
 ```lm2
-number\decimal\mpdecimal\qsetemin(ctx := input_ctx; emin := input_emin)
+number\decimal\mpdecimal\qsetemin(input_ctx input_emin)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7323,10 +7325,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `prec` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `prec` | `c.mpd_ssize_t` | — |
 
 ```c
 int mpd_qsetprec ( mpd_context_t * ctx , mpd_ssize_t prec )
@@ -7334,10 +7336,10 @@ int mpd_qsetprec ( mpd_context_t * ctx , mpd_ssize_t prec )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qsetprec`](../number.lm2#L7126):**
 
 ```lm2
-number\decimal\mpdecimal\qsetprec(ctx := input_ctx; prec := input_prec)
+number\decimal\mpdecimal\qsetprec(input_ctx input_prec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7352,10 +7354,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `newround` | `int` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `newround` | `int` | — |
 
 ```c
 int mpd_qsetround ( mpd_context_t * ctx , int newround )
@@ -7363,10 +7365,10 @@ int mpd_qsetround ( mpd_context_t * ctx , int newround )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qsetround`](../number.lm2#L7204):**
 
 ```lm2
-number\decimal\mpdecimal\qsetround(ctx := input_ctx; newround := input_newround)
+number\decimal\mpdecimal\qsetround(input_ctx input_newround)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7381,10 +7383,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `flags` | `c.uint32_t` | — |
 
 ```c
 int mpd_qsetstatus ( mpd_context_t * ctx , uint32_t flags )
@@ -7392,10 +7394,10 @@ int mpd_qsetstatus ( mpd_context_t * ctx , uint32_t flags )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qsetstatus`](../number.lm2#L7148):**
 
 ```lm2
-number\decimal\mpdecimal\qsetstatus(ctx := input_ctx; flags := input_flags)
+number\decimal\mpdecimal\qsetstatus(input_ctx input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7410,10 +7412,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.mpd_context_t` | — |
+| `flags` | `c.uint32_t` | — |
 
 ```c
 int mpd_qsettraps ( mpd_context_t * ctx , uint32_t flags )
@@ -7421,10 +7423,10 @@ int mpd_qsettraps ( mpd_context_t * ctx , uint32_t flags )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qsettraps`](../number.lm2#L7154):**
 
 ```lm2
-number\decimal\mpdecimal\qsettraps(ctx := input_ctx; flags := input_flags)
+number\decimal\mpdecimal\qsettraps(input_ctx input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7439,13 +7441,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qshift ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -7455,10 +7457,10 @@ Same as mpd_shiftn(), but the shift is specified by the decimal b, which must be
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qshift`](../number.lm2#L8170):**
 
 ```lm2
-number\decimal\mpdecimal\qshift(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qshift(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7471,12 +7473,12 @@ Source: [mpdecimal.c:3139](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `n` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `n` | `c.mpd_ssize_t` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 int mpd_qshiftl ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , uint32_t * status )
@@ -7486,10 +7488,10 @@ Shift the coefficient of the operand to the left, no check for specials. Both op
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_qshiftl`](../number.lm2#L8550):**
 
 ```lm2
-number\decimal\mpdecimal\qshiftl(result := input_result; a := input_a; n := input_n; status := input_status)
+number\decimal\mpdecimal\qshiftl(input_result input_a input_n input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7502,13 +7504,13 @@ Source: [mpdecimal.c:2497](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `n` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `n` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qshiftn ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , const mpd_context_t * ctx , uint32_t * status )
@@ -7518,10 +7520,10 @@ Shift the coefficient by n digits, positive n is a left shift. In the case of a 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qshiftn`](../number.lm2#L8645):**
 
 ```lm2
-number\decimal\mpdecimal\qshiftn(result := input_result; a := input_a; n := input_n; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qshiftn(input_result input_a input_n input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7534,12 +7536,12 @@ Source: [mpdecimal.c:3106](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `n` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `n` | `c.mpd_ssize_t` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 mpd_uint_t mpd_qshiftr ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , uint32_t * status )
@@ -7549,10 +7551,10 @@ Shift the coefficient of the operand to the right, no check for specials. Both o
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_qshiftr`](../number.lm2#L8533):**
 
 ```lm2
-number\decimal\mpdecimal\qshiftr(result := input_result; a := input_a; n := input_n; status := input_status)
+number\decimal\mpdecimal\qshiftr(input_result input_a input_n input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7565,10 +7567,10 @@ Source: [mpdecimal.c:2622](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `n` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `n` | `c.mpd_ssize_t` | — |
 
 ```c
 mpd_uint_t mpd_qshiftr_inplace ( mpd_t * result , mpd_ssize_t n )
@@ -7578,10 +7580,10 @@ Inplace shift of the coefficient to the right, no check for specials. Returns th
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_qshiftr_inplace`](../number.lm2#L9182):**
 
 ```lm2
-number\decimal\mpdecimal\qshiftr_inplace(result := input_result; n := input_n)
+number\decimal\mpdecimal\qshiftr_inplace(input_result input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7594,12 +7596,12 @@ Source: [mpdecimal.c:2587](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsqrt ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -7607,10 +7609,10 @@ void mpd_qsqrt ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsqrt`](../number.lm2#L8377):**
 
 ```lm2
-number\decimal\mpdecimal\qsqrt(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsqrt(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7625,12 +7627,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsset_i32 ( mpd_t * result , int32_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7640,10 +7642,10 @@ quietly set a static decimal from an int32_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsset_i32`](../number.lm2#L7243):**
 
 ```lm2
-number\decimal\mpdecimal\qsset_i32(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsset_i32(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7656,12 +7658,12 @@ Source: [mpdecimal.c:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsset_i64 ( mpd_t * result , int64_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7671,10 +7673,10 @@ quietly set a static decimal from an int64_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsset_i64`](../number.lm2#L7288):**
 
 ```lm2
-number\decimal\mpdecimal\qsset_i64(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsset_i64(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7687,12 +7689,12 @@ Source: [mpdecimal.c:1146](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsset_ssize ( mpd_t * result , mpd_ssize_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7704,10 +7706,10 @@ quietly set a static decimal from an mpd_ssize_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsset_ssize`](../number.lm2#L9207):**
 
 ```lm2
-number\decimal\mpdecimal\qsset_ssize(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7720,12 +7722,12 @@ Source: [mpdecimal.c:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsset_u32 ( mpd_t * result , uint32_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7735,10 +7737,10 @@ quietly set a static decimal from a uint32_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsset_u32`](../number.lm2#L9358):**
 
 ```lm2
-number\decimal\mpdecimal\qsset_u32(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsset_u32(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7751,12 +7753,12 @@ Source: [mpdecimal.c:1137](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsset_u64 ( mpd_t * result , uint64_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7766,10 +7768,10 @@ quietly set a static decimal from a uint64_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsset_u64`](../number.lm2#L9417):**
 
 ```lm2
-number\decimal\mpdecimal\qsset_u64(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsset_u64(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7782,12 +7784,12 @@ Source: [mpdecimal.c:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.mpd_uint_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsset_uint ( mpd_t * result , mpd_uint_t a , const mpd_context_t * ctx , uint32_t * status )
@@ -7797,10 +7799,10 @@ quietly set a static decimal from an mpd_uint_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsset_uint`](../number.lm2#L9311):**
 
 ```lm2
-number\decimal\mpdecimal\qsset_uint(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsset_uint(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7813,13 +7815,13 @@ Source: [mpdecimal.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsub ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -7829,10 +7831,10 @@ Subtract b from a.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsub`](../number.lm2#L8180):**
 
 ```lm2
-number\decimal\mpdecimal\qsub(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsub(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7845,13 +7847,13 @@ Source: [mpdecimal.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsub_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -7861,10 +7863,10 @@ Subtract int32_t from decimal.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsub_i32`](../number.lm2#L7504):**
 
 ```lm2
-number\decimal\mpdecimal\qsub_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsub_i32(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7877,13 +7879,13 @@ Source: [mpdecimal.c:3671](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsub_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -7893,10 +7895,10 @@ Subtract int64_t from decimal.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsub_i64`](../number.lm2#L7552):**
 
 ```lm2
-number\decimal\mpdecimal\qsub_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsub_i64(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7909,13 +7911,13 @@ Source: [mpdecimal.c:3688](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_ssize_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsub_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -7925,10 +7927,10 @@ Subtract mpd_ssize_t from decimal.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsub_ssize`](../number.lm2#L8598):**
 
 ```lm2
-number\decimal\mpdecimal\qsub_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsub_ssize(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7941,13 +7943,13 @@ Source: [mpdecimal.c:3581](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint32_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsub_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -7957,10 +7959,10 @@ Subtract uint32_t from decimal.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsub_u32`](../number.lm2#L8788):**
 
 ```lm2
-number\decimal\mpdecimal\qsub_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsub_u32(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7973,13 +7975,13 @@ Source: [mpdecimal.c:3679](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint64_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsub_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -7989,10 +7991,10 @@ Subtract uint64_t from decimal.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsub_u64`](../number.lm2#L8741):**
 
 ```lm2
-number\decimal\mpdecimal\qsub_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsub_u64(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8005,13 +8007,13 @@ Source: [mpdecimal.c:3696](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_uint_t` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qsub_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
@@ -8021,10 +8023,10 @@ Subtract mpd_uint_t from decimal.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qsub_uint`](../number.lm2#L8693):**
 
 ```lm2
-number\decimal\mpdecimal\qsub_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qsub_uint(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8037,12 +8039,12 @@ Source: [mpdecimal.c:3595](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qtrunc ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
@@ -8050,10 +8052,10 @@ void mpd_qtrunc ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qtrunc`](../number.lm2#L8385):**
 
 ```lm2
-number\decimal\mpdecimal\qtrunc(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qtrunc(input_result input_a input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8068,12 +8070,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_quantize ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -8081,10 +8083,10 @@ void mpd_quantize ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_con
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_quantize`](../number.lm2#L7804):**
 
 ```lm2
-number\decimal\mpdecimal\quantize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\quantize(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8099,13 +8101,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `const mpd_context_t *` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `c.lmx_base_mpdecimal_readonly_mpd_context_t_41badedd67` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_qxor ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
@@ -8115,10 +8117,10 @@ Logical Xor
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_qxor`](../number.lm2#L8190):**
 
 ```lm2
-number\decimal\mpdecimal\qxor(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+number\decimal\mpdecimal\qxor(input_result input_a input_b input_ctx input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8141,7 +8143,7 @@ Radix
 
 **Native result:** `long`.
 
-**Call shape:**
+**Call shape [`mpd_radix`](../number.lm2#L9719):**
 
 ```lm2
 number\decimal\mpdecimal\radix()
@@ -8157,12 +8159,12 @@ Source: [mpdecimal.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `nmemb` | `mpd_size_t` | Parameter of the source C declaration. |
-| `size` | `mpd_size_t` | Parameter of the source C declaration. |
-| `err` | `uint8_t *` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
+| `nmemb` | `c.mpd_size_t` | — |
+| `size` | `c.mpd_size_t` | — |
+| `err` | `@c.uint8_t` | — |
 
 ```c
 void * mpd_realloc ( void * ptr , mpd_size_t nmemb , mpd_size_t size , uint8_t * err )
@@ -8172,10 +8174,10 @@ realloc with overflow checking
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mpd_realloc`](../number.lm2#L7080):**
 
 ```lm2
-number\decimal\mpdecimal\realloc(ptr := input_ptr; nmemb := input_nmemb; size := input_size; err := input_err)
+number\decimal\mpdecimal\realloc(input_ptr input_nmemb input_size input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8188,11 +8190,11 @@ Source: [mpalloc.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_reduce ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -8200,10 +8202,10 @@ void mpd_reduce ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_reduce`](../number.lm2#L9011):**
 
 ```lm2
-number\decimal\mpdecimal\reduce(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\reduce(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8218,12 +8220,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `r` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_rem ( mpd_t * r , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -8231,10 +8233,10 @@ void mpd_rem ( mpd_t * r , const mpd_t * a , const mpd_t * b , mpd_context_t * c
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_rem`](../number.lm2#L7671):**
 
 ```lm2
-number\decimal\mpdecimal\rem(r := input_r; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\rem(input_r input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8249,12 +8251,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `r` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_rem_near ( mpd_t * r , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -8262,10 +8264,10 @@ void mpd_rem_near ( mpd_t * r , const mpd_t * a , const mpd_t * b , mpd_context_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_rem_near`](../number.lm2#L7679):**
 
 ```lm2
-number\decimal\mpdecimal\rem_near(r := input_r; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\rem_near(input_r input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8280,12 +8282,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `exp` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `exp` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_rescale ( mpd_t * result , const mpd_t * a , mpd_ssize_t exp , mpd_context_t * ctx )
@@ -8293,10 +8295,10 @@ void mpd_rescale ( mpd_t * result , const mpd_t * a , mpd_ssize_t exp , mpd_cont
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_rescale`](../number.lm2#L8477):**
 
 ```lm2
-number\decimal\mpdecimal\rescale(result := input_result; a := input_a; exp := input_exp; ctx := input_ctx)
+number\decimal\mpdecimal\rescale(input_result input_a input_exp input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8311,11 +8313,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `nwords` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `nwords` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int mpd_resize ( mpd_t * result , mpd_ssize_t nwords , mpd_context_t * ctx )
@@ -8323,10 +8325,10 @@ int mpd_resize ( mpd_t * result , mpd_ssize_t nwords , mpd_context_t * ctx )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_resize`](../number.lm2#L9242):**
 
 ```lm2
-number\decimal\mpdecimal\resize(result := input_result; nwords := input_nwords; ctx := input_ctx)
+number\decimal\mpdecimal\resize(input_result input_nwords input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8341,11 +8343,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `nwords` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `nwords` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 int mpd_resize_zero ( mpd_t * result , mpd_ssize_t nwords , mpd_context_t * ctx )
@@ -8353,10 +8355,10 @@ int mpd_resize_zero ( mpd_t * result , mpd_ssize_t nwords , mpd_context_t * ctx 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_resize_zero`](../number.lm2#L9249):**
 
 ```lm2
-number\decimal\mpdecimal\resize_zero(result := input_result; nwords := input_nwords; ctx := input_ctx)
+number\decimal\mpdecimal\resize_zero(input_result input_nwords input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8371,12 +8373,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_rotate ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -8384,10 +8386,10 @@ void mpd_rotate ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_conte
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_rotate`](../number.lm2#L7812):**
 
 ```lm2
-number\decimal\mpdecimal\rotate(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\rotate(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8402,11 +8404,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_round_to_int ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -8414,10 +8416,10 @@ void mpd_round_to_int ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_round_to_int`](../number.lm2#L9018):**
 
 ```lm2
-number\decimal\mpdecimal\round_to_int(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\round_to_int(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8432,11 +8434,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_round_to_intx ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -8444,10 +8446,10 @@ void mpd_round_to_intx ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_round_to_intx`](../number.lm2#L9025):**
 
 ```lm2
-number\decimal\mpdecimal\round_to_intx(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\round_to_intx(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8462,10 +8464,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 int mpd_same_quantum ( const mpd_t * a , const mpd_t * b )
@@ -8473,10 +8475,10 @@ int mpd_same_quantum ( const mpd_t * a , const mpd_t * b )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_same_quantum`](../number.lm2#L6472):**
 
 ```lm2
-number\decimal\mpdecimal\same_quantum(a := input_a; b := input_b)
+number\decimal\mpdecimal\same_quantum(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8491,12 +8493,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_scaleb ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -8504,10 +8506,10 @@ void mpd_scaleb ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_conte
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_scaleb`](../number.lm2#L7820):**
 
 ```lm2
-number\decimal\mpdecimal\scaleb(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\scaleb(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8522,9 +8524,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_const_data ( mpd_t * result )
@@ -8534,10 +8536,10 @@ Set data to const
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_const_data`](../number.lm2#L9808):**
 
 ```lm2
-number\decimal\mpdecimal\set_const_data(result := input_result)
+number\decimal\mpdecimal\set_const_data(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8550,9 +8552,9 @@ Source: [mpdecimal.c:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_dynamic ( mpd_t * result )
@@ -8562,10 +8564,10 @@ Set to dynamic
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_dynamic`](../number.lm2#L9814):**
 
 ```lm2
-number\decimal\mpdecimal\set_dynamic(result := input_result)
+number\decimal\mpdecimal\set_dynamic(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8578,9 +8580,9 @@ Source: [mpdecimal.c:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_dynamic_data ( mpd_t * result )
@@ -8590,10 +8592,10 @@ Set data to dynamic
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_dynamic_data`](../number.lm2#L9820):**
 
 ```lm2
-number\decimal\mpdecimal\set_dynamic_data(result := input_result)
+number\decimal\mpdecimal\set_dynamic_data(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8606,10 +8608,10 @@ Source: [mpdecimal.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `flags` | `uint8_t` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `flags` | `c.uint8_t` | — |
 
 ```c
 void mpd_set_flags ( mpd_t * result , uint8_t flags )
@@ -8619,10 +8621,10 @@ Set flags, preserving memory attributes.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_flags`](../number.lm2#L9463):**
 
 ```lm2
-number\decimal\mpdecimal\set_flags(result := input_result; flags := input_flags)
+number\decimal\mpdecimal\set_flags(input_result input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8635,11 +8637,11 @@ Source: [mpdecimal.c:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_set_i32 ( mpd_t * result , int32_t a , mpd_context_t * ctx )
@@ -8647,10 +8649,10 @@ void mpd_set_i32 ( mpd_t * result , int32_t a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_i32`](../number.lm2#L7256):**
 
 ```lm2
-number\decimal\mpdecimal\set_i32(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\set_i32(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8665,11 +8667,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_set_i64 ( mpd_t * result , int64_t a , mpd_context_t * ctx )
@@ -8677,10 +8679,10 @@ void mpd_set_i64 ( mpd_t * result , int64_t a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_i64`](../number.lm2#L7301):**
 
 ```lm2
-number\decimal\mpdecimal\set_i64(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\set_i64(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8695,9 +8697,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_infinity ( mpd_t * result )
@@ -8707,10 +8709,10 @@ Set infinity
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_infinity`](../number.lm2#L9826):**
 
 ```lm2
-number\decimal\mpdecimal\set_infinity(result := input_result)
+number\decimal\mpdecimal\set_infinity(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8723,9 +8725,9 @@ Source: [mpdecimal.c:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_negative ( mpd_t * result )
@@ -8735,10 +8737,10 @@ Set to negative
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_negative`](../number.lm2#L9832):**
 
 ```lm2
-number\decimal\mpdecimal\set_negative(result := input_result)
+number\decimal\mpdecimal\set_negative(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8751,9 +8753,9 @@ Source: [mpdecimal.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_positive ( mpd_t * result )
@@ -8763,10 +8765,10 @@ Set to positive
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_positive`](../number.lm2#L9838):**
 
 ```lm2
-number\decimal\mpdecimal\set_positive(result := input_result)
+number\decimal\mpdecimal\set_positive(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8779,9 +8781,9 @@ Source: [mpdecimal.c:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_qnan ( mpd_t * result )
@@ -8791,10 +8793,10 @@ Set qNaN
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_qnan`](../number.lm2#L9844):**
 
 ```lm2
-number\decimal\mpdecimal\set_qnan(result := input_result)
+number\decimal\mpdecimal\set_qnan(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8807,9 +8809,9 @@ Source: [mpdecimal.c:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_shared_data ( mpd_t * result )
@@ -8819,10 +8821,10 @@ Set data to shared
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_shared_data`](../number.lm2#L9850):**
 
 ```lm2
-number\decimal\mpdecimal\set_shared_data(result := input_result)
+number\decimal\mpdecimal\set_shared_data(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8835,10 +8837,10 @@ Source: [mpdecimal.c:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `sign` | `uint8_t` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `sign` | `c.uint8_t` | — |
 
 ```c
 void mpd_set_sign ( mpd_t * result , uint8_t sign )
@@ -8848,10 +8850,10 @@ Set sign
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_sign`](../number.lm2#L9474):**
 
 ```lm2
-number\decimal\mpdecimal\set_sign(result := input_result; sign := input_sign)
+number\decimal\mpdecimal\set_sign(input_result input_sign)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8864,9 +8866,9 @@ Source: [mpdecimal.c:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_snan ( mpd_t * result )
@@ -8876,10 +8878,10 @@ Set sNaN
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_snan`](../number.lm2#L9856):**
 
 ```lm2
-number\decimal\mpdecimal\set_snan(result := input_result)
+number\decimal\mpdecimal\set_snan(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8892,11 +8894,11 @@ Source: [mpdecimal.c:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_set_ssize ( mpd_t * result , mpd_ssize_t a , mpd_context_t * ctx )
@@ -8906,10 +8908,10 @@ set mpd from signed integer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_ssize`](../number.lm2#L9221):**
 
 ```lm2
-number\decimal\mpdecimal\set_ssize(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\set_ssize(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8922,9 +8924,9 @@ Source: [mpsignal.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_static ( mpd_t * result )
@@ -8934,10 +8936,10 @@ Set to static
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_static`](../number.lm2#L9862):**
 
 ```lm2
-number\decimal\mpdecimal\set_static(result := input_result)
+number\decimal\mpdecimal\set_static(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8950,9 +8952,9 @@ Source: [mpdecimal.c:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_set_static_data ( mpd_t * result )
@@ -8962,10 +8964,10 @@ Set data to static
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_static_data`](../number.lm2#L9868):**
 
 ```lm2
-number\decimal\mpdecimal\set_static_data(result := input_result)
+number\decimal\mpdecimal\set_static_data(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8978,11 +8980,11 @@ Source: [mpdecimal.c:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `s` | `c.lmx_base_mpdecimal_readonly_char_c659ed7647` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_set_string ( mpd_t * result , const char * s , mpd_context_t * ctx )
@@ -8990,10 +8992,10 @@ void mpd_set_string ( mpd_t * result , const char * s , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_string`](../number.lm2#L7351):**
 
 ```lm2
-number\decimal\mpdecimal\set_string(result := input_result; s := input_s; ctx := input_ctx)
+number\decimal\mpdecimal\set_string(input_result input_s input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9008,11 +9010,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_set_u32 ( mpd_t * result , uint32_t a , mpd_context_t * ctx )
@@ -9020,10 +9022,10 @@ void mpd_set_u32 ( mpd_t * result , uint32_t a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_u32`](../number.lm2#L9371):**
 
 ```lm2
-number\decimal\mpdecimal\set_u32(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\set_u32(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9038,11 +9040,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_set_u64 ( mpd_t * result , uint64_t a , mpd_context_t * ctx )
@@ -9050,10 +9052,10 @@ void mpd_set_u64 ( mpd_t * result , uint64_t a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_u64`](../number.lm2#L9430):**
 
 ```lm2
-number\decimal\mpdecimal\set_u64(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\set_u64(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9068,11 +9070,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.mpd_uint_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_set_uint ( mpd_t * result , mpd_uint_t a , mpd_context_t * ctx )
@@ -9082,10 +9084,10 @@ set mpd from unsigned integer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_set_uint`](../number.lm2#L9325):**
 
 ```lm2
-number\decimal\mpdecimal\set_uint(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\set_uint(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9098,9 +9100,9 @@ Source: [mpsignal.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_setdigits ( mpd_t * result )
@@ -9112,10 +9114,10 @@ Set digits. Assumption: result->len is initialized and > 0.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_setdigits`](../number.lm2#L9874):**
 
 ```lm2
-number\decimal\mpdecimal\setdigits(result := input_result)
+number\decimal\mpdecimal\setdigits(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9128,11 +9130,11 @@ Source: [mpdecimal.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
-| `status` | `uint32_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `flags` | `c.uint32_t` | — |
+| `status` | `@c.uint32_t` | — |
 
 ```c
 void mpd_seterror ( mpd_t * result , uint32_t flags , uint32_t * status )
@@ -9144,10 +9146,10 @@ Set result of NaN with an error status
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_seterror`](../number.lm2#L9392):**
 
 ```lm2
-number\decimal\mpdecimal\seterror(result := input_result; flags := input_flags; status := input_status)
+number\decimal\mpdecimal\seterror(input_result input_flags input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9160,9 +9162,9 @@ Source: [mpdecimal.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `mpd_ssize_t` | Parameter of the source C declaration. |
+| `n` | `c.mpd_ssize_t` | — |
 
 ```c
 void mpd_setminalloc ( mpd_ssize_t n )
@@ -9172,10 +9174,10 @@ Set guaranteed minimum number of coefficient words. The function may be used onc
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_setminalloc`](../number.lm2#L6724):**
 
 ```lm2
-number\decimal\mpdecimal\setminalloc(n := input_n)
+number\decimal\mpdecimal\setminalloc(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9188,11 +9190,11 @@ Source: [context.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `sign` | `uint8_t` | Parameter of the source C declaration. |
-| `type` | `uint8_t` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `sign` | `c.uint8_t` | — |
+| `type` | `c.uint8_t` | — |
 
 ```c
 void mpd_setspecial ( mpd_t * result , uint8_t sign , uint8_t type )
@@ -9204,10 +9206,10 @@ Set a special number from a triple
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_setspecial`](../number.lm2#L9488):**
 
 ```lm2
-number\decimal\mpdecimal\setspecial(result := input_result; sign := input_sign; type := input_type)
+number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9220,11 +9222,11 @@ Source: [mpdecimal.c:1074](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `struct_size` | `mpd_size_t` | Parameter of the source C declaration. |
-| `nmemb` | `mpd_size_t` | Parameter of the source C declaration. |
-| `size` | `mpd_size_t` | Parameter of the source C declaration. |
+| `struct_size` | `c.mpd_size_t` | — |
+| `nmemb` | `c.mpd_size_t` | — |
+| `size` | `c.mpd_size_t` | — |
 
 ```c
 void * mpd_sh_alloc ( mpd_size_t struct_size , mpd_size_t nmemb , mpd_size_t size )
@@ -9234,10 +9236,10 @@ struct hack malloc with overflow checking
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mpd_sh_alloc`](../number.lm2#L6692):**
 
 ```lm2
-number\decimal\mpdecimal\sh_alloc(struct_size := input_struct_size; nmemb := input_nmemb; size := input_size)
+number\decimal\mpdecimal\sh_alloc(input_struct_size input_nmemb input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9250,12 +9252,12 @@ Source: [mpalloc.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_shift ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -9263,10 +9265,10 @@ void mpd_shift ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_contex
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_shift`](../number.lm2#L7828):**
 
 ```lm2
-number\decimal\mpdecimal\shift(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\shift(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9281,12 +9283,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `n` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `n` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_shiftl ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , mpd_context_t * ctx )
@@ -9294,10 +9296,10 @@ void mpd_shiftl ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , mpd_context
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_shiftl`](../number.lm2#L8506):**
 
 ```lm2
-number\decimal\mpdecimal\shiftl(result := input_result; a := input_a; n := input_n; ctx := input_ctx)
+number\decimal\mpdecimal\shiftl(input_result input_a input_n input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9312,12 +9314,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `n` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `n` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_shiftn ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , mpd_context_t * ctx )
@@ -9325,10 +9327,10 @@ void mpd_shiftn ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , mpd_context
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_shiftn`](../number.lm2#L8514):**
 
 ```lm2
-number\decimal\mpdecimal\shiftn(result := input_result; a := input_a; n := input_n; ctx := input_ctx)
+number\decimal\mpdecimal\shiftn(input_result input_a input_n input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9343,12 +9345,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `n` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `n` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 mpd_uint_t mpd_shiftr ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , mpd_context_t * ctx )
@@ -9356,10 +9358,10 @@ mpd_uint_t mpd_shiftr ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , mpd_c
 
 **Native result:** `mpd_uint_t`.
 
-**Call shape:**
+**Call shape [`mpd_shiftr`](../number.lm2#L8492):**
 
 ```lm2
-number\decimal\mpdecimal\shiftr(result := input_result; a := input_a; n := input_n; ctx := input_ctx)
+number\decimal\mpdecimal\shiftr(input_result input_a input_n input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9374,9 +9376,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 uint8_t mpd_sign ( const mpd_t * dec )
@@ -9386,10 +9388,10 @@ uint8_t mpd_sign ( const mpd_t * dec )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`mpd_sign`](../number.lm2#L6508):**
 
 ```lm2
-number\decimal\mpdecimal\sign(dec := input_dec)
+number\decimal\mpdecimal\sign(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9402,10 +9404,10 @@ Source: [mpdecimal.c:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 void mpd_signcpy ( mpd_t * result , const mpd_t * a )
@@ -9417,10 +9419,10 @@ Copy sign from another decimal
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_signcpy`](../number.lm2#L7418):**
 
 ```lm2
-number\decimal\mpdecimal\signcpy(result := input_result; a := input_a)
+number\decimal\mpdecimal\signcpy(input_result input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9433,10 +9435,10 @@ Source: [mpdecimal.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `base` | `uint32_t` | Parameter of the source C declaration. |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `base` | `c.uint32_t` | — |
 
 ```c
 size_t mpd_sizeinbase ( const mpd_t * a , uint32_t base )
@@ -9446,10 +9448,10 @@ Space needed to represent an integer mpd_t in base 'base'.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`mpd_sizeinbase`](../number.lm2#L6890):**
 
 ```lm2
-number\decimal\mpdecimal\sizeinbase(a := input_a; base := input_base)
+number\decimal\mpdecimal\sizeinbase(input_a input_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9462,11 +9464,11 @@ Source: [mpdecimal.c:8223](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `char *` | Parameter of the source C declaration. |
-| `nmemb` | `int` | Parameter of the source C declaration. |
-| `flags` | `uint32_t` | Parameter of the source C declaration. |
+| `dest` | `@char` | — |
+| `nmemb` | `int` | — |
+| `flags` | `c.uint32_t` | — |
 
 ```c
 int mpd_snprint_flags ( char * dest , int nmemb , uint32_t flags )
@@ -9476,10 +9478,10 @@ print conditions to buffer, separated by spaces
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_snprint_flags`](../number.lm2#L9569):**
 
 ```lm2
-number\decimal\mpdecimal\snprint_flags(dest := input_dest; nmemb := input_nmemb; flags := input_flags)
+number\decimal\mpdecimal\snprint_flags(input_dest input_nmemb input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9492,11 +9494,11 @@ Source: [io.c:1476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sqrt ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -9504,10 +9506,10 @@ void mpd_sqrt ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sqrt`](../number.lm2#L9032):**
 
 ```lm2
-number\decimal\mpdecimal\sqrt(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\sqrt(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9522,11 +9524,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sset_i32 ( mpd_t * result , int32_t a , mpd_context_t * ctx )
@@ -9534,10 +9536,10 @@ void mpd_sset_i32 ( mpd_t * result , int32_t a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sset_i32`](../number.lm2#L7263):**
 
 ```lm2
-number\decimal\mpdecimal\sset_i32(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\sset_i32(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9552,11 +9554,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.int64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sset_i64 ( mpd_t * result , int64_t a , mpd_context_t * ctx )
@@ -9564,10 +9566,10 @@ void mpd_sset_i64 ( mpd_t * result , int64_t a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sset_i64`](../number.lm2#L7308):**
 
 ```lm2
-number\decimal\mpdecimal\sset_i64(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\sset_i64(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9582,11 +9584,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sset_ssize ( mpd_t * result , mpd_ssize_t a , mpd_context_t * ctx )
@@ -9596,10 +9598,10 @@ set static mpd from signed integer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sset_ssize`](../number.lm2#L9229):**
 
 ```lm2
-number\decimal\mpdecimal\sset_ssize(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\sset_ssize(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9612,11 +9614,11 @@ Source: [mpsignal.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sset_u32 ( mpd_t * result , uint32_t a , mpd_context_t * ctx )
@@ -9624,10 +9626,10 @@ void mpd_sset_u32 ( mpd_t * result , uint32_t a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sset_u32`](../number.lm2#L9378):**
 
 ```lm2
-number\decimal\mpdecimal\sset_u32(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\sset_u32(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9642,11 +9644,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.uint64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sset_u64 ( mpd_t * result , uint64_t a , mpd_context_t * ctx )
@@ -9654,10 +9656,10 @@ void mpd_sset_u64 ( mpd_t * result , uint64_t a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sset_u64`](../number.lm2#L9437):**
 
 ```lm2
-number\decimal\mpdecimal\sset_u64(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\sset_u64(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9672,11 +9674,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.mpd_uint_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sset_uint ( mpd_t * result , mpd_uint_t a , mpd_context_t * ctx )
@@ -9686,10 +9688,10 @@ set static mpd from unsigned integer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sset_uint`](../number.lm2#L9333):**
 
 ```lm2
-number\decimal\mpdecimal\sset_uint(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\sset_uint(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9702,12 +9704,12 @@ Source: [mpsignal.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sub ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -9715,10 +9717,10 @@ void mpd_sub ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sub`](../number.lm2#L7836):**
 
 ```lm2
-number\decimal\mpdecimal\sub(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\sub(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9733,12 +9735,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sub_i32 ( mpd_t * result , const mpd_t * a , int32_t b , mpd_context_t * ctx )
@@ -9746,10 +9748,10 @@ void mpd_sub_i32 ( mpd_t * result , const mpd_t * a , int32_t b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sub_i32`](../number.lm2#L7591):**
 
 ```lm2
-number\decimal\mpdecimal\sub_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\sub_i32(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9764,12 +9766,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `int64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.int64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sub_i64 ( mpd_t * result , const mpd_t * a , int64_t b , mpd_context_t * ctx )
@@ -9777,10 +9779,10 @@ void mpd_sub_i64 ( mpd_t * result , const mpd_t * a , int64_t b , mpd_context_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sub_i64`](../number.lm2#L7457):**
 
 ```lm2
-number\decimal\mpdecimal\sub_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\sub_i64(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9795,12 +9797,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_ssize_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_ssize_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sub_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , mpd_context_t * ctx )
@@ -9808,10 +9810,10 @@ void mpd_sub_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , mpd_cont
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sub_ssize`](../number.lm2#L8463):**
 
 ```lm2
-number\decimal\mpdecimal\sub_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\sub_ssize(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9826,12 +9828,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint32_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint32_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sub_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , mpd_context_t * ctx )
@@ -9839,10 +9841,10 @@ void mpd_sub_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sub_u32`](../number.lm2#L8827):**
 
 ```lm2
-number\decimal\mpdecimal\sub_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\sub_u32(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9857,12 +9859,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `uint64_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.uint64_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sub_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , mpd_context_t * ctx )
@@ -9870,10 +9872,10 @@ void mpd_sub_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , mpd_context_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sub_u64`](../number.lm2#L8866):**
 
 ```lm2
-number\decimal\mpdecimal\sub_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\sub_u64(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9888,12 +9890,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `mpd_uint_t` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.mpd_uint_t` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_sub_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , mpd_context_t * ctx )
@@ -9901,10 +9903,10 @@ void mpd_sub_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , mpd_contex
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_sub_uint`](../number.lm2#L8424):**
 
 ```lm2
-number\decimal\mpdecimal\sub_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\sub_uint(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9919,10 +9921,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `fmt` | `int` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `fmt` | `int` | — |
 
 ```c
 char * mpd_to_eng ( const mpd_t * dec , int fmt )
@@ -9930,10 +9932,10 @@ char * mpd_to_eng ( const mpd_t * dec , int fmt )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`mpd_to_eng`](../number.lm2#L6902):**
 
 ```lm2
-number\decimal\mpdecimal\to_eng(dec := input_dec; fmt := input_fmt)
+number\decimal\mpdecimal\to_eng(input_dec input_fmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9948,11 +9950,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `char * *` | Parameter of the source C declaration. |
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `fmt` | `int` | Parameter of the source C declaration. |
+| `res` | `@@char` | — |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `fmt` | `int` | — |
 
 ```c
 mpd_ssize_t mpd_to_eng_size ( char * * res , const mpd_t * dec , int fmt )
@@ -9960,10 +9962,10 @@ mpd_ssize_t mpd_to_eng_size ( char * * res , const mpd_t * dec , int fmt )
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_to_eng_size`](../number.lm2#L9694):**
 
 ```lm2
-number\decimal\mpdecimal\to_eng_size(res := input_res; dec := input_dec; fmt := input_fmt)
+number\decimal\mpdecimal\to_eng_size(input_res input_dec input_fmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9978,10 +9980,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `fmt` | `int` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `fmt` | `int` | — |
 
 ```c
 char * mpd_to_sci ( const mpd_t * dec , int fmt )
@@ -9991,10 +9993,10 @@ output to a string
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`mpd_to_sci`](../number.lm2#L6909):**
 
 ```lm2
-number\decimal\mpdecimal\to_sci(dec := input_dec; fmt := input_fmt)
+number\decimal\mpdecimal\to_sci(input_dec input_fmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10007,11 +10009,11 @@ Source: [mpdecimal.h.in:367](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `char * *` | Parameter of the source C declaration. |
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
-| `fmt` | `int` | Parameter of the source C declaration. |
+| `res` | `@@char` | — |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `fmt` | `int` | — |
 
 ```c
 mpd_ssize_t mpd_to_sci_size ( char * * res , const mpd_t * dec , int fmt )
@@ -10019,10 +10021,10 @@ mpd_ssize_t mpd_to_sci_size ( char * * res , const mpd_t * dec , int fmt )
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_to_sci_size`](../number.lm2#L9701):**
 
 ```lm2
-number\decimal\mpdecimal\to_sci_size(res := input_res; dec := input_dec; fmt := input_fmt)
+number\decimal\mpdecimal\to_sci_size(input_res input_dec input_fmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10037,9 +10039,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const mpd_t *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
 
 ```c
 mpd_ssize_t mpd_trail_zeros ( const mpd_t * dec )
@@ -10049,10 +10051,10 @@ Return number of trailing zeros. No errors are possible.
 
 **Native result:** `mpd_ssize_t`.
 
-**Call shape:**
+**Call shape [`mpd_trail_zeros`](../number.lm2#L6488):**
 
 ```lm2
-number\decimal\mpdecimal\trail_zeros(dec := input_dec)
+number\decimal\mpdecimal\trail_zeros(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10065,11 +10067,11 @@ Source: [mpdecimal.c:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_trunc ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
@@ -10077,10 +10079,10 @@ void mpd_trunc ( mpd_t * result , const mpd_t * a , mpd_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_trunc`](../number.lm2#L9039):**
 
 ```lm2
-number\decimal\mpdecimal\trunc(result := input_result; a := input_a; ctx := input_ctx)
+number\decimal\mpdecimal\trunc(input_result input_a input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10095,10 +10097,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `mpd_uint_t *` | Parameter of the source C declaration. |
-| `len` | `mpd_size_t` | Parameter of the source C declaration. |
+| `dest` | `@c.mpd_uint_t` | — |
+| `len` | `c.mpd_size_t` | — |
 
 ```c
 void mpd_uint_zero ( mpd_uint_t * dest , mpd_size_t len )
@@ -10108,10 +10110,10 @@ Fill destination with zeros
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_uint_zero`](../number.lm2#L9554):**
 
 ```lm2
-number\decimal\mpdecimal\uint_zero(dest := input_dest; len := input_len)
+number\decimal\mpdecimal\uint_zero(input_dest input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10124,9 +10126,9 @@ Source: [mpdecimal.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `spec` | `mpd_spec_t *` | Parameter of the source C declaration. |
+| `spec` | `@c.mpd_spec_t` | — |
 
 ```c
 int mpd_validate_lconv ( mpd_spec_t * spec )
@@ -10134,10 +10136,10 @@ int mpd_validate_lconv ( mpd_spec_t * spec )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_validate_lconv`](../number.lm2#L9775):**
 
 ```lm2
-number\decimal\mpdecimal\validate_lconv(spec := input_spec)
+number\decimal\mpdecimal\validate_lconv(input_spec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10160,7 +10162,7 @@ const char * mpd_version ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`mpd_version`](../number.lm2#L9710):**
 
 ```lm2
 number\decimal\mpdecimal\version()
@@ -10178,9 +10180,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `word` | `mpd_uint_t` | Parameter of the source C declaration. |
+| `word` | `c.mpd_uint_t` | — |
 
 ```c
 int mpd_word_digits ( mpd_uint_t word )
@@ -10190,10 +10192,10 @@ Digits in a word, primarily useful for the most significant word.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpd_word_digits`](../number.lm2#L6767):**
 
 ```lm2
-number\decimal\mpdecimal\word_digits(word := input_word)
+number\decimal\mpdecimal\word_digits(input_word)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10206,12 +10208,12 @@ Source: [mpdecimal.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
-| `a` | `const mpd_t *` | Parameter of the source C declaration. |
-| `b` | `const mpd_t *` | Parameter of the source C declaration. |
-| `ctx` | `mpd_context_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
+| `a` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `b` | `c.lmx_base_mpdecimal_readonly_mpd_t_e2fdd9a4a8` | — |
+| `ctx` | `@c.mpd_context_t` | — |
 
 ```c
 void mpd_xor ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_t * ctx )
@@ -10219,10 +10221,10 @@ void mpd_xor ( mpd_t * result , const mpd_t * a , const mpd_t * b , mpd_context_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_xor`](../number.lm2#L7844):**
 
 ```lm2
-number\decimal\mpdecimal\xor(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+number\decimal\mpdecimal\xor(input_result input_a input_b input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10237,9 +10239,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `mpd_t *` | Parameter of the source C declaration. |
+| `result` | `@c.mpd_t` | — |
 
 ```c
 void mpd_zerocoeff ( mpd_t * result )
@@ -10251,10 +10253,10 @@ Set coefficient to zero
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpd_zerocoeff`](../number.lm2#L9880):**
 
 ```lm2
-number\decimal\mpdecimal\zerocoeff(result := input_result)
+number\decimal\mpdecimal\zerocoeff(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

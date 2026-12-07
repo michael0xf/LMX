@@ -4,16 +4,18 @@ Pinned source version: `1.2.9`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_69c121dbf7dbe341"></a>
 ## `cwk_path_change_basename`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The original path which will be used for the modified path. |
-| `new_basename` | `const char *` | The new basename which will replace the old one. |
-| `buffer` | `char *` | The buffer where the changed path will be written to. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The original path which will be used for the modified path. |
+| `new_basename` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The new basename which will replace the old one. |
+| `buffer` | `@char` | The buffer where the changed path will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer where the changed path is written to. |
 
 ```c
@@ -32,10 +34,10 @@ path may be the same memory address as the buffer.
 **Result:** Returns the size which the complete new path would have if it was
 not truncated.
 
-**Call shape:**
+**Call shape [`cwk_path_change_basename`](../os.lm2#L4989):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_basename(path := input_path; new_basename := input_new_basename; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,11 +50,11 @@ Source: [cwalk.h:231](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be used to make the change. |
-| `new_extension` | `const char *` | The extension which will be placed within the new path. |
-| `buffer` | `char *` | The output buffer where the result will be written to. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be used to make the change. |
+| `new_extension` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The extension which will be placed within the new path. |
+| `buffer` | `@char` | The output buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the output buffer where the result will be written to. |
 
 ```c
@@ -73,10 +75,10 @@ path may be the same memory address as the buffer.
 **Result:** Returns the total size which the output would have if it was not
 truncated.
 
-**Call shape:**
+**Call shape [`cwk_path_change_extension`](../os.lm2#L5006):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_extension(path := input_path; new_extension := input_new_extension; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -89,11 +91,11 @@ Source: [cwalk.h:294](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The original path which will get a new root. |
-| `new_root` | `const char *` | The new root which will be placed in the path. |
-| `buffer` | `char *` | The output buffer where the result is written to. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The original path which will get a new root. |
+| `new_root` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The new root which will be placed in the path. |
+| `buffer` | `@char` | The output buffer where the result is written to. |
 | `buffer_size` | `size_t` | The size of the output buffer where the result is written to. |
 
 ```c
@@ -111,10 +113,10 @@ characters which the resulting path would take if it was not truncated
 
 **Result:** Returns the total amount of characters of the new path.
 
-**Call shape:**
+**Call shape [`cwk_path_change_root`](../os.lm2#L5023):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_root(path := input_path; new_root := input_new_root; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,11 +129,11 @@ Source: [cwalk.h:171](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `segment` | `struct cwk_segment *` | The segment which will be modifier. |
-| `value` | `const char *` | The new content of the segment. |
-| `buffer` | `char *` | The buffer where the modified path will be written to. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | The segment which will be modifier. |
+| `value` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The new content of the segment. |
+| `buffer` | `@char` | The buffer where the modified path will be written to. |
 | `buffer_size` | `size_t` | The size of the output buffer. |
 
 ```c
@@ -150,10 +152,10 @@ the segment and the submitted buffer may be the same.
 **Result:** Returns the total size which would have been written if the output
 was not truncated.
 
-**Call shape:**
+**Call shape [`cwk_path_change_segment`](../os.lm2#L5143):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_segment(segment := input_segment; value := input_value; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -166,11 +168,11 @@ Source: [cwalk.h:426](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `const char *` | The absolute base path on which the relative path will be applied. |
-| `path` | `const char *` | The relative path which will be applied on the base path. |
-| `buffer` | `char *` | The buffer where the result will be written to. |
+| `base` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The absolute base path on which the relative path will be applied. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The relative path which will be applied on the base path. |
+| `buffer` | `@char` | The buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer. |
 
 ```c
@@ -190,10 +192,10 @@ null-terminating character).
 
 **Result:** Returns the total amount of characters of the new absolute path.
 
-**Call shape:**
+**Call shape [`cwk_path_get_absolute`](../os.lm2#L4955):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_absolute(base := input_base; path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,11 +208,11 @@ Source: [cwalk.h:74](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be inspected. |
-| `basename` | `const char * *` | The output of the basename pointer. |
-| `length` | `size_t *` | The output of the length of the basename. This may be null if not required. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be inspected. |
+| `basename` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | The output of the basename pointer. |
+| `length` | `@size_t` | The output of the length of the basename. This may be null if not required. |
 
 ```c
 CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basename , size_t * length )
@@ -227,10 +229,10 @@ available.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cwk_path_get_basename`](../os.lm2#L5059):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_basename(path := input_path; basename := input_basename; length := input_length)
+os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +245,10 @@ Source: [cwalk.h:213](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be inspected. |
-| `length` | `size_t *` | The length of the dirname. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be inspected. |
+| `length` | `@size_t` | The length of the dirname. |
 
 ```c
 CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
@@ -261,10 +263,10 @@ always equal to the submitted path pointer.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cwk_path_get_dirname`](../os.lm2#L5102):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_dirname(path := input_path; length := input_length)
+os\path\cwalk\cwk_path_get_dirname(input_path input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,11 +279,11 @@ Source: [cwalk.h:252](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be inspected. |
-| `extension` | `const char * *` | The output of the extension pointer. |
-| `length` | `size_t *` | The output of the length of the extension. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be inspected. |
+| `extension` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | The output of the extension pointer. |
+| `length` | `@size_t` | The output of the length of the extension. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * extension , size_t * length )
@@ -298,10 +300,10 @@ won't be touched and false will be returned.
 
 **Result:** Returns true if an extension is found or false otherwise.
 
-**Call shape:**
+**Call shape [`cwk_path_get_extension`](../os.lm2#L5074):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_extension(path := input_path; extension := input_extension; length := input_length)
+os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,10 +316,10 @@ Source: [cwalk.h:265](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be inspected. |
-| `segment` | `struct cwk_segment *` | The segment which will be extracted. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be inspected. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | The segment which will be extracted. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segment * segment )
@@ -331,10 +333,10 @@ counts all characters until the next separator (excluding the separator).
 
 **Result:** Returns true if there is a segment or false if there is none.
 
-**Call shape:**
+**Call shape [`cwk_path_get_first_segment`](../os.lm2#L5037):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_first_segment(path := input_path; segment := input_segment)
+os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,10 +349,10 @@ Source: [cwalk.h:357](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path_base` | `const char *` | The base path which will be compared with the other path. |
-| `path_other` | `const char *` | The other path which will compared with the base path. |
+| `path_base` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The base path which will be compared with the other path. |
+| `path_other` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The other path which will compared with the base path. |
 
 ```c
 CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const char * path_other )
@@ -364,10 +366,10 @@ path.
 
 **Result:** Returns the number of characters which are common in the base path.
 
-**Call shape:**
+**Call shape [`cwk_path_get_intersection`](../os.lm2#L4842):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_intersection(path_base := input_path_base; path_other := input_path_other)
+os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -380,10 +382,10 @@ Source: [cwalk.h:343](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be inspected. |
-| `segment` | `struct cwk_segment *` | The segment which will be extracted. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be inspected. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | The segment which will be extracted. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segment * segment )
@@ -399,10 +401,10 @@ characters until the end of the path (excluding the separator).
 
 **Result:** Returns true if there is a segment or false if there is none.
 
-**Call shape:**
+**Call shape [`cwk_path_get_last_segment`](../os.lm2#L5045):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_last_segment(path := input_path; segment := input_segment)
+os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,9 +417,9 @@ Source: [cwalk.h:371](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `segment` | `struct cwk_segment *` | The current segment which will be advanced to the next one. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | The current segment which will be advanced to the next one. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
@@ -431,10 +433,10 @@ unchanged and false is returned.
 
 **Result:** Returns true if another segment was found or false otherwise.
 
-**Call shape:**
+**Call shape [`cwk_path_get_next_segment`](../os.lm2#L4913):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_next_segment(segment := input_segment)
+os\path\cwalk\cwk_path_get_next_segment(input_segment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,9 +449,9 @@ Source: [cwalk.h:387](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `segment` | `struct cwk_segment *` | The current segment which will be moved to the previous one. |
+| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | The current segment which will be moved to the previous one. |
 
 ```c
 CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
@@ -464,10 +466,10 @@ unchanged and false is returned.
 **Result:** Returns true if there is a segment before this one or false
 otherwise.
 
-**Call shape:**
+**Call shape [`cwk_path_get_previous_segment`](../os.lm2#L4920):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_previous_segment(segment := input_segment)
+os\path\cwalk\cwk_path_get_previous_segment(input_segment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,11 +482,11 @@ Source: [cwalk.h:399](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `base_directory` | `const char *` | The base path from which the relative path will start. |
-| `path` | `const char *` | The target path where the relative path will point to. |
-| `buffer` | `char *` | The buffer where the result will be written to. |
+| `base_directory` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The base path from which the relative path will start. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The target path where the relative path will point to. |
+| `buffer` | `@char` | The buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer. |
 
 ```c
@@ -503,10 +505,10 @@ truncated (excluding the null-terminating character).
 
 **Result:** Returns the total amount of characters of the full path.
 
-**Call shape:**
+**Call shape [`cwk_path_get_relative`](../os.lm2#L4938):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_relative(base_directory := input_base_directory; path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,10 +521,10 @@ Source: [cwalk.h:96](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be inspected. |
-| `length` | `size_t *` | The output of the root length. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be inspected. |
+| `length` | `@size_t` | The output of the root length. |
 
 ```c
 CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
@@ -536,10 +538,10 @@ length will be set to zero.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cwk_path_get_root`](../os.lm2#L5109):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_root(path := input_path; length := input_length)
+os\path\cwalk\cwk_path_get_root(input_path input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,9 +554,9 @@ Source: [cwalk.h:159](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `segment` | `const struct cwk_segment *` | The segment which will be inspected. |
+| `segment` | `c.lmx_text_paths_cwalk_readonly_struct_cwk_segment_6250865533` | The segment which will be inspected. |
 
 ```c
 CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_segment * segment )
@@ -569,10 +571,10 @@ CWK_CURRENT is a "./" and a CWK_BACK a "../" segment.
 
 **Result:** Returns the type of the segment.
 
-**Call shape:**
+**Call shape [`cwk_path_get_segment_type`](../os.lm2#L4901):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_segment_type(segment := input_segment)
+os\path\cwalk\cwk_path_get_segment_type(input_segment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,7 +600,7 @@ paths. This configuration determines how paths are parsed and generated.
 
 **Result:** Returns the current path style configuration.
 
-**Call shape:**
+**Call shape [`cwk_path_get_style`](../os.lm2#L5154):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_style()
@@ -614,9 +616,9 @@ Source: [cwalk.h:484](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be inspected. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be inspected. |
 
 ```c
 CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
@@ -630,10 +632,10 @@ path and return the style which is more likely used in the path.
 
 **Result:** Returns the style which is most likely used for the path.
 
-**Call shape:**
+**Call shape [`cwk_path_guess_style`](../os.lm2#L4878):**
 
 ```lm2
-os\path\cwalk\cwk_path_guess_style(path := input_path)
+os\path\cwalk\cwk_path_guess_style(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,9 +648,9 @@ Source: [cwalk.h:459](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be inspected. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be inspected. |
 
 ```c
 CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
@@ -661,10 +663,10 @@ This will evaluate to true if the last segment of the path contains a dot.
 
 **Result:** Returns true if the path has an extension or false otherwise.
 
-**Call shape:**
+**Call shape [`cwk_path_has_extension`](../os.lm2#L4853):**
 
 ```lm2
-os\path\cwalk\cwk_path_has_extension(path := input_path)
+os\path\cwalk\cwk_path_has_extension(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,9 +679,9 @@ Source: [cwalk.h:283](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be checked. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be checked. |
 
 ```c
 CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
@@ -692,10 +694,10 @@ considered to be absolute if the root ends with a separator.
 
 **Result:** Returns true if the path is absolute or false otherwise.
 
-**Call shape:**
+**Call shape [`cwk_path_is_absolute`](../os.lm2#L4860):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_absolute(path := input_path)
+os\path\cwalk\cwk_path_is_absolute(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,9 +710,9 @@ Source: [cwalk.h:191](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be checked. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be checked. |
 
 ```c
 CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
@@ -723,10 +725,10 @@ considered to be relative if the root does not end with a separator.
 
 **Result:** Returns true if the path is relative or false otherwise.
 
-**Call shape:**
+**Call shape [`cwk_path_is_relative`](../os.lm2#L4867):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_relative(path := input_path)
+os\path\cwalk\cwk_path_is_relative(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,9 +741,9 @@ Source: [cwalk.h:202](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | — |
 
 ```c
 CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
@@ -756,10 +758,10 @@ otherwise.
 
 **Result:** Returns true if it is a separator, or false otherwise.
 
-**Call shape:**
+**Call shape [`cwk_path_is_separator`](../os.lm2#L4889):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_separator(str := input_str)
+os\path\cwalk\cwk_path_is_separator(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -772,11 +774,11 @@ Source: [cwalk.h:446](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path_a` | `const char *` | The first path which comes first. |
-| `path_b` | `const char *` | The second path which comes after the first. |
-| `buffer` | `char *` | The buffer where the result will be written to. |
+| `path_a` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The first path which comes first. |
+| `path_b` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The second path which comes after the first. |
+| `buffer` | `@char` | The buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer. |
 
 ```c
@@ -796,10 +798,10 @@ null-terminating character).
 
 **Result:** Returns the total amount of characters of the full, combined path.
 
-**Call shape:**
+**Call shape [`cwk_path_join`](../os.lm2#L4972):**
 
 ```lm2
-os\path\cwalk\cwk_path_join(path_a := input_path_a; path_b := input_path_b; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +814,10 @@ Source: [cwalk.h:117](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `paths` | `const char * *` | An array of paths which will be joined. |
-| `buffer` | `char *` | The buffer where the result will be written to. |
+| `paths` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | An array of paths which will be joined. |
+| `buffer` | `@char` | The buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer. |
 
 ```c
@@ -836,10 +838,10 @@ null-terminating character).
 
 **Result:** Returns the total amount of characters of the full, combined path.
 
-**Call shape:**
+**Call shape [`cwk_path_join_multiple`](../os.lm2#L5125):**
 
 ```lm2
-os\path\cwalk\cwk_path_join_multiple(paths := input_paths; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -852,10 +854,10 @@ Source: [cwalk.h:138](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | The path which will be normalized. |
-| `buffer` | `char *` | The buffer where the new path is written to. |
+| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | The path which will be normalized. |
+| `buffer` | `@char` | The buffer where the new path is written to. |
 | `buffer_size` | `size_t` | The size of the buffer. |
 
 ```c
@@ -880,10 +882,10 @@ The following will be true for the normalized path:
 **Result:** The size which the complete normalized path has if it was not
 truncated.
 
-**Call shape:**
+**Call shape [`cwk_path_normalize`](../os.lm2#L5090):**
 
 ```lm2
-os\path\cwalk\cwk_path_normalize(path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -896,9 +898,9 @@ Source: [cwalk.h:318](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `enum cwk_path_style` | The style which will be used from now on. |
+| `style` | `c.lmx_text_paths_cwalk_enum_cwk_path_style_6efb9a015f` | The style which will be used from now on. |
 
 ```c
 CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )
@@ -914,10 +916,10 @@ CWK_STYLE_UNIX: Use slashes as a separator and a slash for the root.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cwk_path_set_style`](../os.lm2#L4828):**
 
 ```lm2
-os\path\cwalk\cwk_path_set_style(style := input_style)
+os\path\cwalk\cwk_path_set_style(input_style)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

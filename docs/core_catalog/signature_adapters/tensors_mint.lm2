@@ -9,7 +9,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt__add_neon_2d__arg_f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_0bfaeb6d92058678_arg2; sourceId := "capi_0bfaeb6d92058678"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt__add_neon_2d__arg_f, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_0bfaeb6d92058678_arg2, sourceId := "capi_0bfaeb6d92058678", context := context, owner := owner, lifetime := lifetime)
         ---
         mt__binop_1d__arg_f:
             @C99Signatures_tensors_mint\Callbacks\mt__binop_1d__arg_f: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt__binop_1d__arg_f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_04d77c3c5f28a370_arg6; sourceId := "capi_04d77c3c5f28a370"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt__binop_1d__arg_f, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_04d77c3c5f28a370_arg6, sourceId := "capi_04d77c3c5f28a370", context := context, owner := owner, lifetime := lifetime)
         ---
         mt__binop_2d__arg_f:
             @C99Signatures_tensors_mint\Callbacks\mt__binop_2d__arg_f: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt__binop_2d__arg_f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_bdacecb911eabd8a_arg6; sourceId := "capi_bdacecb911eabd8a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt__binop_2d__arg_f, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_bdacecb911eabd8a_arg6, sourceId := "capi_bdacecb911eabd8a", context := context, owner := owner, lifetime := lifetime)
         ---
         mt__binop_3d__arg_f:
             @C99Signatures_tensors_mint\Callbacks\mt__binop_3d__arg_f: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt__binop_3d__arg_f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_aef5b76c733dfe31_arg6; sourceId := "capi_aef5b76c733dfe31"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt__binop_3d__arg_f, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_aef5b76c733dfe31_arg6, sourceId := "capi_aef5b76c733dfe31", context := context, owner := owner, lifetime := lifetime)
         ---
         mt__binop__arg_f:
             @C99Signatures_tensors_mint\Callbacks\mt__binop__arg_f: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt__binop__arg_f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_cb93ecea140406f9_arg2; sourceId := "capi_cb93ecea140406f9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt__binop__arg_f, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_cb93ecea140406f9_arg2, sourceId := "capi_cb93ecea140406f9", context := context, owner := owner, lifetime := lifetime)
         ---
         mt__unop__arg_f:
             @C99Signatures_tensors_mint\Callbacks\mt__unop__arg_f: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt__unop__arg_f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_a0b9c971ff5cdff4_arg1; sourceId := "capi_a0b9c971ff5cdff4"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt__unop__arg_f, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_a0b9c971ff5cdff4_arg1, sourceId := "capi_a0b9c971ff5cdff4", context := context, owner := owner, lifetime := lifetime)
         ---
         mt_model_run__arg_callbak:
             @C99Signatures_tensors_mint\Callbacks\mt_model_run__arg_callbak: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt_model_run__arg_callbak; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_40288704a13c54d4_arg1; sourceId := "capi_40288704a13c54d4"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt_model_run__arg_callbak, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_40288704a13c54d4_arg1, sourceId := "capi_40288704a13c54d4", context := context, owner := owner, lifetime := lifetime)
         ---
         mt_parallel_for__arg_func:
             @C99Signatures_tensors_mint\Callbacks\mt_parallel_for__arg_func: target
@@ -86,7 +86,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt_parallel_for__arg_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_954dffe83b8a2c71_arg3; sourceId := "capi_954dffe83b8a2c71"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt_parallel_for__arg_func, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_954dffe83b8a2c71_arg3, sourceId := "capi_954dffe83b8a2c71", context := context, owner := owner, lifetime := lifetime)
         ---
         mt_reduce_func:
             @C99Signatures_tensors_mint\Callbacks\mt_reduce_func: target
@@ -97,7 +97,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_tensors_mint\Callbacks\mt_reduce_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_0d1145bed448441e; sourceId := "capi_0d1145bed448441e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_tensors_mint\Callbacks\mt_reduce_func, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_0d1145bed448441e, sourceId := "capi_0d1145bed448441e", context := context, owner := owner, lifetime := lifetime)
     ---
     Frames:
         func:
@@ -109,7 +109,7 @@ C99CallbackAdapters_tensors_mint:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_tensors_mint\capi_2bf45bb6301aa877; sourceId := "capi_2bf45bb6301aa877"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureFrameCallbackBuild\make(target := target, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_tensors_mint\capi_2bf45bb6301aa877, sourceId := "capi_2bf45bb6301aa877", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_tensors_mint:
     Callbacks:

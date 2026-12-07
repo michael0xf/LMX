@@ -110,7 +110,7 @@
     {
       "id": "expression_slices__004_conditional_receiver",
       "source": "spec/examples/expression_slices/004_conditional_receiver.lm3",
-      "sha256": "aca2b5323bdc07bc1f8f089d75751245281b5bcef2604c04aef8cb6d72f31d21",
+      "sha256": "79c7804806985aecb3b26d6dce93bbc86624c4c117058f55751ae7af7f595b9e",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 4,
       "line": 71,

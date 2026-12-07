@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_21b85d747195a51c"></a>
 ## `ic_add_completion`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `completion` | `const char *` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
@@ -25,10 +27,10 @@ bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_add_completion`](../ui.lm2#L10415):**
 
 ```lm2
-ui\terminal\isocline\ic_add_completion(cenv := input_cenv; completion := input_completion)
+ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -41,12 +43,12 @@ ui\terminal\isocline\ic_add_completion(cenv := input_cenv; completion := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `completion` | `const char *` | Параметр исходного C-объявления. |
-| `display` | `const char *` | Параметр исходного C-объявления. |
-| `help` | `const char *` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `display` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `help` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help )
@@ -59,10 +61,10 @@ bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_add_completion_ex`](../ui.lm2#L10350):**
 
 ```lm2
-ui\terminal\isocline\ic_add_completion_ex(cenv := input_cenv; completion := input_completion; display := input_display; help := input_help)
+ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,14 +77,14 @@ ui\terminal\isocline\ic_add_completion_ex(cenv := input_cenv; completion := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `completion` | `const char *` | Параметр исходного C-объявления. |
-| `display` | `const char *` | Параметр исходного C-объявления. |
-| `help` | `const char *` | Параметр исходного C-объявления. |
-| `delete_before` | `long` | Параметр исходного C-объявления. |
-| `delete_after` | `long` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `display` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `help` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `delete_before` | `c.long` | — |
+| `delete_after` | `c.long` | — |
 
 ```c
 bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help , long delete_before , long delete_after )
@@ -95,10 +97,10 @@ bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completi
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_add_completion_prim`](../ui.lm2#L10291):**
 
 ```lm2
-ui\terminal\isocline\ic_add_completion_prim(cenv := input_cenv; completion := input_completion; display := input_display; help := input_help; delete_before := input_delete_before; delete_after := input_delete_after)
+ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,11 +113,11 @@ ui\terminal\isocline\ic_add_completion_prim(cenv := input_cenv; completion := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `completions` | `const char * *` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `completions` | `c.lmx_text_hash_extra_isocline_readonly_char_e2e066f413` | — |
 
 ```c
 bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , const char * * completions )
@@ -131,10 +133,10 @@ bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , con
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_add_completions`](../ui.lm2#L10308):**
 
 ```lm2
-ui\terminal\isocline\ic_add_completions(cenv := input_cenv; prefix := input_prefix; completions := input_completions)
+ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,7 +159,7 @@ bool ic_async_stop ( void )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_async_stop`](../ui.lm2#L10470):**
 
 ```lm2
 ui\terminal\isocline\ic_async_stop()
@@ -173,10 +175,10 @@ ui\terminal\isocline\ic_async_stop()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_digit ( const char * s , long len )
@@ -186,10 +188,10 @@ bool ic_char_is_digit ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_digit`](../ui.lm2#L10084):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_digit(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_digit(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +204,10 @@ ui\terminal\isocline\ic_char_is_digit(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_filename_letter ( const char * s , long len )
@@ -217,10 +219,10 @@ bool ic_char_is_filename_letter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_filename_letter`](../ui.lm2#L10091):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_filename_letter(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,10 +235,10 @@ ui\terminal\isocline\ic_char_is_filename_letter(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_hexdigit ( const char * s , long len )
@@ -246,10 +248,10 @@ bool ic_char_is_hexdigit ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_hexdigit`](../ui.lm2#L10098):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_hexdigit(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,10 +264,10 @@ ui\terminal\isocline\ic_char_is_hexdigit(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_idletter ( const char * s , long len )
@@ -275,10 +277,10 @@ bool ic_char_is_idletter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_idletter`](../ui.lm2#L10105):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_idletter(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +293,10 @@ ui\terminal\isocline\ic_char_is_idletter(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_letter ( const char * s , long len )
@@ -304,10 +306,10 @@ bool ic_char_is_letter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_letter`](../ui.lm2#L10112):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_letter(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_letter(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +322,10 @@ ui\terminal\isocline\ic_char_is_letter(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_nonseparator ( const char * s , long len )
@@ -333,10 +335,10 @@ bool ic_char_is_nonseparator ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_nonseparator`](../ui.lm2#L10119):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_nonseparator(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,10 +351,10 @@ ui\terminal\isocline\ic_char_is_nonseparator(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_nonwhite ( const char * s , long len )
@@ -362,10 +364,10 @@ bool ic_char_is_nonwhite ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_nonwhite`](../ui.lm2#L10126):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_nonwhite(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -378,10 +380,10 @@ ui\terminal\isocline\ic_char_is_nonwhite(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_separator ( const char * s , long len )
@@ -393,10 +395,10 @@ bool ic_char_is_separator ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_separator`](../ui.lm2#L10134):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_separator(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_separator(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -409,10 +411,10 @@ ui\terminal\isocline\ic_char_is_separator(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `len` | `c.long` | — |
 
 ```c
 bool ic_char_is_white ( const char * s , long len )
@@ -422,10 +424,10 @@ bool ic_char_is_white ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_char_is_white`](../ui.lm2#L10141):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_white(s := input_s; len := input_len)
+ui\terminal\isocline\ic_char_is_white(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,13 +440,13 @@ ui\terminal\isocline\ic_char_is_white(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `dir_separator` | `char` | Параметр исходного C-объявления. |
-| `roots` | `const char *` | Параметр исходного C-объявления. |
-| `extensions` | `const char *` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `dir_separator` | `char` | — |
+| `roots` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `extensions` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , char dir_separator , const char * roots , const char * extensions )
@@ -454,10 +456,10 @@ void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_complete_filename`](../ui.lm2#L10401):**
 
 ```lm2
-ui\terminal\isocline\ic_complete_filename(cenv := input_cenv; prefix := input_prefix; dir_separator := input_dir_separator; roots := input_roots; extensions := input_extensions)
+ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -470,12 +472,12 @@ ui\terminal\isocline\ic_complete_filename(cenv := input_cenv; prefix := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `fun` | `ic_completer_fun_t *` | Параметр исходного C-объявления. |
-| `is_word_char` | `ic_is_char_class_fun_t *` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fun` | `@c.ic_completer_fun_t` | — |
+| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
 
 ```c
 void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
@@ -487,10 +489,10 @@ void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_c
 
 см.: ic_complete_quoted_word() для настройки границы слова, кавычек и т. д.
 
-**Форма вызова:**
+**Форма вызова [`ic_complete_qword`](../ui.lm2#L10368):**
 
 ```lm2
-ui\terminal\isocline\ic_complete_qword(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char)
+ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,14 +505,14 @@ ui\terminal\isocline\ic_complete_qword(cenv := input_cenv; prefix := input_prefi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `fun` | `ic_completer_fun_t` | Параметр исходного C-объявления. |
-| `is_word_char` | `ic_is_char_class_fun_t *` | Параметр исходного C-объявления. |
-| `escape_char` | `char` | Параметр исходного C-объявления. |
-| `quote_chars` | `const char *` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fun` | `c.ic_completer_fun_t` | — |
+| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
+| `escape_char` | `char` | — |
+| `quote_chars` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t fun , ic_is_char_class_fun_t * is_word_char , char escape_char , const char * quote_chars )
@@ -522,10 +524,10 @@ void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , i
 
 см.: ic_complete_word(), который использует значения по умолчанию для `non_word_chars`, `quote_chars`  и `\` для escape-символов.
 
-**Форма вызова:**
+**Форма вызова [`ic_complete_qword_ex`](../ui.lm2#L10331):**
 
 ```lm2
-ui\terminal\isocline\ic_complete_qword_ex(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char; escape_char := input_escape_char; quote_chars := input_quote_chars)
+ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -538,12 +540,12 @@ ui\terminal\isocline\ic_complete_qword_ex(cenv := input_cenv; prefix := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `fun` | `ic_completer_fun_t *` | Параметр исходного C-объявления. |
-| `is_word_char` | `ic_is_char_class_fun_t *` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fun` | `@c.ic_completer_fun_t` | — |
+| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
 
 ```c
 void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
@@ -555,10 +557,10 @@ void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_co
 
 см.: ic_complete_qword() для завершения цитируемых и экранированных token.
 
-**Форма вызова:**
+**Форма вызова [`ic_complete_word`](../ui.lm2#L10380):**
 
 ```lm2
-ui\terminal\isocline\ic_complete_word(cenv := input_cenv; prefix := input_prefix; fun := input_fun; is_word_char := input_is_word_char)
+ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -571,9 +573,9 @@ ui\terminal\isocline\ic_complete_word(cenv := input_cenv; prefix := input_prefix
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `const ic_completion_env_t *` | Параметр исходного C-объявления. |
+| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
 
 ```c
 void * ic_completion_arg ( const ic_completion_env_t * cenv )
@@ -583,10 +585,10 @@ void * ic_completion_arg ( const ic_completion_env_t * cenv )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`ic_completion_arg`](../ui.lm2#L10012):**
 
 ```lm2
-ui\terminal\isocline\ic_completion_arg(cenv := input_cenv)
+ui\terminal\isocline\ic_completion_arg(input_cenv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -599,10 +601,10 @@ ui\terminal\isocline\ic_completion_arg(cenv := input_cenv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `ic_completion_env_t *` | Параметр исходного C-объявления. |
-| `cursor` | `long *` | Параметр исходного C-объявления. |
+| `cenv` | `@c.ic_completion_env_t` | — |
+| `cursor` | `@c.long` | — |
 
 ```c
 const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
@@ -610,7 +612,7 @@ const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
 
 **Native result:** `const char *`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `ic_completion_input`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [isocline.h:415](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L415)
 
@@ -622,9 +624,9 @@ const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_auto_tab ( bool enable )
@@ -634,10 +636,10 @@ bool ic_enable_auto_tab ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_auto_tab`](../ui.lm2#L9750):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_auto_tab(enable := input_enable)
+ui\terminal\isocline\ic_enable_auto_tab(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,9 +652,9 @@ ui\terminal\isocline\ic_enable_auto_tab(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_beep ( bool enable )
@@ -662,10 +664,10 @@ bool ic_enable_beep ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_beep`](../ui.lm2#L9757):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_beep(enable := input_enable)
+ui\terminal\isocline\ic_enable_beep(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,9 +680,9 @@ ui\terminal\isocline\ic_enable_beep(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_brace_insertion ( bool enable )
@@ -690,10 +692,10 @@ bool ic_enable_brace_insertion ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_brace_insertion`](../ui.lm2#L9763):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_brace_insertion(enable := input_enable)
+ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -706,9 +708,9 @@ ui\terminal\isocline\ic_enable_brace_insertion(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_brace_matching ( bool enable )
@@ -718,10 +720,10 @@ bool ic_enable_brace_matching ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_brace_matching`](../ui.lm2#L9769):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_brace_matching(enable := input_enable)
+ui\terminal\isocline\ic_enable_brace_matching(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -734,9 +736,9 @@ ui\terminal\isocline\ic_enable_brace_matching(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_color ( bool enable )
@@ -746,10 +748,10 @@ bool ic_enable_color ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_color`](../ui.lm2#L9775):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_color(enable := input_enable)
+ui\terminal\isocline\ic_enable_color(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,9 +764,9 @@ ui\terminal\isocline\ic_enable_color(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_completion_preview ( bool enable )
@@ -774,10 +776,10 @@ bool ic_enable_completion_preview ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_completion_preview`](../ui.lm2#L9781):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_completion_preview(enable := input_enable)
+ui\terminal\isocline\ic_enable_completion_preview(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,9 +792,9 @@ ui\terminal\isocline\ic_enable_completion_preview(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_highlight ( bool enable )
@@ -802,10 +804,10 @@ bool ic_enable_highlight ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_highlight`](../ui.lm2#L9788):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_highlight(enable := input_enable)
+ui\terminal\isocline\ic_enable_highlight(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,9 +820,9 @@ ui\terminal\isocline\ic_enable_highlight(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_hint ( bool enable )
@@ -830,10 +832,10 @@ bool ic_enable_hint ( bool enable )
 
 **Результат:** предыдущую настройку.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_hint`](../ui.lm2#L9795):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_hint(enable := input_enable)
+ui\terminal\isocline\ic_enable_hint(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -846,9 +848,9 @@ ui\terminal\isocline\ic_enable_hint(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_history_duplicates ( bool enable )
@@ -858,10 +860,10 @@ bool ic_enable_history_duplicates ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_history_duplicates`](../ui.lm2#L9801):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_history_duplicates(enable := input_enable)
+ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,9 +876,9 @@ ui\terminal\isocline\ic_enable_history_duplicates(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_inline_help ( bool enable )
@@ -886,10 +888,10 @@ bool ic_enable_inline_help ( bool enable )
 
 **Результат:** предыдущую настройку.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_inline_help`](../ui.lm2#L9809):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_inline_help(enable := input_enable)
+ui\terminal\isocline\ic_enable_inline_help(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -902,9 +904,9 @@ ui\terminal\isocline\ic_enable_inline_help(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_multiline ( bool enable )
@@ -914,10 +916,10 @@ bool ic_enable_multiline ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_multiline`](../ui.lm2#L9815):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_multiline(enable := input_enable)
+ui\terminal\isocline\ic_enable_multiline(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -930,9 +932,9 @@ ui\terminal\isocline\ic_enable_multiline(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 bool ic_enable_multiline_indent ( bool enable )
@@ -942,10 +944,10 @@ bool ic_enable_multiline_indent ( bool enable )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_enable_multiline_indent`](../ui.lm2#L9822):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_multiline_indent(enable := input_enable)
+ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -958,9 +960,9 @@ ui\terminal\isocline\ic_enable_multiline_indent(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `void *` | Параметр исходного C-объявления. |
+| `p` | `@` | — |
 
 ```c
 void ic_free ( void * p )
@@ -970,10 +972,10 @@ void ic_free ( void * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_free`](../ui.lm2#L10551):**
 
 ```lm2
-ui\terminal\isocline\ic_free(p := input_p)
+ui\terminal\isocline\ic_free(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -996,7 +998,7 @@ const char * ic_get_continuation_prompt_marker ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ic_get_continuation_prompt_marker`](../ui.lm2#L10479):**
 
 ```lm2
 ui\terminal\isocline\ic_get_continuation_prompt_marker()
@@ -1022,7 +1024,7 @@ const char * ic_get_prompt_marker ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ic_get_prompt_marker`](../ui.lm2#L10485):**
 
 ```lm2
 ui\terminal\isocline\ic_get_prompt_marker()
@@ -1038,9 +1040,9 @@ ui\terminal\isocline\ic_get_prompt_marker()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `const ic_completion_env_t *` | Параметр исходного C-объявления. |
+| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
 
 ```c
 bool ic_has_completions ( const ic_completion_env_t * cenv )
@@ -1050,10 +1052,10 @@ bool ic_has_completions ( const ic_completion_env_t * cenv )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_has_completions`](../ui.lm2#L9996):**
 
 ```lm2
-ui\terminal\isocline\ic_has_completions(cenv := input_cenv)
+ui\terminal\isocline\ic_has_completions(input_cenv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,12 +1068,12 @@ ui\terminal\isocline\ic_has_completions(cenv := input_cenv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `henv` | `ic_highlight_env_t *` | Параметр исходного C-объявления. |
-| `pos` | `long` | Параметр исходного C-объявления. |
-| `count` | `long` | Параметр исходного C-объявления. |
-| `style` | `const char *` | Параметр исходного C-объявления. |
+| `henv` | `@c.ic_highlight_env_t` | — |
+| `pos` | `c.long` | — |
+| `count` | `c.long` | — |
+| `style` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const char * style )
@@ -1081,10 +1083,10 @@ void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const ch
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_highlight`](../ui.lm2#L10447):**
 
 ```lm2
-ui\terminal\isocline\ic_highlight(henv := input_henv; pos := input_pos; count := input_count; style := input_style)
+ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1097,11 +1099,11 @@ ui\terminal\isocline\ic_highlight(henv := input_henv; pos := input_pos; count :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `henv` | `ic_highlight_env_t *` | Параметр исходного C-объявления. |
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `formatted` | `const char *` | Параметр исходного C-объявления. |
+| `henv` | `@c.ic_highlight_env_t` | — |
+| `input` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `formatted` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , const char * formatted )
@@ -1111,10 +1113,10 @@ void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_highlight_formatted`](../ui.lm2#L10431):**
 
 ```lm2
-ui\terminal\isocline\ic_highlight_formatted(henv := input_henv; input := input_input; formatted := input_formatted)
+ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,9 +1129,9 @@ ui\terminal\isocline\ic_highlight_formatted(henv := input_henv; input := input_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `entry` | `const char *` | Параметр исходного C-объявления. |
+| `entry` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_history_add ( const char * entry )
@@ -1139,10 +1141,10 @@ void ic_history_add ( const char * entry )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_history_add`](../ui.lm2#L9874):**
 
 ```lm2
-ui\terminal\isocline\ic_history_add(entry := input_entry)
+ui\terminal\isocline\ic_history_add(input_entry)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1165,7 +1167,7 @@ void ic_history_clear ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_history_clear`](../ui.lm2#L10503):**
 
 ```lm2
 ui\terminal\isocline\ic_history_clear()
@@ -1191,7 +1193,7 @@ void ic_history_remove_last ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_history_remove_last`](../ui.lm2#L10510):**
 
 ```lm2
 ui\terminal\isocline\ic_history_remove_last()
@@ -1207,11 +1209,11 @@ ui\terminal\isocline\ic_history_remove_last()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_malloc` | `ic_malloc_fun_t *` | Параметр исходного C-объявления. |
-| `_realloc` | `ic_realloc_fun_t *` | Параметр исходного C-объявления. |
-| `_free` | `ic_free_fun_t *` | Параметр исходного C-объявления. |
+| `_malloc` | `@c.ic_malloc_fun_t` | — |
+| `_realloc` | `@c.ic_realloc_fun_t` | — |
+| `_free` | `@c.ic_free_fun_t` | — |
 
 ```c
 void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _realloc , ic_free_fun_t * _free )
@@ -1221,7 +1223,7 @@ void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _real
 
 **Native result:** `void`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `ic_init_custom_alloc`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [isocline.h:608](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L608) · [isocline.h:610](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L610)
 
@@ -1231,11 +1233,11 @@ void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _real
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `pos` | `long` | Параметр исходного C-объявления. |
-| `is_token_char` | `ic_is_char_class_fun_t *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `pos` | `c.long` | — |
+| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
 
 ```c
 long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char )
@@ -1247,10 +1249,10 @@ long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`ic_is_token`](../ui.lm2#L10177):**
 
 ```lm2
-ui\terminal\isocline\ic_is_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char)
+ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1263,10 +1265,10 @@ ui\terminal\isocline\ic_is_token(s := input_s; pos := input_pos; is_token_char :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 bool ic_istarts_with ( const char * s , const char * prefix )
@@ -1276,10 +1278,10 @@ bool ic_istarts_with ( const char * s , const char * prefix )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_istarts_with`](../ui.lm2#L9921):**
 
 ```lm2
-ui\terminal\isocline\ic_istarts_with(s := input_s; prefix := input_prefix)
+ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,9 +1294,9 @@ ui\terminal\isocline\ic_istarts_with(s := input_s; prefix := input_prefix)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sz` | `size_t` | Параметр исходного C-объявления. |
+| `sz` | `size_t` | — |
 
 ```c
 void * ic_malloc ( size_t sz )
@@ -1304,10 +1306,10 @@ void * ic_malloc ( size_t sz )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`ic_malloc`](../ui.lm2#L10562):**
 
 ```lm2
-ui\terminal\isocline\ic_malloc(sz := input_sz)
+ui\terminal\isocline\ic_malloc(input_sz)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1320,12 +1322,12 @@ ui\terminal\isocline\ic_malloc(sz := input_sz)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `pos` | `long` | Параметр исходного C-объявления. |
-| `is_token_char` | `ic_is_char_class_fun_t *` | Параметр исходного C-объявления. |
-| `tokens` | `const char * *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `pos` | `c.long` | — |
+| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
+| `tokens` | `c.lmx_text_hash_extra_isocline_readonly_char_e2e066f413` | — |
 
 ```c
 long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * * tokens )
@@ -1340,10 +1342,10 @@ long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * i
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`ic_match_any_token`](../ui.lm2#L10215):**
 
 ```lm2
-ui\terminal\isocline\ic_match_any_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char; tokens := input_tokens)
+ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1356,12 +1358,12 @@ ui\terminal\isocline\ic_match_any_token(s := input_s; pos := input_pos; is_token
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `pos` | `long` | Параметр исходного C-объявления. |
-| `is_token_char` | `ic_is_char_class_fun_t *` | Параметр исходного C-объявления. |
-| `token` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `pos` | `c.long` | — |
+| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
+| `token` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * token )
@@ -1375,10 +1377,10 @@ long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_to
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`ic_match_token`](../ui.lm2#L10196):**
 
 ```lm2
-ui\terminal\isocline\ic_match_token(s := input_s; pos := input_pos; is_token_char := input_is_token_char; token := input_token)
+ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1391,10 +1393,10 @@ ui\terminal\isocline\ic_match_token(s := input_s; pos := input_pos; is_token_cha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `pos` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `pos` | `c.long` | — |
 
 ```c
 long ic_next_char ( const char * s , long pos )
@@ -1404,10 +1406,10 @@ long ic_next_char ( const char * s , long pos )
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`ic_next_char`](../ui.lm2#L10154):**
 
 ```lm2
-ui\terminal\isocline\ic_next_char(s := input_s; pos := input_pos)
+ui\terminal\isocline\ic_next_char(input_s input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1420,10 +1422,10 @@ ui\terminal\isocline\ic_next_char(s := input_s; pos := input_pos)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `pos` | `long` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `pos` | `c.long` | — |
 
 ```c
 long ic_prev_char ( const char * s , long pos )
@@ -1433,10 +1435,10 @@ long ic_prev_char ( const char * s , long pos )
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`ic_prev_char`](../ui.lm2#L10162):**
 
 ```lm2
-ui\terminal\isocline\ic_prev_char(s := input_s; pos := input_pos)
+ui\terminal\isocline\ic_prev_char(input_s input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1449,9 +1451,9 @@ ui\terminal\isocline\ic_prev_char(s := input_s; pos := input_pos)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_print ( const char * s )
@@ -1459,10 +1461,10 @@ void ic_print ( const char * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_print`](../ui.lm2#L9946):**
 
 ```lm2
-ui\terminal\isocline\ic_print(s := input_s)
+ui\terminal\isocline\ic_print(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1477,12 +1479,12 @@ ui\terminal\isocline\ic_print(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 void ic_printf ( const char * fmt , ... )
@@ -1494,7 +1496,7 @@ void ic_printf ( const char * fmt , ... )
 
 см.: ic_print()
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `ic_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L98) · [isocline.h:100](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L100)
 
@@ -1504,9 +1506,9 @@ void ic_printf ( const char * fmt , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_println ( const char * s )
@@ -1518,10 +1520,10 @@ void ic_println ( const char * s )
 
 см.: ic_print()
 
-**Форма вызова:**
+**Форма вызова [`ic_println`](../ui.lm2#L9952):**
 
 ```lm2
-ui\terminal\isocline\ic_println(s := input_s)
+ui\terminal\isocline\ic_println(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1534,9 +1536,9 @@ ui\terminal\isocline\ic_println(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prompt_text` | `const char *` | Текст подсказки может быть NULL по умолчанию (""). Отображаемое приглашение принимает вид `prompt_text`, за которым следует `prompt_marker` ("> ").. |
+| `prompt_text` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | Текст подсказки может быть NULL по умолчанию (""). Отображаемое приглашение принимает вид `prompt_text`, за которым следует `prompt_marker` ("> ").. |
 
 ```c
 char * ic_readline ( const char * prompt_text )
@@ -1552,10 +1554,10 @@ char * ic_readline ( const char * prompt_text )
 
 см.: ic_set_prompt_marker(), ic_style_def()
 
-**Форма вызова:**
+**Форма вызова [`ic_readline`](../ui.lm2#L9909):**
 
 ```lm2
-ui\terminal\isocline\ic_readline(prompt_text := input_prompt_text)
+ui\terminal\isocline\ic_readline(input_prompt_text)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,13 +1570,13 @@ ui\terminal\isocline\ic_readline(prompt_text := input_prompt_text)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prompt_text` | `const char *` | Параметр исходного C-объявления. |
-| `completer` | `ic_completer_fun_t *` | Параметр исходного C-объявления. |
-| `completer_arg` | `void *` | Параметр исходного C-объявления. |
-| `highlighter` | `ic_highlight_fun_t *` | Параметр исходного C-объявления. |
-| `highlighter_arg` | `void *` | Параметр исходного C-объявления. |
+| `prompt_text` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `completer` | `@c.ic_completer_fun_t` | — |
+| `completer_arg` | `@` | — |
+| `highlighter` | `@c.ic_highlight_fun_t` | — |
+| `highlighter_arg` | `@` | — |
 
 ```c
 char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * completer , void * completer_arg , ic_highlight_fun_t * highlighter , void * highlighter_arg )
@@ -1584,10 +1586,10 @@ char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * complete
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`ic_readline_ex`](../ui.lm2#L10254):**
 
 ```lm2
-ui\terminal\isocline\ic_readline_ex(prompt_text := input_prompt_text; completer := input_completer; completer_arg := input_completer_arg; highlighter := input_highlighter; highlighter_arg := input_highlighter_arg)
+ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1600,10 +1602,10 @@ ui\terminal\isocline\ic_readline_ex(prompt_text := input_prompt_text; completer 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `completer` | `ic_completer_fun_t *` | function завершения |
-| `arg` | `void *` | argument передается в `completer.`. Может быть только одна function завершения по умолчанию, ее повторная установка отключает предыдущую. Первоначальный комплектатор использует `ic_complete_filename`. |
+| `completer` | `@c.ic_completer_fun_t` | function завершения |
+| `arg` | `@` | argument передается в `completer.`. Может быть только одна function завершения по умолчанию, ее повторная установка отключает предыдущую. Первоначальный комплектатор использует `ic_complete_filename`. |
 
 ```c
 void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )
@@ -1613,10 +1615,10 @@ void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_set_default_completer`](../ui.lm2#L10267):**
 
 ```lm2
-ui\terminal\isocline\ic_set_default_completer(completer := input_completer; arg := input_arg)
+ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1629,10 +1631,10 @@ ui\terminal\isocline\ic_set_default_completer(completer := input_completer; arg 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `highlighter` | `ic_highlight_fun_t *` | Параметр исходного C-объявления. |
-| `arg` | `void *` | Параметр исходного C-объявления. |
+| `highlighter` | `@c.ic_highlight_fun_t` | — |
+| `arg` | `@` | — |
 
 ```c
 void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg )
@@ -1642,10 +1644,10 @@ void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_set_default_highlighter`](../ui.lm2#L10459):**
 
 ```lm2
-ui\terminal\isocline\ic_set_default_highlighter(highlighter := input_highlighter; arg := input_arg)
+ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1658,9 +1660,9 @@ ui\terminal\isocline\ic_set_default_highlighter(highlighter := input_highlighter
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `delay_ms` | `long` | Параметр исходного C-объявления. |
+| `delay_ms` | `c.long` | — |
 
 ```c
 long ic_set_hint_delay ( long delay_ms )
@@ -1670,10 +1672,10 @@ long ic_set_hint_delay ( long delay_ms )
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`ic_set_hint_delay`](../ui.lm2#L10023):**
 
 ```lm2
-ui\terminal\isocline\ic_set_hint_delay(delay_ms := input_delay_ms)
+ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1686,10 +1688,10 @@ ui\terminal\isocline\ic_set_hint_delay(delay_ms := input_delay_ms)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `const char *` | Параметр исходного C-объявления. |
-| `max_entries` | `long` | Параметр исходного C-объявления. |
+| `fname` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `max_entries` | `c.long` | — |
 
 ```c
 void ic_set_history ( const char * fname , long max_entries )
@@ -1697,10 +1699,10 @@ void ic_set_history ( const char * fname , long max_entries )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_set_history`](../ui.lm2#L10072):**
 
 ```lm2
-ui\terminal\isocline\ic_set_history(fname := input_fname; max_entries := input_max_entries)
+ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1715,9 +1717,9 @@ ui\terminal\isocline\ic_set_history(fname := input_fname; max_entries := input_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `brace_pairs` | `const char *` | Параметр исходного C-объявления. |
+| `brace_pairs` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_set_insertion_braces ( const char * brace_pairs )
@@ -1727,10 +1729,10 @@ void ic_set_insertion_braces ( const char * brace_pairs )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_set_insertion_braces`](../ui.lm2#L9859):**
 
 ```lm2
-ui\terminal\isocline\ic_set_insertion_braces(brace_pairs := input_brace_pairs)
+ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1743,9 +1745,9 @@ ui\terminal\isocline\ic_set_insertion_braces(brace_pairs := input_brace_pairs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `brace_pairs` | `const char *` | Параметр исходного C-объявления. |
+| `brace_pairs` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_set_matching_braces ( const char * brace_pairs )
@@ -1755,10 +1757,10 @@ void ic_set_matching_braces ( const char * brace_pairs )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_set_matching_braces`](../ui.lm2#L9865):**
 
 ```lm2
-ui\terminal\isocline\ic_set_matching_braces(brace_pairs := input_brace_pairs)
+ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1771,10 +1773,10 @@ ui\terminal\isocline\ic_set_matching_braces(brace_pairs := input_brace_pairs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prompt_marker` | `const char *` | Параметр исходного C-объявления. |
-| `continuation_prompt_marker` | `const char *` | Параметр исходного C-объявления. |
+| `prompt_marker` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `continuation_prompt_marker` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_set_prompt_marker ( const char * prompt_marker , const char * continuation_prompt_marker )
@@ -1782,10 +1784,10 @@ void ic_set_prompt_marker ( const char * prompt_marker , const char * continuati
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_set_prompt_marker`](../ui.lm2#L9893):**
 
 ```lm2
-ui\terminal\isocline\ic_set_prompt_marker(prompt_marker := input_prompt_marker; continuation_prompt_marker := input_continuation_prompt_marker)
+ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1800,10 +1802,10 @@ ui\terminal\isocline\ic_set_prompt_marker(prompt_marker := input_prompt_marker; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `initial_delay_ms` | `long` | Параметр исходного C-объявления. |
-| `followup_delay_ms` | `long` | Параметр исходного C-объявления. |
+| `initial_delay_ms` | `c.long` | — |
+| `followup_delay_ms` | `c.long` | — |
 
 ```c
 void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
@@ -1813,10 +1815,10 @@ void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_set_tty_esc_delay`](../ui.lm2#L10035):**
 
 ```lm2
-ui\terminal\isocline\ic_set_tty_esc_delay(initial_delay_ms := input_initial_delay_ms; followup_delay_ms := input_followup_delay_ms)
+ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1829,10 +1831,10 @@ ui\terminal\isocline\ic_set_tty_esc_delay(initial_delay_ms := input_initial_dela
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 bool ic_starts_with ( const char * s , const char * prefix )
@@ -1845,10 +1847,10 @@ bool ic_starts_with ( const char * s , const char * prefix )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_starts_with`](../ui.lm2#L9928):**
 
 ```lm2
-ui\terminal\isocline\ic_starts_with(s := input_s; prefix := input_prefix)
+ui\terminal\isocline\ic_starts_with(input_s input_prefix)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1861,9 +1863,9 @@ ui\terminal\isocline\ic_starts_with(s := input_s; prefix := input_prefix)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `const ic_completion_env_t *` | Параметр исходного C-объявления. |
+| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
 
 ```c
 bool ic_stop_completing ( const ic_completion_env_t * cenv )
@@ -1873,10 +1875,10 @@ bool ic_stop_completing ( const ic_completion_env_t * cenv )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`ic_stop_completing`](../ui.lm2#L10002):**
 
 ```lm2
-ui\terminal\isocline\ic_stop_completing(cenv := input_cenv)
+ui\terminal\isocline\ic_stop_completing(input_cenv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1889,9 +1891,9 @@ ui\terminal\isocline\ic_stop_completing(cenv := input_cenv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 const char * ic_strdup ( const char * s )
@@ -1901,10 +1903,10 @@ const char * ic_strdup ( const char * s )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ic_strdup`](../ui.lm2#L9938):**
 
 ```lm2
-ui\terminal\isocline\ic_strdup(s := input_s)
+ui\terminal\isocline\ic_strdup(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1927,7 +1929,7 @@ void ic_style_close ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_style_close`](../ui.lm2#L10516):**
 
 ```lm2
 ui\terminal\isocline\ic_style_close()
@@ -1943,10 +1945,10 @@ ui\terminal\isocline\ic_style_close()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style_name` | `const char *` | Название стиля. |
-| `fmt` | `const char *` | string `fmt` является содержимым тега и может содержать другие стили. Это очень полезно для оформления вывода программы путем назначения стандартных стилей, таких как `em` или `warning` и т. д. |
+| `style_name` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | Название стиля. |
+| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | string `fmt` является содержимым тега и может содержать другие стили. Это очень полезно для оформления вывода программы путем назначения стандартных стилей, таких как `em` или `warning` и т. д. |
 
 ```c
 void ic_style_def ( const char * style_name , const char * fmt )
@@ -1956,10 +1958,10 @@ void ic_style_def ( const char * style_name , const char * fmt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_style_def`](../ui.lm2#L9976):**
 
 ```lm2
-ui\terminal\isocline\ic_style_def(style_name := input_style_name; fmt := input_fmt)
+ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1972,9 +1974,9 @@ ui\terminal\isocline\ic_style_def(style_name := input_style_name; fmt := input_f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
+| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_style_open ( const char * fmt )
@@ -1984,10 +1986,10 @@ void ic_style_open ( const char * fmt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_style_open`](../ui.lm2#L9883):**
 
 ```lm2
-ui\terminal\isocline\ic_style_open(fmt := input_fmt)
+ui\terminal\isocline\ic_style_open(input_fmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2000,9 +2002,9 @@ ui\terminal\isocline\ic_style_open(fmt := input_fmt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 void ic_term_bold ( bool enable )
@@ -2012,10 +2014,10 @@ void ic_term_bold ( bool enable )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_bold`](../ui.lm2#L9831):**
 
 ```lm2
-ui\terminal\isocline\ic_term_bold(enable := input_enable)
+ui\terminal\isocline\ic_term_bold(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2028,10 +2030,10 @@ ui\terminal\isocline\ic_term_bold(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `foreground` | `bool` | Параметр исходного C-объявления. |
-| `color` | `int` | Параметр исходного C-объявления. |
+| `foreground` | `c.bool` | — |
+| `color` | `int` | — |
 
 ```c
 void ic_term_color_ansi ( bool foreground , int color )
@@ -2041,10 +2043,10 @@ void ic_term_color_ansi ( bool foreground , int color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_color_ansi`](../ui.lm2#L10061):**
 
 ```lm2
-ui\terminal\isocline\ic_term_color_ansi(foreground := input_foreground; color := input_color)
+ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2057,10 +2059,10 @@ ui\terminal\isocline\ic_term_color_ansi(foreground := input_foreground; color :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `foreground` | `bool` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `foreground` | `c.bool` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 void ic_term_color_rgb ( bool foreground , uint32_t color )
@@ -2070,10 +2072,10 @@ void ic_term_color_rgb ( bool foreground , uint32_t color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_color_rgb`](../ui.lm2#L10048):**
 
 ```lm2
-ui\terminal\isocline\ic_term_color_rgb(foreground := input_foreground; color := input_color)
+ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2096,7 +2098,7 @@ void ic_term_done ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_done`](../ui.lm2#L10522):**
 
 ```lm2
 ui\terminal\isocline\ic_term_done()
@@ -2122,7 +2124,7 @@ void ic_term_flush ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_flush`](../ui.lm2#L10528):**
 
 ```lm2
 ui\terminal\isocline\ic_term_flush()
@@ -2154,7 +2156,7 @@ int ic_term_get_color_bits ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_get_color_bits`](../ui.lm2#L10495):**
 
 ```lm2
 ui\terminal\isocline\ic_term_get_color_bits()
@@ -2180,7 +2182,7 @@ void ic_term_init ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_init`](../ui.lm2#L10535):**
 
 ```lm2
 ui\terminal\isocline\ic_term_init()
@@ -2196,9 +2198,9 @@ ui\terminal\isocline\ic_term_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 void ic_term_italic ( bool enable )
@@ -2208,10 +2210,10 @@ void ic_term_italic ( bool enable )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_italic`](../ui.lm2#L9837):**
 
 ```lm2
-ui\terminal\isocline\ic_term_italic(enable := input_enable)
+ui\terminal\isocline\ic_term_italic(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2234,7 +2236,7 @@ void ic_term_reset ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_reset`](../ui.lm2#L10541):**
 
 ```lm2
 ui\terminal\isocline\ic_term_reset()
@@ -2250,9 +2252,9 @@ ui\terminal\isocline\ic_term_reset()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 void ic_term_reverse ( bool enable )
@@ -2262,10 +2264,10 @@ void ic_term_reverse ( bool enable )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_reverse`](../ui.lm2#L9843):**
 
 ```lm2
-ui\terminal\isocline\ic_term_reverse(enable := input_enable)
+ui\terminal\isocline\ic_term_reverse(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2278,9 +2280,9 @@ ui\terminal\isocline\ic_term_reverse(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `const char *` | Параметр исходного C-объявления. |
+| `style` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_term_style ( const char * style )
@@ -2290,10 +2292,10 @@ void ic_term_style ( const char * style )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_style`](../ui.lm2#L9985):**
 
 ```lm2
-ui\terminal\isocline\ic_term_style(style := input_style)
+ui\terminal\isocline\ic_term_style(input_style)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2306,9 +2308,9 @@ ui\terminal\isocline\ic_term_style(style := input_style)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `bool` | Параметр исходного C-объявления. |
+| `enable` | `c.bool` | — |
 
 ```c
 void ic_term_underline ( bool enable )
@@ -2318,10 +2320,10 @@ void ic_term_underline ( bool enable )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_underline`](../ui.lm2#L9849):**
 
 ```lm2
-ui\terminal\isocline\ic_term_underline(enable := input_enable)
+ui\terminal\isocline\ic_term_underline(input_enable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2334,10 +2336,10 @@ ui\terminal\isocline\ic_term_underline(enable := input_enable)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `args` | `va_list` | Параметр исходного C-объявления. |
+| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 void ic_term_vwritef ( const char * fmt , va_list args )
@@ -2347,10 +2349,10 @@ void ic_term_vwritef ( const char * fmt , va_list args )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_vwritef`](../ui.lm2#L10227):**
 
 ```lm2
-ui\terminal\isocline\ic_term_vwritef(fmt := input_fmt; args := input_args)
+ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2363,9 +2365,9 @@ ui\terminal\isocline\ic_term_vwritef(fmt := input_fmt; args := input_args)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_term_write ( const char * s )
@@ -2375,10 +2377,10 @@ void ic_term_write ( const char * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_write`](../ui.lm2#L9958):**
 
 ```lm2
-ui\terminal\isocline\ic_term_write(s := input_s)
+ui\terminal\isocline\ic_term_write(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2391,12 +2393,12 @@ ui\terminal\isocline\ic_term_write(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 void ic_term_writef ( const char * fmt , ... )
@@ -2406,7 +2408,7 @@ void ic_term_writef ( const char * fmt , ... )
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `ic_term_writef`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [isocline.h:538](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L538) · [isocline.h:540](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L540)
 
@@ -2416,9 +2418,9 @@ void ic_term_writef ( const char * fmt , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
 
 ```c
 void ic_term_writeln ( const char * s )
@@ -2428,10 +2430,10 @@ void ic_term_writeln ( const char * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ic_term_writeln`](../ui.lm2#L9964):**
 
 ```lm2
-ui\terminal\isocline\ic_term_writeln(s := input_s)
+ui\terminal\isocline\ic_term_writeln(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2444,10 +2446,10 @@ ui\terminal\isocline\ic_term_writeln(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `args` | `va_list` | Параметр исходного C-объявления. |
+| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `args` | `c.va_list` | — |
 
 ```c
 void ic_vprintf ( const char * fmt , va_list args )
@@ -2459,10 +2461,10 @@ void ic_vprintf ( const char * fmt , va_list args )
 
 см.: ic_print
 
-**Форма вызова:**
+**Форма вызова [`ic_vprintf`](../ui.lm2#L10234):**
 
 ```lm2
-ui\terminal\isocline\ic_vprintf(fmt := input_fmt; args := input_args)
+ui\terminal\isocline\ic_vprintf(input_fmt input_args)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

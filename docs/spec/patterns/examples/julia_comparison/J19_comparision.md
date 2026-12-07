@@ -39,7 +39,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 527 | 907 | 30 |
+| LMX процедурный | 522 | 902 | 30 |
 | LMX функциональный | 321 | 419 | 14 |
 | Julia | <span style="color:#176233"><u>105</u></span> | 127 | 4 |
 
@@ -57,30 +57,30 @@ Example:
         []@: out []
         if: length(rows) = 0
             return: out
-        @: first FxSeqRead\read(rows; 0)
+        @: first FxSeqRead\read(rows 0)
         int: width length(first)
         int: i 0
         while: i < length(rows)
-            @: row FxSeqRead\read(rows; i)
+            @: row FxSeqRead\read(rows i)
             FxSeqInfo\get(row)
             if: length(row) != width
                 throw: FxShape()
             i += 1
-        sys\resize(out; width)
+        sys\resize(out width)
         int: j 0
         while: j < width
             int: total 0
             i := 0
             while: i < length(rows)
-                @: row FxSeqRead\read(rows; i)
-                total += \FxSeqRead\read(row; j) - baseline
+                @: row FxSeqRead\read(rows i)
+                total += \FxSeqRead\read(row j) - baseline
                 i += 1
             out[j] := (total record)
             j += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J19.lm3). 527 непробельных символов; 30 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J19.lm3). 522 непробельных символов; 30 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -99,7 +99,7 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@transpose\throws) copy(@map\throws) copy(@ChannelTotal\value\throws)
-        return: map(transpose(rows); partial(@ChannelTotal\value; (baseline)))
+        return: map(transpose(rows), partial(@ChannelTotal\value, (baseline)))
 ```
 
 [Полный исходник](source/lmx/J19.lm3). 321 непробельных символов; 14 непустых строк. Все объявления и Throws включены.

@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_32335b1553244aae"></a>
 ## `qrcodegen_calcSegmentBufferSize`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `enum qrcodegen_Mode` | Параметр исходного C-объявления. |
-| `numChars` | `size_t` | Параметр исходного C-объявления. |
+| `mode` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mode_6770e514b1` | — |
+| `numChars` | `size_t` | — |
 
 ```c
 size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numChars )
@@ -44,10 +46,10 @@ size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numCh
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L1605):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(mode := input_mode; numChars := input_numChars)
+image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -60,16 +62,16 @@ image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(mode := input_mode; numChar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dataAndTemp` | `uint8_t [ ]` | Параметр исходного C-объявления. |
-| `dataLen` | `size_t` | Параметр исходного C-объявления. |
-| `qrcode` | `uint8_t [ ]` | Параметр исходного C-объявления. |
-| `ecl` | `enum qrcodegen_Ecc` | Параметр исходного C-объявления. |
-| `minVersion` | `int` | Параметр исходного C-объявления. |
-| `maxVersion` | `int` | Параметр исходного C-объявления. |
-| `mask` | `enum qrcodegen_Mask` | Параметр исходного C-объявления. |
-| `boostEcl` | `bool` | Параметр исходного C-объявления. |
+| `dataAndTemp` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `dataLen` | `size_t` | — |
+| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `minVersion` | `int` | — |
+| `maxVersion` | `int` | — |
+| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
+| `boostEcl` | `c.bool` | — |
 
 ```c
 bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
@@ -102,10 +104,10 @@ bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_encodeBinary`](../image.lm2#L1764):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeBinary(dataAndTemp := input_dataAndTemp; dataLen := input_dataLen; qrcode := input_qrcode; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl)
+image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -118,13 +120,13 @@ image\code\qrcodegen\qrcodegen_encodeBinary(dataAndTemp := input_dataAndTemp; da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segs` | `const struct qrcodegen_Segment [ ]` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `ecl` | `enum qrcodegen_Ecc` | Параметр исходного C-объявления. |
-| `tempBuffer` | `uint8_t [ ]` | Параметр исходного C-объявления. |
-| `qrcode` | `uint8_t [ ]` | Параметр исходного C-объявления. |
+| `segs` | `c.lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d66b88` | — |
+| `len` | `size_t` | — |
+| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
@@ -175,10 +177,10 @@ bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_encodeSegments`](../image.lm2#L1705):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeSegments(segs := input_segs; len := input_len; ecl := input_ecl; tempBuffer := input_tempBuffer; qrcode := input_qrcode)
+image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,17 +193,17 @@ image\code\qrcodegen\qrcodegen_encodeSegments(segs := input_segs; len := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segs` | `const struct qrcodegen_Segment [ ]` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `ecl` | `enum qrcodegen_Ecc` | Параметр исходного C-объявления. |
-| `minVersion` | `int` | Параметр исходного C-объявления. |
-| `maxVersion` | `int` | Параметр исходного C-объявления. |
-| `mask` | `enum qrcodegen_Mask` | Параметр исходного C-объявления. |
-| `boostEcl` | `bool` | Параметр исходного C-объявления. |
-| `tempBuffer` | `uint8_t [ ]` | Параметр исходного C-объявления. |
-| `qrcode` | `uint8_t [ ]` | Параметр исходного C-объявления. |
+| `segs` | `c.lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d66b88` | — |
+| `len` | `size_t` | — |
+| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `minVersion` | `int` | — |
+| `maxVersion` | `int` | — |
+| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
+| `boostEcl` | `c.bool` | — |
+| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
@@ -234,10 +236,10 @@ bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1685):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(segs := input_segs; len := input_len; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl; tempBuffer := input_tempBuffer; qrcode := input_qrcode)
+image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -250,16 +252,16 @@ image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(segs := input_segs; len :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `tempBuffer` | `uint8_t [ ]` | Параметр исходного C-объявления. |
-| `qrcode` | `uint8_t [ ]` | Параметр исходного C-объявления. |
-| `ecl` | `enum qrcodegen_Ecc` | Параметр исходного C-объявления. |
-| `minVersion` | `int` | Параметр исходного C-объявления. |
-| `maxVersion` | `int` | Параметр исходного C-объявления. |
-| `mask` | `enum qrcodegen_Mask` | Параметр исходного C-объявления. |
-| `boostEcl` | `bool` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `minVersion` | `int` | — |
+| `maxVersion` | `int` | — |
+| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
+| `boostEcl` | `c.bool` | — |
 
 ```c
 bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
@@ -313,10 +315,10 @@ bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_encodeText`](../image.lm2#L1631):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeText(text := input_text; tempBuffer := input_tempBuffer; qrcode := input_qrcode; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl)
+image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,11 +331,11 @@ image\code\qrcodegen\qrcodegen_encodeText(text := input_text; tempBuffer := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qrcode` | `const uint8_t [ ]` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
+| `qrcode` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 bool qrcodegen_getModule ( const uint8_t qrcode [ ] , int x , int y )
@@ -363,10 +365,10 @@ static void printQr(const uint8_t qrcode[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_getModule`](../image.lm2#L1722):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_getModule(qrcode := input_qrcode; x := input_x; y := input_y)
+image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,9 +381,9 @@ image\code\qrcodegen\qrcodegen_getModule(qrcode := input_qrcode; x := input_x; y
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qrcode` | `const uint8_t [ ]` | Параметр исходного C-объявления. |
+| `qrcode` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
 
 ```c
 int qrcodegen_getSize ( const uint8_t qrcode [ ] )
@@ -413,10 +415,10 @@ static void printQr(const uint8_t qrcode[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_getSize`](../image.lm2#L1589):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_getSize(qrcode := input_qrcode)
+image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,9 +431,9 @@ image\code\qrcodegen\qrcodegen_getSize(qrcode := input_qrcode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const char *` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
 
 ```c
 bool qrcodegen_isAlphanumeric ( const char * text )
@@ -443,10 +445,10 @@ bool qrcodegen_isAlphanumeric ( const char * text )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_isAlphanumeric`](../image.lm2#L1569):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_isAlphanumeric(text := input_text)
+image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -459,9 +461,9 @@ image\code\qrcodegen\qrcodegen_isAlphanumeric(text := input_text)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const char *` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
 
 ```c
 bool qrcodegen_isNumeric ( const char * text )
@@ -473,10 +475,10 @@ bool qrcodegen_isNumeric ( const char * text )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_isNumeric`](../image.lm2#L1576):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_isNumeric(text := input_text)
+image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,10 +491,10 @@ image\code\qrcodegen\qrcodegen_isNumeric(text := input_text)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `buf` | `uint8_t [ ]` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeAlphanumeric ( const char * text , uint8_t buf [ ] )
@@ -524,10 +526,10 @@ if (ok)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_makeAlphanumeric`](../image.lm2#L1657):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeAlphanumeric(text := input_text; buf := input_buf)
+image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,11 +542,11 @@ image\code\qrcodegen\qrcodegen_makeAlphanumeric(text := input_text; buf := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const uint8_t [ ]` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `buf` | `uint8_t [ ]` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `len` | `size_t` | — |
+| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeBytes ( const uint8_t data [ ] , size_t len , uint8_t buf [ ] )
@@ -576,10 +578,10 @@ free(segBuf1);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_makeBytes`](../image.lm2#L1738):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeBytes(data := input_data; len := input_len; buf := input_buf)
+image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,10 +594,10 @@ image\code\qrcodegen\qrcodegen_makeBytes(data := input_data; len := input_len; b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `assignVal` | `long` | Параметр исходного C-объявления. |
-| `buf` | `uint8_t [ ]` | Параметр исходного C-объявления. |
+| `assignVal` | `c.long` | — |
+| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
@@ -607,10 +609,10 @@ struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
 
 **Native result:** `struct qrcodegen_Segment`.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_makeEci`](../image.lm2#L1778):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeEci(assignVal := input_assignVal; buf := input_buf)
+image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +625,10 @@ image\code\qrcodegen\qrcodegen_makeEci(assignVal := input_assignVal; buf := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digits` | `const char *` | Параметр исходного C-объявления. |
-| `buf` | `uint8_t [ ]` | Параметр исходного C-объявления. |
+| `digits` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t buf [ ] )
@@ -658,10 +660,10 @@ struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t b
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова:**
+**Форма вызова [`qrcodegen_makeNumeric`](../image.lm2#L1644):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeNumeric(digits := input_digits; buf := input_buf)
+image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

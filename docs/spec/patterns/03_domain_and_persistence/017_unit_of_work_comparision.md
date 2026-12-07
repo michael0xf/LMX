@@ -19,13 +19,13 @@ Work:
     int: id
     int: cents
     mark:
-        node\dirty\set(id; cents)
+        node\dirty\set(id cents)
     writeAll:
         @: rows node\dirty\entries()
         int: i 0
         while: i < length(rows)
             @: row rows[i]
-            node\db\upsert(row\id; row\cents)
+            node\db\upsert(row\id row\cents)
             i += 1
     ---
     flush:
@@ -33,7 +33,7 @@ Work:
         node\dirty\clear()
 ```
 
-dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. node выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` передаёт адрес структуры или метода; именованный actual выбирает существующее место DATA и следует его контракту потребления.
+dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. node выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
 
 [Отдельный листинг](examples/lmx/017_unit_of_work.lm3)
 
@@ -82,7 +82,7 @@ public sealed class UnitOfWork(IDb db) {
 
 ## Разбор LMX
 
-dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. node выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` передаёт адрес структуры или метода; именованный actual выбирает существующее место DATA и следует его контракту потребления.
+dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. node выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
 
 ## Сопоставление
 
@@ -92,7 +92,7 @@ Python использует dict, C# Dictionary, LMX — переданную к
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 226 | 18 |
+| LMX | 224 | 18 |
 | Python | 233 | 11 |
 | C# | 339 | 14 |
 
@@ -108,7 +108,7 @@ Accumulate changes and flush them in one transaction.
 
 **Expected observation.** No writes before flush. A successful transaction writes (7,130),(9,200) and clears dirty; failure rolls back and retains dirty.
 
-**LMX.** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
+**LMX.** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
 
 **Comparison.** Python dict, C# Dictionary and an LMX map serve the same job. All three depend on the same transaction contract.
 
@@ -116,7 +116,7 @@ Accumulate changes and flush them in one transaction.
 
 ### Dependencies and execution boundaries
 
-- **LMX:** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` supplies the address of a structure or method; a named actual selects an existing DATA place and follows its consumption contract.
+- **LMX:** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
 - **Python:** Insertion order is preserved. atomic commits normal completion and rolls back exceptions. Nested transactions and automatic setter tracking are outside scope.
 - **C#:** Insertion order is preserved. atomic commits normal completion and rolls back exceptions. Nested transactions and automatic setter tracking are outside scope.
 

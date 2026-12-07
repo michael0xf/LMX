@@ -4,16 +4,18 @@ Pinned source version: `10.49`. License: BSD-3-Clause WITH PCRE2-exception; reta
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_23c1eb7aa47a22f9"></a>
 ## `pcre2_callout_enumerate_16`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_callout_enumerate_block_16 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_enumerate_block_16_void_4616dcf806` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_callout_enumerate_16 ( const pcre2_code_16 * , int ( * ) ( pcre2_callout_enumerate_block_16 * , void * ) , void * )
@@ -21,10 +23,10 @@ extern int pcre2_callout_enumerate_16 ( const pcre2_code_16 * , int ( * ) ( pcre
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_callout_enumerate_16`](../text.lm2#L3903):**
 
 ```lm2
-text\regex\pcre2\pcre2_callout_enumerate_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,11 +41,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_callout_enumerate_block_32 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_enumerate_block_32_void_c99c2a1693` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_callout_enumerate_32 ( const pcre2_code_32 * , int ( * ) ( pcre2_callout_enumerate_block_32 * , void * ) , void * )
@@ -51,10 +53,10 @@ extern int pcre2_callout_enumerate_32 ( const pcre2_code_32 * , int ( * ) ( pcre
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_callout_enumerate_32`](../text.lm2#L4122):**
 
 ```lm2
-text\regex\pcre2\pcre2_callout_enumerate_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,11 +71,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_callout_enumerate_block_8 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_enumerate_block_8_void_5d3daea6e9` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_callout_enumerate_8 ( const pcre2_code_8 * , int ( * ) ( pcre2_callout_enumerate_block_8 * , void * ) , void * )
@@ -81,10 +83,10 @@ extern int pcre2_callout_enumerate_8 ( const pcre2_code_8 * , int ( * ) ( pcre2_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_callout_enumerate_8`](../text.lm2#L4283):**
 
 ```lm2
-text\regex\pcre2\pcre2_callout_enumerate_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,9 +101,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
 
 ```c
 extern pcre2_code_16 * pcre2_code_copy_16 ( const pcre2_code_16 * )
@@ -109,10 +111,10 @@ extern pcre2_code_16 * pcre2_code_copy_16 ( const pcre2_code_16 * )
 
 **Native result:** `pcre2_code_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_code_copy_16`](../text.lm2#L3639):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_copy_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,9 +129,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
 
 ```c
 extern pcre2_code_32 * pcre2_code_copy_32 ( const pcre2_code_32 * )
@@ -137,10 +139,10 @@ extern pcre2_code_32 * pcre2_code_copy_32 ( const pcre2_code_32 * )
 
 **Native result:** `pcre2_code_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_code_copy_32`](../text.lm2#L3654):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_copy_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,9 +157,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
 
 ```c
 extern pcre2_code_8 * pcre2_code_copy_8 ( const pcre2_code_8 * )
@@ -165,10 +167,10 @@ extern pcre2_code_8 * pcre2_code_copy_8 ( const pcre2_code_8 * )
 
 **Native result:** `pcre2_code_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_code_copy_8`](../text.lm2#L3669):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_copy_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,9 +185,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
 
 ```c
 extern pcre2_code_16 * pcre2_code_copy_with_tables_16 ( const pcre2_code_16 * )
@@ -193,10 +195,10 @@ extern pcre2_code_16 * pcre2_code_copy_with_tables_16 ( const pcre2_code_16 * )
 
 **Native result:** `pcre2_code_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_code_copy_with_tables_16`](../text.lm2#L3644):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_with_tables_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,9 +213,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
 
 ```c
 extern pcre2_code_32 * pcre2_code_copy_with_tables_32 ( const pcre2_code_32 * )
@@ -221,10 +223,10 @@ extern pcre2_code_32 * pcre2_code_copy_with_tables_32 ( const pcre2_code_32 * )
 
 **Native result:** `pcre2_code_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_code_copy_with_tables_32`](../text.lm2#L3659):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_with_tables_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,9 +241,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
 
 ```c
 extern pcre2_code_8 * pcre2_code_copy_with_tables_8 ( const pcre2_code_8 * )
@@ -249,10 +251,10 @@ extern pcre2_code_8 * pcre2_code_copy_with_tables_8 ( const pcre2_code_8 * )
 
 **Native result:** `pcre2_code_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_code_copy_with_tables_8`](../text.lm2#L3674):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_with_tables_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -267,9 +269,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_code_16` | — |
 
 ```c
 extern void pcre2_code_free_16 ( pcre2_code_16 * )
@@ -277,10 +279,10 @@ extern void pcre2_code_free_16 ( pcre2_code_16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_code_free_16`](../text.lm2#L5756):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,9 +297,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_code_32` | — |
 
 ```c
 extern void pcre2_code_free_32 ( pcre2_code_32 * )
@@ -305,10 +307,10 @@ extern void pcre2_code_free_32 ( pcre2_code_32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_code_free_32`](../text.lm2#L5765):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,9 +325,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_code_8` | — |
 
 ```c
 extern void pcre2_code_free_8 ( pcre2_code_8 * )
@@ -333,10 +335,10 @@ extern void pcre2_code_free_8 ( pcre2_code_8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_code_free_8`](../text.lm2#L5774):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_code_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,14 +353,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t` | Parameter of the source C declaration. |
-| `arg4` | `int *` | Parameter of the source C declaration. |
-| `arg5` | `size_t *` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.PCRE2_SPTR16` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@int` | — |
+| `arg5` | `@size_t` | — |
+| `arg6` | `@c.pcre2_compile_context_16` | — |
 
 ```c
 extern pcre2_code_16 * pcre2_compile_16 ( PCRE2_SPTR16 , size_t , uint32_t , int * , size_t * , pcre2_compile_context_16 * )
@@ -366,10 +368,10 @@ extern pcre2_code_16 * pcre2_compile_16 ( PCRE2_SPTR16 , size_t , uint32_t , int
 
 **Native result:** `pcre2_code_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_16`](../text.lm2#L3714):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+text\regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -384,14 +386,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t` | Parameter of the source C declaration. |
-| `arg4` | `int *` | Parameter of the source C declaration. |
-| `arg5` | `size_t *` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.PCRE2_SPTR32` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@int` | — |
+| `arg5` | `@size_t` | — |
+| `arg6` | `@c.pcre2_compile_context_32` | — |
 
 ```c
 extern pcre2_code_32 * pcre2_compile_32 ( PCRE2_SPTR32 , size_t , uint32_t , int * , size_t * , pcre2_compile_context_32 * )
@@ -399,10 +401,10 @@ extern pcre2_code_32 * pcre2_compile_32 ( PCRE2_SPTR32 , size_t , uint32_t , int
 
 **Native result:** `pcre2_code_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_32`](../text.lm2#L3754):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+text\regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -417,14 +419,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t` | Parameter of the source C declaration. |
-| `arg4` | `int *` | Parameter of the source C declaration. |
-| `arg5` | `size_t *` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.PCRE2_SPTR8` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@int` | — |
+| `arg5` | `@size_t` | — |
+| `arg6` | `@c.pcre2_compile_context_8` | — |
 
 ```c
 extern pcre2_code_8 * pcre2_compile_8 ( PCRE2_SPTR8 , size_t , uint32_t , int * , size_t * , pcre2_compile_context_8 * )
@@ -432,10 +434,10 @@ extern pcre2_code_8 * pcre2_compile_8 ( PCRE2_SPTR8 , size_t , uint32_t , int * 
 
 **Native result:** `pcre2_code_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_8`](../text.lm2#L3794):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+text\regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,9 +452,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
 
 ```c
 extern pcre2_compile_context_16 * pcre2_compile_context_copy_16 ( pcre2_compile_context_16 * )
@@ -460,10 +462,10 @@ extern pcre2_compile_context_16 * pcre2_compile_context_copy_16 ( pcre2_compile_
 
 **Native result:** `pcre2_compile_context_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_copy_16`](../text.lm2#L5784):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_copy_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,9 +480,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
 
 ```c
 extern pcre2_compile_context_32 * pcre2_compile_context_copy_32 ( pcre2_compile_context_32 * )
@@ -488,10 +490,10 @@ extern pcre2_compile_context_32 * pcre2_compile_context_copy_32 ( pcre2_compile_
 
 **Native result:** `pcre2_compile_context_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_copy_32`](../text.lm2#L5802):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_copy_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,9 +508,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
 
 ```c
 extern pcre2_compile_context_8 * pcre2_compile_context_copy_8 ( pcre2_compile_context_8 * )
@@ -516,10 +518,10 @@ extern pcre2_compile_context_8 * pcre2_compile_context_copy_8 ( pcre2_compile_co
 
 **Native result:** `pcre2_compile_context_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_copy_8`](../text.lm2#L5820):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_copy_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,9 +536,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern pcre2_compile_context_16 * pcre2_compile_context_create_16 ( pcre2_general_context_16 * )
@@ -544,10 +546,10 @@ extern pcre2_compile_context_16 * pcre2_compile_context_create_16 ( pcre2_genera
 
 **Native result:** `pcre2_compile_context_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_create_16`](../text.lm2#L5910):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_create_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_create_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,9 +564,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern pcre2_compile_context_32 * pcre2_compile_context_create_32 ( pcre2_general_context_32 * )
@@ -572,10 +574,10 @@ extern pcre2_compile_context_32 * pcre2_compile_context_create_32 ( pcre2_genera
 
 **Native result:** `pcre2_compile_context_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_create_32`](../text.lm2#L5969):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_create_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_create_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,9 +592,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern pcre2_compile_context_8 * pcre2_compile_context_create_8 ( pcre2_general_context_8 * )
@@ -600,10 +602,10 @@ extern pcre2_compile_context_8 * pcre2_compile_context_create_8 ( pcre2_general_
 
 **Native result:** `pcre2_compile_context_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_create_8`](../text.lm2#L6028):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_create_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_create_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,9 +620,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
 
 ```c
 extern void pcre2_compile_context_free_16 ( pcre2_compile_context_16 * )
@@ -628,10 +630,10 @@ extern void pcre2_compile_context_free_16 ( pcre2_compile_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_free_16`](../text.lm2#L5792):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,9 +648,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
 
 ```c
 extern void pcre2_compile_context_free_32 ( pcre2_compile_context_32 * )
@@ -656,10 +658,10 @@ extern void pcre2_compile_context_free_32 ( pcre2_compile_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_free_32`](../text.lm2#L5810):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,9 +676,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
 
 ```c
 extern void pcre2_compile_context_free_8 ( pcre2_compile_context_8 * )
@@ -684,10 +686,10 @@ extern void pcre2_compile_context_free_8 ( pcre2_compile_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_compile_context_free_8`](../text.lm2#L5828):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_compile_context_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -702,10 +704,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@` | — |
 
 ```c
 extern int pcre2_config_16 ( uint32_t , void * )
@@ -713,10 +715,10 @@ extern int pcre2_config_16 ( uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_config_16`](../text.lm2#L4409):**
 
 ```lm2
-text\regex\pcre2\pcre2_config_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,10 +733,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@` | — |
 
 ```c
 extern int pcre2_config_32 ( uint32_t , void * )
@@ -742,10 +744,10 @@ extern int pcre2_config_32 ( uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_config_32`](../text.lm2#L4415):**
 
 ```lm2
-text\regex\pcre2\pcre2_config_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,10 +762,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@` | — |
 
 ```c
 extern int pcre2_config_8 ( uint32_t , void * )
@@ -771,10 +773,10 @@ extern int pcre2_config_8 ( uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_config_8`](../text.lm2#L4421):**
 
 ```lm2
-text\regex\pcre2\pcre2_config_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,9 +791,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_16` | — |
 
 ```c
 extern pcre2_convert_context_16 * pcre2_convert_context_copy_16 ( pcre2_convert_context_16 * )
@@ -799,10 +801,10 @@ extern pcre2_convert_context_16 * pcre2_convert_context_copy_16 ( pcre2_convert_
 
 **Native result:** `pcre2_convert_context_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_copy_16`](../text.lm2#L5838):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_copy_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,9 +819,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_32` | — |
 
 ```c
 extern pcre2_convert_context_32 * pcre2_convert_context_copy_32 ( pcre2_convert_context_32 * )
@@ -827,10 +829,10 @@ extern pcre2_convert_context_32 * pcre2_convert_context_copy_32 ( pcre2_convert_
 
 **Native result:** `pcre2_convert_context_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_copy_32`](../text.lm2#L5856):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_copy_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,9 +847,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_8` | — |
 
 ```c
 extern pcre2_convert_context_8 * pcre2_convert_context_copy_8 ( pcre2_convert_context_8 * )
@@ -855,10 +857,10 @@ extern pcre2_convert_context_8 * pcre2_convert_context_copy_8 ( pcre2_convert_co
 
 **Native result:** `pcre2_convert_context_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_copy_8`](../text.lm2#L5874):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_copy_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -873,9 +875,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern pcre2_convert_context_16 * pcre2_convert_context_create_16 ( pcre2_general_context_16 * )
@@ -883,10 +885,10 @@ extern pcre2_convert_context_16 * pcre2_convert_context_create_16 ( pcre2_genera
 
 **Native result:** `pcre2_convert_context_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_create_16`](../text.lm2#L5919):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_create_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_create_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,9 +903,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern pcre2_convert_context_32 * pcre2_convert_context_create_32 ( pcre2_general_context_32 * )
@@ -911,10 +913,10 @@ extern pcre2_convert_context_32 * pcre2_convert_context_create_32 ( pcre2_genera
 
 **Native result:** `pcre2_convert_context_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_create_32`](../text.lm2#L5978):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_create_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_create_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,9 +931,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern pcre2_convert_context_8 * pcre2_convert_context_create_8 ( pcre2_general_context_8 * )
@@ -939,10 +941,10 @@ extern pcre2_convert_context_8 * pcre2_convert_context_create_8 ( pcre2_general_
 
 **Native result:** `pcre2_convert_context_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_create_8`](../text.lm2#L6037):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_create_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_create_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,9 +959,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_16` | — |
 
 ```c
 extern void pcre2_convert_context_free_16 ( pcre2_convert_context_16 * )
@@ -967,10 +969,10 @@ extern void pcre2_convert_context_free_16 ( pcre2_convert_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_free_16`](../text.lm2#L5846):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,9 +987,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_32` | — |
 
 ```c
 extern void pcre2_convert_context_free_32 ( pcre2_convert_context_32 * )
@@ -995,10 +997,10 @@ extern void pcre2_convert_context_free_32 ( pcre2_convert_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_free_32`](../text.lm2#L5864):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1013,9 +1015,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_8` | — |
 
 ```c
 extern void pcre2_convert_context_free_8 ( pcre2_convert_context_8 * )
@@ -1023,10 +1025,10 @@ extern void pcre2_convert_context_free_8 ( pcre2_convert_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_convert_context_free_8`](../text.lm2#L5882):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1041,9 +1043,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PCRE2_UCHAR16` | — |
 
 ```c
 extern void pcre2_converted_pattern_free_16 ( PCRE2_UCHAR16 * )
@@ -1051,10 +1053,10 @@ extern void pcre2_converted_pattern_free_16 ( PCRE2_UCHAR16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_converted_pattern_free_16`](../text.lm2#L5714):**
 
 ```lm2
-text\regex\pcre2\pcre2_converted_pattern_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,9 +1071,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PCRE2_UCHAR32` | — |
 
 ```c
 extern void pcre2_converted_pattern_free_32 ( PCRE2_UCHAR32 * )
@@ -1079,10 +1081,10 @@ extern void pcre2_converted_pattern_free_32 ( PCRE2_UCHAR32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_converted_pattern_free_32`](../text.lm2#L5728):**
 
 ```lm2
-text\regex\pcre2\pcre2_converted_pattern_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,9 +1099,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PCRE2_UCHAR8` | — |
 
 ```c
 extern void pcre2_converted_pattern_free_8 ( PCRE2_UCHAR8 * )
@@ -1107,10 +1109,10 @@ extern void pcre2_converted_pattern_free_8 ( PCRE2_UCHAR8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_converted_pattern_free_8`](../text.lm2#L5742):**
 
 ```lm2
-text\regex\pcre2\pcre2_converted_pattern_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,17 +1127,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg8` | `int *` | Parameter of the source C declaration. |
-| `arg9` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_16` | — |
+| `arg7` | `@c.pcre2_match_context_16` | — |
+| `arg8` | `@int` | — |
+| `arg9` | `size_t` | — |
 
 ```c
 extern int pcre2_dfa_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size_t , uint32_t , pcre2_match_data_16 * , pcre2_match_context_16 * , int * , size_t )
@@ -1143,10 +1145,10 @@ extern int pcre2_dfa_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_dfa_match_16`](../text.lm2#L3840):**
 
 ```lm2
-text\regex\pcre2\pcre2_dfa_match_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9)
+text\regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1161,17 +1163,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg8` | `int *` | Parameter of the source C declaration. |
-| `arg9` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_32` | — |
+| `arg7` | `@c.pcre2_match_context_32` | — |
+| `arg8` | `@int` | — |
+| `arg9` | `size_t` | — |
 
 ```c
 extern int pcre2_dfa_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size_t , uint32_t , pcre2_match_data_32 * , pcre2_match_context_32 * , int * , size_t )
@@ -1179,10 +1181,10 @@ extern int pcre2_dfa_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_dfa_match_32`](../text.lm2#L4108):**
 
 ```lm2
-text\regex\pcre2\pcre2_dfa_match_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9)
+text\regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,17 +1199,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg8` | `int *` | Parameter of the source C declaration. |
-| `arg9` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_8` | — |
+| `arg7` | `@c.pcre2_match_context_8` | — |
+| `arg8` | `@int` | — |
+| `arg9` | `size_t` | — |
 
 ```c
 extern int pcre2_dfa_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t , uint32_t , pcre2_match_data_8 * , pcre2_match_context_8 * , int * , size_t )
@@ -1215,10 +1217,10 @@ extern int pcre2_dfa_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , siz
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_dfa_match_8`](../text.lm2#L4208):**
 
 ```lm2
-text\regex\pcre2\pcre2_dfa_match_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9)
+text\regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1233,9 +1235,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern pcre2_general_context_16 * pcre2_general_context_copy_16 ( pcre2_general_context_16 * )
@@ -1243,10 +1245,10 @@ extern pcre2_general_context_16 * pcre2_general_context_copy_16 ( pcre2_general_
 
 **Native result:** `pcre2_general_context_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_copy_16`](../text.lm2#L5892):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_copy_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_general_context_copy_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1261,9 +1263,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern pcre2_general_context_32 * pcre2_general_context_copy_32 ( pcre2_general_context_32 * )
@@ -1271,10 +1273,10 @@ extern pcre2_general_context_32 * pcre2_general_context_copy_32 ( pcre2_general_
 
 **Native result:** `pcre2_general_context_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_copy_32`](../text.lm2#L5951):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_copy_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_general_context_copy_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1289,9 +1291,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern pcre2_general_context_8 * pcre2_general_context_copy_8 ( pcre2_general_context_8 * )
@@ -1299,10 +1301,10 @@ extern pcre2_general_context_8 * pcre2_general_context_copy_8 ( pcre2_general_co
 
 **Native result:** `pcre2_general_context_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_copy_8`](../text.lm2#L6010):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_copy_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_general_context_copy_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1317,11 +1319,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void * ( * ) ( size_t , void * )` | Parameter of the source C declaration. |
-| `arg2` | `void ( * ) ( void * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern pcre2_general_context_16 * pcre2_general_context_create_16 ( void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -1329,10 +1331,10 @@ extern pcre2_general_context_16 * pcre2_general_context_create_16 ( void * ( * )
 
 **Native result:** `pcre2_general_context_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_create_16`](../text.lm2#L4371):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_create_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1347,11 +1349,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void * ( * ) ( size_t , void * )` | Parameter of the source C declaration. |
-| `arg2` | `void ( * ) ( void * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern pcre2_general_context_32 * pcre2_general_context_create_32 ( void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -1359,10 +1361,10 @@ extern pcre2_general_context_32 * pcre2_general_context_create_32 ( void * ( * )
 
 **Native result:** `pcre2_general_context_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_create_32`](../text.lm2#L4384):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_create_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1377,11 +1379,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void * ( * ) ( size_t , void * )` | Parameter of the source C declaration. |
-| `arg2` | `void ( * ) ( void * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern pcre2_general_context_8 * pcre2_general_context_create_8 ( void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -1389,10 +1391,10 @@ extern pcre2_general_context_8 * pcre2_general_context_create_8 ( void * ( * ) (
 
 **Native result:** `pcre2_general_context_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_create_8`](../text.lm2#L4397):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_create_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1407,9 +1409,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern void pcre2_general_context_free_16 ( pcre2_general_context_16 * )
@@ -1417,10 +1419,10 @@ extern void pcre2_general_context_free_16 ( pcre2_general_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_free_16`](../text.lm2#L5936):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_general_context_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1435,9 +1437,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern void pcre2_general_context_free_32 ( pcre2_general_context_32 * )
@@ -1445,10 +1447,10 @@ extern void pcre2_general_context_free_32 ( pcre2_general_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_free_32`](../text.lm2#L5995):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_general_context_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,9 +1465,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern void pcre2_general_context_free_8 ( pcre2_general_context_8 * )
@@ -1473,10 +1475,10 @@ extern void pcre2_general_context_free_8 ( pcre2_general_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_general_context_free_8`](../text.lm2#L6054):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_general_context_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1491,11 +1493,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_UCHAR16 *` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `int` | — |
+| `arg2` | `@c.PCRE2_UCHAR16` | — |
+| `arg3` | `size_t` | — |
 
 ```c
 extern int pcre2_get_error_message_16 ( int , PCRE2_UCHAR16 * , size_t )
@@ -1503,10 +1505,10 @@ extern int pcre2_get_error_message_16 ( int , PCRE2_UCHAR16 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_get_error_message_16`](../text.lm2#L4489):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_error_message_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1521,11 +1523,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_UCHAR32 *` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `int` | — |
+| `arg2` | `@c.PCRE2_UCHAR32` | — |
+| `arg3` | `size_t` | — |
 
 ```c
 extern int pcre2_get_error_message_32 ( int , PCRE2_UCHAR32 * , size_t )
@@ -1533,10 +1535,10 @@ extern int pcre2_get_error_message_32 ( int , PCRE2_UCHAR32 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_get_error_message_32`](../text.lm2#L4503):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_error_message_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1551,11 +1553,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_UCHAR8 *` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `int` | — |
+| `arg2` | `@c.PCRE2_UCHAR8` | — |
+| `arg3` | `size_t` | — |
 
 ```c
 extern int pcre2_get_error_message_8 ( int , PCRE2_UCHAR8 * , size_t )
@@ -1563,10 +1565,10 @@ extern int pcre2_get_error_message_8 ( int , PCRE2_UCHAR8 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_get_error_message_8`](../text.lm2#L4517):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_error_message_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1581,9 +1583,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
 
 ```c
 extern PCRE2_SPTR16 pcre2_get_mark_16 ( pcre2_match_data_16 * )
@@ -1591,10 +1593,10 @@ extern PCRE2_SPTR16 pcre2_get_mark_16 ( pcre2_match_data_16 * )
 
 **Native result:** `PCRE2_SPTR16`.
 
-**Call shape:**
+**Call shape [`pcre2_get_mark_16`](../text.lm2#L6150):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_mark_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_mark_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1609,9 +1611,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
 
 ```c
 extern PCRE2_SPTR32 pcre2_get_mark_32 ( pcre2_match_data_32 * )
@@ -1619,10 +1621,10 @@ extern PCRE2_SPTR32 pcre2_get_mark_32 ( pcre2_match_data_32 * )
 
 **Native result:** `PCRE2_SPTR32`.
 
-**Call shape:**
+**Call shape [`pcre2_get_mark_32`](../text.lm2#L6205):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_mark_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_mark_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,9 +1639,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
 
 ```c
 extern PCRE2_SPTR8 pcre2_get_mark_8 ( pcre2_match_data_8 * )
@@ -1647,10 +1649,10 @@ extern PCRE2_SPTR8 pcre2_get_mark_8 ( pcre2_match_data_8 * )
 
 **Native result:** `PCRE2_SPTR8`.
 
-**Call shape:**
+**Call shape [`pcre2_get_mark_8`](../text.lm2#L6260):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_mark_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_mark_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1665,9 +1667,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
 
 ```c
 extern size_t pcre2_get_match_data_heapframes_size_16 ( pcre2_match_data_16 * )
@@ -1675,10 +1677,10 @@ extern size_t pcre2_get_match_data_heapframes_size_16 ( pcre2_match_data_16 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_match_data_heapframes_size_16`](../text.lm2#L6177):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_heapframes_size_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,9 +1695,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
 
 ```c
 extern size_t pcre2_get_match_data_heapframes_size_32 ( pcre2_match_data_32 * )
@@ -1703,10 +1705,10 @@ extern size_t pcre2_get_match_data_heapframes_size_32 ( pcre2_match_data_32 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_match_data_heapframes_size_32`](../text.lm2#L6232):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_heapframes_size_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1721,9 +1723,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
 
 ```c
 extern size_t pcre2_get_match_data_heapframes_size_8 ( pcre2_match_data_8 * )
@@ -1731,10 +1733,10 @@ extern size_t pcre2_get_match_data_heapframes_size_8 ( pcre2_match_data_8 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_match_data_heapframes_size_8`](../text.lm2#L6287):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_heapframes_size_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,9 +1751,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
 
 ```c
 extern size_t pcre2_get_match_data_size_16 ( pcre2_match_data_16 * )
@@ -1759,10 +1761,10 @@ extern size_t pcre2_get_match_data_size_16 ( pcre2_match_data_16 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_match_data_size_16`](../text.lm2#L6182):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_size_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1777,9 +1779,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
 
 ```c
 extern size_t pcre2_get_match_data_size_32 ( pcre2_match_data_32 * )
@@ -1787,10 +1789,10 @@ extern size_t pcre2_get_match_data_size_32 ( pcre2_match_data_32 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_match_data_size_32`](../text.lm2#L6237):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_size_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1805,9 +1807,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
 
 ```c
 extern size_t pcre2_get_match_data_size_8 ( pcre2_match_data_8 * )
@@ -1815,10 +1817,10 @@ extern size_t pcre2_get_match_data_size_8 ( pcre2_match_data_8 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_match_data_size_8`](../text.lm2#L6292):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_size_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,9 +1835,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
 
 ```c
 extern uint32_t pcre2_get_ovector_count_16 ( pcre2_match_data_16 * )
@@ -1843,10 +1845,10 @@ extern uint32_t pcre2_get_ovector_count_16 ( pcre2_match_data_16 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_ovector_count_16`](../text.lm2#L6159):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_count_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,9 +1863,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
 
 ```c
 extern uint32_t pcre2_get_ovector_count_32 ( pcre2_match_data_32 * )
@@ -1871,10 +1873,10 @@ extern uint32_t pcre2_get_ovector_count_32 ( pcre2_match_data_32 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_ovector_count_32`](../text.lm2#L6214):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_count_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1889,9 +1891,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
 
 ```c
 extern uint32_t pcre2_get_ovector_count_8 ( pcre2_match_data_8 * )
@@ -1899,10 +1901,10 @@ extern uint32_t pcre2_get_ovector_count_8 ( pcre2_match_data_8 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_ovector_count_8`](../text.lm2#L6269):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_count_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1917,9 +1919,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
 
 ```c
 extern size_t * pcre2_get_ovector_pointer_16 ( pcre2_match_data_16 * )
@@ -1927,10 +1929,10 @@ extern size_t * pcre2_get_ovector_pointer_16 ( pcre2_match_data_16 * )
 
 **Native result:** `size_t *`.
 
-**Call shape:**
+**Call shape [`pcre2_get_ovector_pointer_16`](../text.lm2#L6168):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_pointer_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1945,9 +1947,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
 
 ```c
 extern size_t * pcre2_get_ovector_pointer_32 ( pcre2_match_data_32 * )
@@ -1955,10 +1957,10 @@ extern size_t * pcre2_get_ovector_pointer_32 ( pcre2_match_data_32 * )
 
 **Native result:** `size_t *`.
 
-**Call shape:**
+**Call shape [`pcre2_get_ovector_pointer_32`](../text.lm2#L6223):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_pointer_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,9 +1975,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
 
 ```c
 extern size_t * pcre2_get_ovector_pointer_8 ( pcre2_match_data_8 * )
@@ -1983,10 +1985,10 @@ extern size_t * pcre2_get_ovector_pointer_8 ( pcre2_match_data_8 * )
 
 **Native result:** `size_t *`.
 
-**Call shape:**
+**Call shape [`pcre2_get_ovector_pointer_8`](../text.lm2#L6278):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_pointer_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2001,9 +2003,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
 
 ```c
 extern size_t pcre2_get_startchar_16 ( pcre2_match_data_16 * )
@@ -2011,10 +2013,10 @@ extern size_t pcre2_get_startchar_16 ( pcre2_match_data_16 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_startchar_16`](../text.lm2#L6187):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_startchar_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_startchar_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2029,9 +2031,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
 
 ```c
 extern size_t pcre2_get_startchar_32 ( pcre2_match_data_32 * )
@@ -2039,10 +2041,10 @@ extern size_t pcre2_get_startchar_32 ( pcre2_match_data_32 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_startchar_32`](../text.lm2#L6242):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_startchar_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_startchar_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2057,9 +2059,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
 
 ```c
 extern size_t pcre2_get_startchar_8 ( pcre2_match_data_8 * )
@@ -2067,10 +2069,10 @@ extern size_t pcre2_get_startchar_8 ( pcre2_match_data_8 * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`pcre2_get_startchar_8`](../text.lm2#L6297):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_startchar_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_get_startchar_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,10 +2087,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_code_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_jit_compile_16 ( pcre2_code_16 * , uint32_t )
@@ -2096,10 +2098,10 @@ extern int pcre2_jit_compile_16 ( pcre2_code_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_compile_16`](../text.lm2#L4529):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_compile_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2114,10 +2116,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_code_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_jit_compile_32 ( pcre2_code_32 * , uint32_t )
@@ -2125,10 +2127,10 @@ extern int pcre2_jit_compile_32 ( pcre2_code_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_compile_32`](../text.lm2#L4541):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_compile_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2143,10 +2145,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_code_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_jit_compile_8 ( pcre2_code_8 * , uint32_t )
@@ -2154,10 +2156,10 @@ extern int pcre2_jit_compile_8 ( pcre2_code_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_compile_8`](../text.lm2#L4553):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_compile_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2172,9 +2174,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern void pcre2_jit_free_unused_memory_16 ( pcre2_general_context_16 * )
@@ -2182,10 +2184,10 @@ extern void pcre2_jit_free_unused_memory_16 ( pcre2_general_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_free_unused_memory_16`](../text.lm2#L5941):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_free_unused_memory_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2200,9 +2202,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern void pcre2_jit_free_unused_memory_32 ( pcre2_general_context_32 * )
@@ -2210,10 +2212,10 @@ extern void pcre2_jit_free_unused_memory_32 ( pcre2_general_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_free_unused_memory_32`](../text.lm2#L6000):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_free_unused_memory_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2228,9 +2230,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern void pcre2_jit_free_unused_memory_8 ( pcre2_general_context_8 * )
@@ -2238,10 +2240,10 @@ extern void pcre2_jit_free_unused_memory_8 ( pcre2_general_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_free_unused_memory_8`](../text.lm2#L6059):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_free_unused_memory_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2256,15 +2258,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_16` | — |
+| `arg7` | `@c.pcre2_match_context_16` | — |
 
 ```c
 extern int pcre2_jit_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size_t , uint32_t , pcre2_match_data_16 * , pcre2_match_context_16 * )
@@ -2272,10 +2274,10 @@ extern int pcre2_jit_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_match_16`](../text.lm2#L3878):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_match_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+text\regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2290,15 +2292,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_32` | — |
+| `arg7` | `@c.pcre2_match_context_32` | — |
 
 ```c
 extern int pcre2_jit_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size_t , uint32_t , pcre2_match_data_32 * , pcre2_match_context_32 * )
@@ -2306,10 +2308,10 @@ extern int pcre2_jit_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_match_32`](../text.lm2#L4029):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_match_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+text\regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2324,15 +2326,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_8` | — |
+| `arg7` | `@c.pcre2_match_context_8` | — |
 
 ```c
 extern int pcre2_jit_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t , uint32_t , pcre2_match_data_8 * , pcre2_match_context_8 * )
@@ -2340,10 +2342,10 @@ extern int pcre2_jit_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , siz
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_match_8`](../text.lm2#L4258):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_match_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+text\regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2358,11 +2360,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_jit_callback_16` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.pcre2_jit_callback_16` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern void pcre2_jit_stack_assign_16 ( pcre2_match_context_16 * , pcre2_jit_callback_16 , void * )
@@ -2370,10 +2372,10 @@ extern void pcre2_jit_stack_assign_16 ( pcre2_match_context_16 * , pcre2_jit_cal
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_assign_16`](../text.lm2#L4969):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_assign_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2388,11 +2390,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_jit_callback_32` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.pcre2_jit_callback_32` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern void pcre2_jit_stack_assign_32 ( pcre2_match_context_32 * , pcre2_jit_callback_32 , void * )
@@ -2400,10 +2402,10 @@ extern void pcre2_jit_stack_assign_32 ( pcre2_match_context_32 * , pcre2_jit_cal
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_assign_32`](../text.lm2#L5082):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_assign_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2418,11 +2420,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_jit_callback_8` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.pcre2_jit_callback_8` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern void pcre2_jit_stack_assign_8 ( pcre2_match_context_8 * , pcre2_jit_callback_8 , void * )
@@ -2430,10 +2432,10 @@ extern void pcre2_jit_stack_assign_8 ( pcre2_match_context_8 * , pcre2_jit_callb
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_assign_8`](../text.lm2#L5195):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_assign_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2448,11 +2450,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `size_t` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `size_t` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern pcre2_jit_stack_16 * pcre2_jit_stack_create_16 ( size_t , size_t , pcre2_general_context_16 * )
@@ -2460,10 +2462,10 @@ extern pcre2_jit_stack_16 * pcre2_jit_stack_create_16 ( size_t , size_t , pcre2_
 
 **Native result:** `pcre2_jit_stack_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_create_16`](../text.lm2#L5677):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_create_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2478,11 +2480,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `size_t` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `size_t` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern pcre2_jit_stack_32 * pcre2_jit_stack_create_32 ( size_t , size_t , pcre2_general_context_32 * )
@@ -2490,10 +2492,10 @@ extern pcre2_jit_stack_32 * pcre2_jit_stack_create_32 ( size_t , size_t , pcre2_
 
 **Native result:** `pcre2_jit_stack_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_create_32`](../text.lm2#L5691):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_create_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2508,11 +2510,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `size_t` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `size_t` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern pcre2_jit_stack_8 * pcre2_jit_stack_create_8 ( size_t , size_t , pcre2_general_context_8 * )
@@ -2520,10 +2522,10 @@ extern pcre2_jit_stack_8 * pcre2_jit_stack_create_8 ( size_t , size_t , pcre2_ge
 
 **Native result:** `pcre2_jit_stack_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_create_8`](../text.lm2#L5705):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_create_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2538,9 +2540,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_jit_stack_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_jit_stack_16` | — |
 
 ```c
 extern void pcre2_jit_stack_free_16 ( pcre2_jit_stack_16 * )
@@ -2548,10 +2550,10 @@ extern void pcre2_jit_stack_free_16 ( pcre2_jit_stack_16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_free_16`](../text.lm2#L6068):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2566,9 +2568,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_jit_stack_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_jit_stack_32` | — |
 
 ```c
 extern void pcre2_jit_stack_free_32 ( pcre2_jit_stack_32 * )
@@ -2576,10 +2578,10 @@ extern void pcre2_jit_stack_free_32 ( pcre2_jit_stack_32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_free_32`](../text.lm2#L6077):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2594,9 +2596,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_jit_stack_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_jit_stack_8` | — |
 
 ```c
 extern void pcre2_jit_stack_free_8 ( pcre2_jit_stack_8 * )
@@ -2604,10 +2606,10 @@ extern void pcre2_jit_stack_free_8 ( pcre2_jit_stack_8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_jit_stack_free_8`](../text.lm2#L6086):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2622,9 +2624,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern const uint8_t * pcre2_maketables_16 ( pcre2_general_context_16 * )
@@ -2632,10 +2634,10 @@ extern const uint8_t * pcre2_maketables_16 ( pcre2_general_context_16 * )
 
 **Native result:** `const uint8_t *`.
 
-**Call shape:**
+**Call shape [`pcre2_maketables_16`](../text.lm2#L5901):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_maketables_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2650,9 +2652,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern const uint8_t * pcre2_maketables_32 ( pcre2_general_context_32 * )
@@ -2660,10 +2662,10 @@ extern const uint8_t * pcre2_maketables_32 ( pcre2_general_context_32 * )
 
 **Native result:** `const uint8_t *`.
 
-**Call shape:**
+**Call shape [`pcre2_maketables_32`](../text.lm2#L5960):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_maketables_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2678,9 +2680,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern const uint8_t * pcre2_maketables_8 ( pcre2_general_context_8 * )
@@ -2688,10 +2690,10 @@ extern const uint8_t * pcre2_maketables_8 ( pcre2_general_context_8 * )
 
 **Native result:** `const uint8_t *`.
 
-**Call shape:**
+**Call shape [`pcre2_maketables_8`](../text.lm2#L6019):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_maketables_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2706,10 +2708,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_16` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern void pcre2_maketables_free_16 ( pcre2_general_context_16 * , const uint8_t * )
@@ -2717,10 +2719,10 @@ extern void pcre2_maketables_free_16 ( pcre2_general_context_16 * , const uint8_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_maketables_free_16`](../text.lm2#L4876):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_free_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2735,10 +2737,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_32` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern void pcre2_maketables_free_32 ( pcre2_general_context_32 * , const uint8_t * )
@@ -2746,10 +2748,10 @@ extern void pcre2_maketables_free_32 ( pcre2_general_context_32 * , const uint8_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_maketables_free_32`](../text.lm2#L4887):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_free_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2764,10 +2766,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_8` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern void pcre2_maketables_free_8 ( pcre2_general_context_8 * , const uint8_t * )
@@ -2775,10 +2777,10 @@ extern void pcre2_maketables_free_8 ( pcre2_general_context_8 * , const uint8_t 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_maketables_free_8`](../text.lm2#L4898):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_free_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2793,15 +2795,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_16` | — |
+| `arg7` | `@c.pcre2_match_context_16` | — |
 
 ```c
 extern int pcre2_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size_t , uint32_t , pcre2_match_data_16 * , pcre2_match_context_16 * )
@@ -2809,10 +2811,10 @@ extern int pcre2_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_match_16`](../text.lm2#L3889):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+text\regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2827,15 +2829,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_32` | — |
+| `arg7` | `@c.pcre2_match_context_32` | — |
 
 ```c
 extern int pcre2_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size_t , uint32_t , pcre2_match_data_32 * , pcre2_match_context_32 * )
@@ -2843,10 +2845,10 @@ extern int pcre2_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_match_32`](../text.lm2#L4040):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+text\regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2861,15 +2863,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_8` | — |
+| `arg7` | `@c.pcre2_match_context_8` | — |
 
 ```c
 extern int pcre2_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t , uint32_t , pcre2_match_data_8 * , pcre2_match_context_8 * )
@@ -2877,10 +2879,10 @@ extern int pcre2_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_match_8`](../text.lm2#L4269):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+text\regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2895,9 +2897,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
 
 ```c
 extern pcre2_match_context_16 * pcre2_match_context_copy_16 ( pcre2_match_context_16 * )
@@ -2905,10 +2907,10 @@ extern pcre2_match_context_16 * pcre2_match_context_copy_16 ( pcre2_match_contex
 
 **Native result:** `pcre2_match_context_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_copy_16`](../text.lm2#L6096):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_copy_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_copy_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2923,9 +2925,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
 
 ```c
 extern pcre2_match_context_32 * pcre2_match_context_copy_32 ( pcre2_match_context_32 * )
@@ -2933,10 +2935,10 @@ extern pcre2_match_context_32 * pcre2_match_context_copy_32 ( pcre2_match_contex
 
 **Native result:** `pcre2_match_context_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_copy_32`](../text.lm2#L6114):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_copy_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_copy_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2951,9 +2953,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
 
 ```c
 extern pcre2_match_context_8 * pcre2_match_context_copy_8 ( pcre2_match_context_8 * )
@@ -2961,10 +2963,10 @@ extern pcre2_match_context_8 * pcre2_match_context_copy_8 ( pcre2_match_context_
 
 **Native result:** `pcre2_match_context_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_copy_8`](../text.lm2#L6132):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_copy_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_copy_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2979,9 +2981,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern pcre2_match_context_16 * pcre2_match_context_create_16 ( pcre2_general_context_16 * )
@@ -2989,10 +2991,10 @@ extern pcre2_match_context_16 * pcre2_match_context_create_16 ( pcre2_general_co
 
 **Native result:** `pcre2_match_context_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_create_16`](../text.lm2#L5928):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_create_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_create_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3007,9 +3009,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern pcre2_match_context_32 * pcre2_match_context_create_32 ( pcre2_general_context_32 * )
@@ -3017,10 +3019,10 @@ extern pcre2_match_context_32 * pcre2_match_context_create_32 ( pcre2_general_co
 
 **Native result:** `pcre2_match_context_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_create_32`](../text.lm2#L5987):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_create_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_create_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3035,9 +3037,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern pcre2_match_context_8 * pcre2_match_context_create_8 ( pcre2_general_context_8 * )
@@ -3045,10 +3047,10 @@ extern pcre2_match_context_8 * pcre2_match_context_create_8 ( pcre2_general_cont
 
 **Native result:** `pcre2_match_context_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_create_8`](../text.lm2#L6046):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_create_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_create_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3063,9 +3065,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
 
 ```c
 extern void pcre2_match_context_free_16 ( pcre2_match_context_16 * )
@@ -3073,10 +3075,10 @@ extern void pcre2_match_context_free_16 ( pcre2_match_context_16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_free_16`](../text.lm2#L6104):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3091,9 +3093,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
 
 ```c
 extern void pcre2_match_context_free_32 ( pcre2_match_context_32 * )
@@ -3101,10 +3103,10 @@ extern void pcre2_match_context_free_32 ( pcre2_match_context_32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_free_32`](../text.lm2#L6122):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3119,9 +3121,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
 
 ```c
 extern void pcre2_match_context_free_8 ( pcre2_match_context_8 * )
@@ -3129,10 +3131,10 @@ extern void pcre2_match_context_free_8 ( pcre2_match_context_8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_match_context_free_8`](../text.lm2#L6140):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_context_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3147,10 +3149,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern pcre2_match_data_16 * pcre2_match_data_create_16 ( uint32_t , pcre2_general_context_16 * )
@@ -3158,10 +3160,10 @@ extern pcre2_match_data_16 * pcre2_match_data_create_16 ( uint32_t , pcre2_gener
 
 **Native result:** `pcre2_match_data_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_create_16`](../text.lm2#L4433):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3176,10 +3178,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern pcre2_match_data_32 * pcre2_match_data_create_32 ( uint32_t , pcre2_general_context_32 * )
@@ -3187,10 +3189,10 @@ extern pcre2_match_data_32 * pcre2_match_data_create_32 ( uint32_t , pcre2_gener
 
 **Native result:** `pcre2_match_data_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_create_32`](../text.lm2#L4445):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3205,10 +3207,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern pcre2_match_data_8 * pcre2_match_data_create_8 ( uint32_t , pcre2_general_context_8 * )
@@ -3216,10 +3218,10 @@ extern pcre2_match_data_8 * pcre2_match_data_create_8 ( uint32_t , pcre2_general
 
 **Native result:** `pcre2_match_data_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_create_8`](../text.lm2#L4457):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3234,10 +3236,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern pcre2_match_data_16 * pcre2_match_data_create_from_pattern_16 ( const pcre2_code_16 * , pcre2_general_context_16 * )
@@ -3245,10 +3247,10 @@ extern pcre2_match_data_16 * pcre2_match_data_create_from_pattern_16 ( const pcr
 
 **Native result:** `pcre2_match_data_16 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_create_from_pattern_16`](../text.lm2#L3971):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_from_pattern_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3263,10 +3265,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern pcre2_match_data_32 * pcre2_match_data_create_from_pattern_32 ( const pcre2_code_32 * , pcre2_general_context_32 * )
@@ -3274,10 +3276,10 @@ extern pcre2_match_data_32 * pcre2_match_data_create_from_pattern_32 ( const pcr
 
 **Native result:** `pcre2_match_data_32 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_create_from_pattern_32`](../text.lm2#L4052):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_from_pattern_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3292,10 +3294,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern pcre2_match_data_8 * pcre2_match_data_create_from_pattern_8 ( const pcre2_code_8 * , pcre2_general_context_8 * )
@@ -3303,10 +3305,10 @@ extern pcre2_match_data_8 * pcre2_match_data_create_from_pattern_8 ( const pcre2
 
 **Native result:** `pcre2_match_data_8 *`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_create_from_pattern_8`](../text.lm2#L4339):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_from_pattern_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3321,9 +3323,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
 
 ```c
 extern void pcre2_match_data_free_16 ( pcre2_match_data_16 * )
@@ -3331,10 +3333,10 @@ extern void pcre2_match_data_free_16 ( pcre2_match_data_16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_free_16`](../text.lm2#L6195):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_data_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3349,9 +3351,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
 
 ```c
 extern void pcre2_match_data_free_32 ( pcre2_match_data_32 * )
@@ -3359,10 +3361,10 @@ extern void pcre2_match_data_free_32 ( pcre2_match_data_32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_free_32`](../text.lm2#L6250):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_data_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3377,9 +3379,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
 
 ```c
 extern void pcre2_match_data_free_8 ( pcre2_match_data_8 * )
@@ -3387,10 +3389,10 @@ extern void pcre2_match_data_free_8 ( pcre2_match_data_8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_match_data_free_8`](../text.lm2#L6305):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_match_data_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3405,11 +3407,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg2` | `@size_t` | — |
+| `arg3` | `@c.uint32_t` | — |
 
 ```c
 extern int pcre2_next_match_16 ( pcre2_match_data_16 * , size_t * , uint32_t * )
@@ -3417,10 +3419,10 @@ extern int pcre2_next_match_16 ( pcre2_match_data_16 * , size_t * , uint32_t * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_next_match_16`](../text.lm2#L5357):**
 
 ```lm2
-text\regex\pcre2\pcre2_next_match_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3435,11 +3437,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg2` | `@size_t` | — |
+| `arg3` | `@c.uint32_t` | — |
 
 ```c
 extern int pcre2_next_match_32 ( pcre2_match_data_32 * , size_t * , uint32_t * )
@@ -3447,10 +3449,10 @@ extern int pcre2_next_match_32 ( pcre2_match_data_32 * , size_t * , uint32_t * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_next_match_32`](../text.lm2#L5477):**
 
 ```lm2
-text\regex\pcre2\pcre2_next_match_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3465,11 +3467,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg2` | `@size_t` | — |
+| `arg3` | `@c.uint32_t` | — |
 
 ```c
 extern int pcre2_next_match_8 ( pcre2_match_data_8 * , size_t * , uint32_t * )
@@ -3477,10 +3479,10 @@ extern int pcre2_next_match_8 ( pcre2_match_data_8 * , size_t * , uint32_t * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_next_match_8`](../text.lm2#L5597):**
 
 ```lm2
-text\regex\pcre2\pcre2_next_match_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3495,14 +3497,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t` | Parameter of the source C declaration. |
-| `arg4` | `PCRE2_UCHAR16 * *` | Parameter of the source C declaration. |
-| `arg5` | `size_t *` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_convert_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.PCRE2_SPTR16` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@@c.PCRE2_UCHAR16` | — |
+| `arg5` | `@size_t` | — |
+| `arg6` | `@c.pcre2_convert_context_16` | — |
 
 ```c
 extern int pcre2_pattern_convert_16 ( PCRE2_SPTR16 , size_t , uint32_t , PCRE2_UCHAR16 * * , size_t * , pcre2_convert_context_16 * )
@@ -3510,10 +3512,10 @@ extern int pcre2_pattern_convert_16 ( PCRE2_SPTR16 , size_t , uint32_t , PCRE2_U
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_pattern_convert_16`](../text.lm2#L3734):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_convert_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+text\regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3528,14 +3530,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t` | Parameter of the source C declaration. |
-| `arg4` | `PCRE2_UCHAR32 * *` | Parameter of the source C declaration. |
-| `arg5` | `size_t *` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_convert_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.PCRE2_SPTR32` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@@c.PCRE2_UCHAR32` | — |
+| `arg5` | `@size_t` | — |
+| `arg6` | `@c.pcre2_convert_context_32` | — |
 
 ```c
 extern int pcre2_pattern_convert_32 ( PCRE2_SPTR32 , size_t , uint32_t , PCRE2_UCHAR32 * * , size_t * , pcre2_convert_context_32 * )
@@ -3543,10 +3545,10 @@ extern int pcre2_pattern_convert_32 ( PCRE2_SPTR32 , size_t , uint32_t , PCRE2_U
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_pattern_convert_32`](../text.lm2#L3774):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_convert_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+text\regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3561,14 +3563,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t` | Parameter of the source C declaration. |
-| `arg4` | `PCRE2_UCHAR8 * *` | Parameter of the source C declaration. |
-| `arg5` | `size_t *` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_convert_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.PCRE2_SPTR8` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `c.uint32_t` | — |
+| `arg4` | `@@c.PCRE2_UCHAR8` | — |
+| `arg5` | `@size_t` | — |
+| `arg6` | `@c.pcre2_convert_context_8` | — |
 
 ```c
 extern int pcre2_pattern_convert_8 ( PCRE2_SPTR8 , size_t , uint32_t , PCRE2_UCHAR8 * * , size_t * , pcre2_convert_context_8 * )
@@ -3576,10 +3578,10 @@ extern int pcre2_pattern_convert_8 ( PCRE2_SPTR8 , size_t , uint32_t , PCRE2_UCH
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_pattern_convert_8`](../text.lm2#L3814):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_convert_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+text\regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3594,11 +3596,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_pattern_info_16 ( const pcre2_code_16 * , uint32_t , void * )
@@ -3606,10 +3608,10 @@ extern int pcre2_pattern_info_16 ( const pcre2_code_16 * , uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_pattern_info_16`](../text.lm2#L3929):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_info_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3624,11 +3626,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_pattern_info_32 ( const pcre2_code_32 * , uint32_t , void * )
@@ -3636,10 +3638,10 @@ extern int pcre2_pattern_info_32 ( const pcre2_code_32 * , uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_pattern_info_32`](../text.lm2#L4148):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_info_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3654,11 +3656,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_pattern_info_8 ( const pcre2_code_8 * , uint32_t , void * )
@@ -3666,10 +3668,10 @@ extern int pcre2_pattern_info_8 ( const pcre2_code_8 * , uint32_t , void * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_pattern_info_8`](../text.lm2#L4327):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_info_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3684,11 +3686,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `regex_t *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `int` | Parameter of the source C declaration. |
+| `arg1` | `@c.regex_t` | points to a structure for recording the compiled expression |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_char_7bd29da253` | the pattern to compile |
+| `arg3` | `int` | compilation flags |
 
 ```c
 PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regcomp ( regex_t * , const char * , int )
@@ -3704,15 +3706,15 @@ cflags      compilation flags
 **Result:** 0 on success
 various non-zero codes on failure
 
-**Call shape:**
+**Call shape [`pcre2_regcomp`](../text.lm2#L5615):**
 
 ```lm2
-text\regex\pcre2\pcre2_regcomp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [pcre2posix.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L267) · [pcre2posix.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L153) · [pcre2posix.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L159)
+Source: [pcre2posix.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L267) · [pcre2posix.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L153) · [pcre2posix.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L159) · [pcre2posix.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L269) · [pcre2posix.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L270) · [pcre2posix.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L271)
 
 
 <a id="method-capi_a9a9caa5d244430e"></a>
@@ -3720,12 +3722,12 @@ Source: [pcre2posix.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | Parameter of the source C declaration. |
-| `arg2` | `const regex_t *` | Parameter of the source C declaration. |
-| `arg3` | `char *` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `int` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_regex_t_1eacb2c8a0` | — |
+| `arg3` | `@char` | — |
+| `arg4` | `size_t` | — |
 
 ```c
 PCRE2POSIX_EXP_DECL size_t PCRE2_CALL_CONVENTION pcre2_regerror ( int , const regex_t * , char * , size_t )
@@ -3735,10 +3737,10 @@ PCRE2POSIX_EXP_DECL size_t PCRE2_CALL_CONVENTION pcre2_regerror ( int , const re
 
 **Native result:** `size_t PCRE2_CALL_CONVENTION`.
 
-**Call shape:**
+**Call shape [`pcre2_regerror`](../text.lm2#L4475):**
 
 ```lm2
-text\regex\pcre2\pcre2_regerror(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3751,13 +3753,13 @@ Source: [pcre2posix.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const regex_t *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `regmatch_t *` | Parameter of the source C declaration. |
-| `arg5` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_regex_t_1eacb2c8a0` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_char_7bd29da253` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `@c.regmatch_t` | — |
+| `arg5` | `int` | — |
 
 ```c
 PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regexec ( const regex_t * , const char * , size_t , regmatch_t * , int )
@@ -3765,10 +3767,10 @@ PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regexec ( const regex_t * , 
 
 **Native result:** `int PCRE2_CALL_CONVENTION`.
 
-**Call shape:**
+**Call shape [`pcre2_regexec`](../text.lm2#L4357):**
 
 ```lm2
-text\regex\pcre2\pcre2_regexec(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3783,9 +3785,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `regex_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.regex_t` | — |
 
 ```c
 PCRE2POSIX_EXP_DECL void PCRE2_CALL_CONVENTION pcre2_regfree ( regex_t * )
@@ -3795,10 +3797,10 @@ PCRE2POSIX_EXP_DECL void PCRE2_CALL_CONVENTION pcre2_regfree ( regex_t * )
 
 **Native result:** `void PCRE2_CALL_CONVENTION`.
 
-**Call shape:**
+**Call shape [`pcre2_regfree`](../text.lm2#L6317):**
 
 ```lm2
-text\regex\pcre2\pcre2_regfree(arg1 := input_arg1)
+text\regex\pcre2\pcre2_regfree(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3811,12 +3813,12 @@ Source: [pcre2posix.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_16 * *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg4` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `@@c.pcre2_code_16` | — |
+| `arg2` | `c.int32_t` | — |
+| `arg3` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg4` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern int32_t pcre2_serialize_decode_16 ( pcre2_code_16 * * , int32_t , const uint8_t * , pcre2_general_context_16 * )
@@ -3824,10 +3826,10 @@ extern int32_t pcre2_serialize_decode_16 ( pcre2_code_16 * * , int32_t , const u
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_decode_16`](../text.lm2#L5631):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_decode_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3842,12 +3844,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_32 * *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg4` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `@@c.pcre2_code_32` | — |
+| `arg2` | `c.int32_t` | — |
+| `arg3` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg4` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern int32_t pcre2_serialize_decode_32 ( pcre2_code_32 * * , int32_t , const uint8_t * , pcre2_general_context_32 * )
@@ -3855,10 +3857,10 @@ extern int32_t pcre2_serialize_decode_32 ( pcre2_code_32 * * , int32_t , const u
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_decode_32`](../text.lm2#L5647):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_decode_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3873,12 +3875,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_code_8 * *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg4` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `@@c.pcre2_code_8` | — |
+| `arg2` | `c.int32_t` | — |
+| `arg3` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
+| `arg4` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern int32_t pcre2_serialize_decode_8 ( pcre2_code_8 * * , int32_t , const uint8_t * , pcre2_general_context_8 * )
@@ -3886,10 +3888,10 @@ extern int32_t pcre2_serialize_decode_8 ( pcre2_code_8 * * , int32_t , const uin
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_decode_8`](../text.lm2#L5663):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_decode_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3904,13 +3906,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 * *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
-| `arg5` | `pcre2_general_context_16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_73f5280b05` | — |
+| `arg2` | `c.int32_t` | — |
+| `arg3` | `@@c.uint8_t` | — |
+| `arg4` | `@size_t` | — |
+| `arg5` | `@c.pcre2_general_context_16` | — |
 
 ```c
 extern int32_t pcre2_serialize_encode_16 ( const pcre2_code_16 * * , int32_t , uint8_t * * , size_t * , pcre2_general_context_16 * )
@@ -3918,10 +3920,10 @@ extern int32_t pcre2_serialize_encode_16 ( const pcre2_code_16 * * , int32_t , u
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_encode_16`](../text.lm2#L3989):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_encode_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3936,13 +3938,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 * *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
-| `arg5` | `pcre2_general_context_32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_a8560fbde2` | — |
+| `arg2` | `c.int32_t` | — |
+| `arg3` | `@@c.uint8_t` | — |
+| `arg4` | `@size_t` | — |
+| `arg5` | `@c.pcre2_general_context_32` | — |
 
 ```c
 extern int32_t pcre2_serialize_encode_32 ( const pcre2_code_32 * * , int32_t , uint8_t * * , size_t * , pcre2_general_context_32 * )
@@ -3950,10 +3952,10 @@ extern int32_t pcre2_serialize_encode_32 ( const pcre2_code_32 * * , int32_t , u
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_encode_32`](../text.lm2#L4007):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_encode_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3968,13 +3970,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 * *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
-| `arg5` | `pcre2_general_context_8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_6ec419e0c7` | — |
+| `arg2` | `c.int32_t` | — |
+| `arg3` | `@@c.uint8_t` | — |
+| `arg4` | `@size_t` | — |
+| `arg5` | `@c.pcre2_general_context_8` | — |
 
 ```c
 extern int32_t pcre2_serialize_encode_8 ( const pcre2_code_8 * * , int32_t , uint8_t * * , size_t * , pcre2_general_context_8 * )
@@ -3982,10 +3984,10 @@ extern int32_t pcre2_serialize_encode_8 ( const pcre2_code_8 * * , int32_t , uin
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_encode_8`](../text.lm2#L4182):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_encode_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4000,9 +4002,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.uint8_t` | — |
 
 ```c
 extern void pcre2_serialize_free_16 ( uint8_t * )
@@ -4010,10 +4012,10 @@ extern void pcre2_serialize_free_16 ( uint8_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_free_16`](../text.lm2#L6326):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4028,9 +4030,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.uint8_t` | — |
 
 ```c
 extern void pcre2_serialize_free_32 ( uint8_t * )
@@ -4038,10 +4040,10 @@ extern void pcre2_serialize_free_32 ( uint8_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_free_32`](../text.lm2#L6331):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4056,9 +4058,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.uint8_t` | — |
 
 ```c
 extern void pcre2_serialize_free_8 ( uint8_t * )
@@ -4066,10 +4068,10 @@ extern void pcre2_serialize_free_8 ( uint8_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_free_8`](../text.lm2#L6336):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4084,9 +4086,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern int32_t pcre2_serialize_get_number_of_codes_16 ( const uint8_t * )
@@ -4094,10 +4096,10 @@ extern int32_t pcre2_serialize_get_number_of_codes_16 ( const uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_get_number_of_codes_16`](../text.lm2#L3684):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4112,9 +4114,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern int32_t pcre2_serialize_get_number_of_codes_32 ( const uint8_t * )
@@ -4122,10 +4124,10 @@ extern int32_t pcre2_serialize_get_number_of_codes_32 ( const uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_get_number_of_codes_32`](../text.lm2#L3689):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4140,9 +4142,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern int32_t pcre2_serialize_get_number_of_codes_8 ( const uint8_t * )
@@ -4150,10 +4152,10 @@ extern int32_t pcre2_serialize_get_number_of_codes_8 ( const uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`pcre2_serialize_get_number_of_codes_8`](../text.lm2#L3694):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4168,10 +4170,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_bsr_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -4179,10 +4181,10 @@ extern int pcre2_set_bsr_16 ( pcre2_compile_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_bsr_16`](../text.lm2#L4591):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_bsr_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4197,10 +4199,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_bsr_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -4208,10 +4210,10 @@ extern int pcre2_set_bsr_32 ( pcre2_compile_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_bsr_32`](../text.lm2#L4677):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_bsr_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4226,10 +4228,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_bsr_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -4237,10 +4239,10 @@ extern int pcre2_set_bsr_8 ( pcre2_compile_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_bsr_8`](../text.lm2#L4763):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_bsr_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4255,11 +4257,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_callout_block_16 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_block_16_void_cd5ca95163` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_callout_16 ( pcre2_match_context_16 * , int ( * ) ( pcre2_callout_block_16 * , void * ) , void * )
@@ -4267,10 +4269,10 @@ extern int pcre2_set_callout_16 ( pcre2_match_context_16 * , int ( * ) ( pcre2_c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_callout_16`](../text.lm2#L4926):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_callout_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4285,11 +4287,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_callout_block_32 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_block_32_void_199af62db1` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_callout_32 ( pcre2_match_context_32 * , int ( * ) ( pcre2_callout_block_32 * , void * ) , void * )
@@ -4297,10 +4299,10 @@ extern int pcre2_set_callout_32 ( pcre2_match_context_32 * , int ( * ) ( pcre2_c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_callout_32`](../text.lm2#L5025):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_callout_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4315,11 +4317,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_callout_block_8 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_callout_block_8_void_be636d3025` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_callout_8 ( pcre2_match_context_8 * , int ( * ) ( pcre2_callout_block_8 * , void * ) , void * )
@@ -4327,10 +4329,10 @@ extern int pcre2_set_callout_8 ( pcre2_match_context_8 * , int ( * ) ( pcre2_cal
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_callout_8`](../text.lm2#L5138):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_callout_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4345,10 +4347,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern int pcre2_set_character_tables_16 ( pcre2_compile_context_16 * , const uint8_t * )
@@ -4356,10 +4358,10 @@ extern int pcre2_set_character_tables_16 ( pcre2_compile_context_16 * , const ui
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_character_tables_16`](../text.lm2#L4579):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_character_tables_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4374,10 +4376,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern int pcre2_set_character_tables_32 ( pcre2_compile_context_32 * , const uint8_t * )
@@ -4385,10 +4387,10 @@ extern int pcre2_set_character_tables_32 ( pcre2_compile_context_32 * , const ui
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_character_tables_32`](../text.lm2#L4665):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_character_tables_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4403,10 +4405,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_readonly_uint8_t_ea167578aa` | — |
 
 ```c
 extern int pcre2_set_character_tables_8 ( pcre2_compile_context_8 * , const uint8_t * )
@@ -4414,10 +4416,10 @@ extern int pcre2_set_character_tables_8 ( pcre2_compile_context_8 * , const uint
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_character_tables_8`](../text.lm2#L4751):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_character_tables_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4432,10 +4434,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_compile_extra_options_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -4443,10 +4445,10 @@ extern int pcre2_set_compile_extra_options_16 ( pcre2_compile_context_16 * , uin
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_compile_extra_options_16`](../text.lm2#L4597):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_extra_options_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4461,10 +4463,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_compile_extra_options_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -4472,10 +4474,10 @@ extern int pcre2_set_compile_extra_options_32 ( pcre2_compile_context_32 * , uin
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_compile_extra_options_32`](../text.lm2#L4683):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_extra_options_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4490,10 +4492,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_compile_extra_options_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -4501,10 +4503,10 @@ extern int pcre2_set_compile_extra_options_8 ( pcre2_compile_context_8 * , uint3
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_compile_extra_options_8`](../text.lm2#L4769):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_extra_options_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4519,11 +4521,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( uint32_t , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_uint32_t_void_b36f8b5358` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_compile_recursion_guard_16 ( pcre2_compile_context_16 * , int ( * ) ( uint32_t , void * ) , void * )
@@ -4531,10 +4533,10 @@ extern int pcre2_set_compile_recursion_guard_16 ( pcre2_compile_context_16 * , i
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_compile_recursion_guard_16`](../text.lm2#L4567):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_recursion_guard_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4549,11 +4551,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( uint32_t , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_uint32_t_void_b36f8b5358` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_compile_recursion_guard_32 ( pcre2_compile_context_32 * , int ( * ) ( uint32_t , void * ) , void * )
@@ -4561,10 +4563,10 @@ extern int pcre2_set_compile_recursion_guard_32 ( pcre2_compile_context_32 * , i
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_compile_recursion_guard_32`](../text.lm2#L4653):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_recursion_guard_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4579,11 +4581,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( uint32_t , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_uint32_t_void_b36f8b5358` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_compile_recursion_guard_8 ( pcre2_compile_context_8 * , int ( * ) ( uint32_t , void * ) , void * )
@@ -4591,10 +4593,10 @@ extern int pcre2_set_compile_recursion_guard_8 ( pcre2_compile_context_8 * , int
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_compile_recursion_guard_8`](../text.lm2#L4739):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_recursion_guard_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4609,10 +4611,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_depth_limit_16 ( pcre2_match_context_16 * , uint32_t )
@@ -4620,10 +4622,10 @@ extern int pcre2_set_depth_limit_16 ( pcre2_match_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_depth_limit_16`](../text.lm2#L4981):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_depth_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4638,10 +4640,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_depth_limit_32 ( pcre2_match_context_32 * , uint32_t )
@@ -4649,10 +4651,10 @@ extern int pcre2_set_depth_limit_32 ( pcre2_match_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_depth_limit_32`](../text.lm2#L5094):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_depth_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4667,10 +4669,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_depth_limit_8 ( pcre2_match_context_8 * , uint32_t )
@@ -4678,10 +4680,10 @@ extern int pcre2_set_depth_limit_8 ( pcre2_match_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_depth_limit_8`](../text.lm2#L5207):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_depth_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4696,10 +4698,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_glob_escape_16 ( pcre2_convert_context_16 * , uint32_t )
@@ -4707,10 +4709,10 @@ extern int pcre2_set_glob_escape_16 ( pcre2_convert_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_glob_escape_16`](../text.lm2#L4823):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_escape_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4725,10 +4727,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_glob_escape_32 ( pcre2_convert_context_32 * , uint32_t )
@@ -4736,10 +4738,10 @@ extern int pcre2_set_glob_escape_32 ( pcre2_convert_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_glob_escape_32`](../text.lm2#L4841):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_escape_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4754,10 +4756,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_glob_escape_8 ( pcre2_convert_context_8 * , uint32_t )
@@ -4765,10 +4767,10 @@ extern int pcre2_set_glob_escape_8 ( pcre2_convert_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_glob_escape_8`](../text.lm2#L4859):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_escape_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4783,10 +4785,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_glob_separator_16 ( pcre2_convert_context_16 * , uint32_t )
@@ -4794,10 +4796,10 @@ extern int pcre2_set_glob_separator_16 ( pcre2_convert_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_glob_separator_16`](../text.lm2#L4829):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_separator_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4812,10 +4814,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_glob_separator_32 ( pcre2_convert_context_32 * , uint32_t )
@@ -4823,10 +4825,10 @@ extern int pcre2_set_glob_separator_32 ( pcre2_convert_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_glob_separator_32`](../text.lm2#L4847):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_separator_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4841,10 +4843,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_convert_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_convert_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_glob_separator_8 ( pcre2_convert_context_8 * , uint32_t )
@@ -4852,10 +4854,10 @@ extern int pcre2_set_glob_separator_8 ( pcre2_convert_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_glob_separator_8`](../text.lm2#L4865):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_separator_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4870,10 +4872,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_heap_limit_16 ( pcre2_match_context_16 * , uint32_t )
@@ -4881,10 +4883,10 @@ extern int pcre2_set_heap_limit_16 ( pcre2_match_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_heap_limit_16`](../text.lm2#L4987):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_heap_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4899,10 +4901,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_heap_limit_32 ( pcre2_match_context_32 * , uint32_t )
@@ -4910,10 +4912,10 @@ extern int pcre2_set_heap_limit_32 ( pcre2_match_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_heap_limit_32`](../text.lm2#L5100):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_heap_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4928,10 +4930,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_heap_limit_8 ( pcre2_match_context_8 * , uint32_t )
@@ -4939,10 +4941,10 @@ extern int pcre2_set_heap_limit_8 ( pcre2_match_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_heap_limit_8`](../text.lm2#L5213):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_heap_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4957,10 +4959,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_match_limit_16 ( pcre2_match_context_16 * , uint32_t )
@@ -4968,10 +4970,10 @@ extern int pcre2_set_match_limit_16 ( pcre2_match_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_match_limit_16`](../text.lm2#L4993):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_match_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4986,10 +4988,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_match_limit_32 ( pcre2_match_context_32 * , uint32_t )
@@ -4997,10 +4999,10 @@ extern int pcre2_set_match_limit_32 ( pcre2_match_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_match_limit_32`](../text.lm2#L5106):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_match_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5015,10 +5017,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_match_limit_8 ( pcre2_match_context_8 * , uint32_t )
@@ -5026,10 +5028,10 @@ extern int pcre2_set_match_limit_8 ( pcre2_match_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_match_limit_8`](../text.lm2#L5219):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_match_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5044,10 +5046,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_max_pattern_compiled_length_16 ( pcre2_compile_context_16 * , size_t )
@@ -5055,10 +5057,10 @@ extern int pcre2_set_max_pattern_compiled_length_16 ( pcre2_compile_context_16 *
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_pattern_compiled_length_16`](../text.lm2#L4633):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5073,10 +5075,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_max_pattern_compiled_length_32 ( pcre2_compile_context_32 * , size_t )
@@ -5084,10 +5086,10 @@ extern int pcre2_set_max_pattern_compiled_length_32 ( pcre2_compile_context_32 *
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_pattern_compiled_length_32`](../text.lm2#L4719):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5102,10 +5104,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_max_pattern_compiled_length_8 ( pcre2_compile_context_8 * , size_t )
@@ -5113,10 +5115,10 @@ extern int pcre2_set_max_pattern_compiled_length_8 ( pcre2_compile_context_8 * ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_pattern_compiled_length_8`](../text.lm2#L4805):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5131,10 +5133,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_max_pattern_length_16 ( pcre2_compile_context_16 * , size_t )
@@ -5142,10 +5144,10 @@ extern int pcre2_set_max_pattern_length_16 ( pcre2_compile_context_16 * , size_t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_pattern_length_16`](../text.lm2#L4639):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_length_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5160,10 +5162,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_max_pattern_length_32 ( pcre2_compile_context_32 * , size_t )
@@ -5171,10 +5173,10 @@ extern int pcre2_set_max_pattern_length_32 ( pcre2_compile_context_32 * , size_t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_pattern_length_32`](../text.lm2#L4725):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_length_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5189,10 +5191,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_max_pattern_length_8 ( pcre2_compile_context_8 * , size_t )
@@ -5200,10 +5202,10 @@ extern int pcre2_set_max_pattern_length_8 ( pcre2_compile_context_8 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_pattern_length_8`](../text.lm2#L4811):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_length_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5218,10 +5220,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_max_varlookbehind_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -5229,10 +5231,10 @@ extern int pcre2_set_max_varlookbehind_16 ( pcre2_compile_context_16 * , uint32_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_varlookbehind_16`](../text.lm2#L4603):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_varlookbehind_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5247,10 +5249,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_max_varlookbehind_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -5258,10 +5260,10 @@ extern int pcre2_set_max_varlookbehind_32 ( pcre2_compile_context_32 * , uint32_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_varlookbehind_32`](../text.lm2#L4689):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_varlookbehind_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5276,10 +5278,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_max_varlookbehind_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -5287,10 +5289,10 @@ extern int pcre2_set_max_varlookbehind_8 ( pcre2_compile_context_8 * , uint32_t 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_max_varlookbehind_8`](../text.lm2#L4775):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_varlookbehind_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5305,10 +5307,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_newline_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -5316,10 +5318,10 @@ extern int pcre2_set_newline_16 ( pcre2_compile_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_newline_16`](../text.lm2#L4609):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_newline_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5334,10 +5336,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_newline_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -5345,10 +5347,10 @@ extern int pcre2_set_newline_32 ( pcre2_compile_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_newline_32`](../text.lm2#L4695):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_newline_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5363,10 +5365,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_newline_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -5374,10 +5376,10 @@ extern int pcre2_set_newline_8 ( pcre2_compile_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_newline_8`](../text.lm2#L4781):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_newline_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5392,10 +5394,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_offset_limit_16 ( pcre2_match_context_16 * , size_t )
@@ -5403,10 +5405,10 @@ extern int pcre2_set_offset_limit_16 ( pcre2_match_context_16 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_offset_limit_16`](../text.lm2#L5011):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_offset_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5421,10 +5423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_offset_limit_32 ( pcre2_match_context_32 * , size_t )
@@ -5432,10 +5434,10 @@ extern int pcre2_set_offset_limit_32 ( pcre2_match_context_32 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_offset_limit_32`](../text.lm2#L5124):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_offset_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5450,10 +5452,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 extern int pcre2_set_offset_limit_8 ( pcre2_match_context_8 * , size_t )
@@ -5461,10 +5463,10 @@ extern int pcre2_set_offset_limit_8 ( pcre2_match_context_8 * , size_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_offset_limit_8`](../text.lm2#L5237):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_offset_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5479,10 +5481,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_optimize_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -5490,10 +5492,10 @@ extern int pcre2_set_optimize_16 ( pcre2_compile_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_optimize_16`](../text.lm2#L4615):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_optimize_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5508,10 +5510,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_optimize_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -5519,10 +5521,10 @@ extern int pcre2_set_optimize_32 ( pcre2_compile_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_optimize_32`](../text.lm2#L4701):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_optimize_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5537,10 +5539,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_optimize_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -5548,10 +5550,10 @@ extern int pcre2_set_optimize_8 ( pcre2_compile_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_optimize_8`](../text.lm2#L4787):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_optimize_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5566,10 +5568,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_parens_nest_limit_16 ( pcre2_compile_context_16 * , uint32_t )
@@ -5577,10 +5579,10 @@ extern int pcre2_set_parens_nest_limit_16 ( pcre2_compile_context_16 * , uint32_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_parens_nest_limit_16`](../text.lm2#L4621):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_parens_nest_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5595,10 +5597,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_parens_nest_limit_32 ( pcre2_compile_context_32 * , uint32_t )
@@ -5606,10 +5608,10 @@ extern int pcre2_set_parens_nest_limit_32 ( pcre2_compile_context_32 * , uint32_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_parens_nest_limit_32`](../text.lm2#L4707):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_parens_nest_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5624,10 +5626,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_compile_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_compile_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_parens_nest_limit_8 ( pcre2_compile_context_8 * , uint32_t )
@@ -5635,10 +5637,10 @@ extern int pcre2_set_parens_nest_limit_8 ( pcre2_compile_context_8 * , uint32_t 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_parens_nest_limit_8`](../text.lm2#L4793):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_parens_nest_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5653,10 +5655,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_recursion_limit_16 ( pcre2_match_context_16 * , uint32_t )
@@ -5664,10 +5666,10 @@ extern int pcre2_set_recursion_limit_16 ( pcre2_match_context_16 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_recursion_limit_16`](../text.lm2#L4999):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_limit_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5682,10 +5684,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_recursion_limit_32 ( pcre2_match_context_32 * , uint32_t )
@@ -5693,10 +5695,10 @@ extern int pcre2_set_recursion_limit_32 ( pcre2_match_context_32 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_recursion_limit_32`](../text.lm2#L5112):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_limit_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5711,10 +5713,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern int pcre2_set_recursion_limit_8 ( pcre2_match_context_8 * , uint32_t )
@@ -5722,10 +5724,10 @@ extern int pcre2_set_recursion_limit_8 ( pcre2_match_context_8 * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_recursion_limit_8`](../text.lm2#L5225):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_limit_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5740,12 +5742,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `void * ( * ) ( size_t , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void ( * ) ( void * , void * )` | Parameter of the source C declaration. |
-| `arg4` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
+| `arg3` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg4` | `@` | — |
 
 ```c
 extern int pcre2_set_recursion_memory_management_16 ( pcre2_match_context_16 * , void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -5753,10 +5755,10 @@ extern int pcre2_set_recursion_memory_management_16 ( pcre2_match_context_16 * ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_recursion_memory_management_16`](../text.lm2#L4956):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_memory_management_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5771,12 +5773,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `void * ( * ) ( size_t , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void ( * ) ( void * , void * )` | Parameter of the source C declaration. |
-| `arg4` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
+| `arg3` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg4` | `@` | — |
 
 ```c
 extern int pcre2_set_recursion_memory_management_32 ( pcre2_match_context_32 * , void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -5784,10 +5786,10 @@ extern int pcre2_set_recursion_memory_management_32 ( pcre2_match_context_32 * ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_recursion_memory_management_32`](../text.lm2#L5069):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_memory_management_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5802,12 +5804,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `void * ( * ) ( size_t , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void ( * ) ( void * , void * )` | Parameter of the source C declaration. |
-| `arg4` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_void_size_t_void_5325cded03` | — |
+| `arg3` | `c.lmx_knowledge_extra_pcre2_void_void_void_7807d67c54` | — |
+| `arg4` | `@` | — |
 
 ```c
 extern int pcre2_set_recursion_memory_management_8 ( pcre2_match_context_8 * , void * ( * ) ( size_t , void * ) , void ( * ) ( void * , void * ) , void * )
@@ -5815,10 +5817,10 @@ extern int pcre2_set_recursion_memory_management_8 ( pcre2_match_context_8 * , v
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_recursion_memory_management_8`](../text.lm2#L5182):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_memory_management_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5833,11 +5835,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_substitute_callout_block_16 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_substitute_callout_block_16_void_4357e39b03` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_substitute_callout_16 ( pcre2_match_context_16 * , int ( * ) ( pcre2_substitute_callout_block_16 * , void * ) , void * )
@@ -5845,10 +5847,10 @@ extern int pcre2_set_substitute_callout_16 ( pcre2_match_context_16 * , int ( * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_substitute_callout_16`](../text.lm2#L4912):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_callout_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5863,11 +5865,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_substitute_callout_block_32 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_substitute_callout_block_32_void_b707642ed1` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_substitute_callout_32 ( pcre2_match_context_32 * , int ( * ) ( pcre2_substitute_callout_block_32 * , void * ) , void * )
@@ -5875,10 +5877,10 @@ extern int pcre2_set_substitute_callout_32 ( pcre2_match_context_32 * , int ( * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_substitute_callout_32`](../text.lm2#L5039):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_callout_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5893,11 +5895,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `int ( * ) ( pcre2_substitute_callout_block_8 * , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_int_pcre2_substitute_callout_block_8_void_def1d1cccc` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_substitute_callout_8 ( pcre2_match_context_8 * , int ( * ) ( pcre2_substitute_callout_block_8 * , void * ) , void * )
@@ -5905,10 +5907,10 @@ extern int pcre2_set_substitute_callout_8 ( pcre2_match_context_8 * , int ( * ) 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_substitute_callout_8`](../text.lm2#L5152):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_callout_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5923,11 +5925,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t ( * ) ( PCRE2_SPTR16 , size_t , PCRE2_UCHAR16 * , size_t , int , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_16` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_size_t_PCRE2_SPTR16_size_t_PCRE2_UCHAR16_size_t__cdc80b4ddd` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_substitute_case_callout_16 ( pcre2_match_context_16 * , size_t ( * ) ( PCRE2_SPTR16 , size_t , PCRE2_UCHAR16 * , size_t , int , void * ) , void * )
@@ -5935,10 +5937,10 @@ extern int pcre2_set_substitute_case_callout_16 ( pcre2_match_context_16 * , siz
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_substitute_case_callout_16`](../text.lm2#L4940):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_case_callout_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5953,11 +5955,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t ( * ) ( PCRE2_SPTR32 , size_t , PCRE2_UCHAR32 * , size_t , int , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_32` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_size_t_PCRE2_SPTR32_size_t_PCRE2_UCHAR32_size_t__705f5beae2` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_substitute_case_callout_32 ( pcre2_match_context_32 * , size_t ( * ) ( PCRE2_SPTR32 , size_t , PCRE2_UCHAR32 * , size_t , int , void * ) , void * )
@@ -5965,10 +5967,10 @@ extern int pcre2_set_substitute_case_callout_32 ( pcre2_match_context_32 * , siz
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_substitute_case_callout_32`](../text.lm2#L5053):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_case_callout_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5983,11 +5985,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg2` | `size_t ( * ) ( PCRE2_SPTR8 , size_t , PCRE2_UCHAR8 * , size_t , int , void * )` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_context_8` | — |
+| `arg2` | `c.lmx_knowledge_extra_pcre2_size_t_PCRE2_SPTR8_size_t_PCRE2_UCHAR8_size_t_in_096d904039` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern int pcre2_set_substitute_case_callout_8 ( pcre2_match_context_8 * , size_t ( * ) ( PCRE2_SPTR8 , size_t , PCRE2_UCHAR8 * , size_t , int , void * ) , void * )
@@ -5995,10 +5997,10 @@ extern int pcre2_set_substitute_case_callout_8 ( pcre2_match_context_8 * , size_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_set_substitute_case_callout_8`](../text.lm2#L5166):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_case_callout_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6013,19 +6015,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_16 *` | Parameter of the source C declaration. |
-| `arg8` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg9` | `size_t` | Parameter of the source C declaration. |
-| `arg10` | `PCRE2_UCHAR16 *` | Parameter of the source C declaration. |
-| `arg11` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_16` | — |
+| `arg7` | `@c.pcre2_match_context_16` | — |
+| `arg8` | `c.PCRE2_SPTR16` | — |
+| `arg9` | `size_t` | — |
+| `arg10` | `@c.PCRE2_UCHAR16` | — |
+| `arg11` | `@size_t` | — |
 
 ```c
 extern int pcre2_substitute_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size_t , uint32_t , pcre2_match_data_16 * , pcre2_match_context_16 * , PCRE2_SPTR16 , size_t , PCRE2_UCHAR16 * , size_t * )
@@ -6033,10 +6035,10 @@ extern int pcre2_substitute_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substitute_16`](../text.lm2#L3959):**
 
 ```lm2
-text\regex\pcre2\pcre2_substitute_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; arg11 := input_arg11)
+text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6051,19 +6053,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_32 *` | Parameter of the source C declaration. |
-| `arg8` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg9` | `size_t` | Parameter of the source C declaration. |
-| `arg10` | `PCRE2_UCHAR32 *` | Parameter of the source C declaration. |
-| `arg11` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_32` | — |
+| `arg7` | `@c.pcre2_match_context_32` | — |
+| `arg8` | `c.PCRE2_SPTR32` | — |
+| `arg9` | `size_t` | — |
+| `arg10` | `@c.PCRE2_UCHAR32` | — |
+| `arg11` | `@size_t` | — |
 
 ```c
 extern int pcre2_substitute_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size_t , uint32_t , pcre2_match_data_32 * , pcre2_match_context_32 * , PCRE2_SPTR32 , size_t , PCRE2_UCHAR32 * , size_t * )
@@ -6071,10 +6073,10 @@ extern int pcre2_substitute_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substitute_32`](../text.lm2#L4082):**
 
 ```lm2
-text\regex\pcre2\pcre2_substitute_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; arg11 := input_arg11)
+text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6089,19 +6091,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `uint32_t` | Parameter of the source C declaration. |
-| `arg6` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg7` | `pcre2_match_context_8 *` | Parameter of the source C declaration. |
-| `arg8` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg9` | `size_t` | Parameter of the source C declaration. |
-| `arg10` | `PCRE2_UCHAR8 *` | Parameter of the source C declaration. |
-| `arg11` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.uint32_t` | — |
+| `arg6` | `@c.pcre2_match_data_8` | — |
+| `arg7` | `@c.pcre2_match_context_8` | — |
+| `arg8` | `c.PCRE2_SPTR8` | — |
+| `arg9` | `size_t` | — |
+| `arg10` | `@c.PCRE2_UCHAR8` | — |
+| `arg11` | `@size_t` | — |
 
 ```c
 extern int pcre2_substitute_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t , uint32_t , pcre2_match_data_8 * , pcre2_match_context_8 * , PCRE2_SPTR8 , size_t , PCRE2_UCHAR8 * , size_t * )
@@ -6109,10 +6111,10 @@ extern int pcre2_substitute_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , si
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substitute_8`](../text.lm2#L4313):**
 
 ```lm2
-text\regex\pcre2\pcre2_substitute_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; arg11 := input_arg11)
+text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6127,12 +6129,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR16 *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg3` | `@c.PCRE2_UCHAR16` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_copy_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 , PCRE2_UCHAR16 * , size_t * )
@@ -6140,10 +6142,10 @@ extern int pcre2_substring_copy_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_copy_byname_16`](../text.lm2#L5253):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_byname_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6158,12 +6160,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR32 *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg3` | `@c.PCRE2_UCHAR32` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_copy_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 , PCRE2_UCHAR32 * , size_t * )
@@ -6171,10 +6173,10 @@ extern int pcre2_substring_copy_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_copy_byname_32`](../text.lm2#L5373):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_byname_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6189,12 +6191,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR8 *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg3` | `@c.PCRE2_UCHAR8` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_copy_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , PCRE2_UCHAR8 * , size_t * )
@@ -6202,10 +6204,10 @@ extern int pcre2_substring_copy_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_copy_byname_8`](../text.lm2#L5493):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_byname_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6220,12 +6222,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR16 *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@c.PCRE2_UCHAR16` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_copy_bynumber_16 ( pcre2_match_data_16 * , uint32_t , PCRE2_UCHAR16 * , size_t * )
@@ -6233,10 +6235,10 @@ extern int pcre2_substring_copy_bynumber_16 ( pcre2_match_data_16 * , uint32_t ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_copy_bynumber_16`](../text.lm2#L5299):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_bynumber_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6251,12 +6253,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR32 *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@c.PCRE2_UCHAR32` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_copy_bynumber_32 ( pcre2_match_data_32 * , uint32_t , PCRE2_UCHAR32 * , size_t * )
@@ -6264,10 +6266,10 @@ extern int pcre2_substring_copy_bynumber_32 ( pcre2_match_data_32 * , uint32_t ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_copy_bynumber_32`](../text.lm2#L5419):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_bynumber_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6282,12 +6284,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR8 *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@c.PCRE2_UCHAR8` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_copy_bynumber_8 ( pcre2_match_data_8 * , uint32_t , PCRE2_UCHAR8 * , size_t * )
@@ -6295,10 +6297,10 @@ extern int pcre2_substring_copy_bynumber_8 ( pcre2_match_data_8 * , uint32_t , P
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_copy_bynumber_8`](../text.lm2#L5539):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_bynumber_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6313,9 +6315,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR16 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PCRE2_UCHAR16` | — |
 
 ```c
 extern void pcre2_substring_free_16 ( PCRE2_UCHAR16 * )
@@ -6323,10 +6325,10 @@ extern void pcre2_substring_free_16 ( PCRE2_UCHAR16 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_free_16`](../text.lm2#L5719):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_substring_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6341,9 +6343,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PCRE2_UCHAR32` | — |
 
 ```c
 extern void pcre2_substring_free_32 ( PCRE2_UCHAR32 * )
@@ -6351,10 +6353,10 @@ extern void pcre2_substring_free_32 ( PCRE2_UCHAR32 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_free_32`](../text.lm2#L5733):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_substring_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6369,9 +6371,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR8 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.PCRE2_UCHAR8` | — |
 
 ```c
 extern void pcre2_substring_free_8 ( PCRE2_UCHAR8 * )
@@ -6379,10 +6381,10 @@ extern void pcre2_substring_free_8 ( PCRE2_UCHAR8 * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_free_8`](../text.lm2#L5747):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_substring_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6397,12 +6399,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR16 * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg3` | `@@c.PCRE2_UCHAR16` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_get_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 , PCRE2_UCHAR16 * * , size_t * )
@@ -6410,10 +6412,10 @@ extern int pcre2_substring_get_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_get_byname_16`](../text.lm2#L5269):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_byname_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6428,12 +6430,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR32 * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg3` | `@@c.PCRE2_UCHAR32` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_get_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 , PCRE2_UCHAR32 * * , size_t * )
@@ -6441,10 +6443,10 @@ extern int pcre2_substring_get_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_get_byname_32`](../text.lm2#L5389):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_byname_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6459,12 +6461,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR8 * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg3` | `@@c.PCRE2_UCHAR8` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_get_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , PCRE2_UCHAR8 * * , size_t * )
@@ -6472,10 +6474,10 @@ extern int pcre2_substring_get_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , P
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_get_byname_8`](../text.lm2#L5509):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_byname_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6490,12 +6492,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR16 * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@@c.PCRE2_UCHAR16` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_get_bynumber_16 ( pcre2_match_data_16 * , uint32_t , PCRE2_UCHAR16 * * , size_t * )
@@ -6503,10 +6505,10 @@ extern int pcre2_substring_get_bynumber_16 ( pcre2_match_data_16 * , uint32_t , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_get_bynumber_16`](../text.lm2#L5315):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_bynumber_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6521,12 +6523,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR32 * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@@c.PCRE2_UCHAR32` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_get_bynumber_32 ( pcre2_match_data_32 * , uint32_t , PCRE2_UCHAR32 * * , size_t * )
@@ -6534,10 +6536,10 @@ extern int pcre2_substring_get_bynumber_32 ( pcre2_match_data_32 * , uint32_t , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_get_bynumber_32`](../text.lm2#L5435):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_bynumber_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6552,12 +6554,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_UCHAR8 * *` | Parameter of the source C declaration. |
-| `arg4` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@@c.PCRE2_UCHAR8` | — |
+| `arg4` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_get_bynumber_8 ( pcre2_match_data_8 * , uint32_t , PCRE2_UCHAR8 * * , size_t * )
@@ -6565,10 +6567,10 @@ extern int pcre2_substring_get_bynumber_8 ( pcre2_match_data_8 * , uint32_t , PC
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_get_bynumber_8`](../text.lm2#L5555):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_bynumber_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6583,11 +6585,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg3` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg3` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_length_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 , size_t * )
@@ -6595,10 +6597,10 @@ extern int pcre2_substring_length_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_length_byname_16`](../text.lm2#L5283):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_byname_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6613,11 +6615,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg3` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg3` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_length_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 , size_t * )
@@ -6625,10 +6627,10 @@ extern int pcre2_substring_length_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_length_byname_32`](../text.lm2#L5403):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_byname_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6643,11 +6645,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg3` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg3` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_length_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , size_t * )
@@ -6655,10 +6657,10 @@ extern int pcre2_substring_length_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_length_byname_8`](../text.lm2#L5523):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_byname_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6673,11 +6675,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_length_bynumber_16 ( pcre2_match_data_16 * , uint32_t , size_t * )
@@ -6685,10 +6687,10 @@ extern int pcre2_substring_length_bynumber_16 ( pcre2_match_data_16 * , uint32_t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_length_bynumber_16`](../text.lm2#L5329):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_bynumber_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6703,11 +6705,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_length_bynumber_32 ( pcre2_match_data_32 * , uint32_t , size_t * )
@@ -6715,10 +6717,10 @@ extern int pcre2_substring_length_bynumber_32 ( pcre2_match_data_32 * , uint32_t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_length_bynumber_32`](../text.lm2#L5449):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_bynumber_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6733,11 +6735,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `size_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `@size_t` | — |
 
 ```c
 extern int pcre2_substring_length_bynumber_8 ( pcre2_match_data_8 * , uint32_t , size_t * )
@@ -6745,10 +6747,10 @@ extern int pcre2_substring_length_bynumber_8 ( pcre2_match_data_8 * , uint32_t ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_length_bynumber_8`](../text.lm2#L5569):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_bynumber_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6763,9 +6765,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR16 * *` | Parameter of the source C declaration. |
+| `arg1` | `@@c.PCRE2_UCHAR16` | — |
 
 ```c
 extern void pcre2_substring_list_free_16 ( PCRE2_UCHAR16 * * )
@@ -6773,10 +6775,10 @@ extern void pcre2_substring_list_free_16 ( PCRE2_UCHAR16 * * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_list_free_16`](../text.lm2#L6345):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_free_16(arg1 := input_arg1)
+text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6791,9 +6793,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR32 * *` | Parameter of the source C declaration. |
+| `arg1` | `@@c.PCRE2_UCHAR32` | — |
 
 ```c
 extern void pcre2_substring_list_free_32 ( PCRE2_UCHAR32 * * )
@@ -6801,10 +6803,10 @@ extern void pcre2_substring_list_free_32 ( PCRE2_UCHAR32 * * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_list_free_32`](../text.lm2#L6354):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_free_32(arg1 := input_arg1)
+text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6819,9 +6821,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `PCRE2_UCHAR8 * *` | Parameter of the source C declaration. |
+| `arg1` | `@@c.PCRE2_UCHAR8` | — |
 
 ```c
 extern void pcre2_substring_list_free_8 ( PCRE2_UCHAR8 * * )
@@ -6829,10 +6831,10 @@ extern void pcre2_substring_list_free_8 ( PCRE2_UCHAR8 * * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_list_free_8`](../text.lm2#L6363):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_free_8(arg1 := input_arg1)
+text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6847,11 +6849,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_UCHAR16 * * *` | Parameter of the source C declaration. |
-| `arg3` | `size_t * *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_16` | — |
+| `arg2` | `@@@c.PCRE2_UCHAR16` | — |
+| `arg3` | `@@size_t` | — |
 
 ```c
 extern int pcre2_substring_list_get_16 ( pcre2_match_data_16 * , PCRE2_UCHAR16 * * * , size_t * * )
@@ -6859,10 +6861,10 @@ extern int pcre2_substring_list_get_16 ( pcre2_match_data_16 * , PCRE2_UCHAR16 *
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_list_get_16`](../text.lm2#L5343):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_get_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6877,11 +6879,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_UCHAR32 * * *` | Parameter of the source C declaration. |
-| `arg3` | `size_t * *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_32` | — |
+| `arg2` | `@@@c.PCRE2_UCHAR32` | — |
+| `arg3` | `@@size_t` | — |
 
 ```c
 extern int pcre2_substring_list_get_32 ( pcre2_match_data_32 * , PCRE2_UCHAR32 * * * , size_t * * )
@@ -6889,10 +6891,10 @@ extern int pcre2_substring_list_get_32 ( pcre2_match_data_32 * , PCRE2_UCHAR32 *
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_list_get_32`](../text.lm2#L5463):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_get_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6907,11 +6909,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `pcre2_match_data_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_UCHAR8 * * *` | Parameter of the source C declaration. |
-| `arg3` | `size_t * *` | Parameter of the source C declaration. |
+| `arg1` | `@c.pcre2_match_data_8` | — |
+| `arg2` | `@@@c.PCRE2_UCHAR8` | — |
+| `arg3` | `@@size_t` | — |
 
 ```c
 extern int pcre2_substring_list_get_8 ( pcre2_match_data_8 * , PCRE2_UCHAR8 * * * , size_t * * )
@@ -6919,10 +6921,10 @@ extern int pcre2_substring_list_get_8 ( pcre2_match_data_8 * , PCRE2_UCHAR8 * * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_list_get_8`](../text.lm2#L5583):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_get_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+text\regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6937,12 +6939,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_SPTR16 *` | Parameter of the source C declaration. |
-| `arg4` | `PCRE2_SPTR16 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
+| `arg3` | `@c.PCRE2_SPTR16` | — |
+| `arg4` | `@c.PCRE2_SPTR16` | — |
 
 ```c
 extern int pcre2_substring_nametable_scan_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , PCRE2_SPTR16 * , PCRE2_SPTR16 * )
@@ -6950,10 +6952,10 @@ extern int pcre2_substring_nametable_scan_16 ( const pcre2_code_16 * , PCRE2_SPT
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_nametable_scan_16`](../text.lm2#L3856):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_nametable_scan_16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6968,12 +6970,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_SPTR32 *` | Parameter of the source C declaration. |
-| `arg4` | `PCRE2_SPTR32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
+| `arg3` | `@c.PCRE2_SPTR32` | — |
+| `arg4` | `@c.PCRE2_SPTR32` | — |
 
 ```c
 extern int pcre2_substring_nametable_scan_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , PCRE2_SPTR32 * , PCRE2_SPTR32 * )
@@ -6981,10 +6983,10 @@ extern int pcre2_substring_nametable_scan_32 ( const pcre2_code_32 * , PCRE2_SPT
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_nametable_scan_32`](../text.lm2#L4164):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_nametable_scan_32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6999,12 +7001,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
-| `arg3` | `PCRE2_SPTR8 *` | Parameter of the source C declaration. |
-| `arg4` | `PCRE2_SPTR8 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
+| `arg3` | `@c.PCRE2_SPTR8` | — |
+| `arg4` | `@c.PCRE2_SPTR8` | — |
 
 ```c
 extern int pcre2_substring_nametable_scan_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , PCRE2_SPTR8 * , PCRE2_SPTR8 * )
@@ -7012,10 +7014,10 @@ extern int pcre2_substring_nametable_scan_8 ( const pcre2_code_8 * , PCRE2_SPTR8
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_nametable_scan_8`](../text.lm2#L4224):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_nametable_scan_8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+text\regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7030,10 +7032,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_16 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR16` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_16_3f5437ae33` | — |
+| `arg2` | `c.PCRE2_SPTR16` | — |
 
 ```c
 extern int pcre2_substring_number_from_name_16 ( const pcre2_code_16 * , PCRE2_SPTR16 )
@@ -7041,10 +7043,10 @@ extern int pcre2_substring_number_from_name_16 ( const pcre2_code_16 * , PCRE2_S
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_number_from_name_16`](../text.lm2#L3915):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_number_from_name_16(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7059,10 +7061,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_32 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR32` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_32_c0735ec33b` | — |
+| `arg2` | `c.PCRE2_SPTR32` | — |
 
 ```c
 extern int pcre2_substring_number_from_name_32 ( const pcre2_code_32 * , PCRE2_SPTR32 )
@@ -7070,10 +7072,10 @@ extern int pcre2_substring_number_from_name_32 ( const pcre2_code_32 * , PCRE2_S
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_number_from_name_32`](../text.lm2#L4134):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_number_from_name_32(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7088,10 +7090,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const pcre2_code_8 *` | Parameter of the source C declaration. |
-| `arg2` | `PCRE2_SPTR8` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_knowledge_extra_pcre2_readonly_pcre2_code_8_b6567ac48e` | — |
+| `arg2` | `c.PCRE2_SPTR8` | — |
 
 ```c
 extern int pcre2_substring_number_from_name_8 ( const pcre2_code_8 * , PCRE2_SPTR8 )
@@ -7099,10 +7101,10 @@ extern int pcre2_substring_number_from_name_8 ( const pcre2_code_8 * , PCRE2_SPT
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pcre2_substring_number_from_name_8`](../text.lm2#L4236):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_number_from_name_8(arg1 := input_arg1; arg2 := input_arg2)
+text\regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

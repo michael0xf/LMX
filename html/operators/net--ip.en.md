@@ -34,10 +34,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   **Result:** a new altcp_pcb or NULL on error
 
-  **Call shape:**
+  **Call shape [`altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L20461):**
 
   ```lm2
-  net\lwip\altcp_new_ip_type(allocator := input_allocator; ip_type := input_ip_type)
+  net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,10 +48,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
 - [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315)
 
-  **Call shape:**
+  **Call shape [`altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16315):**
 
   ```lm2
-  net\lwip\altcp_tcp_new_ip_type(ip_type := input_ip_type)
+  net\lwip\altcp_tcp_new_ip_type(input_ip_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   Print an IP header by using LWIP_DEBUGF
 
-  **Call shape:**
+  **Call shape [`ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16030):**
 
   ```lm2
-  net\lwip\ip4_debug_print(p := input_p)
+  net\lwip\ip4_debug_print(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -82,10 +82,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   **Result:** ERR_OK if sent successfully, err_t otherwise
 
-  **Call shape:**
+  **Call shape [`ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L18287):**
 
   ```lm2
-  net\lwip\ip4_frag(p := input_p; netif := input_netif; dest := input_dest)
+  net\lwip\ip4_frag(input_p input_netif input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,10 +101,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
   processed, but currently always returns ERR_OK)
 
-  **Call shape:**
+  **Call shape [`ip4_input`](../../docs/core_catalog/bindings/net.lm2#L18728):**
 
   ```lm2
-  net\lwip\ip4_input(p := input_p; inp := input_inp)
+  net\lwip\ip4_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -120,10 +120,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Result:** ERR_RTE if no route is found
   see ip_output_if() for more return values
 
-  **Call shape:**
+  **Call shape [`ip4_output`](../../docs/core_catalog/bindings/net.lm2#L18396):**
 
   ```lm2
-  net\lwip\ip4_output(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto)
+  net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,10 +139,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Result:** ERR_RTE if no route is found
   see ip_output_if() for more return values
 
-  **Call shape:**
+  **Call shape [`ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18591):**
 
   ```lm2
-  net\lwip\ip4_output_hinted(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif_hint := input_netif_hint)
+  net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -159,10 +159,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   ERR_BUF if p doesn't have enough space for IP/LINK headers
   returns errors returned by netif->output
 
-  **Call shape:**
+  **Call shape [`ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L18552):**
 
   ```lm2
-  net\lwip\ip4_output_if(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
+  net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -175,10 +175,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   Same as ip_output_if() but with the possibility to include IP options:
 
-  **Call shape:**
+  **Call shape [`ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L18332):**
 
   ```lm2
-  net\lwip\ip4_output_if_opt(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
+  net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,10 +191,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   Same as ip_output_if_opt() but 'src' address is not replaced by netif address when it is 'any'.
 
-  **Call shape:**
+  **Call shape [`ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L18346):**
 
   ```lm2
-  net\lwip\ip4_output_if_opt_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
+  net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,10 +207,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   Same as ip_output_if() but 'src' address is not replaced by netif address when it is 'any'.
 
-  **Call shape:**
+  **Call shape [`ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18564):**
 
   ```lm2
-  net\lwip\ip4_output_if_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
+  net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -225,10 +225,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   **Result:** NULL if reassembly is incomplete, ? otherwise
 
-  **Call shape:**
+  **Call shape [`ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L15985):**
 
   ```lm2
-  net\lwip\ip4_reass(p := input_p)
+  net\lwip\ip4_reass(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -241,10 +241,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   Print an IPv6 header by using LWIP_DEBUGF
 
-  **Call shape:**
+  **Call shape [`ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L16036):**
 
   ```lm2
-  net\lwip\ip6_debug_print(p := input_p)
+  net\lwip\ip6_debug_print(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   **Result:** ERR_OK if sent successfully, err_t otherwise
 
-  **Call shape:**
+  **Call shape [`ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L18522):**
 
   ```lm2
-  net\lwip\ip6_frag(p := input_p; netif := input_netif; dest := input_dest)
+  net\lwip\ip6_frag(input_p input_netif input_dest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,10 +278,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
   processed, but currently always returns ERR_OK)
 
-  **Call shape:**
+  **Call shape [`ip6_input`](../../docs/core_catalog/bindings/net.lm2#L18739):**
 
   ```lm2
-  net\lwip\ip6_input(p := input_p; inp := input_inp)
+  net\lwip\ip6_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,10 +296,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   **Result:** ERR_OK if hop-by-hop header was added, ERR_* otherwise
 
-  **Call shape:**
+  **Call shape [`ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L19079):**
 
   ```lm2
-  net\lwip\ip6_options_add_hbh_ra(p := input_p; nexth := input_nexth; value := input_value)
+  net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -315,10 +315,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Result:** ERR_RTE if no route is found
   see ip_output_if() for more return values
 
-  **Call shape:**
+  **Call shape [`ip6_output`](../../docs/core_catalog/bindings/net.lm2#L18371):**
 
   ```lm2
-  net\lwip\ip6_output(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth)
+  net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,10 +334,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Result:** ERR_RTE if no route is found
   see ip_output_if() for more return values
 
-  **Call shape:**
+  **Call shape [`ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L18423):**
 
   ```lm2
-  net\lwip\ip6_output_hinted(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif_hint := input_netif_hint)
+  net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +354,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   ERR_BUF if p doesn't have enough space for IPv6/LINK headers
   returns errors returned by netif->output_ip6
 
-  **Call shape:**
+  **Call shape [`ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L18682):**
 
   ```lm2
-  net\lwip\ip6_output_if(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
+  net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,10 +370,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   Same as ip6_output_if() but 'src' address is not replaced by netif address when it is 'any'.
 
-  **Call shape:**
+  **Call shape [`ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L18694):**
 
   ```lm2
-  net\lwip\ip6_output_if_src(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
+  net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,10 +389,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Result:** NULL if reassembly is incomplete, pbuf pointing to
   IPv6 Header if reassembly is complete
 
-  **Call shape:**
+  **Call shape [`ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L15992):**
 
   ```lm2
-  net\lwip\ip6_reass(p := input_p)
+  net\lwip\ip6_reass(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -403,7 +403,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
 - [`net\ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776)
 
-  **Call shape:**
+  **Call shape [`ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20776):**
 
   ```lm2
   net\lwip\ip6_reass_tmr()
@@ -417,10 +417,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
 - [`net\ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745)
 
-  **Call shape:**
+  **Call shape [`ip_input`](../../docs/core_catalog/bindings/net.lm2#L18745):**
 
   ```lm2
-  net\lwip\ip_input(p := input_p; inp := input_inp)
+  net\lwip\ip_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,7 +431,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
 - [`net\ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781)
 
-  **Call shape:**
+  **Call shape [`ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L20781):**
 
   ```lm2
   net\lwip\ip_reass_init()
@@ -447,7 +447,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   Reassembly timer base function for both NO_SYS == 0 and 1 (!).
 
-  **Call shape:**
+  **Call shape [`ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L20787):**
 
   ```lm2
   net\lwip\ip_reass_tmr()
@@ -461,10 +461,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
 - [`net\raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347)
 
-  **Call shape:**
+  **Call shape [`raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16347):**
 
   ```lm2
-  net\lwip\raw_new_ip_type(type := input_type; proto := input_proto)
+  net\lwip\raw_new_ip_type(input_type input_proto)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,10 +477,10 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   **Result:** a new tcp_pcb that initially is in state CLOSED
 
-  **Call shape:**
+  **Call shape [`tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16358):**
 
   ```lm2
-  net\lwip\tcp_new_ip_type(type := input_type)
+  net\lwip\tcp_new_ip_type(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +494,10 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Result:** The UDP PCB which was created. NULL if the PCB data structure
   could not be allocated.
 
-  **Call shape:**
+  **Call shape [`udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L16369):**
 
   ```lm2
-  net\lwip\udp_new_ip_type(type := input_type)
+  net\lwip\udp_new_ip_type(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,10 +521,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L2995)
 
-  **Call shape:**
+  **Call shape [`cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L2995):**
 
   ```lm2
-  net\cute_net\cn_client_free_packet(client := input_client; packet := input_packet)
+  net\cute_net\cn_client_free_packet(input_client input_packet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +535,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229)
 
-  **Call shape:**
+  **Call shape [`cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3229):**
 
   ```lm2
-  net\cute_net\cn_client_get_packet_loss_estimate(client := input_client)
+  net\cute_net\cn_client_get_packet_loss_estimate(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,10 +551,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   Returns a packet from the server if one is available. You must free this packet when you're done by calling `cn_client_free_packet`.
 
-  **Call shape:**
+  **Call shape [`cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3013):**
 
   ```lm2
-  net\cute_net\cn_client_pop_packet(client := input_client; packet := input_packet; size := input_size; was_sent_reliably := input_was_sent_reliably)
+  net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,10 +565,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178)
 
-  **Call shape:**
+  **Call shape [`cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3178):**
 
   ```lm2
-  net\cute_net\cn_server_free_packet(server := input_server; client_index := input_client_index; data := input_data)
+  net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,10 +579,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146)
 
-  **Call shape:**
+  **Call shape [`cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3146):**
 
   ```lm2
-  net\cute_net\cn_server_get_packet_loss_estimate(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +597,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** the packet on success, NULL on failure
 
-  **Call shape:**
+  **Call shape [`enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L6757):**
 
   ```lm2
-  net\enet\enet_packet_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,10 +613,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   Destroys the packet and deallocates its data.
 
-  **Call shape:**
+  **Call shape [`enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L7258):**
 
   ```lm2
-  net\enet\enet_packet_destroy(arg1 := input_arg1)
+  net\enet\enet_packet_destroy(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,10 +631,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L6937):**
 
   ```lm2
-  net\enet\enet_packet_resize(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_packet_resize(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -647,10 +647,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   Send an icmpv6 'packet too big' packet.
 
-  **Call shape:**
+  **Call shape [`icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L18935):**
 
   ```lm2
-  net\lwip\icmp6_packet_too_big(p := input_p; mtu := input_mtu)
+  net\lwip\icmp6_packet_too_big(input_p input_mtu)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,10 +661,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555)
 
-  **Call shape:**
+  **Call shape [`netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L17555):**
 
   ```lm2
-  net\lwip\netconn_recv_tcp_pbuf(conn := input_conn; new_buf := input_new_buf)
+  net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -675,10 +675,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444)
 
-  **Call shape:**
+  **Call shape [`netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L17444):**
 
   ```lm2
-  net\lwip\netconn_recv_tcp_pbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
+  net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,10 +694,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Result:** the allocated pbuf. If multiple pbufs where allocated, this
   is the first pbuf of a pbuf chain.
 
-  **Call shape:**
+  **Call shape [`pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19780):**
 
   ```lm2
-  net\lwip\pbuf_alloc(l := input_l; length := input_length; type := input_type)
+  net\lwip\pbuf_alloc(input_l input_length input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,10 +710,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** the allocated pbuf.
 
-  **Call shape:**
+  **Call shape [`pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L20428):**
 
   ```lm2
-  net\lwip\pbuf_alloc_reference(payload := input_payload; length := input_length; type := input_type)
+  net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +724,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804)
 
-  **Call shape:**
+  **Call shape [`pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19804):**
 
   ```lm2
-  net\lwip\pbuf_alloced_custom(l := input_l; length := input_length; type := input_type; p := input_p; payload_mem := input_payload_mem; payload_mem_len := input_payload_mem_len)
+  net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,10 +738,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958)
 
-  **Call shape:**
+  **Call shape [`pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L15958):**
 
   ```lm2
-  net\lwip\pbuf_cat(head := input_head; tail := input_tail)
+  net\lwip\pbuf_cat(input_head input_tail)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -752,10 +752,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964)
 
-  **Call shape:**
+  **Call shape [`pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15964):**
 
   ```lm2
-  net\lwip\pbuf_chain(head := input_head; tail := input_tail)
+  net\lwip\pbuf_chain(input_head input_tail)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +770,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** the number of pbufs in a chain
 
-  **Call shape:**
+  **Call shape [`pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L15517):**
 
   ```lm2
-  net\lwip\pbuf_clen(p := input_p)
+  net\lwip\pbuf_clen(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,10 +786,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** a new pbuf or NULL if allocation fails
 
-  **Call shape:**
+  **Call shape [`pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19756):**
 
   ```lm2
-  net\lwip\pbuf_clone(l := input_l; type := input_type; p := input_p)
+  net\lwip\pbuf_clone(input_l input_type input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Result:** a new, single pbuf (p->next is NULL)
   or the old pbuf if allocation fails
 
-  **Call shape:**
+  **Call shape [`pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L18821):**
 
   ```lm2
-  net\lwip\pbuf_coalesce(p := input_p; layer := input_layer)
+  net\lwip\pbuf_coalesce(input_p input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,10 +822,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   enough to hold p_from
   ERR_VAL if any of the pbufs are part of a queue
 
-  **Call shape:**
+  **Call shape [`pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L18437):**
 
   ```lm2
-  net\lwip\pbuf_copy(p_to := input_p_to; p_from := input_p_from)
+  net\lwip\pbuf_copy(input_p_to input_p_from)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,10 +838,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** the number of bytes copied, or 0 on failure
 
-  **Call shape:**
+  **Call shape [`pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L16926):**
 
   ```lm2
-  net\lwip\pbuf_copy_partial(p := input_p; dataptr := input_dataptr; len := input_len; offset := input_offset)
+  net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -857,10 +857,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   or p_to is not big enough to hold copy_len at offset
   ERR_VAL if any of the pbufs are part of a queue
 
-  **Call shape:**
+  **Call shape [`pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L18305):**
 
   ```lm2
-  net\lwip\pbuf_copy_partial_pbuf(p_to := input_p_to; p_from := input_p_from; copy_len := input_copy_len; offset := input_offset)
+  net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +875,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** remainder of the pbuf chain, or NULL if it was de-allocated.
 
-  **Call shape:**
+  **Call shape [`pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L15999):**
 
   ```lm2
-  net\lwip\pbuf_dechain(p := input_p)
+  net\lwip\pbuf_dechain(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -894,10 +894,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Result:** ERR_OK if successful, another error if the data does not fit
   within the (first) pbuf (no pbuf queues!)
 
-  **Call shape:**
+  **Call shape [`pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L18894):**
 
   ```lm2
-  net\lwip\pbuf_fill_chksum(p := input_p; start_offset := input_start_offset; dataptr := input_dataptr; len := input_len; chksum := input_chksum)
+  net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +913,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Result:** the number of pbufs that were de-allocated
   from the head of the chain.
 
-  **Call shape:**
+  **Call shape [`pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L16021):**
 
   ```lm2
-  net\lwip\pbuf_free(p := input_p)
+  net\lwip\pbuf_free(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,10 +929,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   free pbufs or heap memory from another context without blocking
 
-  **Call shape:**
+  **Call shape [`pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L15974):**
 
   ```lm2
-  net\lwip\pbuf_free_callback(p := input_p)
+  net\lwip\pbuf_free_callback(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,7 +945,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   Attempt to reclaim some memory from queued out-of-sequence TCP segments if we run out of pool pbufs. It's better to give priority to new packets if we're running out.
 
-  **Call shape:**
+  **Call shape [`pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L20862):**
 
   ```lm2
   net\lwip\pbuf_free_ooseq()
@@ -961,10 +961,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** byte at an offset into p OR ZERO IF 'offset' >= p->tot_len
 
-  **Call shape:**
+  **Call shape [`pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L16874):**
 
   ```lm2
-  net\lwip\pbuf_get_at(p := input_p; offset := input_offset)
+  net\lwip\pbuf_get_at(input_p input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +979,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   - pointer to 'buffer' if data was not contiguous and had to be copied
   - NULL on error
 
-  **Call shape:**
+  **Call shape [`pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L16908):**
 
   ```lm2
-  net\lwip\pbuf_get_contiguous(p := input_p; buffer := input_buffer; bufsize := input_bufsize; len := input_len; offset := input_offset)
+  net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -996,10 +996,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Result:** zero if equal, nonzero otherwise
   (0xffff if p is too short, diffoffset+1 otherwise)
 
-  **Call shape:**
+  **Call shape [`pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L16861):**
 
   ```lm2
-  net\lwip\pbuf_memcmp(p := input_p; offset := input_offset; s2 := input_s2; n := input_n)
+  net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1012,10 +1012,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
-  **Call shape:**
+  **Call shape [`pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L16844):**
 
   ```lm2
-  net\lwip\pbuf_memfind(p := input_p; mem := input_mem; mem_len := input_mem_len; start_offset := input_start_offset)
+  net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,10 +1026,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907)
 
-  **Call shape:**
+  **Call shape [`pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L18907):**
 
   ```lm2
-  net\lwip\pbuf_put_at(p := input_p; offset := input_offset; data := input_data)
+  net\lwip\pbuf_put_at(input_p input_offset input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1040,10 +1040,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860)
 
-  **Call shape:**
+  **Call shape [`pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L18860):**
 
   ```lm2
-  net\lwip\pbuf_realloc(p := input_p; size := input_size)
+  net\lwip\pbuf_realloc(input_p input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1054,10 +1054,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
 - [`net\pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041)
 
-  **Call shape:**
+  **Call shape [`pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L16041):**
 
   ```lm2
-  net\lwip\pbuf_ref(p := input_p)
+  net\lwip\pbuf_ref(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1070,10 +1070,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** the pbuf in the queue where the offset is or NULL when the offset is too high
 
-  **Call shape:**
+  **Call shape [`pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L18922):**
 
   ```lm2
-  net\lwip\pbuf_skip(in := input_in; in_offset := input_in_offset; out_offset := input_out_offset)
+  net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1086,10 +1086,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   This method modifies a 'pbuf chain', so that its total length is smaller than 64K. The remainder of the original pbuf chain is stored in *rest. This function never creates new pbufs, but splits an existing chain in two parts. The tot_len of the modified packet queue will likely be smaller than 64K. 'packet queues' are not supported by this function.
 
-  **Call shape:**
+  **Call shape [`pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L18651):**
 
   ```lm2
-  net\lwip\pbuf_split_64k(p := input_p; rest := input_rest)
+  net\lwip\pbuf_split_64k(input_p input_rest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1104,10 +1104,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
-  **Call shape:**
+  **Call shape [`pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L16826):**
 
   ```lm2
-  net\lwip\pbuf_strstr(p := input_p; substr := input_substr)
+  net\lwip\pbuf_strstr(input_p input_substr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,10 +1120,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
-  **Call shape:**
+  **Call shape [`pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L18606):**
 
   ```lm2
-  net\lwip\pbuf_take(buf := input_buf; dataptr := input_dataptr; len := input_len)
+  net\lwip\pbuf_take(input_buf input_dataptr input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,10 +1136,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
-  **Call shape:**
+  **Call shape [`pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L18711):**
 
   ```lm2
-  net\lwip\pbuf_take_at(buf := input_buf; dataptr := input_dataptr; len := input_len; offset := input_offset)
+  net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,10 +1152,10 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Result:** byte at an offset into p [0..0xFF] OR negative if 'offset' >= p->tot_len
 
-  **Call shape:**
+  **Call shape [`pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L16886):**
 
   ```lm2
-  net\lwip\pbuf_try_get_at(p := input_p; offset := input_offset)
+  net\lwip\pbuf_try_get_at(input_p input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1177,10 +1177,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   Send an icmpv6 'destination unreachable' packet.
 
-  **Call shape:**
+  **Call shape [`icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18464):**
 
   ```lm2
-  net\lwip\icmp6_dest_unreach(p := input_p; c := input_c)
+  net\lwip\icmp6_dest_unreach(input_p input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1193,10 +1193,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   Process an input ICMPv6 message. Called by ip6_input.
 
-  **Call shape:**
+  **Call shape [`icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L18768):**
 
   ```lm2
-  net\lwip\icmp6_input(p := input_p; inp := input_inp)
+  net\lwip\icmp6_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1209,10 +1209,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   Send an icmpv6 'parameter problem' packet.
 
-  **Call shape:**
+  **Call shape [`icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L18492):**
 
   ```lm2
-  net\lwip\icmp6_param_problem(p := input_p; c := input_c; pointer := input_pointer)
+  net\lwip\icmp6_param_problem(input_p input_c input_pointer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1225,10 +1225,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   Send an icmpv6 'time exceeded' packet.
 
-  **Call shape:**
+  **Call shape [`icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18477):**
 
   ```lm2
-  net\lwip\icmp6_time_exceeded(p := input_p; c := input_c)
+  net\lwip\icmp6_time_exceeded(input_p input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1241,10 +1241,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   Send an icmp 'destination unreachable' packet, called from ip_input() if the transport layer protocol is unknown and from udp_input() if the local port is not bound.
 
-  **Call shape:**
+  **Call shape [`icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L18506):**
 
   ```lm2
-  net\lwip\icmp_dest_unreach(p := input_p; t := input_t)
+  net\lwip\icmp_dest_unreach(input_p input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,10 +1257,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   Processes ICMP input packets, called from ip_input().
 
-  **Call shape:**
+  **Call shape [`icmp_input`](../../docs/core_catalog/bindings/net.lm2#L18775):**
 
   ```lm2
-  net\lwip\icmp_input(p := input_p; inp := input_inp)
+  net\lwip\icmp_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1273,10 +1273,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   Send a 'time exceeded' packet, called from ip_forward() if TTL is 0.
 
-  **Call shape:**
+  **Call shape [`icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L18619):**
 
   ```lm2
-  net\lwip\icmp_time_exceeded(p := input_p; t := input_t)
+  net\lwip\icmp_time_exceeded(input_p input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1289,10 +1289,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   This can be #defined to stricmp() or strcasecmp() depending on your platform
 
-  **Call shape:**
+  **Call shape [`lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L15331):**
 
   ```lm2
-  net\lwip\lwip_stricmp(str1 := input_str1; str2 := input_str2)
+  net\lwip\lwip_stricmp(input_str1 input_str2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1305,10 +1305,10 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   This can be #defined to strnicmp() or strncasecmp() depending on your platform
 
-  **Call shape:**
+  **Call shape [`lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L16507):**
 
   ```lm2
-  net\lwip\lwip_strnicmp(str1 := input_str1; str2 := input_str2; len := input_len)
+  net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -4,15 +4,17 @@ Pinned source version: `0.02 / e7812b59bbe1`. License: Public Domain OR WTFPL-2.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_87cafad4034d4a0a"></a>
 ## `mpf_abs`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_abs ( mp_float * a , mp_float * b )
@@ -34,10 +36,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_abs`](../number.lm2#L16669):**
 
 ```lm2
-number\real\libtomfloat\mpf_abs(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_abs(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +52,10 @@ Source: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_acos ( mp_float * a , mp_float * b )
@@ -75,10 +77,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_acos`](../number.lm2#L16676):**
 
 ```lm2
-number\real\libtomfloat\mpf_acos(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_acos(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,11 +93,11 @@ Source: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_add ( mp_float * a , mp_float * b , mp_float * c )
@@ -117,10 +119,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_add`](../number.lm2#L16813):**
 
 ```lm2
-number\real\libtomfloat\mpf_add(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_add(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,11 +135,11 @@ Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `long` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `c.long` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_add_d ( mp_float * a , long b , mp_float * c )
@@ -159,10 +161,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_add_d`](../number.lm2#L16514):**
 
 ```lm2
-number\real\libtomfloat\mpf_add_d(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -175,10 +177,10 @@ Source: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_asin ( mp_float * a , mp_float * b )
@@ -200,10 +202,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_asin`](../number.lm2#L16683):**
 
 ```lm2
-number\real\libtomfloat\mpf_asin(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_asin(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,10 +218,10 @@ Source: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_atan ( mp_float * a , mp_float * b )
@@ -231,10 +233,10 @@ y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_atan`](../number.lm2#L16690):**
 
 ```lm2
-number\real\libtomfloat\mpf_atan(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_atan(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,9 +249,9 @@ Source: [mpf_atan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 void mpf_clear ( mp_float * a )
@@ -269,10 +271,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpf_clear`](../number.lm2#L16657):**
 
 ```lm2
-number\real\libtomfloat\mpf_clear(a := input_a)
+number\real\libtomfloat\mpf_clear(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,12 +287,12 @@ Source: [mpf_clear.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 void mpf_clear_multi ( mp_float * a , ... )
@@ -298,7 +300,7 @@ void mpf_clear_multi ( mp_float * a , ... )
 
 **Native result:** `void`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `mpf_clear_multi`:** variadic arguments require a finite typed specialization
 
 Source: [tomfloat.h:30](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L30)
 
@@ -310,10 +312,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_cmp ( mp_float * a , mp_float * b )
@@ -335,10 +337,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_cmp`](../number.lm2#L16697):**
 
 ```lm2
-number\real\libtomfloat\mpf_cmp(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_cmp(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,11 +353,11 @@ Source: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `long` | Parameter of the source C declaration. |
-| `res` | `int *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `c.long` | — |
+| `res` | `@int` | — |
 
 ```c
 int mpf_cmp_d ( mp_float * a , long b , int * res )
@@ -375,10 +377,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_cmp_d`](../number.lm2#L16553):**
 
 ```lm2
-number\real\libtomfloat\mpf_cmp_d(a := input_a; b := input_b; res := input_res)
+number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,9 +393,9 @@ Source: [mpf_cmp_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_0 ( mp_float * a )
@@ -405,10 +407,10 @@ zero defined as 0 * 2^1
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_0`](../number.lm2#L16564):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_0(a := input_a)
+number\real\libtomfloat\mpf_const_0(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,9 +423,9 @@ Source: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_1pi ( mp_float * a )
@@ -445,10 +447,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_1pi`](../number.lm2#L16570):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_1pi(a := input_a)
+number\real\libtomfloat\mpf_const_1pi(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -461,9 +463,9 @@ Source: [mpf_const_1pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_1r2 ( mp_float * a )
@@ -485,10 +487,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_1r2`](../number.lm2#L16576):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_1r2(a := input_a)
+number\real\libtomfloat\mpf_const_1r2(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -501,9 +503,9 @@ Source: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_2pi ( mp_float * a )
@@ -525,10 +527,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_2pi`](../number.lm2#L16582):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_2pi(a := input_a)
+number\real\libtomfloat\mpf_const_2pi(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,9 +543,9 @@ Source: [mpf_const_2pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_2rpi ( mp_float * a )
@@ -565,10 +567,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_2rpi`](../number.lm2#L16588):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_2rpi(a := input_a)
+number\real\libtomfloat\mpf_const_2rpi(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,10 +583,10 @@ Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `d` | `long` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `d` | `c.long` | — |
 
 ```c
 int mpf_const_d ( mp_float * a , long d )
@@ -606,10 +608,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_d`](../number.lm2#L16499):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_d(a := input_a; d := input_d)
+number\real\libtomfloat\mpf_const_d(input_a input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,9 +624,9 @@ Source: [mpf_const_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_e ( mp_float * a )
@@ -646,10 +648,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_e`](../number.lm2#L16594):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_e(a := input_a)
+number\real\libtomfloat\mpf_const_e(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -662,9 +664,9 @@ Source: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_l10e ( mp_float * a )
@@ -686,10 +688,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_l10e`](../number.lm2#L16600):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_l10e(a := input_a)
+number\real\libtomfloat\mpf_const_l10e(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -702,9 +704,9 @@ Source: [mpf_const_l10e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_l2e ( mp_float * a )
@@ -726,10 +728,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_l2e`](../number.lm2#L16606):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_l2e(a := input_a)
+number\real\libtomfloat\mpf_const_l2e(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,9 +744,9 @@ Source: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_le2 ( mp_float * a )
@@ -766,10 +768,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_le2`](../number.lm2#L16612):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_le2(a := input_a)
+number\real\libtomfloat\mpf_const_le2(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -782,10 +784,10 @@ Source: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `long` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `c.long` | — |
 
 ```c
 int mpf_const_ln_d ( mp_float * a , long b )
@@ -807,10 +809,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_ln_d`](../number.lm2#L16480):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_ln_d(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -823,9 +825,9 @@ Source: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_pi ( mp_float * a )
@@ -837,10 +839,10 @@ Pi = 4arctan(1)
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_pi`](../number.lm2#L16618):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_pi(a := input_a)
+number\real\libtomfloat\mpf_const_pi(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -853,9 +855,9 @@ Source: [mpf_const_pi.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_pi2 ( mp_float * a )
@@ -877,10 +879,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_pi2`](../number.lm2#L16624):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_pi2(a := input_a)
+number\real\libtomfloat\mpf_const_pi2(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,9 +895,9 @@ Source: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_pi4 ( mp_float * a )
@@ -917,10 +919,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_pi4`](../number.lm2#L16630):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_pi4(a := input_a)
+number\real\libtomfloat\mpf_const_pi4(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -933,9 +935,9 @@ Source: [mpf_const_pi4.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_const_r2 ( mp_float * a )
@@ -957,10 +959,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_r2`](../number.lm2#L16636):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_r2(a := input_a)
+number\real\libtomfloat\mpf_const_r2(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +975,10 @@ Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `long` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `c.long` | — |
 
 ```c
 int mpf_const_sqrt_d ( mp_float * a , long b )
@@ -998,10 +1000,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_const_sqrt_d`](../number.lm2#L16487):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_sqrt_d(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,10 +1016,10 @@ Source: [mpf_const_sqrt_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `mp_float *` | Parameter of the source C declaration. |
-| `dest` | `mp_float *` | Parameter of the source C declaration. |
+| `src` | `@c.mp_float` | — |
+| `dest` | `@c.mp_float` | — |
 
 ```c
 int mpf_copy ( mp_float * src , mp_float * dest )
@@ -1037,10 +1039,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_copy`](../number.lm2#L16857):**
 
 ```lm2
-number\real\libtomfloat\mpf_copy(src := input_src; dest := input_dest)
+number\real\libtomfloat\mpf_copy(input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1055,10 @@ Source: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_cos ( mp_float * a , mp_float * b )
@@ -1068,10 +1070,10 @@ using cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)!) * x^2n
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_cos`](../number.lm2#L16704):**
 
 ```lm2
-number\real\libtomfloat\mpf_cos(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_cos(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1084,11 +1086,11 @@ Source: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_div ( mp_float * a , mp_float * b , mp_float * c )
@@ -1110,10 +1112,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_div`](../number.lm2#L16821):**
 
 ```lm2
-number\real\libtomfloat\mpf_div(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_div(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,10 +1128,10 @@ Source: [mpf_div.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_div_2 ( mp_float * a , mp_float * b )
@@ -1151,10 +1153,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_div_2`](../number.lm2#L16711):**
 
 ```lm2
-number\real\libtomfloat\mpf_div_2(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_div_2(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1167,11 +1169,11 @@ Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `long` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `c.long` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_div_d ( mp_float * a , long b , mp_float * c )
@@ -1193,10 +1195,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_div_d`](../number.lm2#L16522):**
 
 ```lm2
-number\real\libtomfloat\mpf_div_d(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1209,10 +1211,10 @@ Source: [mpf_div_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 void mpf_exch ( mp_float * a , mp_float * b )
@@ -1232,10 +1234,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mpf_exch`](../number.lm2#L16799):**
 
 ```lm2
-number\real\libtomfloat\mpf_exch(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_exch(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,10 +1250,10 @@ Source: [mpf_exch.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_exp ( mp_float * a , mp_float * b )
@@ -1263,10 +1265,10 @@ compute b = e^a using e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_exp`](../number.lm2#L16718):**
 
 ```lm2
-number\real\libtomfloat\mpf_exp(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_exp(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1279,11 +1281,11 @@ Source: [mpf_exp.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `radix` | `mp_digit` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `str` | `c.lmx_numeric_extra_libtomfloat_readonly_char_93a00ca310` | — |
+| `radix` | `c.mp_digit` | — |
 
 ```c
 int mpf_from_string ( mp_float * a , const char * str , mp_digit radix )
@@ -1291,7 +1293,7 @@ int mpf_from_string ( mp_float * a , const char * str , mp_digit radix )
 
 **Native result:** `int`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `mpf_from_string`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [tomfloat.h:103](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L103)
 
@@ -1303,10 +1305,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `radix` | `long` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `radix` | `c.long` | — |
 
 ```c
 int mpf_init ( mp_float * a , long radix )
@@ -1328,10 +1330,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_init`](../number.lm2#L16461):**
 
 ```lm2
-number\real\libtomfloat\mpf_init(a := input_a; radix := input_radix)
+number\real\libtomfloat\mpf_init(input_a input_radix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1344,10 +1346,10 @@ Source: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_init_copy ( mp_float * a , mp_float * b )
@@ -1367,10 +1369,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_init_copy`](../number.lm2#L16725):**
 
 ```lm2
-number\real\libtomfloat\mpf_init_copy(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_init_copy(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1383,13 +1385,13 @@ Source: [mpf_init_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `radix` | `long` | Parameter of the source C declaration. |
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `radix` | `c.long` | — |
+| `a` | `@c.mp_float` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 int mpf_init_multi ( long radix , mp_float * a , ... )
@@ -1397,7 +1399,7 @@ int mpf_init_multi ( long radix , mp_float * a , ... )
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `mpf_init_multi`:** variadic arguments require a finite typed specialization
 
 Source: [tomfloat.h:29](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L29)
 
@@ -1409,10 +1411,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_inv ( mp_float * a , mp_float * b )
@@ -1424,10 +1426,10 @@ compute 1/x by (1/sqrt(x))^2
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_inv`](../number.lm2#L16732):**
 
 ```lm2
-number\real\libtomfloat\mpf_inv(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_inv(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1440,10 +1442,10 @@ Source: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_invsqrt ( mp_float * a , mp_float * b )
@@ -1455,10 +1457,10 @@ using newtons method we have 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_invsqrt`](../number.lm2#L16739):**
 
 ```lm2
-number\real\libtomfloat\mpf_invsqrt(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_invsqrt(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1471,9 +1473,9 @@ Source: [mpf_invsqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_iterations ( mp_float * a )
@@ -1493,10 +1495,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_iterations`](../number.lm2#L16642):**
 
 ```lm2
-number\real\libtomfloat\mpf_iterations(a := input_a)
+number\real\libtomfloat\mpf_iterations(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1511,10 @@ Source: [mpf_iterations.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_ln ( mp_float * a , mp_float * b )
@@ -1526,10 +1528,10 @@ Which converges quickly and we can reuse e^y so we only calc it once per loop
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_ln`](../number.lm2#L16746):**
 
 ```lm2
-number\real\libtomfloat\mpf_ln(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_ln(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1542,11 +1544,11 @@ Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_mul ( mp_float * a , mp_float * b , mp_float * c )
@@ -1568,10 +1570,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_mul`](../number.lm2#L16829):**
 
 ```lm2
-number\real\libtomfloat\mpf_mul(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_mul(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1584,10 +1586,10 @@ Source: [mpf_mul.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_mul_2 ( mp_float * a , mp_float * b )
@@ -1609,10 +1611,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_mul_2`](../number.lm2#L16753):**
 
 ```lm2
-number\real\libtomfloat\mpf_mul_2(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_mul_2(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,11 +1627,11 @@ Source: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `long` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `c.long` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_mul_d ( mp_float * a , long b , mp_float * c )
@@ -1651,10 +1653,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_mul_d`](../number.lm2#L16530):**
 
 ```lm2
-number\real\libtomfloat\mpf_mul_d(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1667,10 +1669,10 @@ Source: [mpf_mul_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_neg ( mp_float * a , mp_float * b )
@@ -1692,10 +1694,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_neg`](../number.lm2#L16760):**
 
 ```lm2
-number\real\libtomfloat\mpf_neg(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_neg(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1708,9 +1710,9 @@ Source: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
 
 ```c
 int mpf_normalize ( mp_float * a )
@@ -1732,10 +1734,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_normalize`](../number.lm2#L16648):**
 
 ```lm2
-number\real\libtomfloat\mpf_normalize(a := input_a)
+number\real\libtomfloat\mpf_normalize(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1748,10 +1750,10 @@ Source: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `radix` | `long` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `radix` | `c.long` | — |
 
 ```c
 int mpf_normalize_to ( mp_float * a , long radix )
@@ -1771,10 +1773,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_normalize_to`](../number.lm2#L16468):**
 
 ```lm2
-number\real\libtomfloat\mpf_normalize_to(a := input_a; radix := input_radix)
+number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1787,11 +1789,11 @@ Source: [mpf_normalize_to.c:1](https://github.com/libtom/libtomfloat/blob/e7812b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_pow ( mp_float * a , mp_float * b , mp_float * c )
@@ -1803,10 +1805,10 @@ we have e^x, so why not write a^b as e^(lna * b) ;-) w00t w00t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_pow`](../number.lm2#L16837):**
 
 ```lm2
-number\real\libtomfloat\mpf_pow(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_pow(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,10 +1821,10 @@ Source: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_sin ( mp_float * a , mp_float * b )
@@ -1834,10 +1836,10 @@ using sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)!) * x^(2n+1)
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_sin`](../number.lm2#L16767):**
 
 ```lm2
-number\real\libtomfloat\mpf_sin(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_sin(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1850,10 +1852,10 @@ Source: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_sqr ( mp_float * a , mp_float * b )
@@ -1875,10 +1877,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_sqr`](../number.lm2#L16774):**
 
 ```lm2
-number\real\libtomfloat\mpf_sqr(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_sqr(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,10 +1893,10 @@ Source: [mpf_sqr.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_sqrt ( mp_float * a , mp_float * b )
@@ -1906,10 +1908,10 @@ compute using sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_sqrt`](../number.lm2#L16781):**
 
 ```lm2
-number\real\libtomfloat\mpf_sqrt(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_sqrt(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1922,11 +1924,11 @@ Source: [mpf_sqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_sub ( mp_float * a , mp_float * b , mp_float * c )
@@ -1948,10 +1950,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_sub`](../number.lm2#L16845):**
 
 ```lm2
-number\real\libtomfloat\mpf_sub(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_sub(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,11 +1966,11 @@ Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `long` | Parameter of the source C declaration. |
-| `c` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `c.long` | — |
+| `c` | `@c.mp_float` | — |
 
 ```c
 int mpf_sub_d ( mp_float * a , long b , mp_float * c )
@@ -1990,10 +1992,10 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_sub_d`](../number.lm2#L16538):**
 
 ```lm2
-number\real\libtomfloat\mpf_sub_d(a := input_a; b := input_b; c := input_c)
+number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2006,10 +2008,10 @@ Source: [mpf_sub_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `b` | `mp_float *` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `b` | `@c.mp_float` | — |
 
 ```c
 int mpf_tan ( mp_float * a , mp_float * b )
@@ -2021,10 +2023,10 @@ tan = sin/cos, prolly fix this up later
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mpf_tan`](../number.lm2#L16788):**
 
 ```lm2
-number\real\libtomfloat\mpf_tan(a := input_a; b := input_b)
+number\real\libtomfloat\mpf_tan(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2037,10 +2039,10 @@ Source: [mpf_tan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_float *` | Parameter of the source C declaration. |
-| `radix` | `mp_digit` | Parameter of the source C declaration. |
+| `a` | `@c.mp_float` | — |
+| `radix` | `c.mp_digit` | — |
 
 ```c
 char * mpf_to_string ( mp_float * a , mp_digit radix )
@@ -2050,6 +2052,6 @@ ASCII <=> mp_float conversions
 
 **Native result:** `char *`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `mpf_to_string`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [tomfloat.h:101](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L101) · [tomfloat.h:102](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L102)

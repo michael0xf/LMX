@@ -32,7 +32,7 @@ GenannLinearExample:
     return: double
     run:
         @C99Signatures_genann_genann\Facades\genann_act_linear: linear ml\genann_act_linear
-        return: linear(ann := ann; a := a)
+        return: linear(ann := ann, a := a)
 ```
 
 Подключаются `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` и выбранные нативные объявления Genann. Внешний вызывающий передаёт `ann` и `a` в DATA примера; пример передаёт их в отдельный DATA адаптера. Статус исполнения: `NOT_RUN`.
@@ -75,10 +75,10 @@ GenannLinearExample:
 
   (устарело) изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
-  **Форма вызова:**
+  **Форма вызова [`chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L5276):**
 
   ```lm2
-  ml\nnom\chw2hwc_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
+  ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,10 +91,10 @@ GenannLinearExample:
 
   Возвращает новую копию an.
 
-  **Форма вызова:**
+  **Форма вызова [`genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L226):**
 
   ```lm2
-  ml\genann\genann_copy(ann := input_ann)
+  ml\genann\genann_copy(input_ann)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,10 +107,10 @@ GenannLinearExample:
 
   Создает и возвращает новую запись.
 
-  **Форма вызова:**
+  **Форма вызова [`genann_init`](../../docs/core_catalog/bindings/ml.lm2#L252):**
 
   ```lm2
-  ml\genann\genann_init(inputs := input_inputs; hidden_layers := input_hidden_layers; hidden := input_hidden; outputs := input_outputs)
+  ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,10 +123,10 @@ GenannLinearExample:
 
   устарел.
 
-  **Форма вызова:**
+  **Форма вызова [`hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L5284):**
 
   ```lm2
-  ml\nnom\hwc2chw_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
+  ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,10 +137,10 @@ GenannLinearExample:
 
 - [`ml\kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1204)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1204):**
 
   ```lm2
-  ml\kann\kann_clone(a := input_a; batch_size := input_batch_size)
+  ml\kann\kann_clone(input_a input_batch_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,10 +153,10 @@ GenannLinearExample:
 
   Скопируйте внутренние значения обратно в узел
 
-  **Форма вызова:**
+  **Форма вызова [`kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1244):**
 
   ```lm2
-  ml\kann\kann_copy_mt(a := input_a; mbs := input_mbs; i := input_i)
+  ml\kann\kann_copy_mt(input_a input_mbs input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -171,10 +171,10 @@ GenannLinearExample:
 
   **Результат:** количество совпадающих узлов подачи
 
-  **Форма вызова:**
+  **Форма вызова [`kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1123):**
 
   ```lm2
-  ml\kann\kann_feed_bind(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label; x := input_x)
+  ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -189,7 +189,7 @@ GenannLinearExample:
 
   **Результат:** сеть в случае успеха или NULL в противном случае
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kann_new`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L69) · [kann.h:82](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L82)
 
@@ -197,10 +197,10 @@ GenannLinearExample:
 
 - [`ml\kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L475)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L475):**
 
   ```lm2
-  ml\kann\kann_new_bias(n := input_n)
+  ml\kann\kann_new_bias(input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,7 +213,7 @@ GenannLinearExample:
 
   flag может быть KAD_CONST или KAD_VAR
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kann_new_leaf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218) · [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
 
@@ -221,7 +221,7 @@ GenannLinearExample:
 
 - [`ml\kann_new_leaf2`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd684aa8ac206336)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kann_new_leaf2`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kann.h:225](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L225)
 
@@ -229,10 +229,10 @@ GenannLinearExample:
 
 - [`ml\kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L535)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L535):**
 
   ```lm2
-  ml\kann\kann_new_scalar(flag := input_flag; x := input_x)
+  ml\kann\kann_new_scalar(input_flag input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +243,10 @@ GenannLinearExample:
 
 - [`ml\kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L466)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L466):**
 
   ```lm2
-  ml\kann\kann_new_weight(n_row := input_n_row; n_col := input_n_col)
+  ml\kann\kann_new_weight(input_n_row input_n_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,10 +259,10 @@ GenannLinearExample:
 
   инициализировать/создать новый тензор
 
-  **Форма вызова:**
+  **Форма вызова [`new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L5312):**
 
   ```lm2
-  ml\nnom\new_tensor(type := input_type; num_dim := input_num_dim; num_channel := input_num_channel)
+  ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,10 +275,10 @@ GenannLinearExample:
 
   memory (malloc + memeset 0)
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L6569):**
 
   ```lm2
-  ml\nnom\nnom_mem(size := input_size)
+  ml\nnom\nnom_mem(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,7 +291,7 @@ GenannLinearExample:
 
   узнать, сколько memory занято
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L5993):**
 
   ```lm2
   ml\nnom\nnom_mem_stat()
@@ -307,10 +307,10 @@ GenannLinearExample:
 
   изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
-  **Форма вызова:**
+  **Форма вызова [`tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L6481):**
 
   ```lm2
-  ml\nnom\tensor_chw2hwc_q7(des := input_des; src := input_src)
+  ml\nnom\tensor_chw2hwc_q7(input_des input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -323,10 +323,10 @@ GenannLinearExample:
 
   перед этим этот method копирует атрибуты тензора в новый тензор, для src и des tensor уже должны быть установлены QTYPE и NUM_OF_DIM. Обратите внимание: тензоры должны иметь одинаковую длину. этот method не копирует данные pointer memory (мы назначим memory позже после сборки)
 
-  **Форма вызова:**
+  **Форма вызова [`tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L6470):**
 
   ```lm2
-  ml\nnom\tensor_cpy_attr(des := input_des; src := input_src)
+  ml\nnom\tensor_cpy_attr(input_des input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -337,10 +337,10 @@ GenannLinearExample:
 
 - [`ml\tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6497)
 
-  **Форма вызова:**
+  **Форма вызова [`tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6497):**
 
   ```lm2
-  ml\nnom\tensor_get_num_channel(t := input_t)
+  ml\nnom\tensor_get_num_channel(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -353,10 +353,10 @@ GenannLinearExample:
 
   поддерживает только format изменения 3D-тензора с CHW на HWC форму данных, входные данные, выходные данные
 
-  **Форма вызова:**
+  **Форма вызова [`tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L6488):**
 
   ```lm2
-  ml\nnom\tensor_hwc2chw_q7(des := input_des; src := input_src)
+  ml\nnom\tensor_hwc2chw_q7(input_des input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -369,10 +369,10 @@ GenannLinearExample:
 
   установить тензор по pointer для тензора с квантованным type NNOM_QTYPE_PER_AXIS
 
-  **Форма вызова:**
+  **Форма вызова [`tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5572):**
 
   ```lm2
-  ml\nnom\tensor_set_attr(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
+  ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,10 +385,10 @@ GenannLinearExample:
 
   установить тензор по значению для тензора с квантованным type NNOM_QTYPE_PER_TENSOR
 
-  **Форма вызова:**
+  **Форма вызова [`tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5551):**
 
   ```lm2
-  ml\nnom\tensor_set_attr_v(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
+  ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,10 +401,10 @@ GenannLinearExample:
 
   размер тензора
 
-  **Форма вызова:**
+  **Форма вызова [`tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L6503):**
 
   ```lm2
-  ml\nnom\tensor_size(t := input_t)
+  ml\nnom\tensor_size(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -415,10 +415,10 @@ GenannLinearExample:
 
 - [`ml\tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6508)
 
-  **Форма вызова:**
+  **Форма вызова [`tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6508):**
 
   ```lm2
-  ml\nnom\tensor_size_byte(t := input_t)
+  ml\nnom\tensor_size_byte(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -437,10 +437,10 @@ GenannLinearExample:
 
 - [`ml\delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6516)
 
-  **Форма вызова:**
+  **Форма вызова [`delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6516):**
 
   ```lm2
-  ml\nnom\delete_tensor(t := input_t)
+  ml\nnom\delete_tensor(input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,10 +453,10 @@ GenannLinearExample:
 
   Освобождает memory, используемую ann.
 
-  **Форма вызова:**
+  **Форма вызова [`genann_free`](../../docs/core_catalog/bindings/ml.lm2#L356):**
 
   ```lm2
-  ml\genann\genann_free(ann := input_ann)
+  ml\genann\genann_free(input_ann)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,10 +467,10 @@ GenannLinearExample:
 
 - [`ml\kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1636)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1636):**
 
   ```lm2
-  ml\kann\kann_data_free(d := input_d)
+  ml\kann\kann_data_free(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,10 +483,10 @@ GenannLinearExample:
 
   удалить сеть, созданную kann_new() или kann_layer_final()
 
-  **Форма вызова:**
+  **Форма вызова [`kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1655):**
 
   ```lm2
-  ml\kann\kann_delete(a := input_a)
+  ml\kann\kann_delete(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,10 +499,10 @@ GenannLinearExample:
 
   удалить сеть, созданную kann_unroll()
 
-  **Форма вызова:**
+  **Форма вызова [`kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1661):**
 
   ```lm2
-  ml\kann\kann_delete_unrolled(a := input_a)
+  ml\kann\kann_delete_unrolled(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -513,10 +513,10 @@ GenannLinearExample:
 
 - [`ml\nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6002)
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6002):**
 
   ```lm2
-  ml\nnom\nnom_free(p := input_p)
+  ml\nnom\nnom_free(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -527,10 +527,10 @@ GenannLinearExample:
 
 - [`ml\nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6563)
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6563):**
 
   ```lm2
-  ml\nnom\nnom_malloc(size := input_size)
+  ml\nnom\nnom_malloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -541,10 +541,10 @@ GenannLinearExample:
 
 - [`ml\simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6449)
 
-  **Форма вызова:**
+  **Форма вызова [`simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6449):**
 
   ```lm2
-  ml\nnom\simple_cell_free(cell := input_cell)
+  ml\nnom\simple_cell_free(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,10 +555,10 @@ GenannLinearExample:
 
 - [`ml\xtfree`](../../docs/core_catalog/bindings/ml.lm2#L6945)
 
-  **Форма вызова:**
+  **Форма вызова [`xtfree`](../../docs/core_catalog/bindings/ml.lm2#L6945):**
 
   ```lm2
-  ml\tinn\xtfree(arg1 := input_arg1)
+  ml\tinn\xtfree(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@ GenannLinearExample:
 
   Создает ANN из файла, сохраненного с помощью genann_write.
 
-  **Форма вызова:**
+  **Форма вызова [`genann_read`](../../docs/core_catalog/bindings/ml.lm2#L346):**
 
   ```lm2
-  ml\genann\genann_read(in := input_in)
+  ml\genann\genann_read(input_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,10 +595,10 @@ GenannLinearExample:
 
   Спасает Анну.
 
-  **Форма вызова:**
+  **Форма вызова [`genann_write`](../../docs/core_catalog/bindings/ml.lm2#L293):**
 
   ```lm2
-  ml\genann\genann_write(ann := input_ann; out := input_out)
+  ml\genann\genann_write(input_ann input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -609,10 +609,10 @@ GenannLinearExample:
 
 - [`ml\kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L397)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L397):**
 
   ```lm2
-  ml\kann\kann_data_read(fn := input_fn)
+  ml\kann\kann_data_read(input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +623,10 @@ GenannLinearExample:
 
 - [`ml\kann_load`](../../docs/core_catalog/bindings/ml.lm2#L406)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_load`](../../docs/core_catalog/bindings/ml.lm2#L406):**
 
   ```lm2
-  ml\kann\kann_load(fn := input_fn)
+  ml\kann\kann_load(input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,10 +637,10 @@ GenannLinearExample:
 
 - [`ml\kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1454)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1454):**
 
   ```lm2
-  ml\kann\kann_load_fp(fp := input_fp)
+  ml\kann\kann_load_fp(input_fp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +651,10 @@ GenannLinearExample:
 
 - [`ml\kann_save`](../../docs/core_catalog/bindings/ml.lm2#L486)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_save`](../../docs/core_catalog/bindings/ml.lm2#L486):**
 
   ```lm2
-  ml\kann\kann_save(fn := input_fn; ann := input_ann)
+  ml\kann\kann_save(input_fn input_ann)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,10 +667,10 @@ GenannLinearExample:
 
   модель ввода-вывода
 
-  **Форма вызова:**
+  **Форма вызова [`kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L843):**
 
   ```lm2
-  ml\kann\kann_save_fp(fp := input_fp; ann := input_ann)
+  ml\kann\kann_save_fp(input_fp input_ann)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,10 +681,10 @@ GenannLinearExample:
 
 - [`ml\xtload`](../../docs/core_catalog/bindings/ml.lm2#L6955)
 
-  **Форма вызова:**
+  **Форма вызова [`xtload`](../../docs/core_catalog/bindings/ml.lm2#L6955):**
 
   ```lm2
-  ml\tinn\xtload(path := input_path)
+  ml\tinn\xtload(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -695,10 +695,10 @@ GenannLinearExample:
 
 - [`ml\xtsave`](../../docs/core_catalog/bindings/ml.lm2#L6980)
 
-  **Форма вызова:**
+  **Форма вызова [`xtsave`](../../docs/core_catalog/bindings/ml.lm2#L6980):**
 
   ```lm2
-  ml\tinn\xtsave(arg1 := input_arg1; path := input_path)
+  ml\tinn\xtsave(input_arg1 input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,10 +727,10 @@ GenannLinearExample:
 
   Для method concate требуется более одного входного модуля. дополнительный вход будет выделен в model.merge()
 
-  **Форма вызова:**
+  **Форма вызова [`Concat`](../../docs/core_catalog/bindings/ml.lm2#L3773):**
 
   ```lm2
-  ml\nnom\Concat(axis := input_axis)
+  ml\nnom\Concat(input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,10 +743,10 @@ GenannLinearExample:
 
   Слой обрезки
 
-  **Форма вызова:**
+  **Форма вызова [`Cropping`](../../docs/core_catalog/bindings/ml.lm2#L4043):**
 
   ```lm2
-  ml\nnom\Cropping(pad := input_pad)
+  ml\nnom\Cropping(input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,7 +757,7 @@ GenannLinearExample:
 
 - [`ml\Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5959)
 
-  **Форма вызова:**
+  **Форма вызова [`Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5959):**
 
   ```lm2
   ml\nnom\Flatten()
@@ -773,10 +773,10 @@ GenannLinearExample:
 
   Нулевой слой заполнения
 
-  **Форма вызова:**
+  **Форма вызова [`ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L4049):**
 
   ```lm2
-  ml\nnom\ZeroPadding(pad := input_pad)
+  ml\nnom\ZeroPadding(input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,10 +789,10 @@ GenannLinearExample:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6105):**
 
   ```lm2
-  ml\nnom\concat_build(layer := input_layer)
+  ml\nnom\concat_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,10 +803,10 @@ GenannLinearExample:
 
 - [`ml\concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6110)
 
-  **Форма вызова:**
+  **Форма вызова [`concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6110):**
 
   ```lm2
-  ml\nnom\concat_run(layer := input_layer)
+  ml\nnom\concat_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,10 +819,10 @@ GenannLinearExample:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`concat_s`](../../docs/core_catalog/bindings/ml.lm2#L3784):**
 
   ```lm2
-  ml\nnom\concat_s(config := input_config)
+  ml\nnom\concat_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,10 +835,10 @@ GenannLinearExample:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6143):**
 
   ```lm2
-  ml\nnom\cropping_build(layer := input_layer)
+  ml\nnom\cropping_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,10 +849,10 @@ GenannLinearExample:
 
 - [`ml\cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6148)
 
-  **Форма вызова:**
+  **Форма вызова [`cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6148):**
 
   ```lm2
-  ml\nnom\cropping_run(layer := input_layer)
+  ml\nnom\cropping_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,10 +865,10 @@ GenannLinearExample:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L3818):**
 
   ```lm2
-  ml\nnom\cropping_s(config := input_config)
+  ml\nnom\cropping_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +881,10 @@ GenannLinearExample:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6193):**
 
   ```lm2
-  ml\nnom\flatten_build(layer := input_layer)
+  ml\nnom\flatten_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,10 +895,10 @@ GenannLinearExample:
 
 - [`ml\flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6198)
 
-  **Форма вызова:**
+  **Форма вызова [`flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6198):**
 
   ```lm2
-  ml\nnom\flatten_run(layer := input_layer)
+  ml\nnom\flatten_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -911,10 +911,10 @@ GenannLinearExample:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L3840):**
 
   ```lm2
-  ml\nnom\flatten_s(config := input_config)
+  ml\nnom\flatten_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -925,122 +925,122 @@ GenannLinearExample:
 
 - [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4283)
 
-  **Форма вызова:**
+  **Форма вызова [`local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4283):**
 
   ```lm2
-  ml\nnom\local_cropping_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800)
+  Источник: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800) · [nnom_local.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L800)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5567691e640b7c7b).
 
 - [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5050)
 
-  **Форма вызова:**
+  **Форма вызова [`local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5050):**
 
   ```lm2
-  ml\nnom\local_cropping_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341)
+  Источник: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341) · [nnom_local.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_662a5b23e56c19ef).
 
 - [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4298)
 
-  **Форма вызова:**
+  **Форма вызова [`local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4298):**
 
   ```lm2
-  ml\nnom\local_cropping_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788)
+  Источник: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788) · [nnom_local.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_766c3d1b6c398061).
 
 - [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5065)
 
-  **Форма вызова:**
+  **Форма вызова [`local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5065):**
 
   ```lm2
-  ml\nnom\local_cropping_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329)
+  Источник: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329) · [nnom_local.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a69114c43f0fb0a3).
 
 - [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4313)
 
-  **Форма вызова:**
+  **Форма вызова [`local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4313):**
 
   ```lm2
-  ml\nnom\local_zero_padding_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776)
+  Источник: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776) · [nnom_local.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L776)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e5f9854b4ca84c6a).
 
 - [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5080)
 
-  **Форма вызова:**
+  **Форма вызова [`local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5080):**
 
   ```lm2
-  ml\nnom\local_zero_padding_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317)
+  Источник: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317) · [nnom_local.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4c50973bce36f336).
 
 - [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4328)
 
-  **Форма вызова:**
+  **Форма вызова [`local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4328):**
 
   ```lm2
-  ml\nnom\local_zero_padding_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764)
+  Источник: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764) · [nnom_local.h:764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_443afb356b10bdfc).
 
 - [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5095)
 
-  **Форма вызова:**
+  **Форма вызова [`local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5095):**
 
   ```lm2
-  ml\nnom\local_zero_padding_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305)
+  Источник: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305) · [nnom_local.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_630f6b16dab37e85).
 
 - [`ml\reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6242)
 
-  **Форма вызова:**
+  **Форма вызова [`reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6242):**
 
   ```lm2
-  ml\nnom\reshape_build(layer := input_layer)
+  ml\nnom\reshape_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,7 +1051,7 @@ GenannLinearExample:
 
 - [`ml\reshape_free`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c71e432e90c94d8a)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `reshape_free`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L47)
 
@@ -1061,10 +1061,10 @@ GenannLinearExample:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6248):**
 
   ```lm2
-  ml\nnom\reshape_run(layer := input_layer)
+  ml\nnom\reshape_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,10 +1077,10 @@ GenannLinearExample:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L3966):**
 
   ```lm2
-  ml\nnom\reshape_s(config := input_config)
+  ml\nnom\reshape_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1093,10 +1093,10 @@ GenannLinearExample:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L6309):**
 
   ```lm2
-  ml\nnom\zero_padding_build(layer := input_layer)
+  ml\nnom\zero_padding_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,10 +1107,10 @@ GenannLinearExample:
 
 - [`ml\zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6314)
 
-  **Форма вызова:**
+  **Форма вызова [`zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6314):**
 
   ```lm2
-  ml\nnom\zero_padding_run(layer := input_layer)
+  ml\nnom\zero_padding_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1123,10 +1123,10 @@ GenannLinearExample:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L4010):**
 
   ```lm2
-  ml\nnom\zeropadding_s(config := input_config)
+  ml\nnom\zeropadding_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1147,43 +1147,43 @@ GenannLinearExample:
 
 - [`ml\local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4240)
 
-  **Форма вызова:**
+  **Форма вызова [`local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4240):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632)
+  Источник: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632) · [nnom_local.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5175b80c9264e0ba).
 
 - [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4254)
 
-  **Форма вызова:**
+  **Форма вызова [`local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4254):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621)
+  Источник: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621) · [nnom_local.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cf06dbd33f931166).
 
 - [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5160)
 
-  **Форма вызова:**
+  **Форма вызова [`local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5160):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172)
+  Источник: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172) · [nnom_local.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L172)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b8aac59256ded00d).
 
@@ -1191,10 +1191,10 @@ GenannLinearExample:
 
   настроенное объединение образцов
 
-  **Форма вызова:**
+  **Форма вызова [`local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5175):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,10 +1218,10 @@ GenannLinearExample:
 
 - [`ml\Add`](../../docs/core_catalog/bindings/ml.lm2#L3713)
 
-  **Форма вызова:**
+  **Форма вызова [`Add`](../../docs/core_catalog/bindings/ml.lm2#L3713):**
 
   ```lm2
-  ml\nnom\Add(oshift := input_oshift)
+  ml\nnom\Add(input_oshift)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1232,10 +1232,10 @@ GenannLinearExample:
 
 - [`ml\Mult`](../../docs/core_catalog/bindings/ml.lm2#L3718)
 
-  **Форма вызова:**
+  **Форма вызова [`Mult`](../../docs/core_catalog/bindings/ml.lm2#L3718):**
 
   ```lm2
-  ml\nnom\Mult(oshift := input_oshift)
+  ml\nnom\Mult(input_oshift)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,10 +1246,10 @@ GenannLinearExample:
 
 - [`ml\Sub`](../../docs/core_catalog/bindings/ml.lm2#L3723)
 
-  **Форма вызова:**
+  **Форма вызова [`Sub`](../../docs/core_catalog/bindings/ml.lm2#L3723):**
 
   ```lm2
-  ml\nnom\Sub(oshift := input_oshift)
+  ml\nnom\Sub(input_oshift)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1260,10 +1260,10 @@ GenannLinearExample:
 
 - [`ml\add_run`](../../docs/core_catalog/bindings/ml.lm2#L6089)
 
-  **Форма вызова:**
+  **Форма вызова [`add_run`](../../docs/core_catalog/bindings/ml.lm2#L6089):**
 
   ```lm2
-  ml\nnom\add_run(layer := input_layer)
+  ml\nnom\add_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,10 +1276,10 @@ GenannLinearExample:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`add_s`](../../docs/core_catalog/bindings/ml.lm2#L3922):**
 
   ```lm2
-  ml\nnom\add_s(config := input_config)
+  ml\nnom\add_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,10 +1292,10 @@ GenannLinearExample:
 
   эта function предназначена для добавления нового IO к текущему инициированному входу IO, целевому IO, к выходу которого будет добавлен новый IO, новому IO.
 
-  **Форма вызова:**
+  **Форма вызова [`io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6066):**
 
   ```lm2
-  ml\nnom\io_add_aux(targeted_io := input_targeted_io)
+  ml\nnom\io_add_aux(input_targeted_io)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,10 +1306,10 @@ GenannLinearExample:
 
 - [`ml\kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1464)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1464):**
 
   ```lm2
-  ml\kann\kann_layer_layernorm(in := input_in)
+  ml\kann\kann_layer_layernorm(input_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1320,10 +1320,10 @@ GenannLinearExample:
 
 - [`ml\kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1375)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1375):**
 
   ```lm2
-  ml\kann\kann_layer_layernorm2(offset := input_offset; par := input_par; in := input_in)
+  ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1336,10 +1336,10 @@ GenannLinearExample:
 
   у = 1 - х
 
-  **Форма вызова:**
+  **Форма вызова [`local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5709):**
 
   ```lm2
-  ml\nnom\local_1_minor_z_q15(src := input_src; des := input_des; dec_bit := input_dec_bit; size := input_size)
+  ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1352,10 +1352,10 @@ GenannLinearExample:
 
   добавить
 
-  **Форма вызова:**
+  **Форма вызова [`local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5727):**
 
   ```lm2
-  ml\nnom\local_add_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1368,10 +1368,10 @@ GenannLinearExample:
 
   добавить
 
-  **Форма вызова:**
+  **Форма вызова [`local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5888):**
 
   ```lm2
-  ml\nnom\local_add_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,24 +1382,24 @@ GenannLinearExample:
 
 - [`ml\local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4683)
 
-  **Форма вызова:**
+  **Форма вызова [`local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4683):**
 
   ```lm2
-  ml\nnom\local_dot_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+  ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813)
+  Источник: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813) · [nnom_local.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_133c764da66c1ea2).
 
 - [`ml\local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4693)
 
-  **Форма вызова:**
+  **Форма вызова [`local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4693):**
 
   ```lm2
-  ml\nnom\local_dot_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+  ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1410,15 +1410,15 @@ GenannLinearExample:
 
 - [`ml\local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L4952)
 
-  **Форма вызова:**
+  **Форма вызова [`local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L4952):**
 
   ```lm2
-  ml\nnom\local_dot_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+  ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381)
+  Источник: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381) · [nnom_local.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L383)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e465bd1f2dd310f1).
 
@@ -1426,10 +1426,10 @@ GenannLinearExample:
 
   матрица точка, в качестве входных данных принимает переупорядоченный вес (подробнее см. Плотный слой. По сути, это плотный выбор без смещения)
 
-  **Форма вызова:**
+  **Форма вызова [`local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L4964):**
 
   ```lm2
-  ml\nnom\local_dot_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+  ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1442,10 +1442,10 @@ GenannLinearExample:
 
   матричные операции q15
 
-  **Форма вызова:**
+  **Форма вызова [`local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5737):**
 
   ```lm2
-  ml\nnom\local_mult_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1458,10 +1458,10 @@ GenannLinearExample:
 
   матричные операции
 
-  **Форма вызова:**
+  **Форма вызова [`local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5898):**
 
   ```lm2
-  ml\nnom\local_mult_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1474,10 +1474,10 @@ GenannLinearExample:
 
   матричная операция Q15
 
-  **Форма вызова:**
+  **Форма вызова [`local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5590):**
 
   ```lm2
-  ml\nnom\local_multiple_add_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1490,10 +1490,10 @@ GenannLinearExample:
 
   принять несколько блоков (>2) в качестве входных данных
 
-  **Форма вызова:**
+  **Форма вызова [`local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5765):**
 
   ```lm2
-  ml\nnom\local_multiple_add_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1504,10 +1504,10 @@ GenannLinearExample:
 
 - [`ml\local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5599)
 
-  **Форма вызова:**
+  **Форма вызова [`local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5599):**
 
   ```lm2
-  ml\nnom\local_multiple_mult_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1518,10 +1518,10 @@ GenannLinearExample:
 
 - [`ml\local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5774)
 
-  **Форма вызова:**
+  **Форма вызова [`local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5774):**
 
   ```lm2
-  ml\nnom\local_multiple_mult_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1532,10 +1532,10 @@ GenannLinearExample:
 
 - [`ml\local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5608)
 
-  **Форма вызова:**
+  **Форма вызова [`local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5608):**
 
   ```lm2
-  ml\nnom\local_multiple_sub_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1546,10 +1546,10 @@ GenannLinearExample:
 
 - [`ml\local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5783)
 
-  **Форма вызова:**
+  **Форма вызова [`local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5783):**
 
   ```lm2
-  ml\nnom\local_multiple_sub_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1562,10 +1562,10 @@ GenannLinearExample:
 
   суб
 
-  **Форма вызова:**
+  **Форма вызова [`local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5747):**
 
   ```lm2
-  ml\nnom\local_sub_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1578,10 +1578,10 @@ GenannLinearExample:
 
   суб
 
-  **Форма вызова:**
+  **Форма вызова [`local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5908):**
 
   ```lm2
-  ml\nnom\local_sub_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1592,10 +1592,10 @@ GenannLinearExample:
 
 - [`ml\mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6232)
 
-  **Форма вызова:**
+  **Форма вызова [`mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6232):**
 
   ```lm2
-  ml\nnom\mult_run(layer := input_layer)
+  ml\nnom\mult_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1606,10 +1606,10 @@ GenannLinearExample:
 
 - [`ml\mult_s`](../../docs/core_catalog/bindings/ml.lm2#L3927)
 
-  **Форма вызова:**
+  **Форма вызова [`mult_s`](../../docs/core_catalog/bindings/ml.lm2#L3927):**
 
   ```lm2
-  ml\nnom\mult_s(config := input_config)
+  ml\nnom\mult_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1622,10 +1622,10 @@ GenannLinearExample:
 
   эта function предназначена для печати сводки
 
-  **Форма вызова:**
+  **Форма вызова [`prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L6394):**
 
   ```lm2
-  ml\nnom\prediction_summary(pre := input_pre)
+  ml\nnom\prediction_summary(input_pre)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1636,10 +1636,10 @@ GenannLinearExample:
 
 - [`ml\sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6279)
 
-  **Форма вызова:**
+  **Форма вызова [`sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6279):**
 
   ```lm2
-  ml\nnom\sub_run(layer := input_layer)
+  ml\nnom\sub_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1650,10 +1650,10 @@ GenannLinearExample:
 
 - [`ml\sub_s`](../../docs/core_catalog/bindings/ml.lm2#L3932)
 
-  **Форма вызова:**
+  **Форма вызова [`sub_s`](../../docs/core_catalog/bindings/ml.lm2#L3932):**
 
   ```lm2
-  ml\nnom\sub_s(config := input_config)
+  ml\nnom\sub_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1683,10 +1683,10 @@ GenannLinearExample:
 
   Активация
 
-  **Форма вызова:**
+  **Форма вызова [`Activation`](../../docs/core_catalog/bindings/ml.lm2#L6024):**
 
   ```lm2
-  ml\nnom\Activation(act := input_act)
+  ml\nnom\Activation(input_act)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1697,10 +1697,10 @@ GenannLinearExample:
 
 - [`ml\AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4063)
 
-  **Форма вызова:**
+  **Форма вызова [`AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4063):**
 
   ```lm2
-  ml\nnom\AdvReLU(alpha := input_alpha; max := input_max; threshold := input_threshold)
+  ml\nnom\AdvReLU(input_alpha input_max input_threshold)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1711,10 +1711,10 @@ GenannLinearExample:
 
 - [`ml\LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4081)
 
-  **Форма вызова:**
+  **Форма вызова [`LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4081):**
 
   ```lm2
-  ml\nnom\LeakyReLU(alpha := input_alpha)
+  ml\nnom\LeakyReLU(input_alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1725,7 +1725,7 @@ GenannLinearExample:
 
 - [`ml\ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5979)
 
-  **Форма вызова:**
+  **Форма вызова [`ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5979):**
 
   ```lm2
   ml\nnom\ReLU()
@@ -1739,10 +1739,10 @@ GenannLinearExample:
 
 - [`ml\Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3757)
 
-  **Форма вызова:**
+  **Форма вызова [`Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3757):**
 
   ```lm2
-  ml\nnom\Sigmoid(dec_bit := input_dec_bit)
+  ml\nnom\Sigmoid(input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,10 +1753,10 @@ GenannLinearExample:
 
 - [`ml\TanH`](../../docs/core_catalog/bindings/ml.lm2#L3762)
 
-  **Форма вызова:**
+  **Форма вызова [`TanH`](../../docs/core_catalog/bindings/ml.lm2#L3762):**
 
   ```lm2
-  ml\nnom\TanH(dec_bit := input_dec_bit)
+  ml\nnom\TanH(input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1767,10 +1767,10 @@ GenannLinearExample:
 
 - [`ml\act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4094)
 
-  **Форма вызова:**
+  **Форма вызова [`act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4094):**
 
   ```lm2
-  ml\nnom\act_adv_relu(negative_slope := input_negative_slope; max := input_max; threshold := input_threshold)
+  ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1783,10 +1783,10 @@ GenannLinearExample:
 
   утилиты
 
-  **Форма вызова:**
+  **Форма вызова [`act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L5297):**
 
   ```lm2
-  ml\nnom\act_get_dec_bit(type := input_type; dec_bit := input_dec_bit)
+  ml\nnom\act_get_dec_bit(input_type input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1797,10 @@ GenannLinearExample:
 
 - [`ml\act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3733)
 
-  **Форма вызова:**
+  **Форма вызова [`act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3733):**
 
   ```lm2
-  ml\nnom\act_hard_sigmoid(dec_bit := input_dec_bit)
+  ml\nnom\act_hard_sigmoid(input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1811,10 @@ GenannLinearExample:
 
 - [`ml\act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3738)
 
-  **Форма вызова:**
+  **Форма вызова [`act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3738):**
 
   ```lm2
-  ml\nnom\act_hard_tanh(dec_bit := input_dec_bit)
+  ml\nnom\act_hard_tanh(input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1825,10 +1825,10 @@ GenannLinearExample:
 
 - [`ml\act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4072)
 
-  **Форма вызова:**
+  **Форма вызова [`act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4072):**
 
   ```lm2
-  ml\nnom\act_leaky_relu(alpha := input_alpha)
+  ml\nnom\act_leaky_relu(input_alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1841,7 +1841,7 @@ GenannLinearExample:
 
   API активации Softmax не считается активацией в NNoM, Softmax находится на уровне API.
 
-  **Форма вызова:**
+  **Форма вызова [`act_relu`](../../docs/core_catalog/bindings/ml.lm2#L5946):**
 
   ```lm2
   ml\nnom\act_relu()
@@ -1855,10 +1855,10 @@ GenannLinearExample:
 
 - [`ml\act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3743)
 
-  **Форма вызова:**
+  **Форма вызова [`act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3743):**
 
   ```lm2
-  ml\nnom\act_sigmoid(dec_bit := input_dec_bit)
+  ml\nnom\act_sigmoid(input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1869,10 +1869,10 @@ GenannLinearExample:
 
 - [`ml\act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3748)
 
-  **Форма вызова:**
+  **Форма вызова [`act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3748):**
 
   ```lm2
-  ml\nnom\act_tanh(dec_bit := input_dec_bit)
+  ml\nnom\act_tanh(input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1885,10 +1885,10 @@ GenannLinearExample:
 
   прямой API на тензоре
 
-  **Форма вызова:**
+  **Форма вызова [`act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5436):**
 
   ```lm2
-  ml\nnom\act_tensor_run(act := input_act; tensor := input_tensor)
+  ml\nnom\act_tensor_run(input_act input_tensor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1899,10 +1899,10 @@ GenannLinearExample:
 
 - [`ml\activation_function`](../../docs/core_catalog/bindings/ml.lm2#L42)
 
-  **Форма вызова:**
+  **Форма вызова [`activation_function`](../../docs/core_catalog/bindings/ml.lm2#L42):**
 
   ```lm2
-  ml\afan_neural_network\activation_function(x := input_x; func := input_func)
+  ml\afan_neural_network\activation_function(input_x input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1913,10 +1913,10 @@ GenannLinearExample:
 
 - [`ml\activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L48)
 
-  **Форма вызова:**
+  **Форма вызова [`activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L48):**
 
   ```lm2
-  ml\afan_neural_network\activation_function_derivative(x := input_x; func := input_func)
+  ml\afan_neural_network\activation_function_derivative(input_x input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1929,10 +1929,10 @@ GenannLinearExample:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6084):**
 
   ```lm2
-  ml\nnom\activation_run(layer := input_layer)
+  ml\nnom\activation_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1943,10 +1943,10 @@ GenannLinearExample:
 
 - [`ml\genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L305)
 
-  **Форма вызова:**
+  **Форма вызова [`genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L305):**
 
   ```lm2
-  ml\genann\genann_act_linear(ann := input_ann; a := input_a)
+  ml\genann\genann_act_linear(input_ann input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,10 +1957,10 @@ GenannLinearExample:
 
 - [`ml\genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L311)
 
-  **Форма вызова:**
+  **Форма вызова [`genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L311):**
 
   ```lm2
-  ml\genann\genann_act_relu(ann := input_ann; a := input_a)
+  ml\genann\genann_act_relu(input_ann input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1971,10 +1971,10 @@ GenannLinearExample:
 
 - [`ml\genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L317)
 
-  **Форма вызова:**
+  **Форма вызова [`genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L317):**
 
   ```lm2
-  ml\genann\genann_act_sigmoid(ann := input_ann; a := input_a)
+  ml\genann\genann_act_sigmoid(input_ann input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1985,10 +1985,10 @@ GenannLinearExample:
 
 - [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L323)
 
-  **Форма вызова:**
+  **Форма вызова [`genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L323):**
 
   ```lm2
-  ml\genann\genann_act_sigmoid_cached(ann := input_ann; a := input_a)
+  ml\genann\genann_act_sigmoid_cached(input_ann input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1999,10 +1999,10 @@ GenannLinearExample:
 
 - [`ml\genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L329)
 
-  **Форма вызова:**
+  **Форма вызова [`genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L329):**
 
   ```lm2
-  ml\genann\genann_act_tanh(ann := input_ann; a := input_a)
+  ml\genann\genann_act_tanh(input_ann input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2013,10 +2013,10 @@ GenannLinearExample:
 
 - [`ml\genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L335)
 
-  **Форма вызова:**
+  **Форма вызова [`genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L335):**
 
   ```lm2
-  ml\genann\genann_act_threshold(ann := input_ann; a := input_a)
+  ml\genann\genann_act_threshold(input_ann input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2027,10 +2027,10 @@ GenannLinearExample:
 
 - [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L235)
 
-  **Форма вызова:**
+  **Форма вызова [`genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L235):**
 
   ```lm2
-  ml\genann\genann_init_sigmoid_lookup(ann := input_ann)
+  ml\genann\genann_init_sigmoid_lookup(input_ann)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2043,10 +2043,10 @@ GenannLinearExample:
 
   альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
-  **Форма вызова:**
+  **Форма вызова [`local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5626):**
 
   ```lm2
-  ml\nnom\local_adv_relu_q15(data := input_data; negative_slope := input_negative_slope; max := input_max; threshold := input_threshold; size := input_size)
+  ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2059,10 +2059,10 @@ GenannLinearExample:
 
   альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
-  **Форма вызова:**
+  **Форма вызова [`local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5801):**
 
   ```lm2
-  ml\nnom\local_adv_relu_q7(data := input_data; alpha := input_alpha; max := input_max; threshold := input_threshold; size := input_size)
+  ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2075,10 +2075,10 @@ GenannLinearExample:
 
   жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
-  **Форма вызова:**
+  **Форма вызова [`local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5665):**
 
   ```lm2
-  ml\nnom\local_hard_sigmoid_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
+  ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2091,10 +2091,10 @@ GenannLinearExample:
 
   жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
-  **Форма вызова:**
+  **Форма вызова [`local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5841):**
 
   ```lm2
-  ml\nnom\local_hard_sigmoid_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
+  ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2107,10 +2107,10 @@ GenannLinearExample:
 
   жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
-  **Форма вызова:**
+  **Форма вызова [`local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5673):**
 
   ```lm2
-  ml\nnom\local_hard_tanh_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
+  ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2123,10 +2123,10 @@ GenannLinearExample:
 
   жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
-  **Форма вызова:**
+  **Форма вызова [`local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5849):**
 
   ```lm2
-  ml\nnom\local_hard_tanh_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
+  ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2139,10 +2139,10 @@ GenannLinearExample:
 
   альфа в format q7 с dec_bit=7
 
-  **Форма вызова:**
+  **Форма вызова [`local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5640):**
 
   ```lm2
-  ml\nnom\local_leaky_relu_q15(data := input_data; alpha := input_alpha; size := input_size)
+  ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2155,10 +2155,10 @@ GenannLinearExample:
 
   дырявый релу
 
-  **Форма вызова:**
+  **Форма вызова [`local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5815):**
 
   ```lm2
-  ml\nnom\local_leaky_relu_q7(data := input_data; alpha := input_alpha; size := input_size)
+  ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2169,10 +2169,10 @@ GenannLinearExample:
 
 - [`ml\local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5651)
 
-  **Форма вызова:**
+  **Форма вызова [`local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5651):**
 
   ```lm2
-  ml\nnom\local_relu_q15(data := input_data; size := input_size)
+  ml\nnom\local_relu_q15(input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2185,10 +2185,10 @@ GenannLinearExample:
 
   релю
 
-  **Форма вызова:**
+  **Форма вызова [`local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5827):**
 
   ```lm2
-  ml\nnom\local_relu_q7(data := input_data; size := input_size)
+  ml\nnom\local_relu_q7(input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2199,10 +2199,10 @@ GenannLinearExample:
 
 - [`ml\local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5686)
 
-  **Форма вызова:**
+  **Форма вызова [`local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5686):**
 
   ```lm2
-  ml\nnom\local_sigmoid_q15(data := input_data; size := input_size; int_width := input_int_width)
+  ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2215,10 +2215,10 @@ GenannLinearExample:
 
   сигмовидная
 
-  **Форма вызова:**
+  **Форма вызова [`local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5862):**
 
   ```lm2
-  ml\nnom\local_sigmoid_q7(data := input_data; size := input_size; int_width := input_int_width)
+  ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2229,10 +2229,10 @@ GenannLinearExample:
 
 - [`ml\local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5693)
 
-  **Форма вызова:**
+  **Форма вызова [`local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5693):**
 
   ```lm2
-  ml\nnom\local_tanh_q15(data := input_data; size := input_size; int_width := input_int_width)
+  ml\nnom\local_tanh_q15(input_data input_size input_int_width)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2245,10 +2245,10 @@ GenannLinearExample:
 
   Тань
 
-  **Форма вызова:**
+  **Форма вызова [`local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5870):**
 
   ```lm2
-  ml\nnom\local_tanh_q7(data := input_data; size := input_size; int_width := input_int_width)
+  ml\nnom\local_tanh_q7(input_data input_size input_int_width)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2271,7 +2271,7 @@ Examples:
         double: a
         return: double
         run:
-            return: ml\genann_act_linear(ann := ann; a := a)
+            return: ml\genann_act_linear(ann a)
 ```
 
 Нативные входы этого примера:
@@ -2297,7 +2297,7 @@ Examples:
 
 - [`ml\Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5984)
 
-  **Форма вызова:**
+  **Форма вызова [`Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5984):**
 
   ```lm2
   ml\nnom\Softmax()
@@ -2313,10 +2313,10 @@ Examples:
 
   Этот softmax является копией реализации ARM CMSIS , поскольку он эффективен и написан на чистом C. исходная реализация: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
 
-  **Форма вызова:**
+  **Форма вызова [`local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L4397):**
 
   ```lm2
-  ml\nnom\local_softmax_q15(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
+  ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2327,10 +2327,10 @@ Examples:
 
 - [`ml\local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5188)
 
-  **Форма вызова:**
+  **Форма вызова [`local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5188):**
 
   ```lm2
-  ml\nnom\local_softmax_q7(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
+  ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2341,10 +2341,10 @@ Examples:
 
 - [`ml\softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6268)
 
-  **Форма вызова:**
+  **Форма вызова [`softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6268):**
 
   ```lm2
-  ml\nnom\softmax_build(layer := input_layer)
+  ml\nnom\softmax_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2357,10 +2357,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L6274):**
 
   ```lm2
-  ml\nnom\softmax_run(layer := input_layer)
+  ml\nnom\softmax_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2373,10 +2373,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L3988):**
 
   ```lm2
-  ml\nnom\softmax_s(config := input_config)
+  ml\nnom\softmax_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2394,10 +2394,10 @@ Examples:
 
   активация удаление
 
-  **Форма вызова:**
+  **Форма вызова [`act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6033):**
 
   ```lm2
-  ml\nnom\act_delete(act := input_act)
+  ml\nnom\act_delete(input_act)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2410,10 +2410,10 @@ Examples:
 
   активация принимает instance действия, который создается. поэтому он должен быть бесплатным при удалении активации. это callback в Layer->free
 
-  **Форма вызова:**
+  **Форма вызова [`activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6078):**
 
   ```lm2
-  ml\nnom\activation_free(layer := input_layer)
+  ml\nnom\activation_free(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2442,10 +2442,10 @@ Examples:
 
 - [`ml\AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5223)
 
-  **Форма вызова:**
+  **Форма вызова [`AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5223):**
 
   ```lm2
-  ml\nnom\AvgPool(k := input_k; s := input_s; pad_type := input_pad_type)
+  ml\nnom\AvgPool(input_k input_s input_pad_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,10 +2458,10 @@ Examples:
 
   -- NN Конструкторы -- conv2d
 
-  **Форма вызова:**
+  **Форма вызова [`Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5335):**
 
   ```lm2
-  ml\nnom\Conv2D(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+  ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2474,10 +2474,10 @@ Examples:
 
   deconv2d
 
-  **Форма вызова:**
+  **Форма вызова [`Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L5347):**
 
   ```lm2
-  ml\nnom\Conv2DTrans(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+  ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2490,10 +2490,10 @@ Examples:
 
   depthwise_convolution
 
-  **Форма вызова:**
+  **Форма вызова [`DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5369):**
 
   ```lm2
-  ml\nnom\DW_Conv2D(multiplier := input_multiplier; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+  ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2504,7 +2504,7 @@ Examples:
 
 - [`ml\GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5964)
 
-  **Форма вызова:**
+  **Форма вызова [`GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5964):**
 
   ```lm2
   ml\nnom\GlobalAvgPool()
@@ -2518,7 +2518,7 @@ Examples:
 
 - [`ml\GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5969)
 
-  **Форма вызова:**
+  **Форма вызова [`GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5969):**
 
   ```lm2
   ml\nnom\GlobalMaxPool()
@@ -2532,7 +2532,7 @@ Examples:
 
 - [`ml\GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5974)
 
-  **Форма вызова:**
+  **Форма вызова [`GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5974):**
 
   ```lm2
   ml\nnom\GlobalSumPool()
@@ -2548,10 +2548,10 @@ Examples:
 
   Объединение
 
-  **Форма вызова:**
+  **Форма вызова [`MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5231):**
 
   ```lm2
-  ml\nnom\MaxPool(k := input_k; s := input_s; pad_type := input_pad_type)
+  ml\nnom\MaxPool(input_k input_s input_pad_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2562,10 +2562,10 @@ Examples:
 
 - [`ml\SumPool`](../../docs/core_catalog/bindings/ml.lm2#L5238)
 
-  **Форма вызова:**
+  **Форма вызова [`SumPool`](../../docs/core_catalog/bindings/ml.lm2#L5238):**
 
   ```lm2
-  ml\nnom\SumPool(k := input_k; s := input_s; pad_type := input_pad_type)
+  ml\nnom\SumPool(input_k input_s input_pad_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2576,10 +2576,10 @@ Examples:
 
 - [`ml\avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6099)
 
-  **Форма вызова:**
+  **Форма вызова [`avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6099):**
 
   ```lm2
-  ml\nnom\avgpool_run(layer := input_layer)
+  ml\nnom\avgpool_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2592,10 +2592,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3943):**
 
   ```lm2
-  ml\nnom\avgpool_s(config := input_config)
+  ml\nnom\avgpool_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2608,10 +2608,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6126):**
 
   ```lm2
-  ml\nnom\conv2d_run(layer := input_layer)
+  ml\nnom\conv2d_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2624,10 +2624,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3795):**
 
   ```lm2
-  ml\nnom\conv2d_s(config := input_config)
+  ml\nnom\conv2d_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2640,10 +2640,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6137):**
 
   ```lm2
-  ml\nnom\conv2d_trans_run(layer := input_layer)
+  ml\nnom\conv2d_trans_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2656,10 +2656,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L3801):**
 
   ```lm2
-  ml\nnom\conv2d_trans_s(config := input_config)
+  ml\nnom\conv2d_trans_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2670,10 +2670,10 @@ Examples:
 
 - [`ml\dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6187)
 
-  **Форма вызова:**
+  **Форма вызова [`dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6187):**
 
   ```lm2
-  ml\nnom\dw_conv2d_run(layer := input_layer)
+  ml\nnom\dw_conv2d_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2686,10 +2686,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3807):**
 
   ```lm2
-  ml\nnom\dw_conv2d_s(config := input_config)
+  ml\nnom\dw_conv2d_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2700,10 +2700,10 @@ Examples:
 
 - [`ml\global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3850)
 
-  **Форма вызова:**
+  **Форма вызова [`global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3850):**
 
   ```lm2
-  ml\nnom\global_avgpool_s(config := input_config)
+  ml\nnom\global_avgpool_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2716,10 +2716,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3856):**
 
   ```lm2
-  ml\nnom\global_maxpool_s(config := input_config)
+  ml\nnom\global_maxpool_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2730,10 +2730,10 @@ Examples:
 
 - [`ml\global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3861)
 
-  **Форма вызова:**
+  **Форма вызова [`global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3861):**
 
   ```lm2
-  ml\nnom\global_sumpool_s(config := input_config)
+  ml\nnom\global_sumpool_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2744,10 +2744,10 @@ Examples:
 
 - [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L455)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L455):**
 
   ```lm2
-  ml\kann\kann_new_weight_conv1d(n_out := input_n_out; n_in := input_n_in; kernel_len := input_kernel_len)
+  ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2758,10 +2758,10 @@ Examples:
 
 - [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L442)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L442):**
 
   ```lm2
-  ml\kann\kann_new_weight_conv2d(n_out := input_n_out; n_in := input_n_in; k_row := input_k_row; k_col := input_k_col)
+  ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2772,43 +2772,43 @@ Examples:
 
 - [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4568)
 
-  **Форма вызова:**
+  **Форма вызова [`local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4568):**
 
   ```lm2
-  ml\nnom\local_avepool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543)
+  Источник: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543) · [nnom_local.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1bed58d69db1baf4).
 
 - [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4587)
 
-  **Форма вызова:**
+  **Форма вызова [`local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4587):**
 
   ```lm2
-  ml\nnom\local_avepool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527)
+  Источник: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527) · [nnom_local.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5752fc759755568a).
 
 - [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5001)
 
-  **Форма вызова:**
+  **Форма вызова [`local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5001):**
 
   ```lm2
-  ml\nnom\local_avepool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83)
+  Источник: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83) · [nnom_local.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L83)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f1fee081f3f8de6d).
 
@@ -2816,10 +2816,10 @@ Examples:
 
   Приведенные ниже function/таблицы частично изменены из CMSIS-NN lib https://github.com/ARM-software/CMSIS_5.
 
-  **Форма вызова:**
+  **Форма вызова [`local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5021):**
 
   ```lm2
-  ml\nnom\local_avepool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2830,183 +2830,183 @@ Examples:
 
 - [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4213)
 
-  **Форма вызова:**
+  **Форма вызова [`local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4213):**
 
   ```lm2
-  ml\nnom\local_conv_trans_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692)
+  Источник: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692) · [nnom_local.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d856c336749a3fe6).
 
 - [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4162)
 
-  **Форма вызова:**
+  **Форма вызова [`local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4162):**
 
   ```lm2
-  ml\nnom\local_conv_trans_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233)
+  Источник: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233) · [nnom_local.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L248)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a270b6ea6a5b79aa).
 
 - [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4450)
 
-  **Форма вызова:**
+  **Форма вызова [`local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4450):**
 
   ```lm2
-  ml\nnom\local_convolve_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667)
+  Источник: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667) · [nnom_local.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfda8a7e6afdaeb4).
 
 - [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4762)
 
-  **Форма вызова:**
+  **Форма вызова [`local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4762):**
 
   ```lm2
-  ml\nnom\local_convolve_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208)
+  Источник: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208) · [nnom_local.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L208)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_efe2b540a0a51020).
 
 - [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4477)
 
-  **Форма вызова:**
+  **Форма вызова [`local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4477):**
 
   ```lm2
-  ml\nnom\local_convolve_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643)
+  Источник: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643) · [nnom_local.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_aae3cce675cf2043).
 
 - [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4789)
 
-  **Форма вызова:**
+  **Форма вызова [`local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4789):**
 
   ```lm2
-  ml\nnom\local_convolve_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183)
+  Источник: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183) · [nnom_local.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L183)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a70ab1e9c57dd75).
 
 - [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4504)
 
-  **Форма вызова:**
+  **Форма вызова [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4504):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739)
+  Источник: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739) · [nnom_local.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L739)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d2897f108f255f7e).
 
 - [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4816)
 
-  **Форма вызова:**
+  **Форма вызова [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4816):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280)
+  Источник: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280) · [nnom_local.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7fc4c3d2e3704bf6).
 
 - [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4531)
 
-  **Форма вызова:**
+  **Форма вызова [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4531):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714)
+  Источник: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714) · [nnom_local.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L714)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_21748bc3c4387762).
 
 - [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4843)
 
-  **Форма вызова:**
+  **Форма вызова [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4843):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255)
+  Источник: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255) · [nnom_local.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f7c0467fd2f7dc53).
 
 - [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4363)
 
-  **Форма вызова:**
+  **Форма вызова [`local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4363):**
 
   ```lm2
-  ml\nnom\local_maxpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574)
+  Источник: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574) · [nnom_local.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_408d82f162886641).
 
 - [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4381)
 
-  **Форма вызова:**
+  **Форма вызова [`local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4381):**
 
   ```lm2
-  ml\nnom\local_maxpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559)
+  Источник: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559) · [nnom_local.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f443cabe83bb9114).
 
 - [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4878)
 
-  **Форма вызова:**
+  **Форма вызова [`local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4878):**
 
   ```lm2
-  ml\nnom\local_maxpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115)
+  Источник: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115) · [nnom_local.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4ffc1ce146e3a577).
 
@@ -3014,10 +3014,10 @@ Examples:
 
   изменено из CMSIS-NN test_ref
 
-  **Форма вызова:**
+  **Форма вызова [`local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4897):**
 
   ```lm2
-  ml\nnom\local_maxpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3028,66 +3028,66 @@ Examples:
 
 - [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4606)
 
-  **Форма вызова:**
+  **Форма вызова [`local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4606):**
 
   ```lm2
-  ml\nnom\local_sumpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605)
+  Источник: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605) · [nnom_local.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_40b437190c6ce622).
 
 - [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4625)
 
-  **Форма вызова:**
+  **Форма вызова [`local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4625):**
 
   ```lm2
-  ml\nnom\local_sumpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589)
+  Источник: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589) · [nnom_local.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a90846fde5fd2d4).
 
 - [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4915)
 
-  **Форма вызова:**
+  **Форма вызова [`local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4915):**
 
   ```lm2
-  ml\nnom\local_sumpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145)
+  Источник: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145) · [nnom_local.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L145)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fc4cd25a95722229).
 
 - [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4933)
 
-  **Форма вызова:**
+  **Форма вызова [`local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4933):**
 
   ```lm2
-  ml\nnom\local_sumpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130)
+  Источник: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130) · [nnom_local.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b060a1ac8c5c4e8b).
 
 - [`ml\maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6227)
 
-  **Форма вызова:**
+  **Форма вызова [`maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6227):**
 
   ```lm2
-  ml\nnom\maxpool_run(layer := input_layer)
+  ml\nnom\maxpool_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3100,10 +3100,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3949):**
 
   ```lm2
-  ml\nnom\maxpool_s(config := input_config)
+  ml\nnom\maxpool_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3116,10 +3116,10 @@ Examples:
 
   объединение сумм, format Q с динамическим изменением, должен использоваться на последнем уровне перед softmax в текущей версии
 
-  **Форма вызова:**
+  **Форма вызова [`sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6291):**
 
   ```lm2
-  ml\nnom\sumpool_run(layer := input_layer)
+  ml\nnom\sumpool_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3132,10 +3132,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3955):**
 
   ```lm2
-  ml\nnom\sumpool_s(config := input_config)
+  ml\nnom\sumpool_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3155,10 +3155,10 @@ Examples:
 
 - [`ml\avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6094)
 
-  **Форма вызова:**
+  **Форма вызова [`avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6094):**
 
   ```lm2
-  ml\nnom\avgpool_build(layer := input_layer)
+  ml\nnom\avgpool_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3171,7 +3171,7 @@ Examples:
 
   method
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `avgpooling_build`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L34) · [nnom_avgpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L35)
 
@@ -3179,10 +3179,10 @@ Examples:
 
 - [`ml\conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6115)
 
-  **Форма вызова:**
+  **Форма вызова [`conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6115):**
 
   ```lm2
-  ml\nnom\conv2d_build(layer := input_layer)
+  ml\nnom\conv2d_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3193,10 +3193,10 @@ Examples:
 
 - [`ml\conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6131)
 
-  **Форма вызова:**
+  **Форма вызова [`conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6131):**
 
   ```lm2
-  ml\nnom\conv2d_trans_build(layer := input_layer)
+  ml\nnom\conv2d_trans_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3209,10 +3209,10 @@ Examples:
 
   утилиты
 
-  **Форма вызова:**
+  **Форма вызова [`conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5388):**
 
   ```lm2
-  ml\nnom\conv_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
+  ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3225,10 +3225,10 @@ Examples:
 
   утилиты
 
-  **Форма вызова:**
+  **Форма вызова [`conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5398):**
 
   ```lm2
-  ml\nnom\conv_trans_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
+  ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3241,10 +3241,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6182):**
 
   ```lm2
-  ml\nnom\dw_conv2d_build(layer := input_layer)
+  ml\nnom\dw_conv2d_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3257,10 +3257,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6204):**
 
   ```lm2
-  ml\nnom\global_pool_build(layer := input_layer)
+  ml\nnom\global_pool_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3271,10 +3271,10 @@ Examples:
 
 - [`ml\kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1005)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1005):**
 
   ```lm2
-  ml\kann\kann_layer_conv1d(in := input_in; n_flt := input_n_flt; k_size := input_k_size; stride := input_stride; pad := input_pad)
+  ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3285,10 +3285,10 @@ Examples:
 
 - [`ml\kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1052)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1052):**
 
   ```lm2
-  ml\kann\kann_layer_conv2d(in := input_in; n_flt := input_n_flt; k_rows := input_k_rows; k_cols := input_k_cols; stride_r := input_stride_r; stride_c := input_stride_c; pad_r := input_pad_r; pad_c := input_pad_c)
+  ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3301,10 +3301,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6222):**
 
   ```lm2
-  ml\nnom\maxpool_build(layer := input_layer)
+  ml\nnom\maxpool_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3317,10 +3317,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6285):**
 
   ```lm2
-  ml\nnom\sumpool_build(layer := input_layer)
+  ml\nnom\sumpool_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3336,10 +3336,10 @@ Examples:
 
 - [`ml\conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6120)
 
-  **Форма вызова:**
+  **Форма вызова [`conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6120):**
 
   ```lm2
-  ml\nnom\conv2d_free(layer := input_layer)
+  ml\nnom\conv2d_free(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3361,10 +3361,10 @@ Examples:
 
   buffer состояния и форма вычислительного buffer ячейки
 
-  **Форма вызова:**
+  **Форма вызова [`gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6411):**
 
   ```lm2
-  ml\nnom\gru_cell_build(cell := input_cell)
+  ml\nnom\gru_cell_build(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3375,10 +3375,10 @@ Examples:
 
 - [`ml\gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6416)
 
-  **Форма вызова:**
+  **Форма вызова [`gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6416):**
 
   ```lm2
-  ml\nnom\gru_cell_free(cell := input_cell)
+  ml\nnom\gru_cell_free(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3389,10 +3389,10 @@ Examples:
 
 - [`ml\gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6421)
 
-  **Форма вызова:**
+  **Форма вызова [`gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6421):**
 
   ```lm2
-  ml\nnom\gru_cell_run(cell := input_cell)
+  ml\nnom\gru_cell_run(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3405,10 +3405,10 @@ Examples:
 
   грю
 
-  **Форма вызова:**
+  **Форма вызова [`gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3872):**
 
   ```lm2
-  ml\nnom\gru_cell_s(config := input_config)
+  ml\nnom\gru_cell_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3419,10 +3419,10 @@ Examples:
 
 - [`ml\kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L918)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L918):**
 
   ```lm2
-  ml\kann\kann_layer_gru(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3433,10 +3433,10 @@ Examples:
 
 - [`ml\kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1393)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1393):**
 
   ```lm2
-  ml\kann\kann_layer_gru2(offset := input_offset; par := input_par; in := input_in; h0 := input_h0; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3447,10 +3447,10 @@ Examples:
 
 - [`ml\kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L925)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L925):**
 
   ```lm2
-  ml\kann\kann_layer_lstm(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3461,10 +3461,10 @@ Examples:
 
 - [`ml\kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L932)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L932):**
 
   ```lm2
-  ml\kann\kann_layer_rnn(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3475,10 +3475,10 @@ Examples:
 
 - [`ml\kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1402)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1402):**
 
   ```lm2
-  ml\kann\kann_layer_rnn2(offset := input_offset; par := input_par; in := input_in; h0 := input_h0; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3489,10 +3489,10 @@ Examples:
 
 - [`ml\kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1666)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1666):**
 
   ```lm2
-  ml\kann\kann_rnn_end(a := input_a)
+  ml\kann\kann_rnn_end(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3505,10 +3505,10 @@ Examples:
 
   Подготовьте RNN к непрерывной подаче.
 
-  **Форма вызова:**
+  **Форма вызова [`kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1672):**
 
   ```lm2
-  ml\kann\kann_rnn_start(a := input_a)
+  ml\kann\kann_rnn_start(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3519,10 +3519,10 @@ Examples:
 
 - [`ml\lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6426)
 
-  **Форма вызова:**
+  **Форма вызова [`lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6426):**
 
   ```lm2
-  ml\nnom\lstm_cell_free(cell := input_cell)
+  ml\nnom\lstm_cell_free(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3535,10 +3535,10 @@ Examples:
 
   buffer состояния и форма вычислительного buffer ячейки
 
-  **Форма вызова:**
+  **Форма вызова [`lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L6432):**
 
   ```lm2
-  ml\nnom\lstm_cell_q7_q15_build(cell := input_cell)
+  ml\nnom\lstm_cell_q7_q15_build(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3551,10 +3551,10 @@ Examples:
 
   Q7 ввод-вывод Q7 веса Q15 состояния и промежуточный buffer
 
-  **Форма вызова:**
+  **Форма вызова [`lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L6438):**
 
   ```lm2
-  ml\nnom\lstm_cell_q7_q15_run(cell := input_cell)
+  ml\nnom\lstm_cell_q7_q15_run(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3567,10 +3567,10 @@ Examples:
 
   LSTM
 
-  **Форма вызова:**
+  **Форма вызова [`lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3911):**
 
   ```lm2
-  ml\nnom\lstm_cell_s(config := input_config)
+  ml\nnom\lstm_cell_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3581,10 +3581,10 @@ Examples:
 
 - [`ml\rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6253)
 
-  **Форма вызова:**
+  **Форма вызова [`rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6253):**
 
   ```lm2
-  ml\nnom\rnn_build(layer := input_layer)
+  ml\nnom\rnn_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3595,10 +3595,10 @@ Examples:
 
 - [`ml\rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6258)
 
-  **Форма вызова:**
+  **Форма вызова [`rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6258):**
 
   ```lm2
-  ml\nnom\rnn_free(layer := input_layer)
+  ml\nnom\rnn_free(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3609,10 +3609,10 @@ Examples:
 
 - [`ml\rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6263)
 
-  **Форма вызова:**
+  **Форма вызова [`rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6263):**
 
   ```lm2
-  ml\nnom\rnn_run(layer := input_layer)
+  ml\nnom\rnn_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3625,10 +3625,10 @@ Examples:
 
   слой рнн
 
-  **Форма вызова:**
+  **Форма вызова [`rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5530):**
 
   ```lm2
-  ml\nnom\rnn_s(cell := input_cell; config := input_config)
+  ml\nnom\rnn_s(input_cell input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3654,7 +3654,7 @@ Examples:
 
 - [`ml\BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5954)
 
-  **Форма вызова:**
+  **Форма вызова [`BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5954):**
 
   ```lm2
   ml\nnom\BaseLayer()
@@ -3670,10 +3670,10 @@ Examples:
 
   полностью связный, плотный
 
-  **Форма вызова:**
+  **Форма вызова [`Dense`](../../docs/core_catalog/bindings/ml.lm2#L5923):**
 
   ```lm2
-  ml\nnom\Dense(output_unit := input_output_unit; w := input_w; b := input_b)
+  ml\nnom\Dense(input_output_unit input_w input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3686,10 +3686,10 @@ Examples:
 
   API слоев ****** (сводка по файлам каждого отдельного слоя)
 
-  **Форма вызова:**
+  **Форма вызова [`Input`](../../docs/core_catalog/bindings/ml.lm2#L5251):**
 
   ```lm2
-  ml\nnom\Input(input_shape := input_input_shape; p_buf := input_p_buf)
+  ml\nnom\Input(input_input_shape input_p_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3700,10 +3700,10 @@ Examples:
 
 - [`ml\Output`](../../docs/core_catalog/bindings/ml.lm2#L5262)
 
-  **Форма вызова:**
+  **Форма вызова [`Output`](../../docs/core_catalog/bindings/ml.lm2#L5262):**
 
   ```lm2
-  ml\nnom\Output(output_shape := input_output_shape; p_buf := input_p_buf)
+  ml\nnom\Output(input_output_shape input_p_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3716,10 +3716,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L3900):**
 
   ```lm2
-  ml\nnom\baselayer_s(config := input_config)
+  ml\nnom\baselayer_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3732,10 +3732,10 @@ Examples:
 
   проверить версию
 
-  **Форма вызова:**
+  **Форма вызова [`check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L4021):**
 
   ```lm2
-  ml\nnom\check_model_version(model_version := input_model_version)
+  ml\nnom\check_model_version(input_model_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3748,10 +3748,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`default_build`](../../docs/core_catalog/bindings/ml.lm2#L6154):**
 
   ```lm2
-  ml\nnom\default_build(layer := input_layer)
+  ml\nnom\default_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3762,10 +3762,10 @@ Examples:
 
 - [`ml\dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6165)
 
-  **Форма вызова:**
+  **Форма вызова [`dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6165):**
 
   ```lm2
-  ml\nnom\dense_build(layer := input_layer)
+  ml\nnom\dense_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3776,10 +3776,10 @@ Examples:
 
 - [`ml\dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6176)
 
-  **Форма вызова:**
+  **Форма вызова [`dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6176):**
 
   ```lm2
-  ml\nnom\dense_run(layer := input_layer)
+  ml\nnom\dense_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3792,10 +3792,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`dense_s`](../../docs/core_catalog/bindings/ml.lm2#L3829):**
 
   ```lm2
-  ml\nnom\dense_s(config := input_config)
+  ml\nnom\dense_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3806,10 +3806,10 @@ Examples:
 
 - [`ml\forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L101)
 
-  **Форма вызова:**
+  **Форма вызова [`forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L101):**
 
   ```lm2
-  ml\afan_neural_network\forward_propagation(network := input_network; input := input_input)
+  ml\afan_neural_network\forward_propagation(input_network input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3822,10 +3822,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`input_build`](../../docs/core_catalog/bindings/ml.lm2#L6210):**
 
   ```lm2
-  ml\nnom\input_build(layer := input_layer)
+  ml\nnom\input_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3838,10 +3838,10 @@ Examples:
 
   бежать
 
-  **Форма вызова:**
+  **Форма вызова [`input_run`](../../docs/core_catalog/bindings/ml.lm2#L6216):**
 
   ```lm2
-  ml\nnom\input_run(layer := input_layer)
+  ml\nnom\input_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3854,10 +3854,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`input_s`](../../docs/core_catalog/bindings/ml.lm2#L3883):**
 
   ```lm2
-  ml\nnom\input_s(config := input_config)
+  ml\nnom\input_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3868,10 +3868,10 @@ Examples:
 
 - [`ml\kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L879)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L879):**
 
   ```lm2
-  ml\kann\kann_layer_dense(in := input_in; n1 := input_n1)
+  ml\kann\kann_layer_dense(input_in input_n1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3882,10 +3882,10 @@ Examples:
 
 - [`ml\kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1361)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1361):**
 
   ```lm2
-  ml\kann\kann_layer_dense2(offset := input_offset; par := input_par; in := input_in; n1 := input_n1)
+  ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3896,10 +3896,10 @@ Examples:
 
 - [`ml\kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L867)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L867):**
 
   ```lm2
-  ml\kann\kann_layer_dropout(t := input_t; r := input_r)
+  ml\kann\kann_layer_dropout(input_t input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3910,10 +3910,10 @@ Examples:
 
 - [`ml\kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1345)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1345):**
 
   ```lm2
-  ml\kann\kann_layer_dropout2(offset := input_offset; par := input_par; t := input_t; r := input_r)
+  ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3926,10 +3926,10 @@ Examples:
 
   общие слои
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L427):**
 
   ```lm2
-  ml\kann\kann_layer_input(n1 := input_n1)
+  ml\kann\kann_layer_input(input_n1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3942,10 +3942,10 @@ Examples:
 
   скомпилировать как функциональную модель
 
-  **Форма вызова:**
+  **Форма вызова [`model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5484):**
 
   ```lm2
-  ml\nnom\model_compile(m := input_m; input := input_input; output := input_output)
+  ml\nnom\model_compile(input_m input_input input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3956,10 +3956,10 @@ Examples:
 
 - [`ml\model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6361)
 
-  **Форма вызова:**
+  **Форма вызова [`model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6361):**
 
   ```lm2
-  ml\nnom\model_io_format(m := input_m)
+  ml\nnom\model_io_format(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3972,10 +3972,10 @@ Examples:
 
   сделать прогноз
 
-  **Форма вызова:**
+  **Форма вызова [`model_run`](../../docs/core_catalog/bindings/ml.lm2#L6335):**
 
   ```lm2
-  ml\nnom\model_run(m := input_m)
+  ml\nnom\model_run(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3988,10 +3988,10 @@ Examples:
 
   callback, вызываемый после завершения вычислений каждого слоя. этот callback должен возвращать NN_SUCCESS для непрерывного запуска модели. в противном случае модель будет возвращена с кодом ERROR. эта function возвращает NN_LENGTH_ERROR, если callback уже установлен на другое.
 
-  **Форма вызова:**
+  **Форма вызова [`model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5451):**
 
   ```lm2
-  ml\nnom\model_set_callback(m := input_m; layer_callback := input_layer_callback)
+  ml\nnom\model_set_callback(input_m input_layer_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4002,10 +4002,10 @@ Examples:
 
 - [`ml\model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6366)
 
-  **Форма вызова:**
+  **Форма вызова [`model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6366):**
 
   ```lm2
-  ml\nnom\model_stat(m := input_m)
+  ml\nnom\model_stat(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4018,10 +4018,10 @@ Examples:
 
   API модели создают или инициализируют модель
 
-  **Форма вызова:**
+  **Форма вызова [`new_model`](../../docs/core_catalog/bindings/ml.lm2#L6325):**
 
   ```lm2
-  ml\nnom\new_model(m := input_m)
+  ml\nnom\new_model(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4034,10 +4034,10 @@ Examples:
 
   -------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5499):**
 
   ```lm2
-  ml\nnom\nnom_predict(m := input_m; label := input_label; prob := input_prob)
+  ml\nnom\nnom_predict(input_m input_label input_prob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4050,7 +4050,7 @@ Examples:
 
   method
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `output_build`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L31) · [nnom_output.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L32)
 
@@ -4058,10 +4058,10 @@ Examples:
 
 - [`ml\output_run`](../../docs/core_catalog/bindings/ml.lm2#L6237)
 
-  **Форма вызова:**
+  **Форма вызова [`output_run`](../../docs/core_catalog/bindings/ml.lm2#L6237):**
 
   ```lm2
-  ml\nnom\output_run(layer := input_layer)
+  ml\nnom\output_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4074,10 +4074,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`output_s`](../../docs/core_catalog/bindings/ml.lm2#L3889):**
 
   ```lm2
-  ml\nnom\output_s(config := input_config)
+  ml\nnom\output_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4090,10 +4090,10 @@ Examples:
 
   создать модель входных данных прогнозирования, pointer buf на выходные данные softwmax (временно, это можно извлечь из модели), размер выходных данных softmax (количество меток), верхний k, который необходимо записать.
 
-  **Форма вызова:**
+  **Форма вызова [`prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5469):**
 
   ```lm2
-  ml\nnom\prediction_create(m := input_m; buf_prediction := input_buf_prediction; label_num := input_label_num; top_k_size := input_top_k_size)
+  ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4106,10 +4106,10 @@ Examples:
 
   отметить завершение прогноза
 
-  **Форма вызова:**
+  **Форма вызова [`prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L6382):**
 
   ```lm2
-  ml\nnom\prediction_end(pre := input_pre)
+  ml\nnom\prediction_end(input_pre)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4122,10 +4122,10 @@ Examples:
 
   распечатать матрицу
 
-  **Форма вызова:**
+  **Форма вызова [`prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L6388):**
 
   ```lm2
-  ml\nnom\prediction_matrix(pre := input_pre)
+  ml\nnom\prediction_matrix(input_pre)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4138,10 +4138,10 @@ Examples:
 
   после того, как новые данные установлены во входных данных канала для прогнозирования, введите текущую метку (диапазон от 0 до общего количества меток -1) (текущие входные данные должны быть установлены пользователем вручную во input buffer модели.)
 
-  **Форма вызова:**
+  **Форма вызова [`prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5517):**
 
   ```lm2
-  ml\nnom\prediction_run(pre := input_pre; true_label := input_true_label; predict_label := input_predict_label; prob := input_prob)
+  ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4154,10 +4154,10 @@ Examples:
 
   распечатать топ-к
 
-  **Форма вызова:**
+  **Форма вызова [`prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L6400):**
 
   ```lm2
-  ml\nnom\prediction_top_k(pre := input_pre)
+  ml\nnom\prediction_top_k(input_pre)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4168,10 +4168,10 @@ Examples:
 
 - [`ml\xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L6992)
 
-  **Форма вызова:**
+  **Форма вызова [`xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L6992):**
 
   ```lm2
-  ml\tinn\xtpredict(arg1 := input_arg1; in := input_in)
+  ml\tinn\xtpredict(input_arg1 input_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4196,10 +4196,10 @@ Examples:
 
   Лямбда-слои
 
-  **Форма вызова:**
+  **Форма вызова [`Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4111):**
 
   ```lm2
-  ml\nnom\Lambda(run := input_run; build := input_build; free := input_free; parameters := input_parameters)
+  ml\nnom\Lambda(input_run input_build input_free input_parameters)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4210,10 +4210,10 @@ Examples:
 
 - [`ml\border`](../../docs/core_catalog/bindings/ml.lm2#L6584)
 
-  **Форма вызова:**
+  **Форма вызова [`border`](../../docs/core_catalog/bindings/ml.lm2#L6584):**
 
   ```lm2
-  ml\nnom\border(top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  ml\nnom\border(input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4227,10 +4227,18 @@ Examples:
   **Пример LMX:**
 
   ```lm2
-  ml\afan_neural_network\compute_error(3.0; 1.0)
+  ml\afan_neural_network\compute_error(3.0 1.0)
   ```
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 2.0. Пример не запускался (NOT_RUN).
+
+  **Форма вызова [`compute_error`](../../docs/core_catalog/bindings/ml.lm2#L30):**
+
+  ```lm2
+  ml\afan_neural_network\compute_error(input_output input_expected_output)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [neural_network.h:56](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L56)
 
@@ -4240,10 +4248,10 @@ Examples:
 
   Создано afan на 2024/7/6.
 
-  **Форма вызова:**
+  **Форма вызова [`create_network`](../../docs/core_catalog/bindings/ml.lm2#L79):**
 
   ```lm2
-  ml\afan_neural_network\create_network(num_layers := input_num_layers; neurons_per_layer := input_neurons_per_layer; activation := input_activation; lossFunction := input_lossFunction)
+  ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4256,10 +4264,10 @@ Examples:
 
   просто скопируйте ввод в вывод
 
-  **Форма вызова:**
+  **Форма вызова [`default_run`](../../docs/core_catalog/bindings/ml.lm2#L6160):**
 
   ```lm2
-  ml\nnom\default_run(layer := input_layer)
+  ml\nnom\default_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4270,10 +4278,10 @@ Examples:
 
 - [`ml\dilation`](../../docs/core_catalog/bindings/ml.lm2#L6528)
 
-  **Форма вызова:**
+  **Форма вызова [`dilation`](../../docs/core_catalog/bindings/ml.lm2#L6528):**
 
   ```lm2
-  ml\nnom\dilation(h := input_h; w := input_w)
+  ml\nnom\dilation(input_h input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4286,10 +4294,10 @@ Examples:
 
   Запускает алгоритм прямой связи для вычисления выходных данных ann.
 
-  **Форма вызова:**
+  **Форма вызова [`genann_run`](../../docs/core_catalog/bindings/ml.lm2#L265):**
 
   ```lm2
-  ml\genann\genann_run(ann := input_ann; inputs := input_inputs)
+  ml\genann\genann_run(input_ann input_inputs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4300,10 +4308,10 @@ Examples:
 
 - [`ml\initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L114)
 
-  **Форма вызова:**
+  **Форма вызова [`initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L114):**
 
   ```lm2
-  ml\afan_neural_network\initialize_weights(network := input_network; min := input_min; max := input_max)
+  ml\afan_neural_network\initialize_weights(input_network input_min input_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4316,10 +4324,10 @@ Examples:
 
   эту function необходимо использовать при назначении ввода-вывода для слоя. потому что io должен знать, кто его владелец.
 
-  **Форма вызова:**
+  **Форма вызова [`io_init`](../../docs/core_catalog/bindings/ml.lm2#L5411):**
 
   ```lm2
-  ml\nnom\io_init(owner_layer := input_owner_layer; io := input_io)
+  ml\nnom\io_init(input_owner_layer input_io)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4330,10 +4338,10 @@ Examples:
 
 - [`ml\kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1137)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1137):**
 
   ```lm2
-  ml\kann\kann_eval(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+  ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4344,10 +4352,10 @@ Examples:
 
 - [`ml\kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1646)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1646):**
 
   ```lm2
-  ml\kann\kann_eval_out(a := input_a)
+  ml\kann\kann_eval_out(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4358,10 +4366,10 @@ Examples:
 
 - [`ml\kernel`](../../docs/core_catalog/bindings/ml.lm2#L6534)
 
-  **Форма вызова:**
+  **Форма вызова [`kernel`](../../docs/core_catalog/bindings/ml.lm2#L6534):**
 
   ```lm2
-  ml\nnom\kernel(h := input_h; w := input_w)
+  ml\nnom\kernel(input_h input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4374,10 +4382,10 @@ Examples:
 
   оригинальная реализация не поддерживает никаких предвзятостей, она будет работать как точка. настроить `bias=NULL` на работу
 
-  **Форма вызова:**
+  **Форма вызова [`local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L4651):**
 
   ```lm2
-  ml\nnom\local_fully_connected_mat_q7_vec_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+  ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4388,10 +4396,10 @@ Examples:
 
 - [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4664)
 
-  **Форма вызова:**
+  **Форма вызова [`local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4664):**
 
   ```lm2
-  ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+  ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4402,29 +4410,29 @@ Examples:
 
 - [`ml\local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5120)
 
-  **Форма вызова:**
+  **Форма вызова [`local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5120):**
 
   ```lm2
-  ml\nnom\local_fully_connected_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+  ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
+  Источник: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2a6f974d7f1c7032).
 
 - [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5133)
 
-  **Форма вызова:**
+  **Форма вызова [`local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5133):**
 
   ```lm2
-  ml\nnom\local_fully_connected_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+  ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
+  Источник: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_befe592940661307).
 
@@ -4432,10 +4440,10 @@ Examples:
 
   скомпилировать как последовательную модель
 
-  **Форма вызова:**
+  **Форма вызова [`sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L6341):**
 
   ```lm2
-  ml\nnom\sequencial_compile(m := input_m)
+  ml\nnom\sequencial_compile(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4448,10 +4456,10 @@ Examples:
 
   def call(self, inputs,states,training=None): prev_output =states[0], если гнездо.is_sequence(states) else
 
-  **Форма вызова:**
+  **Форма вызова [`simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6455):**
 
   ```lm2
-  ml\nnom\simple_cell_run(cell := input_cell)
+  ml\nnom\simple_cell_run(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4462,10 +4470,10 @@ Examples:
 
 - [`ml\stride`](../../docs/core_catalog/bindings/ml.lm2#L6540)
 
-  **Форма вызова:**
+  **Форма вызова [`stride`](../../docs/core_catalog/bindings/ml.lm2#L6540):**
 
   ```lm2
-  ml\nnom\stride(h := input_h; w := input_w)
+  ml\nnom\stride(input_h input_w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4478,10 +4486,10 @@ Examples:
 
   выборка, или так называемая развязка
 
-  **Форма вызова:**
+  **Форма вызова [`upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L6303):**
 
   ```lm2
-  ml\nnom\upsample_run(layer := input_layer)
+  ml\nnom\upsample_run(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4502,7 +4510,7 @@ Examples:
         double: expected_output 1.0
         return: double
         run:
-            return: ml\compute_error(output := output; expected_output := expected_output)
+            return: ml\compute_error(output expected_output)
 ```
 
 С этими начальными значениями вызов в CODE:
@@ -4528,8 +4536,8 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
 | Аргументы | Результат |
 | --- | --- |
-| `output := 3.0; expected_output := 1.0` | `2.0` |
-| `output := 0.5; expected_output := 0.5` | `0.0` |
+| `3.0 1.0` | `2.0` |
+| `0.5 0.5` | `0.0` |
 
 <a id="family-allocate-4"></a>
 ### Подготовка и освобождение памяти
@@ -4540,10 +4548,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6171):**
 
   ```lm2
-  ml\nnom\dense_free(layer := input_layer)
+  ml\nnom\dense_free(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4554,10 +4562,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
 - [`ml\free_network`](../../docs/core_catalog/bindings/ml.lm2#L152)
 
-  **Форма вызова:**
+  **Форма вызова [`free_network`](../../docs/core_catalog/bindings/ml.lm2#L152):**
 
   ```lm2
-  ml\afan_neural_network\free_network(network := input_network)
+  ml\afan_neural_network\free_network(input_network)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4570,10 +4578,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   удалить модель.
 
-  **Форма вызова:**
+  **Форма вызова [`model_delete`](../../docs/core_catalog/bindings/ml.lm2#L6350):**
 
   ```lm2
-  ml\nnom\model_delete(m := input_m)
+  ml\nnom\model_delete(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4586,10 +4594,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   удалить обратный звонок.
 
-  **Форма вызова:**
+  **Форма вызова [`model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L6356):**
 
   ```lm2
-  ml\nnom\model_delete_callback(m := input_m)
+  ml\nnom\model_delete_callback(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4602,10 +4610,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   освободить все ресурсы
 
-  **Форма вызова:**
+  **Форма вызова [`prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L6376):**
 
   ```lm2
-  ml\nnom\prediction_delete(pre := input_pre)
+  ml\nnom\prediction_delete(input_pre)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4621,10 +4629,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
 - [`ml\load_network`](../../docs/core_catalog/bindings/ml.lm2#L18)
 
-  **Форма вызова:**
+  **Форма вызова [`load_network`](../../docs/core_catalog/bindings/ml.lm2#L18):**
 
   ```lm2
-  ml\afan_neural_network\load_network(filename := input_filename)
+  ml\afan_neural_network\load_network(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4635,10 +4643,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
 - [`ml\save_network`](../../docs/core_catalog/bindings/ml.lm2#L90)
 
-  **Форма вызова:**
+  **Форма вызова [`save_network`](../../docs/core_catalog/bindings/ml.lm2#L90):**
 
   ```lm2
-  ml\afan_neural_network\save_network(network := input_network; filename := input_filename)
+  ml\afan_neural_network\save_network(input_network input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4659,10 +4667,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   недвижимость
 
-  **Форма вызова:**
+  **Форма вызова [`shape`](../../docs/core_catalog/bindings/ml.lm2#L6554):**
 
   ```lm2
-  ml\nnom\shape(h := input_h; w := input_w; c := input_c)
+  ml\nnom\shape(input_h input_w input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4675,10 +4683,10 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   nnom_qformat_t qformat(int8_t m, int8_t n);
 
-  **Форма вызова:**
+  **Форма вызова [`shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6013):**
 
   ```lm2
-  ml\nnom\shape_size(s := input_s)
+  ml\nnom\shape_size(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4700,7 +4708,7 @@ Examples:
         @c.nnom_3d_shape_t: s
         return: size_t
         run:
-            return: ml\shape_size(s := s)
+            return: ml\shape_size(s)
 ```
 
 Нативные входы этого примера:
@@ -4739,10 +4747,10 @@ Examples:
 
 - [`ml\backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L127)
 
-  **Форма вызова:**
+  **Форма вызова [`backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L127):**
 
   ```lm2
-  ml\afan_neural_network\backward_propagation(network := input_network; expected_output := input_expected_output; learning_rate := input_learning_rate)
+  ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4753,10 +4761,10 @@ Examples:
 
 - [`ml\compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L143)
 
-  **Форма вызова:**
+  **Форма вызова [`compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L143):**
 
   ```lm2
-  ml\afan_neural_network\compute_loss(output := input_output; expected_output := input_expected_output; length := input_length; loss_function := input_loss_function)
+  ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4767,10 +4775,10 @@ Examples:
 
 - [`ml\compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L62)
 
-  **Форма вызова:**
+  **Форма вызова [`compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L62):**
 
   ```lm2
-  ml\afan_neural_network\compute_loss_derivative(output := input_output; expected_output := input_expected_output; loss_function := input_loss_function)
+  ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4783,10 +4791,10 @@ Examples:
 
   Выполняет одно резервное обновление.
 
-  **Форма вызова:**
+  **Форма вызова [`genann_train`](../../docs/core_catalog/bindings/ml.lm2#L281):**
 
   ```lm2
-  ml\genann\genann_train(ann := input_ann; inputs := input_inputs; desired_outputs := input_desired_outputs; learning_rate := input_learning_rate)
+  ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4797,10 +4805,10 @@ Examples:
 
 - [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1163)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1163):**
 
   ```lm2
-  ml\kann\kann_train_fnn1(ann := input_ann; lr := input_lr; mini_size := input_mini_size; max_epoch := input_max_epoch; max_drop_streak := input_max_drop_streak; frac_val := input_frac_val; n := input_n; _x := input__x; _y := input__y)
+  ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4813,10 +4821,10 @@ Examples:
 
   операции в сети с одним входным узлом и одним выходным узлом
 
-  **Форма вызова:**
+  **Форма вызова [`kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1192):**
 
   ```lm2
-  ml\kann\kann_train_fnn1b(ann := input_ann; lr := input_lr; mini_size := input_mini_size; max_epoch := input_max_epoch; min_epoch := input_min_epoch; max_drop_streak := input_max_drop_streak; frac_val := input_frac_val; n := input_n; _x := input__x; _y := input__y)
+  ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4827,10 +4835,10 @@ Examples:
 
 - [`ml\xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7008)
 
-  **Форма вызова:**
+  **Форма вызова [`xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7008):**
 
   ```lm2
-  ml\tinn\xttrain(arg1 := input_arg1; in := input_in; tg := input_tg; rate := input_rate)
+  ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4855,7 +4863,7 @@ Examples:
         float: rate
         return: float
         run:
-            return: ml\xttrain(arg1 := arg1; in := in; tg := tg; rate := rate)
+            return: ml\xttrain(arg1 in tg rate)
 ```
 
 Нативные входы этого примера:
@@ -4899,10 +4907,10 @@ Examples:
 
   f(x) = 1 - х
 
-  **Форма вызова:**
+  **Форма вызова [`kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1487):**
 
   ```lm2
-  ml\kann\kad_1minus(x := input_x)
+  ml\kann\kad_1minus(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4915,10 +4923,10 @@ Examples:
 
   operator, принимающие два операнда
 
-  **Форма вызова:**
+  **Форма вызова [`kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1571):**
 
   ```lm2
-  ml\kann\kad_add(x := input_x; y := input_y)
+  ml\kann\kad_add(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4931,10 +4939,10 @@ Examples:
 
   operator, принимающие неопределенное количество операндов (например, объединение в пул)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L685):**
 
   ```lm2
-  ml\kann\kad_avg(n := input_n; x := input_x)
+  ml\kann\kad_avg(input_n input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4947,10 +4955,10 @@ Examples:
 
   Среднее объединение 1D
 
-  **Форма вызова:**
+  **Форма вызова [`kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L978):**
 
   ```lm2
-  ml\kann\kad_avg1d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
+  ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4963,10 +4971,10 @@ Examples:
 
   двоичная кросс-энтропия для (0,1)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1578):**
 
   ```lm2
-  ml\kann\kad_ce_bin(x := input_x; y := input_y)
+  ml\kann\kad_ce_bin(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4979,10 +4987,10 @@ Examples:
 
   двоичная кросс-энтропия для (-1,1)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1585):**
 
   ```lm2
-  ml\kann\kad_ce_bin_neg(x := input_x; y := input_y)
+  ml\kann\kad_ce_bin_neg(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4995,10 +5003,10 @@ Examples:
 
   многоклассовая кросс-энтропия; x — предсказание, а y — истина
 
-  **Форма вызова:**
+  **Форма вызова [`kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1592):**
 
   ```lm2
-  ml\kann\kad_ce_multi(x := input_x; y := input_y)
+  ml\kann\kad_ce_multi(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5009,10 +5017,10 @@ Examples:
 
 - [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1477)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1477):**
 
   ```lm2
-  ml\kann\kad_ce_multi_weighted(pred := input_pred; truth := input_truth; weight := input_weight)
+  ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5023,10 +5031,10 @@ Examples:
 
 - [`ml\kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L727)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L727):**
 
   ```lm2
-  ml\kann\kad_check_grad(n := input_n; a := input_a; from := input_from)
+  ml\kann\kad_check_grad(input_n input_a input_from)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5037,10 +5045,10 @@ Examples:
 
 - [`ml\kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L761)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L761):**
 
   ```lm2
-  ml\kann\kad_clone(n := input_n; v := input_v; batch_size := input_batch_size)
+  ml\kann\kad_clone(input_n input_v input_batch_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5053,10 +5061,10 @@ Examples:
 
   f(x,y) = x * y^T (произведение матрицы по столбцу; т.е. y транспонируется)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1599):**
 
   ```lm2
-  ml\kann\kad_cmul(x := input_x; y := input_y)
+  ml\kann\kad_cmul(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5069,7 +5077,7 @@ Examples:
 
   альтернатива API выше
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kad_compile`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100) · [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
 
@@ -5081,10 +5089,10 @@ Examples:
 
   **Результат:** список узлов размером *n_node
 
-  **Форма вызова:**
+  **Форма вызова [`kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L1329):**
 
   ```lm2
-  ml\kann\kad_compile_array(n_node := input_n_node; n_roots := input_n_roots; roots := input_roots)
+  ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5097,7 +5105,7 @@ Examples:
 
   константа; градиенты не рассчитываются; не развернутый
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kad_const`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144) · [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
 
@@ -5107,10 +5115,10 @@ Examples:
 
   1D-свертка с перевернутым весом
 
-  **Форма вызова:**
+  **Форма вызова [`kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1084):**
 
   ```lm2
-  ml\kann\kad_conv1d(x := input_x; w := input_w; stride := input_stride; pad := input_pad)
+  ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5123,10 +5131,10 @@ Examples:
 
   2D-свертка с перевернутой весовой матрицей
 
-  **Форма вызова:**
+  **Форма вызова [`kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1105):**
 
   ```lm2
-  ml\kann\kad_conv2d(x := input_x; w := input_w; r_stride := input_r_stride; c_stride := input_c_stride; r_pad := input_r_pad; c_pad := input_c_pad)
+  ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5139,10 +5147,10 @@ Examples:
 
   освободить скомпилированный/линеаризованный график
 
-  **Форма вызова:**
+  **Форма вызова [`kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L655):**
 
   ```lm2
-  ml\kann\kad_delete(n := input_n; a := input_a)
+  ml\kann\kad_delete(input_n input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5153,10 +5161,10 @@ Examples:
 
 - [`ml\kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1439)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1439):**
 
   ```lm2
-  ml\kann\kad_drand(d := input_d)
+  ml\kann\kad_drand(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5167,10 +5175,10 @@ Examples:
 
 - [`ml\kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1444)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1444):**
 
   ```lm2
-  ml\kann\kad_drand_normal(d := input_d)
+  ml\kann\kad_drand_normal(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5183,10 +5191,10 @@ Examples:
 
   отсев со скоростью r
 
-  **Форма вызова:**
+  **Форма вызова [`kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1559):**
 
   ```lm2
-  ml\kann\kad_dropout(x := input_x; r := input_r)
+  ml\kann\kad_dropout(input_x input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5201,10 +5209,10 @@ Examples:
 
   **Результат:** pointer на значение (указывающий на kad_node_t::x, поэтому не вызывайте для него free()!)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L715):**
 
   ```lm2
-  ml\kann\kad_eval_at(n := input_n; a := input_a; from := input_from)
+  ml\kann\kad_eval_at(input_n input_a input_from)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5215,10 +5223,10 @@ Examples:
 
 - [`ml\kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L661)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L661):**
 
   ```lm2
-  ml\kann\kad_eval_marked(n := input_n; a := input_a)
+  ml\kann\kad_eval_marked(input_n input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5231,10 +5239,10 @@ Examples:
 
   е(х) = ехр(х)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1493):**
 
   ```lm2
-  ml\kann\kad_exp(x := input_x)
+  ml\kann\kad_exp(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5247,7 +5255,7 @@ Examples:
 
   ввод/вывод; градиенты не рассчитываются; развернутый
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kad_feed`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145) · [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
 
@@ -5257,10 +5265,10 @@ Examples:
 
   Вычислить градиент
 
-  **Форма вызова:**
+  **Форма вызова [`kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L735):**
 
   ```lm2
-  ml\kann\kad_grad(n := input_n; a := input_a; from := input_from)
+  ml\kann\kad_grad(input_n input_a input_from)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5271,10 +5279,10 @@ Examples:
 
 - [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L416)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_len`](../../docs/core_catalog/bindings/ml.lm2#L416):**
 
   ```lm2
-  ml\kann\kad_len(p := input_p)
+  ml\kann\kad_len(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5285,10 +5293,10 @@ Examples:
 
 - [`ml\kad_load`](../../docs/core_catalog/bindings/ml.lm2#L855)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_load`](../../docs/core_catalog/bindings/ml.lm2#L855):**
 
   ```lm2
-  ml\kann\kad_load(fp := input_fp; _n_node := input__n_node)
+  ml\kann\kad_load(input_fp input__n_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5301,10 +5309,10 @@ Examples:
 
   е (х) = журнал (х)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1499):**
 
   ```lm2
-  ml\kann\kad_log(x := input_x)
+  ml\kann\kad_log(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5317,10 +5325,10 @@ Examples:
 
   Максимальный пул 1D
 
-  **Форма вызова:**
+  **Форма вызова [`kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L987):**
 
   ```lm2
-  ml\kann\kad_max1d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
+  ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5333,10 +5341,10 @@ Examples:
 
   2D макс пулинг
 
-  **Форма вызова:**
+  **Форма вызова [`kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1028):**
 
   ```lm2
-  ml\kann\kad_max2d(x := input_x; kernel_h := input_kernel_h; kernel_w := input_kernel_w; r_stride := input_r_stride; c_stride := input_c_stride; r_pad := input_r_pad; c_pad := input_c_pad)
+  ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5349,10 +5357,10 @@ Examples:
 
   function потерь; выходной скаляр
 
-  **Форма вызова:**
+  **Форма вызова [`kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1613):**
 
   ```lm2
-  ml\kann\kad_mse(x := input_x; y := input_y)
+  ml\kann\kad_mse(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5365,10 +5373,10 @@ Examples:
 
   f(x,y) = x * y (обобщенное поэлементное произведение)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1620):**
 
   ```lm2
-  ml\kann\kad_mul(x := input_x; y := input_y)
+  ml\kann\kad_mul(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5379,10 +5387,10 @@ Examples:
 
 - [`ml\kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L644)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L644):**
 
   ```lm2
-  ml\kann\kad_n_pivots(n_v := input_n_v; v := input_v)
+  ml\kann\kad_n_pivots(input_n_v input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5393,10 +5401,10 @@ Examples:
 
 - [`ml\kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L831)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L831):**
 
   ```lm2
-  ml\kann\kad_print_graph(fp := input_fp; n := input_n; v := input_v)
+  ml\kann\kad_print_graph(input_fp input_n input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5407,10 +5415,10 @@ Examples:
 
 - [`ml\kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1430)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1430):**
 
   ```lm2
-  ml\kann\kad_rand(d := input_d)
+  ml\kann\kad_rand(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5423,10 +5431,10 @@ Examples:
 
   f(x) = max{0,x} (поэлементный выпрямитель, он же ReLU)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1505):**
 
   ```lm2
-  ml\kann\kad_relu(x := input_x)
+  ml\kann\kad_relu(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5437,10 +5445,10 @@ Examples:
 
 - [`ml\kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L904)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L904):**
 
   ```lm2
-  ml\kann\kad_reverse(x := input_x; axis := input_axis)
+  ml\kann\kad_reverse(input_x input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5453,7 +5461,7 @@ Examples:
 
   генератор случайных чисел
 
-  **Форма вызова:**
+  **Форма вызова [`kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1412):**
 
   ```lm2
   ml\kann\kad_rng()
@@ -5469,10 +5477,10 @@ Examples:
 
   f(x) = x * r, где r взято из стандартного нормального распределения
 
-  **Форма вызова:**
+  **Форма вызова [`kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1511):**
 
   ```lm2
-  ml\kann\kad_sample_normal(x := input_x)
+  ml\kann\kad_sample_normal(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5485,10 +5493,10 @@ Examples:
 
   графический ввод/вывод
 
-  **Форма вызова:**
+  **Форма вызова [`kad_save`](../../docs/core_catalog/bindings/ml.lm2#L819):**
 
   ```lm2
-  ml\kann\kad_save(fp := input_fp; n_node := input_n_node; node := input_node)
+  ml\kann\kad_save(input_fp input_n_node input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5499,10 +5507,10 @@ Examples:
 
 - [`ml\kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L606)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L606):**
 
   ```lm2
-  ml\kann\kad_saxpy(n := input_n; a := input_a; x := input_x; y := input_y)
+  ml\kann\kad_saxpy(input_n input_a input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5515,10 +5523,10 @@ Examples:
 
   f(x_1,...,x_n;i) = x_i (выберите пул; -1 для последнего)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_select`](../../docs/core_catalog/bindings/ml.lm2#L775):**
 
   ```lm2
-  ml\kann\kad_select(n := input_n; x := input_x; which := input_which)
+  ml\kann\kad_select(input_n input_x input_which)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5531,10 +5539,10 @@ Examples:
 
   f(x) = 1/(1+exp(-x)) (поэлементная сигмоида)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1517):**
 
   ```lm2
-  ml\kann\kad_sigm(x := input_x)
+  ml\kann\kad_sigm(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5547,10 +5555,10 @@ Examples:
 
   е(х) = грех(х)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1523):**
 
   ```lm2
-  ml\kann\kad_sin(x := input_x)
+  ml\kann\kad_sin(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5563,10 +5571,10 @@ Examples:
 
   общий размер всех констант
 
-  **Форма вызова:**
+  **Форма вызова [`kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L562):**
 
   ```lm2
-  ml\kann\kad_size_const(n := input_n; v := input_v)
+  ml\kann\kad_size_const(input_n input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5579,10 +5587,10 @@ Examples:
 
   разные операции над скомпилированным графом
 
-  **Форма вызова:**
+  **Форма вызова [`kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L569):**
 
   ```lm2
-  ml\kann\kad_size_var(n := input_n; v := input_v)
+  ml\kann\kad_size_var(input_n input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5595,10 +5603,10 @@ Examples:
 
   operator, принимающие один операнд
 
-  **Форма вызова:**
+  **Форма вызова [`kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1535):**
 
   ```lm2
-  ml\kann\kad_square(x := input_x)
+  ml\kann\kad_square(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5609,10 +5617,10 @@ Examples:
 
 - [`ml\kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L804)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L804):**
 
   ```lm2
-  ml\kann\kad_srand(d := input_d; seed := input_seed)
+  ml\kann\kad_srand(input_d input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5625,10 +5633,10 @@ Examples:
 
   f(x_1,...,x_n) = [x_1,...,x_n] (объединение stack)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L699):**
 
   ```lm2
-  ml\kann\kad_stack(n := input_n; x := input_x)
+  ml\kann\kad_stack(input_n input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5641,10 +5649,10 @@ Examples:
 
   нормализация слоев; применяется к последнему размеру
 
-  **Форма вызова:**
+  **Форма вызова [`kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1541):**
 
   ```lm2
-  ml\kann\kad_stdnorm(x := input_x)
+  ml\kann\kad_stdnorm(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5657,10 +5665,10 @@ Examples:
 
   f(x,y) = x - y (обобщенное поэлементное вычитание)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1627):**
 
   ```lm2
-  ml\kann\kad_sub(x := input_x; y := input_y)
+  ml\kann\kad_sub(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5673,10 +5681,10 @@ Examples:
 
   вручную (в качестве гиперпараметра) выберите один вход, по умолчанию 0
 
-  **Форма вызова:**
+  **Форма вызова [`kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L673):**
 
   ```lm2
-  ml\kann\kad_switch(n := input_n; p := input_p)
+  ml\kann\kad_switch(input_n input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5687,10 +5695,10 @@ Examples:
 
 - [`ml\kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L748)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L748):**
 
   ```lm2
-  ml\kann\kad_sync_dim(n := input_n; v := input_v; batch_size := input_batch_size)
+  ml\kann\kad_sync_dim(input_n input_v input_batch_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5703,10 +5711,10 @@ Examples:
 
   f(x) = (1-exp(-2x)) / (1+exp(-2x)) (поэлементный tanh)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1547):**
 
   ```lm2
-  ml\kann\kad_tanh(x := input_x)
+  ml\kann\kad_tanh(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5719,7 +5727,7 @@ Examples:
 
   процедуры отладки
 
-  **Форма вызова:**
+  **Форма вызова [`kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1420):**
 
   ```lm2
   ml\kann\kad_trap_fe()
@@ -5737,10 +5745,10 @@ Examples:
 
   **Результат:** список узлов в развернутом графе
 
-  **Форма вызова:**
+  **Форма вызова [`kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L793):**
 
   ```lm2
-  ml\kann\kad_unroll(n_v := input_n_v; v := input_v; new_n := input_new_n; len := input_len)
+  ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5753,7 +5761,7 @@ Examples:
 
   определить переменную, константу или канал (заполнитель в TensorFlow)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kad_var`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L142) · [kautodiff.h:143](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L143)
 
@@ -5772,7 +5780,7 @@ Examples:
         c.lmx_kann_kann_readonly_kad_node_t_34e369b675: p
         return: int
         run:
-            return: ml\kad_len(p := p)
+            return: ml\kad_len(p)
 ```
 
 Нативные входы этого примера:
@@ -5800,7 +5808,7 @@ Examples:
 
   объединить по оси-го измерения
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kad_concat`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199) · [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
 
@@ -5810,10 +5818,10 @@ Examples:
 
   версия array concat
 
-  **Форма вызова:**
+  **Форма вызова [`kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L621):**
 
   ```lm2
-  ml\kann\kad_concat_array(axis := input_axis; n := input_n; p := input_p)
+  ml\kann\kad_concat_array(input_axis input_n input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5826,10 +5834,10 @@ Examples:
 
   изменить форму; поведение аналогично функции reshape() TensorFlow
 
-  **Форма вызова:**
+  **Форма вызова [`kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1067):**
 
   ```lm2
-  ml\kann\kad_reshape(x := input_x; n_d := input_n_d; d := input_d)
+  ml\kann\kad_reshape(input_x input_n_d input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5842,10 +5850,10 @@ Examples:
 
   специальные operator
 
-  **Форма вызова:**
+  **Форма вызова [`kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L962):**
 
   ```lm2
-  ml\kann\kad_slice(x := input_x; axis := input_axis; start := input_start; end := input_end)
+  ml\kann\kad_slice(input_x input_axis input_start input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5863,10 +5871,10 @@ Examples:
 
   f(x,y) = x * y (общее матричное произведение)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1606):**
 
   ```lm2
-  ml\kann\kad_matmul(x := input_x; y := input_y)
+  ml\kann\kad_matmul(input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5887,10 +5895,10 @@ Examples:
 
   f(x_1,...,x_n) = max{x_1,...,x_n} (максимальное объединение)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_max`](../../docs/core_catalog/bindings/ml.lm2#L692):**
 
   ```lm2
-  ml\kann\kad_max(n := input_n; x := input_x)
+  ml\kann\kad_max(input_n input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5903,10 +5911,10 @@ Examples:
 
   tf.reduce_mean(x, ось)
 
-  **Форма вызова:**
+  **Форма вызова [`kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L891):**
 
   ```lm2
-  ml\kann\kad_reduce_mean(x := input_x; axis := input_axis)
+  ml\kann\kad_reduce_mean(input_x input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5919,10 +5927,10 @@ Examples:
 
   уменьшение размеров
 
-  **Форма вызова:**
+  **Форма вызова [`kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L898):**
 
   ```lm2
-  ml\kann\kad_reduce_sum(x := input_x; axis := input_axis)
+  ml\kann\kad_reduce_sum(input_x input_axis)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5940,10 +5948,10 @@ Examples:
 
   f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
-  **Форма вызова:**
+  **Форма вызова [`kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1529):**
 
   ```lm2
-  ml\kann\kad_softmax(x := input_x)
+  ml\kann\kad_softmax(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5967,10 +5975,10 @@ Examples:
 
   **Результат:** стоимость
 
-  **Форма вызова:**
+  **Форма вызова [`kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1231):**
 
   ```lm2
-  ml\kann\kann_cost(a := input_a; cost_label := input_cost_label; cal_grad := input_cal_grad)
+  ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5981,10 +5989,10 @@ Examples:
 
 - [`ml\kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1273)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1273):**
 
   ```lm2
-  ml\kann\kann_cost_fnn1(a := input_a; n := input_n; x := input_x; y := input_y)
+  ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5995,10 +6003,10 @@ Examples:
 
 - [`ml\kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L549)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L549):**
 
   ```lm2
-  ml\kann\kann_grad_clip(thres := input_thres; n := input_n; g := input_g)
+  ml\kann\kann_grad_clip(input_thres input_n input_g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6014,10 +6022,10 @@ Examples:
 
 - [`ml\kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L945)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L945):**
 
   ```lm2
-  ml\kann\kann_layer_cost(t := input_t; n_out := input_n_out; cost_type := input_cost_type)
+  ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6041,10 +6049,10 @@ Examples:
 
   отступы, обрезка, повышение разрешения
 
-  **Форма вызова:**
+  **Форма вызова [`UpSample`](../../docs/core_catalog/bindings/ml.lm2#L4032):**
 
   ```lm2
-  ml\nnom\UpSample(kernel := input_kernel)
+  ml\nnom\UpSample(input_kernel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6057,10 +6065,10 @@ Examples:
 
   Устанавливает веса случайным образом. Вызывается init.
 
-  **Форма вызова:**
+  **Форма вызова [`genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L362):**
 
   ```lm2
-  ml\genann\genann_randomize(ann := input_ann)
+  ml\genann\genann_randomize(input_ann)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6073,10 +6081,10 @@ Examples:
 
   Обновление RMSprop
 
-  **Форма вызова:**
+  **Форма вызова [`kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L591):**
 
   ```lm2
-  ml\kann\kann_RMSprop(n := input_n; h0 := input_h0; h := input_h; decay := input_decay; g := input_g; t := input_t; r := input_r)
+  ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6087,10 +6095,10 @@ Examples:
 
 - [`ml\kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1285)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1285):**
 
   ```lm2
-  ml\kann\kann_apply1(a := input_a; x := input_x)
+  ml\kann\kann_apply1(input_a input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6101,10 +6109,10 @@ Examples:
 
 - [`ml\kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1301)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1301):**
 
   ```lm2
-  ml\kann\kann_apply1_to(a := input_a; x := input_x; ext_flag := input_ext_flag; ext_label := input_ext_label)
+  ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6115,10 +6123,10 @@ Examples:
 
 - [`ml\kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L523)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L523):**
 
   ```lm2
-  ml\kann\kann_class_error(ann := input_ann; base := input_base)
+  ml\kann\kann_class_error(input_ann input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6133,10 +6141,10 @@ Examples:
 
   **Результат:** размер>=0; -1 если не найден; -2, если обнаружено несколько
 
-  **Форма вызова:**
+  **Форма вызова [`kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L502):**
 
   ```lm2
-  ml\kann\kann_feed_dim(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+  ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6151,10 +6159,10 @@ Examples:
 
   **Результат:** >=0, если найден; -1, если не найден; -2, если обнаружено несколько
 
-  **Форма вызова:**
+  **Форма вызова [`kann_find`](../../docs/core_catalog/bindings/ml.lm2#L511):**
 
   ```lm2
-  ml\kann\kann_find(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+  ml\kann\kann_find(input_a input_ext_flag input_ext_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6167,10 +6175,10 @@ Examples:
 
   Включить/отключить многопоточность (требуется pthread)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1257):**
 
   ```lm2
-  ml\kann\kann_mt(ann := input_ann; n_threads := input_n_threads; max_batch_size := input_max_batch_size)
+  ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6181,10 +6189,10 @@ Examples:
 
 - [`ml\kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L632)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L632):**
 
   ```lm2
-  ml\kann\kann_shuffle(n := input_n; s := input_s)
+  ml\kann\kann_shuffle(input_n input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6197,10 +6205,10 @@ Examples:
 
   Переключение между сетями обучения и прогнозирования (эффективно только при наличии узлов переключения)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1215):**
 
   ```lm2
-  ml\kann\kann_switch(a := input_a; is_train := input_is_train)
+  ml\kann\kann_switch(input_a input_is_train)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6215,7 +6223,7 @@ Examples:
 
   **Результат:** развернутая сеть или NULL, если сеть не RNN
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `kann_unroll`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L84) · [kann.h:92](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L92)
 
@@ -6223,10 +6231,10 @@ Examples:
 
 - [`ml\kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1313)
 
-  **Форма вызова:**
+  **Форма вызова [`kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1313):**
 
   ```lm2
-  ml\kann\kann_unroll_array(a := input_a; len := input_len)
+  ml\kann\kann_unroll_array(input_a input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6239,10 +6247,10 @@ Examples:
 
   q15 сдвигается на q7
 
-  **Форма вызова:**
+  **Форма вызова [`local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L4709):**
 
   ```lm2
-  ml\nnom\local_q15_to_q7(src := input_src; des := input_des; shift := input_shift; size := input_size)
+  ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6253,10 +6261,10 @@ Examples:
 
 - [`ml\local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5201)
 
-  **Форма вызова:**
+  **Форма вызова [`local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5201):**
 
   ```lm2
-  ml\nnom\local_q7_to_q15(src := input_src; des := input_des; size := input_size)
+  ml\nnom\local_q7_to_q15(input_src input_des input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6269,10 +6277,10 @@ Examples:
 
   Конвертировать Q7 в Q15
 
-  **Форма вызова:**
+  **Форма вызова [`local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5209):**
 
   ```lm2
-  ml\nnom\local_q7_to_q15_no_shift(src := input_src; des := input_des; size := input_size)
+  ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6285,10 +6293,10 @@ Examples:
 
   утилиты
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L5936):**
 
   ```lm2
-  ml\nnom\nnom_alignto(value := input_value; alignment := input_alignment)
+  ml\nnom\nnom_alignto(input_value input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6301,10 +6309,10 @@ Examples:
 
   вернуть длину списков крючков
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6044):**
 
   ```lm2
-  ml\nnom\nnom_hook_length(hook := input_hook)
+  ml\nnom\nnom_hook_length(input_hook)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6317,10 +6325,10 @@ Examples:
 
   вернуть длину списков ввода-вывода
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6055):**
 
   ```lm2
-  ml\nnom\nnom_io_length(io := input_io)
+  ml\nnom\nnom_io_length(input_io)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6333,10 +6341,10 @@ Examples:
 
   локальные статические function, когда libc недоступна
 
-  **Форма вызова:**
+  **Форма вызова [`nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L5423):**
 
   ```lm2
-  ml\nnom\nnom_set_static_buf(buf := input_buf; size := input_size)
+  ml\nnom\nnom_set_static_buf(input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6349,10 +6357,10 @@ Examples:
 
   buffer состояния и форма вычислительного buffer ячейки
 
-  **Форма вызова:**
+  **Форма вызова [`simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6444):**
 
   ```lm2
-  ml\nnom\simple_cell_build(cell := input_cell)
+  ml\nnom\simple_cell_build(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6365,10 +6373,10 @@ Examples:
 
   Ячейки RNN Форма ввода RNN: (пакет, метка времени, объект), где пакет всегда имеет вид 1.
 
-  **Форма вызова:**
+  **Форма вызова [`simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3977):**
 
   ```lm2
-  ml\nnom\simple_cell_s(config := input_config)
+  ml\nnom\simple_cell_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6381,10 +6389,10 @@ Examples:
 
   method
 
-  **Форма вызова:**
+  **Форма вызова [`upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L6297):**
 
   ```lm2
-  ml\nnom\upsample_build(layer := input_layer)
+  ml\nnom\upsample_build(input_layer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6397,10 +6405,10 @@ Examples:
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L3999):**
 
   ```lm2
-  ml\nnom\upsample_s(config := input_config)
+  ml\nnom\upsample_s(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6411,10 +6419,10 @@ Examples:
 
 - [`ml\xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L6969)
 
-  **Форма вызова:**
+  **Форма вызова [`xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L6969):**
 
   ```lm2
-  ml\tinn\xtbuild(nips := input_nips; nhid := input_nhid; nops := input_nops)
+  ml\tinn\xtbuild(input_nips input_nhid input_nops)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6427,10 +6435,10 @@ Examples:
 
   Печатает array чисел с плавающей запятой. Полезно для печати прогнозов.
 
-  **Форма вызова:**
+  **Форма вызова [`xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7020):**
 
   ```lm2
-  ml\tinn\xtprint(arr := input_arr; size := input_size)
+  ml\tinn\xtprint(input_arr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

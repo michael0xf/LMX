@@ -46,10 +46,10 @@ Listener следит за входящими подключениями и пе
 
   Прекратите прослушивание соединений на evconnlistener.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L8612):**
 
   ```lm2
-  net\event\libevent\evconnlistener_disable(lev := input_lev)
+  net\event\libevent\evconnlistener_disable(input_lev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -62,10 +62,10 @@ Listener следит за входящими подключениями и пе
 
   Повторно включите evconnlistener, который был отключен.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L8618):**
 
   ```lm2
-  net\event\libevent\evconnlistener_enable(lev := input_lev)
+  net\event\libevent\evconnlistener_enable(input_lev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +78,10 @@ Listener следит за входящими подключениями и пе
 
   Измените callback прослушивателя на cb, а его user_data на arg.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L10995):**
 
   ```lm2
-  net\event\libevent\evconnlistener_set_cb(lev := input_lev; cb := input_cb; arg := input_arg)
+  net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,10 +94,10 @@ Listener следит за входящими подключениями и пе
 
   Установите callback ошибки evconnlistener.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L11007):**
 
   ```lm2
-  net\event\libevent\evconnlistener_set_error_cb(lev := input_lev; errorcb := input_errorcb)
+  net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -116,10 +116,10 @@ Listener следит за входящими подключениями и пе
 
   Отключите и освободите evconnlistener.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L8627):**
 
   ```lm2
-  net\event\libevent\evconnlistener_free(lev := input_lev)
+  net\event\libevent\evconnlistener_free(input_lev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -134,10 +134,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L7817):**
 
   ```lm2
-  net\event\libevent\evutil_closesocket(sock := input_sock)
+  net\event\libevent\evutil_closesocket(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,10 +152,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L7846):**
 
   ```lm2
-  net\event\libevent\evutil_make_socket_closeonexec(sock := input_sock)
+  net\event\libevent\evutil_make_socket_closeonexec(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,10 +174,10 @@ Listener следит за входящими подключениями и пе
 
   Возвращает связанный с evconnlistener event_base.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L8602):**
 
   ```lm2
-  net\event\libevent\evconnlistener_get_base(lev := input_lev)
+  net\event\libevent\evconnlistener_get_base(input_lev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +190,10 @@ Listener следит за входящими подключениями и пе
 
   Возвращает socket, который прослушивает evconnlistner.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8592):**
 
   ```lm2
-  net\event\libevent\evconnlistener_get_fd(lev := input_lev)
+  net\event\libevent\evconnlistener_get_fd(input_lev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -206,10 +206,10 @@ Listener следит за входящими подключениями и пе
 
   Возвращает самую последнюю ошибку socket, произошедшую при Sock.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L7867):**
 
   ```lm2
-  net\event\libevent\evutil_socket_geterror(sock := input_sock)
+  net\event\libevent\evutil_socket_geterror(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,10 +228,10 @@ Listener следит за входящими подключениями и пе
 
   Выделите новый object evconnlistener для прослушивания входящих соединений TCP по заданному file descriptor.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L11631):**
 
   ```lm2
-  net\event\libevent\evconnlistener_new(base := input_base; cb := input_cb; ptr := input_ptr; flags := input_flags; backlog := input_backlog; fd := input_fd)
+  net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +244,10 @@ Listener следит за входящими подключениями и пе
 
   Выделите новый object evconnlistener для прослушивания входящих соединений TCP по заданному адресу.
 
-  **Форма вызова:**
+  **Форма вызова [`evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L11494):**
 
   ```lm2
-  net\event\libevent\evconnlistener_new_bind(base := input_base; cb := input_cb; ptr := input_ptr; flags := input_flags; backlog := input_backlog; sa := input_sa; socklen := input_socklen)
+  net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -271,10 +271,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L7824):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_ipv6only(sock := input_sock)
+  net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -289,10 +289,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L7831):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_reuseable(sock := input_sock)
+  net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +307,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L7838):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_reuseable_port(sock := input_sock)
+  net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,10 +325,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L7853):**
 
   ```lm2
-  net\event\libevent\evutil_make_socket_nonblocking(sock := input_sock)
+  net\event\libevent\evutil_make_socket_nonblocking(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -343,10 +343,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L7861):**
 
   ```lm2
-  net\event\libevent\evutil_make_tcp_listen_socket_deferred(sock := input_sock)
+  net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -359,10 +359,10 @@ Listener следит за входящими подключениями и пе
 
   Преобразуйте ошибку socket в string.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L9290):**
 
   ```lm2
-  net\event\libevent\evutil_socket_error_to_string(errcode := input_errcode)
+  net\event\libevent\evutil_socket_error_to_string(input_errcode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +375,10 @@ Listener следит за входящими подключениями и пе
 
   Создайте два новых socket, соединенных друг с другом.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L13073):**
 
   ```lm2
-  net\event\libevent\evutil_socketpair(d := input_d; type := input_type; protocol := input_protocol; sv := input_sv)
+  net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +404,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** APR_TIMEUP, если у нас закончится время.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L7464):**
 
   ```lm2
-  net\event\apr\wait_for_io_or_timeout(f := input_f; s := input_s; for_read := input_for_read)
+  net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,10 +420,10 @@ Listener следит за входящими подключениями и пе
 
   Подготовьте event_base для использования большого количества timeout одинаковой продолжительности.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L11696):**
 
   ```lm2
-  net\event\libevent\base_init_common_timeout(base := input_base; duration := input_duration)
+  net\event\libevent\base_init_common_timeout(input_base input_duration)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@ Listener следит за входящими подключениями и пе
 
   Запросите текущее монотонное время у таймера для структуры event_base.
 
-  **Форма вызова:**
+  **Форма вызова [`event_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L11767):**
 
   ```lm2
-  net\event\libevent\gettime_monotonic(base := input_base; tp := input_tp)
+  net\event\libevent\gettime_monotonic(input_base input_tp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +454,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_remove_timer`](../../docs/core_catalog/bindings/net.lm2#L8765):**
 
   ```lm2
-  net\event\libevent\remove_timer(ev := input_ev)
+  net\event\libevent\remove_timer(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@ Listener следит за входящими подключениями и пе
 
 - [`net\event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10273)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10273):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_timeval(evbuf := input_evbuf; tag := input_tag; tv := input_tv)
+  net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,10 +482,10 @@ Listener следит за входящими подключениями и пе
 
 - [`net\event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10261)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10261):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_timeval(evbuf := input_evbuf; need_tag := input_need_tag; ptv := input_ptv)
+  net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,10 +498,10 @@ Listener следит за входящими подключениями и пе
 
   Запросите текущее монотонное время из структуры evutil_monotonic_timer, ранее настроенной с помощью evutil_configure_monotonic_time(). Монотонное время гарантированно никогда не течет в обратном направлении, но оно не обязательно основано на эпохе или относительно какой-либо другой определенной точки. Используйте его для надежных измерений времени, прошедшего между событиями, даже если системное время может быть изменено.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12934):**
 
   ```lm2
-  net\event\libevent\evutil_gettime_monotonic(timer := input_timer; tp := input_tp)
+  net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,10 +514,10 @@ Listener следит за входящими подключениями и пе
 
   Освободите структуру evutil_monotonic_timer, выделенную с помощью evutil_monotonic_timer_new().
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L9212):**
 
   ```lm2
-  net\event\libevent\evutil_monotonic_timer_free(timer := input_timer)
+  net\event\libevent\evutil_monotonic_timer_free(input_timer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,7 +530,7 @@ Listener следит за входящими подключениями и пе
 
   Выделите новую структуру evutil_monotonic_timer для использования с function evutil_configure_monotonic_time() и evutil_gettime_monotonic(). Вы должны настроить таймер с помощью evutil_configure_monotonic_time() перед его использованием.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L13348):**
 
   ```lm2
   net\event\libevent\evutil_monotonic_timer_new()
@@ -553,10 +553,10 @@ Listener следит за входящими подключениями и пе
 
   Активирует все ожидающие сигналы с заданным номером сигнала
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L11845):**
 
   ```lm2
-  net\event\libevent\base_active_by_signal(base := input_base; sig := input_sig)
+  net\event\libevent\base_active_by_signal(input_base input_sig)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,10 +588,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** ручка к крючку, чтобы его можно было снять позже
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L13108):**
 
   ```lm2
-  net\event\libevent\evrpc_add_hook(vbase := input_vbase; hook_type := input_hook_type; cb := input_cb; cb_arg := input_cb_arg)
+  net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,10 +604,10 @@ Listener следит за входящими подключениями и пе
 
   добавляет метаданные в запрос
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L13124):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_add_meta(ctx := input_ctx; key := input_key; data := input_data; data_size := input_data_size)
+  net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,10 +622,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха или -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L13142):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_find_meta(ctx := input_ctx; key := input_key; data := input_data; data_size := input_data_size)
+  net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,10 +640,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L9192):**
 
   ```lm2
-  net\event\libevent\evrpc_make_request(ctx := input_ctx)
+  net\event\libevent\evrpc_make_request(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -656,10 +656,10 @@ Listener следит за входящими подключениями и пе
 
   вместо этого используйте EVRPC_GENERATE
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L12854):**
 
   ```lm2
-  net\event\libevent\evrpc_make_request_ctx(pool := input_pool; request := input_request; reply := input_reply; rpcname := input_rpcname; req_marshal := input_req_marshal; rpl_clear := input_rpl_clear; rpl_unmarshal := input_rpl_unmarshal; cb := input_cb; cbarg := input_cbarg)
+  net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,10 +672,10 @@ Listener следит за входящими подключениями и пе
 
   Добавляет соединение, по которому RPC может быть отправлен в пул.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L12805):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_add_connection(pool := input_pool; evcon := input_evcon)
+  net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -688,10 +688,10 @@ Listener следит за входящими подключениями и пе
 
   Удаляет соединение из пула.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L12812):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_remove_connection(pool := input_pool; evcon := input_evcon)
+  net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -704,10 +704,10 @@ Listener следит за входящими подключениями и пе
 
   function для регистрации универсального RPC с базой RPC.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L12779):**
 
   ```lm2
-  net\event\libevent\evrpc_register_generic(base := input_base; name := input_name; callback := input_callback; cbarg := input_cbarg; req_new := input_req_new; req_new_arg := input_req_new_arg; req_free := input_req_free; req_unmarshal := input_req_unmarshal; rpl_new := input_rpl_new; rpl_new_arg := input_rpl_new_arg; rpl_free := input_rpl_free; rpl_complete := input_rpl_complete; rpl_marshal := input_rpl_marshal)
+  net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,10 +720,10 @@ Listener следит за входящими подключениями и пе
 
   function низкого уровня для регистрации RPC на сервере.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L12744):**
 
   ```lm2
-  net\event\libevent\evrpc_register_rpc(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -738,10 +738,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** 1 в случае успеха или 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L13089):**
 
   ```lm2
-  net\event\libevent\evrpc_remove_hook(vbase := input_vbase; hook_type := input_hook_type; handle := input_handle)
+  net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -754,10 +754,10 @@ Listener следит за входящими подключениями и пе
 
   завершает ответ сервера на запрос RPC
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L9170):**
 
   ```lm2
-  net\event\libevent\evrpc_request_done(req := input_req)
+  net\event\libevent\evrpc_request_done(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,10 +770,10 @@ Listener следит за входящими подключениями и пе
 
   возобновить приостановленный запрос
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L13157):**
 
   ```lm2
-  net\event\libevent\evrpc_resume_request(vbase := input_vbase; ctx := input_ctx; res := input_res)
+  net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,10 +786,10 @@ Listener следит за входящими подключениями и пе
 
   function для отправки общего запроса RPC.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L12881):**
 
   ```lm2
-  net\event\libevent\evrpc_send_request_generic(pool := input_pool; request := input_request; reply := input_reply; cb := input_cb; cb_arg := input_cb_arg; rpcname := input_rpcname; req_marshal := input_req_marshal; rpl_clear := input_rpl_clear; rpl_unmarshal := input_rpl_unmarshal)
+  net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -804,10 +804,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** -1 в случае ошибки или 0 в случае успеха.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L12793):**
 
   ```lm2
-  net\event\libevent\evrpc_unregister_rpc(base := input_base; name := input_name)
+  net\event\libevent\evrpc_unregister_rpc(input_base input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,10 +826,10 @@ Listener следит за входящими подключениями и пе
 
   Освобождает базу evrpc
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L9135):**
 
   ```lm2
-  net\event\libevent\evrpc_free(base := input_base)
+  net\event\libevent\evrpc_free(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -842,10 +842,10 @@ Listener следит за входящими подключениями и пе
 
   освобождает пул соединений RPC
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L9145):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_free(pool := input_pool)
+  net\event\libevent\evrpc_pool_free(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -862,10 +862,10 @@ Listener следит за входящими подключениями и пе
 
 - [`net\event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L9155)
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L9155):**
 
   ```lm2
-  net\event\libevent\evrpc_get_reply(req := input_req)
+  net\event\libevent\evrpc_get_reply(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -878,10 +878,10 @@ Listener следит за входящими подключениями и пе
 
   средства доступа для запроса и ответа
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L9161):**
 
   ```lm2
-  net\event\libevent\evrpc_get_request(req := input_req)
+  net\event\libevent\evrpc_get_request(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -896,10 +896,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** pointer на object evhttp_connection или NULL, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L13491):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_get_connection(ctx := input_ctx)
+  net\event\libevent\evrpc_hook_get_connection(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -912,10 +912,10 @@ Listener следит за входящими подключениями и пе
 
   средства доступа для неясных и недокументированных функций
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L9181):**
 
   ```lm2
-  net\event\libevent\evrpc_request_get_pool(ctx := input_ctx)
+  net\event\libevent\evrpc_request_get_pool(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -936,10 +936,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** вновь выделенная структура evrpc_base или NULL, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L8933):**
 
   ```lm2
-  net\event\libevent\evrpc_init(server := input_server)
+  net\event\libevent\evrpc_init(input_server)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -954,10 +954,10 @@ Listener следит за входящими подключениями и пе
 
   **Результат:** вновь выделенный object структуры evrpc_pool или NULL, если произошла ошибка
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L8853):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_new(base := input_base)
+  net\event\libevent\evrpc_pool_new(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,10 +979,10 @@ Listener следит за входящими подключениями и пе
 
   Устанавливает timeout в секундах, по истечении которого запрос должен быть выполнен. Выполнение RPC полностью прерывается, если оно не завершится к тому времени. Установка timeout на 0 означает, что он никогда не истекает по timeout и ​​может использоваться для реализации RPC type callback.
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12827):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_set_timeout(pool := input_pool; timeout_in_secs := input_timeout_in_secs)
+  net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,10 +993,10 @@ Listener следит за входящими подключениями и пе
 
 - [`net\event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12894)
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12894):**
 
   ```lm2
-  net\event\libevent\evrpc_request_set_cb(ctx := input_ctx; cb := input_cb; cb_arg := input_cb_arg)
+  net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1007,10 +1007,10 @@ Listener следит за входящими подключениями и пе
 
 - [`net\event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L12905)
 
-  **Форма вызова:**
+  **Форма вызова [`evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L12905):**
 
   ```lm2
-  net\event\libevent\evrpc_request_set_pool(ctx := input_ctx; pool := input_pool)
+  net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

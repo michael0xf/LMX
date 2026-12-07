@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_069b75a031c88c74"></a>
 ## `plm_audio_create_with_buffer`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `plm_buffer_t *` | Параметр исходного C-объявления. |
-| `destroy_when_done` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `@c.plm_buffer_t` | — |
+| `destroy_when_done` | `int` | — |
 
 ```c
 plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -24,10 +26,10 @@ plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy
 
 **Native result:** `plm_audio_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_create_with_buffer`](../video.lm2#L2839):**
 
 ```lm2
-video\pl_mpeg\plm_audio_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -40,9 +42,9 @@ video\pl_mpeg\plm_audio_create_with_buffer(buffer := input_buffer; destroy_when_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 plm_samples_t * plm_audio_decode ( plm_audio_t * self )
@@ -52,10 +54,10 @@ plm_samples_t * plm_audio_decode ( plm_audio_t * self )
 
 **Native result:** `plm_samples_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_decode`](../video.lm2#L3243):**
 
 ```lm2
-video\pl_mpeg\plm_audio_decode(self := input_self)
+video\pl_mpeg\plm_audio_decode(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,9 +70,9 @@ video\pl_mpeg\plm_audio_decode(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 void plm_audio_destroy ( plm_audio_t * self )
@@ -80,10 +82,10 @@ void plm_audio_destroy ( plm_audio_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_destroy`](../video.lm2#L3252):**
 
 ```lm2
-video\pl_mpeg\plm_audio_destroy(self := input_self)
+video\pl_mpeg\plm_audio_destroy(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,9 +98,9 @@ video\pl_mpeg\plm_audio_destroy(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 int plm_audio_get_samplerate ( plm_audio_t * self )
@@ -108,10 +110,10 @@ int plm_audio_get_samplerate ( plm_audio_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_get_samplerate`](../video.lm2#L3219):**
 
 ```lm2
-video\pl_mpeg\plm_audio_get_samplerate(self := input_self)
+video\pl_mpeg\plm_audio_get_samplerate(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,9 +126,9 @@ video\pl_mpeg\plm_audio_get_samplerate(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 double plm_audio_get_time ( plm_audio_t * self )
@@ -136,10 +138,10 @@ double plm_audio_get_time ( plm_audio_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_get_time`](../video.lm2#L3209):**
 
 ```lm2
-video\pl_mpeg\plm_audio_get_time(self := input_self)
+video\pl_mpeg\plm_audio_get_time(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,9 +154,9 @@ video\pl_mpeg\plm_audio_get_time(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 int plm_audio_has_ended ( plm_audio_t * self )
@@ -164,10 +166,10 @@ int plm_audio_has_ended ( plm_audio_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_has_ended`](../video.lm2#L3225):**
 
 ```lm2
-video\pl_mpeg\plm_audio_has_ended(self := input_self)
+video\pl_mpeg\plm_audio_has_ended(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,9 +182,9 @@ video\pl_mpeg\plm_audio_has_ended(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 int plm_audio_has_header ( plm_audio_t * self )
@@ -192,10 +194,10 @@ int plm_audio_has_header ( plm_audio_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_has_header`](../video.lm2#L3231):**
 
 ```lm2
-video\pl_mpeg\plm_audio_has_header(self := input_self)
+video\pl_mpeg\plm_audio_has_header(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -208,9 +210,9 @@ video\pl_mpeg\plm_audio_has_header(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_audio_t` | — |
 
 ```c
 void plm_audio_rewind ( plm_audio_t * self )
@@ -220,10 +222,10 @@ void plm_audio_rewind ( plm_audio_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_rewind`](../video.lm2#L3258):**
 
 ```lm2
-video\pl_mpeg\plm_audio_rewind(self := input_self)
+video\pl_mpeg\plm_audio_rewind(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,10 +238,10 @@ video\pl_mpeg\plm_audio_rewind(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_audio_t *` | Параметр исходного C-объявления. |
-| `time` | `double` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_audio_t` | — |
+| `time` | `double` | — |
 
 ```c
 void plm_audio_set_time ( plm_audio_t * self , double time )
@@ -249,10 +251,10 @@ void plm_audio_set_time ( plm_audio_t * self , double time )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_audio_set_time`](../video.lm2#L2811):**
 
 ```lm2
-video\pl_mpeg\plm_audio_set_time(self := input_self; time := input_time)
+video\pl_mpeg\plm_audio_set_time(input_self input_time)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,9 +267,9 @@ video\pl_mpeg\plm_audio_set_time(self := input_self; time := input_time)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `initial_capacity` | `size_t` | Параметр исходного C-объявления. |
+| `initial_capacity` | `size_t` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )
@@ -277,10 +279,10 @@ plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )
 
 **Native result:** `plm_buffer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_create_for_appending`](../video.lm2#L3607):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_for_appending(initial_capacity := input_initial_capacity)
+video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,13 +295,13 @@ video\pl_mpeg\plm_buffer_create_for_appending(initial_capacity := input_initial_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `load_callback` | `plm_buffer_load_callback` | Параметр исходного C-объявления. |
-| `seek_callback` | `plm_buffer_seek_callback` | Параметр исходного C-объявления. |
-| `tell_callback` | `plm_buffer_tell_callback` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `load_callback` | `c.plm_buffer_load_callback` | — |
+| `seek_callback` | `c.plm_buffer_seek_callback` | — |
+| `tell_callback` | `c.plm_buffer_tell_callback` | — |
+| `length` | `size_t` | — |
+| `user` | `@` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_callback , plm_buffer_seek_callback seek_callback , plm_buffer_tell_callback tell_callback , size_t length , void * user )
@@ -307,10 +309,10 @@ plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_
 
 **Native result:** `plm_buffer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_create_with_callbacks`](../video.lm2#L2771):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_callbacks(load_callback := input_load_callback; seek_callback := input_seek_callback; tell_callback := input_tell_callback; length := input_length; user := input_user)
+video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,9 +327,9 @@ video\pl_mpeg\plm_buffer_create_with_callbacks(load_callback := input_load_callb
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `capacity` | `size_t` | Параметр исходного C-объявления. |
+| `capacity` | `size_t` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )
@@ -337,10 +339,10 @@ plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )
 
 **Native result:** `plm_buffer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_create_with_capacity`](../video.lm2#L3595):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_capacity(capacity := input_capacity)
+video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -353,10 +355,10 @@ video\pl_mpeg\plm_buffer_create_with_capacity(capacity := input_capacity)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fh` | `FILE *` | Параметр исходного C-объявления. |
-| `close_when_done` | `int` | Параметр исходного C-объявления. |
+| `fh` | `@c.FILE` | — |
+| `close_when_done` | `int` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
@@ -366,10 +368,10 @@ plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
 
 **Native result:** `plm_buffer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_create_with_file`](../video.lm2#L2785):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,9 +384,9 @@ video\pl_mpeg\plm_buffer_create_with_file(fh := input_fh; close_when_done := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_pl_mpeg_readonly_char_d5993fb4ba` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
@@ -394,10 +396,10 @@ plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
 
 **Native result:** `plm_buffer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_create_with_filename`](../video.lm2#L2743):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_filename(filename := input_filename)
+video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,11 +412,11 @@ video\pl_mpeg\plm_buffer_create_with_filename(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bytes` | `uint8_t *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `free_when_done` | `int` | Параметр исходного C-объявления. |
+| `bytes` | `@c.uint8_t` | — |
+| `length` | `size_t` | — |
+| `free_when_done` | `int` | — |
 
 ```c
 plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
@@ -424,10 +426,10 @@ plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length ,
 
 **Native result:** `plm_buffer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_create_with_memory`](../video.lm2#L3185):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,9 +442,9 @@ video\pl_mpeg\plm_buffer_create_with_memory(bytes := input_bytes; length := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 void plm_buffer_destroy ( plm_buffer_t * self )
@@ -452,10 +454,10 @@ void plm_buffer_destroy ( plm_buffer_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_destroy`](../video.lm2#L3295):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_destroy(self := input_self)
+video\pl_mpeg\plm_buffer_destroy(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,9 +470,9 @@ video\pl_mpeg\plm_buffer_destroy(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 size_t plm_buffer_get_remaining ( plm_buffer_t * self )
@@ -480,10 +482,10 @@ size_t plm_buffer_get_remaining ( plm_buffer_t * self )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_get_remaining`](../video.lm2#L3279):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_get_remaining(self := input_self)
+video\pl_mpeg\plm_buffer_get_remaining(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,9 +498,9 @@ video\pl_mpeg\plm_buffer_get_remaining(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 size_t plm_buffer_get_size ( plm_buffer_t * self )
@@ -508,10 +510,10 @@ size_t plm_buffer_get_size ( plm_buffer_t * self )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_get_size`](../video.lm2#L3286):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_get_size(self := input_self)
+video\pl_mpeg\plm_buffer_get_size(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -524,9 +526,9 @@ video\pl_mpeg\plm_buffer_get_size(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 int plm_buffer_has_ended ( plm_buffer_t * self )
@@ -536,10 +538,10 @@ int plm_buffer_has_ended ( plm_buffer_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_has_ended`](../video.lm2#L3269):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_has_ended(self := input_self)
+video\pl_mpeg\plm_buffer_has_ended(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,9 +554,9 @@ video\pl_mpeg\plm_buffer_has_ended(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 void plm_buffer_rewind ( plm_buffer_t * self )
@@ -564,10 +566,10 @@ void plm_buffer_rewind ( plm_buffer_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_rewind`](../video.lm2#L3302):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_rewind(self := input_self)
+video\pl_mpeg\plm_buffer_rewind(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -580,11 +582,11 @@ video\pl_mpeg\plm_buffer_rewind(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
-| `fp` | `plm_buffer_load_callback` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_buffer_t` | — |
+| `fp` | `c.plm_buffer_load_callback` | — |
+| `user` | `@` | — |
 
 ```c
 void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callback fp , void * user )
@@ -594,10 +596,10 @@ void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callba
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_set_load_callback`](../video.lm2#L2825):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_set_load_callback(self := input_self; fp := input_fp; user := input_user)
+video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,9 +612,9 @@ video\pl_mpeg\plm_buffer_set_load_callback(self := input_self; fp := input_fp; u
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_buffer_t` | — |
 
 ```c
 void plm_buffer_signal_end ( plm_buffer_t * self )
@@ -622,10 +624,10 @@ void plm_buffer_signal_end ( plm_buffer_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_signal_end`](../video.lm2#L3310):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_signal_end(self := input_self)
+video\pl_mpeg\plm_buffer_signal_end(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,11 +640,11 @@ video\pl_mpeg\plm_buffer_signal_end(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_buffer_t *` | Параметр исходного C-объявления. |
-| `bytes` | `uint8_t *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_buffer_t` | — |
+| `bytes` | `@c.uint8_t` | — |
+| `length` | `size_t` | — |
 
 ```c
 size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length )
@@ -652,10 +654,10 @@ size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`plm_buffer_write`](../video.lm2#L2895):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_write(self := input_self; bytes := input_bytes; length := input_length)
+video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -668,10 +670,10 @@ video\pl_mpeg\plm_buffer_write(self := input_self; bytes := input_bytes; length 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `plm_buffer_t *` | Параметр исходного C-объявления. |
-| `destroy_when_done` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `@c.plm_buffer_t` | — |
+| `destroy_when_done` | `int` | — |
 
 ```c
 plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -681,10 +683,10 @@ plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
 
 **Native result:** `plm_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_create_with_buffer`](../video.lm2#L2865):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,10 +699,10 @@ video\pl_mpeg\plm_create_with_buffer(buffer := input_buffer; destroy_when_done :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fh` | `FILE *` | Параметр исходного C-объявления. |
-| `close_when_done` | `int` | Параметр исходного C-объявления. |
+| `fh` | `@c.FILE` | — |
+| `close_when_done` | `int` | — |
 
 ```c
 plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
@@ -710,10 +712,10 @@ plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
 
 **Native result:** `plm_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_create_with_file`](../video.lm2#L2798):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,9 +728,9 @@ video\pl_mpeg\plm_create_with_file(fh := input_fh; close_when_done := input_clos
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_pl_mpeg_readonly_char_d5993fb4ba` | — |
 
 ```c
 plm_t * plm_create_with_filename ( const char * filename )
@@ -738,10 +740,10 @@ plm_t * plm_create_with_filename ( const char * filename )
 
 **Native result:** `plm_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_create_with_filename`](../video.lm2#L2753):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_filename(filename := input_filename)
+video\pl_mpeg\plm_create_with_filename(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -754,11 +756,11 @@ video\pl_mpeg\plm_create_with_filename(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bytes` | `uint8_t *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `free_when_done` | `int` | Параметр исходного C-объявления. |
+| `bytes` | `@c.uint8_t` | — |
+| `length` | `size_t` | — |
+| `free_when_done` | `int` | — |
 
 ```c
 plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
@@ -766,10 +768,10 @@ plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when
 
 **Native result:** `plm_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_create_with_memory`](../video.lm2#L3198):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -784,10 +786,10 @@ video\pl_mpeg\plm_create_with_memory(bytes := input_bytes; length := input_lengt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `seconds` | `double` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `seconds` | `double` | — |
 
 ```c
 void plm_decode ( plm_t * self , double seconds )
@@ -797,10 +799,10 @@ void plm_decode ( plm_t * self , double seconds )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_decode`](../video.lm2#L3056):**
 
 ```lm2
-video\pl_mpeg\plm_decode(self := input_self; seconds := input_seconds)
+video\pl_mpeg\plm_decode(input_self input_seconds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -813,9 +815,9 @@ video\pl_mpeg\plm_decode(self := input_self; seconds := input_seconds)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 plm_samples_t * plm_decode_audio ( plm_t * self )
@@ -825,10 +827,10 @@ plm_samples_t * plm_decode_audio ( plm_t * self )
 
 **Native result:** `plm_samples_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_decode_audio`](../video.lm2#L3493):**
 
 ```lm2
-video\pl_mpeg\plm_decode_audio(self := input_self)
+video\pl_mpeg\plm_decode_audio(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -841,9 +843,9 @@ video\pl_mpeg\plm_decode_audio(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 plm_frame_t * plm_decode_video ( plm_t * self )
@@ -853,10 +855,10 @@ plm_frame_t * plm_decode_video ( plm_t * self )
 
 **Native result:** `plm_frame_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_decode_video`](../video.lm2#L3481):**
 
 ```lm2
-video\pl_mpeg\plm_decode_video(self := input_self)
+video\pl_mpeg\plm_decode_video(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -869,10 +871,10 @@ video\pl_mpeg\plm_decode_video(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `plm_buffer_t *` | Параметр исходного C-объявления. |
-| `destroy_when_done` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `@c.plm_buffer_t` | — |
+| `destroy_when_done` | `int` | — |
 
 ```c
 plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
@@ -882,10 +884,10 @@ plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
 
 **Native result:** `plm_demux_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_create`](../video.lm2#L2852):**
 
 ```lm2
-video\pl_mpeg\plm_demux_create(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -898,9 +900,9 @@ video\pl_mpeg\plm_demux_create(buffer := input_buffer; destroy_when_done := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 plm_packet_t * plm_demux_decode ( plm_demux_t * self )
@@ -910,10 +912,10 @@ plm_packet_t * plm_demux_decode ( plm_demux_t * self )
 
 **Native result:** `plm_packet_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_decode`](../video.lm2#L3353):**
 
 ```lm2
-video\pl_mpeg\plm_demux_decode(self := input_self)
+video\pl_mpeg\plm_demux_decode(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,9 +928,9 @@ video\pl_mpeg\plm_demux_decode(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 void plm_demux_destroy ( plm_demux_t * self )
@@ -938,10 +940,10 @@ void plm_demux_destroy ( plm_demux_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_destroy`](../video.lm2#L3362):**
 
 ```lm2
-video\pl_mpeg\plm_demux_destroy(self := input_self)
+video\pl_mpeg\plm_demux_destroy(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -954,10 +956,10 @@ video\pl_mpeg\plm_demux_destroy(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
+| `type` | `int` | — |
 
 ```c
 double plm_demux_get_duration ( plm_demux_t * self , int type )
@@ -967,10 +969,10 @@ double plm_demux_get_duration ( plm_demux_t * self , int type )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_get_duration`](../video.lm2#L2929):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_duration(self := input_self; type := input_type)
+video\pl_mpeg\plm_demux_get_duration(input_self input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -983,9 +985,9 @@ video\pl_mpeg\plm_demux_get_duration(self := input_self; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 int plm_demux_get_num_audio_streams ( plm_demux_t * self )
@@ -995,10 +997,10 @@ int plm_demux_get_num_audio_streams ( plm_demux_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_get_num_audio_streams`](../video.lm2#L3322):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_num_audio_streams(self := input_self)
+video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1011,9 +1013,9 @@ video\pl_mpeg\plm_demux_get_num_audio_streams(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 int plm_demux_get_num_video_streams ( plm_demux_t * self )
@@ -1023,10 +1025,10 @@ int plm_demux_get_num_video_streams ( plm_demux_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_get_num_video_streams`](../video.lm2#L3329):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_num_video_streams(self := input_self)
+video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1039,10 +1041,10 @@ video\pl_mpeg\plm_demux_get_num_video_streams(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
+| `type` | `int` | — |
 
 ```c
 double plm_demux_get_start_time ( plm_demux_t * self , int type )
@@ -1052,10 +1054,10 @@ double plm_demux_get_start_time ( plm_demux_t * self , int type )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_get_start_time`](../video.lm2#L2937):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_start_time(self := input_self; type := input_type)
+video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,9 +1070,9 @@ video\pl_mpeg\plm_demux_get_start_time(self := input_self; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 int plm_demux_has_ended ( plm_demux_t * self )
@@ -1080,10 +1082,10 @@ int plm_demux_has_ended ( plm_demux_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_has_ended`](../video.lm2#L3335):**
 
 ```lm2
-video\pl_mpeg\plm_demux_has_ended(self := input_self)
+video\pl_mpeg\plm_demux_has_ended(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,9 +1098,9 @@ video\pl_mpeg\plm_demux_has_ended(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 int plm_demux_has_headers ( plm_demux_t * self )
@@ -1108,10 +1110,10 @@ int plm_demux_has_headers ( plm_demux_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_has_headers`](../video.lm2#L3342):**
 
 ```lm2
-video\pl_mpeg\plm_demux_has_headers(self := input_self)
+video\pl_mpeg\plm_demux_has_headers(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1124,10 +1126,10 @@ video\pl_mpeg\plm_demux_has_headers(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
-| `probesize` | `size_t` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
+| `probesize` | `size_t` | — |
 
 ```c
 int plm_demux_probe ( plm_demux_t * self , size_t probesize )
@@ -1137,10 +1139,10 @@ int plm_demux_probe ( plm_demux_t * self , size_t probesize )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_probe`](../video.lm2#L2950):**
 
 ```lm2
-video\pl_mpeg\plm_demux_probe(self := input_self; probesize := input_probesize)
+video\pl_mpeg\plm_demux_probe(input_self input_probesize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1153,9 +1155,9 @@ video\pl_mpeg\plm_demux_probe(self := input_self; probesize := input_probesize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
 
 ```c
 void plm_demux_rewind ( plm_demux_t * self )
@@ -1165,10 +1167,10 @@ void plm_demux_rewind ( plm_demux_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_rewind`](../video.lm2#L3368):**
 
 ```lm2
-video\pl_mpeg\plm_demux_rewind(self := input_self)
+video\pl_mpeg\plm_demux_rewind(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1181,12 +1183,12 @@ video\pl_mpeg\plm_demux_rewind(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_demux_t *` | Параметр исходного C-объявления. |
-| `time` | `double` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `force_intra` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_demux_t` | — |
+| `time` | `double` | — |
+| `type` | `int` | — |
+| `force_intra` | `int` | — |
 
 ```c
 plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , int force_intra )
@@ -1196,10 +1198,10 @@ plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , in
 
 **Native result:** `plm_packet_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_demux_seek`](../video.lm2#L2915):**
 
 ```lm2
-video\pl_mpeg\plm_demux_seek(self := input_self; time := input_time; type := input_type; force_intra := input_force_intra)
+video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1212,9 +1214,9 @@ video\pl_mpeg\plm_demux_seek(self := input_self; time := input_time; type := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 void plm_destroy ( plm_t * self )
@@ -1224,10 +1226,10 @@ void plm_destroy ( plm_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_destroy`](../video.lm2#L3502):**
 
 ```lm2
-video\pl_mpeg\plm_destroy(self := input_self)
+video\pl_mpeg\plm_destroy(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1240,11 +1242,11 @@ video\pl_mpeg\plm_destroy(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
-| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1252,10 +1254,10 @@ void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_frame_to_abgr`](../video.lm2#L2963):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_abgr(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1270,11 +1272,11 @@ video\pl_mpeg\plm_frame_to_abgr(frame := input_frame; dest := input_dest; stride
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
-| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1282,10 +1284,10 @@ void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_frame_to_argb`](../video.lm2#L2970):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_argb(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1300,11 +1302,11 @@ video\pl_mpeg\plm_frame_to_argb(frame := input_frame; dest := input_dest; stride
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
-| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1312,10 +1314,10 @@ void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_frame_to_bgr`](../video.lm2#L2977):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_bgr(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1330,11 +1332,11 @@ video\pl_mpeg\plm_frame_to_bgr(frame := input_frame; dest := input_dest; stride 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
-| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1342,10 +1344,10 @@ void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_frame_to_bgra`](../video.lm2#L2984):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_bgra(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,11 +1362,11 @@ video\pl_mpeg\plm_frame_to_bgra(frame := input_frame; dest := input_dest; stride
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
-| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1374,10 +1376,10 @@ void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_frame_to_rgb`](../video.lm2#L2995):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_rgb(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1390,11 +1392,11 @@ video\pl_mpeg\plm_frame_to_rgb(frame := input_frame; dest := input_dest; stride 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `plm_frame_t *` | Параметр исходного C-объявления. |
-| `dest` | `uint8_t *` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
+| `frame` | `@c.plm_frame_t` | — |
+| `dest` | `@c.uint8_t` | — |
+| `stride` | `int` | — |
 
 ```c
 void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
@@ -1402,10 +1404,10 @@ void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_frame_to_rgba`](../video.lm2#L3002):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_rgba(frame := input_frame; dest := input_dest; stride := input_stride)
+video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1420,9 +1422,9 @@ video\pl_mpeg\plm_frame_to_rgba(frame := input_frame; dest := input_dest; stride
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_audio_enabled ( plm_t * self )
@@ -1432,10 +1434,10 @@ int plm_get_audio_enabled ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_audio_enabled`](../video.lm2#L3414):**
 
 ```lm2
-video\pl_mpeg\plm_get_audio_enabled(self := input_self)
+video\pl_mpeg\plm_get_audio_enabled(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1448,9 +1450,9 @@ video\pl_mpeg\plm_get_audio_enabled(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_audio_lead_time ( plm_t * self )
@@ -1460,10 +1462,10 @@ double plm_get_audio_lead_time ( plm_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_audio_lead_time`](../video.lm2#L3381):**
 
 ```lm2
-video\pl_mpeg\plm_get_audio_lead_time(self := input_self)
+video\pl_mpeg\plm_get_audio_lead_time(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1476,9 +1478,9 @@ video\pl_mpeg\plm_get_audio_lead_time(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_duration ( plm_t * self )
@@ -1488,10 +1490,10 @@ double plm_get_duration ( plm_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_duration`](../video.lm2#L3387):**
 
 ```lm2
-video\pl_mpeg\plm_get_duration(self := input_self)
+video\pl_mpeg\plm_get_duration(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1504,9 +1506,9 @@ video\pl_mpeg\plm_get_duration(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_framerate ( plm_t * self )
@@ -1516,10 +1518,10 @@ double plm_get_framerate ( plm_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_framerate`](../video.lm2#L3393):**
 
 ```lm2
-video\pl_mpeg\plm_get_framerate(self := input_self)
+video\pl_mpeg\plm_get_framerate(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1532,9 +1534,9 @@ video\pl_mpeg\plm_get_framerate(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_height ( plm_t * self )
@@ -1542,10 +1544,10 @@ int plm_get_height ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_height`](../video.lm2#L3419):**
 
 ```lm2
-video\pl_mpeg\plm_get_height(self := input_self)
+video\pl_mpeg\plm_get_height(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1560,9 +1562,9 @@ video\pl_mpeg\plm_get_height(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_loop ( plm_t * self )
@@ -1572,10 +1574,10 @@ int plm_get_loop ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_loop`](../video.lm2#L3425):**
 
 ```lm2
-video\pl_mpeg\plm_get_loop(self := input_self)
+video\pl_mpeg\plm_get_loop(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1588,9 +1590,9 @@ video\pl_mpeg\plm_get_loop(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_num_audio_streams ( plm_t * self )
@@ -1600,10 +1602,10 @@ int plm_get_num_audio_streams ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_num_audio_streams`](../video.lm2#L3431):**
 
 ```lm2
-video\pl_mpeg\plm_get_num_audio_streams(self := input_self)
+video\pl_mpeg\plm_get_num_audio_streams(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1616,9 +1618,9 @@ video\pl_mpeg\plm_get_num_audio_streams(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_num_video_streams ( plm_t * self )
@@ -1628,10 +1630,10 @@ int plm_get_num_video_streams ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_num_video_streams`](../video.lm2#L3437):**
 
 ```lm2
-video\pl_mpeg\plm_get_num_video_streams(self := input_self)
+video\pl_mpeg\plm_get_num_video_streams(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1644,9 +1646,9 @@ video\pl_mpeg\plm_get_num_video_streams(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_pixel_aspect_ratio ( plm_t * self )
@@ -1654,10 +1656,10 @@ double plm_get_pixel_aspect_ratio ( plm_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_pixel_aspect_ratio`](../video.lm2#L3398):**
 
 ```lm2
-video\pl_mpeg\plm_get_pixel_aspect_ratio(self := input_self)
+video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1672,9 +1674,9 @@ video\pl_mpeg\plm_get_pixel_aspect_ratio(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_samplerate ( plm_t * self )
@@ -1684,10 +1686,10 @@ int plm_get_samplerate ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_samplerate`](../video.lm2#L3443):**
 
 ```lm2
-video\pl_mpeg\plm_get_samplerate(self := input_self)
+video\pl_mpeg\plm_get_samplerate(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1700,9 +1702,9 @@ video\pl_mpeg\plm_get_samplerate(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 double plm_get_time ( plm_t * self )
@@ -1712,10 +1714,10 @@ double plm_get_time ( plm_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_time`](../video.lm2#L3404):**
 
 ```lm2
-video\pl_mpeg\plm_get_time(self := input_self)
+video\pl_mpeg\plm_get_time(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1728,9 +1730,9 @@ video\pl_mpeg\plm_get_time(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_video_enabled ( plm_t * self )
@@ -1740,10 +1742,10 @@ int plm_get_video_enabled ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_video_enabled`](../video.lm2#L3449):**
 
 ```lm2
-video\pl_mpeg\plm_get_video_enabled(self := input_self)
+video\pl_mpeg\plm_get_video_enabled(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1756,9 +1758,9 @@ video\pl_mpeg\plm_get_video_enabled(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_get_width ( plm_t * self )
@@ -1768,10 +1770,10 @@ int plm_get_width ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_get_width`](../video.lm2#L3455):**
 
 ```lm2
-video\pl_mpeg\plm_get_width(self := input_self)
+video\pl_mpeg\plm_get_width(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1784,9 +1786,9 @@ video\pl_mpeg\plm_get_width(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_has_ended ( plm_t * self )
@@ -1796,10 +1798,10 @@ int plm_has_ended ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_has_ended`](../video.lm2#L3461):**
 
 ```lm2
-video\pl_mpeg\plm_has_ended(self := input_self)
+video\pl_mpeg\plm_has_ended(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1812,9 +1814,9 @@ video\pl_mpeg\plm_has_ended(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 int plm_has_headers ( plm_t * self )
@@ -1824,10 +1826,10 @@ int plm_has_headers ( plm_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_has_headers`](../video.lm2#L3469):**
 
 ```lm2
-video\pl_mpeg\plm_has_headers(self := input_self)
+video\pl_mpeg\plm_has_headers(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1840,10 +1842,10 @@ video\pl_mpeg\plm_has_headers(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `probesize` | `size_t` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `probesize` | `size_t` | — |
 
 ```c
 int plm_probe ( plm_t * self , size_t probesize )
@@ -1853,10 +1855,10 @@ int plm_probe ( plm_t * self , size_t probesize )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_probe`](../video.lm2#L3143):**
 
 ```lm2
-video\pl_mpeg\plm_probe(self := input_self; probesize := input_probesize)
+video\pl_mpeg\plm_probe(input_self input_probesize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1869,9 +1871,9 @@ video\pl_mpeg\plm_probe(self := input_self; probesize := input_probesize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
 
 ```c
 void plm_rewind ( plm_t * self )
@@ -1881,10 +1883,10 @@ void plm_rewind ( plm_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_rewind`](../video.lm2#L3508):**
 
 ```lm2
-video\pl_mpeg\plm_rewind(self := input_self)
+video\pl_mpeg\plm_rewind(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1897,11 +1899,11 @@ video\pl_mpeg\plm_rewind(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `time` | `double` | Параметр исходного C-объявления. |
-| `seek_exact` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `time` | `double` | — |
+| `seek_exact` | `int` | — |
 
 ```c
 int plm_seek ( plm_t * self , double time , int seek_exact )
@@ -1911,10 +1913,10 @@ int plm_seek ( plm_t * self , double time , int seek_exact )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_seek`](../video.lm2#L3074):**
 
 ```lm2
-video\pl_mpeg\plm_seek(self := input_self; time := input_time; seek_exact := input_seek_exact)
+video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1927,11 +1929,11 @@ video\pl_mpeg\plm_seek(self := input_self; time := input_time; seek_exact := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `time` | `double` | Параметр исходного C-объявления. |
-| `seek_exact` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `time` | `double` | — |
+| `seek_exact` | `int` | — |
 
 ```c
 plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
@@ -1941,10 +1943,10 @@ plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
 
 **Native result:** `plm_frame_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_seek_frame`](../video.lm2#L3089):**
 
 ```lm2
-video\pl_mpeg\plm_seek_frame(self := input_self; time := input_time; seek_exact := input_seek_exact)
+video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,11 +1959,11 @@ video\pl_mpeg\plm_seek_frame(self := input_self; time := input_time; seek_exact 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `fp` | `plm_audio_decode_callback` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `fp` | `c.plm_audio_decode_callback` | — |
+| `user` | `@` | — |
 
 ```c
 void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp , void * user )
@@ -1971,10 +1973,10 @@ void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_set_audio_decode_callback`](../video.lm2#L3017):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_decode_callback(self := input_self; fp := input_fp; user := input_user)
+video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1987,10 +1989,10 @@ video\pl_mpeg\plm_set_audio_decode_callback(self := input_self; fp := input_fp; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 void plm_set_audio_enabled ( plm_t * self , int enabled )
@@ -1998,10 +2000,10 @@ void plm_set_audio_enabled ( plm_t * self , int enabled )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_set_audio_enabled`](../video.lm2#L3100):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_enabled(self := input_self; enabled := input_enabled)
+video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2016,10 +2018,10 @@ video\pl_mpeg\plm_set_audio_enabled(self := input_self; enabled := input_enabled
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `lead_time` | `double` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `lead_time` | `double` | — |
 
 ```c
 void plm_set_audio_lead_time ( plm_t * self , double lead_time )
@@ -2027,10 +2029,10 @@ void plm_set_audio_lead_time ( plm_t * self , double lead_time )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_set_audio_lead_time`](../video.lm2#L3043):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_lead_time(self := input_self; lead_time := input_lead_time)
+video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2045,10 +2047,10 @@ video\pl_mpeg\plm_set_audio_lead_time(self := input_self; lead_time := input_lea
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `stream_index` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `stream_index` | `int` | — |
 
 ```c
 void plm_set_audio_stream ( plm_t * self , int stream_index )
@@ -2058,10 +2060,10 @@ void plm_set_audio_stream ( plm_t * self , int stream_index )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_set_audio_stream`](../video.lm2#L3127):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_stream(self := input_self; stream_index := input_stream_index)
+video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2074,10 +2076,10 @@ video\pl_mpeg\plm_set_audio_stream(self := input_self; stream_index := input_str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `loop` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `loop` | `int` | — |
 
 ```c
 void plm_set_loop ( plm_t * self , int loop )
@@ -2085,10 +2087,10 @@ void plm_set_loop ( plm_t * self , int loop )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_set_loop`](../video.lm2#L3116):**
 
 ```lm2
-video\pl_mpeg\plm_set_loop(self := input_self; loop := input_loop)
+video\pl_mpeg\plm_set_loop(input_self input_loop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2103,11 +2105,11 @@ video\pl_mpeg\plm_set_loop(self := input_self; loop := input_loop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `fp` | `plm_video_decode_callback` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `fp` | `c.plm_video_decode_callback` | — |
+| `user` | `@` | — |
 
 ```c
 void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp , void * user )
@@ -2117,10 +2119,10 @@ void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_set_video_decode_callback`](../video.lm2#L3032):**
 
 ```lm2
-video\pl_mpeg\plm_set_video_decode_callback(self := input_self; fp := input_fp; user := input_user)
+video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2133,10 +2135,10 @@ video\pl_mpeg\plm_set_video_decode_callback(self := input_self; fp := input_fp; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 void plm_set_video_enabled ( plm_t * self , int enabled )
@@ -2144,10 +2146,10 @@ void plm_set_video_enabled ( plm_t * self , int enabled )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_set_video_enabled`](../video.lm2#L3106):**
 
 ```lm2
-video\pl_mpeg\plm_set_video_enabled(self := input_self; enabled := input_enabled)
+video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2162,10 +2164,10 @@ video\pl_mpeg\plm_set_video_enabled(self := input_self; enabled := input_enabled
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `plm_buffer_t *` | Параметр исходного C-объявления. |
-| `destroy_when_done` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `@c.plm_buffer_t` | — |
+| `destroy_when_done` | `int` | — |
 
 ```c
 plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -2177,10 +2179,10 @@ plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy
 
 **Native result:** `plm_video_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_create_with_buffer`](../video.lm2#L2878):**
 
 ```lm2
-video\pl_mpeg\plm_video_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2193,9 +2195,9 @@ video\pl_mpeg\plm_video_create_with_buffer(buffer := input_buffer; destroy_when_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 plm_frame_t * plm_video_decode ( plm_video_t * self )
@@ -2205,10 +2207,10 @@ plm_frame_t * plm_video_decode ( plm_video_t * self )
 
 **Native result:** `plm_frame_t *`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_decode`](../video.lm2#L3568):**
 
 ```lm2
-video\pl_mpeg\plm_video_decode(self := input_self)
+video\pl_mpeg\plm_video_decode(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2221,9 +2223,9 @@ video\pl_mpeg\plm_video_decode(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 void plm_video_destroy ( plm_video_t * self )
@@ -2233,10 +2235,10 @@ void plm_video_destroy ( plm_video_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_destroy`](../video.lm2#L3577):**
 
 ```lm2
-video\pl_mpeg\plm_video_destroy(self := input_self)
+video\pl_mpeg\plm_video_destroy(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2249,9 +2251,9 @@ video\pl_mpeg\plm_video_destroy(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 double plm_video_get_framerate ( plm_video_t * self )
@@ -2261,10 +2263,10 @@ double plm_video_get_framerate ( plm_video_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_get_framerate`](../video.lm2#L3519):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_framerate(self := input_self)
+video\pl_mpeg\plm_video_get_framerate(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2277,9 +2279,9 @@ video\pl_mpeg\plm_video_get_framerate(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 int plm_video_get_height ( plm_video_t * self )
@@ -2287,10 +2289,10 @@ int plm_video_get_height ( plm_video_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_get_height`](../video.lm2#L3539):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_height(self := input_self)
+video\pl_mpeg\plm_video_get_height(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2305,9 +2307,9 @@ video\pl_mpeg\plm_video_get_height(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
@@ -2315,10 +2317,10 @@ double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_get_pixel_aspect_ratio`](../video.lm2#L3524):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_pixel_aspect_ratio(self := input_self)
+video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2333,9 +2335,9 @@ video\pl_mpeg\plm_video_get_pixel_aspect_ratio(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 double plm_video_get_time ( plm_video_t * self )
@@ -2345,10 +2347,10 @@ double plm_video_get_time ( plm_video_t * self )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_get_time`](../video.lm2#L3530):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_time(self := input_self)
+video\pl_mpeg\plm_video_get_time(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2361,9 +2363,9 @@ video\pl_mpeg\plm_video_get_time(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 int plm_video_get_width ( plm_video_t * self )
@@ -2373,10 +2375,10 @@ int plm_video_get_width ( plm_video_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_get_width`](../video.lm2#L3545):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_width(self := input_self)
+video\pl_mpeg\plm_video_get_width(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2389,9 +2391,9 @@ video\pl_mpeg\plm_video_get_width(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 int plm_video_has_ended ( plm_video_t * self )
@@ -2401,10 +2403,10 @@ int plm_video_has_ended ( plm_video_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_has_ended`](../video.lm2#L3551):**
 
 ```lm2
-video\pl_mpeg\plm_video_has_ended(self := input_self)
+video\pl_mpeg\plm_video_has_ended(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2417,9 +2419,9 @@ video\pl_mpeg\plm_video_has_ended(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 int plm_video_has_header ( plm_video_t * self )
@@ -2429,10 +2431,10 @@ int plm_video_has_header ( plm_video_t * self )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_has_header`](../video.lm2#L3557):**
 
 ```lm2
-video\pl_mpeg\plm_video_has_header(self := input_self)
+video\pl_mpeg\plm_video_has_header(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2445,9 +2447,9 @@ video\pl_mpeg\plm_video_has_header(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
 
 ```c
 void plm_video_rewind ( plm_video_t * self )
@@ -2457,10 +2459,10 @@ void plm_video_rewind ( plm_video_t * self )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_rewind`](../video.lm2#L3583):**
 
 ```lm2
-video\pl_mpeg\plm_video_rewind(self := input_self)
+video\pl_mpeg\plm_video_rewind(input_self)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2473,10 +2475,10 @@ video\pl_mpeg\plm_video_rewind(self := input_self)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
-| `no_delay` | `int` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
+| `no_delay` | `int` | — |
 
 ```c
 void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
@@ -2486,10 +2488,10 @@ void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_set_no_delay`](../video.lm2#L3169):**
 
 ```lm2
-video\pl_mpeg\plm_video_set_no_delay(self := input_self; no_delay := input_no_delay)
+video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2502,10 +2504,10 @@ video\pl_mpeg\plm_video_set_no_delay(self := input_self; no_delay := input_no_de
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `plm_video_t *` | Параметр исходного C-объявления. |
-| `time` | `double` | Параметр исходного C-объявления. |
+| `self` | `@c.plm_video_t` | — |
+| `time` | `double` | — |
 
 ```c
 void plm_video_set_time ( plm_video_t * self , double time )
@@ -2515,10 +2517,10 @@ void plm_video_set_time ( plm_video_t * self , double time )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`plm_video_set_time`](../video.lm2#L3156):**
 
 ```lm2
-video\pl_mpeg\plm_video_set_time(self := input_self; time := input_time)
+video\pl_mpeg\plm_video_set_time(input_self input_time)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

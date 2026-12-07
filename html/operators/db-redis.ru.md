@@ -58,16 +58,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Форма вызова [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L14624):**
+
+  ```lm2
+  db\redis\hiredis\redisAsyncConnect(input_ip input_port)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [async.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L120) · [example-poll.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L45)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0c4e7861afb94ae4).
 
 - [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L14657)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L14657):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectBind(ip := input_ip; port := input_port; source_addr := input_source_addr)
+  db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +86,10 @@
 
 - [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14664)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14664):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectBindWithReuse(ip := input_ip; port := input_port; source_addr := input_source_addr)
+  db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -92,10 +100,10 @@
 
 - [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14083)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14083):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectUnix(path := input_path)
+  db\redis\hiredis\redisAsyncConnectUnix(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,10 +116,10 @@
 
   function, прокси-сервер для Hiredis
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14117):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectWithOptions(options := input_options)
+  db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,16 +152,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Форма вызова [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L16612):**
+
+  ```lm2
+  db\redis\hiredis\redisAsyncDisconnect(input_ac)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [async.c:454](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L454) · [async.h:131](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_58e2fd3c29629174).
 
 - [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L16631)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L16631):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleTimeout(ac := input_ac)
+  db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,16 +200,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Форма вызова [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15425):**
+
+  ```lm2
+  db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [async.h:125](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L125) · [example-poll.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L53)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ef18b315062a682b).
 
 - [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L15437)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L15437):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetConnectCallbackNC(ac := input_ac; fn := input_fn)
+  db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,16 +248,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Форма вызова [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15449):**
+
+  ```lm2
+  db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [async.h:127](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L127) · [example-poll.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_06aaf1ab1be2401e).
 
 - [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15305)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15305):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetTimeout(ac := input_ac; tv := input_tv)
+  db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,6 +296,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
+  **Форма вызова [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14612):**
+
+  ```lm2
+  db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [hiredis.h:308](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L308) · [example.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L76)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3b8a2746a2ea4b2f).
@@ -290,16 +330,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
+  **Форма вызова [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14698):**
+
+  ```lm2
+  db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [hiredis.h:301](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L301) · [example.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L78)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_13bae3d6d987b06a).
 
 - [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15736)
 
-  **Форма вызова:**
+  **Форма вызова [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15736):**
 
   ```lm2
-  db\redis\hiredis\redisContextSetTcpUserTimeout(c := input_c; timeout := input_timeout)
+  db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,10 +358,10 @@
 
 - [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15569)
 
-  **Форма вызова:**
+  **Форма вызова [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15569):**
 
   ```lm2
-  db\redis\hiredis\redisContextSetTimeout(c := input_c; tv := input_tv)
+  db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +372,10 @@
 
 - [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15035)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15035):**
 
   ```lm2
-  db\redis\hiredis\redisLibevSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -338,10 +386,10 @@
 
 - [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L14486)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L14486):**
 
   ```lm2
-  db\redis\hiredis\redisLibevTimeout(timer := input_timer; revents := input_revents)
+  db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +400,10 @@
 
 - [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15041)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15041):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +414,10 @@
 
 - [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15047)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15047):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,10 +428,10 @@
 
 - [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L16576)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L16576):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvTimeout(timer := input_timer)
+  db\redis\hiredis\redisLibhvTimeout(input_timer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,10 +442,10 @@
 
 - [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15069)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15069):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventSetTimeout(userdata := input_userdata; tv := input_tv)
+  db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,10 +456,10 @@
 
 - [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L15797)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L15797):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventTimeoutHandler(s := input_s; usec := input_usec; userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,10 +470,10 @@
 
 - [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15053)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15053):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +484,10 @@
 
 - [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L15885)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L15885):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvTimeout(timer := input_timer; status := input_status)
+  db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +498,10 @@
 
 - [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15059)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15059):**
 
   ```lm2
-  db\redis\hiredis\redisModuleSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,10 +512,10 @@
 
 - [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L15137)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L15137):**
 
   ```lm2
-  db\redis\hiredis\redisModuleTimeout(ctx := input_ctx; privdata := input_privdata)
+  db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +528,10 @@
 
   Установите опцию socket TCP_USER_TIMEOUT.
 
-  **Форма вызова:**
+  **Форма вызова [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15743):**
 
   ```lm2
-  db\redis\hiredis\redisSetTcpUserTimeout(c := input_c; timeout := input_timeout)
+  db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,10 +544,10 @@
 
   Установите timeout чтения/записи для блокирующего socket.
 
-  **Форма вызова:**
+  **Форма вызова [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15576):**
 
   ```lm2
-  db\redis\hiredis\redisSetTimeout(c := input_c; tv := input_tv)
+  db\redis\hiredis\redisSetTimeout(input_c input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -518,10 +566,10 @@
 
 - [`db\redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L15690)
 
-  **Форма вызова:**
+  **Форма вызова [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L15690):**
 
   ```lm2
-  db\redis\hiredis\redisCheckConnectDone(c := input_c; completed := input_completed)
+  db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,10 +582,10 @@
 
   Подключитесь к instance Redis. В случае ошибки field error в возвращаемом context будет установлено в return value function ошибки. Если набор function ответа не указан, будет использоваться набор по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L14637):**
 
   ```lm2
-  db\redis\hiredis\redisConnect(ip := input_ip; port := input_port)
+  db\redis\hiredis\redisConnect(input_ip input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,10 +596,10 @@
 
 - [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14677)
 
-  **Форма вызова:**
+  **Форма вызова [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14677):**
 
   ```lm2
-  db\redis\hiredis\redisConnectBindNonBlock(ip := input_ip; port := input_port; source_addr := input_source_addr)
+  db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,10 +610,10 @@
 
 - [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14684)
 
-  **Форма вызова:**
+  **Форма вызова [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14684):**
 
   ```lm2
-  db\redis\hiredis\redisConnectBindNonBlockWithReuse(ip := input_ip; port := input_port; source_addr := input_source_addr)
+  db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,10 +624,10 @@
 
 - [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L14201)
 
-  **Форма вызова:**
+  **Форма вызова [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L14201):**
 
   ```lm2
-  db\redis\hiredis\redisConnectFd(fd := input_fd)
+  db\redis\hiredis\redisConnectFd(input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -590,10 +638,10 @@
 
 - [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14643)
 
-  **Форма вызова:**
+  **Форма вызова [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14643):**
 
   ```lm2
-  db\redis\hiredis\redisConnectNonBlock(ip := input_ip; port := input_port)
+  db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,10 +652,10 @@
 
 - [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14092)
 
-  **Форма вызова:**
+  **Форма вызова [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14092):**
 
   ```lm2
-  db\redis\hiredis\redisConnectUnix(path := input_path)
+  db\redis\hiredis\redisConnectUnix(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,10 +666,10 @@
 
 - [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14097)
 
-  **Форма вызова:**
+  **Форма вызова [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14097):**
 
   ```lm2
-  db\redis\hiredis\redisConnectUnixNonBlock(path := input_path)
+  db\redis\hiredis\redisConnectUnixNonBlock(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,6 +700,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis 6+ с RESP3, без обязательных TLS и аутентификации; тестовые key:* будут изменены.
 
+  **Форма вызова [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14126):**
+
+  ```lm2
+  db\redis\hiredis\redisConnectWithOptions(input_options)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [hiredis.h:299](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299) · [example-push.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-push.c#L130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_56cc03626d7bd5c0).
@@ -660,10 +716,10 @@
 
   Инициируйте согласование SSL/TLS  для предоставленного object OpenSSL SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L15589):**
 
   ```lm2
-  db\redis\hiredis\redisInitiateSSL(c := input_c; ssl := input_ssl)
+  db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,10 +732,10 @@
 
   Запустите SSL на существующем redisContext.
 
-  **Форма вызова:**
+  **Форма вызова [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L15664):**
 
   ```lm2
-  db\redis\hiredis\redisInitiateSSLWithContext(c := input_c; redis_ssl_ctx := input_redis_ssl_ctx)
+  db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -692,10 +748,10 @@
 
   Восстановите данный context, используя сохраненную информацию.
 
-  **Форма вызова:**
+  **Форма вызова [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L16693):**
 
   ```lm2
-  db\redis\hiredis\redisReconnect(c := input_c)
+  db\redis\hiredis\redisReconnect(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -715,10 +771,10 @@
 
 - [`db\redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L15543)
 
-  **Форма вызова:**
+  **Форма вызова [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L15543):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectBindTcp(c := input_c; addr := input_addr; port := input_port; timeout := input_timeout; source_addr := input_source_addr)
+  db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -729,10 +785,10 @@
 
 - [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L15525)
 
-  **Форма вызова:**
+  **Форма вызова [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L15525):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectTcp(c := input_c; addr := input_addr; port := input_port; timeout := input_timeout)
+  db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,10 +799,10 @@
 
 - [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L15557)
 
-  **Форма вызова:**
+  **Форма вызова [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L15557):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectUnix(c := input_c; path := input_path; timeout := input_timeout)
+  db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +815,10 @@
 
   Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL.
 
-  **Форма вызова:**
+  **Форма вызова [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L14570):**
 
   ```lm2
-  db\redis\hiredis\redisCreateSSLContext(cacert_filename := input_cacert_filename; capath := input_capath; cert_filename := input_cert_filename; private_key_filename := input_private_key_filename; server_name := input_server_name; error := input_error)
+  db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,10 +831,10 @@
 
   Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL. Это более расширяемая версия redisCreateSSLContext().
 
-  **Форма вызова:**
+  **Форма вызова [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L15783):**
 
   ```lm2
-  db\redis\hiredis\redisCreateSSLContextWithOptions(options := input_options; error := input_error)
+  db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,10 +847,10 @@
 
   Освободите ранее созданный context OpenSSL.
 
-  **Форма вызова:**
+  **Форма вызова [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L16759):**
 
   ```lm2
-  db\redis\hiredis\redisFreeSSLContext(redis_ssl_ctx := input_redis_ssl_ctx)
+  db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -807,7 +863,7 @@
 
   Вспомогательная function для инициализации библиотеки OpenSSL.
 
-  **Форма вызова:**
+  **Форма вызова [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L16172):**
 
   ```lm2
   db\redis\hiredis\redisInitOpenSSL()
@@ -823,10 +879,10 @@
 
   Возвращает сообщение об ошибке, соответствующее указанному error code.
 
-  **Форма вызова:**
+  **Форма вызова [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L14212):**
 
   ```lm2
-  db\redis\hiredis\redisSSLContextGetError(error := input_error)
+  db\redis\hiredis\redisSSLContextGetError(input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -837,10 +893,10 @@
 
 - [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L14327)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L14327):**
 
   ```lm2
-  db\redis\hiredis\win32_bind(sockfd := input_sockfd; addr := input_addr; addrlen := input_addrlen)
+  db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,10 +907,10 @@
 
 - [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L14334)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L14334):**
 
   ```lm2
-  db\redis\hiredis\win32_connect(sockfd := input_sockfd; addr := input_addr; addrlen := input_addrlen)
+  db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,7 +933,7 @@
 
 - [`db\redis\redisAppendCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_17e4234e0279bd7a)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `redisAppendCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [hiredis.h:347](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
 
@@ -885,10 +941,10 @@
 
 - [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15623)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15623):**
 
   ```lm2
-  db\redis\hiredis\redisAppendCommandArgv(c := input_c; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+  db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -901,10 +957,10 @@
 
   Запишите отформатированную команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
-  **Форма вызова:**
+  **Форма вызова [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15509):**
 
   ```lm2
-  db\redis\hiredis\redisAppendFormattedCommand(c := input_c; cmd := input_cmd; len := input_len)
+  db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -915,7 +971,7 @@
 
 - [`db\redis\redisAsyncCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `redisAsyncCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   **Фрагмент исходного примера:**
 
@@ -943,10 +999,10 @@
 
 - [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15413)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15413):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncCommandArgv(ac := input_ac; fn := input_fn; privdata := input_privdata; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+  db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,10 +1013,10 @@
 
 - [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15373)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15373):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncFormattedCommand(ac := input_ac; fn := input_fn; privdata := input_privdata; cmd := input_cmd; len := input_len)
+  db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,7 +1027,7 @@
 
 - [`db\redis\redisCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `redisCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   **Фрагмент исходного примера:**
 
@@ -1019,13 +1075,21 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
+  **Форма вызова [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15638):**
+
+  ```lm2
+  db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [hiredis.h:357](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L357) · [example.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L36)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b917bba49abc7171).
 
 - [`db\redis\redisFormatCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `redisFormatCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
@@ -1035,10 +1099,10 @@
 
   Отформатируйте команду в соответствии с протоколом Redis. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
-  **Форма вызова:**
+  **Форма вызова [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15935):**
 
   ```lm2
-  db\redis\hiredis\redisFormatCommandArgv(target := input_target; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+  db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,10 +1115,10 @@
 
   Отформатируйте команду по протоколу Redis, используя string sds и sdscatfmt для обработки argument. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
-  **Форма вызова:**
+  **Форма вызова [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15844):**
 
   ```lm2
-  db\redis\hiredis\redisFormatSdsCommandArgv(target := input_target; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+  db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1065,10 +1129,10 @@
 
 - [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L16782)
 
-  **Форма вызова:**
+  **Форма вызова [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L16782):**
 
   ```lm2
-  db\redis\hiredis\redisFreeCommand(cmd := input_cmd)
+  db\redis\hiredis\redisFreeCommand(input_cmd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1079,10 +1143,10 @@
 
 - [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L14221)
 
-  **Форма вызова:**
+  **Форма вызова [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L14221):**
 
   ```lm2
-  db\redis\hiredis\redisFreeSdsCommand(cmd := input_cmd)
+  db\redis\hiredis\redisFreeSdsCommand(input_cmd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,10 +1159,10 @@
 
   Запишите команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
-  **Форма вызова:**
+  **Форма вызова [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L15476):**
 
   ```lm2
-  db\redis\hiredis\redisvAppendCommand(c := input_c; format := input_format; ap := input_ap)
+  db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1111,10 +1175,10 @@
 
   Командные function для асинхронного context. Запишите команду в output buffer и зарегистрируйте предоставленный callback.
 
-  **Форма вызова:**
+  **Форма вызова [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L15393):**
 
   ```lm2
-  db\redis\hiredis\redisvAsyncCommand(ac := input_ac; fn := input_fn; privdata := input_privdata; format := input_format; ap := input_ap)
+  db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,10 +1191,10 @@
 
   Отправьте команду Redis. В context блокировки это идентично вызову redisAppendCommand, за которым следует redisGetReply. function вернет NULL, если при выполнении запроса произошла ошибка, в противном случае она вернет ответ. В неблокирующем context это идентично вызову redisAppendCommand и всегда возвращает NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L15493):**
 
   ```lm2
-  db\redis\hiredis\redisvCommand(c := input_c; format := input_format; ap := input_ap)
+  db\redis\hiredis\redisvCommand(input_c input_format input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1143,10 +1207,10 @@
 
   function форматирования команды согласно протоколу.
 
-  **Форма вызова:**
+  **Форма вызова [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L15916):**
 
   ```lm2
-  db\redis\hiredis\redisvFormatCommand(target := input_target; format := input_format; ap := input_ap)
+  db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,7 +1235,7 @@ Examples:
         c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
         return: c.lmx_databases_hiredis_long_long_ab8c7467e7
         run:
-            return: db\redis\redisFormatSdsCommandArgv(target := target; argc := argc; argv := argv; argvlen := argvlen)
+            return: db\redis\redisFormatSdsCommandArgv(target argc argv argvlen)
 ```
 
 Нативные входы этого примера:
@@ -1212,10 +1276,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L16122)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L16122):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_double(len := input_len; input := input_input; out := input_out)
+  db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1228,10 +1292,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L16093):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_double_simple(len := input_len; input := input_input; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1242,10 +1306,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L16136)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L16136):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_float(len := input_len; s := input_s; out := input_out)
+  db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1258,10 +1322,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L16108):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_float_simple(len := input_len; s := input_s; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1272,10 +1336,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L16029)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L16029):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i32(len := input_len; input := input_input; base := input_base; out := input_out)
+  db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1286,10 +1350,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L15966)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L15966):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i32_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1300,10 +1364,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L16045)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L16045):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i64(len := input_len; input := input_input; base := input_base; out := input_out)
+  db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,10 +1380,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Упрощенный API; в случае ошибки результатом будет 0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L15983):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i64_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1330,10 +1394,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L14584)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L14584):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_json_number(start := input_start; end := input_end; out := input_out)
+  db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1346,7 +1410,7 @@ RESP-парсер принимает порции байтов и собирае
 
   раздел: разбор
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L16146):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_options_default()
@@ -1360,10 +1424,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L16061)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L16061):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u32(len := input_len; input := input_input; base := input_base; out := input_out)
+  db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1374,10 +1438,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L15998)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L15998):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u32_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1388,10 +1452,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L16077)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L16077):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u64(len := input_len; input := input_input; base := input_base; out := input_out)
+  db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,10 +1466,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L16013)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L16013):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u64_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1423,7 +1487,7 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L16186)
 
-  **Форма вызова:**
+  **Форма вызова [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L16186):**
 
   ```lm2
   db\redis\hiredis\redisReaderCreate()
@@ -1439,10 +1503,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Публичный API для анализатора протокола.
 
-  **Форма вызова:**
+  **Форма вызова [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L16749):**
 
   ```lm2
-  db\redis\hiredis\redisReaderCreateWithFunctions(fn := input_fn)
+  db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1453,10 +1517,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L15757)
 
-  **Форма вызова:**
+  **Форма вызова [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L15757):**
 
   ```lm2
-  db\redis\hiredis\redisReaderFeed(r := input_r; buf := input_buf; len := input_len)
+  db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1467,10 +1531,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L16738)
 
-  **Форма вызова:**
+  **Форма вызова [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L16738):**
 
   ```lm2
-  db\redis\hiredis\redisReaderFree(r := input_r)
+  db\redis\hiredis\redisReaderFree(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1481,10 +1545,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L15769)
 
-  **Форма вызова:**
+  **Форма вызова [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L15769):**
 
   ```lm2
-  db\redis\hiredis\redisReaderGetReply(r := input_r; reply := input_reply)
+  db\redis\hiredis\redisReaderGetReply(input_r input_reply)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1525,16 +1589,24 @@ RESP-парсер принимает порции байтов и собирае
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
+  **Форма вызова [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L16471):**
+
+  ```lm2
+  db\redis\hiredis\freeReplyObject(input_reply)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L90) · [hiredis.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_622ed1acc07f52ac).
 
 - [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L16244)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L16244):**
 
   ```lm2
-  db\redis\hiredis\redisAeAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisAeAddRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1545,10 +1617,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L16259)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L16259):**
 
   ```lm2
-  db\redis\hiredis\redisAeDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisAeDelRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1559,10 +1631,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15152)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15152):**
 
   ```lm2
-  db\redis\hiredis\redisAeReadEvent(el := input_el; fd := input_fd; privdata := input_privdata; mask := input_mask)
+  db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1575,10 +1647,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Обрабатывать события чтения/записи.
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L16626):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleRead(ac := input_ac)
+  db\redis\hiredis\redisAsyncHandleRead(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1589,10 +1661,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L16641)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L16641):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncRead(ac := input_ac)
+  db\redis\hiredis\redisAsyncRead(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1605,10 +1677,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Используйте эту function для обработки события чтения дескриптора. Он попытается прочитать несколько byte из socket и передать их анализатору ответа.
 
-  **Форма вызова:**
+  **Форма вызова [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L16676):**
 
   ```lm2
-  db\redis\hiredis\redisBufferRead(c := input_c)
+  db\redis\hiredis\redisBufferRead(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1693,10 @@ RESP-парсер принимает порции байтов и собирае
 
   В context блокировки эта function сначала проверяет, есть ли неиспользованные ответы для возврата, и возвращает один, если да. В противном случае он сбрасывает output buffer в socket и читает до тех пор, пока не получит ответ. В неблокирующем context он будет возвращать неиспользованные ответы до тех пор, пока их больше не останется.
 
-  **Форма вызова:**
+  **Форма вызова [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L15717):**
 
   ```lm2
-  db\redis\hiredis\redisGetReply(c := input_c; reply := input_reply)
+  db\redis\hiredis\redisGetReply(input_c input_reply)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1637,10 +1709,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Получите ответ от нашего читателя или укажите ошибку в context.
 
-  **Форма вызова:**
+  **Форма вызова [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L15724):**
 
   ```lm2
-  db\redis\hiredis\redisGetReplyFromReader(c := input_c; reply := input_reply)
+  db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1651,10 +1723,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L16269)
 
-  **Форма вызова:**
+  **Форма вызова [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L16269):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisAddRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1665,10 +1737,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L16284)
 
-  **Форма вызова:**
+  **Форма вызова [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L16284):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisDelRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1679,10 +1751,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L16203)
 
-  **Форма вызова:**
+  **Форма вызова [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L16203):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisReadEvent(arg := input_arg)
+  db\redis\hiredis\redisIvykisReadEvent(input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1693,10 +1765,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L16294)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L16294):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibevAddRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,10 +1779,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L16309)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L16309):**
 
   ```lm2
-  db\redis\hiredis\redisLibevDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibevDelRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,10 +1793,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L14469)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L14469):**
 
   ```lm2
-  db\redis\hiredis\redisLibevReadEvent(watcher := input_watcher; revents := input_revents)
+  db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,10 +1807,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16324)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16324):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventAddRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1821,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16339)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16339):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventDelRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1763,10 +1835,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16349)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16349):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvAddRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1777,10 +1849,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16364)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16364):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvDelRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1791,10 +1863,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16479)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16479):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAddRead(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1805,10 +1877,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16494)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16494):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDelRead(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1819,10 +1891,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16374)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16374):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvAddRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1833,10 +1905,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16389)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16389):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvDelRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1847,10 +1919,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L16399)
 
-  **Форма вызова:**
+  **Форма вызова [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L16399):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSAddRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1861,10 +1933,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L16414)
 
-  **Форма вызова:**
+  **Форма вызова [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L16414):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSDelRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1875,10 +1947,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L16424)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L16424):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisModuleAddRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1889,10 +1961,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L16439)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L16439):**
 
   ```lm2
-  db\redis\hiredis\redisModuleDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisModuleDelRead(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1903,10 +1975,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15007)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15007):**
 
   ```lm2
-  db\redis\hiredis\redisModuleReadEvent(fd := input_fd; privdata := input_privdata; mask := input_mask)
+  db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1917,10 +1989,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L15678)
 
-  **Форма вызова:**
+  **Форма вызова [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L15678):**
 
   ```lm2
-  db\redis\hiredis\redisNetRead(c := input_c; buf := input_buf; bufcap := input_bufcap)
+  db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1931,10 +2003,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L16216)
 
-  **Форма вызова:**
+  **Форма вызова [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L16216):**
 
   ```lm2
-  db\redis\hiredis\redisPollAddRead(data := input_data)
+  db\redis\hiredis\redisPollAddRead(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1945,10 +2017,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L16231)
 
-  **Форма вызова:**
+  **Форма вызова [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L16231):**
 
   ```lm2
-  db\redis\hiredis\redisPollDelRead(data := input_data)
+  db\redis\hiredis\redisPollDelRead(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1959,10 +2031,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L14022)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L14022):**
 
   ```lm2
-  db\redis\hiredis\redis_source_add_read(data := input_data)
+  db\redis\hiredis\redis_source_add_read(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +2045,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L14037)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L14037):**
 
   ```lm2
-  db\redis\hiredis\redis_source_del_read(data := input_data)
+  db\redis\hiredis\redis_source_del_read(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1998,10 +2070,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L16768)
 
-  **Форма вызова:**
+  **Форма вызова [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L16768):**
 
   ```lm2
-  db\redis\hiredis\on_handle_close(handle := input_handle)
+  db\redis\hiredis\on_handle_close(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2012,10 +2084,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15160)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15160):**
 
   ```lm2
-  db\redis\hiredis\redisAeWriteEvent(el := input_el; fd := input_fd; privdata := input_privdata; mask := input_mask)
+  db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2028,10 +2100,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Освободите асинхронный context. Когда эта function вызывается из callback, управление необходимо вернуть в redisProcessCallbacks() перед фактическим освобождением. Для этого в context устанавливается flag, который подхватывается function redisProcessCallbacks(). В противном случае context немедленно освобождается.
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L16620):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncFree(ac := input_ac)
+  db\redis\hiredis\redisAsyncFree(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2042,10 +2114,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L16636)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L16636):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleWrite(ac := input_ac)
+  db\redis\hiredis\redisAsyncHandleWrite(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2056,10 +2128,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15355)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15355):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetPushCallback(ac := input_ac; fn := input_fn)
+  db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,10 +2142,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L16646)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L16646):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncWrite(ac := input_ac)
+  db\redis\hiredis\redisAsyncWrite(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2084,10 +2156,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L16208)
 
-  **Форма вызова:**
+  **Форма вызова [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L16208):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisWriteEvent(arg := input_arg)
+  db\redis\hiredis\redisIvykisWriteEvent(input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2098,10 +2170,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L14475)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L14475):**
 
   ```lm2
-  db\redis\hiredis\redisLibevWriteEvent(watcher := input_watcher; revents := input_revents)
+  db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2112,10 +2184,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16329)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16329):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventAddWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2126,10 +2198,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15281)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15281):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAttach(ac := input_ac; base := input_base)
+  db\redis\hiredis\redisLibeventAttach(input_ac input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2140,10 +2212,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16334)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16334):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventCleanup(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2154,10 +2226,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16344)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16344):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventDelWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2168,10 +2240,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16720)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16720):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDestroy(e := input_e)
+  db\redis\hiredis\redisLibeventDestroy(input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2182,10 +2254,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L14441)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L14441):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventHandler(fd := input_fd; event := input_event; arg := input_arg)
+  db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2196,10 +2268,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L15082)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L15082):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventUpdate(privdata := input_privdata; flag := input_flag; isRemove := input_isRemove)
+  db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2210,10 +2282,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L16556)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L16556):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvHandleEvents(io := input_io)
+  db\redis\hiredis\redisLibhvHandleEvents(input_io)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2224,10 +2296,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16484)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16484):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAddWrite(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2238,10 +2310,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15293)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15293):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAttach(ac := input_ac; event := input_event)
+  db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2252,10 +2324,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16489)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16489):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventCleanup(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2266,10 +2338,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16499)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16499):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDelWrite(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2280,10 +2352,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16729)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16729):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDestroy(e := input_e)
+  db\redis\hiredis\redisLibsdeventDestroy(input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2294,10 +2366,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L15813)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L15813):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventHandler(s := input_s; fd := input_fd; event := input_event; userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2308,10 +2380,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L15874)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L15874):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvPoll(handle := input_handle; status := input_status; events := input_events)
+  db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2322,10 +2394,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L14458)
 
-  **Форма вызова:**
+  **Форма вызова [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L14458):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAsyncCallback(s := input_s; callbackType := input_callbackType; address := input_address; data := input_data; info := input_info)
+  db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2336,10 +2408,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15014)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15014):**
 
   ```lm2
-  db\redis\hiredis\redisModuleWriteEvent(fd := input_fd; privdata := input_privdata; mask := input_mask)
+  db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2350,10 +2422,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16221)
 
-  **Форма вызова:**
+  **Форма вызова [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16221):**
 
   ```lm2
-  db\redis\hiredis\redisPollAddWrite(data := input_data)
+  db\redis\hiredis\redisPollAddWrite(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2384,16 +2456,24 @@ RESP-парсер принимает порции байтов и собирае
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Форма вызова [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L16591):**
+
+  ```lm2
+  db\redis\hiredis\redisPollAttach(input_ac)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [poll.h:166](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L166) · [example-poll.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_da040babca26d447).
 
 - [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L16226)
 
-  **Форма вызова:**
+  **Форма вызова [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L16226):**
 
   ```lm2
-  db\redis\hiredis\redisPollCleanup(data := input_data)
+  db\redis\hiredis\redisPollCleanup(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2404,10 +2484,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16236)
 
-  **Форма вызова:**
+  **Форма вызова [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16236):**
 
   ```lm2
-  db\redis\hiredis\redisPollDelWrite(data := input_data)
+  db\redis\hiredis\redisPollDelWrite(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2418,7 +2498,7 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L16163)
 
-  **Форма вызова:**
+  **Форма вызова [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L16163):**
 
   ```lm2
   db\redis\hiredis\redisPollGetNow()
@@ -2432,10 +2512,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L15025)
 
-  **Форма вызова:**
+  **Форма вызова [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L15025):**
 
   ```lm2
-  db\redis\hiredis\redisPollScheduleTimer(data := input_data; tv := input_tv)
+  db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2464,16 +2544,24 @@ RESP-парсер принимает порции байтов и собирае
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Форма вызова [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L15319):**
+
+  ```lm2
+  db\redis\hiredis\redisPollTick(input_ac input_timeout)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [poll.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L49) · [poll.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84c7c7d74a5b2376).
 
 - [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L14191)
 
-  **Форма вызова:**
+  **Форма вызова [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L14191):**
 
   ```lm2
-  db\redis\hiredis\redisPollTimevalToDouble(tv := input_tv)
+  db\redis\hiredis\redisPollTimevalToDouble(input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2486,10 +2574,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Установите предоставленный пользователем RESP3 PUSH handler и верните любой старый набор.
 
-  **Форма вызова:**
+  **Форма вызова [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15651):**
 
   ```lm2
-  db\redis\hiredis\redisSetPushCallback(c := input_c; fn := input_fn)
+  db\redis\hiredis\redisSetPushCallback(input_c input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2500,10 +2588,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L14772)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L14772):**
 
   ```lm2
-  db\redis\hiredis\win32_poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+  db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2529,10 +2617,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Возвращает pointer фактического выделения SDS (обычно на string SDS ссылается начало строкового buffer).
 
-  **Форма вызова:**
+  **Форма вызова [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L14243):**
 
   ```lm2
-  db\redis\hiredis\sdsAllocPtr(s := input_s)
+  db\redis\hiredis\sdsAllocPtr(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2545,10 +2633,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Возвращает общий размер выделения указанной string sds, включая: 1) Заголовок sds перед pointer. 2) string. 3) Свободный buffer в конце, если есть. 4) Неявный нулевой термин.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L14254):**
 
   ```lm2
-  db\redis\hiredis\sdsAllocSize(s := input_s)
+  db\redis\hiredis\sdsAllocSize(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2561,10 +2649,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Увеличьте длину sds и уменьшите левое свободное пространство в конце string в соответствии с 'incr'. Также установите нулевой термин в новом конце string.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L14930):**
 
   ```lm2
-  db\redis\hiredis\sdsIncrLen(s := input_s; incr := input_incr)
+  db\redis\hiredis\sdsIncrLen(input_s input_incr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2577,10 +2665,10 @@ RESP-парсер принимает порции байтов и собирае
 
   function низкого уровня, доступные пользователю API
 
-  **Форма вызова:**
+  **Форма вызова [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L14943):**
 
   ```lm2
-  db\redis\hiredis\sdsMakeRoomFor(s := input_s; addlen := input_addlen)
+  db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2593,10 +2681,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Перераспределите string sds, чтобы в конце не было свободного места. Содержащаяся string остается неизменной, но следующие операции конкатенации потребуют перераспределения.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L14232):**
 
   ```lm2
-  db\redis\hiredis\sdsRemoveFreeSpace(s := input_s)
+  db\redis\hiredis\sdsRemoveFreeSpace(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2607,10 +2695,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L14994)
 
-  **Форма вызова:**
+  **Форма вызова [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L14994):**
 
   ```lm2
-  db\redis\hiredis\sdsTest(argc := input_argc; argv := input_argv)
+  db\redis\hiredis\sdsTest(input_argc input_argv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2621,10 +2709,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L16462)
 
-  **Форма вызова:**
+  **Форма вызова [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L16462):**
 
   ```lm2
-  db\redis\hiredis\sds_free(ptr := input_ptr)
+  db\redis\hiredis\sds_free(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2637,10 +2725,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Экспортируйте allocator, используемый SDS, в программу, используя SDS. Иногда программа SDS, с которой связана ссылка, может использовать другой набор allocator, но может захотеть выделить или освободить вещи, которые SDS соответственно освободит или выделит.
 
-  **Форма вызова:**
+  **Форма вызова [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L16811):**
 
   ```lm2
-  db\redis\hiredis\sds_malloc(size := input_size)
+  db\redis\hiredis\sds_malloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2651,10 +2739,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L15100)
 
-  **Форма вызова:**
+  **Форма вызова [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L15100):**
 
   ```lm2
-  db\redis\hiredis\sds_realloc(ptr := input_ptr; size := input_size)
+  db\redis\hiredis\sds_realloc(input_ptr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2667,10 +2755,10 @@ RESP-парсер принимает порции байтов и собирае
 
   sdsalloc() = sdsavail() + sdslen()
 
-  **Форма вызова:**
+  **Форма вызова [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L14162):**
 
   ```lm2
-  db\redis\hiredis\sdsalloc(s := input_s)
+  db\redis\hiredis\sdsalloc(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2681,10 +2769,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L14167)
 
-  **Форма вызова:**
+  **Форма вызова [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L14167):**
 
   ```lm2
-  db\redis\hiredis\sdsavail(s := input_s)
+  db\redis\hiredis\sdsavail(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2697,10 +2785,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Добавьте указанную string C с нулевым термином к string sds 's'.
 
-  **Форма вызова:**
+  **Форма вызова [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L14798):**
 
   ```lm2
-  db\redis\hiredis\sdscat(s := input_s; t := input_t)
+  db\redis\hiredis\sdscat(input_s input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2711,7 +2799,7 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sdscatfmt`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `sdscatfmt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
@@ -2721,10 +2809,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Добавьте указанную двоичную string, на которую указывает 't' byte 'len', в конец указанной string SDS 's'.
 
-  **Форма вызова:**
+  **Форма вызова [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L14899):**
 
   ```lm2
-  db\redis\hiredis\sdscatlen(s := input_s; t := input_t; len := input_len)
+  db\redis\hiredis\sdscatlen(input_s input_t input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2735,7 +2823,7 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sdscatprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `sdscatprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
@@ -2745,10 +2833,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Добавьте к string sds "s" экранированное строковое представление, в котором все непечатаемые символы (проверенные с помощью isprint()) преобразуются в escape-символы в форме "\n\r\a...." или "\x<hex-number>".
 
-  **Форма вызова:**
+  **Форма вызова [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L14855):**
 
   ```lm2
-  db\redis\hiredis\sdscatrepr(s := input_s; p := input_p; len := input_len)
+  db\redis\hiredis\sdscatrepr(input_s input_p input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2761,10 +2849,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Добавьте указанный SDS 't' к существующему SDS 's'.
 
-  **Форма вызова:**
+  **Форма вызова [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L14883):**
 
   ```lm2
-  db\redis\hiredis\sdscatsds(s := input_s; t := input_t)
+  db\redis\hiredis\sdscatsds(input_s input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2777,10 +2865,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Похож на sdscatprintf(), но получает va_list вместо вариативного значения.
 
-  **Форма вызова:**
+  **Форма вызова [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L14839):**
 
   ```lm2
-  db\redis\hiredis\sdscatvprintf(s := input_s; fmt := input_fmt; ap := input_ap)
+  db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2793,10 +2881,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Измените string sds на месте, чтобы сделать ее пустой (нулевой длины). Однако весь существующий buffer не удаляется, а устанавливается как свободное пространство, чтобы следующие операции добавления не требовали выделения ранее доступного количества byte.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L14265):**
 
   ```lm2
-  db\redis\hiredis\sdsclear(s := input_s)
+  db\redis\hiredis\sdsclear(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2815,10 +2903,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Если две string имеют один и тот же префикс, но одна из двух содержит дополнительные символы, считается, что более длинная string больше, чем меньшая.
 
-  **Форма вызова:**
+  **Форма вызова [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L14142):**
 
   ```lm2
-  db\redis\hiredis\sdscmp(s1 := input_s1; s2 := input_s2)
+  db\redis\hiredis\sdscmp(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2831,10 +2919,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Как и sdscpylen(), но 't' должен быть string с нулевым завершением, чтобы длина string получалась с помощью strlen().
 
-  **Форма вызова:**
+  **Форма вызова [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L14806):**
 
   ```lm2
-  db\redis\hiredis\sdscpy(s := input_s; t := input_t)
+  db\redis\hiredis\sdscpy(input_s input_t)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2847,10 +2935,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Деструктивно измените string sds 's', чтобы она содержала указанную двоичную безопасную string, указанную 't', длиной 'len' byte.
 
-  **Форма вызова:**
+  **Форма вызова [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L14870):**
 
   ```lm2
-  db\redis\hiredis\sdscpylen(s := input_s; t := input_t; len := input_len)
+  db\redis\hiredis\sdscpylen(input_s input_t input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2863,10 +2951,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Дублируйте string SDS.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L14152):**
 
   ```lm2
-  db\redis\hiredis\sdsdup(s := input_s)
+  db\redis\hiredis\sdsdup(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2879,7 +2967,7 @@ RESP-парсер принимает порции байтов и собирае
 
   Создайте пустую (нулевой длины) string SDS. Даже в этом случае string всегда содержит неявный нулевой термин.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L16155):**
 
   ```lm2
   db\redis\hiredis\sdsempty()
@@ -2895,10 +2983,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Освободите string SDS. Никакая операция не выполняется, если 's' равен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L14271):**
 
   ```lm2
-  db\redis\hiredis\sdsfree(s := input_s)
+  db\redis\hiredis\sdsfree(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2911,10 +2999,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Освободите результат, возвращаемый функцией sdssplitlen(), или ничего не делайте, если 'tokens' равен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L15825):**
 
   ```lm2
-  db\redis\hiredis\sdsfreesplitres(tokens := input_tokens; count := input_count)
+  db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2927,10 +3015,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Создайте string sds из длинного значения. Это намного быстрее, чем:
 
-  **Форма вызова:**
+  **Форма вызова [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L14063):**
 
   ```lm2
-  db\redis\hiredis\sdsfromlonglong(value := input_value)
+  db\redis\hiredis\sdsfromlonglong(input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2943,10 +3031,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Увеличьте sds до указанной длины. byte, которые не были частью исходной длины SD, будут установлены в ноль.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L14966):**
 
   ```lm2
-  db\redis\hiredis\sdsgrowzero(s := input_s; len := input_len)
+  db\redis\hiredis\sdsgrowzero(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2957,10 +3045,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L14953)
 
-  **Форма вызова:**
+  **Форма вызова [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L14953):**
 
   ```lm2
-  db\redis\hiredis\sdsinclen(s := input_s; inc := input_inc)
+  db\redis\hiredis\sdsinclen(input_s input_inc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2973,10 +3061,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Объедините array string C, используя указанный разделитель (также string C). Возвращает результат в виде string SDS.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L15950):**
 
   ```lm2
-  db\redis\hiredis\sdsjoin(argv := input_argv; argc := input_argc; sep := input_sep)
+  db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2989,10 +3077,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Аналогично sdsjoin, но объединяет array string SDS.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L15861):**
 
   ```lm2
-  db\redis\hiredis\sdsjoinsds(argv := input_argv; argc := input_argc; sep := input_sep; seplen := input_seplen)
+  db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3003,10 +3091,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L14172)
 
-  **Форма вызова:**
+  **Форма вызова [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L14172):**
 
   ```lm2
-  db\redis\hiredis\sdslen(s := input_s)
+  db\redis\hiredis\sdslen(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3019,10 +3107,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Измените string, заменив все вхождения набора символов, указанного в string 'from', на соответствующий символ в array 'to'.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L14824):**
 
   ```lm2
-  db\redis\hiredis\sdsmapchars(s := input_s; from := input_from; to := input_to; setlen := input_setlen)
+  db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3035,10 +3123,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Создайте новую string sds, начиная с string C с нулевым завершением.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L14074):**
 
   ```lm2
-  db\redis\hiredis\sdsnew(init := input_init)
+  db\redis\hiredis\sdsnew(input_init)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3051,10 +3139,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Создайте новую string sds с содержимым, указанным pointer 'init' и 'initlen'. Если NULL используется вместо 'init', string инициализируется нулевыми byte.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L14758):**
 
   ```lm2
-  db\redis\hiredis\sdsnewlen(init := input_init; initlen := input_initlen)
+  db\redis\hiredis\sdsnewlen(input_init input_initlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3074,10 +3162,10 @@ RESP-парсер принимает порции байтов и собирае
 
   s = sdsnew("Hello World"); sdsrange(s,1,-1); => "ello World"
 
-  **Форма вызова:**
+  **Форма вызова [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L14917):**
 
   ```lm2
-  db\redis\hiredis\sdsrange(s := input_s; start := input_start; end := input_end)
+  db\redis\hiredis\sdsrange(input_s input_start input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3088,10 +3176,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L14976)
 
-  **Форма вызова:**
+  **Форма вызова [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L14976):**
 
   ```lm2
-  db\redis\hiredis\sdssetalloc(s := input_s; newlen := input_newlen)
+  db\redis\hiredis\sdssetalloc(input_s input_newlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3102,10 +3190,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L14982)
 
-  **Форма вызова:**
+  **Форма вызова [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L14982):**
 
   ```lm2
-  db\redis\hiredis\sdssetlen(s := input_s; newlen := input_newlen)
+  db\redis\hiredis\sdssetlen(input_s input_newlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3118,10 +3206,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Разделите строку на argument, где каждый argument может быть в следующей форме, подобной языку программирования REPL:
 
-  **Форма вызова:**
+  **Форма вызова [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L14731):**
 
   ```lm2
-  db\redis\hiredis\sdssplitargs(line := input_line; argc := input_argc)
+  db\redis\hiredis\sdssplitargs(input_line input_argc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3134,10 +3222,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Разделить 's' с помощью разделителя в 'sep'. Возвращается array string SDS. *count будет установлен в зависимости от количества возвращенных token.
 
-  **Форма вызова:**
+  **Форма вызова [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L14718):**
 
   ```lm2
-  db\redis\hiredis\sdssplitlen(s := input_s; len := input_len; sep := input_sep; seplen := input_seplen; count := input_count)
+  db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3150,10 +3238,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Примените tolower() к каждому символу string SDS 's'.
 
-  **Форма вызова:**
+  **Форма вызова [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L14277):**
 
   ```lm2
-  db\redis\hiredis\sdstolower(s := input_s)
+  db\redis\hiredis\sdstolower(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3166,10 +3254,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Примените toupper() к каждому символу string SDS 's'.
 
-  **Форма вызова:**
+  **Форма вызова [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L14283):**
 
   ```lm2
-  db\redis\hiredis\sdstoupper(s := input_s)
+  db\redis\hiredis\sdstoupper(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3182,10 +3270,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Удалите часть string слева и справа, состоящую только из смежных символов, найденных в 'cset', то есть string C с нулевым завершением.
 
-  **Форма вызова:**
+  **Форма вызова [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L14786):**
 
   ```lm2
-  db\redis\hiredis\sdstrim(s := input_s; cset := input_cset)
+  db\redis\hiredis\sdstrim(input_s input_cset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3198,10 +3286,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Установите длину string sds равной длине, полученной с помощью strlen(), чтобы считать содержимым только до первого символа нулевого термина.
 
-  **Форма вызова:**
+  **Форма вызова [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L14290):**
 
   ```lm2
-  db\redis\hiredis\sdsupdatelen(s := input_s)
+  db\redis\hiredis\sdsupdatelen(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3219,10 +3307,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L16527)
 
-  **Форма вызова:**
+  **Форма вызова [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L16527):**
 
   ```lm2
-  db\redis\hiredis\freeRedisRunLoop(redisRunLoop := input_redisRunLoop)
+  db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3233,10 +3321,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L16794)
 
-  **Форма вызова:**
+  **Форма вызова [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L16794):**
 
   ```lm2
-  db\redis\hiredis\hi_calloc(nmemb := input_nmemb; size := input_size)
+  db\redis\hiredis\hi_calloc(input_nmemb input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3247,10 +3335,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L16457)
 
-  **Форма вызова:**
+  **Форма вызова [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L16457):**
 
   ```lm2
-  db\redis\hiredis\hi_free(ptr := input_ptr)
+  db\redis\hiredis\hi_free(input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3261,10 +3349,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L16803)
 
-  **Форма вызова:**
+  **Форма вызова [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L16803):**
 
   ```lm2
-  db\redis\hiredis\hi_malloc(size := input_size)
+  db\redis\hiredis\hi_malloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3275,10 +3363,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L15094)
 
-  **Форма вызова:**
+  **Форма вызова [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L15094):**
 
   ```lm2
-  db\redis\hiredis\hi_realloc(ptr := input_ptr; size := input_size)
+  db\redis\hiredis\hi_realloc(input_ptr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3289,10 +3377,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L14106)
 
-  **Форма вызова:**
+  **Форма вызова [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L14106):**
 
   ```lm2
-  db\redis\hiredis\hi_strdup(str := input_str)
+  db\redis\hiredis\hi_strdup(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3305,7 +3393,7 @@ RESP-парсер принимает порции байтов и собирае
 
   Сбросить allocator для использования значений по умолчанию в libc
 
-  **Форма вызова:**
+  **Форма вызова [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16194):**
 
   ```lm2
   db\redis\hiredis\hiredisResetAllocators()
@@ -3321,10 +3409,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Переопределить allocator Hiredis теми, которые предоставлены пользователем.
 
-  **Форма вызова:**
+  **Форма вызова [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16567):**
 
   ```lm2
-  db\redis\hiredis\hiredisSetAllocators(ha := input_ha)
+  db\redis\hiredis\hiredisSetAllocators(input_ha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3355,16 +3443,24 @@ RESP-парсер принимает порции байтов и собирае
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
+  **Форма вызова [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L16706):**
+
+  ```lm2
+  db\redis\hiredis\redisFree(input_c)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [hiredis.h:328](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L328) · [example.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L83)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_14aab942ef923835).
 
 - [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L16656)
 
-  **Форма вызова:**
+  **Форма вызова [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L16656):**
 
   ```lm2
-  db\redis\hiredis\redisFreeKeepFd(c := input_c)
+  db\redis\hiredis\redisFreeKeepFd(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3375,10 +3471,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14181)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14181):**
 
   ```lm2
-  db\redis\hiredis\win32_freeaddrinfo(res := input_res)
+  db\redis\hiredis\win32_freeaddrinfo(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3398,10 +3494,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Запишите output buffer в socket.
 
-  **Форма вызова:**
+  **Форма вызова [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L15702):**
 
   ```lm2
-  db\redis\hiredis\redisBufferWrite(c := input_c; done := input_done)
+  db\redis\hiredis\redisBufferWrite(input_c input_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3429,10 +3525,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L13951):**
 
   ```lm2
-  db\redis\apr_util\redis_add_server(rc := input_rc; server := input_server)
+  db\redis\apr_util\redis_add_server(input_rc input_server)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3445,10 +3541,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Создает новый клиентский object redisd.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L13688):**
 
   ```lm2
-  db\redis\apr_util\redis_create(p := input_p; max_servers := input_max_servers; flags := input_flags; rc := input_rc)
+  db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3461,10 +3557,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Уменьшает значение
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L13819):**
 
   ```lm2
-  db\redis\apr_util\redis_decr(rc := input_rc; key := input_key; inc := input_inc; new_value := input_new_value)
+  db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3477,10 +3573,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Удаляет ключ с сервера
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L13860):**
 
   ```lm2
-  db\redis\apr_util\redis_delete(rc := input_rc; key := input_key; timeout := input_timeout)
+  db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3493,10 +3589,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Отключить сервер
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L13932):**
 
   ```lm2
-  db\redis\apr_util\redis_disable_server(rc := input_rc; rs := input_rs)
+  db\redis\apr_util\redis_disable_server(input_rc input_rs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3509,10 +3605,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Позволяет снова использовать сервер
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L13939):**
 
   ```lm2
-  db\redis\apr_util\redis_enable_server(rc := input_rc; rs := input_rs)
+  db\redis\apr_util\redis_enable_server(input_rc input_rs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3527,10 +3623,10 @@ RESP-парсер принимает порции байтов и собирае
 
   **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L13783):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server(rc := input_rc; host := input_host; port := input_port)
+  db\redis\apr_util\redis_find_server(input_rc input_host input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3545,10 +3641,10 @@ RESP-парсер принимает порции байтов и собирае
 
   **Результат:** сервер, который контролирует указанный хэш
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L13767):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server_hash(rc := input_rc; hash := input_hash)
+  db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3561,10 +3657,10 @@ RESP-парсер принимает порции байтов и собирае
 
   выбор сервера, совместимого со стандартным клиентом Perl.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13671):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server_hash_default(baton := input_baton; rc := input_rc; hash := input_hash)
+  db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3577,10 +3673,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Получает значение с сервера, распределяя значение из p
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L13902):**
 
   ```lm2
-  db\redis\apr_util\redis_getp(rc := input_rc; p := input_p; key := input_key; baton := input_baton; len := input_len; flags := input_flags)
+  db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3595,10 +3691,10 @@ RESP-парсер принимает порции байтов и собирае
 
   **Результат:** crc32 хеш данных
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L13845):**
 
   ```lm2
-  db\redis\apr_util\redis_hash(rc := input_rc; data := input_data; data_len := input_data_len)
+  db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3611,10 +3707,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Чистый хеш CRC32. Используется некоторыми клиентами.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L13648):**
 
   ```lm2
-  db\redis\apr_util\redis_hash_crc32(baton := input_baton; data := input_data; data_len := input_data_len)
+  db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3627,10 +3723,10 @@ RESP-парсер принимает порции байтов и собирае
 
   хэш, совместимый со стандартным клиентом Perl.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13656):**
 
   ```lm2
-  db\redis\apr_util\redis_hash_default(baton := input_baton; data := input_data; data_len := input_data_len)
+  db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3643,10 +3739,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Увеличивает значение
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L13828):**
 
   ```lm2
-  db\redis\apr_util\redis_incr(rc := input_rc; key := input_key; inc := input_inc; new_value := input_new_value)
+  db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3659,10 +3755,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Запросить INFO сервера
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L13745):**
 
   ```lm2
-  db\redis\apr_util\redis_info(rs := input_rs; p := input_p; baton := input_baton)
+  db\redis\apr_util\redis_info(input_rs input_p input_baton)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3675,10 +3771,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Получает несколько значений с сервера, распределяя значения из p
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L13919):**
 
   ```lm2
-  db\redis\apr_util\redis_multgetp(rc := input_rc; temp_pool := input_temp_pool; data_pool := input_data_pool; values := input_values)
+  db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3691,10 +3787,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Пингует сервер
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L13962):**
 
   ```lm2
-  db\redis\apr_util\redis_ping(rs := input_rs)
+  db\redis\apr_util\redis_ping(input_rs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3707,10 +3803,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L13715):**
 
   ```lm2
-  db\redis\apr_util\redis_server_create(p := input_p; host := input_host; port := input_port; min := input_min; smax := input_smax; max := input_max; ttl := input_ttl; rwto := input_rwto; ns := input_ns)
+  db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3723,10 +3819,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Устанавливает значение по ключу на сервере
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L13802):**
 
   ```lm2
-  db\redis\apr_util\redis_set(rc := input_rc; key := input_key; baton := input_baton; data_size := input_data_size; flags := input_flags)
+  db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3739,10 +3835,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Устанавливает значение по ключу на сервере
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L13881):**
 
   ```lm2
-  db\redis\apr_util\redis_setex(rc := input_rc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+  db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3755,10 +3851,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Запросить сервер для получения статистики
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L13730):**
 
   ```lm2
-  db\redis\apr_util\redis_stats(rs := input_rs; p := input_p; stats := input_stats)
+  db\redis\apr_util\redis_stats(input_rs input_p input_stats)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3771,10 +3867,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Запросить версию сервера
 
-  **Форма вызова:**
+  **Форма вызова [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L13753):**
 
   ```lm2
-  db\redis\apr_util\redis_version(rs := input_rs; p := input_p; baton := input_baton)
+  db\redis\apr_util\redis_version(input_rs input_p input_baton)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3793,10 +3889,10 @@ RESP-парсер принимает порции байтов и собирае
 
   При включении из модуля трансляции FFC_IMPL function критического пути API объявляются always_inline, поэтому GCC встраивает их в сайты вызовов в тот же TU. В TU, отличных от FFC_IMPL, объявления являются простыми extern.
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L14549):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_double(start := input_start; end := input_end; out := input_out)
+  db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3807,10 +3903,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L14519)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L14519):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_double_options(start := input_start; end := input_end; out := input_out; options := input_options)
+  db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3821,10 +3917,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L14533)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L14533):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_float(start := input_start; end := input_end; out := input_out)
+  db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3835,10 +3931,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L14600)
 
-  **Форма вызова:**
+  **Форма вызова [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L14600):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_float_options(start := input_start; end := input_end; out := input_out; options := input_options)
+  db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3856,10 +3952,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16249)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16249):**
 
   ```lm2
-  db\redis\hiredis\redisAeAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisAeAddWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3870,10 +3966,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L15172)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L15172):**
 
   ```lm2
-  db\redis\hiredis\redisAeAttach(loop := input_loop; ac := input_ac)
+  db\redis\hiredis\redisAeAttach(input_loop input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3884,10 +3980,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L16254)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L16254):**
 
   ```lm2
-  db\redis\hiredis\redisAeCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisAeCleanup(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3898,10 +3994,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16264)
 
-  **Форма вызова:**
+  **Форма вызова [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16264):**
 
   ```lm2
-  db\redis\hiredis\redisAeDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisAeDelWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3912,10 +4008,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16274)
 
-  **Форма вызова:**
+  **Форма вызова [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16274):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisAddWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3926,10 +4022,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L16586)
 
-  **Форма вызова:**
+  **Форма вызова [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L16586):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAttach(ac := input_ac)
+  db\redis\hiredis\redisIvykisAttach(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3940,10 +4036,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L16279)
 
-  **Форма вызова:**
+  **Форма вызова [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L16279):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisCleanup(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3954,10 +4050,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16289)
 
-  **Форма вызова:**
+  **Форма вызова [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16289):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisDelWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3968,10 +4064,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16299)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16299):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibevAddWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3982,10 +4078,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L14052)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L14052):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAttach(ac := input_ac)
+  db\redis\hiredis\redisLibevAttach(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3996,10 +4092,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L16304)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L16304):**
 
   ```lm2
-  db\redis\hiredis\redisLibevCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisLibevCleanup(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4010,10 +4106,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16314)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16314):**
 
   ```lm2
-  db\redis\hiredis\redisLibevDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibevDelWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4024,10 +4120,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16319)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16319):**
 
   ```lm2
-  db\redis\hiredis\redisLibevStopTimer(privdata := input_privdata)
+  db\redis\hiredis\redisLibevStopTimer(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4038,10 +4134,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16354)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16354):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvAddWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4052,10 +4148,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L15343)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L15343):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAttach(ac := input_ac; loop := input_loop)
+  db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4066,10 +4162,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16359)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16359):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvCleanup(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4080,10 +4176,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16369)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16369):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvDelWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4094,10 +4190,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16379)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16379):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvAddWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4108,10 +4204,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L15461)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L15461):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAttach(ac := input_ac; loop := input_loop)
+  db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4122,10 +4218,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16384)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16384):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvCleanup(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4136,10 +4232,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16394)
 
-  **Форма вызова:**
+  **Форма вызова [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16394):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvDelWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4160,7 +4256,7 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\c99_snprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cafc2c3b84540eff)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `c99_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [win32.h:38](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L38)
 
@@ -4168,10 +4264,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L15901)
 
-  **Форма вызова:**
+  **Форма вызова [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L15901):**
 
   ```lm2
-  db\redis\hiredis\c99_vsnprintf(str := input_str; size := input_size; format := input_format; ap := input_ap)
+  db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4184,10 +4280,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Добавить элемент в целевую hash table
 
-  **Форма вызова:**
+  **Форма вызова [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L15248):**
 
   ```lm2
-  db\redis\hiredis\dictAdd(ht := input_ht; key := input_key; val := input_val)
+  db\redis\hiredis\dictAdd(input_ht input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4200,10 +4296,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Создайте новую hash table
 
-  **Форма вызова:**
+  **Форма вызова [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L15196):**
 
   ```lm2
-  db\redis\hiredis\dictCreate(type := input_type; privDataPtr := input_privDataPtr)
+  db\redis\hiredis\dictCreate(input_type input_privDataPtr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4216,10 +4312,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Найти и удалить элемент
 
-  **Форма вызова:**
+  **Форма вызова [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L15209):**
 
   ```lm2
-  db\redis\hiredis\dictDelete(ht := input_ht; key := input_key)
+  db\redis\hiredis\dictDelete(input_ht input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4232,10 +4328,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Разверните или создайте хеш-таблицу
 
-  **Форма вызова:**
+  **Форма вызова [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L15233):**
 
   ```lm2
-  db\redis\hiredis\dictExpand(ht := input_ht; size := input_size)
+  db\redis\hiredis\dictExpand(input_ht input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4246,10 +4342,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L15220)
 
-  **Форма вызова:**
+  **Форма вызова [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L15220):**
 
   ```lm2
-  db\redis\hiredis\dictFind(ht := input_ht; key := input_key)
+  db\redis\hiredis\dictFind(input_ht input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4262,10 +4358,10 @@ RESP-парсер принимает порции байтов и собирае
 
   API
 
-  **Форма вызова:**
+  **Форма вызова [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L14744):**
 
   ```lm2
-  db\redis\hiredis\dictGenHashFunction(buf := input_buf; len := input_len)
+  db\redis\hiredis\dictGenHashFunction(input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4276,10 +4372,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L15183)
 
-  **Форма вызова:**
+  **Форма вызова [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L15183):**
 
   ```lm2
-  db\redis\hiredis\dictInitIterator(iter := input_iter; ht := input_ht)
+  db\redis\hiredis\dictInitIterator(input_iter input_ht)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4290,10 +4386,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L16547)
 
-  **Форма вызова:**
+  **Форма вызова [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L16547):**
 
   ```lm2
-  db\redis\hiredis\dictNext(iter := input_iter)
+  db\redis\hiredis\dictNext(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4306,10 +4402,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Очистить и освободить hash table
 
-  **Форма вызова:**
+  **Форма вызова [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L16537):**
 
   ```lm2
-  db\redis\hiredis\dictRelease(ht := input_ht)
+  db\redis\hiredis\dictRelease(input_ht)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4322,10 +4418,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Добавьте элемент, отбросив старый, если ключ уже существует. Верните 1, если ключ был добавлен с нуля, 0, если элемент с таким ключом уже существовал, а dictReplace() только что выполнил операцию обновления значения.
 
-  **Форма вызова:**
+  **Форма вызова [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L15257):**
 
   ```lm2
-  db\redis\hiredis\dictReplace(ht := input_ht; key := input_key; val := input_val)
+  db\redis\hiredis\dictReplace(input_ht input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4336,10 +4432,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L16773)
 
-  **Форма вызова:**
+  **Форма вызова [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L16773):**
 
   ```lm2
-  db\redis\hiredis\on_timer_close(handle := input_handle)
+  db\redis\hiredis\on_timer_close(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4350,10 +4446,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L16681)
 
-  **Форма вызова:**
+  **Форма вызова [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L16681):**
 
   ```lm2
-  db\redis\hiredis\redisCheckSocketError(c := input_c)
+  db\redis\hiredis\redisCheckSocketError(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4366,10 +4462,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Включите соединение KeepAlive.
 
-  **Форма вызова:**
+  **Форма вызова [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L16687):**
 
   ```lm2
-  db\redis\hiredis\redisEnableKeepAlive(c := input_c)
+  db\redis\hiredis\redisEnableKeepAlive(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4380,10 +4476,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L15601)
 
-  **Форма вызова:**
+  **Форма вызова [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L15601):**
 
   ```lm2
-  db\redis\hiredis\redisEnableKeepAliveWithInterval(c := input_c; interval := input_interval)
+  db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4394,10 +4490,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L15607)
 
-  **Форма вызова:**
+  **Форма вызова [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L15607):**
 
   ```lm2
-  db\redis\hiredis\redisKeepAlive(c := input_c; interval := input_interval)
+  db\redis\hiredis\redisKeepAlive(input_c input_interval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4408,10 +4504,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16404)
 
-  **Форма вызова:**
+  **Форма вызова [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16404):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSAddWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4422,10 +4518,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L15269)
 
-  **Форма вызова:**
+  **Форма вызова [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L15269):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAttach(redisAsyncCtx := input_redisAsyncCtx; runLoop := input_runLoop)
+  db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4436,10 +4532,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L16409)
 
-  **Форма вызова:**
+  **Форма вызова [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L16409):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSCleanup(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4450,10 +4546,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16419)
 
-  **Форма вызова:**
+  **Форма вызова [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16419):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSDelWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4464,10 +4560,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16429)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16429):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisModuleAddWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4478,10 +4574,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L15331)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L15331):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAttach(ac := input_ac; module_ctx := input_module_ctx)
+  db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4492,10 +4588,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L16434)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L16434):**
 
   ```lm2
-  db\redis\hiredis\redisModuleCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisModuleCleanup(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4508,7 +4604,7 @@ RESP-парсер принимает порции байтов и собирае
 
   Проверьте, совместима ли версия Redis с адаптером.
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L16178):**
 
   ```lm2
   db\redis\hiredis\redisModuleCompatibilityCheck()
@@ -4522,10 +4618,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16444)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16444):**
 
   ```lm2
-  db\redis\hiredis\redisModuleDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisModuleDelWrite(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4536,10 +4632,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16449)
 
-  **Форма вызова:**
+  **Форма вызова [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16449):**
 
   ```lm2
-  db\redis\hiredis\redisModuleStopTimer(privdata := input_privdata)
+  db\redis\hiredis\redisModuleStopTimer(input_privdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4550,10 +4646,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L16711)
 
-  **Форма вызова:**
+  **Форма вызова [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L16711):**
 
   ```lm2
-  db\redis\hiredis\redisNetClose(c := input_c)
+  db\redis\hiredis\redisNetClose(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4564,10 +4660,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L16665)
 
-  **Форма вызова:**
+  **Форма вызова [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L16665):**
 
   ```lm2
-  db\redis\hiredis\redisNetWrite(c := input_c)
+  db\redis\hiredis\redisNetWrite(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4578,10 +4674,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L16698)
 
-  **Форма вызова:**
+  **Форма вызова [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L16698):**
 
   ```lm2
-  db\redis\hiredis\redisSetTcpNoDelay(c := input_c)
+  db\redis\hiredis\redisSetTcpNoDelay(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4592,10 +4688,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L14027)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L14027):**
 
   ```lm2
-  db\redis\hiredis\redis_source_add_write(data := input_data)
+  db\redis\hiredis\redis_source_add_write(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4606,10 +4702,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L16509)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L16509):**
 
   ```lm2
-  db\redis\hiredis\redis_source_check(source := input_source)
+  db\redis\hiredis\redis_source_check(input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4620,10 +4716,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L14032)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L14032):**
 
   ```lm2
-  db\redis\hiredis\redis_source_cleanup(data := input_data)
+  db\redis\hiredis\redis_source_cleanup(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4634,10 +4730,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L14042)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L14042):**
 
   ```lm2
-  db\redis\hiredis\redis_source_del_write(data := input_data)
+  db\redis\hiredis\redis_source_del_write(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4648,10 +4744,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L15114)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L15114):**
 
   ```lm2
-  db\redis\hiredis\redis_source_dispatch(source := input_source; callback := input_callback; user_data := input_user_data)
+  db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4662,10 +4758,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L16517)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L16517):**
 
   ```lm2
-  db\redis\hiredis\redis_source_finalize(source := input_source)
+  db\redis\hiredis\redis_source_finalize(input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4676,10 +4772,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L16600)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L16600):**
 
   ```lm2
-  db\redis\hiredis\redis_source_new(ac := input_ac)
+  db\redis\hiredis\redis_source_new(input_ac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4690,10 +4786,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L15126)
 
-  **Форма вызова:**
+  **Форма вызова [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L15126):**
 
   ```lm2
-  db\redis\hiredis\redis_source_prepare(source := input_source; timeout_ := input_timeout_)
+  db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4704,10 +4800,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L14013)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L14013):**
 
   ```lm2
-  db\redis\hiredis\win32_close(fd := input_fd)
+  db\redis\hiredis\win32_close(input_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4718,10 +4814,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L14313)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L14313):**
 
   ```lm2
-  db\redis\hiredis\win32_gai_strerror(errcode := input_errcode)
+  db\redis\hiredis\win32_gai_strerror(input_errcode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4734,10 +4830,10 @@ RESP-парсер принимает порции байтов и собирае
 
   Эмулируем те части socket BSD API, которые нам нужны (переопределяем подписи Winsock).
 
-  **Форма вызова:**
+  **Форма вызова [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14503):**
 
   ```lm2
-  db\redis\hiredis\win32_getaddrinfo(node := input_node; service := input_service; hints := input_hints; res := input_res)
+  db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4748,10 +4844,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L14412)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L14412):**
 
   ```lm2
-  db\redis\hiredis\win32_getsockopt(sockfd := input_sockfd; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+  db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4762,10 +4858,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L14364)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L14364):**
 
   ```lm2
-  db\redis\hiredis\win32_ioctl(fd := input_fd; request := input_request; argp := input_argp)
+  db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4776,10 +4872,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L14428)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L14428):**
 
   ```lm2
-  db\redis\hiredis\win32_recv(sockfd := input_sockfd; buf := input_buf; len := input_len; flags := input_flags)
+  db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4790,10 +4886,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L14376)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L14376):**
 
   ```lm2
-  db\redis\hiredis\win32_redisKeepAlive(sockfd := input_sockfd; interval_ms := input_interval_ms)
+  db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4804,10 +4900,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L14350)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L14350):**
 
   ```lm2
-  db\redis\hiredis\win32_send(sockfd := input_sockfd; buf := input_buf; len := input_len; flags := input_flags)
+  db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4818,10 +4914,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L14394)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L14394):**
 
   ```lm2
-  db\redis\hiredis\win32_setsockopt(sockfd := input_sockfd; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+  db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4832,10 +4928,10 @@ RESP-парсер принимает порции байтов и собирае
 
 - [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L14304)
 
-  **Форма вызова:**
+  **Форма вызова [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L14304):**
 
   ```lm2
-  db\redis\hiredis\win32_socket(domain := input_domain; type := input_type; protocol := input_protocol)
+  db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

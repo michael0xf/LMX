@@ -41,10 +41,10 @@ Choose a salt and computation costs; verify a stored string representation using
   not known. APR_EPADDING if padding was requested but is not supported.
   APR_ENOTIMPL if not implemented.
 
-  **Call shape:**
+  **Call shape [`apr_crypto_passphrase`](../../docs/core_catalog/bindings/crypto.lm2#L275):**
 
   ```lm2
-  crypto\apr_util\crypto_passphrase(key := input_key; ivSize := input_ivSize; pass := input_pass; passLen := input_passLen; salt := input_salt; saltLen := input_saltLen; type := input_type; mode := input_mode; doPad := input_doPad; iterations := input_iterations; f := input_f; p := input_p)
+  crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,10 +57,10 @@ Choose a salt and computation costs; verify a stored string representation using
 
   With this function, do not forget to store all parameters, including the algorithm identifier in order to produce deterministic output. The crypto_pwhash_* definitions, including crypto_pwhash_ALG_DEFAULT, may change.
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L4667):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash(out := input_out; outlen := input_outlen; passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; opslimit := input_opslimit; memlimit := input_memlimit; alg := input_alg)
+  crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,7 +71,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6211)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6211):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_default()
@@ -85,7 +85,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7285)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7285):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_bytes_max()
@@ -99,7 +99,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7290)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7290):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_bytes_min()
@@ -113,7 +113,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7295)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7295):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_interactive()
@@ -127,7 +127,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7300)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7300):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_max()
@@ -141,7 +141,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7305)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7305):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_min()
@@ -155,7 +155,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7310)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7310):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_moderate()
@@ -169,7 +169,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7315)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7315):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_sensitive()
@@ -183,7 +183,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7320)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7320):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_interactive()
@@ -197,7 +197,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7325)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7325):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_max()
@@ -211,7 +211,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7330)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7330):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_min()
@@ -225,7 +225,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7335)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7335):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_moderate()
@@ -239,7 +239,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7340)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7340):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_sensitive()
@@ -253,7 +253,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_passwd_max()
@@ -267,7 +267,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_passwd_min()
@@ -281,7 +281,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6110)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6110):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_primitive()
@@ -295,7 +295,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7355)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7355):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_saltbytes()
@@ -311,10 +311,10 @@ Choose a salt and computation costs; verify a stored string representation using
 
   The output string already includes all the required parameters, including the algorithm identifier. The string is all that has to be stored in order to verify a password.
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2258):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,10 +325,10 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2238)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2238):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_alg(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit; alg := input_alg)
+  crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -339,10 +339,10 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2347)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2347):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_needs_rehash(str := input_str; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -353,10 +353,10 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2382)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2382):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_verify(str := input_str; passwd := input_passwd; passwdlen := input_passwdlen)
+  crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -367,7 +367,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7430)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7430):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_strbytes()
@@ -381,7 +381,7 @@ Choose a salt and computation costs; verify a stored string representation using
 
 - [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6120)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6120):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_strprefix()
@@ -406,10 +406,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L24146)
 
-  **Call shape:**
+  **Call shape [`crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L24146):**
 
   ```lm2
-  crypto\monocypher\crypto_argon2(hash := input_hash; hash_size := input_hash_size; work_area := input_work_area; config := input_config; inputs := input_inputs; extras := input_extras)
+  crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,7 +420,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6201)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6201):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_argon2i13()
@@ -434,7 +434,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6206)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6206):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_argon2id13()
@@ -448,10 +448,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L4679)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L4679):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i(out := input_out; outlen := input_outlen; passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; opslimit := input_opslimit; memlimit := input_memlimit; alg := input_alg)
+  crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -462,7 +462,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6216)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6216):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
@@ -476,7 +476,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
@@ -490,7 +490,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
@@ -504,7 +504,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7135)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7135):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
@@ -518,7 +518,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7140)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7140):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
@@ -532,7 +532,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7145)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7145):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
@@ -546,7 +546,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7150)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7150):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
@@ -560,7 +560,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7155)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7155):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
@@ -574,7 +574,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7160)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7160):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
@@ -588,7 +588,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7165)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7165):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
@@ -602,7 +602,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7170)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7170):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
@@ -616,7 +616,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7175)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7175):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
@@ -630,7 +630,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7180)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7180):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
@@ -644,7 +644,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7185)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7185):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
@@ -658,7 +658,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7190)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7190):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
@@ -672,7 +672,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
@@ -686,10 +686,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2276)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2276):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -700,10 +700,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2326)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2326):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(str := input_str; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,10 +714,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2361)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2361):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str_verify(str := input_str; passwd := input_passwd; passwdlen := input_passwdlen)
+  crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -728,7 +728,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_strbytes()
@@ -742,7 +742,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6100)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6100):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_strprefix()
@@ -756,10 +756,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L4691)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L4691):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id(out := input_out; outlen := input_outlen; passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; opslimit := input_opslimit; memlimit := input_memlimit; alg := input_alg)
+  crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,7 +770,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6221)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6221):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
@@ -784,7 +784,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7205)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7205):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
@@ -798,7 +798,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7210)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7210):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
@@ -812,7 +812,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7215)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7215):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
@@ -826,7 +826,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7220)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7220):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
@@ -840,7 +840,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7225)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7225):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
@@ -854,7 +854,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7230)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7230):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
@@ -868,7 +868,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7235)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7235):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
@@ -882,7 +882,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7240)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7240):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
@@ -896,7 +896,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7245)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7245):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
@@ -910,7 +910,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7250)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7250):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
@@ -924,7 +924,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7255)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7255):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
@@ -938,7 +938,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7260)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7260):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
@@ -952,7 +952,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7265)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7265):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
@@ -966,7 +966,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7270)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7270):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
@@ -980,7 +980,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
@@ -994,10 +994,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2294)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2294):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,10 +1008,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2333)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2333):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(str := input_str; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1022,10 +1022,10 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2368)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2368):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str_verify(str := input_str; passwd := input_passwd; passwdlen := input_passwdlen)
+  crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,7 +1036,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_strbytes()
@@ -1050,7 +1050,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
 - [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6105)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6105):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_strprefix()
@@ -1076,7 +1076,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6920)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6920):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_bytes_max()
@@ -1090,7 +1090,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6925)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6925):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_bytes_min()
@@ -1104,7 +1104,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_contextbytes()
@@ -1118,10 +1118,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4619)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4619):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_derive_from_key(subkey := input_subkey; subkey_len := input_subkey_len; subkey_id := input_subkey_id; ctx := input_ctx; key := input_key)
+  crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1132,7 +1132,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_keybytes()
@@ -1146,7 +1146,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6940)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6940):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_bytes_max()
@@ -1160,7 +1160,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6945)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6945):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_bytes_min()
@@ -1174,7 +1174,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6950)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6950):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_contextbytes()
@@ -1188,10 +1188,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4601)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4601):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_derive_from_key(subkey := input_subkey; subkey_len := input_subkey_len; subkey_id := input_subkey_id; ctx := input_ctx; key := input_key)
+  crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1202,7 +1202,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6995)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6995):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_keybytes()
@@ -1216,10 +1216,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2028)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2028):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_keygen(k := input_k)
+  crypto\libsodium\crypto_kdf_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1230,7 +1230,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
 - [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6080)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6080):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_primitive()
@@ -1255,10 +1255,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21788):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_abort(operation := input_operation)
+  crypto\mbedtls\psa_key_derivation_abort(input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1281,10 +1281,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L11918):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_get_capacity(operation := input_operation; capacity := input_capacity)
+  crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1311,10 +1311,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19893):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_bytes(operation := input_operation; step := input_step; data := input_data; data_length := input_data_length)
+  crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1341,10 +1341,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19940):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_integer(operation := input_operation; step := input_step; value := input_value)
+  crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1376,10 +1376,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19918):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_key(operation := input_operation; step := input_step; key := input_key)
+  crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1409,10 +1409,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19869):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_key_agreement(operation := input_operation; step := input_step; private_key := input_private_key; peer_key := input_peer_key; peer_key_length := input_peer_key_length)
+  crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1425,7 +1425,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   Return an initial value for a key derivation operation object.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20719):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_operation_init()
@@ -1459,10 +1459,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19990):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_bytes(operation := input_operation; output := input_output; output_length := input_output_length)
+  crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1512,10 +1512,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L11842):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key(attributes := input_attributes; operation := input_operation; key := input_key)
+  crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1565,10 +1565,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11769):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key_custom(attributes := input_attributes; operation := input_operation; custom := input_custom; custom_data := input_custom_data; custom_data_length := input_custom_data_length; key := input_key)
+  crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1618,10 +1618,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11809):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key_ext(attributes := input_attributes; operation := input_operation; params := input_params; params_data_length := input_params_data_length; key := input_key)
+  crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1645,10 +1645,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L20009):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_set_capacity(operation := input_operation; capacity := input_capacity)
+  crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1676,10 +1676,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19836):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_setup(operation := input_operation; alg := input_alg)
+  crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,6 +1723,14 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19815):**
+
+  ```lm2
+  crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [crypto.h:3960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3960) · [crypto.h:4013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5dc65b22fecd9d95).
@@ -1761,10 +1769,10 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19968):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_verify_key(operation := input_operation; expected := input_expected)
+  crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1787,7 +1795,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6955)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6955):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
@@ -1801,7 +1809,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6960)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6960):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
@@ -1815,10 +1823,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4522)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4522):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_expand(out := input_out; out_len := input_out_len; ctx := input_ctx; ctx_len := input_ctx_len; prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,10 +1837,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4851)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4851):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract(prk := input_prk; salt := input_salt; salt_len := input_salt_len; ikm := input_ikm; ikm_len := input_ikm_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,10 +1851,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5498)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5498):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(state := input_state; prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1857,10 +1865,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5486)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5486):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(state := input_state; salt := input_salt; salt_len := input_salt_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1871,10 +1879,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5473)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5473):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(state := input_state; ikm := input_ikm; ikm_len := input_ikm_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1885,7 +1893,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6965)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6965):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
@@ -1899,10 +1907,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2037)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2037):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,7 +1921,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
@@ -1927,7 +1935,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6975)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6975):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
@@ -1941,7 +1949,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6980)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6980):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
@@ -1955,10 +1963,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4583)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4583):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_expand(out := input_out; out_len := input_out_len; ctx := input_ctx; ctx_len := input_ctx_len; prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1969,10 +1977,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4869)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4869):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract(prk := input_prk; salt := input_salt; salt_len := input_salt_len; ikm := input_ikm; ikm_len := input_ikm_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1983,10 +1991,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5537)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5537):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(state := input_state; prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1997,10 +2005,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5525)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5525):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(state := input_state; salt := input_salt; salt_len := input_salt_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2011,10 +2019,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5512)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5512):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(state := input_state; ikm := input_ikm; ikm_len := input_ikm_len)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2025,7 +2033,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
@@ -2039,10 +2047,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2046)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2046):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(prk := input_prk)
+  crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,7 +2061,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6990)
 
-  **Call shape:**
+  **Call shape [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6990):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
@@ -2067,10 +2075,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L24169)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L24169):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hkdf(okm := input_okm; okm_size := input_okm_size; ikm := input_ikm; ikm_size := input_ikm_size; salt := input_salt; salt_size := input_salt_size; info := input_info; info_size := input_info_size)
+  crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2081,10 +2089,10 @@ Extract obtains an intermediate key; expand produces the requested output length
 
 - [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L24221)
 
-  **Call shape:**
+  **Call shape [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L24221):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hkdf_expand(okm := input_okm; okm_size := input_okm_size; prk := input_prk; prk_size := input_prk_size; info := input_info; info_size := input_info_size)
+  crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2102,10 +2110,10 @@ Extract obtains an intermediate key; expand produces the requested output length
   An MBEDTLS_ERR_MD_* error for errors returned from the underlying
   MD layer.
 
-  **Call shape:**
+  **Call shape [`mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L11038):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf(md := input_md; salt := input_salt; salt_len := input_salt_len; ikm := input_ikm; ikm_len := input_ikm_len; info := input_info; info_len := input_info_len; okm := input_okm; okm_len := input_okm_len)
+  crypto\mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2123,10 +2131,10 @@ Extract obtains an intermediate key; expand produces the requested output length
   An MBEDTLS_ERR_MD_* error for errors returned from the underlying
   MD layer.
 
-  **Call shape:**
+  **Call shape [`mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L11005):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf_expand(md := input_md; prk := input_prk; prk_len := input_prk_len; info := input_info; info_len := input_info_len; okm := input_okm; okm_len := input_okm_len)
+  crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2144,10 +2152,10 @@ Extract obtains an intermediate key; expand produces the requested output length
   An MBEDTLS_ERR_MD_* error for errors returned from the underlying
   MD layer.
 
-  **Call shape:**
+  **Call shape [`mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L11084):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf_extract(md := input_md; salt := input_salt; salt_len := input_salt_len; ikm := input_ikm; ikm_len := input_ikm_len; prk := input_prk)
+  crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2168,10 +2176,10 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4713)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4713):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(out := input_out; outlen := input_outlen; passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2182,7 +2190,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7360)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7360):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
@@ -2196,7 +2204,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7365)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7365):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
@@ -2210,10 +2218,10 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2435)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2435):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(passwd := input_passwd; passwdlen := input_passwdlen; salt := input_salt; saltlen := input_saltlen; N := input_N; r := input_r; p := input_p; buf := input_buf; buflen := input_buflen)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2224,7 +2232,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7370)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7370):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
@@ -2238,7 +2246,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7375)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7375):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
@@ -2252,7 +2260,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7380)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7380):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
@@ -2266,7 +2274,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
@@ -2280,7 +2288,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7390)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7390):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
@@ -2294,7 +2302,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7395)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7395):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
@@ -2308,7 +2316,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7400)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7400):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
@@ -2322,7 +2330,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7405)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7405):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
@@ -2336,7 +2344,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
@@ -2350,7 +2358,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
@@ -2364,7 +2372,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7420)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7420):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
@@ -2378,10 +2386,10 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2312)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2312):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(out := input_out; passwd := input_passwd; passwdlen := input_passwdlen; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2392,10 +2400,10 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2340)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2340):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(str := input_str; opslimit := input_opslimit; memlimit := input_memlimit)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2406,10 +2414,10 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2375)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2375):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(str := input_str; passwd := input_passwd; passwdlen := input_passwdlen)
+  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2420,7 +2428,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7425)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7425):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
@@ -2434,7 +2442,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6115)
 
-  **Call shape:**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6115):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
@@ -2466,10 +2474,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Result:** `0` if the context is ready for use.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA otherwise.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L9319):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_check(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2485,10 +2493,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L16166):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_derive_secret(ctx := input_ctx; buf := input_buf; len := input_len; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2501,10 +2509,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   This clears an ECJPAKE context and frees any embedded data structure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L21198):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2517,10 +2525,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   Initialize an ECJPAKE context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L21204):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2536,10 +2544,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16129):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_read_round_one(ctx := input_ctx; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2555,10 +2563,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16140):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_read_round_two(ctx := input_ctx; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2573,10 +2581,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   **Result:** 0 if successful, or 1 if a test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10175):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_ecjpake_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,10 +2601,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if `point_format`
   is invalid.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L16254):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_set_point_format(ctx := input_ctx; point_format := input_point_format)
+  crypto\mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2612,10 +2620,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16239):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_setup(ctx := input_ctx; role := input_role; hash := input_hash; curve := input_curve; secret := input_secret; len := input_len)
+  crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2631,10 +2639,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16182):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_round_one(ctx := input_ctx; buf := input_buf; len := input_len; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2650,10 +2658,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16198):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_round_two(ctx := input_ctx; buf := input_buf; len := input_len; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2669,10 +2677,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L16214):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_shared_key(ctx := input_ctx; buf := input_buf; len := input_len; olen := input_olen; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2690,10 +2698,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   Cipher_suite hasn't been set yet.
 
-  **Call shape:**
+  **Call shape [`psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L11611):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(inputs := input_inputs; cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2711,10 +2719,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   Password hasn't been set yet.
 
-  **Call shape:**
+  **Call shape [`psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L11561):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_password(inputs := input_inputs; buffer := input_buffer; buffer_size := input_buffer_size; buffer_length := input_buffer_length)
+  crypto\mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2732,10 +2740,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   Password hasn't been set yet.
 
-  **Call shape:**
+  **Call shape [`psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L11517):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_password_len(inputs := input_inputs; password_len := input_password_len)
+  crypto\mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2755,10 +2763,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BUFFER_TOO_SMALL
   The size of the `peer_id` is too small.
 
-  **Call shape:**
+  **Call shape [`psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L11579):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_peer(inputs := input_inputs; peer_id := input_peer_id; peer_id_size := input_peer_id_size; peer_id_length := input_peer_id_length)
+  crypto\mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2776,10 +2784,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   Peer id hasn't been set yet.
 
-  **Call shape:**
+  **Call shape [`psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L11530):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs := input_inputs; peer_len := input_peer_len)
+  crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2799,10 +2807,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BUFFER_TOO_SMALL
   The size of the `user_id` is too small.
 
-  **Call shape:**
+  **Call shape [`psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L11597):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_user(inputs := input_inputs; user_id := input_user_id; user_id_size := input_user_id_size; user_id_len := input_user_id_len)
+  crypto\mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2820,10 +2828,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   User id hasn't been set yet.
 
-  **Call shape:**
+  **Call shape [`psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L11543):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_user_len(inputs := input_inputs; user_len := input_user_len)
+  crypto\mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2845,10 +2853,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21826):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_abort(operation := input_operation)
+  crypto\mbedtls\psa_pake_abort(input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2861,7 +2869,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   Return an initial value for a PAKE cipher suite object.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20737):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cipher_suite_init()
@@ -2879,10 +2887,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   **Result:** The PAKE algorithm stored in the cipher suite structure.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9715):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_algorithm(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2897,10 +2905,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   **Result:** The PAKE primitive bit-size stored in the cipher suite structure.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9756):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_bits(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2915,10 +2923,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   **Result:** The PAKE family stored in the cipher suite structure.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L9734):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_family(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2935,10 +2943,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   value is 0 if the PAKE is not parametrised by a hash algorithm or if
   the hash algorithm is not set.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9723):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_hash(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2953,10 +2961,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   **Result:** The primitive stored in the cipher suite structure.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L9745):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_primitive(cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2969,10 +2977,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   Declare the PAKE algorithm for the cipher suite.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20132):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_algorithm(cipher_suite := input_cipher_suite; algorithm := input_algorithm)
+  crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2985,10 +2993,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   Declare the hash algorithm for a PAKE cipher suite.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20144):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_hash(cipher_suite := input_cipher_suite; hash := input_hash)
+  crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3001,10 +3009,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   Declare the primitive for a PAKE cipher suite.
 
-  **Call shape:**
+  **Call shape [`psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L20157):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_primitive(cipher_suite := input_cipher_suite; primitive := input_primitive)
+  crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3042,10 +3050,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L20354):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_get_implicit_key(operation := input_operation; output := input_output)
+  crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3078,10 +3086,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L20301):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_input(operation := input_operation; step := input_step; input := input_input; input_length := input_input_length)
+  crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3094,7 +3102,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   Return an initial value for a PAKE operation object.
 
-  **Call shape:**
+  **Call shape [`psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20746):**
 
   ```lm2
   crypto\mbedtls\psa_pake_operation_init()
@@ -3131,10 +3139,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L20330):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_output(operation := input_operation; step := input_step; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3170,10 +3178,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L20253):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_password_key(operation := input_operation; password := input_password)
+  crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3201,10 +3209,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L20204):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_peer(operation := input_operation; peer_id := input_peer_id; peer_id_len := input_peer_id_len)
+  crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3231,10 +3239,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L20275):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_role(operation := input_operation; role := input_role)
+  crypto\mbedtls\psa_pake_set_role(input_operation input_role)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3261,10 +3269,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L20226):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_user(operation := input_operation; user_id := input_user_id; user_id_len := input_user_id_len)
+  crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3296,10 +3304,10 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20180):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_setup(operation := input_operation; cipher_suite := input_cipher_suite)
+  crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3326,10 +3334,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10499):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(oid := input_oid; md_alg := input_md_alg; cipher_alg := input_cipher_alg)
+  crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3344,10 +3352,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 if successful, or a MD, BIGNUM type error.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L12210):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_derivation(data := input_data; datalen := input_datalen; pwd := input_pwd; pwdlen := input_pwdlen; salt := input_salt; saltlen := input_saltlen; mbedtls_md := input_mbedtls_md; id := input_id; iterations := input_iterations)
+  crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3362,10 +3370,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_XXX code
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L14409):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_pbe(pbe_params := input_pbe_params; mode := input_mode; cipher_type := input_cipher_type; md_type := input_md_type; pwd := input_pwd; pwdlen := input_pwdlen; data := input_data; len := input_len; output := input_output)
+  crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3380,10 +3388,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_XXX code
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14444):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_pbe_ext(pbe_params := input_pbe_params; mode := input_mode; cipher_type := input_cipher_type; md_type := input_md_type; pwd := input_pwd; pwdlen := input_pwdlen; data := input_data; len := input_len; output := input_output; output_size := input_output_size; output_len := input_output_len)
+  crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3398,10 +3406,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 on success, or a MBEDTLS_ERR_XXX code if verification fails.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L10469):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbes2(pbe_params := input_pbe_params; mode := input_mode; pwd := input_pwd; pwdlen := input_pwdlen; data := input_data; datalen := input_datalen; output := input_output)
+  crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3416,10 +3424,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 on success, or a MBEDTLS_ERR_XXX code if parsing or decryption fails.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10443):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(pbe_params := input_pbe_params; mode := input_mode; pwd := input_pwd; pwdlen := input_pwdlen; data := input_data; datalen := input_datalen; output := input_output; output_size := input_output_size; output_len := input_output_len)
+  crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3434,10 +3442,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 on success, or a MBEDTLS_ERR_XXX code if verification fails.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L17351):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(ctx := input_ctx; password := input_password; plen := input_plen; salt := input_salt; slen := input_slen; iteration_count := input_iteration_count; key_length := input_key_length; output := input_output)
+  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3452,10 +3460,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 on success, or a MBEDTLS_ERR_XXX code if verification fails.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12981):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(md_type := input_md_type; password := input_password; plen := input_plen; salt := input_salt; slen := input_slen; iteration_count := input_iteration_count; key_length := input_key_length; output := input_output)
+  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3470,10 +3478,10 @@ These families derive key material according to the parameters of their format a
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10231):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

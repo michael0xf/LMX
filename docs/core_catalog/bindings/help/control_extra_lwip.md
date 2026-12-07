@@ -4,16 +4,18 @@ Pinned source version: `2.2.2 development snapshot (header 2.2.2, exact commit b
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_907798970a2bc82c"></a>
 ## `acd_add`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which to start the acd client |
-| `acd` | `struct acd *` | acd module to be added to the list |
-| `acd_conflict_callback` | `acd_conflict_callback_t` | callback to be called when conflict information is available |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which to start the acd client |
+| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | acd module to be added to the list |
+| `acd_conflict_callback` | `c.acd_conflict_callback_t` | callback to be called when conflict information is available |
 
 ```c
 err_t acd_add ( struct netif * netif , struct acd * acd , acd_conflict_callback_t acd_conflict_callback )
@@ -21,10 +23,10 @@ err_t acd_add ( struct netif * netif , struct acd * acd , acd_conflict_callback_
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`acd_add`](../net.lm2#L17722):**
 
 ```lm2
-net\lwip\acd_add(netif := input_netif; acd := input_acd; acd_conflict_callback := input_acd_conflict_callback)
+net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,10 +39,10 @@ Source: [acd.c:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface to use for acd processing |
-| `hdr` | `struct etharp_hdr *` | Incoming ARP packet |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface to use for acd processing |
+| `hdr` | `c.lmx_control_extra_lwip_struct_etharp_hdr_098fa58d91` | Incoming ARP packet |
 
 ```c
 void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
@@ -50,10 +52,10 @@ Handles every incoming ARP Packet, called by etharp_input().
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`acd_arp_reply`](../net.lm2#L18047):**
 
 ```lm2
-net\lwip\acd_arp_reply(netif := input_netif; hdr := input_hdr)
+net\lwip\acd_arp_reply(input_netif input_hdr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,11 +68,11 @@ Source: [acd.c:369](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which the address is changing |
-| `old_addr` | `const ip_addr_t *` | old ip address |
-| `new_addr` | `const ip_addr_t *` | new ip address |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which the address is changing |
+| `old_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | old ip address |
+| `new_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | new ip address |
 
 ```c
 void acd_netif_ip_addr_changed ( struct netif * netif , const ip_addr_t * old_addr , const ip_addr_t * new_addr )
@@ -78,10 +80,10 @@ void acd_netif_ip_addr_changed ( struct netif * netif , const ip_addr_t * old_ad
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`acd_netif_ip_addr_changed`](../net.lm2#L17694):**
 
 ```lm2
-net\lwip\acd_netif_ip_addr_changed(netif := input_netif; old_addr := input_old_addr; new_addr := input_new_addr)
+net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,9 +96,9 @@ Source: [acd.c:516](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which to inform the ACD clients |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which to inform the ACD clients |
 
 ```c
 void acd_network_changed_link_down ( struct netif * netif )
@@ -104,10 +106,10 @@ void acd_network_changed_link_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`acd_network_changed_link_down`](../net.lm2#L15797):**
 
 ```lm2
-net\lwip\acd_network_changed_link_down(netif := input_netif)
+net\lwip\acd_network_changed_link_down(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -120,10 +122,10 @@ Source: [acd.c:220](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface from which to remove the acd client |
-| `acd` | `struct acd *` | acd module to be removed from the list |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface from which to remove the acd client |
+| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | acd module to be removed from the list |
 
 ```c
 void acd_remove ( struct netif * netif , struct acd * acd )
@@ -131,10 +133,10 @@ void acd_remove ( struct netif * netif , struct acd * acd )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`acd_remove`](../net.lm2#L17883):**
 
 ```lm2
-net\lwip\acd_remove(netif := input_netif; acd := input_acd)
+net\lwip\acd_remove(input_netif input_acd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,11 +149,11 @@ Source: [acd.c:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which to start the acd client |
-| `acd` | `struct acd *` | acd module to start |
-| `ipaddr` | `ip4_addr_t` | ip address to perform acd on |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which to start the acd client |
+| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | acd module to start |
+| `ipaddr` | `c.ip4_addr_t` | ip address to perform acd on |
 
 ```c
 err_t acd_start ( struct netif * netif , struct acd * acd , ip4_addr_t ipaddr )
@@ -159,10 +161,10 @@ err_t acd_start ( struct netif * netif , struct acd * acd , ip4_addr_t ipaddr )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`acd_start`](../net.lm2#L17708):**
 
 ```lm2
-net\lwip\acd_start(netif := input_netif; acd := input_acd; ipaddr := input_ipaddr)
+net\lwip\acd_start(input_netif input_acd input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -175,9 +177,9 @@ Source: [acd.c:173](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `acd` | `struct acd *` | acd module to stop |
+| `acd` | `c.lmx_control_extra_lwip_struct_acd_4a40634902` | acd module to stop |
 
 ```c
 err_t acd_stop ( struct acd * acd )
@@ -185,10 +187,10 @@ err_t acd_stop ( struct acd * acd )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`acd_stop`](../net.lm2#L15527):**
 
 ```lm2
-net\lwip\acd_stop(acd := input_acd)
+net\lwip\acd_stop(input_acd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,7 +213,7 @@ Has to be called in loop every ACD_TMR_INTERVAL milliseconds
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`acd_tmr`](../net.lm2#L20716):**
 
 ```lm2
 net\lwip\acd_tmr()
@@ -227,9 +229,9 @@ Source: [acd.c:236](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void altcp_abort ( struct altcp_pcb * conn )
@@ -237,10 +239,10 @@ void altcp_abort ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_abort`](../net.lm2#L15605):**
 
 ```lm2
-net\lwip\altcp_abort(conn := input_conn)
+net\lwip\altcp_abort(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,10 +257,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `accept` | `altcp_accept_fn` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `accept` | `c.altcp_accept_fn` | — |
 
 ```c
 void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
@@ -266,10 +268,10 @@ void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_accept`](../net.lm2#L17038):**
 
 ```lm2
-net\lwip\altcp_accept(conn := input_conn; accept := input_accept)
+net\lwip\altcp_accept(input_conn input_accept)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,10 +286,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `arg` | `@` | — |
 
 ```c
 void altcp_arg ( struct altcp_pcb * conn , void * arg )
@@ -295,10 +297,10 @@ void altcp_arg ( struct altcp_pcb * conn , void * arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_arg`](../net.lm2#L17269):**
 
 ```lm2
-net\lwip\altcp_arg(conn := input_conn; arg := input_arg)
+net\lwip\altcp_arg(input_conn input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,11 +315,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `ipaddr` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `port` | `u16_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
 
 ```c
 err_t altcp_bind ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t port )
@@ -325,10 +327,10 @@ err_t altcp_bind ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t po
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_bind`](../net.lm2#L17137):**
 
 ```lm2
-net\lwip\altcp_bind(conn := input_conn; ipaddr := input_ipaddr; port := input_port)
+net\lwip\altcp_bind(input_conn input_ipaddr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,9 +345,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 err_t altcp_close ( struct altcp_pcb * conn )
@@ -353,10 +355,10 @@ err_t altcp_close ( struct altcp_pcb * conn )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_close`](../net.lm2#L15546):**
 
 ```lm2
-net\lwip\altcp_close(conn := input_conn)
+net\lwip\altcp_close(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,12 +373,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `ipaddr` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `port` | `u16_t` | Parameter of the source C declaration. |
-| `connected` | `altcp_connected_fn` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
+| `connected` | `c.altcp_connected_fn` | — |
 
 ```c
 err_t altcp_connect ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t port , altcp_connected_fn connected )
@@ -384,10 +386,10 @@ err_t altcp_connect ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_connect`](../net.lm2#L17123):**
 
 ```lm2
-net\lwip\altcp_connect(conn := input_conn; ipaddr := input_ipaddr; port := input_port; connected := input_connected)
+net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,9 +404,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 enum tcp_state altcp_dbg_get_tcp_state ( struct altcp_pcb * conn )
@@ -412,10 +414,10 @@ enum tcp_state altcp_dbg_get_tcp_state ( struct altcp_pcb * conn )
 
 **Native result:** `enum tcp_state`.
 
-**Call shape:**
+**Call shape [`altcp_dbg_get_tcp_state`](../net.lm2#L15560):**
 
 ```lm2
-net\lwip\altcp_dbg_get_tcp_state(conn := input_conn)
+net\lwip\altcp_dbg_get_tcp_state(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,10 +432,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `err` | `altcp_err_fn` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `err` | `c.altcp_err_fn` | — |
 
 ```c
 void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
@@ -441,10 +443,10 @@ void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_err`](../net.lm2#L17049):**
 
 ```lm2
-net\lwip\altcp_err(conn := input_conn; err := input_err)
+net\lwip\altcp_err(input_conn input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -459,10 +461,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `local` | `int` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `local` | `int` | — |
 
 ```c
 ip_addr_t * altcp_get_ip ( struct altcp_pcb * conn , int local )
@@ -470,10 +472,10 @@ ip_addr_t * altcp_get_ip ( struct altcp_pcb * conn , int local )
 
 **Native result:** `ip_addr_t *`.
 
-**Call shape:**
+**Call shape [`altcp_get_ip`](../net.lm2#L17228):**
 
 ```lm2
-net\lwip\altcp_get_ip(conn := input_conn; local := input_local)
+net\lwip\altcp_get_ip(input_conn input_local)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,10 +490,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `local` | `int` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `local` | `int` | — |
 
 ```c
 u16_t altcp_get_port ( struct altcp_pcb * conn , int local )
@@ -499,10 +501,10 @@ u16_t altcp_get_port ( struct altcp_pcb * conn , int local )
 
 **Native result:** `u16_t`.
 
-**Call shape:**
+**Call shape [`altcp_get_port`](../net.lm2#L17217):**
 
 ```lm2
-net\lwip\altcp_get_port(conn := input_conn; local := input_local)
+net\lwip\altcp_get_port(input_conn input_local)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -517,12 +519,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `local` | `int` | Parameter of the source C declaration. |
-| `addr` | `ip_addr_t *` | Parameter of the source C declaration. |
-| `port` | `u16_t *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `local` | `int` | — |
+| `addr` | `@c.ip_addr_t` | — |
+| `port` | `@c.u16_t` | — |
 
 ```c
 err_t altcp_get_tcp_addrinfo ( struct altcp_pcb * conn , int local , ip_addr_t * addr , u16_t * port )
@@ -530,10 +532,10 @@ err_t altcp_get_tcp_addrinfo ( struct altcp_pcb * conn , int local , ip_addr_t *
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_get_tcp_addrinfo`](../net.lm2#L17258):**
 
 ```lm2
-net\lwip\altcp_get_tcp_addrinfo(conn := input_conn; local := input_local; addr := input_addr; port := input_port)
+net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,9 +550,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void altcp_keepalive_disable ( struct altcp_pcb * conn )
@@ -558,10 +560,10 @@ void altcp_keepalive_disable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_keepalive_disable`](../net.lm2#L15610):**
 
 ```lm2
-net\lwip\altcp_keepalive_disable(conn := input_conn)
+net\lwip\altcp_keepalive_disable(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,12 +578,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `idle` | `u32_t` | Parameter of the source C declaration. |
-| `intvl` | `u32_t` | Parameter of the source C declaration. |
-| `count` | `u32_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `idle` | `c.u32_t` | — |
+| `intvl` | `c.u32_t` | — |
+| `count` | `c.u32_t` | — |
 
 ```c
 void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl , u32_t count )
@@ -589,10 +591,10 @@ void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_keepalive_enable`](../net.lm2#L17179):**
 
 ```lm2
-net\lwip\altcp_keepalive_enable(conn := input_conn; idle := input_idle; intvl := input_intvl; count := input_count)
+net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,11 +609,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `backlog` | `u8_t` | Parameter of the source C declaration. |
-| `err` | `err_t *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `backlog` | `c.u8_t` | — |
+| `err` | `@c.err_t` | — |
 
 ```c
 struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn , u8_t backlog , err_t * err )
@@ -621,10 +623,10 @@ return conn for source code compatibility to tcp callback API only
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_listen_with_backlog_and_err`](../net.lm2#L17205):**
 
 ```lm2
-net\lwip\altcp_listen_with_backlog_and_err(conn := input_conn; backlog := input_backlog; err := input_err)
+net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -637,9 +639,9 @@ Source: [altcp.h:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 u16_t altcp_mss ( struct altcp_pcb * conn )
@@ -647,10 +649,10 @@ u16_t altcp_mss ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Call shape:**
+**Call shape [`altcp_mss`](../net.lm2#L15569):**
 
 ```lm2
-net\lwip\altcp_mss(conn := input_conn)
+net\lwip\altcp_mss(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,9 +667,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void altcp_nagle_disable ( struct altcp_pcb * conn )
@@ -675,10 +677,10 @@ void altcp_nagle_disable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_nagle_disable`](../net.lm2#L15615):**
 
 ```lm2
-net\lwip\altcp_nagle_disable(conn := input_conn)
+net\lwip\altcp_nagle_disable(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -693,9 +695,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 int altcp_nagle_disabled ( struct altcp_pcb * conn )
@@ -703,10 +705,10 @@ int altcp_nagle_disabled ( struct altcp_pcb * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`altcp_nagle_disabled`](../net.lm2#L15588):**
 
 ```lm2
-net\lwip\altcp_nagle_disabled(conn := input_conn)
+net\lwip\altcp_nagle_disabled(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -721,9 +723,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void altcp_nagle_enable ( struct altcp_pcb * conn )
@@ -731,10 +733,10 @@ void altcp_nagle_enable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_nagle_enable`](../net.lm2#L15620):**
 
 ```lm2
-net\lwip\altcp_nagle_enable(conn := input_conn)
+net\lwip\altcp_nagle_enable(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,9 +751,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `altcp_allocator_t *` | Parameter of the source C declaration. |
+| `allocator` | `@c.altcp_allocator_t` | — |
 
 ```c
 struct altcp_pcb * altcp_new ( altcp_allocator_t * allocator )
@@ -759,10 +761,10 @@ struct altcp_pcb * altcp_new ( altcp_allocator_t * allocator )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_new`](../net.lm2#L20935):**
 
 ```lm2
-net\lwip\altcp_new(allocator := input_allocator)
+net\lwip\altcp_new(input_allocator)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,9 +779,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `altcp_allocator_t *` | Parameter of the source C declaration. |
+| `allocator` | `@c.altcp_allocator_t` | — |
 
 ```c
 struct altcp_pcb * altcp_new_ip6 ( altcp_allocator_t * allocator )
@@ -787,10 +789,10 @@ struct altcp_pcb * altcp_new_ip6 ( altcp_allocator_t * allocator )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_new_ip6`](../net.lm2#L20940):**
 
 ```lm2
-net\lwip\altcp_new_ip6(allocator := input_allocator)
+net\lwip\altcp_new_ip6(input_allocator)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -805,10 +807,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `altcp_allocator_t *` | allocator function and argument |
-| `ip_type` | `u8_t` | IP version of the pcb (`lwip_ip_addr_type`) |
+| `allocator` | `@c.altcp_allocator_t` | allocator function and argument |
+| `ip_type` | `c.u8_t` | IP version of the pcb (`lwip_ip_addr_type`) |
 
 ```c
 struct altcp_pcb * altcp_new_ip_type ( altcp_allocator_t * allocator , u8_t ip_type )
@@ -816,10 +818,10 @@ struct altcp_pcb * altcp_new_ip_type ( altcp_allocator_t * allocator , u8_t ip_t
 
 **Result:** a new altcp_pcb or NULL on error
 
-**Call shape:**
+**Call shape [`altcp_new_ip_type`](../net.lm2#L20461):**
 
 ```lm2
-net\lwip\altcp_new_ip_type(allocator := input_allocator; ip_type := input_ip_type)
+net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -832,9 +834,9 @@ Source: [altcp.c:179](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 err_t altcp_output ( struct altcp_pcb * conn )
@@ -842,10 +844,10 @@ err_t altcp_output ( struct altcp_pcb * conn )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_output`](../net.lm2#L15551):**
 
 ```lm2
-net\lwip\altcp_output(conn := input_conn)
+net\lwip\altcp_output(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -860,11 +862,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `poll` | `altcp_poll_fn` | Parameter of the source C declaration. |
-| `interval` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `poll` | `c.altcp_poll_fn` | — |
+| `interval` | `c.u8_t` | — |
 
 ```c
 void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
@@ -872,10 +874,10 @@ void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_poll`](../net.lm2#L17062):**
 
 ```lm2
-net\lwip\altcp_poll(conn := input_conn; poll := input_poll; interval := input_interval)
+net\lwip\altcp_poll(input_conn input_poll input_interval)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,10 +892,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `recv` | `altcp_recv_fn` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `recv` | `c.altcp_recv_fn` | — |
 
 ```c
 void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
@@ -901,10 +903,10 @@ void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_recv`](../net.lm2#L17073):**
 
 ```lm2
-net\lwip\altcp_recv(conn := input_conn; recv := input_recv)
+net\lwip\altcp_recv(input_conn input_recv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,10 +921,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `len` | `u16_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `len` | `c.u16_t` | — |
 
 ```c
 void altcp_recved ( struct altcp_pcb * conn , u16_t len )
@@ -930,10 +932,10 @@ void altcp_recved ( struct altcp_pcb * conn , u16_t len )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_recved`](../net.lm2#L17164):**
 
 ```lm2
-net\lwip\altcp_recved(conn := input_conn; len := input_len)
+net\lwip\altcp_recved(input_conn input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -948,10 +950,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `sent` | `altcp_sent_fn` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `sent` | `c.altcp_sent_fn` | — |
 
 ```c
 void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
@@ -959,10 +961,10 @@ void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_sent`](../net.lm2#L17084):**
 
 ```lm2
-net\lwip\altcp_sent(conn := input_conn; sent := input_sent)
+net\lwip\altcp_sent(input_conn input_sent)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -977,10 +979,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `prio` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `prio` | `c.u8_t` | — |
 
 ```c
 void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
@@ -988,10 +990,10 @@ void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_setprio`](../net.lm2#L17190):**
 
 ```lm2
-net\lwip\altcp_setprio(conn := input_conn; prio := input_prio)
+net\lwip\altcp_setprio(input_conn input_prio)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1006,11 +1008,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `shut_rx` | `int` | Parameter of the source C declaration. |
-| `shut_tx` | `int` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `shut_rx` | `int` | — |
+| `shut_tx` | `int` | — |
 
 ```c
 err_t altcp_shutdown ( struct altcp_pcb * conn , int shut_rx , int shut_tx )
@@ -1018,10 +1020,10 @@ err_t altcp_shutdown ( struct altcp_pcb * conn , int shut_rx , int shut_tx )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_shutdown`](../net.lm2#L17242):**
 
 ```lm2
-net\lwip\altcp_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,9 +1038,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 u16_t altcp_sndbuf ( struct altcp_pcb * conn )
@@ -1046,10 +1048,10 @@ u16_t altcp_sndbuf ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Call shape:**
+**Call shape [`altcp_sndbuf`](../net.lm2#L15574):**
 
 ```lm2
-net\lwip\altcp_sndbuf(conn := input_conn)
+net\lwip\altcp_sndbuf(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1064,9 +1066,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 u16_t altcp_sndqueuelen ( struct altcp_pcb * conn )
@@ -1074,10 +1076,10 @@ u16_t altcp_sndqueuelen ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Call shape:**
+**Call shape [`altcp_sndqueuelen`](../net.lm2#L15579):**
 
 ```lm2
-net\lwip\altcp_sndqueuelen(conn := input_conn)
+net\lwip\altcp_sndqueuelen(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1092,10 +1094,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `void *` | Parameter of the source C declaration. |
-| `ip_type` | `u8_t` | Parameter of the source C declaration. |
+| `arg` | `@` | — |
+| `ip_type` | `c.u8_t` | — |
 
 ```c
 struct altcp_pcb * altcp_tcp_alloc ( void * arg , u8_t ip_type )
@@ -1107,10 +1109,10 @@ arg pointer is not used for TCP.
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_tcp_alloc`](../net.lm2#L20441):**
 
 ```lm2
-net\lwip\altcp_tcp_alloc(arg := input_arg; ip_type := input_ip_type)
+net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,9 +1125,9 @@ Source: [altcp_tcp.c:213](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip_type` | `u8_t` | Parameter of the source C declaration. |
+| `ip_type` | `c.u8_t` | — |
 
 ```c
 struct altcp_pcb * altcp_tcp_new_ip_type ( u8_t ip_type )
@@ -1133,10 +1135,10 @@ struct altcp_pcb * altcp_tcp_new_ip_type ( u8_t ip_type )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_tcp_new_ip_type`](../net.lm2#L16315):**
 
 ```lm2
-net\lwip\altcp_tcp_new_ip_type(ip_type := input_ip_type)
+net\lwip\altcp_tcp_new_ip_type(input_ip_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1151,9 +1153,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tpcb` | `struct tcp_pcb *` | Parameter of the source C declaration. |
+| `tpcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
 
 ```c
 struct altcp_pcb * altcp_tcp_wrap ( struct tcp_pcb * tpcb )
@@ -1161,10 +1163,10 @@ struct altcp_pcb * altcp_tcp_wrap ( struct tcp_pcb * tpcb )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_tcp_wrap`](../net.lm2#L16109):**
 
 ```lm2
-net\lwip\altcp_tcp_wrap(tpcb := input_tpcb)
+net\lwip\altcp_tcp_wrap(input_tpcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,10 +1181,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `void *` | Parameter of the source C declaration. |
-| `ip_type` | `u8_t` | Parameter of the source C declaration. |
+| `arg` | `@` | — |
+| `ip_type` | `c.u8_t` | — |
 
 ```c
 struct altcp_pcb * altcp_tls_alloc ( void * arg , u8_t ip_type )
@@ -1195,10 +1197,10 @@ TLS over TCP
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_tls_alloc`](../net.lm2#L20448):**
 
 ```lm2
-net\lwip\altcp_tls_alloc(arg := input_arg; ip_type := input_ip_type)
+net\lwip\altcp_tls_alloc(input_arg input_ip_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1211,15 +1213,15 @@ Source: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `struct altcp_tls_config *` | Parameter of the source C declaration. |
-| `privkey` | `const u8_t *` | Parameter of the source C declaration. |
-| `privkey_len` | `size_t` | Parameter of the source C declaration. |
-| `privkey_pass` | `const u8_t *` | Parameter of the source C declaration. |
-| `privkey_pass_len` | `size_t` | Parameter of the source C declaration. |
-| `cert` | `const u8_t *` | Parameter of the source C declaration. |
-| `cert_len` | `size_t` | Parameter of the source C declaration. |
+| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_len` | `size_t` | — |
+| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass_len` | `size_t` | — |
+| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert_len` | `size_t` | — |
 
 ```c
 err_t altcp_tls_config_server_add_privkey_cert ( struct altcp_tls_config * config , const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
@@ -1227,10 +1229,10 @@ err_t altcp_tls_config_server_add_privkey_cert ( struct altcp_tls_config * confi
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_tls_config_server_add_privkey_cert`](../net.lm2#L17315):**
 
 ```lm2
-net\lwip\altcp_tls_config_server_add_privkey_cert(config := input_config; privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1245,10 +1247,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conf` | `struct altcp_tls_config *` | Parameter of the source C declaration. |
-| `protos` | `const char * *` | Parameter of the source C declaration. |
+| `conf` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `protos` | `c.lmx_control_extra_lwip_readonly_char_1ab4ebc1a5` | — |
 
 ```c
 int altcp_tls_configure_alpn_protocols ( struct altcp_tls_config * conf , const char * * protos )
@@ -1256,10 +1258,10 @@ int altcp_tls_configure_alpn_protocols ( struct altcp_tls_config * conf , const 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`altcp_tls_configure_alpn_protocols`](../net.lm2#L17293):**
 
 ```lm2
-net\lwip\altcp_tls_configure_alpn_protocols(conf := input_conf; protos := input_protos)
+net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,9 +1276,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 void * altcp_tls_context ( struct altcp_pcb * conn )
@@ -1284,10 +1286,10 @@ void * altcp_tls_context ( struct altcp_pcb * conn )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`altcp_tls_context`](../net.lm2#L15597):**
 
 ```lm2
-net\lwip\altcp_tls_context(conn := input_conn)
+net\lwip\altcp_tls_context(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,10 +1304,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cert` | `const u8_t *` | Parameter of the source C declaration. |
-| `cert_len` | `size_t` | Parameter of the source C declaration. |
+| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert_len` | `size_t` | — |
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_client ( const u8_t * cert , size_t cert_len )
@@ -1313,10 +1315,10 @@ struct altcp_tls_config * altcp_tls_create_config_client ( const u8_t * cert , s
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Call shape:**
+**Call shape [`altcp_tls_create_config_client`](../net.lm2#L16951):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_client(cert := input_cert; cert_len := input_cert_len)
+net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1331,16 +1333,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ca` | `const u8_t *` | Parameter of the source C declaration. |
-| `ca_len` | `size_t` | Parameter of the source C declaration. |
-| `privkey` | `const u8_t *` | Parameter of the source C declaration. |
-| `privkey_len` | `size_t` | Parameter of the source C declaration. |
-| `privkey_pass` | `const u8_t *` | Parameter of the source C declaration. |
-| `privkey_pass_len` | `size_t` | Parameter of the source C declaration. |
-| `cert` | `const u8_t *` | Parameter of the source C declaration. |
-| `cert_len` | `size_t` | Parameter of the source C declaration. |
+| `ca` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `ca_len` | `size_t` | — |
+| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_len` | `size_t` | — |
+| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass_len` | `size_t` | — |
+| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert_len` | `size_t` | — |
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_client_2wayauth ( const u8_t * ca , size_t ca_len , const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
@@ -1348,10 +1350,10 @@ struct altcp_tls_config * altcp_tls_create_config_client_2wayauth ( const u8_t *
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Call shape:**
+**Call shape [`altcp_tls_create_config_client_2wayauth`](../net.lm2#L16975):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_client_2wayauth(ca := input_ca; ca_len := input_ca_len; privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,9 +1368,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cert_count` | `u8_t` | Parameter of the source C declaration. |
+| `cert_count` | `c.u8_t` | — |
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_server ( u8_t cert_count )
@@ -1376,10 +1378,10 @@ struct altcp_tls_config * altcp_tls_create_config_server ( u8_t cert_count )
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Call shape:**
+**Call shape [`altcp_tls_create_config_server`](../net.lm2#L16286):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_server(cert_count := input_cert_count)
+net\lwip\altcp_tls_create_config_server(input_cert_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1394,14 +1396,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `privkey` | `const u8_t *` | Parameter of the source C declaration. |
-| `privkey_len` | `size_t` | Parameter of the source C declaration. |
-| `privkey_pass` | `const u8_t *` | Parameter of the source C declaration. |
-| `privkey_pass_len` | `size_t` | Parameter of the source C declaration. |
-| `cert` | `const u8_t *` | Parameter of the source C declaration. |
-| `cert_len` | `size_t` | Parameter of the source C declaration. |
+| `privkey` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_len` | `size_t` | — |
+| `privkey_pass` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `privkey_pass_len` | `size_t` | — |
+| `cert` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | — |
+| `cert_len` | `size_t` | — |
 
 ```c
 struct altcp_tls_config * altcp_tls_create_config_server_privkey_cert ( const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
@@ -1411,10 +1413,10 @@ altcp_tls_config_server_add_privkey_cert)
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Call shape:**
+**Call shape [`altcp_tls_create_config_server_privkey_cert`](../net.lm2#L16996):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_server_privkey_cert(privkey := input_privkey; privkey_len := input_privkey_len; privkey_pass := input_privkey_pass; privkey_pass_len := input_privkey_pass_len; cert := input_cert; cert_len := input_cert_len)
+net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1427,9 +1429,9 @@ Source: [altcp_tls.h:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conf` | `struct altcp_tls_config *` | Parameter of the source C declaration. |
+| `conf` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
 
 ```c
 void altcp_tls_free_config ( struct altcp_tls_config * conf )
@@ -1437,10 +1439,10 @@ void altcp_tls_free_config ( struct altcp_tls_config * conf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_tls_free_config`](../net.lm2#L15629):**
 
 ```lm2
-net\lwip\altcp_tls_free_config(conf := input_conf)
+net\lwip\altcp_tls_free_config(input_conf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,7 +1465,7 @@ void altcp_tls_free_entropy ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_tls_free_entropy`](../net.lm2#L20721):**
 
 ```lm2
 net\lwip\altcp_tls_free_entropy()
@@ -1481,9 +1483,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `struct altcp_tls_session *` | Parameter of the source C declaration. |
+| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
 
 ```c
 void altcp_tls_free_session ( struct altcp_tls_session * dest )
@@ -1491,10 +1493,10 @@ void altcp_tls_free_session ( struct altcp_tls_session * dest )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_tls_free_session`](../net.lm2#L15638):**
 
 ```lm2
-net\lwip\altcp_tls_free_session(dest := input_dest)
+net\lwip\altcp_tls_free_session(input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1509,10 +1511,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `dest` | `struct altcp_tls_session *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
 
 ```c
 err_t altcp_tls_get_session ( struct altcp_pcb * conn , struct altcp_tls_session * dest )
@@ -1520,10 +1522,10 @@ err_t altcp_tls_get_session ( struct altcp_pcb * conn , struct altcp_tls_session
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_tls_get_session`](../net.lm2#L17096):**
 
 ```lm2
-net\lwip\altcp_tls_get_session(conn := input_conn; dest := input_dest)
+net\lwip\altcp_tls_get_session(input_conn input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,9 +1540,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `struct altcp_tls_session *` | Parameter of the source C declaration. |
+| `dest` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
 
 ```c
 void altcp_tls_init_session ( struct altcp_tls_session * dest )
@@ -1548,10 +1550,10 @@ void altcp_tls_init_session ( struct altcp_tls_session * dest )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`altcp_tls_init_session`](../net.lm2#L15643):**
 
 ```lm2
-net\lwip\altcp_tls_init_session(dest := input_dest)
+net\lwip\altcp_tls_init_session(input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1566,10 +1568,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `struct altcp_tls_config *` | Parameter of the source C declaration. |
-| `ip_type` | `u8_t` | Parameter of the source C declaration. |
+| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `ip_type` | `c.u8_t` | — |
 
 ```c
 struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_type )
@@ -1579,10 +1581,10 @@ This standard allocator function creates an altcp pcb for TLS over TCP
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_tls_new`](../net.lm2#L17328):**
 
 ```lm2
-net\lwip\altcp_tls_new(config := input_config; ip_type := input_ip_type)
+net\lwip\altcp_tls_new(input_config input_ip_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1595,10 +1597,10 @@ Source: [altcp_alloc.c:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `from` | `struct altcp_tls_session *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `from` | `c.lmx_control_extra_lwip_struct_altcp_tls_session_62f9c12de9` | — |
 
 ```c
 err_t altcp_tls_set_session ( struct altcp_pcb * conn , struct altcp_tls_session * from )
@@ -1606,10 +1608,10 @@ err_t altcp_tls_set_session ( struct altcp_pcb * conn , struct altcp_tls_session
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_tls_set_session`](../net.lm2#L17107):**
 
 ```lm2
-net\lwip\altcp_tls_set_session(conn := input_conn; from := input_from)
+net\lwip\altcp_tls_set_session(input_conn input_from)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1624,10 +1626,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `struct altcp_tls_config *` | Parameter of the source C declaration. |
-| `inner_pcb` | `struct altcp_pcb *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_control_extra_lwip_struct_altcp_tls_config_ac87abd3d4` | — |
+| `inner_pcb` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
 
 ```c
 struct altcp_pcb * altcp_tls_wrap ( struct altcp_tls_config * config , struct altcp_pcb * inner_pcb )
@@ -1635,10 +1637,10 @@ struct altcp_pcb * altcp_tls_wrap ( struct altcp_tls_config * config , struct al
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape:**
+**Call shape [`altcp_tls_wrap`](../net.lm2#L17281):**
 
 ```lm2
-net\lwip\altcp_tls_wrap(config := input_config; inner_pcb := input_inner_pcb)
+net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1653,12 +1655,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct altcp_pcb *` | Parameter of the source C declaration. |
-| `dataptr` | `const void *` | Parameter of the source C declaration. |
-| `len` | `u16_t` | Parameter of the source C declaration. |
-| `apiflags` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_altcp_pcb_99b950b79c` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `len` | `c.u16_t` | — |
+| `apiflags` | `c.u8_t` | — |
 
 ```c
 err_t altcp_write ( struct altcp_pcb * conn , const void * dataptr , u16_t len , u8_t apiflags )
@@ -1666,10 +1668,10 @@ err_t altcp_write ( struct altcp_pcb * conn , const void * dataptr , u16_t len ,
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`altcp_write`](../net.lm2#L17153):**
 
 ```lm2
-net\lwip\altcp_write(conn := input_conn; dataptr := input_dataptr; len := input_len; apiflags := input_apiflags)
+net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1684,10 +1686,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `addr` | `const ip4_addr_t *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
@@ -1697,10 +1699,10 @@ for lwIP internal use by ip4.c
 
 **Native result:** `u8_t`.
 
-**Call shape:**
+**Call shape [`autoip_accept_packet`](../net.lm2#L17943):**
 
 ```lm2
-net\lwip\autoip_accept_packet(netif := input_netif; addr := input_addr)
+net\lwip\autoip_accept_packet(input_netif input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1713,9 +1715,9 @@ Source: [autoip.h:79](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void autoip_network_changed_link_down ( struct netif * netif )
@@ -1729,10 +1731,10 @@ the autoip module to start again. DHCP will initiate autoip when needed.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`autoip_network_changed_link_down`](../net.lm2#L15803):**
 
 ```lm2
-net\lwip\autoip_network_changed_link_down(netif := input_netif)
+net\lwip\autoip_network_changed_link_down(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1745,9 +1747,9 @@ Source: [autoip.c:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void autoip_network_changed_link_up ( struct netif * netif )
@@ -1760,10 +1762,10 @@ with DHCP, start probing for previous address.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`autoip_network_changed_link_up`](../net.lm2#L15809):**
 
 ```lm2
-net\lwip\autoip_network_changed_link_up(netif := input_netif)
+net\lwip\autoip_network_changed_link_up(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1776,9 +1778,9 @@ Source: [autoip.c:295](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif for which to set the struct autoip |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif for which to set the struct autoip |
 
 ```c
 void autoip_remove_struct ( struct netif * netif )
@@ -1786,10 +1788,10 @@ void autoip_remove_struct ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`autoip_remove_struct`](../net.lm2#L15814):**
 
 ```lm2
-net\lwip\autoip_remove_struct(netif := input_netif)
+net\lwip\autoip_remove_struct(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,10 +1804,10 @@ Source: [autoip.c:112](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif for which to set the struct autoip |
-| `autoip` | `struct autoip *` | (uninitialised) autoip struct allocated by the application |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif for which to set the struct autoip |
+| `autoip` | `c.lmx_control_extra_lwip_struct_autoip_ea37578df2` | (uninitialised) autoip struct allocated by the application |
 
 ```c
 void autoip_set_struct ( struct netif * netif , struct autoip * autoip )
@@ -1813,10 +1815,10 @@ void autoip_set_struct ( struct netif * netif , struct autoip * autoip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`autoip_set_struct`](../net.lm2#L17894):**
 
 ```lm2
-net\lwip\autoip_set_struct(netif := input_netif; autoip := input_autoip)
+net\lwip\autoip_set_struct(input_netif input_autoip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,9 +1831,9 @@ Source: [autoip.c:89](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which start the AutoIP client |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which start the AutoIP client |
 
 ```c
 err_t autoip_start ( struct netif * netif )
@@ -1839,10 +1841,10 @@ err_t autoip_start ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`autoip_start`](../net.lm2#L15729):**
 
 ```lm2
-net\lwip\autoip_start(netif := input_netif)
+net\lwip\autoip_start(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1855,9 +1857,9 @@ Source: [autoip.c:237](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which stop the AutoIP client |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which stop the AutoIP client |
 
 ```c
 err_t autoip_stop ( struct netif * netif )
@@ -1865,10 +1867,10 @@ err_t autoip_stop ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`autoip_stop`](../net.lm2#L15734):**
 
 ```lm2
-net\lwip\autoip_stop(netif := input_netif)
+net\lwip\autoip_stop(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1881,9 +1883,9 @@ Source: [autoip.c:334](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif to check |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif to check |
 
 ```c
 u8_t autoip_supplied_address ( struct netif * netif )
@@ -1894,10 +1896,10 @@ check if AutoIP supplied netif->ip_addr
 **Result:** 1 if AutoIP supplied netif->ip_addr (state BOUND),
 0 otherwise
 
-**Call shape:**
+**Call shape [`autoip_supplied_address`](../net.lm2#L15789):**
 
 ```lm2
-net\lwip\autoip_supplied_address(netif := input_netif)
+net\lwip\autoip_supplied_address(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1910,9 +1912,9 @@ Source: [autoip.c:356](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif from which to remove the struct dhcp |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif from which to remove the struct dhcp |
 
 ```c
 void dhcp6_cleanup ( struct netif * netif )
@@ -1922,10 +1924,10 @@ Remove a struct dhcp6 previously set to the netif using dhcp6_set_struct()
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp6_cleanup`](../net.lm2#L15820):**
 
 ```lm2
-net\lwip\dhcp6_cleanup(netif := input_netif)
+net\lwip\dhcp6_cleanup(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1938,9 +1940,9 @@ Source: [dhcp6.c:197](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void dhcp6_disable ( struct netif * netif )
@@ -1948,10 +1950,10 @@ void dhcp6_disable ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp6_disable`](../net.lm2#L15825):**
 
 ```lm2
-net\lwip\dhcp6_disable(netif := input_netif)
+net\lwip\dhcp6_disable(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1966,9 +1968,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t dhcp6_enable_stateful ( struct netif * netif )
@@ -1976,10 +1978,10 @@ err_t dhcp6_enable_stateful ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`dhcp6_enable_stateful`](../net.lm2#L15739):**
 
 ```lm2
-net\lwip\dhcp6_enable_stateful(netif := input_netif)
+net\lwip\dhcp6_enable_stateful(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1992,9 +1994,9 @@ Source: [dhcp6.c:287](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t dhcp6_enable_stateless ( struct netif * netif )
@@ -2002,10 +2004,10 @@ err_t dhcp6_enable_stateless ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`dhcp6_enable_stateless`](../net.lm2#L15744):**
 
 ```lm2
-net\lwip\dhcp6_enable_stateless(netif := input_netif)
+net\lwip\dhcp6_enable_stateless(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,11 +2022,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `managed_addr_config` | `u8_t` | Parameter of the source C declaration. |
-| `other_config` | `u8_t` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `managed_addr_config` | `c.u8_t` | — |
+| `other_config` | `c.u8_t` | — |
 
 ```c
 void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8_t other_config )
@@ -2034,10 +2036,10 @@ This function is called from nd6 module when an RA message is received It trigge
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp6_nd6_ra_trigger`](../net.lm2#L18224):**
 
 ```lm2
-net\lwip\dhcp6_nd6_ra_trigger(netif := input_netif; managed_addr_config := input_managed_addr_config; other_config := input_other_config)
+net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2050,10 +2052,10 @@ Source: [dhcp6.c:582](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num_ntp_servers` | `u8_t` | Parameter of the source C declaration. |
-| `ntp_server_addrs` | `const ip_addr_t *` | Parameter of the source C declaration. |
+| `num_ntp_servers` | `c.u8_t` | — |
+| `ntp_server_addrs` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp_server_addrs )
@@ -2063,10 +2065,10 @@ This function must exist, in other to add offered NTP servers to the NTP (or SNT
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp6_set_ntp_servers`](../net.lm2#L19997):**
 
 ```lm2
-net\lwip\dhcp6_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_server_addrs := input_ntp_server_addrs)
+net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2079,10 +2081,10 @@ Source: [dhcp6.h:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif for which to set the struct dhcp |
-| `dhcp6` | `struct dhcp6 *` | (uninitialised) dhcp6 struct allocated by the application |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif for which to set the struct dhcp |
+| `dhcp6` | `c.lmx_control_extra_lwip_struct_dhcp6_ba7af96b53` | (uninitialised) dhcp6 struct allocated by the application |
 
 ```c
 void dhcp6_set_struct ( struct netif * netif , struct dhcp6 * dhcp6 )
@@ -2090,10 +2092,10 @@ void dhcp6_set_struct ( struct netif * netif , struct dhcp6 * dhcp6 )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp6_set_struct`](../net.lm2#L18035):**
 
 ```lm2
-net\lwip\dhcp6_set_struct(netif := input_netif; dhcp6 := input_dhcp6)
+net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2119,7 +2121,7 @@ This timer checks whether an outstanding DHCPv6 request is timed out.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp6_tmr`](../net.lm2#L20727):**
 
 ```lm2
 net\lwip\dhcp6_tmr()
@@ -2135,9 +2137,9 @@ Source: [dhcp6.c:791](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif from which to remove the struct dhcp |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif from which to remove the struct dhcp |
 
 ```c
 void dhcp_cleanup ( struct netif * netif )
@@ -2147,10 +2149,10 @@ Remove a struct dhcp previously set to the netif using dhcp_set_struct()
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_cleanup`](../net.lm2#L15831):**
 
 ```lm2
-net\lwip\dhcp_cleanup(netif := input_netif)
+net\lwip\dhcp_cleanup(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2176,7 +2178,7 @@ Must be called once a minute (see `DHCP_COARSE_TIMER_SECS`).
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_coarse_tmr`](../net.lm2#L20733):**
 
 ```lm2
 net\lwip\dhcp_coarse_tmr()
@@ -2208,7 +2210,7 @@ This timer checks whether an outstanding DHCP request is timed out.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_fine_tmr`](../net.lm2#L20739):**
 
 ```lm2
 net\lwip\dhcp_fine_tmr()
@@ -2224,9 +2226,9 @@ Source: [dhcp.c:540](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | The lwIP network interface |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | The lwIP network interface |
 
 ```c
 void dhcp_inform ( struct netif * netif )
@@ -2234,10 +2236,10 @@ void dhcp_inform ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_inform`](../net.lm2#L15836):**
 
 ```lm2
-net\lwip\dhcp_inform(netif := input_netif)
+net\lwip\dhcp_inform(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2250,9 +2252,9 @@ Source: [dhcp.c:884](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void dhcp_network_changed_link_up ( struct netif * netif )
@@ -2265,10 +2267,10 @@ address is still valid.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_network_changed_link_up`](../net.lm2#L15842):**
 
 ```lm2
-net\lwip\dhcp_network_changed_link_up(netif := input_netif)
+net\lwip\dhcp_network_changed_link_up(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2281,9 +2283,9 @@ Source: [dhcp.c:933](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t dhcp_release ( struct netif * netif )
@@ -2291,10 +2293,10 @@ err_t dhcp_release ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`dhcp_release`](../net.lm2#L15749):**
 
 ```lm2
-net\lwip\dhcp_release(netif := input_netif)
+net\lwip\dhcp_release(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2309,9 +2311,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface |
 
 ```c
 void dhcp_release_and_stop ( struct netif * netif )
@@ -2319,10 +2321,10 @@ void dhcp_release_and_stop ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_release_and_stop`](../net.lm2#L15847):**
 
 ```lm2
-net\lwip\dhcp_release_and_stop(netif := input_netif)
+net\lwip\dhcp_release_and_stop(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2335,9 +2337,9 @@ Source: [dhcp.c:1319](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface which must renew its lease |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface which must renew its lease |
 
 ```c
 err_t dhcp_renew ( struct netif * netif )
@@ -2345,10 +2347,10 @@ err_t dhcp_renew ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`dhcp_renew`](../net.lm2#L15754):**
 
 ```lm2
-net\lwip\dhcp_renew(netif := input_netif)
+net\lwip\dhcp_renew(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2361,10 +2363,10 @@ Source: [dhcp.c:1151](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num_ntp_servers` | `u8_t` | Parameter of the source C declaration. |
-| `ntp_server_addrs` | `const ip4_addr_t *` | Parameter of the source C declaration. |
+| `num_ntp_servers` | `c.u8_t` | — |
+| `ntp_server_addrs` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp_server_addrs )
@@ -2374,10 +2376,10 @@ This function must exist, in other to add offered NTP servers to the NTP (or SNT
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_set_ntp_servers`](../net.lm2#L19984):**
 
 ```lm2
-net\lwip\dhcp_set_ntp_servers(num_ntp_servers := input_num_ntp_servers; ntp_server_addrs := input_ntp_server_addrs)
+net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,10 +2392,10 @@ Source: [dhcp.h:141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif for which to set the struct dhcp |
-| `dhcp` | `struct dhcp *` | (uninitialised) dhcp struct allocated by the application |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif for which to set the struct dhcp |
+| `dhcp` | `c.lmx_control_extra_lwip_struct_dhcp_c56bddcd0f` | (uninitialised) dhcp struct allocated by the application |
 
 ```c
 void dhcp_set_struct ( struct netif * netif , struct dhcp * dhcp )
@@ -2401,10 +2403,10 @@ void dhcp_set_struct ( struct netif * netif , struct dhcp * dhcp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_set_struct`](../net.lm2#L17858):**
 
 ```lm2
-net\lwip\dhcp_set_struct(netif := input_netif; dhcp := input_dhcp)
+net\lwip\dhcp_set_struct(input_netif input_dhcp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2417,9 +2419,9 @@ Source: [dhcp.c:748](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | The lwIP network interface |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | The lwIP network interface |
 
 ```c
 err_t dhcp_start ( struct netif * netif )
@@ -2429,10 +2431,10 @@ err_t dhcp_start ( struct netif * netif )
 - ERR_OK - No error
 - ERR_MEM - Out of memory
 
-**Call shape:**
+**Call shape [`dhcp_start`](../net.lm2#L15760):**
 
 ```lm2
-net\lwip\dhcp_start(netif := input_netif)
+net\lwip\dhcp_start(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2445,9 +2447,9 @@ Source: [dhcp.c:793](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface |
 
 ```c
 void dhcp_stop ( struct netif * netif )
@@ -2455,17 +2457,15 @@ void dhcp_stop ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dhcp_stop`](../net.lm2#L15852):**
 
 ```lm2
-net\lwip\dhcp_stop(netif := input_netif)
+net\lwip\dhcp_stop(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L129)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L129) · [dhcp.c:1413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/dhcp.c#L1413) · [dhcp.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/dhcp.c#L1319)
 
 
 <a id="method-capi_93dbb5f406e9aa92"></a>
@@ -2473,9 +2473,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `const struct netif *` | the netif to check |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | the netif to check |
 
 ```c
 u8_t dhcp_supplied_address ( const struct netif * netif )
@@ -2486,10 +2486,10 @@ check if DHCP supplied netif->ip_addr
 **Result:** 1 if DHCP supplied netif->ip_addr (states BOUND or RENEWING),
 0 otherwise
 
-**Call shape:**
+**Call shape [`dhcp_supplied_address`](../net.lm2#L15505):**
 
 ```lm2
-net\lwip\dhcp_supplied_address(netif := input_netif)
+net\lwip\dhcp_supplied_address(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2502,12 +2502,12 @@ Source: [dhcp.c:1993](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hostname` | `const char *` | the hostname that is to be queried |
-| `addr` | `ip_addr_t *` | pointer to a ip_addr_t where to store the address if it is already cached in the dns_table (only valid if ERR_OK is returned!) |
-| `found` | `dns_found_callback` | a callback function to be called on success, failure or timeout (only if ERR_INPROGRESS is returned!) |
-| `callback_arg` | `void *` | argument to pass to the callback function |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | the hostname that is to be queried |
+| `addr` | `@c.ip_addr_t` | pointer to a ip_addr_t where to store the address if it is already cached in the dns_table (only valid if ERR_OK is returned!) |
+| `found` | `c.dns_found_callback` | a callback function to be called on success, failure or timeout (only if ERR_INPROGRESS is returned!) |
+| `callback_arg` | `@` | argument to pass to the callback function |
 
 ```c
 err_t dns_gethostbyname ( const char * hostname , ip_addr_t * addr , dns_found_callback found , void * callback_arg )
@@ -2515,10 +2515,10 @@ err_t dns_gethostbyname ( const char * hostname , ip_addr_t * addr , dns_found_c
 
 **Result:** a err_t return code.
 
-**Call shape:**
+**Call shape [`dns_gethostbyname`](../net.lm2#L16620):**
 
 ```lm2
-net\lwip\dns_gethostbyname(hostname := input_hostname; addr := input_addr; found := input_found; callback_arg := input_callback_arg)
+net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2531,13 +2531,13 @@ Source: [dns.c:1528](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hostname` | `const char *` | the hostname that is to be queried |
-| `addr` | `ip_addr_t *` | pointer to a ip_addr_t where to store the address if it is already cached in the dns_table (only valid if ERR_OK is returned!) |
-| `found` | `dns_found_callback` | a callback function to be called on success, failure or timeout (only if ERR_INPROGRESS is returned!) |
-| `callback_arg` | `void *` | argument to pass to the callback function |
-| `dns_addrtype` | `u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: try to resolve IPv4 first, try IPv6 if IPv4 fails only - LWIP_DNS_ADDRTYPE_IPV6_IPV4: try to resolve IPv6 first, try IPv4 if IPv6 fails only - LWIP_DNS_ADDRTYPE_IPV4: try to resolve IPv4 only - LWIP_DNS_ADDRTYPE_IPV6: try to resolve IPv6 only |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | the hostname that is to be queried |
+| `addr` | `@c.ip_addr_t` | pointer to a ip_addr_t where to store the address if it is already cached in the dns_table (only valid if ERR_OK is returned!) |
+| `found` | `c.dns_found_callback` | a callback function to be called on success, failure or timeout (only if ERR_INPROGRESS is returned!) |
+| `callback_arg` | `@` | argument to pass to the callback function |
+| `dns_addrtype` | `c.u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: try to resolve IPv4 first, try IPv6 if IPv4 fails only - LWIP_DNS_ADDRTYPE_IPV6_IPV4: try to resolve IPv6 first, try IPv4 if IPv6 fails only - LWIP_DNS_ADDRTYPE_IPV4: try to resolve IPv4 only - LWIP_DNS_ADDRTYPE_IPV6: try to resolve IPv6 only |
 
 ```c
 err_t dns_gethostbyname_addrtype ( const char * hostname , ip_addr_t * addr , dns_found_callback found , void * callback_arg , u8_t dns_addrtype )
@@ -2545,10 +2545,10 @@ err_t dns_gethostbyname_addrtype ( const char * hostname , ip_addr_t * addr , dn
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`dns_gethostbyname_addrtype`](../net.lm2#L16642):**
 
 ```lm2
-net\lwip\dns_gethostbyname_addrtype(hostname := input_hostname; addr := input_addr; found := input_found; callback_arg := input_callback_arg; dns_addrtype := input_dns_addrtype)
+net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2561,9 +2561,9 @@ Source: [dns.c:1555](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `numdns` | `u8_t` | the index of the DNS server |
+| `numdns` | `c.u8_t` | the index of the DNS server |
 
 ```c
 const ip_addr_t * dns_getserver ( u8_t numdns )
@@ -2572,10 +2572,10 @@ const ip_addr_t * dns_getserver ( u8_t numdns )
 **Result:** IP address of the indexed DNS server or "ip_addr_any" if the DNS
 server has not been configured.
 
-**Call shape:**
+**Call shape [`dns_getserver`](../net.lm2#L16325):**
 
 ```lm2
-net\lwip\dns_getserver(numdns := input_numdns)
+net\lwip\dns_getserver(input_numdns)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2598,7 +2598,7 @@ Initialize the resolver: set up the UDP pcb and configure the default server (if
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dns_init`](../net.lm2#L20745):**
 
 ```lm2
 net\lwip\dns_init()
@@ -2614,10 +2614,10 @@ Source: [dns.c:310](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hostname` | `const char *` | hostname of the new entry |
-| `addr` | `const ip_addr_t *` | IP address of the new entry |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | hostname of the new entry |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP address of the new entry |
 
 ```c
 err_t dns_local_addhost ( const char * hostname , const ip_addr_t * addr )
@@ -2625,10 +2625,10 @@ err_t dns_local_addhost ( const char * hostname , const ip_addr_t * addr )
 
 **Result:** ERR_OK if succeeded or ERR_MEM on memory error
 
-**Call shape:**
+**Call shape [`dns_local_addhost`](../net.lm2#L16540):**
 
 ```lm2
-net\lwip\dns_local_addhost(hostname := input_hostname; addr := input_addr)
+net\lwip\dns_local_addhost(input_hostname input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2641,10 +2641,10 @@ Source: [dns.c:567](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iterator_fn` | `dns_found_callback` | a function that is called for every entry in the local host-list |
-| `iterator_arg` | `void *` | 3rd argument passed to iterator_fn |
+| `iterator_fn` | `c.dns_found_callback` | a function that is called for every entry in the local host-list |
+| `iterator_arg` | `@` | 3rd argument passed to iterator_fn |
 
 ```c
 size_t dns_local_iterate ( dns_found_callback iterator_fn , void * iterator_arg )
@@ -2652,10 +2652,10 @@ size_t dns_local_iterate ( dns_found_callback iterator_fn , void * iterator_arg 
 
 **Result:** the number of entries in the local host-list
 
-**Call shape:**
+**Call shape [`dns_local_iterate`](../net.lm2#L16440):**
 
 ```lm2
-net\lwip\dns_local_iterate(iterator_fn := input_iterator_fn; iterator_arg := input_iterator_arg)
+net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2668,11 +2668,11 @@ Source: [dns.c:431](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hostname` | `const char *` | Hostname to look for in the local host-list |
-| `addr` | `ip_addr_t *` | the first IP address for the hostname in the local host-list or IPADDR_NONE if not found. |
-| `dns_addrtype` | `u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: try to resolve IPv4 (ATTENTION: no fallback here!) - LWIP_DNS_ADDRTYPE_IPV6_IPV4: try to resolve IPv6 (ATTENTION: no fallback here!) - LWIP_DNS_ADDRTYPE_IPV4: try to resolve IPv4 only - LWIP_DNS_ADDRTYPE_IPV6: try to resolve IPv6 only |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | Hostname to look for in the local host-list |
+| `addr` | `@c.ip_addr_t` | the first IP address for the hostname in the local host-list or IPADDR_NONE if not found. |
+| `dns_addrtype` | `c.u8_t` | - LWIP_DNS_ADDRTYPE_IPV4_IPV6: try to resolve IPv4 (ATTENTION: no fallback here!) - LWIP_DNS_ADDRTYPE_IPV6_IPV4: try to resolve IPv6 (ATTENTION: no fallback here!) - LWIP_DNS_ADDRTYPE_IPV4: try to resolve IPv4 only - LWIP_DNS_ADDRTYPE_IPV6: try to resolve IPv6 only |
 
 ```c
 err_t dns_local_lookup ( const char * hostname , ip_addr_t * addr , u8_t dns_addrtype )
@@ -2680,10 +2680,10 @@ err_t dns_local_lookup ( const char * hostname , ip_addr_t * addr , u8_t dns_add
 
 **Result:** ERR_OK if found, ERR_ARG if not found
 
-**Call shape:**
+**Call shape [`dns_local_lookup`](../net.lm2#L16683):**
 
 ```lm2
-net\lwip\dns_local_lookup(hostname := input_hostname; addr := input_addr; dns_addrtype := input_dns_addrtype)
+net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2696,10 +2696,10 @@ Source: [dns.c:463](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hostname` | `const char *` | hostname for which entries shall be removed from the local host-list |
-| `addr` | `const ip_addr_t *` | address for which entries shall be removed from the local host-list |
+| `hostname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | hostname for which entries shall be removed from the local host-list |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | address for which entries shall be removed from the local host-list |
 
 ```c
 int dns_local_removehost ( const char * hostname , const ip_addr_t * addr )
@@ -2707,10 +2707,10 @@ int dns_local_removehost ( const char * hostname , const ip_addr_t * addr )
 
 **Result:** the number of removed entries
 
-**Call shape:**
+**Call shape [`dns_local_removehost`](../net.lm2#L16552):**
 
 ```lm2
-net\lwip\dns_local_removehost(hostname := input_hostname; addr := input_addr)
+net\lwip\dns_local_removehost(input_hostname input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2723,10 +2723,10 @@ Source: [dns.c:530](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `numdns` | `u8_t` | the index of the DNS server to set must be < DNS_MAX_SERVERS |
-| `dnsserver` | `const ip_addr_t *` | IP address of the DNS server to set |
+| `numdns` | `c.u8_t` | the index of the DNS server to set must be < DNS_MAX_SERVERS |
+| `dnsserver` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP address of the DNS server to set |
 
 ```c
 void dns_setserver ( u8_t numdns , const ip_addr_t * dnsserver )
@@ -2734,10 +2734,10 @@ void dns_setserver ( u8_t numdns , const ip_addr_t * dnsserver )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dns_setserver`](../net.lm2#L20007):**
 
 ```lm2
-net\lwip\dns_setserver(numdns := input_numdns; dnsserver := input_dnsserver)
+net\lwip\dns_setserver(input_numdns input_dnsserver)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2760,7 +2760,7 @@ The DNS resolver client timer - handle retries and timeouts and should be called
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dns_tmr`](../net.lm2#L20752):**
 
 ```lm2
 net\lwip\dns_tmr()
@@ -2776,9 +2776,9 @@ Source: [dns.c:390](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `err_t` | Parameter of the source C declaration. |
+| `err` | `c.err_t` | — |
 
 ```c
 int err_to_errno ( err_t err )
@@ -2786,10 +2786,10 @@ int err_to_errno ( err_t err )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`err_to_errno`](../net.lm2#L15257):**
 
 ```lm2
-net\lwip\err_to_errno(err := input_err)
+net\lwip\err_to_errno(input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2804,10 +2804,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the lwip network interface on which to send the request |
-| `ipaddr` | `const ip4_addr_t *` | the IP address to announce |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the lwip network interface on which to send the request |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the IP address to announce |
 
 ```c
 err_t etharp_acd_announce ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -2819,10 +2819,10 @@ Send an ARP request packet announcing an ipaddr. Used to send announce messages 
 ERR_MEM if the ARP packet couldn't be allocated
 any other err_t on failure
 
-**Call shape:**
+**Call shape [`etharp_acd_announce`](../net.lm2#L17986):**
 
 ```lm2
-net\lwip\etharp_acd_announce(netif := input_netif; ipaddr := input_ipaddr)
+net\lwip\etharp_acd_announce(input_netif input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2835,10 +2835,10 @@ Source: [etharp.c:1232](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the lwip network interface on which to send the request |
-| `ipaddr` | `const ip4_addr_t *` | the IP address to probe |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the lwip network interface on which to send the request |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the IP address to probe |
 
 ```c
 err_t etharp_acd_probe ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -2850,10 +2850,10 @@ Send an ARP request packet probing for an ipaddr. Used to send probe messages fo
 ERR_MEM if the ARP packet couldn't be allocated
 any other err_t on failure
 
-**Call shape:**
+**Call shape [`etharp_acd_probe`](../net.lm2#L17995):**
 
 ```lm2
-net\lwip\etharp_acd_probe(netif := input_netif; ipaddr := input_ipaddr)
+net\lwip\etharp_acd_probe(input_netif input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2866,10 +2866,10 @@ Source: [etharp.c:1214](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ipaddr` | `const ip4_addr_t *` | IP address for the new static entry |
-| `ethaddr` | `struct eth_addr *` | ethernet address for the new static entry |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP address for the new static entry |
+| `ethaddr` | `c.lmx_control_extra_lwip_struct_eth_addr_6a92fe8942` | ethernet address for the new static entry |
 
 ```c
 err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr )
@@ -2879,10 +2879,10 @@ Add a new static entry to the ARP table. If an entry exists for the specified IP
 
 **Result:** See return values of etharp_add_static_entry
 
-**Call shape:**
+**Call shape [`etharp_add_static_entry`](../net.lm2#L16723):**
 
 ```lm2
-net\lwip\etharp_add_static_entry(ipaddr := input_ipaddr; ethaddr := input_ethaddr)
+net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2895,9 +2895,9 @@ Source: [etharp.c:495](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | points to a network interface |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | points to a network interface |
 
 ```c
 void etharp_cleanup_netif ( struct netif * netif )
@@ -2909,10 +2909,10 @@ Remove all ARP table entries of the specified netif.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`etharp_cleanup_netif`](../net.lm2#L15860):**
 
 ```lm2
-net\lwip\etharp_cleanup_netif(netif := input_netif)
+net\lwip\etharp_cleanup_netif(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2925,12 +2925,12 @@ Source: [etharp.c:554](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | points to interface index |
-| `ipaddr` | `const ip4_addr_t *` | points to the (network order) IP address index |
-| `eth_ret` | `struct eth_addr * *` | points to return pointer |
-| `ip_ret` | `const ip4_addr_t * *` | points to return pointer |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | points to interface index |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | points to the (network order) IP address index |
+| `eth_ret` | `c.lmx_control_extra_lwip_struct_eth_addr_cce1fe7b2c` | points to return pointer |
+| `ip_ret` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_4111a4d9d5` | points to return pointer |
 
 ```c
 ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , struct eth_addr * * eth_ret , const ip4_addr_t * * ip_ret )
@@ -2942,10 +2942,10 @@ Finds (stable) ethernet/IP address pair from ARP table using interface and IP ad
 
 note: the addresses in the ARP table are in network order!
 
-**Call shape:**
+**Call shape [`etharp_find_addr`](../net.lm2#L18078):**
 
 ```lm2
-net\lwip\etharp_find_addr(netif := input_netif; ipaddr := input_ipaddr; eth_ret := input_eth_ret; ip_ret := input_ip_ret)
+net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2958,12 +2958,12 @@ Source: [etharp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `i` | `size_t` | entry number, 0 to ARP_TABLE_SIZE |
-| `ipaddr` | `ip4_addr_t * *` | return value: IP address |
-| `netif` | `struct netif * *` | return value: points to interface |
-| `eth_ret` | `struct eth_addr * *` | return value: ETH address |
+| `ipaddr` | `@@c.ip4_addr_t` | return value: IP address |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_0a48b03834` | return value: points to interface |
+| `eth_ret` | `c.lmx_control_extra_lwip_struct_eth_addr_cce1fe7b2c` | return value: ETH address |
 
 ```c
 int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif , struct eth_addr * * eth_ret )
@@ -2973,10 +2973,10 @@ Possibility to iterate over stable ARP table entries
 
 **Result:** 1 on valid index, 0 otherwise
 
-**Call shape:**
+**Call shape [`etharp_get_entry`](../net.lm2#L20600):**
 
 ```lm2
-net\lwip\etharp_get_entry(i := input_i; ipaddr := input_ipaddr; netif := input_netif; eth_ret := input_eth_ret)
+net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2989,10 +2989,10 @@ Source: [etharp.c:603](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | The ARP packet that arrived on netif. Is freed by this function. |
-| `netif` | `struct netif *` | The lwIP network interface on which the ARP packet pbuf arrived. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | The ARP packet that arrived on netif. Is freed by this function. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | The lwIP network interface on which the ARP packet pbuf arrived. |
 
 ```c
 void etharp_input ( struct pbuf * p , struct netif * netif )
@@ -3007,10 +3007,10 @@ is freed by this function.
 
 see: pbuf_free()
 
-**Call shape:**
+**Call shape [`etharp_input`](../net.lm2#L18808):**
 
 ```lm2
-net\lwip\etharp_input(p := input_p; netif := input_netif)
+net\lwip\etharp_input(input_p input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3023,11 +3023,11 @@ Source: [etharp.c:629](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | The lwIP network interface which the IP packet will be sent on. |
-| `q` | `struct pbuf *` | The pbuf(s) containing the IP packet to be sent. |
-| `ipaddr` | `const ip4_addr_t *` | The IP address of the packet destination. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | The lwIP network interface which the IP packet will be sent on. |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | The pbuf(s) containing the IP packet to be sent. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | The IP address of the packet destination. |
 
 ```c
 err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t * ipaddr )
@@ -3045,10 +3045,10 @@ the gateway is used.
 **Result:** - ERR_RTE No route to destination (no gateway to external networks),
 or the return type of either etharp_query() or ethernet_output().
 
-**Call shape:**
+**Call shape [`etharp_output`](../net.lm2#L17681):**
 
 ```lm2
-net\lwip\etharp_output(netif := input_netif; q := input_q; ipaddr := input_ipaddr)
+net\lwip\etharp_output(input_netif input_q input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3061,11 +3061,11 @@ Source: [etharp.c:773](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | The lwIP network interface on which ipaddr must be queried for. |
-| `ipaddr` | `const ip4_addr_t *` | The IP address to be resolved. |
-| `q` | `struct pbuf *` | If non-NULL, a pbuf that must be delivered to the IP address. q is not freed by this function. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | The lwIP network interface on which ipaddr must be queried for. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | The IP address to be resolved. |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | If non-NULL, a pbuf that must be delivered to the IP address. q is not freed by this function. |
 
 ```c
 err_t etharp_query ( struct netif * netif , const ip4_addr_t * ipaddr , struct pbuf * q )
@@ -3095,10 +3095,10 @@ to query for address or queue the packet.
 
 note: q must only be ONE packet, not a packet queue!
 
-**Call shape:**
+**Call shape [`etharp_query`](../net.lm2#L17742):**
 
 ```lm2
-net\lwip\etharp_query(netif := input_netif; ipaddr := input_ipaddr; q := input_q)
+net\lwip\etharp_query(input_netif input_ipaddr input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3111,9 +3111,9 @@ Source: [etharp.c:900](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ipaddr` | `const ip4_addr_t *` | IP address of the static entry to remove |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | IP address of the static entry to remove |
 
 ```c
 err_t etharp_remove_static_entry ( const ip4_addr_t * ipaddr )
@@ -3125,10 +3125,10 @@ Remove a static entry from the ARP table previously added with a call to etharp_
 ERR_MEM: entry wasn't found
 ERR_ARG: entry wasn't a static entry but a dynamic one
 
-**Call shape:**
+**Call shape [`etharp_remove_static_entry`](../net.lm2#L15386):**
 
 ```lm2
-net\lwip\etharp_remove_static_entry(ipaddr := input_ipaddr)
+net\lwip\etharp_remove_static_entry(input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3141,10 +3141,10 @@ Source: [etharp.c:521](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the lwip network interface on which to send the request |
-| `ipaddr` | `const ip4_addr_t *` | the IP address for which to ask |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the lwip network interface on which to send the request |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the IP address for which to ask |
 
 ```c
 err_t etharp_request ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -3156,10 +3156,10 @@ Send an ARP request packet asking for ipaddr.
 ERR_MEM if the ARP packet couldn't be allocated
 any other err_t on failure
 
-**Call shape:**
+**Call shape [`etharp_request`](../net.lm2#L18004):**
 
 ```lm2
-net\lwip\etharp_request(netif := input_netif; ipaddr := input_ipaddr)
+net\lwip\etharp_request(input_netif input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3185,7 +3185,7 @@ in order to expire entries in the ARP table.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`etharp_tmr`](../net.lm2#L20758):**
 
 ```lm2
 net\lwip\etharp_tmr()
@@ -3201,11 +3201,11 @@ Source: [etharp.c:191](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | The lwIP network interface which the IP packet will be sent on. |
-| `q` | `struct pbuf *` | The pbuf(s) containing the IP packet to be sent. |
-| `ip6addr` | `const ip6_addr_t *` | The IP address of the packet destination. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | The lwIP network interface which the IP packet will be sent on. |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | The pbuf(s) containing the IP packet to be sent. |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | The IP address of the packet destination. |
 
 ```c
 err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr )
@@ -3224,10 +3224,10 @@ anycast addresses
 
 **Result:** - ERR_OK or the return value of `nd6_get_next_hop_addr_or_queue`.
 
-**Call shape:**
+**Call shape [`ethip6_output`](../net.lm2#L17758):**
 
 ```lm2
-net\lwip\ethip6_output(netif := input_netif; q := input_q; ip6addr := input_ip6addr)
+net\lwip\ethip6_output(input_netif input_q input_ip6addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3240,13 +3240,13 @@ Source: [ethip6.c:59](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `cmd` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `cmd` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 int fcntl ( int s , int cmd , ... )
@@ -3256,7 +3256,7 @@ This helps code parsers/code completion by not having the COMPAT functions as de
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `fcntl`:** variadic arguments require a finite typed specialization
 
 Source: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L552) · [sockets.h:588](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sockets.h#L588)
 
@@ -3266,10 +3266,10 @@ Source: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the input packet for which the 'unreachable' should be sent, p->payload pointing to the IPv6 header |
-| `c` | `enum icmp6_dur_code` | ICMPv6 code for the unreachable type |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the input packet for which the 'unreachable' should be sent, p->payload pointing to the IPv6 header |
+| `c` | `c.lmx_control_extra_lwip_enum_icmp6_dur_code_eb66fe9298` | ICMPv6 code for the unreachable type |
 
 ```c
 void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
@@ -3282,10 +3282,10 @@ received right now. Otherwise, address zones would be lost.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp6_dest_unreach`](../net.lm2#L18464):**
 
 ```lm2
-net\lwip\icmp6_dest_unreach(p := input_p; c := input_c)
+net\lwip\icmp6_dest_unreach(input_p input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3298,10 +3298,10 @@ Source: [icmp6.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the mld packet, p->payload pointing to the icmpv6 header |
-| `inp` | `struct netif *` | the netif on which this packet was received |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the mld packet, p->payload pointing to the icmpv6 header |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which this packet was received |
 
 ```c
 void icmp6_input ( struct pbuf * p , struct netif * inp )
@@ -3314,10 +3314,10 @@ to nd6_input, or mld6_input.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp6_input`](../net.lm2#L18768):**
 
 ```lm2
-net\lwip\icmp6_input(p := input_p; inp := input_inp)
+net\lwip\icmp6_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3330,10 +3330,10 @@ Source: [icmp6.c:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the input packet for which the 'packet too big' should be sent, p->payload pointing to the IPv6 header |
-| `mtu` | `u32_t` | the maximum mtu that we can accept |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the input packet for which the 'packet too big' should be sent, p->payload pointing to the IPv6 header |
+| `mtu` | `c.u32_t` | the maximum mtu that we can accept |
 
 ```c
 void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
@@ -3346,10 +3346,10 @@ received right now. Otherwise, address zones would be lost.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp6_packet_too_big`](../net.lm2#L18935):**
 
 ```lm2
-net\lwip\icmp6_packet_too_big(p := input_p; mtu := input_mtu)
+net\lwip\icmp6_packet_too_big(input_p input_mtu)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3362,11 +3362,11 @@ Source: [icmp6.c:225](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the input packet for which the 'param problem' should be sent, p->payload pointing to the IP header |
-| `c` | `enum icmp6_pp_code` | ICMPv6 code for the param problem type |
-| `pointer` | `const void *` | the pointer to the byte where the parameter is found |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the input packet for which the 'param problem' should be sent, p->payload pointing to the IP header |
+| `c` | `c.lmx_control_extra_lwip_enum_icmp6_pp_code_d501d9282a` | ICMPv6 code for the param problem type |
+| `pointer` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | the pointer to the byte where the parameter is found |
 
 ```c
 void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void * pointer )
@@ -3380,10 +3380,10 @@ offset would be wrong (calculated against ip6_current_header()).
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp6_param_problem`](../net.lm2#L18492):**
 
 ```lm2
-net\lwip\icmp6_param_problem(p := input_p; c := input_c; pointer := input_pointer)
+net\lwip\icmp6_param_problem(input_p input_c input_pointer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3396,10 +3396,10 @@ Source: [icmp6.c:279](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the input packet for which the 'time exceeded' should be sent, p->payload pointing to the IPv6 header |
-| `c` | `enum icmp6_te_code` | ICMPv6 code for the time exceeded type |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the input packet for which the 'time exceeded' should be sent, p->payload pointing to the IPv6 header |
+| `c` | `c.lmx_control_extra_lwip_enum_icmp6_te_code_df86785602` | ICMPv6 code for the time exceeded type |
 
 ```c
 void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
@@ -3412,10 +3412,10 @@ received right now. Otherwise, address zones would be lost.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp6_time_exceeded`](../net.lm2#L18477):**
 
 ```lm2
-net\lwip\icmp6_time_exceeded(p := input_p; c := input_c)
+net\lwip\icmp6_time_exceeded(input_p input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3428,12 +3428,12 @@ Source: [icmp6.c:241](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the input packet for which the 'time exceeded' should be sent, p->payload pointing to the IPv6 header |
-| `c` | `enum icmp6_te_code` | ICMPv6 code for the time exceeded type |
-| `src_addr` | `const ip6_addr_t *` | source address of the original packet, with zone information |
-| `dest_addr` | `const ip6_addr_t *` | destination address of the original packet, with zone information |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the input packet for which the 'time exceeded' should be sent, p->payload pointing to the IPv6 header |
+| `c` | `c.lmx_control_extra_lwip_enum_icmp6_te_code_df86785602` | ICMPv6 code for the time exceeded type |
+| `src_addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | source address of the original packet, with zone information |
+| `dest_addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | destination address of the original packet, with zone information |
 
 ```c
 void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , const ip6_addr_t * src_addr , const ip6_addr_t * dest_addr )
@@ -3447,10 +3447,10 @@ addresses are used primarily to retain their zone information.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp6_time_exceeded_with_addrs`](../net.lm2#L18636):**
 
 ```lm2
-net\lwip\icmp6_time_exceeded_with_addrs(p := input_p; c := input_c; src_addr := input_src_addr; dest_addr := input_dest_addr)
+net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3463,10 +3463,10 @@ Source: [icmp6.c:257](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the input packet for which the 'unreachable' should be sent, p->payload pointing to the IP header |
-| `t` | `enum icmp_dur_type` | type of the 'unreachable' packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the input packet for which the 'unreachable' should be sent, p->payload pointing to the IP header |
+| `t` | `c.lmx_control_extra_lwip_enum_icmp_dur_type_9674a02ed5` | type of the 'unreachable' packet |
 
 ```c
 void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
@@ -3476,10 +3476,10 @@ Send an icmp 'destination unreachable' packet, called from ip_input() if the tra
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp_dest_unreach`](../net.lm2#L18506):**
 
 ```lm2
-net\lwip\icmp_dest_unreach(p := input_p; t := input_t)
+net\lwip\icmp_dest_unreach(input_p input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3492,10 +3492,10 @@ Source: [icmp.c:299](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the icmp echo request packet, p->payload pointing to the icmp header |
-| `inp` | `struct netif *` | the netif on which this packet was received |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the icmp echo request packet, p->payload pointing to the icmp header |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which this packet was received |
 
 ```c
 void icmp_input ( struct pbuf * p , struct netif * inp )
@@ -3508,10 +3508,10 @@ out the echo response.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp_input`](../net.lm2#L18775):**
 
 ```lm2
-net\lwip\icmp_input(p := input_p; inp := input_inp)
+net\lwip\icmp_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3524,10 +3524,10 @@ Source: [icmp.c:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the input packet for which the 'time exceeded' should be sent, p->payload pointing to the IP header |
-| `t` | `enum icmp_te_type` | type of the 'time exceeded' packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the input packet for which the 'time exceeded' should be sent, p->payload pointing to the IP header |
+| `t` | `c.lmx_control_extra_lwip_enum_icmp_te_type_1fbd665388` | type of the 'time exceeded' packet |
 
 ```c
 void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
@@ -3537,10 +3537,10 @@ Send a 'time exceeded' packet, called from ip_forward() if TTL is 0.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icmp_time_exceeded`](../net.lm2#L18619):**
 
 ```lm2
-net\lwip\icmp_time_exceeded(p := input_p; t := input_t)
+net\lwip\icmp_time_exceeded(input_p input_t)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3565,7 +3565,7 @@ Initialize the IGMP module
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`igmp_init`](../net.lm2#L20764):**
 
 ```lm2
 net\lwip\igmp_init()
@@ -3581,11 +3581,11 @@ Source: [igmp.c:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | received igmp packet, p->payload pointing to the igmp header |
-| `inp` | `struct netif *` | network interface on which the packet was received |
-| `dest` | `const ip4_addr_t *` | destination ip address of the igmp packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | received igmp packet, p->payload pointing to the igmp header |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which the packet was received |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | destination ip address of the igmp packet |
 
 ```c
 void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest )
@@ -3595,10 +3595,10 @@ Called from ip_input() if a new IGMP packet is received.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`igmp_input`](../net.lm2#L18272):**
 
 ```lm2
-net\lwip\igmp_input(p := input_p; inp := input_inp; dest := input_dest)
+net\lwip\igmp_input(input_p input_inp input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3611,10 +3611,10 @@ Source: [igmp.c:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ifaddr` | `const ip4_addr_t *` | ip address of the network interface which should join a new group |
-| `groupaddr` | `const ip4_addr_t *` | the ip address of the group which to join |
+| `ifaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip address of the network interface which should join a new group |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the ip address of the group which to join |
 
 ```c
 err_t igmp_joingroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr )
@@ -3622,10 +3622,10 @@ err_t igmp_joingroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr 
 
 **Result:** ERR_OK if group was joined on the netif(s), an err_t otherwise
 
-**Call shape:**
+**Call shape [`igmp_joingroup`](../net.lm2#L15368):**
 
 ```lm2
-net\lwip\igmp_joingroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
+net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3638,10 +3638,10 @@ Source: [igmp.c:440](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface which should join a new group |
-| `groupaddr` | `const ip4_addr_t *` | the ip address of the group which to join |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface which should join a new group |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the ip address of the group which to join |
 
 ```c
 err_t igmp_joingroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr )
@@ -3649,10 +3649,10 @@ err_t igmp_joingroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr
 
 **Result:** ERR_OK if group was joined on the netif, an err_t otherwise
 
-**Call shape:**
+**Call shape [`igmp_joingroup_netif`](../net.lm2#L17955):**
 
 ```lm2
-net\lwip\igmp_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3665,10 +3665,10 @@ Source: [igmp.c:476](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ifaddr` | `const ip4_addr_t *` | ip address of the network interface which should leave a group |
-| `groupaddr` | `const ip4_addr_t *` | the ip address of the group which to leave |
+| `ifaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip address of the network interface which should leave a group |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the ip address of the group which to leave |
 
 ```c
 err_t igmp_leavegroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr )
@@ -3676,10 +3676,10 @@ err_t igmp_leavegroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr
 
 **Result:** ERR_OK if group was left on the netif(s), an err_t otherwise
 
-**Call shape:**
+**Call shape [`igmp_leavegroup`](../net.lm2#L15375):**
 
 ```lm2
-net\lwip\igmp_leavegroup(ifaddr := input_ifaddr; groupaddr := input_groupaddr)
+net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3692,10 +3692,10 @@ Source: [igmp.c:537](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface which should leave a group |
-| `groupaddr` | `const ip4_addr_t *` | the ip address of the group which to leave |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface which should leave a group |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the ip address of the group which to leave |
 
 ```c
 err_t igmp_leavegroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr )
@@ -3703,10 +3703,10 @@ err_t igmp_leavegroup_netif ( struct netif * netif , const ip4_addr_t * groupadd
 
 **Result:** ERR_OK if group was left on the netif, an err_t otherwise
 
-**Call shape:**
+**Call shape [`igmp_leavegroup_netif`](../net.lm2#L17962):**
 
 ```lm2
-net\lwip\igmp_leavegroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3719,10 +3719,10 @@ Source: [igmp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ifp` | `struct netif *` | the network interface for which to look |
-| `addr` | `const ip4_addr_t *` | the group ip address to search for |
+| `ifp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface for which to look |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the group ip address to search for |
 
 ```c
 struct igmp_group * igmp_lookfor_group ( struct netif * ifp , const ip4_addr_t * addr )
@@ -3733,10 +3733,10 @@ Search for a group in the netif's igmp group list
 **Result:** a struct igmp_group* if the group has been found,
 NULL if the group wasn't found.
 
-**Call shape:**
+**Call shape [`igmp_lookfor_group`](../net.lm2#L17931):**
 
 ```lm2
-net\lwip\igmp_lookfor_group(ifp := input_ifp; addr := input_addr)
+net\lwip\igmp_lookfor_group(input_ifp input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3749,9 +3749,9 @@ Source: [igmp.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which report IGMP memberships |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which report IGMP memberships |
 
 ```c
 void igmp_report_groups ( struct netif * netif )
@@ -3761,10 +3761,10 @@ Report IGMP memberships for this interface
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`igmp_report_groups`](../net.lm2#L15866):**
 
 ```lm2
-net\lwip\igmp_report_groups(netif := input_netif)
+net\lwip\igmp_report_groups(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3777,9 +3777,9 @@ Source: [igmp.c:186](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which start IGMP processing |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which start IGMP processing |
 
 ```c
 err_t igmp_start ( struct netif * netif )
@@ -3789,10 +3789,10 @@ Start IGMP processing on interface
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`igmp_start`](../net.lm2#L15766):**
 
 ```lm2
-net\lwip\igmp_start(netif := input_netif)
+net\lwip\igmp_start(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3805,9 +3805,9 @@ Source: [igmp.c:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which stop IGMP processing |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which stop IGMP processing |
 
 ```c
 err_t igmp_stop ( struct netif * netif )
@@ -3817,10 +3817,10 @@ Stop IGMP processing on interface
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`igmp_stop`](../net.lm2#L15772):**
 
 ```lm2
-net\lwip\igmp_stop(netif := input_netif)
+net\lwip\igmp_stop(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3843,7 +3843,7 @@ The igmp timer function (both for NO_SYS=1 and =0) Should be called every IGMP_T
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`igmp_tmr`](../net.lm2#L20771):**
 
 ```lm2
 net\lwip\igmp_tmr()
@@ -3859,10 +3859,10 @@ Source: [igmp.c:636](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dataptr` | `const void *` | start of the buffer to calculate the checksum (no alignment needed) |
-| `len` | `u16_t` | length of the buffer to calculate the checksum |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | start of the buffer to calculate the checksum (no alignment needed) |
+| `len` | `c.u16_t` | length of the buffer to calculate the checksum |
 
 ```c
 u16_t inet_chksum ( const void * dataptr , u16_t len )
@@ -3875,10 +3875,10 @@ and ICMP.
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape:**
+**Call shape [`inet_chksum`](../net.lm2#L17027):**
 
 ```lm2
-net\lwip\inet_chksum(dataptr := input_dataptr; len := input_len)
+net\lwip\inet_chksum(input_dataptr input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3891,9 +3891,9 @@ Source: [inet_chksum.c:544](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf chain over that the checksum should be calculated |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf chain over that the checksum should be calculated |
 
 ```c
 u16_t inet_chksum_pbuf ( struct pbuf * p )
@@ -3903,10 +3903,10 @@ Calculate a checksum over a chain of pbufs (without pseudo-header, much like ine
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape:**
+**Call shape [`inet_chksum_pbuf`](../net.lm2#L16010):**
 
 ```lm2
-net\lwip\inet_chksum_pbuf(p := input_p)
+net\lwip\inet_chksum_pbuf(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3919,13 +3919,13 @@ Source: [inet_chksum.c:560](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | chain of pbufs over that a checksum should be calculated (ip data part) |
-| `proto` | `u8_t` | ip protocol (used for checksum of pseudo header) |
-| `proto_len` | `u16_t` | length of the ip data part (used for checksum of pseudo header) |
-| `src` | `const ip4_addr_t *` | source ip address (used for checksum of pseudo header) |
-| `dest` | `const ip4_addr_t *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbufs over that a checksum should be calculated (ip data part) |
+| `proto` | `c.u8_t` | ip protocol (used for checksum of pseudo header) |
+| `proto_len` | `c.u16_t` | length of the ip data part (used for checksum of pseudo header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | source ip address (used for checksum of pseudo header) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 u16_t inet_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -3938,10 +3938,10 @@ IP addresses are expected to be in network byte order.
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape:**
+**Call shape [`inet_chksum_pseudo`](../net.lm2#L19018):**
 
 ```lm2
-net\lwip\inet_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3954,14 +3954,14 @@ Source: [inet_chksum.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | chain of pbufs over that a checksum should be calculated (ip data part) |
-| `proto` | `u8_t` | ip protocol (used for checksum of pseudo header) |
-| `proto_len` | `u16_t` | length of the ip data part (used for checksum of pseudo header) |
-| `chksum_len` | `u16_t` | Parameter of the source C declaration. |
-| `src` | `const ip4_addr_t *` | source ip address (used for checksum of pseudo header) |
-| `dest` | `const ip4_addr_t *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbufs over that a checksum should be calculated (ip data part) |
+| `proto` | `c.u8_t` | ip protocol (used for checksum of pseudo header) |
+| `proto_len` | `c.u16_t` | length of the ip data part (used for checksum of pseudo header) |
+| `chksum_len` | `c.u16_t` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | source ip address (used for checksum of pseudo header) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 u16_t inet_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -3974,10 +3974,10 @@ IP addresses are expected to be in network byte order.
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape:**
+**Call shape [`inet_chksum_pseudo_partial`](../net.lm2#L19063):**
 
 ```lm2
-net\lwip\inet_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3990,10 +3990,10 @@ Source: [inet_chksum.c:443](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `u32_t` | address to be checked |
-| `netif` | `const struct netif *` | the network interface against which the address is checked |
+| `addr` | `c.u32_t` | address to be checked |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | the network interface against which the address is checked |
 
 ```c
 u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
@@ -4005,10 +4005,10 @@ Determine if an address is a broadcast address on a network interface
 
 deprecated: Renamed to ip4_addr_eq
 
-**Call shape:**
+**Call shape [`ip4_addr_isbroadcast_u32`](../net.lm2#L19930):**
 
 ```lm2
-net\lwip\ip4_addr_isbroadcast_u32(addr := input_addr; netif := input_netif)
+net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4021,9 +4021,9 @@ Source: [ip4_addr.c:50](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netmask` | `u32_t` | the IPv4 netmask to check (in network byte order!) |
+| `netmask` | `c.u32_t` | the IPv4 netmask to check (in network byte order!) |
 
 ```c
 u8_t ip4_addr_netmask_valid ( u32_t netmask )
@@ -4033,10 +4033,10 @@ Checks if a netmask is valid (starting with ones, then only zeros)
 
 **Result:** 1 if the netmask is valid, 0 if it is not
 
-**Call shape:**
+**Call shape [`ip4_addr_netmask_valid`](../net.lm2#L16265):**
 
 ```lm2
-net\lwip\ip4_addr_netmask_valid(netmask := input_netmask)
+net\lwip\ip4_addr_netmask_valid(input_netmask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4049,9 +4049,9 @@ Source: [ip4_addr.c:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | an IP packet, p->payload pointing to the IP header |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | an IP packet, p->payload pointing to the IP header |
 
 ```c
 void ip4_debug_print ( struct pbuf * p )
@@ -4061,10 +4061,10 @@ Print an IP header by using LWIP_DEBUGF
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ip4_debug_print`](../net.lm2#L16030):**
 
 ```lm2
-net\lwip\ip4_debug_print(p := input_p)
+net\lwip\ip4_debug_print(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4077,11 +4077,11 @@ Source: [ip4.c:1133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | ip packet to send |
-| `netif` | `struct netif *` | the netif on which to send |
-| `dest` | `const ip4_addr_t *` | destination ip address to which to send |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | ip packet to send |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which to send |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | destination ip address to which to send |
 
 ```c
 err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * dest )
@@ -4094,10 +4094,10 @@ by pointing PBUF_REFs into p.
 
 **Result:** ERR_OK if sent successfully, err_t otherwise
 
-**Call shape:**
+**Call shape [`ip4_frag`](../net.lm2#L18287):**
 
 ```lm2
-net\lwip\ip4_frag(p := input_p; netif := input_netif; dest := input_dest)
+net\lwip\ip4_frag(input_p input_netif input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4110,10 +4110,10 @@ Source: [ip4_frag.c:729](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the received IP packet (p->payload points to IP header) |
-| `inp` | `struct netif *` | the netif on which this packet was received |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the received IP packet (p->payload points to IP header) |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which this packet was received |
 
 ```c
 err_t ip4_input ( struct pbuf * p , struct netif * inp )
@@ -4126,10 +4126,10 @@ Finally, the packet is sent to the upper layer protocol input function.
 **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
 processed, but currently always returns ERR_OK)
 
-**Call shape:**
+**Call shape [`ip4_input`](../net.lm2#L18728):**
 
 ```lm2
-net\lwip\ip4_input(p := input_p; inp := input_inp)
+net\lwip\ip4_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4142,14 +4142,14 @@ Source: [ip4.c:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IP header and p->payload points to that IP header) |
-| `src` | `const ip4_addr_t *` | the source IP address to send from (if src == IP4_ADDR_ANY, the IP  address of the netif used to send is used as source address) |
-| `dest` | `const ip4_addr_t *` | the destination IP address to send the packet to |
-| `ttl` | `u8_t` | the TTL value to be set in the IP header |
-| `tos` | `u8_t` | the TOS value to be set in the IP header |
-| `proto` | `u8_t` | the PROTOCOL to be set in the IP header |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IP header and p->payload points to that IP header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the source IP address to send from (if src == IP4_ADDR_ANY, the IP  address of the netif used to send is used as source address) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the destination IP address to send the packet to |
+| `ttl` | `c.u8_t` | the TTL value to be set in the IP header |
+| `tos` | `c.u8_t` | the TOS value to be set in the IP header |
+| `proto` | `c.u8_t` | the PROTOCOL to be set in the IP header |
 
 ```c
 err_t ip4_output ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto )
@@ -4160,10 +4160,10 @@ Simple interface to ip_output_if. It finds the outgoing network interface and ca
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
 
-**Call shape:**
+**Call shape [`ip4_output`](../net.lm2#L18396):**
 
 ```lm2
-net\lwip\ip4_output(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto)
+net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4176,15 +4176,15 @@ Source: [ip4.c:1054](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IP header and p->payload points to that IP header) |
-| `src` | `const ip4_addr_t *` | the source IP address to send from (if src == IP4_ADDR_ANY, the IP  address of the netif used to send is used as source address) |
-| `dest` | `const ip4_addr_t *` | the destination IP address to send the packet to |
-| `ttl` | `u8_t` | the TTL value to be set in the IP header |
-| `tos` | `u8_t` | the TOS value to be set in the IP header |
-| `proto` | `u8_t` | the PROTOCOL to be set in the IP header |
-| `netif_hint` | `struct netif_hint *` | netif output hint pointer set to netif->hint before calling ip_output_if() |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IP header and p->payload points to that IP header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the source IP address to send from (if src == IP4_ADDR_ANY, the IP  address of the netif used to send is used as source address) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the destination IP address to send the packet to |
+| `ttl` | `c.u8_t` | the TTL value to be set in the IP header |
+| `tos` | `c.u8_t` | the TOS value to be set in the IP header |
+| `proto` | `c.u8_t` | the PROTOCOL to be set in the IP header |
+| `netif_hint` | `c.lmx_control_extra_lwip_struct_netif_hint_e503d9e170` | netif output hint pointer set to netif->hint before calling ip_output_if() |
 
 ```c
 err_t ip4_output_hinted ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif_hint * netif_hint )
@@ -4195,10 +4195,10 @@ Like ip_output, but takes and addr_hint pointer that is passed on to netif->addr
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
 
-**Call shape:**
+**Call shape [`ip4_output_hinted`](../net.lm2#L18591):**
 
 ```lm2
-net\lwip\ip4_output_hinted(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif_hint := input_netif_hint)
+net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4211,15 +4211,15 @@ Source: [ip4.c:1090](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IP header and p->payload points to that IP header) |
-| `src` | `const ip4_addr_t *` | the source IP address to send from (if src == IP4_ADDR_ANY, the IP  address of the netif used to send is used as source address) |
-| `dest` | `const ip4_addr_t *` | the destination IP address to send the packet to |
-| `ttl` | `u8_t` | the TTL value to be set in the IP header |
-| `tos` | `u8_t` | the TOS value to be set in the IP header |
-| `proto` | `u8_t` | the PROTOCOL to be set in the IP header |
-| `netif` | `struct netif *` | the netif on which to send this packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IP header and p->payload points to that IP header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the source IP address to send from (if src == IP4_ADDR_ANY, the IP  address of the netif used to send is used as source address) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the destination IP address to send the packet to |
+| `ttl` | `c.u8_t` | the TTL value to be set in the IP header |
+| `tos` | `c.u8_t` | the TOS value to be set in the IP header |
+| `proto` | `c.u8_t` | the PROTOCOL to be set in the IP header |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which to send this packet |
 
 ```c
 err_t ip4_output_if ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
@@ -4234,10 +4234,10 @@ returns errors returned by netif->output
 note: ip_id: RFC791 "some host may be able to simply use
 unique identifiers independent of destination"
 
-**Call shape:**
+**Call shape [`ip4_output_if`](../net.lm2#L18552):**
 
 ```lm2
-net\lwip\ip4_output_if(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
+net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4250,17 +4250,17 @@ Source: [ip4.c:795](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `src` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `dest` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `ttl` | `u8_t` | Parameter of the source C declaration. |
-| `tos` | `u8_t` | Parameter of the source C declaration. |
-| `proto` | `u8_t` | Parameter of the source C declaration. |
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `ip_options` | `void *` | Parameter of the source C declaration. |
-| `optlen` | `u16_t` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `ttl` | `c.u8_t` | — |
+| `tos` | `c.u8_t` | — |
+| `proto` | `c.u8_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ip_options` | `@` | — |
+| `optlen` | `c.u16_t` | — |
 
 ```c
 err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
@@ -4273,10 +4273,10 @@ Same as ip_output_if() but with the possibility to include IP options:
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`ip4_output_if_opt`](../net.lm2#L18332):**
 
 ```lm2
-net\lwip\ip4_output_if_opt(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
+net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4289,17 +4289,17 @@ Source: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `src` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `dest` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `ttl` | `u8_t` | Parameter of the source C declaration. |
-| `tos` | `u8_t` | Parameter of the source C declaration. |
-| `proto` | `u8_t` | Parameter of the source C declaration. |
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `ip_options` | `void *` | Parameter of the source C declaration. |
-| `optlen` | `u16_t` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `ttl` | `c.u8_t` | — |
+| `tos` | `c.u8_t` | — |
+| `proto` | `c.u8_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ip_options` | `@` | — |
+| `optlen` | `c.u16_t` | — |
 
 ```c
 err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
@@ -4309,10 +4309,10 @@ Same as ip_output_if_opt() but 'src' address is not replaced by netif address wh
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`ip4_output_if_opt_src`](../net.lm2#L18346):**
 
 ```lm2
-net\lwip\ip4_output_if_opt_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif; ip_options := input_ip_options; optlen := input_optlen)
+net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4325,15 +4325,15 @@ Source: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `src` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `dest` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `ttl` | `u8_t` | Parameter of the source C declaration. |
-| `tos` | `u8_t` | Parameter of the source C declaration. |
-| `proto` | `u8_t` | Parameter of the source C declaration. |
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `ttl` | `c.u8_t` | — |
+| `tos` | `c.u8_t` | — |
+| `proto` | `c.u8_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
@@ -4343,10 +4343,10 @@ Same as ip_output_if() but 'src' address is not replaced by netif address when i
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`ip4_output_if_src`](../net.lm2#L18564):**
 
 ```lm2
-net\lwip\ip4_output_if_src(p := input_p; src := input_src; dest := input_dest; ttl := input_ttl; tos := input_tos; proto := input_proto; netif := input_netif)
+net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4359,9 +4359,9 @@ Source: [ip4.c:856](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | points to a pbuf chain of the fragment |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | points to a pbuf chain of the fragment |
 
 ```c
 struct pbuf * ip4_reass ( struct pbuf * p )
@@ -4371,10 +4371,10 @@ Reassembles incoming IP fragments into an IP datagram.
 
 **Result:** NULL if reassembly is incomplete, ? otherwise
 
-**Call shape:**
+**Call shape [`ip4_reass`](../net.lm2#L15985):**
 
 ```lm2
-net\lwip\ip4_reass(p := input_p)
+net\lwip\ip4_reass(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4387,9 +4387,9 @@ Source: [ip4_frag.c:498](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `const ip4_addr_t *` | the destination IP address for which to find the route |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the destination IP address for which to find the route |
 
 ```c
 struct netif * ip4_route ( const ip4_addr_t * dest )
@@ -4399,10 +4399,10 @@ Finds the appropriate network interface for a given IP address. It searches the 
 
 **Result:** the netif on which to send to reach dest
 
-**Call shape:**
+**Call shape [`ip4_route`](../net.lm2#L15356):**
 
 ```lm2
-net\lwip\ip4_route(dest := input_dest)
+net\lwip\ip4_route(input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4415,10 +4415,10 @@ Source: [ip4.c:142](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `dest` | `const ip4_addr_t *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest )
@@ -4428,10 +4428,10 @@ Source based IPv4 routing must be fully implemented in LWIP_HOOK_IP4_ROUTE_SRC()
 
 **Native result:** `struct netif *`.
 
-**Call shape:**
+**Call shape [`ip4_route_src`](../net.lm2#L15399):**
 
 ```lm2
-net\lwip\ip4_route_src(src := input_src; dest := input_dest)
+net\lwip\ip4_route_src(input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4444,9 +4444,9 @@ Source: [ip4.c:124](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `default_multicast_netif` | `struct netif *` | Parameter of the source C declaration. |
+| `default_multicast_netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void ip4_set_default_multicast_netif ( struct netif * default_multicast_netif )
@@ -4454,10 +4454,10 @@ void ip4_set_default_multicast_netif ( struct netif * default_multicast_netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ip4_set_default_multicast_netif`](../net.lm2#L15720):**
 
 ```lm2
-net\lwip\ip4_set_default_multicast_netif(default_multicast_netif := input_default_multicast_netif)
+net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4472,10 +4472,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `const char *` | IP address in ascii representation (e.g. "127.0.0.1") |
-| `addr` | `ip4_addr_t *` | pointer to which to save the ip address in network order |
+| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | IP address in ascii representation (e.g. "127.0.0.1") |
+| `addr` | `@c.ip4_addr_t` | pointer to which to save the ip address in network order |
 
 ```c
 int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
@@ -4485,10 +4485,10 @@ Check whether "cp" is a valid ascii representation of an Internet address and co
 
 **Result:** 1 if cp could be converted to addr, 0 on failure
 
-**Call shape:**
+**Call shape [`ip4addr_aton`](../net.lm2#L16586):**
 
 ```lm2
-net\lwip\ip4addr_aton(cp := input_cp; addr := input_addr)
+net\lwip\ip4addr_aton(input_cp input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4501,9 +4501,9 @@ Source: [ip4_addr.c:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `const ip4_addr_t *` | ip address in network order to convert |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip address in network order to convert |
 
 ```c
 char * ip4addr_ntoa ( const ip4_addr_t * addr )
@@ -4517,10 +4517,10 @@ returns ptr to static buffer; not reentrant!
 **Result:** pointer to a global static (!) buffer that holds the ASCII
 representation of addr
 
-**Call shape:**
+**Call shape [`ip4addr_ntoa`](../net.lm2#L15343):**
 
 ```lm2
-net\lwip\ip4addr_ntoa(addr := input_addr)
+net\lwip\ip4addr_ntoa(input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4533,10 +4533,10 @@ Source: [ip4_addr.c:260](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `const ip4_addr_t *` | ip address in network order to convert |
-| `buf` | `char *` | target buffer where the string is stored |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | ip address in network order to convert |
+| `buf` | `@char` | target buffer where the string is stored |
 | `buflen` | `int` | length of buf |
 
 ```c
@@ -4548,10 +4548,10 @@ Same as ip4addr_ntoa, but reentrant since a user-supplied buffer is used.
 **Result:** either pointer to buf which now holds the ASCII
 representation of addr or NULL if buf was too small
 
-**Call shape:**
+**Call shape [`ip4addr_ntoa_r`](../net.lm2#L16765):**
 
 ```lm2
-net\lwip\ip4addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4564,13 +4564,13 @@ Source: [ip4_addr.c:275](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | chain of pbufs over that a checksum should be calculated (ip data part) |
-| `proto` | `u8_t` | ipv6 protocol/next header (used for checksum of pseudo header) |
-| `proto_len` | `u16_t` | length of the ipv6 payload (used for checksum of pseudo header) |
-| `src` | `const ip6_addr_t *` | source ipv6 address (used for checksum of pseudo header) |
-| `dest` | `const ip6_addr_t *` | destination ipv6 address (used for checksum of pseudo header) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbufs over that a checksum should be calculated (ip data part) |
+| `proto` | `c.u8_t` | ipv6 protocol/next header (used for checksum of pseudo header) |
+| `proto_len` | `c.u16_t` | length of the ipv6 payload (used for checksum of pseudo header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | source ipv6 address (used for checksum of pseudo header) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | destination ipv6 address (used for checksum of pseudo header) |
 
 ```c
 u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4580,10 +4580,10 @@ Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf c
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape:**
+**Call shape [`ip6_chksum_pseudo`](../net.lm2#L18998):**
 
 ```lm2
-net\lwip\ip6_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4596,14 +4596,14 @@ Source: [inet_chksum.c:331](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | chain of pbufs over that a checksum should be calculated (ip data part) |
-| `proto` | `u8_t` | ipv6 protocol/next header (used for checksum of pseudo header) |
-| `proto_len` | `u16_t` | length of the ipv6 payload (used for checksum of pseudo header) |
-| `chksum_len` | `u16_t` | number of payload bytes used to compute chksum |
-| `src` | `const ip6_addr_t *` | source ipv6 address (used for checksum of pseudo header) |
-| `dest` | `const ip6_addr_t *` | destination ipv6 address (used for checksum of pseudo header) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbufs over that a checksum should be calculated (ip data part) |
+| `proto` | `c.u8_t` | ipv6 protocol/next header (used for checksum of pseudo header) |
+| `proto_len` | `c.u16_t` | length of the ipv6 payload (used for checksum of pseudo header) |
+| `chksum_len` | `c.u16_t` | number of payload bytes used to compute chksum |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | source ipv6 address (used for checksum of pseudo header) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | destination ipv6 address (used for checksum of pseudo header) |
 
 ```c
 u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4613,10 +4613,10 @@ Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf c
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape:**
+**Call shape [`ip6_chksum_pseudo_partial`](../net.lm2#L19041):**
 
 ```lm2
-net\lwip\ip6_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4629,9 +4629,9 @@ Source: [inet_chksum.c:477](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | an IPv6 packet, p->payload pointing to the IPv6 header |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | an IPv6 packet, p->payload pointing to the IPv6 header |
 
 ```c
 void ip6_debug_print ( struct pbuf * p )
@@ -4641,10 +4641,10 @@ Print an IPv6 header by using LWIP_DEBUGF
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ip6_debug_print`](../net.lm2#L16036):**
 
 ```lm2
-net\lwip\ip6_debug_print(p := input_p)
+net\lwip\ip6_debug_print(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4657,11 +4657,11 @@ Source: [ip6.c:1450](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | ipv6 packet to send |
-| `netif` | `struct netif *` | the netif on which to send |
-| `dest` | `const ip6_addr_t *` | destination ipv6 address to which to send |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | ipv6 packet to send |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which to send |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | destination ipv6 address to which to send |
 
 ```c
 err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * dest )
@@ -4674,10 +4674,10 @@ by pointing PBUF_REFs into p
 
 **Result:** ERR_OK if sent successfully, err_t otherwise
 
-**Call shape:**
+**Call shape [`ip6_frag`](../net.lm2#L18522):**
 
 ```lm2
-net\lwip\ip6_frag(p := input_p; netif := input_netif; dest := input_dest)
+net\lwip\ip6_frag(input_p input_netif input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4690,10 +4690,10 @@ Source: [ip6_frag.c:723](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the received IPv6 packet (p->payload points to IPv6 header) |
-| `inp` | `struct netif *` | the netif on which this packet was received |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the received IPv6 packet (p->payload points to IPv6 header) |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which this packet was received |
 
 ```c
 err_t ip6_input ( struct pbuf * p , struct netif * inp )
@@ -4706,10 +4706,10 @@ Finally, the packet is sent to the upper layer protocol input function.
 **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
 processed, but currently always returns ERR_OK)
 
-**Call shape:**
+**Call shape [`ip6_input`](../net.lm2#L18739):**
 
 ```lm2
-net\lwip\ip6_input(p := input_p; inp := input_inp)
+net\lwip\ip6_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4722,11 +4722,11 @@ Source: [ip6.c:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the packet to which we will prepend the options header |
-| `nexth` | `u8_t` | the next header protocol number (e.g. IP6_NEXTH_ICMP6) |
-| `value` | `u8_t` | the value of the router alert option data (e.g. IP6_ROUTER_ALERT_VALUE_MLD) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the packet to which we will prepend the options header |
+| `nexth` | `c.u8_t` | the next header protocol number (e.g. IP6_NEXTH_ICMP6) |
+| `value` | `c.u8_t` | the value of the router alert option data (e.g. IP6_ROUTER_ALERT_VALUE_MLD) |
 
 ```c
 err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
@@ -4738,10 +4738,10 @@ Used by MLD when sending a Multicast listener report/done message.
 
 **Result:** ERR_OK if hop-by-hop header was added, ERR_* otherwise
 
-**Call shape:**
+**Call shape [`ip6_options_add_hbh_ra`](../net.lm2#L19079):**
 
 ```lm2
-net\lwip\ip6_options_add_hbh_ra(p := input_p; nexth := input_nexth; value := input_value)
+net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4754,14 +4754,14 @@ Source: [ip6.c:1395](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IPv6 header and p->payload points to that IPv6 header) |
-| `src` | `const ip6_addr_t *` | the source IPv6 address to send from (if src == IP6_ADDR_ANY, an IP address of the netif is selected and used as source address. if src == NULL, IP6_ADDR_ANY is used as source) |
-| `dest` | `const ip6_addr_t *` | the destination IPv6 address to send the packet to |
-| `hl` | `u8_t` | the Hop Limit value to be set in the IPv6 header |
-| `tc` | `u8_t` | the Traffic Class value to be set in the IPv6 header |
-| `nexth` | `u8_t` | the Next Header to be set in the IPv6 header |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IPv6 header and p->payload points to that IPv6 header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the source IPv6 address to send from (if src == IP6_ADDR_ANY, an IP address of the netif is selected and used as source address. if src == NULL, IP6_ADDR_ANY is used as source) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the destination IPv6 address to send the packet to |
+| `hl` | `c.u8_t` | the Hop Limit value to be set in the IPv6 header |
+| `tc` | `c.u8_t` | the Traffic Class value to be set in the IPv6 header |
+| `nexth` | `c.u8_t` | the Next Header to be set in the IPv6 header |
 
 ```c
 err_t ip6_output ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth )
@@ -4772,10 +4772,10 @@ Simple interface to ip6_output_if. It finds the outgoing network interface and c
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
 
-**Call shape:**
+**Call shape [`ip6_output`](../net.lm2#L18371):**
 
 ```lm2
-net\lwip\ip6_output(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth)
+net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4788,15 +4788,15 @@ Source: [ip6.c:1273](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IPv6 header and p->payload points to that IPv6 header) |
-| `src` | `const ip6_addr_t *` | the source IPv6 address to send from (if src == IP6_ADDR_ANY, an IP address of the netif is selected and used as source address. if src == NULL, IP6_ADDR_ANY is used as source) |
-| `dest` | `const ip6_addr_t *` | the destination IPv6 address to send the packet to |
-| `hl` | `u8_t` | the Hop Limit value to be set in the IPv6 header |
-| `tc` | `u8_t` | the Traffic Class value to be set in the IPv6 header |
-| `nexth` | `u8_t` | the Next Header to be set in the IPv6 header |
-| `netif_hint` | `struct netif_hint *` | netif output hint pointer set to netif->hint before calling ip_output_if() |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IPv6 header and p->payload points to that IPv6 header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the source IPv6 address to send from (if src == IP6_ADDR_ANY, an IP address of the netif is selected and used as source address. if src == NULL, IP6_ADDR_ANY is used as source) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the destination IPv6 address to send the packet to |
+| `hl` | `c.u8_t` | the Hop Limit value to be set in the IPv6 header |
+| `tc` | `c.u8_t` | the Traffic Class value to be set in the IPv6 header |
+| `nexth` | `c.u8_t` | the Next Header to be set in the IPv6 header |
+| `netif_hint` | `c.lmx_control_extra_lwip_struct_netif_hint_e503d9e170` | netif output hint pointer set to netif->hint before calling ip_output_if() |
 
 ```c
 err_t ip6_output_hinted ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif_hint * netif_hint )
@@ -4807,10 +4807,10 @@ Like ip6_output, but takes and addr_hint pointer that is passed on to netif->add
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
 
-**Call shape:**
+**Call shape [`ip6_output_hinted`](../net.lm2#L18423):**
 
 ```lm2
-net\lwip\ip6_output_hinted(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif_hint := input_netif_hint)
+net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4823,15 +4823,15 @@ Source: [ip6.c:1331](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IPv6 header and p->payload points to that IPv6 header) |
-| `src` | `const ip6_addr_t *` | the source IPv6 address to send from (if src == IP6_ADDR_ANY, an IP address of the netif is selected and used as source address. if src == NULL, IP6_ADDR_ANY is used as source) (src is possibly not properly zoned) |
-| `dest` | `const ip6_addr_t *` | the destination IPv6 address to send the packet to (possibly not properly zoned) |
-| `hl` | `u8_t` | the Hop Limit value to be set in the IPv6 header |
-| `tc` | `u8_t` | the Traffic Class value to be set in the IPv6 header |
-| `nexth` | `u8_t` | the Next Header to be set in the IPv6 header |
-| `netif` | `struct netif *` | the netif on which to send this packet |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the packet to send (p->payload points to the data, e.g. next protocol header; if dest == LWIP_IP_HDRINCL, p already includes an IPv6 header and p->payload points to that IPv6 header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the source IPv6 address to send from (if src == IP6_ADDR_ANY, an IP address of the netif is selected and used as source address. if src == NULL, IP6_ADDR_ANY is used as source) (src is possibly not properly zoned) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the destination IPv6 address to send the packet to (possibly not properly zoned) |
+| `hl` | `c.u8_t` | the Hop Limit value to be set in the IPv6 header |
+| `tc` | `c.u8_t` | the Traffic Class value to be set in the IPv6 header |
+| `nexth` | `c.u8_t` | the Next Header to be set in the IPv6 header |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which to send this packet |
 
 ```c
 err_t ip6_output_if ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
@@ -4843,10 +4843,10 @@ Sends an IPv6 packet on a network interface. This function constructs the IPv6 h
 ERR_BUF if p doesn't have enough space for IPv6/LINK headers
 returns errors returned by netif->output_ip6
 
-**Call shape:**
+**Call shape [`ip6_output_if`](../net.lm2#L18682):**
 
 ```lm2
-net\lwip\ip6_output_if(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
+net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4859,15 +4859,15 @@ Source: [ip6.c:1123](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `src` | `const ip6_addr_t *` | Parameter of the source C declaration. |
-| `dest` | `const ip6_addr_t *` | Parameter of the source C declaration. |
-| `hl` | `u8_t` | Parameter of the source C declaration. |
-| `tc` | `u8_t` | Parameter of the source C declaration. |
-| `nexth` | `u8_t` | Parameter of the source C declaration. |
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | — |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | — |
+| `hl` | `c.u8_t` | — |
+| `tc` | `c.u8_t` | — |
+| `nexth` | `c.u8_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
@@ -4877,10 +4877,10 @@ Same as ip6_output_if() but 'src' address is not replaced by netif address when 
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`ip6_output_if_src`](../net.lm2#L18694):**
 
 ```lm2
-net\lwip\ip6_output_if_src(p := input_p; src := input_src; dest := input_dest; hl := input_hl; tc := input_tc; nexth := input_nexth; netif := input_netif)
+net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4893,9 +4893,9 @@ Source: [ip6.c:1169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | points to the IPv6 Fragment Header |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | points to the IPv6 Fragment Header |
 
 ```c
 struct pbuf * ip6_reass ( struct pbuf * p )
@@ -4906,10 +4906,10 @@ Reassembles incoming IPv6 fragments into an IPv6 datagram.
 **Result:** NULL if reassembly is incomplete, pbuf pointing to
 IPv6 Header if reassembly is complete
 
-**Call shape:**
+**Call shape [`ip6_reass`](../net.lm2#L15992):**
 
 ```lm2
-net\lwip\ip6_reass(p := input_p)
+net\lwip\ip6_reass(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4930,7 +4930,7 @@ void ip6_reass_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ip6_reass_tmr`](../net.lm2#L20776):**
 
 ```lm2
 net\lwip\ip6_reass_tmr()
@@ -4948,10 +4948,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const ip6_addr_t *` | the source IPv6 address, if known |
-| `dest` | `const ip6_addr_t *` | the destination IPv6 address for which to find the route |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the source IPv6 address, if known |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the destination IPv6 address for which to find the route |
 
 ```c
 struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
@@ -4963,10 +4963,10 @@ Note that each of the two given addresses may or may not be properly zoned.
 
 **Result:** the netif on which to send to reach dest
 
-**Call shape:**
+**Call shape [`ip6_route`](../net.lm2#L15450):**
 
 ```lm2
-net\lwip\ip6_route(src := input_src; dest := input_dest)
+net\lwip\ip6_route(input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4979,10 +4979,10 @@ Source: [ip6.c:67](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif on which to send a packet |
-| `dest` | `const ip6_addr_t *` | the destination we are trying to reach (possibly not properly zoned) |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which to send a packet |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the destination we are trying to reach (possibly not properly zoned) |
 
 ```c
 const ip_addr_t * ip6_select_source_address ( struct netif * netif , const ip6_addr_t * dest )
@@ -4991,10 +4991,10 @@ const ip_addr_t * ip6_select_source_address ( struct netif * netif , const ip6_a
 **Result:** the most suitable source address to use, or NULL if no suitable
 source address is found
 
-**Call shape:**
+**Call shape [`ip6_select_source_address`](../net.lm2#L17814):**
 
 ```lm2
-net\lwip\ip6_select_source_address(netif := input_netif; dest := input_dest)
+net\lwip\ip6_select_source_address(input_netif input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5007,10 +5007,10 @@ Source: [ip6.c:257](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `const char *` | IPv6 address in ascii representation (e.g. "FF01::1") |
-| `addr` | `ip6_addr_t *` | pointer to which to save the ip address in network order |
+| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | IPv6 address in ascii representation (e.g. "FF01::1") |
+| `addr` | `@c.ip6_addr_t` | pointer to which to save the ip address in network order |
 
 ```c
 int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
@@ -5020,10 +5020,10 @@ Check whether "cp" is a valid ascii representation of an IPv6 address and conver
 
 **Result:** 1 if cp could be converted to addr, 0 on failure
 
-**Call shape:**
+**Call shape [`ip6addr_aton`](../net.lm2#L16601):**
 
 ```lm2
-net\lwip\ip6addr_aton(cp := input_cp; addr := input_addr)
+net\lwip\ip6addr_aton(input_cp input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5036,9 +5036,9 @@ Source: [ip6_addr.c:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `const ip6_addr_t *` | ip6 address in network order to convert |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ip6 address in network order to convert |
 
 ```c
 char * ip6addr_ntoa ( const ip6_addr_t * addr )
@@ -5052,10 +5052,10 @@ returns ptr to static buffer; not reentrant!
 **Result:** pointer to a global static (!) buffer that holds the ASCII
 representation of addr
 
-**Call shape:**
+**Call shape [`ip6addr_ntoa`](../net.lm2#L15411):**
 
 ```lm2
-net\lwip\ip6addr_ntoa(addr := input_addr)
+net\lwip\ip6addr_ntoa(input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5068,10 +5068,10 @@ Source: [ip6_addr.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `const ip6_addr_t *` | ip6 address in network order to convert |
-| `buf` | `char *` | target buffer where the string is stored |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ip6 address in network order to convert |
+| `buf` | `@char` | target buffer where the string is stored |
 | `buflen` | `int` | length of buf |
 
 ```c
@@ -5083,10 +5083,10 @@ Same as ipaddr_ntoa, but reentrant since a user-supplied buffer is used.
 **Result:** either pointer to buf which now holds the ASCII
 representation of addr or NULL if buf was too small
 
-**Call shape:**
+**Call shape [`ip6addr_ntoa_r`](../net.lm2#L16795):**
 
 ```lm2
-net\lwip\ip6addr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5099,13 +5099,13 @@ Source: [ip6_addr.c:224](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | chain of pbufs over that a checksum should be calculated (ip data part) |
-| `proto` | `u8_t` | ip protocol (used for checksum of pseudo header) |
-| `proto_len` | `u16_t` | length of the ip data part (used for checksum of pseudo header) |
-| `src` | `const ip_addr_t *` | source ip address (used for checksum of pseudo header) |
-| `dest` | `const ip_addr_t *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbufs over that a checksum should be calculated (ip data part) |
+| `proto` | `c.u8_t` | ip protocol (used for checksum of pseudo header) |
+| `proto_len` | `c.u16_t` | length of the ip data part (used for checksum of pseudo header) |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | source ip address (used for checksum of pseudo header) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 u16_t ip_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip_addr_t * src , const ip_addr_t * dest )
@@ -5118,10 +5118,10 @@ IP addresses are expected to be in network byte order.
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape:**
+**Call shape [`ip_chksum_pseudo`](../net.lm2#L18977):**
 
 ```lm2
-net\lwip\ip_chksum_pseudo(p := input_p; proto := input_proto; proto_len := input_proto_len; src := input_src; dest := input_dest)
+net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5134,14 +5134,14 @@ Source: [inet_chksum.c:366](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | chain of pbufs over that a checksum should be calculated (ip data part) |
-| `proto` | `u8_t` | ip protocol (used for checksum of pseudo header) |
-| `proto_len` | `u16_t` | length of the ip data part (used for checksum of pseudo header) |
-| `chksum_len` | `u16_t` | Parameter of the source C declaration. |
-| `src` | `const ip_addr_t *` | source ip address (used for checksum of pseudo header) |
-| `dest` | `const ip_addr_t *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbufs over that a checksum should be calculated (ip data part) |
+| `proto` | `c.u8_t` | ip protocol (used for checksum of pseudo header) |
+| `proto_len` | `c.u16_t` | length of the ip data part (used for checksum of pseudo header) |
+| `chksum_len` | `c.u16_t` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | source ip address (used for checksum of pseudo header) |
+| `dest` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 u16_t ip_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip_addr_t * src , const ip_addr_t * dest )
@@ -5153,10 +5153,10 @@ Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a p
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape:**
+**Call shape [`ip_chksum_pseudo_partial`](../net.lm2#L18957):**
 
 ```lm2
-net\lwip\ip_chksum_pseudo_partial(p := input_p; proto := input_proto; proto_len := input_proto_len; chksum_len := input_chksum_len; src := input_src; dest := input_dest)
+net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5169,10 +5169,10 @@ Source: [inet_chksum.c:514](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `inp` | `struct netif *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t ip_input ( struct pbuf * p , struct netif * inp )
@@ -5180,10 +5180,10 @@ err_t ip_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`ip_input`](../net.lm2#L18745):**
 
 ```lm2
-net\lwip\ip_input(p := input_p; inp := input_inp)
+net\lwip\ip_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5206,7 +5206,7 @@ void ip_reass_init ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ip_reass_init`](../net.lm2#L20781):**
 
 ```lm2
 net\lwip\ip_reass_init()
@@ -5236,7 +5236,7 @@ Should be called every 1000 msec (defined by IP_TMR_INTERVAL).
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ip_reass_tmr`](../net.lm2#L20787):**
 
 ```lm2
 net\lwip\ip_reass_tmr()
@@ -5252,9 +5252,9 @@ Source: [ip4_frag.c:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `const char *` | IP address in ascii representation (e.g. "127.0.0.1") |
+| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | IP address in ascii representation (e.g. "127.0.0.1") |
 
 ```c
 u32_t ipaddr_addr ( const char * cp )
@@ -5267,10 +5267,10 @@ The value returned is in network order.
 
 **Result:** ip address in network order
 
-**Call shape:**
+**Call shape [`ipaddr_addr`](../net.lm2#L15280):**
 
 ```lm2
-net\lwip\ipaddr_addr(cp := input_cp)
+net\lwip\ipaddr_addr(input_cp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5283,10 +5283,10 @@ Source: [ip4_addr.c:115](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `const char *` | IP address string to convert |
-| `addr` | `ip_addr_t *` | conversion result is stored here |
+| `cp` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | IP address string to convert |
+| `addr` | `@c.ip_addr_t` | conversion result is stored here |
 
 ```c
 int ipaddr_aton ( const char * cp , ip_addr_t * addr )
@@ -5294,10 +5294,10 @@ int ipaddr_aton ( const char * cp , ip_addr_t * addr )
 
 **Result:** 1 on success, 0 on error
 
-**Call shape:**
+**Call shape [`ipaddr_aton`](../net.lm2#L16655):**
 
 ```lm2
-net\lwip\ipaddr_aton(cp := input_cp; addr := input_addr)
+net\lwip\ipaddr_aton(input_cp input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5310,9 +5310,9 @@ Source: [ip.c:113](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `const ip_addr_t *` | ip address in network order to convert |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | ip address in network order to convert |
 
 ```c
 char * ipaddr_ntoa ( const ip_addr_t * addr )
@@ -5321,10 +5321,10 @@ char * ipaddr_ntoa ( const ip_addr_t * addr )
 **Result:** pointer to a global static (!) buffer that holds the ASCII
 representation of addr
 
-**Call shape:**
+**Call shape [`ipaddr_ntoa`](../net.lm2#L15482):**
 
 ```lm2
-net\lwip\ipaddr_ntoa(addr := input_addr)
+net\lwip\ipaddr_ntoa(input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5337,10 +5337,10 @@ Source: [ip.c:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d787
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `const ip_addr_t *` | ip address in network order to convert |
-| `buf` | `char *` | target buffer where the string is stored |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | ip address in network order to convert |
+| `buf` | `@char` | target buffer where the string is stored |
 | `buflen` | `int` | length of buf |
 
 ```c
@@ -5350,10 +5350,10 @@ char * ipaddr_ntoa_r ( const ip_addr_t * addr , char * buf , int buflen )
 **Result:** either pointer to buf which now holds the ASCII
 representation of addr or NULL if buf was too small
 
-**Call shape:**
+**Call shape [`ipaddr_ntoa_r`](../net.lm2#L16810):**
 
 ```lm2
-net\lwip\ipaddr_ntoa_r(addr := input_addr; buf := input_buf; buflen := input_buflen)
+net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5366,11 +5366,11 @@ Source: [ip.c:91](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d787
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `addr` | `struct sockaddr *` | Parameter of the source C declaration. |
-| `addrlen` | `socklen_t *` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `addr` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
+| `addrlen` | `@c.socklen_t` | — |
 
 ```c
 int lwip_accept ( int s , struct sockaddr * addr , socklen_t * addrlen )
@@ -5378,10 +5378,10 @@ int lwip_accept ( int s , struct sockaddr * addr , socklen_t * addrlen )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_accept`](../net.lm2#L20223):**
 
 ```lm2
-net\lwip\lwip_accept(s := input_s; addr := input_addr; addrlen := input_addrlen)
+net\lwip\lwip_accept(input_s input_addr input_addrlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5396,11 +5396,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `name` | `const struct sockaddr *` | Parameter of the source C declaration. |
-| `namelen` | `socklen_t` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
+| `namelen` | `c.socklen_t` | — |
 
 ```c
 int lwip_bind ( int s , const struct sockaddr * name , socklen_t namelen )
@@ -5408,10 +5408,10 @@ int lwip_bind ( int s , const struct sockaddr * name , socklen_t namelen )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_bind`](../net.lm2#L20122):**
 
 ```lm2
-net\lwip\lwip_bind(s := input_s; name := input_name; namelen := input_namelen)
+net\lwip\lwip_bind(input_s input_name input_namelen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5426,11 +5426,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `len` | `u16_t` | Parameter of the source C declaration. |
+| `dst` | `@` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `len` | `c.u16_t` | — |
 
 ```c
 u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
@@ -5440,10 +5440,10 @@ Safe but slow: first call MEMCPY, then call LWIP_CHKSUM. For architectures with 
 
 **Native result:** `u16_t`.
 
-**Call shape:**
+**Call shape [`lwip_chksum_copy`](../net.lm2#L20377):**
 
 ```lm2
-net\lwip\lwip_chksum_copy(dst := input_dst; src := input_src; len := input_len)
+net\lwip\lwip_chksum_copy(input_dst input_src input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5456,9 +5456,9 @@ Source: [inet_chksum.c:598](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
 
 ```c
 int lwip_close ( int s )
@@ -5466,10 +5466,10 @@ int lwip_close ( int s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_close`](../net.lm2#L16392):**
 
 ```lm2
-net\lwip\lwip_close(s := input_s)
+net\lwip\lwip_close(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5484,11 +5484,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `name` | `const struct sockaddr *` | Parameter of the source C declaration. |
-| `namelen` | `socklen_t` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
+| `namelen` | `c.socklen_t` | — |
 
 ```c
 int lwip_connect ( int s , const struct sockaddr * name , socklen_t namelen )
@@ -5496,10 +5496,10 @@ int lwip_connect ( int s , const struct sockaddr * name , socklen_t namelen )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_connect`](../net.lm2#L20129):**
 
 ```lm2
-net\lwip\lwip_connect(s := input_s; name := input_name; namelen := input_namelen)
+net\lwip\lwip_connect(input_s input_name input_namelen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5514,9 +5514,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `void *` | unused argument |
+| `arg` | `@` | unused argument |
 
 ```c
 void lwip_cyclic_timer ( void * arg )
@@ -5526,10 +5526,10 @@ Timer callback function that calls cyclic->handler() and reschedules itself.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lwip_cyclic_timer`](../net.lm2#L20908):**
 
 ```lm2
-net\lwip\lwip_cyclic_timer(arg := input_arg)
+net\lwip\lwip_cyclic_timer(input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5542,11 +5542,11 @@ Source: [timeouts.c:223](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `cmd` | `int` | Parameter of the source C declaration. |
-| `val` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `cmd` | `int` | — |
+| `val` | `int` | — |
 
 ```c
 int lwip_fcntl ( int s , int cmd , int val )
@@ -5554,10 +5554,10 @@ int lwip_fcntl ( int s , int cmd , int val )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_fcntl`](../net.lm2#L16416):**
 
 ```lm2
-net\lwip\lwip_fcntl(s := input_s; cmd := input_cmd; val := input_val)
+net\lwip\lwip_fcntl(input_s input_cmd input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5572,9 +5572,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ai` | `struct addrinfo *` | Parameter of the source C declaration. |
+| `ai` | `c.lmx_control_extra_lwip_struct_addrinfo_e9334b949a` | — |
 
 ```c
 void lwip_freeaddrinfo ( struct addrinfo * ai )
@@ -5582,10 +5582,10 @@ void lwip_freeaddrinfo ( struct addrinfo * ai )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lwip_freeaddrinfo`](../net.lm2#L15536):**
 
 ```lm2
-net\lwip\lwip_freeaddrinfo(ai := input_ai)
+net\lwip\lwip_freeaddrinfo(input_ai)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5610,7 +5610,7 @@ Use a special, reproducible version of rand() for fuzz tests?
 
 **Native result:** `u32_t`.
 
-**Call shape:**
+**Call shape [`lwip_fuzz_rand`](../net.lm2#L20675):**
 
 ```lm2
 net\lwip\lwip_fuzz_rand()
@@ -5626,12 +5626,12 @@ Source: [arch.h:385](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nodename` | `const char *` | Parameter of the source C declaration. |
-| `servname` | `const char *` | Parameter of the source C declaration. |
-| `hints` | `const struct addrinfo *` | Parameter of the source C declaration. |
-| `res` | `struct addrinfo * *` | Parameter of the source C declaration. |
+| `nodename` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `servname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `hints` | `c.lmx_control_extra_lwip_readonly_struct_addrinfo_a5cbe893bc` | — |
+| `res` | `c.lmx_control_extra_lwip_struct_addrinfo_bde75bf4e0` | — |
 
 ```c
 int lwip_getaddrinfo ( const char * nodename , const char * servname , const struct addrinfo * hints , struct addrinfo * * res )
@@ -5639,10 +5639,10 @@ int lwip_getaddrinfo ( const char * nodename , const char * servname , const str
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_getaddrinfo`](../net.lm2#L16470):**
 
 ```lm2
-net\lwip\lwip_getaddrinfo(nodename := input_nodename; servname := input_servname; hints := input_hints; res := input_res)
+net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5657,9 +5657,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 struct hostent * lwip_gethostbyname ( const char * name )
@@ -5667,10 +5667,10 @@ struct hostent * lwip_gethostbyname ( const char * name )
 
 **Native result:** `struct hostent *`.
 
-**Call shape:**
+**Call shape [`lwip_gethostbyname`](../net.lm2#L15298):**
 
 ```lm2
-net\lwip\lwip_gethostbyname(name := input_name)
+net\lwip\lwip_gethostbyname(input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5685,14 +5685,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `ret` | `struct hostent *` | Parameter of the source C declaration. |
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `buflen` | `size_t` | Parameter of the source C declaration. |
-| `result` | `struct hostent * *` | Parameter of the source C declaration. |
-| `h_errnop` | `int *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `ret` | `c.lmx_control_extra_lwip_struct_hostent_76acaa2dc7` | — |
+| `buf` | `@char` | — |
+| `buflen` | `size_t` | — |
+| `result` | `c.lmx_control_extra_lwip_struct_hostent_2a488b3086` | — |
+| `h_errnop` | `@int` | — |
 
 ```c
 int lwip_gethostbyname_r ( const char * name , struct hostent * ret , char * buf , size_t buflen , struct hostent * * result , int * h_errnop )
@@ -5700,10 +5700,10 @@ int lwip_gethostbyname_r ( const char * name , struct hostent * ret , char * buf
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_gethostbyname_r`](../net.lm2#L16527):**
 
 ```lm2
-net\lwip\lwip_gethostbyname_r(name := input_name; ret := input_ret; buf := input_buf; buflen := input_buflen; result := input_result; h_errnop := input_h_errnop)
+net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5718,11 +5718,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `name` | `struct sockaddr *` | Parameter of the source C declaration. |
-| `namelen` | `socklen_t *` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `name` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
+| `namelen` | `@c.socklen_t` | — |
 
 ```c
 int lwip_getpeername ( int s , struct sockaddr * name , socklen_t * namelen )
@@ -5730,10 +5730,10 @@ int lwip_getpeername ( int s , struct sockaddr * name , socklen_t * namelen )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_getpeername`](../net.lm2#L20236):**
 
 ```lm2
-net\lwip\lwip_getpeername(s := input_s; name := input_name; namelen := input_namelen)
+net\lwip\lwip_getpeername(input_s input_name input_namelen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5748,11 +5748,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `name` | `struct sockaddr *` | Parameter of the source C declaration. |
-| `namelen` | `socklen_t *` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `name` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
+| `namelen` | `@c.socklen_t` | — |
 
 ```c
 int lwip_getsockname ( int s , struct sockaddr * name , socklen_t * namelen )
@@ -5760,10 +5760,10 @@ int lwip_getsockname ( int s , struct sockaddr * name , socklen_t * namelen )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_getsockname`](../net.lm2#L20243):**
 
 ```lm2
-net\lwip\lwip_getsockname(s := input_s; name := input_name; namelen := input_namelen)
+net\lwip\lwip_getsockname(input_s input_name input_namelen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5778,13 +5778,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `optname` | `int` | Parameter of the source C declaration. |
-| `optval` | `void *` | Parameter of the source C declaration. |
-| `optlen` | `socklen_t *` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `level` | `int` | — |
+| `optname` | `int` | — |
+| `optval` | `@` | — |
+| `optlen` | `@c.socklen_t` | — |
 
 ```c
 int lwip_getsockopt ( int s , int level , int optname , void * optval , socklen_t * optlen )
@@ -5792,10 +5792,10 @@ int lwip_getsockopt ( int s , int level , int optname , void * optval , socklen_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_getsockopt`](../net.lm2#L20293):**
 
 ```lm2
-net\lwip\lwip_getsockopt(s := input_s; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5810,9 +5810,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `u32_t` | u32_t in host byte order |
+| `x` | `c.u32_t` | u32_t in host byte order |
 
 ```c
 u32_t lwip_htonl ( u32_t x )
@@ -5822,10 +5822,10 @@ Convert an u32_t from host- to network byte order.
 
 **Result:** n in network byte order
 
-**Call shape:**
+**Call shape [`lwip_htonl`](../net.lm2#L16276):**
 
 ```lm2
-net\lwip\lwip_htonl(x := input_x)
+net\lwip\lwip_htonl(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5838,9 +5838,9 @@ Source: [def.c:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `u16_t` | u16_t in host byte order |
+| `x` | `c.u16_t` | u16_t in host byte order |
 
 ```c
 u16_t lwip_htons ( u16_t x )
@@ -5850,10 +5850,10 @@ Convert an u16_t from host- to network byte order.
 
 **Result:** n in network byte order
 
-**Call shape:**
+**Call shape [`lwip_htons`](../net.lm2#L16244):**
 
 ```lm2
-net\lwip\lwip_htons(x := input_x)
+net\lwip\lwip_htons(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5866,10 +5866,10 @@ Source: [def.c:69](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ifindex` | `unsigned int` | Parameter of the source C declaration. |
-| `ifname` | `char *` | Parameter of the source C declaration. |
+| `ifindex` | `unsigned` | — |
+| `ifname` | `@char` | — |
 
 ```c
 char * lwip_if_indextoname ( unsigned int ifindex , char * ifname )
@@ -5877,10 +5877,10 @@ char * lwip_if_indextoname ( unsigned int ifindex , char * ifname )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lwip_if_indextoname`](../net.lm2#L20612):**
 
 ```lm2
-net\lwip\lwip_if_indextoname(ifindex := input_ifindex; ifname := input_ifname)
+net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5895,9 +5895,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ifname` | `const char *` | Parameter of the source C declaration. |
+| `ifname` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 unsigned int lwip_if_nametoindex ( const char * ifname )
@@ -5905,10 +5905,10 @@ unsigned int lwip_if_nametoindex ( const char * ifname )
 
 **Native result:** `unsigned int`.
 
-**Call shape:**
+**Call shape [`lwip_if_nametoindex`](../net.lm2#L15289):**
 
 ```lm2
-net\lwip\lwip_if_nametoindex(ifname := input_ifname)
+net\lwip\lwip_if_nametoindex(input_ifname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5923,12 +5923,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `size` | `socklen_t` | Parameter of the source C declaration. |
+| `af` | `int` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `dst` | `@char` | — |
+| `size` | `c.socklen_t` | — |
 
 ```c
 const char * lwip_inet_ntop ( int af , const void * src , char * dst , socklen_t size )
@@ -5936,10 +5936,10 @@ const char * lwip_inet_ntop ( int af , const void * src , char * dst , socklen_t
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`lwip_inet_ntop`](../net.lm2#L20145):**
 
 ```lm2
-net\lwip\lwip_inet_ntop(af := input_af; src := input_src; dst := input_dst; size := input_size)
+net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5954,11 +5954,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `af` | `int` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
+| `af` | `int` | — |
+| `src` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `dst` | `@` | — |
 
 ```c
 int lwip_inet_pton ( int af , const char * src , void * dst )
@@ -5966,10 +5966,10 @@ int lwip_inet_pton ( int af , const char * src , void * dst )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_inet_pton`](../net.lm2#L20073):**
 
 ```lm2
-net\lwip\lwip_inet_pton(af := input_af; src := input_src; dst := input_dst)
+net\lwip\lwip_inet_pton(input_af input_src input_dst)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5994,7 +5994,7 @@ Modules initialization
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lwip_init`](../net.lm2#L20793):**
 
 ```lm2
 net\lwip\lwip_init()
@@ -6010,11 +6010,11 @@ Source: [init.h:93](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `cmd` | `long` | Parameter of the source C declaration. |
-| `argp` | `void *` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `cmd` | `c.long` | — |
+| `argp` | `@` | — |
 
 ```c
 int lwip_ioctl ( int s , long cmd , void * argp )
@@ -6022,10 +6022,10 @@ int lwip_ioctl ( int s , long cmd , void * argp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_ioctl`](../net.lm2#L20257):**
 
 ```lm2
-net\lwip\lwip_ioctl(s := input_s; cmd := input_cmd; argp := input_argp)
+net\lwip\lwip_ioctl(input_s input_cmd input_argp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6040,11 +6040,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `char *` | Parameter of the source C declaration. |
-| `bufsize` | `size_t` | Parameter of the source C declaration. |
-| `number` | `int` | Parameter of the source C declaration. |
+| `result` | `@char` | — |
+| `bufsize` | `size_t` | — |
+| `number` | `int` | — |
 
 ```c
 void lwip_itoa ( char * result , size_t bufsize , int number )
@@ -6054,10 +6054,10 @@ This can be #defined to itoa() or snprintf(result, bufsize, "%d", number) depend
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lwip_itoa`](../net.lm2#L20582):**
 
 ```lm2
-net\lwip\lwip_itoa(result := input_result; bufsize := input_bufsize; number := input_number)
+net\lwip\lwip_itoa(input_result input_bufsize input_number)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6070,10 +6070,10 @@ Source: [def.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `backlog` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `backlog` | `int` | — |
 
 ```c
 int lwip_listen ( int s , int backlog )
@@ -6081,10 +6081,10 @@ int lwip_listen ( int s , int backlog )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_listen`](../net.lm2#L16403):**
 
 ```lm2
-net\lwip\lwip_listen(s := input_s; backlog := input_backlog)
+net\lwip\lwip_listen(input_s input_backlog)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6099,11 +6099,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const void *` | Parameter of the source C declaration. |
-| `s2` | `const void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `s1` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `s2` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `len` | `size_t` | — |
 
 ```c
 int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
@@ -6113,10 +6113,10 @@ This could be #defined to something existing on your platform The goal of this f
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_memcmp_consttime`](../net.lm2#L17013):**
 
 ```lm2
-net\lwip\lwip_memcmp_consttime(s1 := input_s1; s2 := input_s2; len := input_len)
+net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6129,11 +6129,11 @@ Source: [def.h:152](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fds` | `struct pollfd *` | Parameter of the source C declaration. |
-| `nfds` | `nfds_t` | Parameter of the source C declaration. |
-| `timeout` | `int` | Parameter of the source C declaration. |
+| `fds` | `c.lmx_control_extra_lwip_struct_pollfd_d9e14947fa` | — |
+| `nfds` | `c.nfds_t` | — |
+| `timeout` | `int` | — |
 
 ```c
 int lwip_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
@@ -6141,10 +6141,10 @@ int lwip_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_poll`](../net.lm2#L19132):**
 
 ```lm2
-net\lwip\lwip_poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+net\lwip\lwip_poll(input_fds input_nfds input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6159,11 +6159,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `mem` | `@` | — |
+| `len` | `size_t` | — |
 
 ```c
 ssize_t lwip_read ( int s , void * mem , size_t len )
@@ -6171,10 +6171,10 @@ ssize_t lwip_read ( int s , void * mem , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_read`](../net.lm2#L20307):**
 
 ```lm2
-net\lwip\lwip_read(s := input_s; mem := input_mem; len := input_len)
+net\lwip\lwip_read(input_s input_mem input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6189,11 +6189,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `iov` | `const struct iovec *` | Parameter of the source C declaration. |
-| `iovcnt` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `iov` | `c.lmx_control_extra_lwip_readonly_struct_iovec_20fbf1d5eb` | — |
+| `iovcnt` | `int` | — |
 
 ```c
 ssize_t lwip_readv ( int s , const struct iovec * iov , int iovcnt )
@@ -6201,10 +6201,10 @@ ssize_t lwip_readv ( int s , const struct iovec * iov , int iovcnt )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_readv`](../net.lm2#L20087):**
 
 ```lm2
-net\lwip\lwip_readv(s := input_s; iov := input_iov; iovcnt := input_iovcnt)
+net\lwip\lwip_readv(input_s input_iov input_iovcnt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6219,12 +6219,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `mem` | `@` | — |
+| `len` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t lwip_recv ( int s , void * mem , size_t len , int flags )
@@ -6232,10 +6232,10 @@ ssize_t lwip_recv ( int s , void * mem , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_recv`](../net.lm2#L20323):**
 
 ```lm2
-net\lwip\lwip_recv(s := input_s; mem := input_mem; len := input_len; flags := input_flags)
+net\lwip\lwip_recv(input_s input_mem input_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6250,14 +6250,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
-| `from` | `struct sockaddr *` | Parameter of the source C declaration. |
-| `fromlen` | `socklen_t *` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `mem` | `@` | — |
+| `len` | `size_t` | — |
+| `flags` | `int` | — |
+| `from` | `c.lmx_control_extra_lwip_struct_sockaddr_b4fba88d2d` | — |
+| `fromlen` | `@c.socklen_t` | — |
 
 ```c
 ssize_t lwip_recvfrom ( int s , void * mem , size_t len , int flags , struct sockaddr * from , socklen_t * fromlen )
@@ -6265,10 +6265,10 @@ ssize_t lwip_recvfrom ( int s , void * mem , size_t len , int flags , struct soc
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_recvfrom`](../net.lm2#L20343):**
 
 ```lm2
-net\lwip\lwip_recvfrom(s := input_s; mem := input_mem; len := input_len; flags := input_flags; from := input_from; fromlen := input_fromlen)
+net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6283,11 +6283,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `message` | `struct msghdr *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `message` | `c.lmx_control_extra_lwip_struct_msghdr_4427c58ced` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t lwip_recvmsg ( int s , struct msghdr * message , int flags )
@@ -6295,10 +6295,10 @@ ssize_t lwip_recvmsg ( int s , struct msghdr * message , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_recvmsg`](../net.lm2#L20209):**
 
 ```lm2
-net\lwip\lwip_recvmsg(s := input_s; message := input_message; flags := input_flags)
+net\lwip\lwip_recvmsg(input_s input_message input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6313,13 +6313,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `maxfdp1` | `int` | Parameter of the source C declaration. |
-| `readset` | `fd_set *` | Parameter of the source C declaration. |
-| `writeset` | `fd_set *` | Parameter of the source C declaration. |
-| `exceptset` | `fd_set *` | Parameter of the source C declaration. |
-| `timeout` | `struct timeval *` | Parameter of the source C declaration. |
+| `maxfdp1` | `int` | — |
+| `readset` | `@c.fd_set` | — |
+| `writeset` | `@c.fd_set` | — |
+| `exceptset` | `@c.fd_set` | — |
+| `timeout` | `c.lmx_control_extra_lwip_struct_timeval_747ddeb7dd` | — |
 
 ```c
 int lwip_select ( int maxfdp1 , fd_set * readset , fd_set * writeset , fd_set * exceptset , struct timeval * timeout )
@@ -6327,10 +6327,10 @@ int lwip_select ( int maxfdp1 , fd_set * readset , fd_set * writeset , fd_set * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_select`](../net.lm2#L20361):**
 
 ```lm2
-net\lwip\lwip_select(maxfdp1 := input_maxfdp1; readset := input_readset; writeset := input_writeset; exceptset := input_exceptset; timeout := input_timeout)
+net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6345,12 +6345,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `dataptr` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t lwip_send ( int s , const void * dataptr , size_t size , int flags )
@@ -6358,10 +6358,10 @@ ssize_t lwip_send ( int s , const void * dataptr , size_t size , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_send`](../net.lm2#L20195):**
 
 ```lm2
-net\lwip\lwip_send(s := input_s; dataptr := input_dataptr; size := input_size; flags := input_flags)
+net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6376,11 +6376,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `message` | `const struct msghdr *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `message` | `c.lmx_control_extra_lwip_readonly_struct_msghdr_2a8606aae2` | — |
+| `flags` | `int` | — |
 
 ```c
 ssize_t lwip_sendmsg ( int s , const struct msghdr * message , int flags )
@@ -6388,10 +6388,10 @@ ssize_t lwip_sendmsg ( int s , const struct msghdr * message , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_sendmsg`](../net.lm2#L20108):**
 
 ```lm2
-net\lwip\lwip_sendmsg(s := input_s; message := input_message; flags := input_flags)
+net\lwip\lwip_sendmsg(input_s input_message input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6406,14 +6406,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `dataptr` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
-| `to` | `const struct sockaddr *` | Parameter of the source C declaration. |
-| `tolen` | `socklen_t` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `size_t` | — |
+| `flags` | `int` | — |
+| `to` | `c.lmx_control_extra_lwip_readonly_struct_sockaddr_bf1bc37abd` | — |
+| `tolen` | `c.socklen_t` | — |
 
 ```c
 ssize_t lwip_sendto ( int s , const void * dataptr , size_t size , int flags , const struct sockaddr * to , socklen_t tolen )
@@ -6421,10 +6421,10 @@ ssize_t lwip_sendto ( int s , const void * dataptr , size_t size , int flags , c
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_sendto`](../net.lm2#L20179):**
 
 ```lm2
-net\lwip\lwip_sendto(s := input_s; dataptr := input_dataptr; size := input_size; flags := input_flags; to := input_to; tolen := input_tolen)
+net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6439,13 +6439,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `optname` | `int` | Parameter of the source C declaration. |
-| `optval` | `const void *` | Parameter of the source C declaration. |
-| `optlen` | `socklen_t` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `level` | `int` | — |
+| `optname` | `int` | — |
+| `optval` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `optlen` | `c.socklen_t` | — |
 
 ```c
 int lwip_setsockopt ( int s , int level , int optname , const void * optval , socklen_t optlen )
@@ -6453,10 +6453,10 @@ int lwip_setsockopt ( int s , int level , int optname , const void * optval , so
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_setsockopt`](../net.lm2#L20275):**
 
 ```lm2
-net\lwip\lwip_setsockopt(s := input_s; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6471,10 +6471,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `how` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `how` | `int` | — |
 
 ```c
 int lwip_shutdown ( int s , int how )
@@ -6482,10 +6482,10 @@ int lwip_shutdown ( int s , int how )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_shutdown`](../net.lm2#L16427):**
 
 ```lm2
-net\lwip\lwip_shutdown(s := input_s; how := input_how)
+net\lwip\lwip_shutdown(input_s input_how)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6500,11 +6500,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `domain` | `int` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `protocol` | `int` | Parameter of the source C declaration. |
+| `domain` | `int` | — |
+| `type` | `int` | — |
+| `protocol` | `int` | — |
 
 ```c
 int lwip_socket ( int domain , int type , int protocol )
@@ -6512,10 +6512,10 @@ int lwip_socket ( int domain , int type , int protocol )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_socket`](../net.lm2#L16383):**
 
 ```lm2
-net\lwip\lwip_socket(domain := input_domain; type := input_type; protocol := input_protocol)
+net\lwip\lwip_socket(input_domain input_type input_protocol)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6540,7 +6540,7 @@ LWIP_NETCONN_SEM_PER_THREAD==1: destroy thread-local semaphore
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lwip_socket_thread_cleanup`](../net.lm2#L20799):**
 
 ```lm2
 net\lwip\lwip_socket_thread_cleanup()
@@ -6566,7 +6566,7 @@ LWIP_NETCONN_SEM_PER_THREAD==1: initialize thread-local semaphore
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lwip_socket_thread_init`](../net.lm2#L20805):**
 
 ```lm2
 net\lwip\lwip_socket_thread_init()
@@ -6582,9 +6582,9 @@ Source: [sockets.h:548](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `err_t` | Parameter of the source C declaration. |
+| `err` | `c.err_t` | — |
 
 ```c
 extern const char * lwip_strerr ( err_t err )
@@ -6592,10 +6592,10 @@ extern const char * lwip_strerr ( err_t err )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`lwip_strerr`](../net.lm2#L15248):**
 
 ```lm2
-net\lwip\lwip_strerr(err := input_err)
+net\lwip\lwip_strerr(input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6610,10 +6610,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const char *` | Parameter of the source C declaration. |
-| `str2` | `const char *` | Parameter of the source C declaration. |
+| `str1` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `str2` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 int lwip_stricmp ( const char * str1 , const char * str2 )
@@ -6623,10 +6623,10 @@ This can be #defined to stricmp() or strcasecmp() depending on your platform
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_stricmp`](../net.lm2#L15331):**
 
 ```lm2
-net\lwip\lwip_stricmp(str1 := input_str1; str2 := input_str2)
+net\lwip\lwip_stricmp(input_str1 input_str2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6639,11 +6639,11 @@ Source: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const char *` | Parameter of the source C declaration. |
-| `str2` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `str1` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `str2` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `len` | `size_t` | — |
 
 ```c
 int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
@@ -6653,10 +6653,10 @@ This can be #defined to strnicmp() or strncasecmp() depending on your platform
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lwip_strnicmp`](../net.lm2#L16507):**
 
 ```lm2
-net\lwip\lwip_strnicmp(str1 := input_str1; str2 := input_str2; len := input_len)
+net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6669,11 +6669,11 @@ Source: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `token` | `const char *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `token` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `n` | `size_t` | — |
 
 ```c
 char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
@@ -6683,10 +6683,10 @@ This can be #defined to strnistr() depending on your platform
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lwip_strnistr`](../net.lm2#L16485):**
 
 ```lm2
-net\lwip\lwip_strnistr(buffer := input_buffer; token := input_token; n := input_n)
+net\lwip\lwip_strnistr(input_buffer input_token input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6699,11 +6699,11 @@ Source: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `token` | `const char *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `token` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `n` | `size_t` | — |
 
 ```c
 char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
@@ -6713,10 +6713,10 @@ This can be #defined to strnstr() depending on your platform
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lwip_strnstr`](../net.lm2#L16493):**
 
 ```lm2
-net\lwip\lwip_strnstr(buffer := input_buffer; token := input_token; n := input_n)
+net\lwip\lwip_strnstr(input_buffer input_token input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6729,14 +6729,14 @@ Source: [def.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg` | `void *` | Parameter of the source C declaration. |
-| `pcb` | `struct tcp_pcb *` | Parameter of the source C declaration. |
-| `arg3` | `enum lwip_event` | Parameter of the source C declaration. |
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `size` | `u16_t` | Parameter of the source C declaration. |
-| `err` | `err_t` | Parameter of the source C declaration. |
+| `arg` | `@` | — |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
+| `arg3` | `c.lmx_control_extra_lwip_enum_lwip_event_7182bc260b` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `size` | `c.u16_t` | — |
+| `err` | `c.err_t` | — |
 
 ```c
 err_t lwip_tcp_event ( void * arg , struct tcp_pcb * pcb , enum lwip_event , struct pbuf * p , u16_t size , err_t err )
@@ -6744,10 +6744,10 @@ err_t lwip_tcp_event ( void * arg , struct tcp_pcb * pcb , enum lwip_event , str
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`lwip_tcp_event`](../net.lm2#L20397):**
 
 ```lm2
-net\lwip\lwip_tcp_event(arg := input_arg; pcb := input_pcb; arg3 := input_arg3; p := input_p; size := input_size; err := input_err)
+net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6762,11 +6762,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `dataptr` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `size_t` | — |
 
 ```c
 ssize_t lwip_write ( int s , const void * dataptr , size_t size )
@@ -6774,10 +6774,10 @@ ssize_t lwip_write ( int s , const void * dataptr , size_t size )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_write`](../net.lm2#L20159):**
 
 ```lm2
-net\lwip\lwip_write(s := input_s; dataptr := input_dataptr; size := input_size)
+net\lwip\lwip_write(input_s input_dataptr input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6792,11 +6792,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `int` | Parameter of the source C declaration. |
-| `iov` | `const struct iovec *` | Parameter of the source C declaration. |
-| `iovcnt` | `int` | Parameter of the source C declaration. |
+| `s` | `int` | — |
+| `iov` | `c.lmx_control_extra_lwip_readonly_struct_iovec_20fbf1d5eb` | — |
+| `iovcnt` | `int` | — |
 
 ```c
 ssize_t lwip_writev ( int s , const struct iovec * iov , int iovcnt )
@@ -6804,10 +6804,10 @@ ssize_t lwip_writev ( int s , const struct iovec * iov , int iovcnt )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`lwip_writev`](../net.lm2#L20094):**
 
 ```lm2
-net\lwip\lwip_writev(s := input_s; iov := input_iov; iovcnt := input_iovcnt)
+net\lwip\lwip_writev(input_s input_iov input_iovcnt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6822,10 +6822,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `mem_size_t` | number of objects to allocate |
-| `size` | `mem_size_t` | size of the objects to allocate |
+| `count` | `c.mem_size_t` | number of objects to allocate |
+| `size` | `c.mem_size_t` | size of the objects to allocate |
 
 ```c
 void * mem_calloc ( mem_size_t count , mem_size_t size )
@@ -6837,10 +6837,10 @@ The allocated memory is filled with bytes of value zero.
 
 **Result:** pointer to allocated memory / NULL pointer if there is an error
 
-**Call shape:**
+**Call shape [`mem_calloc`](../net.lm2#L16183):**
 
 ```lm2
-net\lwip\mem_calloc(count := input_count; size := input_size)
+net\lwip\mem_calloc(input_count input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6853,9 +6853,9 @@ Source: [mem.c:975](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `void *` | Parameter of the source C declaration. |
+| `mem` | `@` | is the pointer as returned by a previous call to mem_malloc() |
 
 ```c
 void mem_free ( void * mem )
@@ -6863,17 +6863,15 @@ void mem_free ( void * mem )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mem_free`](../net.lm2#L20925):**
 
 ```lm2
-net\lwip\mem_free(mem := input_mem)
+net\lwip\mem_free(input_mem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L76)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L76) · [mem.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L212)
 
 
 <a id="method-capi_e4f0f881c014efef"></a>
@@ -6881,9 +6879,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `void *` | Parameter of the source C declaration. |
+| `m` | `@` | — |
 
 ```c
 err_t mem_free_callback ( void * m )
@@ -6891,10 +6889,10 @@ err_t mem_free_callback ( void * m )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`mem_free_callback`](../net.lm2#L20917):**
 
 ```lm2
-net\lwip\mem_free_callback(m := input_m)
+net\lwip\mem_free_callback(input_m)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6917,7 +6915,7 @@ void mem_init ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mem_init`](../net.lm2#L20810):**
 
 ```lm2
 net\lwip\mem_init()
@@ -6935,9 +6933,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `mem_size_t` | Parameter of the source C declaration. |
+| `size` | `c.mem_size_t` | is the minimum size of the requested block in bytes. |
 
 ```c
 void * mem_malloc ( mem_size_t size )
@@ -6945,17 +6943,15 @@ void * mem_malloc ( mem_size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mem_malloc`](../net.lm2#L16192):**
 
 ```lm2
-net\lwip\mem_malloc(size := input_size)
+net\lwip\mem_malloc(input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mem.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L74)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [mem.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L74) · [mem.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L188)
 
 
 <a id="method-capi_1643c0af6b43b612"></a>
@@ -6963,10 +6959,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `void *` | Parameter of the source C declaration. |
-| `size` | `mem_size_t` | Parameter of the source C declaration. |
+| `mem` | `@` | pointer to memory allocated by mem_malloc the is to be shrunk |
+| `size` | `c.mem_size_t` | required size after shrinking (needs to be smaller than or equal to the previous size) |
 
 ```c
 void * mem_trim ( void * mem , mem_size_t size )
@@ -6974,17 +6970,15 @@ void * mem_trim ( void * mem , mem_size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mem_trim`](../net.lm2#L20409):**
 
 ```lm2
-net\lwip\mem_trim(mem := input_mem; size := input_size)
+net\lwip\mem_trim(input_mem input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L73)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L73) · [mem.c:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L678) · [mem.c:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L679)
 
 
 <a id="method-capi_1ee5a71cf5d3ada7"></a>
@@ -6992,10 +6986,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `memp_t` | the pool where to put mem |
-| `mem` | `void *` | the memp element to free |
+| `type` | `c.memp_t` | the pool where to put mem |
+| `mem` | `@` | the memp element to free |
 
 ```c
 void memp_free ( memp_t type , void * mem )
@@ -7005,10 +6999,10 @@ Put an element back into its pool.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`memp_free`](../net.lm2#L19741):**
 
 ```lm2
-net\lwip\memp_free(type := input_type; mem := input_mem)
+net\lwip\memp_free(input_type input_mem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7033,7 +7027,7 @@ Carves out memp_memory into linked lists for each pool-type.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`memp_init`](../net.lm2#L20816):**
 
 ```lm2
 net\lwip\memp_init()
@@ -7049,9 +7043,9 @@ Source: [memp.c:217](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `memp_t` | Parameter of the source C declaration. |
+| `type` | `c.memp_t` | — |
 
 ```c
 void * memp_malloc ( memp_t type )
@@ -7059,10 +7053,10 @@ void * memp_malloc ( memp_t type )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`memp_malloc`](../net.lm2#L16202):**
 
 ```lm2
-net\lwip\memp_malloc(type := input_type)
+net\lwip\memp_malloc(input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7077,11 +7071,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `memp_t` | Parameter of the source C declaration. |
-| `file` | `const char *` | Parameter of the source C declaration. |
-| `line` | `const int` | Parameter of the source C declaration. |
+| `type` | `c.memp_t` | — |
+| `file` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `line` | `c.lmx_control_extra_lwip_readonly_int_ed3c31773f` | — |
 
 ```c
 void * memp_malloc_fn ( memp_t type , const char * file , const int line )
@@ -7089,10 +7083,10 @@ void * memp_malloc_fn ( memp_t type , const char * file , const int line )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`memp_malloc_fn`](../net.lm2#L19729):**
 
 ```lm2
-net\lwip\memp_malloc_fn(type := input_type; file := input_file; line := input_line)
+net\lwip\memp_malloc_fn(input_type input_file input_line)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7107,10 +7101,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ni` | `struct netif *` | Parameter of the source C declaration. |
-| `ip` | `ip4_addr_t *` | Parameter of the source C declaration. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ip` | `@c.ip4_addr_t` | — |
 
 ```c
 void mib2_add_arp_entry ( struct netif * ni , ip4_addr_t * ip )
@@ -7120,10 +7114,10 @@ ARP (for atTable and ipNetToMediaTable)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_add_arp_entry`](../net.lm2#L18252):**
 
 ```lm2
-net\lwip\mib2_add_arp_entry(ni := input_ni; ip := input_ip)
+net\lwip\mib2_add_arp_entry(input_ni input_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7136,9 +7130,9 @@ Source: [snmp.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ni` | `struct netif *` | Parameter of the source C declaration. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_add_ip4 ( struct netif * ni )
@@ -7148,10 +7142,10 @@ IP
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_add_ip4`](../net.lm2#L15931):**
 
 ```lm2
-net\lwip\mib2_add_ip4(ni := input_ni)
+net\lwip\mib2_add_ip4(input_ni)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7164,10 +7158,10 @@ Source: [snmp.h:158](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dflt` | `u8_t` | Parameter of the source C declaration. |
-| `ni` | `struct netif *` | Parameter of the source C declaration. |
+| `dflt` | `c.u8_t` | — |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_add_route_ip4 ( u8_t dflt , struct netif * ni )
@@ -7175,10 +7169,10 @@ void mib2_add_route_ip4 ( u8_t dflt , struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_add_route_ip4`](../net.lm2#L20018):**
 
 ```lm2
-net\lwip\mib2_add_route_ip4(dflt := input_dflt; ni := input_ni)
+net\lwip\mib2_add_route_ip4(input_dflt input_ni)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7193,9 +7187,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ni` | `struct netif *` | Parameter of the source C declaration. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_netif_added ( struct netif * ni )
@@ -7205,10 +7199,10 @@ network interface
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_netif_added`](../net.lm2#L15937):**
 
 ```lm2
-net\lwip\mib2_netif_added(ni := input_ni)
+net\lwip\mib2_netif_added(input_ni)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7221,9 +7215,9 @@ Source: [snmp.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ni` | `struct netif *` | Parameter of the source C declaration. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_netif_removed ( struct netif * ni )
@@ -7231,10 +7225,10 @@ void mib2_netif_removed ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_netif_removed`](../net.lm2#L15942):**
 
 ```lm2
-net\lwip\mib2_netif_removed(ni := input_ni)
+net\lwip\mib2_netif_removed(input_ni)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7249,10 +7243,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ni` | `struct netif *` | Parameter of the source C declaration. |
-| `ip` | `ip4_addr_t *` | Parameter of the source C declaration. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ip` | `@c.ip4_addr_t` | — |
 
 ```c
 void mib2_remove_arp_entry ( struct netif * ni , ip4_addr_t * ip )
@@ -7260,10 +7254,10 @@ void mib2_remove_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_remove_arp_entry`](../net.lm2#L18258):**
 
 ```lm2
-net\lwip\mib2_remove_arp_entry(ni := input_ni; ip := input_ip)
+net\lwip\mib2_remove_arp_entry(input_ni input_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7278,9 +7272,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ni` | `struct netif *` | Parameter of the source C declaration. |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_remove_ip4 ( struct netif * ni )
@@ -7288,10 +7282,10 @@ void mib2_remove_ip4 ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_remove_ip4`](../net.lm2#L15947):**
 
 ```lm2
-net\lwip\mib2_remove_ip4(ni := input_ni)
+net\lwip\mib2_remove_ip4(input_ni)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7306,10 +7300,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dflt` | `u8_t` | Parameter of the source C declaration. |
-| `ni` | `struct netif *` | Parameter of the source C declaration. |
+| `dflt` | `c.u8_t` | — |
+| `ni` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void mib2_remove_route_ip4 ( u8_t dflt , struct netif * ni )
@@ -7317,10 +7311,10 @@ void mib2_remove_route_ip4 ( u8_t dflt , struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_remove_route_ip4`](../net.lm2#L20024):**
 
 ```lm2
-net\lwip\mib2_remove_route_ip4(dflt := input_dflt; ni := input_ni)
+net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7335,9 +7329,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
 
 ```c
 void mib2_udp_bind ( struct udp_pcb * pcb )
@@ -7347,10 +7341,10 @@ UDP
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_udp_bind`](../net.lm2#L16152):**
 
 ```lm2
-net\lwip\mib2_udp_bind(pcb := input_pcb)
+net\lwip\mib2_udp_bind(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7363,9 +7357,9 @@ Source: [snmp.h:166](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
 
 ```c
 void mib2_udp_unbind ( struct udp_pcb * pcb )
@@ -7373,10 +7367,10 @@ void mib2_udp_unbind ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mib2_udp_unbind`](../net.lm2#L16157):**
 
 ```lm2
-net\lwip\mib2_udp_unbind(pcb := input_pcb)
+net\lwip\mib2_udp_unbind(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7391,10 +7385,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the mld packet, p->payload pointing to the icmpv6 header |
-| `inp` | `struct netif *` | the netif on which this packet was received |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the mld packet, p->payload pointing to the icmpv6 header |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which this packet was received |
 
 ```c
 void mld6_input ( struct pbuf * p , struct netif * inp )
@@ -7404,10 +7398,10 @@ Process an input MLD message. Called by icmp6_input.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mld6_input`](../net.lm2#L18782):**
 
 ```lm2
-net\lwip\mld6_input(p := input_p; inp := input_inp)
+net\lwip\mld6_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7420,10 +7414,10 @@ Source: [mld6.c:220](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `srcaddr` | `const ip6_addr_t *` | ipv6 address (zoned) of the network interface which should join a new group. If IP6_ADDR_ANY6, join on all netifs |
-| `groupaddr` | `const ip6_addr_t *` | the ipv6 address of the group to join (possibly but not necessarily zoned) |
+| `srcaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6 address (zoned) of the network interface which should join a new group. If IP6_ADDR_ANY6, join on all netifs |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the ipv6 address of the group to join (possibly but not necessarily zoned) |
 
 ```c
 err_t mld6_joingroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr )
@@ -7431,10 +7425,10 @@ err_t mld6_joingroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr
 
 **Result:** ERR_OK if group was joined on the netif(s), an err_t otherwise
 
-**Call shape:**
+**Call shape [`mld6_joingroup`](../net.lm2#L15463):**
 
 ```lm2
-net\lwip\mld6_joingroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
+net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7447,10 +7441,10 @@ Source: [mld6.c:299](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface which should join a new group. |
-| `groupaddr` | `const ip6_addr_t *` | the ipv6 address of the group to join (possibly but not necessarily zoned) |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface which should join a new group. |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the ipv6 address of the group to join (possibly but not necessarily zoned) |
 
 ```c
 err_t mld6_joingroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr )
@@ -7458,10 +7452,10 @@ err_t mld6_joingroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr
 
 **Result:** ERR_OK if group was joined on the netif, an err_t otherwise
 
-**Call shape:**
+**Call shape [`mld6_joingroup_netif`](../net.lm2#L17826):**
 
 ```lm2
-net\lwip\mld6_joingroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7474,10 +7468,10 @@ Source: [mld6.c:337](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `srcaddr` | `const ip6_addr_t *` | ipv6 address (zoned) of the network interface which should leave the group. If IP6_ADDR_ANY6, leave on all netifs |
-| `groupaddr` | `const ip6_addr_t *` | the ipv6 address of the group to leave (possibly, but not necessarily zoned) |
+| `srcaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | ipv6 address (zoned) of the network interface which should leave the group. If IP6_ADDR_ANY6, leave on all netifs |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the ipv6 address of the group to leave (possibly, but not necessarily zoned) |
 
 ```c
 err_t mld6_leavegroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr )
@@ -7485,10 +7479,10 @@ err_t mld6_leavegroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupadd
 
 **Result:** ERR_OK if group was left on the netif(s), an err_t otherwise
 
-**Call shape:**
+**Call shape [`mld6_leavegroup`](../net.lm2#L15471):**
 
 ```lm2
-net\lwip\mld6_leavegroup(srcaddr := input_srcaddr; groupaddr := input_groupaddr)
+net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7501,10 +7495,10 @@ Source: [mld6.c:391](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface which should leave the group. |
-| `groupaddr` | `const ip6_addr_t *` | the ipv6 address of the group to leave (possibly, but not necessarily zoned) |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface which should leave the group. |
+| `groupaddr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the ipv6 address of the group to leave (possibly, but not necessarily zoned) |
 
 ```c
 err_t mld6_leavegroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr )
@@ -7512,10 +7506,10 @@ err_t mld6_leavegroup_netif ( struct netif * netif , const ip6_addr_t * groupadd
 
 **Result:** ERR_OK if group was left on the netif, an err_t otherwise
 
-**Call shape:**
+**Call shape [`mld6_leavegroup_netif`](../net.lm2#L17833):**
 
 ```lm2
-net\lwip\mld6_leavegroup_netif(netif := input_netif; groupaddr := input_groupaddr)
+net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7528,10 +7522,10 @@ Source: [mld6.c:427](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ifp` | `struct netif *` | the network interface for which to look |
-| `addr` | `const ip6_addr_t *` | the group ipv6 address to search for |
+| `ifp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface for which to look |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the group ipv6 address to search for |
 
 ```c
 struct mld_group * mld6_lookfor_group ( struct netif * ifp , const ip6_addr_t * addr )
@@ -7542,10 +7536,10 @@ Search for a group that is joined on a netif
 **Result:** a struct mld_group* if the group has been found,
 NULL if the group wasn't found.
 
-**Call shape:**
+**Call shape [`mld6_lookfor_group`](../net.lm2#L17802):**
 
 ```lm2
-net\lwip\mld6_lookfor_group(ifp := input_ifp; addr := input_addr)
+net\lwip\mld6_lookfor_group(input_ifp input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7558,9 +7552,9 @@ Source: [mld6.c:135](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which report MLD memberships |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which report MLD memberships |
 
 ```c
 void mld6_report_groups ( struct netif * netif )
@@ -7570,10 +7564,10 @@ Report MLD memberships for this interface
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mld6_report_groups`](../net.lm2#L15872):**
 
 ```lm2
-net\lwip\mld6_report_groups(netif := input_netif)
+net\lwip\mld6_report_groups(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7586,9 +7580,9 @@ Source: [mld6.c:119](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | network interface on which stop MLD processing |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which stop MLD processing |
 
 ```c
 err_t mld6_stop ( struct netif * netif )
@@ -7598,10 +7592,10 @@ Stop MLD processing on interface
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`mld6_stop`](../net.lm2#L15778):**
 
 ```lm2
-net\lwip\mld6_stop(netif := input_netif)
+net\lwip\mld6_stop(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7626,7 +7620,7 @@ When a delaying member expires, a membership report is sent.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mld6_tmr`](../net.lm2#L20822):**
 
 ```lm2
 net\lwip\mld6_tmr()
@@ -7642,11 +7636,11 @@ Source: [mld6.c:489](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | The netif that owns the address. |
-| `addr_idx` | `s8_t` | The index of the address. |
-| `new_state` | `u8_t` | The new (IP6_ADDR_) state for the address. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | The netif that owns the address. |
+| `addr_idx` | `c.s8_t` | The index of the address. |
+| `new_state` | `c.u8_t` | The new (IP6_ADDR_) state for the address. |
 
 ```c
 void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new_state )
@@ -7656,10 +7650,10 @@ The state of a local IPv6 address entry is about to change. If needed, join or l
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nd6_adjust_mld_membership`](../net.lm2#L18186):**
 
 ```lm2
-net\lwip\nd6_adjust_mld_membership(netif := input_netif; addr_idx := input_addr_idx; new_state := input_new_state)
+net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7672,9 +7666,9 @@ Source: [nd6.c:2446](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | points to a network interface |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | points to a network interface |
 
 ```c
 void nd6_cleanup_netif ( struct netif * netif )
@@ -7684,10 +7678,10 @@ Remove all prefix, neighbor_cache and router entries of the specified netif.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nd6_cleanup_netif`](../net.lm2#L15878):**
 
 ```lm2
-net\lwip\nd6_cleanup_netif(netif := input_netif)
+net\lwip\nd6_cleanup_netif(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7713,7 +7707,7 @@ local addresses and/or use of the gateway hook.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nd6_clear_destination_cache`](../net.lm2#L20828):**
 
 ```lm2
 net\lwip\nd6_clear_destination_cache()
@@ -7729,9 +7723,9 @@ Source: [nd6.c:1647](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip6addr` | `const ip6_addr_t *` | the destination IPv6 address |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the destination IPv6 address |
 
 ```c
 struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
@@ -7744,10 +7738,10 @@ suitable state (up, link up) to be used for packet transmission.
 
 **Result:** the netif to use for the destination, or NULL if none found
 
-**Call shape:**
+**Call shape [`nd6_find_route`](../net.lm2#L15423):**
 
 ```lm2
-net\lwip\nd6_find_route(ip6addr := input_ip6addr)
+net\lwip\nd6_find_route(input_ip6addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7760,10 +7754,10 @@ Source: [nd6.c:1772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip6addr` | `const ip6_addr_t *` | the destination address |
-| `netif` | `struct netif *` | the netif on which the packet will be sent |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the destination address |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which the packet will be sent |
 
 ```c
 u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * netif )
@@ -7773,10 +7767,10 @@ Get the Path MTU for a destination.
 
 **Result:** the Path MTU, if known, or the netif default MTU
 
-**Call shape:**
+**Call shape [`nd6_get_destination_mtu`](../net.lm2#L16779):**
 
 ```lm2
-net\lwip\nd6_get_destination_mtu(ip6addr := input_ip6addr; netif := input_netif)
+net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7789,12 +7783,12 @@ Source: [nd6.c:2332](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | The lwIP network interface on which the IP packet will be sent. |
-| `q` | `struct pbuf *` | The pbuf(s) containing the IP packet to be sent. |
-| `ip6addr` | `const ip6_addr_t *` | The destination IPv6 address of the packet. |
-| `hwaddrp` | `const u8_t * *` | On success, filled with a pointer to a HW address or NULL (meaning the packet has been queued). |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | The lwIP network interface on which the IP packet will be sent. |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | The pbuf(s) containing the IP packet to be sent. |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | The destination IPv6 address of the packet. |
+| `hwaddrp` | `c.lmx_control_extra_lwip_readonly_u8_t_f2c9deb8cd` | On success, filled with a pointer to a HW address or NULL (meaning the packet has been queued). |
 
 ```c
 err_t nd6_get_next_hop_addr_or_queue ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr , const u8_t * * hwaddrp )
@@ -7811,10 +7805,10 @@ As such, this function returns one of three different possible results:
 **Result:** - ERR_OK on success, ERR_RTE if no route was found for the packet,
 or ERR_MEM if low memory conditions prohibit sending the packet at all.
 
-**Call shape:**
+**Call shape [`nd6_get_next_hop_addr_or_queue`](../net.lm2#L17917):**
 
 ```lm2
-net\lwip\nd6_get_next_hop_addr_or_queue(netif := input_netif; q := input_q; ip6addr := input_ip6addr; hwaddrp := input_hwaddrp)
+net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7827,10 +7821,10 @@ Source: [nd6.c:2276](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the nd packet, p->payload pointing to the icmpv6 header |
-| `inp` | `struct netif *` | the netif on which this packet was received |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the nd packet, p->payload pointing to the icmpv6 header |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif on which this packet was received |
 
 ```c
 void nd6_input ( struct pbuf * p , struct netif * inp )
@@ -7840,10 +7834,10 @@ Process an incoming neighbor discovery message
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nd6_input`](../net.lm2#L18789):**
 
 ```lm2
-net\lwip\nd6_input(p := input_p; inp := input_inp)
+net\lwip\nd6_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7856,9 +7850,9 @@ Source: [nd6.c:335](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ip6addr` | `const ip6_addr_t *` | the destination address which is know to be reachable by an upper layer protocol (TCP) |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the destination address which is know to be reachable by an upper layer protocol (TCP) |
 
 ```c
 void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
@@ -7868,10 +7862,10 @@ Provide the Neighbor discovery process with a hint that a destination is reachab
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nd6_reachability_hint`](../net.lm2#L15434):**
 
 ```lm2
-net\lwip\nd6_reachability_hint(ip6addr := input_ip6addr)
+net\lwip\nd6_reachability_hint(input_ip6addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7884,9 +7878,9 @@ Source: [nd6.c:2362](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void nd6_restart_netif ( struct netif * netif )
@@ -7896,10 +7890,10 @@ Netif was added, set up, or reconnected (link up)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nd6_restart_netif`](../net.lm2#L15884):**
 
 ```lm2
-net\lwip\nd6_restart_netif(netif := input_netif)
+net\lwip\nd6_restart_netif(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7929,7 +7923,7 @@ Periodic timer for Neighbor discovery functions:
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`nd6_tmr`](../net.lm2#L20834):**
 
 ```lm2
 net\lwip\nd6_tmr()
@@ -7945,10 +7939,10 @@ Source: [nd6.c:977](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
-| `size` | `u16_t` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `size` | `c.u16_t` | — |
 
 ```c
 void * netbuf_alloc ( struct netbuf * buf , u16_t size )
@@ -7956,10 +7950,10 @@ void * netbuf_alloc ( struct netbuf * buf , u16_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`netbuf_alloc`](../net.lm2#L17354):**
 
 ```lm2
-net\lwip\netbuf_alloc(buf := input_buf; size := input_size)
+net\lwip\netbuf_alloc(input_buf input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7974,10 +7968,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `head` | `struct netbuf *` | Parameter of the source C declaration. |
-| `tail` | `struct netbuf *` | Parameter of the source C declaration. |
+| `head` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `tail` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 void netbuf_chain ( struct netbuf * head , struct netbuf * tail )
@@ -7985,10 +7979,10 @@ void netbuf_chain ( struct netbuf * head , struct netbuf * tail )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netbuf_chain`](../net.lm2#L15681):**
 
 ```lm2
-net\lwip\netbuf_chain(head := input_head; tail := input_tail)
+net\lwip\netbuf_chain(input_head input_tail)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8003,11 +7997,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
-| `dataptr` | `void * *` | Parameter of the source C declaration. |
-| `len` | `u16_t *` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `dataptr` | `@@` | — |
+| `len` | `@c.u16_t` | — |
 
 ```c
 err_t netbuf_data ( struct netbuf * buf , void * * dataptr , u16_t * len )
@@ -8015,10 +8009,10 @@ err_t netbuf_data ( struct netbuf * buf , void * * dataptr , u16_t * len )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netbuf_data`](../net.lm2#L17368):**
 
 ```lm2
-net\lwip\netbuf_data(buf := input_buf; dataptr := input_dataptr; len := input_len)
+net\lwip\netbuf_data(input_buf input_dataptr input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8033,9 +8027,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 void netbuf_delete ( struct netbuf * buf )
@@ -8043,10 +8037,10 @@ void netbuf_delete ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netbuf_delete`](../net.lm2#L15661):**
 
 ```lm2
-net\lwip\netbuf_delete(buf := input_buf)
+net\lwip\netbuf_delete(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8061,9 +8055,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 void netbuf_first ( struct netbuf * buf )
@@ -8071,10 +8065,10 @@ void netbuf_first ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netbuf_first`](../net.lm2#L15666):**
 
 ```lm2
-net\lwip\netbuf_first(buf := input_buf)
+net\lwip\netbuf_first(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8089,9 +8083,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 void netbuf_free ( struct netbuf * buf )
@@ -8099,10 +8093,10 @@ void netbuf_free ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netbuf_free`](../net.lm2#L15671):**
 
 ```lm2
-net\lwip\netbuf_free(buf := input_buf)
+net\lwip\netbuf_free(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8127,7 +8121,7 @@ Network buffer functions:
 
 **Native result:** `struct netbuf *`.
 
-**Call shape:**
+**Call shape [`netbuf_new`](../net.lm2#L20622):**
 
 ```lm2
 net\lwip\netbuf_new()
@@ -8143,9 +8137,9 @@ Source: [netbuf.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 s8_t netbuf_next ( struct netbuf * buf )
@@ -8153,10 +8147,10 @@ s8_t netbuf_next ( struct netbuf * buf )
 
 **Native result:** `s8_t`.
 
-**Call shape:**
+**Call shape [`netbuf_next`](../net.lm2#L15653):**
 
 ```lm2
-net\lwip\netbuf_next(buf := input_buf)
+net\lwip\netbuf_next(input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8171,11 +8165,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
-| `dataptr` | `const void *` | Parameter of the source C declaration. |
-| `size` | `u16_t` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `c.u16_t` | — |
 
 ```c
 err_t netbuf_ref ( struct netbuf * buf , const void * dataptr , u16_t size )
@@ -8183,10 +8177,10 @@ err_t netbuf_ref ( struct netbuf * buf , const void * dataptr , u16_t size )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netbuf_ref`](../net.lm2#L17342):**
 
 ```lm2
-net\lwip\netbuf_ref(buf := input_buf; dataptr := input_dataptr; size := input_size)
+net\lwip\netbuf_ref(input_buf input_dataptr input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8201,10 +8195,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `new_conn` | `struct netconn * *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_conn` | `c.lmx_control_extra_lwip_struct_netconn_2f1762334e` | — |
 
 ```c
 err_t netconn_accept ( struct netconn * conn , struct netconn * * new_conn )
@@ -8212,10 +8206,10 @@ err_t netconn_accept ( struct netconn * conn , struct netconn * * new_conn )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_accept`](../net.lm2#L17430):**
 
 ```lm2
-net\lwip\netconn_accept(conn := input_conn; new_conn := input_new_conn)
+net\lwip\netconn_accept(input_conn input_new_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8230,11 +8224,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `addr` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `port` | `u16_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
 
 ```c
 err_t netconn_bind ( struct netconn * conn , const ip_addr_t * addr , u16_t port )
@@ -8242,10 +8236,10 @@ err_t netconn_bind ( struct netconn * conn , const ip_addr_t * addr , u16_t port
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_bind`](../net.lm2#L17490):**
 
 ```lm2
-net\lwip\netconn_bind(conn := input_conn; addr := input_addr; port := input_port)
+net\lwip\netconn_bind(input_conn input_addr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8260,10 +8254,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `if_idx` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `if_idx` | `c.u8_t` | — |
 
 ```c
 err_t netconn_bind_if ( struct netconn * conn , u8_t if_idx )
@@ -8271,10 +8265,10 @@ err_t netconn_bind_if ( struct netconn * conn , u8_t if_idx )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_bind_if`](../net.lm2#L17578):**
 
 ```lm2
-net\lwip\netconn_bind_if(conn := input_conn; if_idx := input_if_idx)
+net\lwip\netconn_bind_if(input_conn input_if_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8289,9 +8283,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_close ( struct netconn * conn )
@@ -8299,10 +8293,10 @@ err_t netconn_close ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_close`](../net.lm2#L15691):**
 
 ```lm2
-net\lwip\netconn_close(conn := input_conn)
+net\lwip\netconn_close(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8317,11 +8311,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `addr` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `port` | `u16_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
 
 ```c
 err_t netconn_connect ( struct netconn * conn , const ip_addr_t * addr , u16_t port )
@@ -8329,10 +8323,10 @@ err_t netconn_connect ( struct netconn * conn , const ip_addr_t * addr , u16_t p
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_connect`](../net.lm2#L17497):**
 
 ```lm2
-net\lwip\netconn_connect(conn := input_conn; addr := input_addr; port := input_port)
+net\lwip\netconn_connect(input_conn input_addr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8347,9 +8341,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_delete ( struct netconn * conn )
@@ -8357,10 +8351,10 @@ err_t netconn_delete ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_delete`](../net.lm2#L15696):**
 
 ```lm2
-net\lwip\netconn_delete(conn := input_conn)
+net\lwip\netconn_delete(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8375,9 +8369,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_disconnect ( struct netconn * conn )
@@ -8385,10 +8379,10 @@ err_t netconn_disconnect ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_disconnect`](../net.lm2#L15701):**
 
 ```lm2
-net\lwip\netconn_disconnect(conn := input_conn)
+net\lwip\netconn_disconnect(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8403,9 +8397,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_err ( struct netconn * conn )
@@ -8413,10 +8407,10 @@ err_t netconn_err ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_err`](../net.lm2#L15706):**
 
 ```lm2
-net\lwip\netconn_err(conn := input_conn)
+net\lwip\netconn_err(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8431,12 +8425,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `addr` | `ip_addr_t *` | Parameter of the source C declaration. |
-| `port` | `u16_t *` | Parameter of the source C declaration. |
-| `local` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `addr` | `@c.ip_addr_t` | — |
+| `port` | `@c.u16_t` | — |
+| `local` | `c.u8_t` | — |
 
 ```c
 err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port , u8_t local )
@@ -8446,10 +8440,10 @@ Get the type of a netconn (as enum netconn_type).
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_getaddr`](../net.lm2#L17609):**
 
 ```lm2
-net\lwip\netconn_getaddr(conn := input_conn; addr := input_addr; port := input_port; local := input_local)
+net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8462,10 +8456,10 @@ Source: [api.h:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `addr` | `ip_addr_t *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `addr` | `@c.ip_addr_t` | — |
 
 ```c
 err_t netconn_gethostbyname ( const char * name , ip_addr_t * addr )
@@ -8473,10 +8467,10 @@ err_t netconn_gethostbyname ( const char * name , ip_addr_t * addr )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_gethostbyname`](../net.lm2#L16666):**
 
 ```lm2
-net\lwip\netconn_gethostbyname(name := input_name; addr := input_addr)
+net\lwip\netconn_gethostbyname(input_name input_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8491,11 +8485,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `addr` | `ip_addr_t *` | Parameter of the source C declaration. |
-| `dns_addrtype` | `u8_t` | Parameter of the source C declaration. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `addr` | `@c.ip_addr_t` | — |
+| `dns_addrtype` | `c.u8_t` | — |
 
 ```c
 err_t netconn_gethostbyname_addrtype ( const char * name , ip_addr_t * addr , u8_t dns_addrtype )
@@ -8503,10 +8497,10 @@ err_t netconn_gethostbyname_addrtype ( const char * name , ip_addr_t * addr , u8
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_gethostbyname_addrtype`](../net.lm2#L16696):**
 
 ```lm2
-net\lwip\netconn_gethostbyname_addrtype(name := input_name; addr := input_addr; dns_addrtype := input_dns_addrtype)
+net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8521,12 +8515,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `multiaddr` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `netif_addr` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `join_or_leave` | `enum netconn_igmp` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `multiaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `netif_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `join_or_leave` | `c.lmx_control_extra_lwip_enum_netconn_igmp_f9ec4105d6` | — |
 
 ```c
 err_t netconn_join_leave_group ( struct netconn * conn , const ip_addr_t * multiaddr , const ip_addr_t * netif_addr , enum netconn_igmp join_or_leave )
@@ -8534,10 +8528,10 @@ err_t netconn_join_leave_group ( struct netconn * conn , const ip_addr_t * multi
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_join_leave_group`](../net.lm2#L17460):**
 
 ```lm2
-net\lwip\netconn_join_leave_group(conn := input_conn; multiaddr := input_multiaddr; netif_addr := input_netif_addr; join_or_leave := input_join_or_leave)
+net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8552,12 +8546,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `multiaddr` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `if_idx` | `u8_t` | Parameter of the source C declaration. |
-| `join_or_leave` | `enum netconn_igmp` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `multiaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `if_idx` | `c.u8_t` | — |
+| `join_or_leave` | `c.lmx_control_extra_lwip_enum_netconn_igmp_f9ec4105d6` | — |
 
 ```c
 err_t netconn_join_leave_group_netif ( struct netconn * conn , const ip_addr_t * multiaddr , u8_t if_idx , enum netconn_igmp join_or_leave )
@@ -8565,10 +8559,10 @@ err_t netconn_join_leave_group_netif ( struct netconn * conn , const ip_addr_t *
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_join_leave_group_netif`](../net.lm2#L17543):**
 
 ```lm2
-net\lwip\netconn_join_leave_group_netif(conn := input_conn; multiaddr := input_multiaddr; if_idx := input_if_idx; join_or_leave := input_join_or_leave)
+net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8583,10 +8577,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `backlog` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `backlog` | `c.u8_t` | — |
 
 ```c
 err_t netconn_listen_with_backlog ( struct netconn * conn , u8_t backlog )
@@ -8594,10 +8588,10 @@ err_t netconn_listen_with_backlog ( struct netconn * conn , u8_t backlog )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_listen_with_backlog`](../net.lm2#L17567):**
 
 ```lm2
-net\lwip\netconn_listen_with_backlog(conn := input_conn; backlog := input_backlog)
+net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8612,11 +8606,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `enum netconn_type` | `netconn_type` |
-| `proto` | `u8_t` | Parameter of the source C declaration. |
-| `callback` | `netconn_callback` | Parameter of the source C declaration. |
+| `t` | `c.lmx_control_extra_lwip_enum_netconn_type_81c6f1a97c` | `netconn_type` |
+| `proto` | `c.u8_t` | — |
+| `callback` | `c.netconn_callback` | — |
 
 ```c
 struct netconn * netconn_new_with_proto_and_callback ( enum netconn_type t , u8_t proto , netconn_callback callback )
@@ -8624,10 +8618,10 @@ struct netconn * netconn_new_with_proto_and_callback ( enum netconn_type t , u8_
 
 **Native result:** `struct netconn *`.
 
-**Call shape:**
+**Call shape [`netconn_new_with_proto_and_callback`](../net.lm2#L16454):**
 
 ```lm2
-net\lwip\netconn_new_with_proto_and_callback(t := input_t; proto := input_proto; callback := input_callback)
+net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8640,9 +8634,9 @@ Source: [api.h:307](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
 
 ```c
 err_t netconn_prepare_delete ( struct netconn * conn )
@@ -8650,10 +8644,10 @@ err_t netconn_prepare_delete ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_prepare_delete`](../net.lm2#L15711):**
 
 ```lm2
-net\lwip\netconn_prepare_delete(conn := input_conn)
+net\lwip\netconn_prepare_delete(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8668,10 +8662,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `new_buf` | `struct netbuf * *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
 
 ```c
 err_t netconn_recv ( struct netconn * conn , struct netbuf * * new_buf )
@@ -8679,10 +8673,10 @@ err_t netconn_recv ( struct netconn * conn , struct netbuf * * new_buf )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_recv`](../net.lm2#L17412):**
 
 ```lm2
-net\lwip\netconn_recv(conn := input_conn; new_buf := input_new_buf)
+net\lwip\netconn_recv(input_conn input_new_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8697,10 +8691,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `new_buf` | `struct pbuf * *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | — |
 
 ```c
 err_t netconn_recv_tcp_pbuf ( struct netconn * conn , struct pbuf * * new_buf )
@@ -8708,10 +8702,10 @@ err_t netconn_recv_tcp_pbuf ( struct netconn * conn , struct pbuf * * new_buf )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_recv_tcp_pbuf`](../net.lm2#L17555):**
 
 ```lm2
-net\lwip\netconn_recv_tcp_pbuf(conn := input_conn; new_buf := input_new_buf)
+net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8726,11 +8720,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `new_buf` | `struct pbuf * *` | Parameter of the source C declaration. |
-| `apiflags` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | — |
+| `apiflags` | `c.u8_t` | — |
 
 ```c
 err_t netconn_recv_tcp_pbuf_flags ( struct netconn * conn , struct pbuf * * new_buf , u8_t apiflags )
@@ -8738,10 +8732,10 @@ err_t netconn_recv_tcp_pbuf_flags ( struct netconn * conn , struct pbuf * * new_
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_recv_tcp_pbuf_flags`](../net.lm2#L17444):**
 
 ```lm2
-net\lwip\netconn_recv_tcp_pbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
+net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8756,10 +8750,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `new_buf` | `struct netbuf * *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
 
 ```c
 err_t netconn_recv_udp_raw_netbuf ( struct netconn * conn , struct netbuf * * new_buf )
@@ -8767,10 +8761,10 @@ err_t netconn_recv_udp_raw_netbuf ( struct netconn * conn , struct netbuf * * ne
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_recv_udp_raw_netbuf`](../net.lm2#L17418):**
 
 ```lm2
-net\lwip\netconn_recv_udp_raw_netbuf(conn := input_conn; new_buf := input_new_buf)
+net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8785,11 +8779,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `new_buf` | `struct netbuf * *` | Parameter of the source C declaration. |
-| `apiflags` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `new_buf` | `c.lmx_control_extra_lwip_struct_netbuf_f26a702609` | — |
+| `apiflags` | `c.u8_t` | — |
 
 ```c
 err_t netconn_recv_udp_raw_netbuf_flags ( struct netconn * conn , struct netbuf * * new_buf , u8_t apiflags )
@@ -8797,10 +8791,10 @@ err_t netconn_recv_udp_raw_netbuf_flags ( struct netconn * conn , struct netbuf 
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_recv_udp_raw_netbuf_flags`](../net.lm2#L17382):**
 
 ```lm2
-net\lwip\netconn_recv_udp_raw_netbuf_flags(conn := input_conn; new_buf := input_new_buf; apiflags := input_apiflags)
+net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8815,10 +8809,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
 
 ```c
 err_t netconn_send ( struct netconn * conn , struct netbuf * buf )
@@ -8826,10 +8820,10 @@ err_t netconn_send ( struct netconn * conn , struct netbuf * buf )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_send`](../net.lm2#L17509):**
 
 ```lm2
-net\lwip\netconn_send(conn := input_conn; buf := input_buf)
+net\lwip\netconn_send(input_conn input_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8844,12 +8838,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `buf` | `struct netbuf *` | Parameter of the source C declaration. |
-| `addr` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `port` | `u16_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `buf` | `c.lmx_control_extra_lwip_struct_netbuf_6c32b79baf` | — |
+| `addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `port` | `c.u16_t` | — |
 
 ```c
 err_t netconn_sendto ( struct netconn * conn , struct netbuf * buf , const ip_addr_t * addr , u16_t port )
@@ -8857,10 +8851,10 @@ err_t netconn_sendto ( struct netconn * conn , struct netbuf * buf , const ip_ad
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_sendto`](../net.lm2#L17476):**
 
 ```lm2
-net\lwip\netconn_sendto(conn := input_conn; buf := input_buf; addr := input_addr; port := input_port)
+net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8875,11 +8869,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `shut_rx` | `u8_t` | Parameter of the source C declaration. |
-| `shut_tx` | `u8_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `shut_rx` | `c.u8_t` | — |
+| `shut_tx` | `c.u8_t` | — |
 
 ```c
 err_t netconn_shutdown ( struct netconn * conn , u8_t shut_rx , u8_t shut_tx )
@@ -8887,10 +8881,10 @@ err_t netconn_shutdown ( struct netconn * conn , u8_t shut_rx , u8_t shut_tx )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_shutdown`](../net.lm2#L17592):**
 
 ```lm2
-net\lwip\netconn_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8905,10 +8899,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `len` | `size_t` | — |
 
 ```c
 err_t netconn_tcp_recvd ( struct netconn * conn , size_t len )
@@ -8916,10 +8910,10 @@ err_t netconn_tcp_recvd ( struct netconn * conn , size_t len )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_tcp_recvd`](../net.lm2#L17621):**
 
 ```lm2
-net\lwip\netconn_tcp_recvd(conn := input_conn; len := input_len)
+net\lwip\netconn_tcp_recvd(input_conn input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8942,7 +8936,7 @@ void netconn_thread_cleanup ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netconn_thread_cleanup`](../net.lm2#L20839):**
 
 ```lm2
 net\lwip\netconn_thread_cleanup()
@@ -8968,7 +8962,7 @@ void netconn_thread_init ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netconn_thread_init`](../net.lm2#L20844):**
 
 ```lm2
 net\lwip\netconn_thread_init()
@@ -8986,13 +8980,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `dataptr` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `apiflags` | `u8_t` | Parameter of the source C declaration. |
-| `bytes_written` | `size_t *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | — |
+| `size` | `size_t` | — |
+| `apiflags` | `c.u8_t` | — |
+| `bytes_written` | `@size_t` | — |
 
 ```c
 err_t netconn_write_partly ( struct netconn * conn , const void * dataptr , size_t size , u8_t apiflags , size_t * bytes_written )
@@ -9000,10 +8994,10 @@ err_t netconn_write_partly ( struct netconn * conn , const void * dataptr , size
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_write_partly`](../net.lm2#L17527):**
 
 ```lm2
-net\lwip\netconn_write_partly(conn := input_conn; dataptr := input_dataptr; size := input_size; apiflags := input_apiflags; bytes_written := input_bytes_written)
+net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9018,13 +9012,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `struct netconn *` | Parameter of the source C declaration. |
-| `vectors` | `struct netvector *` | Parameter of the source C declaration. |
-| `vectorcnt` | `u16_t` | Parameter of the source C declaration. |
-| `apiflags` | `u8_t` | Parameter of the source C declaration. |
-| `bytes_written` | `size_t *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_control_extra_lwip_struct_netconn_480f9c6b6d` | — |
+| `vectors` | `c.lmx_control_extra_lwip_struct_netvector_38c30637f6` | — |
+| `vectorcnt` | `c.u16_t` | — |
+| `apiflags` | `c.u8_t` | — |
+| `bytes_written` | `@size_t` | — |
 
 ```c
 err_t netconn_write_vectors_partly ( struct netconn * conn , struct netvector * vectors , u16_t vectorcnt , u8_t apiflags , size_t * bytes_written )
@@ -9032,10 +9026,10 @@ err_t netconn_write_vectors_partly ( struct netconn * conn , struct netvector * 
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netconn_write_vectors_partly`](../net.lm2#L17400):**
 
 ```lm2
-net\lwip\netconn_write_vectors_partly(conn := input_conn; vectors := input_vectors; vectorcnt := input_vectorcnt; apiflags := input_apiflags; bytes_written := input_bytes_written)
+net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9050,15 +9044,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `ipaddr` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `netmask` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `gw` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `state` | `void *` | Parameter of the source C declaration. |
-| `init` | `netif_init_fn` | Parameter of the source C declaration. |
-| `input` | `netif_input_fn` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `state` | `@` | — |
+| `init` | `c.netif_init_fn` | — |
+| `input` | `c.netif_input_fn` | — |
 
 ```c
 struct netif * netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw , void * state , netif_init_fn init , netif_input_fn input )
@@ -9066,10 +9060,10 @@ struct netif * netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , co
 
 **Native result:** `struct netif *`.
 
-**Call shape:**
+**Call shape [`netif_add`](../net.lm2#L17664):**
 
 ```lm2
-net\lwip\netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw; state := input_state; init := input_init; input := input_input)
+net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9084,10 +9078,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `netif_ext_callback_t *` | pointer to listener structure |
-| `fn` | `netif_ext_callback_fn` | callback function |
+| `callback` | `@c.netif_ext_callback_t` | pointer to listener structure |
+| `fn` | `c.netif_ext_callback_fn` | callback function |
 
 ```c
 void netif_add_ext_callback ( netif_ext_callback_t * callback , netif_ext_callback_fn fn )
@@ -9095,10 +9089,10 @@ void netif_add_ext_callback ( netif_ext_callback_t * callback , netif_ext_callba
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_add_ext_callback`](../net.lm2#L20472):**
 
 ```lm2
-net\lwip\netif_add_ext_callback(callback := input_callback; fn := input_fn)
+net\lwip\netif_add_ext_callback(input_callback input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9111,11 +9105,11 @@ Source: [netif.c:1790](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | netif to add the address on |
-| `ip6addr` | `const ip6_addr_t *` | address to add |
-| `chosen_idx` | `s8_t *` | if != NULL, the chosen IPv6 address index will be stored here |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif to add the address on |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | address to add |
+| `chosen_idx` | `@c.s8_t` | if != NULL, the chosen IPv6 address index will be stored here |
 
 ```c
 err_t netif_add_ip6_address ( struct netif * netif , const ip6_addr_t * ip6addr , s8_t * chosen_idx )
@@ -9123,10 +9117,10 @@ err_t netif_add_ip6_address ( struct netif * netif , const ip6_addr_t * ip6addr 
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netif_add_ip6_address`](../net.lm2#L17872):**
 
 ```lm2
-net\lwip\netif_add_ip6_address(netif := input_netif; ip6addr := input_ip6addr; chosen_idx := input_chosen_idx)
+net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9139,12 +9133,12 @@ Source: [netif.c:1610](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `state` | `void *` | Parameter of the source C declaration. |
-| `init` | `netif_init_fn` | Parameter of the source C declaration. |
-| `input` | `netif_input_fn` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `state` | `@` | — |
+| `init` | `c.netif_init_fn` | — |
+| `input` | `c.netif_input_fn` | — |
 
 ```c
 struct netif * netif_add_noaddr ( struct netif * netif , void * state , netif_init_fn init , netif_input_fn input )
@@ -9152,10 +9146,10 @@ struct netif * netif_add_noaddr ( struct netif * netif , void * state , netif_in
 
 **Native result:** `struct netif *`.
 
-**Call shape:**
+**Call shape [`netif_add_noaddr`](../net.lm2#L18240):**
 
 ```lm2
-net\lwip\netif_add_noaddr(netif := input_netif; state := input_state; init := input_init; input := input_input)
+net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9178,7 +9172,7 @@ u8_t netif_alloc_client_data_id ( void )
 
 **Native result:** `u8_t`.
 
-**Call shape:**
+**Call shape [`netif_alloc_client_data_id`](../net.lm2#L20694):**
 
 ```lm2
 net\lwip\netif_alloc_client_data_id()
@@ -9196,10 +9190,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif to create the address on |
-| `from_mac_48bit` | `u8_t` | if != 0, assume hwadr is a 48-bit MAC address (std conversion) if == 0, use hwaddr directly as interface ID |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif to create the address on |
+| `from_mac_48bit` | `c.u8_t` | if != 0, assume hwadr is a 48-bit MAC address (std conversion) if == 0, use hwaddr directly as interface ID |
 
 ```c
 void netif_create_ip6_linklocal_address ( struct netif * netif , u8_t from_mac_48bit )
@@ -9207,10 +9201,10 @@ void netif_create_ip6_linklocal_address ( struct netif * netif , u8_t from_mac_4
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_create_ip6_linklocal_address`](../net.lm2#L18210):**
 
 ```lm2
-net\lwip\netif_create_ip6_linklocal_address(netif := input_netif; from_mac_48bit := input_from_mac_48bit)
+net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9223,9 +9217,9 @@ Source: [netif.c:1544](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | the name of the netif (like netif->name) plus concatenated number in ascii representation (e.g. 'en0') |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | the name of the netif (like netif->name) plus concatenated number in ascii representation (e.g. 'en0') |
 
 ```c
 struct netif * netif_find ( const char * name )
@@ -9235,10 +9229,10 @@ Returns a network interface given its name. The name is of the form "et0", where
 
 **Native result:** `struct netif *`.
 
-**Call shape:**
+**Call shape [`netif_find`](../net.lm2#L15310):**
 
 ```lm2
-net\lwip\netif_find(name := input_name)
+net\lwip\netif_find(input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9251,9 +9245,9 @@ Source: [netif.c:1749](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idx` | `u8_t` | index of netif to find |
+| `idx` | `c.u8_t` | index of netif to find |
 
 ```c
 struct netif * netif_get_by_index ( u8_t idx )
@@ -9261,10 +9255,10 @@ struct netif * netif_get_by_index ( u8_t idx )
 
 **Native result:** `struct netif *`.
 
-**Call shape:**
+**Call shape [`netif_get_by_index`](../net.lm2#L16306):**
 
 ```lm2
-net\lwip\netif_get_by_index(idx := input_idx)
+net\lwip\netif_get_by_index(input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9277,10 +9271,10 @@ Source: [netif.c:1725](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the netif to check |
-| `ip6addr` | `const ip6_addr_t *` | the IPv6 address to find |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif to check |
+| `ip6addr` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the IPv6 address to find |
 
 ```c
 s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6addr )
@@ -9295,10 +9289,10 @@ for the given netif, or no match will be found.
 **Result:** >= 0: address found, this is its index
 -1: address not found on this netif
 
-**Call shape:**
+**Call shape [`netif_get_ip6_addr_match`](../net.lm2#L17847):**
 
 ```lm2
-net\lwip\netif_get_ip6_addr_match(netif := input_netif; ip6addr := input_ip6addr)
+net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9319,7 +9313,7 @@ struct netif * netif_get_loopif ( void )
 
 **Native result:** `struct netif *`.
 
-**Call shape:**
+**Call shape [`netif_get_loopif`](../net.lm2#L20630):**
 
 ```lm2
 net\lwip\netif_get_loopif()
@@ -9337,10 +9331,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idx` | `u8_t` | the interface index of the netif |
-| `name` | `char *` | char buffer of at least NETIF_NAMESIZE bytes |
+| `idx` | `c.u8_t` | the interface index of the netif |
+| `name` | `@char` | char buffer of at least NETIF_NAMESIZE bytes |
 
 ```c
 char * netif_index_to_name ( u8_t idx , char * name )
@@ -9348,10 +9342,10 @@ char * netif_index_to_name ( u8_t idx , char * name )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`netif_index_to_name`](../net.lm2#L20048):**
 
 ```lm2
-net\lwip\netif_index_to_name(idx := input_idx; name := input_name)
+net\lwip\netif_index_to_name(input_idx input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9372,7 +9366,7 @@ void netif_init ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_init`](../net.lm2#L20849):**
 
 ```lm2
 net\lwip\netif_init()
@@ -9390,10 +9384,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `inp` | `struct netif *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t netif_input ( struct pbuf * p , struct netif * inp )
@@ -9401,10 +9395,10 @@ err_t netif_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netif_input`](../net.lm2#L18751):**
 
 ```lm2
-net\lwip\netif_input(p := input_p; inp := input_inp)
+net\lwip\netif_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9419,11 +9413,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | netif that is affected by change |
-| `reason` | `netif_nsc_reason_t` | change reason |
-| `args` | `const netif_ext_callback_args_t *` | depends on reason, see reason description |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | netif that is affected by change |
+| `reason` | `c.netif_nsc_reason_t` | change reason |
+| `args` | `c.lmx_control_extra_lwip_readonly_netif_ext_callback_args_t_7e2e536255` | depends on reason, see reason description |
 
 ```c
 void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reason , const netif_ext_callback_args_t * args )
@@ -9433,10 +9427,10 @@ Invoke extended netif status event
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_invoke_ext_callback`](../net.lm2#L18092):**
 
 ```lm2
-net\lwip\netif_invoke_ext_callback(netif := input_netif; reason := input_reason; args := input_args)
+net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9449,11 +9443,11 @@ Source: [netif.c:1840](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface to change |
-| `addr_idx` | `s8_t` | index of the IPv6 address |
-| `addr6` | `const ip6_addr_t *` | the new IPv6 address |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface to change |
+| `addr_idx` | `c.s8_t` | index of the IPv6 address |
+| `addr6` | `c.lmx_control_extra_lwip_readonly_ip6_addr_t_4353e9f008` | the new IPv6 address |
 
 ```c
 void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_t * addr6 )
@@ -9463,10 +9457,10 @@ void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_
 
 note: call netif_ip6_addr_set_state() to set the address valid/temptative
 
-**Call shape:**
+**Call shape [`netif_ip6_addr_set`](../net.lm2#L18151):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set(netif := input_netif; addr_idx := input_addr_idx; addr6 := input_addr6)
+net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9479,14 +9473,14 @@ Source: [netif.c:1359](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface to change |
-| `addr_idx` | `s8_t` | index of the IPv6 address |
-| `i0` | `u32_t` | word0 of the new IPv6 address |
-| `i1` | `u32_t` | word1 of the new IPv6 address |
-| `i2` | `u32_t` | word2 of the new IPv6 address |
-| `i3` | `u32_t` | word3 of the new IPv6 address |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface to change |
+| `addr_idx` | `c.s8_t` | index of the IPv6 address |
+| `i0` | `c.u32_t` | word0 of the new IPv6 address |
+| `i1` | `c.u32_t` | word1 of the new IPv6 address |
+| `i2` | `c.u32_t` | word2 of the new IPv6 address |
+| `i3` | `c.u32_t` | word3 of the new IPv6 address |
 
 ```c
 void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 , u32_t i1 , u32_t i2 , u32_t i3 )
@@ -9496,10 +9490,10 @@ Change an IPv6 address of a network interface (internal version taking 4 * u32_t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_ip6_addr_set_parts`](../net.lm2#L18171):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set_parts(netif := input_netif; addr_idx := input_addr_idx; i0 := input_i0; i1 := input_i1; i2 := input_i2; i3 := input_i3)
+net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9512,11 +9506,11 @@ Source: [netif.c:1381](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface to change |
-| `addr_idx` | `s8_t` | index of the IPv6 address |
-| `state` | `u8_t` | the new IPv6 address state |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface to change |
+| `addr_idx` | `c.s8_t` | index of the IPv6 address |
+| `state` | `c.u8_t` | the new IPv6 address state |
 
 ```c
 void netif_ip6_addr_set_state ( struct netif * netif , s8_t addr_idx , u8_t state )
@@ -9524,10 +9518,10 @@ void netif_ip6_addr_set_state ( struct netif * netif , s8_t addr_idx , u8_t stat
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_ip6_addr_set_state`](../net.lm2#L18198):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set_state(netif := input_netif; addr_idx := input_addr_idx; state := input_state)
+net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9540,10 +9534,10 @@ Source: [netif.c:1438](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the lwip network interface structure |
-| `p` | `struct pbuf *` | the (IP) packet to 'send' |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the lwip network interface structure |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the (IP) packet to 'send' |
 
 ```c
 err_t netif_loop_output ( struct netif * netif , struct pbuf * p )
@@ -9552,10 +9546,10 @@ err_t netif_loop_output ( struct netif * netif , struct pbuf * p )
 **Result:** ERR_OK if the packet has been sent
 ERR_MEM if the pbuf used to copy the packet couldn't be allocated
 
-**Call shape:**
+**Call shape [`netif_loop_output`](../net.lm2#L18060):**
 
 ```lm2
-net\lwip\netif_loop_output(netif := input_netif; p := input_p)
+net\lwip\netif_loop_output(input_netif input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9568,9 +9562,9 @@ Source: [netif.c:1107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | the name of the netif |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | the name of the netif |
 
 ```c
 u8_t netif_name_to_index ( const char * name )
@@ -9578,10 +9572,10 @@ u8_t netif_name_to_index ( const char * name )
 
 **Native result:** `u8_t`.
 
-**Call shape:**
+**Call shape [`netif_name_to_index`](../net.lm2#L15319):**
 
 ```lm2
-net\lwip\netif_name_to_index(name := input_name)
+net\lwip\netif_name_to_index(input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9594,9 +9588,9 @@ Source: [netif.c:1685](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_poll ( struct netif * netif )
@@ -9606,10 +9600,10 @@ Call netif_poll() in the main loop of your application. This is to prevent reent
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_poll`](../net.lm2#L15892):**
 
 ```lm2
-net\lwip\netif_poll(netif := input_netif)
+net\lwip\netif_poll(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9632,7 +9626,7 @@ Calls netif_poll() for every netif on the netif_list.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_poll_all`](../net.lm2#L20855):**
 
 ```lm2
 net\lwip\netif_poll_all()
@@ -9648,9 +9642,9 @@ Source: [netif.c:1320](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface to remove |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface to remove |
 
 ```c
 void netif_remove ( struct netif * netif )
@@ -9658,10 +9652,10 @@ void netif_remove ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_remove`](../net.lm2#L15897):**
 
 ```lm2
-net\lwip\netif_remove(netif := input_netif)
+net\lwip\netif_remove(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9674,9 +9668,9 @@ Source: [netif.c:759](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `netif_ext_callback_t *` | pointer to listener structure |
+| `callback` | `@c.netif_ext_callback_t` | pointer to listener structure |
 
 ```c
 void netif_remove_ext_callback ( netif_ext_callback_t * callback )
@@ -9684,10 +9678,10 @@ void netif_remove_ext_callback ( netif_ext_callback_t * callback )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_remove_ext_callback`](../net.lm2#L20949):**
 
 ```lm2
-net\lwip\netif_remove_ext_callback(callback := input_callback)
+net\lwip\netif_remove_ext_callback(input_callback)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9700,12 +9694,12 @@ Source: [netif.c:1808](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface to change |
-| `ipaddr` | `const ip4_addr_t *` | the new IP address |
-| `netmask` | `const ip4_addr_t *` | the new netmask |
-| `gw` | `const ip4_addr_t *` | the new default gateway |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface to change |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the new IP address |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the new netmask |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the new default gateway |
 
 ```c
 void netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw )
@@ -9713,10 +9707,10 @@ void netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const i
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_addr`](../net.lm2#L17788):**
 
 ```lm2
-net\lwip\netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw)
+net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9729,9 +9723,9 @@ Source: [netif.c:670](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the default network interface |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the default network interface |
 
 ```c
 void netif_set_default ( struct netif * netif )
@@ -9739,10 +9733,10 @@ void netif_set_default ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_default`](../net.lm2#L15902):**
 
 ```lm2
-net\lwip\netif_set_default(netif := input_netif)
+net\lwip\netif_set_default(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9755,9 +9749,9 @@ Source: [netif.c:843](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_set_down ( struct netif * netif )
@@ -9765,10 +9759,10 @@ void netif_set_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_down`](../net.lm2#L15907):**
 
 ```lm2
-net\lwip\netif_set_down(netif := input_netif)
+net\lwip\netif_set_down(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9783,10 +9777,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface to change |
-| `gw` | `const ip4_addr_t *` | the new default gateway |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface to change |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the new default gateway |
 
 ```c
 void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
@@ -9796,10 +9790,10 @@ void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
 
 note: call netif_set_addr() if you also want to change ip address and netmask
 
-**Call shape:**
+**Call shape [`netif_set_gw`](../net.lm2#L17972):**
 
 ```lm2
-net\lwip\netif_set_gw(netif := input_netif; gw := input_gw)
+net\lwip\netif_set_gw(input_netif input_gw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9812,10 +9806,10 @@ Source: [netif.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface to change |
-| `ipaddr` | `const ip4_addr_t *` | the new IP address |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface to change |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the new IP address |
 
 ```c
 void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
@@ -9826,10 +9820,10 @@ void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
 note: call netif_set_addr() if you also want to change netmask and
 default gateway
 
-**Call shape:**
+**Call shape [`netif_set_ipaddr`](../net.lm2#L18014):**
 
 ```lm2
-net\lwip\netif_set_ipaddr(netif := input_netif; ipaddr := input_ipaddr)
+net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9842,10 +9836,10 @@ Source: [netif.c:512](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `link_callback` | `netif_status_callback_fn` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `link_callback` | `c.netif_status_callback_fn` | — |
 
 ```c
 void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn link_callback )
@@ -9855,10 +9849,10 @@ Ask if a link is up
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_link_callback`](../net.lm2#L18104):**
 
 ```lm2
-net\lwip\netif_set_link_callback(netif := input_netif; link_callback := input_link_callback)
+net\lwip\netif_set_link_callback(input_netif input_link_callback)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9871,9 +9865,9 @@ Source: [netif.h:490](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_set_link_down ( struct netif * netif )
@@ -9881,10 +9875,10 @@ void netif_set_link_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_link_down`](../net.lm2#L15912):**
 
 ```lm2
-net\lwip\netif_set_link_down(netif := input_netif)
+net\lwip\netif_set_link_down(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9899,9 +9893,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_set_link_up ( struct netif * netif )
@@ -9909,10 +9903,10 @@ void netif_set_link_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_link_up`](../net.lm2#L15917):**
 
 ```lm2
-net\lwip\netif_set_link_up(netif := input_netif)
+net\lwip\netif_set_link_up(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9927,10 +9921,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | the network interface to change |
-| `netmask` | `const ip4_addr_t *` | the new netmask |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the network interface to change |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | the new netmask |
 
 ```c
 void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
@@ -9941,10 +9935,10 @@ void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
 note: call netif_set_addr() if you also want to change ip address and
 default gateway
 
-**Call shape:**
+**Call shape [`netif_set_netmask`](../net.lm2#L18024):**
 
 ```lm2
-net\lwip\netif_set_netmask(netif := input_netif; netmask := input_netmask)
+net\lwip\netif_set_netmask(input_netif input_netmask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9957,10 +9951,10 @@ Source: [netif.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `remove_callback` | `netif_status_callback_fn` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `remove_callback` | `c.netif_status_callback_fn` | — |
 
 ```c
 void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn remove_callback )
@@ -9968,10 +9962,10 @@ void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_remove_callback`](../net.lm2#L18114):**
 
 ```lm2
-net\lwip\netif_set_remove_callback(netif := input_netif; remove_callback := input_remove_callback)
+net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9986,10 +9980,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `status_callback` | `netif_status_callback_fn` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `status_callback` | `c.netif_status_callback_fn` | — |
 
 ```c
 void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn status_callback )
@@ -9997,10 +9991,10 @@ void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_status_callback`](../net.lm2#L18124):**
 
 ```lm2
-net\lwip\netif_set_status_callback(netif := input_netif; status_callback := input_status_callback)
+net\lwip\netif_set_status_callback(input_netif input_status_callback)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10015,9 +10009,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 void netif_set_up ( struct netif * netif )
@@ -10025,10 +10019,10 @@ void netif_set_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`netif_set_up`](../net.lm2#L15922):**
 
 ```lm2
-net\lwip\netif_set_up(netif := input_netif)
+net\lwip\netif_set_up(input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10043,11 +10037,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ipaddr` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `ethaddr` | `struct eth_addr *` | Parameter of the source C declaration. |
-| `type` | `enum netifapi_arp_entry` | Parameter of the source C declaration. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `ethaddr` | `c.lmx_control_extra_lwip_struct_eth_addr_6a92fe8942` | — |
+| `type` | `c.lmx_control_extra_lwip_enum_netifapi_arp_entry_61c46e3ea9` | — |
 
 ```c
 err_t netifapi_arp_add ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr , enum netifapi_arp_entry type )
@@ -10055,10 +10049,10 @@ err_t netifapi_arp_add ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr ,
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netifapi_arp_add`](../net.lm2#L16749):**
 
 ```lm2
-net\lwip\netifapi_arp_add(ipaddr := input_ipaddr; ethaddr := input_ethaddr; type := input_type)
+net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10073,10 +10067,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ipaddr` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `type` | `enum netifapi_arp_entry` | Parameter of the source C declaration. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `type` | `c.lmx_control_extra_lwip_enum_netifapi_arp_entry_61c46e3ea9` | — |
 
 ```c
 err_t netifapi_arp_remove ( const ip4_addr_t * ipaddr , enum netifapi_arp_entry type )
@@ -10084,10 +10078,10 @@ err_t netifapi_arp_remove ( const ip4_addr_t * ipaddr , enum netifapi_arp_entry 
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netifapi_arp_remove`](../net.lm2#L16735):**
 
 ```lm2
-net\lwip\netifapi_arp_remove(ipaddr := input_ipaddr; type := input_type)
+net\lwip\netifapi_arp_remove(input_ipaddr input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10102,15 +10096,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `ipaddr` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `netmask` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `gw` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `state` | `void *` | Parameter of the source C declaration. |
-| `init` | `netif_init_fn` | Parameter of the source C declaration. |
-| `input` | `netif_input_fn` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `state` | `@` | — |
+| `init` | `c.netif_init_fn` | — |
+| `input` | `c.netif_input_fn` | — |
 
 ```c
 err_t netifapi_netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw , void * state , netif_init_fn init , netif_input_fn input )
@@ -10118,10 +10112,10 @@ err_t netifapi_netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , co
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netifapi_netif_add`](../net.lm2#L17643):**
 
 ```lm2
-net\lwip\netifapi_netif_add(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw; state := input_state; init := input_init; input := input_input)
+net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10136,11 +10130,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `voidfunc` | `netifapi_void_fn` | Parameter of the source C declaration. |
-| `errtfunc` | `netifapi_errt_fn` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `voidfunc` | `c.netifapi_void_fn` | — |
+| `errtfunc` | `c.netifapi_errt_fn` | — |
 
 ```c
 err_t netifapi_netif_common ( struct netif * netif , netifapi_void_fn voidfunc , netifapi_errt_fn errtfunc )
@@ -10148,10 +10142,10 @@ err_t netifapi_netif_common ( struct netif * netif , netifapi_void_fn voidfunc ,
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netifapi_netif_common`](../net.lm2#L18138):**
 
 ```lm2
-net\lwip\netifapi_netif_common(netif := input_netif; voidfunc := input_voidfunc; errtfunc := input_errtfunc)
+net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10166,10 +10160,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `index` | `u8_t` | Parameter of the source C declaration. |
-| `name` | `char *` | Parameter of the source C declaration. |
+| `index` | `c.u8_t` | — |
+| `name` | `@char` | — |
 
 ```c
 err_t netifapi_netif_index_to_name ( u8_t index , char * name )
@@ -10177,10 +10171,10 @@ err_t netifapi_netif_index_to_name ( u8_t index , char * name )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netifapi_netif_index_to_name`](../net.lm2#L20059):**
 
 ```lm2
-net\lwip\netifapi_netif_index_to_name(index := input_index; name := input_name)
+net\lwip\netifapi_netif_index_to_name(input_index input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10195,10 +10189,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `index` | `u8_t *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
+| `index` | `@c.u8_t` | — |
 
 ```c
 err_t netifapi_netif_name_to_index ( const char * name , u8_t * index )
@@ -10206,10 +10200,10 @@ err_t netifapi_netif_name_to_index ( const char * name , u8_t * index )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netifapi_netif_name_to_index`](../net.lm2#L16708):**
 
 ```lm2
-net\lwip\netifapi_netif_name_to_index(name := input_name; index := input_index)
+net\lwip\netifapi_netif_name_to_index(input_name input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10224,12 +10218,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `ipaddr` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `netmask` | `const ip4_addr_t *` | Parameter of the source C declaration. |
-| `gw` | `const ip4_addr_t *` | Parameter of the source C declaration. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `netmask` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
+| `gw` | `c.lmx_control_extra_lwip_readonly_ip4_addr_t_69fd07d6ba` | — |
 
 ```c
 err_t netifapi_netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const ip4_addr_t * netmask , const ip4_addr_t * gw )
@@ -10237,10 +10231,10 @@ err_t netifapi_netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`netifapi_netif_set_addr`](../net.lm2#L17774):**
 
 ```lm2
-net\lwip\netifapi_netif_set_addr(netif := input_netif; ipaddr := input_ipaddr; netmask := input_netmask; gw := input_gw)
+net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10255,9 +10249,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf to change the header size. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to change the header size. |
 | `header_size_increment` | `size_t` | Number of bytes to increment header size which increases the size of the pbuf. New space is on the front. If header_size_increment is 0, this function does nothing and returns successful.  PBUF_ROM and PBUF_REF type buffers cannot have their sizes increased, so the call will fail. A check is made that the increase in header size does not move the payload pointer in front of the start of the buffer. |
 
 ```c
@@ -10273,10 +10267,10 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 
 **Result:** non-zero on failure, zero on success.
 
-**Call shape:**
+**Call shape [`pbuf_add_header`](../net.lm2#L19096):**
 
 ```lm2
-net\lwip\pbuf_add_header(p := input_p; header_size_increment := input_header_size_increment)
+net\lwip\pbuf_add_header(input_p input_header_size_increment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10289,10 +10283,10 @@ Source: [pbuf.c:535](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `header_size_increment` | `size_t` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `header_size_increment` | `size_t` | — |
 
 ```c
 u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
@@ -10302,10 +10296,10 @@ Same as `pbuf_add_header` but does not check if 'header_size > 0' is allowed. Th
 
 **Native result:** `u8_t`.
 
-**Call shape:**
+**Call shape [`pbuf_add_header_force`](../net.lm2#L19104):**
 
 ```lm2
-net\lwip\pbuf_add_header_force(p := input_p; header_size_increment := input_header_size_increment)
+net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10318,11 +10312,11 @@ Source: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `pbuf_layer` | header size |
-| `length` | `u16_t` | size of the pbuf's payload |
-| `type` | `pbuf_type` | this parameter decides how and where the pbuf should be allocated as follows:  - PBUF_RAM: buffer memory for pbuf is allocated as one large chunk. This includes protocol headers as well. - PBUF_ROM: no buffer memory is allocated for the pbuf, even for protocol headers. Additional headers must be prepended by allocating another pbuf and chain in to the front of the ROM pbuf. It is assumed that the memory used is really similar to ROM in that it is immutable and will not be changed. Memory which is dynamic should generally not be attached to PBUF_ROM pbufs. Use PBUF_REF instead. - PBUF_REF: no buffer memory is allocated for the pbuf, even for protocol headers. It is assumed that the pbuf is only being used in a single thread. If the pbuf gets queued, then pbuf_take should be called to copy the buffer. - PBUF_POOL: the pbuf is allocated as a pbuf chain, with pbufs from the pbuf pool that is allocated during pbuf_init(). |
+| `l` | `c.pbuf_layer` | header size |
+| `length` | `c.u16_t` | size of the pbuf's payload |
+| `type` | `c.pbuf_type` | this parameter decides how and where the pbuf should be allocated as follows:  - PBUF_RAM: buffer memory for pbuf is allocated as one large chunk. This includes protocol headers as well. - PBUF_ROM: no buffer memory is allocated for the pbuf, even for protocol headers. Additional headers must be prepended by allocating another pbuf and chain in to the front of the ROM pbuf. It is assumed that the memory used is really similar to ROM in that it is immutable and will not be changed. Memory which is dynamic should generally not be attached to PBUF_ROM pbufs. Use PBUF_REF instead. - PBUF_REF: no buffer memory is allocated for the pbuf, even for protocol headers. It is assumed that the pbuf is only being used in a single thread. If the pbuf gets queued, then pbuf_take should be called to copy the buffer. - PBUF_POOL: the pbuf is allocated as a pbuf chain, with pbufs from the pbuf pool that is allocated during pbuf_init(). |
 
 ```c
 struct pbuf * pbuf_alloc ( pbuf_layer l , u16_t length , pbuf_type type )
@@ -10333,10 +10327,10 @@ Initializes the pbuf module. This call is empty for now, but may not be in futur
 **Result:** the allocated pbuf. If multiple pbufs where allocated, this
 is the first pbuf of a pbuf chain.
 
-**Call shape:**
+**Call shape [`pbuf_alloc`](../net.lm2#L19780):**
 
 ```lm2
-net\lwip\pbuf_alloc(l := input_l; length := input_length; type := input_type)
+net\lwip\pbuf_alloc(input_l input_length input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10349,11 +10343,11 @@ Source: [pbuf.c:193](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `payload` | `void *` | referenced payload |
-| `length` | `u16_t` | size of the pbuf's payload |
-| `type` | `pbuf_type` | this parameter decides how and where the pbuf should be allocated as follows:  - PBUF_ROM: It is assumed that the memory used is really similar to ROM in that it is immutable and will not be changed. Memory which is dynamic should generally not be attached to PBUF_ROM pbufs. Use PBUF_REF instead. - PBUF_REF: It is assumed that the pbuf is only being used in a single thread. If the pbuf gets queued, then pbuf_take should be called to copy the buffer. |
+| `payload` | `@` | referenced payload |
+| `length` | `c.u16_t` | size of the pbuf's payload |
+| `type` | `c.pbuf_type` | this parameter decides how and where the pbuf should be allocated as follows:  - PBUF_ROM: It is assumed that the memory used is really similar to ROM in that it is immutable and will not be changed. Memory which is dynamic should generally not be attached to PBUF_ROM pbufs. Use PBUF_REF instead. - PBUF_REF: It is assumed that the pbuf is only being used in a single thread. If the pbuf gets queued, then pbuf_take should be called to copy the buffer. |
 
 ```c
 struct pbuf * pbuf_alloc_reference ( void * payload , u16_t length , pbuf_type type )
@@ -10361,10 +10355,10 @@ struct pbuf * pbuf_alloc_reference ( void * payload , u16_t length , pbuf_type t
 
 **Result:** the allocated pbuf.
 
-**Call shape:**
+**Call shape [`pbuf_alloc_reference`](../net.lm2#L20428):**
 
 ```lm2
-net\lwip\pbuf_alloc_reference(payload := input_payload; length := input_length; type := input_type)
+net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10377,14 +10371,14 @@ Source: [pbuf.c:304](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `pbuf_layer` | header size |
-| `length` | `u16_t` | size of the pbuf's payload |
-| `type` | `pbuf_type` | type of the pbuf (only used to treat the pbuf accordingly, as this function allocates no memory) |
-| `p` | `struct pbuf_custom *` | pointer to the custom pbuf to initialize (already allocated) |
-| `payload_mem` | `void *` | pointer to the buffer that is used for payload and headers, must be at least big enough to hold 'length' plus the header size, may be NULL if set later. ATTENTION: The caller is responsible for correct alignment of this buffer!! |
-| `payload_mem_len` | `u16_t` | the size of the 'payload_mem' buffer, must be at least big enough to hold 'length' plus the header size |
+| `l` | `c.pbuf_layer` | header size |
+| `length` | `c.u16_t` | size of the pbuf's payload |
+| `type` | `c.pbuf_type` | type of the pbuf (only used to treat the pbuf accordingly, as this function allocates no memory) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_custom_baaa6968bb` | pointer to the custom pbuf to initialize (already allocated) |
+| `payload_mem` | `@` | pointer to the buffer that is used for payload and headers, must be at least big enough to hold 'length' plus the header size, may be NULL if set later. ATTENTION: The caller is responsible for correct alignment of this buffer!! |
+| `payload_mem_len` | `c.u16_t` | the size of the 'payload_mem' buffer, must be at least big enough to hold 'length' plus the header size |
 
 ```c
 struct pbuf * pbuf_alloced_custom ( pbuf_layer l , u16_t length , pbuf_type type , struct pbuf_custom * p , void * payload_mem , u16_t payload_mem_len )
@@ -10392,10 +10386,10 @@ struct pbuf * pbuf_alloced_custom ( pbuf_layer l , u16_t length , pbuf_type type
 
 **Native result:** `struct pbuf *`.
 
-**Call shape:**
+**Call shape [`pbuf_alloced_custom`](../net.lm2#L19804):**
 
 ```lm2
-net\lwip\pbuf_alloced_custom(l := input_l; length := input_length; type := input_type; p := input_p; payload_mem := input_payload_mem; payload_mem_len := input_payload_mem_len)
+net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10408,10 +10402,10 @@ Source: [pbuf.c:347](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `head` | `struct pbuf *` | Parameter of the source C declaration. |
-| `tail` | `struct pbuf *` | Parameter of the source C declaration. |
+| `head` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `tail` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
 
 ```c
 void pbuf_cat ( struct pbuf * head , struct pbuf * tail )
@@ -10419,10 +10413,10 @@ void pbuf_cat ( struct pbuf * head , struct pbuf * tail )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pbuf_cat`](../net.lm2#L15958):**
 
 ```lm2
-net\lwip\pbuf_cat(head := input_head; tail := input_tail)
+net\lwip\pbuf_cat(input_head input_tail)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10437,10 +10431,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `head` | `struct pbuf *` | head pbuf (chain) |
-| `tail` | `struct pbuf *` | tail pbuf (chain) |
+| `head` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | head pbuf (chain) |
+| `tail` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | tail pbuf (chain) |
 
 ```c
 void pbuf_chain ( struct pbuf * head , struct pbuf * tail )
@@ -10455,10 +10449,10 @@ The ->tot_len fields of all pbufs of the head chain are adjusted.
 The ->next field of the last pbuf of the head chain is adjusted.
 The ->ref field of the first pbuf of the tail chain is adjusted.
 
-**Call shape:**
+**Call shape [`pbuf_chain`](../net.lm2#L15964):**
 
 ```lm2
-net\lwip\pbuf_chain(head := input_head; tail := input_tail)
+net\lwip\pbuf_chain(input_head input_tail)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10471,9 +10465,9 @@ Source: [pbuf.c:882](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const struct pbuf *` | first pbuf of chain |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | first pbuf of chain |
 
 ```c
 u16_t pbuf_clen ( const struct pbuf * p )
@@ -10483,10 +10477,10 @@ Count number of pbufs in a chain
 
 **Result:** the number of pbufs in a chain
 
-**Call shape:**
+**Call shape [`pbuf_clen`](../net.lm2#L15517):**
 
 ```lm2
-net\lwip\pbuf_clen(p := input_p)
+net\lwip\pbuf_clen(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10499,11 +10493,11 @@ Source: [pbuf.c:806](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `pbuf_layer` | pbuf_layer of the new pbuf |
-| `type` | `pbuf_type` | this parameter decides how and where the pbuf should be allocated (@see pbuf_alloc()) |
-| `p` | `struct pbuf *` | the source pbuf |
+| `l` | `c.pbuf_layer` | pbuf_layer of the new pbuf |
+| `type` | `c.pbuf_type` | this parameter decides how and where the pbuf should be allocated (@see pbuf_alloc()) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the source pbuf |
 
 ```c
 struct pbuf * pbuf_clone ( pbuf_layer l , pbuf_type type , struct pbuf * p )
@@ -10511,10 +10505,10 @@ struct pbuf * pbuf_clone ( pbuf_layer l , pbuf_type type , struct pbuf * p )
 
 **Result:** a new pbuf or NULL if allocation fails
 
-**Call shape:**
+**Call shape [`pbuf_clone`](../net.lm2#L19756):**
 
 ```lm2
-net\lwip\pbuf_clone(l := input_l; type := input_type; p := input_p)
+net\lwip\pbuf_clone(input_l input_type input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10527,10 +10521,10 @@ Source: [pbuf.c:1333](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the source pbuf |
-| `layer` | `pbuf_layer` | pbuf_layer of the new pbuf |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the source pbuf |
+| `layer` | `c.pbuf_layer` | pbuf_layer of the new pbuf |
 
 ```c
 struct pbuf * pbuf_coalesce ( struct pbuf * p , pbuf_layer layer )
@@ -10539,10 +10533,10 @@ struct pbuf * pbuf_coalesce ( struct pbuf * p , pbuf_layer layer )
 **Result:** a new, single pbuf (p->next is NULL)
 or the old pbuf if allocation fails
 
-**Call shape:**
+**Call shape [`pbuf_coalesce`](../net.lm2#L18821):**
 
 ```lm2
-net\lwip\pbuf_coalesce(p := input_p; layer := input_layer)
+net\lwip\pbuf_coalesce(input_p input_layer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10555,10 +10549,10 @@ Source: [pbuf.c:1304](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_to` | `struct pbuf *` | pbuf destination of the copy |
-| `p_from` | `const struct pbuf *` | pbuf source of the copy |
+| `p_to` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf destination of the copy |
+| `p_from` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf source of the copy |
 
 ```c
 err_t pbuf_copy ( struct pbuf * p_to , const struct pbuf * p_from )
@@ -10569,10 +10563,10 @@ ERR_ARG if one of the pbufs is NULL or p_to is not big
 enough to hold p_from
 ERR_VAL if any of the pbufs are part of a queue
 
-**Call shape:**
+**Call shape [`pbuf_copy`](../net.lm2#L18437):**
 
 ```lm2
-net\lwip\pbuf_copy(p_to := input_p_to; p_from := input_p_from)
+net\lwip\pbuf_copy(input_p_to input_p_from)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10585,12 +10579,12 @@ Source: [pbuf.c:947](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const struct pbuf *` | the pbuf from which to copy data |
-| `dataptr` | `void *` | the application supplied buffer |
-| `len` | `u16_t` | length of data to copy (dataptr must be big enough). No more than buf->tot_len will be copied, irrespective of len |
-| `offset` | `u16_t` | offset into the packet buffer from where to begin copying len bytes |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | the pbuf from which to copy data |
+| `dataptr` | `@` | the application supplied buffer |
+| `len` | `c.u16_t` | length of data to copy (dataptr must be big enough). No more than buf->tot_len will be copied, irrespective of len |
+| `offset` | `c.u16_t` | offset into the packet buffer from where to begin copying len bytes |
 
 ```c
 u16_t pbuf_copy_partial ( const struct pbuf * p , void * dataptr , u16_t len , u16_t offset )
@@ -10598,10 +10592,10 @@ u16_t pbuf_copy_partial ( const struct pbuf * p , void * dataptr , u16_t len , u
 
 **Result:** the number of bytes copied, or 0 on failure
 
-**Call shape:**
+**Call shape [`pbuf_copy_partial`](../net.lm2#L16926):**
 
 ```lm2
-net\lwip\pbuf_copy_partial(p := input_p; dataptr := input_dataptr; len := input_len; offset := input_offset)
+net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10614,12 +10608,12 @@ Source: [pbuf.c:1048](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p_to` | `struct pbuf *` | pbuf destination of the copy |
-| `p_from` | `const struct pbuf *` | pbuf source of the copy |
-| `copy_len` | `u16_t` | number of bytes to copy |
-| `offset` | `u16_t` | offset in destination pbuf where to copy to |
+| `p_to` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf destination of the copy |
+| `p_from` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf source of the copy |
+| `copy_len` | `c.u16_t` | number of bytes to copy |
+| `offset` | `c.u16_t` | offset in destination pbuf where to copy to |
 
 ```c
 err_t pbuf_copy_partial_pbuf ( struct pbuf * p_to , const struct pbuf * p_from , u16_t copy_len , u16_t offset )
@@ -10630,10 +10624,10 @@ ERR_ARG if one of the pbufs is NULL or p_from is shorter than copy_len
 or p_to is not big enough to hold copy_len at offset
 ERR_VAL if any of the pbufs are part of a queue
 
-**Call shape:**
+**Call shape [`pbuf_copy_partial_pbuf`](../net.lm2#L18305):**
 
 ```lm2
-net\lwip\pbuf_copy_partial_pbuf(p_to := input_p_to; p_from := input_p_from; copy_len := input_copy_len; offset := input_offset)
+net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10646,9 +10640,9 @@ Source: [pbuf.c:971](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf to dechain |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to dechain |
 
 ```c
 struct pbuf * pbuf_dechain ( struct pbuf * p )
@@ -10662,10 +10656,10 @@ Makes p->tot_len field equal to p->len.
 
 note: May not be called on a packet queue.
 
-**Call shape:**
+**Call shape [`pbuf_dechain`](../net.lm2#L15999):**
 
 ```lm2
-net\lwip\pbuf_dechain(p := input_p)
+net\lwip\pbuf_dechain(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10678,13 +10672,13 @@ Source: [pbuf.c:908](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the pbuf to copy data into |
-| `start_offset` | `u16_t` | offset of p->payload where to copy the data to |
-| `dataptr` | `const void *` | data to copy into the pbuf |
-| `len` | `u16_t` | length of data to copy into the pbuf |
-| `chksum` | `u16_t *` | pointer to the checksum which is updated |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the pbuf to copy data into |
+| `start_offset` | `c.u16_t` | offset of p->payload where to copy the data to |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | data to copy into the pbuf |
+| `len` | `c.u16_t` | length of data to copy into the pbuf |
+| `chksum` | `@c.u16_t` | pointer to the checksum which is updated |
 
 ```c
 err_t pbuf_fill_chksum ( struct pbuf * p , u16_t start_offset , const void * dataptr , u16_t len , u16_t * chksum )
@@ -10695,10 +10689,10 @@ Copies data into a single pbuf (*not* into a pbuf queue!) and updates the checks
 **Result:** ERR_OK if successful, another error if the data does not fit
 within the (first) pbuf (no pbuf queues!)
 
-**Call shape:**
+**Call shape [`pbuf_fill_chksum`](../net.lm2#L18894):**
 
 ```lm2
-net\lwip\pbuf_fill_chksum(p := input_p; start_offset := input_start_offset; dataptr := input_dataptr; len := input_len; chksum := input_chksum)
+net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10711,9 +10705,9 @@ Source: [pbuf.c:1361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | The pbuf (chain) to be dereferenced. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | The pbuf (chain) to be dereferenced. |
 
 ```c
 u8_t pbuf_free ( struct pbuf * p )
@@ -10736,10 +10730,10 @@ from the head of the chain.
 note: the reference counter of a pbuf equals the number of pointers
 that refer to the pbuf (or into the pbuf).
 
-**Call shape:**
+**Call shape [`pbuf_free`](../net.lm2#L16021):**
 
 ```lm2
-net\lwip\pbuf_free(p := input_p)
+net\lwip\pbuf_free(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10752,9 +10746,9 @@ Source: [pbuf.c:695](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
 
 ```c
 err_t pbuf_free_callback ( struct pbuf * p )
@@ -10764,10 +10758,10 @@ free pbufs or heap memory from another context without blocking
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`pbuf_free_callback`](../net.lm2#L15974):**
 
 ```lm2
-net\lwip\pbuf_free_callback(p := input_p)
+net\lwip\pbuf_free_callback(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10780,10 +10774,10 @@ Source: [tcpip.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `struct pbuf *` | pbufs to operate on |
-| `size` | `u16_t` | The number of bytes to remove from the beginning of the pbuf list. While size >= p->len, pbufs are freed. ATTENTION: this is the opposite direction as `pbuf_header`, but takes an u16_t not s16_t! |
+| `q` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbufs to operate on |
+| `size` | `c.u16_t` | The number of bytes to remove from the beginning of the pbuf list. While size >= p->len, pbufs are freed. ATTENTION: this is the opposite direction as `pbuf_header`, but takes an u16_t not s16_t! |
 
 ```c
 struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
@@ -10793,10 +10787,10 @@ Similar to pbuf_header(-size) but de-refs header pbufs for (size >= p->len)
 
 **Result:** the new head pbuf
 
-**Call shape:**
+**Call shape [`pbuf_free_header`](../net.lm2#L18874):**
 
 ```lm2
-net\lwip\pbuf_free_header(q := input_q; size := input_size)
+net\lwip\pbuf_free_header(input_q input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10822,7 +10816,7 @@ can only be used with NO_SYS=0 and through tcpip_callback.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pbuf_free_ooseq`](../net.lm2#L20862):**
 
 ```lm2
 net\lwip\pbuf_free_ooseq()
@@ -10838,10 +10832,10 @@ Source: [pbuf.c:116](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf to parse |
-| `offset` | `u16_t` | offset into p of the byte to return |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf to parse |
+| `offset` | `c.u16_t` | offset into p of the byte to return |
 
 ```c
 u8_t pbuf_get_at ( const struct pbuf * p , u16_t offset )
@@ -10849,10 +10843,10 @@ u8_t pbuf_get_at ( const struct pbuf * p , u16_t offset )
 
 **Result:** byte at an offset into p OR ZERO IF 'offset' >= p->tot_len
 
-**Call shape:**
+**Call shape [`pbuf_get_at`](../net.lm2#L16874):**
 
 ```lm2
-net\lwip\pbuf_get_at(p := input_p; offset := input_offset)
+net\lwip\pbuf_get_at(input_p input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10865,13 +10859,13 @@ Source: [pbuf.c:1401](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const struct pbuf *` | the pbuf from which to copy data |
-| `buffer` | `void *` | the application supplied buffer. May be NULL if the caller does not want to copy. In this case, offset + len should be checked against p->tot_len, since there's no way for the caller to know why NULL is returned. |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | the pbuf from which to copy data |
+| `buffer` | `@` | the application supplied buffer. May be NULL if the caller does not want to copy. In this case, offset + len should be checked against p->tot_len, since there's no way for the caller to know why NULL is returned. |
 | `bufsize` | `size_t` | size of the application supplied buffer (when buffer is != NULL) |
-| `len` | `u16_t` | length of data to copy (p and buffer must be big enough) |
-| `offset` | `u16_t` | offset into the packet buffer from where to begin copying len bytes |
+| `len` | `c.u16_t` | length of data to copy (p and buffer must be big enough) |
+| `offset` | `c.u16_t` | offset into the packet buffer from where to begin copying len bytes |
 
 ```c
 void * pbuf_get_contiguous ( const struct pbuf * p , void * buffer , size_t bufsize , u16_t len , u16_t offset )
@@ -10881,10 +10875,10 @@ void * pbuf_get_contiguous ( const struct pbuf * p , void * buffer , size_t bufs
 - pointer to 'buffer' if data was not contiguous and had to be copied
 - NULL on error
 
-**Call shape:**
+**Call shape [`pbuf_get_contiguous`](../net.lm2#L16908):**
 
 ```lm2
-net\lwip\pbuf_get_contiguous(p := input_p; buffer := input_buffer; bufsize := input_bufsize; len := input_len; offset := input_offset)
+net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10897,10 +10891,10 @@ Source: [pbuf.c:1093](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf to change the header size. |
-| `header_size` | `s16_t` | Number of bytes to increment header size which increases the size of the pbuf. New space is on the front. (Using a negative value decreases the header size.) If header_size_increment is 0, this function does nothing and returns successful.  PBUF_ROM and PBUF_REF type buffers cannot have their sizes increased, so the call will fail. A check is made that the increase in header size does not move the payload pointer in front of the start of the buffer. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to change the header size. |
+| `header_size` | `c.s16_t` | Number of bytes to increment header size which increases the size of the pbuf. New space is on the front. (Using a negative value decreases the header size.) If header_size_increment is 0, this function does nothing and returns successful.  PBUF_ROM and PBUF_REF type buffers cannot have their sizes increased, so the call will fail. A check is made that the increase in header size does not move the payload pointer in front of the start of the buffer. |
 
 ```c
 u8_t pbuf_header ( struct pbuf * p , s16_t header_size )
@@ -10915,10 +10909,10 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 
 **Result:** non-zero on failure, zero on success.
 
-**Call shape:**
+**Call shape [`pbuf_header`](../net.lm2#L18839):**
 
 ```lm2
-net\lwip\pbuf_header(p := input_p; header_size := input_header_size)
+net\lwip\pbuf_header(input_p input_header_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10931,10 +10925,10 @@ Source: [pbuf.c:630](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `header_size` | `s16_t` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `header_size` | `c.s16_t` | — |
 
 ```c
 u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
@@ -10944,10 +10938,10 @@ Same as pbuf_header but does not check if 'header_size > 0' is allowed. This is 
 
 **Native result:** `u8_t`.
 
-**Call shape:**
+**Call shape [`pbuf_header_force`](../net.lm2#L18847):**
 
 ```lm2
-net\lwip\pbuf_header_force(p := input_p; header_size := input_header_size)
+net\lwip\pbuf_header_force(input_p input_header_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10960,12 +10954,12 @@ Source: [pbuf.c:656](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf to compare |
-| `offset` | `u16_t` | offset into p at which to start comparing |
-| `s2` | `const void *` | buffer to compare |
-| `n` | `u16_t` | length of buffer to compare |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf to compare |
+| `offset` | `c.u16_t` | offset into p at which to start comparing |
+| `s2` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | buffer to compare |
+| `n` | `c.u16_t` | length of buffer to compare |
 
 ```c
 u16_t pbuf_memcmp ( const struct pbuf * p , u16_t offset , const void * s2 , u16_t n )
@@ -10974,10 +10968,10 @@ u16_t pbuf_memcmp ( const struct pbuf * p , u16_t offset , const void * s2 , u16
 **Result:** zero if equal, nonzero otherwise
 (0xffff if p is too short, diffoffset+1 otherwise)
 
-**Call shape:**
+**Call shape [`pbuf_memcmp`](../net.lm2#L16861):**
 
 ```lm2
-net\lwip\pbuf_memcmp(p := input_p; offset := input_offset; s2 := input_s2; n := input_n)
+net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10990,12 +10984,12 @@ Source: [pbuf.c:1462](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf to search, maximum length is 0xFFFE since 0xFFFF is used as return value 'not found' |
-| `mem` | `const void *` | search for the contents of this buffer |
-| `mem_len` | `u16_t` | length of 'mem' |
-| `start_offset` | `u16_t` | offset into p at which to start searching |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf to search, maximum length is 0xFFFE since 0xFFFF is used as return value 'not found' |
+| `mem` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | search for the contents of this buffer |
+| `mem_len` | `c.u16_t` | length of 'mem' |
+| `start_offset` | `c.u16_t` | offset into p at which to start searching |
 
 ```c
 u16_t pbuf_memfind ( const struct pbuf * p , const void * mem , u16_t mem_len , u16_t start_offset )
@@ -11003,10 +10997,10 @@ u16_t pbuf_memfind ( const struct pbuf * p , const void * mem , u16_t mem_len , 
 
 **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
-**Call shape:**
+**Call shape [`pbuf_memfind`](../net.lm2#L16844):**
 
 ```lm2
-net\lwip\pbuf_memfind(p := input_p; mem := input_mem; mem_len := input_mem_len; start_offset := input_start_offset)
+net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11019,11 +11013,11 @@ Source: [pbuf.c:1503](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf to fill |
-| `offset` | `u16_t` | offset into p of the byte to write |
-| `data` | `u8_t` | byte to write at an offset into p |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to fill |
+| `offset` | `c.u16_t` | offset into p of the byte to write |
+| `data` | `c.u8_t` | byte to write at an offset into p |
 
 ```c
 void pbuf_put_at ( struct pbuf * p , u16_t offset , u8_t data )
@@ -11031,10 +11025,10 @@ void pbuf_put_at ( struct pbuf * p , u16_t offset , u8_t data )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pbuf_put_at`](../net.lm2#L18907):**
 
 ```lm2
-net\lwip\pbuf_put_at(p := input_p; offset := input_offset; data := input_data)
+net\lwip\pbuf_put_at(input_p input_offset input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11047,10 +11041,10 @@ Source: [pbuf.c:1441](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf to shrink. |
-| `size` | `u16_t` | desired new length of pbuf chain  Depending on the desired length, the first few pbufs in a chain might be skipped and left unchanged. The new last pbuf in the chain will be resized, and any remaining pbufs will be freed. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to shrink. |
+| `size` | `c.u16_t` | desired new length of pbuf chain  Depending on the desired length, the first few pbufs in a chain might be skipped and left unchanged. The new last pbuf in the chain will be resized, and any remaining pbufs will be freed. |
 
 ```c
 void pbuf_realloc ( struct pbuf * p , u16_t size )
@@ -11063,10 +11057,10 @@ note: May not be called on a packet queue.
 
 note: Despite its name, pbuf_realloc cannot grow the size of a pbuf (chain).
 
-**Call shape:**
+**Call shape [`pbuf_realloc`](../net.lm2#L18860):**
 
 ```lm2
-net\lwip\pbuf_realloc(p := input_p; size := input_size)
+net\lwip\pbuf_realloc(input_p input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11079,9 +11073,9 @@ Source: [pbuf.c:387](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf to increase reference counter of |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to increase reference counter of |
 
 ```c
 void pbuf_ref ( struct pbuf * p )
@@ -11089,10 +11083,10 @@ void pbuf_ref ( struct pbuf * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pbuf_ref`](../net.lm2#L16041):**
 
 ```lm2
-net\lwip\pbuf_ref(p := input_p)
+net\lwip\pbuf_ref(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11105,9 +11099,9 @@ Source: [pbuf.c:825](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf to change the header size. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to change the header size. |
 | `header_size` | `size_t` | Number of bytes to decrement header size which decreases the size of the pbuf. If header_size_decrement is 0, this function does nothing and returns successful. |
 
 ```c
@@ -11123,10 +11117,10 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 
 **Result:** non-zero on failure, zero on success.
 
-**Call shape:**
+**Call shape [`pbuf_remove_header`](../net.lm2#L19118):**
 
 ```lm2
-net\lwip\pbuf_remove_header(p := input_p; header_size := input_header_size)
+net\lwip\pbuf_remove_header(input_p input_header_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11139,11 +11133,11 @@ Source: [pbuf.c:571](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `struct pbuf *` | input pbuf |
-| `in_offset` | `u16_t` | offset to skip |
-| `out_offset` | `u16_t *` | resulting offset in the returned pbuf |
+| `in` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | input pbuf |
+| `in_offset` | `c.u16_t` | offset to skip |
+| `out_offset` | `@c.u16_t` | resulting offset in the returned pbuf |
 
 ```c
 struct pbuf * pbuf_skip ( struct pbuf * in , u16_t in_offset , u16_t * out_offset )
@@ -11151,10 +11145,10 @@ struct pbuf * pbuf_skip ( struct pbuf * in , u16_t in_offset , u16_t * out_offse
 
 **Result:** the pbuf in the queue where the offset is or NULL when the offset is too high
 
-**Call shape:**
+**Call shape [`pbuf_skip`](../net.lm2#L18922):**
 
 ```lm2
-net\lwip\pbuf_skip(in := input_in; in_offset := input_in_offset; out_offset := input_out_offset)
+net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11167,10 +11161,10 @@ Source: [pbuf.c:1208](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | the pbuf queue to be split |
-| `rest` | `struct pbuf * *` | pointer to store the remainder (after the first 64K) |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the pbuf queue to be split |
+| `rest` | `c.lmx_control_extra_lwip_struct_pbuf_998ee02286` | pointer to store the remainder (after the first 64K) |
 
 ```c
 void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
@@ -11180,10 +11174,10 @@ This method modifies a 'pbuf chain', so that its total length is smaller than 64
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`pbuf_split_64k`](../net.lm2#L18651):**
 
 ```lm2
-net\lwip\pbuf_split_64k(p := input_p; rest := input_rest)
+net\lwip\pbuf_split_64k(input_p input_rest)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11196,10 +11190,10 @@ Source: [pbuf.c:1141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf to search, maximum length is 0xFFFE since 0xFFFF is used as return value 'not found' |
-| `substr` | `const char *` | string to search for in p, maximum length is 0xFFFE |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf to search, maximum length is 0xFFFE since 0xFFFF is used as return value 'not found' |
+| `substr` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | string to search for in p, maximum length is 0xFFFE |
 
 ```c
 u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
@@ -11209,10 +11203,10 @@ Find occurrence of substr with length substr_len in pbuf p, start at offset star
 
 **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
-**Call shape:**
+**Call shape [`pbuf_strstr`](../net.lm2#L16826):**
 
 ```lm2
-net\lwip\pbuf_strstr(p := input_p; substr := input_substr)
+net\lwip\pbuf_strstr(input_p input_substr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11225,11 +11219,11 @@ Source: [pbuf.c:1531](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct pbuf *` | pbuf to fill with data |
-| `dataptr` | `const void *` | application supplied data buffer |
-| `len` | `u16_t` | length of the application supplied data buffer |
+| `buf` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to fill with data |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | application supplied data buffer |
+| `len` | `c.u16_t` | length of the application supplied data buffer |
 
 ```c
 err_t pbuf_take ( struct pbuf * buf , const void * dataptr , u16_t len )
@@ -11237,10 +11231,10 @@ err_t pbuf_take ( struct pbuf * buf , const void * dataptr , u16_t len )
 
 **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
-**Call shape:**
+**Call shape [`pbuf_take`](../net.lm2#L18606):**
 
 ```lm2
-net\lwip\pbuf_take(buf := input_buf; dataptr := input_dataptr; len := input_len)
+net\lwip\pbuf_take(input_buf input_dataptr input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11253,12 +11247,12 @@ Source: [pbuf.c:1224](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `struct pbuf *` | pbuf to fill with data |
-| `dataptr` | `const void *` | application supplied data buffer |
-| `len` | `u16_t` | length of the application supplied data buffer |
-| `offset` | `u16_t` | offset in pbuf where to copy dataptr to |
+| `buf` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to fill with data |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | application supplied data buffer |
+| `len` | `c.u16_t` | length of the application supplied data buffer |
+| `offset` | `c.u16_t` | offset in pbuf where to copy dataptr to |
 
 ```c
 err_t pbuf_take_at ( struct pbuf * buf , const void * dataptr , u16_t len , u16_t offset )
@@ -11266,10 +11260,10 @@ err_t pbuf_take_at ( struct pbuf * buf , const void * dataptr , u16_t len , u16_
 
 **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
-**Call shape:**
+**Call shape [`pbuf_take_at`](../net.lm2#L18711):**
 
 ```lm2
-net\lwip\pbuf_take_at(buf := input_buf; dataptr := input_dataptr; len := input_len; offset := input_offset)
+net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11282,10 +11276,10 @@ Source: [pbuf.c:1268](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const struct pbuf *` | pbuf to parse |
-| `offset` | `u16_t` | offset into p of the byte to return |
+| `p` | `c.lmx_control_extra_lwip_readonly_struct_pbuf_0959970c9b` | pbuf to parse |
+| `offset` | `c.u16_t` | offset into p of the byte to return |
 
 ```c
 int pbuf_try_get_at ( const struct pbuf * p , u16_t offset )
@@ -11293,10 +11287,10 @@ int pbuf_try_get_at ( const struct pbuf * p , u16_t offset )
 
 **Result:** byte at an offset into p [0..0xFF] OR negative if 'offset' >= p->tot_len
 
-**Call shape:**
+**Call shape [`pbuf_try_get_at`](../net.lm2#L16886):**
 
 ```lm2
-net\lwip\pbuf_try_get_at(p := input_p; offset := input_offset)
+net\lwip\pbuf_try_get_at(input_p input_offset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11309,10 +11303,10 @@ Source: [pbuf.c:1420](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB to be bound with a local address ipaddr. |
-| `ipaddr` | `const ip_addr_t *` | local IP address to bind with. Use IP4_ADDR_ANY to bind to all local interfaces. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB to be bound with a local address ipaddr. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | local IP address to bind with. Use IP4_ADDR_ANY to bind to all local interfaces. |
 
 ```c
 err_t raw_bind ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
@@ -11325,10 +11319,10 @@ another RAW PCB.
 
 see: raw_disconnect()
 
-**Call shape:**
+**Call shape [`raw_bind`](../net.lm2#L19178):**
 
 ```lm2
-net\lwip\raw_bind(pcb := input_pcb; ipaddr := input_ipaddr)
+net\lwip\raw_bind(input_pcb input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11341,10 +11335,10 @@ Source: [raw.c:205](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB to be bound with netif. |
-| `netif` | `const struct netif *` | netif to bind to. Can be NULL. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB to be bound with netif. |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | netif to bind to. Can be NULL. |
 
 ```c
 void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
@@ -11354,10 +11348,10 @@ void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
 
 see: raw_disconnect()
 
-**Call shape:**
+**Call shape [`raw_bind_netif`](../net.lm2#L19196):**
 
 ```lm2
-net\lwip\raw_bind_netif(pcb := input_pcb; netif := input_netif)
+net\lwip\raw_bind_netif(input_pcb input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11370,10 +11364,10 @@ Source: [raw.c:240](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB to be connected with remote address ipaddr and port. |
-| `ipaddr` | `const ip_addr_t *` | remote IP address to connect with. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB to be connected with remote address ipaddr and port. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | remote IP address to connect with. |
 
 ```c
 err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
@@ -11383,10 +11377,10 @@ err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 
 see: raw_disconnect() and raw_sendto()
 
-**Call shape:**
+**Call shape [`raw_connect`](../net.lm2#L19185):**
 
 ```lm2
-net\lwip\raw_connect(pcb := input_pcb; ipaddr := input_ipaddr)
+net\lwip\raw_connect(input_pcb input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11399,9 +11393,9 @@ Source: [raw.c:263](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | the raw pcb to disconnect. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | the raw pcb to disconnect. |
 
 ```c
 void raw_disconnect ( struct raw_pcb * pcb )
@@ -11409,10 +11403,10 @@ void raw_disconnect ( struct raw_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`raw_disconnect`](../net.lm2#L16050):**
 
 ```lm2
-net\lwip\raw_disconnect(pcb := input_pcb)
+net\lwip\raw_disconnect(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11425,9 +11419,9 @@ Source: [raw.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `proto` | `u8_t` | the protocol number of the IPs payload (e.g. IP_PROTO_ICMP) |
+| `proto` | `c.u8_t` | the protocol number of the IPs payload (e.g. IP_PROTO_ICMP) |
 
 ```c
 struct raw_pcb * raw_new ( u8_t proto )
@@ -11439,10 +11433,10 @@ The following functions is the application layer interface to the RAW code.
 
 see: raw_remove()
 
-**Call shape:**
+**Call shape [`raw_new`](../net.lm2#L16335):**
 
 ```lm2
-net\lwip\raw_new(proto := input_proto)
+net\lwip\raw_new(input_proto)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11455,10 +11449,10 @@ Source: [raw.c:584](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `u8_t` | IP address type, see `lwip_ip_addr_type` definitions. If you want to listen to IPv4 and IPv6 (dual-stack) packets, supply `IPADDR_TYPE_ANY` as argument and bind to `IP_ANY_TYPE`. |
-| `proto` | `u8_t` | the protocol number (next header) of the IPv6 packet payload (e.g. IP6_NEXTH_ICMP6) |
+| `type` | `c.u8_t` | IP address type, see `lwip_ip_addr_type` definitions. If you want to listen to IPv4 and IPv6 (dual-stack) packets, supply `IPADDR_TYPE_ANY` as argument and bind to `IP_ANY_TYPE`. |
+| `proto` | `c.u8_t` | the protocol number (next header) of the IPv6 packet payload (e.g. IP6_NEXTH_ICMP6) |
 
 ```c
 struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
@@ -11468,10 +11462,10 @@ struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
 
 see: raw_remove()
 
-**Call shape:**
+**Call shape [`raw_new_ip_type`](../net.lm2#L16347):**
 
 ```lm2
-net\lwip\raw_new_ip_type(type := input_type; proto := input_proto)
+net\lwip\raw_new_ip_type(input_type input_proto)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11484,11 +11478,11 @@ Source: [raw.c:620](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | Parameter of the source C declaration. |
-| `recv` | `raw_recv_fn` | Parameter of the source C declaration. |
-| `recv_arg` | `void *` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | — |
+| `recv` | `c.raw_recv_fn` | — |
+| `recv_arg` | `@` | — |
 
 ```c
 void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
@@ -11496,10 +11490,10 @@ void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`raw_recv`](../net.lm2#L19221):**
 
 ```lm2
-net\lwip\raw_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_arg)
+net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11514,9 +11508,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB to be removed. The PCB is removed from the list of RAW PCB's and the data structure is freed from memory. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB to be removed. The PCB is removed from the list of RAW PCB's and the data structure is freed from memory. |
 
 ```c
 void raw_remove ( struct raw_pcb * pcb )
@@ -11526,10 +11520,10 @@ void raw_remove ( struct raw_pcb * pcb )
 
 see: raw_new()
 
-**Call shape:**
+**Call shape [`raw_remove`](../net.lm2#L16056):**
 
 ```lm2
-net\lwip\raw_remove(pcb := input_pcb)
+net\lwip\raw_remove(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11542,10 +11536,10 @@ Source: [raw.c:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | the raw pcb which to send |
-| `p` | `struct pbuf *` | the IP payload to send |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | the raw pcb which to send |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the IP payload to send |
 
 ```c
 err_t raw_send ( struct raw_pcb * pcb , struct pbuf * p )
@@ -11553,10 +11547,10 @@ err_t raw_send ( struct raw_pcb * pcb , struct pbuf * p )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`raw_send`](../net.lm2#L19208):**
 
 ```lm2
-net\lwip\raw_send(pcb := input_pcb; p := input_p)
+net\lwip\raw_send(input_pcb input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11569,11 +11563,11 @@ Source: [raw.c:538](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | the raw pcb which to send |
-| `p` | `struct pbuf *` | the IP payload to send |
-| `ipaddr` | `const ip_addr_t *` | the destination address of the IP packet |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | the raw pcb which to send |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | the IP payload to send |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | the destination address of the IP packet |
 
 ```c
 err_t raw_sendto ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * ipaddr )
@@ -11581,10 +11575,10 @@ err_t raw_sendto ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * ip
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`raw_sendto`](../net.lm2#L19164):**
 
 ```lm2
-net\lwip\raw_sendto(pcb := input_pcb; p := input_p; ipaddr := input_ipaddr)
+net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11597,13 +11591,13 @@ Source: [raw.c:342](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct raw_pcb *` | RAW PCB used to send the data |
-| `p` | `struct pbuf *` | chain of pbufs to be sent |
-| `dst_ip` | `const ip_addr_t *` | destination IP address |
-| `netif` | `struct netif *` | the netif used for sending |
-| `src_ip` | `const ip_addr_t *` | source IP address |
+| `pcb` | `c.lmx_control_extra_lwip_struct_raw_pcb_2f30cf969b` | RAW PCB used to send the data |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbufs to be sent |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | destination IP address |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif used for sending |
+| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | source IP address |
 
 ```c
 err_t raw_sendto_if_src ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , struct netif * netif , const ip_addr_t * src_ip )
@@ -11611,10 +11605,10 @@ err_t raw_sendto_if_src ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`raw_sendto_if_src`](../net.lm2#L19150):**
 
 ```lm2
-net\lwip\raw_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; netif := input_netif; src_ip := input_src_ip)
+net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11627,9 +11621,9 @@ Source: [raw.c:407](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `devnum` | `u8_t` | device number |
+| `devnum` | `c.u8_t` | device number |
 
 ```c
 sio_fd_t sio_open ( u8_t devnum )
@@ -11639,10 +11633,10 @@ Opens a serial device for communication.
 
 **Result:** handle to serial device if successful, NULL otherwise
 
-**Call shape:**
+**Call shape [`sio_open`](../net.lm2#L16297):**
 
 ```lm2
-net\lwip\sio_open(devnum := input_devnum)
+net\lwip\sio_open(input_devnum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11655,11 +11649,11 @@ Source: [sio.h:55](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `sio_fd_t` | serial device handle |
-| `data` | `u8_t *` | pointer to data buffer for receiving |
-| `len` | `u32_t` | maximum length (in bytes) of data to receive |
+| `fd` | `c.sio_fd_t` | serial device handle |
+| `data` | `@c.u8_t` | pointer to data buffer for receiving |
+| `len` | `c.u32_t` | maximum length (in bytes) of data to receive |
 
 ```c
 u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
@@ -11672,10 +11666,10 @@ Reads from the serial device.
 note: This function will block until data can be received. The blocking
 can be cancelled by calling sio_read_abort().
 
-**Call shape:**
+**Call shape [`sio_read`](../net.lm2#L19836):**
 
 ```lm2
-net\lwip\sio_read(fd := input_fd; data := input_data; len := input_len)
+net\lwip\sio_read(input_fd input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11688,9 +11682,9 @@ Source: [sio.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `sio_fd_t` | serial device handle |
+| `fd` | `c.sio_fd_t` | serial device handle |
 
 ```c
 void sio_read_abort ( sio_fd_t fd )
@@ -11700,10 +11694,10 @@ Aborts a blocking sio_read() call.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sio_read_abort`](../net.lm2#L16222):**
 
 ```lm2
-net\lwip\sio_read_abort(fd := input_fd)
+net\lwip\sio_read_abort(input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11716,9 +11710,9 @@ Source: [sio.h:130](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `sio_fd_t` | serial device handle |
+| `fd` | `c.sio_fd_t` | serial device handle |
 
 ```c
 u8_t sio_recv ( sio_fd_t fd )
@@ -11730,10 +11724,10 @@ Receives a single character from the serial device.
 
 note: This function will block until a character is received.
 
-**Call shape:**
+**Call shape [`sio_recv`](../net.lm2#L16213):**
 
 ```lm2
-net\lwip\sio_recv(fd := input_fd)
+net\lwip\sio_recv(input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11746,10 +11740,10 @@ Source: [sio.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `u8_t` | character to send |
-| `fd` | `sio_fd_t` | serial device handle |
+| `c` | `c.u8_t` | character to send |
+| `fd` | `c.sio_fd_t` | serial device handle |
 
 ```c
 void sio_send ( u8_t c , sio_fd_t fd )
@@ -11761,10 +11755,10 @@ Sends a single character to the serial device.
 
 note: This function will block until the character can be sent.
 
-**Call shape:**
+**Call shape [`sio_send`](../net.lm2#L20036):**
 
 ```lm2
-net\lwip\sio_send(c := input_c; fd := input_fd)
+net\lwip\sio_send(input_c input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11777,11 +11771,11 @@ Source: [sio.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `sio_fd_t` | serial device handle |
-| `data` | `u8_t *` | pointer to data buffer for receiving |
-| `len` | `u32_t` | maximum length (in bytes) of data to receive |
+| `fd` | `c.sio_fd_t` | serial device handle |
+| `data` | `@c.u8_t` | pointer to data buffer for receiving |
+| `len` | `c.u32_t` | maximum length (in bytes) of data to receive |
 
 ```c
 u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
@@ -11791,10 +11785,10 @@ Tries to read from the serial device. Same as sio_read but returns immediately i
 
 **Result:** number of bytes actually received
 
-**Call shape:**
+**Call shape [`sio_tryread`](../net.lm2#L19846):**
 
 ```lm2
-net\lwip\sio_tryread(fd := input_fd; data := input_data; len := input_len)
+net\lwip\sio_tryread(input_fd input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11807,11 +11801,11 @@ Source: [sio.h:103](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `sio_fd_t` | serial device handle |
-| `data` | `const u8_t *` | pointer to data to send |
-| `len` | `u32_t` | length (in bytes) of data to send |
+| `fd` | `c.sio_fd_t` | serial device handle |
+| `data` | `c.lmx_control_extra_lwip_readonly_u8_t_dc1425488c` | pointer to data to send |
+| `len` | `c.u32_t` | length (in bytes) of data to send |
 
 ```c
 u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
@@ -11823,10 +11817,10 @@ Writes to the serial device.
 
 note: This function will block until all data can be sent.
 
-**Call shape:**
+**Call shape [`sio_write`](../net.lm2#L19820):**
 
 ```lm2
-net\lwip\sio_write(fd := input_fd; data := input_data; len := input_len)
+net\lwip\sio_write(input_fd input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11849,7 +11843,7 @@ Display of statistics
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stats_display`](../net.lm2#L20868):**
 
 ```lm2
 net\lwip\stats_display()
@@ -11865,10 +11859,10 @@ Source: [stats.h:473](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `igmp` | `struct stats_igmp *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `igmp` | `c.lmx_control_extra_lwip_struct_stats_igmp_95da4d77bd` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
@@ -11876,10 +11870,10 @@ void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stats_display_igmp`](../net.lm2#L19232):**
 
 ```lm2
-net\lwip\stats_display_igmp(igmp := input_igmp; name := input_name)
+net\lwip\stats_display_igmp(input_igmp input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11894,10 +11888,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `struct stats_mem *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `mem` | `c.lmx_control_extra_lwip_struct_stats_mem_bf7b5ee08d` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 void stats_display_mem ( struct stats_mem * mem , const char * name )
@@ -11905,10 +11899,10 @@ void stats_display_mem ( struct stats_mem * mem , const char * name )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stats_display_mem`](../net.lm2#L19243):**
 
 ```lm2
-net\lwip\stats_display_mem(mem := input_mem; name := input_name)
+net\lwip\stats_display_mem(input_mem input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11923,10 +11917,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `struct stats_mem *` | Parameter of the source C declaration. |
-| `index` | `int` | Parameter of the source C declaration. |
+| `mem` | `c.lmx_control_extra_lwip_struct_stats_mem_bf7b5ee08d` | — |
+| `index` | `int` | — |
 
 ```c
 void stats_display_memp ( struct stats_mem * mem , int index )
@@ -11934,10 +11928,10 @@ void stats_display_memp ( struct stats_mem * mem , int index )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stats_display_memp`](../net.lm2#L19254):**
 
 ```lm2
-net\lwip\stats_display_memp(mem := input_mem; index := input_index)
+net\lwip\stats_display_memp(input_mem input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11952,10 +11946,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `proto` | `struct stats_proto *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `proto` | `c.lmx_control_extra_lwip_struct_stats_proto_373c0baddf` | — |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 void stats_display_proto ( struct stats_proto * proto , const char * name )
@@ -11963,10 +11957,10 @@ void stats_display_proto ( struct stats_proto * proto , const char * name )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stats_display_proto`](../net.lm2#L19265):**
 
 ```lm2
-net\lwip\stats_display_proto(proto := input_proto; name := input_name)
+net\lwip\stats_display_proto(input_proto input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11981,9 +11975,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sys` | `struct stats_sys *` | Parameter of the source C declaration. |
+| `sys` | `c.lmx_control_extra_lwip_struct_stats_sys_31e1739809` | — |
 
 ```c
 void stats_display_sys ( struct stats_sys * sys )
@@ -11991,10 +11985,10 @@ void stats_display_sys ( struct stats_sys * sys )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stats_display_sys`](../net.lm2#L16065):**
 
 ```lm2
-net\lwip\stats_display_sys(sys := input_sys)
+net\lwip\stats_display_sys(input_sys)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12019,7 +12013,7 @@ Init statistics
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`stats_init`](../net.lm2#L20874):**
 
 ```lm2
 net\lwip\stats_init()
@@ -12035,11 +12029,11 @@ Source: [stats.h:309](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox to get a message from |
-| `msg` | `void * *` | pointer where the message is stored |
-| `timeout` | `u32_t` | maximum time (in milliseconds) to wait for a message (0 = wait forever) |
+| `mbox` | `@c.sys_mbox_t` | mbox to get a message from |
+| `msg` | `@@` | pointer where the message is stored |
+| `timeout` | `c.u32_t` | maximum time (in milliseconds) to wait for a message (0 = wait forever) |
 
 ```c
 u32_t sys_arch_mbox_fetch ( sys_mbox_t * mbox , void * * msg , u32_t timeout )
@@ -12047,10 +12041,10 @@ u32_t sys_arch_mbox_fetch ( sys_mbox_t * mbox , void * * msg , u32_t timeout )
 
 **Result:** SYS_ARCH_TIMEOUT on timeout, any other value if a message has been received
 
-**Call shape:**
+**Call shape [`sys_arch_mbox_fetch`](../net.lm2#L20541):**
 
 ```lm2
-net\lwip\sys_arch_mbox_fetch(mbox := input_mbox; msg := input_msg; timeout := input_timeout)
+net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12063,10 +12057,10 @@ Source: [sys.h:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox to get a message from |
-| `msg` | `void * *` | pointer where the message is stored |
+| `mbox` | `@c.sys_mbox_t` | mbox to get a message from |
+| `msg` | `@@` | pointer where the message is stored |
 
 ```c
 u32_t sys_arch_mbox_tryfetch ( sys_mbox_t * mbox , void * * msg )
@@ -12075,10 +12069,10 @@ u32_t sys_arch_mbox_tryfetch ( sys_mbox_t * mbox , void * * msg )
 **Result:** 0 (milliseconds) if a message has been received
 or SYS_MBOX_EMPTY if the mailbox is empty
 
-**Call shape:**
+**Call shape [`sys_arch_mbox_tryfetch`](../net.lm2#L20526):**
 
 ```lm2
-net\lwip\sys_arch_mbox_tryfetch(mbox := input_mbox; msg := input_msg)
+net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12113,7 +12107,7 @@ system.
 
 **Native result:** `sys_prot_t`.
 
-**Call shape:**
+**Call shape [`sys_arch_protect`](../net.lm2#L20666):**
 
 ```lm2
 net\lwip\sys_arch_protect()
@@ -12129,10 +12123,10 @@ Source: [sys_arch.c:772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sem` | `sys_sem_t *` | the semaphore to wait for |
-| `timeout` | `u32_t` | timeout in milliseconds to wait (0 = wait forever) |
+| `sem` | `@c.sys_sem_t` | the semaphore to wait for |
+| `timeout` | `c.u32_t` | timeout in milliseconds to wait (0 = wait forever) |
 
 ```c
 u32_t sys_arch_sem_wait ( sys_sem_t * sem , u32_t timeout )
@@ -12142,10 +12136,10 @@ semaphores are 1-based because RAM is initialized as 0, which would be valid
 
 **Result:** SYS_ARCH_TIMEOUT on timeout, any other value on success
 
-**Call shape:**
+**Call shape [`sys_arch_sem_wait`](../net.lm2#L20555):**
 
 ```lm2
-net\lwip\sys_arch_sem_wait(sem := input_sem; timeout := input_timeout)
+net\lwip\sys_arch_sem_wait(input_sem input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12158,9 +12152,9 @@ Source: [sys_arch.c:96](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pval` | `sys_prot_t` | Parameter of the source C declaration. |
+| `pval` | `c.sys_prot_t` | — |
 
 ```c
 void sys_arch_unprotect ( sys_prot_t pval )
@@ -12175,10 +12169,10 @@ an operating system.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_arch_unprotect`](../net.lm2#L16232):**
 
 ```lm2
-net\lwip\sys_arch_unprotect(pval := input_pval)
+net\lwip\sys_arch_unprotect(input_pval)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12199,7 +12193,7 @@ u32_t sys_check_timeouts ( void )
 
 **Native result:** `u32_t`.
 
-**Call shape:**
+**Call shape [`sys_check_timeouts`](../net.lm2#L20680):**
 
 ```lm2
 net\lwip\sys_check_timeouts()
@@ -12225,7 +12219,7 @@ void sys_init ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_init`](../net.lm2#L20879):**
 
 ```lm2
 net\lwip\sys_init()
@@ -12253,7 +12247,7 @@ Ticks/jiffies since power up.
 
 **Native result:** `u32_t`.
 
-**Call form:** application/port-owned hook requires an explicit owner implementation
+**Call form `sys_jiffies`:** application/port-owned hook requires an explicit owner implementation
 
 Source: [sys.h:442](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L442) · [sys.h:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L445)
 
@@ -12263,9 +12257,9 @@ Source: [sys.h:442](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox to delete |
+| `mbox` | `@c.sys_mbox_t` | mbox to delete |
 
 ```c
 void sys_mbox_free ( sys_mbox_t * mbox )
@@ -12273,10 +12267,10 @@ void sys_mbox_free ( sys_mbox_t * mbox )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_mbox_free`](../net.lm2#L20967):**
 
 ```lm2
-net\lwip\sys_mbox_free(mbox := input_mbox)
+net\lwip\sys_mbox_free(input_mbox)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12289,9 +12283,9 @@ Source: [sys.h:361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | pointer to the mbox to create |
+| `mbox` | `@c.sys_mbox_t` | pointer to the mbox to create |
 | `size` | `int` | (minimum) number of messages in this mbox |
 
 ```c
@@ -12300,10 +12294,10 @@ err_t sys_mbox_new ( sys_mbox_t * mbox , int size )
 
 **Result:** ERR_OK if successful, another err_t otherwise
 
-**Call shape:**
+**Call shape [`sys_mbox_new`](../net.lm2#L20485):**
 
 ```lm2
-net\lwip\sys_mbox_new(mbox := input_mbox; size := input_size)
+net\lwip\sys_mbox_new(input_mbox input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12316,10 +12310,10 @@ Source: [sys.h:271](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox to posts the message |
-| `msg` | `void *` | message to post (ATTENTION: can be NULL) |
+| `mbox` | `@c.sys_mbox_t` | mbox to posts the message |
+| `msg` | `@` | message to post (ATTENTION: can be NULL) |
 
 ```c
 void sys_mbox_post ( sys_mbox_t * mbox , void * msg )
@@ -12327,10 +12321,10 @@ void sys_mbox_post ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_mbox_post`](../net.lm2#L20513):**
 
 ```lm2
-net\lwip\sys_mbox_post(mbox := input_mbox; msg := input_msg)
+net\lwip\sys_mbox_post(input_mbox input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12343,9 +12337,9 @@ Source: [sys.h:286](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | Parameter of the source C declaration. |
+| `mbox` | `@c.sys_mbox_t` | — |
 
 ```c
 void sys_mbox_set_invalid ( sys_mbox_t * mbox )
@@ -12353,10 +12347,10 @@ void sys_mbox_set_invalid ( sys_mbox_t * mbox )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_mbox_set_invalid`](../net.lm2#L20972):**
 
 ```lm2
-net\lwip\sys_mbox_set_invalid(mbox := input_mbox)
+net\lwip\sys_mbox_set_invalid(input_mbox)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12371,10 +12365,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox to posts the message |
-| `msg` | `void *` | message to post (ATTENTION: can be NULL) |
+| `mbox` | `@c.sys_mbox_t` | mbox to posts the message |
+| `msg` | `@` | message to post (ATTENTION: can be NULL) |
 
 ```c
 err_t sys_mbox_trypost ( sys_mbox_t * mbox , void * msg )
@@ -12382,10 +12376,10 @@ err_t sys_mbox_trypost ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`sys_mbox_trypost`](../net.lm2#L20497):**
 
 ```lm2
-net\lwip\sys_mbox_trypost(mbox := input_mbox; msg := input_msg)
+net\lwip\sys_mbox_trypost(input_mbox input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12398,10 +12392,10 @@ Source: [sys.h:295](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | mbox to posts the message |
-| `msg` | `void *` | message to post (ATTENTION: can be NULL) |
+| `mbox` | `@c.sys_mbox_t` | mbox to posts the message |
+| `msg` | `@` | message to post (ATTENTION: can be NULL) |
 
 ```c
 err_t sys_mbox_trypost_fromisr ( sys_mbox_t * mbox , void * msg )
@@ -12409,10 +12403,10 @@ err_t sys_mbox_trypost_fromisr ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`sys_mbox_trypost_fromisr`](../net.lm2#L20503):**
 
 ```lm2
-net\lwip\sys_mbox_trypost_fromisr(mbox := input_mbox; msg := input_msg)
+net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12425,9 +12419,9 @@ Source: [sys.h:305](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mbox` | `sys_mbox_t *` | Parameter of the source C declaration. |
+| `mbox` | `@c.sys_mbox_t` | — |
 
 ```c
 int sys_mbox_valid ( sys_mbox_t * mbox )
@@ -12435,10 +12429,10 @@ int sys_mbox_valid ( sys_mbox_t * mbox )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sys_mbox_valid`](../net.lm2#L20959):**
 
 ```lm2
-net\lwip\sys_mbox_valid(mbox := input_mbox)
+net\lwip\sys_mbox_valid(input_mbox)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12453,9 +12447,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ms` | `u32_t` | number of milliseconds to sleep |
+| `ms` | `c.u32_t` | number of milliseconds to sleep |
 
 ```c
 void sys_msleep ( u32_t ms )
@@ -12465,10 +12459,10 @@ Sleep for some ms. Timeouts are NOT processed while sleeping.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_msleep`](../net.lm2#L16254):**
 
 ```lm2
-net\lwip\sys_msleep(ms := input_ms)
+net\lwip\sys_msleep(input_ms)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12481,9 +12475,9 @@ Source: [sys.c:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | the mutex to delete |
+| `mutex` | `@c.sys_mutex_t` | the mutex to delete |
 
 ```c
 void sys_mutex_free ( sys_mutex_t * mutex )
@@ -12491,10 +12485,10 @@ void sys_mutex_free ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_mutex_free`](../net.lm2#L21001):**
 
 ```lm2
-net\lwip\sys_mutex_free(mutex := input_mutex)
+net\lwip\sys_mutex_free(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12507,9 +12501,9 @@ Source: [sys.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | the mutex to lock |
+| `mutex` | `@c.sys_mutex_t` | the mutex to lock |
 
 ```c
 void sys_mutex_lock ( sys_mutex_t * mutex )
@@ -12517,10 +12511,10 @@ void sys_mutex_lock ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_mutex_lock`](../net.lm2#L21006):**
 
 ```lm2
-net\lwip\sys_mutex_lock(mutex := input_mutex)
+net\lwip\sys_mutex_lock(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12533,9 +12527,9 @@ Source: [sys.h:138](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | pointer to the mutex to create |
+| `mutex` | `@c.sys_mutex_t` | pointer to the mutex to create |
 
 ```c
 err_t sys_mutex_new ( sys_mutex_t * mutex )
@@ -12545,10 +12539,10 @@ Create a new mutex
 
 **Result:** ERR_OK if successful, another err_t otherwise
 
-**Call shape:**
+**Call shape [`sys_mutex_new`](../net.lm2#L20984):**
 
 ```lm2
-net\lwip\sys_mutex_new(mutex := input_mutex)
+net\lwip\sys_mutex_new(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12561,9 +12555,9 @@ Source: [sys_arch.c:198](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | Parameter of the source C declaration. |
+| `mutex` | `@c.sys_mutex_t` | — |
 
 ```c
 void sys_mutex_set_invalid ( sys_mutex_t * mutex )
@@ -12571,10 +12565,10 @@ void sys_mutex_set_invalid ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_mutex_set_invalid`](../net.lm2#L21011):**
 
 ```lm2
-net\lwip\sys_mutex_set_invalid(mutex := input_mutex)
+net\lwip\sys_mutex_set_invalid(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12589,9 +12583,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | the mutex to unlock |
+| `mutex` | `@c.sys_mutex_t` | the mutex to unlock |
 
 ```c
 void sys_mutex_unlock ( sys_mutex_t * mutex )
@@ -12599,10 +12593,10 @@ void sys_mutex_unlock ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_mutex_unlock`](../net.lm2#L21016):**
 
 ```lm2
-net\lwip\sys_mutex_unlock(mutex := input_mutex)
+net\lwip\sys_mutex_unlock(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12615,9 +12609,9 @@ Source: [sys.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `sys_mutex_t *` | Parameter of the source C declaration. |
+| `mutex` | `@c.sys_mutex_t` | — |
 
 ```c
 int sys_mutex_valid ( sys_mutex_t * mutex )
@@ -12625,10 +12619,10 @@ int sys_mutex_valid ( sys_mutex_t * mutex )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sys_mutex_valid`](../net.lm2#L20993):**
 
 ```lm2
-net\lwip\sys_mutex_valid(mutex := input_mutex)
+net\lwip\sys_mutex_valid(input_mutex)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12653,7 +12647,7 @@ Time
 
 **Native result:** `u32_t`.
 
-**Call form:** application/port-owned hook requires an explicit owner implementation
+**Call form `sys_now`:** application/port-owned hook requires an explicit owner implementation
 
 Source: [sys_arch.c:734](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L734) · [sys.h:453](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L453) · [sys.h:461](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L461)
 
@@ -12673,7 +12667,7 @@ Rebase the timeout times to the current time. This is necessary if sys_check_tim
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_restart_timeouts`](../net.lm2#L20886):**
 
 ```lm2
 net\lwip\sys_restart_timeouts()
@@ -12689,9 +12683,9 @@ Source: [timeouts.c:403](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sem` | `sys_sem_t *` | semaphore to delete |
+| `sem` | `@c.sys_sem_t` | semaphore to delete |
 
 ```c
 void sys_sem_free ( sys_sem_t * sem )
@@ -12699,10 +12693,10 @@ void sys_sem_free ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_sem_free`](../net.lm2#L21034):**
 
 ```lm2
-net\lwip\sys_sem_free(sem := input_sem)
+net\lwip\sys_sem_free(input_sem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12715,10 +12709,10 @@ Source: [sys.h:220](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sem` | `sys_sem_t *` | pointer to the semaphore to create |
-| `count` | `u8_t` | initial count of the semaphore |
+| `sem` | `@c.sys_sem_t` | pointer to the semaphore to create |
+| `count` | `c.u8_t` | initial count of the semaphore |
 
 ```c
 err_t sys_sem_new ( sys_sem_t * sem , u8_t count )
@@ -12726,10 +12720,10 @@ err_t sys_sem_new ( sys_sem_t * sem , u8_t count )
 
 **Result:** ERR_OK if successful, another err_t otherwise
 
-**Call shape:**
+**Call shape [`sys_sem_new`](../net.lm2#L20568):**
 
 ```lm2
-net\lwip\sys_sem_new(sem := input_sem; count := input_count)
+net\lwip\sys_sem_new(input_sem input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12742,9 +12736,9 @@ Source: [sys.h:180](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sem` | `sys_sem_t *` | Parameter of the source C declaration. |
+| `sem` | `@c.sys_sem_t` | — |
 
 ```c
 void sys_sem_set_invalid ( sys_sem_t * sem )
@@ -12752,10 +12746,10 @@ void sys_sem_set_invalid ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_sem_set_invalid`](../net.lm2#L21039):**
 
 ```lm2
-net\lwip\sys_sem_set_invalid(sem := input_sem)
+net\lwip\sys_sem_set_invalid(input_sem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12770,9 +12764,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sem` | `sys_sem_t *` | the semaphore to signal |
+| `sem` | `@c.sys_sem_t` | the semaphore to signal |
 
 ```c
 void sys_sem_signal ( sys_sem_t * sem )
@@ -12780,10 +12774,10 @@ void sys_sem_signal ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_sem_signal`](../net.lm2#L21044):**
 
 ```lm2
-net\lwip\sys_sem_signal(sem := input_sem)
+net\lwip\sys_sem_signal(input_sem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12796,9 +12790,9 @@ Source: [sys.h:196](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sem` | `sys_sem_t *` | Parameter of the source C declaration. |
+| `sem` | `@c.sys_sem_t` | — |
 
 ```c
 int sys_sem_valid ( sys_sem_t * sem )
@@ -12806,10 +12800,10 @@ int sys_sem_valid ( sys_sem_t * sem )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sys_sem_valid`](../net.lm2#L21026):**
 
 ```lm2
-net\lwip\sys_sem_valid(sem := input_sem)
+net\lwip\sys_sem_valid(input_sem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12824,11 +12818,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | human-readable name for the thread (used for debugging purposes) |
-| `thread` | `lwip_thread_fn` | thread-function |
-| `arg` | `void *` | parameter passed to 'thread' |
+| `name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | human-readable name for the thread (used for debugging purposes) |
+| `thread` | `c.lwip_thread_fn` | thread-function |
+| `arg` | `@` | parameter passed to 'thread' |
 | `stacksize` | `int` | stack size in bytes for the new thread (may be ignored by ports) |
 | `prio` | `int` | priority of the new thread (may be ignored by ports) |
 
@@ -12838,10 +12832,10 @@ sys_thread_t sys_thread_new ( const char * name , lwip_thread_fn thread , void *
 
 **Native result:** `sys_thread_t`.
 
-**Call shape:**
+**Call shape [`sys_thread_new`](../net.lm2#L16570):**
 
 ```lm2
-net\lwip\sys_thread_new(name := input_name; thread := input_thread; arg := input_arg; stacksize := input_stacksize; prio := input_prio)
+net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12854,11 +12848,11 @@ Source: [sys.h:405](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `msecs` | `u32_t` | Parameter of the source C declaration. |
-| `handler` | `sys_timeout_handler` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `msecs` | `c.u32_t` | — |
+| `handler` | `c.sys_timeout_handler` | — |
+| `arg` | `@` | — |
 
 ```c
 void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
@@ -12866,10 +12860,10 @@ void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_timeout`](../net.lm2#L19956):**
 
 ```lm2
-net\lwip\sys_timeout(msecs := input_msecs; handler := input_handler; arg := input_arg)
+net\lwip\sys_timeout(input_msecs input_handler input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12884,12 +12878,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `msecs` | `u32_t` | Parameter of the source C declaration. |
-| `handler` | `sys_timeout_handler` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
-| `handler_name` | `const char *` | Parameter of the source C declaration. |
+| `msecs` | `c.u32_t` | — |
+| `handler` | `c.sys_timeout_handler` | — |
+| `arg` | `@` | — |
+| `handler_name` | `c.lmx_control_extra_lwip_readonly_char_28424af7ca` | — |
 
 ```c
 void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg , const char * handler_name )
@@ -12897,10 +12891,10 @@ void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_timeout_debug`](../net.lm2#L19971):**
 
 ```lm2
-net\lwip\sys_timeout_debug(msecs := input_msecs; handler := input_handler; arg := input_arg; handler_name := input_handler_name)
+net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12923,7 +12917,7 @@ struct sys_timeo * * sys_timeouts_get_next_timeout ( void )
 
 **Native result:** `struct sys_timeo * *`.
 
-**Call shape:**
+**Call shape [`sys_timeouts_get_next_timeout`](../net.lm2#L20638):**
 
 ```lm2
 net\lwip\sys_timeouts_get_next_timeout()
@@ -12951,7 +12945,7 @@ Initialize this module
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_timeouts_init`](../net.lm2#L20892):**
 
 ```lm2
 net\lwip\sys_timeouts_init()
@@ -12977,7 +12971,7 @@ Return the time left before the next timeout is due. If no timeouts are enqueued
 
 **Native result:** `u32_t`.
 
-**Call shape:**
+**Call shape [`sys_timeouts_sleeptime`](../net.lm2#L20686):**
 
 ```lm2
 net\lwip\sys_timeouts_sleeptime()
@@ -12993,10 +12987,10 @@ Source: [timeouts.c:427](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `sys_timeout_handler` | callback function that would be called by the timeout |
-| `arg` | `void *` | callback argument that would be passed to handler |
+| `handler` | `c.sys_timeout_handler` | callback function that would be called by the timeout |
+| `arg` | `@` | callback argument that would be passed to handler |
 
 ```c
 void sys_untimeout ( sys_timeout_handler handler , void * arg )
@@ -13006,10 +13000,10 @@ Go through timeout list (for this task only) and remove the first matching entry
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`sys_untimeout`](../net.lm2#L19870):**
 
 ```lm2
-net\lwip\sys_untimeout(handler := input_handler; arg := input_arg)
+net\lwip\sys_untimeout(input_handler input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13022,9 +13016,9 @@ Source: [timeouts.c:308](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the tcp pcb to abort |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the tcp pcb to abort |
 
 ```c
 void tcp_abort ( struct tcp_pcb * pcb )
@@ -13032,10 +13026,10 @@ void tcp_abort ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_abort`](../net.lm2#L16090):**
 
 ```lm2
-net\lwip\tcp_abort(pcb := input_pcb)
+net\lwip\tcp_abort(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13048,10 +13042,10 @@ Source: [tcp.c:626](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb to set the accept callback |
-| `accept` | `tcp_accept_fn` | callback function to call for this pcb when LISTENing connection has been connected to another host |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb to set the accept callback |
+| `accept` | `c.tcp_accept_fn` | callback function to call for this pcb when LISTENing connection has been connected to another host |
 
 ```c
 void tcp_accept ( struct tcp_pcb * pcb , tcp_accept_fn accept )
@@ -13059,10 +13053,10 @@ void tcp_accept ( struct tcp_pcb * pcb , tcp_accept_fn accept )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_accept`](../net.lm2#L19342):**
 
 ```lm2
-net\lwip\tcp_accept(pcb := input_pcb; accept := input_accept)
+net\lwip\tcp_accept(input_pcb input_accept)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13075,10 +13069,10 @@ Source: [tcp.c:2075](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb to set the callback argument |
-| `arg` | `void *` | void pointer argument to pass to callback functions |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb to set the callback argument |
+| `arg` | `@` | void pointer argument to pass to callback functions |
 
 ```c
 void tcp_arg ( struct tcp_pcb * pcb , void * arg )
@@ -13086,10 +13080,10 @@ void tcp_arg ( struct tcp_pcb * pcb , void * arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_arg`](../net.lm2#L19506):**
 
 ```lm2
-net\lwip\tcp_arg(pcb := input_pcb; arg := input_arg)
+net\lwip\tcp_arg(input_pcb input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13102,9 +13096,9 @@ Source: [tcp.c:1986](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the connection pcb which is now fully accepted (or closed/aborted) |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the connection pcb which is now fully accepted (or closed/aborted) |
 
 ```c
 void tcp_backlog_accepted ( struct tcp_pcb * pcb )
@@ -13112,10 +13106,10 @@ void tcp_backlog_accepted ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_backlog_accepted`](../net.lm2#L16095):**
 
 ```lm2
-net\lwip\tcp_backlog_accepted(pcb := input_pcb)
+net\lwip\tcp_backlog_accepted(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13128,9 +13122,9 @@ Source: [tcp.c:307](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the connection pcb which is not fully accepted yet |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the connection pcb which is not fully accepted yet |
 
 ```c
 void tcp_backlog_delayed ( struct tcp_pcb * pcb )
@@ -13138,10 +13132,10 @@ void tcp_backlog_delayed ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_backlog_delayed`](../net.lm2#L16100):**
 
 ```lm2
-net\lwip\tcp_backlog_delayed(pcb := input_pcb)
+net\lwip\tcp_backlog_delayed(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13154,11 +13148,11 @@ Source: [tcp.c:283](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the tcp_pcb to bind (no check is done whether this pcb is already bound!) |
-| `ipaddr` | `const ip_addr_t *` | the local ip address to bind to (use IPx_ADDR_ANY to bind to any local address |
-| `port` | `u16_t` | the local port to bind to |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the tcp_pcb to bind (no check is done whether this pcb is already bound!) |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | the local ip address to bind to (use IPx_ADDR_ANY to bind to any local address |
+| `port` | `c.u16_t` | the local port to bind to |
 
 ```c
 err_t tcp_bind ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -13168,10 +13162,10 @@ err_t tcp_bind ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 ERR_VAL if bind failed because the PCB is not in a valid state
 ERR_OK if bound
 
-**Call shape:**
+**Call shape [`tcp_bind`](../net.lm2#L19292):**
 
 ```lm2
-net\lwip\tcp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13184,10 +13178,10 @@ Source: [tcp.c:643](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the tcp_pcb to bind. |
-| `netif` | `const struct netif *` | the netif to bind to. Can be NULL. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the tcp_pcb to bind. |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | the netif to bind to. Can be NULL. |
 
 ```c
 void tcp_bind_netif ( struct tcp_pcb * pcb , const struct netif * netif )
@@ -13195,10 +13189,10 @@ void tcp_bind_netif ( struct tcp_pcb * pcb , const struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_bind_netif`](../net.lm2#L19276):**
 
 ```lm2
-net\lwip\tcp_bind_netif(pcb := input_pcb; netif := input_netif)
+net\lwip\tcp_bind_netif(input_pcb input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13211,9 +13205,9 @@ Source: [tcp.c:753](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the tcp_pcb to close |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the tcp_pcb to close |
 
 ```c
 err_t tcp_close ( struct tcp_pcb * pcb )
@@ -13222,10 +13216,10 @@ err_t tcp_close ( struct tcp_pcb * pcb )
 **Result:** ERR_OK if connection has been closed
 another err_t if closing failed and pcb is not freed
 
-**Call shape:**
+**Call shape [`tcp_close`](../net.lm2#L16076):**
 
 ```lm2
-net\lwip\tcp_close(pcb := input_pcb)
+net\lwip\tcp_close(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13238,12 +13232,12 @@ Source: [tcp.c:462](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the tcp_pcb used to establish the connection |
-| `ipaddr` | `const ip_addr_t *` | the remote ip address to connect to |
-| `port` | `u16_t` | the remote tcp port to connect to |
-| `connected` | `tcp_connected_fn` | callback function to call when connected (on error, the err callback will be called) |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the tcp_pcb used to establish the connection |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | the remote ip address to connect to |
+| `port` | `c.u16_t` | the remote tcp port to connect to |
+| `connected` | `c.tcp_connected_fn` | callback function to call when connected (on error, the err callback will be called) |
 
 ```c
 err_t tcp_connect ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port , tcp_connected_fn connected )
@@ -13253,10 +13247,10 @@ err_t tcp_connect ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port
 ERR_OK if connect request has been sent
 other err_t values if connect request couldn't be sent
 
-**Call shape:**
+**Call shape [`tcp_connect`](../net.lm2#L19330):**
 
 ```lm2
-net\lwip\tcp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port; connected := input_connected)
+net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13269,9 +13263,9 @@ Source: [tcp.c:1041](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `enum tcp_state` | Parameter of the source C declaration. |
+| `s` | `c.lmx_control_extra_lwip_enum_tcp_state_51134f189a` | — |
 
 ```c
 const char * tcp_debug_state_str ( enum tcp_state s )
@@ -13281,10 +13275,10 @@ Flags for "apiflags" parameter in tcp_write
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`tcp_debug_state_str`](../net.lm2#L15268):**
 
 ```lm2
-net\lwip\tcp_debug_state_str(s := input_s)
+net\lwip\tcp_debug_state_str(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13297,10 +13291,10 @@ Source: [tcpbase.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb to set the err callback |
-| `err` | `tcp_err_fn` | callback function to call for this pcb when a fatal error has occurred on the connection |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb to set the err callback |
+| `err` | `c.tcp_err_fn` | callback function to call for this pcb when a fatal error has occurred on the connection |
 
 ```c
 void tcp_err ( struct tcp_pcb * pcb , tcp_err_fn err )
@@ -13308,10 +13302,10 @@ void tcp_err ( struct tcp_pcb * pcb , tcp_err_fn err )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_err`](../net.lm2#L19353):**
 
 ```lm2
-net\lwip\tcp_err(pcb := input_pcb; err := input_err)
+net\lwip\tcp_err(input_pcb input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13334,7 +13328,7 @@ for compatibility with older implementation
 
 **Native result:** `u8_t`.
 
-**Call shape:**
+**Call shape [`tcp_ext_arg_alloc_id`](../net.lm2#L20700):**
 
 ```lm2
 net\lwip\tcp_ext_arg_alloc_id()
@@ -13350,10 +13344,10 @@ Source: [tcp.h:484](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `const struct tcp_pcb *` | tcp_pcb for which to set the data |
-| `id` | `u8_t` | ext_args index to set (allocated via `tcp_ext_arg_alloc_id`) |
+| `pcb` | `c.lmx_control_extra_lwip_readonly_struct_tcp_pcb_bea54ac58a` | tcp_pcb for which to set the data |
+| `id` | `c.u8_t` | ext_args index to set (allocated via `tcp_ext_arg_alloc_id`) |
 
 ```c
 void * tcp_ext_arg_get ( const struct tcp_pcb * pcb , u8_t id )
@@ -13361,10 +13355,10 @@ void * tcp_ext_arg_get ( const struct tcp_pcb * pcb , u8_t id )
 
 **Result:** data pointer at the given index
 
-**Call shape:**
+**Call shape [`tcp_ext_arg_get`](../net.lm2#L16939):**
 
 ```lm2
-net\lwip\tcp_ext_arg_get(pcb := input_pcb; id := input_id)
+net\lwip\tcp_ext_arg_get(input_pcb input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13377,11 +13371,11 @@ Source: [tcp.c:2633](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb for which to set the data |
-| `id` | `u8_t` | ext_args index to set (allocated via `tcp_ext_arg_alloc_id`) |
-| `arg` | `void *` | data pointer to set |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb for which to set the data |
+| `id` | `c.u8_t` | ext_args index to set (allocated via `tcp_ext_arg_alloc_id`) |
+| `arg` | `@` | data pointer to set |
 
 ```c
 void tcp_ext_arg_set ( struct tcp_pcb * pcb , u8_t id , void * arg )
@@ -13389,10 +13383,10 @@ void tcp_ext_arg_set ( struct tcp_pcb * pcb , u8_t id , void * arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_ext_arg_set`](../net.lm2#L19449):**
 
 ```lm2
-net\lwip\tcp_ext_arg_set(pcb := input_pcb; id := input_id; arg := input_arg)
+net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13405,11 +13399,11 @@ Source: [tcp.c:2615](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb for which to set the callback |
-| `id` | `u8_t` | ext_args index to set (allocated via `tcp_ext_arg_alloc_id`) |
-| `callbacks` | `const struct tcp_ext_arg_callbacks * const` | callback table (const since it is referenced, not copied!) |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb for which to set the callback |
+| `id` | `c.u8_t` | ext_args index to set (allocated via `tcp_ext_arg_alloc_id`) |
+| `callbacks` | `c.lmx_control_extra_lwip_readonly_struct_tcp_ext_arg_callbacks_const_db260cd863` | callback table (const since it is referenced, not copied!) |
 
 ```c
 void tcp_ext_arg_set_callbacks ( struct tcp_pcb * pcb , u8_t id , const struct tcp_ext_arg_callbacks * const callbacks )
@@ -13417,10 +13411,10 @@ void tcp_ext_arg_set_callbacks ( struct tcp_pcb * pcb , u8_t id , const struct t
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_ext_arg_set_callbacks`](../net.lm2#L19436):**
 
 ```lm2
-net\lwip\tcp_ext_arg_set_callbacks(pcb := input_pcb; id := input_id; callbacks := input_callbacks)
+net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13433,10 +13427,10 @@ Source: [tcp.c:2595](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the original tcp_pcb |
-| `backlog` | `u8_t` | the incoming connections queue limit |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the original tcp_pcb |
+| `backlog` | `c.u8_t` | the incoming connections queue limit |
 
 ```c
 struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
@@ -13448,10 +13442,10 @@ note: The original tcp_pcb is freed. This function therefore has to be
 called like this:
 tpcb = tcp_listen_with_backlog(tpcb, backlog);
 
-**Call shape:**
+**Call shape [`tcp_listen_with_backlog`](../net.lm2#L19412):**
 
 ```lm2
-net\lwip\tcp_listen_with_backlog(pcb := input_pcb; backlog := input_backlog)
+net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13464,11 +13458,11 @@ Source: [tcp.c:792](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the original tcp_pcb |
-| `backlog` | `u8_t` | the incoming connections queue limit |
-| `err` | `err_t *` | when NULL is returned, this contains the error reason |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the original tcp_pcb |
+| `backlog` | `c.u8_t` | the incoming connections queue limit |
+| `err` | `@c.err_t` | when NULL is returned, this contains the error reason |
 
 ```c
 struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t backlog , err_t * err )
@@ -13480,10 +13474,10 @@ note: The original tcp_pcb is freed. This function therefore has to be
 called like this:
 tpcb = tcp_listen_with_backlog_and_err(tpcb, backlog, &err);
 
-**Call shape:**
+**Call shape [`tcp_listen_with_backlog_and_err`](../net.lm2#L19464):**
 
 ```lm2
-net\lwip\tcp_listen_with_backlog_and_err(pcb := input_pcb; backlog := input_backlog; err := input_err)
+net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13506,7 +13500,7 @@ Application program's interface:
 
 **Result:** a new tcp_pcb that initially is in state CLOSED
 
-**Call shape:**
+**Call shape [`tcp_new`](../net.lm2#L20648):**
 
 ```lm2
 net\lwip\tcp_new()
@@ -13522,9 +13516,9 @@ Source: [tcp.c:1937](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `u8_t` | IP address type, see `lwip_ip_addr_type` definitions. If you want to listen to IPv4 and IPv6 (dual-stack) connections, supply `IPADDR_TYPE_ANY` as argument and bind to `IP_ANY_TYPE`. |
+| `type` | `c.u8_t` | IP address type, see `lwip_ip_addr_type` definitions. If you want to listen to IPv4 and IPv6 (dual-stack) connections, supply `IPADDR_TYPE_ANY` as argument and bind to `IP_ANY_TYPE`. |
 
 ```c
 struct tcp_pcb * tcp_new_ip_type ( u8_t type )
@@ -13532,10 +13526,10 @@ struct tcp_pcb * tcp_new_ip_type ( u8_t type )
 
 **Result:** a new tcp_pcb that initially is in state CLOSED
 
-**Call shape:**
+**Call shape [`tcp_new_ip_type`](../net.lm2#L16358):**
 
 ```lm2
-net\lwip\tcp_new_ip_type(type := input_type)
+net\lwip\tcp_new_ip_type(input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13548,9 +13542,9 @@ Source: [tcp.c:1958](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | Protocol control block for the TCP connection to send data |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | Protocol control block for the TCP connection to send data |
 
 ```c
 err_t tcp_output ( struct tcp_pcb * pcb )
@@ -13559,10 +13553,10 @@ err_t tcp_output ( struct tcp_pcb * pcb )
 **Result:** ERR_OK if data has been sent or nothing to send
 another err_t on error
 
-**Call shape:**
+**Call shape [`tcp_output`](../net.lm2#L16082):**
 
 ```lm2
-net\lwip\tcp_output(pcb := input_pcb)
+net\lwip\tcp_output(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13575,11 +13569,11 @@ Source: [tcp_out.c:1232](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | Parameter of the source C declaration. |
-| `poll` | `tcp_poll_fn` | Parameter of the source C declaration. |
-| `interval` | `u8_t` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
+| `poll` | `c.tcp_poll_fn` | — |
+| `interval` | `c.u8_t` | — |
 
 ```c
 void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
@@ -13587,10 +13581,10 @@ void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_poll`](../net.lm2#L19366):**
 
 ```lm2
-net\lwip\tcp_poll(pcb := input_pcb; poll := input_poll; interval := input_interval)
+net\lwip\tcp_poll(input_pcb input_poll input_interval)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13605,10 +13599,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb to set the recv callback |
-| `recv` | `tcp_recv_fn` | callback function to call for this pcb when data is received |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb to set the recv callback |
+| `recv` | `c.tcp_recv_fn` | callback function to call for this pcb when data is received |
 
 ```c
 void tcp_recv ( struct tcp_pcb * pcb , tcp_recv_fn recv )
@@ -13616,10 +13610,10 @@ void tcp_recv ( struct tcp_pcb * pcb , tcp_recv_fn recv )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_recv`](../net.lm2#L19377):**
 
 ```lm2
-net\lwip\tcp_recv(pcb := input_pcb; recv := input_recv)
+net\lwip\tcp_recv(input_pcb input_recv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13632,10 +13626,10 @@ Source: [tcp.c:2008](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the tcp_pcb for which data is read |
-| `len` | `u16_t` | the amount of bytes that have been read by the application |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the tcp_pcb for which data is read |
+| `len` | `c.u16_t` | the amount of bytes that have been read by the application |
 
 ```c
 void tcp_recved ( struct tcp_pcb * pcb , u16_t len )
@@ -13643,10 +13637,10 @@ void tcp_recved ( struct tcp_pcb * pcb , u16_t len )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_recved`](../net.lm2#L19399):**
 
 ```lm2
-net\lwip\tcp_recved(pcb := input_pcb; len := input_len)
+net\lwip\tcp_recved(input_pcb input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13659,10 +13653,10 @@ Source: [tcp.c:962](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | tcp_pcb to set the sent callback |
-| `sent` | `tcp_sent_fn` | callback function to call for this pcb when data is successfully sent |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | tcp_pcb to set the sent callback |
+| `sent` | `c.tcp_sent_fn` | callback function to call for this pcb when data is successfully sent |
 
 ```c
 void tcp_sent ( struct tcp_pcb * pcb , tcp_sent_fn sent )
@@ -13670,10 +13664,10 @@ void tcp_sent ( struct tcp_pcb * pcb , tcp_sent_fn sent )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_sent`](../net.lm2#L19388):**
 
 ```lm2
-net\lwip\tcp_sent(pcb := input_pcb; sent := input_sent)
+net\lwip\tcp_sent(input_pcb input_sent)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13686,10 +13680,10 @@ Source: [tcp.c:2029](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | the tcp_pcb to manipulate |
-| `prio` | `u8_t` | new priority |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | the tcp_pcb to manipulate |
+| `prio` | `c.u8_t` | new priority |
 
 ```c
 void tcp_setprio ( struct tcp_pcb * pcb , u8_t prio )
@@ -13697,10 +13691,10 @@ void tcp_setprio ( struct tcp_pcb * pcb , u8_t prio )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcp_setprio`](../net.lm2#L19422):**
 
 ```lm2
-net\lwip\tcp_setprio(pcb := input_pcb; prio := input_prio)
+net\lwip\tcp_setprio(input_pcb input_prio)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13713,9 +13707,9 @@ Source: [tcp.c:1640](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | PCB to shutdown |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | PCB to shutdown |
 | `shut_rx` | `int` | shut down receive side if this is != 0 |
 | `shut_tx` | `int` | shut down send side if this is != 0 |
 
@@ -13726,10 +13720,10 @@ err_t tcp_shutdown ( struct tcp_pcb * pcb , int shut_rx , int shut_tx )
 **Result:** ERR_OK if shutdown succeeded (or the PCB has already been shut down)
 another err_t on error.
 
-**Call shape:**
+**Call shape [`tcp_shutdown`](../net.lm2#L19479):**
 
 ```lm2
-net\lwip\tcp_shutdown(pcb := input_pcb; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13742,12 +13736,12 @@ Source: [tcp.c:501](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | Parameter of the source C declaration. |
-| `local` | `int` | Parameter of the source C declaration. |
-| `addr` | `ip_addr_t *` | Parameter of the source C declaration. |
-| `port` | `u16_t *` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | — |
+| `local` | `int` | — |
+| `addr` | `@c.ip_addr_t` | — |
+| `port` | `@c.u16_t` | — |
 
 ```c
 err_t tcp_tcp_get_tcp_addrinfo ( struct tcp_pcb * pcb , int local , ip_addr_t * addr , u16_t * port )
@@ -13755,10 +13749,10 @@ err_t tcp_tcp_get_tcp_addrinfo ( struct tcp_pcb * pcb , int local , ip_addr_t * 
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcp_tcp_get_tcp_addrinfo`](../net.lm2#L19495):**
 
 ```lm2
-net\lwip\tcp_tcp_get_tcp_addrinfo(pcb := input_pcb; local := input_local; addr := input_addr; port := input_port)
+net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13773,12 +13767,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct tcp_pcb *` | Protocol control block for the TCP connection to enqueue data for. |
-| `dataptr` | `const void *` | Pointer to the data to be enqueued for sending. |
-| `len` | `u16_t` | Data length in bytes |
-| `apiflags` | `u8_t` | combination of following flags : - TCP_WRITE_FLAG_COPY (0x01) data will be copied into memory belonging to the stack - TCP_WRITE_FLAG_MORE (0x02) for TCP connection, PSH flag will not be set on last segment sent, |
+| `pcb` | `c.lmx_control_extra_lwip_struct_tcp_pcb_cfb6aea30a` | Protocol control block for the TCP connection to enqueue data for. |
+| `dataptr` | `c.lmx_control_extra_lwip_readonly_void_9224366a7f` | Pointer to the data to be enqueued for sending. |
+| `len` | `c.u16_t` | Data length in bytes |
+| `apiflags` | `c.u8_t` | combination of following flags : - TCP_WRITE_FLAG_COPY (0x01) data will be copied into memory belonging to the stack - TCP_WRITE_FLAG_MORE (0x02) for TCP connection, PSH flag will not be set on last segment sent, |
 
 ```c
 err_t tcp_write ( struct tcp_pcb * pcb , const void * dataptr , u16_t len , u8_t apiflags )
@@ -13786,10 +13780,10 @@ err_t tcp_write ( struct tcp_pcb * pcb , const void * dataptr , u16_t len , u8_t
 
 **Result:** ERR_OK if enqueued, another err_t on error
 
-**Call shape:**
+**Call shape [`tcp_write`](../net.lm2#L19311):**
 
 ```lm2
-net\lwip\tcp_write(pcb := input_pcb; dataptr := input_dataptr; len := input_len; apiflags := input_apiflags)
+net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13802,10 +13796,10 @@ Source: [tcp_out.c:353](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | Parameter of the source C declaration. |
-| `ctx` | `void *` | Parameter of the source C declaration. |
+| `function` | `c.tcpip_callback_fn` | — |
+| `ctx` | `@` | — |
 
 ```c
 err_t tcpip_callback ( tcpip_callback_fn function , void * ctx )
@@ -13813,10 +13807,10 @@ err_t tcpip_callback ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_callback`](../net.lm2#L19882):**
 
 ```lm2
-net\lwip\tcpip_callback(function := input_function; ctx := input_ctx)
+net\lwip\tcpip_callback(input_function input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13831,10 +13825,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | Parameter of the source C declaration. |
-| `ctx` | `void *` | Parameter of the source C declaration. |
+| `function` | `c.tcpip_callback_fn` | — |
+| `ctx` | `@` | — |
 
 ```c
 err_t tcpip_callback_wait ( tcpip_callback_fn function , void * ctx )
@@ -13842,10 +13836,10 @@ err_t tcpip_callback_wait ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_callback_wait`](../net.lm2#L19888):**
 
 ```lm2
-net\lwip\tcpip_callback_wait(function := input_function; ctx := input_ctx)
+net\lwip\tcpip_callback_wait(input_function input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13860,9 +13854,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `struct tcpip_callback_msg *` | Parameter of the source C declaration. |
+| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
 
 ```c
 void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
@@ -13870,10 +13864,10 @@ void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcpip_callbackmsg_delete`](../net.lm2#L16132):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_delete(msg := input_msg)
+net\lwip\tcpip_callbackmsg_delete(input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13888,10 +13882,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | Parameter of the source C declaration. |
-| `ctx` | `void *` | Parameter of the source C declaration. |
+| `function` | `c.tcpip_callback_fn` | — |
+| `ctx` | `@` | — |
 
 ```c
 struct tcpip_callback_msg * tcpip_callbackmsg_new ( tcpip_callback_fn function , void * ctx )
@@ -13899,10 +13893,10 @@ struct tcpip_callback_msg * tcpip_callbackmsg_new ( tcpip_callback_fn function ,
 
 **Native result:** `struct tcpip_callback_msg *`.
 
-**Call shape:**
+**Call shape [`tcpip_callbackmsg_new`](../net.lm2#L19905):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_new(function := input_function; ctx := input_ctx)
+net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13917,9 +13911,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `struct tcpip_callback_msg *` | Parameter of the source C declaration. |
+| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
 
 ```c
 err_t tcpip_callbackmsg_trycallback ( struct tcpip_callback_msg * msg )
@@ -13927,10 +13921,10 @@ err_t tcpip_callbackmsg_trycallback ( struct tcpip_callback_msg * msg )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_callbackmsg_trycallback`](../net.lm2#L16119):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_trycallback(msg := input_msg)
+net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13945,9 +13939,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `struct tcpip_callback_msg *` | Parameter of the source C declaration. |
+| `msg` | `c.lmx_control_extra_lwip_struct_tcpip_callback_msg_652e3c8110` | — |
 
 ```c
 err_t tcpip_callbackmsg_trycallback_fromisr ( struct tcpip_callback_msg * msg )
@@ -13955,10 +13949,10 @@ err_t tcpip_callbackmsg_trycallback_fromisr ( struct tcpip_callback_msg * msg )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_callbackmsg_trycallback_fromisr`](../net.lm2#L16124):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_trycallback_fromisr(msg := input_msg)
+net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13973,10 +13967,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tcpip_init_done` | `tcpip_init_done_fn` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `tcpip_init_done` | `c.tcpip_init_done_fn` | — |
+| `arg` | `@` | — |
 
 ```c
 void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
@@ -13984,10 +13978,10 @@ void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tcpip_init`](../net.lm2#L19916):**
 
 ```lm2
-net\lwip\tcpip_init(tcpip_init_done := input_tcpip_init_done; arg := input_arg)
+net\lwip\tcpip_init(input_tcpip_init_done input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14002,11 +13996,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `inp` | `struct netif *` | Parameter of the source C declaration. |
-| `input_fn` | `netif_input_fn` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `input_fn` | `c.netif_input_fn` | — |
 
 ```c
 err_t tcpip_inpkt ( struct pbuf * p , struct netif * inp , netif_input_fn input_fn )
@@ -14014,10 +14008,10 @@ err_t tcpip_inpkt ( struct pbuf * p , struct netif * inp , netif_input_fn input_
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_inpkt`](../net.lm2#L18451):**
 
 ```lm2
-net\lwip\tcpip_inpkt(p := input_p; inp := input_inp; input_fn := input_input_fn)
+net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14032,10 +14026,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `inp` | `struct netif *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
 
 ```c
 err_t tcpip_input ( struct pbuf * p , struct netif * inp )
@@ -14043,10 +14037,10 @@ err_t tcpip_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_input`](../net.lm2#L18757):**
 
 ```lm2
-net\lwip\tcpip_input(p := input_p; inp := input_inp)
+net\lwip\tcpip_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14069,7 +14063,7 @@ int tcpip_thread_poll_one ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`tcpip_thread_poll_one`](../net.lm2#L20708):**
 
 ```lm2
 net\lwip\tcpip_thread_poll_one()
@@ -14087,11 +14081,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `msecs` | `u32_t` | Parameter of the source C declaration. |
-| `h` | `sys_timeout_handler` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `msecs` | `c.u32_t` | — |
+| `h` | `c.sys_timeout_handler` | — |
+| `arg` | `@` | — |
 
 ```c
 err_t tcpip_timeout ( u32_t msecs , sys_timeout_handler h , void * arg )
@@ -14099,10 +14093,10 @@ err_t tcpip_timeout ( u32_t msecs , sys_timeout_handler h , void * arg )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_timeout`](../net.lm2#L19944):**
 
 ```lm2
-net\lwip\tcpip_timeout(msecs := input_msecs; h := input_h; arg := input_arg)
+net\lwip\tcpip_timeout(input_msecs input_h input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14117,10 +14111,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `function` | `tcpip_callback_fn` | Parameter of the source C declaration. |
-| `ctx` | `void *` | Parameter of the source C declaration. |
+| `function` | `c.tcpip_callback_fn` | — |
+| `ctx` | `@` | — |
 
 ```c
 err_t tcpip_try_callback ( tcpip_callback_fn function , void * ctx )
@@ -14128,10 +14122,10 @@ err_t tcpip_try_callback ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_try_callback`](../net.lm2#L19894):**
 
 ```lm2
-net\lwip\tcpip_try_callback(function := input_function; ctx := input_ctx)
+net\lwip\tcpip_try_callback(input_function input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14146,10 +14140,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `sys_timeout_handler` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `h` | `c.sys_timeout_handler` | — |
+| `arg` | `@` | — |
 
 ```c
 err_t tcpip_untimeout ( sys_timeout_handler h , void * arg )
@@ -14157,10 +14151,10 @@ err_t tcpip_untimeout ( sys_timeout_handler h , void * arg )
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`tcpip_untimeout`](../net.lm2#L19858):**
 
 ```lm2
-net\lwip\tcpip_untimeout(h := input_h; arg := input_arg)
+net\lwip\tcpip_untimeout(input_h input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14175,11 +14169,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB to be bound with a local address ipaddr and port. |
-| `ipaddr` | `const ip_addr_t *` | local IP address to bind with. Use IP_ANY_TYPE to bind to all local interfaces. |
-| `port` | `u16_t` | local UDP port to bind with. Use 0 to automatically bind to a random port between UDP_LOCAL_PORT_RANGE_START and UDP_LOCAL_PORT_RANGE_END.  ipaddr & port are expected to be in the same byte order as in the pcb. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB to be bound with a local address ipaddr and port. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | local IP address to bind with. Use IP_ANY_TYPE to bind to all local interfaces. |
+| `port` | `c.u16_t` | local UDP port to bind with. Use 0 to automatically bind to a random port between UDP_LOCAL_PORT_RANGE_START and UDP_LOCAL_PORT_RANGE_END.  ipaddr & port are expected to be in the same byte order as in the pcb. |
 
 ```c
 err_t udp_bind ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -14192,10 +14186,10 @@ another UDP PCB.
 
 see: udp_disconnect()
 
-**Call shape:**
+**Call shape [`udp_bind`](../net.lm2#L19524):**
 
 ```lm2
-net\lwip\udp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+net\lwip\udp_bind(input_pcb input_ipaddr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14208,10 +14202,10 @@ Source: [udp.c:914](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB to be bound. |
-| `netif` | `const struct netif *` | netif to bind udp pcb to. Can be NULL. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB to be bound. |
+| `netif` | `c.lmx_control_extra_lwip_readonly_struct_netif_1ccb58d1c3` | netif to bind udp pcb to. Can be NULL. |
 
 ```c
 void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
@@ -14221,10 +14215,10 @@ void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
 
 see: udp_disconnect()
 
-**Call shape:**
+**Call shape [`udp_bind_netif`](../net.lm2#L19614):**
 
 ```lm2
-net\lwip\udp_bind_netif(pcb := input_pcb; netif := input_netif)
+net\lwip\udp_bind_netif(input_pcb input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14237,11 +14231,11 @@ Source: [udp.c:1036](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB to be connected with remote address ipaddr and port. |
-| `ipaddr` | `const ip_addr_t *` | remote IP address to connect with. |
-| `port` | `u16_t` | remote UDP port to connect with. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB to be connected with remote address ipaddr and port. |
+| `ipaddr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | remote IP address to connect with. |
+| `port` | `c.u16_t` | remote UDP port to connect with. |
 
 ```c
 err_t udp_connect ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
@@ -14255,10 +14249,10 @@ The udp pcb is bound to a random local port if not already bound.
 
 see: udp_disconnect()
 
-**Call shape:**
+**Call shape [`udp_connect`](../net.lm2#L19533):**
 
 ```lm2
-net\lwip\udp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+net\lwip\udp_connect(input_pcb input_ipaddr input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14271,9 +14265,9 @@ Source: [udp.c:1060](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `udphdr` | `struct udp_hdr *` | pointer to the udp header in memory. |
+| `udphdr` | `c.lmx_control_extra_lwip_struct_udp_hdr_9d3e1f66b8` | pointer to the udp header in memory. |
 
 ```c
 void udp_debug_print ( struct udp_hdr * udphdr )
@@ -14283,10 +14277,10 @@ Print UDP header information for debug purposes.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`udp_debug_print`](../net.lm2#L16142):**
 
 ```lm2
-net\lwip\udp_debug_print(udphdr := input_udphdr)
+net\lwip\udp_debug_print(input_udphdr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14299,9 +14293,9 @@ Source: [udp.c:1305](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | the udp pcb to disconnect. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | the udp pcb to disconnect. |
 
 ```c
 void udp_disconnect ( struct udp_pcb * pcb )
@@ -14309,10 +14303,10 @@ void udp_disconnect ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`udp_disconnect`](../net.lm2#L16162):**
 
 ```lm2
-net\lwip\udp_disconnect(pcb := input_pcb)
+net\lwip\udp_disconnect(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14335,7 +14329,7 @@ Initialize this module.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`udp_init`](../net.lm2#L20898):**
 
 ```lm2
 net\lwip\udp_init()
@@ -14351,10 +14345,10 @@ Source: [udp.c:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `struct pbuf *` | pbuf to be demultiplexed to a UDP PCB (p->payload pointing to the UDP header) |
-| `inp` | `struct netif *` | network interface on which the datagram was received. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | pbuf to be demultiplexed to a UDP PCB (p->payload pointing to the UDP header) |
+| `inp` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | network interface on which the datagram was received. |
 
 ```c
 void udp_input ( struct pbuf * p , struct netif * inp )
@@ -14371,10 +14365,10 @@ pbuf is freed.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`udp_input`](../net.lm2#L18796):**
 
 ```lm2
-net\lwip\udp_input(p := input_p; inp := input_inp)
+net\lwip\udp_input(input_p input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14387,10 +14381,10 @@ Source: [udp.c:181](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `old_addr` | `const ip_addr_t *` | IP address of the netif before change |
-| `new_addr` | `const ip_addr_t *` | IP address of the netif after change |
+| `old_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP address of the netif before change |
+| `new_addr` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | IP address of the netif after change |
 
 ```c
 void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * new_addr )
@@ -14400,10 +14394,10 @@ This function is called from netif.c when address is changed
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`udp_netif_ip_addr_changed`](../net.lm2#L15493):**
 
 ```lm2
-net\lwip\udp_netif_ip_addr_changed(old_addr := input_old_addr; new_addr := input_new_addr)
+net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14426,7 +14420,7 @@ The following functions is the application layer interface to the UDP code.
 
 **Native result:** `struct udp_pcb *`.
 
-**Call shape:**
+**Call shape [`udp_new`](../net.lm2#L20657):**
 
 ```lm2
 net\lwip\udp_new()
@@ -14442,9 +14436,9 @@ Source: [udp.h:117](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `u8_t` | IP address type, see `lwip_ip_addr_type` definitions. If you want to listen to IPv4 and IPv6 (dual-stack) packets, supply `IPADDR_TYPE_ANY` as argument and bind to `IP_ANY_TYPE`. |
+| `type` | `c.u8_t` | IP address type, see `lwip_ip_addr_type` definitions. If you want to listen to IPv4 and IPv6 (dual-stack) packets, supply `IPADDR_TYPE_ANY` as argument and bind to `IP_ANY_TYPE`. |
 
 ```c
 struct udp_pcb * udp_new_ip_type ( u8_t type )
@@ -14455,10 +14449,10 @@ could not be allocated.
 
 see: udp_remove()
 
-**Call shape:**
+**Call shape [`udp_new_ip_type`](../net.lm2#L16369):**
 
 ```lm2
-net\lwip\udp_new_ip_type(type := input_type)
+net\lwip\udp_new_ip_type(input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14471,11 +14465,11 @@ Source: [udp.c:1249](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | the pcb for which to set the recv callback |
-| `recv` | `udp_recv_fn` | function pointer of the callback function |
-| `recv_arg` | `void *` | additional argument to pass to the callback function |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | the pcb for which to set the recv callback |
+| `recv` | `c.udp_recv_fn` | function pointer of the callback function |
+| `recv_arg` | `@` | additional argument to pass to the callback function |
 
 ```c
 void udp_recv ( struct udp_pcb * pcb , udp_recv_fn recv , void * recv_arg )
@@ -14483,10 +14477,10 @@ void udp_recv ( struct udp_pcb * pcb , udp_recv_fn recv , void * recv_arg )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`udp_recv`](../net.lm2#L19715):**
 
 ```lm2
-net\lwip\udp_recv(pcb := input_pcb; recv := input_recv; recv_arg := input_recv_arg)
+net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14499,9 +14493,9 @@ Source: [udp.c:1155](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB to be removed. The PCB is removed from the list of UDP PCB's and the data structure is freed from memory. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB to be removed. The PCB is removed from the list of UDP PCB's and the data structure is freed from memory. |
 
 ```c
 void udp_remove ( struct udp_pcb * pcb )
@@ -14511,10 +14505,10 @@ void udp_remove ( struct udp_pcb * pcb )
 
 see: udp_new()
 
-**Call shape:**
+**Call shape [`udp_remove`](../net.lm2#L16168):**
 
 ```lm2
-net\lwip\udp_remove(pcb := input_pcb)
+net\lwip\udp_remove(input_pcb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14527,10 +14521,10 @@ Source: [udp.c:1176](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB used to send the data. |
-| `p` | `struct pbuf *` | chain of pbuf's to be sent.  The datagram will be sent to the current remote_ip & remote_port stored in pcb. If the pcb is not bound to a port, it will automatically be bound to a random port. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB used to send the data. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbuf's to be sent.  The datagram will be sent to the current remote_ip & remote_port stored in pcb. If the pcb is not bound to a port, it will automatically be bound to a random port. |
 
 ```c
 err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
@@ -14545,10 +14539,10 @@ err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
 
 see: udp_disconnect() udp_sendto()
 
-**Call shape:**
+**Call shape [`udp_send`](../net.lm2#L19603):**
 
 ```lm2
-net\lwip\udp_send(pcb := input_pcb; p := input_p)
+net\lwip\udp_send(input_pcb input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14561,12 +14555,12 @@ Source: [udp.c:448](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Parameter of the source C declaration. |
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `have_chksum` | `u8_t` | Parameter of the source C declaration. |
-| `chksum` | `u16_t` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `have_chksum` | `c.u8_t` | — |
+| `chksum` | `c.u16_t` | — |
 
 ```c
 err_t udp_send_chksum ( struct udp_pcb * pcb , struct pbuf * p , u8_t have_chksum , u16_t chksum )
@@ -14574,10 +14568,10 @@ err_t udp_send_chksum ( struct udp_pcb * pcb , struct pbuf * p , u8_t have_chksu
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`udp_send_chksum`](../net.lm2#L19587):**
 
 ```lm2
-net\lwip\udp_send_chksum(pcb := input_pcb; p := input_p; have_chksum := input_have_chksum; chksum := input_chksum)
+net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14592,12 +14586,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB used to send the data. |
-| `p` | `struct pbuf *` | chain of pbuf's to be sent. |
-| `dst_ip` | `const ip_addr_t *` | Destination IP address. |
-| `dst_port` | `u16_t` | Destination UDP port.  dst_ip & dst_port are expected to be in the same byte order as in the pcb.  If the PCB already has a remote address association, it will be restored after the data is sent. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB used to send the data. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbuf's to be sent. |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | Destination IP address. |
+| `dst_port` | `c.u16_t` | Destination UDP port.  dst_ip & dst_port are expected to be in the same byte order as in the pcb.  If the PCB already has a remote address association, it will be restored after the data is sent. |
 
 ```c
 err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port )
@@ -14607,10 +14601,10 @@ err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * ds
 
 see: udp_disconnect() udp_send()
 
-**Call shape:**
+**Call shape [`udp_sendto`](../net.lm2#L19571):**
 
 ```lm2
-net\lwip\udp_sendto(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port)
+net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14623,14 +14617,14 @@ Source: [udp.c:504](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Parameter of the source C declaration. |
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `dst_ip` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `dst_port` | `u16_t` | Parameter of the source C declaration. |
-| `have_chksum` | `u8_t` | Parameter of the source C declaration. |
-| `chksum` | `u16_t` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `dst_port` | `c.u16_t` | — |
+| `have_chksum` | `c.u8_t` | — |
+| `chksum` | `c.u16_t` | — |
 
 ```c
 err_t udp_sendto_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , u8_t have_chksum , u16_t chksum )
@@ -14638,10 +14632,10 @@ err_t udp_sendto_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`udp_sendto_chksum`](../net.lm2#L19634):**
 
 ```lm2
-net\lwip\udp_sendto_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; have_chksum := input_have_chksum; chksum := input_chksum)
+net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14656,13 +14650,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | UDP PCB used to send the data. |
-| `p` | `struct pbuf *` | chain of pbuf's to be sent. |
-| `dst_ip` | `const ip_addr_t *` | Destination IP address. |
-| `dst_port` | `u16_t` | Destination UDP port. |
-| `netif` | `struct netif *` | the netif used for sending.  dst_ip & dst_port are expected to be in the same byte order as in the pcb. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | UDP PCB used to send the data. |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | chain of pbuf's to be sent. |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | Destination IP address. |
+| `dst_port` | `c.u16_t` | Destination UDP port. |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | the netif used for sending.  dst_ip & dst_port are expected to be in the same byte order as in the pcb. |
 
 ```c
 err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif )
@@ -14672,10 +14666,10 @@ err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t *
 
 see: udp_disconnect() udp_send()
 
-**Call shape:**
+**Call shape [`udp_sendto_if`](../net.lm2#L19553):**
 
 ```lm2
-net\lwip\udp_sendto_if(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif)
+net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14688,15 +14682,15 @@ Source: [udp.c:606](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Parameter of the source C declaration. |
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `dst_ip` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `dst_port` | `u16_t` | Parameter of the source C declaration. |
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `have_chksum` | `u8_t` | Parameter of the source C declaration. |
-| `chksum` | `u16_t` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `dst_port` | `c.u16_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `have_chksum` | `c.u8_t` | — |
+| `chksum` | `c.u16_t` | — |
 
 ```c
 err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum )
@@ -14706,10 +14700,10 @@ Same as udp_sendto_if(), but with checksum
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`udp_sendto_if_chksum`](../net.lm2#L19657):**
 
 ```lm2
-net\lwip\udp_sendto_if_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; have_chksum := input_have_chksum; chksum := input_chksum)
+net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14722,14 +14716,14 @@ Source: [udp.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Parameter of the source C declaration. |
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `dst_ip` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `dst_port` | `u16_t` | Parameter of the source C declaration. |
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `src_ip` | `const ip_addr_t *` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `dst_port` | `c.u16_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 err_t udp_sendto_if_src ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , const ip_addr_t * src_ip )
@@ -14737,10 +14731,10 @@ err_t udp_sendto_if_src ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`udp_sendto_if_src`](../net.lm2#L19677):**
 
 ```lm2
-net\lwip\udp_sendto_if_src(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; src_ip := input_src_ip)
+net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14755,16 +14749,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pcb` | `struct udp_pcb *` | Parameter of the source C declaration. |
-| `p` | `struct pbuf *` | Parameter of the source C declaration. |
-| `dst_ip` | `const ip_addr_t *` | Parameter of the source C declaration. |
-| `dst_port` | `u16_t` | Parameter of the source C declaration. |
-| `netif` | `struct netif *` | Parameter of the source C declaration. |
-| `have_chksum` | `u8_t` | Parameter of the source C declaration. |
-| `chksum` | `u16_t` | Parameter of the source C declaration. |
-| `src_ip` | `const ip_addr_t *` | Parameter of the source C declaration. |
+| `pcb` | `c.lmx_control_extra_lwip_struct_udp_pcb_1895631cae` | — |
+| `p` | `c.lmx_control_extra_lwip_struct_pbuf_27494c6528` | — |
+| `dst_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
+| `dst_port` | `c.u16_t` | — |
+| `netif` | `c.lmx_control_extra_lwip_struct_netif_9c772b1e51` | — |
+| `have_chksum` | `c.u8_t` | — |
+| `chksum` | `c.u16_t` | — |
+| `src_ip` | `c.lmx_control_extra_lwip_readonly_ip_addr_t_4c61b12d54` | — |
 
 ```c
 err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum , const ip_addr_t * src_ip )
@@ -14774,10 +14768,10 @@ Same as udp_sendto_if_src(), but with checksum
 
 **Native result:** `err_t`.
 
-**Call shape:**
+**Call shape [`udp_sendto_if_src_chksum`](../net.lm2#L19702):**
 
 ```lm2
-net\lwip\udp_sendto_if_src_chksum(pcb := input_pcb; p := input_p; dst_ip := input_dst_ip; dst_port := input_dst_port; netif := input_netif; have_chksum := input_have_chksum; chksum := input_chksum; src_ip := input_src_ip)
+net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -1,6 +1,6 @@
 # Архитектура и границы компонентов
 
-Редакция 5 декабря 2026 года. Полные размеры листингов.
+Редакция 7 декабря 2026 года. Полные размеры листингов.
 
 ## Архитектура и границы компонентов
 
@@ -10,12 +10,12 @@
 | --- | --- | --- | --- | --- | --- |
 | 005 | Layered Architecture | <span style="color:#176233"><u>195</u></span> | 274 | 217 | Сценарий |
 | 006 | Hexagonal Architecture (Ports and Adapters) | <span style="color:#176233"><u>183</u></span> | 264 | <span style="color:#176233"><u>183</u></span> | Сценарий |
-| 007 | Clean Architecture | 301 | 341 | <span style="color:#176233"><u>268</u></span> | Сценарий |
+| 007 | Clean Architecture | 300 | 341 | <span style="color:#176233"><u>268</u></span> | Сценарий |
 | 008 | Onion Architecture | <span style="color:#176233"><u>236</u></span> | 363 | 308 | Сценарий |
 | 009 | Microservices | <span style="color:#176233"><u>186</u></span> | 241 | 211 | Сценарий |
 | 010 | Event-Driven Architecture | <span style="color:#176233"><u>215</u></span> | 263 | 241 | Сценарий |
 | 013 | Pipe and Filter | 309 | 374 | <span style="color:#176233"><u>246</u></span> | Клиент |
-| 093 | Pipe — implementation | 370 | 215 | <span style="color:#176233"><u>111</u></span> | Реализация |
+| 093 | Pipe — implementation | 369 | 215 | <span style="color:#176233"><u>111</u></span> | Реализация |
 | 014 | Blackboard | 355 | 351 | <span style="color:#176233"><u>325</u></span> | Сценарий |
 | 015 | Microkernel / Plug-in | 364 | 356 | <span style="color:#176233"><u>326</u></span> | Сценарий |
 | 046 | Anti-Corruption Layer (ACL) | 165 | 177 | <span style="color:#176233"><u>162</u></span> | Сценарий |

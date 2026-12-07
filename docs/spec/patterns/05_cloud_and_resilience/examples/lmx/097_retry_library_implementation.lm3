@@ -19,14 +19,14 @@ FxRetryValue:
             heldDelay := delay
         int: attempt 1
         while: 1
-            @: result FxApply\apply(heldOperation; heldArguments)
+            @: result FxApply\apply(heldOperation heldArguments)
             if: attempt = heldLimit
                 return: result
-            @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
-            if: FxSeqPredicate\truth(FxApply\apply(heldRetryOn; retryArgs)) = 0
+            @: retryArgs FxTwo\make(result, (attempt FxRecordOperands\record))
+            if: FxSeqPredicate\truth(FxApply\apply(heldRetryOn retryArgs)) = 0
                 return: result
             if: heldDelay != 0
-                FxApply\apply(heldDelay; FxOne\make((attempt FxRecordOperands\record)))
+                FxApply\apply(heldDelay, FxOne\make((attempt FxRecordOperands\record)))
             attempt += 1
 
 Http503:

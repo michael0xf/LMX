@@ -9,7 +9,7 @@ C99CallbackAdapters_base_stc:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_stc\Callbacks\cregex_replace_aio_pro__arg_transform; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_stc\capi_8713da8435ae9b33_arg4; sourceId := "capi_8713da8435ae9b33"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_stc\Callbacks\cregex_replace_aio_pro__arg_transform, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_stc\capi_8713da8435ae9b33_arg4, sourceId := "capi_8713da8435ae9b33", context := context, owner := owner, lifetime := lifetime)
         ---
         cregex_replace_pro__arg_transform:
             @C99Signatures_base_stc\Callbacks\cregex_replace_pro__arg_transform: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_base_stc:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_stc\Callbacks\cregex_replace_pro__arg_transform; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_stc\capi_9bc40a34a2ded929_arg4; sourceId := "capi_9bc40a34a2ded929"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_stc\Callbacks\cregex_replace_pro__arg_transform, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_stc\capi_9bc40a34a2ded929_arg4, sourceId := "capi_9bc40a34a2ded929", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_base_stc:
     Callbacks:

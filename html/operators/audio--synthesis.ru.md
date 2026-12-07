@@ -31,10 +31,10 @@
 
 - [`audio\ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40754)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40754):**
 
   ```lm2
-  audio\miniaudio\ma_noise_config_init(format := input_format; channels := input_channels; type := input_type; seed := input_seed; amplitude := input_amplitude)
+  audio\miniaudio\ma_noise_config_init(input_format input_channels input_type input_seed input_amplitude)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -45,10 +45,10 @@
 
 - [`audio\ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39980)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39980):**
 
   ```lm2
-  audio\miniaudio\ma_noise_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_noise_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -59,10 +59,10 @@
 
 - [`audio\ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L39954)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L39954):**
 
   ```lm2
-  audio\miniaudio\ma_noise_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNoise := input_pNoise)
+  audio\miniaudio\ma_noise_init(input_pConfig input_pAllocationCallbacks input_pNoise)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -73,10 +73,10 @@
 
 - [`audio\ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39968)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39968):**
 
   ```lm2
-  audio\miniaudio\ma_noise_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pNoise := input_pNoise)
+  audio\miniaudio\ma_noise_init_preallocated(input_pConfig input_pHeap input_pNoise)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -87,10 +87,10 @@
 
 - [`audio\ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44344)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44344):**
 
   ```lm2
-  audio\miniaudio\ma_noise_read_pcm_frames(pNoise := input_pNoise; pFramesOut := input_pFramesOut; frameCount := input_frameCount; pFramesRead := input_pFramesRead)
+  audio\miniaudio\ma_noise_read_pcm_frames(input_pNoise input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +101,10 @@
 
 - [`audio\ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44328)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44328):**
 
   ```lm2
-  audio\miniaudio\ma_noise_set_amplitude(pNoise := input_pNoise; amplitude := input_amplitude)
+  audio\miniaudio\ma_noise_set_amplitude(input_pNoise input_amplitude)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,10 +115,10 @@
 
 - [`audio\ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L44304)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L44304):**
 
   ```lm2
-  audio\miniaudio\ma_noise_set_seed(pNoise := input_pNoise; seed := input_seed)
+  audio\miniaudio\ma_noise_set_seed(input_pNoise input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,10 +129,10 @@
 
 - [`audio\ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L44316)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L44316):**
 
   ```lm2
-  audio\miniaudio\ma_noise_set_type(pNoise := input_pNoise; type := input_type)
+  audio\miniaudio\ma_noise_set_type(input_pNoise input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +143,10 @@
 
 - [`audio\ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44292)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44292):**
 
   ```lm2
-  audio\miniaudio\ma_noise_uninit(pNoise := input_pNoise; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_noise_uninit(input_pNoise input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,10 +157,10 @@
 
 - [`audio\ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41053)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41053):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; dutyCycle := input_dutyCycle; amplitude := input_amplitude; frequency := input_frequency)
+  audio\miniaudio\ma_pulsewave_config_init(input_format input_channels input_sampleRate input_dutyCycle input_amplitude input_frequency)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -171,10 +171,10 @@
 
 - [`audio\ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L40144)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L40144):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_init(pConfig := input_pConfig; pWaveform := input_pWaveform)
+  audio\miniaudio\ma_pulsewave_init(input_pConfig input_pWaveform)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,10 +185,10 @@
 
 - [`audio\ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44758)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44758):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_read_pcm_frames(pWaveform := input_pWaveform; pFramesOut := input_pFramesOut; frameCount := input_frameCount; pFramesRead := input_pFramesRead)
+  audio\miniaudio\ma_pulsewave_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -199,10 +199,10 @@
 
 - [`audio\ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44708)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44708):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_seek_to_pcm_frame(pWaveform := input_pWaveform; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_pulsewave_seek_to_pcm_frame(input_pWaveform input_frameIndex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,10 +213,10 @@
 
 - [`audio\ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44720)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44720):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_set_amplitude(pWaveform := input_pWaveform; amplitude := input_amplitude)
+  audio\miniaudio\ma_pulsewave_set_amplitude(input_pWaveform input_amplitude)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,10 +227,10 @@
 
 - [`audio\ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L44731)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L44731):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_set_duty_cycle(pWaveform := input_pWaveform; dutyCycle := input_dutyCycle)
+  audio\miniaudio\ma_pulsewave_set_duty_cycle(input_pWaveform input_dutyCycle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -241,10 +241,10 @@
 
 - [`audio\ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L44742)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L44742):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_set_frequency(pWaveform := input_pWaveform; frequency := input_frequency)
+  audio\miniaudio\ma_pulsewave_set_frequency(input_pWaveform input_frequency)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +255,10 @@
 
 - [`audio\ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L44696)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L44696):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_set_sample_rate(pWaveform := input_pWaveform; sampleRate := input_sampleRate)
+  audio\miniaudio\ma_pulsewave_set_sample_rate(input_pWaveform input_sampleRate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,10 +269,10 @@
 
 - [`audio\ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47887)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47887):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_uninit(pWaveform := input_pWaveform)
+  audio\miniaudio\ma_pulsewave_uninit(input_pWaveform)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,6 +303,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
+  **Форма вызова [`ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40881):**
+
+  ```lm2
+  audio\miniaudio\ma_waveform_config_init(input_format input_channels input_sampleRate input_type input_amplitude input_frequency)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [miniaudio.h:10209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10209) · [simple_playback_sine.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback_sine.c#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_30a2834eef0f36b1).
@@ -328,6 +336,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+
+  **Форма вызова [`ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L40514):**
+
+  ```lm2
+  audio\miniaudio\ma_waveform_init(input_pConfig input_pWaveform)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [miniaudio.h:10219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10219) · [simple_playback_sine.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback_sine.c#L62)
 
@@ -355,16 +371,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
+  **Форма вызова [`ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46928):**
+
+  ```lm2
+  audio\miniaudio\ma_waveform_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [miniaudio.h:10221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10221) · [simple_playback_sine.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback_sine.c#L35)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_84ccfad02287a219).
 
 - [`audio\ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46877)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46877):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_seek_to_pcm_frame(pWaveform := input_pWaveform; frameIndex := input_frameIndex)
+  audio\miniaudio\ma_waveform_seek_to_pcm_frame(input_pWaveform input_frameIndex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +399,10 @@
 
 - [`audio\ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46901)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46901):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_set_amplitude(pWaveform := input_pWaveform; amplitude := input_amplitude)
+  audio\miniaudio\ma_waveform_set_amplitude(input_pWaveform input_amplitude)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +413,10 @@
 
 - [`audio\ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L46912)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L46912):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_set_frequency(pWaveform := input_pWaveform; frequency := input_frequency)
+  audio\miniaudio\ma_waveform_set_frequency(input_pWaveform input_frequency)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,10 +427,10 @@
 
 - [`audio\ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46865)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46865):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_set_sample_rate(pWaveform := input_pWaveform; sampleRate := input_sampleRate)
+  audio\miniaudio\ma_waveform_set_sample_rate(input_pWaveform input_sampleRate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -417,10 +441,10 @@
 
 - [`audio\ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46889)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46889):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_set_type(pWaveform := input_pWaveform; type := input_type)
+  audio\miniaudio\ma_waveform_set_type(input_pWaveform input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,6 +473,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
+  **Форма вызова [`ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48148):**
+
+  ```lm2
+  audio\miniaudio\ma_waveform_uninit(input_pWaveform)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [miniaudio.h:10220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10220) · [simple_playback_sine.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback_sine.c#L78)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_de1dac66376a8279).
@@ -467,10 +499,10 @@
 
   Освободите всю memory связанного списка сообщений (также можно вызвать free() вручную)
 
-  **Форма вызова:**
+  **Форма вызова [`tml_free`](../../docs/core_catalog/bindings/audio.lm2#L584):**
 
   ```lm2
-  audio\TinySoundFont\tml_free(f := input_f)
+  audio\TinySoundFont\tml_free(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,10 +515,10 @@
 
   Получите информацию об этом загруженном файле MIDI, возвращает количество нот. NULL может быть передан для любого pointer выходного значения, если он не нужен. (т. е. 1, если используется канал 15, а не другой)
 
-  **Форма вызова:**
+  **Форма вызова [`tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L164):**
 
   ```lm2
-  audio\TinySoundFont\tml_get_info(first_message := input_first_message; used_channels := input_used_channels; used_programs := input_used_programs; total_notes := input_total_notes; time_first_note := input_time_first_note; time_length := input_time_length)
+  audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,10 +531,10 @@
 
   Считайте значение темпа (микросекунды на четвертную ноту) из сообщения type TML_SET_TEMPO.
 
-  **Форма вызова:**
+  **Форма вызова [`tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L594):**
 
   ```lm2
-  audio\TinySoundFont\tml_get_tempo_value(set_tempo_message := input_set_tempo_message)
+  audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -515,10 +547,10 @@
 
   Общий method загрузки Midi с использованием приведенной выше structure stream.
 
-  **Форма вызова:**
+  **Форма вызова [`tml_load`](../../docs/core_catalog/bindings/audio.lm2#L55):**
 
   ```lm2
-  audio\TinySoundFont\tml_load(stream := input_stream)
+  audio\TinySoundFont\tml_load(input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,10 +563,10 @@
 
   Непосредственно загрузите файл MIDI по пути к файлу .mid.
 
-  **Форма вызова:**
+  **Форма вызова [`tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L23):**
 
   ```lm2
-  audio\TinySoundFont\tml_load_filename(filename := input_filename)
+  audio\TinySoundFont\tml_load_filename(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +579,10 @@
 
   Загрузите файл MIDI из блока memory.
 
-  **Форма вызова:**
+  **Форма вызова [`tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L130):**
 
   ```lm2
-  audio\TinySoundFont\tml_load_memory(buffer := input_buffer; size := input_size)
+  audio\TinySoundFont\tml_load_memory(input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -561,10 +593,10 @@
 
 - [`audio\tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L65)
 
-  **Форма вызова:**
+  **Форма вызова [`tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L65):**
 
   ```lm2
-  audio\TinySoundFont\tml_load_tsf_stream(stream := input_stream)
+  audio\TinySoundFont\tml_load_tsf_stream(input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,7 +619,7 @@ Examples:
         int: size
         return: c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
         run:
-            return: audio\tml_load_memory(buffer := buffer; size := size)
+            return: audio\tml_load_memory(buffer size)
 ```
 
 Нативные входы этого примера:
@@ -622,10 +654,10 @@ Examples:
 
   Возвращает количество активных голосов
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L605):**
 
   ```lm2
-  audio\TinySoundFont\tsf_active_voice_count(f := input_f)
+  audio\TinySoundFont\tsf_active_voice_count(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,10 +670,10 @@ Examples:
 
   Возвращает имя пресета по банку и номеру пресета.
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L117):**
 
   ```lm2
-  audio\TinySoundFont\tsf_bank_get_presetname(f := input_f; bank := input_bank; preset_number := input_preset_number)
+  audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,10 +684,10 @@ Examples:
 
 - [`audio\tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L490)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L490):**
 
   ```lm2
-  audio\TinySoundFont\tsf_bank_note_off(f := input_f; bank := input_bank; preset_number := input_preset_number; key := input_key)
+  audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,10 +698,10 @@ Examples:
 
 - [`audio\tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L538)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L538):**
 
   ```lm2
-  audio\TinySoundFont\tsf_bank_note_on(f := input_f; bank := input_bank; preset_number := input_preset_number; key := input_key; vel := input_vel)
+  audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -680,10 +712,10 @@ Examples:
 
 - [`audio\tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L206)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L206):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_pan(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +726,10 @@ Examples:
 
 - [`audio\tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L212)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L212):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_pitchrange(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -708,10 +740,10 @@ Examples:
 
 - [`audio\tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L235)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L235):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_pitchwheel(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,10 +754,10 @@ Examples:
 
 - [`audio\tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L241)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L241):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_preset_bank(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -738,10 +770,10 @@ Examples:
 
   Получить текущие значения, установленные на каналах
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L248):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_preset_index(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -752,10 +784,10 @@ Examples:
 
 - [`audio\tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L254)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L254):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_preset_number(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -766,10 +798,10 @@ Examples:
 
 - [`audio\tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L218)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L218):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_tuning(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -780,10 +812,10 @@ Examples:
 
 - [`audio\tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L224)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L224):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_volume(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,10 +826,10 @@ Examples:
 
 - [`audio\tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L520)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L520):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_midi_control(f := input_f; channel := input_channel; controller := input_controller; control_value := input_control_value)
+  audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +840,10 @@ Examples:
 
 - [`audio\tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L378)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L378):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_note_off(f := input_f; channel := input_channel; key := input_key)
+  audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,10 +854,10 @@ Examples:
 
 - [`audio\tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L265)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L265):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_note_off_all(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,10 +870,10 @@ Examples:
 
   Запуск или остановка воспроизведения нот на канале (необходимо установить предустановку канала) (tsf_channel_note_on возвращает 0 в случае неудачи выделения нового голоса, в противном случае 1)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L456):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_note_on(f := input_f; channel := input_channel; key := input_key; vel := input_vel)
+  audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -852,10 +884,10 @@ Examples:
 
 - [`audio\tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L352)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L352):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_bank(f := input_f; channel := input_channel; bank := input_bank)
+  audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -866,10 +898,10 @@ Examples:
 
 - [`audio\tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L505)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L505):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_bank_preset(f := input_f; channel := input_channel; bank := input_bank; preset_number := input_preset_number)
+  audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,10 +912,10 @@ Examples:
 
 - [`audio\tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L299)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L299):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_pan(f := input_f; channel := input_channel; pan := input_pan)
+  audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -894,10 +926,10 @@ Examples:
 
 - [`audio\tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L312)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L312):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_pitchrange(f := input_f; channel := input_channel; pitch_range := input_pitch_range)
+  audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,10 +940,10 @@ Examples:
 
 - [`audio\tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L391)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L391):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_pitchwheel(f := input_f; channel := input_channel; pitch_wheel := input_pitch_wheel)
+  audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -924,10 +956,10 @@ Examples:
 
   function канала более высокого уровня, настройка parameter канала preset_number: номер пресета (альтернативно preset_index) flag_mididrums: 0  для обычных каналов, в противном случае примените MIDI правила канала ударных. Bank: номер банка инструментов (альтернативно preset_index). Pan: значение стереопанорамирования от 0.0 (слева) до 1.0. (справа) (по умолчанию 0.5 в центре) объем: линейный масштабный коэффициент объема (по умолчанию 1.0 полный) pitch_wheel: положение колеса шага от 0 до 16383 (по умолчанию 8192) без изменения высоты тона) pitch_range: диапазон pitch wheel в полутонах (по умолчанию 2.0, всего +/- 2 полутона) tuning: настройка всех звучащих voices в полутонах (по умолчанию 0.0, стандартная настройка (A440)) flag_sustain: 0 завершает notes, удерживаемые sustain, и отключает удержание sustain; иначе включает его (tsf_set_preset_number и set_bank_preset возвращают 0, если preset не существует, иначе 1) (tsf_channel_set_... возвращают 0, если новому channel требовалось allocation и оно не удалось, иначе 1)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L408):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_presetindex(f := input_f; channel := input_channel; preset_index := input_preset_index)
+  audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,10 +970,10 @@ Examples:
 
 - [`audio\tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L438)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L438):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_presetnumber(f := input_f; channel := input_channel; preset_number := input_preset_number; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+  audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -952,10 +984,10 @@ Examples:
 
 - [`audio\tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L365)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L365):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_sustain(f := input_f; channel := input_channel; flag_sustain := input_flag_sustain)
+  audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -966,10 +998,10 @@ Examples:
 
 - [`audio\tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L325)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L325):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_tuning(f := input_f; channel := input_channel; tuning := input_tuning)
+  audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -980,10 +1012,10 @@ Examples:
 
 - [`audio\tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L338)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L338):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_volume(f := input_f; channel := input_channel; volume := input_volume)
+  audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -994,10 +1026,10 @@ Examples:
 
 - [`audio\tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L271)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L271):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_sounds_off_all(f := input_f; channel := input_channel)
+  audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1010,10 +1042,10 @@ Examples:
 
   Освободите memory, связанную с этим instance tsf.
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L627):**
 
   ```lm2
-  audio\TinySoundFont\tsf_close(f := input_f)
+  audio\TinySoundFont\tsf_close(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1026,10 +1058,10 @@ Examples:
 
   Скопируйте instance tsf из существующего, также используйте tsf_close, чтобы закрыть его. Все скопированные instance tsf и их исходный instance связаны между собой и используют общий звуковой шрифт. Это позволяет загрузить звуковой шрифт только один раз, но использовать его для нескольких независимых воспроизведений. (Эта function не является thread-safe без блокировки.)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L617):**
 
   ```lm2
-  audio\TinySoundFont\tsf_copy(f := input_f)
+  audio\TinySoundFont\tsf_copy(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1042,10 +1074,10 @@ Examples:
 
   Возвращает количество пресетов в загруженном SoundFont.
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L44):**
 
   ```lm2
-  audio\TinySoundFont\tsf_get_presetcount(f := input_f)
+  audio\TinySoundFont\tsf_get_presetcount(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1058,10 +1090,10 @@ Examples:
 
   Возвращает index пресета из банка и номера пресета или -1, если он не существует в загруженном SoundFont.
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L103):**
 
   ```lm2
-  audio\TinySoundFont\tsf_get_presetindex(f := input_f; bank := input_bank; preset_number := input_preset_number)
+  audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1074,10 +1106,10 @@ Examples:
 
   Возвращает имя предустановленного index >= 0 и < tsf_get_presetcount().
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L88):**
 
   ```lm2
-  audio\TinySoundFont\tsf_get_presetname(f := input_f; preset_index := input_preset_index)
+  audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1090,10 +1122,10 @@ Examples:
 
   Общий method загрузки SoundFont с использованием приведенной выше structure stream.
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L75):**
 
   ```lm2
-  audio\TinySoundFont\tsf_load(stream := input_stream)
+  audio\TinySoundFont\tsf_load(input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1106,10 +1138,10 @@ Examples:
 
   Непосредственно загрузите SoundFont из пути к файлу .sf2.
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L33):**
 
   ```lm2
-  audio\TinySoundFont\tsf_load_filename(filename := input_filename)
+  audio\TinySoundFont\tsf_load_filename(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1122,10 +1154,10 @@ Examples:
 
   Загрузите SoundFont из блока memory
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L142):**
 
   ```lm2
-  audio\TinySoundFont\tsf_load_memory(buffer := input_buffer; size := input_size)
+  audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1138,10 +1170,10 @@ Examples:
 
   Остановить воспроизведение ноты (bank_note_off возвращает 0, если пресет не существует, в противном случае 1)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L422):**
 
   ```lm2
-  audio\TinySoundFont\tsf_note_off(f := input_f; preset_index := input_preset_index; key := input_key)
+  audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1154,10 +1186,10 @@ Examples:
 
   Остановить воспроизведение всех нот (завершить сустейном и отпустить)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L633):**
 
   ```lm2
-  audio\TinySoundFont\tsf_note_off_all(f := input_f)
+  audio\TinySoundFont\tsf_note_off_all(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1170,10 +1202,10 @@ Examples:
 
   Начало воспроизведения банка нот: номер банка инструментов (альтернативный номер предустановки preset_index) preset_number:  (альтернатива preset_index) (tsf_note_on  возвращает 0, если не удалось выделить новый голос, в противном случае 1) (tsf_bank_note_on  возвращает 0, если пресет не существует или выделение не удалось, в противном случае 1)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L474):**
 
   ```lm2
-  audio\TinySoundFont\tsf_note_on(f := input_f; preset_index := input_preset_index; key := input_key; vel := input_vel)
+  audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1184,10 +1216,10 @@ Examples:
 
 - [`audio\tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L573)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L573):**
 
   ```lm2
-  audio\TinySoundFont\tsf_render_float(f := input_f; buffer := input_buffer; samples := input_samples; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+  audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1200,10 +1232,10 @@ Examples:
 
   Рендеринг выходных выборок в buffer. Вы можете визуализировать либо как signed значения bit 16 (tsf_render_short), либо как значения bit 32 float (tsf_render_float) flag_mixing: , если 0 сначала очищает buffer, в противном случае смешивайте с существующими данными).
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L557):**
 
   ```lm2
-  audio\TinySoundFont\tsf_render_short(f := input_f; buffer := input_buffer; samples := input_samples; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+  audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1216,10 +1248,10 @@ Examples:
 
   Немедленно остановите воспроизведение всех нот и сбросьте все parameter канала.
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L639):**
 
   ```lm2
-  audio\TinySoundFont\tsf_reset(f := input_f)
+  audio\TinySoundFont\tsf_reset(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1232,10 +1264,10 @@ Examples:
 
   Установите максимальное количество голосов для одновременного воспроизведения. В зависимости от звукового фонда одна нота может вызвать запуск множества новых голосов, поэтому не делайте это число слишком маленьким, иначе звуки могут не воспроизводиться. (tsf_set_max_voices возвращает 0, если выделение не удалось, в противном случае 1)
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L285):**
 
   ```lm2
-  audio\TinySoundFont\tsf_set_max_voices(f := input_f; max_voices := input_max_voices)
+  audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1248,10 +1280,10 @@ Examples:
 
   Безопасность резьбы:
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L181):**
 
   ```lm2
-  audio\TinySoundFont\tsf_set_output(f := input_f; outputmode := input_outputmode; samplerate := input_samplerate; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+  audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1264,10 +1296,10 @@ Examples:
 
   Установите глобальный выигрыш как коэффициент объема
 
-  **Форма вызова:**
+  **Форма вызова [`tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L194):**
 
   ```lm2
-  audio\TinySoundFont\tsf_set_volume(f := input_f; global_gain := input_global_gain)
+  audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

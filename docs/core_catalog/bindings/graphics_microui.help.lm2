@@ -47,7 +47,7 @@ C99Help_graphics_microui:
             c.mu_Rect: r
             return: int
             run:
-                return: ui\mu_check_clip(ctx := ctx; r := r)
+                return: ui\mu_check_clip(ctx r)
     ---
     Tests:
         []char: file "graphics_microui.help.lm2"
@@ -63,7 +63,7 @@ C99Help_graphics_microui:
             check:
                 @c.mu_Context: input00_00 ctx
                 c.mu_Rect: input00_01 r
-                int: actual00 C99Help_graphics_microui\Examples\usage\run(ctx := input00_00; r := input00_01)
+                int: actual00 C99Help_graphics_microui\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (2)
                     return: 0
                 return: 1

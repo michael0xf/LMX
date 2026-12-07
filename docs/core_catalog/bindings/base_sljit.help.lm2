@@ -45,7 +45,7 @@ C99Help_base_sljit:
             c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
             return: c.sljit_s32
             run:
-                return: code\jit\sljit_get_compiler_error(compiler := compiler)
+                return: code\jit\sljit_get_compiler_error(compiler)
     ---
     Tests:
         []char: file "base_sljit.help.lm2"
@@ -59,7 +59,7 @@ C99Help_base_sljit:
             return: int
             check:
                 c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: input00_00 compiler
-                c.sljit_s32: actual00 C99Help_base_sljit\Examples\usage\run(compiler := input00_00)
+                c.sljit_s32: actual00 C99Help_base_sljit\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 return: 1

@@ -4,7 +4,7 @@ Parity: a procedural loop and a functional trampoline for finite nonnegative n.
 
 ## Common scenario
 
-Determine parity for nonnegative n. An unfinished step returns more(partial(other_step; (n−1))) without calling the other step. trampoline invokes one saved thunk at a time until done.
+Determine parity for nonnegative n. An unfinished step returns more(partial(other_step, (n−1))) without calling the other step. trampoline invokes one saved thunk at a time until done.
 
 **Expected:** 0 → true, 1 → false, 100001 → false; LMX returns 1, 0, 0. Each step returns control to the driver; no nested chain of even/odd calls accumulates.
 
@@ -12,7 +12,7 @@ Shared implementations: [092. Trampoline container and runner implementation](09
 
 ## Boundary between the two styles
 
-The client contract is parity of finite nonnegative n: 0→1, 1→0, 100001→0. The procedural loop stores state; the functional variant shows a genuine trampoline and two steps with a shared body. The complete shared trampoline implementation remains separate in 092. The shared step Trampoline\lib\f receives x, n, and next explicitly: evenStep and oddStep call lib\f(1; n; @oddStep) and lib\f(0; n; @evenStep). There is still only one algorithm body.
+The client contract is parity of finite nonnegative n: 0→1, 1→0, 100001→0. The procedural loop stores state; the functional variant shows a genuine trampoline and two steps with a shared body. The complete shared trampoline implementation remains separate in 092. The shared step Trampoline\lib\f receives x, n, and next explicitly: evenStep and oddStep call lib\f(1, n, @oddStep) and lib\f(0, n, @evenStep). There is still only one algorithm body.
 
 ## LMX — procedural
 
@@ -46,14 +46,14 @@ Trampoline:
             throws: copy(@Throws)
             if: n = 0
                 return: done(x)
-            return: more(thunk := partial(next; (n - 1)))
+            return: more(thunk := partial(next, (n - 1)))
     ---
     evenStep:
         throws: copy(@Throws)
-        return: lib\f(1; n; @oddStep)
+        return: lib\f(1, n, @oddStep)
     oddStep:
         throws: copy(@Throws)
-        return: lib\f(0; n; @evenStep)
+        return: lib\f(0, n, @evenStep)
     Example:
         int: n
         return: int
@@ -127,7 +127,7 @@ The n≥0 restriction belongs to the parity task. The shared trampoline does not
 
 Parity: an explicit loop and a functional trampoline for finite nonnegative n.
 
-**Scenario.** For nonnegative n, compute parity. An unfinished step returns more(partial(otherStep; (n−1))) without invoking the other step. trampoline invokes one retained thunk at a time until done.
+**Scenario.** For nonnegative n, compute parity. An unfinished step returns more(partial(otherStep, (n−1))) without invoking the other step. trampoline invokes one retained thunk at a time until done.
 
 **Expected.** 0 yields true, 1 false and 100001 false; LMX returns 1, 0, 0. Every step returns control to the driver; no nested even/odd call chain accumulates.
 

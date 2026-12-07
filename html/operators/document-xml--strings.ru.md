@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96098) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96313) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96102) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-strings"></a>
 ## Текст, кодировки и URI
@@ -25,16 +25,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 | `cur`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `len`, `utf`, `str`, `str1`, `str2`, `cur`, `add`, `start` | Строки xmlChar/UTF-8, добавляемый текст и предел длины. UTF8-варианты выбирают кодовые точки; обычные байтовые варианты считают байты. |
 
-- [`document\xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L96905)
+- [`document\xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L96909)
 
   Проверьте, равны ли обе string или имеют ли они одинаковое содержимое. Должно быть немного читабельнее и быстрее, чем #xmlStrcmp.
 
   **Результат:** 1, если они равны, 0, если они разные.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L96909):**
 
   ```lm2
-  document\xml\libxml2\xmlStrEqual(str1 := input_str1; str2 := input_str2)
+  document\xml\libxml2\xmlStrEqual(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -45,22 +45,22 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
 - [`document\xml\xmlStrPrintf`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_270a2344c4baa1a8)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlStrPrintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [xmlstring.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlstring.h#L97)
+  Источник: [xmlstring.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlstring.h#L97) · [xmlstring.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlstring.c#L516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_270a2344c4baa1a8).
 
-- [`document\xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L96833)
+- [`document\xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L96837)
 
   Проверьте, равно ли QName заданной string
 
   **Результат:** 1, если они равны, 0, если они разные.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L96837):**
 
   ```lm2
-  document\xml\libxml2\xmlStrQEqual(pref := input_pref; name := input_name; str := input_str)
+  document\xml\libxml2\xmlStrQEqual(input_pref input_name input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,16 +69,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36f5904b5323596d).
 
-- [`document\xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L100900)
+- [`document\xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L100904)
 
   Форматирует `msg` и помещает результат в `buf`.
 
   **Результат:** количество символов, записываемых в `buf` или -1 в случае возникновения ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L100904):**
 
   ```lm2
-  document\xml\libxml2\xmlStrVPrintf(buf := input_buf; len := input_len; msg := input_msg; ap := input_ap)
+  document\xml\libxml2\xmlStrVPrintf(input_buf input_len input_msg input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -87,16 +87,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_be335a153c1b4179).
 
-- [`document\xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L96913)
+- [`document\xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L96917)
 
   strcasecmp для xmlChar
 
   **Результат:** integer результат сравнения
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L96917):**
 
   ```lm2
-  document\xml\libxml2\xmlStrcasecmp(str1 := input_str1; str2 := input_str2)
+  document\xml\libxml2\xmlStrcasecmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -105,16 +105,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d0387037c39814e8).
 
-- [`document\xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L96971)
+- [`document\xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L96975)
 
   строка без учета регистра для xmlChar
 
   **Результат:** xmlChar * для первого появления или NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L96975):**
 
   ```lm2
-  document\xml\libxml2\xmlStrcasestr(str := input_str; val := input_val)
+  document\xml\libxml2\xmlStrcasestr(input_str input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,16 +123,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ac0152d1a6c3b40b).
 
-- [`document\xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L100851)
+- [`document\xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L100855)
 
   strcat для array xmlChar. Поскольку они должны быть закодированы в UTF-8  или кодировке с 8-битными символами, мы предполагаем знак завершения '0'.
 
   **Результат:** новый xmlChar *, содержащий объединенную string. Исходный `cur` перераспределен и не должен освобождаться.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L100855):**
 
   ```lm2
-  document\xml\libxml2\xmlStrcat(cur := input_cur; add := input_add)
+  document\xml\libxml2\xmlStrcat(input_cur input_add)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -141,16 +141,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_086e88b7261d380d).
 
-- [`document\xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L98464)
+- [`document\xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L98468)
 
   strchr для xmlChar
 
   **Результат:** xmlChar * для первого появления или NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L98468):**
 
   ```lm2
-  document\xml\libxml2\xmlStrchr(str := input_str; val := input_val)
+  document\xml\libxml2\xmlStrchr(input_str input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,16 +159,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c2415519d978b070).
 
-- [`document\xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L96921)
+- [`document\xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L96925)
 
   strcmp для xmlChar
 
   **Результат:** integer результат сравнения
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L96925):**
 
   ```lm2
-  document\xml\libxml2\xmlStrcmp(str1 := input_str1; str2 := input_str2)
+  document\xml\libxml2\xmlStrcmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,16 +177,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_80c56e302c2271be).
 
-- [`document\xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L96720)
+- [`document\xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L96724)
 
   xmlChar обработка
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L96724):**
 
   ```lm2
-  document\xml\libxml2\xmlStrdup(cur := input_cur)
+  document\xml\libxml2\xmlStrdup(input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,16 +195,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73fc332b7e49213b).
 
-- [`document\xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98775)
+- [`document\xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98779)
 
   Проанализируйте значение атрибута и создайте список узлов с текстовыми узлами и узлами ссылок на сущности. Полученные узлы будут связаны с документом, если он предусмотрен. Документ также используется для поиска сущностей.
 
   **Результат:** pointer на первого дочернего элемента или NULL, если значение пустое или memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98779):**
 
   ```lm2
-  document\xml\libxml2\xmlStringGetNodeList(doc := input_doc; value := input_value)
+  document\xml\libxml2\xmlStringGetNodeList(input_doc input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,16 +213,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b22947def191a7fe).
 
-- [`document\xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98791)
+- [`document\xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98795)
 
   См. #xmlStringGetNodeList.
 
   **Результат:** pointer на первого дочернего элемента или NULL, если значение пустое или memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L98795):**
 
   ```lm2
-  document\xml\libxml2\xmlStringLenGetNodeList(doc := input_doc; value := input_value; len := input_len)
+  document\xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -231,16 +231,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b4ed4bb22c3674c5).
 
-- [`document\xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L96946)
+- [`document\xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L96950)
 
   длина string xmlChar
 
   **Результат:** число xmlChar, содержащееся в ARRAY.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L96950):**
 
   ```lm2
-  document\xml\libxml2\xmlStrlen(str := input_str)
+  document\xml\libxml2\xmlStrlen(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,16 +249,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de52a96810e94fae).
 
-- [`document\xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L98375)
+- [`document\xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L98379)
 
   strncasecmp для xmlChar
 
   **Результат:** integer результат сравнения
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L98379):**
 
   ```lm2
-  document\xml\libxml2\xmlStrncasecmp(str1 := input_str1; str2 := input_str2; len := input_len)
+  document\xml\libxml2\xmlStrncasecmp(input_str1 input_str2 input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,16 +267,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c5679d1cb3eac491).
 
-- [`document\xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L100868)
+- [`document\xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L100872)
 
   strncat для array xmlChar, он расширит `cur` длиной первых byte `add`. Обратите внимание, что если `len` < 0 , то это ошибка API и будет возвращен NULL.
 
   **Результат:** новый xmlChar *, исходный `cur` перераспределен и не должен освобождаться.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L100872):**
 
   ```lm2
-  document\xml\libxml2\xmlStrncat(cur := input_cur; add := input_add; len := input_len)
+  document\xml\libxml2\xmlStrncat(input_cur input_add input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,16 +285,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_44eeb0202e74805a).
 
-- [`document\xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L98400)
+- [`document\xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L98404)
 
   то же, что #xmlStrncat, но создает новую string. Исходные две string не освобождаются. Если `len` < 0, длина будет рассчитана автоматически.
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L98404):**
 
   ```lm2
-  document\xml\libxml2\xmlStrncatNew(str1 := input_str1; str2 := input_str2; len := input_len)
+  document\xml\libxml2\xmlStrncatNew(input_str1 input_str2 input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,16 +303,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_905bee83e9a3a61d).
 
-- [`document\xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L98384)
+- [`document\xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L98388)
 
   strncmp для xmlChar
 
   **Результат:** integer результат сравнения
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L98388):**
 
   ```lm2
-  document\xml\libxml2\xmlStrncmp(str1 := input_str1; str2 := input_str2; len := input_len)
+  document\xml\libxml2\xmlStrncmp(input_str1 input_str2 input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,16 +321,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f5c8ebd314b52f4).
 
-- [`document\xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L98491)
+- [`document\xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L98495)
 
   строка для array xmlChar
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L98495):**
 
   ```lm2
-  document\xml\libxml2\xmlStrndup(cur := input_cur; len := input_len)
+  document\xml\libxml2\xmlStrndup(input_cur input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,16 +339,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7aebfb4fd836c669).
 
-- [`document\xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L96979)
+- [`document\xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L96983)
 
   strstr для xmlChar
 
   **Результат:** xmlChar * для первого появления или NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L96983):**
 
   ```lm2
-  document\xml\libxml2\xmlStrstr(str := input_str; val := input_val)
+  document\xml\libxml2\xmlStrstr(input_str input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,16 +357,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_082919557b8527b8).
 
-- [`document\xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L98583)
+- [`document\xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L98587)
 
   Извлечь подстроку заданной string
 
   **Результат:** xmlChar * для первого появления или NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L98587):**
 
   ```lm2
-  document\xml\libxml2\xmlStrsub(str := input_str; start := input_start; len := input_len)
+  document\xml\libxml2\xmlStrsub(input_str input_start input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,16 +375,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_50eabf3aea988cd2).
 
-- [`document\xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L97043)
+- [`document\xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L97047)
 
   сравнивает два значения UCS4
 
   **Результат:** результат сравнения как с #xmlStrncmp
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L97047):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Charcmp(utf1 := input_utf1; utf2 := input_utf2)
+  document\xml\libxml2\xmlUTF8Charcmp(input_utf1 input_utf2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,16 +393,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_20ea24761e460def).
 
-- [`document\xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L97054)
+- [`document\xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L97058)
 
   вычисляет внутренний размер символа UTF8
 
   **Результат:** количество byte в символе, -1 при ошибке format
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L97058):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Size(utf := input_utf)
+  document\xml\libxml2\xmlUTF8Size(input_utf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,16 +411,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_18d0684aa9520dc0).
 
-- [`document\xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L97061)
+- [`document\xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L97065)
 
   вычисляет длину string UTF8, он не выполняет полную проверку UTF8 содержимого string.
 
   **Результат:** количество символов в string или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L97065):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strlen(utf := input_utf)
+  document\xml\libxml2\xmlUTF8Strlen(input_utf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,16 +429,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b16970308d927675).
 
-- [`document\xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L97074)
+- [`document\xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L97078)
 
   function, обеспечивающая относительное расположение UTF8 char
 
   **Результат:** относительная позиция символа желаемого char или -1, если не найдена
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L97078):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strloc(utf := input_utf; utfchar := input_utfchar)
+  document\xml\libxml2\xmlUTF8Strloc(input_utf input_utfchar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,16 +447,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0609ab043ebf7d5e).
 
-- [`document\xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L98517)
+- [`document\xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L98521)
 
   строка для array UTF8
 
   **Результат:** новый UTF8 * или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L98521):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strndup(utf := input_utf; len := input_len)
+  document\xml\libxml2\xmlUTF8Strndup(input_utf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -465,16 +465,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2bdef006426d5e21).
 
-- [`document\xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L98530)
+- [`document\xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L98534)
 
   function, обеспечивающая эквивалент извлечения символа из array string
 
   **Результат:** pointer на символ UTF8 или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L98534):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strpos(utf := input_utf; pos := input_pos)
+  document\xml\libxml2\xmlUTF8Strpos(input_utf input_pos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,16 +483,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e44131584af129e1).
 
-- [`document\xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L98504)
+- [`document\xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L98508)
 
   размер storage string UTF8, поведение не гарантируется, если входная string не UTF-8
 
   **Результат:** размер storage первых символов 'len' ARRAY
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L98508):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strsize(utf := input_utf; len := input_len)
+  document\xml\libxml2\xmlUTF8Strsize(input_utf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -501,17 +501,17 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed7f98e57e0be874).
 
-- [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L98599)
+- [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L98603)
 
   Создать подстроку из заданной string UTF-8 . Примечание: позиции указаны в единицах UTF-8 chars.
 
   **Результат:** pointer на вновь созданную string или NULL, если начальный index выходит за пределы или не удалось выделить memory.
   Если len слишком велик, результат усекается.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L98603):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8Strsub(utf := input_utf; start := input_start; len := input_len)
+  document\xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,16 +520,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2923cdce4889d9e).
 
-- [`document\xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L98995)
+- [`document\xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L98999)
 
   Экспортируйте несколько полезных function
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L98999):**
 
   ```lm2
-  document\xml\libxml2\xmlUTF8ToIsolat1(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  document\xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -551,7 +551,7 @@ Examples:
         c.lmx_scientific_formats_libxml2_readonly_xmlChar_18ee657dac: str
         return: int
         run:
-            return: document\xml\xmlStrlen(str := str)
+            return: document\xml\xmlStrlen(str)
 ```
 
 Нативные входы этого примера:
@@ -576,16 +576,16 @@ Examples:
 | --- | --- |
 | `out`, `name`, `in`, `handler`, `output`, `enc`, `alias`, `input` | Вход/выход преобразования кодировки с доступными длинами; inlen/outlen после вызова сообщают использованный/записанный объём. Handler и его контексты сохраняют состояние конвертера. |
 
-- [`document\xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96502)
+- [`document\xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96506)
 
   Интерфейсы для кодирования имен и псевдонимов.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96506):**
 
   ```lm2
-  document\xml\libxml2\xmlAddEncodingAlias(name := input_name; alias := input_alias)
+  document\xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,16 +594,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f06e9e4523197d9a).
 
-- [`document\xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L107060)
+- [`document\xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L107064)
 
   Выпускает xmlCharEncodingHandler. Должен быть вызван после того, как обработчик больше не используется.
 
   **Результат:** 0.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L107064):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncCloseFunc(handler := input_handler)
+  document\xml\libxml2\xmlCharEncCloseFunc(input_handler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -612,16 +612,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0b6961b7f19fcd01).
 
-- [`document\xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L100811)
+- [`document\xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L100815)
 
   DEPERECATED: Не использовать.
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L100815):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncFirstLine(handler := input_handler; out := input_out; in := input_in)
+  document\xml\libxml2\xmlCharEncFirstLine(input_handler input_out input_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -630,16 +630,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dc45835bec64314b).
 
-- [`document\xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L100826)
+- [`document\xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L100830)
 
   Общий интерфейс для преобразования входной кодировки.
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L100830):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncInFunc(handler := input_handler; out := input_out; in := input_in)
+  document\xml\libxml2\xmlCharEncInFunc(input_handler input_out input_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -648,16 +648,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_69021894180b661d).
 
-- [`document\xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L97878)
+- [`document\xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L97882)
 
   Создайте собственный xmlCharEncodingHandler.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L97882):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncNewCustomHandler(name := input_name; input := input_input; output := input_output; ctxtDtor := input_ctxtDtor; inputCtxt := input_inputCtxt; outputCtxt := input_outputCtxt; out := input_out)
+  document\xml\libxml2\xmlCharEncNewCustomHandler(input_name input_input input_output input_ctxtDtor input_inputCtxt input_outputCtxt input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,16 +666,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_936f6865494221b9).
 
-- [`document\xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L100835)
+- [`document\xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L100839)
 
   Общий интерфейс для преобразования выходной кодировки.
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L100839):**
 
   ```lm2
-  document\xml\libxml2\xmlCharEncOutFunc(handler := input_handler; out := input_out; in := input_in)
+  document\xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -684,16 +684,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_002495ed92ab664a).
 
-- [`document\xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L96594)
+- [`document\xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L96598)
 
   Проверяет `utf` на действительность. UTF-8. `utf`  считается завершающимся нулем. Эта function не является сверхстрогой, поскольку она допускает более длинные последовательности UTF-8 , чем необходимо. Обратите внимание, что Java способна создавать эти последовательности, если ее спровоцировать. Также обратите внимание, что эта процедура проверяет максимальный размер byte 4, но не проверяет максимальное значение 0x10ffff.
 
   **Результат:** значение: true, если `utf` действителен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L96598):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckUTF8(utf := input_utf)
+  document\xml\libxml2\xmlCheckUTF8(input_utf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -702,11 +702,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e06489fb5decf4d).
 
-- [`document\xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106290)
+- [`document\xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106294)
 
   Очистите memory, выделенную для поддержки кодировки char, отмените регистрацию всех обработчиков кодировки и псевдонимов.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106294):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupCharEncodingHandlers()
@@ -718,11 +718,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d68206ca6f8d9f83).
 
-- [`document\xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L106296)
+- [`document\xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L106300)
 
   Отменяет регистрацию всех псевдонимов.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L106300):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupEncodingAliases()
@@ -734,16 +734,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d62ee66691fe2a93).
 
-- [`document\xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97916)
+- [`document\xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97920)
 
   Найдите или создайте обработчик, соответствующий кодировке. Следующие конвертеры просматриваются по порядку:
 
   **Результат:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING  или другой error code xmlParserErrors.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97920):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateCharEncodingHandler(name := input_name; flags := input_flags; impl := input_impl; implCtxt := input_implCtxt; out := input_out)
+  document\xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -752,16 +752,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_253dc1cb247ac728).
 
-- [`document\xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96343)
+- [`document\xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96347)
 
   Отменяет регистрацию псевдонима кодировки.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96347):**
 
   ```lm2
-  document\xml\libxml2\xmlDelEncodingAlias(alias := input_alias)
+  document\xml\libxml2\xmlDelEncodingAlias(input_alias)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,16 +770,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_927097622dc2e555).
 
-- [`document\xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L98298)
+- [`document\xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L98302)
 
   Интерфейсы, непосредственно используемые parser.
 
   **Результат:** значение xmlCharEncoding.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L98302):**
 
   ```lm2
-  document\xml\libxml2\xmlDetectCharEncoding(in := input_in; len := input_len)
+  document\xml\libxml2\xmlDetectCharEncoding(input_in input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -788,16 +788,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36a19c89355d149d).
 
-- [`document\xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L96525)
+- [`document\xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L96529)
 
   Если кодировка UTF-8, , это вернет неактивный обработчик, который не следует использовать.
 
   **Результат:** обработчик или NULL, если обработчик не найден или произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L96529):**
 
   ```lm2
-  document\xml\libxml2\xmlFindCharEncodingHandler(name := input_name)
+  document\xml\libxml2\xmlFindCharEncodingHandler(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -806,14 +806,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4016865a9b578093).
 
-- [`document\xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97325)
+- [`document\xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97329)
 
   **Результат:** обработчик или NULL, если обработчик не найден или произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97329):**
 
   ```lm2
-  document\xml\libxml2\xmlGetCharEncodingHandler(enc := input_enc)
+  document\xml\libxml2\xmlGetCharEncodingHandler(input_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,16 +822,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e480ab7da54cbb15).
 
-- [`document\xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L97315)
+- [`document\xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L97319)
 
   Имя "canonical" для кодировки XML. Ср. http://www.w3.org/TR/REC-xml#charencoding Раздел 4.3.3 Кодировка символов в сущностях
 
   **Результат:** каноническое имя для данной кодировки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L97319):**
 
   ```lm2
-  document\xml\libxml2\xmlGetCharEncodingName(enc := input_enc)
+  document\xml\libxml2\xmlGetCharEncodingName(input_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,16 +840,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_26caef7bc44d6688).
 
-- [`document\xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96354)
+- [`document\xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96358)
 
   Найдите имя кодировки для данного псевдонима.
 
   **Результат:** NULL, если не найден, в противном случае исходное имя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L96358):**
 
   ```lm2
-  document\xml\libxml2\xmlGetEncodingAlias(alias := input_alias)
+  document\xml\libxml2\xmlGetEncodingAlias(input_alias)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,16 +858,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9761a43d5524b898).
 
-- [`document\xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L98314)
+- [`document\xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L98318)
 
   Прочитайте первый символ UTF8 из `utf`.
 
   **Результат:** значение char или -1 в случае ошибки и устанавливает *len в фактическое количество использованных byte (0 в случае ошибки)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L98318):**
 
   ```lm2
-  document\xml\libxml2\xmlGetUTF8Char(utf := input_utf; len := input_len)
+  document\xml\libxml2\xmlGetUTF8Char(input_utf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,11 +876,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c8fad6736efc1cc).
 
-- [`document\xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106330)
+- [`document\xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106334)
 
   Интерфейсы для обработчиков кодирования.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L106334):**
 
   ```lm2
   document\xml\libxml2\xmlInitCharEncodingHandlers()
@@ -892,16 +892,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e212ace04a05b805).
 
-- [`document\xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L98985)
+- [`document\xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L98989)
 
   Возьмите блок латинских символов ISO 1 и попытайтесь преобразовать его в блок исходящих символов UTF-8 .
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L98989):**
 
   ```lm2
-  document\xml\libxml2\xmlIsolat1ToUTF8(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  document\xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,16 +910,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c6ded24621516cbe).
 
-- [`document\xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L99023)
+- [`document\xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L99027)
 
   Найдите или создайте обработчик, соответствующий кодировке. Следующие конвертеры просматриваются по порядку:
 
   **Результат:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING  или другой error code xmlParserErrors.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L99027):**
 
   ```lm2
-  document\xml\libxml2\xmlLookupCharEncodingHandler(enc := input_enc; out := input_out)
+  document\xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -928,16 +928,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7721ce9572e7041a).
 
-- [`document\xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97854)
+- [`document\xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97858)
 
   Создайте и зарегистрируйте xmlCharEncodingHandler.
 
   **Результат:** созданный xmlCharEncodingHandler (или NULL в случае ошибки).
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L97858):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCharEncodingHandler(name := input_name; input := input_input; output := input_output)
+  document\xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,16 +946,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_88fec74312352efe).
 
-- [`document\xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L98081)
+- [`document\xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L98085)
 
   Найдите или создайте обработчик, соответствующий кодировке. Следующие конвертеры просматриваются по порядку:
 
   **Результат:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING  или другой error code xmlParserErrors.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L98085):**
 
   ```lm2
-  document\xml\libxml2\xmlOpenCharEncodingHandler(name := input_name; output := input_output; out := input_out)
+  document\xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -964,14 +964,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0f194dafd062a650).
 
-- [`document\xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107049)
+- [`document\xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107053)
 
   Зарегистрируйте обработчик кодировки char.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107053):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterCharEncodingHandler(handler := input_handler)
+  document\xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,14 +987,14 @@ Examples:
 | `cur`, `elem` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `URI`, `base`, `uri`, `path`, `str`, `target`, `text`, `quotes` | URI/путь и базовый URI для разрешения ссылки либо текст для представления с кавычками. Pbuf/psize получают сформированную строку и её размер. |
 
-- [`document\xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L96178)
+- [`document\xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L96182)
 
   Добавить фрагмент текста в конец списка
 
-  **Форма вызова:**
+  **Форма вызова [`apr_text_append`](../../docs/core_catalog/bindings/document.lm2#L96182):**
 
   ```lm2
-  document\xml\apr_util\text_append(p := input_p; hdr := input_hdr; text := input_text)
+  document\xml\apr_util\text_append(input_p input_hdr input_text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,16 +1003,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_19c7d87691b5cabe).
 
-- [`document\xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L96110)
+- [`document\xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L96114)
 
   верните index URI (существующий) или вставьте его и верните новый index
 
   **Результат:** int index uri
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L96114):**
 
   ```lm2
-  document\xml\apr_util\xml_insert_uri(uri_array := input_uri_array; uri := input_uri)
+  document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1021,14 +1021,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6d7106be78076d98).
 
-- [`document\xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L96206)
+- [`document\xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L96210)
 
   Цитировать элемент XML
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L96210):**
 
   ```lm2
-  document\xml\apr_util\xml_quote_elem(p := input_p; elem := input_elem)
+  document\xml\apr_util\xml_quote_elem(input_p input_elem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,16 +1037,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c30dc69229a2cc40).
 
-- [`document\xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L96164)
+- [`document\xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L96168)
 
   цитата string XML. Замените '\<', '\>', and '\&' на '\<', '\>',  и '\&'.
 
   **Результат:** string в кавычках
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L96168):**
 
   ```lm2
-  document\xml\apr_util\xml_quote_string(p := input_p; s := input_s; quotes := input_quotes)
+  document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1055,14 +1055,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_029c5d43f01e7863).
 
-- [`document\xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L96134)
+- [`document\xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L96138)
 
   Преобразует дерево элементов XML в плоский текст.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L96138):**
 
   ```lm2
-  document\xml\apr_util\xml_to_text(p := input_p; elem := input_elem; style := input_style; namespaces := input_namespaces; ns_map := input_ns_map; pbuf := input_pbuf; psize := input_psize)
+  document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1071,16 +1071,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0c835d7d0cd1f2cf).
 
-- [`document\xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L96644)
+- [`document\xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L96648)
 
   См. #xmlBuildRelativeURISafe.
 
   **Результат:** новая string URI (которая должна быть освобождена вызывающей стороной) или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L96648):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildRelativeURI(URI := input_URI; base := input_base)
+  document\xml\libxml2\xmlBuildRelativeURI(input_URI input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1089,16 +1089,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_72ab821f655ecfad).
 
-- [`document\xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L98330)
+- [`document\xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L98334)
 
   Выражает URI ссылки относительно основания. Некоторые примеры этой операции включают в себя:
 
   **Результат:** 0 в случае успеха, -1, если memory allocation не удалось, или error code, если URI или база недействительны.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L98334):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildRelativeURISafe(URI := input_URI; base := input_base; out := input_out)
+  document\xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,16 +1107,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_016952d38ed81dfa).
 
-- [`document\xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L96653)
+- [`document\xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L96657)
 
   Вычисляет окончательный URI ссылки, проверяя корректность данного URI и создавая окончательный URI с использованием базы URI. Это обрабатывается в соответствии с разделом 5.2 документа RFC 2396.
 
   **Результат:** новая string URI (которая должна быть освобождена вызывающей стороной) или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L96657):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildURI(URI := input_URI; base := input_base)
+  document\xml\libxml2\xmlBuildURI(input_URI input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,16 +1125,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12c77ceb64ec9e5d).
 
-- [`document\xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L98340)
+- [`document\xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L98344)
 
   Вычисляет окончательный URI ссылки, проверяя корректность данного URI и создавая окончательный URI с использованием базы URI. Это обрабатывается в соответствии с разделом 5.2 документа RFC 2396.
 
   **Результат:** 0 в случае успеха, -1, если memory allocation не удалось, или error code, если URI или база недействительны.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L98344):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildURISafe(URI := input_URI; base := input_base; out := input_out)
+  document\xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1143,16 +1143,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c5a614fdf0418b2).
 
-- [`document\xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L96809)
+- [`document\xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L96813)
 
   Готовит путь.
 
   **Результат:** сбежавший путь.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L96813):**
 
   ```lm2
-  document\xml\libxml2\xmlCanonicPath(path := input_path)
+  document\xml\libxml2\xmlCanonicPath(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1161,16 +1161,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0231e9645092f7a4).
 
-- [`document\xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L96365)
+- [`document\xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L96369)
 
   strdup для char на xmlChar
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L96369):**
 
   ```lm2
-  document\xml\libxml2\xmlCharStrdup(cur := input_cur)
+  document\xml\libxml2\xmlCharStrdup(input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1179,16 +1179,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6308e3c5fe1dee6c).
 
-- [`document\xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L97987)
+- [`document\xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L97991)
 
   строка для char на xmlChar
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L97991):**
 
   ```lm2
-  document\xml\libxml2\xmlCharStrndup(cur := input_cur; len := input_len)
+  document\xml\libxml2\xmlCharStrndup(input_cur input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1197,13 +1197,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6326a010e1d69ee).
 
-- [`document\xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L106561)
+- [`document\xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L106565)
 
   Просто создает пустой xmlURI.
 
   **Результат:** новая structure или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L106565):**
 
   ```lm2
   document\xml\libxml2\xmlCreateURI()
@@ -1215,14 +1215,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0842d5ce2fd8a4b5).
 
-- [`document\xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L109051)
+- [`document\xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L109055)
 
   Освободите структуру xmlURI.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L109055):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeURI(uri := input_uri)
+  document\xml\libxml2\xmlFreeURI(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1231,16 +1231,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4f3525e4a6a0580f).
 
-- [`document\xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L109093)
+- [`document\xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L109097)
 
   Применяет шаги нормализации 5 к string пути, то есть RFC 2396 Section 5.2, шаги от 6.c до 6.g.
 
   **Результат:** 0 или error code
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L109097):**
 
   ```lm2
-  document\xml\libxml2\xmlNormalizeURIPath(path := input_path)
+  document\xml\libxml2\xmlNormalizeURIPath(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1249,16 +1249,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_592642c3c720b5cc).
 
-- [`document\xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L96818)
+- [`document\xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L96822)
 
   Создает URI, выражающий существующий путь.
 
   **Результат:** новый URI или дубликат parameter пути, если построение не удалось. Вызывающая сторона отвечает за освобождение memory, занятой возвращаемой string. Если недостаточно доступной memory или argument равен NULL, function возвращает NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L96822):**
 
   ```lm2
-  document\xml\libxml2\xmlPathToURI(path := input_path)
+  document\xml\libxml2\xmlPathToURI(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,14 +1267,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ea9167fab546dc19).
 
-- [`document\xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L100071)
+- [`document\xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L100075)
 
   Печатает URI в stream `stream`.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L100075):**
 
   ```lm2
-  document\xml\libxml2\xmlPrintURI(stream := input_stream; uri := input_uri)
+  document\xml\libxml2\xmlPrintURI(input_stream input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1283,16 +1283,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b33e88d009e323fc).
 
-- [`document\xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L96958)
+- [`document\xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L96962)
 
   Экранирование подпрограммы, проверка достоверности не выполняется! Он попытается избежать символов, требующих этого, но это основано на эвристике, и в этом невозможно быть уверенным.
 
   **Результат:** копия string, но экранированная
 
-  **Форма вызова:**
+  **Форма вызова [`xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L96962):**
 
   ```lm2
-  document\xml\libxml2\xmlURIEscape(str := input_str)
+  document\xml\libxml2\xmlURIEscape(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,16 +1301,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7d42dae1074369c5).
 
-- [`document\xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L96935)
+- [`document\xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L96939)
 
   Эта процедура преобразует string в шестнадцатеричный формат, игнорируя незарезервированные символы a-z, A-Z, 0-9, "-._~", , несколько дополнительных разделителей "!*'()", ген-разделитель "@" (почему?) и символы в списке исключений.
 
   **Результат:** новая экранированная string или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L96939):**
 
   ```lm2
-  document\xml\libxml2\xmlURIEscapeStr(str := input_str; list := input_list)
+  document\xml\libxml2\xmlURIEscapeStr(input_str input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1319,16 +1319,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cb2c6f4fcae52494).
 
-- [`document\xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L98164)
+- [`document\xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L98168)
 
   Процедура отмены экранирования, но не проверяет, является ли string URI. Выходные данные представляют собой прямой unsigned перевод значений %char XX (без кодирования). Обратите внимание, что длина результата может быть только меньше или того же размера, что и входная string.
 
   **Результат:** копия string, но не экранированная, вернет NULL только в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L98168):**
 
   ```lm2
-  document\xml\libxml2\xmlURIUnescapeString(str := input_str; len := input_len; target := input_target)
+  document\xml\libxml2\xmlURIUnescapeString(input_str input_len input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

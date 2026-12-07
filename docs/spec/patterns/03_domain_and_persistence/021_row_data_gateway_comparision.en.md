@@ -19,7 +19,7 @@ Row:
     int: cents 150
     return: int
     update:
-        return: node\db\execute("UPDATE account SET cents = ? WHERE id = ?"; node\cents; node\id)
+        return: node\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\cents node\id)
 ```
 
 node selects the gateway's stored id/cents. External code can change a field through explicit assignment before update.
@@ -66,7 +66,7 @@ One instance per row distinguishes this variant from Table Data Gateway; the abs
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 121 | 7 |
+| LMX | 119 | 7 |
 | Python | 176 | 5 |
 | C# | 214 | 5 |
 

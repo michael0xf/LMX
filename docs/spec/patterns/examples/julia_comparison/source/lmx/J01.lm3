@@ -5,4 +5,4 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqRange\range\throws)
-        return: range(start; stop; step)
+        return: range(start stop step)

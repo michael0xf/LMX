@@ -54,7 +54,7 @@ C99Help_base_curl:
             c.lmx_base_curl_readonly_char_2eaabb6ce7: s2
             return: int
             run:
-                return: net\curl_strequal(s1 := s1; s2 := s2)
+                return: net\curl_strequal(s1 s2)
     ---
     Tests:
         []char: file "base_curl.help.lm2"
@@ -70,7 +70,7 @@ C99Help_base_curl:
             check:
                 c.lmx_base_curl_readonly_char_2eaabb6ce7: input00_00 s1
                 c.lmx_base_curl_readonly_char_2eaabb6ce7: input00_01 s2
-                int: actual00 C99Help_base_curl\Examples\usage\run(s1 := input00_00; s2 := input00_01)
+                int: actual00 C99Help_base_curl\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

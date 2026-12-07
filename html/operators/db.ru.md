@@ -43,10 +43,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Получить значение record dbm по ключу
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L112):**
 
   ```lm2
-  db\apr_util\dbm_fetch(dbm := input_dbm; key := input_key; pvalue := input_pvalue)
+  db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -59,10 +59,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Получить первый ключ record из базы данных
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L125):**
 
   ```lm2
-  db\apr_util\dbm_firstkey(dbm := input_dbm; pkey := input_pkey)
+  db\apr_util\dbm_firstkey(input_dbm input_pkey)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,10 +75,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L489):**
 
   ```lm2
-  db\apr_util\dbm_get_usednames(pool := input_pool; pathname := input_pathname; used1 := input_used1; used2 := input_used2)
+  db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,10 +93,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   **Результат:** Ошибка, если указанный type недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L445):**
 
   ```lm2
-  db\apr_util\dbm_get_usednames_ex(pool := input_pool; type := input_type; pathname := input_pathname; used1 := input_used1; used2 := input_used2)
+  db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,10 +111,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   **Результат:** parameter errbuf для удобства.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L150):**
 
   ```lm2
-  db\apr_util\dbm_geterror(dbm := input_dbm; errcode := input_errcode; errbuf := input_errbuf; errbufsize := input_errbufsize)
+  db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,10 +127,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Получить следующий ключ record из базы данных
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L132):**
 
   ```lm2
-  db\apr_util\dbm_nextkey(dbm := input_dbm; pkey := input_pkey)
+  db\apr_util\dbm_nextkey(input_dbm input_pkey)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +143,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Добавьте ключ в хэш для запроса multiget, если хэш (*значение) равен NULL, он будет создан.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L422):**
 
   ```lm2
-  db\apr_util\memcache_add_multget_key(data_pool := input_data_pool; key := input_key; values := input_values)
+  db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -161,10 +161,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L305):**
 
   ```lm2
-  db\apr_util\memcache_find_server(mc := input_mc; host := input_host; port := input_port)
+  db\apr_util\memcache_find_server(input_mc input_host input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   **Результат:** сервер, который контролирует указанный хэш
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L194):**
 
   ```lm2
-  db\apr_util\memcache_find_server_hash(mc := input_mc; hash := input_hash)
+  db\apr_util\memcache_find_server_hash(input_mc input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   выбор сервера, совместимого со стандартным клиентом Perl.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L46):**
 
   ```lm2
-  db\apr_util\memcache_find_server_hash_default(baton := input_baton; mc := input_mc; hash := input_hash)
+  db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Получает значение с сервера, распределяя значение из p
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L373):**
 
   ```lm2
-  db\apr_util\memcache_getp(mc := input_mc; p := input_p; key := input_key; baton := input_baton; len := input_len; flags := input_flags)
+  db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,10 +227,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Получает несколько значений с сервера, распределяя значения из p
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L391):**
 
   ```lm2
-  db\apr_util\memcache_multgetp(mc := input_mc; temp_pool := input_temp_pool; data_pool := input_data_pool; values := input_values)
+  db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +243,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Получить значение record sdbm по ключу
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L573):**
 
   ```lm2
-  db\apr_util\sdbm_fetch(db := input_db; value := input_value; key := input_key)
+  db\apr_util\sdbm_fetch(input_db input_value input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,10 +259,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Получить первый ключ record из базы данных. Возвращенные ключи не упорядочены. Чтобы просмотреть список ключей для sdbm, открытого с помощью APR_SHARELOCK, вызывающая сторона должна использовать apr_sdbm_lock до получения первой record и удерживать lock до последнего вызова apr_sdbm_nextkey.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L551):**
 
   ```lm2
-  db\apr_util\sdbm_firstkey(db := input_db; key := input_key)
+  db\apr_util\sdbm_firstkey(input_db input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,10 +275,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Получить следующий ключ record из sdbm
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L558):**
 
   ```lm2
-  db\apr_util\sdbm_nextkey(db := input_db; key := input_key)
+  db\apr_util\sdbm_nextkey(input_db input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,10 +303,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Удаление значения record dbm по ключу Удаление несуществующей record не является ошибкой.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L70):**
 
   ```lm2
-  db\apr_util\dbm_delete(dbm := input_dbm; key := input_key)
+  db\apr_util\dbm_delete(input_dbm input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -319,10 +319,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Удаляет ключ с сервера
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L320):**
 
   ```lm2
-  db\apr_util\memcache_delete(mc := input_mc; key := input_key; timeout := input_timeout)
+  db\apr_util\memcache_delete(input_mc input_key input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,10 +335,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Устанавливает значение по ключу на сервере
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_set`](../../docs/core_catalog/bindings/db.lm2#L289):**
 
   ```lm2
-  db\apr_util\memcache_set(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+  db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -351,10 +351,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Удаление значения record sdbm по ключу Удаление несуществующей record не является ошибкой.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L520):**
 
   ```lm2
-  db\apr_util\sdbm_delete(db := input_db; key := input_key)
+  db\apr_util\sdbm_delete(input_db input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,10 +380,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Закройте файл dbm, ранее открытый apr_dbm_open.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_close`](../../docs/core_catalog/bindings/db.lm2#L655):**
 
   ```lm2
-  db\apr_util\dbm_close(dbm := input_dbm)
+  db\apr_util\dbm_close(input_dbm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -396,10 +396,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Поиск ключа в базе данных
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L82):**
 
   ```lm2
-  db\apr_util\dbm_exists(dbm := input_dbm; key := input_key)
+  db\apr_util\dbm_exists(input_dbm input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -412,10 +412,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Заранее выбросьте всю memory, связанную с apr_datum_t.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L58):**
 
   ```lm2
-  db\apr_util\dbm_freedatum(dbm := input_dbm; data := input_data)
+  db\apr_util\dbm_freedatum(input_dbm input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -428,10 +428,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Откройте файл dbm по имени файла. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_open`](../../docs/core_catalog/bindings/db.lm2#L622):**
 
   ```lm2
-  db\apr_util\dbm_open(dbm := input_dbm; name := input_name; mode := input_mode; perm := input_perm; cntxt := input_cntxt)
+  db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,10 +444,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Откройте файл dbm по имени файла и type DBM. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов. В apr-util 0.9 и 1.x type arg был нечувствителен к регистру. Это было крайне неэффективно, и начиная с 2.x имя базы данных должно быть указано в правильном регистре (нижний регистр для всех связанных поставщиков).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L600):**
 
   ```lm2
-  db\apr_util\dbm_open_ex(dbm := input_dbm; type := input_type; name := input_name; mode := input_mode; perm := input_perm; cntxt := input_cntxt)
+  db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -460,10 +460,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Сохранение значения record dbm по ключу
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbm_store`](../../docs/core_catalog/bindings/db.lm2#L97):**
 
   ```lm2
-  db\apr_util\dbm_store(dbm := input_dbm; key := input_key; value := input_value)
+  db\apr_util\dbm_store(input_dbm input_key input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,10 +478,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ уже существует на сервере.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_add`](../../docs/core_catalog/bindings/db.lm2#L266):**
 
   ```lm2
-  db\apr_util\memcache_add(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+  db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -494,10 +494,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L352):**
 
   ```lm2
-  db\apr_util\memcache_add_server(mc := input_mc; server := input_server)
+  db\apr_util\memcache_add_server(input_mc input_server)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -510,10 +510,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Создает новый клиентский object memcached.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_create`](../../docs/core_catalog/bindings/db.lm2#L408):**
 
   ```lm2
-  db\apr_util\memcache_create(p := input_p; max_servers := input_max_servers; flags := input_flags; mc := input_mc)
+  db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -526,10 +526,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Уменьшает значение
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L228):**
 
   ```lm2
-  db\apr_util\memcache_decr(mc := input_mc; key := input_key; n := input_n; new_value := input_new_value)
+  db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -542,10 +542,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Отключить сервер
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L333):**
 
   ```lm2
-  db\apr_util\memcache_disable_server(mc := input_mc; ms := input_ms)
+  db\apr_util\memcache_disable_server(input_mc input_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -558,10 +558,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Позволяет снова использовать сервер
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L340):**
 
   ```lm2
-  db\apr_util\memcache_enable_server(mc := input_mc; ms := input_ms)
+  db\apr_util\memcache_enable_server(input_mc input_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,10 +576,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   **Результат:** crc32 хеш данных
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L211):**
 
   ```lm2
-  db\apr_util\memcache_hash(mc := input_mc; data := input_data; data_len := input_data_len)
+  db\apr_util\memcache_hash(input_mc input_data input_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,10 +592,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Чистый хеш CRC32. Используется некоторыми клиентами.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L23):**
 
   ```lm2
-  db\apr_util\memcache_hash_crc32(baton := input_baton; data := input_data; data_len := input_data_len)
+  db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -608,10 +608,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   хэш, совместимый со стандартным клиентом Perl.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L31):**
 
   ```lm2
-  db\apr_util\memcache_hash_default(baton := input_baton; data := input_data; data_len := input_data_len)
+  db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -624,10 +624,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Увеличивает значение
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L244):**
 
   ```lm2
-  db\apr_util\memcache_incr(mc := input_mc; key := input_key; n := input_n; nv := input_nv)
+  db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +642,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ не существовал на сервере.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L278):**
 
   ```lm2
-  db\apr_util\memcache_replace(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+  db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,10 +658,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L470):**
 
   ```lm2
-  db\apr_util\memcache_server_create(p := input_p; host := input_host; port := input_port; min := input_min; smax := input_smax; max := input_max; ttl := input_ttl; ns := input_ns)
+  db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,10 +674,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Запросить сервер для получения статистики
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L165):**
 
   ```lm2
-  db\apr_util\memcache_stats(ms := input_ms; p := input_p; stats := input_stats)
+  db\apr_util\memcache_stats(input_ms input_p input_stats)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,10 +690,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Запросить версию сервера
 
-  **Форма вызова:**
+  **Форма вызова [`apr_memcache_version`](../../docs/core_catalog/bindings/db.lm2#L180):**
 
   ```lm2
-  db\apr_util\memcache_version(ms := input_ms; p := input_p; baton := input_baton)
+  db\apr_util\memcache_version(input_ms input_p input_baton)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -706,10 +706,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Закройте файл sdbm, ранее открытый apr_sdbm_open.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L666):**
 
   ```lm2
-  db\apr_util\sdbm_close(db := input_db)
+  db\apr_util\sdbm_close(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,10 +722,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   lock базы данных sdbm для одновременного выполнения нескольких операций. Вызовы apr_sdbm_lock могут быть вложенными. Все function apr_sdbm выполняют неявную lock. Поскольку lock APR_FLOCK_SHARED нельзя перенести переносимо на lock APR_FLOCK_EXCLUSIVE, вызовы apr_sdbm_store и apr_sdbm_delete завершатся неудачно, если lock APR_FLOCK_SHARED удерживается. Вызов apr_sdbm_lock требует, чтобы база данных была открыта со значением режима APR_SHARELOCK.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L536):**
 
   ```lm2
-  db\apr_util\sdbm_lock(db := input_db; type := input_type)
+  db\apr_util\sdbm_lock(input_db input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -738,10 +738,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Откройте базу данных sdbm по имени файла. Имя sdbm не является настоящим именем файла, поскольку sdbm добавляет суффиксы для отдельных файлов данных и индексных файлов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L645):**
 
   ```lm2
-  db\apr_util\sdbm_open(db := input_db; name := input_name; mode := input_mode; perms := input_perms; p := input_p)
+  db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -754,10 +754,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Возвращает true, если база данных sdbm открыта для доступа read-only.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L682):**
 
   ```lm2
-  db\apr_util\sdbm_rdonly(db := input_db)
+  db\apr_util\sdbm_rdonly(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,10 +770,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Сохраните значение record sdbm по ключу
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L507):**
 
   ```lm2
-  db\apr_util\sdbm_store(db := input_db; key := input_key; value := input_value; opt := input_opt)
+  db\apr_util\sdbm_store(input_db input_key input_value input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,10 +786,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   Снимите lock sdbm, ранее полученную apr_sdbm_lock.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L672):**
 
   ```lm2
-  db\apr_util\sdbm_unlock(db := input_db)
+  db\apr_util\sdbm_unlock(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

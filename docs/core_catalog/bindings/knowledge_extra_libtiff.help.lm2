@@ -44,7 +44,7 @@ C99Help_knowledge_extra_libtiff:
             int: arg1 0
             return: double
             run:
-                return: image\tiff\LogL10toY(arg1 := arg1)
+                return: image\tiff\LogL10toY(arg1)
     ---
     Tests:
         []char: file "knowledge_extra_libtiff.help.lm2"
@@ -57,7 +57,7 @@ C99Help_knowledge_extra_libtiff:
             return: int
             check:
                 int: input00_00 0
-                double: actual00 C99Help_knowledge_extra_libtiff\Examples\usage\run(arg1 := input00_00)
+                double: actual00 C99Help_knowledge_extra_libtiff\Examples\usage\run(input00_00)
                 if: actual00 != (0.0)
                     return: 0
                 return: 1

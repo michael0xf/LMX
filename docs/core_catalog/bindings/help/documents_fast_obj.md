@@ -4,14 +4,16 @@ Pinned source version: `v1.3`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_9b483bfca972ec7c"></a>
 ## `fast_obj_destroy`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mesh` | `fastObjMesh *` | Parameter of the source C declaration. |
+| `mesh` | `@c.fastObjMesh` | — |
 
 ```c
 void fast_obj_destroy ( fastObjMesh * mesh )
@@ -19,10 +21,10 @@ void fast_obj_destroy ( fastObjMesh * mesh )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`fast_obj_destroy`](../image.lm2#L66012):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_destroy(mesh := input_mesh)
+image\scene\fast_obj\fast_obj_destroy(input_mesh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_documents_fast_obj_readonly_char_e97410b82a` | — |
 
 ```c
 fastObjMesh * fast_obj_read ( const char * path )
@@ -47,10 +49,10 @@ fastObjMesh * fast_obj_read ( const char * path )
 
 **Native result:** `fastObjMesh *`.
 
-**Call shape:**
+**Call shape [`fast_obj_read`](../image.lm2#L65989):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_read(path := input_path)
+image\scene\fast_obj\fast_obj_read(input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,11 +67,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `callbacks` | `const fastObjCallbacks *` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_documents_fast_obj_readonly_char_e97410b82a` | — |
+| `callbacks` | `c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f` | — |
+| `user_data` | `@` | — |
 
 ```c
 fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCallbacks * callbacks , void * user_data )
@@ -77,10 +79,10 @@ fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCa
 
 **Native result:** `fastObjMesh *`.
 
-**Call shape:**
+**Call shape [`fast_obj_read_with_callbacks`](../image.lm2#L66003):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_read_with_callbacks(path := input_path; callbacks := input_callbacks; user_data := input_user_data)
+image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

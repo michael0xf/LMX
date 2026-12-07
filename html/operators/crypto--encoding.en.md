@@ -38,10 +38,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **Result:** NULL if not found, or a pointer to the existing entry.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L10609):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_find_named_data(list := input_list; oid := input_oid; len := input_len)
+  crypto\mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -54,10 +54,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   Free a mbedtls_asn1_named_data entry
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20927):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data(entry := input_entry)
+  crypto\mbedtls\mbedtls_asn1_free_named_data(input_entry)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +70,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   Free all entries in a mbedtls_asn1_named_data list.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L21904):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data_list(head := input_head)
+  crypto\mbedtls\mbedtls_asn1_free_named_data_list(input_head)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -86,10 +86,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   Free all shallow entries in a mbedtls_asn1_named_data list, but do not free internal pointer targets.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L20937):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(name := input_name)
+  crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -104,10 +104,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **Result:** 0 if successful or a specific ASN.1 or MPI error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12433):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_alg(p := input_p; end := input_end; alg := input_alg; params := input_params)
+  crypto\mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   **Result:** 0 if successful or a specific ASN.1 or MPI error code.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L12794):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_alg_null(p := input_p; end := input_end; alg := input_alg)
+  crypto\mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,10 +144,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   An ASN.1 error code if the input does not start with
   a valid ASN.1 BIT STRING.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12728):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bitstring(p := input_p; end := input_end; bs := input_bs)
+  crypto\mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -166,10 +166,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   An ASN.1 error code if the input does not start with
   a valid ASN.1 BIT STRING.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L12487):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bitstring_null(p := input_p; end := input_end; len := input_len)
+  crypto\mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,10 +186,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   An ASN.1 error code if the input does not start with
   a valid ASN.1 BOOLEAN.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12674):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bool(p := input_p; end := input_end; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the parsed value does
   not fit in an `int.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12685):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_enum(p := input_p; end := input_end; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -230,10 +230,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the parsed value does
   not fit in an `int.`
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L12696):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_int(p := input_p; end := input_end; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,10 +251,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   would end beyond `end.`
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the length is unparsable.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L12499):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_len(p := input_p; end := input_end; len := input_len)
+  crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,10 +274,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   not fit in an `int.`
   An MPI error code if the parsed value is too large.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12452):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_mpi(p := input_p; end := input_end; X := input_X)
+  crypto\mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -300,10 +300,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   An ASN.1 error code if the input does not start with
   a valid ASN.1 SEQUENCE.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12328):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_sequence_of(p := input_p; end := input_end; cur := input_cur; tag := input_tag)
+  crypto\mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,10 +323,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   would end beyond `end.`
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH if the length is unparsable.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12412):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_tag(p := input_p; end := input_end; len := input_len; tag := input_tag)
+  crypto\mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -339,10 +339,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   Free a heap-allocated linked list presentation of an ASN.1 sequence, including the first element.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_sequence_free(seq := input_seq)
+  crypto\mbedtls\mbedtls_asn1_sequence_free(input_seq)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,10 +358,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   **Result:** A pointer to the new / existing entry on success.
   `NULL` if there was a memory allocation error.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20534):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_store_named_data(list := input_list; oid := input_oid; oid_len := input_oid_len; val := input_val; val_len := input_val_len)
+  crypto\mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +386,10 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   a valid ASN.1 SEQUENCE.
   A non-zero error code forwarded from the callback
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(p := input_p; end := input_end; tag_must_mask := input_tag_must_mask; tag_must_val := input_tag_must_val; tag_may_mask := input_tag_may_mask; tag_may_val := input_tag_may_val; cb := input_cb; ctx := input_ctx)
+  crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,10 +419,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L12389):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len; par_len := input_par_len)
+  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +438,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12538):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len; par_len := input_par_len; has_par := input_has_par)
+  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,10 +457,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12263):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_bitstring(p := input_p; start := input_start; buf := input_buf; bits := input_bits)
+  crypto\mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -476,10 +476,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12612):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_bool(p := input_p; start := input_start; boolean := input_boolean)
+  crypto\mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,10 +495,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12627):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_enum(p := input_p; start := input_start; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,10 +514,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L12574):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_ia5_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  crypto\mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,10 +533,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L12636):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_int(p := input_p; start := input_start; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,10 +552,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L12515):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_len(p := input_p; start := input_start; len := input_len)
+  crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,10 +571,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12468):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_mpi(p := input_p; start := input_start; X := input_X)
+  crypto\mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,10 +590,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12273):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_named_bitstring(p := input_p; start := input_start; buf := input_buf; bits := input_bits)
+  crypto\mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,10 +609,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L12710):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_null(p := input_p; start := input_start)
+  crypto\mbedtls\mbedtls_asn1_write_null(input_p input_start)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -628,10 +628,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L12290):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_octet_string(p := input_p; start := input_start; buf := input_buf; size := input_size)
+  crypto\mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -647,10 +647,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L12556):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_oid(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len)
+  crypto\mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +666,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L12585):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_printable_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  crypto\mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,10 +685,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L12300):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_raw_buffer(p := input_p; start := input_start; buf := input_buf; size := input_size)
+  crypto\mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,10 +704,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative `MBEDTLS_ERR_ASN1_XXX` error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12760):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_tag(p := input_p; start := input_start; tag := input_tag)
+  crypto\mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -723,10 +723,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L12657):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_tagged_string(p := input_p; start := input_start; tag := input_tag; text := input_text; text_len := input_text_len)
+  crypto\mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,10 +742,10 @@ The result is the byte count written or a negative error code. The next call con
   **Result:** The number of bytes written to `p` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L12596):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_utf8_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  crypto\mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -778,10 +778,10 @@ Conversions change the byte representation; the output buffer must hold the enco
   not correct. *olen is always updated to reflect the amount
   of data that has (or would have) been written.
 
-  **Call shape:**
+  **Call shape [`mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L12232):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_decode(dst := input_dst; dlen := input_dlen; olen := input_olen; src := input_src; slen := input_slen)
+  crypto\mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -801,10 +801,10 @@ Conversions change the byte representation; the output buffer must hold the enco
   written to the buffer and *olen is set to the maximum
   length representable as a size_t.
 
-  **Call shape:**
+  **Call shape [`mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L12245):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_encode(dst := input_dst; dlen := input_dlen; olen := input_olen; src := input_src; slen := input_slen)
+  crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,10 +819,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape:**
+  **Call shape [`mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10119):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_base64_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,10 +841,10 @@ Conversions change the byte representation; the output buffer must hold the enco
   #MBEDTLS_ERR_ASN1_ALLOC_FAILED if the function fails to
   allocate oid->buf
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L14379):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_from_numeric_string(oid := input_oid; oid_str := input_oid_str; size := input_size)
+  crypto\mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -859,10 +859,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L10412):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_attr_short_name(oid := input_oid; short_name := input_short_name)
+  crypto\mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,10 +877,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L10383):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_certificate_policies(oid := input_oid; desc := input_desc)
+  crypto\mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,10 +895,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10529):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_ec_grp(oid := input_oid; grp_id := input_grp_id)
+  crypto\mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +913,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10538):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(oid := input_oid; grp_id := input_grp_id)
+  crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +931,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10552):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_md_alg(oid := input_oid; md_alg := input_md_alg)
+  crypto\mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +950,10 @@ Conversions change the byte representation; the output buffer must hold the enco
   **Result:** Length of the string written (excluding final NULL) or
   MBEDTLS_ERR_OID_BUF_TOO_SMALL in case of error
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L20510):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_numeric_string(buf := input_buf; size := input_size; oid := input_oid)
+  crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,10 +968,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12852):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(grp_id := input_grp_id; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,10 +986,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12861):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(grp_id := input_grp_id; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1004,10 +1004,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L12955):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_md(md_alg := input_md_alg; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1022,10 +1022,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12997):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(pk_alg := input_pk_alg; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1040,10 +1040,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13043):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(pk_alg := input_pk_alg; md_alg := input_md_alg; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1058,10 +1058,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10579):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_pk_alg(oid := input_oid; pk_alg := input_pk_alg)
+  crypto\mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1076,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10515):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_sig_alg(oid := input_oid; md_alg := input_md_alg; pk_alg := input_pk_alg)
+  crypto\mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,10 +1094,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L10399):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(oid := input_oid; desc := input_desc)
+  crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1112,10 +1112,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape:**
+  **Call shape [`mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L10593):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_x509_ext_type(oid := input_oid; ext_type := input_ext_type)
+  crypto\mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1128,10 +1128,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   PEM context memory freeing
 
-  **Call shape:**
+  **Call shape [`mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L21473):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_pem_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1146,10 +1146,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** A pointer to the decoded binary data.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17984):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_get_buffer(ctx := input_ctx; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1162,10 +1162,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   PEM context setup
 
-  **Call shape:**
+  **Call shape [`mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L21479):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_pem_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1180,10 +1180,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Result:** 0 on success, or a specific PEM error code
 
-  **Call shape:**
+  **Call shape [`mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17969):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_read_buffer(ctx := input_ctx; header := input_header; footer := input_footer; data := input_data; pwd := input_pwd; pwdlen := input_pwdlen; use_len := input_use_len)
+  crypto\mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1202,10 +1202,10 @@ Conversions change the byte representation; the output buffer must hold the enco
   the required minimum size of `buf.`
   Another PEM or BASE64 error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_write_buffer(header := input_header; footer := input_footer; der_data := input_der_data; der_len := input_der_len; buf := input_buf; buf_len := input_buf_len; olen := input_olen)
+  crypto\mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1216,10 +1216,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
 - [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L4737)
 
-  **Call shape:**
+  **Call shape [`sodium_base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L4737):**
 
   ```lm2
-  crypto\libsodium\base642bin(bin := input_bin; bin_maxlen := input_bin_maxlen; b64 := input_b64; b64_len := input_b64_len; ignore := input_ignore; bin_len := input_bin_len; b64_end := input_b64_end; variant := input_variant)
+  crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1230,10 +1230,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
 - [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2409)
 
-  **Call shape:**
+  **Call shape [`sodium_base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2409):**
 
   ```lm2
-  crypto\libsodium\base64_encoded_len(bin_len := input_bin_len; variant := input_variant)
+  crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1244,10 +1244,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
 - [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2201)
 
-  **Call shape:**
+  **Call shape [`sodium_bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2201):**
 
   ```lm2
-  crypto\libsodium\bin2base64(b64 := input_b64; b64_maxlen := input_b64_maxlen; bin := input_bin; bin_len := input_bin_len; variant := input_variant)
+  crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1260,10 +1260,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   Derived from original code by CodesInChaos
 
-  **Call shape:**
+  **Call shape [`sodium_bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2218):**
 
   ```lm2
-  crypto\libsodium\bin2hex(hex := input_hex; hex_maxlen := input_hex_maxlen; bin := input_bin; bin_len := input_bin_len)
+  crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,10 +1274,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
 - [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L5954)
 
-  **Call shape:**
+  **Call shape [`sodium_bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L5954):**
 
   ```lm2
-  crypto\libsodium\bin2ip(ip := input_ip; ip_maxlen := input_ip_maxlen; bin := input_bin)
+  crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,10 +1288,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
 - [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L4641)
 
-  **Call shape:**
+  **Call shape [`sodium_hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L4641):**
 
   ```lm2
-  crypto\libsodium\hex2bin(bin := input_bin; bin_maxlen := input_bin_maxlen; hex := input_hex; hex_len := input_hex_len; ignore := input_ignore; bin_len := input_bin_len; hex_end := input_hex_end)
+  crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,10 +1302,10 @@ Conversions change the byte representation; the output buffer must hold the enco
 
 - [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2573)
 
-  **Call shape:**
+  **Call shape [`sodium_ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2573):**
 
   ```lm2
-  crypto\libsodium\ip2bin(bin := input_bin; ip := input_ip; ip_len_ := input_ip_len_)
+  crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

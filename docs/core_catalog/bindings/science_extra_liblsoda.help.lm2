@@ -65,7 +65,7 @@ C99Help_science_extra_liblsoda:
             double: tout
             return: int
             run:
-                return: math\ode\lsoda(ctx := ctx; y := y; t := t; tout := tout)
+                return: math\ode\lsoda(ctx y t tout)
     ---
     Tests:
         []char: file "science_extra_liblsoda.help.lm2"
@@ -100,15 +100,15 @@ C99Help_science_extra_liblsoda:
                 @double: input00_01 y
                 @double: input00_02 t
                 double: input00_03 tout
-                int: actual00 C99Help_science_extra_liblsoda\Examples\usage\run(ctx := input00_00; y := input00_01; t := input00_02; tout := input00_03)
+                int: actual00 C99Help_science_extra_liblsoda\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (2)
                     return: 0
-                double: observed0Y0 savedY0(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                double: observed0Y0 savedY0(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0Y0 < (0.36787944117144233) - (0.00000001)
                     return: 0
                 if: (observed0Y0 <= (0.36787944117144233) + (0.00000001)) = 0
                     return: 0
-                double: observed0T savedT(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                double: observed0T savedT(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0T != (1.0)
                     return: 0
                 return: 1

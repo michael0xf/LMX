@@ -20,12 +20,12 @@ InboxMessage:
     int: eventId
     int: delta
     apply:
-        if: db\tryInsert(subscriber; eventId)
+        if: db\tryInsert(subscriber eventId)
             db\addBalance(delta)
     ---
     receiveEvent:
         throws: copy(@partial\throws)
-        db\atomic(body := partial(@apply; (db; broker; subscriber; eventId; delta)))
+        db\atomic(body := partial(@apply, (db; broker; subscriber; eventId; delta)))
         broker\ack(eventId)
 ```
 
@@ -94,7 +94,7 @@ All variants tie a durable marker to the business change in one transaction. An 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 252 | 14 |
+| LMX | 251 | 14 |
 | Java | 337 | 14 |
 | Go | 405 | 17 |
 

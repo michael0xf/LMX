@@ -7,4 +7,4 @@ FxSeqLast:
         FxSeqInfo\get(items)
         if: count < 0
             throw: SequenceSize()
-        return: FxStdCut\drop(items; length(items) - count)
+        return: FxStdCut\drop(items, length(items) - count)

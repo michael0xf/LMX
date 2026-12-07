@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63547) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72604) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-parallel"></a>
 ## Parallel operations and requests
@@ -27,7 +27,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `info`, `ncidp`, `comm`, `cmode`, `mode`, `omode` | Create/open mode and file-ID result storage; memory plus size supplies an in-memory source. Parallel opening takes MPI comm and info. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Fill mode and its previous value; enddef settings reserve header/data space and align variable/record placement. |
 
-- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64132)
+- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64136)
 
   Create a file and enable parallel I/O.
 
@@ -76,11 +76,19 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64136):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L14) · [netcdf_par.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1308e124b309749a).
 
-- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64205)
+- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64209)
 
   Create a netCDF file for parallel access from the Fortran API.
 
@@ -94,10 +102,10 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ::NC_EFILEMETA Error writing netCDF-4 file-level metadata in
   HDF5 file. (netCDF-4 files only).
 
-  **Call shape:**
+  **Call shape [`nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64209):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create_par_fortran(path := input_path; cmode := input_cmode; comm := input_comm; info := input_info; ncidp := input_ncidp)
+  document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,7 +114,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3b49cefdf0a58c00).
 
-- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64158)
+- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64162)
 
   Open a file and enable parallel I/O.
 
@@ -140,11 +148,19 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64162):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dparallel.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L135) · [netcdf_par.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6a678172f828ae2e).
 
-- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64228)
+- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64232)
 
   This is the same as nc_open_par(), but accepts the MPI comm/info as integers.
 
@@ -156,10 +172,10 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ::NC_EDIMMETA Error in netCDF-4 dimension metadata. (NetCDF-4
   files only.)
 
-  **Call shape:**
+  **Call shape [`nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64232):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open_par_fortran(path := input_path; mode := input_mode; comm := input_comm; info := input_info; ncidp := input_ncidp)
+  document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,14 +184,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_173bc46b24a3d575).
 
-- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72799)
+- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72803)
 
   This is a collective subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72803):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi__enddef(ncid := input_ncid; h_minfree := input_h_minfree; v_align := input_v_align; v_minfree := input_v_minfree; r_align := input_r_align)
+  document\netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,14 +200,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2bbe3f0a08878398).
 
-- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72638)
+- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72642)
 
   This is a collective subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72642):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_abort(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_abort(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -200,14 +216,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7ce6807013e94c4a).
 
-- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72644)
+- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72648)
 
   This is a collective subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72648):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_begin_indep_data(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_begin_indep_data(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,14 +232,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e79940a95be29d84).
 
-- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72656)
+- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72660)
 
   This is a collective subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72660):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_close(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_close(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,14 +248,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4b5de9baee1e4d83).
 
-- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72714)
+- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72718)
 
   Begin File Functions
 
-  **Call shape:**
+  **Call shape [`ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72718):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_create(comm := input_comm; path := input_path; cmode := input_cmode; info := input_info; ncidp := input_ncidp)
+  document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,14 +264,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8b64ec608983a1a9).
 
-- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72744)
+- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72748)
 
   doesn't do anything to release resources. Users are advised to call ncmpi_close() before calling this function.
 
-  **Call shape:**
+  **Call shape [`ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72748):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_delete(filename := input_filename; info := input_info)
+  document\netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,14 +280,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_160e8c675ce5e75d).
 
-- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72662)
+- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72666)
 
   This is a collective subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72666):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_end_indep_data(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -280,14 +296,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fb21aec95c6a6c54).
 
-- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72668)
+- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72672)
 
   This is a collective subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72672):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_enddef(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_enddef(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,14 +312,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1961a1c7ee7c9d84).
 
-- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72675)
+- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72679)
 
   This API is a collective subroutine, and must be called in data mode, no matter if it is in collective or independent data mode.
 
-  **Call shape:**
+  **Call shape [`ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72679):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_flush(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_flush(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -312,42 +328,42 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e05c2e98621bbde1).
 
-- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86618)
+- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86622)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86622):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_files_opened(num := input_num; ncids := input_ncids)
+  document\netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L921)
+  Source: [pnetcdf.h.in:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L921) · [file.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L2655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c58778f897da3b90).
 
-- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72731)
+- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72735)
 
-  **Call shape:**
+  **Call shape [`ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72735):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_open(comm := input_comm; path := input_path; omode := input_omode; info := input_info; ncidp := input_ncidp)
+  document\netcdf\pnetcdf\ncmpi_open(input_comm input_path input_omode input_info input_ncidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L748)
+  Source: [pnetcdf.h.in:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L748) · [pnetcdf.m4:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L523)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fd336819c4715567).
 
-- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72681)
+- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72685)
 
   This is a collective subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72685):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_redef(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_redef(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -356,28 +372,28 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_18c3c92491a3ecb7).
 
-- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82160)
+- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82164)
 
-  **Call shape:**
+  **Call shape [`ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82164):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_set_fill(ncid := input_ncid; fillmode := input_fillmode; old_modep := input_old_modep)
+  document\netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L798)
+  Source: [pnetcdf.h.in:798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L798) · [file.c:1936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L1936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ddd257379617587d).
 
-- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72688)
+- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72692)
 
   This API is a collective subroutine, and must be called in data mode, no matter if it is in collective or independent data mode.
 
-  **Call shape:**
+  **Call shape [`ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72692):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_sync(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_sync(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,14 +402,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0d01c8f676031a45).
 
-- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72695)
+- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72699)
 
   this API is collective, but can be called in independent data mode. Note numrecs (number of records) is always sync-ed in memory and file in collective data mode.
 
-  **Call shape:**
+  **Call shape [`ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72699):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,14 +425,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `ncid` | A file/group ID and, for data operations, a variable ID. In/out suffixes distinguish copy source and destination. |
 | `array_of_requests`, `array_of_statuses`, `count`, `reqs`, `statuses`, `num`, `buf_size`, `usage` | Request/status arrays and their count. Wait/cancel processes each request; buffer queries return capacity, usage or the number of pending operations. |
 
-- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72650)
+- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72654)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72654):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_buffer_detach(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_buffer_detach(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,70 +441,70 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fec46b6b9ebb4bb2).
 
-- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86212)
+- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86216)
 
-  **Call shape:**
+  **Call shape [`ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86216):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_cancel(ncid := input_ncid; num := input_num; reqs := input_reqs; statuses := input_statuses)
+  document\netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statuses)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:2356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2356)
+  Source: [pnetcdf.h.in:2356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2356) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f638c16274b8b2ca).
 
-- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86300)
+- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86304)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86304):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid := input_ncid; buf_size := input_buf_size)
+  document\netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:2365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2365)
+  Source: [pnetcdf.h.in:2365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2365) · [ncmpio_file_misc.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/drivers/ncmpio/ncmpio_file_misc.c#L441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3567e85cd8e1f8b2).
 
-- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86361)
+- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86365)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86365):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(ncid := input_ncid; usage := input_usage)
+  document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2363)
+  Source: [pnetcdf.h.in:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2363) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8b6b8f922470bd7d).
 
-- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86473)
+- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86477)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86477):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_nreqs(ncid := input_ncid; nreqs := input_nreqs)
+  document\netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:2367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2367)
+  Source: [pnetcdf.h.in:2367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2367) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a5cbac679eab14db).
 
-- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72956)
+- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72960)
 
   Begin non-blocking data access functions
 
-  **Call shape:**
+  **Call shape [`ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72960):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_wait(ncid := input_ncid; count := input_count; array_of_requests := input_array_of_requests; array_of_statuses := input_array_of_statuses)
+  document\netcdf\pnetcdf\ncmpi_wait(input_ncid input_count input_array_of_requests input_array_of_statuses)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,17 +513,17 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_91542b5e0e96406b).
 
-- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72964)
+- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72968)
 
-  **Call shape:**
+  **Call shape [`ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72968):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_wait_all(ncid := input_ncid; count := input_count; array_of_requests := input_array_of_requests; array_of_statuses := input_array_of_statuses)
+  document\netcdf\pnetcdf\ncmpi_wait_all(input_ncid input_count input_array_of_requests input_array_of_statuses)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:2352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2352)
+  Source: [pnetcdf.h.in:2352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2352) · [file.c:2821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L2821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2322ba7e06ba27df).
 
@@ -517,17 +533,17 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | --- | --- |
 | `txt`, `txt0`, `idp`, `nparamsp`, `paramsp`, `nuiparamsp`, `uiparams`, `formatp` | A textual filter/provenance description and outputs for parsed IDs, parameters or key/value pairs. Counts are returned separately from arrays. |
 
-- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64049)
+- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64053)
 
   Parse a filter spec string into a NC_FILTER_SPEC* Note that this differs from the usual case in that the function is called once to get both the number of parameters and the parameters themselves (hence the unsigned int** paramsp).
 
   **Result:** NC_NOERR if parse succeeded
   NC_EINVAL otherwise
 
-  **Call shape:**
+  **Call shape [`ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64053):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parse(txt := input_txt; idp := input_idp; nparamsp := input_nparamsp; paramsp := input_paramsp)
+  document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,17 +552,17 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6fd62d8451795de).
 
-- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64554)
+- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64558)
 
   Parse a filter parameter string into a sequence of unsigned ints.
 
   **Result:** NC_NOERR if parse succeeded
   NC_EINVAL otherwise
 
-  **Call shape:**
+  **Call shape [`ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64558):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(txt := input_txt; nuiparamsp := input_nuiparamsp; uiparams := input_uiparams)
+  document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,12 +571,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_215c11ea1bcdc4d6).
 
-- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64524)
+- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64528)
 
-  **Call shape:**
+  **Call shape [`ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64528):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parselist(txt0 := input_txt0; formatp := input_formatp; nspecsp := input_nspecsp; vectorp := input_vectorp)
+  document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,16 +585,16 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b30e0d5384cd0b1e).
 
-- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64538)
+- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64542)
 
   Provide a parser for _NCProperties attribute.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape:**
+  **Call shape [`ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64542):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_parse_provenance(ncprop := input_ncprop; pairsp := input_pairsp)
+  document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -595,14 +611,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `filename` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `formatp`, `ndimsp`, `nvarsp`, `ngattsp`, `unlimdimidp` | File/variable information outputs: dimension, variable and attribute counts, format, type and dimension list. |
 
-- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86281)
+- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86285)
 
   deprecated
 
-  **Call shape:**
+  **Call shape [`ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86285):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_file_info(ncid := input_ncid; info_used := input_info_used)
+  document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -611,14 +627,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2f09e300b24c7e0c).
 
-- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86559)
+- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86563)
 
   ----< ncmpi_inq() >--------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86563):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq(ncid := input_ncid; ndimsp := input_ndimsp; nvarsp := input_nvarsp; ngattsp := input_ngattsp; unlimdimidp := input_unlimdimidp)
+  document\netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_ngattsp input_unlimdimidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,14 +643,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ed315f25c5730b99).
 
-- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86607)
+- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86611)
 
   returns a value suitable for a create flag. Will return one or more of the following values OR-ed together: NC_64BIT_OFFSET, NC_CLOBBER
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86611):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_default_format(formatp := input_formatp)
+  document\netcdf\pnetcdf\ncmpi_inq_default_format(input_formatp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,28 +659,28 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1ba922bde1df651d).
 
-- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72756)
+- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72760)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72760):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_file_format(filename := input_filename; formatp := input_formatp)
+  document\netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L836)
+  Source: [pnetcdf.h.in:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L836) · [file.c:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L1287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ac249dc4e75204f5).
 
-- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86288)
+- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86292)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86292):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_file_info(ncid := input_ncid; info_used := input_info_used)
+  document\netcdf\pnetcdf\ncmpi_inq_file_info(input_ncid input_info_used)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,14 +689,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_abb46c4380e52d0e).
 
-- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86438)
+- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86442)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86442):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_format(ncid := input_ncid; formatp := input_formatp)
+  document\netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -689,14 +705,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cefc2c7c1275c77c).
 
-- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86336)
+- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86340)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86340):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_get_size(ncid := input_ncid; size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -705,14 +721,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cac504f901090e1a).
 
-- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86312)
+- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86316)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86316):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_header_extent(ncid := input_ncid; extent := input_extent)
+  document\netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -721,14 +737,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_02c2e6a473c0fa43).
 
-- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86343)
+- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86347)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86347):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_header_size(ncid := input_ncid; size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,11 +753,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_24b8824ca066c3d2).
 
-- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86569)
+- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86573)
 
   Begin Inquiry Functions
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86573):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_libvers()
@@ -753,11 +769,11 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3622ae3a523dae3a).
 
-- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86578)
+- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86582)
 
   This is an independent subroutine. walk the malloc tree and print yet-to-be-freed malloc residues
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86582):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_malloc_list()
@@ -769,14 +785,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_849df90a59001b5b).
 
-- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86589)
+- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86593)
 
   This is an independent subroutine. get the max watermark ever researched by malloc (aggregated amount)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86593):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,14 +801,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8d45cd966822ed2f).
 
-- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86595)
+- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86599)
 
   This is an independent subroutine. report the current aggregate size allocated by malloc, yet to be freed
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86599):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -801,14 +817,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_16d20a5122f15260).
 
-- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86462)
+- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86466)
 
   ----< ncmpi_inq_natts() >--------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86466):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_natts(ncid := input_ncid; ngattsp := input_ngattsp)
+  document\netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,14 +833,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3d497ff322970a94).
 
-- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86450)
+- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86454)
 
   ----< ncmpi_inq_ndims() >--------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86454):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_ndims(ncid := input_ncid; ndimsp := input_ndimsp)
+  document\netcdf\pnetcdf\ncmpi_inq_ndims(input_ncid input_ndimsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,14 +849,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_af32951d168f7039).
 
-- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86499)
+- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86503)
 
   ----< ncmpi_inq_nvars() >--------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86503):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_nvars(ncid := input_ncid; nvarsp := input_nvarsp)
+  document\netcdf\pnetcdf\ncmpi_inq_nvars(input_ncid input_nvarsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -849,14 +865,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fb32205cee139e5f).
 
-- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86350)
+- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86354)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86354):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_put_size(ncid := input_ncid; size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,14 +881,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_db6d702b77f77ce3).
 
-- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86324)
+- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86328)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86328):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_recsize(ncid := input_ncid; recsize := input_recsize)
+  document\netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,14 +897,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c8cb33beb2bd2421).
 
-- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86540)
+- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86544)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86544):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_striping(ncid := input_ncid; striping_size := input_striping_size; striping_count := input_striping_count)
+  document\netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_striping_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -897,14 +913,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_eab2c7f8efd5fa58).
 
-- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86426)
+- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86430)
 
   ----< ncmpi_inq_version() >------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86430):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_version(ncid := input_ncid; NC_mode := input_NC_mode)
+  document\netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,14 +929,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4e7476c06f6afe85).
 
-- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86377)
+- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86381)
 
   This function sets a default create file format. Valid formats are NC_FORMAT_CLASSIC, NC_FORMAT_CDF2, and NC_FORMAT_CDF5 This API is NOT collective, as there is no way to check against an MPI communicator. It should be called by all MPI processes that intend to create a file later. Consistency check will have to be done in other APIs.
 
-  **Call shape:**
+  **Call shape [`ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86381):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_set_default_format(format := input_format; old_formatp := input_old_formatp)
+  document\netcdf\pnetcdf\ncmpi_set_default_format(input_format input_old_formatp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,14 +945,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5f0b5510bb5ce3f3).
 
-- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72613)
+- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72617)
 
   print the NC error code name
 
-  **Call shape:**
+  **Call shape [`ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72617):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_strerrno(err := input_err)
+  document\netcdf\pnetcdf\ncmpi_strerrno(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,14 +961,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_79f4b72fd7dcf6a1).
 
-- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72619)
+- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72623)
 
   Begin Prototypes
 
-  **Call shape:**
+  **Call shape [`ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72623):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_strerror(err := input_err)
+  document\netcdf\pnetcdf\ncmpi_strerror(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

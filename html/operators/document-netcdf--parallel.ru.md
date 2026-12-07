@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63547) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
-| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L72604) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63551) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L72608) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
 
 <a id="purpose-parallel"></a>
 ## Параллельные операции и запросы
@@ -27,7 +27,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `info`, `ncidp`, `comm`, `cmode`, `mode`, `omode` | Режим создания/открытия и место для идентификатора файла; память с размером задаёт источник in-memory. Параллельное открытие получает MPI comm и info. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Режим заполнения и его прежнее значение; параметры enddef резервируют место заголовка/данных и выравнивают размещение переменных и записей. |
 
-- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64132)
+- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64136)
 
   Создайте файл и включите параллельный ввод-вывод.
 
@@ -75,11 +75,19 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64136):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L14) · [netcdf_par.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L34)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1308e124b309749a).
 
-- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64205)
+- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64209)
 
   Создайте файл netCDF для параллельного доступа из Fortran API.
 
@@ -92,10 +100,10 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ::NC_EHDFERR HDF5 error (только для файлов netCDF-4 ).
   ::NC_EFILEMETA Ошибка записи метаданных уровня файла netCDF-4  в файле HDF5. (Только для файлов netCDF-4 ).
 
-  **Форма вызова:**
+  **Форма вызова [`nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64209):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create_par_fortran(path := input_path; cmode := input_cmode; comm := input_comm; info := input_info; ncidp := input_ncidp)
+  document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,7 +112,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_3b49cefdf0a58c00).
 
-- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64158)
+- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64162)
 
   Откройте файл и включите параллельный ввод-вывод.
 
@@ -137,11 +145,19 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64162):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [dparallel.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L135) · [netcdf_par.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6a678172f828ae2e).
 
-- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64228)
+- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64232)
 
   Это то же самое, что и nc_open_par(), но принимает данные связи/информации MPI как integer.
 
@@ -151,10 +167,10 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ::NC_ENOMEM Недостаточно memory.
   ::NC_EHDFERR HDF5 ошибка. (Только файлы NetCDF-4.) ::NC_EDIMMETA Ошибка в метаданных измерения netCDF-4 . (Только файлы NetCDF-4.)
 
-  **Форма вызова:**
+  **Форма вызова [`nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64232):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open_par_fortran(path := input_path; mode := input_mode; comm := input_comm; info := input_info; ncidp := input_ncidp)
+  document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,14 +179,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_173bc46b24a3d575).
 
-- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72799)
+- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72803)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72803):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi__enddef(ncid := input_ncid; h_minfree := input_h_minfree; v_align := input_v_align; v_minfree := input_v_minfree; r_align := input_r_align)
+  document\netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,14 +195,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2bbe3f0a08878398).
 
-- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72638)
+- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72642)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72642):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_abort(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_abort(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,14 +211,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_7ce6807013e94c4a).
 
-- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72644)
+- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72648)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72648):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_begin_indep_data(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_begin_indep_data(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,14 +227,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e79940a95be29d84).
 
-- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72656)
+- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72660)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72660):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_close(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_close(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,14 +243,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4b5de9baee1e4d83).
 
-- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72714)
+- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72718)
 
   Начать работу с файлами
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72718):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_create(comm := input_comm; path := input_path; cmode := input_cmode; info := input_info; ncidp := input_ncidp)
+  document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,14 +259,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8b64ec608983a1a9).
 
-- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72744)
+- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72748)
 
   ничего не делает для освобождения ресурсов. Пользователям рекомендуется вызвать ncmpi_close() перед вызовом этой function.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72748):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_delete(filename := input_filename; info := input_info)
+  document\netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,14 +275,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_160e8c675ce5e75d).
 
-- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72662)
+- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72666)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72666):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_end_indep_data(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,14 +291,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fb21aec95c6a6c54).
 
-- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72668)
+- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72672)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72672):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_enddef(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_enddef(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,14 +307,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_1961a1c7ee7c9d84).
 
-- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72675)
+- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72679)
 
   Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72679):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_flush(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_flush(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,42 +323,42 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e05c2e98621bbde1).
 
-- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86618)
+- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86622)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86622):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_files_opened(num := input_num; ncids := input_ncids)
+  document\netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L921)
+  Источник: [pnetcdf.h.in:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L921) · [file.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L2655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c58778f897da3b90).
 
-- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72731)
+- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72735)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72735):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_open(comm := input_comm; path := input_path; omode := input_omode; info := input_info; ncidp := input_ncidp)
+  document\netcdf\pnetcdf\ncmpi_open(input_comm input_path input_omode input_info input_ncidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L748)
+  Источник: [pnetcdf.h.in:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L748) · [pnetcdf.m4:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L523)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fd336819c4715567).
 
-- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72681)
+- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72685)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72685):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_redef(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_redef(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -351,28 +367,28 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_18c3c92491a3ecb7).
 
-- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82160)
+- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82164)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82164):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_set_fill(ncid := input_ncid; fillmode := input_fillmode; old_modep := input_old_modep)
+  document\netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L798)
+  Источник: [pnetcdf.h.in:798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L798) · [file.c:1936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L1936)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ddd257379617587d).
 
-- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72688)
+- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72692)
 
   Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72692):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_sync(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_sync(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -381,14 +397,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_0d01c8f676031a45).
 
-- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72695)
+- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72699)
 
   этот API является коллективным, но может вызываться в режиме независимых данных. Примечание. numrecs (количество record) всегда синхронизируется в memory и файле в режиме коллективных данных.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72699):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,14 +420,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `ncid` | Идентификатор файла/группы и, при работе с данными, переменной. Суффиксы in/out различают источник и назначение копирования. |
 | `array_of_requests`, `array_of_statuses`, `count`, `reqs`, `statuses`, `num`, `buf_size`, `usage` | Массивы запросов и результатов с их числом. Wait/cancel обрабатывает каждый запрос; буферные запросы возвращают размер, занятый объём или число ожидающих операций. |
 
-- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72650)
+- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72654)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72654):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_buffer_detach(ncid := input_ncid)
+  document\netcdf\pnetcdf\ncmpi_buffer_detach(input_ncid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,70 +436,70 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fec46b6b9ebb4bb2).
 
-- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86212)
+- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86216)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86216):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_cancel(ncid := input_ncid; num := input_num; reqs := input_reqs; statuses := input_statuses)
+  document\netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statuses)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:2356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2356)
+  Источник: [pnetcdf.h.in:2356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2356) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_f638c16274b8b2ca).
 
-- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86300)
+- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86304)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86304):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid := input_ncid; buf_size := input_buf_size)
+  document\netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:2365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2365)
+  Источник: [pnetcdf.h.in:2365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2365) · [ncmpio_file_misc.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/drivers/ncmpio/ncmpio_file_misc.c#L441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3567e85cd8e1f8b2).
 
-- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86361)
+- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86365)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86365):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(ncid := input_ncid; usage := input_usage)
+  document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2363)
+  Источник: [pnetcdf.h.in:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2363) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8b6b8f922470bd7d).
 
-- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86473)
+- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86477)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86477):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_nreqs(ncid := input_ncid; nreqs := input_nreqs)
+  document\netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:2367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2367)
+  Источник: [pnetcdf.h.in:2367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2367) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a5cbac679eab14db).
 
-- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72956)
+- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72960)
 
   Запуск function неблокирующего доступа к данным
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72960):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_wait(ncid := input_ncid; count := input_count; array_of_requests := input_array_of_requests; array_of_statuses := input_array_of_statuses)
+  document\netcdf\pnetcdf\ncmpi_wait(input_ncid input_count input_array_of_requests input_array_of_statuses)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -492,17 +508,17 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_91542b5e0e96406b).
 
-- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72964)
+- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72968)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72968):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_wait_all(ncid := input_ncid; count := input_count; array_of_requests := input_array_of_requests; array_of_statuses := input_array_of_statuses)
+  document\netcdf\pnetcdf\ncmpi_wait_all(input_ncid input_count input_array_of_requests input_array_of_statuses)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:2352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2352)
+  Источник: [pnetcdf.h.in:2352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L2352) · [file.c:2821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L2821)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2322ba7e06ba27df).
 
@@ -512,16 +528,16 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | --- | --- |
 | `txt`, `txt0`, `idp`, `nparamsp`, `paramsp`, `nuiparamsp`, `uiparams`, `formatp` | Текст описания фильтра или provenance и места для разобранных ID, параметров либо пар key/value. Счётчики возвращаются отдельно от массивов. |
 
-- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64049)
+- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64053)
 
   Разобрать string спецификации фильтра в NC_FILTER_SPEC*. Обратите внимание, что это отличается от обычного случая тем, что function вызывается один раз, чтобы получить как количество parameter, так и сами parameter (отсюда и unsigned parameter int**).
 
   **Результат:** NC_NOERR, если анализ завершился успешно, NC_EINVAL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64053):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parse(txt := input_txt; idp := input_idp; nparamsp := input_nparamsp; paramsp := input_paramsp)
+  document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,16 +546,16 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e6fd62d8451795de).
 
-- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64554)
+- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64558)
 
   Разберите string parameter фильтра на последовательность целых чисел без знака.
 
   **Результат:** NC_NOERR, если анализ завершился успешно, NC_EINVAL в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64558):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(txt := input_txt; nuiparamsp := input_nuiparamsp; uiparams := input_uiparams)
+  document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,12 +564,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_215c11ea1bcdc4d6).
 
-- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64524)
+- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64528)
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64528):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parselist(txt0 := input_txt0; formatp := input_formatp; nspecsp := input_nspecsp; vectorp := input_vectorp)
+  document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,16 +578,16 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b30e0d5384cd0b1e).
 
-- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64538)
+- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64542)
 
   Предоставьте анализатор атрибута _NCProperties.
 
   **Результат:** NC_NOERR | NC_EXXX
 
-  **Форма вызова:**
+  **Форма вызова [`ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64542):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_parse_provenance(ncprop := input_ncprop; pairsp := input_pairsp)
+  document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,14 +604,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `filename` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
 | `formatp`, `ndimsp`, `nvarsp`, `ngattsp`, `unlimdimidp` | Места для сведений о файле/переменной: количества измерений, переменных и атрибутов, формат, тип и список измерений. |
 
-- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86281)
+- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86285)
 
   устарел
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86285):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_file_info(ncid := input_ncid; info_used := input_info_used)
+  document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,14 +620,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2f09e300b24c7e0c).
 
-- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86559)
+- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86563)
 
   ----< ncmpi_inq() >--------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86563):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq(ncid := input_ncid; ndimsp := input_ndimsp; nvarsp := input_nvarsp; ngattsp := input_ngattsp; unlimdimidp := input_unlimdimidp)
+  document\netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_ngattsp input_unlimdimidp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,14 +636,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ed315f25c5730b99).
 
-- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86607)
+- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86611)
 
   возвращает значение, подходящее для flag создания. Вернет одно или несколько из следующих значений, объединенных OR: NC_64BIT_OFFSET, NC_CLOBBER.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86611):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_default_format(formatp := input_formatp)
+  document\netcdf\pnetcdf\ncmpi_inq_default_format(input_formatp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,28 +652,28 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_1ba922bde1df651d).
 
-- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72756)
+- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72760)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72760):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_file_format(filename := input_filename; formatp := input_formatp)
+  document\netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [pnetcdf.h.in:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L836)
+  Источник: [pnetcdf.h.in:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L836) · [file.c:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/file.c#L1287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ac249dc4e75204f5).
 
-- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86288)
+- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86292)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86292):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_file_info(ncid := input_ncid; info_used := input_info_used)
+  document\netcdf\pnetcdf\ncmpi_inq_file_info(input_ncid input_info_used)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,14 +682,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_abb46c4380e52d0e).
 
-- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86438)
+- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86442)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86442):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_format(ncid := input_ncid; formatp := input_formatp)
+  document\netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,14 +698,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_cefc2c7c1275c77c).
 
-- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86336)
+- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86340)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86340):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_get_size(ncid := input_ncid; size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -698,14 +714,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_cac504f901090e1a).
 
-- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86312)
+- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86316)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86316):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_header_extent(ncid := input_ncid; extent := input_extent)
+  document\netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -714,14 +730,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_02c2e6a473c0fa43).
 
-- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86343)
+- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86347)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86347):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_header_size(ncid := input_ncid; size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,11 +746,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_24b8824ca066c3d2).
 
-- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86569)
+- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86573)
 
   Начать function запроса
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86573):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_libvers()
@@ -746,11 +762,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3622ae3a523dae3a).
 
-- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86578)
+- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86582)
 
   Это независимая подпрограмма. пройтись по дереву malloc и распечатать еще не освобожденные остатки malloc
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86582):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_malloc_list()
@@ -762,14 +778,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_849df90a59001b5b).
 
-- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86589)
+- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86593)
 
   Это независимая подпрограмма. получите максимальный водяной знак, когда-либо исследованный malloc (aggregated amount)
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86593):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -778,14 +794,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8d45cd966822ed2f).
 
-- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86595)
+- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86599)
 
   Это независимая подпрограмма. сообщить текущий совокупный размер, выделенный malloc, который еще не освобожден
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86599):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,14 +810,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_16d20a5122f15260).
 
-- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86462)
+- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86466)
 
   ----< ncmpi_inq_natts() >--------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86466):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_natts(ncid := input_ncid; ngattsp := input_ngattsp)
+  document\netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -810,14 +826,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3d497ff322970a94).
 
-- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86450)
+- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86454)
 
   ----< ncmpi_inq_ndims() >--------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86454):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_ndims(ncid := input_ncid; ndimsp := input_ndimsp)
+  document\netcdf\pnetcdf\ncmpi_inq_ndims(input_ncid input_ndimsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,14 +842,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_af32951d168f7039).
 
-- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86499)
+- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86503)
 
   ----< ncmpi_inq_nvars() >--------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86503):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_nvars(ncid := input_ncid; nvarsp := input_nvarsp)
+  document\netcdf\pnetcdf\ncmpi_inq_nvars(input_ncid input_nvarsp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -842,14 +858,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fb32205cee139e5f).
 
-- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86350)
+- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86354)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86354):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_put_size(ncid := input_ncid; size := input_size)
+  document\netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,14 +874,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_db6d702b77f77ce3).
 
-- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86324)
+- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86328)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86328):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_recsize(ncid := input_ncid; recsize := input_recsize)
+  document\netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,14 +890,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c8cb33beb2bd2421).
 
-- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86540)
+- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86544)
 
   Это независимая подпрограмма.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86544):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_striping(ncid := input_ncid; striping_size := input_striping_size; striping_count := input_striping_count)
+  document\netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_striping_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,14 +906,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_eab2c7f8efd5fa58).
 
-- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86426)
+- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86430)
 
   ----< ncmpi_inq_version() >------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86430):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_version(ncid := input_ncid; NC_mode := input_NC_mode)
+  document\netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -906,14 +922,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4e7476c06f6afe85).
 
-- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86377)
+- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86381)
 
   Эта function устанавливает format создаваемого файла по умолчанию. Допустимые format: NC_FORMAT_CLASSIC, NC_FORMAT_CDF2,  и NC_FORMAT_CDF5. Этот API не является коллективным, поскольку нет возможности проверить его на коммуникаторе MPI. Его следует вызывать всеми процессами MPI, которые намереваются создать файл позже. Проверку согласованности необходимо будет выполнить в других API.
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86381):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_set_default_format(format := input_format; old_formatp := input_old_formatp)
+  document\netcdf\pnetcdf\ncmpi_set_default_format(input_format input_old_formatp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,14 +938,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5f0b5510bb5ce3f3).
 
-- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72613)
+- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72617)
 
   распечатайте имя error code NC
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72617):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_strerrno(err := input_err)
+  document\netcdf\pnetcdf\ncmpi_strerrno(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,14 +954,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_79f4b72fd7dcf6a1).
 
-- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72619)
+- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72623)
 
   Начать прототипы
 
-  **Форма вызова:**
+  **Форма вызова [`ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72623):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_strerror(err := input_err)
+  document\netcdf\pnetcdf\ncmpi_strerror(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

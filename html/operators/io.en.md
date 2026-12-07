@@ -45,10 +45,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3868):**
 
   ```lm2
-  io\sdl\ReadAsyncIO(asyncio := input_asyncio; ptr := input_ptr; offset := input_offset; size := input_size; queue := input_queue; userdata := input_userdata)
+  io\sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** the number of bytes read, or 0 on end of file or other failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4125):**
 
   ```lm2
-  io\sdl\ReadIO(context := input_context; ptr := input_ptr; size := input_size)
+  io\sdl\ReadIO(input_context input_ptr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -83,10 +83,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4139):**
 
   ```lm2
-  io\sdl\ReadS16BE(src := input_src; value := input_value)
+  io\sdl\ReadS16BE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,10 +102,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4147):**
 
   ```lm2
-  io\sdl\ReadS16LE(src := input_src; value := input_value)
+  io\sdl\ReadS16LE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4161):**
 
   ```lm2
-  io\sdl\ReadS32BE(src := input_src; value := input_value)
+  io\sdl\ReadS32BE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,10 +140,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4169):**
 
   ```lm2
-  io\sdl\ReadS32LE(src := input_src; value := input_value)
+  io\sdl\ReadS32LE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -159,10 +159,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4183):**
 
   ```lm2
-  io\sdl\ReadS64BE(src := input_src; value := input_value)
+  io\sdl\ReadS64BE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4191):**
 
   ```lm2
-  io\sdl\ReadS64LE(src := input_src; value := input_value)
+  io\sdl\ReadS64LE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,10 +197,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4205):**
 
   ```lm2
-  io\sdl\ReadS8(src := input_src; value := input_value)
+  io\sdl\ReadS8(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,10 +216,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4219):**
 
   ```lm2
-  io\sdl\ReadU16BE(src := input_src; value := input_value)
+  io\sdl\ReadU16BE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,10 +235,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4227):**
 
   ```lm2
-  io\sdl\ReadU16LE(src := input_src; value := input_value)
+  io\sdl\ReadU16LE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,10 +254,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4241):**
 
   ```lm2
-  io\sdl\ReadU32BE(src := input_src; value := input_value)
+  io\sdl\ReadU32BE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -273,10 +273,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4249):**
 
   ```lm2
-  io\sdl\ReadU32LE(src := input_src; value := input_value)
+  io\sdl\ReadU32LE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,10 +292,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4263):**
 
   ```lm2
-  io\sdl\ReadU64BE(src := input_src; value := input_value)
+  io\sdl\ReadU64BE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,10 +311,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on successful read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4271):**
 
   ```lm2
-  io\sdl\ReadU64LE(src := input_src; value := input_value)
+  io\sdl\ReadU64LE(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ Reading returns data and the length actually received; handle end of input and e
   **Result:** true on success or false on failure or EOF; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4285):**
 
   ```lm2
-  io\sdl\ReadU8(src := input_src; value := input_value)
+  io\sdl\ReadU8(input_src input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +361,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L4411):**
 
   ```lm2
-  io\sdl\FlushIO(context := input_context)
+  io\sdl\FlushIO(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -380,10 +380,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3880):**
 
   ```lm2
-  io\sdl\WriteAsyncIO(asyncio := input_asyncio; ptr := input_ptr; offset := input_offset; size := input_size; queue := input_queue; userdata := input_userdata)
+  io\sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,10 +399,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** the number of bytes written, which will be less than `size` on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4090):**
 
   ```lm2
-  io\sdl\WriteIO(context := input_context; ptr := input_ptr; size := input_size)
+  io\sdl\WriteIO(input_context input_ptr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +418,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L3894):**
 
   ```lm2
-  io\sdl\WriteS16BE(dst := input_dst; value := input_value)
+  io\sdl\WriteS16BE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,10 +437,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L3902):**
 
   ```lm2
-  io\sdl\WriteS16LE(dst := input_dst; value := input_value)
+  io\sdl\WriteS16LE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,10 +456,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L3916):**
 
   ```lm2
-  io\sdl\WriteS32BE(dst := input_dst; value := input_value)
+  io\sdl\WriteS32BE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,10 +475,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L3924):**
 
   ```lm2
-  io\sdl\WriteS32LE(dst := input_dst; value := input_value)
+  io\sdl\WriteS32LE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +494,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L3938):**
 
   ```lm2
-  io\sdl\WriteS64BE(dst := input_dst; value := input_value)
+  io\sdl\WriteS64BE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +513,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L3946):**
 
   ```lm2
-  io\sdl\WriteS64LE(dst := input_dst; value := input_value)
+  io\sdl\WriteS64LE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,10 +532,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L3977):**
 
   ```lm2
-  io\sdl\WriteS8(dst := input_dst; value := input_value)
+  io\sdl\WriteS8(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,10 +551,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L3991):**
 
   ```lm2
-  io\sdl\WriteU16BE(dst := input_dst; value := input_value)
+  io\sdl\WriteU16BE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,10 +570,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L3999):**
 
   ```lm2
-  io\sdl\WriteU16LE(dst := input_dst; value := input_value)
+  io\sdl\WriteU16LE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +589,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4013):**
 
   ```lm2
-  io\sdl\WriteU32BE(dst := input_dst; value := input_value)
+  io\sdl\WriteU32BE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,10 +608,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4021):**
 
   ```lm2
-  io\sdl\WriteU32LE(dst := input_dst; value := input_value)
+  io\sdl\WriteU32LE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,10 +627,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4035):**
 
   ```lm2
-  io\sdl\WriteU64BE(dst := input_dst; value := input_value)
+  io\sdl\WriteU64BE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,10 +646,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4043):**
 
   ```lm2
-  io\sdl\WriteU64LE(dst := input_dst; value := input_value)
+  io\sdl\WriteU64LE(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,10 +665,10 @@ Writing sends prepared data and reports how much of the operation completed.
   **Result:** true on successful write or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4057):**
 
   ```lm2
-  io\sdl\WriteU8(dst := input_dst; value := input_value)
+  io\sdl\WriteU8(input_dst input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -696,10 +696,10 @@ Opening selects a source or destination and creates state for subsequent operati
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L3846):**
 
   ```lm2
-  io\sdl\CloseAsyncIO(asyncio := input_asyncio; flush := input_flush; queue := input_queue; userdata := input_userdata)
+  io\sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,10 +715,10 @@ Opening selects a source or destination and creates state for subsequent operati
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L4404):**
 
   ```lm2
-  io\sdl\CloseIO(context := input_context)
+  io\sdl\CloseIO(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -735,10 +735,10 @@ Opening selects a source or destination and creates state for subsequent operati
   negative error code on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4335):**
 
   ```lm2
-  io\sdl\GetAsyncIOSize(asyncio := input_asyncio)
+  io\sdl\GetAsyncIOSize(input_asyncio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,10 +755,10 @@ Opening selects a source or destination and creates state for subsequent operati
   negative error code on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L4386):**
 
   ```lm2
-  io\sdl\GetIOSize(context := input_context)
+  io\sdl\GetIOSize(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,10 +774,10 @@ Opening selects a source or destination and creates state for subsequent operati
   **Result:** a pointer to the allocated memory on success or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L3724):**
 
   ```lm2
-  io\sdl\OpenIO(iface := input_iface; userdata := input_userdata)
+  io\sdl\OpenIO(input_iface input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -793,10 +793,10 @@ Opening selects a source or destination and creates state for subsequent operati
   **Result:** the final offset in the data stream after the seek or -1 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L3963):**
 
   ```lm2
-  io\sdl\SeekIO(context := input_context; offset := input_offset; whence := input_whence)
+  io\sdl\SeekIO(input_context input_offset input_whence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +812,10 @@ Opening selects a source or destination and creates state for subsequent operati
   **Result:** the current offset in the stream, or -1 if the information can not
   be determined.
 
-  **Call shape:**
+  **Call shape [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L4393):**
 
   ```lm2
-  io\sdl\TellIO(context := input_context)
+  io\sdl\TellIO(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -849,10 +849,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** a pointer to the SDL_AsyncIO structure that is created or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3694):**
 
   ```lm2
-  io\sdl\AsyncIOFromFile(file := input_file; mode := input_mode)
+  io\sdl\AsyncIOFromFile(input_file input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,10 +868,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L3784):**
 
   ```lm2
-  io\sdl\IOFromConstMem(mem := input_mem; size := input_size)
+  io\sdl\IOFromConstMem(input_mem input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -887,7 +887,7 @@ The following methods operate on the selected family’s state and data.
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4322):**
 
   ```lm2
   io\sdl\IOFromDynamicMem()
@@ -906,10 +906,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** a pointer to the SDL_IOStream structure that is created or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L3708):**
 
   ```lm2
-  io\sdl\IOFromFile(file := input_file; mode := input_mode)
+  io\sdl\IOFromFile(input_file input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +925,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** a pointer to a new SDL_IOStream structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L3798):**
 
   ```lm2
-  io\sdl\IOFromMem(mem := input_mem; size := input_size)
+  io\sdl\IOFromMem(input_mem input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -944,7 +944,7 @@ The following methods operate on the selected family’s state and data.
   **Result:** the number of bytes written or 0 on failure; call SDL_GetError()
   for more information.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDL_IOprintf`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_iostream.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L642) · [SDL_iostream.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L661)
 
@@ -957,10 +957,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** the number of bytes written or 0 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4073):**
 
   ```lm2
-  io\sdl\IOvprintf(context := input_context; fmt := input_fmt; ap := input_ap)
+  io\sdl\IOvprintf(input_context input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -976,10 +976,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** the data or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L3770):**
 
   ```lm2
-  io\sdl\LoadFile(file := input_file; datasize := input_datasize)
+  io\sdl\LoadFile(input_file input_datasize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,10 +995,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L3756):**
 
   ```lm2
-  io\sdl\LoadFileAsync(file := input_file; queue := input_queue; userdata := input_userdata)
+  io\sdl\LoadFileAsync(input_file input_queue input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,10 +1014,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** the data or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4301):**
 
   ```lm2
-  io\sdl\LoadFile_IO(src := input_src; datasize := input_datasize; closeio := input_closeio)
+  io\sdl\LoadFile_IO(input_src input_datasize input_closeio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1033,10 +1033,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L3740):**
 
   ```lm2
-  io\sdl\SaveFile(file := input_file; data := input_data; datasize := input_datasize)
+  io\sdl\SaveFile(input_file input_data input_datasize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1052,10 +1052,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4108):**
 
   ```lm2
-  io\sdl\SaveFile_IO(src := input_src; data := input_data; datasize := input_datasize; closeio := input_closeio)
+  io\sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1068,10 +1068,10 @@ The following methods operate on the selected family’s state and data.
 
   Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
 
-  **Call shape:**
+  **Call shape [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4351):**
 
   ```lm2
-  io\sdl\SignalAsyncIOQueue(queue := input_queue)
+  io\sdl\SignalAsyncIOQueue(input_queue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1086,10 +1086,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** true if task has completed, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3828):**
 
   ```lm2
-  io\sdl\WaitAsyncIOResult(queue := input_queue; outcome := input_outcome; timeoutMS := input_timeoutMS)
+  io\sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,7 +1111,7 @@ No arguments. Creates an AsyncIO queue for submitting operations and receiving t
   **Result:** a new task queue object or NULL if there was an error; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4312):**
 
   ```lm2
   io\sdl\CreateAsyncIOQueue()
@@ -1133,10 +1133,10 @@ Queue is a queue created by SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue releases
 
   Destroy a previously-created async I/O task queue.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4345):**
 
   ```lm2
-  io\sdl\DestroyAsyncIOQueue(queue := input_queue)
+  io\sdl\DestroyAsyncIOQueue(input_queue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,10 +1160,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** true if a task has completed, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L3812):**
 
   ```lm2
-  io\sdl\GetAsyncIOResult(queue := input_queue; outcome := input_outcome)
+  io\sdl\GetAsyncIOResult(input_queue input_outcome)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,10 +1179,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L4374):**
 
   ```lm2
-  io\sdl\GetIOProperties(context := input_context)
+  io\sdl\GetIOProperties(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,10 +1197,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** an SDL_IOStatus enum with the current state.
 
-  **Call shape:**
+  **Call shape [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L4363):**
 
   ```lm2
-  io\sdl\GetIOStatus(context := input_context)
+  io\sdl\GetIOStatus(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -29,7 +29,7 @@ Mapper:
         result\cents := row[1]
         return: result
     save:
-        rowStore\write(account\id; account\cents)
+        rowStore\write(account\id account\cents)
         return: account
 ```
 
@@ -95,7 +95,7 @@ Mapping resides in a separate component in every language. Creating a record/dat
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 245 | 17 |
+| LMX | 244 | 17 |
 | Python | 260 | 13 |
 | C# | 302 | 15 |
 

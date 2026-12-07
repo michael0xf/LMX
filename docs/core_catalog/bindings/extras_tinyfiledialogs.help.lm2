@@ -43,7 +43,7 @@ C99Help_extras_tinyfiledialogs:
             c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: aIntVariableName
             return: int
             run:
-                return: ui\tinyfd_getGlobalInt(aIntVariableName := aIntVariableName)
+                return: ui\tinyfd_getGlobalInt(aIntVariableName)
     ---
     Tests:
         []char: file "extras_tinyfiledialogs.help.lm2"
@@ -57,7 +57,7 @@ C99Help_extras_tinyfiledialogs:
             return: int
             check:
                 c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: input00_00 aIntVariableName
-                int: actual00 C99Help_extras_tinyfiledialogs\Examples\usage\run(aIntVariableName := input00_00)
+                int: actual00 C99Help_extras_tinyfiledialogs\Examples\usage\run(input00_00)
                 if: actual00 != (-1)
                     return: 0
                 return: 1

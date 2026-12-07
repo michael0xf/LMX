@@ -264,7 +264,7 @@
     },
     {
       "id": "AR28",
-      "code": "addCallForm :: `->`(int; int; int)",
+      "code": "addCallForm :: `->`(int int int)",
       "inputs": [
         "int",
         "int"

@@ -88,7 +88,7 @@ SQLite snapshot, поэтому переключение `active` другим �
 | Вызов | Результат |
 |---|---|
 | `SqlCatalogNativeBind\bind(lower := …)` | SQL-порт, связанный с шестью конкретными C-gates |
-| `SqlCatalogFactsBind\bind(catalogue := …; basis := …; verify := …; project := …)` | Адаптер существующего потока фактов runtime-сервера |
+| `SqlCatalogFactsBind\bind(catalogue := …, basis := …, verify := …, project := …)` | Адаптер существующего потока фактов runtime-сервера |
 | `SqlCatalogCapture\capture(…)` | Снимок уже предоставленной Structure или настоящего L3Thread |
 | `SqlCatalogFromText\capture(…)` | `sys\fromLmx(source)`, затем та же операция над чистым графом |
 | `CatalogueAdapterDemo\save(…)` | Конкретный LMX-вызов для файла `lmx-adapters.sqlite`, таблицы `adapters` |

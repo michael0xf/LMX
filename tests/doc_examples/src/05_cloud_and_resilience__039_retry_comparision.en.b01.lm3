@@ -1,0 +1,13 @@
+RetryMessage:
+    @: request
+    @: delay
+    return: int
+    Wait:
+        @: delay
+        int: attempt
+        pause:
+            delay(1 << (attempt - 1))
+    ---
+    run:
+        throws: copy(@FxThrows\call) copy(@partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
+        return: retry(request, @Http503\retryOn, 3, delay := partial(@Wait\pause, (delay)))

@@ -4,21 +4,23 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_0c21c2a7b33f129b"></a>
 ## `geod_direct`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
 | `s12` | `double` | [in] расстояние от точки 1 до точки 2 (метры); оно может быть отрицательным. |
-| `plat2` | `double *` | [out] pointer широты точки 2 (градусы). |
-| `plon2` | `double *` | [out] pointer долготы точки 2 (градусы). |
-| `pazi2` | `double *` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
+| `plat2` | `@double` | [out] pointer широты точки 2 (градусы). |
+| `plon2` | `@double` | [out] pointer долготы точки 2 (градусы). |
+| `pazi2` | `@double` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
 
 ```c
 void GEOD_DLL geod_direct ( const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , double s12 , double * plat2 , double * plon2 , double * pazi2 )
@@ -65,10 +67,10 @@ g должен быть инициализирован вызовом geod_init(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-**Форма вызова:**
+**Форма вызова [`geod_direct`](../geo.lm2#L1831):**
 
 ```lm2
-geo\geodesic\geod_direct(g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; s12 := input_s12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2)
+geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,10 +83,10 @@ geo\geodesic\geod_direct(g := input_g; lat1 := input_lat1; lon1 := input_lon1; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [out] — pointer на инициализируемый object. |
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [out] — pointer на инициализируемый object. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
@@ -99,10 +101,10 @@ void GEOD_DLL geod_directline ( struct geod_geodesicline * l , const struct geod
 
 **Native result:** `void GEOD_DLL`.
 
-**Форма вызова:**
+**Форма вызова [`geod_directline`](../geo.lm2#L2117):**
 
 ```lm2
-geo\geodesic\geod_directline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; s12 := input_s12; caps := input_caps)
+geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,22 +117,22 @@ geo\geodesic\geod_directline(l := input_l; g := input_g; lat1 := input_lat1; lon
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
 | `flags` | `unsigned` | Битовая комбинация [in] ::geod_flags; `flags` & ::GEOD_ARCMODE определяет значение `s12_a12` и `flags` & ::GEOD_LONG_UNROLL "unrolls" `lon2.` |
 | `s12_a12` | `double` | [in], если `flags` &:GEOD_ARCMODE равно 0, это расстояние от точки 1 до точки 2 (в метрах); в противном случае это длина дуги от точки 1 до точки 2 (градусы); оно может быть отрицательным. |
-| `plat2` | `double *` | [out] pointer широты точки 2 (градусы). |
-| `plon2` | `double *` | [out] pointer долготы точки 2 (градусы). |
-| `pazi2` | `double *` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
-| `ps12` | `double *` | [out] pointer расстояния от точки 1 до точки 2 (в метрах). |
-| `pm12` | `double *` | [out] pointer на уменьшенную длину геодезической (метры). |
-| `pM12` | `double *` | [out] pointer геодезического масштаба точки 2 относительно точки 1 (безразмерный). |
-| `pM21` | `double *` | [out] pointer геодезического масштаба точки 1 относительно точки 2 (безразмерный). |
-| `pS12` | `double *` | [out] pointer площади под геодезическими (метры <sup>2</sup>). |
+| `plat2` | `@double` | [out] pointer широты точки 2 (градусы). |
+| `plon2` | `@double` | [out] pointer долготы точки 2 (градусы). |
+| `pazi2` | `@double` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
+| `ps12` | `@double` | [out] pointer расстояния от точки 1 до точки 2 (в метрах). |
+| `pm12` | `@double` | [out] pointer на уменьшенную длину геодезической (метры). |
+| `pM12` | `@double` | [out] pointer геодезического масштаба точки 2 относительно точки 1 (безразмерный). |
+| `pM21` | `@double` | [out] pointer геодезического масштаба точки 1 относительно точки 2 (безразмерный). |
+| `pS12` | `@double` | [out] pointer площади под геодезическими (метры <sup>2</sup>). |
 
 ```c
 double GEOD_DLL geod_gendirect ( const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , unsigned flags , double s12_a12 , double * plat2 , double * plon2 , double * pazi2 , double * ps12 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
@@ -146,10 +148,10 @@ g должен быть инициализирован вызовом geod_init(
 
 **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
-**Форма вызова:**
+**Форма вызова [`geod_gendirect`](../geo.lm2#L1991):**
 
 ```lm2
-geo\geodesic\geod_gendirect(g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; flags := input_flags; s12_a12 := input_s12_a12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2; ps12 := input_ps12; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,10 +164,10 @@ geo\geodesic\geod_gendirect(g := input_g; lat1 := input_lat1; lon1 := input_lon1
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [out] — pointer на инициализируемый object. |
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [out] — pointer на инициализируемый object. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
@@ -181,10 +183,10 @@ void GEOD_DLL geod_gendirectline ( struct geod_geodesicline * l , const struct g
 
 **Native result:** `void GEOD_DLL`.
 
-**Форма вызова:**
+**Форма вызова [`geod_gendirectline`](../geo.lm2#L2197):**
 
 ```lm2
-geo\geodesic\geod_gendirectline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; flags := input_flags; s12_a12 := input_s12_a12; caps := input_caps)
+geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,20 +199,20 @@ geo\geodesic\geod_gendirectline(l := input_l; g := input_g; lat1 := input_lat1; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `lat2` | `double` | [in] Широта точки 2 (градусы). |
 | `lon2` | `double` | [in] Долгота точки 2 (градусы). |
-| `ps12` | `double *` | [out] pointer расстояния от точки 1 до точки 2 (в метрах). |
-| `pazi1` | `double *` | [out] pointer азимута на точку 1 (градусы). |
-| `pazi2` | `double *` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
-| `pm12` | `double *` | [out] pointer на уменьшенную длину геодезической (метры). |
-| `pM12` | `double *` | [out] pointer геодезического масштаба точки 2 относительно точки 1 (безразмерный). |
-| `pM21` | `double *` | [out] pointer геодезического масштаба точки 1 относительно точки 2 (безразмерный). |
-| `pS12` | `double *` | [out] pointer площади под геодезическими (метры <sup>2</sup>). |
+| `ps12` | `@double` | [out] pointer расстояния от точки 1 до точки 2 (в метрах). |
+| `pazi1` | `@double` | [out] pointer азимута на точку 1 (градусы). |
+| `pazi2` | `@double` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
+| `pm12` | `@double` | [out] pointer на уменьшенную длину геодезической (метры). |
+| `pM12` | `@double` | [out] pointer геодезического масштаба точки 2 относительно точки 1 (безразмерный). |
+| `pM21` | `@double` | [out] pointer геодезического масштаба точки 1 относительно точки 2 (безразмерный). |
+| `pS12` | `@double` | [out] pointer площади под геодезическими (метры <sup>2</sup>). |
 
 ```c
 double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
@@ -223,10 +225,10 @@ g должен быть инициализирован вызовом geod_init(
 
 **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
-**Форма вызова:**
+**Форма вызова [`geod_geninverse`](../geo.lm2#L1951):**
 
 ```lm2
-geo\geodesic\geod_geninverse(g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; ps12 := input_ps12; pazi1 := input_pazi1; pazi2 := input_pazi2; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,19 +241,19 @@ geo\geodesic\geod_geninverse(g := input_g; lat1 := input_lat1; lon1 := input_lon
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `const struct geod_geodesicline *` | [in] — pointer на object geod_geodesicline, задающий геодезическую линию. |
+| `l` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesicline_1d84efc477` | [in] — pointer на object geod_geodesicline, задающий геодезическую линию. |
 | `flags` | `unsigned` | Битовая комбинация [in] ::geod_flags; `flags` & ::GEOD_ARCMODE определяет значение `s12_a12` и `flags` & ::GEOD_LONG_UNROLL "unrolls" `lon2`; , если `flags` & ::GEOD_ARCMODE 0, затем `l` должен быть инициализирован с помощью `caps` \|= ::GEOD_DISTANCE_IN.. |
 | `s12_a12` | `double` | [in], если `flags` &:GEOD_ARCMODE равно 0, это расстояние от точки 1 до точки 2 (в метрах); в противном случае это длина дуги от точки 1 до точки 2 (градусы); оно может быть отрицательным. |
-| `plat2` | `double *` | [out] pointer широты точки 2 (градусы). |
-| `plon2` | `double *` | [out] pointer долготы точки 2 (градусы); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_LONGITUDE. |
-| `pazi2` | `double *` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
-| `ps12` | `double *` | pointer [out] на расстояние от точки 1 до точки 2 (метры); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_DISTANCE. |
-| `pm12` | `double *` | [out] pointer уменьшенной длины геодезической (метры); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_REDUCEDLENGTH. |
-| `pM12` | `double *` | [out] pointer геодезического масштаба точки 2 относительно точки 1 (безразмерный); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_GEODESICSCALE. |
-| `pM21` | `double *` | [out] pointer геодезического масштаба точки 1 относительно точки 2 (безразмерный); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_GEODESICSCALE. |
-| `pS12` | `double *` | [out] pointer на область под геодезической линией (метры. <sup>2</sup>);  требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_AREA. |
+| `plat2` | `@double` | [out] pointer широты точки 2 (градусы). |
+| `plon2` | `@double` | [out] pointer долготы точки 2 (градусы); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_LONGITUDE. |
+| `pazi2` | `@double` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
+| `ps12` | `@double` | pointer [out] на расстояние от точки 1 до точки 2 (метры); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_DISTANCE. |
+| `pm12` | `@double` | [out] pointer уменьшенной длины геодезической (метры); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_REDUCEDLENGTH. |
+| `pM12` | `@double` | [out] pointer геодезического масштаба точки 2 относительно точки 1 (безразмерный); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_GEODESICSCALE. |
+| `pM21` | `@double` | [out] pointer геодезического масштаба точки 1 относительно точки 2 (безразмерный); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_GEODESICSCALE. |
+| `pS12` | `@double` | [out] pointer на область под геодезической линией (метры. <sup>2</sup>);  требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_AREA. |
 
 ```c
 double GEOD_DLL geod_genposition ( const struct geod_geodesicline * l , unsigned flags , double s12_a12 , double * plat2 , double * plon2 , double * pazi2 , double * ps12 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
@@ -287,10 +289,10 @@ l должен быть инициализирован вызовом geod_linei
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`geod_genposition`](../geo.lm2#L2054):**
 
 ```lm2
-geo\geodesic\geod_genposition(l := input_l; flags := input_flags; s12_a12 := input_s12_a12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2; ps12 := input_ps12; pm12 := input_pm12; pM12 := input_pM12; pM21 := input_pM21; pS12 := input_pS12)
+geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,9 +305,9 @@ geo\geodesic\geod_genposition(l := input_l; flags := input_flags; s12_a12 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [in,out] — pointer на object geod_geodesicline. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [in,out] — pointer на object geod_geodesicline. |
 | `flags` | `unsigned` | [in] либо ::GEOD_NOFLAGS, либо ::GEOD_ARCMODE для определения значения `s13_a13.`. |
 | `s13_a13` | `double` | [in], если `flags` = ::GEOD_NOFLAGS, , то это расстояние от точки 1 до точки 3 (метры); если `flags` = ::GEOD_ARCMODE, it – длина дуги от точки 1 до точки 3 (градусы); оно может быть отрицательным.  Если flags = ::GEOD_NOFLAGS, вызывается geod_setdistance().  Если flags = ::GEOD_ARCMODE, `s13` устанавливается только в том случае, если object geod_geodesicline был создан с помощью `caps` \|= ::GEOD_DISTANCE. ********************************************************************. |
 
@@ -317,10 +319,10 @@ void GEOD_DLL geod_gensetdistance ( struct geod_geodesicline * l , unsigned flag
 
 **Native result:** `void GEOD_DLL`.
 
-**Форма вызова:**
+**Форма вызова [`geod_gensetdistance`](../geo.lm2#L2231):**
 
 ```lm2
-geo\geodesic\geod_gensetdistance(l := input_l; flags := input_flags; s13_a13 := input_s13_a13)
+geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -333,9 +335,9 @@ geo\geodesic\geod_gensetdistance(l := input_l; flags := input_flags; s13_a13 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `struct geod_geodesic *` | [out] — pointer на инициализируемый object. |
+| `g` | `c.lmx_geospatial_geodesic_struct_geod_geodesic_cfaaff7933` | [out] — pointer на инициализируемый object. |
 | `a` | `double` | [in] экваториальный радиус (метры). |
 | `f` | `double` | [in] сплющивание. ******************************************************************** |
 
@@ -366,10 +368,10 @@ int main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-**Форма вызова:**
+**Форма вызова [`geod_init`](../geo.lm2#L2090):**
 
 ```lm2
-geo\geodesic\geod_init(g := input_g; a := input_a; f := input_f)
+geo\geodesic\geod_init(input_g input_a input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,16 +384,16 @@ geo\geodesic\geod_init(g := input_g; a := input_a; f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `lat2` | `double` | [in] Широта точки 2 (градусы). |
 | `lon2` | `double` | [in] Долгота точки 2 (градусы). |
-| `ps12` | `double *` | [out] pointer расстояния от точки 1 до точки 2 (в метрах). |
-| `pazi1` | `double *` | [out] pointer азимута на точку 1 (градусы). |
-| `pazi2` | `double *` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
+| `ps12` | `@double` | [out] pointer расстояния от точки 1 до точки 2 (в метрах). |
+| `pazi1` | `@double` | [out] pointer азимута на точку 1 (градусы). |
+| `pazi2` | `@double` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
 
 ```c
 void GEOD_DLL geod_inverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 )
@@ -440,10 +442,10 @@ g должен быть инициализирован вызовом geod_init(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-**Форма вызова:**
+**Форма вызова [`geod_inverse`](../geo.lm2#L1855):**
 
 ```lm2
-geo\geodesic\geod_inverse(g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; ps12 := input_ps12; pazi1 := input_pazi1; pazi2 := input_pazi2)
+geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +458,10 @@ geo\geodesic\geod_inverse(g := input_g; lat1 := input_lat1; lon1 := input_lon1; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [out] — pointer на инициализируемый object. |
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [out] — pointer на инициализируемый object. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `lat2` | `double` | [in] Широта точки 2 (градусы). |
@@ -474,10 +476,10 @@ void GEOD_DLL geod_inverseline ( struct geod_geodesicline * l , const struct geo
 
 **Native result:** `void GEOD_DLL`.
 
-**Форма вызова:**
+**Форма вызова [`geod_inverseline`](../geo.lm2#L2143):**
 
 ```lm2
-geo\geodesic\geod_inverseline(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; lat2 := input_lat2; lon2 := input_lon2; caps := input_caps)
+geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +492,10 @@ geo\geodesic\geod_inverseline(l := input_l; g := input_g; lat1 := input_lat1; lo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [out] — pointer на инициализируемый object. |
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [out] — pointer на инициализируемый object. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
@@ -526,10 +528,10 @@ g должен быть инициализирован вызовом geod_init(
 
 **Native result:** `void GEOD_DLL`.
 
-**Форма вызова:**
+**Форма вызова [`geod_lineinit`](../geo.lm2#L2166):**
 
 ```lm2
-geo\geodesic\geod_lineinit(l := input_l; g := input_g; lat1 := input_lat1; lon1 := input_lon1; azi1 := input_azi1; caps := input_caps)
+geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -542,10 +544,10 @@ geo\geodesic\geod_lineinit(l := input_l; g := input_g; lat1 := input_lat1; lon1 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `p` | `struct geod_polygon *` | [in,out] — pointer на object geod_polygon, задающий многоугольник. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `p` | `c.lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b` | [in,out] — pointer на object geod_polygon, задающий многоугольник. |
 | `azi` | `double` | [in] Азимут в текущей точке (градусы). |
 | `s` | `double` | [in] Расстояние от текущей точки до следующей точки (метры). |
 
@@ -560,10 +562,10 @@ g и `p` должны быть инициализированы вызовами
 
 **Native result:** `void GEOD_DLL`.
 
-**Форма вызова:**
+**Форма вызова [`geod_polygon_addedge`](../geo.lm2#L1872):**
 
 ```lm2
-geo\geodesic\geod_polygon_addedge(g := input_g; p := input_p; azi := input_azi; s := input_s)
+geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,10 +578,10 @@ geo\geodesic\geod_polygon_addedge(g := input_g; p := input_p; azi := input_azi; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `p` | `struct geod_polygon *` | [in,out] — pointer на object geod_polygon, задающий многоугольник. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `p` | `c.lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b` | [in,out] — pointer на object geod_polygon, задающий многоугольник. |
 | `lat` | `double` | [in] широта точки (градусы). |
 | `lon` | `double` | [in] долгота точки (градусы). |
 
@@ -613,10 +615,10 @@ g и `p` должны быть инициализированы вызовами
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-**Форма вызова:**
+**Форма вызова [`geod_polygon_addpoint`](../geo.lm2#L1888):**
 
 ```lm2
-geo\geodesic\geod_polygon_addpoint(g := input_g; p := input_p; lat := input_lat; lon := input_lon)
+geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -629,9 +631,9 @@ geo\geodesic\geod_polygon_addpoint(g := input_g; p := input_p; lat := input_lat;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct geod_polygon *` | [in,out] — pointer на очищаемый object. ******************************************************************** |
+| `p` | `c.lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b` | [in,out] — pointer на очищаемый object. ******************************************************************** |
 
 ```c
 void GEOD_DLL geod_polygon_clear ( struct geod_polygon * p )
@@ -641,10 +643,10 @@ void GEOD_DLL geod_polygon_clear ( struct geod_polygon * p )
 
 **Native result:** `void GEOD_DLL`.
 
-**Форма вызова:**
+**Форма вызова [`geod_polygon_clear`](../geo.lm2#L1744):**
 
 ```lm2
-geo\geodesic\geod_polygon_clear(p := input_p)
+geo\geodesic\geod_polygon_clear(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -657,14 +659,14 @@ geo\geodesic\geod_polygon_clear(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `p` | `const struct geod_polygon *` | [in] — pointer на object geod_polygon, задающий многоугольник. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `p` | `c.lmx_geospatial_geodesic_readonly_struct_geod_polygon_b96af0da73` | [in] — pointer на object geod_polygon, задающий многоугольник. |
 | `reverse` | `int` | [in], если ненулевое значение, то обход по часовой стрелке (а не против часовой стрелки) считается положительной областью. |
 | `sign` | `int` | [in], если не ноль, возвращает результат со знаком для площади, если многоугольник пересекается в направлении "wrong", вместо возврата площади для остальной части Земли. |
-| `pA` | `double *` | [out] pointer на площадь многоугольника (meters<sup>2</sup>); устанавливается только в том случае, если `polyline` не равен нулю при вызове geod_polygon_init(). |
-| `pP` | `double *` | [out] pointer на периметр многоугольника или длину ломаной линии (в метрах). |
+| `pA` | `@double` | [out] pointer на площадь многоугольника (meters<sup>2</sup>); устанавливается только в том случае, если `polyline` не равен нулю при вызове geod_polygon_init(). |
+| `pP` | `@double` | [out] pointer на периметр многоугольника или длину ломаной линии (в метрах). |
 
 ```c
 unsigned GEOD_DLL geod_polygon_compute ( const struct geod_geodesic * g , const struct geod_polygon * p , int reverse , int sign , double * pA , double * pP )
@@ -719,10 +721,10 @@ pA или `pP` на ноль, если вы не хотите, чтобы воз
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-**Форма вызова:**
+**Форма вызова [`geod_polygon_compute`](../geo.lm2#L1917):**
 
 ```lm2
-geo\geodesic\geod_polygon_compute(g := input_g; p := input_p; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -735,9 +737,9 @@ geo\geodesic\geod_polygon_compute(g := input_g; p := input_p; reverse := input_r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `struct geod_polygon *` | [out] — pointer на инициализируемый object. |
+| `p` | `c.lmx_geospatial_geodesic_struct_geod_polygon_9286c6343b` | [out] — pointer на инициализируемый object. |
 | `polylinep` | `int` | [in] ненулевое значение, если вместо многоугольника используется ломаная линия.  Если `polylinep` равен нулю, то последовательность vertex и ребер, добавленная с помощью geod_polygon_addpoint() и geod_polygon_addedge(), определяет многоугольник, а периметр и площадь возвращаются с помощью geod_polygon_compute().  Если \e полилиния не равна нулю, то vertex и ребра определяют ломаную линию, и geod_polygon_compute() возвращает только периметр.  Площадь и периметр суммируются с точностью, в два раза превышающей стандартную точность с плавающей запятой, чтобы предотвратить потерю точности при работе с многосторонними многоугольниками.  В любой момент вы можете запросить периметр и площадь на данный момент.  Пример использования этой function приведен в документации к geod_polygon_compute(). ******************************************************************** |
 
 ```c
@@ -768,10 +770,10 @@ void GEOD_DLL geod_polygon_init ( struct geod_polygon * p , int polylinep )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-**Форма вызова:**
+**Форма вызова [`geod_polygon_init`](../geo.lm2#L2251):**
 
 ```lm2
-geo\geodesic\geod_polygon_init(p := input_p; polylinep := input_polylinep)
+geo\geodesic\geod_polygon_init(input_p input_polylinep)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -784,16 +786,16 @@ geo\geodesic\geod_polygon_init(p := input_p; polylinep := input_polylinep)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `p` | `const struct geod_polygon *` | [in] — pointer на object geod_polygon, задающий многоугольник. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `p` | `c.lmx_geospatial_geodesic_readonly_struct_geod_polygon_b96af0da73` | [in] — pointer на object geod_polygon, задающий многоугольник. |
 | `azi` | `double` | [in] Азимут в текущей точке (градусы). |
 | `s` | `double` | [in] Расстояние от текущей точки до конечной контрольной точки (метры). |
 | `reverse` | `int` | [in], если ненулевое значение, то обход по часовой стрелке (а не против часовой стрелки) считается положительной областью. |
 | `sign` | `int` | [in], если не ноль, возвращает результат со знаком для площади, если многоугольник пересекается в направлении "wrong", вместо возврата площади для остальной части Земли. |
-| `pA` | `double *` | [out] pointer на площадь многоугольника (meters<sup>2</sup>); устанавливается только в том случае, если `polyline` не равен нулю при вызове geod_polygon_init(). |
-| `pP` | `double *` | [out] pointer на периметр многоугольника или длину ломаной линии (в метрах). |
+| `pA` | `@double` | [out] pointer на площадь многоугольника (meters<sup>2</sup>); устанавливается только в том случае, если `polyline` не равен нулю при вызове geod_polygon_init(). |
+| `pP` | `@double` | [out] pointer на периметр многоугольника или длину ломаной линии (в метрах). |
 
 ```c
 unsigned GEOD_DLL geod_polygon_testedge ( const struct geod_geodesic * g , const struct geod_polygon * p , double azi , double s , int reverse , int sign , double * pA , double * pP )
@@ -804,10 +806,10 @@ unsigned GEOD_DLL geod_polygon_testedge ( const struct geod_geodesic * g , const
 **Результат:** количество очков.
 ********************************************************************
 
-**Форма вызова:**
+**Форма вызова [`geod_polygon_testedge`](../geo.lm2#L1775):**
 
 ```lm2
-geo\geodesic\geod_polygon_testedge(g := input_g; p := input_p; azi := input_azi; s := input_s; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -820,16 +822,16 @@ geo\geodesic\geod_polygon_testedge(g := input_g; p := input_p; azi := input_azi;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `p` | `const struct geod_polygon *` | [in] — pointer на object geod_polygon, задающий многоугольник. |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `p` | `c.lmx_geospatial_geodesic_readonly_struct_geod_polygon_b96af0da73` | [in] — pointer на object geod_polygon, задающий многоугольник. |
 | `lat` | `double` | [in] широта контрольной точки (градусы). |
 | `lon` | `double` | [in] долгота контрольной точки (градусы). |
 | `reverse` | `int` | [in], если ненулевое значение, то обход по часовой стрелке (а не против часовой стрелки) считается положительной областью. |
 | `sign` | `int` | [in], если не ноль, возвращает результат со знаком для площади, если многоугольник пересекается в направлении "wrong", вместо возврата площади для остальной части Земли. |
-| `pA` | `double *` | [out] pointer на площадь многоугольника (meters<sup>2</sup>); устанавливается только в том случае, если `polyline` не равен нулю при вызове geod_polygon_init(). |
-| `pP` | `double *` | [out] pointer на периметр многоугольника или длину ломаной линии (в метрах). |
+| `pA` | `@double` | [out] pointer на площадь многоугольника (meters<sup>2</sup>); устанавливается только в том случае, если `polyline` не равен нулю при вызове geod_polygon_init(). |
+| `pP` | `@double` | [out] pointer на периметр многоугольника или длину ломаной линии (в метрах). |
 
 ```c
 unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , const struct geod_polygon * p , double lat , double lon , int reverse , int sign , double * pA , double * pP )
@@ -842,10 +844,10 @@ unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , cons
 
 **Результат:** количество очков.
 
-**Форма вызова:**
+**Форма вызова [`geod_polygon_testpoint`](../geo.lm2#L1806):**
 
 ```lm2
-geo\geodesic\geod_polygon_testpoint(g := input_g; p := input_p; lat := input_lat; lon := input_lon; reverse := input_reverse; sign := input_sign; pA := input_pA; pP := input_pP)
+geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,14 +860,14 @@ geo\geodesic\geod_polygon_testpoint(g := input_g; p := input_p; lat := input_lat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const struct geod_geodesic *` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `lats` | `double [ ]` | [in] array широт vertex многоугольника (градусы). |
-| `lons` | `double [ ]` | [in] array долгот vertex многоугольника (градусы). |
+| `g` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `lats` | `c.lmx_geospatial_geodesic_double_0aed141824` | [in] array широт vertex многоугольника (градусы). |
+| `lons` | `c.lmx_geospatial_geodesic_double_0aed141824` | [in] array долгот vertex многоугольника (градусы). |
 | `n` | `int` | [in] количество vertex. |
-| `pA` | `double *` | [out] pointer площади многоугольника (метры<sup>2</sup>). |
-| `pP` | `double *` | [out] pointer периметра многоугольника (метры). |
+| `pA` | `@double` | [out] pointer площади многоугольника (метры<sup>2</sup>). |
+| `pP` | `@double` | [out] pointer периметра многоугольника (метры). |
 
 ```c
 void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ ] , double lons [ ] , int n , double * pA , double * pP )
@@ -899,10 +901,10 @@ void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ 
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`geod_polygonarea`](../geo.lm2#L2012):**
 
 ```lm2
-geo\geodesic\geod_polygonarea(g := input_g; lats := input_lats; lons := input_lons; n := input_n; pA := input_pA; pP := input_pP)
+geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -915,13 +917,13 @@ geo\geodesic\geod_polygonarea(g := input_g; lats := input_lats; lons := input_lo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `const struct geod_geodesicline *` | [in] — pointer на object geod_geodesicline, задающий геодезическую линию. |
+| `l` | `c.lmx_geospatial_geodesic_readonly_struct_geod_geodesicline_1d84efc477` | [in] — pointer на object geod_geodesicline, задающий геодезическую линию. |
 | `s12` | `double` | [in] расстояние от точки 1 до точки 2 (метры); оно может быть отрицательным. |
-| `plat2` | `double *` | [out] pointer широты точки 2 (градусы). |
-| `plon2` | `double *` | [out] pointer долготы точки 2 (градусы); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_LONGITUDE. |
-| `pazi2` | `double *` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
+| `plat2` | `@double` | [out] pointer широты точки 2 (градусы). |
+| `plon2` | `@double` | [out] pointer долготы точки 2 (градусы); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_LONGITUDE. |
+| `pazi2` | `@double` | [out] pointer на (прямой) азимут в точке 2 (градусы). |
 
 ```c
 void GEOD_DLL geod_position ( const struct geod_geodesicline * l , double s12 , double * plat2 , double * plon2 , double * pazi2 )
@@ -971,10 +973,10 @@ l должен быть инициализирован вызовом, напр�
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`geod_position`](../geo.lm2#L2075):**
 
 ```lm2
-geo\geodesic\geod_position(l := input_l; s12 := input_s12; plat2 := input_plat2; plon2 := input_plon2; pazi2 := input_pazi2)
+geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,9 +989,9 @@ geo\geodesic\geod_position(l := input_l; s12 := input_s12; plat2 := input_plat2;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `struct geod_geodesicline *` | [in,out] — pointer на object geod_geodesicline. |
+| `l` | `c.lmx_geospatial_geodesic_struct_geod_geodesicline_aa4750bdb0` | [in,out] — pointer на object geod_geodesicline. |
 | `s13` | `double` | [in] расстояние от точки 1 до точки 3 (метры); оно может быть отрицательным.  Это полезно только в том случае, если object geod_geodesicline был создан с помощью `caps` \|= ::GEOD_DISTANCE_IN. ********************************************************************. |
 
 ```c
@@ -1000,10 +1002,10 @@ void GEOD_DLL geod_setdistance ( struct geod_geodesicline * l , double s13 )
 
 **Native result:** `void GEOD_DLL`.
 
-**Форма вызова:**
+**Форма вызова [`geod_setdistance`](../geo.lm2#L2212):**
 
 ```lm2
-geo\geodesic\geod_setdistance(l := input_l; s13 := input_s13)
+geo\geodesic\geod_setdistance(input_l input_s13)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

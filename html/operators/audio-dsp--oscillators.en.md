@@ -30,10 +30,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L25981)
 
-  **Call shape:**
+  **Call shape [`awgn`](../../docs/core_catalog/bindings/audio.lm2#L25981):**
 
   ```lm2
-  audio\dsp\liquid_dsp\awgn(_x := input__x; _nstd := input__nstd)
+  audio\dsp\liquid_dsp\awgn(input__x input__nstd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,10 +44,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L24229)
 
-  **Call shape:**
+  **Call shape [`cawgn`](../../docs/core_catalog/bindings/audio.lm2#L24229):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cawgn(_x := input__x; _nstd := input__nstd)
+  audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -58,10 +58,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L29725)
 
-  **Call shape:**
+  **Call shape [`crandnf`](../../docs/core_catalog/bindings/audio.lm2#L29725):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crandnf(_y := input__y)
+  audio\dsp\liquid_dsp\crandnf(input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,10 +74,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Exponential f(x) = lambda exp{ -lambda x } where lambda = spread parameter, lambda > 0 x >= 0
 
-  **Call shape:**
+  **Call shape [`randexpf`](../../docs/core_catalog/bindings/audio.lm2#L11566):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf(_lambda := input__lambda)
+  audio\dsp\liquid_dsp\randexpf(input__lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,10 +90,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Exponential random number cumulative distribution function
 
-  **Call shape:**
+  **Call shape [`randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11873):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf_cdf(_x := input__x; _lambda := input__lambda)
+  audio\dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Exponential random number probability distribution function
 
-  **Call shape:**
+  **Call shape [`randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf_pdf(_x := input__x; _lambda := input__lambda)
+  audio\dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,7 +122,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   MODULE : random (number generators)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `randf`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:10476](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10476) · [liquid.h:10482](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10482)
 
@@ -132,10 +132,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   uniform random number cumulative distribution function
 
-  **Call shape:**
+  **Call shape [`randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randf_cdf(_x := input__x)
+  audio\dsp\liquid_dsp\randf_cdf(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +148,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   uniform random number probability distribution function
 
-  **Call shape:**
+  **Call shape [`randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11738):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randf_pdf(_x := input__x)
+  audio\dsp\liquid_dsp\randf_pdf(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -164,10 +164,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Gamma x^(a-1) exp(-x/b) f(x) = ------------------- Gamma(a) b^a where a = alpha : shape parameter, a > 0 b = beta : scale parameter, b > 0 Gamma(z) = regular gamma function x >= 0
 
-  **Call shape:**
+  **Call shape [`randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L11466):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf(_alpha := input__alpha; _beta := input__beta)
+  audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -180,10 +180,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Gamma distribution cumulative distribution function F(x) = gamma(a,x/b) / Gamma(a) where a = alpha, alpha > 0 b = beta, beta > 0 gamma(a,z) = lower incomplete gamma function Gamma(z) = regular gamma function
 
-  **Call shape:**
+  **Call shape [`randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf_cdf(_x := input__x; _alpha := input__alpha; _beta := input__beta)
+  audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,10 +196,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Gamma distribution cumulative distribution function x^(a-1) exp{-x/b) f(x) = ------------------- Gamma(a) b^a where a = alpha, a > 0 b = beta, b > 0 Gamma(z) = regular gamma function x >= 0
 
-  **Call shape:**
+  **Call shape [`randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11839):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf_pdf(_x := input__x; _alpha := input__alpha; _beta := input__beta)
+  audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -212,10 +212,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} where m : shape parameter, m >= 0.5 omega : spread parameter, omega > 0 Gamma(z): regular complete gamma function x >= 0
 
-  **Call shape:**
+  **Call shape [`randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L11579):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf(_m := input__m; _omega := input__omega)
+  audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -228,10 +228,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Nakagami-m distribution cumulative distribution function F(x) = gamma(m, x^2 m / omega) / Gamma(m) where gamma(z,a) = lower incomplete gamma function Gamma(z) = regular gamma function
 
-  **Call shape:**
+  **Call shape [`randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11895):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf_cdf(_x := input__x; _m := input__m; _omega := input__omega)
+  audio\dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,10 +244,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Nakagami-m distribution probability distribution function Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} where m : shape parameter, m >= 0.5 omega : spread parameter, omega > 0 Gamma(z): regular complete gamma function x >= 0
 
-  **Call shape:**
+  **Call shape [`randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf_pdf(_x := input__x; _m := input__m; _omega := input__omega)
+  audio\dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -260,7 +260,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Gauss random number generator, N(0,1) f(x) = 1/sqrt(2*pi*sigma^2) * exp{-(x-eta)^2/(2*sigma^2)}
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `randnf`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:10491](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10491) · [liquid.h:10498](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10498)
 
@@ -270,10 +270,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Gauss random number cumulative distribution function
 
-  **Call shape:**
+  **Call shape [`randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11853):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnf_cdf(_x := input__x; _eta := input__eta; _sig := input__sig)
+  audio\dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -286,10 +286,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Gauss random number probability distribution function
 
-  **Call shape:**
+  **Call shape [`randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11861):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnf_pdf(_x := input__x; _eta := input__eta; _sig := input__sig)
+  audio\dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +302,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rice-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) where s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) and K = shape parameter omega = spread parameter I0 = modified Bessel function of the first kind x >= 0
 
-  **Call shape:**
+  **Call shape [`randricekf`](../../docs/core_catalog/bindings/audio.lm2#L11434):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf(_K := input__K; _omega := input__omega)
+  audio\dsp\liquid_dsp\randricekf(input__K input__omega)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rice-K random number cumulative distribution function
 
-  **Call shape:**
+  **Call shape [`randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11758):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf_cdf(_x := input__x; _K := input__K; _omega := input__omega)
+  audio\dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,10 +334,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rice-K random number probability distribution function f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) where s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) and K = shape parameter omega = spread parameter I0 = modified Bessel function of the first kind x >= 0
 
-  **Call shape:**
+  **Call shape [`randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf_pdf(_x := input__x; _K := input__K; _omega := input__omega)
+  audio\dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,10 +350,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Uniform random number generator with arbitrary bounds, [a,b)
 
-  **Call shape:**
+  **Call shape [`randuf`](../../docs/core_catalog/bindings/audio.lm2#L11446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf(_a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\randuf(input__a input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +366,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   uniform random number cumulative distribution function
 
-  **Call shape:**
+  **Call shape [`randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf_cdf(_x := input__x; _a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,10 +382,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   uniform random number probability distribution function
 
-  **Call shape:**
+  **Call shape [`randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11790):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf_pdf(_x := input__x; _a := input__a; _b := input__b)
+  audio\dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -398,10 +398,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Weibull f(x) = (a/b) (x/b)^(a-1) exp{ -(x/b)^a } where a = alpha : shape parameter b = beta : scaling parameter g = gamma : location (threshold) parameter
 
-  **Call shape:**
+  **Call shape [`randweibf`](../../docs/core_catalog/bindings/audio.lm2#L11481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf(_alpha := input__alpha; _beta := input__beta; _gamma := input__gamma)
+  audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +414,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Weibull random number cumulative distribution function
 
-  **Call shape:**
+  **Call shape [`randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L11806):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf_cdf(_x := input__x; _a := input__a; _b := input__b; _g := input__g)
+  audio\dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,10 +430,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Weibull random number probability distribution function
 
-  **Call shape:**
+  **Call shape [`randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L11815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf_pdf(_x := input__x; _a := input__a; _b := input__b; _g := input__g)
+  audio\dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,10 +454,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Include additive white Gaussian noise impairment
 
-  **Call shape:**
+  **Call shape [`channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L13005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q := input__q; _noise_floor := input__noise_floor; _snr := input__snr)
+  audio\dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +480,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,10 +496,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Create digital synthesizer object
 
-  **Call shape:**
+  **Call shape [`dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27703):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_create(_num_stages := input__num_stages; _fc := input__fc; _bw := input__bw; _as := input__as)
+  audio\dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,10 +512,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Destroy digital synthesizer object
 
-  **Call shape:**
+  **Call shape [`dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4963):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,10 +528,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get number of half-band states in DDS object
 
-  **Call shape:**
+  **Call shape [`dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L4991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,10 +544,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get output scaling for synthesizer
 
-  **Call shape:**
+  **Call shape [`dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -560,10 +560,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Print synthesizer object internals
 
-  **Call shape:**
+  **Call shape [`dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4969):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,10 +576,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Reset synthesizer object internals
 
-  **Call shape:**
+  **Call shape [`dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -592,10 +592,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set output scaling for synthesizer
 
-  **Call shape:**
+  **Call shape [`dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13283):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,10 +613,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Generate random symbol for modulation
 
-  **Call shape:**
+  **Call shape [`modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8067):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_gen_rand_sym(_q := input__q)
+  audio\dsp\liquid_dsp\modem_gen_rand_sym(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,10 +629,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Generate random symbol for modulation
 
-  **Call shape:**
+  **Call shape [`modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L8143):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_gen_rand_sym(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -657,10 +657,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Add chirp to signal generator, returning id of signal _single : run single chirp? or repeatedly
 
-  **Call shape:**
+  **Call shape [`msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L18903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_chirp(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _duration := input__duration; _negate := input__negate; _repeat := input__repeat)
+  audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,10 +673,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Add frequency-shift keying modem signal source, returning id of signal
 
-  **Call shape:**
+  **Call shape [`msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L18989):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_fsk(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _m := input__m; _k := input__k)
+  audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -689,10 +689,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Add GMSK modem signal source, returning id of signal
 
-  **Call shape:**
+  **Call shape [`msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18968):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_gmsk(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _m := input__m; _bt := input__bt)
+  audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -705,10 +705,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Add modem signal source, returning id of signal
 
-  **Call shape:**
+  **Call shape [`msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L18926):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_modem(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _ms := input__ms; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -721,10 +721,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Add noise source to signal generator, returning id of signal _nstd : ...
 
-  **Call shape:**
+  **Call shape [`msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L18871):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_noise(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain)
+  audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,10 +737,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Add tone to signal generator, returning id of signal
 
-  **Call shape:**
+  **Call shape [`msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L18880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_tone(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain)
+  audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -753,10 +753,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Add user-defined signal generator
 
-  **Call shape:**
+  **Call shape [`msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L18947):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_user(_q := input__q; _fc := input__fc; _bw := input__bw; _gain := input__gain; _userdata := input__userdata; _callback := input__callback)
+  audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -769,10 +769,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Copy object recursively, including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,10 +785,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Create msource object by specifying channelizer parameters
 
-  **Call shape:**
+  **Call shape [`msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L28606):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_create(_M := input__M; _m := input__m; _as := input__as)
+  audio\dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -801,7 +801,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Create default msource object with default parameters: M = 1200, m = 4, as = 60
 
-  **Call shape:**
+  **Call shape [`msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29578):**
 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_create_default()
@@ -817,10 +817,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Destroy msource object
 
-  **Call shape:**
+  **Call shape [`msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,10 +833,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Disable signal source with a particular id
 
-  **Call shape:**
+  **Call shape [`msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L19002):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_disable(_q := input__q; _id := input__id)
+  audio\dsp\liquid_dsp\msourcecf_disable(input__q input__id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -849,10 +849,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Enable signal source with a particular id
 
-  **Call shape:**
+  **Call shape [`msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L19009):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_enable(_q := input__q; _id := input__id)
+  audio\dsp\liquid_dsp\msourcecf_enable(input__q input__id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,10 +865,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get carrier offset to signal _fc : normalized carrier frequency offset
 
-  **Call shape:**
+  **Call shape [`msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19075):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_frequency(_q := input__q; _id := input__id; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,10 +881,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get gain in decibels on signal
 
-  **Call shape:**
+  **Call shape [`msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L19089):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_gain(_q := input__q; _id := input__id; _gain := input__gain)
+  audio\dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -897,10 +897,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get number of samples generated by the object so far _return : number of time-domain samples generated
 
-  **Call shape:**
+  **Call shape [`msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L8300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +913,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get number of samples generated by specific source so far
 
-  **Call shape:**
+  **Call shape [`msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L19031):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(_q := input__q; _id := input__id; _num_samples := input__num_samples)
+  audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -929,10 +929,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Print msource object
 
-  **Call shape:**
+  **Call shape [`msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L8316):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_print(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,10 +945,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Remove signal with a particular id, returning 0 upon success
 
-  **Call shape:**
+  **Call shape [`msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L19016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_remove(_q := input__q; _id := input__id)
+  audio\dsp\liquid_dsp\msourcecf_remove(input__q input__id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -961,10 +961,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Reset msource object
 
-  **Call shape:**
+  **Call shape [`msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\msourcecf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -977,10 +977,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set carrier offset to signal _fc : normalized carrier frequency offset, -0.5 <= _fc <= 0.5
 
-  **Call shape:**
+  **Call shape [`msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19046):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_set_frequency(_q := input__q; _id := input__id; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -993,10 +993,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set gain in decibels on signal
 
-  **Call shape:**
+  **Call shape [`msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L19060):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_set_gain(_q := input__q; _id := input__id; _gain := input__gain)
+  audio\dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1009,10 +1009,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Write block of samples to output buffer
 
-  **Call shape:**
+  **Call shape [`msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L19104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_write_samples(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,10 +1037,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Adjust frequency of nco object by a step size in radians per sample
 
-  **Call shape:**
+  **Call shape [`nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19346):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(_q := input__q; _step := input__step)
+  audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1053,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Adjust phase of nco object by a step of \(\Delta \phi\) radians
 
-  **Call shape:**
+  **Call shape [`nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L19302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_adjust_phase(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,10 +1069,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Compute complex exponential output given internal phase
 
-  **Call shape:**
+  **Call shape [`nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L19373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_cexpf(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1085,10 +1085,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8675):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1101,10 +1101,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Compute cosine output given internal phase
 
-  **Call shape:**
+  **Call shape [`nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L8685):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_cos(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_cos(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,10 +1117,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Create nco object with either fixed-point or floating-point phase
 
-  **Call shape:**
+  **Call shape [`nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L7861):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_create(_type := input__type)
+  audio\dsp\liquid_dsp\nco_crcf_create(input__type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,10 +1133,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Destroy nco object, freeing all internally allocated memory
 
-  **Call shape:**
+  **Call shape [`nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1149,10 +1149,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get frequency of nco object in radians per sample
 
-  **Call shape:**
+  **Call shape [`nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L8691):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_frequency(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,10 +1165,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get phase of nco object in radians
 
-  **Call shape:**
+  **Call shape [`nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L8697):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_phase(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_get_phase(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,10 +1181,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get frequency of nco object as fraction of sample rate (n/m)
 
-  **Call shape:**
+  **Call shape [`nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19430):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(_q := input__q; _n := input__n; _m := input__m)
+  audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,10 +1197,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rotate input vector down by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
 
-  **Call shape:**
+  **Call shape [`nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L19391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_block_down(_q := input__q; _x := input__x; _y := input__y; _n := input__n)
+  audio\dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,10 +1213,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rotate input vector up by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
 
-  **Call shape:**
+  **Call shape [`nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L19401):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_block_up(_q := input__q; _x := input__x; _y := input__y; _n := input__n)
+  audio\dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,10 +1229,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rotate input sample down by nco angle. Note that this does not adjust the internal phase or frequency.
 
-  **Call shape:**
+  **Call shape [`nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L19269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_down(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1245,10 +1245,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rotate input sample up by nco angle. Note that this does not adjust the internal phase or frequency.
 
-  **Call shape:**
+  **Call shape [`nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L19277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_up(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1261,10 +1261,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set bandwidth of internal phase-locked loop
 
-  **Call shape:**
+  **Call shape [`nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L19290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q := input__q; _bw := input__bw)
+  audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1277,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Step internal phase-locked loop given input phase error, adjusting internal phase and frequency proportional to coefficients defined by internal PLL bandwidth
 
-  **Call shape:**
+  **Call shape [`nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L19310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_pll_step(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1293,10 +1293,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Print nco object internals to stdout
 
-  **Call shape:**
+  **Call shape [`nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8719):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1309,10 +1309,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set phase/frequency to zero and reset the phase-locked loop filter state
 
-  **Call shape:**
+  **Call shape [`nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8725):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1325,10 +1325,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set frequency of nco object in radians per sample
 
-  **Call shape:**
+  **Call shape [`nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_frequency(_q := input__q; _dtheta := input__dtheta)
+  audio\dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1341,10 +1341,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set phase of nco object in radians
 
-  **Call shape:**
+  **Call shape [`nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L19334):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_phase(_q := input__q; _phi := input__phi)
+  audio\dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1357,10 +1357,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set frequency of nco object as fraction of sample rate (n/m)
 
-  **Call shape:**
+  **Call shape [`nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L19360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(_q := input__q; _n := input__n; _m := input__m)
+  audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1373,10 +1373,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Compute sine output given internal phase
 
-  **Call shape:**
+  **Call shape [`nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L8703):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_sin(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_sin(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1389,10 +1389,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Compute sine and cosine outputs given internal phase
 
-  **Call shape:**
+  **Call shape [`nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L19416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_sincos(_q := input__q; _s := input__s; _c := input__c)
+  audio\dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,10 +1405,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Increment phase by internal phase step (frequency)
 
-  **Call shape:**
+  **Call shape [`nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L8731):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_step(_q := input__q)
+  audio\dsp\liquid_dsp\nco_crcf_step(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1429,7 +1429,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Find the complex roots of the polynomial using the Durand-Kerner method
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `poly_findroots_durandkerner`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
 
@@ -1439,7 +1439,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Find the complex roots of the polynomial using the Durand-Kerner method
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `polyc_findroots_durandkerner`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
 
@@ -1449,7 +1449,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Find the complex roots of the polynomial using the Durand-Kerner method
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `polycf_findroots_durandkerner`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
 
@@ -1459,7 +1459,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Find the complex roots of the polynomial using the Durand-Kerner method
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `polyf_findroots_durandkerner`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
 
@@ -1481,10 +1481,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Copy object recursively including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10711):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1497,7 +1497,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Create symstream object with default parameters. This is equivalent to invoking the create_linear() method with _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3, and with _ms=LIQUID_MODEM_QPSK
 
-  **Call shape:**
+  **Call shape [`symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29588):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_create()
@@ -1513,10 +1513,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Create symstream object with linear modulation
 
-  **Call shape:**
+  **Call shape [`symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L23249):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_create_linear(_ftype := input__ftype; _k := input__k; _m := input__m; _beta := input__beta; _ms := input__ms)
+  audio\dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1529,10 +1529,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Destroy symstream object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10753):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1545,10 +1545,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal filter excess bandwidth factor
 
-  **Call shape:**
+  **Call shape [`symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10731):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_beta(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1561,10 +1561,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get delay in samples
 
-  **Call shape:**
+  **Call shape [`symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1577,10 +1577,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal filter type
 
-  **Call shape:**
+  **Call shape [`symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_ftype(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1593,10 +1593,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal linear gain (before interpolation)
 
-  **Call shape:**
+  **Call shape [`symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_gain(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_gain(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1609,10 +1609,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal samples per symbol
 
-  **Call shape:**
+  **Call shape [`symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L10743):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_k(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_k(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,10 +1625,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal filter semi-length
 
-  **Call shape:**
+  **Call shape [`symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_m(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,10 +1641,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get number of samples generated by the object so far _return : number of time-domain samples generated
 
-  **Call shape:**
+  **Call shape [`symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1657,10 +1657,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal linear modulation scheme
 
-  **Call shape:**
+  **Call shape [`symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10765):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_scheme(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1673,10 +1673,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Print symstream object's parameters
 
-  **Call shape:**
+  **Call shape [`symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1689,10 +1689,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Reset symstream internal state
 
-  **Call shape:**
+  **Call shape [`symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10777):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1705,10 +1705,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set internal linear gain (before interpolation)
 
-  **Call shape:**
+  **Call shape [`symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L21970):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_set_gain(_q := input__q; _gain := input__gain)
+  audio\dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1721,10 +1721,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
 
-  **Call shape:**
+  **Call shape [`symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L21983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_set_scheme(_q := input__q; _ms := input__ms)
+  audio\dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1737,10 +1737,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Write block of samples to output buffer
 
-  **Call shape:**
+  **Call shape [`symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L21998):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_write_samples(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1753,10 +1753,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Copy object recursively including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10804):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1769,7 +1769,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Create symstream object with default parameters. This is equivalent to invoking the create_linear() method with _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3, and with _ms=LIQUID_MODEM_QPSK
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29598):**
 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_create()
@@ -1785,10 +1785,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Create symstream object with linear modulation
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L22901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_create_linear(_ftype := input__ftype; _bw := input__bw; _m := input__m; _beta := input__beta; _ms := input__ms)
+  audio\dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1801,10 +1801,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Destroy symstream object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1817,10 +1817,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal filter excess bandwidth factor
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L10814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,10 +1833,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal signal bandwidth (symbol rate)
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L10820):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_bw(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1849,10 +1849,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get delay in samples
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10826):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1865,10 +1865,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal filter type
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L10848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_ftype(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1881,10 +1881,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal linear gain (before interpolation)
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L10832):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_gain(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1897,10 +1897,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal filter semi-length
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L10876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_m(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1913,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Get internal linear modulation scheme
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L10854):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_scheme(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1929,10 +1929,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Print symstream object's parameters
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10860):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1945,10 +1945,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Reset symstream internal state
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10866):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\symstreamrcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1961,10 +1961,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set internal linear gain (before interpolation)
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L22011):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_set_gain(_q := input__q; _gain := input__gain)
+  audio\dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1977,10 +1977,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L22024):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_set_scheme(_q := input__q; _ms := input__ms)
+  audio\dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1993,10 +1993,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Write block of samples to output buffer
 
-  **Call shape:**
+  **Call shape [`symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L22039):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_write_samples(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,10 +2019,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22314)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22314):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(_q := input__q; _df := input__df)
+  audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2033,10 +2033,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22324)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L22324):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_adjust_phase(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2047,10 +2047,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18311)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_create(_table := input__table; _length := input__length)
+  audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2061,10 +2061,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L22380)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L22380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_despread(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2075,10 +2075,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L22367)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L22367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_despread_triple(_q := input__q; _x := input__x; _early := input__early; _punctual := input__punctual; _late := input__late)
+  audio\dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2089,10 +2089,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11161)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2103,10 +2103,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L11119)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L11119):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_current(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_current(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2119,10 +2119,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   get/set/adjust internal frequency/phase
 
-  **Call shape:**
+  **Call shape [`synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L11139):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_frequency(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2133,10 +2133,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L11124)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L11124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_half_next(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2147,10 +2147,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L11129)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L11129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_half_previous(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2161,10 +2161,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L11153)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L11153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_length(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2175,10 +2175,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L11144)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L11144):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_phase(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_get_phase(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2191,10 +2191,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rotate input vector down by SYNTH angle (stepping)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L22396):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_block_down(_q := input__q; _x := input__x; _y := input__y; _n := input__n)
+  audio\dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2207,10 +2207,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rotate input vector up by SYNTH angle (stepping)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L22405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_block_up(_q := input__q; _x := input__x; _y := input__y; _n := input__n)
+  audio\dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2223,10 +2223,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rotate input sample down by SYNTH angle (no stepping)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L22277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_down(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2239,10 +2239,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   Rotate input sample up by SYNTH angle (no stepping)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L22285):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_up(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2255,10 +2255,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   pll : phase-locked loop
 
-  **Call shape:**
+  **Call shape [`synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L22304):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(_q := input__q; _bandwidth := input__bandwidth)
+  audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2269,10 +2269,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L22330)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L22330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_pll_step(_q := input__q; _dphi := input__dphi)
+  audio\dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2283,10 +2283,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11166)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11166):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2297,10 +2297,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22340)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L22340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_set_frequency(_q := input__q; _f := input__f)
+  audio\dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2311,10 +2311,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L22350)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L22350):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_set_phase(_q := input__q; _phi := input__phi)
+  audio\dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2325,10 +2325,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L22292)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L22292):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_spread(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2339,10 +2339,10 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 - [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L11171)
 
-  **Call shape:**
+  **Call shape [`synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L11171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_step(_q := input__q)
+  audio\dsp\liquid_dsp\synth_crcf_step(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

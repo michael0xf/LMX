@@ -96,14 +96,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Adapters:\n    return: int\n    memory:\n        return: 10\n    alternate:\n        return: 12\n\nCore:\n    int: quantity\n    @: price\n    return: int\n    quote:\n        return: quantity * price()\n    demo:\n        return: quote(2; @Adapters\\memory) + quote(2; @Adapters\\alternate)\n",
+          "code": "Adapters:\n    return: int\n    memory:\n        return: 10\n    alternate:\n        return: 12\n\nCore:\n    int: quantity\n    @: price\n    return: int\n    quote:\n        return: quantity * price()\n    demo:\n        return: quote(2, @Adapters\\memory) + quote(2, @Adapters\\alternate)\n",
           "notes_ru": "Вызов Core\\demo(). price — явно supplied callable; ни глобального service locator, ни поиска реализации по имени нет.",
           "notes_en": "Call Core\\demo(). price is an explicitly supplied callable, not a global service locator or hidden name search.",
           "metrics": {
             "characters": 183,
             "nonblank_lines": 14,
             "utf8_bytes": 276,
-            "sha256": "6d5ac400aa6848154f2ab2e12dddb7ffb1a59ae248fb290538c290c20ab2f166"
+            "sha256": "51067d6a38f4587aa1a69b62a6c448a8f751c656e95113d4823257179c5e57ea"
           }
         },
         {
@@ -162,14 +162,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income; expense))\n    demo:\n        return: execute(100; 60; @Presenter\\render)\n",
+          "code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income expense))\n    demo:\n        return: execute(100, 60, @Presenter\\render)\n",
           "notes_ru": "Вызов UseCase\\demo(). output(decision:int)→int — внешний порт отображения; бизнес-правило не читает HTTP-профиль или GUI. Сокращение 23-Nov: income/expense use ordinary autofill; the predicate still sees both actual values.",
           "notes_en": "Call UseCase\\demo(). output(decision:int)→int is an outer presentation port; the business rule does not read an HTTP profile or GUI.",
           "metrics": {
-            "characters": 301,
+            "characters": 300,
             "nonblank_lines": 22,
-            "utf8_bytes": 455,
-            "sha256": "995d8091e2064bd6aa9e5315bb3e11f362f04be30bf181f95e49f8e9c08e4942"
+            "utf8_bytes": 454,
+            "sha256": "6435edc2f2fc0cf9db1d1f756954f6a2a5986ade600959184dff6894156dd9c1"
           }
         },
         {
@@ -228,14 +228,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(@Order; @Repository\\save)\n",
+          "code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(@Order, @Repository\\save)\n",
           "notes_ru": "Вызов Application\\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.",
           "notes_en": "Call Application\\demo(). Order has no repository dependency; the test adapter save(order:@) retains a reference.",
           "metrics": {
             "characters": 236,
             "nonblank_lines": 20,
             "utf8_bytes": 367,
-            "sha256": "70e493af175b46a4adf70c40d6c5d8d5efa84d2918494862d0e318caa64ff7c1"
+            "sha256": "719527ce2487cea1df069a927d7942183f172d8f84b3c18c5dbf512b608a945d"
           }
         },
         {
@@ -284,8 +284,8 @@
       "scenario_en": "Checkout asks Catalog for three units through an endpoint and route; the fixture returns 30.",
       "expected_ru": "Один запрос к https://catalog.example/quote, quantity=3; успешный semantic reply содержит 30.",
       "expected_en": "One request to https://catalog.example/quote with quantity=3; the successful semantic reply contains 30.",
-      "lmx_notes_ru": "Checkout\\buy(quantity := 3; exchange := suppliedAdapter). Порт exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int формирует полный LMX-документ application/lmx, выполняет HTTP exchange, затем возвращает успешный semantic reply; failure передаёт обычным согласованным выходом. Catalog\\quote выполняется в Message владельца Catalog.",
-      "lmx_notes_en": "Call Checkout\\buy(quantity := 3; exchange := suppliedAdapter). exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int forms a complete application/lmx document, performs HTTP exchange, and returns a successful semantic reply; failures follow the agreed ordinary exit. Catalog\\quote executes in Catalog’s owning Message.",
+      "lmx_notes_ru": "Checkout\\buy(quantity := 3, exchange := suppliedAdapter). Порт exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int формирует полный LMX-документ application/lmx, выполняет HTTP exchange, затем возвращает успешный semantic reply; failure передаёт обычным согласованным выходом. Catalog\\quote выполняется в Message владельца Catalog.",
+      "lmx_notes_en": "Call Checkout\\buy(quantity := 3, exchange := suppliedAdapter). exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int forms a complete application/lmx document, performs HTTP exchange, and returns a successful semantic reply; failures follow the agreed ordinary exit. Catalog\\quote executes in Catalog’s owning Message.",
       "comparison_ru": "LMX уже имеет HTTP transport profile. Java/Go Exchange — тот же явно исключённый адаптер. Общий внешний fixture передаёт quantity=3, проверяет endpoint/route и вызывает catalog; это проверка бизнес-границы, не доказательство сетевого развёртывания.",
       "comparison_en": "LMX already has an HTTP transport profile. Java/Go Exchange is the same excluded adapter. A common external fixture supplies quantity=3, checks endpoint/route, and invokes catalog; this checks the business boundary, not network deployment.",
       "limits_ru": "Нужны два отдельно запускаемых сервиса, HTTP provider, codec/admission и response mapping. Эта таблица считает только ядро; физическая независимость, отказоустойчивость и версии wire-контракта не реализованы листингом.",
@@ -294,14 +294,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Catalog:\n    int: quantity\n    return: int\n    quote:\n        return: quantity * 10\n\nCheckout:\n    int: quantity\n    @: exchange\n    return: int\n    buy:\n        return: exchange(endpoint := \"https://catalog.example\"; route := \"/quote\"; quantity := quantity)\n",
-          "notes_ru": "Checkout\\buy(quantity := 3; exchange := suppliedAdapter). Порт exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int формирует полный LMX-документ application/lmx, выполняет HTTP exchange, затем возвращает успешный semantic reply; failure передаёт обычным согласованным выходом. Catalog\\quote выполняется в Message владельца Catalog.",
-          "notes_en": "Call Checkout\\buy(quantity := 3; exchange := suppliedAdapter). exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int forms a complete application/lmx document, performs HTTP exchange, and returns a successful semantic reply; failures follow the agreed ordinary exit. Catalog\\quote executes in Catalog’s owning Message.",
+          "code": "Catalog:\n    int: quantity\n    return: int\n    quote:\n        return: quantity * 10\n\nCheckout:\n    int: quantity\n    @: exchange\n    return: int\n    buy:\n        return: exchange(endpoint := \"https://catalog.example\", route := \"/quote\", quantity := quantity)\n",
+          "notes_ru": "Checkout\\buy(quantity := 3, exchange := suppliedAdapter). Порт exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int формирует полный LMX-документ application/lmx, выполняет HTTP exchange, затем возвращает успешный semantic reply; failure передаёт обычным согласованным выходом. Catalog\\quote выполняется в Message владельца Catalog.",
+          "notes_en": "Call Checkout\\buy(quantity := 3, exchange := suppliedAdapter). exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int forms a complete application/lmx document, performs HTTP exchange, and returns a successful semantic reply; failures follow the agreed ordinary exit. Catalog\\quote executes in Catalog’s owning Message.",
           "metrics": {
             "characters": 186,
             "nonblank_lines": 11,
             "utf8_bytes": 259,
-            "sha256": "e8d2f467a070511c7df62002c3a4827ea0286d9fb957887bce848bbe781d3953"
+            "sha256": "39dceb31cd1c613bc5e417a707d4b63af02f578812ecbe4ffdb5367c23eca99b"
           }
         },
         {
@@ -360,14 +360,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Publisher:\n    @: audit\n    @: stock\n    @: sendEvent\n    int: quantity\n    publish:\n        sendEvent(destination := audit; quantity := quantity)\n        sendEvent(destination := stock; quantity := quantity)\n\nConsumer:\n    int: total 0\n    int: quantity\n    receiveEvent:\n        node\\total += quantity\n",
+          "code": "Publisher:\n    @: audit\n    @: stock\n    @: sendEvent\n    int: quantity\n    publish:\n        sendEvent(destination := audit, quantity := quantity)\n        sendEvent(destination := stock, quantity := quantity)\n\nConsumer:\n    int: total 0\n    int: quantity\n    receiveEvent:\n        node\\total += quantity\n",
           "notes_ru": "sendEvent(destination:Message-ref,quantity:int)→без результата — supplied адаптер существующего Message send/post; он создаёт отдельное письмо с сформированными аргументами и доставляет receiveEvent в последовательный turn адресата. Audit и Stock — два отдельно созданных исполняемых Message из Consumer.",
           "notes_en": "sendEvent(destination:Message-ref,quantity:int)→no result is a supplied adapter of existing Message send/post. It forms a separate letter and invokes receiveEvent on the recipient’s serial turn. Audit and Stock are separately created executing Messages based on Consumer.",
           "metrics": {
             "characters": 215,
             "nonblank_lines": 13,
             "utf8_bytes": 304,
-            "sha256": "8bb1e5e61b50af4a0be181bef04dfd01129e364f908e0e4c399ca59b5b39b81e"
+            "sha256": "cd34bda2a4c267e227cd06a67c9729f59364722c5bd143dcd808b95d55f58d2e"
           }
         },
         {
@@ -505,14 +505,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPipe:\n    @: value\n    @: stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages stages\n        FxSeqInfo\\get(heldStages)\n        @: current value\n        int: i 0\n        while: i < length(heldStages)\n            @: stage \\FxSeqRead\\read(heldStages; i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
+          "code": "FxPipe:\n    @: value\n    @: stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages stages\n        FxSeqInfo\\get(heldStages)\n        @: current value\n        int: i 0\n        while: i < length(heldStages)\n            @: stage \\FxSeqRead\\read(heldStages i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage, FxOne\\make(current))\n            i += 1\n        return: current\n",
           "notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxPipe definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 370,
+            "characters": 369,
             "nonblank_lines": 18,
-            "utf8_bytes": 570,
-            "sha256": "1a58d35379c001eb88de5088cdddb050fe441e827dce2fa4c79685d76d07ced1"
+            "utf8_bytes": 569,
+            "sha256": "bb2e8b08c9f1b699ffff0d95cbcb65b554760bf28063c87ad5eae2308e61ba42"
           }
         },
         {

@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_d0f76abc823ccaa5"></a>
 ## `lmx_cephes_acos`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_acos ( double x )
@@ -19,10 +21,10 @@ extern double lmx_cephes_acos ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_acos`](../math.lm2#L248):**
 
 ```lm2
-math\cephes\acos(x := input_x)
+math\cephes\acos(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ math\cephes\acos(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_acosh ( double x )
@@ -47,10 +49,10 @@ extern double lmx_cephes_acosh ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_acosh`](../math.lm2#L253):**
 
 ```lm2
-math\cephes\acosh(x := input_x)
+math\cephes\acosh(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,13 +67,13 @@ math\cephes\acosh(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `ai` | `double *` | Параметр исходного C-объявления. |
-| `aip` | `double *` | Параметр исходного C-объявления. |
-| `bi` | `double *` | Параметр исходного C-объявления. |
-| `bip` | `double *` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `ai` | `@double` | — |
+| `aip` | `@double` | — |
+| `bi` | `@double` | — |
+| `bip` | `@double` | — |
 
 ```c
 extern int lmx_cephes_airy ( double x , double * ai , double * aip , double * bi , double * bip )
@@ -79,10 +81,10 @@ extern int lmx_cephes_airy ( double x , double * ai , double * aip , double * bi
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_airy`](../math.lm2#L683):**
 
 ```lm2
-math\cephes\airy(x := input_x; ai := input_ai; aip := input_aip; bi := input_bi; bip := input_bip)
+math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,9 +99,9 @@ math\cephes\airy(x := input_x; ai := input_ai; aip := input_aip; bi := input_bi;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_asin ( double x )
@@ -107,10 +109,10 @@ extern double lmx_cephes_asin ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_asin`](../math.lm2#L258):**
 
 ```lm2
-math\cephes\asin(x := input_x)
+math\cephes\asin(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,9 +127,9 @@ math\cephes\asin(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xx` | `double` | Параметр исходного C-объявления. |
+| `xx` | `double` | — |
 
 ```c
 extern double lmx_cephes_asinh ( double xx )
@@ -135,10 +137,10 @@ extern double lmx_cephes_asinh ( double xx )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_asinh`](../math.lm2#L506):**
 
 ```lm2
-math\cephes\asinh(xx := input_xx)
+math\cephes\asinh(input_xx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,9 +155,9 @@ math\cephes\asinh(xx := input_xx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_atan ( double x )
@@ -163,10 +165,10 @@ extern double lmx_cephes_atan ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_atan`](../math.lm2#L263):**
 
 ```lm2
-math\cephes\atan(x := input_x)
+math\cephes\atan(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,10 +183,10 @@ math\cephes\atan(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `y` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `y` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_atan2 ( double y , double x )
@@ -192,10 +194,10 @@ extern double lmx_cephes_atan2 ( double y , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_atan2`](../math.lm2#L552):**
 
 ```lm2
-math\cephes\atan2(y := input_y; x := input_x)
+math\cephes\atan2(input_y input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,9 +212,9 @@ math\cephes\atan2(y := input_y; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_atanh ( double x )
@@ -220,10 +222,10 @@ extern double lmx_cephes_atanh ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_atanh`](../math.lm2#L268):**
 
 ```lm2
-math\cephes\atanh(x := input_x)
+math\cephes\atanh(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,11 +240,11 @@ math\cephes\atanh(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `p` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `n` | `int` | — |
+| `p` | `double` | — |
 
 ```c
 extern double lmx_cephes_bdtr ( int k , int n , double p )
@@ -250,10 +252,10 @@ extern double lmx_cephes_bdtr ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_bdtr`](../math.lm2#L843):**
 
 ```lm2
-math\cephes\bdtr(k := input_k; n := input_n; p := input_p)
+math\cephes\bdtr(input_k input_n input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -268,11 +270,11 @@ math\cephes\bdtr(k := input_k; n := input_n; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `p` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `n` | `int` | — |
+| `p` | `double` | — |
 
 ```c
 extern double lmx_cephes_bdtrc ( int k , int n , double p )
@@ -280,10 +282,10 @@ extern double lmx_cephes_bdtrc ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_bdtrc`](../math.lm2#L850):**
 
 ```lm2
-math\cephes\bdtrc(k := input_k; n := input_n; p := input_p)
+math\cephes\bdtrc(input_k input_n input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,11 +300,11 @@ math\cephes\bdtrc(k := input_k; n := input_n; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `n` | `int` | — |
+| `y` | `double` | — |
 
 ```c
 extern double lmx_cephes_bdtri ( int k , int n , double y )
@@ -310,10 +312,10 @@ extern double lmx_cephes_bdtri ( int k , int n , double y )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_bdtri`](../math.lm2#L884):**
 
 ```lm2
-math\cephes\bdtri(k := input_k; n := input_n; y := input_y)
+math\cephes\bdtri(input_k input_n input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -328,10 +330,10 @@ math\cephes\bdtri(k := input_k; n := input_n; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
 
 ```c
 extern double lmx_cephes_beta ( double a , double b )
@@ -339,10 +341,10 @@ extern double lmx_cephes_beta ( double a , double b )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_beta`](../math.lm2#L83):**
 
 ```lm2
-math\cephes\beta(a := input_a; b := input_b)
+math\cephes\beta(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,11 +359,11 @@ math\cephes\beta(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_btdtr ( double a , double b , double x )
@@ -369,10 +371,10 @@ extern double lmx_cephes_btdtr ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_btdtr`](../math.lm2#L117):**
 
 ```lm2
-math\cephes\btdtr(a := input_a; b := input_b; x := input_x)
+math\cephes\btdtr(input_a input_b input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,9 +389,9 @@ math\cephes\btdtr(a := input_a; b := input_b; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern double lmx_cephes_cabs ( lmx_cephes_complex * z )
@@ -397,10 +399,10 @@ extern double lmx_cephes_cabs ( lmx_cephes_complex * z )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cabs`](../math.lm2#L970):**
 
 ```lm2
-math\cephes\cabs(z := input_z)
+math\cephes\cabs(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -415,10 +417,10 @@ math\cephes\cabs(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -426,10 +428,10 @@ extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cacos`](../math.lm2#L980):**
 
 ```lm2
-math\cephes\cacos(z := input_z; w := input_w)
+math\cephes\cacos(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,10 +446,10 @@ math\cephes\cacos(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -455,10 +457,10 @@ extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cacosh`](../math.lm2#L986):**
 
 ```lm2
-math\cephes\cacosh(z := input_z; w := input_w)
+math\cephes\cacosh(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -473,11 +475,11 @@ math\cephes\cacosh(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `b` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `c` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `a` | `@c.lmx_cephes_complex` | — |
+| `b` | `@c.lmx_cephes_complex` | — |
+| `c` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
@@ -485,10 +487,10 @@ extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cadd`](../math.lm2#L928):**
 
 ```lm2
-math\cephes\cadd(a := input_a; b := input_b; c := input_c)
+math\cephes\cadd(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,10 +505,10 @@ math\cephes\cadd(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -514,10 +516,10 @@ extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_casin`](../math.lm2#L992):**
 
 ```lm2
-math\cephes\casin(z := input_z; w := input_w)
+math\cephes\casin(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,10 +534,10 @@ math\cephes\casin(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -543,10 +545,10 @@ extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_casinh`](../math.lm2#L998):**
 
 ```lm2
-math\cephes\casinh(z := input_z; w := input_w)
+math\cephes\casinh(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -561,10 +563,10 @@ math\cephes\casinh(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -572,10 +574,10 @@ extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_catan`](../math.lm2#L1004):**
 
 ```lm2
-math\cephes\catan(z := input_z; w := input_w)
+math\cephes\catan(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -590,10 +592,10 @@ math\cephes\catan(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -601,10 +603,10 @@ extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_catanh`](../math.lm2#L1010):**
 
 ```lm2
-math\cephes\catanh(z := input_z; w := input_w)
+math\cephes\catanh(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,9 +621,9 @@ math\cephes\catanh(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_cbrt ( double x )
@@ -629,10 +631,10 @@ extern double lmx_cephes_cbrt ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cbrt`](../math.lm2#L273):**
 
 ```lm2
-math\cephes\cbrt(x := input_x)
+math\cephes\cbrt(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -647,10 +649,10 @@ math\cephes\cbrt(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -658,10 +660,10 @@ extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ccos`](../math.lm2#L1016):**
 
 ```lm2
-math\cephes\ccos(z := input_z; w := input_w)
+math\cephes\ccos(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,10 +678,10 @@ math\cephes\ccos(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -687,10 +689,10 @@ extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ccosh`](../math.lm2#L1022):**
 
 ```lm2
-math\cephes\ccosh(z := input_z; w := input_w)
+math\cephes\ccosh(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,10 +707,10 @@ math\cephes\ccosh(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -716,10 +718,10 @@ extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ccot`](../math.lm2#L1028):**
 
 ```lm2
-math\cephes\ccot(z := input_z; w := input_w)
+math\cephes\ccot(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -734,11 +736,11 @@ math\cephes\ccot(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `b` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `c` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `a` | `@c.lmx_cephes_complex` | — |
+| `b` | `@c.lmx_cephes_complex` | — |
+| `c` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
@@ -746,10 +748,10 @@ extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cdiv`](../math.lm2#L935):**
 
 ```lm2
-math\cephes\cdiv(a := input_a; b := input_b; c := input_c)
+math\cephes\cdiv(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,9 +766,9 @@ math\cephes\cdiv(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_ceil ( double x )
@@ -774,10 +776,10 @@ extern double lmx_cephes_ceil ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ceil`](../math.lm2#L278):**
 
 ```lm2
-math\cephes\ceil(x := input_x)
+math\cephes\ceil(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,10 +794,10 @@ math\cephes\ceil(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -803,10 +805,10 @@ extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cexp`](../math.lm2#L1034):**
 
 ```lm2
-math\cephes\cexp(z := input_z; w := input_w)
+math\cephes\cexp(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -821,11 +823,11 @@ math\cephes\cexp(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `array` | `double *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `array` | `@double` | — |
+| `n` | `int` | — |
 
 ```c
 extern double lmx_cephes_chbevl ( double x , double * array , int n )
@@ -833,10 +835,10 @@ extern double lmx_cephes_chbevl ( double x , double * array , int n )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_chbevl`](../math.lm2#L645):**
 
 ```lm2
-math\cephes\chbevl(x := input_x; array := input_array; n := input_n)
+math\cephes\chbevl(input_x input_array input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,10 +853,10 @@ math\cephes\chbevl(x := input_x; array := input_array; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `df` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `df` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_chdtr ( double df , double x )
@@ -862,10 +864,10 @@ extern double lmx_cephes_chdtr ( double df , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_chdtr`](../math.lm2#L166):**
 
 ```lm2
-math\cephes\chdtr(df := input_df; x := input_x)
+math\cephes\chdtr(input_df input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,10 +882,10 @@ math\cephes\chdtr(df := input_df; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `df` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `df` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_chdtrc ( double df , double x )
@@ -891,10 +893,10 @@ extern double lmx_cephes_chdtrc ( double df , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_chdtrc`](../math.lm2#L172):**
 
 ```lm2
-math\cephes\chdtrc(df := input_df; x := input_x)
+math\cephes\chdtrc(input_df input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -909,10 +911,10 @@ math\cephes\chdtrc(df := input_df; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `df` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
+| `df` | `double` | — |
+| `y` | `double` | — |
 
 ```c
 extern double lmx_cephes_chdtri ( double df , double y )
@@ -920,10 +922,10 @@ extern double lmx_cephes_chdtri ( double df , double y )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_chdtri`](../math.lm2#L183):**
 
 ```lm2
-math\cephes\chdtri(df := input_df; y := input_y)
+math\cephes\chdtri(input_df input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,10 +940,10 @@ math\cephes\chdtri(df := input_df; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -949,10 +951,10 @@ extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_clog`](../math.lm2#L1040):**
 
 ```lm2
-math\cephes\clog(z := input_z; w := input_w)
+math\cephes\clog(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -967,10 +969,10 @@ math\cephes\clog(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
-| `b` | `void *` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
+| `b` | `@` | — |
 
 ```c
 extern void lmx_cephes_cmov ( void * a , void * b )
@@ -978,10 +980,10 @@ extern void lmx_cephes_cmov ( void * a , void * b )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cmov`](../math.lm2#L907):**
 
 ```lm2
-math\cephes\cmov(a := input_a; b := input_b)
+math\cephes\cmov(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -996,11 +998,11 @@ math\cephes\cmov(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `b` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `c` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `a` | `@c.lmx_cephes_complex` | — |
+| `b` | `@c.lmx_cephes_complex` | — |
+| `c` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
@@ -1008,10 +1010,10 @@ extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cmul`](../math.lm2#L942):**
 
 ```lm2
-math\cephes\cmul(a := input_a; b := input_b; c := input_c)
+math\cephes\cmul(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1026,9 +1028,9 @@ math\cephes\cmul(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `a` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cneg ( lmx_cephes_complex * a )
@@ -1036,10 +1038,10 @@ extern void lmx_cephes_cneg ( lmx_cephes_complex * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cneg`](../math.lm2#L916):**
 
 ```lm2
-math\cephes\cneg(a := input_a)
+math\cephes\cneg(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1054,9 +1056,9 @@ math\cephes\cneg(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_cos ( double x )
@@ -1064,10 +1066,10 @@ extern double lmx_cephes_cos ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cos`](../math.lm2#L283):**
 
 ```lm2
-math\cephes\cos(x := input_x)
+math\cephes\cos(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1082,9 +1084,9 @@ math\cephes\cos(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_cosdg ( double x )
@@ -1092,10 +1094,10 @@ extern double lmx_cephes_cosdg ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cosdg`](../math.lm2#L288):**
 
 ```lm2
-math\cephes\cosdg(x := input_x)
+math\cephes\cosdg(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1110,9 +1112,9 @@ math\cephes\cosdg(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_cosh ( double x )
@@ -1120,10 +1122,10 @@ extern double lmx_cephes_cosh ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cosh`](../math.lm2#L293):**
 
 ```lm2
-math\cephes\cosh(x := input_x)
+math\cephes\cosh(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1138,9 +1140,9 @@ math\cephes\cosh(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_cosm1 ( double x )
@@ -1148,10 +1150,10 @@ extern double lmx_cephes_cosm1 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cosm1`](../math.lm2#L298):**
 
 ```lm2
-math\cephes\cosm1(x := input_x)
+math\cephes\cosm1(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1166,9 +1168,9 @@ math\cephes\cosm1(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_cot ( double x )
@@ -1176,10 +1178,10 @@ extern double lmx_cephes_cot ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cot`](../math.lm2#L303):**
 
 ```lm2
-math\cephes\cot(x := input_x)
+math\cephes\cot(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1194,9 +1196,9 @@ math\cephes\cot(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_cotdg ( double x )
@@ -1204,10 +1206,10 @@ extern double lmx_cephes_cotdg ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cotdg`](../math.lm2#L308):**
 
 ```lm2
-math\cephes\cotdg(x := input_x)
+math\cephes\cotdg(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1222,11 +1224,11 @@ math\cephes\cotdg(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `a` | `@c.lmx_cephes_complex` | — |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1234,10 +1236,10 @@ extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_cpow`](../math.lm2#L961):**
 
 ```lm2
-math\cephes\cpow(a := input_a; z := input_z; w := input_w)
+math\cephes\cpow(input_a input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1252,10 +1254,10 @@ math\cephes\cpow(a := input_a; z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1263,10 +1265,10 @@ extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_csin`](../math.lm2#L1046):**
 
 ```lm2
-math\cephes\csin(z := input_z; w := input_w)
+math\cephes\csin(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,10 +1283,10 @@ math\cephes\csin(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1292,10 +1294,10 @@ extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_csinh`](../math.lm2#L1052):**
 
 ```lm2
-math\cephes\csinh(z := input_z; w := input_w)
+math\cephes\csinh(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1310,10 +1312,10 @@ math\cephes\csinh(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1321,10 +1323,10 @@ extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_csqrt`](../math.lm2#L1058):**
 
 ```lm2
-math\cephes\csqrt(z := input_z; w := input_w)
+math\cephes\csqrt(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1339,11 +1341,11 @@ math\cephes\csqrt(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `b` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `c` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `a` | `@c.lmx_cephes_complex` | — |
+| `b` | `@c.lmx_cephes_complex` | — |
+| `c` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
@@ -1351,10 +1353,10 @@ extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_csub`](../math.lm2#L949):**
 
 ```lm2
-math\cephes\csub(a := input_a; b := input_b; c := input_c)
+math\cephes\csub(input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1369,10 +1371,10 @@ math\cephes\csub(a := input_a; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1380,10 +1382,10 @@ extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ctan`](../math.lm2#L1064):**
 
 ```lm2
-math\cephes\ctan(z := input_z; w := input_w)
+math\cephes\ctan(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1398,10 +1400,10 @@ math\cephes\ctan(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
-| `w` | `lmx_cephes_complex *` | Параметр исходного C-объявления. |
+| `z` | `@c.lmx_cephes_complex` | — |
+| `w` | `@c.lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
@@ -1409,10 +1411,10 @@ extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ctanh`](../math.lm2#L1070):**
 
 ```lm2
-math\cephes\ctanh(z := input_z; w := input_w)
+math\cephes\ctanh(input_z input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1427,9 +1429,9 @@ math\cephes\ctanh(z := input_z; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double *` | Параметр исходного C-объявления. |
+| `a` | `@double` | — |
 
 ```c
 extern int lmx_cephes_drand ( double * a )
@@ -1437,10 +1439,10 @@ extern int lmx_cephes_drand ( double * a )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_drand`](../math.lm2#L1080):**
 
 ```lm2
-math\cephes\drand(a := input_a)
+math\cephes\drand(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1455,9 +1457,9 @@ math\cephes\drand(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_erf ( double x )
@@ -1473,10 +1475,10 @@ math\cephes\erf(0.0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_erf`](../math.lm2#L313):**
 
 ```lm2
-math\cephes\erf(x := input_x)
+math\cephes\erf(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1491,9 +1493,9 @@ math\cephes\erf(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
 
 ```c
 extern double lmx_cephes_erfc ( double a )
@@ -1501,10 +1503,10 @@ extern double lmx_cephes_erfc ( double a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_erfc`](../math.lm2#L30):**
 
 ```lm2
-math\cephes\erfc(a := input_a)
+math\cephes\erfc(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1519,9 +1521,9 @@ math\cephes\erfc(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_exp ( double x )
@@ -1529,10 +1531,10 @@ extern double lmx_cephes_exp ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_exp`](../math.lm2#L318):**
 
 ```lm2
-math\cephes\exp(x := input_x)
+math\cephes\exp(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1547,9 +1549,9 @@ math\cephes\exp(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_exp10 ( double x )
@@ -1557,10 +1559,10 @@ extern double lmx_cephes_exp10 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_exp10`](../math.lm2#L323):**
 
 ```lm2
-math\cephes\exp10(x := input_x)
+math\cephes\exp10(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1575,9 +1577,9 @@ math\cephes\exp10(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_exp2 ( double x )
@@ -1585,10 +1587,10 @@ extern double lmx_cephes_exp2 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_exp2`](../math.lm2#L328):**
 
 ```lm2
-math\cephes\exp2(x := input_x)
+math\cephes\exp2(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1603,9 +1605,9 @@ math\cephes\exp2(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_expm1 ( double x )
@@ -1613,10 +1615,10 @@ extern double lmx_cephes_expm1 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_expm1`](../math.lm2#L333):**
 
 ```lm2
-math\cephes\expm1(x := input_x)
+math\cephes\expm1(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1631,10 +1633,10 @@ math\cephes\expm1(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `sign` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `sign` | `int` | — |
 
 ```c
 extern double lmx_cephes_expx2 ( double x , int sign )
@@ -1642,10 +1644,10 @@ extern double lmx_cephes_expx2 ( double x , int sign )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_expx2`](../math.lm2#L631):**
 
 ```lm2
-math\cephes\expx2(x := input_x; sign := input_sign)
+math\cephes\expx2(input_x input_sign)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1660,9 +1662,9 @@ math\cephes\expx2(x := input_x; sign := input_sign)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_fabs ( double x )
@@ -1670,10 +1672,10 @@ extern double lmx_cephes_fabs ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_fabs`](../math.lm2#L338):**
 
 ```lm2
-math\cephes\fabs(x := input_x)
+math\cephes\fabs(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1688,11 +1690,11 @@ math\cephes\fabs(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ia` | `int` | Параметр исходного C-объявления. |
-| `ib` | `int` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `ia` | `int` | — |
+| `ib` | `int` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_fdtr ( int ia , int ib , double x )
@@ -1700,10 +1702,10 @@ extern double lmx_cephes_fdtr ( int ia , int ib , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_fdtr`](../math.lm2#L810):**
 
 ```lm2
-math\cephes\fdtr(ia := input_ia; ib := input_ib; x := input_x)
+math\cephes\fdtr(input_ia input_ib input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,11 +1720,11 @@ math\cephes\fdtr(ia := input_ia; ib := input_ib; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ia` | `int` | Параметр исходного C-объявления. |
-| `ib` | `int` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `ia` | `int` | — |
+| `ib` | `int` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_fdtrc ( int ia , int ib , double x )
@@ -1730,10 +1732,10 @@ extern double lmx_cephes_fdtrc ( int ia , int ib , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_fdtrc`](../math.lm2#L817):**
 
 ```lm2
-math\cephes\fdtrc(ia := input_ia; ib := input_ib; x := input_x)
+math\cephes\fdtrc(input_ia input_ib input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1748,11 +1750,11 @@ math\cephes\fdtrc(ia := input_ia; ib := input_ib; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ia` | `int` | Параметр исходного C-объявления. |
-| `ib` | `int` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
+| `ia` | `int` | — |
+| `ib` | `int` | — |
+| `y` | `double` | — |
 
 ```c
 extern double lmx_cephes_fdtri ( int ia , int ib , double y )
@@ -1760,10 +1762,10 @@ extern double lmx_cephes_fdtri ( int ia , int ib , double y )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_fdtri`](../math.lm2#L830):**
 
 ```lm2
-math\cephes\fdtri(ia := input_ia; ib := input_ib; y := input_y)
+math\cephes\fdtri(input_ia input_ib input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1778,9 +1780,9 @@ math\cephes\fdtri(ia := input_ia; ib := input_ib; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_floor ( double x )
@@ -1788,10 +1790,10 @@ extern double lmx_cephes_floor ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_floor`](../math.lm2#L343):**
 
 ```lm2
-math\cephes\floor(x := input_x)
+math\cephes\floor(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1806,10 +1808,10 @@ math\cephes\floor(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `pw2` | `int *` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `pw2` | `@int` | — |
 
 ```c
 extern double lmx_cephes_frexp ( double x , int * pw2 )
@@ -1817,10 +1819,10 @@ extern double lmx_cephes_frexp ( double x , int * pw2 )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_frexp`](../math.lm2#L695):**
 
 ```lm2
-math\cephes\frexp(x := input_x; pw2 := input_pw2)
+math\cephes\frexp(input_x input_pw2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1835,9 +1837,9 @@ math\cephes\frexp(x := input_x; pw2 := input_pw2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_gamma ( double x )
@@ -1845,10 +1847,10 @@ extern double lmx_cephes_gamma ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_gamma`](../math.lm2#L348):**
 
 ```lm2
-math\cephes\gamma(x := input_x)
+math\cephes\gamma(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1863,11 +1865,11 @@ math\cephes\gamma(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_gdtr ( double a , double b , double x )
@@ -1875,10 +1877,10 @@ extern double lmx_cephes_gdtr ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_gdtr`](../math.lm2#L124):**
 
 ```lm2
-math\cephes\gdtr(a := input_a; b := input_b; x := input_x)
+math\cephes\gdtr(input_a input_b input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,11 +1895,11 @@ math\cephes\gdtr(a := input_a; b := input_b; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_gdtrc ( double a , double b , double x )
@@ -1905,10 +1907,10 @@ extern double lmx_cephes_gdtrc ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_gdtrc`](../math.lm2#L131):**
 
 ```lm2
-math\cephes\gdtrc(a := input_a; b := input_b; x := input_x)
+math\cephes\gdtrc(input_a input_b input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1923,13 +1925,13 @@ math\cephes\gdtrc(a := input_a; b := input_b; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
-| `err` | `double *` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `x` | `double` | — |
+| `type` | `int` | — |
+| `err` | `@double` | — |
 
 ```c
 extern double lmx_cephes_hyp2f0 ( double a , double b , double x , int type , double * err )
@@ -1937,10 +1939,10 @@ extern double lmx_cephes_hyp2f0 ( double a , double b , double x , int type , do
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_hyp2f0`](../math.lm2#L597):**
 
 ```lm2
-math\cephes\hyp2f0(a := input_a; b := input_b; x := input_x; type := input_type; err := input_err)
+math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1955,12 +1957,12 @@ math\cephes\hyp2f0(a := input_a; b := input_b; x := input_x; type := input_type;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `c` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_hyp2f1 ( double a , double b , double c , double x )
@@ -1968,10 +1970,10 @@ extern double lmx_cephes_hyp2f1 ( double a , double b , double c , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_hyp2f1`](../math.lm2#L104):**
 
 ```lm2
-math\cephes\hyp2f1(a := input_a; b := input_b; c := input_c; x := input_x)
+math\cephes\hyp2f1(input_a input_b input_c input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1986,11 +1988,11 @@ math\cephes\hyp2f1(a := input_a; b := input_b; c := input_c; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_hyperg ( double a , double b , double x )
@@ -1998,10 +2000,10 @@ extern double lmx_cephes_hyperg ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_hyperg`](../math.lm2#L138):**
 
 ```lm2
-math\cephes\hyperg(a := input_a; b := input_b; x := input_x)
+math\cephes\hyperg(input_a input_b input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2016,10 +2018,10 @@ math\cephes\hyperg(a := input_a; b := input_b; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `y` | `double` | — |
 
 ```c
 extern double lmx_cephes_hypot ( double x , double y )
@@ -2027,10 +2029,10 @@ extern double lmx_cephes_hypot ( double x , double y )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_hypot`](../math.lm2#L517):**
 
 ```lm2
-math\cephes\hypot(x := input_x; y := input_y)
+math\cephes\hypot(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2045,9 +2047,9 @@ math\cephes\hypot(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_i0 ( double x )
@@ -2055,10 +2057,10 @@ extern double lmx_cephes_i0 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_i0`](../math.lm2#L353):**
 
 ```lm2
-math\cephes\i0(x := input_x)
+math\cephes\i0(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2073,9 +2075,9 @@ math\cephes\i0(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_i0e ( double x )
@@ -2083,10 +2085,10 @@ extern double lmx_cephes_i0e ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_i0e`](../math.lm2#L358):**
 
 ```lm2
-math\cephes\i0e(x := input_x)
+math\cephes\i0e(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2101,9 +2103,9 @@ math\cephes\i0e(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_i1 ( double x )
@@ -2111,10 +2113,10 @@ extern double lmx_cephes_i1 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_i1`](../math.lm2#L363):**
 
 ```lm2
-math\cephes\i1(x := input_x)
+math\cephes\i1(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2129,9 +2131,9 @@ math\cephes\i1(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_i1e ( double x )
@@ -2139,10 +2141,10 @@ extern double lmx_cephes_i1e ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_i1e`](../math.lm2#L368):**
 
 ```lm2
-math\cephes\i1e(x := input_x)
+math\cephes\i1e(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2157,10 +2159,10 @@ math\cephes\i1e(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_igam ( double a , double x )
@@ -2168,10 +2170,10 @@ extern double lmx_cephes_igam ( double a , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_igam`](../math.lm2#L149):**
 
 ```lm2
-math\cephes\igam(a := input_a; x := input_x)
+math\cephes\igam(input_a input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2186,10 +2188,10 @@ math\cephes\igam(a := input_a; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_igamc ( double a , double x )
@@ -2197,10 +2199,10 @@ extern double lmx_cephes_igamc ( double a , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_igamc`](../math.lm2#L155):**
 
 ```lm2
-math\cephes\igamc(a := input_a; x := input_x)
+math\cephes\igamc(input_a input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2215,10 +2217,10 @@ math\cephes\igamc(a := input_a; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `y0` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `y0` | `double` | — |
 
 ```c
 extern double lmx_cephes_igami ( double a , double y0 )
@@ -2226,10 +2228,10 @@ extern double lmx_cephes_igami ( double a , double y0 )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_igami`](../math.lm2#L46):**
 
 ```lm2
-math\cephes\igami(a := input_a; y0 := input_y0)
+math\cephes\igami(input_a input_y0)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,11 +2246,11 @@ math\cephes\igami(a := input_a; y0 := input_y0)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aa` | `double` | Параметр исходного C-объявления. |
-| `bb` | `double` | Параметр исходного C-объявления. |
-| `xx` | `double` | Параметр исходного C-объявления. |
+| `aa` | `double` | — |
+| `bb` | `double` | — |
+| `xx` | `double` | — |
 
 ```c
 extern double lmx_cephes_incbet ( double aa , double bb , double xx )
@@ -2256,10 +2258,10 @@ extern double lmx_cephes_incbet ( double aa , double bb , double xx )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_incbet`](../math.lm2#L59):**
 
 ```lm2
-math\cephes\incbet(aa := input_aa; bb := input_bb; xx := input_xx)
+math\cephes\incbet(input_aa input_bb input_xx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2274,11 +2276,11 @@ math\cephes\incbet(aa := input_aa; bb := input_bb; xx := input_xx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aa` | `double` | Параметр исходного C-объявления. |
-| `bb` | `double` | Параметр исходного C-объявления. |
-| `yy0` | `double` | Параметр исходного C-объявления. |
+| `aa` | `double` | — |
+| `bb` | `double` | — |
+| `yy0` | `double` | — |
 
 ```c
 extern double lmx_cephes_incbi ( double aa , double bb , double yy0 )
@@ -2286,10 +2288,10 @@ extern double lmx_cephes_incbi ( double aa , double bb , double yy0 )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_incbi`](../math.lm2#L72):**
 
 ```lm2
-math\cephes\incbi(aa := input_aa; bb := input_bb; yy0 := input_yy0)
+math\cephes\incbi(input_aa input_bb input_yy0)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2304,9 +2306,9 @@ math\cephes\incbi(aa := input_aa; bb := input_bb; yy0 := input_yy0)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern int lmx_cephes_isfinite ( double x )
@@ -2314,10 +2316,10 @@ extern int lmx_cephes_isfinite ( double x )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_isfinite`](../math.lm2#L487):**
 
 ```lm2
-math\cephes\isfinite(x := input_x)
+math\cephes\isfinite(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2332,9 +2334,9 @@ math\cephes\isfinite(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern int lmx_cephes_isnan ( double x )
@@ -2342,10 +2344,10 @@ extern int lmx_cephes_isnan ( double x )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_isnan`](../math.lm2#L492):**
 
 ```lm2
-math\cephes\isnan(x := input_x)
+math\cephes\isnan(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2360,10 +2362,10 @@ math\cephes\isnan(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `v` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_iv ( double v , double x )
@@ -2371,10 +2373,10 @@ extern double lmx_cephes_iv ( double v , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_iv`](../math.lm2#L227):**
 
 ```lm2
-math\cephes\iv(v := input_v; x := input_x)
+math\cephes\iv(input_v input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2389,9 +2391,9 @@ math\cephes\iv(v := input_v; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_j0 ( double x )
@@ -2399,10 +2401,10 @@ extern double lmx_cephes_j0 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_j0`](../math.lm2#L373):**
 
 ```lm2
-math\cephes\j0(x := input_x)
+math\cephes\j0(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2417,9 +2419,9 @@ math\cephes\j0(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_j1 ( double x )
@@ -2427,10 +2429,10 @@ extern double lmx_cephes_j1 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_j1`](../math.lm2#L378):**
 
 ```lm2
-math\cephes\j1(x := input_x)
+math\cephes\j1(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2445,10 +2447,10 @@ math\cephes\j1(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_jn ( int n , double x )
@@ -2456,10 +2458,10 @@ extern double lmx_cephes_jn ( int n , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_jn`](../math.lm2#L790):**
 
 ```lm2
-math\cephes\jn(n := input_n; x := input_x)
+math\cephes\jn(input_n input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2474,10 +2476,10 @@ math\cephes\jn(n := input_n; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `n` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_jv ( double n , double x )
@@ -2485,10 +2487,10 @@ extern double lmx_cephes_jv ( double n , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_jv`](../math.lm2#L207):**
 
 ```lm2
-math\cephes\jv(n := input_n; x := input_x)
+math\cephes\jv(input_n input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2503,9 +2505,9 @@ math\cephes\jv(n := input_n; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_k0 ( double x )
@@ -2513,10 +2515,10 @@ extern double lmx_cephes_k0 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_k0`](../math.lm2#L383):**
 
 ```lm2
-math\cephes\k0(x := input_x)
+math\cephes\k0(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2531,9 +2533,9 @@ math\cephes\k0(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_k0e ( double x )
@@ -2541,10 +2543,10 @@ extern double lmx_cephes_k0e ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_k0e`](../math.lm2#L388):**
 
 ```lm2
-math\cephes\k0e(x := input_x)
+math\cephes\k0e(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2559,9 +2561,9 @@ math\cephes\k0e(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_k1 ( double x )
@@ -2569,10 +2571,10 @@ extern double lmx_cephes_k1 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_k1`](../math.lm2#L393):**
 
 ```lm2
-math\cephes\k1(x := input_x)
+math\cephes\k1(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2587,9 +2589,9 @@ math\cephes\k1(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_k1e ( double x )
@@ -2597,10 +2599,10 @@ extern double lmx_cephes_k1e ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_k1e`](../math.lm2#L398):**
 
 ```lm2
-math\cephes\k1e(x := input_x)
+math\cephes\k1e(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2615,10 +2617,10 @@ math\cephes\k1e(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nn` | `int` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `nn` | `int` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_kn ( int nn , double x )
@@ -2626,10 +2628,10 @@ extern double lmx_cephes_kn ( int nn , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_kn`](../math.lm2#L768):**
 
 ```lm2
-math\cephes\kn(nn := input_nn; x := input_x)
+math\cephes\kn(input_nn input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2644,9 +2646,9 @@ math\cephes\kn(nn := input_nn; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `double` | Параметр исходного C-объявления. |
+| `p` | `double` | — |
 
 ```c
 extern double lmx_cephes_kolmogi ( double p )
@@ -2654,10 +2656,10 @@ extern double lmx_cephes_kolmogi ( double p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_kolmogi`](../math.lm2#L216):**
 
 ```lm2
-math\cephes\kolmogi(p := input_p)
+math\cephes\kolmogi(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2672,9 +2674,9 @@ math\cephes\kolmogi(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `y` | `double` | Параметр исходного C-объявления. |
+| `y` | `double` | — |
 
 ```c
 extern double lmx_cephes_kolmogorov ( double y )
@@ -2682,10 +2684,10 @@ extern double lmx_cephes_kolmogorov ( double y )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_kolmogorov`](../math.lm2#L532):**
 
 ```lm2
-math\cephes\kolmogorov(y := input_y)
+math\cephes\kolmogorov(input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2700,10 +2702,10 @@ math\cephes\kolmogorov(y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
 
 ```c
 extern double lmx_cephes_lbeta ( double a , double b )
@@ -2711,10 +2713,10 @@ extern double lmx_cephes_lbeta ( double a , double b )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_lbeta`](../math.lm2#L89):**
 
 ```lm2
-math\cephes\lbeta(a := input_a; b := input_b)
+math\cephes\lbeta(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2729,10 +2731,10 @@ math\cephes\lbeta(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `pw2` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `pw2` | `int` | — |
 
 ```c
 extern double lmx_cephes_ldexp ( double x , int pw2 )
@@ -2740,10 +2742,10 @@ extern double lmx_cephes_ldexp ( double x , int pw2 )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ldexp`](../math.lm2#L620):**
 
 ```lm2
-math\cephes\ldexp(x := input_x; pw2 := input_pw2)
+math\cephes\ldexp(input_x input_pw2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2758,9 +2760,9 @@ math\cephes\ldexp(x := input_x; pw2 := input_pw2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_lgam ( double x )
@@ -2768,10 +2770,10 @@ extern double lmx_cephes_lgam ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_lgam`](../math.lm2#L403):**
 
 ```lm2
-math\cephes\lgam(x := input_x)
+math\cephes\lgam(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2786,9 +2788,9 @@ math\cephes\lgam(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_log ( double x )
@@ -2796,10 +2798,10 @@ extern double lmx_cephes_log ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_log`](../math.lm2#L408):**
 
 ```lm2
-math\cephes\log(x := input_x)
+math\cephes\log(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2814,9 +2816,9 @@ math\cephes\log(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_log10 ( double x )
@@ -2824,10 +2826,10 @@ extern double lmx_cephes_log10 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_log10`](../math.lm2#L413):**
 
 ```lm2
-math\cephes\log10(x := input_x)
+math\cephes\log10(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2842,9 +2844,9 @@ math\cephes\log10(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_log1p ( double x )
@@ -2852,10 +2854,10 @@ extern double lmx_cephes_log1p ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_log1p`](../math.lm2#L418):**
 
 ```lm2
-math\cephes\log1p(x := input_x)
+math\cephes\log1p(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2870,9 +2872,9 @@ math\cephes\log1p(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_log2 ( double x )
@@ -2880,10 +2882,10 @@ extern double lmx_cephes_log2 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_log2`](../math.lm2#L423):**
 
 ```lm2
-math\cephes\log2(x := input_x)
+math\cephes\log2(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2898,10 +2900,10 @@ math\cephes\log2(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `char *` | Параметр исходного C-объявления. |
-| `code` | `int` | Параметр исходного C-объявления. |
+| `name` | `@char` | — |
+| `code` | `int` | — |
 
 ```c
 extern int lmx_cephes_mtherr ( char * name , int code )
@@ -2909,10 +2911,10 @@ extern int lmx_cephes_mtherr ( char * name , int code )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_mtherr`](../math.lm2#L896):**
 
 ```lm2
-math\cephes\mtherr(name := input_name; code := input_code)
+math\cephes\mtherr(input_name input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2927,11 +2929,11 @@ math\cephes\mtherr(name := input_name; code := input_code)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `p` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `n` | `int` | — |
+| `p` | `double` | — |
 
 ```c
 extern double lmx_cephes_nbdtr ( int k , int n , double p )
@@ -2939,10 +2941,10 @@ extern double lmx_cephes_nbdtr ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_nbdtr`](../math.lm2#L857):**
 
 ```lm2
-math\cephes\nbdtr(k := input_k; n := input_n; p := input_p)
+math\cephes\nbdtr(input_k input_n input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2957,11 +2959,11 @@ math\cephes\nbdtr(k := input_k; n := input_n; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `p` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `n` | `int` | — |
+| `p` | `double` | — |
 
 ```c
 extern double lmx_cephes_nbdtrc ( int k , int n , double p )
@@ -2969,10 +2971,10 @@ extern double lmx_cephes_nbdtrc ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_nbdtrc`](../math.lm2#L864):**
 
 ```lm2
-math\cephes\nbdtrc(k := input_k; n := input_n; p := input_p)
+math\cephes\nbdtrc(input_k input_n input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2987,11 +2989,11 @@ math\cephes\nbdtrc(k := input_k; n := input_n; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `p` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `n` | `int` | — |
+| `p` | `double` | — |
 
 ```c
 extern double lmx_cephes_nbdtri ( int k , int n , double p )
@@ -2999,10 +3001,10 @@ extern double lmx_cephes_nbdtri ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_nbdtri`](../math.lm2#L871):**
 
 ```lm2
-math\cephes\nbdtri(k := input_k; n := input_n; p := input_p)
+math\cephes\nbdtri(input_k input_n input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3017,9 +3019,9 @@ math\cephes\nbdtri(k := input_k; n := input_n; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
 
 ```c
 extern double lmx_cephes_ndtr ( double a )
@@ -3027,10 +3029,10 @@ extern double lmx_cephes_ndtr ( double a )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ndtr`](../math.lm2#L35):**
 
 ```lm2
-math\cephes\ndtr(a := input_a)
+math\cephes\ndtr(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3045,9 +3047,9 @@ math\cephes\ndtr(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `y0` | `double` | Параметр исходного C-объявления. |
+| `y0` | `double` | — |
 
 ```c
 extern double lmx_cephes_ndtri ( double y0 )
@@ -3055,10 +3057,10 @@ extern double lmx_cephes_ndtri ( double y0 )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_ndtri`](../math.lm2#L541):**
 
 ```lm2
-math\cephes\ndtri(y0 := input_y0)
+math\cephes\ndtri(input_y0)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3073,13 +3075,13 @@ math\cephes\ndtri(y0 := input_y0)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
-| `err` | `double *` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `c` | `double` | — |
+| `x` | `double` | — |
+| `err` | `@double` | — |
 
 ```c
 extern double lmx_cephes_onef2 ( double a , double b , double c , double x , double * err )
@@ -3087,10 +3089,10 @@ extern double lmx_cephes_onef2 ( double a , double b , double c , double x , dou
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_onef2`](../math.lm2#L570):**
 
 ```lm2
-math\cephes\onef2(a := input_a; b := input_b; c := input_c; x := input_x; err := input_err)
+math\cephes\onef2(input_a input_b input_c input_x input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3105,11 +3107,11 @@ math\cephes\onef2(a := input_a; b := input_b; c := input_c; x := input_x; err :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `coef` | `double *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `coef` | `@double` | — |
+| `N` | `int` | — |
 
 ```c
 extern double lmx_cephes_p1evl ( double x , double * coef , int N )
@@ -3117,10 +3119,10 @@ extern double lmx_cephes_p1evl ( double x , double * coef , int N )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_p1evl`](../math.lm2#L658):**
 
 ```lm2
-math\cephes\p1evl(x := input_x; coef := input_coef; N := input_N)
+math\cephes\p1evl(input_x input_coef input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3135,10 +3137,10 @@ math\cephes\p1evl(x := input_x; coef := input_coef; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `m` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `m` | `double` | — |
 
 ```c
 extern double lmx_cephes_pdtr ( int k , double m )
@@ -3146,10 +3148,10 @@ extern double lmx_cephes_pdtr ( int k , double m )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_pdtr`](../math.lm2#L707):**
 
 ```lm2
-math\cephes\pdtr(k := input_k; m := input_m)
+math\cephes\pdtr(input_k input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3164,10 +3166,10 @@ math\cephes\pdtr(k := input_k; m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `m` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `m` | `double` | — |
 
 ```c
 extern double lmx_cephes_pdtrc ( int k , double m )
@@ -3175,10 +3177,10 @@ extern double lmx_cephes_pdtrc ( int k , double m )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_pdtrc`](../math.lm2#L713):**
 
 ```lm2
-math\cephes\pdtrc(k := input_k; m := input_m)
+math\cephes\pdtrc(input_k input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3193,10 +3195,10 @@ math\cephes\pdtrc(k := input_k; m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `y` | `double` | — |
 
 ```c
 extern double lmx_cephes_pdtri ( int k , double y )
@@ -3204,10 +3206,10 @@ extern double lmx_cephes_pdtri ( int k , double y )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_pdtri`](../math.lm2#L746):**
 
 ```lm2
-math\cephes\pdtri(k := input_k; y := input_y)
+math\cephes\pdtri(input_k input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3222,11 +3224,11 @@ math\cephes\pdtri(k := input_k; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `coef` | `double *` | Параметр исходного C-объявления. |
-| `N` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `coef` | `@double` | — |
+| `N` | `int` | — |
 
 ```c
 extern double lmx_cephes_polevl ( double x , double * coef , int N )
@@ -3234,10 +3236,10 @@ extern double lmx_cephes_polevl ( double x , double * coef , int N )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_polevl`](../math.lm2#L665):**
 
 ```lm2
-math\cephes\polevl(x := input_x; coef := input_coef; N := input_N)
+math\cephes\polevl(input_x input_coef input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3252,10 +3254,10 @@ math\cephes\polevl(x := input_x; coef := input_coef; N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `y` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `y` | `double` | — |
 
 ```c
 extern double lmx_cephes_pow ( double x , double y )
@@ -3263,10 +3265,10 @@ extern double lmx_cephes_pow ( double x , double y )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_pow`](../math.lm2#L523):**
 
 ```lm2
-math\cephes\pow(x := input_x; y := input_y)
+math\cephes\pow(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3281,10 +3283,10 @@ math\cephes\pow(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `nn` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `nn` | `int` | — |
 
 ```c
 extern double lmx_cephes_powi ( double x , int nn )
@@ -3292,10 +3294,10 @@ extern double lmx_cephes_powi ( double x , int nn )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_powi`](../math.lm2#L609):**
 
 ```lm2
-math\cephes\powi(x := input_x; nn := input_nn)
+math\cephes\powi(input_x input_nn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3310,9 +3312,9 @@ math\cephes\powi(x := input_x; nn := input_nn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_psi ( double x )
@@ -3320,10 +3322,10 @@ extern double lmx_cephes_psi ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_psi`](../math.lm2#L428):**
 
 ```lm2
-math\cephes\psi(x := input_x)
+math\cephes\psi(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3338,11 +3340,11 @@ math\cephes\psi(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | Параметр исходного C-объявления. |
-| `m` | `double` | Параметр исходного C-объявления. |
-| `s` | `double` | Параметр исходного C-объявления. |
+| `d` | `double` | — |
+| `m` | `double` | — |
+| `s` | `double` | — |
 
 ```c
 extern double lmx_cephes_radian ( double d , double m , double s )
@@ -3350,10 +3352,10 @@ extern double lmx_cephes_radian ( double d , double m , double s )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_radian`](../math.lm2#L196):**
 
 ```lm2
-math\cephes\radian(d := input_d; m := input_m; s := input_s)
+math\cephes\radian(input_d input_m input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3368,9 +3370,9 @@ math\cephes\radian(d := input_d; m := input_m; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_round ( double x )
@@ -3378,10 +3380,10 @@ extern double lmx_cephes_round ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_round`](../math.lm2#L433):**
 
 ```lm2
-math\cephes\round(x := input_x)
+math\cephes\round(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3396,9 +3398,9 @@ math\cephes\round(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern int lmx_cephes_signbit ( double x )
@@ -3406,10 +3408,10 @@ extern int lmx_cephes_signbit ( double x )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_signbit`](../math.lm2#L497):**
 
 ```lm2
-math\cephes\signbit(x := input_x)
+math\cephes\signbit(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3424,9 +3426,9 @@ math\cephes\signbit(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_sin ( double x )
@@ -3434,10 +3436,10 @@ extern double lmx_cephes_sin ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_sin`](../math.lm2#L438):**
 
 ```lm2
-math\cephes\sin(x := input_x)
+math\cephes\sin(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3452,9 +3454,9 @@ math\cephes\sin(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_sindg ( double x )
@@ -3462,10 +3464,10 @@ extern double lmx_cephes_sindg ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_sindg`](../math.lm2#L443):**
 
 ```lm2
-math\cephes\sindg(x := input_x)
+math\cephes\sindg(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3480,9 +3482,9 @@ math\cephes\sindg(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_sinh ( double x )
@@ -3490,10 +3492,10 @@ extern double lmx_cephes_sinh ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_sinh`](../math.lm2#L448):**
 
 ```lm2
-math\cephes\sinh(x := input_x)
+math\cephes\sinh(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3508,10 +3510,10 @@ math\cephes\sinh(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `e` | `double` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `e` | `double` | — |
 
 ```c
 extern double lmx_cephes_smirnov ( int n , double e )
@@ -3519,10 +3521,10 @@ extern double lmx_cephes_smirnov ( int n , double e )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_smirnov`](../math.lm2#L757):**
 
 ```lm2
-math\cephes\smirnov(n := input_n; e := input_e)
+math\cephes\smirnov(input_n input_e)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3537,10 +3539,10 @@ math\cephes\smirnov(n := input_n; e := input_e)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `p` | `double` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `p` | `double` | — |
 
 ```c
 extern double lmx_cephes_smirnovi ( int n , double p )
@@ -3548,10 +3550,10 @@ extern double lmx_cephes_smirnovi ( int n , double p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_smirnovi`](../math.lm2#L779):**
 
 ```lm2
-math\cephes\smirnovi(n := input_n; p := input_p)
+math\cephes\smirnovi(input_n input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3566,9 +3568,9 @@ math\cephes\smirnovi(n := input_n; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_sqrt ( double x )
@@ -3576,10 +3578,10 @@ extern double lmx_cephes_sqrt ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_sqrt`](../math.lm2#L453):**
 
 ```lm2
-math\cephes\sqrt(x := input_x)
+math\cephes\sqrt(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3594,10 +3596,10 @@ math\cephes\sqrt(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `t` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `t` | `double` | — |
 
 ```c
 extern double lmx_cephes_stdtr ( int k , double t )
@@ -3605,10 +3607,10 @@ extern double lmx_cephes_stdtr ( int k , double t )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_stdtr`](../math.lm2#L735):**
 
 ```lm2
-math\cephes\stdtr(k := input_k; t := input_t)
+math\cephes\stdtr(input_k input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3623,10 +3625,10 @@ math\cephes\stdtr(k := input_k; t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `p` | `double` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `p` | `double` | — |
 
 ```c
 extern double lmx_cephes_stdtri ( int k , double p )
@@ -3634,10 +3636,10 @@ extern double lmx_cephes_stdtri ( int k , double p )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_stdtri`](../math.lm2#L724):**
 
 ```lm2
-math\cephes\stdtri(k := input_k; p := input_p)
+math\cephes\stdtri(input_k input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3652,10 +3654,10 @@ math\cephes\stdtri(k := input_k; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `v` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_struve ( double v , double x )
@@ -3663,10 +3665,10 @@ extern double lmx_cephes_struve ( double v , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_struve`](../math.lm2#L233):**
 
 ```lm2
-math\cephes\struve(v := input_v; x := input_x)
+math\cephes\struve(input_v input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3681,9 +3683,9 @@ math\cephes\struve(v := input_v; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_tan ( double x )
@@ -3691,10 +3693,10 @@ extern double lmx_cephes_tan ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_tan`](../math.lm2#L458):**
 
 ```lm2
-math\cephes\tan(x := input_x)
+math\cephes\tan(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3709,9 +3711,9 @@ math\cephes\tan(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_tandg ( double x )
@@ -3719,10 +3721,10 @@ extern double lmx_cephes_tandg ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_tandg`](../math.lm2#L463):**
 
 ```lm2
-math\cephes\tandg(x := input_x)
+math\cephes\tandg(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3737,9 +3739,9 @@ math\cephes\tandg(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_tanh ( double x )
@@ -3747,10 +3749,10 @@ extern double lmx_cephes_tanh ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_tanh`](../math.lm2#L468):**
 
 ```lm2
-math\cephes\tanh(x := input_x)
+math\cephes\tanh(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3765,13 +3767,13 @@ math\cephes\tanh(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
-| `err` | `double *` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `c` | `double` | — |
+| `x` | `double` | — |
+| `err` | `@double` | — |
 
 ```c
 extern double lmx_cephes_threef0 ( double a , double b , double c , double x , double * err )
@@ -3779,10 +3781,10 @@ extern double lmx_cephes_threef0 ( double a , double b , double c , double x , d
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_threef0`](../math.lm2#L579):**
 
 ```lm2
-math\cephes\threef0(a := input_a; b := input_b; c := input_c; x := input_x; err := input_err)
+math\cephes\threef0(input_a input_b input_c input_x input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3797,9 +3799,9 @@ math\cephes\threef0(a := input_a; b := input_b; c := input_c; x := input_x; err 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_y0 ( double x )
@@ -3807,10 +3809,10 @@ extern double lmx_cephes_y0 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_y0`](../math.lm2#L473):**
 
 ```lm2
-math\cephes\y0(x := input_x)
+math\cephes\y0(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3825,9 +3827,9 @@ math\cephes\y0(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_y1 ( double x )
@@ -3835,10 +3837,10 @@ extern double lmx_cephes_y1 ( double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_y1`](../math.lm2#L478):**
 
 ```lm2
-math\cephes\y1(x := input_x)
+math\cephes\y1(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3853,10 +3855,10 @@ math\cephes\y1(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_yn ( int n , double x )
@@ -3864,10 +3866,10 @@ extern double lmx_cephes_yn ( int n , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_yn`](../math.lm2#L796):**
 
 ```lm2
-math\cephes\yn(n := input_n; x := input_x)
+math\cephes\yn(input_n input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3882,10 +3884,10 @@ math\cephes\yn(n := input_n; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `v` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 extern double lmx_cephes_yv ( double v , double x )
@@ -3893,10 +3895,10 @@ extern double lmx_cephes_yv ( double v , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_cephes_yv`](../math.lm2#L239):**
 
 ```lm2
-math\cephes\yv(v := input_v; x := input_x)
+math\cephes\yv(input_v input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

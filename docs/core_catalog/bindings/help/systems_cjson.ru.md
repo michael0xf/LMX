@@ -4,17 +4,19 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_a07c7d30624aa936"></a>
 ## `cJSONUtils_AddPatchToArray`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON * const` | Параметр исходного C-объявления. |
-| `operation` | `const char * const` | Параметр исходного C-объявления. |
-| `path` | `const char * const` | Параметр исходного C-объявления. |
-| `value` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `array` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `operation` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `path` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `value` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
@@ -24,10 +26,10 @@ CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_AddPatchToArray`](../document.lm2#L58245):**
 
 ```lm2
-document\json\cjson\cJSONUtils_AddPatchToArray(array := input_array; operation := input_operation; path := input_path; value := input_value)
+document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -40,10 +42,10 @@ document\json\cjson\cJSONUtils_AddPatchToArray(array := input_array; operation :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `patches` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `patches` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSON * const patches )
@@ -53,10 +55,10 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSO
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_ApplyPatches`](../document.lm2#L58310):**
 
 ```lm2
-document\json\cjson\cJSONUtils_ApplyPatches(object := input_object; patches := input_patches)
+document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +71,10 @@ document\json\cjson\cJSONUtils_ApplyPatches(object := input_object; patches := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `patches` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `patches` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object , const cJSON * const patches )
@@ -80,10 +82,10 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L58316):**
 
 ```lm2
-document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(object := input_object; patches := input_patches)
+document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +100,10 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(object := input_object;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const cJSON * const` | Параметр исходного C-объявления. |
-| `target` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `target` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const object , const cJSON * const target )
@@ -111,10 +113,10 @@ CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L58150):**
 
 ```lm2
-document\json\cjson\cJSONUtils_FindPointerFromObjectTo(object := input_object; target := input_target)
+document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,10 +129,10 @@ document\json\cjson\cJSONUtils_FindPointerFromObjectTo(object := input_object; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON * const` | Параметр исходного C-объявления. |
-| `to` | `cJSON * const` | Параметр исходного C-объявления. |
+| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJSON * const to )
@@ -140,10 +142,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJ
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_GenerateMergePatch`](../document.lm2#L57988):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GenerateMergePatch(from := input_from; to := input_to)
+document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +158,10 @@ document\json\cjson\cJSONUtils_GenerateMergePatch(from := input_from; to := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON * const` | Параметр исходного C-объявления. |
-| `to` | `cJSON * const` | Параметр исходного C-объявления. |
+| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * const from , cJSON * const to )
@@ -167,10 +169,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * co
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L57994):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(from := input_from; to := input_to)
+document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,10 +187,10 @@ document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(from := input_fro
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON * const` | Параметр исходного C-объявления. |
-| `to` | `cJSON * const` | Параметр исходного C-объявления. |
+| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON * const to )
@@ -198,10 +200,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_GeneratePatches`](../document.lm2#L58001):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GeneratePatches(from := input_from; to := input_to)
+document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,10 +216,10 @@ document\json\cjson\cJSONUtils_GeneratePatches(from := input_from; to := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON * const` | Параметр исходного C-объявления. |
-| `to` | `cJSON * const` | Параметр исходного C-объявления. |
+| `from` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `to` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const from , cJSON * const to )
@@ -225,10 +227,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L58007):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(from := input_from; to := input_to)
+document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +245,10 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(from := input_from; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `pointer` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `pointer` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const char * pointer )
@@ -256,10 +258,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_GetPointer`](../document.lm2#L58209):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GetPointer(object := input_object; pointer := input_pointer)
+document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +274,10 @@ document\json\cjson\cJSONUtils_GetPointer(object := input_object; pointer := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `pointer` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `pointer` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const object , const char * pointer )
@@ -283,10 +285,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const obje
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L58215):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GetPointerCaseSensitive(object := input_object; pointer := input_pointer)
+document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,10 +303,10 @@ document\json\cjson\cJSONUtils_GetPointerCaseSensitive(object := input_object; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `cJSON *` | Параметр исходного C-объявления. |
-| `patch` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `target` | `@c.cJSON` | — |
+| `patch` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * const patch )
@@ -314,10 +316,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * 
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_MergePatch`](../document.lm2#L58566):**
 
 ```lm2
-document\json\cjson\cJSONUtils_MergePatch(target := input_target; patch := input_patch)
+document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +332,10 @@ document\json\cjson\cJSONUtils_MergePatch(target := input_target; patch := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `cJSON *` | Параметр исходного C-объявления. |
-| `patch` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `target` | `@c.cJSON` | — |
+| `patch` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , const cJSON * const patch )
@@ -341,10 +343,10 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , c
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L58572):**
 
 ```lm2
-document\json\cjson\cJSONUtils_MergePatchCaseSensitive(target := input_target; patch := input_patch)
+document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -359,9 +361,9 @@ document\json\cjson\cJSONUtils_MergePatchCaseSensitive(target := input_target; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
@@ -371,10 +373,10 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_SortObject`](../document.lm2#L58016):**
 
 ```lm2
-document\json\cjson\cJSONUtils_SortObject(object := input_object)
+document\json\cjson\cJSONUtils_SortObject(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,9 +389,9 @@ document\json\cjson\cJSONUtils_SortObject(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object )
@@ -397,10 +399,10 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L58021):**
 
 ```lm2
-document\json\cjson\cJSONUtils_SortObjectCaseSensitive(object := input_object)
+document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -415,10 +417,10 @@ document\json\cjson\cJSONUtils_SortObjectCaseSensitive(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const char * const name )
@@ -426,10 +428,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const c
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddArrayToObject`](../document.lm2#L58257):**
 
 ```lm2
-document\json\cjson\AddArrayToObject(object := input_object; name := input_name)
+document\json\cjson\AddArrayToObject(input_object input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,11 +446,11 @@ document\json\cjson\AddArrayToObject(object := input_object; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
-| `boolean` | `const cJSON_bool` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `boolean` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const char * const name , const cJSON_bool boolean )
@@ -456,10 +458,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddBoolToObject`](../document.lm2#L58229):**
 
 ```lm2
-document\json\cjson\AddBoolToObject(object := input_object; name := input_name; boolean := input_boolean)
+document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,10 +476,10 @@ document\json\cjson\AddBoolToObject(object := input_object; name := input_name; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddFalseToObject ( cJSON * const object , const char * const name )
@@ -505,10 +507,10 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddFalseToObject`](../document.lm2#L58263):**
 
 ```lm2
-document\json\cjson\AddFalseToObject(object := input_object; name := input_name)
+document\json\cjson\AddFalseToObject(input_object input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -523,10 +525,10 @@ document\json\cjson\AddFalseToObject(object := input_object; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON *` | Параметр исходного C-объявления. |
-| `item` | `cJSON *` | Параметр исходного C-объявления. |
+| `array` | `@c.cJSON` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSON * item )
@@ -536,10 +538,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSO
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddItemReferenceToArray`](../document.lm2#L58813):**
 
 ```lm2
-document\json\cjson\AddItemReferenceToArray(array := input_array; item := input_item)
+document\json\cjson\AddItemReferenceToArray(input_array input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,11 +554,11 @@ document\json\cjson\AddItemReferenceToArray(array := input_array; item := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `item` | `cJSON *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , const char * string , cJSON * item )
@@ -564,10 +566,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , co
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddItemReferenceToObject`](../document.lm2#L58632):**
 
 ```lm2
-document\json\cjson\AddItemReferenceToObject(object := input_object; string := input_string; item := input_item)
+document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +584,10 @@ document\json\cjson\AddItemReferenceToObject(object := input_object; string := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON *` | Параметр исходного C-объявления. |
-| `item` | `cJSON *` | Параметр исходного C-объявления. |
+| `array` | `@c.cJSON` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToArray ( cJSON * array , cJSON * item )
@@ -615,10 +617,10 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddItemToArray`](../document.lm2#L58820):**
 
 ```lm2
-document\json\cjson\AddItemToArray(array := input_array; item := input_item)
+document\json\cjson\AddItemToArray(input_array input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,11 +633,11 @@ document\json\cjson\AddItemToArray(array := input_array; item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `item` | `cJSON *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObject ( cJSON * object , const char * string , cJSON * item )
@@ -663,10 +665,10 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddItemToObject`](../document.lm2#L58639):**
 
 ```lm2
-document\json\cjson\AddItemToObject(object := input_object; string := input_string; item := input_item)
+document\json\cjson\AddItemToObject(input_object input_string input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,11 +683,11 @@ document\json\cjson\AddItemToObject(object := input_object; string := input_stri
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `item` | `cJSON *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const char * string , cJSON * item )
@@ -695,10 +697,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const cha
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddItemToObjectCS`](../document.lm2#L58649):**
 
 ```lm2
-document\json\cjson\AddItemToObjectCS(object := input_object; string := input_string; item := input_item)
+document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,10 +713,10 @@ document\json\cjson\AddItemToObjectCS(object := input_object; string := input_st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const char * const name )
@@ -724,10 +726,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddNullToObject`](../document.lm2#L58271):**
 
 ```lm2
-document\json\cjson\AddNullToObject(object := input_object; name := input_name)
+document\json\cjson\AddNullToObject(input_object input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -740,11 +742,11 @@ document\json\cjson\AddNullToObject(object := input_object; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
-| `number` | `const double` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `number` | `c.lmx_systems_cjson_readonly_double_7d5280293d` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNumberToObject ( cJSON * const object , const char * const name , const double number )
@@ -772,10 +774,10 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddNumberToObject`](../document.lm2#L58297):**
 
 ```lm2
-document\json\cjson\AddNumberToObject(object := input_object; name := input_name; number := input_number)
+document\json\cjson\AddNumberToObject(input_object input_name input_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,10 +792,10 @@ document\json\cjson\AddNumberToObject(object := input_object; name := input_name
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const char * const name )
@@ -801,10 +803,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const 
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddObjectToObject`](../document.lm2#L58277):**
 
 ```lm2
-document\json\cjson\AddObjectToObject(object := input_object; name := input_name)
+document\json\cjson\AddObjectToObject(input_object input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,11 +821,11 @@ document\json\cjson\AddObjectToObject(object := input_object; name := input_name
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
-| `raw` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `raw` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const char * const name , const char * const raw )
@@ -831,10 +833,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const cha
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddRawToObject`](../document.lm2#L58344):**
 
 ```lm2
-document\json\cjson\AddRawToObject(object := input_object; name := input_name; raw := input_raw)
+document\json\cjson\AddRawToObject(input_object input_name input_raw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,11 +851,11 @@ document\json\cjson\AddRawToObject(object := input_object; name := input_name; r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
-| `string` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddStringToObject ( cJSON * const object , const char * const name , const char * const string )
@@ -881,10 +883,10 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddStringToObject`](../document.lm2#L58357):**
 
 ```lm2
-document\json\cjson\AddStringToObject(object := input_object; name := input_name; string := input_string)
+document\json\cjson\AddStringToObject(input_object input_name input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,10 +901,10 @@ document\json\cjson\AddStringToObject(object := input_object; name := input_name
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON * const` | Параметр исходного C-объявления. |
-| `name` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `name` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const char * const name )
@@ -910,10 +912,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_AddTrueToObject`](../document.lm2#L58283):**
 
 ```lm2
-document\json\cjson\AddTrueToObject(object := input_object; name := input_name)
+document\json\cjson\AddTrueToObject(input_object input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -928,11 +930,11 @@ document\json\cjson\AddTrueToObject(object := input_object; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const cJSON * const` | Параметр исходного C-объявления. |
-| `b` | `const cJSON * const` | Параметр исходного C-объявления. |
-| `case_sensitive` | `const cJSON_bool` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `b` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `case_sensitive` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON * const b , const cJSON_bool case_sensitive )
@@ -942,10 +944,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON 
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_Compare`](../document.lm2#L58427):**
 
 ```lm2
-document\json\cjson\Compare(a := input_a; b := input_b; case_sensitive := input_case_sensitive)
+document\json\cjson\Compare(input_a input_b input_case_sensitive)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -986,7 +988,7 @@ for (i = 0; i < 3; i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateArray`](../document.lm2#L58769):**
 
 ```lm2
 document\json\cjson\CreateArray()
@@ -1004,9 +1006,9 @@ document\json\cjson\CreateArray()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `const cJSON *` | Параметр исходного C-объявления. |
+| `child` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
@@ -1014,10 +1016,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateArrayReference`](../document.lm2#L58041):**
 
 ```lm2
-document\json\cjson\CreateArrayReference(child := input_child)
+document\json\cjson\CreateArrayReference(input_child)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,9 +1034,9 @@ document\json\cjson\CreateArrayReference(child := input_child)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `boolean` | `cJSON_bool` | Параметр исходного C-объявления. |
+| `boolean` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
@@ -1042,10 +1044,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateBool`](../document.lm2#L57975):**
 
 ```lm2
-document\json\cjson\CreateBool(boolean := input_boolean)
+document\json\cjson\CreateBool(input_boolean)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1060,10 +1062,10 @@ document\json\cjson\CreateBool(boolean := input_boolean)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const double *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
+| `numbers` | `c.lmx_systems_cjson_readonly_double_a0eee36a03` | — |
+| `count` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int count )
@@ -1071,10 +1073,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int 
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateDoubleArray`](../document.lm2#L58514):**
 
 ```lm2
-document\json\cjson\CreateDoubleArray(numbers := input_numbers; count := input_count)
+document\json\cjson\CreateDoubleArray(input_numbers input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1097,7 +1099,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFalse ( void )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateFalse`](../document.lm2#L58774):**
 
 ```lm2
 document\json\cjson\CreateFalse()
@@ -1115,10 +1117,10 @@ document\json\cjson\CreateFalse()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const float *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
+| `numbers` | `c.lmx_systems_cjson_readonly_float_427b5c73c8` | — |
+| `count` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int count )
@@ -1126,10 +1128,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int co
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateFloatArray`](../document.lm2#L58526):**
 
 ```lm2
-document\json\cjson\CreateFloatArray(numbers := input_numbers; count := input_count)
+document\json\cjson\CreateFloatArray(input_numbers input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,10 +1146,10 @@ document\json\cjson\CreateFloatArray(numbers := input_numbers; count := input_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const int *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
+| `numbers` | `c.lmx_systems_cjson_readonly_int_81d686fd1e` | — |
+| `count` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateIntArray ( const int * numbers , int count )
@@ -1177,10 +1179,10 @@ if (print_preallocated(root) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateIntArray`](../document.lm2#L58540):**
 
 ```lm2
-document\json\cjson\CreateIntArray(numbers := input_numbers; count := input_count)
+document\json\cjson\CreateIntArray(input_numbers input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1203,7 +1205,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateNull`](../document.lm2#L58780):**
 
 ```lm2
 document\json\cjson\CreateNull()
@@ -1219,9 +1221,9 @@ document\json\cjson\CreateNull()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num` | `double` | Параметр исходного C-объявления. |
+| `num` | `double` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
@@ -1229,10 +1231,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateNumber`](../document.lm2#L58196):**
 
 ```lm2
-document\json\cjson\CreateNumber(num := input_num)
+document\json\cjson\CreateNumber(input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,7 +1277,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateObject`](../document.lm2#L58785):**
 
 ```lm2
 document\json\cjson\CreateObject()
@@ -1293,9 +1295,9 @@ document\json\cjson\CreateObject()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `const cJSON *` | Параметр исходного C-объявления. |
+| `child` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
@@ -1305,10 +1307,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateObjectReference`](../document.lm2#L58047):**
 
 ```lm2
-document\json\cjson\CreateObjectReference(child := input_child)
+document\json\cjson\CreateObjectReference(input_child)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1321,9 +1323,9 @@ document\json\cjson\CreateObjectReference(child := input_child)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `raw` | `const char *` | Параметр исходного C-объявления. |
+| `raw` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
@@ -1333,10 +1335,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateRaw`](../document.lm2#L58161):**
 
 ```lm2
-document\json\cjson\CreateRaw(raw := input_raw)
+document\json\cjson\CreateRaw(input_raw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1349,9 +1351,9 @@ document\json\cjson\CreateRaw(raw := input_raw)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateString ( const char * string )
@@ -1379,10 +1381,10 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateString`](../document.lm2#L58170):**
 
 ```lm2
-document\json\cjson\CreateString(string := input_string)
+document\json\cjson\CreateString(input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1399,10 @@ document\json\cjson\CreateString(string := input_string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strings` | `const char * const *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
+| `strings` | `c.lmx_systems_cjson_readonly_char_const_3ca6505563` | — |
+| `count` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringArray ( const char * const * strings , int count )
@@ -1428,10 +1430,10 @@ cJSON_Delete(root);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateStringArray`](../document.lm2#L58502):**
 
 ```lm2
-document\json\cjson\CreateStringArray(strings := input_strings; count := input_count)
+document\json\cjson\CreateStringArray(input_strings input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1446,9 +1448,9 @@ document\json\cjson\CreateStringArray(strings := input_strings; count := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
@@ -1458,10 +1460,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateStringReference`](../document.lm2#L58176):**
 
 ```lm2
-document\json\cjson\CreateStringReference(string := input_string)
+document\json\cjson\CreateStringReference(input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1482,7 +1484,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateTrue ( void )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_CreateTrue`](../document.lm2#L58790):**
 
 ```lm2
 document\json\cjson\CreateTrue()
@@ -1500,9 +1502,9 @@ document\json\cjson\CreateTrue()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `cJSON *` | Параметр исходного C-объявления. |
+| `item` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
@@ -1532,10 +1534,10 @@ root = cJSON_CreateStringArray(strings, 7);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_Delete`](../document.lm2#L58829):**
 
 ```lm2
-document\json\cjson\Delete(item := input_item)
+document\json\cjson\Delete(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1548,10 +1550,10 @@ document\json\cjson\Delete(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON *` | Параметр исходного C-объявления. |
-| `which` | `int` | Параметр исходного C-объявления. |
+| `array` | `@c.cJSON` | — |
+| `which` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
@@ -1559,10 +1561,10 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_DeleteItemFromArray`](../document.lm2#L58704):**
 
 ```lm2
-document\json\cjson\DeleteItemFromArray(array := input_array; which := input_which)
+document\json\cjson\DeleteItemFromArray(input_array input_which)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1577,10 +1579,10 @@ document\json\cjson\DeleteItemFromArray(array := input_array; which := input_whi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char * string )
@@ -1588,10 +1590,10 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_DeleteItemFromObject`](../document.lm2#L58600):**
 
 ```lm2
-document\json\cjson\DeleteItemFromObject(object := input_object; string := input_string)
+document\json\cjson\DeleteItemFromObject(input_object input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1606,10 +1608,10 @@ document\json\cjson\DeleteItemFromObject(object := input_object; string := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1617,10 +1619,10 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L58606):**
 
 ```lm2
-document\json\cjson\DeleteItemFromObjectCaseSensitive(object := input_object; string := input_string)
+document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1635,10 +1637,10 @@ document\json\cjson\DeleteItemFromObjectCaseSensitive(object := input_object; st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON *` | Параметр исходного C-объявления. |
-| `which` | `int` | Параметр исходного C-объявления. |
+| `array` | `@c.cJSON` | — |
+| `which` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
@@ -1646,10 +1648,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_DetachItemFromArray`](../document.lm2#L58694):**
 
 ```lm2
-document\json\cjson\DetachItemFromArray(array := input_array; which := input_which)
+document\json\cjson\DetachItemFromArray(input_array input_which)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1664,10 +1666,10 @@ document\json\cjson\DetachItemFromArray(array := input_array; which := input_whi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const char * string )
@@ -1675,10 +1677,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const cha
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_DetachItemFromObject`](../document.lm2#L58584):**
 
 ```lm2
-document\json\cjson\DetachItemFromObject(object := input_object; string := input_string)
+document\json\cjson\DetachItemFromObject(input_object input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1693,10 +1695,10 @@ document\json\cjson\DetachItemFromObject(object := input_object; string := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1704,10 +1706,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * objec
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L58590):**
 
 ```lm2
-document\json\cjson\DetachItemFromObjectCaseSensitive(object := input_object; string := input_string)
+document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1722,10 +1724,10 @@ document\json\cjson\DetachItemFromObjectCaseSensitive(object := input_object; st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `cJSON *` | Параметр исходного C-объявления. |
-| `item` | `cJSON * const` | Параметр исходного C-объявления. |
+| `parent` | `@c.cJSON` | — |
+| `item` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * const item )
@@ -1735,10 +1737,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * c
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_DetachItemViaPointer`](../document.lm2#L58553):**
 
 ```lm2
-document\json\cjson\DetachItemViaPointer(parent := input_parent; item := input_item)
+document\json\cjson\DetachItemViaPointer(input_parent input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1751,10 +1753,10 @@ document\json\cjson\DetachItemViaPointer(parent := input_parent; item := input_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON *` | Параметр исходного C-объявления. |
-| `recurse` | `cJSON_bool` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `recurse` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recurse )
@@ -1764,10 +1766,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recur
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_Duplicate`](../document.lm2#L58370):**
 
 ```lm2
-document\json\cjson\Duplicate(item := input_item; recurse := input_recurse)
+document\json\cjson\Duplicate(input_item input_recurse)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1780,10 +1782,10 @@ document\json\cjson\Duplicate(item := input_item; recurse := input_recurse)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `const cJSON *` | Параметр исходного C-объявления. |
-| `index` | `int` | Параметр исходного C-объявления. |
+| `array` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `index` | `int` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
@@ -1793,10 +1795,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_GetArrayItem`](../document.lm2#L58395):**
 
 ```lm2
-document\json\cjson\GetArrayItem(array := input_array; index := input_index)
+document\json\cjson\GetArrayItem(input_array input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1809,9 +1811,9 @@ document\json\cjson\GetArrayItem(array := input_array; index := input_index)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `const cJSON *` | Параметр исходного C-объявления. |
+| `array` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
@@ -1821,10 +1823,10 @@ CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_GetArraySize`](../document.lm2#L58032):**
 
 ```lm2
-document\json\cjson\GetArraySize(array := input_array)
+document\json\cjson\GetArraySize(input_array)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1847,7 +1849,7 @@ CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_GetErrorPtr`](../document.lm2#L58755):**
 
 ```lm2
 document\json\cjson\GetErrorPtr()
@@ -1863,9 +1865,9 @@ document\json\cjson\GetErrorPtr()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
@@ -1873,10 +1875,10 @@ CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_GetNumberValue`](../document.lm2#L58128):**
 
 ```lm2
-document\json\cjson\GetNumberValue(item := input_item)
+document\json\cjson\GetNumberValue(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1891,10 +1893,10 @@ document\json\cjson\GetNumberValue(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const cJSON * const` | Параметр исходного C-объявления. |
-| `string` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , const char * const string )
@@ -1904,10 +1906,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , cons
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_GetObjectItem`](../document.lm2#L58440):**
 
 ```lm2
-document\json\cjson\GetObjectItem(object := input_object; string := input_string)
+document\json\cjson\GetObjectItem(input_object input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1920,10 +1922,10 @@ document\json\cjson\GetObjectItem(object := input_object; string := input_string
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const cJSON * const` | Параметр исходного C-объявления. |
-| `string` | `const char * const` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_const_8054fafe87` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const object , const char * const string )
@@ -1931,10 +1933,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const 
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L58446):**
 
 ```lm2
-document\json\cjson\GetObjectItemCaseSensitive(object := input_object; string := input_string)
+document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1949,9 +1951,9 @@ document\json\cjson\GetObjectItemCaseSensitive(object := input_object; string :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
@@ -1961,10 +1963,10 @@ CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_GetStringValue`](../document.lm2#L58138):**
 
 ```lm2
-document\json\cjson\GetStringValue(item := input_item)
+document\json\cjson\GetStringValue(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1977,10 +1979,10 @@ document\json\cjson\GetStringValue(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const char * string )
@@ -1988,10 +1990,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const c
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_HasObjectItem`](../document.lm2#L58382):**
 
 ```lm2
-document\json\cjson\HasObjectItem(object := input_object; string := input_string)
+document\json\cjson\HasObjectItem(input_object input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2006,9 +2008,9 @@ document\json\cjson\HasObjectItem(object := input_object; string := input_string
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hooks` | `cJSON_Hooks *` | Параметр исходного C-объявления. |
+| `hooks` | `@c.cJSON_Hooks` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
@@ -2018,10 +2020,10 @@ CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_InitHooks`](../document.lm2#L58839):**
 
 ```lm2
-document\json\cjson\InitHooks(hooks := input_hooks)
+document\json\cjson\InitHooks(input_hooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2034,11 +2036,11 @@ document\json\cjson\InitHooks(hooks := input_hooks)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON *` | Параметр исходного C-объявления. |
-| `which` | `int` | Параметр исходного C-объявления. |
-| `newitem` | `cJSON *` | Параметр исходного C-объявления. |
+| `array` | `@c.cJSON` | — |
+| `which` | `int` | — |
+| `newitem` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which , cJSON * newitem )
@@ -2048,10 +2050,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which 
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_InsertItemInArray`](../document.lm2#L58719):**
 
 ```lm2
-document\json\cjson\InsertItemInArray(array := input_array; which := input_which; newitem := input_newitem)
+document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2064,9 +2066,9 @@ document\json\cjson\InsertItemInArray(array := input_array; which := input_which
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
@@ -2074,10 +2076,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsArray`](../document.lm2#L58073):**
 
 ```lm2
-document\json\cjson\IsArray(item := input_item)
+document\json\cjson\IsArray(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2092,9 +2094,9 @@ document\json\cjson\IsArray(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
@@ -2102,10 +2104,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsBool`](../document.lm2#L58078):**
 
 ```lm2
-document\json\cjson\IsBool(item := input_item)
+document\json\cjson\IsBool(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2120,9 +2122,9 @@ document\json\cjson\IsBool(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
@@ -2130,10 +2132,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsFalse`](../document.lm2#L58083):**
 
 ```lm2
-document\json\cjson\IsFalse(item := input_item)
+document\json\cjson\IsFalse(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2148,9 +2150,9 @@ document\json\cjson\IsFalse(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
@@ -2160,10 +2162,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsInvalid`](../document.lm2#L58089):**
 
 ```lm2
-document\json\cjson\IsInvalid(item := input_item)
+document\json\cjson\IsInvalid(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2176,9 +2178,9 @@ document\json\cjson\IsInvalid(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
@@ -2186,10 +2188,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsNull`](../document.lm2#L58094):**
 
 ```lm2
-document\json\cjson\IsNull(item := input_item)
+document\json\cjson\IsNull(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2204,9 +2206,9 @@ document\json\cjson\IsNull(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
@@ -2214,10 +2216,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsNumber`](../document.lm2#L58099):**
 
 ```lm2
-document\json\cjson\IsNumber(item := input_item)
+document\json\cjson\IsNumber(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2232,9 +2234,9 @@ document\json\cjson\IsNumber(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
@@ -2242,10 +2244,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsObject`](../document.lm2#L58104):**
 
 ```lm2
-document\json\cjson\IsObject(item := input_item)
+document\json\cjson\IsObject(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2260,9 +2262,9 @@ document\json\cjson\IsObject(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
@@ -2270,10 +2272,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsRaw`](../document.lm2#L58109):**
 
 ```lm2
-document\json\cjson\IsRaw(item := input_item)
+document\json\cjson\IsRaw(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2288,9 +2290,9 @@ document\json\cjson\IsRaw(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
@@ -2298,10 +2300,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsString`](../document.lm2#L58114):**
 
 ```lm2
-document\json\cjson\IsString(item := input_item)
+document\json\cjson\IsString(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2316,9 +2318,9 @@ document\json\cjson\IsString(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON * const` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_const_22a77aadf5` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
@@ -2326,10 +2328,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_IsTrue`](../document.lm2#L58119):**
 
 ```lm2
-document\json\cjson\IsTrue(item := input_item)
+document\json\cjson\IsTrue(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2344,9 +2346,9 @@ document\json\cjson\IsTrue(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `char *` | Параметр исходного C-объявления. |
+| `json` | `@char` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
@@ -2356,10 +2358,10 @@ CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_Minify`](../document.lm2#L58851):**
 
 ```lm2
-document\json\cjson\Minify(json := input_json)
+document\json\cjson\Minify(input_json)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2372,9 +2374,9 @@ document\json\cjson\Minify(json := input_json)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
@@ -2384,10 +2386,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_Parse`](../document.lm2#L58186):**
 
 ```lm2
-document\json\cjson\Parse(value := input_value)
+document\json\cjson\Parse(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2400,10 +2402,10 @@ document\json\cjson\Parse(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const char *` | Параметр исходного C-объявления. |
-| `buffer_length` | `size_t` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `buffer_length` | `size_t` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buffer_length )
@@ -2411,10 +2413,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buf
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_ParseWithLength`](../document.lm2#L58474):**
 
 ```lm2
-document\json\cjson\ParseWithLength(value := input_value; buffer_length := input_buffer_length)
+document\json\cjson\ParseWithLength(input_value input_buffer_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2429,12 +2431,12 @@ document\json\cjson\ParseWithLength(value := input_value; buffer_length := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const char *` | Параметр исходного C-объявления. |
-| `buffer_length` | `size_t` | Параметр исходного C-объявления. |
-| `return_parse_end` | `const char * *` | Параметр исходного C-объявления. |
-| `require_null_terminated` | `cJSON_bool` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `buffer_length` | `size_t` | — |
+| `return_parse_end` | `c.lmx_systems_cjson_readonly_char_e9f0fed220` | — |
+| `require_null_terminated` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t buffer_length , const char * * return_parse_end , cJSON_bool require_null_terminated )
@@ -2442,10 +2444,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_ParseWithLengthOpts`](../document.lm2#L58490):**
 
 ```lm2
-document\json\cjson\ParseWithLengthOpts(value := input_value; buffer_length := input_buffer_length; return_parse_end := input_return_parse_end; require_null_terminated := input_require_null_terminated)
+document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2460,11 +2462,11 @@ document\json\cjson\ParseWithLengthOpts(value := input_value; buffer_length := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const char *` | Параметр исходного C-объявления. |
-| `return_parse_end` | `const char * *` | Параметр исходного C-объявления. |
-| `require_null_terminated` | `cJSON_bool` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `return_parse_end` | `c.lmx_systems_cjson_readonly_char_e9f0fed220` | — |
+| `require_null_terminated` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char * * return_parse_end , cJSON_bool require_null_terminated )
@@ -2474,10 +2476,10 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char *
 
 **Native result:** `cJSON *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_ParseWithOpts`](../document.lm2#L58462):**
 
 ```lm2
-document\json\cjson\ParseWithOpts(value := input_value; return_parse_end := input_return_parse_end; require_null_terminated := input_require_null_terminated)
+document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2490,9 +2492,9 @@ document\json\cjson\ParseWithOpts(value := input_value; return_parse_end := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON *` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_Print ( const cJSON * item )
@@ -2522,10 +2524,10 @@ if (buf == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_Print`](../document.lm2#L58057):**
 
 ```lm2
-document\json\cjson\Print(item := input_item)
+document\json\cjson\Print(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2538,11 +2540,11 @@ document\json\cjson\Print(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON *` | Параметр исходного C-объявления. |
-| `prebuffer` | `int` | Параметр исходного C-объявления. |
-| `fmt` | `cJSON_bool` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
+| `prebuffer` | `int` | — |
+| `fmt` | `c.cJSON_bool` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer , cJSON_bool fmt )
@@ -2552,10 +2554,10 @@ CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_PrintBuffered`](../document.lm2#L58411):**
 
 ```lm2
-document\json\cjson\PrintBuffered(item := input_item; prebuffer := input_prebuffer; fmt := input_fmt)
+document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2568,12 +2570,12 @@ document\json\cjson\PrintBuffered(item := input_item; prebuffer := input_prebuff
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `cJSON *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `length` | `const int` | Параметр исходного C-объявления. |
-| `format` | `const cJSON_bool` | Параметр исходного C-объявления. |
+| `item` | `@c.cJSON` | — |
+| `buffer` | `@char` | — |
+| `length` | `c.lmx_systems_cjson_readonly_int_90e8d7dc8c` | — |
+| `format` | `c.lmx_systems_cjson_readonly_cJSON_bool_65627fd002` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_PrintPreallocated ( cJSON * item , char * buffer , const int length , const cJSON_bool format )
@@ -2603,10 +2605,10 @@ if (!cJSON_PrintPreallocated(root, buf, (int)len, 1)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_PrintPreallocated`](../document.lm2#L58744):**
 
 ```lm2
-document\json\cjson\PrintPreallocated(item := input_item; buffer := input_buffer; length := input_length; format := input_format)
+document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2619,9 +2621,9 @@ document\json\cjson\PrintPreallocated(item := input_item; buffer := input_buffer
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const cJSON *` | Параметр исходного C-объявления. |
+| `item` | `c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
@@ -2631,10 +2633,10 @@ CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_PrintUnformatted`](../document.lm2#L58063):**
 
 ```lm2
-document\json\cjson\PrintUnformatted(item := input_item)
+document\json\cjson\PrintUnformatted(input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2647,11 +2649,11 @@ document\json\cjson\PrintUnformatted(item := input_item)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON *` | Параметр исходного C-объявления. |
-| `which` | `int` | Параметр исходного C-объявления. |
-| `newitem` | `cJSON *` | Параметр исходного C-объявления. |
+| `array` | `@c.cJSON` | — |
+| `which` | `int` | — |
+| `newitem` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which , cJSON * newitem )
@@ -2659,10 +2661,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_ReplaceItemInArray`](../document.lm2#L58726):**
 
 ```lm2
-document\json\cjson\ReplaceItemInArray(array := input_array; which := input_which; newitem := input_newitem)
+document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2677,11 +2679,11 @@ document\json\cjson\ReplaceItemInArray(array := input_array; which := input_whic
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `newitem` | `cJSON *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `newitem` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const char * string , cJSON * newitem )
@@ -2689,10 +2691,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const c
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_ReplaceItemInObject`](../document.lm2#L58662):**
 
 ```lm2
-document\json\cjson\ReplaceItemInObject(object := input_object; string := input_string; newitem := input_newitem)
+document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2707,11 +2709,11 @@ document\json\cjson\ReplaceItemInObject(object := input_object; string := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `newitem` | `cJSON *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `string` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
+| `newitem` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * object , const char * string , cJSON * newitem )
@@ -2719,10 +2721,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * obj
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L58669):**
 
 ```lm2
-document\json\cjson\ReplaceItemInObjectCaseSensitive(object := input_object; string := input_string; newitem := input_newitem)
+document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2737,11 +2739,11 @@ document\json\cjson\ReplaceItemInObjectCaseSensitive(object := input_object; str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `cJSON * const` | Параметр исходного C-объявления. |
-| `item` | `cJSON * const` | Параметр исходного C-объявления. |
-| `replacement` | `cJSON *` | Параметр исходного C-объявления. |
+| `parent` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `item` | `c.lmx_systems_cjson_cJSON_const_978b1282f1` | — |
+| `replacement` | `@c.cJSON` | — |
 
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent , cJSON * const item , cJSON * replacement )
@@ -2749,10 +2751,10 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent ,
 
 **Native result:** `cJSON_bool`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_ReplaceItemViaPointer`](../document.lm2#L58330):**
 
 ```lm2
-document\json\cjson\ReplaceItemViaPointer(parent := input_parent; item := input_item; replacement := input_replacement)
+document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2767,10 +2769,10 @@ document\json\cjson\ReplaceItemViaPointer(parent := input_parent; item := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `number` | `double` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `number` | `double` | — |
 
 ```c
 CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
@@ -2780,10 +2782,10 @@ CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_SetNumberHelper`](../document.lm2#L58682):**
 
 ```lm2
-document\json\cjson\SetNumberHelper(object := input_object; number := input_number)
+document\json\cjson\SetNumberHelper(input_object input_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2796,10 +2798,10 @@ document\json\cjson\SetNumberHelper(object := input_object; number := input_numb
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON *` | Параметр исходного C-объявления. |
-| `valuestring` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `@c.cJSON` | — |
+| `valuestring` | `c.lmx_systems_cjson_readonly_char_16ec5bc7dd` | — |
 
 ```c
 CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * valuestring )
@@ -2809,10 +2811,10 @@ CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * val
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_SetValuestring`](../document.lm2#L58618):**
 
 ```lm2
-document\json\cjson\SetValuestring(object := input_object; valuestring := input_valuestring)
+document\json\cjson\SetValuestring(input_object input_valuestring)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2854,7 +2856,7 @@ int CJSON_CDECL main(void)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cJSON_Version`](../document.lm2#L58761):**
 
 ```lm2
 document\json\cjson\Version()
@@ -2870,9 +2872,9 @@ document\json\cjson\Version()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `void *` | Параметр исходного C-объявления. |
+| `object` | `@` | — |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_free ( void * object )
@@ -2880,10 +2882,10 @@ CJSON_PUBLIC ( void ) cJSON_free ( void * object )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_free`](../document.lm2#L58799):**
 
 ```lm2
-document\json\cjson\free(object := input_object)
+document\json\cjson\free(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2898,9 +2900,9 @@ document\json\cjson\free(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `size` | `size_t` | — |
 
 ```c
 CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
@@ -2910,10 +2912,10 @@ object malloc/free, использующие function malloc/free, устано�
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`cJSON_malloc`](../document.lm2#L58862):**
 
 ```lm2
-document\json\cjson\malloc(size := input_size)
+document\json\cjson\malloc(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

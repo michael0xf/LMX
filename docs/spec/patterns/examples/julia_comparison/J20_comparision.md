@@ -54,8 +54,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 574 | 912 | 25 |
-| LMX функциональный | 294 | 432 | 17 |
+| LMX процедурный | 568 | 906 | 25 |
+| LMX функциональный | 292 | 430 | 17 |
 | Julia | <span style="color:#176233"><u>111</u></span> | 131 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -70,27 +70,27 @@ Example:
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws)
         @: info FxSeqInfo\get(items)
-        @: out FxSeqAllocate\make(info\arrayType; length(items))
+        @: out FxSeqAllocate\make(info\arrayType, length(items))
         int: i 0
         while: i < length(items)
-            @: held FxSeqRead\read(items; i)
+            @: held FxSeqRead\read(items i)
             @: value \held
             int: j i
             while: j > 0
-                @: previous FxSeqRead\read(out; j - 1)
+                @: previous FxSeqRead\read(out, j - 1)
                 @: item \previous
                 if: (item\key > value\key) - (item\key < value\key) <= 0
                     break
-                FxSeqStore\write(out; j; previous)
+                FxSeqStore\write(out j previous)
                 j -= 1
-            FxSeqStore\write(out; j; held)
+            FxSeqStore\write(out j held)
             i += 1
         if: capacity < length(out)
-            sys\resize(out; capacity)
+            sys\resize(out capacity)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J20.lm3). 574 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J20.lm3). 568 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -108,14 +108,14 @@ Example:
     return: @
     run:
         throws: copy(@sort\throws) copy(@slice\throws)
-        @: ordered sort(items; @Order\compare)
+        @: ordered sort(items, @Order\compare)
         int: count length(ordered)
         if: capacity < count
             count := capacity
-        return: slice(ordered; 0; count)
+        return: slice(ordered 0 count)
 ```
 
-[Полный исходник](source/lmx/J20.lm3). 294 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J20.lm3). 292 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Matio | [Справка](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62518) | Чтение и запись массивов MATLAB MAT с явными размерностями и типом элементов. |
+| Matio | [Справка](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62522) | Чтение и запись массивов MATLAB MAT с явными размерностями и типом элементов. |
 
 ## Содержание
 
@@ -27,16 +27,16 @@
 | `matvar`, `mat`, `index`, `name`, `fields`, `field_name`, `field_index`, `fieldname` | MAT-файл, его переменная или выбранный cell/struct-элемент. Поле выбирают по имени/индексу, ячейку — по индексу. |
 | `start`, `stride`, `edge`, `data`, `rank`, `dims`, `opt`, `compress` | Форма массива и выборка: start/stride/edge задают начало, шаг и число элементов по осям. Class_type/data_type описывают класс и представление значения, compress — режим записи. |
 
-- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L63237)
+- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L63241)
 
   Добавляет field в structure
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L63241):**
 
   ```lm2
-  document\matrix\matio\Mat_VarAddStructField(matvar := input_matvar; fieldname := input_fieldname)
+  document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -45,11 +45,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_62bdea1956fd1b3b).
 
-- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L63308)
+- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L63312)
 
   MAT переменные function
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L63312):**
 
   ```lm2
   document\matrix\matio\Mat_VarCalloc()
@@ -61,7 +61,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_23f1404b2baccebe).
 
-- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L62700)
+- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L62704)
 
   Создает переменную MAT с заданным именем и (необязательно) данными.
 
@@ -82,20 +82,28 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L62704):**
+
+  ```lm2
+  document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [mat.c:1251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1251) · [matio.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_0bc89ff60791ba18).
 
-- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L62784)
+- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L62788)
 
   Создает переменную structure MATLAB с заданным именем и field.
 
   **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L62788):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCreateStruct(name := input_name; rank := input_rank; dims := input_dims; fields := input_fields; nfields := input_nfields)
+  document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,16 +112,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_c3526c350f5e7f2a).
 
-- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L62764)
+- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L62768)
 
   Создает переменную structure MATLAB с заданным именем и field.
 
   **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L62768):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCreateStruct2(name := input_name; rank := input_rank; dims := input_dims; fields := input_fields)
+  document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,16 +130,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_73592af256724ed5).
 
-- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L63069)
+- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L63073)
 
   Удаляет переменную из файла
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L63073):**
 
   ```lm2
-  document\matrix\matio\Mat_VarDelete(mat := input_mat; name := input_name)
+  document\matrix\matio\Mat_VarDelete(input_mat input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,16 +148,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_237f5b0c5033445d).
 
-- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L62891)
+- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L62895)
 
   Дублирует structure matvar_t.
 
   **Результат:** pointer на дублированную structure matvar_t.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L62895):**
 
   ```lm2
-  document\matrix\matio\Mat_VarDuplicate(in := input_in; opt := input_opt)
+  document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,14 +166,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7208cb418400d258).
 
-- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L63356)
+- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L63360)
 
   Освобождает всю выделенную memory, связанную со structure.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L63360):**
 
   ```lm2
-  document\matrix\matio\Mat_VarFree(matvar := input_matvar)
+  document\matrix\matio\Mat_VarFree(input_matvar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,16 +182,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_d28005bff9ff7151).
 
-- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L62904)
+- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L62908)
 
   Возвращает pointer на array ячеек по определенному index.
 
   **Результат:** pointer на field array ячеек в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L62908):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCell(matvar := input_matvar; index := input_index)
+  document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -192,16 +200,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_791506cf277c7a8a).
 
-- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L62838)
+- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L62842)
 
   Индексирует array ячеек
 
   **Результат:** array pointer на ячейки
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L62842):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCells(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge)
+  document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,16 +218,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_239ec5a73ac5ce57).
 
-- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L62934)
+- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L62938)
 
   Индексирует array ячеек
 
   **Результат:** array pointer на ячейки
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L62938):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCellsLinear(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge)
+  document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,16 +236,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_cd8ffccbfb291340).
 
-- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L62615)
+- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L62619)
 
   Возвращает имя class MCOS для непрозрачной/объектной переменной.
 
   **Результат:** string имени class или NULL, если это не переменная MCOS.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L62619):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetClassName(matvar := input_matvar)
+  document\matrix\matio\Mat_VarGetClassName(input_matvar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,16 +254,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_04da0cb78b52aa8b).
 
-- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L62637)
+- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L62641)
 
   Возвращает количество field в структурной переменной
 
   **Результат:** Количество field
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L62641):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetNumberOfFields(matvar := input_matvar)
+  document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,16 +272,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_9c415487db8ccc25).
 
-- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L62626)
+- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L62630)
 
   Вычисляет размер переменной Matlab в byte
 
   **Результат:** размер переменной в byte или 0 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L62630):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetSize(matvar := input_matvar)
+  document\matrix\matio\Mat_VarGetSize(input_matvar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,16 +290,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_566426dd470ad09a).
 
-- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L62973)
+- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L62977)
 
   Находит field structure
 
   **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L62977):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructField(matvar := input_matvar; name_or_index := input_name_or_index; opt := input_opt; index := input_index)
+  document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,16 +308,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7a91f8e86d57b5b4).
 
-- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L62989)
+- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L62993)
 
   Находит field structure по index field
 
   **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L62993):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldByIndex(matvar := input_matvar; field_index := input_field_index; index := input_index)
+  document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,16 +326,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_1d71c3566bddee65).
 
-- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L62874)
+- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L62878)
 
   Находит field structure по имени field
 
   **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L62878):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldByName(matvar := input_matvar; field_name := input_field_name; index := input_index)
+  document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -336,16 +344,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f2d2e7cebbf0bc28).
 
-- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L62604)
+- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L62608)
 
   Возвращает имена полей структурной переменной
 
   **Результат:** array имен полей
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L62608):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldnames(matvar := input_matvar)
+  document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,16 +362,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_3f3a7e3d35995321).
 
-- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L62858)
+- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L62862)
 
   Индексирует structure
 
   **Результат:** Новый array structure с field, индексированными от `matvar.`.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L62862):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructs(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge; copy_fields := input_copy_fields)
+  document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -372,16 +380,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_33d85b3493421b06).
 
-- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L62954)
+- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L62958)
 
   Индексирует structure
 
   **Результат:** Новая structure с field, проиндексированными из matvar.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L62958):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructsLinear(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge; copy_fields := input_copy_fields)
+  document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,14 +398,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_177def12c9bebcc3).
 
-- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L62916)
+- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L62920)
 
   Печатает переменную информацию
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L62920):**
 
   ```lm2
-  document\matrix\matio\Mat_VarPrint(matvar := input_matvar; printdata := input_printdata)
+  document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,16 +414,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_e2d36f969794f612).
 
-- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L63082)
+- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L63086)
 
   Считывает переменную с заданным именем из файла MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L63086):**
 
   ```lm2
-  document\matrix\matio\Mat_VarRead(mat := input_mat; name := input_name)
+  document\matrix\matio\Mat_VarRead(input_mat input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -424,16 +432,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_bf36a80a4343004e).
 
-- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L63187)
+- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L63191)
 
   Считывает переменные данные MAT из файла.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L63191):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadData(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+  document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -442,16 +450,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_31f6e2ce10ae92fc).
 
-- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L63129)
+- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L63133)
 
   Считывает все данные для переменной Matlab.
 
   **Результат:** ненулевое значение в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L63133):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadDataAll(mat := input_mat; matvar := input_matvar)
+  document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -460,16 +468,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f90828da1c2361cb).
 
-- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L63209)
+- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L63213)
 
   Считывает подмножество переменной MAT, используя индексацию 1-D.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L63213):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadDataLinear(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+  document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,16 +486,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_9873043966bb4106).
 
-- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L63090)
+- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L63094)
 
   Считывает информацию о переменной с заданным именем из файла MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L63094):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadInfo(mat := input_mat; name := input_name)
+  document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,16 +504,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_b00ed6a7aa741087).
 
-- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L63338)
+- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L63342)
 
   Считывает следующую переменную в файле MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L63342):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNext(mat := input_mat)
+  document\matrix\matio\Mat_VarReadNext(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,16 +522,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_220bffe162dc5319).
 
-- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L63345)
+- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L63349)
 
   Считывает информацию о следующей переменной в файле MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L63349):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextInfo(mat := input_mat)
+  document\matrix\matio\Mat_VarReadNextInfo(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,16 +540,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a07a016d3b1b45d7).
 
-- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L63106)
+- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L63110)
 
   Считывает информацию следующей переменной в отфильтрованном файле MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L63110):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextInfoPredicate(mat := input_mat; pred := input_pred; user_data := input_user_data)
+  document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -550,16 +558,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_ffb737e24610a0ad).
 
-- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L63115)
+- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L63119)
 
   Считывает следующую переменную в отфильтрованном файле MAT.
 
   **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L63119):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextPredicate(mat := input_mat; pred := input_pred; user_data := input_user_data)
+  document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -568,16 +576,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_66feeedd1079788b).
 
-- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L63271)
+- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L63275)
 
   Устанавливает элемент array ячеек по определенному index
 
   **Результат:** pointer на предыдущий элемент ячейки или NULL, если предыдущего элемента ячейки не было или произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L63275):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetCell(matvar := input_matvar; index := input_index; cell := input_cell)
+  document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -586,16 +594,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_0af762344c187dc4).
 
-- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L63289)
+- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L63293)
 
   Устанавливает field structure в заданную переменную
 
   **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L63293):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetStructFieldByIndex(matvar := input_matvar; field_index := input_field_index; index := input_index; field := input_field)
+  document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,16 +612,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_2316a516b93fd30b).
 
-- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L63255)
+- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L63259)
 
   Устанавливает field structure в заданную переменную
 
   **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L63259):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetStructFieldByName(matvar := input_matvar; field_name := input_field_name; index := input_index; field := input_field)
+  document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,16 +630,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_910c71733fbca6f6).
 
-- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L63146)
+- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L63150)
 
   Записывает заданную переменную MAT в файл MAT.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L63150):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWrite(mat := input_mat; matvar := input_matvar; compress := input_compress)
+  document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,16 +648,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a687c0f2eaeb2bc7).
 
-- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L63165)
+- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L63169)
 
   Записывает/добавляет данную переменную MAT в файл версии 7.3 MAT .
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L63169):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteAppend(mat := input_mat; matvar := input_matvar; compress := input_compress; dim := input_dim)
+  document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,16 +666,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f8f3ed7c2c0ac8c4).
 
-- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L62806)
+- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L62810)
 
   Записывает данные в переменную MAT.
 
   **Результат:** 1
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L62810):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteData(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+  document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,16 +684,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_dc8135c294f75046).
 
-- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L62820)
+- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L62824)
 
   Записывает заданную переменную MAT в файл MAT.
 
   **Результат:** 1
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L62824):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteInfo(mat := input_mat; matvar := input_matvar)
+  document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -706,16 +714,16 @@ MAT-файл открывают, читают или записывают пер
 | `rank`, `dims`, `index`, `matname`, `subs`, `mode`, `hdr_str`, `mat_file_ver` | Путь и режим файла, заголовок и версия MAT. Rank/dims/index/subs преобразуют линейную и многомерную индексацию; major/minor/release получают версию библиотеки. |
 | `format`, `varargs`, `level`, `prog_name`, `helpstr`, `log_func`, `verb`, `s` | Формат и значения диагностического сообщения, уровень вывода и имя программы. Log_func задаёт пользовательский обработчик сообщений MATIO. |
 
-- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L63005)
+- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L63009)
 
   Другие function
 
   **Результат:** Одиночный (линейный) индекс
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L63009):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSingleSubscript(rank := input_rank; dims := input_dims; subs := input_subs)
+  document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -724,16 +732,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_4b7870784a51d670).
 
-- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L63039)
+- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L63043)
 
   Вычислить один индекс из набора значений индекса
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L63043):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSingleSubscript2(rank := input_rank; dims := input_dims; subs := input_subs; index := input_index)
+  document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,16 +750,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_1bb3065c6ee5943c).
 
-- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L63021)
+- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L63025)
 
   Вычислить набор значений индекса из одного (линейного) индекса
 
   **Результат:** array индексов измерений
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L63025):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSubscripts(rank := input_rank; dims := input_dims; index := input_index)
+  document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,16 +768,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_8495062b4e612b53).
 
-- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L63055)
+- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L63059)
 
   Вычислить набор значений индекса из одного (линейного) индекса
 
   **Результат:** array индексов измерений
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L63059):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSubscripts2(rank := input_rank; dims := input_dims; index := input_index)
+  document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -778,16 +786,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_08e99f1257bce819).
 
-- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L63320)
+- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L63324)
 
   Закрывает открытый файл Matlab MAT.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L63324):**
 
   ```lm2
-  document\matrix\matio\Mat_Close(mat := input_mat)
+  document\matrix\matio\Mat_Close(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -796,16 +804,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_970060d7a2afaa63).
 
-- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L62717)
+- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L62721)
 
   Создайте новый файл Matlab MAT.
 
   **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L62721):**
 
   ```lm2
-  document\matrix\matio\Mat_CreateVer(matname := input_matname; hdr_str := input_hdr_str; mat_file_ver := input_mat_file_ver)
+  document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -816,38 +824,38 @@ MAT-файл открывают, читают или записывают пер
 
 - [`document\matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `Mat_Critical`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [matio.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L257)
+  Источник: [matio.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L257) · [io.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_764572380f522dcf).
 
 - [`document\matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `Mat_DebugMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [matio.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L266)
+  Источник: [matio.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L266) · [io.c:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_92577a2fdaafba24).
 
 - [`document\matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `Mat_Error`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [matio.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L258)
+  Источник: [matio.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L258) · [io.c:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_726c9349a840d28c).
 
-- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L63223)
+- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L63227)
 
   Получает список переменных файла MAT.
 
   **Результат:** array имен переменных
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L63227):**
 
   ```lm2
-  document\matrix\matio\Mat_GetDir(mat := input_mat; n := input_n)
+  document\matrix\matio\Mat_GetDir(input_mat input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,16 +864,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7aace6b0c4141e69).
 
-- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L62563)
+- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L62567)
 
   Получает режим доступа к файлу данного файла MAT.
 
   **Результат:** Режим доступа к файлу MAT
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L62567):**
 
   ```lm2
-  document\matrix\matio\Mat_GetFileAccessMode(mat := input_mat)
+  document\matrix\matio\Mat_GetFileAccessMode(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,16 +882,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_628668d4fc2e7f43).
 
-- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L62585)
+- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L62589)
 
   Получает имя для данного файла MAT.
 
   **Результат:** MAT имя файла
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L62589):**
 
   ```lm2
-  document\matrix\matio\Mat_GetFilename(mat := input_mat)
+  document\matrix\matio\Mat_GetFilename(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -892,16 +900,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_c40510c58bb2f1c4).
 
-- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L62592)
+- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L62596)
 
   Получает заголовок для данного файла MAT.
 
   **Результат:** Заголовок MAT
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L62596):**
 
   ```lm2
-  document\matrix\matio\Mat_GetHeader(mat := input_mat)
+  document\matrix\matio\Mat_GetHeader(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,14 +918,14 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_5e27162d17a3dbe7).
 
-- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L63371)
+- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L63375)
 
   Библиотечная function
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L63375):**
 
   ```lm2
-  document\matrix\matio\Mat_GetLibraryVersion(major := input_major; minor := input_minor; release := input_release)
+  document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,16 +934,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_6e2028f0726b0831).
 
-- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L62574)
+- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L62578)
 
   Получает версию данного файла MAT.
 
   **Результат:** Версия файла MAT
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L62578):**
 
   ```lm2
-  document\matrix\matio\Mat_GetVersion(mat := input_mat)
+  document\matrix\matio\Mat_GetVersion(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -944,7 +952,7 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_dac68f6e93d5db8a).
 
-- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L62551)
+- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L62555)
 
   Выводит вспомогательную строку на стандартный вывод и завершает работу со статусом EXIT_SUCCESS (обычно 0).
 
@@ -957,15 +965,23 @@ MAT-файл открывают, читают или записывают пер
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L62555):**
+
+  ```lm2
+  document\matrix\matio\Mat_Help(input_helpstr)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [io.c:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L408) · [matio.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_14a09d69a1866858).
 
-- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L63299)
+- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L63303)
 
   Закрывает систему журналирования
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L63303):**
 
   ```lm2
   document\matrix\matio\Mat_LogClose()
@@ -977,16 +993,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_145845907154d34d).
 
-- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L62540)
+- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L62544)
 
   Инициализирует систему журналирования
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L62544):**
 
   ```lm2
-  document\matrix\matio\Mat_LogInit(prog_name := input_prog_name)
+  document\matrix\matio\Mat_LogInit(input_prog_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -995,16 +1011,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_d8c13f6aae912530).
 
-- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L62731)
+- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L62735)
 
   Инициализирует систему журналирования
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L62735):**
 
   ```lm2
-  document\matrix\matio\Mat_LogInitFunc(prog_name := input_prog_name; log_func := input_log_func)
+  document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1015,22 +1031,22 @@ MAT-файл открывают, читают или записывают пер
 
 - [`document\matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `Mat_Message`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [matio.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L265)
+  Источник: [matio.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L265) · [io.c:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_34106572540ce0cb).
 
-- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L62746)
+- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L62750)
 
   Открывает существующий файл Matlab MAT.
 
   **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L62750):**
 
   ```lm2
-  document\matrix\matio\Mat_Open(matname := input_matname; mode := input_mode)
+  document\matrix\matio\Mat_Open(input_matname input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1039,16 +1055,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a87a9710926dc74f).
 
-- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L63327)
+- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L63331)
 
   Перематывает файл Matlab MAT к первой переменной.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L63331):**
 
   ```lm2
-  document\matrix\matio\Mat_Rewind(mat := input_mat)
+  document\matrix\matio\Mat_Rewind(input_mat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1057,14 +1073,14 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_e4a0fd5db1f648b0).
 
-- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L62659)
+- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L62663)
 
   Установить parameter отладки
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L62663):**
 
   ```lm2
-  document\matrix\matio\Mat_SetDebug(d := input_d)
+  document\matrix\matio\Mat_SetDebug(input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1073,14 +1089,14 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_455163f1ae540e99).
 
-- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L62671)
+- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L62675)
 
   io.c
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L62675):**
 
   ```lm2
-  document\matrix\matio\Mat_SetVerbose(verb := input_verb; s := input_s)
+  document\matrix\matio\Mat_SetVerbose(input_verb input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1089,16 +1105,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a48212b0db5c35bb).
 
-- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L62528)
+- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L62532)
 
   Вычислить размер datatype MAT
 
   **Результат:** размер datatype в byte
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L62532):**
 
   ```lm2
-  document\matrix\matio\Mat_SizeOf(data_type := input_data_type)
+  document\matrix\matio\Mat_SizeOf(input_data_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,16 +1123,16 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_3ded817195ca9354).
 
-- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L62649)
+- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L62653)
 
   Возвращает размер class Matlab.
 
   **Результат:** Размер class
 
-  **Форма вызова:**
+  **Форма вызова [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L62653):**
 
   ```lm2
-  document\matrix\matio\Mat_SizeOfClass(class_type := input_class_type)
+  document\matrix\matio\Mat_SizeOfClass(input_class_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,17 +1143,17 @@ MAT-файл открывают, читают или записывают пер
 
 - [`document\matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `Mat_VerbMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [matio.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L267)
+  Источник: [matio.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L267) · [io.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_48e5e6df4d812756).
 
 - [`document\matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `Mat_Warning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [matio.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L268)
+  Источник: [matio.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L268) · [io.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L487)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_73704d8df1bc3a3e).
 
@@ -1156,7 +1172,7 @@ Examples:
         c.lmx_knowledge_extra_matio_readonly_int_f3e979897c: subs
         return: c.lmx_knowledge_extra_matio_EXTERN_int_f6cda881bc
         run:
-            return: document\matrix\Mat_CalcSingleSubscript(rank := rank; dims := dims; subs := subs)
+            return: document\matrix\Mat_CalcSingleSubscript(rank dims subs)
 ```
 
 Нативные входы этого примера:

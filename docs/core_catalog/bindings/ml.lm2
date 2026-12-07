@@ -28,7 +28,7 @@ ml:
                 #   expected_output (double)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_c55981e6d1e00d43
                 compute_error:
-                    return: c.compute_error(output; expected_output)
+                    return: c.compute_error(output expected_output)
         ---
         mixed_double_c_ActivationFunction:
             x_func:
@@ -40,13 +40,13 @@ ml:
                 #   func (ActivationFunction)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_4740df7b22b29d1d
                 activation_function:
-                    return: c.activation_function(x; func)
+                    return: c.activation_function(x func)
                 # Arguments:
                 #   x (double)
                 #   func (ActivationFunction)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_2e329ad92dbc0d2c
                 activation_function_derivative:
-                    return: c.activation_function_derivative(x; func)
+                    return: c.activation_function_derivative(x func)
         ---
         mixed_double_double_c_LossFunction:
             output_expected_output_loss_function:
@@ -60,7 +60,7 @@ ml:
                 #   loss_function (LossFunction)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_abaccd0c59cda47f
                 compute_loss_derivative:
-                    return: c.compute_loss_derivative(output; expected_output; loss_function)
+                    return: c.compute_loss_derivative(output expected_output loss_function)
         ---
         mixed_int_c_lmx_micro_mlp_afan_neural_network_readonly_int_83ab415c6_49e19ea4c886:
             num_layers_neurons_per_layer_activation_lossFunction_to_ref_c_NeuralNetwork:
@@ -77,7 +77,7 @@ ml:
                 # Created by afan on 2024/7/6.
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_f72c89f5c15a80d2
                 create_network:
-                    return: c.create_network(num_layers; neurons_per_layer; activation; lossFunction)
+                    return: c.create_network(num_layers neurons_per_layer activation lossFunction)
         ---
         mixed_ref_c_NeuralNetwork_c_lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105:
             network_filename_to_void:
@@ -88,7 +88,7 @@ ml:
                 #   filename (const char *)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_f698e816fb4822c1
                 save_network:
-                    c.save_network(network; filename)
+                    c.save_network(network filename)
         ---
         mixed_ref_c_NeuralNetwork_c_lmx_micro_mlp_afan_neural_network_readonly_double_4429459082:
             network_input_to_void:
@@ -99,7 +99,7 @@ ml:
                 #   input (const double *)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_ed0faad8871e1ca0
                 forward_propagation:
-                    c.forward_propagation(network; input)
+                    c.forward_propagation(network input)
         ---
         mixed_ref_c_NeuralNetwork_double_double:
             network_min_max_to_void:
@@ -112,7 +112,7 @@ ml:
                 #   max (double)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_6a8dea120ad65df6
                 initialize_weights:
-                    c.initialize_weights(network; min; max)
+                    c.initialize_weights(network min max)
         ---
         mixed_ref_c_NeuralNetwork_ref_double_double:
             network_expected_output_learning_rate_to_void:
@@ -125,7 +125,7 @@ ml:
                 #   learning_rate (double)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_e56fc63f281e8470
                 backward_propagation:
-                    c.backward_propagation(network; expected_output; learning_rate)
+                    c.backward_propagation(network expected_output learning_rate)
         ---
         mixed_ref_double_ref_double_int_c_LossFunction:
             output_expected_output_length_loss_function_to_double:
@@ -141,7 +141,7 @@ ml:
                 #   loss_function (LossFunction)
                 # Usage and sources: help/micro_mlp_afan_neural_network.md#method-capi_4c5c719b086d7fe8
                 compute_loss:
-                    return: c.compute_loss(output; expected_output; length; loss_function)
+                    return: c.compute_loss(output expected_output length loss_function)
         ---
         ref_c_NeuralNetwork:
             network_to_void:
@@ -206,7 +206,7 @@ ml:
                     # Arithmetic mean of the rows selected by ids, optionally L2-normalized.
                     # Usage and sources: help/embeddings_static_embeddings.md#method-capi_1366d11eaa6d7b12
                     lmx_static_embeddings_encode_ids:
-                        return: c.lmx_static_embeddings_encode_ids(table; ids; token_count; normalize; output; output_count)
+                        return: c.lmx_static_embeddings_encode_ids(table ids token_count normalize output output_count)
             ---
             static_embeddings_c_lmx_embedding_status_status_to_c_lmx_embeddings_ceab2ec325d9 :: ml\embedding\static_embeddings\c_lmx_embedding_status\status_to_c_lmx_embeddings_static_embeddings_readonly_char_2076a29110
             static_embeddings_mixed_c_lmx_embeddings_static_embeddings_readonly_c72571baefaa :: ml\embedding\static_embeddings\mixed_c_lmx_embeddings_static_embeddings_readonly_lmx_embedding_tabl_4754c51e44d5\table_ids_token_count_normalize_output_output_count_to_c_lmx_embedding_status
@@ -250,7 +250,7 @@ ml:
                 # Creates and returns a new ann.
                 # Usage and sources: help/genann_genann.md#method-capi_43af6dcbdac5233e
                 genann_init:
-                    return: c.genann_init(inputs; hidden_layers; hidden; outputs)
+                    return: c.genann_init(inputs hidden_layers hidden outputs)
         ---
         mixed_c_lmx_genann_genann_genann_const_bf7652e51e_c_lmx_genann_genan_1ac16bbb5b70:
             ann_inputs_to_c_lmx_genann_genann_double_const_5b890aac68:
@@ -263,7 +263,7 @@ ml:
                 # Runs the feedforward algorithm to calculate the ann's output.
                 # Usage and sources: help/genann_genann.md#method-capi_572c79736224574c
                 genann_run:
-                    return: c.genann_run(ann; inputs)
+                    return: c.genann_run(ann inputs)
         ---
         mixed_c_lmx_genann_genann_genann_const_bf7652e51e_c_lmx_genann_genan_8be1fc92c14e:
             ann_inputs_desired_outputs_learning_rate_to_void:
@@ -279,7 +279,7 @@ ml:
                 # Does a single backprop update.
                 # Usage and sources: help/genann_genann.md#method-capi_eccad1895adfca02
                 genann_train:
-                    c.genann_train(ann; inputs; desired_outputs; learning_rate)
+                    c.genann_train(ann inputs desired_outputs learning_rate)
         ---
         mixed_c_lmx_genann_genann_genann_const_bf7652e51e_ref_c_FILE:
             ann_out_to_void:
@@ -291,7 +291,7 @@ ml:
                 # Saves the ann.
                 # Usage and sources: help/genann_genann.md#method-capi_00abdf2bd40c96b0
                 genann_write:
-                    c.genann_write(ann; out)
+                    c.genann_write(ann out)
         ---
         mixed_c_lmx_genann_genann_readonly_genann_5be5289624_double:
             ann_a_to_double:
@@ -303,37 +303,37 @@ ml:
                 #   a (double)
                 # Usage and sources: help/genann_genann.md#method-capi_44616543c9845426
                 genann_act_linear:
-                    return: c.genann_act_linear(ann; a)
+                    return: c.genann_act_linear(ann a)
                 # Arguments:
                 #   ann (const genann *)
                 #   a (double)
                 # Usage and sources: help/genann_genann.md#method-capi_2d8e8e01ac4b3902
                 genann_act_relu:
-                    return: c.genann_act_relu(ann; a)
+                    return: c.genann_act_relu(ann a)
                 # Arguments:
                 #   ann (const genann *)
                 #   a (double)
                 # Usage and sources: help/genann_genann.md#method-capi_4d937a0997541b3b
                 genann_act_sigmoid:
-                    return: c.genann_act_sigmoid(ann; a)
+                    return: c.genann_act_sigmoid(ann a)
                 # Arguments:
                 #   ann (const genann *)
                 #   a (double)
                 # Usage and sources: help/genann_genann.md#method-capi_bb1da0ca84abfe93
                 genann_act_sigmoid_cached:
-                    return: c.genann_act_sigmoid_cached(ann; a)
+                    return: c.genann_act_sigmoid_cached(ann a)
                 # Arguments:
                 #   ann (const genann *)
                 #   a (double)
                 # Usage and sources: help/genann_genann.md#method-capi_6160f40b0554ee01
                 genann_act_tanh:
-                    return: c.genann_act_tanh(ann; a)
+                    return: c.genann_act_tanh(ann a)
                 # Arguments:
                 #   ann (const genann *)
                 #   a (double)
                 # Usage and sources: help/genann_genann.md#method-capi_e22b8ec1b9ecb5b1
                 genann_act_threshold:
-                    return: c.genann_act_threshold(ann; a)
+                    return: c.genann_act_threshold(ann a)
         ---
         ref_c_FILE:
             in_to_ref_c_genann:
@@ -440,7 +440,7 @@ ml:
                 #   k_col (int)
                 # Usage and sources: help/kann_kann.md#method-capi_cfa57dfb5e831ff7
                 kann_new_weight_conv2d:
-                    return: c.kann_new_weight_conv2d(n_out; n_in; k_row; k_col)
+                    return: c.kann_new_weight_conv2d(n_out n_in k_row k_col)
             ---
             n_out_n_in_kernel_len_to_ref_c_kad_node_t:
                 int: n_out
@@ -453,7 +453,7 @@ ml:
                 #   kernel_len (int)
                 # Usage and sources: help/kann_kann.md#method-capi_871b7681e5076004
                 kann_new_weight_conv1d:
-                    return: c.kann_new_weight_conv1d(n_out; n_in; kernel_len)
+                    return: c.kann_new_weight_conv1d(n_out n_in kernel_len)
             ---
             n_row_n_col_to_ref_c_kad_node_t:
                 int: n_row
@@ -464,7 +464,7 @@ ml:
                 #   n_col (int)
                 # Usage and sources: help/kann_kann.md#method-capi_14cc94c50803edbc
                 kann_new_weight:
-                    return: c.kann_new_weight(n_row; n_col)
+                    return: c.kann_new_weight(n_row n_col)
             ---
             n_to_ref_c_kad_node_t:
                 int: n
@@ -484,7 +484,7 @@ ml:
                 #   ann (kann_t *)
                 # Usage and sources: help/kann_kann.md#method-capi_a1e473139a105e9e
                 kann_save:
-                    c.kann_save(fn; ann)
+                    c.kann_save(fn ann)
         ---
         mixed_c_lmx_kann_kann_readonly_kann_t_ec3f42f5c2_c_uint32_t_c_int32_t:
             a_ext_flag_ext_label_to_int:
@@ -500,7 +500,7 @@ ml:
                 # Result: size>=0; -1 if not found; -2 if found multiple
                 # Usage and sources: help/kann_kann.md#method-capi_52b5d97be6564da2
                 kann_feed_dim:
-                    return: c.kann_feed_dim(a; ext_flag; ext_label)
+                    return: c.kann_feed_dim(a ext_flag ext_label)
                 # Arguments:
                 #   a (const kann_t *): network
                 #   ext_flag (uint32_t): required external flags; set to 0 to match all flags
@@ -509,7 +509,7 @@ ml:
                 # Result: >=0 if found; -1 if not found; -2 if found multiple
                 # Usage and sources: help/kann_kann.md#method-capi_983d53368a84e5ba
                 kann_find:
-                    return: c.kann_find(a; ext_flag; ext_label)
+                    return: c.kann_find(a ext_flag ext_label)
         ---
         mixed_c_lmx_kann_kann_readonly_kann_t_ec3f42f5c2_ref_int:
             ann_base_to_int:
@@ -521,7 +521,7 @@ ml:
                 #   base (int *)
                 # Usage and sources: help/kann_kann.md#method-capi_20ff420784bebd54
                 kann_class_error:
-                    return: c.kann_class_error(ann; base)
+                    return: c.kann_class_error(ann base)
         ---
         mixed_c_uint8_t_float:
             flag_x_to_ref_c_kad_node_t:
@@ -533,7 +533,7 @@ ml:
                 #   x (float)
                 # Usage and sources: help/kann_kann.md#method-capi_2d3c75130d9276bc
                 kann_new_scalar:
-                    return: c.kann_new_scalar(flag; x)
+                    return: c.kann_new_scalar(flag x)
         ---
         mixed_float_int_ref_float:
             thres_n_g:
@@ -547,7 +547,7 @@ ml:
                 #   g (float *)
                 # Usage and sources: help/kann_kann.md#method-capi_bbe4ad8e3bc846f9
                 kann_grad_clip:
-                    return: c.kann_grad_clip(thres; n; g)
+                    return: c.kann_grad_clip(thres n g)
         ---
         mixed_int_c_lmx_kann_kann_kad_node_t_const_77084b9675:
             nv:
@@ -560,14 +560,14 @@ ml:
                 # total size of all constants
                 # Usage and sources: help/kann_kann.md#method-capi_487e691987a71e0b
                 kad_size_const:
-                    return: c.kad_size_const(n; v)
+                    return: c.kad_size_const(n v)
                 # Arguments:
                 #   n (int)
                 #   v (kad_node_t * const *)
                 # miscellaneous operations on a compiled graph
                 # Usage and sources: help/kann_kann.md#method-capi_227a6b14a1d4413d
                 kad_size_var:
-                    return: c.kad_size_var(n; v)
+                    return: c.kad_size_var(n v)
         ---
         mixed_int_float_c_lmx_kann_kann_readonly_float_70970642d3_float_c_lm_2b52b80fb7d6:
             n_h0_h_decay_g_t_r_to_void:
@@ -589,7 +589,7 @@ ml:
                 # RMSprop update
                 # Usage and sources: help/kann_kann.md#method-capi_08c8ddbefc4d01b5
                 kann_RMSprop:
-                    c.kann_RMSprop(n; h0; h; decay; g; t; r)
+                    c.kann_RMSprop(n h0 h decay g t r)
         ---
         mixed_int_float_c_lmx_kann_kann_readonly_float_70970642d3_ref_float:
             naxy_to_void:
@@ -604,7 +604,7 @@ ml:
                 #   y (float *)
                 # Usage and sources: help/kann_kann.md#method-capi_f5acc2ba3448dc12
                 kad_saxpy:
-                    c.kad_saxpy(n; a; x; y)
+                    c.kad_saxpy(n a x y)
         ---
         mixed_int_int_ref_ref_c_kad_node_t:
             axis_n_p_to_ref_c_kad_node_t:
@@ -619,7 +619,7 @@ ml:
                 # the array version of concat
                 # Usage and sources: help/kann_kann.md#method-capi_4f0228f3ef56b3f1
                 kad_concat_array:
-                    return: c.kad_concat_array(axis; n; p)
+                    return: c.kad_concat_array(axis n p)
         ---
         mixed_int_ref_int:
             ns_to_void:
@@ -630,7 +630,7 @@ ml:
                 #   s (int *)
                 # Usage and sources: help/kann_kann.md#method-capi_3889aab2e4cf754a
                 kann_shuffle:
-                    c.kann_shuffle(n; s)
+                    c.kann_shuffle(n s)
         ---
         mixed_int_ref_ref_c_kad_node_t:
             n_v_v:
@@ -642,7 +642,7 @@ ml:
                 #   v (kad_node_t * *)
                 # Usage and sources: help/kann_kann.md#method-capi_b3accdba75eb3d12
                 kad_n_pivots:
-                    return: c.kad_n_pivots(n_v; v)
+                    return: c.kad_n_pivots(n_v v)
             ---
             na_to_void:
                 int: n
@@ -653,13 +653,13 @@ ml:
                 # deallocate a compiled/linearized graph
                 # Usage and sources: help/kann_kann.md#method-capi_7acc2c90845727a8
                 kad_delete:
-                    c.kad_delete(n; a)
+                    c.kad_delete(n a)
                 # Arguments:
                 #   n (int)
                 #   a (kad_node_t * *)
                 # Usage and sources: help/kann_kann.md#method-capi_537e70060657cbbf
                 kad_eval_marked:
-                    c.kad_eval_marked(n; a)
+                    c.kad_eval_marked(n a)
             ---
             np_to_ref_c_kad_node_t:
                 int: n
@@ -671,7 +671,7 @@ ml:
                 # manually (as a hyperparameter) choose one input, default to 0
                 # Usage and sources: help/kann_kann.md#method-capi_d11d46cdc06bf60e
                 kad_switch:
-                    return: c.kad_switch(n; p)
+                    return: c.kad_switch(n p)
             ---
             nx_to_ref_c_kad_node_t:
                 int: n
@@ -683,21 +683,21 @@ ml:
                 # operators taking an indefinite number of operands (e.g. pooling)
                 # Usage and sources: help/kann_kann.md#method-capi_6fc5b2ad9b567664
                 kad_avg:
-                    return: c.kad_avg(n; x)
+                    return: c.kad_avg(n x)
                 # Arguments:
                 #   n (int)
                 #   x (kad_node_t * *)
                 # f(x_1,...,x_n) = max{x_1,...,x_n} (max pooling)
                 # Usage and sources: help/kann_kann.md#method-capi_817b4b6b9a439cb7
                 kad_max:
-                    return: c.kad_max(n; x)
+                    return: c.kad_max(n x)
                 # Arguments:
                 #   n (int)
                 #   x (kad_node_t * *)
                 # f(x_1,...,x_n) = [x_1,...,x_n] (stack pooling)
                 # Usage and sources: help/kann_kann.md#method-capi_d2bdf71a24b82150
                 kad_stack:
-                    return: c.kad_stack(n; x)
+                    return: c.kad_stack(n x)
         ---
         mixed_int_ref_ref_c_kad_node_t_int:
             n_a_from_to_c_lmx_kann_kann_readonly_float_d46c69972c:
@@ -713,7 +713,7 @@ ml:
                 # Result: a pointer to the value (pointing to kad_node_t::x, so don't call free() on it!)
                 # Usage and sources: help/kann_kann.md#method-capi_c064cb719c5aec17
                 kad_eval_at:
-                    return: c.kad_eval_at(n; a; from)
+                    return: c.kad_eval_at(n a from)
             ---
             n_a_from_to_void:
                 int: n
@@ -725,7 +725,7 @@ ml:
                 #   from (int)
                 # Usage and sources: help/kann_kann.md#method-capi_aae615381212e700
                 kad_check_grad:
-                    c.kad_check_grad(n; a; from)
+                    c.kad_check_grad(n a from)
                 # Arguments:
                 #   n (int): number of nodes
                 #   a (kad_node_t * *): list of nodes
@@ -733,7 +733,7 @@ ml:
                 # Compute gradient
                 # Usage and sources: help/kann_kann.md#method-capi_bf54fd4d9e028445
                 kad_grad:
-                    c.kad_grad(n; a; from)
+                    c.kad_grad(n a from)
             ---
             n_v_batch_size:
                 int: n
@@ -746,7 +746,7 @@ ml:
                 #   batch_size (int)
                 # Usage and sources: help/kann_kann.md#method-capi_bbe56b2d98652970
                 kad_sync_dim:
-                    return: c.kad_sync_dim(n; v; batch_size)
+                    return: c.kad_sync_dim(n v batch_size)
             ---
             n_v_batch_size_to_ref_ref_c_kad_node_t:
                 int: n
@@ -759,7 +759,7 @@ ml:
                 #   batch_size (int)
                 # Usage and sources: help/kann_kann.md#method-capi_1c6ca95c37cb29f1
                 kad_clone:
-                    return: c.kad_clone(n; v; batch_size)
+                    return: c.kad_clone(n v batch_size)
             ---
             n_x_which_to_ref_c_kad_node_t:
                 int: n
@@ -773,7 +773,7 @@ ml:
                 # f(x_1,...,x_n;i) = x_i (select pooling; -1 for the last)
                 # Usage and sources: help/kann_kann.md#method-capi_9edc40f460c113ad
                 kad_select:
-                    return: c.kad_select(n; x; which)
+                    return: c.kad_select(n x which)
         ---
         mixed_int_ref_ref_c_kad_node_t_ref_int_ref_int:
             n_v_v_new_n_len_to_ref_ref_c_kad_node_t:
@@ -791,7 +791,7 @@ ml:
                 # Result: list of nodes in the unrolled graph
                 # Usage and sources: help/kann_kann.md#method-capi_d66a0ee11268cb80
                 kad_unroll:
-                    return: c.kad_unroll(n_v; v; new_n; len)
+                    return: c.kad_unroll(n_v v new_n len)
         ---
         mixed_ref__c_uint64_t:
             d_seed_to_void:
@@ -802,7 +802,7 @@ ml:
                 #   seed (uint64_t)
                 # Usage and sources: help/kann_kann.md#method-capi_851fa6042ed5b2f6
                 kad_srand:
-                    c.kad_srand(d; seed)
+                    c.kad_srand(d seed)
         ---
         mixed_ref_c_FILE_int_ref_ref_c_kad_node_t:
             fp_n_node_node_to_int:
@@ -817,7 +817,7 @@ ml:
                 # graph I/O
                 # Usage and sources: help/kann_kann.md#method-capi_8ca04975c53f90b0
                 kad_save:
-                    return: c.kad_save(fp; n_node; node)
+                    return: c.kad_save(fp n_node node)
             ---
             fp_n_v_to_void:
                 @c.FILE: fp
@@ -829,7 +829,7 @@ ml:
                 #   v (kad_node_t * *)
                 # Usage and sources: help/kann_kann.md#method-capi_dccb406a03bf0fe2
                 kad_print_graph:
-                    c.kad_print_graph(fp; n; v)
+                    c.kad_print_graph(fp n v)
         ---
         mixed_ref_c_FILE_ref_c_kann_t:
             fp_ann_to_void:
@@ -841,7 +841,7 @@ ml:
                 # model I/O
                 # Usage and sources: help/kann_kann.md#method-capi_e91d8b60c0874fc6
                 kann_save_fp:
-                    c.kann_save_fp(fp; ann)
+                    c.kann_save_fp(fp ann)
         ---
         mixed_ref_c_FILE_ref_int:
             fp__n_node_to_ref_ref_c_kad_node_t:
@@ -853,7 +853,7 @@ ml:
                 #   _n_node (int *)
                 # Usage and sources: help/kann_kann.md#method-capi_1e57c1dc4f7e1a5d
                 kad_load:
-                    return: c.kad_load(fp; _n_node)
+                    return: c.kad_load(fp _n_node)
         ---
         mixed_ref_c_kad_node_t_float:
             tr:
@@ -865,7 +865,7 @@ ml:
                 #   r (float)
                 # Usage and sources: help/kann_kann.md#method-capi_9fa3884abd5fdc76
                 kann_layer_dropout:
-                    return: c.kann_layer_dropout(t; r)
+                    return: c.kann_layer_dropout(t r)
         ---
         mixed_ref_c_kad_node_t_int:
             in_n1:
@@ -877,7 +877,7 @@ ml:
                 #   n1 (int)
                 # Usage and sources: help/kann_kann.md#method-capi_5937fef36b75437e
                 kann_layer_dense:
-                    return: c.kann_layer_dense(in; n1)
+                    return: c.kann_layer_dense(in n1)
             ---
             x_axis:
                 @c.kad_node_t: x
@@ -889,20 +889,20 @@ ml:
                 # tf.reduce_mean(x, axis)
                 # Usage and sources: help/kann_kann.md#method-capi_b47aaf864360e49c
                 kad_reduce_mean:
-                    return: c.kad_reduce_mean(x; axis)
+                    return: c.kad_reduce_mean(x axis)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   axis (int)
                 # dimension reduction
                 # Usage and sources: help/kann_kann.md#method-capi_5fdf576e49f0284d
                 kad_reduce_sum:
-                    return: c.kad_reduce_sum(x; axis)
+                    return: c.kad_reduce_sum(x axis)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   axis (int)
                 # Usage and sources: help/kann_kann.md#method-capi_533806aa41edf27e
                 kad_reverse:
-                    return: c.kad_reverse(x; axis)
+                    return: c.kad_reverse(x axis)
         ---
         mixed_ref_c_kad_node_t_int_int:
             in_n1_rnn_flag:
@@ -916,21 +916,21 @@ ml:
                 #   rnn_flag (int)
                 # Usage and sources: help/kann_kann.md#method-capi_ddaf17ea1b0d3ae3
                 kann_layer_gru:
-                    return: c.kann_layer_gru(in; n1; rnn_flag)
+                    return: c.kann_layer_gru(in n1 rnn_flag)
                 # Arguments:
                 #   in (kad_node_t *)
                 #   n1 (int)
                 #   rnn_flag (int)
                 # Usage and sources: help/kann_kann.md#method-capi_84523910109e65c8
                 kann_layer_lstm:
-                    return: c.kann_layer_lstm(in; n1; rnn_flag)
+                    return: c.kann_layer_lstm(in n1 rnn_flag)
                 # Arguments:
                 #   in (kad_node_t *)
                 #   n1 (int)
                 #   rnn_flag (int)
                 # Usage and sources: help/kann_kann.md#method-capi_e9efbc4031a6bc95
                 kann_layer_rnn:
-                    return: c.kann_layer_rnn(in; n1; rnn_flag)
+                    return: c.kann_layer_rnn(in n1 rnn_flag)
             ---
             t_n_out_cost_type:
                 @c.kad_node_t: t
@@ -943,7 +943,7 @@ ml:
                 #   cost_type (int)
                 # Usage and sources: help/kann_kann.md#method-capi_b375eb2557b3da84
                 kann_layer_cost:
-                    return: c.kann_layer_cost(t; n_out; cost_type)
+                    return: c.kann_layer_cost(t n_out cost_type)
         ---
         mixed_ref_c_kad_node_t_int_int_int:
             x_axis_start_end:
@@ -960,7 +960,7 @@ ml:
                 # special operators
                 # Usage and sources: help/kann_kann.md#method-capi_dd6ecbf6637bcea5
                 kad_slice:
-                    return: c.kad_slice(x; axis; start; end)
+                    return: c.kad_slice(x axis start end)
             ---
             x_kernel_size_stride_pad:
                 @c.kad_node_t: x
@@ -976,7 +976,7 @@ ml:
                 # 1D average pooling
                 # Usage and sources: help/kann_kann.md#method-capi_0d27fe4c69897794
                 kad_avg1d:
-                    return: c.kad_avg1d(x; kernel_size; stride; pad)
+                    return: c.kad_avg1d(x kernel_size stride pad)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   kernel_size (int)
@@ -985,7 +985,7 @@ ml:
                 # 1D max pooling
                 # Usage and sources: help/kann_kann.md#method-capi_555b84f912adce3d
                 kad_max1d:
-                    return: c.kad_max1d(x; kernel_size; stride; pad)
+                    return: c.kad_max1d(x kernel_size stride pad)
         ---
         mixed_ref_c_kad_node_t_int_int_int_int:
             in_n_flt_k_size_stride_pad:
@@ -1003,7 +1003,7 @@ ml:
                 #   pad (int)
                 # Usage and sources: help/kann_kann.md#method-capi_ebe1036791aff840
                 kann_layer_conv1d:
-                    return: c.kann_layer_conv1d(in; n_flt; k_size; stride; pad)
+                    return: c.kann_layer_conv1d(in n_flt k_size stride pad)
         ---
         mixed_ref_c_kad_node_t_int_int_int_int_int_int:
             x_kernel_h_kernel_w_r_stride_c_stride_r_pad_c_pad:
@@ -1026,7 +1026,7 @@ ml:
                 # 2D max pooling
                 # Usage and sources: help/kann_kann.md#method-capi_b7b6ab957e334eed
                 kad_max2d:
-                    return: c.kad_max2d(x; kernel_h; kernel_w; r_stride; c_stride; r_pad; c_pad)
+                    return: c.kad_max2d(x kernel_h kernel_w r_stride c_stride r_pad c_pad)
         ---
         mixed_ref_c_kad_node_t_int_int_int_int_int_int_int:
             in_n_flt_k_rows_k_cols_stride_r_stride_c_pad_r_pad_c:
@@ -1050,7 +1050,7 @@ ml:
                 #   pad_c (int)
                 # Usage and sources: help/kann_kann.md#method-capi_7d31f94c2ec246a4
                 kann_layer_conv2d:
-                    return: c.kann_layer_conv2d(in; n_flt; k_rows; k_cols; stride_r; stride_c; pad_r; pad_c)
+                    return: c.kann_layer_conv2d(in n_flt k_rows k_cols stride_r stride_c pad_r pad_c)
         ---
         mixed_ref_c_kad_node_t_int_ref_int:
             x_n_d_d:
@@ -1065,7 +1065,7 @@ ml:
                 # reshape; similar behavior to TensorFlow's reshape()
                 # Usage and sources: help/kann_kann.md#method-capi_4073921fff24b830
                 kad_reshape:
-                    return: c.kad_reshape(x; n_d; d)
+                    return: c.kad_reshape(x n_d d)
         ---
         mixed_ref_c_kad_node_t_ref_c_kad_node_t_int_int:
             x_w_stride_pad:
@@ -1082,7 +1082,7 @@ ml:
                 # 1D convolution with weight flipped
                 # Usage and sources: help/kann_kann.md#method-capi_7b3d5a05d701bded
                 kad_conv1d:
-                    return: c.kad_conv1d(x; w; stride; pad)
+                    return: c.kad_conv1d(x w stride pad)
         ---
         mixed_ref_c_kad_node_t_ref_c_kad_node_t_int_int_int_int:
             x_w_r_stride_c_stride_r_pad_c_pad:
@@ -1103,7 +1103,7 @@ ml:
                 # 2D convolution with weight matrix flipped
                 # Usage and sources: help/kann_kann.md#method-capi_8a9b2a5916660091
                 kad_conv2d:
-                    return: c.kad_conv2d(x; w; r_stride; c_stride; r_pad; c_pad)
+                    return: c.kad_conv2d(x w r_stride c_stride r_pad c_pad)
         ---
         mixed_ref_c_kann_t_c_uint32_t_c_int32_t_ref_ref_float:
             a_ext_flag_ext_label_x_to_int:
@@ -1121,7 +1121,7 @@ ml:
                 # Result: number of matching feed nodes
                 # Usage and sources: help/kann_kann.md#method-capi_643c4425eaf59884
                 kann_feed_bind:
-                    return: c.kann_feed_bind(a; ext_flag; ext_label; x)
+                    return: c.kann_feed_bind(a ext_flag ext_label x)
         ---
         mixed_ref_c_kann_t_c_uint32_t_int:
             a_ext_flag_ext_label_to_int:
@@ -1135,7 +1135,7 @@ ml:
                 #   ext_label (int)
                 # Usage and sources: help/kann_kann.md#method-capi_fefcdd6be914f756
                 kann_eval:
-                    return: c.kann_eval(a; ext_flag; ext_label)
+                    return: c.kann_eval(a ext_flag ext_label)
         ---
         mixed_ref_c_kann_t_float_int_int_int_float_int_ref_ref_float_ref_ref_float:
             ann_lr_mini_size_max_epoch_max_drop_streak_frac_val_n__x__y_to_int:
@@ -1161,7 +1161,7 @@ ml:
                 #   _y (float * *)
                 # Usage and sources: help/kann_kann.md#method-capi_a12f82b2fd77319c
                 kann_train_fnn1:
-                    return: c.kann_train_fnn1(ann; lr; mini_size; max_epoch; max_drop_streak; frac_val; n; _x; _y)
+                    return: c.kann_train_fnn1(ann lr mini_size max_epoch max_drop_streak frac_val n _x _y)
         ---
         mixed_ref_c_kann_t_float_int_int_int_int_float_int_ref_ref_float_ref_ref_float:
             ann_lr_mini_size_max_epoch_min_epoch_max_drop_streak_frac_val_n__x__y_to_int:
@@ -1190,7 +1190,7 @@ ml:
                 # operations on network with a single input node and a single output node
                 # Usage and sources: help/kann_kann.md#method-capi_768441b83edb91f6
                 kann_train_fnn1b:
-                    return: c.kann_train_fnn1b(ann; lr; mini_size; max_epoch; min_epoch; max_drop_streak; frac_val; n; _x; _y)
+                    return: c.kann_train_fnn1b(ann lr mini_size max_epoch min_epoch max_drop_streak frac_val n _x _y)
         ---
         mixed_ref_c_kann_t_int:
             a_batch_size:
@@ -1202,7 +1202,7 @@ ml:
                 #   batch_size (int)
                 # Usage and sources: help/kann_kann.md#method-capi_8fb2804d47c5dcac
                 kann_clone:
-                    return: c.kann_clone(a; batch_size)
+                    return: c.kann_clone(a batch_size)
             ---
             a_is_train_to_void:
                 @c.kann_t: a
@@ -1213,7 +1213,7 @@ ml:
                 # Switch between training and prediction networks (effective only when there are switch nodes)
                 # Usage and sources: help/kann_kann.md#method-capi_13efd091c3c24235
                 kann_switch:
-                    c.kann_switch(a; is_train)
+                    c.kann_switch(a is_train)
         ---
         mixed_ref_c_kann_t_int_int:
             a_cost_label_cal_grad_to_float:
@@ -1229,7 +1229,7 @@ ml:
                 # Result: cost
                 # Usage and sources: help/kann_kann.md#method-capi_1fe190d17f88d382
                 kann_cost:
-                    return: c.kann_cost(a; cost_label; cal_grad)
+                    return: c.kann_cost(a cost_label cal_grad)
             ---
             a_mbs_i_to_void:
                 @c.kann_t: a
@@ -1242,7 +1242,7 @@ ml:
                 # Copy internal values back to a node
                 # Usage and sources: help/kann_kann.md#method-capi_82c432d9de452161
                 kann_copy_mt:
-                    c.kann_copy_mt(a; mbs; i)
+                    c.kann_copy_mt(a mbs i)
             ---
             ann_n_threads_max_batch_size_to_void:
                 @c.kann_t: ann
@@ -1255,7 +1255,7 @@ ml:
                 # Enable/disable multi-threading (requiring pthread)
                 # Usage and sources: help/kann_kann.md#method-capi_1745e1d1b7d64741
                 kann_mt:
-                    c.kann_mt(ann; n_threads; max_batch_size)
+                    c.kann_mt(ann n_threads max_batch_size)
         ---
         mixed_ref_c_kann_t_int_ref_ref_float_ref_ref_float:
             anxy_to_float:
@@ -1271,7 +1271,7 @@ ml:
                 #   y (float * *)
                 # Usage and sources: help/kann_kann.md#method-capi_bff9290feda377d8
                 kann_cost_fnn1:
-                    return: c.kann_cost_fnn1(a; n; x; y)
+                    return: c.kann_cost_fnn1(a n x y)
         ---
         mixed_ref_c_kann_t_ref_float:
             ax_to_c_lmx_kann_kann_readonly_float_d46c69972c:
@@ -1283,7 +1283,7 @@ ml:
                 #   x (float *)
                 # Usage and sources: help/kann_kann.md#method-capi_b195ba9b508e75b0
                 kann_apply1:
-                    return: c.kann_apply1(a; x)
+                    return: c.kann_apply1(a x)
         ---
         mixed_ref_c_kann_t_ref_float_int_int:
             a_x_ext_flag_ext_label_to_c_lmx_kann_kann_readonly_float_d46c69972c:
@@ -1299,7 +1299,7 @@ ml:
                 #   ext_label (int)
                 # Usage and sources: help/kann_kann.md#method-capi_e213f6a3d82e06a9
                 kann_apply1_to:
-                    return: c.kann_apply1_to(a; x; ext_flag; ext_label)
+                    return: c.kann_apply1_to(a x ext_flag ext_label)
         ---
         mixed_ref_c_kann_t_ref_int:
             a_len:
@@ -1311,7 +1311,7 @@ ml:
                 #   len (int *)
                 # Usage and sources: help/kann_kann.md#method-capi_80de6ae90386b4fc
                 kann_unroll_array:
-                    return: c.kann_unroll_array(a; len)
+                    return: c.kann_unroll_array(a len)
         ---
         mixed_ref_int_int_ref_ref_c_kad_node_t:
             n_node_n_roots_roots_to_ref_ref_c_kad_node_t:
@@ -1327,7 +1327,7 @@ ml:
                 # Result: list of nodes, of size *n_node
                 # Usage and sources: help/kann_kann.md#method-capi_edcf4e1e498559b6
                 kad_compile_array:
-                    return: c.kad_compile_array(n_node; n_roots; roots)
+                    return: c.kad_compile_array(n_node n_roots roots)
         ---
         mixed_ref_int_ref_c_kad_node_p_ref_c_kad_node_t_float:
             offset_par_t_r_to_ref_c_kad_node_t:
@@ -1343,7 +1343,7 @@ ml:
                 #   r (float)
                 # Usage and sources: help/kann_kann.md#method-capi_d785943dd9d0e262
                 kann_layer_dropout2:
-                    return: c.kann_layer_dropout2(offset; par; t; r)
+                    return: c.kann_layer_dropout2(offset par t r)
         ---
         mixed_ref_int_ref_c_kad_node_p_ref_c_kad_node_t_int:
             offset_par_in_n1_to_ref_c_kad_node_t:
@@ -1359,7 +1359,7 @@ ml:
                 #   n1 (int)
                 # Usage and sources: help/kann_kann.md#method-capi_f1ef295ef8008cfc
                 kann_layer_dense2:
-                    return: c.kann_layer_dense2(offset; par; in; n1)
+                    return: c.kann_layer_dense2(offset par in n1)
         ---
         mixed_ref_int_ref_ref_c_kad_node_t_ref_c_kad_node_t:
             offset_par_in_to_ref_c_kad_node_t:
@@ -1373,7 +1373,7 @@ ml:
                 #   in (kad_node_t *)
                 # Usage and sources: help/kann_kann.md#method-capi_a2070c4394c638ea
                 kann_layer_layernorm2:
-                    return: c.kann_layer_layernorm2(offset; par; in)
+                    return: c.kann_layer_layernorm2(offset par in)
         ---
         mixed_ref_int_ref_ref_c_kad_node_t_ref_c_kad_node_t_ref_c_kad_node_t_int:
             offset_par_in_h0_rnn_flag_to_ref_c_kad_node_t:
@@ -1391,7 +1391,7 @@ ml:
                 #   rnn_flag (int)
                 # Usage and sources: help/kann_kann.md#method-capi_cd5a75817eead49e
                 kann_layer_gru2:
-                    return: c.kann_layer_gru2(offset; par; in; h0; rnn_flag)
+                    return: c.kann_layer_gru2(offset par in h0 rnn_flag)
                 # Arguments:
                 #   offset (int *)
                 #   par (kad_node_t * *)
@@ -1400,7 +1400,7 @@ ml:
                 #   rnn_flag (int)
                 # Usage and sources: help/kann_kann.md#method-capi_1b39da2d0e0285b7
                 kann_layer_rnn2:
-                    return: c.kann_layer_rnn2(offset; par; in; h0; rnn_flag)
+                    return: c.kann_layer_rnn2(offset par in h0 rnn_flag)
         ---
         none:
             empty_to_ref_:
@@ -1475,7 +1475,7 @@ ml:
                 #   weight (kad_node_t *)
                 # Usage and sources: help/kann_kann.md#method-capi_9d3550c78423a741
                 kad_ce_multi_weighted:
-                    return: c.kad_ce_multi_weighted(pred; truth; weight)
+                    return: c.kad_ce_multi_weighted(pred truth weight)
             ---
             x:
                 @c.kad_node_t: x
@@ -1557,7 +1557,7 @@ ml:
                 # dropout at rate r
                 # Usage and sources: help/kann_kann.md#method-capi_8e7c0206ace0253f
                 kad_dropout:
-                    return: c.kad_dropout(x; r)
+                    return: c.kad_dropout(x r)
             ---
             xy:
                 @c.kad_node_t: x
@@ -1569,63 +1569,63 @@ ml:
                 # operators taking two operands
                 # Usage and sources: help/kann_kann.md#method-capi_80dab22db0aeaf31
                 kad_add:
-                    return: c.kad_add(x; y)
+                    return: c.kad_add(x y)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   y (kad_node_t *)
                 # binary cross-entropy for (0,1)
                 # Usage and sources: help/kann_kann.md#method-capi_1f4d7d8662a7a2f8
                 kad_ce_bin:
-                    return: c.kad_ce_bin(x; y)
+                    return: c.kad_ce_bin(x y)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   y (kad_node_t *)
                 # binary cross-entropy for (-1,1)
                 # Usage and sources: help/kann_kann.md#method-capi_d1db985db8c3b958
                 kad_ce_bin_neg:
-                    return: c.kad_ce_bin_neg(x; y)
+                    return: c.kad_ce_bin_neg(x y)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   y (kad_node_t *)
                 # multi-class cross-entropy; x is the preidction and y is the truth
                 # Usage and sources: help/kann_kann.md#method-capi_a3b11324a4cc9e7e
                 kad_ce_multi:
-                    return: c.kad_ce_multi(x; y)
+                    return: c.kad_ce_multi(x y)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   y (kad_node_t *)
                 # f(x,y) = x * y^T (column-wise matrix product; i.e. y is transposed)
                 # Usage and sources: help/kann_kann.md#method-capi_95a3f31afcb314b8
                 kad_cmul:
-                    return: c.kad_cmul(x; y)
+                    return: c.kad_cmul(x y)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   y (kad_node_t *)
                 # f(x,y) = x * y (general matrix product)
                 # Usage and sources: help/kann_kann.md#method-capi_16dff0fed62da5a2
                 kad_matmul:
-                    return: c.kad_matmul(x; y)
+                    return: c.kad_matmul(x y)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   y (kad_node_t *)
                 # loss functions; output scalar
                 # Usage and sources: help/kann_kann.md#method-capi_397d0229a9f7e297
                 kad_mse:
-                    return: c.kad_mse(x; y)
+                    return: c.kad_mse(x y)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   y (kad_node_t *)
                 # f(x,y) = x * y (generalized element-wise product)
                 # Usage and sources: help/kann_kann.md#method-capi_ce1f500ab4ff820d
                 kad_mul:
-                    return: c.kad_mul(x; y)
+                    return: c.kad_mul(x y)
                 # Arguments:
                 #   x (kad_node_t *)
                 #   y (kad_node_t *)
                 # f(x,y) = x - y (generalized element-wise subtraction)
                 # Usage and sources: help/kann_kann.md#method-capi_1bba56aa1b23597c
                 kad_sub:
-                    return: c.kad_sub(x; y)
+                    return: c.kad_sub(x y)
         ---
         ref_c_kann_data_t:
             d_to_void:
@@ -1934,7 +1934,7 @@ ml:
                     #   size (size_t)
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bf6ef0a2670a7b10
                     lmx_nnabla_validate_nnb:
-                        return: c.lmx_nnabla_validate_nnb(data; size)
+                        return: c.lmx_nnabla_validate_nnb(data size)
             ---
             mixed_c_rt_context_pointer_c_nn_function_type_t_c_lmx_nnabla_c_runti_b2746e061273:
                 context_type_allocate_local_context_to_c_rt_return_value_t:
@@ -1950,7 +1950,7 @@ ml:
                     # Result: `rt_return_value_t`
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0cbb6064365e6d3c
                     rt_add_callback:
-                        return: c.lmx_nnabla_rt_add_callback(context; type; allocate_local_context)
+                        return: c.lmx_nnabla_rt_add_callback(context type allocate_local_context)
             ---
             mixed_c_rt_context_pointer_ref__size_t:
                 context_data_size_to_int:
@@ -1964,7 +1964,7 @@ ml:
                     #   size (size_t)
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8c3c01553218f5c2
                     lmx_nnabla_initialize_nnb:
-                        return: c.lmx_nnabla_initialize_nnb(context; data; size)
+                        return: c.lmx_nnabla_initialize_nnb(context data size)
             ---
             mixed_c_rt_context_pointer_ref_c_nn_network_t:
                 context_network_to_c_rt_return_value_t:
@@ -1979,7 +1979,7 @@ ml:
                     # Result: `rt_return_value_t`
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_995b1cfa76d1d63b
                     rt_initialize_context:
-                        return: c.lmx_nnabla_rt_initialize_context(context; network)
+                        return: c.lmx_nnabla_rt_initialize_context(context network)
             ---
             mixed_c_rt_context_pointer_size_t:
                 context_index_to_int:
@@ -1993,7 +1993,7 @@ ml:
                     # Result: Dimension size
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_04972c92424587f8
                     rt_input_dimension:
-                        return: c.lmx_nnabla_rt_input_dimension(context; index)
+                        return: c.lmx_nnabla_rt_input_dimension(context index)
                     # Arguments:
                     #   context (rt_context_pointer): [in]
                     #   index (size_t): [in]
@@ -2001,7 +2001,7 @@ ml:
                     # Result: Size of data
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8687f6f531099ef7
                     rt_input_size:
-                        return: c.lmx_nnabla_rt_input_size(context; index)
+                        return: c.lmx_nnabla_rt_input_size(context index)
                     # Arguments:
                     #   context (rt_context_pointer): [in]
                     #   index (size_t): [in]
@@ -2009,7 +2009,7 @@ ml:
                     # Result: Dimension size
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a987b954dca43e9b
                     rt_output_dimension:
-                        return: c.lmx_nnabla_rt_output_dimension(context; index)
+                        return: c.lmx_nnabla_rt_output_dimension(context index)
                     # Arguments:
                     #   context (rt_context_pointer): [in]
                     #   index (size_t): [in]
@@ -2017,7 +2017,7 @@ ml:
                     # Result: Size of data
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_28f5bf46de8a0dfb
                     rt_output_size:
-                        return: c.lmx_nnabla_rt_output_size(context; index)
+                        return: c.lmx_nnabla_rt_output_size(context index)
                 ---
                 context_index_to_ref_:
                     c.rt_context_pointer: context
@@ -2030,7 +2030,7 @@ ml:
                     # Result: pointer
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2808dfbd7aa994bd
                     rt_input_buffer:
-                        return: c.lmx_nnabla_rt_input_buffer(context; index)
+                        return: c.lmx_nnabla_rt_input_buffer(context index)
                     # Arguments:
                     #   context (rt_context_pointer): [in]
                     #   index (size_t): [in]
@@ -2038,7 +2038,7 @@ ml:
                     # Result: pointer
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_971e85d3d56dbe3c
                     rt_output_buffer:
-                        return: c.lmx_nnabla_rt_output_buffer(context; index)
+                        return: c.lmx_nnabla_rt_output_buffer(context index)
                 ---
                 context_index_to_ref_c_nn_variable_t:
                     c.rt_context_pointer: context
@@ -2052,7 +2052,7 @@ ml:
                     # Result: pointer to variable description.
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b5bcd6010ee364d7
                     rt_input_variable:
-                        return: c.lmx_nnabla_rt_input_variable(context; index)
+                        return: c.lmx_nnabla_rt_input_variable(context index)
                     # Arguments:
                     #   context (rt_context_pointer): [in]
                     #   index (size_t): [in]
@@ -2061,7 +2061,7 @@ ml:
                     # Result: pointer to variable description.
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ca20214b674c778e
                     rt_output_variable:
-                        return: c.lmx_nnabla_rt_output_variable(context; index)
+                        return: c.lmx_nnabla_rt_output_variable(context index)
             ---
             mixed_c_rt_context_pointer_size_t_size_t:
                 context_index_shape_index_to_int:
@@ -2077,7 +2077,7 @@ ml:
                     # Result: Size
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f458dc82f69b2b94
                     rt_input_shape:
-                        return: c.lmx_nnabla_rt_input_shape(context; index; shape_index)
+                        return: c.lmx_nnabla_rt_input_shape(context index shape_index)
                     # Arguments:
                     #   context (rt_context_pointer): [in]
                     #   index (size_t): [in]
@@ -2086,7 +2086,7 @@ ml:
                     # Result: Size
                     # Usage and sources: help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_833c153b1de6df78
                     rt_output_shape:
-                        return: c.lmx_nnabla_rt_output_shape(context; index; shape_index)
+                        return: c.lmx_nnabla_rt_output_shape(context index shape_index)
             ---
             none:
                 empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea:
@@ -4061,7 +4061,7 @@ ml:
                 #   threshold (float)
                 # Usage and sources: help/nnom_nnom.md#method-capi_96aa3375eee406f5
                 AdvReLU:
-                    return: c.AdvReLU(alpha; max; threshold)
+                    return: c.AdvReLU(alpha max threshold)
             ---
             alpha_to_ref_c_nnom_activation_t:
                 float: alpha
@@ -4092,7 +4092,7 @@ ml:
                 #   threshold (float)
                 # Usage and sources: help/nnom_nnom.md#method-capi_ffc3592989af783c
                 act_adv_relu:
-                    return: c.act_adv_relu(negative_slope; max; threshold)
+                    return: c.act_adv_relu(negative_slope max threshold)
         ---
         mixed_c_lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397_c_lmx_nn_bae1f373002a:
             run_build_free_parameters_to_ref_c_nnom_layer_t:
@@ -4109,7 +4109,7 @@ ml:
                 # Lambda Layers
                 # Usage and sources: help/nnom_nnom.md#method-capi_777da4b86c1089c7
                 Lambda:
-                    return: c.Lambda(run; build; free; parameters)
+                    return: c.Lambda(run build free parameters)
         ---
         mixed_c_lmx_nnom_nnom_readonly_int8_t_210c0a5bf7_c_lmx_nnom_nnom_rea_ddec3bd1dcfb:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_wt_ch_im_out_dim_kernel_x_dim_f041eb66a96a:
@@ -4160,7 +4160,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_a270b6ea6a5b79aa
                 local_conv_trans_HWC_q7_nonsquare:
-                    c.local_conv_trans_HWC_q7_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_conv_trans_HWC_q7_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
         ---
         mixed_c_lmx_nnom_nnom_readonly_int8_t_210c0a5bf7_c_lmx_nnom_nnom_rea_e4d2c6d9161c:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_wt_ch_im_out_dim_kernel_x_dim_f041eb66a96a:
@@ -4211,7 +4211,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_d856c336749a3fe6
                 local_conv_trans_HWC_q15_nonsquare:
-                    c.local_conv_trans_HWC_q15_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_conv_trans_HWC_q15_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_c_lmx_nnom_nnom_read_09a365b9720f:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_dim_kernel_x_dim_kernel_y_dim_962ed697cc7c:
@@ -4238,7 +4238,7 @@ ml:
                 #   Im_out (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_5175b80c9264e0ba
                 local_up_sampling_q15_CHW:
-                    c.local_up_sampling_q15_CHW(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_up_sampling_q15_CHW(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y dim_im_out_x dim_im_out_y bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4252,7 +4252,7 @@ ml:
                 #   Im_out (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_cf06dbd33f931166
                 local_up_sampling_q15_HWC:
-                    c.local_up_sampling_q15_HWC(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_up_sampling_q15_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y dim_im_out_x dim_im_out_y bufferA Im_out)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_c_lmx_nnom_nnom_read_16656588c857:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_padding_top_padding_bottom_pa_8c04fea4bba0:
@@ -4281,7 +4281,7 @@ ml:
                 #   dim_im_out_y (const uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_5567691e640b7c7b
                 local_cropping_CHW_q15:
-                    c.local_cropping_CHW_q15(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; padding_top; padding_bottom; padding_left; padding_right; Im_out; dim_im_out_x; dim_im_out_y)
+                    c.local_cropping_CHW_q15(Im_in dim_im_in_x dim_im_in_y ch_im_in padding_top padding_bottom padding_left padding_right Im_out dim_im_out_x dim_im_out_y)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4296,7 +4296,7 @@ ml:
                 #   dim_im_out_y (const uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_766c3d1b6c398061
                 local_cropping_HWC_q15:
-                    c.local_cropping_HWC_q15(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; padding_top; padding_bottom; padding_left; padding_right; Im_out; dim_im_out_x; dim_im_out_y)
+                    c.local_cropping_HWC_q15(Im_in dim_im_in_x dim_im_in_y ch_im_in padding_top padding_bottom padding_left padding_right Im_out dim_im_out_x dim_im_out_y)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4311,7 +4311,7 @@ ml:
                 #   dim_im_out_y (const uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_e5f9854b4ca84c6a
                 local_zero_padding_CHW_q15:
-                    c.local_zero_padding_CHW_q15(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; padding_top; padding_bottom; padding_left; padding_right; Im_out; dim_im_out_x; dim_im_out_y)
+                    c.local_zero_padding_CHW_q15(Im_in dim_im_in_x dim_im_in_y ch_im_in padding_top padding_bottom padding_left padding_right Im_out dim_im_out_x dim_im_out_y)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4326,7 +4326,7 @@ ml:
                 #   dim_im_out_y (const uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_443afb356b10bdfc
                 local_zero_padding_HWC_q15:
-                    c.local_zero_padding_HWC_q15(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; padding_top; padding_bottom; padding_left; padding_right; Im_out; dim_im_out_x; dim_im_out_y)
+                    c.local_zero_padding_HWC_q15(Im_in dim_im_in_x dim_im_in_y ch_im_in padding_top padding_bottom padding_left padding_right Im_out dim_im_out_x dim_im_out_y)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_c_lmx_nnom_nnom_read_1a69b1bdf2f6:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_dim_kernel_x_dim_kernel_y_pad_79792f29fdce:
@@ -4361,7 +4361,7 @@ ml:
                 #   Im_out (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_408d82f162886641
                 local_maxpool_q15_CHW:
-                    c.local_maxpool_q15_CHW(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_maxpool_q15_CHW(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4379,7 +4379,7 @@ ml:
                 #   Im_out (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_f443cabe83bb9114
                 local_maxpool_q15_HWC:
-                    c.local_maxpool_q15_HWC(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_maxpool_q15_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y bufferA Im_out)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_c_lmx_nnom_nnom_read_54e622cfee9c:
             vec_in_dim_vec_p_out_to_void:
@@ -4395,7 +4395,7 @@ ml:
                 # software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
                 # Usage and sources: help/nnom_nnom.md#method-capi_542cee777b1c4e32
                 local_softmax_q15:
-                    c.local_softmax_q15(vec_in; dim_vec; p_out)
+                    c.local_softmax_q15(vec_in dim_vec p_out)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_c_lmx_nnom_nnom_read_b095e1f53600:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_wt_ch_im_out_dim_kernel_x_dim_125b0c3224f0:
@@ -4448,7 +4448,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_cfda8a7e6afdaeb4
                 local_convolve_CHW_q15_nonsquare:
-                    c.local_convolve_CHW_q15_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; q_type; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_convolve_CHW_q15_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift q_type Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4475,7 +4475,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_aae3cce675cf2043
                 local_convolve_HWC_q15_nonsquare:
-                    c.local_convolve_HWC_q15_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; q_type; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_convolve_HWC_q15_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift q_type Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4502,7 +4502,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_d2897f108f255f7e
                 local_depthwise_separable_conv_CHW_q15_nonsquare:
-                    c.local_depthwise_separable_conv_CHW_q15_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; q_type; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_depthwise_separable_conv_CHW_q15_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift q_type Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4529,7 +4529,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_21748bc3c4387762
                 local_depthwise_separable_conv_HWC_q15_nonsquare:
-                    c.local_depthwise_separable_conv_HWC_q15_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; q_type; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_depthwise_separable_conv_HWC_q15_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift q_type Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_c_lmx_nnom_nnom_read_d4a481ce31cf:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_dim_kernel_x_dim_kernel_y_pad_e7a8c3a04a58:
@@ -4566,7 +4566,7 @@ ml:
                 #   Im_out (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_1bed58d69db1baf4
                 local_avepool_q15_CHW:
-                    c.local_avepool_q15_CHW(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; output_shift; bufferA; Im_out)
+                    c.local_avepool_q15_CHW(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y output_shift bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4585,7 +4585,7 @@ ml:
                 #   Im_out (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_5752fc759755568a
                 local_avepool_q15_HWC:
-                    c.local_avepool_q15_HWC(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; output_shift; bufferA; Im_out)
+                    c.local_avepool_q15_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y output_shift bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4604,7 +4604,7 @@ ml:
                 #   Im_out (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_40b437190c6ce622
                 local_sumpool_q15_CHW:
-                    c.local_sumpool_q15_CHW(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; output_shift; bufferA; Im_out)
+                    c.local_sumpool_q15_CHW(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y output_shift bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q15_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4623,7 +4623,7 @@ ml:
                 #   Im_out (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_7a90846fde5fd2d4
                 local_sumpool_q15_HWC:
-                    c.local_sumpool_q15_HWC(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; output_shift; bufferA; Im_out)
+                    c.local_sumpool_q15_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y output_shift bufferA Im_out)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_c_lmx_nnom_nnom_read_dcc9bc051c71:
             pV_pM_dim_vec_num_of_rows_bias_shift_out_shift_bias_pOut_vec_buffer_to_void:
@@ -4649,7 +4649,7 @@ ml:
                 # original implementation this support none bias, the it will perform like a dot. set the `bias=NULL` to work
                 # Usage and sources: help/nnom_nnom.md#method-capi_8afbdfa0d3fbb5bd
                 local_fully_connected_mat_q7_vec_q15:
-                    c.local_fully_connected_mat_q7_vec_q15(pV; pM; dim_vec; num_of_rows; bias_shift; out_shift; bias; pOut; vec_buffer)
+                    c.local_fully_connected_mat_q7_vec_q15(pV pM dim_vec num_of_rows bias_shift out_shift bias pOut vec_buffer)
                 # Arguments:
                 #   pV (const q15_t *)
                 #   pM (const q7_t *)
@@ -4662,7 +4662,7 @@ ml:
                 #   vec_buffer (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_68d40c0480e847a0
                 local_fully_connected_mat_q7_vec_q15_opt:
-                    c.local_fully_connected_mat_q7_vec_q15_opt(pV; pM; dim_vec; num_of_rows; bias_shift; out_shift; bias; pOut; vec_buffer)
+                    c.local_fully_connected_mat_q7_vec_q15_opt(pV pM dim_vec num_of_rows bias_shift out_shift bias pOut vec_buffer)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_c_lmx_nnom_nnom_read_ffcbd17be61e:
             pV_pM_dim_vec_num_of_rows_out_shift_pOut_to_void:
@@ -4681,7 +4681,7 @@ ml:
                 #   pOut (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_133c764da66c1ea2
                 local_dot_q15:
-                    c.local_dot_q15(pV; pM; dim_vec; num_of_rows; out_shift; pOut)
+                    c.local_dot_q15(pV pM dim_vec num_of_rows out_shift pOut)
                 # Arguments:
                 #   pV (const q15_t *)
                 #   pM (const q15_t *)
@@ -4691,7 +4691,7 @@ ml:
                 #   pOut (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_d189fe571d39b18f
                 local_dot_q15_opt:
-                    c.local_dot_q15_opt(pV; pM; dim_vec; num_of_rows; out_shift; pOut)
+                    c.local_dot_q15_opt(pV pM dim_vec num_of_rows out_shift pOut)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q15_t_f03962b518_ref_c_q7_t_c_uint32_t_c_uint32_t:
             src_des_shift_size_to_void:
@@ -4707,7 +4707,7 @@ ml:
                 # q15 shift to q7
                 # Usage and sources: help/nnom_nnom.md#method-capi_af565c87001dd118
                 local_q15_to_q7:
-                    c.local_q15_to_q7(src; des; shift; size)
+                    c.local_q15_to_q7(src des shift size)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_c_lmx_nnom_nnom_reado_0a1b0e550d01:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_wt_ch_im_out_dim_kernel_x_dim_125b0c3224f0:
@@ -4760,7 +4760,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_efe2b540a0a51020
                 local_convolve_CHW_q7_nonsquare:
-                    c.local_convolve_CHW_q7_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; q_type; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_convolve_CHW_q7_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift q_type Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4787,7 +4787,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_7a70ab1e9c57dd75
                 local_convolve_HWC_q7_nonsquare:
-                    c.local_convolve_HWC_q7_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; q_type; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_convolve_HWC_q7_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift q_type Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4814,7 +4814,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_7fc4c3d2e3704bf6
                 local_depthwise_separable_conv_CHW_q7_nonsquare:
-                    c.local_depthwise_separable_conv_CHW_q7_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; q_type; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_depthwise_separable_conv_CHW_q7_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift q_type Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4841,7 +4841,7 @@ ml:
                 #   bufferB (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_f7c0467fd2f7dc53
                 local_depthwise_separable_conv_HWC_q7_nonsquare:
-                    c.local_depthwise_separable_conv_HWC_q7_nonsquare(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; wt; ch_im_out; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dilation_x; dilation_y; bias; bias_shift; out_shift; q_type; Im_out; dim_im_out_x; dim_im_out_y; bufferA; bufferB)
+                    c.local_depthwise_separable_conv_HWC_q7_nonsquare(Im_in dim_im_in_x dim_im_in_y ch_im_in wt ch_im_out dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dilation_x dilation_y bias bias_shift out_shift q_type Im_out dim_im_out_x dim_im_out_y bufferA bufferB)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_c_lmx_nnom_nnom_reado_23d2e8170a9b:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_dim_kernel_x_dim_kernel_y_pad_79792f29fdce:
@@ -4876,7 +4876,7 @@ ml:
                 #   Im_out (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_4ffc1ce146e3a577
                 local_maxpool_q7_CHW:
-                    c.local_maxpool_q7_CHW(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_maxpool_q7_CHW(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4895,7 +4895,7 @@ ml:
                 # modified from CMSIS-NN test_ref
                 # Usage and sources: help/nnom_nnom.md#method-capi_4adb7d56989960f2
                 local_maxpool_q7_HWC:
-                    c.local_maxpool_q7_HWC(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_maxpool_q7_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4913,7 +4913,7 @@ ml:
                 #   Im_out (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_fc4cd25a95722229
                 local_sumpool_q7_CHW:
-                    c.local_sumpool_q7_CHW(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_sumpool_q7_CHW(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -4931,7 +4931,7 @@ ml:
                 #   Im_out (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_b060a1ac8c5c4e8b
                 local_sumpool_q7_HWC:
-                    c.local_sumpool_q7_HWC(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_sumpool_q7_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y bufferA Im_out)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_c_lmx_nnom_nnom_reado_2a891619eb84:
             pV_pM_dim_vec_num_of_rows_out_shift_pOut_to_void:
@@ -4950,7 +4950,7 @@ ml:
                 #   pOut (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_e465bd1f2dd310f1
                 local_dot_q7:
-                    c.local_dot_q7(pV; pM; dim_vec; num_of_rows; out_shift; pOut)
+                    c.local_dot_q7(pV pM dim_vec num_of_rows out_shift pOut)
                 # Arguments:
                 #   pV (const q7_t *)
                 #   pM (const q7_t *)
@@ -4962,7 +4962,7 @@ ml:
                 # bias)
                 # Usage and sources: help/nnom_nnom.md#method-capi_0066e4d819140266
                 local_dot_q7_opt:
-                    c.local_dot_q7_opt(pV; pM; dim_vec; num_of_rows; out_shift; pOut)
+                    c.local_dot_q7_opt(pV pM dim_vec num_of_rows out_shift pOut)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_c_lmx_nnom_nnom_reado_2c92ea633c8f:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_dim_kernel_x_dim_kernel_y_pad_e7a8c3a04a58:
@@ -4999,7 +4999,7 @@ ml:
                 #   Im_out (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_f1fee081f3f8de6d
                 local_avepool_q7_CHW:
-                    c.local_avepool_q7_CHW(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; output_shift; bufferA; Im_out)
+                    c.local_avepool_q7_CHW(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y output_shift bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -5019,7 +5019,7 @@ ml:
                 # Those functions/tables below are partially modifed from CMSIS-NN lib https://github.com/ARM-software/CMSIS_5
                 # Usage and sources: help/nnom_nnom.md#method-capi_fa7b98d5cce8863b
                 local_avepool_q7_HWC:
-                    c.local_avepool_q7_HWC(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; padding_x; padding_y; stride_x; stride_y; dim_im_out_x; dim_im_out_y; output_shift; bufferA; Im_out)
+                    c.local_avepool_q7_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y padding_x padding_y stride_x stride_y dim_im_out_x dim_im_out_y output_shift bufferA Im_out)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_c_lmx_nnom_nnom_reado_4d9fa2c4a470:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_padding_top_padding_bottom_pa_8c04fea4bba0:
@@ -5048,7 +5048,7 @@ ml:
                 #   dim_im_out_y (const uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_662a5b23e56c19ef
                 local_cropping_CHW_q7:
-                    c.local_cropping_CHW_q7(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; padding_top; padding_bottom; padding_left; padding_right; Im_out; dim_im_out_x; dim_im_out_y)
+                    c.local_cropping_CHW_q7(Im_in dim_im_in_x dim_im_in_y ch_im_in padding_top padding_bottom padding_left padding_right Im_out dim_im_out_x dim_im_out_y)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -5063,7 +5063,7 @@ ml:
                 #   dim_im_out_y (const uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_a69114c43f0fb0a3
                 local_cropping_HWC_q7:
-                    c.local_cropping_HWC_q7(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; padding_top; padding_bottom; padding_left; padding_right; Im_out; dim_im_out_x; dim_im_out_y)
+                    c.local_cropping_HWC_q7(Im_in dim_im_in_x dim_im_in_y ch_im_in padding_top padding_bottom padding_left padding_right Im_out dim_im_out_x dim_im_out_y)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -5078,7 +5078,7 @@ ml:
                 #   dim_im_out_y (const uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_4c50973bce36f336
                 local_zero_padding_CHW_q7:
-                    c.local_zero_padding_CHW_q7(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; padding_top; padding_bottom; padding_left; padding_right; Im_out; dim_im_out_x; dim_im_out_y)
+                    c.local_zero_padding_CHW_q7(Im_in dim_im_in_x dim_im_in_y ch_im_in padding_top padding_bottom padding_left padding_right Im_out dim_im_out_x dim_im_out_y)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -5093,7 +5093,7 @@ ml:
                 #   dim_im_out_y (const uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_630f6b16dab37e85
                 local_zero_padding_HWC_q7:
-                    c.local_zero_padding_HWC_q7(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; padding_top; padding_bottom; padding_left; padding_right; Im_out; dim_im_out_x; dim_im_out_y)
+                    c.local_zero_padding_HWC_q7(Im_in dim_im_in_x dim_im_in_y ch_im_in padding_top padding_bottom padding_left padding_right Im_out dim_im_out_x dim_im_out_y)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_c_lmx_nnom_nnom_reado_794f8f01f387:
             pV_pM_dim_vec_num_of_rows_bias_shift_out_shift_bias_pOut_vec_buffer_to_void:
@@ -5118,7 +5118,7 @@ ml:
                 #   vec_buffer (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_2a6f974d7f1c7032
                 local_fully_connected_q7:
-                    c.local_fully_connected_q7(pV; pM; dim_vec; num_of_rows; bias_shift; out_shift; bias; pOut; vec_buffer)
+                    c.local_fully_connected_q7(pV pM dim_vec num_of_rows bias_shift out_shift bias pOut vec_buffer)
                 # Arguments:
                 #   pV (const q7_t *)
                 #   pM (const q7_t *)
@@ -5131,7 +5131,7 @@ ml:
                 #   vec_buffer (q15_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_befe592940661307
                 local_fully_connected_q7_opt:
-                    c.local_fully_connected_q7_opt(pV; pM; dim_vec; num_of_rows; bias_shift; out_shift; bias; pOut; vec_buffer)
+                    c.local_fully_connected_q7_opt(pV pM dim_vec num_of_rows bias_shift out_shift bias pOut vec_buffer)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_c_lmx_nnom_nnom_reado_a7c38c323972:
             Im_in_dim_im_in_x_dim_im_in_y_ch_im_in_dim_kernel_x_dim_kernel_y_dim_962ed697cc7c:
@@ -5158,7 +5158,7 @@ ml:
                 #   Im_out (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_b8aac59256ded00d
                 local_up_sampling_q7_CHW:
-                    c.local_up_sampling_q7_CHW(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_up_sampling_q7_CHW(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y dim_im_out_x dim_im_out_y bufferA Im_out)
                 # Arguments:
                 #   Im_in (const q7_t *)
                 #   dim_im_in_x (const uint16_t)
@@ -5173,7 +5173,7 @@ ml:
                 # customised up sample pooling
                 # Usage and sources: help/nnom_nnom.md#method-capi_681bd15372495969
                 local_up_sampling_q7_HWC:
-                    c.local_up_sampling_q7_HWC(Im_in; dim_im_in_x; dim_im_in_y; ch_im_in; dim_kernel_x; dim_kernel_y; dim_im_out_x; dim_im_out_y; bufferA; Im_out)
+                    c.local_up_sampling_q7_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y dim_im_out_x dim_im_out_y bufferA Im_out)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_c_lmx_nnom_nnom_reado_bd7003253f0d:
             vec_in_dim_vec_p_out_to_void:
@@ -5186,7 +5186,7 @@ ml:
                 #   p_out (q7_t *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_c02dcdd3d953a14c
                 local_softmax_q7:
-                    c.local_softmax_q7(vec_in; dim_vec; p_out)
+                    c.local_softmax_q7(vec_in dim_vec p_out)
         ---
         mixed_c_lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab_ref_c_q15_t_c_uint32_t:
             src_des_size_to_void:
@@ -5199,7 +5199,7 @@ ml:
                 #   size (uint32_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_909686fa87dd70c8
                 local_q7_to_q15:
-                    c.local_q7_to_q15(src; des; size)
+                    c.local_q7_to_q15(src des size)
                 # Arguments:
                 #   src (const q7_t *)
                 #   des (q15_t *)
@@ -5207,7 +5207,7 @@ ml:
                 # Convert Q7 to Q15
                 # Usage and sources: help/nnom_nnom.md#method-capi_6a90022faed36907
                 local_q7_to_q15_no_shift:
-                    c.local_q7_to_q15_no_shift(src; des; size)
+                    c.local_q7_to_q15_no_shift(src des size)
         ---
         mixed_c_nnom_3d_shape_t_c_nnom_3d_shape_t_c_nnom_padding_t:
             k_s_pad_type_to_ref_c_nnom_layer_t:
@@ -5221,7 +5221,7 @@ ml:
                 #   pad_type (nnom_padding_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_f4a4d356e5c989d2
                 AvgPool:
-                    return: c.AvgPool(k; s; pad_type)
+                    return: c.AvgPool(k s pad_type)
                 # Arguments:
                 #   k (nnom_3d_shape_t)
                 #   s (nnom_3d_shape_t)
@@ -5229,14 +5229,14 @@ ml:
                 # Pooling
                 # Usage and sources: help/nnom_nnom.md#method-capi_e883d751f3e36176
                 MaxPool:
-                    return: c.MaxPool(k; s; pad_type)
+                    return: c.MaxPool(k s pad_type)
                 # Arguments:
                 #   k (nnom_3d_shape_t)
                 #   s (nnom_3d_shape_t)
                 #   pad_type (nnom_padding_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_65ea572fc88567fb
                 SumPool:
-                    return: c.SumPool(k; s; pad_type)
+                    return: c.SumPool(k s pad_type)
         ---
         mixed_c_nnom_3d_shape_t_ref_:
             input_shape_p_buf_to_ref_c_nnom_layer_t:
@@ -5249,7 +5249,7 @@ ml:
                 # Layer APIs ****** (a summary for each individual layer's files)
                 # Usage and sources: help/nnom_nnom.md#method-capi_b3305d4318f040dc
                 Input:
-                    return: c.Input(input_shape; p_buf)
+                    return: c.Input(input_shape p_buf)
             ---
             output_shape_p_buf_to_ref_c_nnom_layer_t:
                 c.nnom_3d_shape_t: output_shape
@@ -5260,7 +5260,7 @@ ml:
                 #   p_buf (void *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_7b968485d5f1165c
                 Output:
-                    return: c.Output(output_shape; p_buf)
+                    return: c.Output(output_shape p_buf)
         ---
         mixed_c_nnom_3d_shape_t_ref_c_q7_t_ref_c_q7_t:
             shape_p_in_p_out_to_void:
@@ -5274,7 +5274,7 @@ ml:
                 # (deprecated) change format from CHW to HWC the shape of the data, input data, output data
                 # Usage and sources: help/nnom_nnom.md#method-capi_53abb74e81bf1a55
                 chw2hwc_q7:
-                    c.chw2hwc_q7(shape; p_in; p_out)
+                    c.chw2hwc_q7(shape p_in p_out)
                 # Arguments:
                 #   shape (nnom_3d_shape_t)
                 #   p_in (q7_t *)
@@ -5282,7 +5282,7 @@ ml:
                 # deprecated.
                 # Usage and sources: help/nnom_nnom.md#method-capi_2509e8fcef52db6d
                 hwc2chw_q7:
-                    c.hwc2chw_q7(shape; p_in; p_out)
+                    c.hwc2chw_q7(shape p_in p_out)
         ---
         mixed_c_nnom_activation_type_t_c_int32_t:
             type_dec_bit_to_c_int32_t:
@@ -5295,7 +5295,7 @@ ml:
                 # utils
                 # Usage and sources: help/nnom_nnom.md#method-capi_3a6ee1d1e020d8f3
                 act_get_dec_bit:
-                    return: c.act_get_dec_bit(type; dec_bit)
+                    return: c.act_get_dec_bit(type dec_bit)
         ---
         mixed_c_nnom_qtype_t_c_uint32_t_c_uint32_t:
             type_num_dim_num_channel_to_ref_c_nnom_tensor_t:
@@ -5310,7 +5310,7 @@ ml:
                 # initialise/create new tensor
                 # Usage and sources: help/nnom_nnom.md#method-capi_a64702b7b31e4b9e
                 new_tensor:
-                    return: c.new_tensor(type; num_dim; num_channel)
+                    return: c.new_tensor(type num_dim num_channel)
         ---
         mixed_c_uint32_t_c_nnom_3d_shape_t_c_nnom_3d_shape_t_c_nnom_3d_shape_b1588e06a871:
             filters_k_s_d_pad_type_w_b_to_ref_c_nnom_layer_t:
@@ -5333,7 +5333,7 @@ ml:
                 # -- NN Constructers -- conv2d
                 # Usage and sources: help/nnom_nnom.md#method-capi_d1bac98886729aeb
                 Conv2D:
-                    return: c.Conv2D(filters; k; s; d; pad_type; w; b)
+                    return: c.Conv2D(filters k s d pad_type w b)
                 # Arguments:
                 #   filters (uint32_t)
                 #   k (nnom_3d_shape_t)
@@ -5345,7 +5345,7 @@ ml:
                 # deconv2d
                 # Usage and sources: help/nnom_nnom.md#method-capi_d017fa14440f2d0e
                 Conv2DTrans:
-                    return: c.Conv2DTrans(filters; k; s; d; pad_type; w; b)
+                    return: c.Conv2DTrans(filters k s d pad_type w b)
             ---
             multiplier_k_s_d_pad_type_w_b_to_ref_c_nnom_layer_t:
                 c.uint32_t: multiplier
@@ -5367,7 +5367,7 @@ ml:
                 # depthwise_convolution
                 # Usage and sources: help/nnom_nnom.md#method-capi_84f445aaa4dd0370
                 DW_Conv2D:
-                    return: c.DW_Conv2D(multiplier; k; s; d; pad_type; w; b)
+                    return: c.DW_Conv2D(multiplier k s d pad_type w b)
         ---
         mixed_c_uint32_t_c_uint32_t_c_nnom_padding_t_c_uint32_t_c_uint32_t:
             input_length_filter_size_padding_stride_dilation:
@@ -5386,7 +5386,7 @@ ml:
                 # utils
                 # Usage and sources: help/nnom_nnom.md#method-capi_032f6e5c78f77aff
                 conv_output_length:
-                    return: c.conv_output_length(input_length; filter_size; padding; stride; dilation)
+                    return: c.conv_output_length(input_length filter_size padding stride dilation)
                 # Arguments:
                 #   input_length (uint32_t)
                 #   filter_size (uint32_t)
@@ -5396,7 +5396,7 @@ ml:
                 # utils
                 # Usage and sources: help/nnom_nnom.md#method-capi_5effbaa04c5f3e97
                 conv_trans_output_length:
-                    return: c.conv_trans_output_length(input_length; filter_size; padding; stride; dilation)
+                    return: c.conv_trans_output_length(input_length filter_size padding stride dilation)
         ---
         mixed_ref__ref_c_nnom_layer_io_t:
             owner_layer_io_to_ref_c_nnom_layer_io_t:
@@ -5409,7 +5409,7 @@ ml:
                 # this function has to be used while assign a io for a layer. because the io needs to know who is its owner.
                 # Usage and sources: help/nnom_nnom.md#method-capi_5b1bb39781799f1d
                 io_init:
-                    return: c.io_init(owner_layer; io)
+                    return: c.io_init(owner_layer io)
         ---
         mixed_ref__size_t:
             buf_size_to_void:
@@ -5421,7 +5421,7 @@ ml:
                 # local static functions when libc is not available
                 # Usage and sources: help/nnom_nnom.md#method-capi_6f2c772ed5a15183
                 nnom_set_static_buf:
-                    c.nnom_set_static_buf(buf; size)
+                    c.nnom_set_static_buf(buf size)
         ---
         mixed_ref_c_nnom_activation_t_ref_c_nnom_tensor_t:
             act_tensor_to_c_nnom_status_t:
@@ -5434,7 +5434,7 @@ ml:
                 # a direct api on tensor
                 # Usage and sources: help/nnom_nnom.md#method-capi_13f3e328c1d7bf1b
                 act_tensor_run:
-                    return: c.act_tensor_run(act; tensor)
+                    return: c.act_tensor_run(act tensor)
         ---
         mixed_ref_c_nnom_model_t_c_lmx_nnom_nnom_nnom_status_t_nnom_model_t_0df7398769e3:
             m_layer_callback_to_c_nnom_status_t:
@@ -5449,7 +5449,7 @@ ml:
                 # NN_LENGTH_ERROR if the callback is already set to other.
                 # Usage and sources: help/nnom_nnom.md#method-capi_cfe9fa3a0141f2d4
                 model_set_callback:
-                    return: c.model_set_callback(m; layer_callback)
+                    return: c.model_set_callback(m layer_callback)
         ---
         mixed_ref_c_nnom_model_t_ref_c_int8_t_size_t_size_t:
             m_buf_prediction_label_num_top_k_size_to_ref_c_nnom_predict_t:
@@ -5467,7 +5467,7 @@ ml:
                 # model) the size of softmax output (the num of lable) the top k that wants to record.
                 # Usage and sources: help/nnom_nnom.md#method-capi_b25a2c00478f9bf8
                 prediction_create:
-                    return: c.prediction_create(m; buf_prediction; label_num; top_k_size)
+                    return: c.prediction_create(m buf_prediction label_num top_k_size)
         ---
         mixed_ref_c_nnom_model_t_ref_c_nnom_layer_t_ref_c_nnom_layer_t:
             m_input_output_to_c_nnom_status_t:
@@ -5482,7 +5482,7 @@ ml:
                 # compile as functional model
                 # Usage and sources: help/nnom_nnom.md#method-capi_6f9957fd5ab7ac5b
                 model_compile:
-                    return: c.model_compile(m; input; output)
+                    return: c.model_compile(m input output)
         ---
         mixed_ref_c_nnom_model_t_ref_c_uint32_t_ref_float:
             m_label_prob_to_c_nnom_status_t:
@@ -5497,7 +5497,7 @@ ml:
                 # -------------------------------
                 # Usage and sources: help/nnom_nnom.md#method-capi_9bb8b97fe73956c4
                 nnom_predict:
-                    return: c.nnom_predict(m; label; prob)
+                    return: c.nnom_predict(m label prob)
         ---
         mixed_ref_c_nnom_predict_t_c_uint32_t_ref_c_uint32_t_ref_float:
             pre_true_label_predict_label_prob_to_c_nnom_status_t:
@@ -5515,7 +5515,7 @@ ml:
                 # of label -1) (the current input data should be set by user manully to the input buffer of the model.)
                 # Usage and sources: help/nnom_nnom.md#method-capi_9d79686e9c412ecd
                 prediction_run:
-                    return: c.prediction_run(pre; true_label; predict_label; prob)
+                    return: c.prediction_run(pre true_label predict_label prob)
         ---
         mixed_ref_c_nnom_rnn_cell_t_c_lmx_nnom_nnom_readonly_nnom_rnn_config_t_b5ab49fc6c:
             cell_config_to_ref_c_nnom_layer_t:
@@ -5528,7 +5528,7 @@ ml:
                 # rnn layer
                 # Usage and sources: help/nnom_nnom.md#method-capi_3f3e7ecf1eef7dd3
                 rnn_s:
-                    return: c.rnn_s(cell; config)
+                    return: c.rnn_s(cell config)
         ---
         mixed_ref_c_nnom_tensor_t_c_nnom_qformat_param_t_c_nnom_qformat_para_8c9c839b97a9:
             t_dec_bit_offset_dim_num_dim_bitwidth:
@@ -5549,7 +5549,7 @@ ml:
                 # set tensor by value for tensor with quantized type NNOM_QTYPE_PER_TENSOR
                 # Usage and sources: help/nnom_nnom.md#method-capi_de13283095be87dd
                 tensor_set_attr_v:
-                    return: c.tensor_set_attr_v(t; dec_bit; offset; dim; num_dim; bitwidth)
+                    return: c.tensor_set_attr_v(t dec_bit offset dim num_dim bitwidth)
         ---
         mixed_ref_c_nnom_tensor_t_ref_c_nnom_qformat_param_t_ref_c_nnom_qfor_4b177429d707:
             t_dec_bit_offset_dim_num_dim_bitwidth:
@@ -5570,7 +5570,7 @@ ml:
                 # set tensor by pointer for tensor with quantized type NNOM_QTYPE_PER_AXIS
                 # Usage and sources: help/nnom_nnom.md#method-capi_4038f098f9a3f9d1
                 tensor_set_attr:
-                    return: c.tensor_set_attr(t; dec_bit; offset; dim; num_dim; bitwidth)
+                    return: c.tensor_set_attr(t dec_bit offset dim num_dim bitwidth)
         ---
         mixed_ref_c_q15_t_c_lmx_nnom_nnom_readonly_int16_t_23bae81949_c_uint_911fbcc95b30:
             p_dst_out_shift_block_size_num_block_p_src_to_void:
@@ -5588,7 +5588,7 @@ ml:
                 # matrix operation Q15
                 # Usage and sources: help/nnom_nnom.md#method-capi_c3de18ac2dffebc1
                 local_multiple_add_q15:
-                    c.local_multiple_add_q15(p_dst; out_shift; block_size; num_block; p_src)
+                    c.local_multiple_add_q15(p_dst out_shift block_size num_block p_src)
                 # Arguments:
                 #   p_dst (q15_t *)
                 #   out_shift (const int16_t)
@@ -5597,7 +5597,7 @@ ml:
                 #   p_src (q15_t * *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_7b41d6f7cb8a8d1a
                 local_multiple_mult_q15:
-                    c.local_multiple_mult_q15(p_dst; out_shift; block_size; num_block; p_src)
+                    c.local_multiple_mult_q15(p_dst out_shift block_size num_block p_src)
                 # Arguments:
                 #   p_dst (q15_t *)
                 #   out_shift (const int16_t)
@@ -5606,7 +5606,7 @@ ml:
                 #   p_src (q15_t * *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_a95edd4ff8d33653
                 local_multiple_sub_q15:
-                    c.local_multiple_sub_q15(p_dst; out_shift; block_size; num_block; p_src)
+                    c.local_multiple_sub_q15(p_dst out_shift block_size num_block p_src)
         ---
         mixed_ref_c_q15_t_c_q7_t_c_q15_t_c_q15_t_c_uint32_t:
             data_negative_slope_max_threshold_size_to_void:
@@ -5624,7 +5624,7 @@ ml:
                 # alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
                 # Usage and sources: help/nnom_nnom.md#method-capi_5662552879bc013e
                 local_adv_relu_q15:
-                    c.local_adv_relu_q15(data; negative_slope; max; threshold; size)
+                    c.local_adv_relu_q15(data negative_slope max threshold size)
         ---
         mixed_ref_c_q15_t_c_q7_t_c_uint32_t:
             data_alpha_size_to_void:
@@ -5638,7 +5638,7 @@ ml:
                 # alpha in q7 format with dec_bit=7
                 # Usage and sources: help/nnom_nnom.md#method-capi_b2ed661f65366bdc
                 local_leaky_relu_q15:
-                    c.local_leaky_relu_q15(data; alpha; size)
+                    c.local_leaky_relu_q15(data alpha size)
         ---
         mixed_ref_c_q15_t_c_uint32_t:
             data_size_to_void:
@@ -5649,7 +5649,7 @@ ml:
                 #   size (uint32_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_4ead1e2c9459960c
                 local_relu_q15:
-                    c.local_relu_q15(data; size)
+                    c.local_relu_q15(data size)
         ---
         mixed_ref_c_q15_t_c_uint32_t_c_int16_t:
             data_size_dec_bit_to_void:
@@ -5663,7 +5663,7 @@ ml:
                 # hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
                 # Usage and sources: help/nnom_nnom.md#method-capi_f4e2f9cb4d15b702
                 local_hard_sigmoid_q15:
-                    c.local_hard_sigmoid_q15(data; size; dec_bit)
+                    c.local_hard_sigmoid_q15(data size dec_bit)
                 # Arguments:
                 #   data (q15_t *)
                 #   size (uint32_t)
@@ -5671,7 +5671,7 @@ ml:
                 # hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
                 # Usage and sources: help/nnom_nnom.md#method-capi_78619ad717deac22
                 local_hard_tanh_q15:
-                    c.local_hard_tanh_q15(data; size; dec_bit)
+                    c.local_hard_tanh_q15(data size dec_bit)
         ---
         mixed_ref_c_q15_t_c_uint32_t_c_uint16_t:
             data_size_int_width_to_void:
@@ -5684,14 +5684,14 @@ ml:
                 #   int_width (uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_65b0a0ed56fddd45
                 local_sigmoid_q15:
-                    c.local_sigmoid_q15(data; size; int_width)
+                    c.local_sigmoid_q15(data size int_width)
                 # Arguments:
                 #   data (q15_t *)
                 #   size (uint32_t)
                 #   int_width (uint16_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_847018e101398e20
                 local_tanh_q15:
-                    c.local_tanh_q15(data; size; int_width)
+                    c.local_tanh_q15(data size int_width)
         ---
         mixed_ref_c_q15_t_ref_c_q15_t_c_uint16_t_c_uint32_t:
             src_des_dec_bit_size_to_void:
@@ -5707,7 +5707,7 @@ ml:
                 # y = 1 - x
                 # Usage and sources: help/nnom_nnom.md#method-capi_e6e93ebbba0b6e9a
                 local_1_minor_z_q15:
-                    c.local_1_minor_z_q15(src; des; dec_bit; size)
+                    c.local_1_minor_z_q15(src des dec_bit size)
         ---
         mixed_ref_c_q15_t_ref_c_q15_t_ref_c_q15_t_c_lmx_nnom_nnom_readonly_u_f8311dd22de9:
             pSrcA_pSrcB_pDst_out_shift_blockSize_to_void:
@@ -5725,7 +5725,7 @@ ml:
                 # add
                 # Usage and sources: help/nnom_nnom.md#method-capi_35ce1457cd6db1f8
                 local_add_q15:
-                    c.local_add_q15(pSrcA; pSrcB; pDst; out_shift; blockSize)
+                    c.local_add_q15(pSrcA pSrcB pDst out_shift blockSize)
                 # Arguments:
                 #   pSrcA (q15_t *)
                 #   pSrcB (q15_t *)
@@ -5735,7 +5735,7 @@ ml:
                 # matrix ops q15
                 # Usage and sources: help/nnom_nnom.md#method-capi_ab994b9a68ea22f5
                 local_mult_q15:
-                    c.local_mult_q15(pSrcA; pSrcB; pDst; out_shift; blockSize)
+                    c.local_mult_q15(pSrcA pSrcB pDst out_shift blockSize)
                 # Arguments:
                 #   pSrcA (q15_t *)
                 #   pSrcB (q15_t *)
@@ -5745,7 +5745,7 @@ ml:
                 # sub
                 # Usage and sources: help/nnom_nnom.md#method-capi_194e08b040fb2252
                 local_sub_q15:
-                    c.local_sub_q15(pSrcA; pSrcB; pDst; out_shift; blockSize)
+                    c.local_sub_q15(pSrcA pSrcB pDst out_shift blockSize)
         ---
         mixed_ref_c_q7_t_c_lmx_nnom_nnom_readonly_int16_t_23bae81949_c_uint3_0777be311f74:
             p_dst_out_shift_block_size_num_block_p_src_to_void:
@@ -5763,7 +5763,7 @@ ml:
                 # take multiple blocks (>2) as input
                 # Usage and sources: help/nnom_nnom.md#method-capi_e400495a2f4b932d
                 local_multiple_add_q7:
-                    c.local_multiple_add_q7(p_dst; out_shift; block_size; num_block; p_src)
+                    c.local_multiple_add_q7(p_dst out_shift block_size num_block p_src)
                 # Arguments:
                 #   p_dst (q7_t *)
                 #   out_shift (const int16_t)
@@ -5772,7 +5772,7 @@ ml:
                 #   p_src (q7_t * *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_26ca8bca21f5b1b0
                 local_multiple_mult_q7:
-                    c.local_multiple_mult_q7(p_dst; out_shift; block_size; num_block; p_src)
+                    c.local_multiple_mult_q7(p_dst out_shift block_size num_block p_src)
                 # Arguments:
                 #   p_dst (q7_t *)
                 #   out_shift (const int16_t)
@@ -5781,7 +5781,7 @@ ml:
                 #   p_src (q7_t * *)
                 # Usage and sources: help/nnom_nnom.md#method-capi_5a6a737658dea3b3
                 local_multiple_sub_q7:
-                    c.local_multiple_sub_q7(p_dst; out_shift; block_size; num_block; p_src)
+                    c.local_multiple_sub_q7(p_dst out_shift block_size num_block p_src)
         ---
         mixed_ref_c_q7_t_c_q7_t_c_q7_t_c_q7_t_c_uint32_t:
             data_alpha_max_threshold_size_to_void:
@@ -5799,7 +5799,7 @@ ml:
                 # alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
                 # Usage and sources: help/nnom_nnom.md#method-capi_d6b156f6fa4bf2d5
                 local_adv_relu_q7:
-                    c.local_adv_relu_q7(data; alpha; max; threshold; size)
+                    c.local_adv_relu_q7(data alpha max threshold size)
         ---
         mixed_ref_c_q7_t_c_q7_t_c_uint32_t:
             data_alpha_size_to_void:
@@ -5813,7 +5813,7 @@ ml:
                 # leaky relu
                 # Usage and sources: help/nnom_nnom.md#method-capi_dc063375ee6308c8
                 local_leaky_relu_q7:
-                    c.local_leaky_relu_q7(data; alpha; size)
+                    c.local_leaky_relu_q7(data alpha size)
         ---
         mixed_ref_c_q7_t_c_uint32_t:
             data_size_to_void:
@@ -5825,7 +5825,7 @@ ml:
                 # relu
                 # Usage and sources: help/nnom_nnom.md#method-capi_b200530f3662577b
                 local_relu_q7:
-                    c.local_relu_q7(data; size)
+                    c.local_relu_q7(data size)
         ---
         mixed_ref_c_q7_t_c_uint32_t_c_int16_t:
             data_size_dec_bit_to_void:
@@ -5839,7 +5839,7 @@ ml:
                 # hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
                 # Usage and sources: help/nnom_nnom.md#method-capi_dcf8fd45aefc8217
                 local_hard_sigmoid_q7:
-                    c.local_hard_sigmoid_q7(data; size; dec_bit)
+                    c.local_hard_sigmoid_q7(data size dec_bit)
                 # Arguments:
                 #   data (q7_t *)
                 #   size (uint32_t)
@@ -5847,7 +5847,7 @@ ml:
                 # hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
                 # Usage and sources: help/nnom_nnom.md#method-capi_cfb7cef443388be2
                 local_hard_tanh_q7:
-                    c.local_hard_tanh_q7(data; size; dec_bit)
+                    c.local_hard_tanh_q7(data size dec_bit)
             ---
             data_size_int_width_to_void:
                 @c.q7_t: data
@@ -5860,7 +5860,7 @@ ml:
                 # sigmoid
                 # Usage and sources: help/nnom_nnom.md#method-capi_adc607277fd0289a
                 local_sigmoid_q7:
-                    c.local_sigmoid_q7(data; size; int_width)
+                    c.local_sigmoid_q7(data size int_width)
                 # Arguments:
                 #   data (q7_t *)
                 #   size (uint32_t)
@@ -5868,7 +5868,7 @@ ml:
                 # tanh
                 # Usage and sources: help/nnom_nnom.md#method-capi_06fc2f1eed57e910
                 local_tanh_q7:
-                    c.local_tanh_q7(data; size; int_width)
+                    c.local_tanh_q7(data size int_width)
         ---
         mixed_ref_c_q7_t_ref_c_q7_t_ref_c_q7_t_c_lmx_nnom_nnom_readonly_uint_e80c6261b93f:
             pSrcA_pSrcB_pDst_out_shift_blockSize_to_void:
@@ -5886,7 +5886,7 @@ ml:
                 # add
                 # Usage and sources: help/nnom_nnom.md#method-capi_25f0f68781d0f970
                 local_add_q7:
-                    c.local_add_q7(pSrcA; pSrcB; pDst; out_shift; blockSize)
+                    c.local_add_q7(pSrcA pSrcB pDst out_shift blockSize)
                 # Arguments:
                 #   pSrcA (q7_t *)
                 #   pSrcB (q7_t *)
@@ -5896,7 +5896,7 @@ ml:
                 # matrix ops
                 # Usage and sources: help/nnom_nnom.md#method-capi_12671a65615b7f43
                 local_mult_q7:
-                    c.local_mult_q7(pSrcA; pSrcB; pDst; out_shift; blockSize)
+                    c.local_mult_q7(pSrcA pSrcB pDst out_shift blockSize)
                 # Arguments:
                 #   pSrcA (q7_t *)
                 #   pSrcB (q7_t *)
@@ -5906,7 +5906,7 @@ ml:
                 # sub
                 # Usage and sources: help/nnom_nnom.md#method-capi_8674fc489d694411
                 local_sub_q7:
-                    c.local_sub_q7(pSrcA; pSrcB; pDst; out_shift; blockSize)
+                    c.local_sub_q7(pSrcA pSrcB pDst out_shift blockSize)
         ---
         mixed_size_t_c_lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f_c_lmx_7f26ff4c4049:
             output_unit_w_b_to_ref_c_nnom_layer_t:
@@ -5921,7 +5921,7 @@ ml:
                 # fully connected, dense
                 # Usage and sources: help/nnom_nnom.md#method-capi_b5a683238367e985
                 Dense:
-                    return: c.Dense(output_unit; w; b)
+                    return: c.Dense(output_unit w b)
         ---
         mixed_size_t_c_uint32_t:
             value_alignment:
@@ -5934,7 +5934,7 @@ ml:
                 # utils
                 # Usage and sources: help/nnom_nnom.md#method-capi_b0bda159d97e663a
                 nnom_alignto:
-                    return: c.nnom_alignto(value; alignment)
+                    return: c.nnom_alignto(value alignment)
         ---
         none:
             empty_to_ref_c_nnom_activation_t:
@@ -6468,7 +6468,7 @@ ml:
                 # data (we will assign memory later after building)
                 # Usage and sources: help/nnom_nnom.md#method-capi_b0639746a6f726cf
                 tensor_cpy_attr:
-                    return: c.tensor_cpy_attr(des; src)
+                    return: c.tensor_cpy_attr(des src)
             ---
             des_src_to_void:
                 @c.nnom_tensor_t: des
@@ -6479,14 +6479,14 @@ ml:
                 # change format from CHW to HWC the shape of the data, input data, output data
                 # Usage and sources: help/nnom_nnom.md#method-capi_ab0516d24f265c71
                 tensor_chw2hwc_q7:
-                    c.tensor_chw2hwc_q7(des; src)
+                    c.tensor_chw2hwc_q7(des src)
                 # Arguments:
                 #   des (nnom_tensor_t *)
                 #   src (nnom_tensor_t *)
                 # only support 3d tensor change format from CHW to HWC the shape of the data, input data, output data
                 # Usage and sources: help/nnom_nnom.md#method-capi_3c3cc09a99052b75
                 tensor_hwc2chw_q7:
-                    c.tensor_hwc2chw_q7(des; src)
+                    c.tensor_hwc2chw_q7(des src)
             ---
             t_to_size_t:
                 @c.nnom_tensor_t: t
@@ -6526,19 +6526,19 @@ ml:
                 #   w (size_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_2a1530d01bb3eea1
                 dilation:
-                    return: c.dilation(h; w)
+                    return: c.dilation(h w)
                 # Arguments:
                 #   h (size_t)
                 #   w (size_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_1556cf05071b30c1
                 kernel:
-                    return: c.kernel(h; w)
+                    return: c.kernel(h w)
                 # Arguments:
                 #   h (size_t)
                 #   w (size_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_6eac59a1f4032499
                 stride:
-                    return: c.stride(h; w)
+                    return: c.stride(h w)
             ---
             hwc_to_c_nnom_3d_shape_t:
                 size_t: h
@@ -6552,7 +6552,7 @@ ml:
                 # properties
                 # Usage and sources: help/nnom_nnom.md#method-capi_273b1942fcbf1f15
                 shape:
-                    return: c.shape(h; w; c)
+                    return: c.shape(h w c)
             ---
             size_to_ref_:
                 size_t: size
@@ -6582,7 +6582,7 @@ ml:
                 #   right (size_t)
                 # Usage and sources: help/nnom_nnom.md#method-capi_0a0a3d75f0798008
                 border:
-                    return: c.border(top; bottom; left; right)
+                    return: c.border(top bottom left right)
         ---
         nnom_c_int16_t_oshift_to_ref_c_nnom_layer_t :: ml\nnom\c_int16_t\oshift_to_ref_c_nnom_layer_t
         nnom_c_int32_t_dec_bit_to_ref_c_nnom_activation_t :: ml\nnom\c_int32_t\dec_bit_to_ref_c_nnom_activation_t
@@ -6967,7 +6967,7 @@ ml:
                 #   nops (int)
                 # Usage and sources: help/micro_mlp_tinn.md#method-capi_dc5efa89fe030619
                 xtbuild:
-                    return: c.xtbuild(nips; nhid; nops)
+                    return: c.xtbuild(nips nhid nops)
         ---
         mixed_c_Tinn_c_lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9:
             arg1_path_to_void:
@@ -6978,7 +6978,7 @@ ml:
                 #   path (const char *)
                 # Usage and sources: help/micro_mlp_tinn.md#method-capi_9fbc28e9544b86e3
                 xtsave:
-                    c.xtsave(arg1; path)
+                    c.xtsave(arg1 path)
         ---
         mixed_c_Tinn_c_lmx_micro_mlp_tinn_readonly_float_0ec95192c8:
             arg1_in_to_ref_float:
@@ -6990,7 +6990,7 @@ ml:
                 #   in (const float *)
                 # Usage and sources: help/micro_mlp_tinn.md#method-capi_443aee4db27f1894
                 xtpredict:
-                    return: c.xtpredict(arg1; in)
+                    return: c.xtpredict(arg1 in)
         ---
         mixed_c_Tinn_c_lmx_micro_mlp_tinn_readonly_float_0ec95192c8_c_lmx_mi_a68566d6385a:
             arg1_in_tg_rate_to_float:
@@ -7006,7 +7006,7 @@ ml:
                 #   rate (float)
                 # Usage and sources: help/micro_mlp_tinn.md#method-capi_4fb2d4d5251fa733
                 xttrain:
-                    return: c.xttrain(arg1; in; tg; rate)
+                    return: c.xttrain(arg1 in tg rate)
         ---
         mixed_c_lmx_micro_mlp_tinn_readonly_float_0ec95192c8_c_lmx_micro_mlp_4fed632362f1:
             arr_size_to_void:
@@ -7018,7 +7018,7 @@ ml:
                 # Prints an array of floats. Useful for printing predictions.
                 # Usage and sources: help/micro_mlp_tinn.md#method-capi_6e5e534ece637e10
                 xtprint:
-                    c.xtprint(arr; size)
+                    c.xtprint(arr size)
         ---
         tinn_c_Tinn_arg1_to_void :: ml\tinn\c_Tinn\arg1_to_void
         tinn_c_lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9_path_to_c_Tinn :: ml\tinn\c_lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9\path_to_c_Tinn

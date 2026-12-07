@@ -62,7 +62,7 @@ FxCaptureFailures:
     return: @
     names:
         @: out (copy(()))
-        sys\resize(out; 1)
+        sys\resize(out 1)
         out[0] := ("FxRecordArity" FxRecordOperands\record)
         return: out
 
@@ -70,7 +70,7 @@ FxStageFailures:
     return: @
     names:
         @: out (copy(()))
-        sys\resize(out; 5)
+        sys\resize(out 5)
         out[0] := ("FxIndex" FxRecordOperands\record)
         out[1] := ("FxArity" FxRecordOperands\record)
         out[2] := ("FxRecordArity" FxRecordOperands\record)
@@ -113,7 +113,7 @@ FxExactIdentifier:
             if: name[i] = '`'
                 extra += 1
             i += 1
-        sys\resize(out; length(name) + extra + 2)
+        sys\resize(out, length(name) + extra + 2)
         out[0] := '`'
         int: at 1
         i := 0
@@ -135,10 +135,10 @@ FxLabels:
         if: count < 0
             throw: FxIndex()
         @: out (copy(()))
-        sys\resize(out; count)
+        sys\resize(out count)
         int: i 0
         while: i < count
-            out[i] := (FxConcat\concat("p"; FxDecimal\decimal(i)) FxRecordOperands\record)
+            out[i] := (FxConcat\concat("p", FxDecimal\decimal(i)) FxRecordOperands\record)
             i += 1
         return: out
 
@@ -155,7 +155,7 @@ FxSlice:
             throw: FxIndex()
         if: count > length(values) - start
             throw: FxIndex()
-        return: FxSeqSlice\slice(source := values; begin := start; end := start + count)
+        return: FxSeqSlice\slice(source := values, begin := start, end := start + count)
 
 # Name :: DATA создаёт описание сигнатуры, не исполняемое тело.
 # Used by the existing -> operand and the general factories.
@@ -168,7 +168,7 @@ FxSignatures:
     make:
         throws: copy(@FxThrows\selection)
         @: labels FxLabels\labels(length(inputs))
-        @: data FxKernel\signatureData(inputs := inputs; result := result; labels := labels)
+        @: data FxKernel\signatureData(inputs := inputs, result := result, labels := labels)
         Built :: data
         return: @Built
 
@@ -186,7 +186,7 @@ FxBuild:
         @: selectedPolicy policy
         if: selectedPolicy = 0
             selectedPolicy := FxOwnPolicy\make(contract)
-        return: FxKernel\callable(contract; shape\names; bodyGraph; state; failures; selectedPolicy)
+        return: FxKernel\callable(contract shape\names bodyGraph state failures selectedPolicy)
 
 # Получатель Ti -> @ использует штатное принятие аргумента, затем возвращает
 # запись уже принятого значения. Здесь нет независимого алгоритма conversion.
@@ -205,8 +205,8 @@ FxRecordAdapter:
         @: inputType FxKernel\normalizeType(typeToken)
         @: noResult FxKernel\normalizeType(void)
         @: inputs FxKernel\signatureData(
-            FxOne\make(inputType);
-            noResult;
+            FxOne\make(inputType),
+            noResult,
             FxLabels\labels(1)
         )
         @: state (@: record 0; @FxRecordConstructor: constructor 0)
@@ -220,14 +220,14 @@ FxRecordAdapter:
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
-            failures := FxFailures\union(failures; shape\throws)
+            failures := FxFailures\union(failures shape\throws)
             body := @constructorBody
-        @: outputs FxKernel\signatureData((); resultType; ())
+        @: outputs FxKernel\signatureData((), resultType, ())
         Captured :: (
             copy(inputs)
             copy(outputs)
         )
-        return: FxBuild\make(Captured; \body; state; failures)
+        return: FxBuild\make(Captured, \body, state, failures)
 
 FxCaptureOne:
     @: requirement
@@ -249,10 +249,10 @@ FxCapturePrefix:
         if: length(sourcePrefix) > length(sourceTypes)
             throw: FxArity()
         @: captured (copy(()))
-        sys\resize(captured; length(sourcePrefix))
+        sys\resize(captured, length(sourcePrefix))
         int: i 0
         while: i < length(sourcePrefix)
-            captured[i] := FxCaptureOne\capture(sourceTypes[i]; FxSeqRead\read(sourcePrefix; i))
+            captured[i] := FxCaptureOne\capture(sourceTypes[i], FxSeqRead\read(sourcePrefix i))
             i += 1
         return: captured
 
@@ -271,12 +271,12 @@ FxPartial:
         int: k length(prefix)
         if: k > n
             throw: FxArity()
-        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(target; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes prefix)
+        @: remaining FxSlice\slice(info\inputTypes, k, n - k)
+        @: contract FxSignatures\make(remaining info\resultType)
+        @: policy FxPrefixPolicy\make(target captured)
         @: emptyPayload ()
-        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)
+        return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)
 
 FxCurryState:
     @: target 0
@@ -296,10 +296,10 @@ FxLambdaMiddleEngine:
         @: activeState state
         @: activeFrame frame
         int: k length(activeState\prefix)
-        @: value FxFrameRead\read(activeFrame; 0)
-        @: captured FxCaptureOne\capture(activeState\info\inputTypes[k]; value)
-        @: next FxAppend\append(activeState\prefix; FxOne\make(captured))
-        return: activeState\stageBuilder(operation := activeState\target; info := activeState\info; prefix := next)
+        @: value FxFrameRead\read(activeFrame 0)
+        @: captured FxCaptureOne\capture(activeState\info\inputTypes[k], value)
+        @: next FxAppend\append(activeState\prefix, FxOne\make(captured))
+        return: activeState\stageBuilder(operation := activeState\target, info := activeState\info, prefix := next)
 
 FxLambdaStages:
     @: operation
@@ -316,22 +316,22 @@ FxLambdaStages:
         int: count 0
         if: k < n
             count := 1
-        @: ownInputs FxSlice\slice(inputs; k; count)
+        @: ownInputs FxSlice\slice(inputs k count)
         @: ownResult info\resultType
         @: engine @FxForwardEngine\run
         @: failures info\throws
         if: k + 1 < n
             ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
             engine := @FxLambdaMiddleEngine\run
-            failures := FxFailures\union(failures; FxStageFailures\names())
-        @: contract FxSignatures\make(ownInputs; ownResult)
+            failures := FxFailures\union(failures, FxStageFailures\names())
+        @: contract FxSignatures\make(ownInputs ownResult)
         @: state (@: target 0; @: info 0; @: prefix 0; @: stageBuilder 0)
         state\target := operation
         state\info := info
         state\prefix := prefix
         state\stageBuilder := @FxLambdaStages\build
-        @: policy FxSourcePolicy\make(operation; FxIndices\make(k; count); FxIndices\make(0; k); prefix; FxIndices\make(k + count; n - k - count))
-        return: FxWrap\make(contract; engine; state; failures; policy)
+        @: policy FxSourcePolicy\make(operation, FxIndices\make(k count), FxIndices\make(0 k), prefix, FxIndices\make(k + count, n - k - count))
+        return: FxWrap\make(contract engine state failures policy)
 
 # curry(F) creates ordinary unary stages for any finite input count.
 # Its own middle-stage protocol returns a callable reference; uncurry below
@@ -344,7 +344,7 @@ FxLambda:
         throws: copy(@FxThrows\adapter)
         @: info FxKernel\signature(subject := operation)
         @: emptyPrefix ()
-        return: FxLambdaStages\build(operation; info; emptyPrefix)
+        return: FxLambdaStages\build(operation info emptyPrefix)
 
 FxFlip:
     @: operation
@@ -355,10 +355,10 @@ FxFlip:
         int: n length(info\inputTypes)
         if: n < 2
             throw: FxArity()
-        @: positions FxIndices\make(0; n)
+        @: positions FxIndices\make(0 n)
         positions[0] := (1 FxRecordOperands\record)
         positions[1] := (0 FxRecordOperands\record)
-        return: FxPermute\permute(operation; positions)
+        return: FxPermute\permute(operation positions)
 
 FxUncurryState:
     @: operation 0
@@ -394,11 +394,11 @@ FxUncurryEngine:
             ---
             @: entries (copy(()))
             if: n != 0
-                @: supplied FxKernel\frameSlot(activeFrame; i; demand := 0)
+                @: supplied FxKernel\frameSlot(activeFrame, i, demand := 0)
                 if: supplied\supplied != 0
-                    entries := FxOne\make(FxActualEntry\make(0; activeFrame; i))
+                    entries := FxOne\make(FxActualEntry\make(0 activeFrame i))
             ---
-            @: outcome FxInvokeEntries\attempt(current; entries; activeState\failures)
+            @: outcome FxInvokeEntries\attempt(current entries activeState\failures)
             if: outcome\ok = 0
                 throw: FxCallFailure(outcome)
             if: n = 0 || i + 1 = n
@@ -426,5 +426,5 @@ FxUncurry:
         state\failures := failures
         state\count := length(info\inputTypes)
         state\hasResult := info\hasResult
-        @: flatContract FxSignatures\make(info\inputTypes; info\resultType)
-        return: FxWrap\make(flatContract; @FxUncurryEngine\run; state; failures; FxOwnPolicy\make(flatContract))
+        @: flatContract FxSignatures\make(info\inputTypes info\resultType)
+        return: FxWrap\make(flatContract, @FxUncurryEngine\run, state, failures, FxOwnPolicy\make(flatContract))

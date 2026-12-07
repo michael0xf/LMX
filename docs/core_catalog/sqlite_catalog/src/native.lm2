@@ -12,11 +12,11 @@ SqlCatalogNative:
         run:
             throws: copy(@SqlCatalogThrows)
             @SqlCatalogLowerPort: activeLower lower
-            @: frame activeLower\open(operation := SqlCatalogOperations\open; arguments := (file; table))
+            @: frame activeLower\open(operation := SqlCatalogOperations\open, arguments := (file; table))
             finally:
                 activeLower\release(frame := frame)
             int: status c.lmx_sqlcat_open(frame)
-            return: activeLower\finish(frame := frame; status := status)
+            return: activeLower\finish(frame := frame, status := status)
     ---
     Begin:
         @BridgeData\Resource: session
@@ -26,11 +26,11 @@ SqlCatalogNative:
         run:
             throws: copy(@SqlCatalogThrows)
             @SqlCatalogLowerPort: activeLower lower
-            @: frame activeLower\open(operation := SqlCatalogOperations\begin; arguments := (session; snapshot; basis\ownerKey; "runtime-graph"; graphLmx; basis\coverageJSON; basis\sourceDigest; basis\createdUTC))
+            @: frame activeLower\open(operation := SqlCatalogOperations\begin, arguments := (session; snapshot; basis\ownerKey; "runtime-graph"; graphLmx; basis\coverageJSON; basis\sourceDigest; basis\createdUTC))
             finally:
                 activeLower\release(frame := frame)
             int: status c.lmx_sqlcat_begin(frame)
-            activeLower\finish(frame := frame; status := status)
+            activeLower\finish(frame := frame, status := status)
     ---
     Append:
         @BridgeData\Resource: session
@@ -39,11 +39,11 @@ SqlCatalogNative:
             throws: copy(@SqlCatalogThrows)
             @SqlCatalogLowerPort: activeLower lower
             @SqlCatalogFactFields: fields fact\fields
-            @: frame activeLower\open(operation := SqlCatalogOperations\fact; arguments := (session; fact\recordKey; fact\kind; fields\subjectKey; fields\predicate; fields\objectKey; fields\ordinal; fields\name; fields\typeLmx; fields\valueLmx; fields\evidence))
+            @: frame activeLower\open(operation := SqlCatalogOperations\fact, arguments := (session; fact\recordKey; fact\kind; fields\subjectKey; fields\predicate; fields\objectKey; fields\ordinal; fields\name; fields\typeLmx; fields\valueLmx; fields\evidence))
             finally:
                 activeLower\release(frame := frame)
             int: status c.lmx_sqlcat_fact(frame)
-            activeLower\finish(frame := frame; status := status)
+            activeLower\finish(frame := frame, status := status)
     ---
     Commit:
         @BridgeData\Resource: session
@@ -51,40 +51,40 @@ SqlCatalogNative:
             throws: copy(@SqlCatalogThrows)
             @SqlCatalogLowerPort: activeLower lower
             @: arguments (copy(()); session)
-            @: frame activeLower\open(operation := SqlCatalogOperations\commit; arguments := arguments)
+            @: frame activeLower\open(operation := SqlCatalogOperations\commit, arguments := arguments)
             finally:
                 activeLower\release(frame := frame)
             int: status c.lmx_sqlcat_commit(frame)
-            activeLower\finishCommit(frame := frame; status := status)
+            activeLower\finishCommit(frame := frame, status := status)
     ---
     Rollback:
         @BridgeData\Resource: session
         run:
             @SqlCatalogLowerPort: activeLower lower
-            @: frame activeLower\cleanupOpen(operation := SqlCatalogOperations\rollback; session := session)
+            @: frame activeLower\cleanupOpen(operation := SqlCatalogOperations\rollback, session := session)
             finally:
                 activeLower\release(frame := frame)
             int: status c.lmx_sqlcat_rollback(frame)
-            activeLower\cleanup(frame := frame; status := status)
+            activeLower\cleanup(frame := frame, status := status)
     ---
     Close:
         @BridgeData\Resource: session
         run:
             @SqlCatalogLowerPort: activeLower lower
-            @: frame activeLower\cleanupOpen(operation := SqlCatalogOperations\close; session := session)
+            @: frame activeLower\cleanupOpen(operation := SqlCatalogOperations\close, session := session)
             finally:
                 activeLower\release(frame := frame)
             int: status c.lmx_sqlcat_close(frame)
-            activeLower\cleanup(frame := frame; status := status)
+            activeLower\cleanup(frame := frame, status := status)
 
 SqlCatalogNativeBind:
     @SqlCatalogLowerPort: lower
     return: @SqlCatalogSqlPort
     bind:
-        @: service (merge(@SqlCatalogNative; ()))
+        @: service (merge(@SqlCatalogNative, ()))
         @: owner parent(@service\Open)
         owner\lower := lower
-        @: result (merge(@SqlCatalogSqlPort; ()))
+        @: result (merge(@SqlCatalogSqlPort, ()))
         result\open := @service\Open\run
         result\begin := @service\Begin\run
         result\append := @service\Append\run

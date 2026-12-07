@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/xlsxio_expat.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L60866).
+Адаптеры: [document\markup](../bindings/document.lm2#L60870).
 
 Версия: `2.11.0`.
 Записей: **120**; кандидатов вызова: **86**; scalar prototypes: **0**.

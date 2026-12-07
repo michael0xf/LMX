@@ -107,7 +107,7 @@ An explicitly supplied ordinary structural template keeps all its written requir
 
 | Earlier question or example | Cases |
 |---|---|
-| `add5(1; y := 25)` versus a genuine saved lexical value | B-01, B-02, G12 |
+| `add5(1, y := 25)` versus a genuine saved lexical value | B-01, B-02, G12 |
 | DATA-contained action changing `y`; own copy versus dynamic caller-place access | B-03–B-05, P07, P10 |
 | `int: i findValue()` and organized code/data editing | B-07–B-08, G01–G02, G11 |
 | `uninit:T`, zero payload, `nil` versus zero, no graph write into an uninitialized record | G13, B-06, C-01, T05 |
@@ -145,11 +145,11 @@ Checks:
     return: int
     demo:
         int: y 100
-        @: fiveContext (merge(@Addition; (int: y 5)))
+        @: fiveContext (merge(@Addition, (int: y 5)))
         @: add5 fiveContext\add
         int: omitted add5(1)
-        int: overridden add5(1; y := 25)
-        int: zero add5(1; y := 0)
+        int: overridden add5(1, y := 25)
+        int: zero add5(1, y := 0)
         return: omitted * 10000 + overridden * 100 + zero
 ```
 Run `Checks\demo()`. Expect **62601**, encoding `6`, `26`, `1`. The copied data still declares both `x` and `y`; explicit `y := 25` remains admissible. The caller's `y = 100` cannot replace the ready default 5. Zero is explicitly supplied, not omitted. The original `Addition\y` remains uninitialized; changing the copied default must not initialize it.
@@ -184,7 +184,7 @@ Checks:
 ```
 With a fresh source, `Checks\demo()` returns **2606**. The dynamic declaration belongs to `Source`, above the actual DATA `methods`, so contextual's external `y` selects the ordinary caller-local 25. The lexical method obtains the owner of its actual DATA with `parent()` and explicitly reads the copy's `owner\dynamic\y = 5`. Afterwards the source field is 8 and the copied field remains 5. The written dynamic receiver remains in the graph path.
 
-Reject `copied\methods\contextual(1; y := 25)` as an explicit call with an unknown formal: methods declares only `x`. Placing the full declaration `dynamic: y` in methods would add an ordinary computed-type formal; placing it in CODE would create an own computed-type local. The current external declaration does neither. No unmarked computed-type declaration alternative is introduced.
+Reject `copied\methods\contextual(1, y := 25)` as an explicit call with an unknown formal: methods declares only `x`. Placing the full declaration `dynamic: y` in methods would add an ordinary computed-type formal; placing it in CODE would create an own computed-type local. The current external declaration does neither. No unmarked computed-type declaration alternative is introduced.
 
 **Basis:** [actual parent and composition](../LMX_semantics.en.md#structural-call); [external dynamic declarations](../LMX_semantics.en.md#binding-caller-place); [receiver dynamic](../LMX_semantics.en.md#dynamic-binding); [fallback and explicit paths](../LMX_semantics.en.md#binding-fallback).
 
@@ -414,9 +414,9 @@ Checks:
     return: int
     demo:
         @PairSignature: chosen @Backend\encode
-        return: chosen(left := 2; right := 7)
+        return: chosen(left := 2, right := 7)
 ```
-Expect **27**, not 72. The signature's `left` is external position 1, which maps to candidate `right`; signature `right` maps to candidate `left`. A direct `Backend\encode(left := 2; right := 7)` returns **72** because it uses the candidate's own labels.
+Expect **27**, not 72. The signature's `left` is external position 1, which maps to candidate `right`; signature `right` maps to candidate `left`. A direct `Backend\encode(left := 2, right := 7)` returns **72** because it uses the candidate's own labels.
 
 This is deliberately a noncommutative operation; addition would conceal the incorrect name-based remapping.
 
@@ -467,9 +467,9 @@ Reordered:
         return: count
 ```
 - Accept `@SelectionSignature: selected Compatible\choose`.
-- `selected(text := "abc"; count := 6)` returns 6.
+- `selected(text := "abc", count := 6)` returns 6.
 - Reject `@SelectionSignature: selected Reordered\choose`: the candidate type order is `Array<char>, int`.
-- Direct `Reordered\choose(count := 6; text := "abc")` remains valid and returns 6.
+- Direct `Reordered\choose(count := 6, text := "abc")` remains valid and returns 6.
 - Reject candidates with one fewer declared input, including a missing optional input, or a different presence/type of result.
 
 This is a compatibility test, not an assertion that two algorithms with the same signature return the same result.
@@ -568,7 +568,7 @@ Reuse D-01 and replace only its loop invocation with:
 
 ```lmx
 cycles\iterate(
-    body := (item += 3; total += item; total += item);
+    body := (item += 3; total += item; total += item),
     iteration := int(item stream\next())
 )
 ```
@@ -577,17 +577,17 @@ Expect the same **22**, four `next()` calls and three body executions. Passing `
 The following on-position named actual followed by a positional actual is also admissible:
 
 ```lmx
-cycles\iterate(iteration := int(item stream\next()); (item += 3; total += item; total += item))
+cycles\iterate(iteration := int(item stream\next()), (item += 3; total += item; total += item))
 ```
 Reject this off-position named actual followed by an unnamed actual:
 
 ```lmx
-cycles\iterate(body := (); int(item stream\next()))
+cycles\iterate(body := (), int(item stream\next()))
 ```
 The rejection precedes initializer execution. With the valid empty-body variant below, expect four `next()` calls and no body effects; empty Structure is a supplied value:
 
 ```lmx
-cycles\iterate(body := (); iteration := int(item stream\next()))
+cycles\iterate(body := (), iteration := int(item stream\next()))
 ```
 **Basis:** [positional counter](../LMX_semantics.en.md#named-actuals) and the [named record of the same call](../LMX_semantics.en.md#declaration-arguments).
 
@@ -1180,7 +1180,7 @@ reference layer absent from an ordinary call of the same method.
 
 The harness should also invoke `keep_left` directly with equivalent prepared
 `left` and `right` reference fixtures. The returned logical type and addressed
-value must match the operator application. Do not rewrite it as `keep_left(17; 99)`:
+value must match the operator application. Do not rewrite it as `keep_left(17 99)`:
 the second service input is optional integer depth and the third is one right occurrence reference.
 
 Source: [prepared values](../LMX_semantics.en.md#prepared-operands); [references and storage](../LMX_semantics.en.md#operand-storage).
@@ -1255,9 +1255,9 @@ Reusing the `sink` declaration from OP08:
 
 | Call | Expected |
 |---|---|
-| `sink\inspect(x := 14; 12)` | Accepted; `x` is named at its current first position, then `scratch` receives `12`; result 1412. |
-| `sink\inspect(scratch := 12; x := 14)` | Accepted; two named actuals; result 1412. |
-| `sink\inspect(scratch := 12; 14)` | Rejected: a positional actual follows an out-of-position named actual. |
+| `sink\inspect(x := 14, 12)` | Accepted; `x` is named at its current first position, then `scratch` receives `12`; result 1412. |
+| `sink\inspect(scratch := 12, x := 14)` | Accepted; two named actuals; result 1412. |
+| `sink\inspect(scratch := 12, 14)` | Rejected: a positional actual follows an out-of-position named actual. |
 | `sink\inspect(2 + scratch := 3 * 4)` | Accepted; one positional actual, not the preceding rejected two-actual form. |
 
 Put a visible producer call into the second actual of the rejected form. A shape
@@ -1593,7 +1593,7 @@ SamplingCheck:
         return: 7
     check:
         node\calls := 0
-        int: result candidate(gain := 4; read := fixed_read)
+        int: result candidate(gain := 4, read := fixed_read)
         return: result = 28 && node\calls = 1
 ```
 | Direct invocation | Verdict | `SamplingCheck\calls` afterward |
@@ -1678,7 +1678,7 @@ Commissioning:
         int: off_seen candidate\observe()
         return: on_ack = 1 && on_seen = 1 && off_ack = 1 && off_seen = 0
 ```
-For each row, create a fresh candidate with `@: device (merge(@Indicator; (int: fault F)))`, where F is the row's fault value, and call `Commissioning\check(candidate := device)` with that reference.
+For each row, create a fresh candidate with `@: device (merge(@Indicator, (int: fault F)))`, where F is the row's fault value, and call `Commissioning\check(candidate := device)` with that reference.
 
 | Fault | Meaning in this fixture | Verdict | Final `commanded` | Final `sensed` | Writes / reads | Trace |
 |---:|---|---:|---:|---:|---|---:|
@@ -1775,7 +1775,7 @@ Pricing:
     demo:
         @: operation @thrice
         int: ordinary apply(4)
-        int: explicit apply(4; operation)
+        int: explicit apply(4 operation)
         int: ordinary_again apply(4)
         return: ordinary * 100 + explicit * 10 + ordinary_again
 ```
@@ -1793,10 +1793,10 @@ Packet:
         return: Packet
         small:
             Packet\payload := 6
-            return: (merge(@Packet; ()))
+            return: (merge(@Packet, ()))
         large:
             Packet\payload := 14
-            return: (merge(@Packet; ()))
+            return: (merge(@Packet, ()))
 
 PacketClient:
     @: product @Packet
@@ -1827,10 +1827,10 @@ Difference:
     int: subtrahend
     return: int
     calculate:
-        return: OldDifference\calculate(subtrahend; minuend)
+        return: OldDifference\calculate(subtrahend minuend)
     demo:
-        int: adapted calculate(13; 5)
-        int: direct OldDifference\calculate(13; 5)
+        int: adapted calculate(13 5)
+        int: direct OldDifference\calculate(13 5)
         return: adapted * 10 + direct
 ```
 **Entry:** `Difference\demo()` → **72**, from adapted **8** and direct **−8**. The adapter delegates with reverse actual positions; it must not be optimized into forwarding the original positional list unchanged. **Basis:** [P1] §4.
@@ -1905,9 +1905,9 @@ Edits:
     invoke:
         command(state)
     demo:
-        @: state (merge(@EditState; ()))
+        @: state (merge(@EditState, ()))
         invoke(state)
-        invoke(state; @twice)
+        invoke(state, @twice)
         return: state\value
 ```
 **Entry:** `Edits\demo()` → **14**, again on repeat. One explicitly supplied `state\value` changes **5 → 7 → 14**. The intermediary forwards the same state reference; each demo creates a fresh state. **Basis:** [P1] §7; binding directive §§6.2–6.4.
@@ -1930,8 +1930,8 @@ Transform:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(2; @increment; @twice)
-        return: first + execute(2; @increment; @square)
+        int: first execute(2, @increment, @twice)
+        return: first + execute(2, @increment, @square)
 ```
 **Entry:** `Transform\demo()` → **15**. The two calls prepare **3**, then return **6** and **9**; the second call begins with explicit **2**, not the first call's modified local value. **Basis:** [P1] §8.
 
@@ -1999,7 +1999,7 @@ Gate:
         state\current := @closed
         return: 1
     demo:
-        @: state (merge(@GateState; ()))
+        @: state (merge(@GateState, ()))
         int: result state\current(state)
         result += state\current(state)
         result += state\current(state)
@@ -2035,7 +2035,7 @@ Router:
     demo:
         node\trace := 0
         int: a dispatch(-6)
-        int: b dispatch(-6; @even; @negative)
+        int: b dispatch(-6, @even, @negative)
         int: c dispatch(7)
         return: a * 100 + b * 10 + c
 ```
@@ -2057,12 +2057,12 @@ Bundle:
     total:
         return: left\total() + right\total()
     demo:
-        @: a (merge(@Weight; (int: value 1)))
-        @: b (merge(@Weight; (int: value 4)))
-        @: c (merge(@Weight; (int: value 6)))
+        @: a (merge(@Weight, (int: value 1)))
+        @: b (merge(@Weight, (int: value 4)))
+        @: c (merge(@Weight, (int: value 6)))
         c := parent(c\total)
-        @: inner (merge(@Bundle; (@: left b; @: right c)))
-        @: tree (merge(@Bundle; (@: left a; @: right inner)))
+        @: inner (merge(@Bundle, (@: left b; @: right c)))
+        @: tree (merge(@Bundle, (@: left a; @: right inner)))
         c\value := 100
         return: tree\total()
 ```
@@ -2107,10 +2107,10 @@ DeliveryQuote:
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal(quantity; price) + fee(weight := weight; zone := zone)
+        return: subtotal(quantity price) + fee(weight := weight, zone := zone)
     demo:
-        int: first quote(2; 7; 4; 2)
-        return: first + quote(0; 7; 4; 2)
+        int: first quote(2 7 4 2)
+        return: first + quote(0 7 4 2)
 ```
 **Entry:** `DeliveryQuote\demo()` → **50**, from quotes **32** and **18**. In the second call, quantity is explicitly zero; the subtotal is zero and the fee remains 18. **Basis:** [P2] §14; binding directive §6.1.
 
@@ -2131,7 +2131,7 @@ Panel:
         set_height:
             node\height := value
         finish:
-            return: (merge(@Panel; ()))
+            return: (merge(@Panel, ()))
     ---
     demo:
         builder\set_width(2)
@@ -2155,9 +2155,9 @@ Coordinate:
     score:
         return: x * 10 + y
     demo:
-        @: original (merge(@Coordinate; ()))
+        @: original (merge(@Coordinate, ()))
         original := parent(original\score)
-        @: replica (merge(original; ()))
+        @: replica (merge(original, ()))
         replica := parent(replica\score)
         replica\y := 1
         original\x := 9
@@ -2182,7 +2182,7 @@ Cursor:
         @: snapshot
         return: Cursor
         save:
-            return: (merge(@Cursor; ()))
+            return: (merge(@Cursor, ()))
         restore:
             node\state := snapshot\state
     ---
@@ -2218,13 +2218,13 @@ Audio:
     demo:
         @: control @basic
         @: output @radio
-        int: total control(2; output)
+        int: total control(2 output)
         output := @speaker
-        total += control(2; output)
+        total += control(2 output)
         control := @boost
-        total += control(2; output)
+        total += control(2 output)
         output := @radio
-        return: total + control(2; output)
+        return: total + control(2 output)
 ```
 **Entry:** `Audio\demo()` → **25**, from **4,6,9,6**. The four calls supply level2 separately; boost modifies its own local value, and replacing one selected behavior does not replace the other. **Basis:** [P2] §18.
 
@@ -2268,16 +2268,16 @@ Border:
 Day:
     return: @
     badge:
-        return: (merge(@Badge; (int: value 3)))
+        return: (merge(@Badge, (int: value 3)))
     border:
-        return: (merge(@Border; (int: value 30)))
+        return: (merge(@Border, (int: value 30)))
 
 Night:
     return: @
     badge:
-        return: (merge(@Badge; (int: value 4)))
+        return: (merge(@Badge, (int: value 4)))
     border:
-        return: (merge(@Border; (int: value 40)))
+        return: (merge(@Border, (int: value 40)))
 
 Screen:
     @: factory
@@ -2319,7 +2319,7 @@ Glyphs:
             @: first get(0)
             @: second get(0)
             @: third get(1)
-            return: render(first; -1) + render(second; 4) + render(third; 2)
+            return: render(first, -1) + render(second 4) + render(third 2)
 ```
 **Entry:** `Glyphs\drawing\demo()` → **75**, from **19,24,32**. `first` and `second` have the same referent, `third` has a different one; a separate negative fixture attempting `first\width := 99` must be rejected by the immutable contract. **Basis:** [P3] §21; negative position is ordinary arithmetic, not an array index.
 
@@ -2349,8 +2349,8 @@ Room:
 Rooms:
     return: int
     demo:
-        @: first (merge(@Room; ()))
-        @: second (merge(@Room; ()))
+        @: first (merge(@Room, ()))
+        @: second (merge(@Room, ()))
         first\control\toggle()
         int: on first\control\enabled * 10 + first\fan\running
         first\control\toggle()
@@ -2514,7 +2514,7 @@ RecordPatch:
 RecordProbe:
     return: int
     run:
-        @: result (merge(@RecordModel; @RecordPatch))
+        @: result (merge(@RecordModel, @RecordPatch))
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 **Expected:** `RecordProbe\run()` returns `257`; the original fields remain `2`, `3`, `5`, and `7` in their respective source Structures. In the composed model, `width` retains its model position, `height` replaces the matching model field, and `depth` is appended. There is no second competing `height` created by the override.
@@ -2613,7 +2613,7 @@ AdderFactory:
     return: @
     create:
         AdderPrototype\saved := increment
-        @: instance (merge(@AdderPrototype; ()))
+        @: instance (merge(@AdderPrototype, ()))
         return: instance\inputs\add
 
 ReturnedMethodProbe:
@@ -2629,7 +2629,7 @@ ReturnedMethodProbe:
 ```
 **Expected:** `ReturnedMethodProbe\run()` returns `610`, encoding `6` and `10`. The two returned CODE references retain their respective explicitly reconstructed graph owners after both factory activations have ended; neither retains a completed factory frame. The prototype now holds `99`, and the caller's unrelated `saved = 1000` does not override explicit `node\saved`.
 
-`saved` is outside the methods' immediate input data. Consequently `plus5(1; saved := 40)` is an unknown-explicit-input rejection, unlike the true formal-default example B-01. The reference returned by `create` is not an address of its temporary local variable `instance`. The state entered the serialized source through `AdderPrototype\saved := increment`. Reconstruction creates a new self-contained graph; no factory activation is captured.
+`saved` is outside the methods' immediate input data. Consequently `plus5(1, saved := 40)` is an unknown-explicit-input rejection, unlike the true formal-default example B-01. The reference returned by `create` is not an address of its temporary local variable `instance`. The state entered the serialized source through `AdderPrototype\saved := increment`. Reconstruction creates a new self-contained graph; no factory activation is captured.
 
 <a id="uninit-graph"></a>
 ### G13 — Literal graph, zero-payload uninit, and the refused graph write

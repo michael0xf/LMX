@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_57e713cb0d2363b0"></a>
 ## `Activation`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `nnom_activation_t *` | Параметр исходного C-объявления. |
+| `act` | `@c.nnom_activation_t` | — |
 
 ```c
 nnom_layer_t * Activation ( nnom_activation_t * act )
@@ -21,10 +23,10 @@ nnom_layer_t * Activation ( nnom_activation_t * act )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Activation`](../ml.lm2#L6024):**
 
 ```lm2
-ml\nnom\Activation(act := input_act)
+ml\nnom\Activation(input_act)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ ml\nnom\Activation(act := input_act)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `int16_t` | Параметр исходного C-объявления. |
+| `oshift` | `c.int16_t` | — |
 
 ```c
 nnom_layer_t * Add ( int16_t oshift )
@@ -47,10 +49,10 @@ nnom_layer_t * Add ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Add`](../ml.lm2#L3713):**
 
 ```lm2
-ml\nnom\Add(oshift := input_oshift)
+ml\nnom\Add(input_oshift)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,11 +67,11 @@ ml\nnom\Add(oshift := input_oshift)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alpha` | `float` | Параметр исходного C-объявления. |
-| `max` | `float` | Параметр исходного C-объявления. |
-| `threshold` | `float` | Параметр исходного C-объявления. |
+| `alpha` | `float` | — |
+| `max` | `float` | — |
+| `threshold` | `float` | — |
 
 ```c
 nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )
@@ -77,10 +79,10 @@ nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`AdvReLU`](../ml.lm2#L4063):**
 
 ```lm2
-ml\nnom\AdvReLU(alpha := input_alpha; max := input_max; threshold := input_threshold)
+ml\nnom\AdvReLU(input_alpha input_max input_threshold)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,11 +97,11 @@ ml\nnom\AdvReLU(alpha := input_alpha; max := input_max; threshold := input_thres
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `s` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `pad_type` | `nnom_padding_t` | Параметр исходного C-объявления. |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
 
 ```c
 nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -107,10 +109,10 @@ nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`AvgPool`](../ml.lm2#L5223):**
 
 ```lm2
-ml\nnom\AvgPool(k := input_k; s := input_s; pad_type := input_pad_type)
+ml\nnom\AvgPool(input_k input_s input_pad_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,7 +135,7 @@ nnom_layer_t * BaseLayer ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`BaseLayer`](../ml.lm2#L5954):**
 
 ```lm2
 ml\nnom\BaseLayer()
@@ -151,9 +153,9 @@ ml\nnom\BaseLayer()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `axis` | `int8_t` | Параметр исходного C-объявления. |
+| `axis` | `c.int8_t` | — |
 
 ```c
 nnom_layer_t * Concat ( int8_t axis )
@@ -163,10 +165,10 @@ nnom_layer_t * Concat ( int8_t axis )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Concat`](../ml.lm2#L3773):**
 
 ```lm2
-ml\nnom\Concat(axis := input_axis)
+ml\nnom\Concat(input_axis)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,15 +181,15 @@ ml\nnom\Concat(axis := input_axis)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filters` | `uint32_t` | Параметр исходного C-объявления. |
-| `k` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `s` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `d` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `pad_type` | `nnom_padding_t` | Параметр исходного C-объявления. |
-| `w` | `const nnom_weight_t *` | Параметр исходного C-объявления. |
-| `b` | `const nnom_bias_t *` | Параметр исходного C-объявления. |
+| `filters` | `c.uint32_t` | — |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `d` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
+| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
+| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
 
 ```c
 nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -199,10 +201,10 @@ nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Conv2D`](../ml.lm2#L5335):**
 
 ```lm2
-ml\nnom\Conv2D(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,15 +217,15 @@ ml\nnom\Conv2D(filters := input_filters; k := input_k; s := input_s; d := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filters` | `uint32_t` | Параметр исходного C-объявления. |
-| `k` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `s` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `d` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `pad_type` | `nnom_padding_t` | Параметр исходного C-объявления. |
-| `w` | `const nnom_weight_t *` | Параметр исходного C-объявления. |
-| `b` | `const nnom_bias_t *` | Параметр исходного C-объявления. |
+| `filters` | `c.uint32_t` | — |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `d` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
+| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
+| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
 
 ```c
 nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -233,10 +235,10 @@ deconv2d
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Conv2DTrans`](../ml.lm2#L5347):**
 
 ```lm2
-ml\nnom\Conv2DTrans(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,9 +251,9 @@ ml\nnom\Conv2DTrans(filters := input_filters; k := input_k; s := input_s; d := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pad` | `nnom_border_t` | Параметр исходного C-объявления. |
+| `pad` | `c.nnom_border_t` | — |
 
 ```c
 nnom_layer_t * Cropping ( nnom_border_t pad )
@@ -261,10 +263,10 @@ nnom_layer_t * Cropping ( nnom_border_t pad )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Cropping`](../ml.lm2#L4043):**
 
 ```lm2
-ml\nnom\Cropping(pad := input_pad)
+ml\nnom\Cropping(input_pad)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,15 +279,15 @@ ml\nnom\Cropping(pad := input_pad)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `multiplier` | `uint32_t` | Параметр исходного C-объявления. |
-| `k` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `s` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `d` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `pad_type` | `nnom_padding_t` | Параметр исходного C-объявления. |
-| `w` | `const nnom_weight_t *` | Параметр исходного C-объявления. |
-| `b` | `const nnom_bias_t *` | Параметр исходного C-объявления. |
+| `multiplier` | `c.uint32_t` | — |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `d` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
+| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
+| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
 
 ```c
 nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -295,10 +297,10 @@ depthwise_convolution
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`DW_Conv2D`](../ml.lm2#L5369):**
 
 ```lm2
-ml\nnom\DW_Conv2D(multiplier := input_multiplier; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -311,11 +313,11 @@ ml\nnom\DW_Conv2D(multiplier := input_multiplier; k := input_k; s := input_s; d 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_unit` | `size_t` | Параметр исходного C-объявления. |
-| `w` | `const nnom_weight_t *` | Параметр исходного C-объявления. |
-| `b` | `const nnom_bias_t *` | Параметр исходного C-объявления. |
+| `output_unit` | `size_t` | — |
+| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
+| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
 
 ```c
 nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -325,10 +327,10 @@ nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Dense`](../ml.lm2#L5923):**
 
 ```lm2
-ml\nnom\Dense(output_unit := input_output_unit; w := input_w; b := input_b)
+ml\nnom\Dense(input_output_unit input_w input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,7 +351,7 @@ nnom_layer_t * Flatten ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Flatten`](../ml.lm2#L5959):**
 
 ```lm2
 ml\nnom\Flatten()
@@ -375,7 +377,7 @@ nnom_layer_t * GlobalAvgPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`GlobalAvgPool`](../ml.lm2#L5964):**
 
 ```lm2
 ml\nnom\GlobalAvgPool()
@@ -401,7 +403,7 @@ nnom_layer_t * GlobalMaxPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`GlobalMaxPool`](../ml.lm2#L5969):**
 
 ```lm2
 ml\nnom\GlobalMaxPool()
@@ -427,7 +429,7 @@ nnom_layer_t * GlobalSumPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`GlobalSumPool`](../ml.lm2#L5974):**
 
 ```lm2
 ml\nnom\GlobalSumPool()
@@ -445,10 +447,10 @@ ml\nnom\GlobalSumPool()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_shape` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `p_buf` | `void *` | Параметр исходного C-объявления. |
+| `input_shape` | `c.nnom_3d_shape_t` | — |
+| `p_buf` | `@` | — |
 
 ```c
 nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )
@@ -460,10 +462,10 @@ API слоев ****** (сводка по файлам каждого отдел�
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Input`](../ml.lm2#L5251):**
 
 ```lm2
-ml\nnom\Input(input_shape := input_input_shape; p_buf := input_p_buf)
+ml\nnom\Input(input_input_shape input_p_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -476,12 +478,12 @@ ml\nnom\Input(input_shape := input_input_shape; p_buf := input_p_buf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `run` | `nnom_status_t ( * ) ( nnom_layer_t * )` | Параметр исходного C-объявления. |
-| `build` | `nnom_status_t ( * ) ( nnom_layer_t * )` | Параметр исходного C-объявления. |
-| `free` | `nnom_status_t ( * ) ( nnom_layer_t * )` | Параметр исходного C-объявления. |
-| `parameters` | `void *` | Параметр исходного C-объявления. |
+| `run` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | Обязательный run method. |
+| `build` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | Необязательный callback; при NULL вызывается default_build(). |
+| `free` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | Callback необязателен, если resources освобождать не требуется; допускается NULL. |
+| `parameters` | `@` | — |
 
 ```c
 nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status_t ( * build ) ( nnom_layer_t * ) , nnom_status_t ( * free ) ( nnom_layer_t * ) , void * parameters )
@@ -493,15 +495,15 @@ TODO: расширено до нескольких слоев IO.
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Lambda`](../ml.lm2#L4111):**
 
 ```lm2
-ml\nnom\Lambda(run := input_run; build := input_build; free := input_free; parameters := input_parameters)
+ml\nnom\Lambda(input_run input_build input_free input_parameters)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lambda.c#L34) · [nnom_layers.h:122](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L122) · [nnom_layers.h:123](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L123)
+Источник: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lambda.c#L34) · [nnom_layers.h:122](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L122) · [nnom_layers.h:123](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L123) · [nnom_layers.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L124) · [nnom_layers.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L125) · [nnom_layers.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L123)
 
 
 <a id="method-capi_f0c6fb462b668c3f"></a>
@@ -509,9 +511,9 @@ ml\nnom\Lambda(run := input_run; build := input_build; free := input_free; param
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alpha` | `float` | Параметр исходного C-объявления. |
+| `alpha` | `float` | — |
 
 ```c
 nnom_layer_t * LeakyReLU ( float alpha )
@@ -519,10 +521,10 @@ nnom_layer_t * LeakyReLU ( float alpha )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`LeakyReLU`](../ml.lm2#L4081):**
 
 ```lm2
-ml\nnom\LeakyReLU(alpha := input_alpha)
+ml\nnom\LeakyReLU(input_alpha)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,11 +539,11 @@ ml\nnom\LeakyReLU(alpha := input_alpha)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `s` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `pad_type` | `nnom_padding_t` | Параметр исходного C-объявления. |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
 
 ```c
 nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -551,10 +553,10 @@ nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`MaxPool`](../ml.lm2#L5231):**
 
 ```lm2
-ml\nnom\MaxPool(k := input_k; s := input_s; pad_type := input_pad_type)
+ml\nnom\MaxPool(input_k input_s input_pad_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -567,9 +569,9 @@ ml\nnom\MaxPool(k := input_k; s := input_s; pad_type := input_pad_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `int16_t` | Параметр исходного C-объявления. |
+| `oshift` | `c.int16_t` | — |
 
 ```c
 nnom_layer_t * Mult ( int16_t oshift )
@@ -577,10 +579,10 @@ nnom_layer_t * Mult ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Mult`](../ml.lm2#L3718):**
 
 ```lm2
-ml\nnom\Mult(oshift := input_oshift)
+ml\nnom\Mult(input_oshift)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,10 +597,10 @@ ml\nnom\Mult(oshift := input_oshift)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_shape` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `p_buf` | `void *` | Параметр исходного C-объявления. |
+| `output_shape` | `c.nnom_3d_shape_t` | — |
+| `p_buf` | `@` | — |
 
 ```c
 nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
@@ -606,10 +608,10 @@ nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Output`](../ml.lm2#L5262):**
 
 ```lm2
-ml\nnom\Output(output_shape := input_output_shape; p_buf := input_p_buf)
+ml\nnom\Output(input_output_shape input_p_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -632,7 +634,7 @@ nnom_layer_t * ReLU ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`ReLU`](../ml.lm2#L5979):**
 
 ```lm2
 ml\nnom\ReLU()
@@ -650,9 +652,9 @@ ml\nnom\ReLU()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | Параметр исходного C-объявления. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_layer_t * Sigmoid ( int32_t dec_bit )
@@ -660,10 +662,10 @@ nnom_layer_t * Sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Sigmoid`](../ml.lm2#L3757):**
 
 ```lm2
-ml\nnom\Sigmoid(dec_bit := input_dec_bit)
+ml\nnom\Sigmoid(input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -686,7 +688,7 @@ nnom_layer_t * Softmax ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Softmax`](../ml.lm2#L5984):**
 
 ```lm2
 ml\nnom\Softmax()
@@ -704,9 +706,9 @@ ml\nnom\Softmax()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oshift` | `int16_t` | Параметр исходного C-объявления. |
+| `oshift` | `c.int16_t` | — |
 
 ```c
 nnom_layer_t * Sub ( int16_t oshift )
@@ -714,10 +716,10 @@ nnom_layer_t * Sub ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Sub`](../ml.lm2#L3723):**
 
 ```lm2
-ml\nnom\Sub(oshift := input_oshift)
+ml\nnom\Sub(input_oshift)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -732,11 +734,11 @@ ml\nnom\Sub(oshift := input_oshift)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `s` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `pad_type` | `nnom_padding_t` | Параметр исходного C-объявления. |
+| `k` | `c.nnom_3d_shape_t` | — |
+| `s` | `c.nnom_3d_shape_t` | — |
+| `pad_type` | `c.nnom_padding_t` | — |
 
 ```c
 nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -744,10 +746,10 @@ nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`SumPool`](../ml.lm2#L5238):**
 
 ```lm2
-ml\nnom\SumPool(k := input_k; s := input_s; pad_type := input_pad_type)
+ml\nnom\SumPool(input_k input_s input_pad_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,9 +764,9 @@ ml\nnom\SumPool(k := input_k; s := input_s; pad_type := input_pad_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | Параметр исходного C-объявления. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_layer_t * TanH ( int32_t dec_bit )
@@ -772,10 +774,10 @@ nnom_layer_t * TanH ( int32_t dec_bit )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`TanH`](../ml.lm2#L3762):**
 
 ```lm2
-ml\nnom\TanH(dec_bit := input_dec_bit)
+ml\nnom\TanH(input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -790,9 +792,9 @@ ml\nnom\TanH(dec_bit := input_dec_bit)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kernel` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
+| `kernel` | `c.nnom_3d_shape_t` | — |
 
 ```c
 nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
@@ -804,10 +806,10 @@ nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`UpSample`](../ml.lm2#L4032):**
 
 ```lm2
-ml\nnom\UpSample(kernel := input_kernel)
+ml\nnom\UpSample(input_kernel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -820,9 +822,9 @@ ml\nnom\UpSample(kernel := input_kernel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pad` | `nnom_border_t` | Параметр исходного C-объявления. |
+| `pad` | `c.nnom_border_t` | — |
 
 ```c
 nnom_layer_t * ZeroPadding ( nnom_border_t pad )
@@ -832,10 +834,10 @@ nnom_layer_t * ZeroPadding ( nnom_border_t pad )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`ZeroPadding`](../ml.lm2#L4049):**
 
 ```lm2
-ml\nnom\ZeroPadding(pad := input_pad)
+ml\nnom\ZeroPadding(input_pad)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -848,11 +850,11 @@ ml\nnom\ZeroPadding(pad := input_pad)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `negative_slope` | `float` | Параметр исходного C-объявления. |
-| `max` | `float` | Параметр исходного C-объявления. |
-| `threshold` | `float` | Параметр исходного C-объявления. |
+| `negative_slope` | `float` | — |
+| `max` | `float` | — |
+| `threshold` | `float` | — |
 
 ```c
 nnom_activation_t * act_adv_relu ( float negative_slope , float max , float threshold )
@@ -860,10 +862,10 @@ nnom_activation_t * act_adv_relu ( float negative_slope , float max , float thre
 
 **Native result:** `nnom_activation_t *`.
 
-**Форма вызова:**
+**Форма вызова [`act_adv_relu`](../ml.lm2#L4094):**
 
 ```lm2
-ml\nnom\act_adv_relu(negative_slope := input_negative_slope; max := input_max; threshold := input_threshold)
+ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -878,9 +880,9 @@ ml\nnom\act_adv_relu(negative_slope := input_negative_slope; max := input_max; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `nnom_activation_t *` | Параметр исходного C-объявления. |
+| `act` | `@c.nnom_activation_t` | — |
 
 ```c
 void act_delete ( nnom_activation_t * act )
@@ -890,10 +892,10 @@ void act_delete ( nnom_activation_t * act )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`act_delete`](../ml.lm2#L6033):**
 
 ```lm2
-ml\nnom\act_delete(act := input_act)
+ml\nnom\act_delete(input_act)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -906,10 +908,10 @@ ml\nnom\act_delete(act := input_act)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `nnom_activation_type_t` | Параметр исходного C-объявления. |
-| `dec_bit` | `int32_t` | Параметр исходного C-объявления. |
+| `type` | `c.nnom_activation_type_t` | — |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
@@ -921,10 +923,10 @@ int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
 
 **Native result:** `int32_t`.
 
-**Форма вызова:**
+**Форма вызова [`act_get_dec_bit`](../ml.lm2#L5297):**
 
 ```lm2
-ml\nnom\act_get_dec_bit(type := input_type; dec_bit := input_dec_bit)
+ml\nnom\act_get_dec_bit(input_type input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -937,9 +939,9 @@ ml\nnom\act_get_dec_bit(type := input_type; dec_bit := input_dec_bit)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | Параметр исходного C-объявления. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
@@ -947,10 +949,10 @@ nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Форма вызова:**
+**Форма вызова [`act_hard_sigmoid`](../ml.lm2#L3733):**
 
 ```lm2
-ml\nnom\act_hard_sigmoid(dec_bit := input_dec_bit)
+ml\nnom\act_hard_sigmoid(input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -965,9 +967,9 @@ ml\nnom\act_hard_sigmoid(dec_bit := input_dec_bit)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | Параметр исходного C-объявления. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
@@ -975,10 +977,10 @@ nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Форма вызова:**
+**Форма вызова [`act_hard_tanh`](../ml.lm2#L3738):**
 
 ```lm2
-ml\nnom\act_hard_tanh(dec_bit := input_dec_bit)
+ml\nnom\act_hard_tanh(input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -993,9 +995,9 @@ ml\nnom\act_hard_tanh(dec_bit := input_dec_bit)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alpha` | `float` | Параметр исходного C-объявления. |
+| `alpha` | `float` | — |
 
 ```c
 nnom_activation_t * act_leaky_relu ( float alpha )
@@ -1003,10 +1005,10 @@ nnom_activation_t * act_leaky_relu ( float alpha )
 
 **Native result:** `nnom_activation_t *`.
 
-**Форма вызова:**
+**Форма вызова [`act_leaky_relu`](../ml.lm2#L4072):**
 
 ```lm2
-ml\nnom\act_leaky_relu(alpha := input_alpha)
+ml\nnom\act_leaky_relu(input_alpha)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1031,7 +1033,7 @@ API активации Softmax не считается активацией в N
 
 **Native result:** `nnom_activation_t *`.
 
-**Форма вызова:**
+**Форма вызова [`act_relu`](../ml.lm2#L5946):**
 
 ```lm2
 ml\nnom\act_relu()
@@ -1047,9 +1049,9 @@ ml\nnom\act_relu()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | Параметр исходного C-объявления. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_activation_t * act_sigmoid ( int32_t dec_bit )
@@ -1057,10 +1059,10 @@ nnom_activation_t * act_sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Форма вызова:**
+**Форма вызова [`act_sigmoid`](../ml.lm2#L3743):**
 
 ```lm2
-ml\nnom\act_sigmoid(dec_bit := input_dec_bit)
+ml\nnom\act_sigmoid(input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1075,9 +1077,9 @@ ml\nnom\act_sigmoid(dec_bit := input_dec_bit)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_bit` | `int32_t` | Параметр исходного C-объявления. |
+| `dec_bit` | `c.int32_t` | — |
 
 ```c
 nnom_activation_t * act_tanh ( int32_t dec_bit )
@@ -1085,10 +1087,10 @@ nnom_activation_t * act_tanh ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Форма вызова:**
+**Форма вызова [`act_tanh`](../ml.lm2#L3748):**
 
 ```lm2
-ml\nnom\act_tanh(dec_bit := input_dec_bit)
+ml\nnom\act_tanh(input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1103,10 +1105,10 @@ ml\nnom\act_tanh(dec_bit := input_dec_bit)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `act` | `nnom_activation_t *` | Параметр исходного C-объявления. |
-| `tensor` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
+| `act` | `@c.nnom_activation_t` | — |
+| `tensor` | `@c.nnom_tensor_t` | — |
 
 ```c
 nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor )
@@ -1118,10 +1120,10 @@ nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor 
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`act_tensor_run`](../ml.lm2#L5436):**
 
 ```lm2
-ml\nnom\act_tensor_run(act := input_act; tensor := input_tensor)
+ml\nnom\act_tensor_run(input_act input_tensor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1134,9 +1136,9 @@ ml\nnom\act_tensor_run(act := input_act; tensor := input_tensor)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t activation_free ( nnom_layer_t * layer )
@@ -1146,10 +1148,10 @@ nnom_status_t activation_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`activation_free`](../ml.lm2#L6078):**
 
 ```lm2
-ml\nnom\activation_free(layer := input_layer)
+ml\nnom\activation_free(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,9 +1164,9 @@ ml\nnom\activation_free(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t activation_run ( nnom_layer_t * layer )
@@ -1174,10 +1176,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`activation_run`](../ml.lm2#L6084):**
 
 ```lm2
-ml\nnom\activation_run(layer := input_layer)
+ml\nnom\activation_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1190,9 +1192,9 @@ ml\nnom\activation_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t add_run ( nnom_layer_t * layer )
@@ -1200,10 +1202,10 @@ nnom_status_t add_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`add_run`](../ml.lm2#L6089):**
 
 ```lm2
-ml\nnom\add_run(layer := input_layer)
+ml\nnom\add_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,9 +1220,9 @@ ml\nnom\add_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_matrix_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
 
 ```c
 nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
@@ -1230,10 +1232,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`add_s`](../ml.lm2#L3922):**
 
 ```lm2
-ml\nnom\add_s(config := input_config)
+ml\nnom\add_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,9 +1248,9 @@ ml\nnom\add_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t avgpool_build ( nnom_layer_t * layer )
@@ -1256,10 +1258,10 @@ nnom_status_t avgpool_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`avgpool_build`](../ml.lm2#L6094):**
 
 ```lm2
-ml\nnom\avgpool_build(layer := input_layer)
+ml\nnom\avgpool_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,9 +1276,9 @@ ml\nnom\avgpool_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t avgpool_run ( nnom_layer_t * layer )
@@ -1284,10 +1286,10 @@ nnom_status_t avgpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`avgpool_run`](../ml.lm2#L6099):**
 
 ```lm2
-ml\nnom\avgpool_run(layer := input_layer)
+ml\nnom\avgpool_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1302,9 +1304,9 @@ ml\nnom\avgpool_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_pool_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
 
 ```c
 nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
@@ -1314,10 +1316,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`avgpool_s`](../ml.lm2#L3943):**
 
 ```lm2
-ml\nnom\avgpool_s(config := input_config)
+ml\nnom\avgpool_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1330,9 +1332,9 @@ ml\nnom\avgpool_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t avgpooling_build ( nnom_layer_t * layer )
@@ -1342,7 +1344,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `avgpooling_build`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L34) · [nnom_avgpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L35)
 
@@ -1352,9 +1354,9 @@ method
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_layer_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_layer_config_t_7c2ae97891` | — |
 
 ```c
 nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )
@@ -1366,10 +1368,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`baselayer_s`](../ml.lm2#L3900):**
 
 ```lm2
-ml\nnom\baselayer_s(config := input_config)
+ml\nnom\baselayer_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,12 +1384,12 @@ ml\nnom\baselayer_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `top` | `size_t` | Параметр исходного C-объявления. |
-| `bottom` | `size_t` | Параметр исходного C-объявления. |
-| `left` | `size_t` | Параметр исходного C-объявления. |
-| `right` | `size_t` | Параметр исходного C-объявления. |
+| `top` | `size_t` | — |
+| `bottom` | `size_t` | — |
+| `left` | `size_t` | — |
+| `right` | `size_t` | — |
 
 ```c
 nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )
@@ -1395,10 +1397,10 @@ nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )
 
 **Native result:** `nnom_border_t`.
 
-**Форма вызова:**
+**Форма вызова [`border`](../ml.lm2#L6584):**
 
 ```lm2
-ml\nnom\border(top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+ml\nnom\border(input_top input_bottom input_left input_right)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1413,9 +1415,9 @@ ml\nnom\border(top := input_top; bottom := input_bottom; left := input_left; rig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model_version` | `unsigned long` | Параметр исходного C-объявления. |
+| `model_version` | `c.lmx_nnom_nnom_unsigned_long_14d102dc66` | — |
 
 ```c
 nnom_status_t check_model_version ( unsigned long model_version )
@@ -1425,10 +1427,10 @@ nnom_status_t check_model_version ( unsigned long model_version )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`check_model_version`](../ml.lm2#L4021):**
 
 ```lm2
-ml\nnom\check_model_version(model_version := input_model_version)
+ml\nnom\check_model_version(input_model_version)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1441,11 +1443,11 @@ ml\nnom\check_model_version(model_version := input_model_version)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `p_in` | `q7_t *` | Параметр исходного C-объявления. |
-| `p_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `shape` | `c.nnom_3d_shape_t` | — |
+| `p_in` | `@c.q7_t` | — |
+| `p_out` | `@c.q7_t` | — |
 
 ```c
 void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -1455,10 +1457,10 @@ void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`chw2hwc_q7`](../ml.lm2#L5276):**
 
 ```lm2
-ml\nnom\chw2hwc_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
+ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1471,9 +1473,9 @@ ml\nnom\chw2hwc_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t concat_build ( nnom_layer_t * layer )
@@ -1483,10 +1485,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`concat_build`](../ml.lm2#L6105):**
 
 ```lm2
-ml\nnom\concat_build(layer := input_layer)
+ml\nnom\concat_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1499,9 +1501,9 @@ ml\nnom\concat_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t concat_run ( nnom_layer_t * layer )
@@ -1509,10 +1511,10 @@ nnom_status_t concat_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`concat_run`](../ml.lm2#L6110):**
 
 ```lm2
-ml\nnom\concat_run(layer := input_layer)
+ml\nnom\concat_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1527,9 +1529,9 @@ ml\nnom\concat_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_concat_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_concat_config_t_e21e768539` | — |
 
 ```c
 nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
@@ -1539,10 +1541,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`concat_s`](../ml.lm2#L3784):**
 
 ```lm2
-ml\nnom\concat_s(config := input_config)
+ml\nnom\concat_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,9 +1557,9 @@ ml\nnom\concat_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_build ( nnom_layer_t * layer )
@@ -1565,10 +1567,10 @@ nnom_status_t conv2d_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`conv2d_build`](../ml.lm2#L6115):**
 
 ```lm2
-ml\nnom\conv2d_build(layer := input_layer)
+ml\nnom\conv2d_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1583,9 +1585,9 @@ ml\nnom\conv2d_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_free ( nnom_layer_t * layer )
@@ -1593,10 +1595,10 @@ nnom_status_t conv2d_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`conv2d_free`](../ml.lm2#L6120):**
 
 ```lm2
-ml\nnom\conv2d_free(layer := input_layer)
+ml\nnom\conv2d_free(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1611,9 +1613,9 @@ ml\nnom\conv2d_free(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_run ( nnom_layer_t * layer )
@@ -1623,10 +1625,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`conv2d_run`](../ml.lm2#L6126):**
 
 ```lm2
-ml\nnom\conv2d_run(layer := input_layer)
+ml\nnom\conv2d_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1639,9 +1641,9 @@ ml\nnom\conv2d_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_conv2d_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
 
 ```c
 nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )
@@ -1653,10 +1655,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`conv2d_s`](../ml.lm2#L3795):**
 
 ```lm2
-ml\nnom\conv2d_s(config := input_config)
+ml\nnom\conv2d_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,9 +1671,9 @@ ml\nnom\conv2d_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
@@ -1679,10 +1681,10 @@ nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`conv2d_trans_build`](../ml.lm2#L6131):**
 
 ```lm2
-ml\nnom\conv2d_trans_build(layer := input_layer)
+ml\nnom\conv2d_trans_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1697,9 +1699,9 @@ ml\nnom\conv2d_trans_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
@@ -1709,10 +1711,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`conv2d_trans_run`](../ml.lm2#L6137):**
 
 ```lm2
-ml\nnom\conv2d_trans_run(layer := input_layer)
+ml\nnom\conv2d_trans_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1725,9 +1727,9 @@ ml\nnom\conv2d_trans_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_conv2d_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
 
 ```c
 nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
@@ -1737,10 +1739,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`conv2d_trans_s`](../ml.lm2#L3801):**
 
 ```lm2
-ml\nnom\conv2d_trans_s(config := input_config)
+ml\nnom\conv2d_trans_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,13 +1755,13 @@ ml\nnom\conv2d_trans_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_length` | `uint32_t` | Параметр исходного C-объявления. |
-| `filter_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `padding` | `nnom_padding_t` | Параметр исходного C-объявления. |
-| `stride` | `uint32_t` | Параметр исходного C-объявления. |
-| `dilation` | `uint32_t` | Параметр исходного C-объявления. |
+| `input_length` | `c.uint32_t` | — |
+| `filter_size` | `c.uint32_t` | — |
+| `padding` | `c.nnom_padding_t` | — |
+| `stride` | `c.uint32_t` | — |
+| `dilation` | `c.uint32_t` | — |
 
 ```c
 uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
@@ -1772,10 +1774,10 @@ uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nno
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`conv_output_length`](../ml.lm2#L5388):**
 
 ```lm2
-ml\nnom\conv_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
+ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1788,13 +1790,13 @@ ml\nnom\conv_output_length(input_length := input_input_length; filter_size := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_length` | `uint32_t` | Параметр исходного C-объявления. |
-| `filter_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `padding` | `nnom_padding_t` | Параметр исходного C-объявления. |
-| `stride` | `uint32_t` | Параметр исходного C-объявления. |
-| `dilation` | `uint32_t` | Параметр исходного C-объявления. |
+| `input_length` | `c.uint32_t` | — |
+| `filter_size` | `c.uint32_t` | — |
+| `padding` | `c.nnom_padding_t` | — |
+| `stride` | `c.uint32_t` | — |
+| `dilation` | `c.uint32_t` | — |
 
 ```c
 uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
@@ -1807,10 +1809,10 @@ https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`conv_trans_output_length`](../ml.lm2#L5398):**
 
 ```lm2
-ml\nnom\conv_trans_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
+ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1823,9 +1825,9 @@ ml\nnom\conv_trans_output_length(input_length := input_input_length; filter_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t cropping_build ( nnom_layer_t * layer )
@@ -1835,10 +1837,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`cropping_build`](../ml.lm2#L6143):**
 
 ```lm2
-ml\nnom\cropping_build(layer := input_layer)
+ml\nnom\cropping_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1851,9 +1853,9 @@ ml\nnom\cropping_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t cropping_run ( nnom_layer_t * layer )
@@ -1861,10 +1863,10 @@ nnom_status_t cropping_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`cropping_run`](../ml.lm2#L6148):**
 
 ```lm2
-ml\nnom\cropping_run(layer := input_layer)
+ml\nnom\cropping_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1879,9 +1881,9 @@ ml\nnom\cropping_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_cropping_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_cropping_config_t_b3ca0b6d56` | — |
 
 ```c
 nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
@@ -1891,10 +1893,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cropping_s`](../ml.lm2#L3818):**
 
 ```lm2
-ml\nnom\cropping_s(config := input_config)
+ml\nnom\cropping_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1907,9 +1909,9 @@ ml\nnom\cropping_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t default_build ( nnom_layer_t * layer )
@@ -1922,10 +1924,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`default_build`](../ml.lm2#L6154):**
 
 ```lm2
-ml\nnom\default_build(layer := input_layer)
+ml\nnom\default_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1938,9 +1940,9 @@ ml\nnom\default_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t default_run ( nnom_layer_t * layer )
@@ -1950,10 +1952,10 @@ nnom_status_t default_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`default_run`](../ml.lm2#L6160):**
 
 ```lm2
-ml\nnom\default_run(layer := input_layer)
+ml\nnom\default_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1966,9 +1968,9 @@ ml\nnom\default_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
+| `t` | `@c.nnom_tensor_t` | — |
 
 ```c
 void delete_tensor ( nnom_tensor_t * t )
@@ -1976,10 +1978,10 @@ void delete_tensor ( nnom_tensor_t * t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`delete_tensor`](../ml.lm2#L6516):**
 
 ```lm2
-ml\nnom\delete_tensor(t := input_t)
+ml\nnom\delete_tensor(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1994,9 +1996,9 @@ ml\nnom\delete_tensor(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dense_build ( nnom_layer_t * layer )
@@ -2004,10 +2006,10 @@ nnom_status_t dense_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`dense_build`](../ml.lm2#L6165):**
 
 ```lm2
-ml\nnom\dense_build(layer := input_layer)
+ml\nnom\dense_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2022,9 +2024,9 @@ ml\nnom\dense_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dense_free ( nnom_layer_t * layer )
@@ -2034,10 +2036,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`dense_free`](../ml.lm2#L6171):**
 
 ```lm2
-ml\nnom\dense_free(layer := input_layer)
+ml\nnom\dense_free(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2050,9 +2052,9 @@ ml\nnom\dense_free(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dense_run ( nnom_layer_t * layer )
@@ -2060,10 +2062,10 @@ nnom_status_t dense_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`dense_run`](../ml.lm2#L6176):**
 
 ```lm2
-ml\nnom\dense_run(layer := input_layer)
+ml\nnom\dense_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2078,9 +2080,9 @@ ml\nnom\dense_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_dense_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_dense_config_t_6db2aae871` | — |
 
 ```c
 nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
@@ -2090,10 +2092,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`dense_s`](../ml.lm2#L3829):**
 
 ```lm2
-ml\nnom\dense_s(config := input_config)
+ml\nnom\dense_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2106,10 +2108,10 @@ ml\nnom\dense_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `size_t` | Параметр исходного C-объявления. |
-| `w` | `size_t` | Параметр исходного C-объявления. |
+| `h` | `size_t` | — |
+| `w` | `size_t` | — |
 
 ```c
 nnom_3d_shape_t dilation ( size_t h , size_t w )
@@ -2117,10 +2119,10 @@ nnom_3d_shape_t dilation ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Форма вызова:**
+**Форма вызова [`dilation`](../ml.lm2#L6528):**
 
 ```lm2
-ml\nnom\dilation(h := input_h; w := input_w)
+ml\nnom\dilation(input_h input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2135,9 +2137,9 @@ ml\nnom\dilation(h := input_h; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
@@ -2147,10 +2149,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`dw_conv2d_build`](../ml.lm2#L6182):**
 
 ```lm2
-ml\nnom\dw_conv2d_build(layer := input_layer)
+ml\nnom\dw_conv2d_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2163,9 +2165,9 @@ ml\nnom\dw_conv2d_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
@@ -2173,10 +2175,10 @@ nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`dw_conv2d_run`](../ml.lm2#L6187):**
 
 ```lm2
-ml\nnom\dw_conv2d_run(layer := input_layer)
+ml\nnom\dw_conv2d_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2191,9 +2193,9 @@ ml\nnom\dw_conv2d_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_conv2d_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
 
 ```c
 nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
@@ -2203,10 +2205,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`dw_conv2d_s`](../ml.lm2#L3807):**
 
 ```lm2
-ml\nnom\dw_conv2d_s(config := input_config)
+ml\nnom\dw_conv2d_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2219,9 +2221,9 @@ ml\nnom\dw_conv2d_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t flatten_build ( nnom_layer_t * layer )
@@ -2231,10 +2233,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`flatten_build`](../ml.lm2#L6193):**
 
 ```lm2
-ml\nnom\flatten_build(layer := input_layer)
+ml\nnom\flatten_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2247,9 +2249,9 @@ ml\nnom\flatten_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t flatten_run ( nnom_layer_t * layer )
@@ -2257,10 +2259,10 @@ nnom_status_t flatten_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`flatten_run`](../ml.lm2#L6198):**
 
 ```lm2
-ml\nnom\flatten_run(layer := input_layer)
+ml\nnom\flatten_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2275,9 +2277,9 @@ ml\nnom\flatten_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_flatten_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_flatten_config_t_e6a1daaae8` | — |
 
 ```c
 nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
@@ -2287,10 +2289,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`flatten_s`](../ml.lm2#L3840):**
 
 ```lm2
-ml\nnom\flatten_s(config := input_config)
+ml\nnom\flatten_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2303,9 +2305,9 @@ ml\nnom\flatten_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_global_pool_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
 
 ```c
 nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
@@ -2313,10 +2315,10 @@ nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`global_avgpool_s`](../ml.lm2#L3850):**
 
 ```lm2
-ml\nnom\global_avgpool_s(config := input_config)
+ml\nnom\global_avgpool_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2331,9 +2333,9 @@ ml\nnom\global_avgpool_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_global_pool_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
 
 ```c
 nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
@@ -2343,10 +2345,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`global_maxpool_s`](../ml.lm2#L3856):**
 
 ```lm2
-ml\nnom\global_maxpool_s(config := input_config)
+ml\nnom\global_maxpool_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2359,9 +2361,9 @@ ml\nnom\global_maxpool_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t global_pool_build ( nnom_layer_t * layer )
@@ -2371,10 +2373,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`global_pool_build`](../ml.lm2#L6204):**
 
 ```lm2
-ml\nnom\global_pool_build(layer := input_layer)
+ml\nnom\global_pool_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2387,9 +2389,9 @@ ml\nnom\global_pool_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_global_pool_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
 
 ```c
 nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
@@ -2397,10 +2399,10 @@ nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`global_sumpool_s`](../ml.lm2#L3861):**
 
 ```lm2
-ml\nnom\global_sumpool_s(config := input_config)
+ml\nnom\global_sumpool_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2415,9 +2417,9 @@ ml\nnom\global_sumpool_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
@@ -2427,10 +2429,10 @@ buffer состояния и форма вычислительного buffer я
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`gru_cell_build`](../ml.lm2#L6411):**
 
 ```lm2
-ml\nnom\gru_cell_build(cell := input_cell)
+ml\nnom\gru_cell_build(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2443,9 +2445,9 @@ ml\nnom\gru_cell_build(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
@@ -2453,10 +2455,10 @@ nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`gru_cell_free`](../ml.lm2#L6416):**
 
 ```lm2
-ml\nnom\gru_cell_free(cell := input_cell)
+ml\nnom\gru_cell_free(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2471,9 +2473,9 @@ ml\nnom\gru_cell_free(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
@@ -2481,10 +2483,10 @@ nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`gru_cell_run`](../ml.lm2#L6421):**
 
 ```lm2
-ml\nnom\gru_cell_run(cell := input_cell)
+ml\nnom\gru_cell_run(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2499,9 +2501,9 @@ ml\nnom\gru_cell_run(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_gru_cell_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_gru_cell_config_t_aa5c823a76` | — |
 
 ```c
 nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
@@ -2511,10 +2513,10 @@ nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Форма вызова:**
+**Форма вызова [`gru_cell_s`](../ml.lm2#L3872):**
 
 ```lm2
-ml\nnom\gru_cell_s(config := input_config)
+ml\nnom\gru_cell_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2527,11 +2529,11 @@ ml\nnom\gru_cell_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `nnom_3d_shape_t` | Параметр исходного C-объявления. |
-| `p_in` | `q7_t *` | Параметр исходного C-объявления. |
-| `p_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `shape` | `c.nnom_3d_shape_t` | — |
+| `p_in` | `@c.q7_t` | — |
+| `p_out` | `@c.q7_t` | — |
 
 ```c
 void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -2543,10 +2545,10 @@ void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hwc2chw_q7`](../ml.lm2#L5284):**
 
 ```lm2
-ml\nnom\hwc2chw_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
+ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2559,9 +2561,9 @@ ml\nnom\hwc2chw_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t input_build ( nnom_layer_t * layer )
@@ -2571,10 +2573,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`input_build`](../ml.lm2#L6210):**
 
 ```lm2
-ml\nnom\input_build(layer := input_layer)
+ml\nnom\input_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2587,9 +2589,9 @@ ml\nnom\input_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t input_run ( nnom_layer_t * layer )
@@ -2599,10 +2601,10 @@ nnom_status_t input_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`input_run`](../ml.lm2#L6216):**
 
 ```lm2
-ml\nnom\input_run(layer := input_layer)
+ml\nnom\input_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2615,9 +2617,9 @@ ml\nnom\input_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_io_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_io_config_t_5ed8f4d331` | — |
 
 ```c
 nnom_layer_t * input_s ( const nnom_io_config_t * config )
@@ -2627,10 +2629,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`input_s`](../ml.lm2#L3883):**
 
 ```lm2
-ml\nnom\input_s(config := input_config)
+ml\nnom\input_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2643,9 +2645,9 @@ ml\nnom\input_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `targeted_io` | `nnom_layer_io_t *` | Параметр исходного C-объявления. |
+| `targeted_io` | `@c.nnom_layer_io_t` | — |
 
 ```c
 nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
@@ -2655,10 +2657,10 @@ nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
 
 **Native result:** `nnom_layer_io_t *`.
 
-**Форма вызова:**
+**Форма вызова [`io_add_aux`](../ml.lm2#L6066):**
 
 ```lm2
-ml\nnom\io_add_aux(targeted_io := input_targeted_io)
+ml\nnom\io_add_aux(input_targeted_io)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,10 +2673,10 @@ ml\nnom\io_add_aux(targeted_io := input_targeted_io)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `owner_layer` | `void *` | Параметр исходного C-объявления. |
-| `io` | `nnom_layer_io_t *` | Параметр исходного C-объявления. |
+| `owner_layer` | `@` | — |
+| `io` | `@c.nnom_layer_io_t` | — |
 
 ```c
 nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
@@ -2684,10 +2686,10 @@ nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
 
 **Native result:** `nnom_layer_io_t *`.
 
-**Форма вызова:**
+**Форма вызова [`io_init`](../ml.lm2#L5411):**
 
 ```lm2
-ml\nnom\io_init(owner_layer := input_owner_layer; io := input_io)
+ml\nnom\io_init(input_owner_layer input_io)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2700,10 +2702,10 @@ ml\nnom\io_init(owner_layer := input_owner_layer; io := input_io)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `size_t` | Параметр исходного C-объявления. |
-| `w` | `size_t` | Параметр исходного C-объявления. |
+| `h` | `size_t` | — |
+| `w` | `size_t` | — |
 
 ```c
 nnom_3d_shape_t kernel ( size_t h , size_t w )
@@ -2711,10 +2713,10 @@ nnom_3d_shape_t kernel ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Форма вызова:**
+**Форма вызова [`kernel`](../ml.lm2#L6534):**
 
 ```lm2
-ml\nnom\kernel(h := input_h; w := input_w)
+ml\nnom\kernel(input_h input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2729,12 +2731,12 @@ ml\nnom\kernel(h := input_h; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `q15_t *` | Параметр исходного C-объявления. |
-| `des` | `q15_t *` | Параметр исходного C-объявления. |
-| `dec_bit` | `uint16_t` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `src` | `@c.q15_t` | — |
+| `des` | `@c.q15_t` | — |
+| `dec_bit` | `c.uint16_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )
@@ -2744,10 +2746,10 @@ void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_1_minor_z_q15`](../ml.lm2#L5709):**
 
 ```lm2
-ml\nnom\local_1_minor_z_q15(src := input_src; des := input_des; dec_bit := input_dec_bit; size := input_size)
+ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2760,13 +2762,13 @@ ml\nnom\local_1_minor_z_q15(src := input_src; des := input_des; dec_bit := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `q15_t *` | Параметр исходного C-объявления. |
-| `pSrcB` | `q15_t *` | Параметр исходного C-объявления. |
-| `pDst` | `q15_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `blockSize` | `uint32_t` | Параметр исходного C-объявления. |
+| `pSrcA` | `@c.q15_t` | — |
+| `pSrcB` | `@c.q15_t` | — |
+| `pDst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -2776,10 +2778,10 @@ void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_add_q15`](../ml.lm2#L5727):**
 
 ```lm2
-ml\nnom\local_add_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2792,13 +2794,13 @@ ml\nnom\local_add_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `q7_t *` | Параметр исходного C-объявления. |
-| `pSrcB` | `q7_t *` | Параметр исходного C-объявления. |
-| `pDst` | `q7_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `blockSize` | `uint32_t` | Параметр исходного C-объявления. |
+| `pSrcA` | `@c.q7_t` | — |
+| `pSrcB` | `@c.q7_t` | — |
+| `pDst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -2808,10 +2810,10 @@ void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t o
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_add_q7`](../ml.lm2#L5888):**
 
 ```lm2
-ml\nnom\local_add_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2824,13 +2826,13 @@ ml\nnom\local_add_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q15_t *` | Параметр исходного C-объявления. |
-| `negative_slope` | `q7_t` | Параметр исходного C-объявления. |
-| `max` | `q15_t` | Параметр исходного C-объявления. |
-| `threshold` | `q15_t` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q15_t` | — |
+| `negative_slope` | `c.q7_t` | — |
+| `max` | `c.q15_t` | — |
+| `threshold` | `c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )
@@ -2840,10 +2842,10 @@ void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_adv_relu_q15`](../ml.lm2#L5626):**
 
 ```lm2
-ml\nnom\local_adv_relu_q15(data := input_data; negative_slope := input_negative_slope; max := input_max; threshold := input_threshold; size := input_size)
+ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2856,13 +2858,13 @@ ml\nnom\local_adv_relu_q15(data := input_data; negative_slope := input_negative_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q7_t *` | Параметр исходного C-объявления. |
-| `alpha` | `q7_t` | Параметр исходного C-объявления. |
-| `max` | `q7_t` | Параметр исходного C-объявления. |
-| `threshold` | `q7_t` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q7_t` | — |
+| `alpha` | `c.q7_t` | — |
+| `max` | `c.q7_t` | — |
+| `threshold` | `c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )
@@ -2872,10 +2874,10 @@ void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_adv_relu_q7`](../ml.lm2#L5801):**
 
 ```lm2
-ml\nnom\local_adv_relu_q7(data := input_data; alpha := input_alpha; max := input_max; threshold := input_threshold; size := input_size)
+ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2888,23 +2890,23 @@ ml\nnom\local_adv_relu_q7(data := input_data; alpha := input_alpha; max := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `output_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -2912,17 +2914,15 @@ void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_avepool_q15_CHW`](../ml.lm2#L4568):**
 
 ```lm2
-ml\nnom\local_avepool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543) · [nnom_local.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L543) · [nnom_local.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L556) · [nnom_local.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L546) · [nnom_local.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L544) · [nnom_local.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L545) · [nnom_local.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L553) · [nnom_local.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L554) · [nnom_local.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L547) · [nnom_local.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L548) · [nnom_local.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L555) · [nnom_local.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L549) · [nnom_local.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L550) · [nnom_local.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L551) · [nnom_local.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L552)
 
 
 <a id="method-capi_5752fc759755568a"></a>
@@ -2930,23 +2930,23 @@ ml\nnom\local_avepool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `output_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -2954,17 +2954,15 @@ void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_avepool_q15_HWC`](../ml.lm2#L4587):**
 
 ```lm2
-ml\nnom\local_avepool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527) · [nnom_local.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L527) · [nnom_local.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L540) · [nnom_local.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L530) · [nnom_local.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L528) · [nnom_local.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L529) · [nnom_local.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L537) · [nnom_local.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L538) · [nnom_local.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L531) · [nnom_local.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L532) · [nnom_local.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L539) · [nnom_local.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L533) · [nnom_local.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L534) · [nnom_local.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L535) · [nnom_local.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L536)
 
 
 <a id="method-capi_f1fee081f3f8de6d"></a>
@@ -2972,23 +2970,23 @@ ml\nnom\local_avepool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `output_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -2996,17 +2994,15 @@ void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_avepool_q7_CHW`](../ml.lm2#L5001):**
 
 ```lm2
-ml\nnom\local_avepool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83) · [nnom_local.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L83) · [nnom_local.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L96) · [nnom_local.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L86) · [nnom_local.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L84) · [nnom_local.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L85) · [nnom_local.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L93) · [nnom_local.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L94) · [nnom_local.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L87) · [nnom_local.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L88) · [nnom_local.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L95) · [nnom_local.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L89) · [nnom_local.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L90) · [nnom_local.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L91) · [nnom_local.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L92)
 
 
 <a id="method-capi_fa7b98d5cce8863b"></a>
@@ -3014,23 +3010,23 @@ ml\nnom\local_avepool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `output_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3040,15 +3036,15 @@ void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_avepool_q7_HWC`](../ml.lm2#L5021):**
 
 ```lm2
-ml\nnom\local_avepool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L64) · [nnom_local.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L67)
+Источник: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L64) · [nnom_local.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L67) · [nnom_local.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L67) · [nnom_local.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L80) · [nnom_local.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L70) · [nnom_local.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L68) · [nnom_local.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L69) · [nnom_local.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L77) · [nnom_local.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L78) · [nnom_local.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L71) · [nnom_local.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L72) · [nnom_local.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L79) · [nnom_local.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L73) · [nnom_local.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L74) · [nnom_local.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L75) · [nnom_local.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L76)
 
 
 <a id="method-capi_d856c336749a3fe6"></a>
@@ -3056,30 +3052,30 @@ ml\nnom\local_avepool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const int8_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_int8_t_210c0a5bf7` | — |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3087,17 +3083,15 @@ void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4213):**
 
 ```lm2
-ml\nnom\local_conv_trans_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692) · [nnom_local.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L707) · [nnom_local.h:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L710) · [nnom_local.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L711) · [nnom_local.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L695) · [nnom_local.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L697) · [nnom_local.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L704) · [nnom_local.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L705) · [nnom_local.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L693) · [nnom_local.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L694) · [nnom_local.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L708) · [nnom_local.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L709) · [nnom_local.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L698) · [nnom_local.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L699) · [nnom_local.h:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L700) · [nnom_local.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L701) · [nnom_local.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L702) · [nnom_local.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L703) · [nnom_local.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L696)
 
 
 <a id="method-capi_a270b6ea6a5b79aa"></a>
@@ -3105,30 +3099,30 @@ ml\nnom\local_conv_trans_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const int8_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_int8_t_210c0a5bf7` | — |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3136,17 +3130,15 @@ void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t d
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4162):**
 
 ```lm2
-ml\nnom\local_conv_trans_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233) · [nnom_local.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L248) · [nnom_local.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L251) · [nnom_local.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L252) · [nnom_local.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L236) · [nnom_local.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L238) · [nnom_local.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L245) · [nnom_local.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L246) · [nnom_local.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L234) · [nnom_local.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L235) · [nnom_local.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L249) · [nnom_local.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L250) · [nnom_local.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L239) · [nnom_local.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L240) · [nnom_local.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L241) · [nnom_local.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L242) · [nnom_local.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L243) · [nnom_local.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L244) · [nnom_local.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L237)
 
 
 <a id="method-capi_cfda8a7e6afdaeb4"></a>
@@ -3154,31 +3146,31 @@ ml\nnom\local_conv_trans_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `q_type` | `const nnom_qtype_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3186,17 +3178,15 @@ void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4450):**
 
 ```lm2
-ml\nnom\local_convolve_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667) · [nnom_local.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L667) · [nnom_local.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L685) · [nnom_local.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L682) · [nnom_local.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L688) · [nnom_local.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L689) · [nnom_local.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L670) · [nnom_local.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L672) · [nnom_local.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L679) · [nnom_local.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L680) · [nnom_local.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L668) · [nnom_local.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L669) · [nnom_local.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L686) · [nnom_local.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L687) · [nnom_local.h:673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L673) · [nnom_local.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L674) · [nnom_local.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L683) · [nnom_local.h:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L675) · [nnom_local.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L676) · [nnom_local.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L684) · [nnom_local.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L677) · [nnom_local.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L678) · [nnom_local.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L671)
 
 
 <a id="method-capi_efe2b540a0a51020"></a>
@@ -3204,31 +3194,31 @@ ml\nnom\local_convolve_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `q_type` | `const nnom_qtype_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3236,17 +3226,15 @@ void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L4762):**
 
 ```lm2
-ml\nnom\local_convolve_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208) · [nnom_local.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L208) · [nnom_local.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L226) · [nnom_local.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L223) · [nnom_local.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L229) · [nnom_local.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L230) · [nnom_local.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L211) · [nnom_local.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L213) · [nnom_local.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L220) · [nnom_local.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L221) · [nnom_local.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L209) · [nnom_local.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L210) · [nnom_local.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L227) · [nnom_local.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L228) · [nnom_local.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L214) · [nnom_local.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L215) · [nnom_local.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L224) · [nnom_local.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L216) · [nnom_local.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L217) · [nnom_local.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L225) · [nnom_local.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L218) · [nnom_local.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L219) · [nnom_local.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L212)
 
 
 <a id="method-capi_aae3cce675cf2043"></a>
@@ -3254,31 +3242,31 @@ ml\nnom\local_convolve_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `q_type` | `const nnom_qtype_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3286,17 +3274,15 @@ void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4477):**
 
 ```lm2
-ml\nnom\local_convolve_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643) · [nnom_local.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L643) · [nnom_local.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L661) · [nnom_local.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L658) · [nnom_local.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L664) · [nnom_local.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L665) · [nnom_local.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L646) · [nnom_local.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L648) · [nnom_local.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L655) · [nnom_local.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L656) · [nnom_local.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L644) · [nnom_local.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L645) · [nnom_local.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L662) · [nnom_local.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L663) · [nnom_local.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L649) · [nnom_local.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L650) · [nnom_local.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L659) · [nnom_local.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L651) · [nnom_local.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L652) · [nnom_local.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L660) · [nnom_local.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L653) · [nnom_local.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L654) · [nnom_local.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L647)
 
 
 <a id="method-capi_7a70ab1e9c57dd75"></a>
@@ -3304,31 +3290,31 @@ ml\nnom\local_convolve_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `q_type` | `const nnom_qtype_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3336,17 +3322,15 @@ void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L4789):**
 
 ```lm2
-ml\nnom\local_convolve_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183) · [nnom_local.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L183) · [nnom_local.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L201) · [nnom_local.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L198) · [nnom_local.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L204) · [nnom_local.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L205) · [nnom_local.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L186) · [nnom_local.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L188) · [nnom_local.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L195) · [nnom_local.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L196) · [nnom_local.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L184) · [nnom_local.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L185) · [nnom_local.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L202) · [nnom_local.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L203) · [nnom_local.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L189) · [nnom_local.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L190) · [nnom_local.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L199) · [nnom_local.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L191) · [nnom_local.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L192) · [nnom_local.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L200) · [nnom_local.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L193) · [nnom_local.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L194) · [nnom_local.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L187)
 
 
 <a id="method-capi_5567691e640b7c7b"></a>
@@ -3354,19 +3338,19 @@ ml\nnom\local_convolve_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_top` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_bottom` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_left` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_right` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3374,17 +3358,15 @@ void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_cropping_CHW_q15`](../ml.lm2#L4283):**
 
 ```lm2
-ml\nnom\local_cropping_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800) · [nnom_local.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L800) · [nnom_local.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L808) · [nnom_local.h:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L803) · [nnom_local.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L801) · [nnom_local.h:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L802) · [nnom_local.h:809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L809) · [nnom_local.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L805) · [nnom_local.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L806) · [nnom_local.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L807) · [nnom_local.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L804)
 
 
 <a id="method-capi_662a5b23e56c19ef"></a>
@@ -3392,19 +3374,19 @@ ml\nnom\local_cropping_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_top` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_bottom` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_left` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_right` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3412,17 +3394,15 @@ void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_cropping_CHW_q7`](../ml.lm2#L5050):**
 
 ```lm2
-ml\nnom\local_cropping_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341) · [nnom_local.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L341) · [nnom_local.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L349) · [nnom_local.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L344) · [nnom_local.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L342) · [nnom_local.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L343) · [nnom_local.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L350) · [nnom_local.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L346) · [nnom_local.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L347) · [nnom_local.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L348) · [nnom_local.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L345)
 
 
 <a id="method-capi_766c3d1b6c398061"></a>
@@ -3430,19 +3410,19 @@ ml\nnom\local_cropping_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_top` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_bottom` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_left` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_right` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3450,17 +3430,15 @@ void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_cropping_HWC_q15`](../ml.lm2#L4298):**
 
 ```lm2
-ml\nnom\local_cropping_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788) · [nnom_local.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L788) · [nnom_local.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L796) · [nnom_local.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L791) · [nnom_local.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L789) · [nnom_local.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L790) · [nnom_local.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L797) · [nnom_local.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L793) · [nnom_local.h:794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L794) · [nnom_local.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L795) · [nnom_local.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L792)
 
 
 <a id="method-capi_a69114c43f0fb0a3"></a>
@@ -3468,19 +3446,19 @@ ml\nnom\local_cropping_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_top` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_bottom` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_left` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_right` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3488,17 +3466,15 @@ void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_cropping_HWC_q7`](../ml.lm2#L5065):**
 
 ```lm2
-ml\nnom\local_cropping_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329) · [nnom_local.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L329) · [nnom_local.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L337) · [nnom_local.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L332) · [nnom_local.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L330) · [nnom_local.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L331) · [nnom_local.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L338) · [nnom_local.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L334) · [nnom_local.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L335) · [nnom_local.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L336) · [nnom_local.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L333)
 
 
 <a id="method-capi_d2897f108f255f7e"></a>
@@ -3506,31 +3482,31 @@ ml\nnom\local_cropping_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `q_type` | `const nnom_qtype_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3538,17 +3514,15 @@ void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4504):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739) · [nnom_local.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L739) · [nnom_local.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L757) · [nnom_local.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L754) · [nnom_local.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L760) · [nnom_local.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L761) · [nnom_local.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L742) · [nnom_local.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L744) · [nnom_local.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L751) · [nnom_local.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L752) · [nnom_local.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L740) · [nnom_local.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L741) · [nnom_local.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L758) · [nnom_local.h:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L759) · [nnom_local.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L745) · [nnom_local.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L746) · [nnom_local.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L755) · [nnom_local.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L747) · [nnom_local.h:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L748) · [nnom_local.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L756) · [nnom_local.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L749) · [nnom_local.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L750) · [nnom_local.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L743)
 
 
 <a id="method-capi_7fc4c3d2e3704bf6"></a>
@@ -3556,31 +3530,31 @@ ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(Im_in := input_Im_in; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `q_type` | `const nnom_qtype_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3588,17 +3562,15 @@ void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , cons
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L4816):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280) · [nnom_local.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L280) · [nnom_local.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L298) · [nnom_local.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L295) · [nnom_local.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L301) · [nnom_local.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L302) · [nnom_local.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L283) · [nnom_local.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L285) · [nnom_local.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L292) · [nnom_local.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L293) · [nnom_local.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L281) · [nnom_local.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L282) · [nnom_local.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L299) · [nnom_local.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L300) · [nnom_local.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L286) · [nnom_local.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L287) · [nnom_local.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L296) · [nnom_local.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L288) · [nnom_local.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L289) · [nnom_local.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L297) · [nnom_local.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L290) · [nnom_local.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L291) · [nnom_local.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L284)
 
 
 <a id="method-capi_21748bc3c4387762"></a>
@@ -3606,31 +3578,31 @@ ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(Im_in := input_Im_in; di
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `q_type` | `const nnom_qtype_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3638,17 +3610,15 @@ void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L4531):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714) · [nnom_local.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L714) · [nnom_local.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L732) · [nnom_local.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L729) · [nnom_local.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L735) · [nnom_local.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L736) · [nnom_local.h:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L717) · [nnom_local.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L719) · [nnom_local.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L726) · [nnom_local.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L727) · [nnom_local.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L715) · [nnom_local.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L716) · [nnom_local.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L733) · [nnom_local.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L734) · [nnom_local.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L720) · [nnom_local.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L721) · [nnom_local.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L730) · [nnom_local.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L722) · [nnom_local.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L723) · [nnom_local.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L731) · [nnom_local.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L724) · [nnom_local.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L725) · [nnom_local.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L718)
 
 
 <a id="method-capi_f7c0467fd2f7dc53"></a>
@@ -3656,31 +3626,31 @@ ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(Im_in := input_Im_in; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `wt` | `const q7_t *` | Параметр исходного C-объявления. |
-| `ch_im_out` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dilation_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `bias_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `q_type` | `const nnom_qtype_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q15_t *` | Параметр исходного C-объявления. |
-| `bufferB` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Kernel weights. |
+| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число filters, то есть output image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по x. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер filter kernel по y. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по x. |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Stride по y. |
+| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по x. |
+| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dilation по y. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Bias shifts. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | Shift для output. |
+| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | Режим применения: per channel либо per tensor. |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y output image. |
+| `bufferA` | `@c.q15_t` | Buffer space для input. |
+| `bufferB` | `@c.q7_t` | Buffer space для output. |
 
 ```c
 void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3688,17 +3658,15 @@ void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , cons
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L4843):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255) · [nnom_local.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L255) · [nnom_local.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L273) · [nnom_local.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L270) · [nnom_local.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L276) · [nnom_local.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L277) · [nnom_local.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L258) · [nnom_local.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L260) · [nnom_local.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L267) · [nnom_local.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L268) · [nnom_local.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L256) · [nnom_local.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L257) · [nnom_local.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L274) · [nnom_local.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L275) · [nnom_local.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L261) · [nnom_local.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L262) · [nnom_local.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L271) · [nnom_local.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L263) · [nnom_local.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L264) · [nnom_local.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L272) · [nnom_local.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L265) · [nnom_local.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L266) · [nnom_local.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L259)
 
 
 <a id="method-capi_133c764da66c1ea2"></a>
@@ -3706,14 +3674,14 @@ ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(Im_in := input_Im_in; di
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `const q15_t *` | Параметр исходного C-объявления. |
-| `pM` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `num_of_rows` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `pOut` | `q15_t *` | Параметр исходного C-объявления. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Pointer на vector. |
+| `pM` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Pointer на matrix. |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
+| `pOut` | `@c.q15_t` | — |
 
 ```c
 void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -3721,17 +3689,15 @@ void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_ve
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_dot_q15`](../ml.lm2#L4683):**
 
 ```lm2
-ml\nnom\local_dot_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813) · [nnom_local.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L815) · [nnom_local.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L816) · [nnom_local.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L817) · [nnom_local.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L814) · [nnom_local.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L813)
 
 
 <a id="method-capi_d189fe571d39b18f"></a>
@@ -3739,14 +3705,14 @@ ml\nnom\local_dot_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `const q15_t *` | Параметр исходного C-объявления. |
-| `pM` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `num_of_rows` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `pOut` | `q15_t *` | Параметр исходного C-объявления. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `pM` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `pOut` | `@c.q15_t` | — |
 
 ```c
 void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -3754,10 +3720,10 @@ void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t di
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_dot_q15_opt`](../ml.lm2#L4693):**
 
 ```lm2
-ml\nnom\local_dot_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3772,14 +3738,14 @@ ml\nnom\local_dot_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `const q7_t *` | Параметр исходного C-объявления. |
-| `pM` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `num_of_rows` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `pOut` | `q7_t *` | Параметр исходного C-объявления. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на vector. |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
+| `pOut` | `@c.q7_t` | — |
 
 ```c
 void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -3787,17 +3753,15 @@ void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_dot_q7`](../ml.lm2#L4952):**
 
 ```lm2
-ml\nnom\local_dot_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381) · [nnom_local.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L383) · [nnom_local.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L384) · [nnom_local.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L385) · [nnom_local.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L382) · [nnom_local.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L381)
 
 
 <a id="method-capi_0066e4d819140266"></a>
@@ -3805,14 +3769,14 @@ ml\nnom\local_dot_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `const q7_t *` | Параметр исходного C-объявления. |
-| `pM` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `num_of_rows` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `pOut` | `q7_t *` | Параметр исходного C-объявления. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на vector. |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
+| `pOut` | `@c.q7_t` | — |
 
 ```c
 void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -3822,15 +3786,15 @@ void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_v
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_dot_q7_opt`](../ml.lm2#L4964):**
 
 ```lm2
-ml\nnom\local_dot_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L372) · [nnom_local.h:374](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L374)
+Источник: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L372) · [nnom_local.h:374](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L374) · [nnom_local.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L376) · [nnom_local.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L377) · [nnom_local.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L378) · [nnom_local.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L375) · [nnom_local.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L374)
 
 
 <a id="method-capi_8afbdfa0d3fbb5bd"></a>
@@ -3838,17 +3802,17 @@ ml\nnom\local_dot_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_ve
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `const q15_t *` | Параметр исходного C-объявления. |
-| `pM` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `num_of_rows` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `pOut` | `q15_t *` | Параметр исходного C-объявления. |
-| `vec_buffer` | `q15_t *` | Параметр исходного C-объявления. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Pointer на vector. |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина left shift для bias. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `pOut` | `@c.q15_t` | Output. |
+| `vec_buffer` | `@c.q15_t` | — |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -3858,15 +3822,15 @@ void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L4651):**
 
 ```lm2
-ml\nnom\local_fully_connected_mat_q7_vec_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830)
+Источник: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830) · [nnom_local.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L834) · [nnom_local.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L832) · [nnom_local.h:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L833) · [nnom_local.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L835) · [nnom_local.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L831) · [nnom_local.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L837) · [nnom_local.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L830)
 
 
 <a id="method-capi_68d40c0480e847a0"></a>
@@ -3874,17 +3838,17 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15(pV := input_pV; pM := input_pM; dim
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `const q15_t *` | Параметр исходного C-объявления. |
-| `pM` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `num_of_rows` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `pOut` | `q15_t *` | Параметр исходного C-объявления. |
-| `vec_buffer` | `q15_t *` | Параметр исходного C-объявления. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `pOut` | `@c.q15_t` | — |
+| `vec_buffer` | `@c.q15_t` | — |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -3892,10 +3856,10 @@ void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L4664):**
 
 ```lm2
-ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3910,17 +3874,17 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(pV := input_pV; pM := input_pM;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `const q7_t *` | Параметр исходного C-объявления. |
-| `pM` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `num_of_rows` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `pOut` | `q7_t *` | Параметр исходного C-объявления. |
-| `vec_buffer` | `q15_t *` | Параметр исходного C-объявления. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на vector. |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина left shift для bias. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `pOut` | `@c.q7_t` | Output operand. |
+| `vec_buffer` | `@c.q15_t` | — |
 
 ```c
 void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -3928,17 +3892,15 @@ void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_fully_connected_q7`](../ml.lm2#L5120):**
 
 ```lm2
-ml\nnom\local_fully_connected_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363)
 
 
 <a id="method-capi_befe592940661307"></a>
@@ -3946,17 +3908,17 @@ ml\nnom\local_fully_connected_q7(pV := input_pV; pM := input_pM; dim_vec := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pV` | `const q7_t *` | Параметр исходного C-объявления. |
-| `pM` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `num_of_rows` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bias` | `const q7_t *` | Параметр исходного C-объявления. |
-| `pOut` | `q7_t *` | Параметр исходного C-объявления. |
-| `vec_buffer` | `q15_t *` | Параметр исходного C-объявления. |
+| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на vector. |
+| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Pointer на matrix. |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Длина vector. |
+| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число columns matrix A. |
+| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина left shift для bias. |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Величина right shift для output. |
+| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `pOut` | `@c.q7_t` | Output operand. |
+| `vec_buffer` | `@c.q15_t` | — |
 
 ```c
 void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -3964,17 +3926,15 @@ void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const ui
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_fully_connected_q7_opt`](../ml.lm2#L5133):**
 
 ```lm2
-ml\nnom\local_fully_connected_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357) · [nnom_local.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L355) · [nnom_local.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L356) · [nnom_local.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L358) · [nnom_local.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L354) · [nnom_local.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L359) · [nnom_local.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L353)
 
 
 <a id="method-capi_f4e2f9cb4d15b702"></a>
@@ -3982,11 +3942,11 @@ ml\nnom\local_fully_connected_q7_opt(pV := input_pV; pM := input_pM; dim_vec := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q15_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
-| `dec_bit` | `int16_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
+| `dec_bit` | `c.int16_t` | — |
 
 ```c
 void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -3996,10 +3956,10 @@ void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_hard_sigmoid_q15`](../ml.lm2#L5665):**
 
 ```lm2
-ml\nnom\local_hard_sigmoid_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
+ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4012,11 +3972,11 @@ ml\nnom\local_hard_sigmoid_q15(data := input_data; size := input_size; dec_bit :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q7_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
-| `dec_bit` | `int16_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
+| `dec_bit` | `c.int16_t` | — |
 
 ```c
 void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4026,10 +3986,10 @@ void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_hard_sigmoid_q7`](../ml.lm2#L5841):**
 
 ```lm2
-ml\nnom\local_hard_sigmoid_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
+ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4042,11 +4002,11 @@ ml\nnom\local_hard_sigmoid_q7(data := input_data; size := input_size; dec_bit :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q15_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
-| `dec_bit` | `int16_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
+| `dec_bit` | `c.int16_t` | — |
 
 ```c
 void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4056,10 +4016,10 @@ void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_hard_tanh_q15`](../ml.lm2#L5673):**
 
 ```lm2
-ml\nnom\local_hard_tanh_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
+ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4072,11 +4032,11 @@ ml\nnom\local_hard_tanh_q15(data := input_data; size := input_size; dec_bit := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q7_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
-| `dec_bit` | `int16_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
+| `dec_bit` | `c.int16_t` | — |
 
 ```c
 void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4086,10 +4046,10 @@ void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_hard_tanh_q7`](../ml.lm2#L5849):**
 
 ```lm2
-ml\nnom\local_hard_tanh_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
+ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4102,11 +4062,11 @@ ml\nnom\local_hard_tanh_q7(data := input_data; size := input_size; dec_bit := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q15_t *` | Параметр исходного C-объявления. |
-| `alpha` | `q7_t` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q15_t` | — |
+| `alpha` | `c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
@@ -4116,10 +4076,10 @@ void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_leaky_relu_q15`](../ml.lm2#L5640):**
 
 ```lm2
-ml\nnom\local_leaky_relu_q15(data := input_data; alpha := input_alpha; size := input_size)
+ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4132,11 +4092,11 @@ ml\nnom\local_leaky_relu_q15(data := input_data; alpha := input_alpha; size := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q7_t *` | Параметр исходного C-объявления. |
-| `alpha` | `q7_t` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q7_t` | — |
+| `alpha` | `c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
@@ -4148,10 +4108,10 @@ void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_leaky_relu_q7`](../ml.lm2#L5815):**
 
 ```lm2
-ml\nnom\local_leaky_relu_q7(data := input_data; alpha := input_alpha; size := input_size)
+ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4164,22 +4124,22 @@ ml\nnom\local_leaky_relu_q7(data := input_data; alpha := input_alpha; size := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4187,17 +4147,15 @@ void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_maxpool_q15_CHW`](../ml.lm2#L4363):**
 
 ```lm2
-ml\nnom\local_maxpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574) · [nnom_local.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L574) · [nnom_local.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L586) · [nnom_local.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L577) · [nnom_local.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L575) · [nnom_local.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L576) · [nnom_local.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L584) · [nnom_local.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L585) · [nnom_local.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L578) · [nnom_local.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L579) · [nnom_local.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L580) · [nnom_local.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L581) · [nnom_local.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L582) · [nnom_local.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L583)
 
 
 <a id="method-capi_f443cabe83bb9114"></a>
@@ -4205,22 +4163,22 @@ ml\nnom\local_maxpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4228,17 +4186,15 @@ void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_maxpool_q15_HWC`](../ml.lm2#L4381):**
 
 ```lm2
-ml\nnom\local_maxpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559) · [nnom_local.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L559) · [nnom_local.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L571) · [nnom_local.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L562) · [nnom_local.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L560) · [nnom_local.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L561) · [nnom_local.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L569) · [nnom_local.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L570) · [nnom_local.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L563) · [nnom_local.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L564) · [nnom_local.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L565) · [nnom_local.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L566) · [nnom_local.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L567) · [nnom_local.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L568)
 
 
 <a id="method-capi_4ffc1ce146e3a577"></a>
@@ -4246,22 +4202,22 @@ ml\nnom\local_maxpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4269,17 +4225,15 @@ void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_maxpool_q7_CHW`](../ml.lm2#L4878):**
 
 ```lm2
-ml\nnom\local_maxpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115) · [nnom_local.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L115) · [nnom_local.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L127) · [nnom_local.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L118) · [nnom_local.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L116) · [nnom_local.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L117) · [nnom_local.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L125) · [nnom_local.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L126) · [nnom_local.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L119) · [nnom_local.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L120) · [nnom_local.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L121) · [nnom_local.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L122) · [nnom_local.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L123) · [nnom_local.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L124)
 
 
 <a id="method-capi_4adb7d56989960f2"></a>
@@ -4287,22 +4241,22 @@ ml\nnom\local_maxpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4312,15 +4266,15 @@ void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_maxpool_q7_HWC`](../ml.lm2#L4897):**
 
 ```lm2
-ml\nnom\local_maxpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L99) · [nnom_local.h:100](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L100)
+Источник: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L99) · [nnom_local.h:100](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L100) · [nnom_local.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L100) · [nnom_local.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L112) · [nnom_local.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L103) · [nnom_local.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L101) · [nnom_local.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L102) · [nnom_local.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L110) · [nnom_local.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L111) · [nnom_local.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L104) · [nnom_local.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L105) · [nnom_local.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L106) · [nnom_local.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L107) · [nnom_local.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L108) · [nnom_local.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L109)
 
 
 <a id="method-capi_ab994b9a68ea22f5"></a>
@@ -4328,13 +4282,13 @@ ml\nnom\local_maxpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `q15_t *` | Параметр исходного C-объявления. |
-| `pSrcB` | `q15_t *` | Параметр исходного C-объявления. |
-| `pDst` | `q15_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `blockSize` | `uint32_t` | Параметр исходного C-объявления. |
+| `pSrcA` | `@c.q15_t` | — |
+| `pSrcB` | `@c.q15_t` | — |
+| `pDst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4344,10 +4298,10 @@ void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint1
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_mult_q15`](../ml.lm2#L5737):**
 
 ```lm2
-ml\nnom\local_mult_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4360,13 +4314,13 @@ ml\nnom\local_mult_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `q7_t *` | Параметр исходного C-объявления. |
-| `pSrcB` | `q7_t *` | Параметр исходного C-объявления. |
-| `pDst` | `q7_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `blockSize` | `uint32_t` | Параметр исходного C-объявления. |
+| `pSrcA` | `@c.q7_t` | — |
+| `pSrcB` | `@c.q7_t` | — |
+| `pDst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4376,10 +4330,10 @@ void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_mult_q7`](../ml.lm2#L5898):**
 
 ```lm2
-ml\nnom\local_mult_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4392,13 +4346,13 @@ ml\nnom\local_mult_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `q15_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const int16_t` | Параметр исходного C-объявления. |
-| `block_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `num_block` | `uint32_t` | Параметр исходного C-объявления. |
-| `p_src` | `q15_t * *` | Параметр исходного C-объявления. |
+| `p_dst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q15_t` | — |
 
 ```c
 void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4408,10 +4362,10 @@ void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_multiple_add_q15`](../ml.lm2#L5590):**
 
 ```lm2
-ml\nnom\local_multiple_add_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4424,13 +4378,13 @@ ml\nnom\local_multiple_add_q15(p_dst := input_p_dst; out_shift := input_out_shif
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `q7_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const int16_t` | Параметр исходного C-объявления. |
-| `block_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `num_block` | `uint32_t` | Параметр исходного C-объявления. |
-| `p_src` | `q7_t * *` | Параметр исходного C-объявления. |
+| `p_dst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q7_t` | — |
 
 ```c
 void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4440,10 +4394,10 @@ void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_multiple_add_q7`](../ml.lm2#L5765):**
 
 ```lm2
-ml\nnom\local_multiple_add_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4456,13 +4410,13 @@ ml\nnom\local_multiple_add_q7(p_dst := input_p_dst; out_shift := input_out_shift
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `q15_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const int16_t` | Параметр исходного C-объявления. |
-| `block_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `num_block` | `uint32_t` | Параметр исходного C-объявления. |
-| `p_src` | `q15_t * *` | Параметр исходного C-объявления. |
+| `p_dst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q15_t` | — |
 
 ```c
 void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4470,10 +4424,10 @@ void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_multiple_mult_q15`](../ml.lm2#L5599):**
 
 ```lm2
-ml\nnom\local_multiple_mult_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4488,13 +4442,13 @@ ml\nnom\local_multiple_mult_q15(p_dst := input_p_dst; out_shift := input_out_shi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `q7_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const int16_t` | Параметр исходного C-объявления. |
-| `block_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `num_block` | `uint32_t` | Параметр исходного C-объявления. |
-| `p_src` | `q7_t * *` | Параметр исходного C-объявления. |
+| `p_dst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q7_t` | — |
 
 ```c
 void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4502,10 +4456,10 @@ void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_multiple_mult_q7`](../ml.lm2#L5774):**
 
 ```lm2
-ml\nnom\local_multiple_mult_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4520,13 +4474,13 @@ ml\nnom\local_multiple_mult_q7(p_dst := input_p_dst; out_shift := input_out_shif
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `q15_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const int16_t` | Параметр исходного C-объявления. |
-| `block_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `num_block` | `uint32_t` | Параметр исходного C-объявления. |
-| `p_src` | `q15_t * *` | Параметр исходного C-объявления. |
+| `p_dst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q15_t` | — |
 
 ```c
 void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4534,10 +4488,10 @@ void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_multiple_sub_q15`](../ml.lm2#L5608):**
 
 ```lm2
-ml\nnom\local_multiple_sub_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4552,13 +4506,13 @@ ml\nnom\local_multiple_sub_q15(p_dst := input_p_dst; out_shift := input_out_shif
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p_dst` | `q7_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const int16_t` | Параметр исходного C-объявления. |
-| `block_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `num_block` | `uint32_t` | Параметр исходного C-объявления. |
-| `p_src` | `q7_t * *` | Параметр исходного C-объявления. |
+| `p_dst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
+| `block_size` | `c.uint32_t` | — |
+| `num_block` | `c.uint32_t` | — |
+| `p_src` | `@@c.q7_t` | — |
 
 ```c
 void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4566,10 +4520,10 @@ void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_multiple_sub_q7`](../ml.lm2#L5783):**
 
 ```lm2
-ml\nnom\local_multiple_sub_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4584,12 +4538,12 @@ ml\nnom\local_multiple_sub_q7(p_dst := input_p_dst; out_shift := input_out_shift
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const q15_t *` | Параметр исходного C-объявления. |
-| `des` | `q7_t *` | Параметр исходного C-объявления. |
-| `shift` | `uint32_t` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `des` | `@c.q7_t` | — |
+| `shift` | `c.uint32_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )
@@ -4601,10 +4555,10 @@ q15 сдвигается на q7
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_q15_to_q7`](../ml.lm2#L4709):**
 
 ```lm2
-ml\nnom\local_q15_to_q7(src := input_src; des := input_des; shift := input_shift; size := input_size)
+ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4617,11 +4571,11 @@ ml\nnom\local_q15_to_q7(src := input_src; des := input_des; shift := input_shift
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const q7_t *` | Параметр исходного C-объявления. |
-| `des` | `q15_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `des` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
@@ -4629,10 +4583,10 @@ void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_q7_to_q15`](../ml.lm2#L5201):**
 
 ```lm2
-ml\nnom\local_q7_to_q15(src := input_src; des := input_des; size := input_size)
+ml\nnom\local_q7_to_q15(input_src input_des input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4647,11 +4601,11 @@ ml\nnom\local_q7_to_q15(src := input_src; des := input_des; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const q7_t *` | Параметр исходного C-объявления. |
-| `des` | `q15_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `des` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
@@ -4661,10 +4615,10 @@ void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_q7_to_q15_no_shift`](../ml.lm2#L5209):**
 
 ```lm2
-ml\nnom\local_q7_to_q15_no_shift(src := input_src; des := input_des; size := input_size)
+ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4677,10 +4631,10 @@ ml\nnom\local_q7_to_q15_no_shift(src := input_src; des := input_des; size := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q15_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_relu_q15 ( q15_t * data , uint32_t size )
@@ -4688,10 +4642,10 @@ void local_relu_q15 ( q15_t * data , uint32_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_relu_q15`](../ml.lm2#L5651):**
 
 ```lm2
-ml\nnom\local_relu_q15(data := input_data; size := input_size)
+ml\nnom\local_relu_q15(input_data input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4706,10 +4660,10 @@ ml\nnom\local_relu_q15(data := input_data; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q7_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 void local_relu_q7 ( q7_t * data , uint32_t size )
@@ -4719,10 +4673,10 @@ void local_relu_q7 ( q7_t * data , uint32_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_relu_q7`](../ml.lm2#L5827):**
 
 ```lm2
-ml\nnom\local_relu_q7(data := input_data; size := input_size)
+ml\nnom\local_relu_q7(input_data input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4735,11 +4689,11 @@ ml\nnom\local_relu_q7(data := input_data; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q15_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
-| `int_width` | `uint16_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
+| `int_width` | `c.uint16_t` | — |
 
 ```c
 void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -4747,10 +4701,10 @@ void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_sigmoid_q15`](../ml.lm2#L5686):**
 
 ```lm2
-ml\nnom\local_sigmoid_q15(data := input_data; size := input_size; int_width := input_int_width)
+ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4765,11 +4719,11 @@ ml\nnom\local_sigmoid_q15(data := input_data; size := input_size; int_width := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q7_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
-| `int_width` | `int16_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
+| `int_width` | `c.int16_t` | — |
 
 ```c
 void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -4779,10 +4733,10 @@ void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_sigmoid_q7`](../ml.lm2#L5862):**
 
 ```lm2
-ml\nnom\local_sigmoid_q7(data := input_data; size := input_size; int_width := input_int_width)
+ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4795,11 +4749,11 @@ ml\nnom\local_sigmoid_q7(data := input_data; size := input_size; int_width := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vec_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint16_t` | Параметр исходного C-объявления. |
-| `p_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `vec_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `p_out` | `@c.q15_t` | — |
 
 ```c
 void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )
@@ -4809,10 +4763,10 @@ void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_softmax_q15`](../ml.lm2#L4397):**
 
 ```lm2
-ml\nnom\local_softmax_q15(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
+ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4825,11 +4779,11 @@ ml\nnom\local_softmax_q15(vec_in := input_vec_in; dim_vec := input_dim_vec; p_ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vec_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_vec` | `const uint32_t` | Параметр исходного C-объявления. |
-| `p_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `vec_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
+| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint32_t_b2c366cf1d` | — |
+| `p_out` | `@c.q7_t` | — |
 
 ```c
 void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_out )
@@ -4837,10 +4791,10 @@ void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_softmax_q7`](../ml.lm2#L5188):**
 
 ```lm2
-ml\nnom\local_softmax_q7(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
+ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4855,13 +4809,13 @@ ml\nnom\local_softmax_q7(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `q15_t *` | Параметр исходного C-объявления. |
-| `pSrcB` | `q15_t *` | Параметр исходного C-объявления. |
-| `pDst` | `q15_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `blockSize` | `uint32_t` | Параметр исходного C-объявления. |
+| `pSrcA` | `@c.q15_t` | — |
+| `pSrcB` | `@c.q15_t` | — |
+| `pDst` | `@c.q15_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4871,10 +4825,10 @@ void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_sub_q15`](../ml.lm2#L5747):**
 
 ```lm2
-ml\nnom\local_sub_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4887,13 +4841,13 @@ ml\nnom\local_sub_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrcA` | `q7_t *` | Параметр исходного C-объявления. |
-| `pSrcB` | `q7_t *` | Параметр исходного C-объявления. |
-| `pDst` | `q7_t *` | Параметр исходного C-объявления. |
-| `out_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `blockSize` | `uint32_t` | Параметр исходного C-объявления. |
+| `pSrcA` | `@c.q7_t` | — |
+| `pSrcB` | `@c.q7_t` | — |
+| `pDst` | `@c.q7_t` | — |
+| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `blockSize` | `c.uint32_t` | — |
 
 ```c
 void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4903,10 +4857,10 @@ void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t o
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_sub_q7`](../ml.lm2#L5908):**
 
 ```lm2
-ml\nnom\local_sub_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4919,23 +4873,23 @@ ml\nnom\local_sub_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `output_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage размером 4*output_size. |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -4943,17 +4897,15 @@ void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_sumpool_q15_CHW`](../ml.lm2#L4606):**
 
 ```lm2
-ml\nnom\local_sumpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605) · [nnom_local.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L605) · [nnom_local.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L618) · [nnom_local.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L608) · [nnom_local.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L606) · [nnom_local.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L607) · [nnom_local.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L615) · [nnom_local.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L616) · [nnom_local.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L609) · [nnom_local.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L610) · [nnom_local.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L617) · [nnom_local.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L611) · [nnom_local.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L612) · [nnom_local.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L613) · [nnom_local.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L614)
 
 
 <a id="method-capi_7a90846fde5fd2d4"></a>
@@ -4961,23 +4913,23 @@ ml\nnom\local_sumpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `output_shift` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Right shift для output. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage размером 4*output_size. |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -4985,17 +4937,15 @@ void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_sumpool_q15_HWC`](../ml.lm2#L4625):**
 
 ```lm2
-ml\nnom\local_sumpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589) · [nnom_local.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L589) · [nnom_local.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L602) · [nnom_local.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L592) · [nnom_local.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L590) · [nnom_local.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L591) · [nnom_local.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L599) · [nnom_local.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L600) · [nnom_local.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L593) · [nnom_local.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L594) · [nnom_local.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L601) · [nnom_local.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L595) · [nnom_local.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L596) · [nnom_local.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L597) · [nnom_local.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L598)
 
 
 <a id="method-capi_fc4cd25a95722229"></a>
@@ -5003,22 +4953,22 @@ ml\nnom\local_sumpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage размером 4*output_size. |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5026,17 +4976,15 @@ void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_sumpool_q7_CHW`](../ml.lm2#L4915):**
 
 ```lm2
-ml\nnom\local_sumpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145) · [nnom_local.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L145) · [nnom_local.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L157) · [nnom_local.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L148) · [nnom_local.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L146) · [nnom_local.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L147) · [nnom_local.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L155) · [nnom_local.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L156) · [nnom_local.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L149) · [nnom_local.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L150) · [nnom_local.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L151) · [nnom_local.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L152) · [nnom_local.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L153) · [nnom_local.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L154)
 
 
 <a id="method-capi_b060a1ac8c5c4e8b"></a>
@@ -5044,22 +4992,22 @@ ml\nnom\local_sumpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `stride_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding sizes. |
+| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | шагать |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage размером 4*output_size. |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5067,17 +5015,15 @@ void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_sumpool_q7_HWC`](../ml.lm2#L4933):**
 
 ```lm2
-ml\nnom\local_sumpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130) · [nnom_local.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L130) · [nnom_local.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L142) · [nnom_local.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L133) · [nnom_local.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L131) · [nnom_local.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L132) · [nnom_local.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L140) · [nnom_local.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L141) · [nnom_local.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L134) · [nnom_local.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L135) · [nnom_local.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L136) · [nnom_local.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L137) · [nnom_local.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L138) · [nnom_local.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L139)
 
 
 <a id="method-capi_847018e101398e20"></a>
@@ -5085,11 +5031,11 @@ ml\nnom\local_sumpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q15_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
-| `int_width` | `uint16_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q15_t` | — |
+| `size` | `c.uint32_t` | — |
+| `int_width` | `c.uint16_t` | — |
 
 ```c
 void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -5097,10 +5043,10 @@ void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_tanh_q15`](../ml.lm2#L5693):**
 
 ```lm2
-ml\nnom\local_tanh_q15(data := input_data; size := input_size; int_width := input_int_width)
+ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5115,11 +5061,11 @@ ml\nnom\local_tanh_q15(data := input_data; size := input_size; int_width := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `q7_t *` | Параметр исходного C-объявления. |
-| `size` | `uint32_t` | Параметр исходного C-объявления. |
-| `int_width` | `int16_t` | Параметр исходного C-объявления. |
+| `data` | `@c.q7_t` | — |
+| `size` | `c.uint32_t` | — |
+| `int_width` | `c.int16_t` | — |
 
 ```c
 void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -5129,10 +5075,10 @@ void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_tanh_q7`](../ml.lm2#L5870):**
 
 ```lm2
-ml\nnom\local_tanh_q7(data := input_data; size := input_size; int_width := input_int_width)
+ml\nnom\local_tanh_q7(input_data input_size input_int_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5145,18 +5091,18 @@ ml\nnom\local_tanh_q7(data := input_data; size := input_size; int_width := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5164,17 +5110,15 @@ void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_up_sampling_q15_CHW`](../ml.lm2#L4240):**
 
 ```lm2
-ml\nnom\local_up_sampling_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632) · [nnom_local.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L632) · [nnom_local.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L640) · [nnom_local.h:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L635) · [nnom_local.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L633) · [nnom_local.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L634) · [nnom_local.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L638) · [nnom_local.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L639) · [nnom_local.h:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L636) · [nnom_local.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L637)
 
 
 <a id="method-capi_cf06dbd33f931166"></a>
@@ -5182,18 +5126,18 @@ ml\nnom\local_up_sampling_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q15_t` | — |
 
 ```c
 void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5201,17 +5145,15 @@ void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_up_sampling_q15_HWC`](../ml.lm2#L4254):**
 
 ```lm2
-ml\nnom\local_up_sampling_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621) · [nnom_local.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L621) · [nnom_local.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L629) · [nnom_local.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L624) · [nnom_local.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L622) · [nnom_local.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L623) · [nnom_local.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L627) · [nnom_local.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L628) · [nnom_local.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L625) · [nnom_local.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L626)
 
 
 <a id="method-capi_b8aac59256ded00d"></a>
@@ -5219,18 +5161,18 @@ ml\nnom\local_up_sampling_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5238,17 +5180,15 @@ void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_up_sampling_q7_CHW`](../ml.lm2#L5160):**
 
 ```lm2
-ml\nnom\local_up_sampling_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172) · [nnom_local.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L172) · [nnom_local.c:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L395) · [nnom_local.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L175) · [nnom_local.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L173) · [nnom_local.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L174) · [nnom_local.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L178) · [nnom_local.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L179) · [nnom_local.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L176) · [nnom_local.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L177)
 
 
 <a id="method-capi_681bd15372495969"></a>
@@ -5256,18 +5196,18 @@ ml\nnom\local_up_sampling_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_kernel_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `bufferA` | `q7_t *` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Размер window kernel. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x, или ширина W, output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y, или высота H, output image. |
+| `bufferA` | `@c.q7_t` | Buffer для local storage; в текущей версии NULL. |
+| `Im_out` | `@c.q7_t` | — |
 
 ```c
 void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5277,15 +5217,15 @@ void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_up_sampling_q7_HWC`](../ml.lm2#L5175):**
 
 ```lm2
-ml\nnom\local_up_sampling_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L160) · [nnom_local.h:161](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161)
+Источник: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L160) · [nnom_local.h:161](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161) · [nnom_local.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L161) · [nnom_local.c:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L363) · [nnom_local.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L164) · [nnom_local.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L162) · [nnom_local.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L163) · [nnom_local.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L167) · [nnom_local.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L168) · [nnom_local.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L165) · [nnom_local.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L166)
 
 
 <a id="method-capi_e5f9854b4ca84c6a"></a>
@@ -5293,19 +5233,19 @@ ml\nnom\local_up_sampling_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_top` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_bottom` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_left` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_right` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5313,17 +5253,15 @@ void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_zero_padding_CHW_q15`](../ml.lm2#L4313):**
 
 ```lm2
-ml\nnom\local_zero_padding_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776) · [nnom_local.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L776) · [nnom_local.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L784) · [nnom_local.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L779) · [nnom_local.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L777) · [nnom_local.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L778) · [nnom_local.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L785) · [nnom_local.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L781) · [nnom_local.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L782) · [nnom_local.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L783) · [nnom_local.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L780)
 
 
 <a id="method-capi_4c50973bce36f336"></a>
@@ -5331,19 +5269,19 @@ ml\nnom\local_zero_padding_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_di
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_top` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_bottom` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_left` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_right` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5351,17 +5289,15 @@ void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_zero_padding_CHW_q7`](../ml.lm2#L5080):**
 
 ```lm2
-ml\nnom\local_zero_padding_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317) · [nnom_local.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L317) · [nnom_local.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L325) · [nnom_local.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L320) · [nnom_local.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L318) · [nnom_local.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L319) · [nnom_local.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L326) · [nnom_local.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L322) · [nnom_local.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L323) · [nnom_local.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L324) · [nnom_local.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L321)
 
 
 <a id="method-capi_443afb356b10bdfc"></a>
@@ -5369,19 +5305,19 @@ ml\nnom\local_zero_padding_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_top` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_bottom` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_left` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_right` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q15_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `Im_out` | `@c.q15_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5389,17 +5325,15 @@ void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_zero_padding_HWC_q15`](../ml.lm2#L4328):**
 
 ```lm2
-ml\nnom\local_zero_padding_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764) · [nnom_local.h:764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L764) · [nnom_local.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L772) · [nnom_local.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L767) · [nnom_local.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L765) · [nnom_local.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L766) · [nnom_local.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L773) · [nnom_local.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L769) · [nnom_local.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L770) · [nnom_local.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L771) · [nnom_local.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L768)
 
 
 <a id="method-capi_630f6b16dab37e85"></a>
@@ -5407,19 +5341,19 @@ ml\nnom\local_zero_padding_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_di
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Im_in` | `const q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_in_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_in_y` | `const uint16_t` | Параметр исходного C-объявления. |
-| `ch_im_in` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_top` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_bottom` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_left` | `const uint16_t` | Параметр исходного C-объявления. |
-| `padding_right` | `const uint16_t` | Параметр исходного C-объявления. |
-| `Im_out` | `q7_t *` | Параметр исходного C-объявления. |
-| `dim_im_out_x` | `const uint16_t` | Параметр исходного C-объявления. |
-| `dim_im_out_y` | `const uint16_t` | Параметр исходного C-объявления. |
+| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | Input image. |
+| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x input image. |
+| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension y input image. |
+| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Число input image channels. |
+| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по y. |
+| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Padding size по x. |
+| `Im_out` | `@c.q7_t` | Output image. |
+| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | Dimension x output image. |
+| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
 
 ```c
 void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5427,17 +5361,15 @@ void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`local_zero_padding_HWC_q7`](../ml.lm2#L5095):**
 
 ```lm2
-ml\nnom\local_zero_padding_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305) · [nnom_local.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L305) · [nnom_local.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L313) · [nnom_local.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L308) · [nnom_local.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L306) · [nnom_local.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L307) · [nnom_local.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L314) · [nnom_local.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L310) · [nnom_local.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L311) · [nnom_local.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L312) · [nnom_local.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L309)
 
 
 <a id="method-capi_f44b3b92028ee8aa"></a>
@@ -5445,9 +5377,9 @@ ml\nnom\local_zero_padding_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
@@ -5455,10 +5387,10 @@ nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`lstm_cell_free`](../ml.lm2#L6426):**
 
 ```lm2
-ml\nnom\lstm_cell_free(cell := input_cell)
+ml\nnom\lstm_cell_free(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5473,9 +5405,9 @@ ml\nnom\lstm_cell_free(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
@@ -5485,10 +5417,10 @@ buffer состояния и форма вычислительного buffer я
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`lstm_cell_q7_q15_build`](../ml.lm2#L6432):**
 
 ```lm2
-ml\nnom\lstm_cell_q7_q15_build(cell := input_cell)
+ml\nnom\lstm_cell_q7_q15_build(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5501,9 +5433,9 @@ ml\nnom\lstm_cell_q7_q15_build(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
@@ -5513,10 +5445,10 @@ Q7 ввод-вывод Q7 веса Q15 состояния и промежуто�
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`lstm_cell_q7_q15_run`](../ml.lm2#L6438):**
 
 ```lm2
-ml\nnom\lstm_cell_q7_q15_run(cell := input_cell)
+ml\nnom\lstm_cell_q7_q15_run(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5529,9 +5461,9 @@ ml\nnom\lstm_cell_q7_q15_run(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_lstm_cell_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_lstm_cell_config_t_31a5ec5be2` | — |
 
 ```c
 nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )
@@ -5544,10 +5476,10 @@ unit = форма вывода, type активации
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Форма вызова:**
+**Форма вызова [`lstm_cell_s`](../ml.lm2#L3911):**
 
 ```lm2
-ml\nnom\lstm_cell_s(config := input_config)
+ml\nnom\lstm_cell_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5560,9 +5492,9 @@ ml\nnom\lstm_cell_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t maxpool_build ( nnom_layer_t * layer )
@@ -5572,10 +5504,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`maxpool_build`](../ml.lm2#L6222):**
 
 ```lm2
-ml\nnom\maxpool_build(layer := input_layer)
+ml\nnom\maxpool_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5588,9 +5520,9 @@ ml\nnom\maxpool_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t maxpool_run ( nnom_layer_t * layer )
@@ -5598,10 +5530,10 @@ nnom_status_t maxpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`maxpool_run`](../ml.lm2#L6227):**
 
 ```lm2
-ml\nnom\maxpool_run(layer := input_layer)
+ml\nnom\maxpool_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5616,9 +5548,9 @@ ml\nnom\maxpool_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_pool_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
 
 ```c
 nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
@@ -5628,10 +5560,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`maxpool_s`](../ml.lm2#L3949):**
 
 ```lm2
-ml\nnom\maxpool_s(config := input_config)
+ml\nnom\maxpool_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5644,11 +5576,11 @@ ml\nnom\maxpool_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
-| `input` | `nnom_layer_t *` | Параметр исходного C-объявления. |
-| `output` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
+| `input` | `@c.nnom_layer_t` | — |
+| `output` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_layer_t * output )
@@ -5661,10 +5593,10 @@ compiler можно использовать как для последоват�
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`model_compile`](../ml.lm2#L5484):**
 
 ```lm2
-ml\nnom\model_compile(m := input_m; input := input_input; output := input_output)
+ml\nnom\model_compile(input_m input_input input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5677,9 +5609,9 @@ ml\nnom\model_compile(m := input_m; input := input_input; output := input_output
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 void model_delete ( nnom_model_t * m )
@@ -5689,10 +5621,10 @@ void model_delete ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`model_delete`](../ml.lm2#L6350):**
 
 ```lm2
-ml\nnom\model_delete(m := input_m)
+ml\nnom\model_delete(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5705,9 +5637,9 @@ ml\nnom\model_delete(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 void model_delete_callback ( nnom_model_t * m )
@@ -5717,10 +5649,10 @@ void model_delete_callback ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`model_delete_callback`](../ml.lm2#L6356):**
 
 ```lm2
-ml\nnom\model_delete_callback(m := input_m)
+ml\nnom\model_delete_callback(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5733,9 +5665,9 @@ ml\nnom\model_delete_callback(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 void model_io_format ( nnom_model_t * m )
@@ -5743,10 +5675,10 @@ void model_io_format ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`model_io_format`](../ml.lm2#L6361):**
 
 ```lm2
-ml\nnom\model_io_format(m := input_m)
+ml\nnom\model_io_format(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5761,9 +5693,9 @@ ml\nnom\model_io_format(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 nnom_status_t model_run ( nnom_model_t * m )
@@ -5775,10 +5707,10 @@ nnom_status_t model_run ( nnom_model_t * m )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`model_run`](../ml.lm2#L6335):**
 
 ```lm2
-ml\nnom\model_run(m := input_m)
+ml\nnom\model_run(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5791,10 +5723,10 @@ ml\nnom\model_run(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
-| `layer_callback` | `nnom_status_t ( * ) ( nnom_model_t * m , nnom_layer_t * layer )` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
+| `layer_callback` | `c.lmx_nnom_nnom_nnom_status_t_nnom_model_t_m_nnom_layer_t_layer_367741a150` | — |
 
 ```c
 nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_callback ) ( nnom_model_t * m , nnom_layer_t * layer ) )
@@ -5806,10 +5738,10 @@ callback, вызываемый после завершения вычислен�
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`model_set_callback`](../ml.lm2#L5451):**
 
 ```lm2
-ml\nnom\model_set_callback(m := input_m; layer_callback := input_layer_callback)
+ml\nnom\model_set_callback(input_m input_layer_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5822,9 +5754,9 @@ ml\nnom\model_set_callback(m := input_m; layer_callback := input_layer_callback)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 void model_stat ( nnom_model_t * m )
@@ -5832,10 +5764,10 @@ void model_stat ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`model_stat`](../ml.lm2#L6366):**
 
 ```lm2
-ml\nnom\model_stat(m := input_m)
+ml\nnom\model_stat(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5850,9 +5782,9 @@ ml\nnom\model_stat(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t mult_run ( nnom_layer_t * layer )
@@ -5860,10 +5792,10 @@ nnom_status_t mult_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`mult_run`](../ml.lm2#L6232):**
 
 ```lm2
-ml\nnom\mult_run(layer := input_layer)
+ml\nnom\mult_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5878,9 +5810,9 @@ ml\nnom\mult_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_matrix_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
 
 ```c
 nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
@@ -5888,10 +5820,10 @@ nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`mult_s`](../ml.lm2#L3927):**
 
 ```lm2
-ml\nnom\mult_s(config := input_config)
+ml\nnom\mult_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5906,9 +5838,9 @@ ml\nnom\mult_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 nnom_model_t * new_model ( nnom_model_t * m )
@@ -5920,10 +5852,10 @@ API модели создают или инициализируют модель
 
 **Native result:** `nnom_model_t *`.
 
-**Форма вызова:**
+**Форма вызова [`new_model`](../ml.lm2#L6325):**
 
 ```lm2
-ml\nnom\new_model(m := input_m)
+ml\nnom\new_model(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5936,11 +5868,11 @@ ml\nnom\new_model(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `nnom_qtype_t` | Параметр исходного C-объявления. |
-| `num_dim` | `uint32_t` | Параметр исходного C-объявления. |
-| `num_channel` | `uint32_t` | Параметр исходного C-объявления. |
+| `type` | `c.nnom_qtype_t` | — |
+| `num_dim` | `c.uint32_t` | — |
+| `num_channel` | `c.uint32_t` | — |
 
 ```c
 nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num_channel )
@@ -5950,10 +5882,10 @@ nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num
 
 **Native result:** `nnom_tensor_t *`.
 
-**Форма вызова:**
+**Форма вызова [`new_tensor`](../ml.lm2#L5312):**
 
 ```lm2
-ml\nnom\new_tensor(type := input_type; num_dim := input_num_dim; num_channel := input_num_channel)
+ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5966,10 +5898,10 @@ ml\nnom\new_tensor(type := input_type; num_dim := input_num_dim; num_channel := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `size_t` | Параметр исходного C-объявления. |
-| `alignment` | `uint32_t` | Параметр исходного C-объявления. |
+| `value` | `size_t` | — |
+| `alignment` | `c.uint32_t` | — |
 
 ```c
 size_t nnom_alignto ( size_t value , uint32_t alignment )
@@ -5979,10 +5911,10 @@ size_t nnom_alignto ( size_t value , uint32_t alignment )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_alignto`](../ml.lm2#L5936):**
 
 ```lm2
-ml\nnom\nnom_alignto(value := input_value; alignment := input_alignment)
+ml\nnom\nnom_alignto(input_value input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5995,9 +5927,9 @@ ml\nnom\nnom_alignto(value := input_value; alignment := input_alignment)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `void *` | Параметр исходного C-объявления. |
+| `p` | `@` | — |
 
 ```c
 void nnom_free ( void * p )
@@ -6005,10 +5937,10 @@ void nnom_free ( void * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_free`](../ml.lm2#L6002):**
 
 ```lm2
-ml\nnom\nnom_free(p := input_p)
+ml\nnom\nnom_free(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6023,9 +5955,9 @@ ml\nnom\nnom_free(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `nnom_layer_hook_t *` | Параметр исходного C-объявления. |
+| `hook` | `@c.nnom_layer_hook_t` | — |
 
 ```c
 size_t nnom_hook_length ( nnom_layer_hook_t * hook )
@@ -6035,10 +5967,10 @@ size_t nnom_hook_length ( nnom_layer_hook_t * hook )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_hook_length`](../ml.lm2#L6044):**
 
 ```lm2
-ml\nnom\nnom_hook_length(hook := input_hook)
+ml\nnom\nnom_hook_length(input_hook)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6051,9 +5983,9 @@ ml\nnom\nnom_hook_length(hook := input_hook)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `nnom_layer_io_t *` | Параметр исходного C-объявления. |
+| `io` | `@c.nnom_layer_io_t` | — |
 
 ```c
 size_t nnom_io_length ( nnom_layer_io_t * io )
@@ -6063,10 +5995,10 @@ size_t nnom_io_length ( nnom_layer_io_t * io )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_io_length`](../ml.lm2#L6055):**
 
 ```lm2
-ml\nnom\nnom_io_length(io := input_io)
+ml\nnom\nnom_io_length(input_io)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6079,9 +6011,9 @@ ml\nnom\nnom_io_length(io := input_io)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `size` | `size_t` | — |
 
 ```c
 void * nnom_malloc ( size_t size )
@@ -6089,10 +6021,10 @@ void * nnom_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_malloc`](../ml.lm2#L6563):**
 
 ```lm2
-ml\nnom\nnom_malloc(size := input_size)
+ml\nnom\nnom_malloc(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6107,9 +6039,9 @@ ml\nnom\nnom_malloc(size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `size` | `size_t` | — |
 
 ```c
 void * nnom_mem ( size_t size )
@@ -6119,10 +6051,10 @@ memory (malloc + memeset 0)
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_mem`](../ml.lm2#L6569):**
 
 ```lm2
-ml\nnom\nnom_mem(size := input_size)
+ml\nnom\nnom_mem(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6145,7 +6077,7 @@ size_t nnom_mem_stat ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_mem_stat`](../ml.lm2#L5993):**
 
 ```lm2
 ml\nnom\nnom_mem_stat()
@@ -6161,11 +6093,11 @@ ml\nnom\nnom_mem_stat()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
-| `label` | `uint32_t *` | Параметр исходного C-объявления. |
-| `prob` | `float *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
+| `label` | `@c.uint32_t` | — |
+| `prob` | `@float` | — |
 
 ```c
 nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob )
@@ -6179,10 +6111,10 @@ nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob 
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_predict`](../ml.lm2#L5499):**
 
 ```lm2
-ml\nnom\nnom_predict(m := input_m; label := input_label; prob := input_prob)
+ml\nnom\nnom_predict(input_m input_label input_prob)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6195,10 +6127,10 @@ ml\nnom\nnom_predict(m := input_m; label := input_label; prob := input_prob)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `buf` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void nnom_set_static_buf ( void * buf , size_t size )
@@ -6208,10 +6140,10 @@ void nnom_set_static_buf ( void * buf , size_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nnom_set_static_buf`](../ml.lm2#L5423):**
 
 ```lm2
-ml\nnom\nnom_set_static_buf(buf := input_buf; size := input_size)
+ml\nnom\nnom_set_static_buf(input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6224,9 +6156,9 @@ ml\nnom\nnom_set_static_buf(buf := input_buf; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t output_build ( nnom_layer_t * layer )
@@ -6236,7 +6168,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `output_build`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L31) · [nnom_output.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L32)
 
@@ -6246,9 +6178,9 @@ method
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t output_run ( nnom_layer_t * layer )
@@ -6256,10 +6188,10 @@ nnom_status_t output_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`output_run`](../ml.lm2#L6237):**
 
 ```lm2
-ml\nnom\output_run(layer := input_layer)
+ml\nnom\output_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6274,9 +6206,9 @@ ml\nnom\output_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_io_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_io_config_t_5ed8f4d331` | — |
 
 ```c
 nnom_layer_t * output_s ( const nnom_io_config_t * config )
@@ -6286,10 +6218,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`output_s`](../ml.lm2#L3889):**
 
 ```lm2
-ml\nnom\output_s(config := input_config)
+ml\nnom\output_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6302,12 +6234,12 @@ ml\nnom\output_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
-| `buf_prediction` | `int8_t *` | Параметр исходного C-объявления. |
-| `label_num` | `size_t` | Параметр исходного C-объявления. |
-| `top_k_size` | `size_t` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
+| `buf_prediction` | `@c.int8_t` | — |
+| `label_num` | `size_t` | — |
+| `top_k_size` | `size_t` | — |
 
 ```c
 nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction , size_t label_num , size_t top_k_size )
@@ -6317,10 +6249,10 @@ nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction 
 
 **Native result:** `nnom_predict_t *`.
 
-**Форма вызова:**
+**Форма вызова [`prediction_create`](../ml.lm2#L5469):**
 
 ```lm2
-ml\nnom\prediction_create(m := input_m; buf_prediction := input_buf_prediction; label_num := input_label_num; top_k_size := input_top_k_size)
+ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6333,9 +6265,9 @@ ml\nnom\prediction_create(m := input_m; buf_prediction := input_buf_prediction; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Параметр исходного C-объявления. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_delete ( nnom_predict_t * pre )
@@ -6345,10 +6277,10 @@ void prediction_delete ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`prediction_delete`](../ml.lm2#L6376):**
 
 ```lm2
-ml\nnom\prediction_delete(pre := input_pre)
+ml\nnom\prediction_delete(input_pre)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6361,9 +6293,9 @@ ml\nnom\prediction_delete(pre := input_pre)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Параметр исходного C-объявления. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_end ( nnom_predict_t * pre )
@@ -6373,10 +6305,10 @@ void prediction_end ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`prediction_end`](../ml.lm2#L6382):**
 
 ```lm2
-ml\nnom\prediction_end(pre := input_pre)
+ml\nnom\prediction_end(input_pre)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6389,9 +6321,9 @@ ml\nnom\prediction_end(pre := input_pre)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Параметр исходного C-объявления. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_matrix ( nnom_predict_t * pre )
@@ -6401,10 +6333,10 @@ void prediction_matrix ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`prediction_matrix`](../ml.lm2#L6388):**
 
 ```lm2
-ml\nnom\prediction_matrix(pre := input_pre)
+ml\nnom\prediction_matrix(input_pre)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6417,12 +6349,12 @@ ml\nnom\prediction_matrix(pre := input_pre)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Параметр исходного C-объявления. |
-| `true_label` | `uint32_t` | Параметр исходного C-объявления. |
-| `predict_label` | `uint32_t *` | Параметр исходного C-объявления. |
-| `prob` | `float *` | Параметр исходного C-объявления. |
+| `pre` | `@c.nnom_predict_t` | — |
+| `true_label` | `c.uint32_t` | — |
+| `predict_label` | `@c.uint32_t` | — |
+| `prob` | `@float` | — |
 
 ```c
 nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint32_t * predict_label , float * prob )
@@ -6432,10 +6364,10 @@ nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`prediction_run`](../ml.lm2#L5517):**
 
 ```lm2
-ml\nnom\prediction_run(pre := input_pre; true_label := input_true_label; predict_label := input_predict_label; prob := input_prob)
+ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6448,9 +6380,9 @@ ml\nnom\prediction_run(pre := input_pre; true_label := input_true_label; predict
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Параметр исходного C-объявления. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_summary ( nnom_predict_t * pre )
@@ -6460,10 +6392,10 @@ void prediction_summary ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`prediction_summary`](../ml.lm2#L6394):**
 
 ```lm2
-ml\nnom\prediction_summary(pre := input_pre)
+ml\nnom\prediction_summary(input_pre)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6476,9 +6408,9 @@ ml\nnom\prediction_summary(pre := input_pre)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pre` | `nnom_predict_t *` | Параметр исходного C-объявления. |
+| `pre` | `@c.nnom_predict_t` | — |
 
 ```c
 void prediction_top_k ( nnom_predict_t * pre )
@@ -6490,10 +6422,10 @@ void prediction_top_k ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`prediction_top_k`](../ml.lm2#L6400):**
 
 ```lm2
-ml\nnom\prediction_top_k(pre := input_pre)
+ml\nnom\prediction_top_k(input_pre)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6506,9 +6438,9 @@ ml\nnom\prediction_top_k(pre := input_pre)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t reshape_build ( nnom_layer_t * layer )
@@ -6516,10 +6448,10 @@ nnom_status_t reshape_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`reshape_build`](../ml.lm2#L6242):**
 
 ```lm2
-ml\nnom\reshape_build(layer := input_layer)
+ml\nnom\reshape_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6534,9 +6466,9 @@ ml\nnom\reshape_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t reshape_free ( nnom_layer_t * layer )
@@ -6544,7 +6476,7 @@ nnom_status_t reshape_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+**Форма вызова `reshape_free`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
 Источник: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L47)
 
@@ -6556,9 +6488,9 @@ nnom_status_t reshape_free ( nnom_layer_t * layer )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t reshape_run ( nnom_layer_t * layer )
@@ -6568,10 +6500,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`reshape_run`](../ml.lm2#L6248):**
 
 ```lm2
-ml\nnom\reshape_run(layer := input_layer)
+ml\nnom\reshape_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6584,9 +6516,9 @@ ml\nnom\reshape_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_reshape_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_reshape_config_t_cf8b4ce91e` | — |
 
 ```c
 nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
@@ -6596,10 +6528,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`reshape_s`](../ml.lm2#L3966):**
 
 ```lm2
-ml\nnom\reshape_s(config := input_config)
+ml\nnom\reshape_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6612,9 +6544,9 @@ ml\nnom\reshape_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t rnn_build ( nnom_layer_t * layer )
@@ -6622,10 +6554,10 @@ nnom_status_t rnn_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`rnn_build`](../ml.lm2#L6253):**
 
 ```lm2
-ml\nnom\rnn_build(layer := input_layer)
+ml\nnom\rnn_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6640,9 +6572,9 @@ ml\nnom\rnn_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t rnn_free ( nnom_layer_t * layer )
@@ -6650,10 +6582,10 @@ nnom_status_t rnn_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`rnn_free`](../ml.lm2#L6258):**
 
 ```lm2
-ml\nnom\rnn_free(layer := input_layer)
+ml\nnom\rnn_free(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6668,9 +6600,9 @@ ml\nnom\rnn_free(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t rnn_run ( nnom_layer_t * layer )
@@ -6678,10 +6610,10 @@ nnom_status_t rnn_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`rnn_run`](../ml.lm2#L6263):**
 
 ```lm2
-ml\nnom\rnn_run(layer := input_layer)
+ml\nnom\rnn_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6696,10 +6628,10 @@ ml\nnom\rnn_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
-| `config` | `const nnom_rnn_config_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_rnn_config_t_b5ab49fc6c` | — |
 
 ```c
 nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config )
@@ -6711,10 +6643,10 @@ RNN
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`rnn_s`](../ml.lm2#L5530):**
 
 ```lm2
-ml\nnom\rnn_s(cell := input_cell; config := input_config)
+ml\nnom\rnn_s(input_cell input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6727,9 +6659,9 @@ ml\nnom\rnn_s(cell := input_cell; config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `nnom_model_t *` | Параметр исходного C-объявления. |
+| `m` | `@c.nnom_model_t` | — |
 
 ```c
 nnom_status_t sequencial_compile ( nnom_model_t * m )
@@ -6741,10 +6673,10 @@ nnom_status_t sequencial_compile ( nnom_model_t * m )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`sequencial_compile`](../ml.lm2#L6341):**
 
 ```lm2
-ml\nnom\sequencial_compile(m := input_m)
+ml\nnom\sequencial_compile(input_m)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6757,11 +6689,11 @@ ml\nnom\sequencial_compile(m := input_m)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `size_t` | Параметр исходного C-объявления. |
-| `w` | `size_t` | Параметр исходного C-объявления. |
-| `c` | `size_t` | Параметр исходного C-объявления. |
+| `h` | `size_t` | — |
+| `w` | `size_t` | — |
+| `c` | `size_t` | — |
 
 ```c
 nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
@@ -6771,10 +6703,10 @@ nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Форма вызова:**
+**Форма вызова [`shape`](../ml.lm2#L6554):**
 
 ```lm2
-ml\nnom\shape(h := input_h; w := input_w; c := input_c)
+ml\nnom\shape(input_h input_w input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6787,9 +6719,9 @@ ml\nnom\shape(h := input_h; w := input_w; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `nnom_3d_shape_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.nnom_3d_shape_t` | — |
 
 ```c
 size_t shape_size ( nnom_3d_shape_t * s )
@@ -6799,10 +6731,10 @@ nnom_qformat_t qformat(int8_t m, int8_t n);
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`shape_size`](../ml.lm2#L6013):**
 
 ```lm2
-ml\nnom\shape_size(s := input_s)
+ml\nnom\shape_size(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6815,9 +6747,9 @@ ml\nnom\shape_size(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
@@ -6827,10 +6759,10 @@ buffer состояния и форма вычислительного buffer я
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`simple_cell_build`](../ml.lm2#L6444):**
 
 ```lm2
-ml\nnom\simple_cell_build(cell := input_cell)
+ml\nnom\simple_cell_build(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6843,9 +6775,9 @@ ml\nnom\simple_cell_build(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
@@ -6853,10 +6785,10 @@ nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`simple_cell_free`](../ml.lm2#L6449):**
 
 ```lm2
-ml\nnom\simple_cell_free(cell := input_cell)
+ml\nnom\simple_cell_free(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6871,9 +6803,9 @@ ml\nnom\simple_cell_free(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `nnom_rnn_cell_t *` | Параметр исходного C-объявления. |
+| `cell` | `@c.nnom_rnn_cell_t` | — |
 
 ```c
 nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )
@@ -6889,10 +6821,10 @@ new_state = [вывод], если гнездо.is_sequence(составляет
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`simple_cell_run`](../ml.lm2#L6455):**
 
 ```lm2
-ml\nnom\simple_cell_run(cell := input_cell)
+ml\nnom\simple_cell_run(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6905,9 +6837,9 @@ ml\nnom\simple_cell_run(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_simple_cell_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_simple_cell_config_t_6d0b5389e7` | — |
 
 ```c
 nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )
@@ -6921,10 +6853,10 @@ SimpleCell
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Форма вызова:**
+**Форма вызова [`simple_cell_s`](../ml.lm2#L3977):**
 
 ```lm2
-ml\nnom\simple_cell_s(config := input_config)
+ml\nnom\simple_cell_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6937,9 +6869,9 @@ ml\nnom\simple_cell_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t softmax_build ( nnom_layer_t * layer )
@@ -6947,10 +6879,10 @@ nnom_status_t softmax_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`softmax_build`](../ml.lm2#L6268):**
 
 ```lm2
-ml\nnom\softmax_build(layer := input_layer)
+ml\nnom\softmax_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6965,9 +6897,9 @@ ml\nnom\softmax_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t softmax_run ( nnom_layer_t * layer )
@@ -6977,10 +6909,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`softmax_run`](../ml.lm2#L6274):**
 
 ```lm2
-ml\nnom\softmax_run(layer := input_layer)
+ml\nnom\softmax_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6993,9 +6925,9 @@ ml\nnom\softmax_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_softmax_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_softmax_config_t_c1ed23005b` | — |
 
 ```c
 nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
@@ -7005,10 +6937,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`softmax_s`](../ml.lm2#L3988):**
 
 ```lm2
-ml\nnom\softmax_s(config := input_config)
+ml\nnom\softmax_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7021,10 +6953,10 @@ ml\nnom\softmax_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `size_t` | Параметр исходного C-объявления. |
-| `w` | `size_t` | Параметр исходного C-объявления. |
+| `h` | `size_t` | — |
+| `w` | `size_t` | — |
 
 ```c
 nnom_3d_shape_t stride ( size_t h , size_t w )
@@ -7032,10 +6964,10 @@ nnom_3d_shape_t stride ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Форма вызова:**
+**Форма вызова [`stride`](../ml.lm2#L6540):**
 
 ```lm2
-ml\nnom\stride(h := input_h; w := input_w)
+ml\nnom\stride(input_h input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7050,9 +6982,9 @@ ml\nnom\stride(h := input_h; w := input_w)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t sub_run ( nnom_layer_t * layer )
@@ -7060,10 +6992,10 @@ nnom_status_t sub_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`sub_run`](../ml.lm2#L6279):**
 
 ```lm2
-ml\nnom\sub_run(layer := input_layer)
+ml\nnom\sub_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7078,9 +7010,9 @@ ml\nnom\sub_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_matrix_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
 
 ```c
 nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
@@ -7088,10 +7020,10 @@ nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`sub_s`](../ml.lm2#L3932):**
 
 ```lm2
-ml\nnom\sub_s(config := input_config)
+ml\nnom\sub_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7106,9 +7038,9 @@ ml\nnom\sub_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t sumpool_build ( nnom_layer_t * layer )
@@ -7118,10 +7050,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`sumpool_build`](../ml.lm2#L6285):**
 
 ```lm2
-ml\nnom\sumpool_build(layer := input_layer)
+ml\nnom\sumpool_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7134,9 +7066,9 @@ ml\nnom\sumpool_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t sumpool_run ( nnom_layer_t * layer )
@@ -7146,10 +7078,10 @@ nnom_status_t sumpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`sumpool_run`](../ml.lm2#L6291):**
 
 ```lm2
-ml\nnom\sumpool_run(layer := input_layer)
+ml\nnom\sumpool_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7162,9 +7094,9 @@ ml\nnom\sumpool_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_pool_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
 
 ```c
 nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
@@ -7174,10 +7106,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`sumpool_s`](../ml.lm2#L3955):**
 
 ```lm2
-ml\nnom\sumpool_s(config := input_config)
+ml\nnom\sumpool_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7190,10 +7122,10 @@ ml\nnom\sumpool_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `des` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
-| `src` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
+| `des` | `@c.nnom_tensor_t` | — |
+| `src` | `@c.nnom_tensor_t` | — |
 
 ```c
 void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7205,10 +7137,10 @@ void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tensor_chw2hwc_q7`](../ml.lm2#L6481):**
 
 ```lm2
-ml\nnom\tensor_chw2hwc_q7(des := input_des; src := input_src)
+ml\nnom\tensor_chw2hwc_q7(input_des input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7221,10 +7153,10 @@ ml\nnom\tensor_chw2hwc_q7(des := input_des; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `des` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
-| `src` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
+| `des` | `@c.nnom_tensor_t` | — |
+| `src` | `@c.nnom_tensor_t` | — |
 
 ```c
 nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7234,10 +7166,10 @@ nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 **Native result:** `nnom_tensor_t *`.
 
-**Форма вызова:**
+**Форма вызова [`tensor_cpy_attr`](../ml.lm2#L6470):**
 
 ```lm2
-ml\nnom\tensor_cpy_attr(des := input_des; src := input_src)
+ml\nnom\tensor_cpy_attr(input_des input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7250,9 +7182,9 @@ ml\nnom\tensor_cpy_attr(des := input_des; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
+| `t` | `@c.nnom_tensor_t` | — |
 
 ```c
 size_t tensor_get_num_channel ( nnom_tensor_t * t )
@@ -7260,10 +7192,10 @@ size_t tensor_get_num_channel ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tensor_get_num_channel`](../ml.lm2#L6497):**
 
 ```lm2
-ml\nnom\tensor_get_num_channel(t := input_t)
+ml\nnom\tensor_get_num_channel(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7278,10 +7210,10 @@ ml\nnom\tensor_get_num_channel(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `des` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
-| `src` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
+| `des` | `@c.nnom_tensor_t` | — |
+| `src` | `@c.nnom_tensor_t` | — |
 
 ```c
 void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7293,10 +7225,10 @@ void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`tensor_hwc2chw_q7`](../ml.lm2#L6488):**
 
 ```lm2
-ml\nnom\tensor_hwc2chw_q7(des := input_des; src := input_src)
+ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7309,14 +7241,14 @@ ml\nnom\tensor_hwc2chw_q7(des := input_des; src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
-| `dec_bit` | `nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `offset` | `nnom_qformat_param_t *` | Параметр исходного C-объявления. |
-| `dim` | `nnom_shape_data_t *` | Параметр исходного C-объявления. |
-| `num_dim` | `uint32_t` | Параметр исходного C-объявления. |
-| `bitwidth` | `uint8_t` | Параметр исходного C-объявления. |
+| `t` | `@c.nnom_tensor_t` | — |
+| `dec_bit` | `@c.nnom_qformat_param_t` | — |
+| `offset` | `@c.nnom_qformat_param_t` | — |
+| `dim` | `@c.nnom_shape_data_t` | — |
+| `num_dim` | `c.uint32_t` | — |
+| `bitwidth` | `c.uint8_t` | — |
 
 ```c
 nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec_bit , nnom_qformat_param_t * offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
@@ -7326,10 +7258,10 @@ nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec
 
 **Native result:** `nnom_tensor_t *`.
 
-**Форма вызова:**
+**Форма вызова [`tensor_set_attr`](../ml.lm2#L5572):**
 
 ```lm2
-ml\nnom\tensor_set_attr(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
+ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7342,14 +7274,14 @@ ml\nnom\tensor_set_attr(t := input_t; dec_bit := input_dec_bit; offset := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
-| `dec_bit` | `nnom_qformat_param_t` | Параметр исходного C-объявления. |
-| `offset` | `nnom_qformat_param_t` | Параметр исходного C-объявления. |
-| `dim` | `nnom_shape_data_t *` | Параметр исходного C-объявления. |
-| `num_dim` | `uint32_t` | Параметр исходного C-объявления. |
-| `bitwidth` | `uint8_t` | Параметр исходного C-объявления. |
+| `t` | `@c.nnom_tensor_t` | — |
+| `dec_bit` | `c.nnom_qformat_param_t` | — |
+| `offset` | `c.nnom_qformat_param_t` | — |
+| `dim` | `@c.nnom_shape_data_t` | — |
+| `num_dim` | `c.uint32_t` | — |
+| `bitwidth` | `c.uint8_t` | — |
 
 ```c
 nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec_bit , nnom_qformat_param_t offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
@@ -7359,10 +7291,10 @@ nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec
 
 **Native result:** `nnom_tensor_t *`.
 
-**Форма вызова:**
+**Форма вызова [`tensor_set_attr_v`](../ml.lm2#L5551):**
 
 ```lm2
-ml\nnom\tensor_set_attr_v(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
+ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7375,9 +7307,9 @@ ml\nnom\tensor_set_attr_v(t := input_t; dec_bit := input_dec_bit; offset := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
+| `t` | `@c.nnom_tensor_t` | — |
 
 ```c
 size_t tensor_size ( nnom_tensor_t * t )
@@ -7387,10 +7319,10 @@ size_t tensor_size ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tensor_size`](../ml.lm2#L6503):**
 
 ```lm2
-ml\nnom\tensor_size(t := input_t)
+ml\nnom\tensor_size(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7403,9 +7335,9 @@ ml\nnom\tensor_size(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `nnom_tensor_t *` | Параметр исходного C-объявления. |
+| `t` | `@c.nnom_tensor_t` | — |
 
 ```c
 size_t tensor_size_byte ( nnom_tensor_t * t )
@@ -7413,10 +7345,10 @@ size_t tensor_size_byte ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`tensor_size_byte`](../ml.lm2#L6508):**
 
 ```lm2
-ml\nnom\tensor_size_byte(t := input_t)
+ml\nnom\tensor_size_byte(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7431,9 +7363,9 @@ ml\nnom\tensor_size_byte(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t upsample_build ( nnom_layer_t * layer )
@@ -7443,10 +7375,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`upsample_build`](../ml.lm2#L6297):**
 
 ```lm2
-ml\nnom\upsample_build(layer := input_layer)
+ml\nnom\upsample_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7459,9 +7391,9 @@ ml\nnom\upsample_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t upsample_run ( nnom_layer_t * layer )
@@ -7471,10 +7403,10 @@ nnom_status_t upsample_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`upsample_run`](../ml.lm2#L6303):**
 
 ```lm2
-ml\nnom\upsample_run(layer := input_layer)
+ml\nnom\upsample_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7487,9 +7419,9 @@ ml\nnom\upsample_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_upsample_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_upsample_config_t_999c13603f` | — |
 
 ```c
 nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
@@ -7499,10 +7431,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`upsample_s`](../ml.lm2#L3999):**
 
 ```lm2
-ml\nnom\upsample_s(config := input_config)
+ml\nnom\upsample_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7515,9 +7447,9 @@ ml\nnom\upsample_s(config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t zero_padding_build ( nnom_layer_t * layer )
@@ -7527,10 +7459,10 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`zero_padding_build`](../ml.lm2#L6309):**
 
 ```lm2
-ml\nnom\zero_padding_build(layer := input_layer)
+ml\nnom\zero_padding_build(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7543,9 +7475,9 @@ ml\nnom\zero_padding_build(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `layer` | `nnom_layer_t *` | Параметр исходного C-объявления. |
+| `layer` | `@c.nnom_layer_t` | — |
 
 ```c
 nnom_status_t zero_padding_run ( nnom_layer_t * layer )
@@ -7553,10 +7485,10 @@ nnom_status_t zero_padding_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Форма вызова:**
+**Форма вызова [`zero_padding_run`](../ml.lm2#L6314):**
 
 ```lm2
-ml\nnom\zero_padding_run(layer := input_layer)
+ml\nnom\zero_padding_run(input_layer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7571,9 +7503,9 @@ ml\nnom\zero_padding_run(layer := input_layer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const nnom_zero_padding_config_t *` | Параметр исходного C-объявления. |
+| `config` | `c.lmx_nnom_nnom_readonly_nnom_zero_padding_config_t_ec861fbe62` | — |
 
 ```c
 nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
@@ -7583,10 +7515,10 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Форма вызова:**
+**Форма вызова [`zeropadding_s`](../ml.lm2#L4010):**
 
 ```lm2
-ml\nnom\zeropadding_s(config := input_config)
+ml\nnom\zeropadding_s(input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

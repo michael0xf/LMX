@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_857e86208a906625"></a>
 ## `re_compile`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `const char *` | Параметр исходного C-объявления. |
+| `pattern` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
 
 ```c
 re_t re_compile ( const char * pattern )
@@ -21,10 +23,10 @@ re_t re_compile ( const char * pattern )
 
 **Native result:** `re_t`.
 
-**Форма вызова:**
+**Форма вызова [`re_compile`](../text.lm2#L8313):**
 
 ```lm2
-text\tiny_regex_c\re_compile(pattern := input_pattern)
+text\tiny_regex_c\re_compile(input_pattern)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,11 +39,11 @@ text\tiny_regex_c\re_compile(pattern := input_pattern)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `const char *` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `matchlength` | `int *` | Параметр исходного C-объявления. |
+| `pattern` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `text` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `matchlength` | `@int` | — |
 
 ```c
 int re_match ( const char * pattern , const char * text , int * matchlength )
@@ -53,10 +55,10 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`re_match`](../text.lm2#L8328):**
 
 ```lm2
-text\tiny_regex_c\re_match(pattern := input_pattern; text := input_text; matchlength := input_matchlength)
+text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,11 +71,11 @@ text\tiny_regex_c\re_match(pattern := input_pattern; text := input_text; matchle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `re_t` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `matchlength` | `int *` | Параметр исходного C-объявления. |
+| `pattern` | `c.re_t` | — |
+| `text` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `matchlength` | `@int` | — |
 
 ```c
 int re_matchp ( re_t pattern , const char * text , int * matchlength )
@@ -83,10 +85,10 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`re_matchp`](../text.lm2#L8343):**
 
 ```lm2
-text\tiny_regex_c\re_matchp(pattern := input_pattern; text := input_text; matchlength := input_matchlength)
+text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

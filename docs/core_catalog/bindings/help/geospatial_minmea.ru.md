@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_ffe28c23608dfadc"></a>
 ## `minmea_check`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
-| `strict` | `bool` | Параметр исходного C-объявления. |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `strict` | `c.bool` | — |
 
 ```c
 bool minmea_check ( const char * sentence , bool strict )
@@ -22,10 +24,10 @@ bool minmea_check ( const char * sentence , bool strict )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_check`](../geo.lm2#L3374):**
 
 ```lm2
-geo\minmea\minmea_check(sentence := input_sentence; strict := input_strict)
+geo\minmea\minmea_check(input_sentence input_strict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,9 +40,9 @@ geo\minmea\minmea_check(sentence := input_sentence; strict := input_strict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 uint8_t minmea_checksum ( const char * sentence )
@@ -50,10 +52,10 @@ uint8_t minmea_checksum ( const char * sentence )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_checksum`](../geo.lm2#L3320):**
 
 ```lm2
-geo\minmea\minmea_checksum(sentence := input_sentence)
+geo\minmea\minmea_checksum(input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,11 +68,11 @@ geo\minmea\minmea_checksum(sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `struct tm *` | Параметр исходного C-объявления. |
-| `date` | `const struct minmea_date *` | Параметр исходного C-объявления. |
-| `time_` | `const struct minmea_time *` | Параметр исходного C-объявления. |
+| `tm` | `c.lmx_geospatial_minmea_struct_tm_06b916d467` | — |
+| `date` | `c.lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a` | — |
+| `time_` | `c.lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51` | — |
 
 ```c
 int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , const struct minmea_time * time_ )
@@ -80,10 +82,10 @@ int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , cons
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_getdatetime`](../geo.lm2#L3538):**
 
 ```lm2
-geo\minmea\minmea_getdatetime(tm := input_tm; date := input_date; time_ := input_time_)
+geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,11 +98,11 @@ geo\minmea\minmea_getdatetime(tm := input_tm; date := input_date; time_ := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `struct timespec *` | Параметр исходного C-объявления. |
-| `date` | `const struct minmea_date *` | Параметр исходного C-объявления. |
-| `time_` | `const struct minmea_time *` | Параметр исходного C-объявления. |
+| `ts` | `c.lmx_geospatial_minmea_struct_timespec_6a8023a82f` | — |
+| `date` | `c.lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a` | — |
+| `time_` | `c.lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51` | — |
 
 ```c
 int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , const struct minmea_time * time_ )
@@ -110,10 +112,10 @@ int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_gettime`](../geo.lm2#L3523):**
 
 ```lm2
-geo\minmea\minmea_gettime(ts := input_ts; date := input_date; time_ := input_time_)
+geo\minmea\minmea_gettime(input_ts input_date input_time_)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,9 +128,9 @@ geo\minmea\minmea_gettime(ts := input_ts; date := input_date; time_ := input_tim
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `char` | Параметр исходного C-объявления. |
+| `c` | `char` | — |
 
 ```c
 static inline bool minmea_isfield ( char c )
@@ -138,10 +140,10 @@ static inline bool minmea_isfield ( char c )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_isfield`](../geo.lm2#L3348):**
 
 ```lm2
-geo\minmea\minmea_isfield(c := input_c)
+geo\minmea\minmea_isfield(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +156,10 @@ geo\minmea\minmea_isfield(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gbs *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gbs_99b7fbffa3` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * sentence )
@@ -167,10 +169,10 @@ bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_gbs`](../geo.lm2#L3412):**
 
 ```lm2
-geo\minmea\minmea_parse_gbs(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,10 +185,10 @@ geo\minmea\minmea_parse_gbs(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gga *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gga_8ac59b2cc2` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gga ( struct minmea_sentence_gga * frame , const char * sentence )
@@ -214,10 +216,10 @@ case MINMEA_SENTENCE_GGA: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_gga`](../geo.lm2#L3424):**
 
 ```lm2
-geo\minmea\minmea_parse_gga(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gga(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -232,10 +234,10 @@ geo\minmea\minmea_parse_gga(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gll *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gll_a860835fe9` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * sentence )
@@ -243,10 +245,10 @@ bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_gll`](../geo.lm2#L3436):**
 
 ```lm2
-geo\minmea\minmea_parse_gll(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gll(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -261,10 +263,10 @@ geo\minmea\minmea_parse_gll(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gsa *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gsa_759649d0e5` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * sentence )
@@ -272,10 +274,10 @@ bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_gsa`](../geo.lm2#L3448):**
 
 ```lm2
-geo\minmea\minmea_parse_gsa(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -290,10 +292,10 @@ geo\minmea\minmea_parse_gsa(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gst *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gst_ddd5a3d9cb` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gst ( struct minmea_sentence_gst * frame , const char * sentence )
@@ -321,10 +323,10 @@ case MINMEA_SENTENCE_GST: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_gst`](../geo.lm2#L3460):**
 
 ```lm2
-geo\minmea\minmea_parse_gst(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gst(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,10 +341,10 @@ geo\minmea\minmea_parse_gst(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_gsv *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gsv_8af88500c1` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_gsv ( struct minmea_sentence_gsv * frame , const char * sentence )
@@ -370,10 +372,10 @@ case MINMEA_SENTENCE_GSV: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_gsv`](../geo.lm2#L3472):**
 
 ```lm2
-geo\minmea\minmea_parse_gsv(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -388,10 +390,10 @@ geo\minmea\minmea_parse_gsv(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_rmc *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_rmc_eed9b0332d` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_rmc ( struct minmea_sentence_rmc * frame , const char * sentence )
@@ -419,10 +421,10 @@ while (fgets(line, sizeof(line), stdin) != NULL) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_rmc`](../geo.lm2#L3484):**
 
 ```lm2
-geo\minmea\minmea_parse_rmc(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -437,10 +439,10 @@ geo\minmea\minmea_parse_rmc(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_vtg *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_vtg_d4442b4112` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_vtg ( struct minmea_sentence_vtg * frame , const char * sentence )
@@ -468,10 +470,10 @@ case MINMEA_SENTENCE_VTG: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_vtg`](../geo.lm2#L3496):**
 
 ```lm2
-geo\minmea\minmea_parse_vtg(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,10 +488,10 @@ geo\minmea\minmea_parse_vtg(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `struct minmea_sentence_zda *` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_zda_63b8adac35` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_parse_zda ( struct minmea_sentence_zda * frame , const char * sentence )
@@ -517,10 +519,10 @@ case MINMEA_SENTENCE_ZDA: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_parse_zda`](../geo.lm2#L3508):**
 
 ```lm2
-geo\minmea\minmea_parse_zda(frame := input_frame; sentence := input_sentence)
+geo\minmea\minmea_parse_zda(input_frame input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -535,10 +537,10 @@ geo\minmea\minmea_parse_zda(frame := input_frame; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `const struct minmea_float *` | Параметр исходного C-объявления. |
-| `new_scale` | `int_least32_t` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
+| `new_scale` | `c.int_least32_t` | — |
 
 ```c
 static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int_least32_t new_scale )
@@ -568,10 +570,10 @@ static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_rescale`](../geo.lm2#L3399):**
 
 ```lm2
-geo\minmea\minmea_rescale(f := input_f; new_scale := input_new_scale)
+geo\minmea\minmea_rescale(input_f input_new_scale)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -584,13 +586,13 @@ geo\minmea\minmea_rescale(f := input_f; new_scale := input_new_scale)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `format` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 bool minmea_scan ( const char * sentence , const char * format , ... )
@@ -600,7 +602,7 @@ Scanf-подобный процессор для предложений NMEA. П
 
 **Native result:** `bool`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `minmea_scan`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L224) · [minmea.h:238](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
 
@@ -610,9 +612,9 @@ Scanf-подобный процессор для предложений NMEA. П
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `enum minmea_sentence_id` | Параметр исходного C-объявления. |
+| `id` | `c.lmx_geospatial_minmea_enum_minmea_sentence_id_99b2c29ee9` | — |
 
 ```c
 const char * minmea_sentence ( enum minmea_sentence_id id )
@@ -622,10 +624,10 @@ const char * minmea_sentence ( enum minmea_sentence_id id )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_sentence`](../geo.lm2#L3309):**
 
 ```lm2
-geo\minmea\minmea_sentence(id := input_id)
+geo\minmea\minmea_sentence(input_id)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,10 +640,10 @@ geo\minmea\minmea_sentence(id := input_id)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
-| `strict` | `bool` | Параметр исходного C-объявления. |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `strict` | `c.bool` | — |
 
 ```c
 enum minmea_sentence_id minmea_sentence_id ( const char * sentence , bool strict )
@@ -671,10 +673,10 @@ int main(void)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_sentence_id`](../geo.lm2#L3386):**
 
 ```lm2
-geo\minmea\minmea_sentence_id(sentence := input_sentence; strict := input_strict)
+geo\minmea\minmea_sentence_id(input_sentence input_strict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,10 +689,10 @@ geo\minmea\minmea_sentence_id(sentence := input_sentence; strict := input_strict
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `talker` | `char [ 3 ]` | Параметр исходного C-объявления. |
-| `sentence` | `const char *` | Параметр исходного C-объявления. |
+| `talker` | `c.lmx_geospatial_minmea_char_3_df6311d1a7` | — |
+| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
 
 ```c
 bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
@@ -700,10 +702,10 @@ bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`minmea_talker_id`](../geo.lm2#L3361):**
 
 ```lm2
-geo\minmea\minmea_talker_id(talker := input_talker; sentence := input_sentence)
+geo\minmea\minmea_talker_id(input_talker input_sentence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -716,9 +718,9 @@ geo\minmea\minmea_talker_id(talker := input_talker; sentence := input_sentence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `const struct minmea_float *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
 
 ```c
 static inline float minmea_tocoord ( const struct minmea_float * f )
@@ -748,10 +750,10 @@ static inline float minmea_tocoord ( const struct minmea_float * f )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_tocoord`](../geo.lm2#L3331):**
 
 ```lm2
-geo\minmea\minmea_tocoord(f := input_f)
+geo\minmea\minmea_tocoord(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,9 +766,9 @@ geo\minmea\minmea_tocoord(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `const struct minmea_float *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
 
 ```c
 static inline float minmea_tofloat ( const struct minmea_float * f )
@@ -796,10 +798,10 @@ case MINMEA_SENTENCE_GGA: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова:**
+**Форма вызова [`minmea_tofloat`](../geo.lm2#L3337):**
 
 ```lm2
-geo\minmea\minmea_tofloat(f := input_f)
+geo\minmea\minmea_tofloat(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

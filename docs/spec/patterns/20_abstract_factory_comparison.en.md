@@ -58,11 +58,11 @@ Light:
     int: theme 1
     return: @
     button:
-        return: derive(@Button; (int: value theme))
+        return: derive(@Button, (int: value theme))
     frame:
-        return: derive(@Frame; (int: value theme * 10))
+        return: derive(@Frame, (int: value theme * 10))
 
-Dark: merge(@Light; (int: theme 2))
+Dark: merge(@Light, (int: theme 2))
 
 Client:
     @: factory
@@ -80,7 +80,7 @@ Client\render(factory := @Light) obtains button 1 and frame 10, then Frame.rende
 
 ### Direct receiver in the current core
 
-`derive(base; overlay)` performs the same general composition as the previous grouped merge. All Button/Frame fields, both families, the retained button reference, and both render methods remain in the program. This is LMX's architectural expression of the operation; the receiver contains no additional application logic. Constructors and ordinary fields in the comparison languages perform comparable object creation/initialization. No core import is required.
+`derive(base overlay)` performs the same general composition as the previous grouped merge. All Button/Frame fields, both families, the retained button reference, and both render methods remain in the program. This is LMX's architectural expression of the operation; the receiver contains no additional application logic. Constructors and ordinary fields in the comparison languages perform comparable object creation/initialization. No core import is required.
 
 [The full RxDerive definition](LMX_Fn_Receivers/src/structures.lmx) contains an ordinary merge and is shown here to make the boundary verifiable. Its text is excluded from the client size, as is the code of other languages' runtime/constructor mechanisms.
 
@@ -91,11 +91,11 @@ RxDerive:
     @: extension
     return: @
     derive:
-        return: (merge(base; extension))
+        return: (merge(base extension))
 ```
 ### A small variation without repeating the listing
 
-The two shared `derive(model; overlay)` calls can be written as `(merge(model; overlay))`. This is the same composition, so a full duplicate listing is omitted.
+The two shared `derive(model overlay)` calls can be written as `(merge(model overlay))`. This is the same composition, so a full duplicate listing is omitted.
 
 
 ## 2. Python

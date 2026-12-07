@@ -36,10 +36,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -52,10 +52,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный дециматор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28215):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create(_M := input__M; _b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirdecim_cccf_create(input__M input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,10 +68,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object дециматора с прототипом Баттерворта по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29797):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create_default(_M := input__M; _order := input__order)
+  audio\dsp\liquid_dsp\iirdecim_cccf_create_default(input__M input__order)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -84,10 +84,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте дециматор IIR из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27187):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create_prototype(_M := input__M; _ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirdecim_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -100,10 +100,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object дециматора и освободить внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -116,10 +116,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить дециматор на входных выборках _M
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17057):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirdecim_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -132,10 +132,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirdecim_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -148,10 +148,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17042):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirdecim_cccf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -164,10 +164,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать внутренние данные object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,10 +180,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -196,10 +196,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7292):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,10 +212,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный дециматор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28471):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create(_M := input__M; _b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirdecim_crcf_create(input__M input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,10 +228,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object дециматора с прототипом Баттерворта по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create_default(_M := input__M; _order := input__order)
+  audio\dsp\liquid_dsp\iirdecim_crcf_create_default(input__M input__order)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +244,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте дециматор IIR из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27213):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create_prototype(_M := input__M; _ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirdecim_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -260,10 +260,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object дециматора и освободить внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить дециматор на входных выборках _M
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17102):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirdecim_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -292,10 +292,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17119):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirdecim_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -308,10 +308,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17087):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirdecim_crcf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +324,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать внутренние данные object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -340,10 +340,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7314):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,10 +356,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -372,10 +372,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный дециматор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28492):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create(_M := input__M; _b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_create(input__M input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -388,10 +388,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object дециматора с прототипом Баттерворта по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create_default(_M := input__M; _order := input__order)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_create_default(input__M input__order)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +404,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте дециматор IIR из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create_prototype(_M := input__M; _ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,10 +420,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object дециматора и освободить внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7335):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить дециматор на входных выборках _M
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17147):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,10 +452,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +484,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать внутренние данные object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,10 +500,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить object дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7347):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirdecim_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -527,10 +527,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   преобразовать дискретную форму z/p/k в секции второго порядка, где r = _n%2, L = (_n-r)/2
 
-  **Форма вызова:**
+  **Форма вызова [`iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L24358):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk2sosf(_zd := input__zd; _pd := input__pd; _n := input__n; _kd := input__kd; _b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirdes_dzpk2sosf(input__zd input__pd input__n input__kd input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -543,10 +543,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   преобразовать дискретную форму z/p/k в передаточную function
 
-  **Форма вызова:**
+  **Форма вызова [`iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L24369):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk2tff(_zd := input__zd; _pd := input__pd; _n := input__n; _kd := input__kd; _b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirdes_dzpk2tff(input__zd input__pd input__n input__kd input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,10 +559,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   цифровой z/p/k от низкочастотного до полосового
 
-  **Форма вызова:**
+  **Форма вызова [`iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L24409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk_lp2bp(_zd := input__zd; _pd := input__pd; _n := input__n; _f0 := input__f0; _zdt := input__zdt; _pdt := input__pdt)
+  audio\dsp\liquid_dsp\iirdes_dzpk_lp2bp(input__zd input__pd input__n input__f0 input__zdt input__pdt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,10 +575,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   цифровой z/p/k от нижних частот до верхних частот
 
-  **Форма вызова:**
+  **Форма вызова [`iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L24514):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk_lp2hp(_zd := input__zd; _pd := input__pd; _n := input__n; _zdt := input__zdt; _pdt := input__pdt)
+  audio\dsp\liquid_dsp\iirdes_dzpk_lp2hp(input__zd input__pd input__n input__zdt input__pdt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -591,10 +591,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычислить коэффициент предварительной деформации частоты
 
-  **Форма вызова:**
+  **Форма вызова [`iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L18011):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype := input__btype; _fc := input__fc; _f0 := input__f0)
+  audio\dsp\liquid_dsp\iirdes_freqprewarp(input__btype input__fc input__f0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -607,10 +607,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   проверяет стабильность IIR-фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L26118):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_isstable(_b := input__b; _a := input__a; _n := input__n)
+  audio\dsp\liquid_dsp\iirdes_isstable(input__b input__a input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +623,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   расчет фильтра 2-го порядка IIR (активный PI) 1 + t2 * s F(s) = ------------ t1 * s
 
-  **Форма вызова:**
+  **Форма вызова [`iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L22734):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_pll_active_PI(_w := input__w; _zeta := input__zeta; _K := input__K; _b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirdes_pll_active_PI(input__w input__zeta input__K input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,10 +639,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   дополнительные шаблоны дизайна фильтров IIR
 
-  **Форма вызова:**
+  **Форма вызова [`iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L22744):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_pll_active_lag(_w := input__w; _zeta := input__zeta; _K := input__K; _b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirdes_pll_active_lag(input__w input__zeta input__K input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,10 +655,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Проектный (приблизительный) фильтр Найквиста-Кайзера
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L28910):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_arkaiser(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_arkaiser(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -671,10 +671,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Конструкция доплеровского фильтра FIR
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L27750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_doppler(_n := input__n; _fd := input__fd; _K := input__K; _theta := input__theta; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_doppler(input__n input__fd input__K input__theta input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -687,10 +687,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте перевернутые дуговые гиперболические секущие фильтры Найквиста/корня Найквиста
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L28920):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_farcsech(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_farcsech(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,10 +703,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте перевернутые экспоненциальные фильтры Найквиста/корневого фильтра Найквиста
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L28930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_fexp(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_fexp(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,10 +719,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте фильтры Найквиста с перевернутым гиперболическим секансом/корневым фильтром Найквиста.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L28940):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_fsech(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_fsech(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -735,10 +735,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Конструкция приемного фильтра GMSK
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L28950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_gmskrx(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_gmskrx(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -751,10 +751,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Конструкция фильтров передачи и приема GMSK
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L28960):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_gmsktx(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_gmsktx(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -767,10 +767,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектировать фильтр Рута-Найквиста-Харриса-Мердера
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L28970):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_hM3(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_hM3(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -783,10 +783,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте FIR с использованием окна Kaiser.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_kaiser(_n := input__n; _fc := input__fc; _as := input__as; _mu := input__mu; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_kaiser(input__n input__fc input__as input__mu input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -799,10 +799,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте режекторный фильтр с конечной импульсной характеристикой
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L27787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_notch(_m := input__m; _f0 := input__f0; _as := input__as; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_notch(input__m input__f0 input__as input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -815,10 +815,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте (корневой) фильтр Найквиста на основе прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17969):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_prototype(_type := input__type; _k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_prototype(input__type input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -831,10 +831,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте фильтр Найквиста с повышенным косинусом
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L28980):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rcos(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_rcos(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +847,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте фильтр Найквиста с квадратным корнем Farcsech
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L28990):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfarcsech(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_rfarcsech(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +863,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте фильтр Найквиста с квадратным корнем fexp
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L29000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfexp(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_rfexp(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -879,10 +879,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте фильтр Найквиста с квадратным корнем fsech
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L29010):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfsech(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_rfsech(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,10 +895,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте корневой фильтр Найквиста Кайзера
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L29020):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rkaiser(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_rkaiser(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -911,10 +911,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте фильтр повышенного косинуса корня-Найквиста
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L29030):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rrcos(_k := input__k; _m := input__m; _beta := input__beta; _dt := input__dt; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_rrcos(input__k input__m input__beta input__dt input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -927,10 +927,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте фильтр FIR, используя общий method окна/конуса.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L22975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_windowf(_wtype := input__wtype; _n := input__n; _fc := input__fc; _arg := input__arg; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdes_windowf(input__wtype input__n input__fc input__arg input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -943,10 +943,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте полуполосный фильтр с помощью алгоритма Паркса-Макклеллана, учитывая длину фильтра и желаемое подавление полосы задерживания.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L27844):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdespm_halfband_as(_m := input__m; _as := input__as; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdespm_halfband_as(input__m input__as input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -959,10 +959,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Спроектируйте полуполосный фильтр с помощью алгоритма Parks-McClellan, учитывая длину фильтра и желаемую полосу перехода.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L27858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdespm_halfband_ft(_m := input__m; _ft := input__ft; _h := input__h)
+  audio\dsp\liquid_dsp\liquid_firdespm_halfband_ft(input__m input__ft input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -975,10 +975,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Шаблон дизайна фильтра IIR
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L18113):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_iirdes(_ftype := input__ftype; _btype := input__btype; _format := input__format; _n := input__n; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as; _b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\liquid_iirdes(input__ftype input__btype input__format input__n input__fc input__f0 input__ap input__as input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1004,10 +1004,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7358):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1020,10 +1020,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный фильтр импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25014):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create(_b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirfilt_cccf_create(input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1036,10 +1036,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте простой DC-блокирующий фильтр первого порядка с передаточной function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11492):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_dc_blocker(_alpha := input__alpha)
+  audio\dsp\liquid_dsp\iirfilt_cccf_create_dc_blocker(input__alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1052,7 +1052,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр дифференциатора 8-го порядка.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29516):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_differentiator()
@@ -1068,7 +1068,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр интегратора 8-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29522):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_integrator()
@@ -1084,10 +1084,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте упрощенный фильтр нижних частот Баттерворта IIR.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27440):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_lowpass(_order := input__order; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_cccf_create_lowpass(input__order input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,10 +1100,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр для работы в качестве интегрирующей системы фазовой автоподстройки частоты второго порядка (проект с активной задержкой).
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11694):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_pll(_w := input__w; _zeta := input__zeta; _K := input__K)
+  audio\dsp\liquid_dsp\iirfilt_cccf_create_pll(input__w input__zeta input__K)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,10 +1116,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр IIR из шаблона дизайна.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_prototype(_ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirfilt_cccf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1132,10 +1132,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр IIR с помощью разделов 2-го порядка из внешних коэффициентов.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L24337):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_sos(_b := input__b; _a := input__a; _nsos := input__nsos)
+  audio\dsp\liquid_dsp\iirfilt_cccf_create_sos(input__b input__a input__nsos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,10 +1148,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object iirfilt, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,10 +1164,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислите выходные данные фильтра, учитывая одну входную выборку
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfilt_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,10 +1180,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (входной и output buffer могут быть одинаковыми)
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17258):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirfilt_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1196,10 +1196,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислите комплексную частотную характеристику object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\iirfilt_cccf_freqresponse(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1212,10 +1212,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Возвращаемое количество коэффициентов для object iirfilt (максимум между коэффициентами прямой и обратной связи). Обратите внимание, что длина фильтра = порядок фильтра + 1.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_cccf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1228,10 +1228,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить реакцию спектральной плотности мощности object фильтра в dB
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17205):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_psd(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_cccf_get_psd(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,10 +1244,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17240):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\iirfilt_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1260,10 +1260,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17212):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_cccf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,10 +1276,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать свойства object iirfilt на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,10 +1292,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить внутренние данные object iirfilt
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1308,10 +1308,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\iirfilt_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1324,10 +1324,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7402):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1340,10 +1340,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный фильтр импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create(_b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirfilt_crcf_create(input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1356,10 +1356,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте простой DC-блокирующий фильтр первого порядка с передаточной function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_dc_blocker(_alpha := input__alpha)
+  audio\dsp\liquid_dsp\iirfilt_crcf_create_dc_blocker(input__alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1372,7 +1372,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр дифференциатора 8-го порядка.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29531):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_differentiator()
@@ -1388,7 +1388,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр интегратора 8-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29537):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_integrator()
@@ -1404,10 +1404,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте упрощенный фильтр нижних частот Баттерворта IIR.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_lowpass(_order := input__order; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_crcf_create_lowpass(input__order input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1420,10 +1420,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр для работы в качестве интегрирующей системы фазовой автоподстройки частоты второго порядка (проект с активной задержкой).
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11708):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_pll(_w := input__w; _zeta := input__zeta; _K := input__K)
+  audio\dsp\liquid_dsp\iirfilt_crcf_create_pll(input__w input__zeta input__K)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1436,10 +1436,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр IIR из шаблона дизайна.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18060):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_prototype(_ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirfilt_crcf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1452,10 +1452,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр IIR с помощью разделов 2-го порядка из внешних коэффициентов.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L26132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_sos(_b := input__b; _a := input__a; _nsos := input__nsos)
+  audio\dsp\liquid_dsp\iirfilt_crcf_create_sos(input__b input__a input__nsos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1468,10 +1468,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object iirfilt, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7412):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,10 +1484,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислите выходные данные фильтра, учитывая одну входную выборку
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17273):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfilt_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1500,10 +1500,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (входной и output buffer могут быть одинаковыми)
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17338):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirfilt_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1516,10 +1516,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислите комплексную частотную характеристику object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17320):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\iirfilt_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1532,10 +1532,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Возвращаемое количество коэффициентов для object iirfilt (максимум между коэффициентами прямой и обратной связи). Обратите внимание, что длина фильтра = порядок фильтра + 1.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7435):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_crcf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1548,10 +1548,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить реакцию спектральной плотности мощности object фильтра в dB
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_psd(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_crcf_get_psd(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1564,10 +1564,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17351):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\iirfilt_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1580,10 +1580,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_crcf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1596,10 +1596,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать свойства object iirfilt на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7418):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1612,10 +1612,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить внутренние данные object iirfilt
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7424):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1628,10 +1628,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17305):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\iirfilt_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1644,10 +1644,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1660,10 +1660,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный фильтр импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26719):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create(_b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_create(input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1676,10 +1676,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте простой DC-блокирующий фильтр первого порядка с передаточной function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11514):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_dc_blocker(_alpha := input__alpha)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_create_dc_blocker(input__alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1692,7 +1692,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр дифференциатора 8-го порядка.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29546):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_differentiator()
@@ -1708,7 +1708,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр интегратора 8-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29552):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_integrator()
@@ -1724,10 +1724,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте упрощенный фильтр нижних частот Баттерворта IIR.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_lowpass(_order := input__order; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_create_lowpass(input__order input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1740,10 +1740,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр для работы в качестве интегрирующей системы фазовой автоподстройки частоты второго порядка (проект с активной задержкой).
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_pll(_w := input__w; _zeta := input__zeta; _K := input__K)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_create_pll(input__w input__zeta input__K)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1756,10 +1756,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр IIR из шаблона дизайна.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18084):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_prototype(_ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1772,10 +1772,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте фильтр IIR с помощью разделов 2-го порядка из внешних коэффициентов.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L26146):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_sos(_b := input__b; _a := input__a; _nsos := input__nsos)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_create_sos(input__b input__a input__nsos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1788,10 +1788,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object iirfilt, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7456):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1804,10 +1804,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислите выходные данные фильтра, учитывая одну входную выборку
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17413):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1820,10 +1820,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (входной и output buffer могут быть одинаковыми)
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17444):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1836,10 +1836,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислите комплексную частотную характеристику object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17398):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_freqresponse(_q := input__q; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1852,10 +1852,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Возвращаемое количество коэффициентов для object iirfilt (максимум между коэффициентами прямой и обратной связи). Обратите внимание, что длина фильтра = порядок фильтра + 1.
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_length(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_get_length(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1868,10 +1868,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить реакцию спектральной плотности мощности object фильтра в dB
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_psd(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_get_psd(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1884,10 +1884,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1900,10 +1900,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17371):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1916,10 +1916,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать свойства object iirfilt на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7462):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1932,10 +1932,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить внутренние данные object iirfilt
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7468):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1948,10 +1948,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Установите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\iirfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1974,10 +1974,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7490):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1990,10 +1990,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   создать фильтр с бесконечной импульсной характеристикой 2-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L29717):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_create(_b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_create(input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2006,10 +2006,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   уничтожить object iirfiltsos, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2022,10 +2022,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычислить выходные данные фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17459):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2038,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычисление выходного сигнала фильтра, method прямой формы I
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17467):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df1(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df1(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2054,10 +2054,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычисление выходного сигнала фильтра, method прямой формы II
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17475):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df2(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df2(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,10 +2070,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17488):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2086,10 +2086,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вывести свойства object iirfiltsos на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7506):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2102,10 +2102,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   очистить/сбросить внутренние данные object iirfiltsos
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7512):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2118,10 +2118,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   явно установить коэффициенты фильтра IIR 2-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_set_coefficients(_q := input__q; _b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirfiltsos_cccf_set_coefficients(input__q input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2134,10 +2134,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7523):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2150,10 +2150,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   создать фильтр с бесконечной импульсной характеристикой 2-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29748):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_create(_b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_create(input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2166,10 +2166,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   уничтожить object iirfiltsos, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2182,10 +2182,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычислить выходные данные фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17518):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2198,10 +2198,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычисление выходного сигнала фильтра, method прямой формы I
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17526):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df1(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df1(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2214,10 +2214,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычисление выходного сигнала фильтра, method прямой формы II
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17534):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df2(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df2(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2230,10 +2230,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17547):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2246,10 +2246,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вывести свойства object iirfiltsos на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7539):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2262,10 +2262,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   очистить/сбросить внутренние данные object iirfiltsos
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7545):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2278,10 +2278,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   явно установить коэффициенты фильтра IIR 2-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_set_coefficients(_q := input__q; _b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirfiltsos_crcf_set_coefficients(input__q input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2294,10 +2294,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2310,10 +2310,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   создать фильтр с бесконечной импульсной характеристикой 2-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_create(_b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_create(input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2326,10 +2326,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   уничтожить object iirfiltsos, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7566):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2342,10 +2342,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычислить выходные данные фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17590):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2358,10 +2358,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычисление выходного сигнала фильтра, method прямой формы I
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17598):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df1(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df1(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2374,10 +2374,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычисление выходного сигнала фильтра, method прямой формы II
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17606):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df2(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df2(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2390,10 +2390,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вычислить и вернуть групповую задержку object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17575):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2406,10 +2406,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   вывести свойства object iirfiltsos на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7572):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2422,10 +2422,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   очистить/сбросить внутренние данные object iirfiltsos
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2438,10 +2438,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   явно установить коэффициенты фильтра IIR 2-го порядка
 
-  **Форма вызова:**
+  **Форма вызова [`iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17621):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_set_coefficients(_q := input__q; _b := input__b; _a := input__a)
+  audio\dsp\liquid_dsp\iirfiltsos_rrrf_set_coefficients(input__q input__b input__a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2463,10 +2463,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить преобразование Гильберта (от сложного к реальному)
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L17636):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_c2r_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirhilbf_c2r_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2479,10 +2479,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить преобразование Гильберта (от сложного к действительному) на блоке выборок
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17676):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_c2r_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirhilbf_c2r_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2495,10 +2495,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7589):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirhilbf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2511,10 +2511,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object iirhilb с определенным type фильтра, порядком и желаемым затуханием в полосе пропускания и задерживания.
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L18130):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_create(_ftype := input__ftype; _n := input__n; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirhilbf_create(input__ftype input__n input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2527,10 +2527,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object iirhilb по умолчанию с определенным порядком фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30393):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_create_default(_n := input__n)
+  audio\dsp\liquid_dsp\iirhilbf_create_default(input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2543,10 +2543,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить дециматор преобразования Гильберта (от вещественного к комплексному)
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L17700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_decim_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirhilbf_decim_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2559,10 +2559,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить дециматор преобразования Гильберта (от вещественного к комплексному) на блоке выборок
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17717):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_decim_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirhilbf_decim_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2575,10 +2575,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожьте преобразование Гильберта с конечной импульсной характеристикой, освободив всю внутренне выделенную memory и object.
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7599):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirhilbf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2591,10 +2591,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить интерполятор преобразования Гильберта (от вещественного к комплексному)
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L17644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_interp_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirhilbf_interp_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2607,10 +2607,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить интерполятор преобразования Гильберта (от комплексного к действительному) на блоке выборок
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17685):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_interp_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirhilbf_interp_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2623,10 +2623,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вывести внутренние данные object iirhilb на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L7605):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirhilbf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2639,10 +2639,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить преобразование Гильберта (от вещественного к комплексному)
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L17659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_r2c_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirhilbf_r2c_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2655,10 +2655,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить преобразование Гильберта (от вещественного к комплексному) на блоке выборок
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17726):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_r2c_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirhilbf_r2c_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,10 +2671,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить внутреннее состояние object iirhilb
 
-  **Форма вызова:**
+  **Форма вызова [`iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7611):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirhilbf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2699,10 +2699,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2715,10 +2715,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный интерполятор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28236):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create(_M := input__M; _b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirinterp_cccf_create(input__M input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2731,10 +2731,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object интерполятора с прототипом Баттерворта по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29833):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create_default(_M := input__M; _order := input__order)
+  audio\dsp\liquid_dsp\iirinterp_cccf_create_default(input__M input__order)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2747,10 +2747,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте интерполятор IIR из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create_prototype(_M := input__M; _ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirinterp_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2763,10 +2763,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object интерполятора и освободить внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2779,10 +2779,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirinterp_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2795,10 +2795,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить интерполяцию на блоке входных выборок
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirinterp_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2811,10 +2811,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17754):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirinterp_cccf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2827,10 +2827,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать внутренние данные object интерполятора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2843,10 +2843,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить object интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2859,10 +2859,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7655):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2875,10 +2875,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный интерполятор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28513):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create(_M := input__M; _b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirinterp_crcf_create(input__M input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2891,10 +2891,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object интерполятора с прототипом Баттерворта по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29845):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create_default(_M := input__M; _order := input__order)
+  audio\dsp\liquid_dsp\iirinterp_crcf_create_default(input__M input__order)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2907,10 +2907,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте интерполятор IIR из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27291):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create_prototype(_M := input__M; _ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirinterp_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2923,10 +2923,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object интерполятора и освободить внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7665):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2939,10 +2939,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17786):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirinterp_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2955,10 +2955,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить интерполяцию на блоке входных выборок
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17816):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirinterp_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2971,10 +2971,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirinterp_crcf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2987,10 +2987,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать внутренние данные object интерполятора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3003,10 +3003,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить object интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7677):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3019,10 +3019,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7688):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3035,10 +3035,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте бесконечный интерполятор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28534):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create(_M := input__M; _b := input__b; _nb := input__nb; _a := input__a; _na := input__na)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_create(input__M input__b input__nb input__a input__na)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3051,10 +3051,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object интерполятора с прототипом Баттерворта по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create_default(_M := input__M; _order := input__order)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_create_default(input__M input__order)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3067,10 +3067,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте интерполятор IIR из прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27317):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create_prototype(_M := input__M; _ftype := input__ftype; _btype := input__btype; _format := input__format; _order := input__order; _fc := input__fc; _f0 := input__f0; _ap := input__ap; _as := input__as)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3083,10 +3083,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object интерполятора и освободить внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7698):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3099,10 +3099,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17844):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3115,10 +3115,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить интерполяцию на блоке входных выборок
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17861):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3131,10 +3131,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить и вернуть групповую задержку object
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_groupdelay(_q := input__q; _fc := input__fc)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_groupdelay(input__q input__fc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3147,10 +3147,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Распечатать внутренние данные object интерполятора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7704):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3163,10 +3163,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить object интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\iirinterp_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3189,10 +3189,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   liquid_filter_autocorr()
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L26514):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_autocorr(_h := input__h; _h_len := input__h_len; _lag := input__lag)
+  audio\dsp\liquid_dsp\liquid_filter_autocorr(input__h input__h_len input__lag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3205,10 +3205,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   liquid_filter_crosscorr()
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L26757):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_crosscorr(_h := input__h; _h_len := input__h_len; _g := input__g; _g_len := input__g_len; _lag := input__lag)
+  audio\dsp\liquid_dsp\liquid_filter_crosscorr(input__h input__h_len input__g input__g_len input__lag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3221,10 +3221,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вычислить относительную внеполосную энергию
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L26499):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_energy(_h := input__h; _h_len := input__h_len; _fc := input__fc; _nfft := input__nfft)
+  audio\dsp\liquid_dsp\liquid_filter_energy(input__h input__h_len input__fc input__nfft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3237,10 +3237,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   liquid_filter_isi()
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L27016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_isi(_h := input__h; _k := input__k; _m := input__m; _rms := input__rms; _max := input__max)
+  audio\dsp\liquid_dsp\liquid_filter_isi(input__h input__k input__m input__rms input__max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3253,10 +3253,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Получите статическую частотную характеристику из коэффициентов фильтра на определенной частоте с комплексными коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L24742):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_freqrespcf(_h := input__h; _h_len := input__h_len; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\liquid_freqrespcf(input__h input__h_len input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3269,10 +3269,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Получите статическую частотную характеристику из коэффициентов фильтра на определенной частоте с вещественными коэффициентами.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L26457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_freqrespf(_h := input__h; _h_len := input__h_len; _fc := input__fc; _H := input__H)
+  audio\dsp\liquid_dsp\liquid_freqrespf(input__h input__h_len input__fc input__H)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3285,10 +3285,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   решить уравнения Юла-Уокера, используя рекурсию Левинсона-Дурбина для автокорреляции _symmetric_
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L26651):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_levinson(_r := input__r; _p := input__p; _a := input__a; _e := input__e)
+  audio\dsp\liquid_dsp\liquid_levinson(input__r input__p input__a input__e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3301,10 +3301,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   линейное предсказание
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L27033):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lpc(_x := input__x; _n := input__n; _p := input__p; _a := input__a; _g := input__g)
+  audio\dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3326,10 +3326,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8934):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3342,10 +3342,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте object фильтра статистики заказов (ordfilt), указав размер buffer и соответствующий index выборки статистики заказов.
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_create(_n := input__n; _k := input__k)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_create(input__n input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3358,10 +3358,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Создайте медианный фильтр путем определения полудлины buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30260):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_create_medfilt(_m := input__m)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_create_medfilt(input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3374,10 +3374,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3390,10 +3390,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить во внутреннем buffer фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19751):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_execute(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3406,10 +3406,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L19784):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3422,10 +3422,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L19738):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute_one(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_execute_one(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3438,10 +3438,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Вывести информацию об object фильтра на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L8950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3454,10 +3454,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Поместите образец во внутренний buffer object фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L19723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_push(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3470,10 +3470,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Сбросить внутренний buffer object фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3486,10 +3486,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Записать блок сэмплов во внутренний buffer object.
 
-  **Форма вызова:**
+  **Форма вызова [`ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L19766):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\ordfilt_rrrf_write(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3510,10 +3510,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполните ресэмплер как полуполосный фильтр для одной входной выборки \(x\), где \(y_0\) — выход эффективного фильтра нижних частот, а \(y_1\) — выход эффективного фильтра верхних частот.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20343):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q := input__q; _x := input__x; _y0 := input__y0; _y1 := input__y1)
+  audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3526,10 +3526,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполните ресэмплер как полуполосный фильтр для одной входной выборки \(x\), где \(y_0\) — выход эффективного фильтра нижних частот, а \(y_1\) — выход эффективного фильтра верхних частот.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20440):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_filter_execute(_q := input__q; _x := input__x; _y0 := input__y0; _y1 := input__y1)
+  audio\dsp\liquid_dsp\resamp2_crcf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3542,10 +3542,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   Выполните ресэмплер как полуполосный фильтр для одной входной выборки \(x\), где \(y_0\) — выход эффективного фильтра нижних частот, а \(y_1\) — выход эффективного фильтра верхних частот.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_filter_execute(_q := input__q; _x := input__x; _y0 := input__y0; _y1 := input__y1)
+  audio\dsp\liquid_dsp\resamp2_rrrf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -4,16 +4,18 @@ Pinned source version: `0.4.3`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_6ed903f5d6d05d4f"></a>
 ## `lwc_intern_string`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Pointer to the start of the string to intern. |
+| `s` | `c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e` | Pointer to the start of the string to intern. |
 | `slen` | `size_t` | Length of the string in characters. (Not including any terminators) |
-| `ret` | `lwc_string * *` | Pointer to ::lwc_string pointer to fill out. |
+| `ret` | `@@c.lwc_string` | Pointer to ::lwc_string pointer to fill out. |
 
 ```c
 extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )
@@ -37,10 +39,10 @@ note: The returned string is currently NULL-terminated but this
 will not necessarily be the case in future.  Try not to rely
 on it.
 
-**Call shape:**
+**Call shape [`lwc_intern_string`](../text.lm2#L3516):**
 
 ```lm2
-text\libwapcaplet\lwc_intern_string(s := input_s; slen := input_slen; ret := input_ret)
+text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,12 +55,12 @@ Source: [libwapcaplet.h:67](https://github.com/netsurf-browser/libwapcaplet/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `lwc_string *` | String to acquire substring from. |
+| `str` | `@c.lwc_string` | String to acquire substring from. |
 | `ssoffset` | `size_t` | Substring offset into `str.` |
 | `sslen` | `size_t` | Substring length. |
-| `ret` | `lwc_string * *` | Pointer to pointer to ::lwc_string to fill out. |
+| `ret` | `@@c.lwc_string` | Pointer to pointer to ::lwc_string to fill out. |
 
 ```c
 extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , size_t sslen , lwc_string * * ret )
@@ -71,10 +73,10 @@ Intern a subsequence of the provided ::lwc_string.
 **Result:** Result of operation, if not OK then the value
 pointed to by `ret` will not be valid.
 
-**Call shape:**
+**Call shape [`lwc_intern_substring`](../text.lm2#L3590):**
 
 ```lm2
-text\libwapcaplet\lwc_intern_substring(str := input_str; ssoffset := input_ssoffset; sslen := input_sslen; ret := input_ret)
+text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,10 +89,10 @@ Source: [libwapcaplet.h:93](https://github.com/netsurf-browser/libwapcaplet/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `lwc_iteration_callback_fn` | The callback to give the string to. |
-| `pw` | `void *` | The private word for the callback. |
+| `cb` | `c.lwc_iteration_callback_fn` | The callback to give the string to. |
+| `pw` | `@` | The private word for the callback. |
 
 ```c
 extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
@@ -106,10 +108,10 @@ chances of false-positives on leak checkers.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lwc_iterate_strings`](../text.lm2#L3528):**
 
 ```lm2
-text\libwapcaplet\lwc_iterate_strings(cb := input_cb; pw := input_pw)
+text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +124,10 @@ Source: [libwapcaplet.c:267](https://github.com/netsurf-browser/libwapcaplet/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `lwc_string *` | The string to get caseless hash value for. |
-| `hash` | `lwc_hash *` | A pointer to a hash value to be filled out with the result. |
+| `str` | `@c.lwc_string` | The string to get caseless hash value for. |
+| `hash` | `@c.lwc_hash` | A pointer to a hash value to be filled out with the result. |
 
 ```c
 static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_hash * hash )
@@ -136,10 +138,10 @@ Retrieve a hash value for the caseless content of the string.
 **Result:** Result of operation, if not ok then value pointed to by `ret` will
 not be valid.
 
-**Call shape:**
+**Call shape [`lwc_string_caseless_hash_value`](../text.lm2#L3542):**
 
 ```lm2
-text\libwapcaplet\lwc_string_caseless_hash_value(str := input_str; hash := input_hash)
+text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,11 +154,11 @@ Source: [libwapcaplet.h:300](https://github.com/netsurf-browser/libwapcaplet/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `lwc_string *` | The first string in the comparison. |
-| `str2` | `lwc_string *` | The second string in the comparison. |
-| `ret` | `bool *` | A pointer to a boolean to be filled out with the result. |
+| `str1` | `@c.lwc_string` | The first string in the comparison. |
+| `str2` | `@c.lwc_string` | The second string in the comparison. |
+| `ret` | `@c.bool` | A pointer to a boolean to be filled out with the result. |
 
 ```c
 static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_string * str2 , bool * ret )
@@ -167,10 +169,10 @@ Check if two interned strings are case-insensitively equal.
 **Result:** Result of operation, if not ok then value pointed to by `ret` will
 not be valid.
 
-**Call shape:**
+**Call shape [`lwc_string_caseless_isequal`](../text.lm2#L3558):**
 
 ```lm2
-text\libwapcaplet\lwc_string_caseless_isequal(str1 := input_str1; str2 := input_str2; ret := input_ret)
+text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,9 +185,9 @@ Source: [libwapcaplet.h:233](https://github.com/netsurf-browser/libwapcaplet/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `lwc_string *` | The string to unref. |
+| `str` | `@c.lwc_string` | The string to unref. |
 
 ```c
 extern void lwc_string_destroy ( lwc_string * str )
@@ -197,10 +199,10 @@ This destroys an lwc_string whose reference count indicates that it should be.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lwc_string_destroy`](../text.lm2#L3611):**
 
 ```lm2
-text\libwapcaplet\lwc_string_destroy(str := input_str)
+text\libwapcaplet\lwc_string_destroy(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,9 +215,9 @@ Source: [libwapcaplet.h:170](https://github.com/netsurf-browser/libwapcaplet/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `lwc_string *` | The string to create another reference to. |
+| `str` | `@c.lwc_string` | The string to create another reference to. |
 
 ```c
 static inline lwc_string * lwc_string_ref ( lwc_string * str )
@@ -240,10 +242,10 @@ ownership.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape:**
+**Call shape [`lwc_string_ref`](../text.lm2#L3602):**
 
 ```lm2
-text\libwapcaplet\lwc_string_ref(str := input_str)
+text\libwapcaplet\lwc_string_ref(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +258,10 @@ Source: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `lwc_string *` | String to create lowercase string from. |
-| `ret` | `lwc_string * *` | Pointer to ::lwc_string pointer to fill out. |
+| `str` | `@c.lwc_string` | String to create lowercase string from. |
+| `ret` | `@@c.lwc_string` | Pointer to ::lwc_string pointer to fill out. |
 
 ```c
 extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
@@ -270,10 +272,10 @@ Optain a lowercased lwc_string from given lwc_string.
 **Result:** Result of operation, if not OK then the value pointed
 to by `ret` will not be valid.
 
-**Call shape:**
+**Call shape [`lwc_string_tolower`](../text.lm2#L3572):**
 
 ```lm2
-text\libwapcaplet\lwc_string_tolower(str := input_str; ret := input_ret)
+text\libwapcaplet\lwc_string_tolower(input_str input_ret)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

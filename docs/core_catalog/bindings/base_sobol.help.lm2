@@ -39,7 +39,7 @@ C99Help_base_sobol:
             int: n 1024
             return: int
             run:
-                return: random\lmx_sobol_i4_bit_hi1(n := n)
+                return: random\lmx_sobol_i4_bit_hi1(n)
     ---
     Tests:
         []char: file "base_sobol.help.lm2"
@@ -52,11 +52,11 @@ C99Help_base_sobol:
             return: int
             check:
                 int: input00_00 1024
-                int: actual00 C99Help_base_sobol\Examples\usage\run(n := input00_00)
+                int: actual00 C99Help_base_sobol\Examples\usage\run(input00_00)
                 if: actual00 != (11)
                     return: 0
                 int: input01_00 0
-                int: actual01 C99Help_base_sobol\Examples\usage\run(n := input01_00)
+                int: actual01 C99Help_base_sobol\Examples\usage\run(input01_00)
                 if: actual01 != (0)
                     return: 0
                 return: 1

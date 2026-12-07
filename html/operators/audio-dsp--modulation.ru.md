@@ -33,10 +33,10 @@
 
   создать object ampmodem _m: index модуляции
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L22716):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_create(_mod_index := input__mod_index; _type := input__type; _suppressed_carrier := input__suppressed_carrier)
+  audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -49,10 +49,10 @@
 
   демодулировать один образец
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L12290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_demodulate(_q := input__q; _y := input__y; _x := input__x)
+  audio\dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,10 +65,10 @@
 
   демодулировать блок семплов
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_demodulate_block(_q := input__q; _r := input__r; _n := input__n; _m := input__m)
+  audio\dsp\liquid_dsp\ampmodem_demodulate_block(input__q input__r input__n input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,10 +81,10 @@
 
   уничтожить object ampmodem
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4106):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,10 +97,10 @@
 
   получить задержку от операции демодуляции
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4128):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_get_delay_demod(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_get_delay_demod(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -113,10 +113,10 @@
 
   получить задержку от операции модуляции
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4134):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,10 +129,10 @@
 
   модулировать один сэмпл
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L12305):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_modulate(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -145,10 +145,10 @@
 
   модулировать блок сэмплов
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12339):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_modulate_block(_q := input__q; _m := input__m; _n := input__n; _s := input__s)
+  audio\dsp\liquid_dsp\ampmodem_modulate_block(input__q input__m input__n input__s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -161,10 +161,10 @@
 
   Распечатать внутренности object ampmodem
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4112):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_print(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,10 +177,10 @@
 
   сбросить состояние object ampmodem
 
-  **Форма вызова:**
+  **Форма вызова [`ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4118):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +202,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L4755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_copy(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +218,10 @@
 
   создать object демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27900):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create(_bps := input__bps; _h := input__h; _k := input__k; _m := input__m; _beta := input__beta; _type := input__type)
+  audio\dsp\liquid_dsp\cpfskdem_create(input__bps input__h input__k input__m input__beta input__type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,10 +234,10 @@
 
   создать object демодулятора для гауссовой манипуляции с минимальным сдвигом
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28691):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create_gmsk(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\cpfskdem_create_gmsk(input__k input__m input__BT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -250,10 +250,10 @@
 
   создать object демодулятора для манипуляции с минимальным сдвигом
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30180):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create_msk(_k := input__k)
+  audio\dsp\liquid_dsp\cpfskdem_create_msk(input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,10 +266,10 @@
 
   демодулировать array выборок, предполагая идеальное время
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L13144):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_demodulate(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\cpfskdem_demodulate(input__q input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,10 +282,10 @@
 
   Уничтожить object демодулятора, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,10 +298,10 @@
 
   Получить parameter полосы пропускания демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4765):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_beta(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,10 +314,10 @@
 
   Получить количество bit демодулятора на символ
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@
 
   Получить задержку передачи демодулятора [символы]
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,10 +346,10 @@
 
   Получить index модуляции демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_modulation_index(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_modulation_index(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@
 
   Получить количество выборок демодулятора на символ
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -378,10 +378,10 @@
 
   Получить type фильтра демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_type(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,10 +394,10 @@
 
   Распечатать внутренние данные object демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L4793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_print(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,10 +410,10 @@
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L4832):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_copy(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -442,10 +442,10 @@
 
   создать object cpfskmod (частотный модулятор)
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27920):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create(_bps := input__bps; _h := input__h; _k := input__k; _m := input__m; _beta := input__beta; _type := input__type)
+  audio\dsp\liquid_dsp\cpfskmod_create(input__bps input__h input__k input__m input__beta input__type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,10 +458,10 @@
 
   создать object модулятора для манипуляции с минимальным сдвигом Гаусса
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28705):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create_gmsk(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\cpfskmod_create_gmsk(input__k input__m input__BT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,10 +474,10 @@
 
   создать object модулятора для манипуляции с минимальным сдвигом
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create_msk(_k := input__k)
+  audio\dsp\liquid_dsp\cpfskmod_create_msk(input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +490,10 @@
 
   Уничтожить object модулятора, освободив всю выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,10 +506,10 @@
 
   Получить parameter полосы пропускания модулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_beta(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -522,10 +522,10 @@
 
   Получить количество bit модулятора на символ
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4886):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -538,10 +538,10 @@
 
   Получить задержку фильтра модулятора [символы]
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4892):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -554,10 +554,10 @@
 
   Получить index модуляции модулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_modulation_index(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_modulation_index(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -570,10 +570,10 @@
 
   Получить количество выборок модулятора на символ
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4898):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -586,10 +586,10 @@
 
   Получить type фильтра модулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4864):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_type(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,10 +602,10 @@
 
   Модулируйте входной символ в серию выходных выборок, принимая во внимание текущее состояние внутреннего фильтра модулятора.
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L13160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_modulate(_q := input__q; _s := input__s; _y := input__y)
+  audio\dsp\liquid_dsp\cpfskmod_modulate(input__q input__s input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,10 +618,10 @@
 
   Распечатать статус модулятора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L4870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_print(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -634,10 +634,10 @@
 
   Сброс внутреннего состояния object модулятора
 
-  **Форма вызова:**
+  **Форма вызова [`cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L4876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_reset(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,10 +659,10 @@
 
   Создайте object freqdem (демодулятор частоты)
 
-  **Форма вызова:**
+  **Форма вызова [`freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L11546):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_create(_kf := input__kf)
+  audio\dsp\liquid_dsp\freqdem_create(input__kf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -675,10 +675,10 @@
 
   Демодулируйте сложную входную выборку и получайте в результате действительное значение
 
-  **Форма вызова:**
+  **Форма вызова [`freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16595):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_demodulate(_q := input__q; _r := input__r; _m := input__m)
+  audio\dsp\liquid_dsp\freqdem_demodulate(input__q input__r input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -691,10 +691,10 @@
 
   Демодулировать блок сэмплов
 
-  **Форма вызова:**
+  **Форма вызова [`freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16612):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_demodulate_block(_q := input__q; _r := input__r; _n := input__n; _m := input__m)
+  audio\dsp\liquid_dsp\freqdem_demodulate_block(input__q input__r input__n input__m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -707,10 +707,10 @@
 
   Уничтожить частотный object
 
-  **Форма вызова:**
+  **Форма вызова [`freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\freqdem_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,10 +723,10 @@
 
   Распечатать внутренние данные object freqdem
 
-  **Форма вызова:**
+  **Форма вызова [`freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6865):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_print(_q := input__q)
+  audio\dsp\liquid_dsp\freqdem_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -739,10 +739,10 @@
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова:**
+  **Форма вызова [`freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6871):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\freqdem_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,10 +755,10 @@
 
   Создайте object freqmod с определенным коэффициентом модуляции.
 
-  **Форма вызова:**
+  **Форма вызова [`freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L11556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_create(_kf := input__kf)
+  audio\dsp\liquid_dsp\freqmod_create(input__kf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -771,10 +771,10 @@
 
   Уничтожить object freqmod, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6882):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\freqmod_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -787,10 +787,10 @@
 
   Модулируйте одиночную выборку, создавая одну выходную выборку в сложной основной полосе частот.
 
-  **Форма вызова:**
+  **Форма вызова [`freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_modulate(_q := input__q; _m := input__m; _s := input__s)
+  audio\dsp\liquid_dsp\freqmod_modulate(input__q input__m input__s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,10 +803,10 @@
 
   Модулировать блок семплов
 
-  **Форма вызова:**
+  **Форма вызова [`freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_modulate_block(_q := input__q; _m := input__m; _n := input__n; _s := input__s)
+  audio\dsp\liquid_dsp\freqmod_modulate_block(input__q input__m input__n input__s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,10 +819,10 @@
 
   Распечатать внутренние данные object freqmod на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_print(_q := input__q)
+  audio\dsp\liquid_dsp\freqmod_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,10 +835,10 @@
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова:**
+  **Форма вызова [`freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6894):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_reset(_q := input__q)
+  audio\dsp\liquid_dsp\freqmod_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -862,10 +862,10 @@
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L6905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -878,10 +878,10 @@
 
   создать object fskdem (демодулятор частоты)
 
-  **Форма вызова:**
+  **Форма вызова [`fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28761):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_create(_m := input__m; _k := input__k; _bandwidth := input__bandwidth)
+  audio\dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -894,10 +894,10 @@
 
   демодулировать символ, предполагая идеальную синхронизацию символа
 
-  **Форма вызова:**
+  **Форма вызова [`fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_demodulate(_q := input__q; _buf := input__buf)
+  audio\dsp\liquid_dsp\fskdem_demodulate(input__q input__buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,10 +910,10 @@
 
   уничтожить object fskdem
 
-  **Форма вызова:**
+  **Форма вызова [`fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,10 +926,10 @@
 
   получить ошибку частоты демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L6915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_get_frequency_error(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -942,10 +942,10 @@
 
   получить энергию для определенного символа в определенном диапазоне
 
-  **Форма вызова:**
+  **Форма вызова [`fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L16672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_get_symbol_energy(_q := input__q; _s := input__s; _range := input__range)
+  audio\dsp\liquid_dsp\fskdem_get_symbol_energy(input__q input__s input__range)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -958,10 +958,10 @@
 
   распечатать внутренние данные object fskdem
 
-  **Форма вызова:**
+  **Форма вызова [`fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6931):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_print(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,10 +974,10 @@
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова:**
+  **Форма вызова [`fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -990,10 +990,10 @@
 
   Сборка payload для рамы FSK
 
-  **Форма вызова:**
+  **Форма вызова [`fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16689):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len)
+  audio\dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1006,7 +1006,7 @@
 
   Создать генератор frame M-FSK
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `fskframegen_create`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:6414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6414) · [liquid.h:6415](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6415)
 
@@ -1016,10 +1016,10 @@
 
   Уничтожить генератор frame FSK, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6948):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fskframegen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,10 +1032,10 @@
 
   Получить длину собранной рамы (количество образцов)
 
-  **Форма вызова:**
+  **Форма вызова [`fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6970):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_getframelen(_q := input__q)
+  audio\dsp\liquid_dsp\fskframegen_getframelen(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,10 +1048,10 @@
 
   Распечатайте внутренние данные генератора frame FSK на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6954):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_print(_q := input__q)
+  audio\dsp\liquid_dsp\fskframegen_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1064,10 +1064,10 @@
 
   Сброс генератора frame FSK
 
-  **Форма вызова:**
+  **Форма вызова [`fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6960):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fskframegen_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1080,10 +1080,10 @@
 
   Записать блок выборок в output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16704):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_write_samples(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\fskframegen_write_samples(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,10 +1096,10 @@
 
   Создать синхронизатор frame M-FSK.
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16568):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_create(_callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1112,10 +1112,10 @@
 
   Отключить отладку для object синхронизатора frame.
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6981):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_debug_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1128,10 +1128,10 @@
 
   Включить отладку для object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_debug_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,10 +1144,10 @@
 
   Экспортировать отладочную информацию для object синхронизатора frame в файл.
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L16730):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_export(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\fskframesync_debug_export(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1160,10 +1160,10 @@
 
   Уничтожить object синхронизатора frame, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1176,10 +1176,10 @@
 
   Запустите синхронизатор frame на одной входной выборке
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16717):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_execute(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\fskframesync_execute(input__q input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1192,10 +1192,10 @@
 
   Запустите синхронизатор frame на блоке выборок
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16745):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_execute_block(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\fskframesync_execute_block(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1208,10 +1208,10 @@
 
   Распечатать синхронизатор frame на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_print(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1224,10 +1224,10 @@
 
   Сброс кадрового синхронизатора FSK
 
-  **Форма вызова:**
+  **Форма вызова [`fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1240,10 +1240,10 @@
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fskmod_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1256,10 +1256,10 @@
 
   Создать object fskmod (частотный модулятор)
 
-  **Форма вызова:**
+  **Форма вызова [`fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28775):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_create(_m := input__m; _k := input__k; _bandwidth := input__bandwidth)
+  audio\dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1272,10 +1272,10 @@
 
   Уничтожить object fskmod
 
-  **Форма вызова:**
+  **Форма вызова [`fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7026):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fskmod_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1288,10 +1288,10 @@
 
   Модулируйте один входной образец в output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_modulate(_q := input__q; _s := input__s; _buf := input__buf)
+  audio\dsp\liquid_dsp\fskmod_modulate(input__q input__s input__buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1304,10 +1304,10 @@
 
   Распечатать внутренние данные object fskmod на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7032):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_print(_q := input__q)
+  audio\dsp\liquid_dsp\fskmod_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1320,10 +1320,10 @@
 
   Сбросить внутреннее состояние object
 
-  **Форма вызова:**
+  **Форма вызова [`fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7038):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fskmod_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1347,10 +1347,10 @@
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L7072):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_copy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskdem_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1363,10 +1363,10 @@
 
   создать object gmskdem
 
-  **Форма вызова:**
+  **Форма вызова [`gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28719):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_create(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\gmskdem_create(input__k input__m input__BT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1379,10 +1379,10 @@
 
   демодулировать символ, предполагая идеальную синхронизацию символа. _buf : buffer входной выборки, [размер: _k x 1]
 
-  **Форма вызова:**
+  **Форма вызова [`gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16885):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_demodulate(_q := input__q; _y := input__y; _sym := input__sym)
+  audio\dsp\liquid_dsp\gmskdem_demodulate(input__q input__y input__sym)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1395,10 +1395,10 @@
 
   Уничтожить демодулятор, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7082):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskdem_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,10 +1411,10 @@
 
   Распечатать object демодулятора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L7088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_print(_q := input__q)
+  audio\dsp\liquid_dsp\gmskdem_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1427,10 +1427,10 @@
 
   Сброс внутреннего состояния object демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L7094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\gmskdem_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,10 +1443,10 @@
 
   Установите полосу частот выравнивания демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L16870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_set_eq_bw(_q := input__q; _bw := input__bw)
+  audio\dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1459,10 +1459,10 @@
 
   собрать раму
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16908):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len; _check := input__check; _fec0 := input__fec0; _fec1 := input__fec1)
+  audio\dsp\liquid_dsp\gmskframegen_assemble(input__q input__header input__payload input__payload_len input__check input__fec0 input__fec1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1475,10 +1475,10 @@
 
   собрать frame по умолчанию с payload определенного размера
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L16960):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_assemble_default(_q := input__q; _payload_len := input__payload_len)
+  audio\dsp\liquid_dsp\gmskframegen_assemble_default(input__q input__payload_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1491,7 +1491,7 @@
 
   создать генератор frame GMSK по умолчанию (k=2, m=3, BT=0.5)
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `gmskframegen_create`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:6501](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6501) · [liquid.h:6502](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6502)
 
@@ -1501,10 +1501,10 @@
 
   создать генератор frame GMSK с определенными parameter
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_create_set(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1517,10 +1517,10 @@
 
   уничтожить object gmskframegen
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7105):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1533,10 +1533,10 @@
 
   получить длину frame (количество выборок)
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_getframelen(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_getframelen(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1549,10 +1549,10 @@
 
   рама собрана?
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_is_assembled(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_is_assembled(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1565,10 @@
 
   Распечатать внутренние данные object gmskframegen
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7117):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_print(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1581,10 +1581,10 @@
 
   сбросить object генератора frame
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7123):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1595,10 +1595,10 @@
 
 - [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16948)
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16948):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\gmskframegen_set_header_len(input__q input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1611,10 +1611,10 @@
 
   напишите образцы собранного каркаса
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L16936):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_write(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\gmskframegen_write(input__q input__buf input__buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1627,10 +1627,10 @@
 
   напишите образцы собранного каркаса
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_write_samples(_q := input__q; _buf := input__buf)
+  audio\dsp\liquid_dsp\gmskframegen_write_samples(input__q input__buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1643,10 +1643,10 @@
 
   создать синхронизатор frame GMSK с parameter по умолчанию (k=2, m=3, BT=0.5)
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16580):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_create(_callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1659,10 +1659,10 @@
 
   создать синхронизатор frame GMSK
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_create_set(_k := input__k; _m := input__m; _BT := input__BT; _callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\gmskframesync_create_set(input__k input__m input__BT input__callback input__userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1675,10 +1675,10 @@
 
   устарел
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7154):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_debug_disable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1691,10 +1691,10 @@
 
   method отладки
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,10 +1707,10 @@
 
   устарел
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16973):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_print(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\gmskframesync_debug_print(input__q input__filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1723,10 +1723,10 @@
 
   уничтожить object синхронизатора frame, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7166):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1737,10 +1737,10 @@
 
 - [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16987)
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\gmskframesync_execute(input__q input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,10 +1753,10 @@
 
   получить статистику данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7144):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_get_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_get_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1767,10 +1767,10 @@
 
 - [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7171)
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_is_frame_open(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_is_frame_open(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1783,10 +1783,10 @@
 
   распечатать внутренности object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_print(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1799,10 +1799,10 @@
 
   сбросить object синхронизатора frame
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1815,10 +1815,10 @@
 
   статистика данных frame
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7189):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1829,10 +1829,10 @@
 
 - [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16999)
 
-  **Форма вызова:**
+  **Форма вызова [`gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\gmskframesync_set_header_len(input__q input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1845,10 +1845,10 @@
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_copy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskmod_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1861,10 +1861,10 @@
 
   Создать object gmskmod
 
-  **Форма вызова:**
+  **Форма вызова [`gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28747):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_create(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,10 +1877,10 @@
 
   Уничтожить модулятор, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7210):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskmod_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,10 +1893,10 @@
 
   Модулируйте один семпл в output buffer
 
-  **Форма вызова:**
+  **Форма вызова [`gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17014):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_modulate(_q := input__q; _sym := input__sym; _buf := input__buf)
+  audio\dsp\liquid_dsp\gmskmod_modulate(input__q input__sym input__buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1909,10 +1909,10 @@
 
   Распечатать object модулятора на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7216):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_print(_q := input__q)
+  audio\dsp\liquid_dsp\gmskmod_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1925,10 +1925,10 @@
 
   Сбросить внутреннее состояние object модулятора
 
-  **Форма вызова:**
+  **Форма вызова [`gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7222):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_reset(_q := input__q)
+  audio\dsp\liquid_dsp\gmskmod_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1949,10 +1949,10 @@
 
 - [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L8159)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L8159):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_apsk(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_apsk(input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1963,10 +1963,10 @@
 
 - [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L8164)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L8164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_ask(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_ask(input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1977,10 +1977,10 @@
 
 - [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L8169)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L8169):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_dpsk(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_dpsk(input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1993,10 +1993,10 @@
 
   запросить основные type модуляции
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L8175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2007,10 +2007,10 @@
 
 - [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L8180)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L8180):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_qam(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2023,7 +2023,7 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `modem_copy`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [liquid.h:8891](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8891) · [liquid.h:8966](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8966)
 
@@ -2033,10 +2033,10 @@
 
   object линейного модулятора/демодулятора (модема) FIXME: необходимо указать pointer модема и modemcf на одну и ту же структуру typedef struct MODEM(_s) * MODEM(); Создайте object цифрового модема с определенной схемой.
 
-  **Форма вызова:**
+  **Форма вызова [`modem_create`](../../docs/core_catalog/bindings/audio.lm2#L8191):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_create(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\modem_create(input__scheme)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2049,10 +2049,10 @@
 
   Создайте object линейного цифрового модема с произвольными точками созвездия, заданными внешней таблицей символов. Точки выборки предоставляются в виде сложных пар float и при необходимости преобразуются внутри страны.
 
-  **Форма вызова:**
+  **Форма вызова [`modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_create_arbitrary(_table := input__table; _M := input__M)
+  audio\dsp\liquid_dsp\modem_create_arbitrary(input__table input__M)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2065,10 +2065,10 @@
 
   Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал. Выходные данные представляют собой значение жесткого решения для входной выборки. Это эффективно достигается за счет использования преимуществ симметрии большинства type модуляции. Например, квадратурная и прямоугольная квадратурная амплитудная модуляция с кодированием Грея может использовать поиск пополам независимо от синфазного и квадратурного каналов. Однако схемы произвольной модуляции относительно медленны для больших type модуляции, поскольку демодулятор должен вычислить расстояние между полученной выборкой и всеми возможными символами, чтобы получить оптимальный символ.
 
-  **Форма вызова:**
+  **Форма вызова [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18711):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_demodulate(_q := input__q; _x := input__x; _s := input__s)
+  audio\dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2081,10 +2081,10 @@
 
   Демодулируйте входную выборку и предоставьте (приблизительный) логарифмический коэффициент правдоподобия (LLR, мягкие bit) в качестве выходных данных. Подобно method демодуляции с жестким решением, он эффективно вычисляется для большинства type модуляции.
 
-  **Форма вызова:**
+  **Форма вызова [`modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_demodulate_soft(_q := input__q; _x := input__x; _s := input__s; _soft_bits := input__soft_bits)
+  audio\dsp\liquid_dsp\modem_demodulate_soft(input__q input__x input__s input__soft_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2097,10 +2097,10 @@
 
   Уничтожить object модема, освободив всю выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8044):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\modem_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2113,10 +2113,10 @@
 
   Получить количество bit на символ (bit/с) object модема
 
-  **Форма вызова:**
+  **Форма вызова [`modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8073):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_bps(_q := input__q)
+  audio\dsp\liquid_dsp\modem_get_bps(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2129,10 +2129,10 @@
 
   Получите величину вектора ошибок демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8028):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_evm(_q := input__q)
+  audio\dsp\liquid_dsp\modem_get_demodulator_evm(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2145,10 +2145,10 @@
 
   Получить фазовую ошибку демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(_q := input__q)
+  audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2161,10 +2161,10 @@
 
   Получите предполагаемую выборку передачи демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_sample(_q := input__q; _x_hat := input__x_hat)
+  audio\dsp\liquid_dsp\modem_get_demodulator_sample(input__q input__x_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2177,10 +2177,10 @@
 
   Получить схему модуляции модемного object
 
-  **Форма вызова:**
+  **Форма вызова [`modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_scheme(_q := input__q)
+  audio\dsp\liquid_dsp\modem_get_scheme(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2193,10 +2193,10 @@
 
   Модулируйте входной символ (bit) и генерируйте выходную комплексную выборку
 
-  **Форма вызова:**
+  **Форма вызова [`modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18752):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_modulate(_q := input__q; _s := input__s; _y := input__y)
+  audio\dsp\liquid_dsp\modem_modulate(input__q input__s input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2209,10 +2209,10 @@
 
   Распечатать статус модема на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`modem_print`](../../docs/core_catalog/bindings/audio.lm2#L8050):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_print(_q := input__q)
+  audio\dsp\liquid_dsp\modem_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2225,10 +2225,10 @@
 
   Воссоздать схему модуляции, перераспределяя memory по мере необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_recreate(_q := input__q; _scheme := input__scheme)
+  audio\dsp\liquid_dsp\modem_recreate(input__q input__scheme)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2241,10 +2241,10 @@
 
   Сброс внутреннего состояния модемного object; обратите внимание, что это актуально только для type модуляции, которые сохраняют внутреннее состояние, таких как LIQUID_MODEM_DPSK4, поскольку большинство type линейной модуляции не имеют состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8057):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\modem_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2257,10 +2257,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8084):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2273,10 +2273,10 @@
 
   object линейного модулятора/демодулятора (модема) FIXME: необходимо указать pointer модема и modemcf на одну и ту же структуру typedef struct MODEM(_s) * MODEM(); Создайте object цифрового модема с определенной схемой.
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8202):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_create(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\modemcf_create(input__scheme)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2289,10 +2289,10 @@
 
   Создайте object линейного цифрового модема с произвольными точками созвездия, заданными внешней таблицей символов. Точки выборки предоставляются в виде сложных пар float и при необходимости преобразуются внутри страны.
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_create_arbitrary(_table := input__table; _M := input__M)
+  audio\dsp\liquid_dsp\modemcf_create_arbitrary(input__table input__M)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2305,10 +2305,10 @@
 
   Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал. Выходные данные представляют собой значение жесткого решения для входной выборки. Это эффективно достигается за счет использования преимуществ симметрии большинства type модуляции. Например, квадратурная и прямоугольная квадратурная амплитудная модуляция с кодированием Грея может использовать поиск пополам независимо от синфазного и квадратурного каналов. Однако схемы произвольной модуляции относительно медленны для больших type модуляции, поскольку демодулятор должен вычислить расстояние между полученной выборкой и всеми возможными символами, чтобы получить оптимальный символ.
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_demodulate(_q := input__q; _x := input__x; _s := input__s)
+  audio\dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2321,10 +2321,10 @@
 
   Демодулируйте входную выборку и предоставьте (приблизительный) логарифмический коэффициент правдоподобия (LLR, мягкие bit) в качестве выходных данных. Подобно method демодуляции с жестким решением, он эффективно вычисляется для большинства type модуляции.
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_demodulate_soft(_q := input__q; _x := input__x; _s := input__s; _soft_bits := input__soft_bits)
+  audio\dsp\liquid_dsp\modemcf_demodulate_soft(input__q input__x input__s input__soft_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2337,10 +2337,10 @@
 
   Уничтожить object модема, освободив всю выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2353,10 +2353,10 @@
 
   Получить количество bit на символ (bit/с) object модема
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_bps(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_get_bps(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2369,10 +2369,10 @@
 
   Получите величину вектора ошибок демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_evm(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_get_demodulator_evm(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2385,10 +2385,10 @@
 
   Получить фазовую ошибку демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8110):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2401,10 +2401,10 @@
 
   Получите предполагаемую выборку передачи демодулятора
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_sample(_q := input__q; _x_hat := input__x_hat)
+  audio\dsp\liquid_dsp\modemcf_get_demodulator_sample(input__q input__x_hat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2417,10 +2417,10 @@
 
   Получить схему модуляции модемного object
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_scheme(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_get_scheme(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2433,10 +2433,10 @@
 
   Модулируйте входной символ (bit) и генерируйте выходную комплексную выборку
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_modulate(_q := input__q; _s := input__s; _y := input__y)
+  audio\dsp\liquid_dsp\modemcf_modulate(input__q input__s input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2449,10 +2449,10 @@
 
   Распечатать статус модема на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2465,10 +2465,10 @@
 
   Воссоздать схему модуляции, перераспределяя memory по мере необходимости.
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18801):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_recreate(_q := input__q; _scheme := input__scheme)
+  audio\dsp\liquid_dsp\modemcf_recreate(input__q input__scheme)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2481,10 +2481,10 @@
 
   Сброс внутреннего состояния модемного object; обратите внимание, что это актуально только для type модуляции, которые сохраняют внутреннее состояние, таких как LIQUID_MODEM_DPSK4, поскольку большинство type линейной модуляции не имеют состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2506,10 +2506,10 @@
 
   создать детектор из последовательности символов CP-FSK  (при условии, что один bit/символ)
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_cpfsk(_sequence := input__sequence; _sequence_len := input__sequence_len; _bps := input__bps; _h := input__h; _k := input__k; _m := input__m; _beta := input__beta; _type := input__type)
+  audio\dsp\liquid_dsp\qdetector_cccf_create_cpfsk(input__sequence input__sequence_len input__bps input__h input__k input__m input__beta input__type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2522,10 +2522,10 @@
 
   создать детектор из последовательности символов GMSK
 
-  **Форма вызова:**
+  **Форма вызова [`qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18510):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(_sequence := input__sequence; _sequence_len := input__sequence_len; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(input__sequence input__sequence_len input__k input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2538,10 +2538,10 @@
 
   создать детектор с последовательностью символов CP-FSK
 
-  **Форма вызова:**
+  **Форма вызова [`qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_create_cpfsk(_seq := input__seq; _seq_len := input__seq_len; _ftype := input__ftype; _bps := input__bps; _h := input__h; _k := input__k; _m := input__m; _beta := input__beta; _cpfsk_type := input__cpfsk_type; _callback := input__callback; _context := input__context)
+  audio\dsp\liquid_dsp\qdsync_cccf_create_cpfsk(input__seq input__seq_len input__ftype input__bps input__h input__k input__m input__beta input__cpfsk_type input__callback input__context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2564,10 +2564,10 @@
 
   Настроить object с определенными parameter LIQUID_FEC_GOLAY2412
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L20149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_configure(_q := input__q; _payload_len := input__payload_len; _check := input__check; _fec0 := input__fec0; _fec1 := input__fec1; _ms := input__ms)
+  audio\dsp\liquid_dsp\qpacketmodem_configure(input__q input__payload_len input__check input__fec0 input__fec1 input__ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2580,10 +2580,10 @@
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9304):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2594,7 +2594,7 @@
 
 - [`audio\dsp\qpacketmodem_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e419a2780e328a3)
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `qpacketmodem_create`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [liquid.h:5953](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5953)
 
@@ -2604,10 +2604,10 @@
 
   декодировать packet из модулированных выборок frame, возвращая flag, если CRC прошел, используя декодирование с жестким решением. _return: flag, указывающий, прошла ли проверка целостности данных
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L20119):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode(_q := input__q; _frame := input__frame; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode(input__q input__frame input__payload)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2620,10 +2620,10 @@
 
   декодировать packet из демодулированных bit frame (декодирование с мягким решением)
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L20074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_bits(_q := input__q; _bits := input__bits; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_bits(input__q input__bits input__payload)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2636,10 +2636,10 @@
 
   декодировать packet из модулированных выборок frame, возвращая flag, если CRC прошел с использованием декодирования с мягким решением. _return: flag, указывающий, прошла ли проверка целостности данных
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L20128):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft(_q := input__q; _frame := input__frame; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_soft(input__q input__frame input__payload)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2652,10 +2652,10 @@
 
   Декодируйте весь packet, предполагая, что весь frame был получен. _return: flag, указывающий, прошла ли проверка целостности данных.
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L20103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_payload(_q := input__q; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_payload(input__q input__payload)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2668,10 +2668,10 @@
 
   декодировать символ из модулированных выборок frame, возвращая flag, если все символы получены. _return: flag, указывающий, были ли получены все символы.
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L20029):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_sym(_q := input__q; _symbol := input__symbol)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_sym(input__q input__symbol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2684,10 +2684,10 @@
 
   декодировать packet из index демодулированных символов frame (декодирование с жестким решением) [размер: frame_len x 1] _return : flag, указывающий, прошла ли проверка целостности данных
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20089):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_syms(_q := input__q; _syms := input__syms; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_syms(input__q input__syms input__payload)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2700,10 +2700,10 @@
 
   Уничтожить object, освободив всю выделенную memory
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2716,10 +2716,10 @@
 
   кодировать и модулировать packet в модулированные образцы frame
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L20059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_encode(_q := input__q; _payload := input__payload; _frame := input__frame)
+  audio\dsp\liquid_dsp\qpacketmodem_encode(input__q input__payload input__frame)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2732,10 +2732,10 @@
 
   кодировать packet в немодулированные index символов frame
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20044):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_encode_syms(_q := input__q; _payload := input__payload; _syms := input__syms)
+  audio\dsp\liquid_dsp\qpacketmodem_encode_syms(input__q input__payload input__syms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2748,10 +2748,10 @@
 
   Получите проверку целостности данных, например. LIQUID_CRC_32
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L9352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_crc(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_crc(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2764,10 +2764,10 @@
 
   Получите величину вектора ошибок демодулятора после получения frame
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L9314):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2780,10 +2780,10 @@
 
   Получить фазовую ошибку демодулятора (мгновенную) [радианы]
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L9320):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2796,10 +2796,10 @@
 
   Получите внутреннюю схему прямого исправления ошибок, например. LIQUID_GOLAY_2412
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L9358):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_fec0(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_fec0(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2812,10 +2812,10 @@
 
   Получите внешнюю схему прямого исправления ошибок, например. LIQUID_GOLAY_2412
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L9364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_fec1(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_fec1(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2828,10 +2828,10 @@
 
   Получить длину закодированного frame в символах
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2844,10 +2844,10 @@
 
   Получите схему модуляции, например. LIQUID_MODEM_QPSK
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L9376):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_modscheme(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_modscheme(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2860,10 +2860,10 @@
 
   Получить длину незакодированной/декодированной payload (в byte)
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L9382):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_payload_len(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_payload_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2876,10 +2876,10 @@
 
   Распечатать статус модема на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L9336):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_print(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2892,10 +2892,10 @@
 
   Сброс внутреннего состояния модемного object
 
-  **Форма вызова:**
+  **Форма вызова [`qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9342):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

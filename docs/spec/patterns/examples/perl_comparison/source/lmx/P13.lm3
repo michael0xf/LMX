@@ -3,4 +3,4 @@ Example:
     return: @
     run:
         throws: copy(@concat\throws) copy(@map\throws)
-        return: (concat(rows); map(rows; length))
+        return: (concat(rows); map(rows length))

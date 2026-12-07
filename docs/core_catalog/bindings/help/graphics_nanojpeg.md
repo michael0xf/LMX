@@ -4,15 +4,17 @@ Pinned source version: `1.3.6 (2026-11-03), SVN r21`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_1fe68c07d348c766"></a>
 ## `njDecode`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jpeg` | `const void *` | Parameter of the source C declaration. |
-| `size` | `const int` | Parameter of the source C declaration. |
+| `jpeg` | `c.lmx_graphics_nanojpeg_readonly_void_f2c9c02075` | — |
+| `size` | `c.lmx_graphics_nanojpeg_readonly_int_6d25af5a9d` | — |
 
 ```c
 nj_result_t njDecode ( const void * jpeg , const int size )
@@ -22,10 +24,10 @@ njDecode: Decode a JPEG image. Decodes a memory dump of a JPEG file into interna
 
 **Result:** The error code in case of failure, or NJ_OK (zero) on success.
 
-**Call shape:**
+**Call shape [`njDecode`](../image.lm2#L64756):**
 
 ```lm2
-image\nanojpeg\njDecode(jpeg := input_jpeg; size := input_size)
+image\nanojpeg\njDecode(input_jpeg input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,7 +50,7 @@ njDone: Uninitialize NanoJPEG. Resets NanoJPEG's internal state and frees all me
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`njDone`](../image.lm2#L64809):**
 
 ```lm2
 image\nanojpeg\njDone()
@@ -74,7 +76,7 @@ njGetHeight: Return the height (in pixels) of the most recently decoded image. I
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`njGetHeight`](../image.lm2#L64779):**
 
 ```lm2
 image\nanojpeg\njGetHeight()
@@ -100,7 +102,7 @@ njGetImage: Returns the decoded image data. Returns a pointer to the most recent
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`njGetImage`](../image.lm2#L64769):**
 
 ```lm2
 image\nanojpeg\njGetImage()
@@ -126,7 +128,7 @@ njGetImageSize: Returns the size (in bytes) of the image data returned by njGetI
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`njGetImageSize`](../image.lm2#L64786):**
 
 ```lm2
 image\nanojpeg\njGetImageSize()
@@ -152,7 +154,7 @@ njGetWidth: Return the width (in pixels) of the most recently decoded image. If 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`njGetWidth`](../image.lm2#L64793):**
 
 ```lm2
 image\nanojpeg\njGetWidth()
@@ -178,7 +180,7 @@ njInit: Initialize NanoJPEG. For safety reasons, this should be called at least 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`njInit`](../image.lm2#L64816):**
 
 ```lm2
 image\nanojpeg\njInit()
@@ -204,7 +206,7 @@ njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`njIsColor`](../image.lm2#L64800):**
 
 ```lm2
 image\nanojpeg\njIsColor()

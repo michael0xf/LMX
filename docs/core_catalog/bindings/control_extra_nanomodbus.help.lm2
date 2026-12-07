@@ -54,7 +54,7 @@ C99Help_control_extra_nanomodbus:
             @: arg
             return: c.uint16_t
             run:
-                return: net\modbus\nmbs_crc_calc(data := data; length := length; arg := arg)
+                return: net\modbus\nmbs_crc_calc(data length arg)
     ---
     Tests:
         []char: file "control_extra_nanomodbus.help.lm2"
@@ -72,7 +72,7 @@ C99Help_control_extra_nanomodbus:
                 c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44: input00_00 data
                 c.uint32_t: input00_01 length
                 @: input00_02 arg
-                c.uint16_t: actual00 C99Help_control_extra_nanomodbus\Examples\usage\run(data := input00_00; length := input00_01; arg := input00_02)
+                c.uint16_t: actual00 C99Help_control_extra_nanomodbus\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (14155)
                     return: 0
                 return: 1

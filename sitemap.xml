@@ -2571,6 +2571,16 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Ftext-unicode.ru.md&amp;lang=ru" />
   </url>
   <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Ftypes.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Ftypes.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Ftypes.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Ftypes.ru.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Ftypes.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Ftypes.ru.md&amp;lang=ru" />
+  </url>
+  <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fui.en.md&amp;lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fui.en.md&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fui.ru.md&amp;lang=ru" />

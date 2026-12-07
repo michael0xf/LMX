@@ -2,6 +2,6 @@
 # Expected: ("a", "ab")
 @: input utf8Text("ab")
 @: pattern (literal("a") | "ab")
-@: first matchAt(input; pattern; 0)
-@: whole wholeMatch(input; pattern)
+@: first matchAt(input pattern 0)
+@: whole wholeMatch(input pattern)
 (matchedValue(first\value); matchedValue(whole\value))

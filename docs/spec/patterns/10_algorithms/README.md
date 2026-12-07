@@ -33,8 +33,8 @@ AlgorithmArray:
     return: @
     make:
         throws: copy(@FxSeqAllocate\make\throws) copy(@FxArrayFill\fill\throws)
-        @: out FxSeqAllocate\make(arrayType; size)
-        return: FxArrayFill\fill(out; value)
+        @: out FxSeqAllocate\make(arrayType size)
+        return: FxArrayFill\fill(out value)
 ```
 
 Параметр `arrayType` задаёт существующий тип массива, `size` — его размер, а `value` — одну готовую запись начального значения для общего `fill`. Выделение не предполагает начальных нулей: каждый достигнутый элемент заполняется явно. Ошибки берутся из действительных контрактов выделения и заполнения.

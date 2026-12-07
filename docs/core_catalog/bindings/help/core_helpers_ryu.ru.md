@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_11025e2f6345f24a"></a>
 ## `d2exp`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | Параметр исходного C-объявления. |
-| `precision` | `uint32_t` | Параметр исходного C-объявления. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
 
 ```c
 char * d2exp ( double d , uint32_t precision )
@@ -20,10 +22,10 @@ char * d2exp ( double d , uint32_t precision )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`d2exp`](../text.lm2#L7065):**
 
 ```lm2
-text\ryu\d2exp(d := input_d; precision := input_precision)
+text\ryu\d2exp(input_d input_precision)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,11 +40,11 @@ text\ryu\d2exp(d := input_d; precision := input_precision)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | Параметр исходного C-объявления. |
-| `precision` | `uint32_t` | Параметр исходного C-объявления. |
-| `result` | `char *` | Параметр исходного C-объявления. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
+| `result` | `@char` | — |
 
 ```c
 void d2exp_buffered ( double d , uint32_t precision , char * result )
@@ -50,10 +52,10 @@ void d2exp_buffered ( double d , uint32_t precision , char * result )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`d2exp_buffered`](../text.lm2#L7104):**
 
 ```lm2
-text\ryu\d2exp_buffered(d := input_d; precision := input_precision; result := input_result)
+text\ryu\d2exp_buffered(input_d input_precision input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,11 +70,11 @@ text\ryu\d2exp_buffered(d := input_d; precision := input_precision; result := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | Параметр исходного C-объявления. |
-| `precision` | `uint32_t` | Параметр исходного C-объявления. |
-| `result` | `char *` | Параметр исходного C-объявления. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
+| `result` | `@char` | — |
 
 ```c
 int d2exp_buffered_n ( double d , uint32_t precision , char * result )
@@ -80,10 +82,10 @@ int d2exp_buffered_n ( double d , uint32_t precision , char * result )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`d2exp_buffered_n`](../text.lm2#L7085):**
 
 ```lm2
-text\ryu\d2exp_buffered_n(d := input_d; precision := input_precision; result := input_result)
+text\ryu\d2exp_buffered_n(input_d input_precision input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +100,10 @@ text\ryu\d2exp_buffered_n(d := input_d; precision := input_precision; result := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | Параметр исходного C-объявления. |
-| `precision` | `uint32_t` | Параметр исходного C-объявления. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
 
 ```c
 char * d2fixed ( double d , uint32_t precision )
@@ -109,10 +111,10 @@ char * d2fixed ( double d , uint32_t precision )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`d2fixed`](../text.lm2#L7071):**
 
 ```lm2
-text\ryu\d2fixed(d := input_d; precision := input_precision)
+text\ryu\d2fixed(input_d input_precision)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,11 +129,11 @@ text\ryu\d2fixed(d := input_d; precision := input_precision)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | Параметр исходного C-объявления. |
-| `precision` | `uint32_t` | Параметр исходного C-объявления. |
-| `result` | `char *` | Параметр исходного C-объявления. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
+| `result` | `@char` | — |
 
 ```c
 void d2fixed_buffered ( double d , uint32_t precision , char * result )
@@ -139,10 +141,10 @@ void d2fixed_buffered ( double d , uint32_t precision , char * result )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`d2fixed_buffered`](../text.lm2#L7111):**
 
 ```lm2
-text\ryu\d2fixed_buffered(d := input_d; precision := input_precision; result := input_result)
+text\ryu\d2fixed_buffered(input_d input_precision input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,11 +159,11 @@ text\ryu\d2fixed_buffered(d := input_d; precision := input_precision; result := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `double` | Параметр исходного C-объявления. |
-| `precision` | `uint32_t` | Параметр исходного C-объявления. |
-| `result` | `char *` | Параметр исходного C-объявления. |
+| `d` | `double` | — |
+| `precision` | `c.uint32_t` | — |
+| `result` | `@char` | — |
 
 ```c
 int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
@@ -169,10 +171,10 @@ int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`d2fixed_buffered_n`](../text.lm2#L7092):**
 
 ```lm2
-text\ryu\d2fixed_buffered_n(d := input_d; precision := input_precision; result := input_result)
+text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -187,9 +189,9 @@ text\ryu\d2fixed_buffered_n(d := input_d; precision := input_precision; result :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `double` | Параметр исходного C-объявления. |
+| `f` | `double` | — |
 
 ```c
 char * d2s ( double f )
@@ -197,10 +199,10 @@ char * d2s ( double f )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`d2s`](../text.lm2#L7043):**
 
 ```lm2
-text\ryu\d2s(f := input_f)
+text\ryu\d2s(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,10 +217,10 @@ text\ryu\d2s(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `double` | Параметр исходного C-объявления. |
-| `result` | `char *` | Параметр исходного C-объявления. |
+| `f` | `double` | — |
+| `result` | `@char` | — |
 
 ```c
 void d2s_buffered ( double f , char * result )
@@ -226,10 +228,10 @@ void d2s_buffered ( double f , char * result )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`d2s_buffered`](../text.lm2#L7133):**
 
 ```lm2
-text\ryu\d2s_buffered(f := input_f; result := input_result)
+text\ryu\d2s_buffered(input_f input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +246,10 @@ text\ryu\d2s_buffered(f := input_f; result := input_result)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `double` | Параметр исходного C-объявления. |
-| `result` | `char *` | Параметр исходного C-объявления. |
+| `f` | `double` | — |
+| `result` | `@char` | — |
 
 ```c
 int d2s_buffered_n ( double f , char * result )
@@ -255,10 +257,10 @@ int d2s_buffered_n ( double f , char * result )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`d2s_buffered_n`](../text.lm2#L7123):**
 
 ```lm2
-text\ryu\d2s_buffered_n(f := input_f; result := input_result)
+text\ryu\d2s_buffered_n(input_f input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,9 +275,9 @@ text\ryu\d2s_buffered_n(f := input_f; result := input_result)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | Параметр исходного C-объявления. |
+| `f` | `float` | — |
 
 ```c
 char * f2s ( float f )
@@ -283,10 +285,10 @@ char * f2s ( float f )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`f2s`](../text.lm2#L7053):**
 
 ```lm2
-text\ryu\f2s(f := input_f)
+text\ryu\f2s(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,10 +303,10 @@ text\ryu\f2s(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | Параметр исходного C-объявления. |
-| `result` | `char *` | Параметр исходного C-объявления. |
+| `f` | `float` | — |
+| `result` | `@char` | — |
 
 ```c
 void f2s_buffered ( float f , char * result )
@@ -312,10 +314,10 @@ void f2s_buffered ( float f , char * result )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`f2s_buffered`](../text.lm2#L7155):**
 
 ```lm2
-text\ryu\f2s_buffered(f := input_f; result := input_result)
+text\ryu\f2s_buffered(input_f input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +332,10 @@ text\ryu\f2s_buffered(f := input_f; result := input_result)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `float` | Параметр исходного C-объявления. |
-| `result` | `char *` | Параметр исходного C-объявления. |
+| `f` | `float` | — |
+| `result` | `@char` | — |
 
 ```c
 int f2s_buffered_n ( float f , char * result )
@@ -341,10 +343,10 @@ int f2s_buffered_n ( float f , char * result )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`f2s_buffered_n`](../text.lm2#L7145):**
 
 ```lm2
-text\ryu\f2s_buffered_n(f := input_f; result := input_result)
+text\ryu\f2s_buffered_n(input_f input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

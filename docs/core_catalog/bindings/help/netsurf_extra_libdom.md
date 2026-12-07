@@ -4,16 +4,18 @@ Pinned source version: `0.4.2`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_0dbb77b8862760f5"></a>
 ## `dom__html_select_element_add`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `select` | `dom_html_select_element *` | Parameter of the source C declaration. |
-| `ele` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `before` | `struct dom_html_element *` | Parameter of the source C declaration. |
+| `select` | `@c.dom_html_select_element` | — |
+| `ele` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `before` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
 
 ```c
 dom_exception dom__html_select_element_add ( dom_html_select_element * select , struct dom_html_element * ele , struct dom_html_element * before )
@@ -23,10 +25,10 @@ Functions
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom__html_select_element_add`](../document.lm2#L31422):**
 
 ```lm2
-document\dom\libdom\dom__html_select_element_add(select := input_select; ele := input_ele; before := input_before)
+document\dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,10 +41,10 @@ Source: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `col` | `struct dom_html_options_collection * *` | THe returned collection object |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_options_collection_a348dc17d5` | THe returned collection object |
 
 ```c
 dom_exception dom__html_select_element_get_options ( dom_html_select_element * ele , struct dom_html_options_collection * * col )
@@ -52,10 +54,10 @@ The collection of OPTION elements of this element
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom__html_select_element_get_options`](../document.lm2#L31436):**
 
 ```lm2
-document\dom\libdom\dom__html_select_element_get_options(ele := input_ele; col := input_col)
+document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,10 +70,10 @@ Source: [html_select_element.c:476](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `dom_attr *` | The attribute object |
-| `value` | `bool *` | The returned value |
+| `a` | `@c.dom_attr` | The attribute object |
+| `value` | `@c.bool` | The returned value |
 
 ```c
 dom_exception dom_attr_get_bool ( dom_attr * a , bool * value )
@@ -83,10 +85,10 @@ Get the bool value of this attribute
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a bool
 attribute
 
-**Call shape:**
+**Call shape [`dom_attr_get_bool`](../document.lm2#L26455):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_bool(a := input_a; value := input_value)
+document\dom\libdom\dom_attr_get_bool(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,10 +101,10 @@ Source: [attr.c:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `dom_attr *` | The attribute object |
-| `value` | `uint32_t *` | The returned value |
+| `a` | `@c.dom_attr` | The attribute object |
+| `value` | `@c.uint32_t` | The returned value |
 
 ```c
 dom_exception dom_attr_get_integer ( dom_attr * a , uint32_t * value )
@@ -114,10 +116,10 @@ Get the integer value of this attribute
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a integer
 attribute
 
-**Call shape:**
+**Call shape [`dom_attr_get_integer`](../document.lm2#L26469):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_integer(a := input_a; value := input_value)
+document\dom\libdom\dom_attr_get_integer(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -130,10 +132,10 @@ Source: [attr.c:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_attr_get_name ( struct dom_attr * attr , dom_string * * result )
@@ -141,10 +143,10 @@ static inline dom_exception dom_attr_get_name ( struct dom_attr * attr , dom_str
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_attr_get_name`](../document.lm2#L24824):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_name(attr := input_attr; result := input_result)
+document\dom\libdom\dom_attr_get_name(input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -159,10 +161,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `struct dom_element * *` | Parameter of the source C declaration. |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
 
 ```c
 static inline dom_exception dom_attr_get_owner_element ( struct dom_attr * attr , struct dom_element * * result )
@@ -170,10 +172,10 @@ static inline dom_exception dom_attr_get_owner_element ( struct dom_attr * attr 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_attr_get_owner_element`](../document.lm2#L24770):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_owner_element(attr := input_attr; result := input_result)
+document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -188,10 +190,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `struct dom_type_info * *` | Parameter of the source C declaration. |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_type_info_a27e447c4c` | — |
 
 ```c
 static inline dom_exception dom_attr_get_schema_type_info ( struct dom_attr * attr , struct dom_type_info * * result )
@@ -199,10 +201,10 @@ static inline dom_exception dom_attr_get_schema_type_info ( struct dom_attr * at
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_attr_get_schema_type_info`](../document.lm2#L24782):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_schema_type_info(attr := input_attr; result := input_result)
+document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,10 +219,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `dom_attr *` | The attribute object |
-| `value` | `unsigned short *` | The returned value |
+| `a` | `@c.dom_attr` | The attribute object |
+| `value` | `c.lmx_netsurf_extra_libdom_unsigned_short_12a2dffc03` | The returned value |
 
 ```c
 dom_exception dom_attr_get_short ( dom_attr * a , unsigned short * value )
@@ -232,10 +234,10 @@ Get the short value of this attribute
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a short
 attribute
 
-**Call shape:**
+**Call shape [`dom_attr_get_short`](../document.lm2#L26411):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_short(a := input_a; value := input_value)
+document\dom\libdom\dom_attr_get_short(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,10 +250,10 @@ Source: [attr.c:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_attr_get_specified ( struct dom_attr * attr , bool * result )
@@ -259,10 +261,10 @@ static inline dom_exception dom_attr_get_specified ( struct dom_attr * attr , bo
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_attr_get_specified`](../document.lm2#L24794):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_specified(attr := input_attr; result := input_result)
+document\dom\libdom\dom_attr_get_specified(input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,9 +279,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `dom_attr *` | The attribute node |
+| `a` | `@c.dom_attr` | The attribute node |
 
 ```c
 dom_attr_type dom_attr_get_type ( dom_attr * a )
@@ -312,10 +314,10 @@ Get the Attr Node type
 
 **Result:** the type
 
-**Call shape:**
+**Call shape [`dom_attr_get_type`](../document.lm2#L33491):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_type(a := input_a)
+document\dom\libdom\dom_attr_get_type(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,10 +330,10 @@ Source: [attr.c:187](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_attr_get_value ( struct dom_attr * attr , dom_string * * result )
@@ -339,10 +341,10 @@ static inline dom_exception dom_attr_get_value ( struct dom_attr * attr , dom_st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_attr_get_value`](../document.lm2#L24830):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_value(attr := input_attr; result := input_result)
+document\dom\libdom\dom_attr_get_value(input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,10 +359,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_attr_is_id ( struct dom_attr * attr , bool * result )
@@ -368,10 +370,10 @@ static inline dom_exception dom_attr_is_id ( struct dom_attr * attr , bool * res
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_attr_is_id`](../document.lm2#L24800):**
 
 ```lm2
-document\dom\libdom\dom_attr_is_id(attr := input_attr; result := input_result)
+document\dom\libdom\dom_attr_is_id(input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,9 +388,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `dom_attr *` | The attribute |
+| `a` | `@c.dom_attr` | The attribute |
 
 ```c
 void dom_attr_mark_readonly ( dom_attr * a )
@@ -400,10 +402,10 @@ Set the node as a readonly attribute
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_attr_mark_readonly`](../document.lm2#L33500):**
 
 ```lm2
-document\dom\libdom\dom_attr_mark_readonly(a := input_a)
+document\dom\libdom\dom_attr_mark_readonly(input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -416,10 +418,10 @@ Source: [attr.c:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `dom_attr *` | The attribute object |
-| `value` | `bool` | The new value |
+| `a` | `@c.dom_attr` | The attribute object |
+| `value` | `c.bool` | The new value |
 
 ```c
 dom_exception dom_attr_set_bool ( dom_attr * a , bool value )
@@ -432,10 +434,10 @@ DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a bool
 attribute,
 DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 
-**Call shape:**
+**Call shape [`dom_attr_set_bool`](../document.lm2#L26397):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_bool(a := input_a; value := input_value)
+document\dom\libdom\dom_attr_set_bool(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +450,10 @@ Source: [attr.c:351](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `dom_attr *` | The attribute object |
-| `value` | `uint32_t` | The new value |
+| `a` | `@c.dom_attr` | The attribute object |
+| `value` | `c.uint32_t` | The new value |
 
 ```c
 dom_exception dom_attr_set_integer ( dom_attr * a , uint32_t value )
@@ -464,10 +466,10 @@ DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a integer
 attribute,
 DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 
-**Call shape:**
+**Call shape [`dom_attr_set_integer`](../document.lm2#L26441):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_integer(a := input_a; value := input_value)
+document\dom\libdom\dom_attr_set_integer(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +482,10 @@ Source: [attr.c:217](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `dom_attr *` | The attribute object |
-| `value` | `unsigned short` | The new value |
+| `a` | `@c.dom_attr` | The attribute object |
+| `value` | `c.lmx_netsurf_extra_libdom_unsigned_short_e62a3bf7dd` | The new value |
 
 ```c
 dom_exception dom_attr_set_short ( dom_attr * a , unsigned short value )
@@ -496,10 +498,10 @@ DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a short
 attribute,
 DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 
-**Call shape:**
+**Call shape [`dom_attr_set_short`](../document.lm2#L26426):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_short(a := input_a; value := input_value)
+document\dom\libdom\dom_attr_set_short(input_a input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,10 +514,10 @@ Source: [attr.c:284](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `value` | `dom_string *` | Parameter of the source C declaration. |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `value` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_attr_set_value ( struct dom_attr * attr , dom_string * value )
@@ -523,10 +525,10 @@ static inline dom_exception dom_attr_set_value ( struct dom_attr * attr , dom_st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_attr_set_value`](../document.lm2#L24812):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_value(attr := input_attr; value := input_value)
+document\dom\libdom\dom_attr_set_value(input_attr input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,10 +543,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `struct dom_characterdata *` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
+| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
+| `data` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_characterdata_append_data ( struct dom_characterdata * cdata , dom_string * data )
@@ -552,10 +554,10 @@ static inline dom_exception dom_characterdata_append_data ( struct dom_character
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_characterdata_append_data`](../document.lm2#L24914):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_append_data(cdata := input_cdata; data := input_data)
+document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,11 +572,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `struct dom_characterdata *` | Parameter of the source C declaration. |
-| `offset` | `uint32_t` | Parameter of the source C declaration. |
-| `count` | `uint32_t` | Parameter of the source C declaration. |
+| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
+| `offset` | `c.uint32_t` | — |
+| `count` | `c.uint32_t` | — |
 
 ```c
 static inline dom_exception dom_characterdata_delete_data ( struct dom_characterdata * cdata , uint32_t offset , uint32_t count )
@@ -582,10 +584,10 @@ static inline dom_exception dom_characterdata_delete_data ( struct dom_character
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_characterdata_delete_data`](../document.lm2#L24860):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_delete_data(cdata := input_cdata; offset := input_offset; count := input_count)
+document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -600,10 +602,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `struct dom_characterdata *` | Parameter of the source C declaration. |
-| `data` | `dom_string * *` | Parameter of the source C declaration. |
+| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
+| `data` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_characterdata_get_data ( struct dom_characterdata * cdata , dom_string * * data )
@@ -611,10 +613,10 @@ static inline dom_exception dom_characterdata_get_data ( struct dom_characterdat
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_characterdata_get_data`](../document.lm2#L24902):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_get_data(cdata := input_cdata; data := input_data)
+document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,10 +631,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `struct dom_characterdata *` | Parameter of the source C declaration. |
-| `length` | `dom_ulong *` | Parameter of the source C declaration. |
+| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
+| `length` | `@c.dom_ulong` | — |
 
 ```c
 static inline dom_exception dom_characterdata_get_length ( struct dom_characterdata * cdata , dom_ulong * length )
@@ -640,10 +642,10 @@ static inline dom_exception dom_characterdata_get_length ( struct dom_characterd
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_characterdata_get_length`](../document.lm2#L24932):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_get_length(cdata := input_cdata; length := input_length)
+document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,11 +660,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `struct dom_characterdata *` | Parameter of the source C declaration. |
-| `offset` | `uint32_t` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
+| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
+| `offset` | `c.uint32_t` | — |
+| `data` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_characterdata_insert_data ( struct dom_characterdata * cdata , uint32_t offset , dom_string * data )
@@ -670,10 +672,10 @@ static inline dom_exception dom_characterdata_insert_data ( struct dom_character
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_characterdata_insert_data`](../document.lm2#L24890):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_insert_data(cdata := input_cdata; offset := input_offset; data := input_data)
+document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,12 +690,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `struct dom_characterdata *` | Parameter of the source C declaration. |
-| `offset` | `uint32_t` | Parameter of the source C declaration. |
-| `count` | `uint32_t` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
+| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
+| `offset` | `c.uint32_t` | — |
+| `count` | `c.uint32_t` | — |
+| `data` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_characterdata_replace_data ( struct dom_characterdata * cdata , uint32_t offset , uint32_t count , dom_string * data )
@@ -701,10 +703,10 @@ static inline dom_exception dom_characterdata_replace_data ( struct dom_characte
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_characterdata_replace_data`](../document.lm2#L24876):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_replace_data(cdata := input_cdata; offset := input_offset; count := input_count; data := input_data)
+document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,10 +721,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `struct dom_characterdata *` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
+| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
+| `data` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_characterdata_set_data ( struct dom_characterdata * cdata , dom_string * data )
@@ -730,10 +732,10 @@ static inline dom_exception dom_characterdata_set_data ( struct dom_characterdat
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_characterdata_set_data`](../document.lm2#L24920):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_set_data(cdata := input_cdata; data := input_data)
+document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,12 +750,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cdata` | `struct dom_characterdata *` | Parameter of the source C declaration. |
-| `offset` | `uint32_t` | Parameter of the source C declaration. |
-| `count` | `uint32_t` | Parameter of the source C declaration. |
-| `data` | `dom_string * *` | Parameter of the source C declaration. |
+| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
+| `offset` | `c.uint32_t` | — |
+| `count` | `c.uint32_t` | — |
+| `data` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_characterdata_substring_data ( struct dom_characterdata * cdata , uint32_t offset , uint32_t count , dom_string * * data )
@@ -761,10 +763,10 @@ static inline dom_exception dom_characterdata_substring_data ( struct dom_charac
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_characterdata_substring_data`](../document.lm2#L24846):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_substring_data(cdata := input_cdata; offset := input_offset; count := input_count; data := input_data)
+document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -779,11 +781,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `struct dom_node * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
 
 ```c
 static inline dom_exception dom_document_adopt_node ( struct dom_document * doc , struct dom_node * node , struct dom_node * * result )
@@ -791,10 +793,10 @@ static inline dom_exception dom_document_adopt_node ( struct dom_document * doc 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_adopt_node`](../document.lm2#L24981):**
 
 ```lm2
-document\dom\libdom\dom_document_adopt_node(doc := input_doc; node := input_node; result := input_result)
+document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -809,11 +811,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_attr * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `name` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
 
 ```c
 static inline dom_exception dom_document_create_attribute ( struct dom_document * doc , dom_string * name , struct dom_attr * * result )
@@ -821,10 +823,10 @@ static inline dom_exception dom_document_create_attribute ( struct dom_document 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_attribute`](../document.lm2#L25125):**
 
 ```lm2
-document\dom\libdom\dom_document_create_attribute(doc := input_doc; name := input_name; result := input_result)
+document\dom\libdom\dom_document_create_attribute(input_doc input_name input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -839,12 +841,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `qname` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_attr * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `namespace` | `@c.dom_string` | — |
+| `qname` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
 
 ```c
 static inline dom_exception dom_document_create_attribute_ns ( struct dom_document * doc , dom_string * namespace , dom_string * qname , struct dom_attr * * result )
@@ -852,10 +854,10 @@ static inline dom_exception dom_document_create_attribute_ns ( struct dom_docume
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_attribute_ns`](../document.lm2#L25081):**
 
 ```lm2
-document\dom\libdom\dom_document_create_attribute_ns(doc := input_doc; namespace := input_namespace; qname := input_qname; result := input_result)
+document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace input_qname input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,11 +872,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_cdata_section * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `data` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_cdata_section_52512fc673` | — |
 
 ```c
 static inline dom_exception dom_document_create_cdata_section ( struct dom_document * doc , dom_string * data , struct dom_cdata_section * * result )
@@ -882,10 +884,10 @@ static inline dom_exception dom_document_create_cdata_section ( struct dom_docum
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_cdata_section`](../document.lm2#L25211):**
 
 ```lm2
-document\dom\libdom\dom_document_create_cdata_section(doc := input_doc; data := input_data; result := input_result)
+document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,11 +902,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_comment * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `data` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_comment_6bb0d46d0a` | — |
 
 ```c
 static inline dom_exception dom_document_create_comment ( struct dom_document * doc , dom_string * data , struct dom_comment * * result )
@@ -912,10 +914,10 @@ static inline dom_exception dom_document_create_comment ( struct dom_document * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_comment`](../document.lm2#L25095):**
 
 ```lm2
-document\dom\libdom\dom_document_create_comment(doc := input_doc; data := input_data; result := input_result)
+document\dom\libdom\dom_document_create_comment(input_doc input_data input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +932,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `struct dom_document_fragment * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_document_fragment_ee628e3283` | — |
 
 ```c
 static inline dom_exception dom_document_create_document_fragment ( struct dom_document * doc , struct dom_document_fragment * * result )
@@ -941,10 +943,10 @@ static inline dom_exception dom_document_create_document_fragment ( struct dom_d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_document_fragment`](../document.lm2#L25051):**
 
 ```lm2
-document\dom\libdom\dom_document_create_document_fragment(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_create_document_fragment(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,11 +961,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `tag_name` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_element * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `tag_name` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
 
 ```c
 static inline dom_exception dom_document_create_element ( struct dom_document * doc , dom_string * tag_name , struct dom_element * * result )
@@ -971,10 +973,10 @@ static inline dom_exception dom_document_create_element ( struct dom_document * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_element`](../document.lm2#L25238):**
 
 ```lm2
-document\dom\libdom\dom_document_create_element(doc := input_doc; tag_name := input_tag_name; result := input_result)
+document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,12 +991,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `qname` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_element * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `namespace` | `@c.dom_string` | — |
+| `qname` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
 
 ```c
 static inline dom_exception dom_document_create_element_ns ( struct dom_document * doc , dom_string * namespace , dom_string * qname , struct dom_element * * result )
@@ -1002,10 +1004,10 @@ static inline dom_exception dom_document_create_element_ns ( struct dom_document
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_element_ns`](../document.lm2#L25171):**
 
 ```lm2
-document\dom\libdom\dom_document_create_element_ns(doc := input_doc; namespace := input_namespace; qname := input_qname; result := input_result)
+document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace input_qname input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,11 +1022,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_entity_reference * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `name` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_entity_reference_d3fcec1caa` | — |
 
 ```c
 static inline dom_exception dom_document_create_entity_reference ( struct dom_document * doc , dom_string * name , struct dom_entity_reference * * result )
@@ -1032,10 +1034,10 @@ static inline dom_exception dom_document_create_entity_reference ( struct dom_do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_entity_reference`](../document.lm2#L25197):**
 
 ```lm2
-document\dom\libdom\dom_document_create_entity_reference(doc := input_doc; name := input_name; result := input_result)
+document\dom\libdom\dom_document_create_entity_reference(input_doc input_name input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1050,12 +1052,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `target` | `dom_string *` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_processing_instruction * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `target` | `@c.dom_string` | — |
+| `data` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_processing_instruction_c47f5c2a8d` | — |
 
 ```c
 static inline dom_exception dom_document_create_processing_instruction ( struct dom_document * doc , dom_string * target , dom_string * data , struct dom_processing_instruction * * result )
@@ -1063,10 +1065,10 @@ static inline dom_exception dom_document_create_processing_instruction ( struct 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_processing_instruction`](../document.lm2#L25111):**
 
 ```lm2
-document\dom\libdom\dom_document_create_processing_instruction(doc := input_doc; target := input_target; data := input_data; result := input_result)
+document\dom\libdom\dom_document_create_processing_instruction(input_doc input_target input_data input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1081,11 +1083,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_text * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `data` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_text_d8af993101` | — |
 
 ```c
 static inline dom_exception dom_document_create_text_node ( struct dom_document * doc , dom_string * data , struct dom_text * * result )
@@ -1093,10 +1095,10 @@ static inline dom_exception dom_document_create_text_node ( struct dom_document 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_create_text_node`](../document.lm2#L25139):**
 
 ```lm2
-document\dom\libdom\dom_document_create_text_node(doc := input_doc; data := input_data; result := input_result)
+document\dom\libdom\dom_document_create_text_node(input_doc input_data input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,10 +1113,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `struct dom_document_type * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cb42973bb2` | — |
 
 ```c
 static inline dom_exception dom_document_get_doctype ( struct dom_document * doc , struct dom_document_type * * result )
@@ -1122,10 +1124,10 @@ static inline dom_exception dom_document_get_doctype ( struct dom_document * doc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_doctype`](../document.lm2#L25009):**
 
 ```lm2
-document\dom\libdom\dom_document_get_doctype(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_doctype(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,10 +1142,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `struct dom_element * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
 
 ```c
 static inline dom_exception dom_document_get_document_element ( struct dom_document * doc , struct dom_element * * result )
@@ -1151,10 +1153,10 @@ static inline dom_exception dom_document_get_document_element ( struct dom_docum
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_document_element`](../document.lm2#L24967):**
 
 ```lm2
-document\dom\libdom\dom_document_get_document_element(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_document_element(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1169,10 +1171,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `struct dom_configuration * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_configuration_a09f514505` | — |
 
 ```c
 static inline dom_exception dom_document_get_dom_config ( struct dom_document * doc , struct dom_configuration * * result )
@@ -1180,10 +1182,10 @@ static inline dom_exception dom_document_get_dom_config ( struct dom_document * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_dom_config`](../document.lm2#L25021):**
 
 ```lm2
-document\dom\libdom\dom_document_get_dom_config(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,11 +1200,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `id` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_element * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `id` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
 
 ```c
 static inline dom_exception dom_document_get_element_by_id ( struct dom_document * doc , dom_string * id , struct dom_element * * result )
@@ -1210,10 +1212,10 @@ static inline dom_exception dom_document_get_element_by_id ( struct dom_document
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_element_by_id`](../document.lm2#L25225):**
 
 ```lm2
-document\dom\libdom\dom_document_get_element_by_id(doc := input_doc; id := input_id; result := input_result)
+document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,11 +1230,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `tagname` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_nodelist * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `tagname` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
 
 ```c
 static inline dom_exception dom_document_get_elements_by_tag_name ( struct dom_document * doc , dom_string * tagname , struct dom_nodelist * * result )
@@ -1240,10 +1242,10 @@ static inline dom_exception dom_document_get_elements_by_tag_name ( struct dom_d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_elements_by_tag_name`](../document.lm2#L25065):**
 
 ```lm2
-document\dom\libdom\dom_document_get_elements_by_tag_name(doc := input_doc; tagname := input_tagname; result := input_result)
+document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagname input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,12 +1260,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `localname` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_nodelist * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `namespace` | `@c.dom_string` | — |
+| `localname` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
 
 ```c
 static inline dom_exception dom_document_get_elements_by_tag_name_ns ( struct dom_document * doc , dom_string * namespace , dom_string * localname , struct dom_nodelist * * result )
@@ -1271,10 +1273,10 @@ static inline dom_exception dom_document_get_elements_by_tag_name_ns ( struct do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_elements_by_tag_name_ns`](../document.lm2#L25155):**
 
 ```lm2
-document\dom\libdom\dom_document_get_elements_by_tag_name_ns(doc := input_doc; namespace := input_namespace; localname := input_localname; result := input_result)
+document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_namespace input_localname input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1289,10 +1291,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `dom_implementation * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `@@c.dom_implementation` | — |
 
 ```c
 static inline dom_exception dom_document_get_implementation ( struct dom_document * doc , dom_implementation * * result )
@@ -1300,10 +1302,10 @@ static inline dom_exception dom_document_get_implementation ( struct dom_documen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_implementation`](../document.lm2#L25183):**
 
 ```lm2
-document\dom\libdom\dom_document_get_implementation(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_implementation(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1318,10 +1320,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_get_input_encoding ( struct dom_document * doc , dom_string * * result )
@@ -1329,10 +1331,10 @@ static inline dom_exception dom_document_get_input_encoding ( struct dom_documen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_input_encoding`](../document.lm2#L25291):**
 
 ```lm2
-document\dom\libdom\dom_document_get_input_encoding(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1347,10 +1349,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_document *` | Parameter of the source C declaration. |
-| `result` | `dom_document_quirks_mode *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_document` | — |
+| `result` | `@c.dom_document_quirks_mode` | — |
 
 ```c
 static inline dom_exception dom_document_get_quirks_mode ( dom_document * doc , dom_document_quirks_mode * result )
@@ -1358,10 +1360,10 @@ static inline dom_exception dom_document_get_quirks_mode ( dom_document * doc , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_quirks_mode`](../document.lm2#L26493):**
 
 ```lm2
-document\dom\libdom\dom_document_get_quirks_mode(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1376,10 +1378,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_document_get_strict_error_checking ( struct dom_document * doc , bool * result )
@@ -1387,10 +1389,10 @@ static inline dom_exception dom_document_get_strict_error_checking ( struct dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_strict_error_checking`](../document.lm2#L25250):**
 
 ```lm2
-document\dom\libdom\dom_document_get_strict_error_checking(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,10 +1407,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_get_uri ( struct dom_document * doc , dom_string * * result )
@@ -1416,10 +1418,10 @@ static inline dom_exception dom_document_get_uri ( struct dom_document * doc , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_uri`](../document.lm2#L25297):**
 
 ```lm2
-document\dom\libdom\dom_document_get_uri(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_uri(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1434,10 +1436,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_get_xml_encoding ( struct dom_document * doc , dom_string * * result )
@@ -1445,10 +1447,10 @@ static inline dom_exception dom_document_get_xml_encoding ( struct dom_document 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_xml_encoding`](../document.lm2#L25303):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_encoding(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,10 +1465,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_document_get_xml_standalone ( struct dom_document * doc , bool * result )
@@ -1474,10 +1476,10 @@ static inline dom_exception dom_document_get_xml_standalone ( struct dom_documen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_xml_standalone`](../document.lm2#L25256):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_standalone(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1492,10 +1494,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_get_xml_version ( struct dom_document * doc , dom_string * * result )
@@ -1503,10 +1505,10 @@ static inline dom_exception dom_document_get_xml_version ( struct dom_document *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_get_xml_version`](../document.lm2#L25309):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_version(doc := input_doc; result := input_result)
+document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1521,12 +1523,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `deep` | `bool` | Parameter of the source C declaration. |
-| `result` | `struct dom_node * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `deep` | `c.bool` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
 
 ```c
 static inline dom_exception dom_document_import_node ( struct dom_document * doc , struct dom_node * node , bool deep , struct dom_node * * result )
@@ -1534,10 +1536,10 @@ static inline dom_exception dom_document_import_node ( struct dom_document * doc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_import_node`](../document.lm2#L24997):**
 
 ```lm2
-document\dom\libdom\dom_document_import_node(doc := input_doc; node := input_node; deep := input_deep; result := input_result)
+document\dom\libdom\dom_document_import_node(input_doc input_node input_deep input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1552,9 +1554,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
 
 ```c
 static inline dom_exception dom_document_normalize ( struct dom_document * doc )
@@ -1562,10 +1564,10 @@ static inline dom_exception dom_document_normalize ( struct dom_document * doc )
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_normalize`](../document.lm2#L24502):**
 
 ```lm2
-document\dom\libdom\dom_document_normalize(doc := input_doc)
+document\dom\libdom\dom_document_normalize(input_doc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1580,13 +1582,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `qname` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_node * *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `namespace` | `@c.dom_string` | — |
+| `qname` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
 
 ```c
 static inline dom_exception dom_document_rename_node ( struct dom_document * doc , struct dom_node * node , dom_string * namespace , dom_string * qname , struct dom_node * * result )
@@ -1594,10 +1596,10 @@ static inline dom_exception dom_document_rename_node ( struct dom_document * doc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_rename_node`](../document.lm2#L25039):**
 
 ```lm2
-document\dom\libdom\dom_document_rename_node(doc := input_doc; node := input_node; namespace := input_namespace; qname := input_qname; result := input_result)
+document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespace input_qname input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1612,10 +1614,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_document *` | Parameter of the source C declaration. |
-| `quirks` | `dom_document_quirks_mode` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_document` | — |
+| `quirks` | `c.dom_document_quirks_mode` | — |
 
 ```c
 static inline dom_exception dom_document_set_quirks_mode ( dom_document * doc , dom_document_quirks_mode quirks )
@@ -1623,10 +1625,10 @@ static inline dom_exception dom_document_set_quirks_mode ( dom_document * doc , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_set_quirks_mode`](../document.lm2#L26481):**
 
 ```lm2
-document\dom\libdom\dom_document_set_quirks_mode(doc := input_doc; quirks := input_quirks)
+document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,10 +1643,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `strict` | `bool` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `strict` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_document_set_strict_error_checking ( struct dom_document * doc , bool strict )
@@ -1652,10 +1654,10 @@ static inline dom_exception dom_document_set_strict_error_checking ( struct dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_set_strict_error_checking`](../document.lm2#L24955):**
 
 ```lm2
-document\dom\libdom\dom_document_set_strict_error_checking(doc := input_doc; strict := input_strict)
+document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_strict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1670,10 +1672,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `uri` | `dom_string *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `uri` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_set_uri ( struct dom_document * doc , dom_string * uri )
@@ -1681,10 +1683,10 @@ static inline dom_exception dom_document_set_uri ( struct dom_document * doc , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_set_uri`](../document.lm2#L25268):**
 
 ```lm2
-document\dom\libdom\dom_document_set_uri(doc := input_doc; uri := input_uri)
+document\dom\libdom\dom_document_set_uri(input_doc input_uri)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1699,10 +1701,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `standalone` | `bool` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `standalone` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_document_set_xml_standalone ( struct dom_document * doc , bool standalone )
@@ -1710,10 +1712,10 @@ static inline dom_exception dom_document_set_xml_standalone ( struct dom_documen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_set_xml_standalone`](../document.lm2#L24944):**
 
 ```lm2
-document\dom\libdom\dom_document_set_xml_standalone(doc := input_doc; standalone := input_standalone)
+document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1728,10 +1730,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `struct dom_document *` | Parameter of the source C declaration. |
-| `version` | `dom_string *` | Parameter of the source C declaration. |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `version` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_set_xml_version ( struct dom_document * doc , dom_string * version )
@@ -1739,10 +1741,10 @@ static inline dom_exception dom_document_set_xml_version ( struct dom_document *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_set_xml_version`](../document.lm2#L25279):**
 
 ```lm2
-document\dom\libdom\dom_document_set_xml_version(doc := input_doc; version := input_version)
+document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1757,10 +1759,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `struct dom_document_type *` | Parameter of the source C declaration. |
-| `result` | `struct dom_namednodemap * *` | Parameter of the source C declaration. |
+| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_91ab7b5c74` | — |
 
 ```c
 static inline dom_exception dom_document_type_get_entities ( struct dom_document_type * doc_type , struct dom_namednodemap * * result )
@@ -1768,10 +1770,10 @@ static inline dom_exception dom_document_type_get_entities ( struct dom_document
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_type_get_entities`](../document.lm2#L25351):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_entities(doc_type := input_doc_type; result := input_result)
+document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1786,10 +1788,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `struct dom_document_type *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_type_get_internal_subset ( struct dom_document_type * doc_type , dom_string * * result )
@@ -1797,10 +1799,10 @@ static inline dom_exception dom_document_type_get_internal_subset ( struct dom_d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_type_get_internal_subset`](../document.lm2#L25321):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_internal_subset(doc_type := input_doc_type; result := input_result)
+document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1815,10 +1817,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `struct dom_document_type *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_type_get_name ( struct dom_document_type * doc_type , dom_string * * result )
@@ -1826,10 +1828,10 @@ static inline dom_exception dom_document_type_get_name ( struct dom_document_typ
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_type_get_name`](../document.lm2#L25327):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_name(doc_type := input_doc_type; result := input_result)
+document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1844,10 +1846,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `struct dom_document_type *` | Parameter of the source C declaration. |
-| `result` | `struct dom_namednodemap * *` | Parameter of the source C declaration. |
+| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_91ab7b5c74` | — |
 
 ```c
 static inline dom_exception dom_document_type_get_notations ( struct dom_document_type * doc_type , struct dom_namednodemap * * result )
@@ -1855,10 +1857,10 @@ static inline dom_exception dom_document_type_get_notations ( struct dom_documen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_type_get_notations`](../document.lm2#L25357):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_notations(doc_type := input_doc_type; result := input_result)
+document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1873,10 +1875,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `struct dom_document_type *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_type_get_public_id ( struct dom_document_type * doc_type , dom_string * * result )
@@ -1884,10 +1886,10 @@ static inline dom_exception dom_document_type_get_public_id ( struct dom_documen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_type_get_public_id`](../document.lm2#L25333):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_public_id(doc_type := input_doc_type; result := input_result)
+document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1902,10 +1904,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc_type` | `struct dom_document_type *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_document_type_get_system_id ( struct dom_document_type * doc_type , dom_string * * result )
@@ -1913,10 +1915,10 @@ static inline dom_exception dom_document_type_get_system_id ( struct dom_documen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_document_type_get_system_id`](../document.lm2#L25339):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_system_id(doc_type := input_doc_type; result := input_result)
+document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1931,11 +1933,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `value` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@c.dom_string` | — |
+| `value` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_element_get_attribute ( struct dom_element * element , dom_string * name , dom_string * * value )
@@ -1943,10 +1945,10 @@ static inline dom_exception dom_element_get_attribute ( struct dom_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_attribute`](../document.lm2#L25570):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute(element := input_element; name := input_name; value := input_value)
+document\dom\libdom\dom_element_get_attribute(input_element input_name input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1961,11 +1963,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_attr * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
 
 ```c
 static inline dom_exception dom_element_get_attribute_node ( struct dom_element * element , dom_string * name , struct dom_attr * * result )
@@ -1973,10 +1975,10 @@ static inline dom_exception dom_element_get_attribute_node ( struct dom_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_attribute_node`](../document.lm2#L25469):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_node(element := input_element; name := input_name; result := input_result)
+document\dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1991,12 +1993,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `localname` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_attr * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `namespace` | `@c.dom_string` | — |
+| `localname` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
 
 ```c
 static inline dom_exception dom_element_get_attribute_node_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , struct dom_attr * * result )
@@ -2004,10 +2006,10 @@ static inline dom_exception dom_element_get_attribute_node_ns ( struct dom_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_attribute_node_ns`](../document.lm2#L25513):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_node_ns(element := input_element; namespace := input_namespace; localname := input_localname; result := input_result)
+document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2022,12 +2024,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `localname` | `dom_string *` | Parameter of the source C declaration. |
-| `value` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `namespace` | `@c.dom_string` | — |
+| `localname` | `@c.dom_string` | — |
+| `value` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_element_get_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , dom_string * * value )
@@ -2035,10 +2037,10 @@ static inline dom_exception dom_element_get_attribute_ns ( struct dom_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_attribute_ns`](../document.lm2#L25455):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_ns(element := input_element; namespace := input_namespace; localname := input_localname; value := input_value)
+document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,11 +2055,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `classes` | `lwc_string * * *` | Parameter of the source C declaration. |
-| `n_classes` | `uint32_t *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `classes` | `@@@c.lwc_string` | — |
+| `n_classes` | `@c.uint32_t` | — |
 
 ```c
 static inline dom_exception dom_element_get_classes ( struct dom_element * element , lwc_string * * * classes , uint32_t * n_classes )
@@ -2065,10 +2067,10 @@ static inline dom_exception dom_element_get_classes ( struct dom_element * eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_classes`](../document.lm2#L25658):**
 
 ```lm2
-document\dom\libdom\dom_element_get_classes(element := input_element; classes := input_classes; n_classes := input_n_classes)
+document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2083,11 +2085,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_nodelist * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
 
 ```c
 static inline dom_exception dom_element_get_elements_by_tag_name ( struct dom_element * element , dom_string * name , struct dom_nodelist * * result )
@@ -2095,10 +2097,10 @@ static inline dom_exception dom_element_get_elements_by_tag_name ( struct dom_el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_elements_by_tag_name`](../document.lm2#L25439):**
 
 ```lm2
-document\dom\libdom\dom_element_get_elements_by_tag_name(element := input_element; name := input_name; result := input_result)
+document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2113,12 +2115,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `localname` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_nodelist * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `namespace` | `@c.dom_string` | — |
+| `localname` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
 
 ```c
 static inline dom_exception dom_element_get_elements_by_tag_name_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , struct dom_nodelist * * result )
@@ -2126,10 +2128,10 @@ static inline dom_exception dom_element_get_elements_by_tag_name_ns ( struct dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_elements_by_tag_name_ns`](../document.lm2#L25602):**
 
 ```lm2
-document\dom\libdom\dom_element_get_elements_by_tag_name_ns(element := input_element; namespace := input_namespace; localname := input_localname; result := input_result)
+document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2144,10 +2146,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `result` | `struct dom_type_info * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_type_info_a27e447c4c` | — |
 
 ```c
 static inline dom_exception dom_element_get_schema_type_info ( struct dom_element * element , struct dom_type_info * * result )
@@ -2155,10 +2157,10 @@ static inline dom_exception dom_element_get_schema_type_info ( struct dom_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_schema_type_info`](../document.lm2#L25425):**
 
 ```lm2
-document\dom\libdom\dom_element_get_schema_type_info(element := input_element; result := input_result)
+document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2173,10 +2175,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_element_get_tag_name ( struct dom_element * element , dom_string * * name )
@@ -2184,10 +2186,10 @@ static inline dom_exception dom_element_get_tag_name ( struct dom_element * elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_get_tag_name`](../document.lm2#L25670):**
 
 ```lm2
-document\dom\libdom\dom_element_get_tag_name(element := input_element; name := input_name)
+document\dom\libdom\dom_element_get_tag_name(input_element input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2202,11 +2204,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@c.dom_string` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_element_has_attribute ( struct dom_element * element , dom_string * name , bool * result )
@@ -2214,10 +2216,10 @@ static inline dom_exception dom_element_has_attribute ( struct dom_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_has_attribute`](../document.lm2#L25497):**
 
 ```lm2
-document\dom\libdom\dom_element_has_attribute(element := input_element; name := input_name; result := input_result)
+document\dom\libdom\dom_element_has_attribute(input_element input_name input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2232,12 +2234,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `localname` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `namespace` | `@c.dom_string` | — |
+| `localname` | `@c.dom_string` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_element_has_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , bool * result )
@@ -2245,10 +2247,10 @@ static inline dom_exception dom_element_has_attribute_ns ( struct dom_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_has_attribute_ns`](../document.lm2#L25586):**
 
 ```lm2
-document\dom\libdom\dom_element_has_attribute_ns(element := input_element; namespace := input_namespace; localname := input_localname; result := input_result)
+document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2263,11 +2265,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `lwc_string *` | Parameter of the source C declaration. |
-| `match` | `bool *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@c.lwc_string` | — |
+| `match` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_element_has_class ( struct dom_element * element , lwc_string * name , bool * match )
@@ -2275,10 +2277,10 @@ static inline dom_exception dom_element_has_class ( struct dom_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_has_class`](../document.lm2#L25483):**
 
 ```lm2
-document\dom\libdom\dom_element_has_class(element := input_element; name := input_name; match := input_match)
+document\dom\libdom\dom_element_has_class(input_element input_name input_match)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2293,11 +2295,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_element *` | Element to consider |
-| `name` | `lwc_string *` | Node name to look for |
-| `ancestor` | `dom_element * *` | Pointer to location to receive node. |
+| `element` | `@c.dom_element` | Element to consider |
+| `name` | `@c.lwc_string` | Node name to look for |
+| `ancestor` | `@@c.dom_element` | Pointer to location to receive node. |
 
 ```c
 dom_exception dom_element_named_ancestor_node ( dom_element * element , lwc_string * name , dom_element * * ancestor )
@@ -2311,10 +2313,10 @@ The caller is responsible for unreffing the returned node.
 
 **Result:** DOM_NO_ERR.
 
-**Call shape:**
+**Call shape [`dom_element_named_ancestor_node`](../document.lm2#L26511):**
 
 ```lm2
-document\dom\libdom\dom_element_named_ancestor_node(element := input_element; name := input_name; ancestor := input_ancestor)
+document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2327,11 +2329,11 @@ Source: [element.c:1232](https://github.com/netsurf-browser/libdom/blob/e4150b65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_element *` | Element to consider |
-| `name` | `lwc_string *` | Node name to look for |
-| `parent` | `dom_element * *` | Pointer to location to receive node pointer |
+| `element` | `@c.dom_element` | Element to consider |
+| `name` | `@c.lwc_string` | Node name to look for |
+| `parent` | `@@c.dom_element` | Pointer to location to receive node pointer |
 
 ```c
 dom_exception dom_element_named_parent_node ( dom_element * element , lwc_string * name , dom_element * * parent )
@@ -2343,10 +2345,10 @@ The caller is responsible for unreffing the returned node.
 
 **Result:** DOM_NO_ERR.
 
-**Call shape:**
+**Call shape [`dom_element_named_parent_node`](../document.lm2#L26526):**
 
 ```lm2
-document\dom\libdom\dom_element_named_parent_node(element := input_element; name := input_name; parent := input_parent)
+document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2359,10 +2361,10 @@ Source: [element.c:1264](https://github.com/netsurf-browser/libdom/blob/e4150b65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_element *` | Element to consider |
-| `parent` | `dom_element * *` | Pointer to location to receive node pointer |
+| `element` | `@c.dom_element` | Element to consider |
+| `parent` | `@@c.dom_element` | Pointer to location to receive node pointer |
 
 ```c
 dom_exception dom_element_parent_node ( dom_element * element , dom_element * * parent )
@@ -2374,10 +2376,10 @@ The caller is responsible for unreffing the returned node.
 
 **Result:** DOM_NO_ERR.
 
-**Call shape:**
+**Call shape [`dom_element_parent_node`](../document.lm2#L26540):**
 
 ```lm2
-document\dom\libdom\dom_element_parent_node(element := input_element; parent := input_parent)
+document\dom\libdom\dom_element_parent_node(input_element input_parent)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,10 +2392,10 @@ Source: [element.c:1296](https://github.com/netsurf-browser/libdom/blob/e4150b65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_element_remove_attribute ( struct dom_element * element , dom_string * name )
@@ -2401,10 +2403,10 @@ static inline dom_exception dom_element_remove_attribute ( struct dom_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_remove_attribute`](../document.lm2#L25614):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute(element := input_element; name := input_name)
+document\dom\libdom\dom_element_remove_attribute(input_element input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2419,11 +2421,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `struct dom_attr * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
 
 ```c
 static inline dom_exception dom_element_remove_attribute_node ( struct dom_element * element , struct dom_attr * attr , struct dom_attr * * result )
@@ -2431,10 +2433,10 @@ static inline dom_exception dom_element_remove_attribute_node ( struct dom_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_remove_attribute_node`](../document.lm2#L25399):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute_node(element := input_element; attr := input_attr; result := input_result)
+document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2449,11 +2451,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `localname` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `namespace` | `@c.dom_string` | — |
+| `localname` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_element_remove_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname )
@@ -2461,10 +2463,10 @@ static inline dom_exception dom_element_remove_attribute_ns ( struct dom_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_remove_attribute_ns`](../document.lm2#L25556):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute_ns(element := input_element; namespace := input_namespace; localname := input_localname)
+document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2479,11 +2481,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `value` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@c.dom_string` | — |
+| `value` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_element_set_attribute ( struct dom_element * element , dom_string * name , dom_string * value )
@@ -2491,10 +2493,10 @@ static inline dom_exception dom_element_set_attribute ( struct dom_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_set_attribute`](../document.lm2#L25543):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute(element := input_element; name := input_name; value := input_value)
+document\dom\libdom\dom_element_set_attribute(input_element input_name input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2509,11 +2511,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `struct dom_attr * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
 
 ```c
 static inline dom_exception dom_element_set_attribute_node ( struct dom_element * element , struct dom_attr * attr , struct dom_attr * * result )
@@ -2521,10 +2523,10 @@ static inline dom_exception dom_element_set_attribute_node ( struct dom_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_set_attribute_node`](../document.lm2#L25406):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_node(element := input_element; attr := input_attr; result := input_result)
+document\dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2539,11 +2541,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `result` | `struct dom_attr * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
 
 ```c
 static inline dom_exception dom_element_set_attribute_node_ns ( struct dom_element * element , struct dom_attr * attr , struct dom_attr * * result )
@@ -2551,10 +2553,10 @@ static inline dom_exception dom_element_set_attribute_node_ns ( struct dom_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_set_attribute_node_ns`](../document.lm2#L25413):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_node_ns(element := input_element; attr := input_attr; result := input_result)
+document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2569,12 +2571,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `qname` | `dom_string *` | Parameter of the source C declaration. |
-| `value` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `namespace` | `@c.dom_string` | — |
+| `qname` | `@c.dom_string` | — |
+| `value` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_element_set_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * qname , dom_string * value )
@@ -2582,10 +2584,10 @@ static inline dom_exception dom_element_set_attribute_ns ( struct dom_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_set_attribute_ns`](../document.lm2#L25644):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_ns(element := input_element; namespace := input_namespace; qname := input_qname; value := input_value)
+document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2600,11 +2602,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `is_id` | `bool` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `name` | `@c.dom_string` | — |
+| `is_id` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_element_set_id_attribute ( struct dom_element * element , dom_string * name , bool is_id )
@@ -2612,10 +2614,10 @@ static inline dom_exception dom_element_set_id_attribute ( struct dom_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_set_id_attribute`](../document.lm2#L25628):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute(element := input_element; name := input_name; is_id := input_is_id)
+document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2630,11 +2632,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `id_attr` | `struct dom_attr *` | Parameter of the source C declaration. |
-| `is_id` | `bool` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `id_attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
+| `is_id` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_element_set_id_attribute_node ( struct dom_element * element , struct dom_attr * id_attr , bool is_id )
@@ -2642,10 +2644,10 @@ static inline dom_exception dom_element_set_id_attribute_node ( struct dom_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_set_id_attribute_node`](../document.lm2#L25385):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute_node(element := input_element; id_attr := input_id_attr; is_id := input_is_id)
+document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2660,12 +2662,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_element *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `localname` | `dom_string *` | Parameter of the source C declaration. |
-| `is_id` | `bool` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `namespace` | `@c.dom_string` | — |
+| `localname` | `@c.dom_string` | — |
+| `is_id` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_element_set_id_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , bool is_id )
@@ -2673,10 +2675,10 @@ static inline dom_exception dom_element_set_id_attribute_ns ( struct dom_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_element_set_id_attribute_ns`](../document.lm2#L25529):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute_ns(element := input_element; namespace := input_namespace; localname := input_localname; is_id := input_is_id)
+document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2691,11 +2693,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `handle_event` | The event function |
-| `pw` | `void *` | The private data |
-| `listener` | `dom_event_listener * *` | The returned EventListener |
+| `handler` | `c.handle_event` | The event function |
+| `pw` | `@` | The private data |
+| `listener` | `@@c.dom_event_listener` | The returned EventListener |
 
 ```c
 dom_exception dom_event_listener_create ( handle_event handler , void * pw , dom_event_listener * * listener )
@@ -2705,10 +2707,10 @@ Create an EventListener
 
 **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion.
 
-**Call shape:**
+**Call shape [`dom_event_listener_create`](../document.lm2#L24589):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_create(handler := input_handler; pw := input_pw; listener := input_listener)
+document\dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2721,9 +2723,9 @@ Source: [event_listener.c:13](https://github.com/netsurf-browser/libdom/blob/e41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `dom_event_listener *` | The EventListener object |
+| `listener` | `@c.dom_event_listener` | The EventListener object |
 
 ```c
 void dom_event_listener_ref ( dom_event_listener * listener )
@@ -2733,10 +2735,10 @@ Claim a new reference on the listener object
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_event_listener_ref`](../document.lm2#L33510):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_ref(listener := input_listener)
+document\dom\libdom\dom_event_listener_ref(input_listener)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2749,9 +2751,9 @@ Source: [event_listener.c:38](https://github.com/netsurf-browser/libdom/blob/e41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `dom_event_listener *` | The EventListener object |
+| `listener` | `@c.dom_event_listener` | The EventListener object |
 
 ```c
 void dom_event_listener_unref ( dom_event_listener * listener )
@@ -2761,10 +2763,10 @@ Release a reference on the listener object
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_event_listener_unref`](../document.lm2#L33516):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_unref(listener := input_listener)
+document\dom\libdom\dom_event_listener_unref(input_listener)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2777,12 +2779,12 @@ Source: [event_listener.c:48](https://github.com/netsurf-browser/libdom/blob/e41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `dom_event_target *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
-| `listener` | `struct dom_event_listener *` | Parameter of the source C declaration. |
-| `capture` | `bool` | Parameter of the source C declaration. |
+| `et` | `@c.dom_event_target` | — |
+| `type` | `@c.dom_string` | — |
+| `listener` | `c.lmx_netsurf_extra_libdom_struct_dom_event_listener_0b9464a13d` | — |
+| `capture` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_event_target_add_event_listener ( dom_event_target * et , dom_string * type , struct dom_event_listener * listener , bool capture )
@@ -2790,10 +2792,10 @@ static inline dom_exception dom_event_target_add_event_listener ( dom_event_targ
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_event_target_add_event_listener`](../document.lm2#L26570):**
 
 ```lm2
-document\dom\libdom\dom_event_target_add_event_listener(et := input_et; type := input_type; listener := input_listener; capture := input_capture)
+document\dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2808,13 +2810,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `dom_event_target *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
-| `listener` | `struct dom_event_listener *` | Parameter of the source C declaration. |
-| `capture` | `bool` | Parameter of the source C declaration. |
+| `et` | `@c.dom_event_target` | — |
+| `namespace` | `@c.dom_string` | — |
+| `type` | `@c.dom_string` | — |
+| `listener` | `c.lmx_netsurf_extra_libdom_struct_dom_event_listener_0b9464a13d` | — |
+| `capture` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_event_target_add_event_listener_ns ( dom_event_target * et , dom_string * namespace , dom_string * type , struct dom_event_listener * listener , bool capture )
@@ -2822,10 +2824,10 @@ static inline dom_exception dom_event_target_add_event_listener_ns ( dom_event_t
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_event_target_add_event_listener_ns`](../document.lm2#L26596):**
 
 ```lm2
-document\dom\libdom\dom_event_target_add_event_listener_ns(et := input_et; namespace := input_namespace; type := input_type; listener := input_listener; capture := input_capture)
+document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2840,11 +2842,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `dom_event_target *` | Parameter of the source C declaration. |
-| `evt` | `struct dom_event *` | Parameter of the source C declaration. |
-| `success` | `bool *` | Parameter of the source C declaration. |
+| `et` | `@c.dom_event_target` | — |
+| `evt` | `c.lmx_netsurf_extra_libdom_struct_dom_event_bb409e89d5` | — |
+| `success` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_event_target_dispatch_event ( dom_event_target * et , struct dom_event * evt , bool * success )
@@ -2852,10 +2854,10 @@ static inline dom_exception dom_event_target_dispatch_event ( dom_event_target *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_event_target_dispatch_event`](../document.lm2#L26554):**
 
 ```lm2
-document\dom\libdom\dom_event_target_dispatch_event(et := input_et; evt := input_evt; success := input_success)
+document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2870,12 +2872,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `dom_event_target *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
-| `listener` | `struct dom_event_listener *` | Parameter of the source C declaration. |
-| `capture` | `bool` | Parameter of the source C declaration. |
+| `et` | `@c.dom_event_target` | — |
+| `type` | `@c.dom_string` | — |
+| `listener` | `c.lmx_netsurf_extra_libdom_struct_dom_event_listener_0b9464a13d` | — |
+| `capture` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_event_target_remove_event_listener ( dom_event_target * et , dom_string * type , struct dom_event_listener * listener , bool capture )
@@ -2883,10 +2885,10 @@ static inline dom_exception dom_event_target_remove_event_listener ( dom_event_t
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_event_target_remove_event_listener`](../document.lm2#L26578):**
 
 ```lm2
-document\dom\libdom\dom_event_target_remove_event_listener(et := input_et; type := input_type; listener := input_listener; capture := input_capture)
+document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2901,13 +2903,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `et` | `dom_event_target *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
-| `listener` | `struct dom_event_listener *` | Parameter of the source C declaration. |
-| `capture` | `bool` | Parameter of the source C declaration. |
+| `et` | `@c.dom_event_target` | — |
+| `namespace` | `@c.dom_string` | — |
+| `type` | `@c.dom_string` | — |
+| `listener` | `c.lmx_netsurf_extra_libdom_struct_dom_event_listener_0b9464a13d` | — |
+| `capture` | `c.bool` | — |
 
 ```c
 static inline dom_exception dom_event_target_remove_event_listener_ns ( dom_event_target * et , dom_string * namespace , dom_string * type , struct dom_event_listener * listener , bool capture )
@@ -2915,10 +2917,10 @@ static inline dom_exception dom_event_target_remove_event_listener_ns ( dom_even
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_event_target_remove_event_listener_ns`](../document.lm2#L26605):**
 
 ```lm2
-document\dom\libdom\dom_event_target_remove_event_listener_ns(et := input_et; namespace := input_namespace; type := input_type; listener := input_listener; capture := input_capture)
+document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2933,9 +2935,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_anchor_element *` | The form object |
+| `ele` | `@c.dom_html_anchor_element` | The form object |
 
 ```c
 dom_exception dom_html_anchor_element_blur ( dom_html_anchor_element * ele )
@@ -2945,10 +2947,10 @@ Blur this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_blur`](../document.lm2#L33528):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_blur(ele := input_ele)
+document\dom\libdom\dom_html_anchor_element_blur(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2961,9 +2963,9 @@ Source: [html_anchor_element.c:215](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_anchor_element *` | The form object |
+| `ele` | `@c.dom_html_anchor_element` | The form object |
 
 ```c
 dom_exception dom_html_anchor_element_focus ( dom_html_anchor_element * ele )
@@ -2973,10 +2975,10 @@ Focus this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_focus`](../document.lm2#L33535):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_focus(ele := input_ele)
+document\dom\libdom\dom_html_anchor_element_focus(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2989,10 +2991,10 @@ Source: [html_anchor_element.c:235](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `access_key` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_access_key ( dom_html_anchor_element * anchor , dom_string * * access_key )
@@ -3000,10 +3002,10 @@ dom_exception dom_html_anchor_element_get_access_key ( dom_html_anchor_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_access_key`](../document.lm2#L26763):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_access_key(anchor := input_anchor; access_key := input_access_key)
+document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3018,10 +3020,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `charset` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `charset` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_charset ( dom_html_anchor_element * anchor , dom_string * * charset )
@@ -3029,10 +3031,10 @@ dom_exception dom_html_anchor_element_get_charset ( dom_html_anchor_element * an
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_charset`](../document.lm2#L26774):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_charset(anchor := input_anchor; charset := input_charset)
+document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3047,10 +3049,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `coords` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `coords` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_coords ( dom_html_anchor_element * anchor , dom_string * * coords )
@@ -3058,10 +3060,10 @@ dom_exception dom_html_anchor_element_get_coords ( dom_html_anchor_element * anc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_coords`](../document.lm2#L26785):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_coords(anchor := input_anchor; coords := input_coords)
+document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3076,10 +3078,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `href` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `href` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_href ( dom_html_anchor_element * anchor , dom_string * * href )
@@ -3087,10 +3089,10 @@ dom_exception dom_html_anchor_element_get_href ( dom_html_anchor_element * ancho
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_href`](../document.lm2#L26796):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_href(anchor := input_anchor; href := input_href)
+document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3105,10 +3107,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `hreflang` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `hreflang` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_hreflang ( dom_html_anchor_element * anchor , dom_string * * hreflang )
@@ -3116,10 +3118,10 @@ dom_exception dom_html_anchor_element_get_hreflang ( dom_html_anchor_element * a
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_hreflang`](../document.lm2#L26807):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_hreflang(anchor := input_anchor; hreflang := input_hreflang)
+document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3134,10 +3136,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_name ( dom_html_anchor_element * anchor , dom_string * * name )
@@ -3145,10 +3147,10 @@ dom_exception dom_html_anchor_element_get_name ( dom_html_anchor_element * ancho
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_name`](../document.lm2#L26818):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_name(anchor := input_anchor; name := input_name)
+document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3163,10 +3165,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `rel` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `rel` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_rel ( dom_html_anchor_element * anchor , dom_string * * rel )
@@ -3174,10 +3176,10 @@ dom_exception dom_html_anchor_element_get_rel ( dom_html_anchor_element * anchor
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_rel`](../document.lm2#L26829):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_rel(anchor := input_anchor; rel := input_rel)
+document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3192,10 +3194,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `rev` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `rev` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_rev ( dom_html_anchor_element * anchor , dom_string * * rev )
@@ -3203,10 +3205,10 @@ dom_exception dom_html_anchor_element_get_rev ( dom_html_anchor_element * anchor
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_rev`](../document.lm2#L26840):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_rev(anchor := input_anchor; rev := input_rev)
+document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3221,10 +3223,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `shape` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `shape` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_shape ( dom_html_anchor_element * anchor , dom_string * * shape )
@@ -3232,10 +3234,10 @@ dom_exception dom_html_anchor_element_get_shape ( dom_html_anchor_element * anch
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_shape`](../document.lm2#L26851):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_shape(anchor := input_anchor; shape := input_shape)
+document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3250,10 +3252,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `tab_index` | `int32_t *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `tab_index` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_tab_index ( dom_html_anchor_element * anchor , int32_t * tab_index )
@@ -3261,10 +3263,10 @@ dom_exception dom_html_anchor_element_get_tab_index ( dom_html_anchor_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_tab_index`](../document.lm2#L26751):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_tab_index(anchor := input_anchor; tab_index := input_tab_index)
+document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3279,10 +3281,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `target` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_target ( dom_html_anchor_element * anchor , dom_string * * target )
@@ -3290,10 +3292,10 @@ dom_exception dom_html_anchor_element_get_target ( dom_html_anchor_element * anc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_target`](../document.lm2#L26862):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_target(anchor := input_anchor; target := input_target)
+document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3308,10 +3310,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_get_type ( dom_html_anchor_element * anchor , dom_string * * type )
@@ -3319,10 +3321,10 @@ dom_exception dom_html_anchor_element_get_type ( dom_html_anchor_element * ancho
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_get_type`](../document.lm2#L26873):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_type(anchor := input_anchor; type := input_type)
+document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3337,10 +3339,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `access_key` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_access_key ( dom_html_anchor_element * anchor , dom_string * access_key )
@@ -3348,10 +3350,10 @@ dom_exception dom_html_anchor_element_set_access_key ( dom_html_anchor_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_access_key`](../document.lm2#L26629):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_access_key(anchor := input_anchor; access_key := input_access_key)
+document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3366,10 +3368,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `charset` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `charset` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_charset ( dom_html_anchor_element * anchor , dom_string * charset )
@@ -3377,10 +3379,10 @@ dom_exception dom_html_anchor_element_set_charset ( dom_html_anchor_element * an
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_charset`](../document.lm2#L26640):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_charset(anchor := input_anchor; charset := input_charset)
+document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3395,10 +3397,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `coords` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `coords` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_coords ( dom_html_anchor_element * anchor , dom_string * coords )
@@ -3406,10 +3408,10 @@ dom_exception dom_html_anchor_element_set_coords ( dom_html_anchor_element * anc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_coords`](../document.lm2#L26651):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_coords(anchor := input_anchor; coords := input_coords)
+document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3424,10 +3426,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `href` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `href` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_href ( dom_html_anchor_element * anchor , dom_string * href )
@@ -3435,10 +3437,10 @@ dom_exception dom_html_anchor_element_set_href ( dom_html_anchor_element * ancho
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_href`](../document.lm2#L26662):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_href(anchor := input_anchor; href := input_href)
+document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3453,10 +3455,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `hreflang` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `hreflang` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_hreflang ( dom_html_anchor_element * anchor , dom_string * hreflang )
@@ -3464,10 +3466,10 @@ dom_exception dom_html_anchor_element_set_hreflang ( dom_html_anchor_element * a
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_hreflang`](../document.lm2#L26673):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_hreflang(anchor := input_anchor; hreflang := input_hreflang)
+document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3482,10 +3484,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_name ( dom_html_anchor_element * anchor , dom_string * name )
@@ -3493,10 +3495,10 @@ dom_exception dom_html_anchor_element_set_name ( dom_html_anchor_element * ancho
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_name`](../document.lm2#L26684):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_name(anchor := input_anchor; name := input_name)
+document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3511,10 +3513,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `rel` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `rel` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_rel ( dom_html_anchor_element * anchor , dom_string * rel )
@@ -3522,10 +3524,10 @@ dom_exception dom_html_anchor_element_set_rel ( dom_html_anchor_element * anchor
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_rel`](../document.lm2#L26695):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_rel(anchor := input_anchor; rel := input_rel)
+document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3540,10 +3542,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `rev` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `rev` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_rev ( dom_html_anchor_element * anchor , dom_string * rev )
@@ -3551,10 +3553,10 @@ dom_exception dom_html_anchor_element_set_rev ( dom_html_anchor_element * anchor
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_rev`](../document.lm2#L26706):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_rev(anchor := input_anchor; rev := input_rev)
+document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3569,10 +3571,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `shape` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `shape` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_shape ( dom_html_anchor_element * anchor , dom_string * shape )
@@ -3580,10 +3582,10 @@ dom_exception dom_html_anchor_element_set_shape ( dom_html_anchor_element * anch
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_shape`](../document.lm2#L26717):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_shape(anchor := input_anchor; shape := input_shape)
+document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3598,10 +3600,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `tab_index` | `uint32_t` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `tab_index` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_tab_index ( dom_html_anchor_element * anchor , uint32_t tab_index )
@@ -3609,10 +3611,10 @@ dom_exception dom_html_anchor_element_set_tab_index ( dom_html_anchor_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_tab_index`](../document.lm2#L26617):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_tab_index(anchor := input_anchor; tab_index := input_tab_index)
+document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3627,10 +3629,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `target` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_target ( dom_html_anchor_element * anchor , dom_string * target )
@@ -3638,10 +3640,10 @@ dom_exception dom_html_anchor_element_set_target ( dom_html_anchor_element * anc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_target`](../document.lm2#L26728):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_target(anchor := input_anchor; target := input_target)
+document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3656,10 +3658,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `dom_html_anchor_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `anchor` | `@c.dom_html_anchor_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_anchor_element_set_type ( dom_html_anchor_element * anchor , dom_string * type )
@@ -3667,10 +3669,10 @@ dom_exception dom_html_anchor_element_set_type ( dom_html_anchor_element * ancho
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_anchor_element_set_type`](../document.lm2#L26739):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_type(anchor := input_anchor; type := input_type)
+document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3685,10 +3687,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_align ( dom_html_applet_element * applet , dom_string * * align )
@@ -3696,10 +3698,10 @@ dom_exception dom_html_applet_element_get_align ( dom_html_applet_element * appl
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_align`](../document.lm2#L27031):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_align(applet := input_applet; align := input_align)
+document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3714,10 +3716,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `alt` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `alt` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_alt ( dom_html_applet_element * applet , dom_string * * alt )
@@ -3725,10 +3727,10 @@ dom_exception dom_html_applet_element_get_alt ( dom_html_applet_element * applet
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_alt`](../document.lm2#L27042):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_alt(applet := input_applet; alt := input_alt)
+document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3743,10 +3745,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `archive` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `archive` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_archive ( dom_html_applet_element * applet , dom_string * * archive )
@@ -3754,10 +3756,10 @@ dom_exception dom_html_applet_element_get_archive ( dom_html_applet_element * ap
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_archive`](../document.lm2#L27053):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_archive(applet := input_applet; archive := input_archive)
+document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3772,10 +3774,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `code` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `code` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_code ( dom_html_applet_element * applet , dom_string * * code )
@@ -3783,10 +3785,10 @@ dom_exception dom_html_applet_element_get_code ( dom_html_applet_element * apple
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_code`](../document.lm2#L27075):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_code(applet := input_applet; code := input_code)
+document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3801,10 +3803,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `code_base` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `code_base` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_code_base ( dom_html_applet_element * applet , dom_string * * code_base )
@@ -3812,10 +3814,10 @@ dom_exception dom_html_applet_element_get_code_base ( dom_html_applet_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_code_base`](../document.lm2#L27064):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_code_base(applet := input_applet; code_base := input_code_base)
+document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3830,10 +3832,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `height` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `height` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_height ( dom_html_applet_element * applet , dom_string * * height )
@@ -3841,10 +3843,10 @@ dom_exception dom_html_applet_element_get_height ( dom_html_applet_element * app
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_height`](../document.lm2#L27086):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_height(applet := input_applet; height := input_height)
+document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3859,10 +3861,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `hspace` | `int32_t *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `hspace` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_hspace ( dom_html_applet_element * applet , int32_t * hspace )
@@ -3870,10 +3872,10 @@ dom_exception dom_html_applet_element_get_hspace ( dom_html_applet_element * app
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_hspace`](../document.lm2#L27008):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_hspace(applet := input_applet; hspace := input_hspace)
+document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3888,10 +3890,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_name ( dom_html_applet_element * applet , dom_string * * name )
@@ -3899,10 +3901,10 @@ dom_exception dom_html_applet_element_get_name ( dom_html_applet_element * apple
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_name`](../document.lm2#L27097):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_name(applet := input_applet; name := input_name)
+document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3917,10 +3919,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `object` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `object` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_object ( dom_html_applet_element * applet , dom_string * * object )
@@ -3928,10 +3930,10 @@ dom_exception dom_html_applet_element_get_object ( dom_html_applet_element * app
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_object`](../document.lm2#L27108):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_object(applet := input_applet; object := input_object)
+document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3946,10 +3948,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `vspace` | `int32_t *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `vspace` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_vspace ( dom_html_applet_element * applet , int32_t * vspace )
@@ -3957,10 +3959,10 @@ dom_exception dom_html_applet_element_get_vspace ( dom_html_applet_element * app
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_vspace`](../document.lm2#L27019):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_vspace(applet := input_applet; vspace := input_vspace)
+document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3975,10 +3977,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string * *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_get_width ( dom_html_applet_element * applet , dom_string * * width )
@@ -3986,10 +3988,10 @@ dom_exception dom_html_applet_element_get_width ( dom_html_applet_element * appl
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_get_width`](../document.lm2#L27119):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_width(applet := input_applet; width := input_width)
+document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4004,10 +4006,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_align ( dom_html_applet_element * applet , dom_string * align )
@@ -4015,10 +4017,10 @@ dom_exception dom_html_applet_element_set_align ( dom_html_applet_element * appl
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_align`](../document.lm2#L26908):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_align(applet := input_applet; align := input_align)
+document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4033,10 +4035,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `alt` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `alt` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_alt ( dom_html_applet_element * applet , dom_string * alt )
@@ -4044,10 +4046,10 @@ dom_exception dom_html_applet_element_set_alt ( dom_html_applet_element * applet
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_alt`](../document.lm2#L26919):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_alt(applet := input_applet; alt := input_alt)
+document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4062,10 +4064,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `archive` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `archive` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_archive ( dom_html_applet_element * applet , dom_string * archive )
@@ -4073,10 +4075,10 @@ dom_exception dom_html_applet_element_set_archive ( dom_html_applet_element * ap
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_archive`](../document.lm2#L26930):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_archive(applet := input_applet; archive := input_archive)
+document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4091,10 +4093,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `code` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `code` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_code ( dom_html_applet_element * applet , dom_string * code )
@@ -4102,10 +4104,10 @@ dom_exception dom_html_applet_element_set_code ( dom_html_applet_element * apple
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_code`](../document.lm2#L26952):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_code(applet := input_applet; code := input_code)
+document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4120,10 +4122,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `code_base` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `code_base` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_code_base ( dom_html_applet_element * applet , dom_string * code_base )
@@ -4131,10 +4133,10 @@ dom_exception dom_html_applet_element_set_code_base ( dom_html_applet_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_code_base`](../document.lm2#L26941):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_code_base(applet := input_applet; code_base := input_code_base)
+document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4149,10 +4151,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `height` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `height` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_height ( dom_html_applet_element * applet , dom_string * height )
@@ -4160,10 +4162,10 @@ dom_exception dom_html_applet_element_set_height ( dom_html_applet_element * app
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_height`](../document.lm2#L26963):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_height(applet := input_applet; height := input_height)
+document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4178,10 +4180,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `hspace` | `uint32_t` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `hspace` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_hspace ( dom_html_applet_element * applet , uint32_t hspace )
@@ -4189,10 +4191,10 @@ dom_exception dom_html_applet_element_set_hspace ( dom_html_applet_element * app
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_hspace`](../document.lm2#L26885):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_hspace(applet := input_applet; hspace := input_hspace)
+document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4207,10 +4209,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_name ( dom_html_applet_element * applet , dom_string * name )
@@ -4218,10 +4220,10 @@ dom_exception dom_html_applet_element_set_name ( dom_html_applet_element * apple
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_name`](../document.lm2#L26974):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_name(applet := input_applet; name := input_name)
+document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4236,10 +4238,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `object` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `object` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_object ( dom_html_applet_element * applet , dom_string * object )
@@ -4247,10 +4249,10 @@ dom_exception dom_html_applet_element_set_object ( dom_html_applet_element * app
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_object`](../document.lm2#L26985):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_object(applet := input_applet; object := input_object)
+document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4265,10 +4267,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `vspace` | `uint32_t` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `vspace` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_vspace ( dom_html_applet_element * applet , uint32_t vspace )
@@ -4276,10 +4278,10 @@ dom_exception dom_html_applet_element_set_vspace ( dom_html_applet_element * app
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_vspace`](../document.lm2#L26896):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_vspace(applet := input_applet; vspace := input_vspace)
+document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4294,10 +4296,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `dom_html_applet_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string *` | Parameter of the source C declaration. |
+| `applet` | `@c.dom_html_applet_element` | — |
+| `width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_applet_element_set_width ( dom_html_applet_element * applet , dom_string * width )
@@ -4305,10 +4307,10 @@ dom_exception dom_html_applet_element_set_width ( dom_html_applet_element * appl
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_applet_element_set_width`](../document.lm2#L26996):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_width(applet := input_applet; width := input_width)
+document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4323,10 +4325,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string * *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `access_key` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_get_access_key ( dom_html_area_element * area , dom_string * * access_key )
@@ -4334,10 +4336,10 @@ dom_exception dom_html_area_element_get_access_key ( dom_html_area_element * are
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_get_access_key`](../document.lm2#L27254):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_access_key(area := input_area; access_key := input_access_key)
+document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4352,10 +4354,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `alt` | `dom_string * *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `alt` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_get_alt ( dom_html_area_element * area , dom_string * * alt )
@@ -4363,10 +4365,10 @@ dom_exception dom_html_area_element_get_alt ( dom_html_area_element * area , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_get_alt`](../document.lm2#L27265):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_alt(area := input_area; alt := input_alt)
+document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4381,10 +4383,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `coords` | `dom_string * *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `coords` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_get_coords ( dom_html_area_element * area , dom_string * * coords )
@@ -4392,10 +4394,10 @@ dom_exception dom_html_area_element_get_coords ( dom_html_area_element * area , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_get_coords`](../document.lm2#L27276):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_coords(area := input_area; coords := input_coords)
+document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4410,10 +4412,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `href` | `dom_string * *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `href` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_get_href ( dom_html_area_element * area , dom_string * * href )
@@ -4421,10 +4423,10 @@ dom_exception dom_html_area_element_get_href ( dom_html_area_element * area , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_get_href`](../document.lm2#L27287):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_href(area := input_area; href := input_href)
+document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4439,10 +4441,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_area_element *` | The dom_html_area_element object |
-| `no_href` | `bool *` | The status |
+| `ele` | `@c.dom_html_area_element` | The dom_html_area_element object |
+| `no_href` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_area_element_get_no_href ( dom_html_area_element * ele , bool * no_href )
@@ -4452,10 +4454,10 @@ Get the no_href property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_get_no_href`](../document.lm2#L27161):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_no_href(ele := input_ele; no_href := input_no_href)
+document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4468,10 +4470,10 @@ Source: [html_area_element.c:87](https://github.com/netsurf-browser/libdom/blob/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `shape` | `dom_string * *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `shape` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_get_shape ( dom_html_area_element * area , dom_string * * shape )
@@ -4479,10 +4481,10 @@ dom_exception dom_html_area_element_get_shape ( dom_html_area_element * area , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_get_shape`](../document.lm2#L27298):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_shape(area := input_area; shape := input_shape)
+document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4497,10 +4499,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `tab_index` | `int32_t *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `tab_index` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_area_element_get_tab_index ( dom_html_area_element * area , int32_t * tab_index )
@@ -4510,10 +4512,10 @@ Set the tab_index property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_get_tab_index`](../document.lm2#L27242):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_tab_index(area := input_area; tab_index := input_tab_index)
+document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4526,10 +4528,10 @@ Source: [html_area_element.c:115](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string * *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `target` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_get_target ( dom_html_area_element * area , dom_string * * target )
@@ -4537,10 +4539,10 @@ dom_exception dom_html_area_element_get_target ( dom_html_area_element * area , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_get_target`](../document.lm2#L27309):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_target(area := input_area; target := input_target)
+document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4555,10 +4557,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `access_key` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_set_access_key ( dom_html_area_element * area , dom_string * access_key )
@@ -4566,10 +4568,10 @@ dom_exception dom_html_area_element_set_access_key ( dom_html_area_element * are
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_set_access_key`](../document.lm2#L27173):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_access_key(area := input_area; access_key := input_access_key)
+document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4584,10 +4586,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `alt` | `dom_string *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `alt` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_set_alt ( dom_html_area_element * area , dom_string * alt )
@@ -4595,10 +4597,10 @@ dom_exception dom_html_area_element_set_alt ( dom_html_area_element * area , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_set_alt`](../document.lm2#L27184):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_alt(area := input_area; alt := input_alt)
+document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4613,10 +4615,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `coords` | `dom_string *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `coords` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_set_coords ( dom_html_area_element * area , dom_string * coords )
@@ -4624,10 +4626,10 @@ dom_exception dom_html_area_element_set_coords ( dom_html_area_element * area , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_set_coords`](../document.lm2#L27195):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_coords(area := input_area; coords := input_coords)
+document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4642,10 +4644,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `href` | `dom_string *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `href` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_set_href ( dom_html_area_element * area , dom_string * href )
@@ -4653,10 +4655,10 @@ dom_exception dom_html_area_element_set_href ( dom_html_area_element * area , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_set_href`](../document.lm2#L27206):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_href(area := input_area; href := input_href)
+document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4671,10 +4673,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_area_element *` | The dom_html_area_element object |
-| `no_href` | `bool` | The status |
+| `ele` | `@c.dom_html_area_element` | The dom_html_area_element object |
+| `no_href` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_area_element_set_no_href ( dom_html_area_element * ele , bool no_href )
@@ -4684,10 +4686,10 @@ Set the no_href property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_set_no_href`](../document.lm2#L27133):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_no_href(ele := input_ele; no_href := input_no_href)
+document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4700,10 +4702,10 @@ Source: [html_area_element.c:101](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `shape` | `dom_string *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `shape` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_set_shape ( dom_html_area_element * area , dom_string * shape )
@@ -4711,10 +4713,10 @@ dom_exception dom_html_area_element_set_shape ( dom_html_area_element * area , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_set_shape`](../document.lm2#L27217):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_shape(area := input_area; shape := input_shape)
+document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4729,10 +4731,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `tab_index` | `uint32_t` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `tab_index` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_area_element_set_tab_index ( dom_html_area_element * area , uint32_t tab_index )
@@ -4742,10 +4744,10 @@ Set the tab_index property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_set_tab_index`](../document.lm2#L27147):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_tab_index(area := input_area; tab_index := input_tab_index)
+document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4758,10 +4760,10 @@ Source: [html_area_element.c:129](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `dom_html_area_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string *` | Parameter of the source C declaration. |
+| `area` | `@c.dom_html_area_element` | — |
+| `target` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_area_element_set_target ( dom_html_area_element * area , dom_string * target )
@@ -4769,10 +4771,10 @@ dom_exception dom_html_area_element_set_target ( dom_html_area_element * area , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_area_element_set_target`](../document.lm2#L27228):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_target(area := input_area; target := input_target)
+document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4787,10 +4789,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_element *` | Parameter of the source C declaration. |
-| `href` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_element` | — |
+| `href` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_base_element_get_href ( dom_html_base_element * element , dom_string * * href )
@@ -4798,10 +4800,10 @@ dom_exception dom_html_base_element_get_href ( dom_html_base_element * element ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_element_get_href`](../document.lm2#L27344):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_get_href(element := input_element; href := input_href)
+document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4816,10 +4818,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_element` | — |
+| `target` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_base_element_get_target ( dom_html_base_element * element , dom_string * * target )
@@ -4827,10 +4829,10 @@ dom_exception dom_html_base_element_get_target ( dom_html_base_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_element_get_target`](../document.lm2#L27355):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_get_target(element := input_element; target := input_target)
+document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4845,10 +4847,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_element *` | Parameter of the source C declaration. |
-| `href` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_element` | — |
+| `href` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_base_element_set_href ( dom_html_base_element * element , dom_string * href )
@@ -4856,10 +4858,10 @@ dom_exception dom_html_base_element_set_href ( dom_html_base_element * element ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_element_set_href`](../document.lm2#L27321):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_set_href(element := input_element; href := input_href)
+document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4874,10 +4876,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_element` | — |
+| `target` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_base_element_set_target ( dom_html_base_element * element , dom_string * target )
@@ -4885,10 +4887,10 @@ dom_exception dom_html_base_element_set_target ( dom_html_base_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_element_set_target`](../document.lm2#L27332):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_set_target(element := input_element; target := input_target)
+document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4903,10 +4905,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_font_element *` | Parameter of the source C declaration. |
-| `color` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_font_element` | — |
+| `color` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_base_font_element_get_color ( dom_html_base_font_element * element , dom_string * * color )
@@ -4914,10 +4916,10 @@ dom_exception dom_html_base_font_element_get_color ( dom_html_base_font_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_font_element_get_color`](../document.lm2#L27416):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_color(element := input_element; color := input_color)
+document\dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4932,10 +4934,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_font_element *` | Parameter of the source C declaration. |
-| `face` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_font_element` | — |
+| `face` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_base_font_element_get_face ( dom_html_base_font_element * element , dom_string * * face )
@@ -4943,10 +4945,10 @@ dom_exception dom_html_base_font_element_get_face ( dom_html_base_font_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_font_element_get_face`](../document.lm2#L27427):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_face(element := input_element; face := input_face)
+document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4961,10 +4963,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_font_element *` | The dom_html_base_font_element object |
-| `size` | `int32_t *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_font_element` | The dom_html_base_font_element object |
+| `size` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_base_font_element_get_size ( dom_html_base_font_element * element , int32_t * size )
@@ -4974,10 +4976,10 @@ Get the width Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_font_element_get_size`](../document.lm2#L27404):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_size(element := input_element; size := input_size)
+document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4990,10 +4992,10 @@ Source: [html_basefont_element.c:87](https://github.com/netsurf-browser/libdom/b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_font_element *` | Parameter of the source C declaration. |
-| `color` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_font_element` | — |
+| `color` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_base_font_element_set_color ( dom_html_base_font_element * element , dom_string * color )
@@ -5001,10 +5003,10 @@ dom_exception dom_html_base_font_element_set_color ( dom_html_base_font_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_font_element_set_color`](../document.lm2#L27380):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_color(element := input_element; color := input_color)
+document\dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5019,10 +5021,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_font_element *` | Parameter of the source C declaration. |
-| `face` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_font_element` | — |
+| `face` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_base_font_element_set_face ( dom_html_base_font_element * element , dom_string * face )
@@ -5030,10 +5032,10 @@ dom_exception dom_html_base_font_element_set_face ( dom_html_base_font_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_font_element_set_face`](../document.lm2#L27391):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_face(element := input_element; face := input_face)
+document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5048,10 +5050,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_base_font_element *` | The dom_html_base_font_element object |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_base_font_element` | The dom_html_base_font_element object |
+| `size` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_base_font_element_set_size ( dom_html_base_font_element * element , uint32_t size )
@@ -5061,10 +5063,10 @@ Set the width Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_base_font_element_set_size`](../document.lm2#L27368):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_size(element := input_element; size := input_size)
+document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5077,10 +5079,10 @@ Source: [html_basefont_element.c:99](https://github.com/netsurf-browser/libdom/b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `a_link` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `a_link` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_get_a_link ( dom_html_body_element * ele , dom_string * * a_link )
@@ -5088,10 +5090,10 @@ dom_exception dom_html_body_element_get_a_link ( dom_html_body_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_get_a_link`](../document.lm2#L27506):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_a_link(ele := input_ele; a_link := input_a_link)
+document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5106,10 +5108,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `background` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `background` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_get_background ( dom_html_body_element * ele , dom_string * * background )
@@ -5117,10 +5119,10 @@ dom_exception dom_html_body_element_get_background ( dom_html_body_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_get_background`](../document.lm2#L27517):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_background(ele := input_ele; background := input_background)
+document\dom\libdom\dom_html_body_element_get_background(input_ele input_background)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5135,10 +5137,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `bg_color` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `bg_color` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_get_bg_color ( dom_html_body_element * ele , dom_string * * bg_color )
@@ -5146,10 +5148,10 @@ dom_exception dom_html_body_element_get_bg_color ( dom_html_body_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_get_bg_color`](../document.lm2#L27528):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_bg_color(ele := input_ele; bg_color := input_bg_color)
+document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5164,10 +5166,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `link` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `link` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_get_link ( dom_html_body_element * ele , dom_string * * link )
@@ -5175,10 +5177,10 @@ dom_exception dom_html_body_element_get_link ( dom_html_body_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_get_link`](../document.lm2#L27539):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_link(ele := input_ele; link := input_link)
+document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5193,10 +5195,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `text` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `text` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_get_text ( dom_html_body_element * ele , dom_string * * text )
@@ -5204,10 +5206,10 @@ dom_exception dom_html_body_element_get_text ( dom_html_body_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_get_text`](../document.lm2#L27550):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_text(ele := input_ele; text := input_text)
+document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5222,10 +5224,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `v_link` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `v_link` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_get_v_link ( dom_html_body_element * ele , dom_string * * v_link )
@@ -5233,10 +5235,10 @@ dom_exception dom_html_body_element_get_v_link ( dom_html_body_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_get_v_link`](../document.lm2#L27561):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_v_link(ele := input_ele; v_link := input_v_link)
+document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5251,10 +5253,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `a_link` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `a_link` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_set_a_link ( dom_html_body_element * ele , dom_string * a_link )
@@ -5262,10 +5264,10 @@ dom_exception dom_html_body_element_set_a_link ( dom_html_body_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_set_a_link`](../document.lm2#L27439):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_a_link(ele := input_ele; a_link := input_a_link)
+document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5280,10 +5282,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `background` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `background` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_set_background ( dom_html_body_element * ele , dom_string * background )
@@ -5291,10 +5293,10 @@ dom_exception dom_html_body_element_set_background ( dom_html_body_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_set_background`](../document.lm2#L27450):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_background(ele := input_ele; background := input_background)
+document\dom\libdom\dom_html_body_element_set_background(input_ele input_background)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5309,10 +5311,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `bg_color` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `bg_color` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_set_bg_color ( dom_html_body_element * ele , dom_string * bg_color )
@@ -5320,10 +5322,10 @@ dom_exception dom_html_body_element_set_bg_color ( dom_html_body_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_set_bg_color`](../document.lm2#L27461):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_bg_color(ele := input_ele; bg_color := input_bg_color)
+document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5338,10 +5340,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `link` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `link` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_set_link ( dom_html_body_element * ele , dom_string * link )
@@ -5349,10 +5351,10 @@ dom_exception dom_html_body_element_set_link ( dom_html_body_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_set_link`](../document.lm2#L27472):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_link(ele := input_ele; link := input_link)
+document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5367,10 +5369,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `text` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `text` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_set_text ( dom_html_body_element * ele , dom_string * text )
@@ -5378,10 +5380,10 @@ dom_exception dom_html_body_element_set_text ( dom_html_body_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_set_text`](../document.lm2#L27483):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_text(ele := input_ele; text := input_text)
+document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5396,10 +5398,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_body_element *` | Parameter of the source C declaration. |
-| `v_link` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_body_element` | — |
+| `v_link` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_body_element_set_v_link ( dom_html_body_element * ele , dom_string * v_link )
@@ -5407,10 +5409,10 @@ dom_exception dom_html_body_element_set_v_link ( dom_html_body_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_body_element_set_v_link`](../document.lm2#L27494):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_v_link(ele := input_ele; v_link := input_v_link)
+document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5425,10 +5427,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_br_element *` | Parameter of the source C declaration. |
-| `clear` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_br_element` | — |
+| `clear` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_br_element_get_clear ( dom_html_br_element * ele , dom_string * * clear )
@@ -5436,10 +5438,10 @@ dom_exception dom_html_br_element_get_clear ( dom_html_br_element * ele , dom_st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_br_element_get_clear`](../document.lm2#L27585):**
 
 ```lm2
-document\dom\libdom\dom_html_br_element_get_clear(ele := input_ele; clear := input_clear)
+document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5454,10 +5456,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_br_element *` | Parameter of the source C declaration. |
-| `clear` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_br_element` | — |
+| `clear` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_br_element_set_clear ( dom_html_br_element * ele , dom_string * clear )
@@ -5465,10 +5467,10 @@ dom_exception dom_html_br_element_set_clear ( dom_html_br_element * ele , dom_st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_br_element_set_clear`](../document.lm2#L27573):**
 
 ```lm2
-document\dom\libdom\dom_html_br_element_set_clear(ele := input_ele; clear := input_clear)
+document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5483,10 +5485,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string * *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `access_key` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_button_element_get_access_key ( dom_html_button_element * button , dom_string * * access_key )
@@ -5494,10 +5496,10 @@ dom_exception dom_html_button_element_get_access_key ( dom_html_button_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_get_access_key`](../document.lm2#L27695):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_access_key(button := input_button; access_key := input_access_key)
+document\dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5512,10 +5514,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | The dom_html_button_element object |
-| `disabled` | `bool *` | The returned status |
+| `button` | `@c.dom_html_button_element` | The dom_html_button_element object |
+| `disabled` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_button_element_get_disabled ( dom_html_button_element * button , bool * disabled )
@@ -5525,10 +5527,10 @@ Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_get_disabled`](../document.lm2#L27625):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_disabled(button := input_button; disabled := input_disabled)
+document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5541,10 +5543,10 @@ Source: [html_button_element.c:92](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `form` | `dom_html_form_element * *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `form` | `@@c.dom_html_form_element` | — |
 
 ```c
 dom_exception dom_html_button_element_get_form ( dom_html_button_element * button , dom_html_form_element * * form )
@@ -5552,10 +5554,10 @@ dom_exception dom_html_button_element_get_form ( dom_html_button_element * butto
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_get_form`](../document.lm2#L27683):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_form(button := input_button; form := input_form)
+document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5570,10 +5572,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_button_element_get_name ( dom_html_button_element * button , dom_string * * name )
@@ -5581,10 +5583,10 @@ dom_exception dom_html_button_element_get_name ( dom_html_button_element * butto
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_get_name`](../document.lm2#L27706):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_name(button := input_button; name := input_name)
+document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5599,10 +5601,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `tab_index` | `int32_t *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `tab_index` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_button_element_get_tab_index ( dom_html_button_element * button , int32_t * tab_index )
@@ -5610,10 +5612,10 @@ dom_exception dom_html_button_element_get_tab_index ( dom_html_button_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_get_tab_index`](../document.lm2#L27671):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_tab_index(button := input_button; tab_index := input_tab_index)
+document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5628,10 +5630,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_button_element_get_type ( dom_html_button_element * button , dom_string * * type )
@@ -5639,10 +5641,10 @@ dom_exception dom_html_button_element_get_type ( dom_html_button_element * butto
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_get_type`](../document.lm2#L27717):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_type(button := input_button; type := input_type)
+document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5657,10 +5659,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `value` | `dom_string * *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `value` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_button_element_get_value ( dom_html_button_element * button , dom_string * * value )
@@ -5668,10 +5670,10 @@ dom_exception dom_html_button_element_get_value ( dom_html_button_element * butt
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_get_value`](../document.lm2#L27728):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_value(button := input_button; value := input_value)
+document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5686,10 +5688,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `access_key` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_button_element_set_access_key ( dom_html_button_element * button , dom_string * access_key )
@@ -5697,10 +5699,10 @@ dom_exception dom_html_button_element_set_access_key ( dom_html_button_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_set_access_key`](../document.lm2#L27637):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_access_key(button := input_button; access_key := input_access_key)
+document\dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5715,10 +5717,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | The dom_html_button_element object |
-| `disabled` | `bool` | The status |
+| `button` | `@c.dom_html_button_element` | The dom_html_button_element object |
+| `disabled` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_button_element_set_disabled ( dom_html_button_element * button , bool disabled )
@@ -5728,10 +5730,10 @@ Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_set_disabled`](../document.lm2#L27599):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_disabled(button := input_button; disabled := input_disabled)
+document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5744,10 +5746,10 @@ Source: [html_button_element.c:106](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_button_element_set_name ( dom_html_button_element * button , dom_string * name )
@@ -5755,10 +5757,10 @@ dom_exception dom_html_button_element_set_name ( dom_html_button_element * butto
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_set_name`](../document.lm2#L27648):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_name(button := input_button; name := input_name)
+document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5773,10 +5775,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `tab_index` | `uint32_t` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `tab_index` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_button_element_set_tab_index ( dom_html_button_element * button , uint32_t tab_index )
@@ -5784,10 +5786,10 @@ dom_exception dom_html_button_element_set_tab_index ( dom_html_button_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_set_tab_index`](../document.lm2#L27611):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_tab_index(button := input_button; tab_index := input_tab_index)
+document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5802,10 +5804,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `dom_html_button_element *` | Parameter of the source C declaration. |
-| `value` | `dom_string *` | Parameter of the source C declaration. |
+| `button` | `@c.dom_html_button_element` | — |
+| `value` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_button_element_set_value ( dom_html_button_element * button , dom_string * value )
@@ -5813,10 +5815,10 @@ dom_exception dom_html_button_element_set_value ( dom_html_button_element * butt
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_button_element_set_value`](../document.lm2#L27659):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_value(button := input_button; value := input_value)
+document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5831,10 +5833,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_canvas_element *` | Parameter of the source C declaration. |
-| `height` | `dom_ulong *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_canvas_element` | — |
+| `height` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_canvas_element_get_height ( dom_html_canvas_element * object , dom_ulong * height )
@@ -5842,10 +5844,10 @@ dom_exception dom_html_canvas_element_get_height ( dom_html_canvas_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_canvas_element_get_height`](../document.lm2#L27763):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_get_height(object := input_object; height := input_height)
+document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5860,10 +5862,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_canvas_element *` | Parameter of the source C declaration. |
-| `width` | `dom_ulong *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_canvas_element` | — |
+| `width` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_canvas_element_get_width ( dom_html_canvas_element * object , dom_ulong * width )
@@ -5873,10 +5875,10 @@ API functions
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_canvas_element_get_width`](../document.lm2#L27775):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_get_width(object := input_object; width := input_width)
+document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5889,10 +5891,10 @@ Source: [html_canvas_element.c:148](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_canvas_element *` | Parameter of the source C declaration. |
-| `height` | `dom_ulong` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_canvas_element` | — |
+| `height` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_canvas_element_set_height ( dom_html_canvas_element * object , dom_ulong height )
@@ -5900,10 +5902,10 @@ dom_exception dom_html_canvas_element_set_height ( dom_html_canvas_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_canvas_element_set_height`](../document.lm2#L27740):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_set_height(object := input_object; height := input_height)
+document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5918,10 +5920,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_canvas_element *` | Parameter of the source C declaration. |
-| `width` | `dom_ulong` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_canvas_element` | — |
+| `width` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_canvas_element_set_width ( dom_html_canvas_element * object , dom_ulong width )
@@ -5929,10 +5931,10 @@ dom_exception dom_html_canvas_element_set_width ( dom_html_canvas_element * obje
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_canvas_element_set_width`](../document.lm2#L27751):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_set_width(object := input_object; width := input_width)
+document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5947,10 +5949,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_collection *` | The dom_html_collection object |
-| `len` | `uint32_t *` | The returned length of this collection |
+| `col` | `@c.dom_html_collection` | The dom_html_collection object |
+| `len` | `@c.uint32_t` | The returned length of this collection |
 
 ```c
 dom_exception dom_html_collection_get_length ( dom_html_collection * col , uint32_t * len )
@@ -5960,10 +5962,10 @@ Get the length of this dom_html_collection
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_collection_get_length`](../document.lm2#L27821):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_get_length(col := input_col; len := input_len)
+document\dom\libdom\dom_html_collection_get_length(input_col input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5976,11 +5978,11 @@ Source: [html_collection.c:109](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_collection *` | The dom_html_collection object |
-| `index` | `uint32_t` | The index number based on zero |
-| `node` | `struct dom_node * *` | The returned node object |
+| `col` | `@c.dom_html_collection` | The dom_html_collection object |
+| `index` | `c.uint32_t` | The index number based on zero |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | The returned node object |
 
 ```c
 dom_exception dom_html_collection_item ( dom_html_collection * col , uint32_t index , struct dom_node * * node )
@@ -5990,10 +5992,10 @@ Get the node with certain index
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_collection_item`](../document.lm2#L27791):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_item(col := input_col; index := input_index; node := input_node)
+document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6006,11 +6008,11 @@ Source: [html_collection.c:152](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_collection *` | The collection |
-| `name` | `dom_string *` | The name of target node |
-| `node` | `struct dom_node * *` | The returned node object |
+| `col` | `@c.dom_html_collection` | The collection |
+| `name` | `@c.dom_string` | The name of target node |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | The returned node object |
 
 ```c
 dom_exception dom_html_collection_named_item ( dom_html_collection * col , dom_string * name , struct dom_node * * node )
@@ -6020,10 +6022,10 @@ Get the node in the collection according name
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_collection_named_item`](../document.lm2#L27807):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_named_item(col := input_col; name := input_name; node := input_node)
+document\dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6036,9 +6038,9 @@ Source: [html_collection.c:204](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_collection *` | The collection object |
+| `col` | `@c.dom_html_collection` | The collection object |
 
 ```c
 void dom_html_collection_ref ( dom_html_collection * col )
@@ -6048,10 +6050,10 @@ Claim a reference on this collection
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_html_collection_ref`](../document.lm2#L33545):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_ref(col := input_col)
+document\dom\libdom\dom_html_collection_ref(input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6064,9 +6066,9 @@ Source: [html_collection.c:287](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_collection *` | The collection object |
+| `col` | `@c.dom_html_collection` | The collection object |
 
 ```c
 void dom_html_collection_unref ( dom_html_collection * col )
@@ -6076,10 +6078,10 @@ Relese a reference on this collection
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_html_collection_unref`](../document.lm2#L33551):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_unref(col := input_col)
+document\dom\libdom\dom_html_collection_unref(input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6092,10 +6094,10 @@ Source: [html_collection.c:300](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_directory_element *` | The dom_html_directory_element object |
-| `compact` | `bool *` | The status |
+| `ele` | `@c.dom_html_directory_element` | The dom_html_directory_element object |
+| `compact` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_directory_element_get_compact ( dom_html_directory_element * ele , bool * compact )
@@ -6105,10 +6107,10 @@ Get the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_directory_element_get_compact`](../document.lm2#L27849):**
 
 ```lm2
-document\dom\libdom\dom_html_directory_element_get_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6121,10 +6123,10 @@ Source: [html_directory_element.c:87](https://github.com/netsurf-browser/libdom/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_directory_element *` | The dom_html_directory_element object |
-| `compact` | `bool` | The status |
+| `ele` | `@c.dom_html_directory_element` | The dom_html_directory_element object |
+| `compact` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_directory_element_set_compact ( dom_html_directory_element * ele , bool compact )
@@ -6134,10 +6136,10 @@ Set the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_directory_element_set_compact`](../document.lm2#L27835):**
 
 ```lm2
-document\dom\libdom\dom_html_directory_element_set_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6150,10 +6152,10 @@ Source: [html_directory_element.c:101](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_div_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_div_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_div_element_get_align ( dom_html_div_element * element , dom_string * * align )
@@ -6161,10 +6163,10 @@ dom_exception dom_html_div_element_get_align ( dom_html_div_element * element , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_div_element_get_align`](../document.lm2#L27873):**
 
 ```lm2
-document\dom\libdom\dom_html_div_element_get_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6179,10 +6181,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_div_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_div_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_div_element_set_align ( dom_html_div_element * element , dom_string * align )
@@ -6190,10 +6192,10 @@ dom_exception dom_html_div_element_set_align ( dom_html_div_element * element , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_div_element_set_align`](../document.lm2#L27861):**
 
 ```lm2
-document\dom\libdom\dom_html_div_element_set_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6208,10 +6210,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_dlist_element *` | The dom_html_dlist_element object |
-| `compact` | `bool *` | The status |
+| `ele` | `@c.dom_html_dlist_element` | The dom_html_dlist_element object |
+| `compact` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_dlist_element_get_compact ( dom_html_dlist_element * ele , bool * compact )
@@ -6221,10 +6223,10 @@ Get the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_dlist_element_get_compact`](../document.lm2#L27901):**
 
 ```lm2
-document\dom\libdom\dom_html_dlist_element_get_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6237,10 +6239,10 @@ Source: [html_dlist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_dlist_element *` | The dom_html_dlist_element object |
-| `compact` | `bool` | The status |
+| `ele` | `@c.dom_html_dlist_element` | The dom_html_dlist_element object |
+| `compact` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_dlist_element_set_compact ( dom_html_dlist_element * ele , bool compact )
@@ -6250,10 +6252,10 @@ Set the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_dlist_element_set_compact`](../document.lm2#L27887):**
 
 ```lm2
-document\dom\libdom\dom_html_dlist_element_set_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6266,9 +6268,9 @@ Source: [html_dlist_element.c:101](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
 
 ```c
 static inline dom_exception dom_html_document_close ( dom_html_document * doc )
@@ -6276,10 +6278,10 @@ static inline dom_exception dom_html_document_close ( dom_html_document * doc )
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_close`](../document.lm2#L33561):**
 
 ```lm2
-document\dom\libdom\dom_html_document_close(doc := input_doc)
+document\dom\libdom\dom_html_document_close(input_doc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6294,10 +6296,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `col` | `struct dom_html_collection * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_anchors ( dom_html_document * doc , struct dom_html_collection * * col )
@@ -6305,10 +6307,10 @@ static inline dom_exception dom_html_document_get_anchors ( dom_html_document * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_anchors`](../document.lm2#L27913):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_anchors(doc := input_doc; col := input_col)
+document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6323,10 +6325,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `col` | `struct dom_html_collection * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_applets ( dom_html_document * doc , struct dom_html_collection * * col )
@@ -6334,10 +6336,10 @@ static inline dom_exception dom_html_document_get_applets ( dom_html_document * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_applets`](../document.lm2#L27919):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_applets(doc := input_doc; col := input_col)
+document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6352,10 +6354,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `body` | `struct dom_html_element * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `body` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_4de7c63461` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_body ( dom_html_document * doc , struct dom_html_element * * body )
@@ -6363,10 +6365,10 @@ static inline dom_exception dom_html_document_get_body ( dom_html_document * doc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_body`](../document.lm2#L27949):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_body(doc := input_doc; body := input_body)
+document\dom\libdom\dom_html_document_get_body(input_doc input_body)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6381,10 +6383,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `cookie` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `cookie` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_cookie ( dom_html_document * doc , dom_string * * cookie )
@@ -6392,10 +6394,10 @@ static inline dom_exception dom_html_document_get_cookie ( dom_html_document * d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_cookie`](../document.lm2#L28027):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_cookie(doc := input_doc; cookie := input_cookie)
+document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6410,10 +6412,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `domain` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `domain` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_domain ( dom_html_document * doc , dom_string * * domain )
@@ -6421,10 +6423,10 @@ static inline dom_exception dom_html_document_get_domain ( dom_html_document * d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_domain`](../document.lm2#L28038):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_domain(doc := input_doc; domain := input_domain)
+document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6439,11 +6441,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
-| `list` | `struct dom_nodelist * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `name` | `@c.dom_string` | — |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_elements_by_name ( dom_html_document * doc , dom_string * name , struct dom_nodelist * * list )
@@ -6451,10 +6453,10 @@ static inline dom_exception dom_html_document_get_elements_by_name ( dom_html_do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_elements_by_name`](../document.lm2#L28015):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_elements_by_name(doc := input_doc; name := input_name; list := input_list)
+document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6469,10 +6471,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `col` | `struct dom_html_collection * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_forms ( dom_html_document * doc , struct dom_html_collection * * col )
@@ -6480,10 +6482,10 @@ static inline dom_exception dom_html_document_get_forms ( dom_html_document * do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_forms`](../document.lm2#L27925):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_forms(doc := input_doc; col := input_col)
+document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6498,10 +6500,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `col` | `struct dom_html_collection * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_images ( dom_html_document * doc , struct dom_html_collection * * col )
@@ -6509,10 +6511,10 @@ static inline dom_exception dom_html_document_get_images ( dom_html_document * d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_images`](../document.lm2#L27931):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_images(doc := input_doc; col := input_col)
+document\dom\libdom\dom_html_document_get_images(input_doc input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6527,10 +6529,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `col` | `struct dom_html_collection * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_links ( dom_html_document * doc , struct dom_html_collection * * col )
@@ -6538,10 +6540,10 @@ static inline dom_exception dom_html_document_get_links ( dom_html_document * do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_links`](../document.lm2#L27937):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_links(doc := input_doc; col := input_col)
+document\dom\libdom\dom_html_document_get_links(input_doc input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6556,10 +6558,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `referrer` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `referrer` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_referrer ( dom_html_document * doc , dom_string * * referrer )
@@ -6567,10 +6569,10 @@ static inline dom_exception dom_html_document_get_referrer ( dom_html_document *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_referrer`](../document.lm2#L28049):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_referrer(doc := input_doc; referrer := input_referrer)
+document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6585,10 +6587,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `title` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `title` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_title ( dom_html_document * doc , dom_string * * title )
@@ -6596,10 +6598,10 @@ static inline dom_exception dom_html_document_get_title ( dom_html_document * do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_title`](../document.lm2#L28060):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_title(doc := input_doc; title := input_title)
+document\dom\libdom\dom_html_document_get_title(input_doc input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6614,10 +6616,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `url` | `dom_string * *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `url` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_get_url ( dom_html_document * doc , dom_string * * url )
@@ -6625,10 +6627,10 @@ static inline dom_exception dom_html_document_get_url ( dom_html_document * doc 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_get_url`](../document.lm2#L28071):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_url(doc := input_doc; url := input_url)
+document\dom\libdom\dom_html_document_get_url(input_doc input_url)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6643,9 +6645,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
 
 ```c
 static inline dom_exception dom_html_document_open ( dom_html_document * doc )
@@ -6653,10 +6655,10 @@ static inline dom_exception dom_html_document_open ( dom_html_document * doc )
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_open`](../document.lm2#L33566):**
 
 ```lm2
-document\dom\libdom\dom_html_document_open(doc := input_doc)
+document\dom\libdom\dom_html_document_open(input_doc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6671,10 +6673,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `body` | `struct dom_html_element *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `body` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
 
 ```c
 static inline dom_exception dom_html_document_set_body ( dom_html_document * doc , struct dom_html_element * body )
@@ -6682,10 +6684,10 @@ static inline dom_exception dom_html_document_set_body ( dom_html_document * doc
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_set_body`](../document.lm2#L27961):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_body(doc := input_doc; body := input_body)
+document\dom\libdom\dom_html_document_set_body(input_doc input_body)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6700,10 +6702,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `cookie` | `dom_string *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `cookie` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_set_cookie ( dom_html_document * doc , dom_string * cookie )
@@ -6711,10 +6713,10 @@ static inline dom_exception dom_html_document_set_cookie ( dom_html_document * d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_set_cookie`](../document.lm2#L27973):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_cookie(doc := input_doc; cookie := input_cookie)
+document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6729,10 +6731,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `title` | `dom_string *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `title` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_set_title ( dom_html_document * doc , dom_string * title )
@@ -6740,10 +6742,10 @@ static inline dom_exception dom_html_document_set_title ( dom_html_document * do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_set_title`](../document.lm2#L28001):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_title(doc := input_doc; title := input_title)
+document\dom\libdom\dom_html_document_set_title(input_doc input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6758,10 +6760,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `text` | `dom_string *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `text` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_write ( dom_html_document * doc , dom_string * text )
@@ -6769,10 +6771,10 @@ static inline dom_exception dom_html_document_write ( dom_html_document * doc , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_write`](../document.lm2#L27984):**
 
 ```lm2
-document\dom\libdom\dom_html_document_write(doc := input_doc; text := input_text)
+document\dom\libdom\dom_html_document_write(input_doc input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6787,10 +6789,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `dom_html_document *` | Parameter of the source C declaration. |
-| `text` | `dom_string *` | Parameter of the source C declaration. |
+| `doc` | `@c.dom_html_document` | — |
+| `text` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_document_writeln ( dom_html_document * doc , dom_string * text )
@@ -6798,10 +6800,10 @@ static inline dom_exception dom_html_document_writeln ( dom_html_document * doc 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_document_writeln`](../document.lm2#L27990):**
 
 ```lm2
-document\dom\libdom\dom_html_document_writeln(doc := input_doc; text := input_text)
+document\dom\libdom\dom_html_document_writeln(input_doc input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6816,10 +6818,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `class_name` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `class_name` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_get_class_name ( struct dom_html_element * element , dom_string * * class_name )
@@ -6827,10 +6829,10 @@ static inline dom_exception dom_html_element_get_class_name ( struct dom_html_el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_get_class_name`](../document.lm2#L25738):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_class_name(element := input_element; class_name := input_class_name)
+document\dom\libdom\dom_html_element_get_class_name(input_element input_class_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6845,10 +6847,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `dir` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `dir` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_get_dir ( struct dom_html_element * element , dom_string * * dir )
@@ -6856,10 +6858,10 @@ static inline dom_exception dom_html_element_get_dir ( struct dom_html_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_get_dir`](../document.lm2#L25749):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_dir(element := input_element; dir := input_dir)
+document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6874,10 +6876,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `id` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `id` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_get_id ( struct dom_html_element * element , dom_string * * id )
@@ -6885,10 +6887,10 @@ static inline dom_exception dom_html_element_get_id ( struct dom_html_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_get_id`](../document.lm2#L25760):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_id(element := input_element; id := input_id)
+document\dom\libdom\dom_html_element_get_id(input_element input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6903,10 +6905,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `lang` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `lang` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_get_lang ( struct dom_html_element * element , dom_string * * lang )
@@ -6914,10 +6916,10 @@ static inline dom_exception dom_html_element_get_lang ( struct dom_html_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_get_lang`](../document.lm2#L25771):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_lang(element := input_element; lang := input_lang)
+document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6932,10 +6934,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `const struct dom_html_element *` | Parameter of the source C declaration. |
-| `type` | `dom_html_element_type *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_readonly_struct_dom_html_element_68b16fe582` | — |
+| `type` | `@c.dom_html_element_type` | — |
 
 ```c
 static inline dom_exception dom_html_element_get_tag_type ( const struct dom_html_element * element , dom_html_element_type * type )
@@ -6943,10 +6945,10 @@ static inline dom_exception dom_html_element_get_tag_type ( const struct dom_htm
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_get_tag_type`](../document.lm2#L24715):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_tag_type(element := input_element; type := input_type)
+document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6961,10 +6963,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `title` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `title` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_get_title ( struct dom_html_element * element , dom_string * * title )
@@ -6972,10 +6974,10 @@ static inline dom_exception dom_html_element_get_title ( struct dom_html_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_get_title`](../document.lm2#L25782):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_title(element := input_element; title := input_title)
+document\dom\libdom\dom_html_element_get_title(input_element input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6990,10 +6992,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `class_name` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `class_name` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_set_class_name ( struct dom_html_element * element , dom_string * class_name )
@@ -7001,10 +7003,10 @@ static inline dom_exception dom_html_element_set_class_name ( struct dom_html_el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_set_class_name`](../document.lm2#L25682):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_class_name(element := input_element; class_name := input_class_name)
+document\dom\libdom\dom_html_element_set_class_name(input_element input_class_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7019,10 +7021,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `dir` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `dir` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_set_dir ( struct dom_html_element * element , dom_string * dir )
@@ -7030,10 +7032,10 @@ static inline dom_exception dom_html_element_set_dir ( struct dom_html_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_set_dir`](../document.lm2#L25693):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_dir(element := input_element; dir := input_dir)
+document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7048,10 +7050,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `id` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `id` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_set_id ( struct dom_html_element * element , dom_string * id )
@@ -7059,10 +7061,10 @@ static inline dom_exception dom_html_element_set_id ( struct dom_html_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_set_id`](../document.lm2#L25704):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_id(element := input_element; id := input_id)
+document\dom\libdom\dom_html_element_set_id(input_element input_id)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7077,10 +7079,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `lang` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `lang` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_set_lang ( struct dom_html_element * element , dom_string * lang )
@@ -7088,10 +7090,10 @@ static inline dom_exception dom_html_element_set_lang ( struct dom_html_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_set_lang`](../document.lm2#L25715):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_lang(element := input_element; lang := input_lang)
+document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7106,10 +7108,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_element *` | Parameter of the source C declaration. |
-| `title` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `title` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_html_element_set_title ( struct dom_html_element * element , dom_string * title )
@@ -7117,10 +7119,10 @@ static inline dom_exception dom_html_element_set_title ( struct dom_html_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_element_set_title`](../document.lm2#L25726):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_title(element := input_element; title := input_title)
+document\dom\libdom\dom_html_element_set_title(input_element input_title)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7135,10 +7137,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_field_set_element *` | The dom_html_legend_element object |
-| `form` | `dom_html_form_element * *` | The returned dom_html_form_element object |
+| `ele` | `@c.dom_html_field_set_element` | The dom_html_legend_element object |
+| `form` | `@@c.dom_html_form_element` | The returned dom_html_form_element object |
 
 ```c
 dom_exception dom_html_field_set_element_get_form ( dom_html_field_set_element * ele , dom_html_form_element * * form )
@@ -7148,10 +7150,10 @@ Get the dom_html_form_element object
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_field_set_element_get_form`](../document.lm2#L28085):**
 
 ```lm2
-document\dom\libdom\dom_html_field_set_element_get_form(ele := input_ele; form := input_form)
+document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7164,10 +7166,10 @@ Source: [html_fieldset_element.c:147](https://github.com/netsurf-browser/libdom/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_font_element *` | Parameter of the source C declaration. |
-| `color` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_font_element` | — |
+| `color` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_font_element_get_color ( dom_html_font_element * ele , dom_string * * color )
@@ -7175,10 +7177,10 @@ dom_exception dom_html_font_element_get_color ( dom_html_font_element * ele , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_font_element_get_color`](../document.lm2#L28131):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_color(ele := input_ele; color := input_color)
+document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7193,10 +7195,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_font_element *` | Parameter of the source C declaration. |
-| `face` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_font_element` | — |
+| `face` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_font_element_get_face ( dom_html_font_element * ele , dom_string * * face )
@@ -7204,10 +7206,10 @@ dom_exception dom_html_font_element_get_face ( dom_html_font_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_font_element_get_face`](../document.lm2#L28142):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_face(ele := input_ele; face := input_face)
+document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7222,10 +7224,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_font_element *` | Parameter of the source C declaration. |
-| `size` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_font_element` | — |
+| `size` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_font_element_get_size ( dom_html_font_element * ele , dom_string * * size )
@@ -7233,10 +7235,10 @@ dom_exception dom_html_font_element_get_size ( dom_html_font_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_font_element_get_size`](../document.lm2#L28153):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_size(ele := input_ele; size := input_size)
+document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7251,10 +7253,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_font_element *` | Parameter of the source C declaration. |
-| `color` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_font_element` | — |
+| `color` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_font_element_set_color ( dom_html_font_element * ele , dom_string * color )
@@ -7262,10 +7264,10 @@ dom_exception dom_html_font_element_set_color ( dom_html_font_element * ele , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_font_element_set_color`](../document.lm2#L28097):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_color(ele := input_ele; color := input_color)
+document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7280,10 +7282,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_font_element *` | Parameter of the source C declaration. |
-| `face` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_font_element` | — |
+| `face` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_font_element_set_face ( dom_html_font_element * ele , dom_string * face )
@@ -7291,10 +7293,10 @@ dom_exception dom_html_font_element_set_face ( dom_html_font_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_font_element_set_face`](../document.lm2#L28108):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_face(ele := input_ele; face := input_face)
+document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7309,10 +7311,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_font_element *` | Parameter of the source C declaration. |
-| `size` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_font_element` | — |
+| `size` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_font_element_set_size ( dom_html_font_element * ele , dom_string * size )
@@ -7320,10 +7322,10 @@ dom_exception dom_html_font_element_set_size ( dom_html_font_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_font_element_set_size`](../document.lm2#L28119):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_size(ele := input_ele; size := input_size)
+document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7338,10 +7340,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `accept_charset` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `accept_charset` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_get_accept_charset ( dom_html_form_element * ele , dom_string * * accept_charset )
@@ -7349,10 +7351,10 @@ dom_exception dom_html_form_element_get_accept_charset ( dom_html_form_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_get_accept_charset`](../document.lm2#L28249):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_accept_charset(ele := input_ele; accept_charset := input_accept_charset)
+document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7367,10 +7369,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `action` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `action` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_get_action ( dom_html_form_element * ele , dom_string * * action )
@@ -7378,10 +7380,10 @@ dom_exception dom_html_form_element_get_action ( dom_html_form_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_get_action`](../document.lm2#L28260):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_action(ele := input_ele; action := input_action)
+document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7396,10 +7398,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | The form object |
-| `col` | `struct dom_html_collection * *` | The collection of form controls |
+| `ele` | `@c.dom_html_form_element` | The form object |
+| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | The collection of form controls |
 
 ```c
 dom_exception dom_html_form_element_get_elements ( dom_html_form_element * ele , struct dom_html_collection * * col )
@@ -7409,10 +7411,10 @@ Get the form controls under this form element
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_get_elements`](../document.lm2#L28167):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_elements(ele := input_ele; col := input_col)
+document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7425,10 +7427,10 @@ Source: [html_form_element.c:162](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `enctype` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `enctype` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_get_enctype ( dom_html_form_element * ele , dom_string * * enctype )
@@ -7436,10 +7438,10 @@ dom_exception dom_html_form_element_get_enctype ( dom_html_form_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_get_enctype`](../document.lm2#L28271):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_enctype(ele := input_ele; enctype := input_enctype)
+document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7454,10 +7456,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | The form object |
-| `len` | `uint32_t *` | The number of controls |
+| `ele` | `@c.dom_html_form_element` | The form object |
+| `len` | `@c.uint32_t` | The number of controls |
 
 ```c
 dom_exception dom_html_form_element_get_length ( dom_html_form_element * ele , uint32_t * len )
@@ -7467,10 +7469,10 @@ Get the number of form controls under this form element
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_get_length`](../document.lm2#L28237):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_length(ele := input_ele; len := input_len)
+document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7483,10 +7485,10 @@ Source: [html_form_element.c:182](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `method` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `method` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_get_method ( dom_html_form_element * ele , dom_string * * method )
@@ -7494,10 +7496,10 @@ dom_exception dom_html_form_element_get_method ( dom_html_form_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_get_method`](../document.lm2#L28282):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_method(ele := input_ele; method := input_method)
+document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7512,10 +7514,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `target` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_get_target ( dom_html_form_element * ele , dom_string * * target )
@@ -7523,10 +7525,10 @@ dom_exception dom_html_form_element_get_target ( dom_html_form_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_get_target`](../document.lm2#L28293):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_target(ele := input_ele; target := input_target)
+document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7541,9 +7543,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | The form object |
+| `ele` | `@c.dom_html_form_element` | The form object |
 
 ```c
 dom_exception dom_html_form_element_reset ( dom_html_form_element * ele )
@@ -7553,10 +7555,10 @@ Reset this form
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_reset`](../document.lm2#L33578):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_reset(ele := input_ele)
+document\dom\libdom\dom_html_form_element_reset(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7569,10 +7571,10 @@ Source: [html_form_element.c:275](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `accept_charset` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `accept_charset` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_set_accept_charset ( dom_html_form_element * ele , dom_string * accept_charset )
@@ -7580,10 +7582,10 @@ dom_exception dom_html_form_element_set_accept_charset ( dom_html_form_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_set_accept_charset`](../document.lm2#L28179):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_accept_charset(ele := input_ele; accept_charset := input_accept_charset)
+document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7598,10 +7600,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `action` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `action` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_set_action ( dom_html_form_element * ele , dom_string * action )
@@ -7609,10 +7611,10 @@ dom_exception dom_html_form_element_set_action ( dom_html_form_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_set_action`](../document.lm2#L28190):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_action(ele := input_ele; action := input_action)
+document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7627,10 +7629,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `enctype` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `enctype` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_set_enctype ( dom_html_form_element * ele , dom_string * enctype )
@@ -7638,10 +7640,10 @@ dom_exception dom_html_form_element_set_enctype ( dom_html_form_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_set_enctype`](../document.lm2#L28201):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_enctype(ele := input_ele; enctype := input_enctype)
+document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7656,10 +7658,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `method` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `method` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_set_method ( dom_html_form_element * ele , dom_string * method )
@@ -7667,10 +7669,10 @@ dom_exception dom_html_form_element_set_method ( dom_html_form_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_set_method`](../document.lm2#L28212):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_method(ele := input_ele; method := input_method)
+document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7685,10 +7687,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_form_element` | — |
+| `target` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_form_element_set_target ( dom_html_form_element * ele , dom_string * target )
@@ -7696,10 +7698,10 @@ dom_exception dom_html_form_element_set_target ( dom_html_form_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_set_target`](../document.lm2#L28223):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_target(ele := input_ele; target := input_target)
+document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7714,9 +7716,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_form_element *` | The form object |
+| `ele` | `@c.dom_html_form_element` | The form object |
 
 ```c
 dom_exception dom_html_form_element_submit ( dom_html_form_element * ele )
@@ -7726,10 +7728,10 @@ Submit this form
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_form_element_submit`](../document.lm2#L33585):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_submit(ele := input_ele)
+document\dom\libdom\dom_html_form_element_submit(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7742,10 +7744,10 @@ Source: [html_form_element.c:253](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `content_document` | `dom_document * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_frame_element` | — |
+| `content_document` | `@@c.dom_document` | — |
 
 ```c
 dom_exception dom_html_frame_element_get_content_document ( dom_html_frame_element * ele , dom_document * * content_document )
@@ -7753,10 +7755,10 @@ dom_exception dom_html_frame_element_get_content_document ( dom_html_frame_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_content_document`](../document.lm2#L28411):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_content_document(ele := input_ele; content_document := input_content_document)
+document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7771,10 +7773,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `frame_border` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `frame_border` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_get_frame_border ( dom_html_frame_element * element , dom_string * * frame_border )
@@ -7782,10 +7784,10 @@ dom_exception dom_html_frame_element_get_frame_border ( dom_html_frame_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_frame_border`](../document.lm2#L28434):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_frame_border(element := input_element; frame_border := input_frame_border)
+document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7800,10 +7802,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `long_desc` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_frame_element` | — |
+| `long_desc` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_get_long_desc ( dom_html_frame_element * ele , dom_string * * long_desc )
@@ -7811,10 +7813,10 @@ dom_exception dom_html_frame_element_get_long_desc ( dom_html_frame_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_long_desc`](../document.lm2#L28423):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_long_desc(ele := input_ele; long_desc := input_long_desc)
+document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7829,10 +7831,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `margin_height` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `margin_height` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_get_margin_height ( dom_html_frame_element * element , dom_string * * margin_height )
@@ -7840,10 +7842,10 @@ dom_exception dom_html_frame_element_get_margin_height ( dom_html_frame_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_margin_height`](../document.lm2#L28445):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_margin_height(element := input_element; margin_height := input_margin_height)
+document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7858,10 +7860,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `margin_width` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `margin_width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_get_margin_width ( dom_html_frame_element * element , dom_string * * margin_width )
@@ -7869,10 +7871,10 @@ dom_exception dom_html_frame_element_get_margin_width ( dom_html_frame_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_margin_width`](../document.lm2#L28456):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_margin_width(element := input_element; margin_width := input_margin_width)
+document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7887,10 +7889,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_get_name ( dom_html_frame_element * element , dom_string * * name )
@@ -7898,10 +7900,10 @@ dom_exception dom_html_frame_element_get_name ( dom_html_frame_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_name`](../document.lm2#L28467):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_name(element := input_element; name := input_name)
+document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7916,10 +7918,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_frame_element *` | The dom_html_frame_element object |
-| `no_resize` | `bool *` | The status |
+| `ele` | `@c.dom_html_frame_element` | The dom_html_frame_element object |
+| `no_resize` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_frame_element_get_no_resize ( dom_html_frame_element * ele , bool * no_resize )
@@ -7929,10 +7931,10 @@ Get the no_resize property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_no_resize`](../document.lm2#L28321):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_no_resize(ele := input_ele; no_resize := input_no_resize)
+document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7945,10 +7947,10 @@ Source: [html_frame_element.c:87](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `scrolling` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `scrolling` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_get_scrolling ( dom_html_frame_element * element , dom_string * * scrolling )
@@ -7956,10 +7958,10 @@ dom_exception dom_html_frame_element_get_scrolling ( dom_html_frame_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_scrolling`](../document.lm2#L28478):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_scrolling(element := input_element; scrolling := input_scrolling)
+document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7974,10 +7976,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `src` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_get_src ( dom_html_frame_element * element , dom_string * * src )
@@ -7985,10 +7987,10 @@ dom_exception dom_html_frame_element_get_src ( dom_html_frame_element * element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_get_src`](../document.lm2#L28489):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_src(element := input_element; src := input_src)
+document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8003,10 +8005,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `frame_border` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `frame_border` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_set_frame_border ( dom_html_frame_element * element , dom_string * frame_border )
@@ -8014,10 +8016,10 @@ dom_exception dom_html_frame_element_set_frame_border ( dom_html_frame_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_set_frame_border`](../document.lm2#L28344):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_frame_border(element := input_element; frame_border := input_frame_border)
+document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8032,10 +8034,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `long_desc` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_frame_element` | — |
+| `long_desc` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_set_long_desc ( dom_html_frame_element * ele , dom_string * long_desc )
@@ -8043,10 +8045,10 @@ dom_exception dom_html_frame_element_set_long_desc ( dom_html_frame_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_set_long_desc`](../document.lm2#L28333):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_long_desc(ele := input_ele; long_desc := input_long_desc)
+document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8061,10 +8063,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `margin_height` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `margin_height` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_set_margin_height ( dom_html_frame_element * element , dom_string * margin_height )
@@ -8072,10 +8074,10 @@ dom_exception dom_html_frame_element_set_margin_height ( dom_html_frame_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_set_margin_height`](../document.lm2#L28355):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_margin_height(element := input_element; margin_height := input_margin_height)
+document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8090,10 +8092,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `margin_width` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `margin_width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_set_margin_width ( dom_html_frame_element * element , dom_string * margin_width )
@@ -8101,10 +8103,10 @@ dom_exception dom_html_frame_element_set_margin_width ( dom_html_frame_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_set_margin_width`](../document.lm2#L28366):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_margin_width(element := input_element; margin_width := input_margin_width)
+document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8119,10 +8121,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_set_name ( dom_html_frame_element * element , dom_string * name )
@@ -8130,10 +8132,10 @@ dom_exception dom_html_frame_element_set_name ( dom_html_frame_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_set_name`](../document.lm2#L28377):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_name(element := input_element; name := input_name)
+document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8148,10 +8150,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_frame_element *` | The dom_html_frame_element object |
-| `no_resize` | `bool` | The status |
+| `ele` | `@c.dom_html_frame_element` | The dom_html_frame_element object |
+| `no_resize` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_frame_element_set_no_resize ( dom_html_frame_element * ele , bool no_resize )
@@ -8161,10 +8163,10 @@ Set the no_resize property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_set_no_resize`](../document.lm2#L28307):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_no_resize(ele := input_ele; no_resize := input_no_resize)
+document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8177,10 +8179,10 @@ Source: [html_frame_element.c:101](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `scrolling` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `scrolling` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_set_scrolling ( dom_html_frame_element * element , dom_string * scrolling )
@@ -8188,10 +8190,10 @@ dom_exception dom_html_frame_element_set_scrolling ( dom_html_frame_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_set_scrolling`](../document.lm2#L28388):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_scrolling(element := input_element; scrolling := input_scrolling)
+document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8206,10 +8208,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_element` | — |
+| `src` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_element_set_src ( dom_html_frame_element * element , dom_string * src )
@@ -8217,10 +8219,10 @@ dom_exception dom_html_frame_element_set_src ( dom_html_frame_element * element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_element_set_src`](../document.lm2#L28399):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_src(element := input_element; src := input_src)
+document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8235,10 +8237,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_frame_set_element *` | Parameter of the source C declaration. |
-| `cols` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_frame_set_element` | — |
+| `cols` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_set_element_get_cols ( dom_html_frame_set_element * ele , dom_string * * cols )
@@ -8246,10 +8248,10 @@ dom_exception dom_html_frame_set_element_get_cols ( dom_html_frame_set_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_set_element_get_cols`](../document.lm2#L28524):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_get_cols(ele := input_ele; cols := input_cols)
+document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8264,10 +8266,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_set_element *` | Parameter of the source C declaration. |
-| `rows` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_set_element` | — |
+| `rows` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_set_element_get_rows ( dom_html_frame_set_element * element , dom_string * * rows )
@@ -8275,10 +8277,10 @@ dom_exception dom_html_frame_set_element_get_rows ( dom_html_frame_set_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_set_element_get_rows`](../document.lm2#L28535):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_get_rows(element := input_element; rows := input_rows)
+document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8293,10 +8295,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_frame_set_element *` | Parameter of the source C declaration. |
-| `cols` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_frame_set_element` | — |
+| `cols` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_set_element_set_cols ( dom_html_frame_set_element * ele , dom_string * cols )
@@ -8304,10 +8306,10 @@ dom_exception dom_html_frame_set_element_set_cols ( dom_html_frame_set_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_set_element_set_cols`](../document.lm2#L28501):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_set_cols(ele := input_ele; cols := input_cols)
+document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8322,10 +8324,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_frame_set_element *` | Parameter of the source C declaration. |
-| `rows` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_frame_set_element` | — |
+| `rows` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_frame_set_element_set_rows ( dom_html_frame_set_element * element , dom_string * rows )
@@ -8333,10 +8335,10 @@ dom_exception dom_html_frame_set_element_set_rows ( dom_html_frame_set_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_frame_set_element_set_rows`](../document.lm2#L28512):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_set_rows(element := input_element; rows := input_rows)
+document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8351,10 +8353,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_head_element *` | Parameter of the source C declaration. |
-| `profile` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_head_element_1e15273356` | — |
+| `profile` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_head_element_get_profile ( struct dom_html_head_element * element , dom_string * * profile )
@@ -8362,10 +8364,10 @@ dom_exception dom_html_head_element_get_profile ( struct dom_html_head_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_head_element_get_profile`](../document.lm2#L25794):**
 
 ```lm2
-document\dom\libdom\dom_html_head_element_get_profile(element := input_element; profile := input_profile)
+document\dom\libdom\dom_html_head_element_get_profile(input_element input_profile)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8380,10 +8382,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_head_element *` | Parameter of the source C declaration. |
-| `profile` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_head_element_1e15273356` | — |
+| `profile` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_head_element_set_profile ( struct dom_html_head_element * element , dom_string * profile )
@@ -8391,10 +8393,10 @@ dom_exception dom_html_head_element_set_profile ( struct dom_html_head_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_head_element_set_profile`](../document.lm2#L25806):**
 
 ```lm2
-document\dom\libdom\dom_html_head_element_set_profile(element := input_element; profile := input_profile)
+document\dom\libdom\dom_html_head_element_set_profile(input_element input_profile)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8409,10 +8411,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_heading_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_heading_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_heading_element_get_align ( dom_html_heading_element * element , dom_string * * align )
@@ -8420,10 +8422,10 @@ dom_exception dom_html_heading_element_get_align ( dom_html_heading_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_heading_element_get_align`](../document.lm2#L28559):**
 
 ```lm2
-document\dom\libdom\dom_html_heading_element_get_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_heading_element_get_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8438,10 +8440,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_heading_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_heading_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_heading_element_set_align ( dom_html_heading_element * element , dom_string * align )
@@ -8449,10 +8451,10 @@ dom_exception dom_html_heading_element_set_align ( dom_html_heading_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_heading_element_set_align`](../document.lm2#L28547):**
 
 ```lm2
-document\dom\libdom\dom_html_heading_element_set_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_heading_element_set_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8467,10 +8469,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_hr_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_hr_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_hr_element_get_align ( dom_html_hr_element * element , dom_string * * align )
@@ -8478,10 +8480,10 @@ dom_exception dom_html_hr_element_get_align ( dom_html_hr_element * element , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_hr_element_get_align`](../document.lm2#L28644):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8496,10 +8498,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_hr_element *` | The dom_html_hr_element object |
-| `no_shade` | `bool *` | The status |
+| `ele` | `@c.dom_html_hr_element` | The dom_html_hr_element object |
+| `no_shade` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_hr_element_get_no_shade ( dom_html_hr_element * ele , bool * no_shade )
@@ -8509,10 +8511,10 @@ Get the no_shade property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_hr_element_get_no_shade`](../document.lm2#L28587):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_no_shade(ele := input_ele; no_shade := input_no_shade)
+document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8525,10 +8527,10 @@ Source: [html_hr_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_hr_element *` | Parameter of the source C declaration. |
-| `size` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_hr_element` | — |
+| `size` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_hr_element_get_size ( dom_html_hr_element * element , dom_string * * size )
@@ -8536,10 +8538,10 @@ dom_exception dom_html_hr_element_get_size ( dom_html_hr_element * element , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_hr_element_get_size`](../document.lm2#L28655):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_size(element := input_element; size := input_size)
+document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8554,10 +8556,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_hr_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_hr_element` | — |
+| `width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_hr_element_get_width ( dom_html_hr_element * ele , dom_string * * width )
@@ -8565,10 +8567,10 @@ dom_exception dom_html_hr_element_get_width ( dom_html_hr_element * ele , dom_st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_hr_element_get_width`](../document.lm2#L28633):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_width(ele := input_ele; width := input_width)
+document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8583,10 +8585,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_hr_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_hr_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_hr_element_set_align ( dom_html_hr_element * element , dom_string * align )
@@ -8594,10 +8596,10 @@ dom_exception dom_html_hr_element_set_align ( dom_html_hr_element * element , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_hr_element_set_align`](../document.lm2#L28621):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8612,10 +8614,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_hr_element *` | The dom_html_hr_element object |
-| `no_shade` | `bool` | The status |
+| `ele` | `@c.dom_html_hr_element` | The dom_html_hr_element object |
+| `no_shade` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_hr_element_set_no_shade ( dom_html_hr_element * ele , bool no_shade )
@@ -8625,10 +8627,10 @@ Set the no_shade property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_hr_element_set_no_shade`](../document.lm2#L28573):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_no_shade(ele := input_ele; no_shade := input_no_shade)
+document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8641,10 +8643,10 @@ Source: [html_hr_element.c:101](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_hr_element *` | Parameter of the source C declaration. |
-| `size` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_hr_element` | — |
+| `size` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_hr_element_set_size ( dom_html_hr_element * ele , dom_string * size )
@@ -8652,10 +8654,10 @@ dom_exception dom_html_hr_element_set_size ( dom_html_hr_element * ele , dom_str
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_hr_element_set_size`](../document.lm2#L28599):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_size(ele := input_ele; size := input_size)
+document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8670,10 +8672,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_hr_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_hr_element` | — |
+| `width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_hr_element_set_width ( dom_html_hr_element * ele , dom_string * width )
@@ -8681,10 +8683,10 @@ dom_exception dom_html_hr_element_set_width ( dom_html_hr_element * ele , dom_st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_hr_element_set_width`](../document.lm2#L28610):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_width(ele := input_ele; width := input_width)
+document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8699,10 +8701,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_html_element *` | Parameter of the source C declaration. |
-| `version` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_html_element_6cfea53dd6` | — |
+| `version` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_html_element_get_version ( struct dom_html_html_element * element , dom_string * * version )
@@ -8710,10 +8712,10 @@ dom_exception dom_html_html_element_get_version ( struct dom_html_html_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_html_element_get_version`](../document.lm2#L25818):**
 
 ```lm2
-document\dom\libdom\dom_html_html_element_get_version(element := input_element; version := input_version)
+document\dom\libdom\dom_html_html_element_get_version(input_element input_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8728,10 +8730,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `struct dom_html_html_element *` | Parameter of the source C declaration. |
-| `version` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_html_element_6cfea53dd6` | — |
+| `version` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_html_element_set_version ( struct dom_html_html_element * element , dom_string * version )
@@ -8739,10 +8741,10 @@ dom_exception dom_html_html_element_set_version ( struct dom_html_html_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_html_element_set_version`](../document.lm2#L25830):**
 
 ```lm2
-document\dom\libdom\dom_html_html_element_set_version(element := input_element; version := input_version)
+document\dom\libdom\dom_html_html_element_set_version(input_element input_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8757,10 +8759,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_align ( dom_html_iframe_element * element , dom_string * * align )
@@ -8768,10 +8770,10 @@ dom_exception dom_html_iframe_element_get_align ( dom_html_iframe_element * elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_align`](../document.lm2#L28803):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8786,10 +8788,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_iframe_element *` | The dom_html_iframe_element object |
-| `content_document` | `dom_document * *` | The returned status |
+| `ele` | `@c.dom_html_iframe_element` | The dom_html_iframe_element object |
+| `content_document` | `@@c.dom_document` | The returned status |
 
 ```c
 dom_exception dom_html_iframe_element_get_content_document ( dom_html_iframe_element * ele , dom_document * * content_document )
@@ -8799,10 +8801,10 @@ Get the content_document property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_content_document`](../document.lm2#L28780):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_content_document(ele := input_ele; content_document := input_content_document)
+document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8815,10 +8817,10 @@ Source: [html_iframe_element.c:199](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `frame_border` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `frame_border` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_frame_border ( dom_html_iframe_element * element , dom_string * * frame_border )
@@ -8826,10 +8828,10 @@ dom_exception dom_html_iframe_element_get_frame_border ( dom_html_iframe_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_frame_border`](../document.lm2#L28814):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_frame_border(element := input_element; frame_border := input_frame_border)
+document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8844,10 +8846,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `height` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `height` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_height ( dom_html_iframe_element * element , dom_string * * height )
@@ -8855,10 +8857,10 @@ dom_exception dom_html_iframe_element_get_height ( dom_html_iframe_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_height`](../document.lm2#L28825):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_height(element := input_element; height := input_height)
+document\dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8873,10 +8875,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `long_desc` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_iframe_element` | — |
+| `long_desc` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_long_desc ( dom_html_iframe_element * ele , dom_string * * long_desc )
@@ -8884,10 +8886,10 @@ dom_exception dom_html_iframe_element_get_long_desc ( dom_html_iframe_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_long_desc`](../document.lm2#L28792):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_long_desc(ele := input_ele; long_desc := input_long_desc)
+document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8902,10 +8904,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `margin_height` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `margin_height` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_margin_height ( dom_html_iframe_element * element , dom_string * * margin_height )
@@ -8913,10 +8915,10 @@ dom_exception dom_html_iframe_element_get_margin_height ( dom_html_iframe_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_margin_height`](../document.lm2#L28836):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_margin_height(element := input_element; margin_height := input_margin_height)
+document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8931,10 +8933,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `margin_width` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `margin_width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_margin_width ( dom_html_iframe_element * element , dom_string * * margin_width )
@@ -8942,10 +8944,10 @@ dom_exception dom_html_iframe_element_get_margin_width ( dom_html_iframe_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_margin_width`](../document.lm2#L28847):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_margin_width(element := input_element; margin_width := input_margin_width)
+document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8960,10 +8962,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_name ( dom_html_iframe_element * element , dom_string * * name )
@@ -8971,10 +8973,10 @@ dom_exception dom_html_iframe_element_get_name ( dom_html_iframe_element * eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_name`](../document.lm2#L28858):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_name(element := input_element; name := input_name)
+document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8989,10 +8991,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `scrolling` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `scrolling` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_scrolling ( dom_html_iframe_element * element , dom_string * * scrolling )
@@ -9000,10 +9002,10 @@ dom_exception dom_html_iframe_element_get_scrolling ( dom_html_iframe_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_scrolling`](../document.lm2#L28869):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_scrolling(element := input_element; scrolling := input_scrolling)
+document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9018,10 +9020,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `src` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_src ( dom_html_iframe_element * element , dom_string * * src )
@@ -9029,10 +9031,10 @@ dom_exception dom_html_iframe_element_get_src ( dom_html_iframe_element * elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_src`](../document.lm2#L28880):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_src(element := input_element; src := input_src)
+document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9047,10 +9049,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_get_width ( dom_html_iframe_element * element , dom_string * * width )
@@ -9058,10 +9060,10 @@ dom_exception dom_html_iframe_element_get_width ( dom_html_iframe_element * elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_get_width`](../document.lm2#L28891):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_width(element := input_element; width := input_width)
+document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9076,10 +9078,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_align ( dom_html_iframe_element * element , dom_string * align )
@@ -9087,10 +9089,10 @@ dom_exception dom_html_iframe_element_set_align ( dom_html_iframe_element * elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_align`](../document.lm2#L28678):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9105,10 +9107,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `frame_border` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `frame_border` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_frame_border ( dom_html_iframe_element * element , dom_string * frame_border )
@@ -9116,10 +9118,10 @@ dom_exception dom_html_iframe_element_set_frame_border ( dom_html_iframe_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_frame_border`](../document.lm2#L28689):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_frame_border(element := input_element; frame_border := input_frame_border)
+document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9134,10 +9136,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `height` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `height` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_height ( dom_html_iframe_element * element , dom_string * height )
@@ -9145,10 +9147,10 @@ dom_exception dom_html_iframe_element_set_height ( dom_html_iframe_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_height`](../document.lm2#L28700):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_height(element := input_element; height := input_height)
+document\dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9163,10 +9165,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `long_desc` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_iframe_element` | — |
+| `long_desc` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_long_desc ( dom_html_iframe_element * ele , dom_string * long_desc )
@@ -9174,10 +9176,10 @@ dom_exception dom_html_iframe_element_set_long_desc ( dom_html_iframe_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_long_desc`](../document.lm2#L28667):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_long_desc(ele := input_ele; long_desc := input_long_desc)
+document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9192,10 +9194,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `margin_height` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `margin_height` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_margin_height ( dom_html_iframe_element * element , dom_string * margin_height )
@@ -9203,10 +9205,10 @@ dom_exception dom_html_iframe_element_set_margin_height ( dom_html_iframe_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_margin_height`](../document.lm2#L28711):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_margin_height(element := input_element; margin_height := input_margin_height)
+document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9221,10 +9223,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `margin_width` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `margin_width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_margin_width ( dom_html_iframe_element * element , dom_string * margin_width )
@@ -9232,10 +9234,10 @@ dom_exception dom_html_iframe_element_set_margin_width ( dom_html_iframe_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_margin_width`](../document.lm2#L28722):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_margin_width(element := input_element; margin_width := input_margin_width)
+document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9250,10 +9252,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_name ( dom_html_iframe_element * element , dom_string * name )
@@ -9261,10 +9263,10 @@ dom_exception dom_html_iframe_element_set_name ( dom_html_iframe_element * eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_name`](../document.lm2#L28733):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_name(element := input_element; name := input_name)
+document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9279,10 +9281,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `scrolling` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `scrolling` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_scrolling ( dom_html_iframe_element * element , dom_string * scrolling )
@@ -9290,10 +9292,10 @@ dom_exception dom_html_iframe_element_set_scrolling ( dom_html_iframe_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_scrolling`](../document.lm2#L28744):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_scrolling(element := input_element; scrolling := input_scrolling)
+document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9308,10 +9310,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `src` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_src ( dom_html_iframe_element * element , dom_string * src )
@@ -9319,10 +9321,10 @@ dom_exception dom_html_iframe_element_set_src ( dom_html_iframe_element * elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_src`](../document.lm2#L28755):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_src(element := input_element; src := input_src)
+document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9337,10 +9339,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_iframe_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_iframe_element` | — |
+| `width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_iframe_element_set_width ( dom_html_iframe_element * element , dom_string * width )
@@ -9348,10 +9350,10 @@ dom_exception dom_html_iframe_element_set_width ( dom_html_iframe_element * elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_iframe_element_set_width`](../document.lm2#L28766):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_width(element := input_element; width := input_width)
+document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9366,10 +9368,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_get_align ( dom_html_image_element * image , dom_string * * align )
@@ -9377,10 +9379,10 @@ dom_exception dom_html_image_element_get_align ( dom_html_image_element * image 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_align`](../document.lm2#L29099):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_align(image := input_image; align := input_align)
+document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9395,10 +9397,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `alt` | `dom_string * *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `alt` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_get_alt ( dom_html_image_element * image , dom_string * * alt )
@@ -9406,10 +9408,10 @@ dom_exception dom_html_image_element_get_alt ( dom_html_image_element * image , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_alt`](../document.lm2#L29110):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_alt(image := input_image; alt := input_alt)
+document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9424,10 +9426,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `border` | `dom_string * *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `border` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_get_border ( dom_html_image_element * image , dom_string * * border )
@@ -9435,10 +9437,10 @@ dom_exception dom_html_image_element_get_border ( dom_html_image_element * image
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_border`](../document.lm2#L29121):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_border(image := input_image; border := input_border)
+document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9453,10 +9455,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `height` | `dom_ulong *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `height` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_image_element_get_height ( dom_html_image_element * image , dom_ulong * height )
@@ -9464,10 +9466,10 @@ dom_exception dom_html_image_element_get_height ( dom_html_image_element * image
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_height`](../document.lm2#L29054):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_height(image := input_image; height := input_height)
+document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9482,10 +9484,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `hspace` | `dom_ulong *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `hspace` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_image_element_get_hspace ( dom_html_image_element * image , dom_ulong * hspace )
@@ -9493,10 +9495,10 @@ dom_exception dom_html_image_element_get_hspace ( dom_html_image_element * image
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_hspace`](../document.lm2#L29065):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_hspace(image := input_image; hspace := input_hspace)
+document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9511,10 +9513,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_image_element *` | The dom_html_image_element object |
-| `is_map` | `bool *` | The status |
+| `ele` | `@c.dom_html_image_element` | The dom_html_image_element object |
+| `is_map` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_image_element_get_is_map ( dom_html_image_element * ele , bool * is_map )
@@ -9524,10 +9526,10 @@ Get the is_map property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_is_map`](../document.lm2#L28964):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_is_map(ele := input_ele; is_map := input_is_map)
+document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9540,10 +9542,10 @@ Source: [html_image_element.c:252](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `long_desc` | `dom_string * *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `long_desc` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_get_long_desc ( dom_html_image_element * image , dom_string * * long_desc )
@@ -9551,10 +9553,10 @@ dom_exception dom_html_image_element_get_long_desc ( dom_html_image_element * im
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_long_desc`](../document.lm2#L29132):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_long_desc(image := input_image; long_desc := input_long_desc)
+document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9569,10 +9571,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_get_name ( dom_html_image_element * image , dom_string * * name )
@@ -9580,10 +9582,10 @@ dom_exception dom_html_image_element_get_name ( dom_html_image_element * image ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_name`](../document.lm2#L29143):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_name(image := input_image; name := input_name)
+document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9598,10 +9600,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string * *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `src` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_get_src ( dom_html_image_element * image , dom_string * * src )
@@ -9609,10 +9611,10 @@ dom_exception dom_html_image_element_get_src ( dom_html_image_element * image , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_src`](../document.lm2#L29154):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_src(image := input_image; src := input_src)
+document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9627,10 +9629,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `use_map` | `dom_string * *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `use_map` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_get_use_map ( dom_html_image_element * image , dom_string * * use_map )
@@ -9638,10 +9640,10 @@ dom_exception dom_html_image_element_get_use_map ( dom_html_image_element * imag
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_use_map`](../document.lm2#L29165):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_use_map(image := input_image; use_map := input_use_map)
+document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9656,10 +9658,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `vspace` | `dom_ulong *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `vspace` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_image_element_get_vspace ( dom_html_image_element * image , dom_ulong * vspace )
@@ -9667,10 +9669,10 @@ dom_exception dom_html_image_element_get_vspace ( dom_html_image_element * image
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_vspace`](../document.lm2#L29076):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_vspace(image := input_image; vspace := input_vspace)
+document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9685,10 +9687,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `width` | `dom_ulong *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `width` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_image_element_get_width ( dom_html_image_element * image , dom_ulong * width )
@@ -9696,10 +9698,10 @@ dom_exception dom_html_image_element_get_width ( dom_html_image_element * image 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_get_width`](../document.lm2#L29087):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_width(image := input_image; width := input_width)
+document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9714,10 +9716,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_set_align ( dom_html_image_element * image , dom_string * align )
@@ -9725,10 +9727,10 @@ dom_exception dom_html_image_element_set_align ( dom_html_image_element * image 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_align`](../document.lm2#L28976):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_align(image := input_image; align := input_align)
+document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9743,10 +9745,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `alt` | `dom_string *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `alt` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_set_alt ( dom_html_image_element * image , dom_string * alt )
@@ -9754,10 +9756,10 @@ dom_exception dom_html_image_element_set_alt ( dom_html_image_element * image , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_alt`](../document.lm2#L28987):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_alt(image := input_image; alt := input_alt)
+document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9772,10 +9774,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `border` | `dom_string *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `border` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_set_border ( dom_html_image_element * image , dom_string * border )
@@ -9783,10 +9785,10 @@ dom_exception dom_html_image_element_set_border ( dom_html_image_element * image
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_border`](../document.lm2#L28998):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_border(image := input_image; border := input_border)
+document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9801,10 +9803,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `height` | `dom_ulong` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `height` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_image_element_set_height ( dom_html_image_element * image , dom_ulong height )
@@ -9812,10 +9814,10 @@ dom_exception dom_html_image_element_set_height ( dom_html_image_element * image
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_height`](../document.lm2#L28917):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_height(image := input_image; height := input_height)
+document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9830,10 +9832,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `hspace` | `dom_ulong` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `hspace` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_image_element_set_hspace ( dom_html_image_element * image , dom_ulong hspace )
@@ -9841,10 +9843,10 @@ dom_exception dom_html_image_element_set_hspace ( dom_html_image_element * image
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_hspace`](../document.lm2#L28928):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_hspace(image := input_image; hspace := input_hspace)
+document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9859,10 +9861,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_image_element *` | The dom_html_image_element object |
-| `is_map` | `bool` | The status |
+| `ele` | `@c.dom_html_image_element` | The dom_html_image_element object |
+| `is_map` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_image_element_set_is_map ( dom_html_image_element * ele , bool is_map )
@@ -9872,10 +9874,10 @@ Set the is_map property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_is_map`](../document.lm2#L28905):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_is_map(ele := input_ele; is_map := input_is_map)
+document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9888,10 +9890,10 @@ Source: [html_image_element.c:266](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `long_desc` | `dom_string *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `long_desc` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_set_long_desc ( dom_html_image_element * image , dom_string * long_desc )
@@ -9899,10 +9901,10 @@ dom_exception dom_html_image_element_set_long_desc ( dom_html_image_element * im
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_long_desc`](../document.lm2#L29009):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_long_desc(image := input_image; long_desc := input_long_desc)
+document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9917,10 +9919,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_set_name ( dom_html_image_element * image , dom_string * name )
@@ -9928,10 +9930,10 @@ dom_exception dom_html_image_element_set_name ( dom_html_image_element * image ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_name`](../document.lm2#L29020):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_name(image := input_image; name := input_name)
+document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9946,10 +9948,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `src` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_set_src ( dom_html_image_element * image , dom_string * src )
@@ -9957,10 +9959,10 @@ dom_exception dom_html_image_element_set_src ( dom_html_image_element * image , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_src`](../document.lm2#L29031):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_src(image := input_image; src := input_src)
+document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9975,10 +9977,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `use_map` | `dom_string *` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `use_map` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_image_element_set_use_map ( dom_html_image_element * image , dom_string * use_map )
@@ -9986,10 +9988,10 @@ dom_exception dom_html_image_element_set_use_map ( dom_html_image_element * imag
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_use_map`](../document.lm2#L29042):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_use_map(image := input_image; use_map := input_use_map)
+document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10004,10 +10006,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `vspace` | `dom_ulong` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `vspace` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_image_element_set_vspace ( dom_html_image_element * image , dom_ulong vspace )
@@ -10015,10 +10017,10 @@ dom_exception dom_html_image_element_set_vspace ( dom_html_image_element * image
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_vspace`](../document.lm2#L28939):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_vspace(image := input_image; vspace := input_vspace)
+document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10033,10 +10035,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `dom_html_image_element *` | Parameter of the source C declaration. |
-| `width` | `dom_ulong` | Parameter of the source C declaration. |
+| `image` | `@c.dom_html_image_element` | — |
+| `width` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_image_element_set_width ( dom_html_image_element * image , dom_ulong width )
@@ -10044,10 +10046,10 @@ dom_exception dom_html_image_element_set_width ( dom_html_image_element * image 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_image_element_set_width`](../document.lm2#L28950):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_width(image := input_image; width := input_width)
+document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10062,9 +10064,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_input_element *` | The form object |
+| `ele` | `@c.dom_html_input_element` | The form object |
 
 ```c
 dom_exception dom_html_input_element_blur ( dom_html_input_element * ele )
@@ -10074,10 +10076,10 @@ Blur this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_blur`](../document.lm2#L33597):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_blur(ele := input_ele)
+document\dom\libdom\dom_html_input_element_blur(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10090,9 +10092,9 @@ Source: [html_input_element.c:463](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_input_element *` | The form object |
+| `ele` | `@c.dom_html_input_element` | The form object |
 
 ```c
 dom_exception dom_html_input_element_click ( dom_html_input_element * ele )
@@ -10102,10 +10104,10 @@ Click this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_click`](../document.lm2#L33604):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_click(ele := input_ele)
+document\dom\libdom\dom_html_input_element_click(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10118,9 +10120,9 @@ Source: [html_input_element.c:523](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_input_element *` | The form object |
+| `ele` | `@c.dom_html_input_element` | The form object |
 
 ```c
 dom_exception dom_html_input_element_focus ( dom_html_input_element * ele )
@@ -10130,10 +10132,10 @@ Focus this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_focus`](../document.lm2#L33611):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_focus(ele := input_ele)
+document\dom\libdom\dom_html_input_element_focus(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10146,10 +10148,10 @@ Source: [html_input_element.c:483](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `accept` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `accept` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_accept ( dom_html_input_element * input , dom_string * * accept )
@@ -10157,10 +10159,10 @@ dom_exception dom_html_input_element_get_accept ( dom_html_input_element * input
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_accept`](../document.lm2#L29467):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_accept(input := input_input; accept := input_accept)
+document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10175,10 +10177,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `access_key` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_access_key ( dom_html_input_element * input , dom_string * * access_key )
@@ -10186,10 +10188,10 @@ dom_exception dom_html_input_element_get_access_key ( dom_html_input_element * i
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_access_key`](../document.lm2#L29478):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_access_key(input := input_input; access_key := input_access_key)
+document\dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10204,10 +10206,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_align ( dom_html_input_element * input , dom_string * * align )
@@ -10215,10 +10217,10 @@ dom_exception dom_html_input_element_get_align ( dom_html_input_element * input 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_align`](../document.lm2#L29489):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_align(input := input_input; align := input_align)
+document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10233,10 +10235,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `alt` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `alt` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_alt ( dom_html_input_element * input , dom_string * * alt )
@@ -10244,10 +10246,10 @@ dom_exception dom_html_input_element_get_alt ( dom_html_input_element * input , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_alt`](../document.lm2#L29500):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_alt(input := input_input; alt := input_alt)
+document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10262,10 +10264,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `checked` | `bool *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `checked` | `@c.bool` | — |
 
 ```c
 dom_exception dom_html_input_element_get_checked ( dom_html_input_element * input , bool * checked )
@@ -10275,10 +10277,10 @@ Get the checked property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_checked`](../document.lm2#L29267):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_checked(input := input_input; checked := input_checked)
+document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10291,10 +10293,10 @@ Source: [html_input_element.c:159](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `default_checked` | `bool *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `default_checked` | `@c.bool` | — |
 
 ```c
 dom_exception dom_html_input_element_get_default_checked ( dom_html_input_element * input , bool * default_checked )
@@ -10304,10 +10306,10 @@ Get the defaultChecked property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_default_checked`](../document.lm2#L29280):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_default_checked(input := input_input; default_checked := input_default_checked)
+document\dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10320,10 +10322,10 @@ Source: [html_input_element.c:232](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `default_value` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `default_value` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_default_value ( dom_html_input_element * input , dom_string * * default_value )
@@ -10333,10 +10335,10 @@ Get the defaultValue property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_default_value`](../document.lm2#L29513):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_default_value(input := input_input; default_value := input_default_value)
+document\dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10349,10 +10351,10 @@ Source: [html_input_element.c:192](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `disabled` | `bool *` | The returned status |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `disabled` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_input_element_get_disabled ( dom_html_input_element * input , bool * disabled )
@@ -10362,10 +10364,10 @@ Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_disabled`](../document.lm2#L29293):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_disabled(input := input_input; disabled := input_disabled)
+document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10378,10 +10380,10 @@ Source: [html_input_element.c:103](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `form` | `dom_html_form_element * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `form` | `@@c.dom_html_form_element` | — |
 
 ```c
 dom_exception dom_html_input_element_get_form ( dom_html_input_element * input , dom_html_form_element * * form )
@@ -10389,10 +10391,10 @@ dom_exception dom_html_input_element_get_form ( dom_html_input_element * input ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_form`](../document.lm2#L29455):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_form(input := input_input; form := input_form)
+document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10407,10 +10409,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `max_length` | `int32_t *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `max_length` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_input_element_get_max_length ( dom_html_input_element * input , int32_t * max_length )
@@ -10418,10 +10420,10 @@ dom_exception dom_html_input_element_get_max_length ( dom_html_input_element * i
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_max_length`](../document.lm2#L29432):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_max_length(input := input_input; max_length := input_max_length)
+document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10436,10 +10438,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_name ( dom_html_input_element * input , dom_string * * name )
@@ -10447,10 +10449,10 @@ dom_exception dom_html_input_element_get_name ( dom_html_input_element * input ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_name`](../document.lm2#L29524):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_name(input := input_input; name := input_name)
+document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10465,10 +10467,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `read_only` | `bool *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `read_only` | `@c.bool` | — |
 
 ```c
 dom_exception dom_html_input_element_get_read_only ( dom_html_input_element * input , bool * read_only )
@@ -10478,10 +10480,10 @@ Get the readOnly property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_read_only`](../document.lm2#L29306):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_read_only(input := input_input; read_only := input_read_only)
+document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10494,10 +10496,10 @@ Source: [html_input_element.c:131](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `size` | `dom_ulong *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `size` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_input_element_get_size ( dom_html_input_element * input , dom_ulong * size )
@@ -10505,10 +10507,10 @@ dom_exception dom_html_input_element_get_size ( dom_html_input_element * input ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_size`](../document.lm2#L29420):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_size(input := input_input; size := input_size)
+document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10523,10 +10525,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `src` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_src ( dom_html_input_element * input , dom_string * * src )
@@ -10534,10 +10536,10 @@ dom_exception dom_html_input_element_get_src ( dom_html_input_element * input , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_src`](../document.lm2#L29535):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_src(input := input_input; src := input_src)
+document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10552,10 +10554,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `tab_index` | `int32_t *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `tab_index` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_input_element_get_tab_index ( dom_html_input_element * input , int32_t * tab_index )
@@ -10563,10 +10565,10 @@ dom_exception dom_html_input_element_get_tab_index ( dom_html_input_element * in
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_tab_index`](../document.lm2#L29443):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_tab_index(input := input_input; tab_index := input_tab_index)
+document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10581,10 +10583,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_type ( dom_html_input_element * input , dom_string * * type )
@@ -10592,10 +10594,10 @@ dom_exception dom_html_input_element_get_type ( dom_html_input_element * input ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_type`](../document.lm2#L29546):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_type(input := input_input; type := input_type)
+document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10610,10 +10612,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `use_map` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `use_map` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_use_map ( dom_html_input_element * input , dom_string * * use_map )
@@ -10621,10 +10623,10 @@ dom_exception dom_html_input_element_get_use_map ( dom_html_input_element * inpu
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_use_map`](../document.lm2#L29557):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_use_map(input := input_input; use_map := input_use_map)
+document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10639,10 +10641,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `value` | `dom_string * *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `value` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_get_value ( dom_html_input_element * input , dom_string * * value )
@@ -10650,10 +10652,10 @@ dom_exception dom_html_input_element_get_value ( dom_html_input_element * input 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_get_value`](../document.lm2#L29568):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_value(input := input_input; value := input_value)
+document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10668,9 +10670,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_input_element *` | The form object |
+| `ele` | `@c.dom_html_input_element` | The form object |
 
 ```c
 dom_exception dom_html_input_element_select ( dom_html_input_element * ele )
@@ -10680,10 +10682,10 @@ Select this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_select`](../document.lm2#L33618):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_select(ele := input_ele)
+document\dom\libdom\dom_html_input_element_select(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10696,10 +10698,10 @@ Source: [html_input_element.c:503](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `accept` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `accept` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_accept ( dom_html_input_element * input , dom_string * accept )
@@ -10707,10 +10709,10 @@ dom_exception dom_html_input_element_set_accept ( dom_html_input_element * input
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_accept`](../document.lm2#L29318):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_accept(input := input_input; accept := input_accept)
+document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10725,10 +10727,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `access_key` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_access_key ( dom_html_input_element * input , dom_string * access_key )
@@ -10736,10 +10738,10 @@ dom_exception dom_html_input_element_set_access_key ( dom_html_input_element * i
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_access_key`](../document.lm2#L29329):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_access_key(input := input_input; access_key := input_access_key)
+document\dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10754,10 +10756,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_align ( dom_html_input_element * input , dom_string * align )
@@ -10765,10 +10767,10 @@ dom_exception dom_html_input_element_set_align ( dom_html_input_element * input 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_align`](../document.lm2#L29340):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_align(input := input_input; align := input_align)
+document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10783,10 +10785,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `alt` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `alt` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_alt ( dom_html_input_element * input , dom_string * alt )
@@ -10794,10 +10796,10 @@ dom_exception dom_html_input_element_set_alt ( dom_html_input_element * input , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_alt`](../document.lm2#L29351):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_alt(input := input_input; alt := input_alt)
+document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10812,10 +10814,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `checked` | `bool` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `checked` | `c.bool` | — |
 
 ```c
 dom_exception dom_html_input_element_set_checked ( dom_html_input_element * input , bool checked )
@@ -10825,10 +10827,10 @@ Set the checked property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_checked`](../document.lm2#L29179):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_checked(input := input_input; checked := input_checked)
+document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10841,10 +10843,10 @@ Source: [html_input_element.c:178](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `default_checked` | `bool` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `default_checked` | `c.bool` | — |
 
 ```c
 dom_exception dom_html_input_element_set_default_checked ( dom_html_input_element * input , bool default_checked )
@@ -10854,10 +10856,10 @@ Set the defaultChecked property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_default_checked`](../document.lm2#L29192):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_default_checked(input := input_input; default_checked := input_default_checked)
+document\dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10870,10 +10872,10 @@ Source: [html_input_element.c:247](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `default_value` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `default_value` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_default_value ( dom_html_input_element * input , dom_string * default_value )
@@ -10883,10 +10885,10 @@ Set the defaultValue property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_default_value`](../document.lm2#L29364):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_default_value(input := input_input; default_value := input_default_value)
+document\dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10899,10 +10901,10 @@ Source: [html_input_element.c:210](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `disabled` | `bool` | The status |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `disabled` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_input_element_set_disabled ( dom_html_input_element * input , bool disabled )
@@ -10912,10 +10914,10 @@ Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_disabled`](../document.lm2#L29205):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_disabled(input := input_input; disabled := input_disabled)
+document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10928,10 +10930,10 @@ Source: [html_input_element.c:117](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `max_length` | `uint32_t` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `max_length` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_input_element_set_max_length ( dom_html_input_element * input , uint32_t max_length )
@@ -10939,10 +10941,10 @@ dom_exception dom_html_input_element_set_max_length ( dom_html_input_element * i
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_max_length`](../document.lm2#L29242):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_max_length(input := input_input; max_length := input_max_length)
+document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10957,10 +10959,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_name ( dom_html_input_element * input , dom_string * name )
@@ -10968,10 +10970,10 @@ dom_exception dom_html_input_element_set_name ( dom_html_input_element * input ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_name`](../document.lm2#L29375):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_name(input := input_input; name := input_name)
+document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -10986,10 +10988,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | The dom_html_input_element object |
-| `read_only` | `bool` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | The dom_html_input_element object |
+| `read_only` | `c.bool` | — |
 
 ```c
 dom_exception dom_html_input_element_set_read_only ( dom_html_input_element * input , bool read_only )
@@ -10999,10 +11001,10 @@ Set the readOnly property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_read_only`](../document.lm2#L29218):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_read_only(input := input_input; read_only := input_read_only)
+document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11015,10 +11017,10 @@ Source: [html_input_element.c:145](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `size` | `dom_ulong` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `size` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_input_element_set_size ( dom_html_input_element * input , dom_ulong size )
@@ -11026,10 +11028,10 @@ dom_exception dom_html_input_element_set_size ( dom_html_input_element * input ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_size`](../document.lm2#L29230):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_size(input := input_input; size := input_size)
+document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11044,10 +11046,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `src` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_src ( dom_html_input_element * input , dom_string * src )
@@ -11055,10 +11057,10 @@ dom_exception dom_html_input_element_set_src ( dom_html_input_element * input , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_src`](../document.lm2#L29386):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_src(input := input_input; src := input_src)
+document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11073,10 +11075,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `tab_index` | `uint32_t` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `tab_index` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_input_element_set_tab_index ( dom_html_input_element * input , uint32_t tab_index )
@@ -11084,10 +11086,10 @@ dom_exception dom_html_input_element_set_tab_index ( dom_html_input_element * in
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_tab_index`](../document.lm2#L29253):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_tab_index(input := input_input; tab_index := input_tab_index)
+document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11102,10 +11104,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `use_map` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `use_map` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_use_map ( dom_html_input_element * input , dom_string * use_map )
@@ -11113,10 +11115,10 @@ dom_exception dom_html_input_element_set_use_map ( dom_html_input_element * inpu
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_use_map`](../document.lm2#L29397):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_use_map(input := input_input; use_map := input_use_map)
+document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11131,10 +11133,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `dom_html_input_element *` | Parameter of the source C declaration. |
-| `value` | `dom_string *` | Parameter of the source C declaration. |
+| `input` | `@c.dom_html_input_element` | — |
+| `value` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_input_element_set_value ( dom_html_input_element * input , dom_string * value )
@@ -11142,10 +11144,10 @@ dom_exception dom_html_input_element_set_value ( dom_html_input_element * input 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_input_element_set_value`](../document.lm2#L29408):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_value(input := input_input; value := input_value)
+document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11160,10 +11162,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_isindex_element *` | The dom_html_isindex_element |
-| `form` | `struct dom_html_form_element * *` | The form element |
+| `ele` | `@c.dom_html_isindex_element` | The dom_html_isindex_element |
+| `form` | `c.lmx_netsurf_extra_libdom_struct_dom_html_form_element_99205ed1e7` | The form element |
 
 ```c
 dom_exception dom_html_isindex_element_get_form ( dom_html_isindex_element * ele , struct dom_html_form_element * * form )
@@ -11173,10 +11175,10 @@ Get the form element which contains this element
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_isindex_element_get_form`](../document.lm2#L29582):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_get_form(ele := input_ele; form := input_form)
+document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11189,10 +11191,10 @@ Source: [html_isindex_element.c:188](https://github.com/netsurf-browser/libdom/b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_isindex_element *` | Parameter of the source C declaration. |
-| `prompt` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_isindex_element` | — |
+| `prompt` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_isindex_element_get_prompt ( dom_html_isindex_element * ele , dom_string * * prompt )
@@ -11200,10 +11202,10 @@ dom_exception dom_html_isindex_element_get_prompt ( dom_html_isindex_element * e
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_isindex_element_get_prompt`](../document.lm2#L29606):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_get_prompt(ele := input_ele; prompt := input_prompt)
+document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11218,10 +11220,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_isindex_element *` | Parameter of the source C declaration. |
-| `prompt` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_isindex_element` | — |
+| `prompt` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_isindex_element_set_prompt ( dom_html_isindex_element * ele , dom_string * prompt )
@@ -11229,10 +11231,10 @@ dom_exception dom_html_isindex_element_set_prompt ( dom_html_isindex_element * e
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_isindex_element_set_prompt`](../document.lm2#L29594):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_set_prompt(ele := input_ele; prompt := input_prompt)
+document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11247,10 +11249,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_label_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_label_element` | — |
+| `access_key` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_label_element_get_access_key ( dom_html_label_element * ele , dom_string * * access_key )
@@ -11258,10 +11260,10 @@ dom_exception dom_html_label_element_get_access_key ( dom_html_label_element * e
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_label_element_get_access_key`](../document.lm2#L29655):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_access_key(ele := input_ele; access_key := input_access_key)
+document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11276,10 +11278,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_label_element *` | The dom_html_label_element object |
-| `form` | `dom_html_form_element * *` | The returned dom_htmlform_element object |
+| `ele` | `@c.dom_html_label_element` | The dom_html_label_element object |
+| `form` | `@@c.dom_html_form_element` | The returned dom_htmlform_element object |
 
 ```c
 dom_exception dom_html_label_element_get_form ( dom_html_label_element * ele , dom_html_form_element * * form )
@@ -11289,10 +11291,10 @@ Get the dom_html_form_element object
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_label_element_get_form`](../document.lm2#L29643):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_form(ele := input_ele; form := input_form)
+document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11305,10 +11307,10 @@ Source: [html_label_element.c:145](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_label_element *` | Parameter of the source C declaration. |
-| `html_for` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_label_element` | — |
+| `html_for` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_label_element_get_html_for ( dom_html_label_element * ele , dom_string * * html_for )
@@ -11316,10 +11318,10 @@ dom_exception dom_html_label_element_get_html_for ( dom_html_label_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_label_element_get_html_for`](../document.lm2#L29666):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_html_for(ele := input_ele; html_for := input_html_for)
+document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11334,10 +11336,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_label_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_label_element` | — |
+| `access_key` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_label_element_set_access_key ( dom_html_label_element * ele , dom_string * access_key )
@@ -11345,10 +11347,10 @@ dom_exception dom_html_label_element_set_access_key ( dom_html_label_element * e
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_label_element_set_access_key`](../document.lm2#L29618):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_set_access_key(ele := input_ele; access_key := input_access_key)
+document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11363,10 +11365,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_label_element *` | Parameter of the source C declaration. |
-| `html_for` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_label_element` | — |
+| `html_for` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_label_element_set_html_for ( dom_html_label_element * ele , dom_string * html_for )
@@ -11374,10 +11376,10 @@ dom_exception dom_html_label_element_set_html_for ( dom_html_label_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_label_element_set_html_for`](../document.lm2#L29629):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_set_html_for(ele := input_ele; html_for := input_html_for)
+document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11392,10 +11394,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_legend_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_legend_element` | — |
+| `access_key` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_legend_element_get_access_key ( dom_html_legend_element * element , dom_string * * access_key )
@@ -11403,10 +11405,10 @@ dom_exception dom_html_legend_element_get_access_key ( dom_html_legend_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_legend_element_get_access_key`](../document.lm2#L29715):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_access_key(element := input_element; access_key := input_access_key)
+document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11421,10 +11423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_legend_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_legend_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_legend_element_get_align ( dom_html_legend_element * element , dom_string * * align )
@@ -11432,10 +11434,10 @@ dom_exception dom_html_legend_element_get_align ( dom_html_legend_element * elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_legend_element_get_align`](../document.lm2#L29726):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11450,10 +11452,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_legend_element *` | The dom_html_legend_element object |
-| `form` | `dom_html_form_element * *` | The returned dom_html_form_element object |
+| `ele` | `@c.dom_html_legend_element` | The dom_html_legend_element object |
+| `form` | `@@c.dom_html_form_element` | The returned dom_html_form_element object |
 
 ```c
 dom_exception dom_html_legend_element_get_form ( dom_html_legend_element * ele , dom_html_form_element * * form )
@@ -11463,10 +11465,10 @@ Get the dom_html_form_element object
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_legend_element_get_form`](../document.lm2#L29703):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_form(ele := input_ele; form := input_form)
+document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11479,10 +11481,10 @@ Source: [html_legend_element.c:89](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_legend_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_legend_element` | — |
+| `access_key` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_legend_element_set_access_key ( dom_html_legend_element * element , dom_string * access_key )
@@ -11490,10 +11492,10 @@ dom_exception dom_html_legend_element_set_access_key ( dom_html_legend_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_legend_element_set_access_key`](../document.lm2#L29689):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_set_access_key(element := input_element; access_key := input_access_key)
+document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11508,10 +11510,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_legend_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_legend_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_legend_element_set_align ( dom_html_legend_element * ele , dom_string * align )
@@ -11519,10 +11521,10 @@ dom_exception dom_html_legend_element_set_align ( dom_html_legend_element * ele 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_legend_element_set_align`](../document.lm2#L29678):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_set_align(ele := input_ele; align := input_align)
+document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11537,10 +11539,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_li_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_li_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_li_element_get_type ( dom_html_li_element * ele , dom_string * * type )
@@ -11548,10 +11550,10 @@ dom_exception dom_html_li_element_get_type ( dom_html_li_element * ele , dom_str
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_li_element_get_type`](../document.lm2#L29776):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_get_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11566,10 +11568,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_li_element *` | The dom_html_li_element object |
-| `value` | `dom_long *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_li_element` | The dom_html_li_element object |
+| `value` | `@c.dom_long` | — |
 
 ```c
 dom_exception dom_html_li_element_get_value ( dom_html_li_element * ele , dom_long * value )
@@ -11579,10 +11581,10 @@ Get the value Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_li_element_get_value`](../document.lm2#L29752):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_get_value(ele := input_ele; value := input_value)
+document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11595,10 +11597,10 @@ Source: [html_li_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_li_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_li_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_li_element_set_type ( dom_html_li_element * ele , dom_string * type )
@@ -11606,10 +11608,10 @@ dom_exception dom_html_li_element_set_type ( dom_html_li_element * ele , dom_str
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_li_element_set_type`](../document.lm2#L29764):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_set_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11624,10 +11626,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_li_element *` | The dom_html_li_element object |
-| `value` | `dom_long` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_li_element` | The dom_html_li_element object |
+| `value` | `c.dom_long` | — |
 
 ```c
 dom_exception dom_html_li_element_set_value ( dom_html_li_element * ele , dom_long value )
@@ -11637,10 +11639,10 @@ Set the value Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_li_element_set_value`](../document.lm2#L29739):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_set_value(ele := input_ele; value := input_value)
+document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11653,10 +11655,10 @@ Source: [html_li_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `charset` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `charset` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_get_charset ( dom_html_link_element * ele , dom_string * * charset )
@@ -11664,10 +11666,10 @@ dom_exception dom_html_link_element_get_charset ( dom_html_link_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_charset`](../document.lm2#L29905):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_charset(ele := input_ele; charset := input_charset)
+document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11682,10 +11684,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | The dom_html_link_element object |
-| `disabled` | `bool *` | The returned status |
+| `ele` | `@c.dom_html_link_element` | The dom_html_link_element object |
+| `disabled` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_link_element_get_disabled ( dom_html_link_element * ele , bool * disabled )
@@ -11695,10 +11697,10 @@ Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_disabled`](../document.lm2#L29804):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_disabled(ele := input_ele; disabled := input_disabled)
+document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11711,10 +11713,10 @@ Source: [html_link_element.c:88](https://github.com/netsurf-browser/libdom/blob/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `href` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `href` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_get_href ( dom_html_link_element * ele , dom_string * * href )
@@ -11722,10 +11724,10 @@ dom_exception dom_html_link_element_get_href ( dom_html_link_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_href`](../document.lm2#L29916):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_href(ele := input_ele; href := input_href)
+document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11740,10 +11742,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `hreflang` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `hreflang` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_get_hreflang ( dom_html_link_element * ele , dom_string * * hreflang )
@@ -11751,10 +11753,10 @@ dom_exception dom_html_link_element_get_hreflang ( dom_html_link_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_hreflang`](../document.lm2#L29927):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_hreflang(ele := input_ele; hreflang := input_hreflang)
+document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11769,10 +11771,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `media` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `media` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_get_media ( dom_html_link_element * ele , dom_string * * media )
@@ -11780,10 +11782,10 @@ dom_exception dom_html_link_element_get_media ( dom_html_link_element * ele , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_media`](../document.lm2#L29938):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_media(ele := input_ele; media := input_media)
+document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11798,10 +11800,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `rel` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `rel` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_get_rel ( dom_html_link_element * ele , dom_string * * rel )
@@ -11809,10 +11811,10 @@ dom_exception dom_html_link_element_get_rel ( dom_html_link_element * ele , dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_rel`](../document.lm2#L29949):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_rel(ele := input_ele; rel := input_rel)
+document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11827,10 +11829,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `rev` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `rev` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_get_rev ( dom_html_link_element * ele , dom_string * * rev )
@@ -11838,10 +11840,10 @@ dom_exception dom_html_link_element_get_rev ( dom_html_link_element * ele , dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_rev`](../document.lm2#L29960):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_rev(ele := input_ele; rev := input_rev)
+document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11856,10 +11858,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `target` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_get_target ( dom_html_link_element * ele , dom_string * * target )
@@ -11867,10 +11869,10 @@ dom_exception dom_html_link_element_get_target ( dom_html_link_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_target`](../document.lm2#L29971):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_target(ele := input_ele; target := input_target)
+document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11885,10 +11887,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_get_type ( dom_html_link_element * ele , dom_string * * type )
@@ -11896,10 +11898,10 @@ dom_exception dom_html_link_element_get_type ( dom_html_link_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_get_type`](../document.lm2#L29982):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11914,10 +11916,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `charset` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `charset` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_set_charset ( dom_html_link_element * ele , dom_string * charset )
@@ -11925,10 +11927,10 @@ dom_exception dom_html_link_element_set_charset ( dom_html_link_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_charset`](../document.lm2#L29816):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_charset(ele := input_ele; charset := input_charset)
+document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11943,10 +11945,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | The dom_html_link_element object |
-| `disabled` | `bool` | The status |
+| `ele` | `@c.dom_html_link_element` | The dom_html_link_element object |
+| `disabled` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_link_element_set_disabled ( dom_html_link_element * ele , bool disabled )
@@ -11956,10 +11958,10 @@ Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_disabled`](../document.lm2#L29790):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_disabled(ele := input_ele; disabled := input_disabled)
+document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -11972,10 +11974,10 @@ Source: [html_link_element.c:102](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `href` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `href` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_set_href ( dom_html_link_element * ele , dom_string * href )
@@ -11983,10 +11985,10 @@ dom_exception dom_html_link_element_set_href ( dom_html_link_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_href`](../document.lm2#L29827):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_href(ele := input_ele; href := input_href)
+document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12001,10 +12003,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `hreflang` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `hreflang` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_set_hreflang ( dom_html_link_element * ele , dom_string * hreflang )
@@ -12012,10 +12014,10 @@ dom_exception dom_html_link_element_set_hreflang ( dom_html_link_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_hreflang`](../document.lm2#L29838):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_hreflang(ele := input_ele; hreflang := input_hreflang)
+document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12030,10 +12032,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `media` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `media` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_set_media ( dom_html_link_element * ele , dom_string * media )
@@ -12041,10 +12043,10 @@ dom_exception dom_html_link_element_set_media ( dom_html_link_element * ele , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_media`](../document.lm2#L29849):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_media(ele := input_ele; media := input_media)
+document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12059,10 +12061,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `rel` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `rel` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_set_rel ( dom_html_link_element * ele , dom_string * rel )
@@ -12070,10 +12072,10 @@ dom_exception dom_html_link_element_set_rel ( dom_html_link_element * ele , dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_rel`](../document.lm2#L29860):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_rel(ele := input_ele; rel := input_rel)
+document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12088,10 +12090,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `rev` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `rev` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_set_rev ( dom_html_link_element * ele , dom_string * rev )
@@ -12099,10 +12101,10 @@ dom_exception dom_html_link_element_set_rev ( dom_html_link_element * ele , dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_rev`](../document.lm2#L29871):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_rev(ele := input_ele; rev := input_rev)
+document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12117,10 +12119,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `target` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `target` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_set_target ( dom_html_link_element * ele , dom_string * target )
@@ -12128,10 +12130,10 @@ dom_exception dom_html_link_element_set_target ( dom_html_link_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_target`](../document.lm2#L29882):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_target(ele := input_ele; target := input_target)
+document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12146,10 +12148,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_link_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_link_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_link_element_set_type ( dom_html_link_element * ele , dom_string * type )
@@ -12157,10 +12159,10 @@ dom_exception dom_html_link_element_set_type ( dom_html_link_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_link_element_set_type`](../document.lm2#L29893):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12175,10 +12177,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_map_element *` | The dom_html_map_element object |
-| `areas` | `dom_html_collection * *` | The returned dom_html_collection object |
+| `ele` | `@c.dom_html_map_element` | The dom_html_map_element object |
+| `areas` | `@@c.dom_html_collection` | The returned dom_html_collection object |
 
 ```c
 dom_exception dom_html_map_element_get_areas ( dom_html_map_element * ele , dom_html_collection * * areas )
@@ -12188,10 +12190,10 @@ Get the areas property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_map_element_get_areas`](../document.lm2#L30008):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_get_areas(ele := input_ele; areas := input_areas)
+document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12204,10 +12206,10 @@ Source: [html_map_element.c:205](https://github.com/netsurf-browser/libdom/blob/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_map_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_map_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_map_element_get_name ( dom_html_map_element * ele , dom_string * * name )
@@ -12215,10 +12217,10 @@ dom_exception dom_html_map_element_get_name ( dom_html_map_element * ele , dom_s
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_map_element_get_name`](../document.lm2#L30020):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_get_name(ele := input_ele; name := input_name)
+document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12233,10 +12235,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_map_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_map_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_map_element_set_name ( dom_html_map_element * ele , dom_string * name )
@@ -12244,10 +12246,10 @@ dom_exception dom_html_map_element_set_name ( dom_html_map_element * ele , dom_s
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_map_element_set_name`](../document.lm2#L29994):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_set_name(ele := input_ele; name := input_name)
+document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12262,10 +12264,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_menu_element *` | The dom_html_menu_element object |
-| `compact` | `bool *` | The status |
+| `ele` | `@c.dom_html_menu_element` | The dom_html_menu_element object |
+| `compact` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_menu_element_get_compact ( dom_html_menu_element * ele , bool * compact )
@@ -12275,10 +12277,10 @@ Get the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_menu_element_get_compact`](../document.lm2#L30048):**
 
 ```lm2
-document\dom\libdom\dom_html_menu_element_get_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12291,10 +12293,10 @@ Source: [html_menu_element.c:87](https://github.com/netsurf-browser/libdom/blob/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_menu_element *` | The dom_html_menu_element object |
-| `compact` | `bool` | The status |
+| `ele` | `@c.dom_html_menu_element` | The dom_html_menu_element object |
+| `compact` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_menu_element_set_compact ( dom_html_menu_element * ele , bool compact )
@@ -12304,10 +12306,10 @@ Set the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_menu_element_set_compact`](../document.lm2#L30034):**
 
 ```lm2
-document\dom\libdom\dom_html_menu_element_set_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12320,10 +12322,10 @@ Source: [html_menu_element.c:101](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_meta_element *` | Parameter of the source C declaration. |
-| `content` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_meta_element` | — |
+| `content` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_meta_element_get_content ( dom_html_meta_element * ele , dom_string * * content )
@@ -12331,10 +12333,10 @@ dom_exception dom_html_meta_element_get_content ( dom_html_meta_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_meta_element_get_content`](../document.lm2#L30105):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_content(ele := input_ele; content := input_content)
+document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12349,10 +12351,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_meta_element *` | Parameter of the source C declaration. |
-| `http_equiv` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_meta_element` | — |
+| `http_equiv` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_meta_element_get_http_equiv ( dom_html_meta_element * ele , dom_string * * http_equiv )
@@ -12360,10 +12362,10 @@ dom_exception dom_html_meta_element_get_http_equiv ( dom_html_meta_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_meta_element_get_http_equiv`](../document.lm2#L30116):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_http_equiv(ele := input_ele; http_equiv := input_http_equiv)
+document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_equiv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12378,10 +12380,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_meta_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_meta_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_meta_element_get_name ( dom_html_meta_element * ele , dom_string * * name )
@@ -12389,10 +12391,10 @@ dom_exception dom_html_meta_element_get_name ( dom_html_meta_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_meta_element_get_name`](../document.lm2#L30127):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_name(ele := input_ele; name := input_name)
+document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12407,10 +12409,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_meta_element *` | Parameter of the source C declaration. |
-| `scheme` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_meta_element` | — |
+| `scheme` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_meta_element_get_scheme ( dom_html_meta_element * ele , dom_string * * scheme )
@@ -12418,10 +12420,10 @@ dom_exception dom_html_meta_element_get_scheme ( dom_html_meta_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_meta_element_get_scheme`](../document.lm2#L30138):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_scheme(ele := input_ele; scheme := input_scheme)
+document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12436,10 +12438,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_meta_element *` | Parameter of the source C declaration. |
-| `content` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_meta_element` | — |
+| `content` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_meta_element_set_content ( dom_html_meta_element * ele , dom_string * content )
@@ -12447,10 +12449,10 @@ dom_exception dom_html_meta_element_set_content ( dom_html_meta_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_meta_element_set_content`](../document.lm2#L30060):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_content(ele := input_ele; content := input_content)
+document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12465,10 +12467,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_meta_element *` | Parameter of the source C declaration. |
-| `http_equiv` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_meta_element` | — |
+| `http_equiv` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_meta_element_set_http_equiv ( dom_html_meta_element * ele , dom_string * http_equiv )
@@ -12476,10 +12478,10 @@ dom_exception dom_html_meta_element_set_http_equiv ( dom_html_meta_element * ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_meta_element_set_http_equiv`](../document.lm2#L30071):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_http_equiv(ele := input_ele; http_equiv := input_http_equiv)
+document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_equiv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12494,10 +12496,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_meta_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_meta_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_meta_element_set_name ( dom_html_meta_element * ele , dom_string * name )
@@ -12505,10 +12507,10 @@ dom_exception dom_html_meta_element_set_name ( dom_html_meta_element * ele , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_meta_element_set_name`](../document.lm2#L30082):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_name(ele := input_ele; name := input_name)
+document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12523,10 +12525,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_meta_element *` | Parameter of the source C declaration. |
-| `scheme` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_meta_element` | — |
+| `scheme` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_meta_element_set_scheme ( dom_html_meta_element * ele , dom_string * scheme )
@@ -12534,10 +12536,10 @@ dom_exception dom_html_meta_element_set_scheme ( dom_html_meta_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_meta_element_set_scheme`](../document.lm2#L30093):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_scheme(ele := input_ele; scheme := input_scheme)
+document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12552,10 +12554,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_mod_element *` | Parameter of the source C declaration. |
-| `cite` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_mod_element` | — |
+| `cite` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_mod_element_get_cite ( dom_html_mod_element * ele , dom_string * * cite )
@@ -12563,10 +12565,10 @@ dom_exception dom_html_mod_element_get_cite ( dom_html_mod_element * ele , dom_s
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_mod_element_get_cite`](../document.lm2#L30173):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_get_cite(ele := input_ele; cite := input_cite)
+document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12581,10 +12583,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_mod_element *` | Parameter of the source C declaration. |
-| `date_time` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_mod_element` | — |
+| `date_time` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_mod_element_get_date_time ( dom_html_mod_element * ele , dom_string * * date_time )
@@ -12592,10 +12594,10 @@ dom_exception dom_html_mod_element_get_date_time ( dom_html_mod_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_mod_element_get_date_time`](../document.lm2#L30184):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_get_date_time(ele := input_ele; date_time := input_date_time)
+document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12610,10 +12612,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_mod_element *` | Parameter of the source C declaration. |
-| `cite` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_mod_element` | — |
+| `cite` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_mod_element_set_cite ( dom_html_mod_element * ele , dom_string * cite )
@@ -12621,10 +12623,10 @@ dom_exception dom_html_mod_element_set_cite ( dom_html_mod_element * ele , dom_s
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_mod_element_set_cite`](../document.lm2#L30150):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_set_cite(ele := input_ele; cite := input_cite)
+document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12639,10 +12641,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_mod_element *` | Parameter of the source C declaration. |
-| `date_time` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_mod_element` | — |
+| `date_time` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_mod_element_set_date_time ( dom_html_mod_element * ele , dom_string * date_time )
@@ -12650,10 +12652,10 @@ dom_exception dom_html_mod_element_set_date_time ( dom_html_mod_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_mod_element_set_date_time`](../document.lm2#L30161):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_set_date_time(ele := input_ele; date_time := input_date_time)
+document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12668,10 +12670,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_align ( dom_html_object_element * object , dom_string * * align )
@@ -12679,10 +12681,10 @@ dom_exception dom_html_object_element_get_align ( dom_html_object_element * obje
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_align`](../document.lm2#L30456):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_align(object := input_object; align := input_align)
+document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12697,10 +12699,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `archive` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `archive` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_archive ( dom_html_object_element * object , dom_string * * archive )
@@ -12708,10 +12710,10 @@ dom_exception dom_html_object_element_get_archive ( dom_html_object_element * ob
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_archive`](../document.lm2#L30467):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_archive(object := input_object; archive := input_archive)
+document\dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12726,10 +12728,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `border` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `border` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_border ( dom_html_object_element * object , dom_string * * border )
@@ -12737,10 +12739,10 @@ dom_exception dom_html_object_element_get_border ( dom_html_object_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_border`](../document.lm2#L30478):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_border(object := input_object; border := input_border)
+document\dom\libdom\dom_html_object_element_get_border(input_object input_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12755,10 +12757,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `code` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `code` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_code ( dom_html_object_element * object , dom_string * * code )
@@ -12766,10 +12768,10 @@ dom_exception dom_html_object_element_get_code ( dom_html_object_element * objec
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_code`](../document.lm2#L30500):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code(object := input_object; code := input_code)
+document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12784,10 +12786,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `code_base` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `code_base` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_code_base ( dom_html_object_element * object , dom_string * * code_base )
@@ -12795,10 +12797,10 @@ dom_exception dom_html_object_element_get_code_base ( dom_html_object_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_code_base`](../document.lm2#L30489):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code_base(object := input_object; code_base := input_code_base)
+document\dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12813,10 +12815,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `code_type` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `code_type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_code_type ( dom_html_object_element * object , dom_string * * code_type )
@@ -12824,10 +12826,10 @@ dom_exception dom_html_object_element_get_code_type ( dom_html_object_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_code_type`](../document.lm2#L30511):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code_type(object := input_object; code_type := input_code_type)
+document\dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12842,10 +12844,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `content_document` | `dom_document * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `content_document` | `@@c.dom_document` | — |
 
 ```c
 dom_exception dom_html_object_element_get_content_document ( dom_html_object_element * object , dom_document * * content_document )
@@ -12853,10 +12855,10 @@ dom_exception dom_html_object_element_get_content_document ( dom_html_object_ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_content_document`](../document.lm2#L30432):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_content_document(object := input_object; content_document := input_content_document)
+document\dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12871,10 +12873,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `data` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `data` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_data ( dom_html_object_element * object , dom_string * * data )
@@ -12882,10 +12884,10 @@ dom_exception dom_html_object_element_get_data ( dom_html_object_element * objec
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_data`](../document.lm2#L30522):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_data(object := input_object; data := input_data)
+document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12900,10 +12902,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `declare` | `bool *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_object_element` | — |
+| `declare` | `@c.bool` | — |
 
 ```c
 dom_exception dom_html_object_element_get_declare ( dom_html_object_element * ele , bool * declare )
@@ -12911,10 +12913,10 @@ dom_exception dom_html_object_element_get_declare ( dom_html_object_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_declare`](../document.lm2#L30242):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_declare(ele := input_ele; declare := input_declare)
+document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12929,10 +12931,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `form` | `dom_html_form_element * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_object_element` | — |
+| `form` | `@@c.dom_html_form_element` | — |
 
 ```c
 dom_exception dom_html_object_element_get_form ( dom_html_object_element * ele , dom_html_form_element * * form )
@@ -12940,10 +12942,10 @@ dom_exception dom_html_object_element_get_form ( dom_html_object_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_form`](../document.lm2#L30444):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_form(ele := input_ele; form := input_form)
+document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12958,10 +12960,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `height` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `height` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_height ( dom_html_object_element * object , dom_string * * height )
@@ -12969,10 +12971,10 @@ dom_exception dom_html_object_element_get_height ( dom_html_object_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_height`](../document.lm2#L30533):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_height(object := input_object; height := input_height)
+document\dom\libdom\dom_html_object_element_get_height(input_object input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -12987,10 +12989,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `hspace` | `int32_t *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `hspace` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_object_element_get_hspace ( dom_html_object_element * object , int32_t * hspace )
@@ -12998,10 +13000,10 @@ dom_exception dom_html_object_element_get_hspace ( dom_html_object_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_hspace`](../document.lm2#L30398):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_hspace(object := input_object; hspace := input_hspace)
+document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13016,10 +13018,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_name ( dom_html_object_element * object , dom_string * * name )
@@ -13027,10 +13029,10 @@ dom_exception dom_html_object_element_get_name ( dom_html_object_element * objec
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_name`](../document.lm2#L30544):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_name(object := input_object; name := input_name)
+document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13045,10 +13047,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `standby` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `standby` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_standby ( dom_html_object_element * object , dom_string * * standby )
@@ -13056,10 +13058,10 @@ dom_exception dom_html_object_element_get_standby ( dom_html_object_element * ob
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_standby`](../document.lm2#L30555):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_standby(object := input_object; standby := input_standby)
+document\dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13074,10 +13076,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `tab_index` | `int32_t *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `tab_index` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_object_element_get_tab_index ( dom_html_object_element * object , int32_t * tab_index )
@@ -13085,10 +13087,10 @@ dom_exception dom_html_object_element_get_tab_index ( dom_html_object_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_tab_index`](../document.lm2#L30409):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_tab_index(object := input_object; tab_index := input_tab_index)
+document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13103,10 +13105,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_type ( dom_html_object_element * object , dom_string * * type )
@@ -13114,10 +13116,10 @@ dom_exception dom_html_object_element_get_type ( dom_html_object_element * objec
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_type`](../document.lm2#L30566):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_type(object := input_object; type := input_type)
+document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13132,10 +13134,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `use_map` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `use_map` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_use_map ( dom_html_object_element * object , dom_string * * use_map )
@@ -13143,10 +13145,10 @@ dom_exception dom_html_object_element_get_use_map ( dom_html_object_element * ob
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_use_map`](../document.lm2#L30577):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_use_map(object := input_object; use_map := input_use_map)
+document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13161,10 +13163,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `vspace` | `int32_t *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `vspace` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_object_element_get_vspace ( dom_html_object_element * object , int32_t * vspace )
@@ -13172,10 +13174,10 @@ dom_exception dom_html_object_element_get_vspace ( dom_html_object_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_vspace`](../document.lm2#L30420):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_vspace(object := input_object; vspace := input_vspace)
+document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13190,10 +13192,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string * *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_get_width ( dom_html_object_element * object , dom_string * * width )
@@ -13201,10 +13203,10 @@ dom_exception dom_html_object_element_get_width ( dom_html_object_element * obje
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_get_width`](../document.lm2#L30588):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_width(object := input_object; width := input_width)
+document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13219,10 +13221,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_align ( dom_html_object_element * object , dom_string * align )
@@ -13230,10 +13232,10 @@ dom_exception dom_html_object_element_set_align ( dom_html_object_element * obje
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_align`](../document.lm2#L30254):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_align(object := input_object; align := input_align)
+document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13248,10 +13250,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `archive` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `archive` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_archive ( dom_html_object_element * object , dom_string * archive )
@@ -13259,10 +13261,10 @@ dom_exception dom_html_object_element_set_archive ( dom_html_object_element * ob
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_archive`](../document.lm2#L30265):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_archive(object := input_object; archive := input_archive)
+document\dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13277,10 +13279,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `border` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `border` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_border ( dom_html_object_element * object , dom_string * border )
@@ -13288,10 +13290,10 @@ dom_exception dom_html_object_element_set_border ( dom_html_object_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_border`](../document.lm2#L30276):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_border(object := input_object; border := input_border)
+document\dom\libdom\dom_html_object_element_set_border(input_object input_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13306,10 +13308,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `code` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `code` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_code ( dom_html_object_element * object , dom_string * code )
@@ -13317,10 +13319,10 @@ dom_exception dom_html_object_element_set_code ( dom_html_object_element * objec
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_code`](../document.lm2#L30298):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code(object := input_object; code := input_code)
+document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13335,10 +13337,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `code_base` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `code_base` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_code_base ( dom_html_object_element * object , dom_string * code_base )
@@ -13346,10 +13348,10 @@ dom_exception dom_html_object_element_set_code_base ( dom_html_object_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_code_base`](../document.lm2#L30287):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code_base(object := input_object; code_base := input_code_base)
+document\dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13364,10 +13366,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `code_type` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `code_type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_code_type ( dom_html_object_element * object , dom_string * code_type )
@@ -13375,10 +13377,10 @@ dom_exception dom_html_object_element_set_code_type ( dom_html_object_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_code_type`](../document.lm2#L30309):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code_type(object := input_object; code_type := input_code_type)
+document\dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13393,10 +13395,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `data` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `data` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_data ( dom_html_object_element * object , dom_string * data )
@@ -13404,10 +13406,10 @@ dom_exception dom_html_object_element_set_data ( dom_html_object_element * objec
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_data`](../document.lm2#L30320):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_data(object := input_object; data := input_data)
+document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13422,10 +13424,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `declare` | `bool` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_object_element` | — |
+| `declare` | `c.bool` | — |
 
 ```c
 dom_exception dom_html_object_element_set_declare ( dom_html_object_element * ele , bool declare )
@@ -13433,10 +13435,10 @@ dom_exception dom_html_object_element_set_declare ( dom_html_object_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_declare`](../document.lm2#L30196):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_declare(ele := input_ele; declare := input_declare)
+document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13451,10 +13453,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `height` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `height` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_height ( dom_html_object_element * object , dom_string * height )
@@ -13462,10 +13464,10 @@ dom_exception dom_html_object_element_set_height ( dom_html_object_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_height`](../document.lm2#L30331):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_height(object := input_object; height := input_height)
+document\dom\libdom\dom_html_object_element_set_height(input_object input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13480,10 +13482,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `hspace` | `uint32_t` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `hspace` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_object_element_set_hspace ( dom_html_object_element * object , uint32_t hspace )
@@ -13491,10 +13493,10 @@ dom_exception dom_html_object_element_set_hspace ( dom_html_object_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_hspace`](../document.lm2#L30208):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_hspace(object := input_object; hspace := input_hspace)
+document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13509,10 +13511,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_name ( dom_html_object_element * object , dom_string * name )
@@ -13520,10 +13522,10 @@ dom_exception dom_html_object_element_set_name ( dom_html_object_element * objec
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_name`](../document.lm2#L30342):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_name(object := input_object; name := input_name)
+document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13538,10 +13540,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `standby` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `standby` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_standby ( dom_html_object_element * object , dom_string * standby )
@@ -13549,10 +13551,10 @@ dom_exception dom_html_object_element_set_standby ( dom_html_object_element * ob
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_standby`](../document.lm2#L30353):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_standby(object := input_object; standby := input_standby)
+document\dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13567,10 +13569,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `tab_index` | `uint32_t` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `tab_index` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_object_element_set_tab_index ( dom_html_object_element * object , uint32_t tab_index )
@@ -13578,10 +13580,10 @@ dom_exception dom_html_object_element_set_tab_index ( dom_html_object_element * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_tab_index`](../document.lm2#L30219):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_tab_index(object := input_object; tab_index := input_tab_index)
+document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13596,10 +13598,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_type ( dom_html_object_element * object , dom_string * type )
@@ -13607,10 +13609,10 @@ dom_exception dom_html_object_element_set_type ( dom_html_object_element * objec
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_type`](../document.lm2#L30364):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_type(object := input_object; type := input_type)
+document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13625,10 +13627,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `use_map` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `use_map` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_use_map ( dom_html_object_element * object , dom_string * use_map )
@@ -13636,10 +13638,10 @@ dom_exception dom_html_object_element_set_use_map ( dom_html_object_element * ob
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_use_map`](../document.lm2#L30375):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_use_map(object := input_object; use_map := input_use_map)
+document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13654,10 +13656,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `vspace` | `uint32_t` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `vspace` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_object_element_set_vspace ( dom_html_object_element * object , uint32_t vspace )
@@ -13665,10 +13667,10 @@ dom_exception dom_html_object_element_set_vspace ( dom_html_object_element * obj
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_vspace`](../document.lm2#L30230):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_vspace(object := input_object; vspace := input_vspace)
+document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13683,10 +13685,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `dom_html_object_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string *` | Parameter of the source C declaration. |
+| `object` | `@c.dom_html_object_element` | — |
+| `width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_object_element_set_width ( dom_html_object_element * object , dom_string * width )
@@ -13694,10 +13696,10 @@ dom_exception dom_html_object_element_set_width ( dom_html_object_element * obje
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_object_element_set_width`](../document.lm2#L30386):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_width(object := input_object; width := input_width)
+document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13712,10 +13714,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_olist_element *` | The dom_html_olist_element object |
-| `compact` | `bool *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_olist_element` | The dom_html_olist_element object |
+| `compact` | `@c.bool` | — |
 
 ```c
 dom_exception dom_html_olist_element_get_compact ( dom_html_olist_element * ele , bool * compact )
@@ -13725,10 +13727,10 @@ Get the compact Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_olist_element_get_compact`](../document.lm2#L30627):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13741,10 +13743,10 @@ Source: [html_olist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_olist_element *` | The dom_html_olist_element object |
-| `start` | `dom_long *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_olist_element` | The dom_html_olist_element object |
+| `start` | `@c.dom_long` | — |
 
 ```c
 dom_exception dom_html_olist_element_get_start ( dom_html_olist_element * ele , dom_long * start )
@@ -13754,10 +13756,10 @@ Get the start Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_olist_element_get_start`](../document.lm2#L30640):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_start(ele := input_ele; start := input_start)
+document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13770,10 +13772,10 @@ Source: [html_olist_element.c:111](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_olist_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_olist_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_olist_element_get_type ( dom_html_olist_element * ele , dom_string * * type )
@@ -13781,10 +13783,10 @@ dom_exception dom_html_olist_element_get_type ( dom_html_olist_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_olist_element_get_type`](../document.lm2#L30664):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13799,10 +13801,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_olist_element *` | The dom_html_olist_element object |
-| `compact` | `bool` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_olist_element` | The dom_html_olist_element object |
+| `compact` | `c.bool` | — |
 
 ```c
 dom_exception dom_html_olist_element_set_compact ( dom_html_olist_element * ele , bool compact )
@@ -13812,10 +13814,10 @@ Set the compact Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_olist_element_set_compact`](../document.lm2#L30601):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13828,10 +13830,10 @@ Source: [html_olist_element.c:99](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_olist_element *` | The dom_html_olist_element object |
-| `start` | `dom_long` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_olist_element` | The dom_html_olist_element object |
+| `start` | `c.dom_long` | — |
 
 ```c
 dom_exception dom_html_olist_element_set_start ( dom_html_olist_element * ele , dom_long start )
@@ -13841,10 +13843,10 @@ Set the start Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_olist_element_set_start`](../document.lm2#L30614):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_start(ele := input_ele; start := input_start)
+document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13857,10 +13859,10 @@ Source: [html_olist_element.c:123](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_olist_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_olist_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_olist_element_set_type ( dom_html_olist_element * ele , dom_string * type )
@@ -13868,10 +13870,10 @@ dom_exception dom_html_olist_element_set_type ( dom_html_olist_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_olist_element_set_type`](../document.lm2#L30652):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13886,10 +13888,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt_group` | `dom_html_opt_group_element *` | The dom_html_opt_group_element object |
-| `disabled` | `bool *` | The returned status |
+| `opt_group` | `@c.dom_html_opt_group_element` | The dom_html_opt_group_element object |
+| `disabled` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_opt_group_element_get_disabled ( dom_html_opt_group_element * opt_group , bool * disabled )
@@ -13899,10 +13901,10 @@ Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_opt_group_element_get_disabled`](../document.lm2#L30692):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_get_disabled(opt_group := input_opt_group; disabled := input_disabled)
+document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13915,10 +13917,10 @@ Source: [html_opt_group_element.c:90](https://github.com/netsurf-browser/libdom/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt_group` | `dom_html_opt_group_element *` | Parameter of the source C declaration. |
-| `form` | `dom_html_form_element * *` | Parameter of the source C declaration. |
+| `opt_group` | `@c.dom_html_opt_group_element` | — |
+| `form` | `@@c.dom_html_form_element` | — |
 
 ```c
 dom_exception dom_html_opt_group_element_get_form ( dom_html_opt_group_element * opt_group , dom_html_form_element * * form )
@@ -13926,7 +13928,7 @@ dom_exception dom_html_opt_group_element_get_form ( dom_html_opt_group_element *
 
 **Native result:** `dom_exception`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `dom_html_opt_group_element_get_form`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [html_opt_group_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L18)
 
@@ -13938,10 +13940,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt_group` | `dom_html_opt_group_element *` | Parameter of the source C declaration. |
-| `label` | `dom_string * *` | Parameter of the source C declaration. |
+| `opt_group` | `@c.dom_html_opt_group_element` | — |
+| `label` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_opt_group_element_get_label ( dom_html_opt_group_element * opt_group , dom_string * * label )
@@ -13949,10 +13951,10 @@ dom_exception dom_html_opt_group_element_get_label ( dom_html_opt_group_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_opt_group_element_get_label`](../document.lm2#L30716):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_get_label(opt_group := input_opt_group; label := input_label)
+document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13967,10 +13969,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt_group` | `dom_html_opt_group_element *` | The dom_html_opt_group_element object |
-| `disabled` | `bool` | The status |
+| `opt_group` | `@c.dom_html_opt_group_element` | The dom_html_opt_group_element object |
+| `disabled` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_opt_group_element_set_disabled ( dom_html_opt_group_element * opt_group , bool disabled )
@@ -13980,10 +13982,10 @@ Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_opt_group_element_set_disabled`](../document.lm2#L30678):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_set_disabled(opt_group := input_opt_group; disabled := input_disabled)
+document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -13996,10 +13998,10 @@ Source: [html_opt_group_element.c:104](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt_group` | `dom_html_opt_group_element *` | Parameter of the source C declaration. |
-| `label` | `dom_string *` | Parameter of the source C declaration. |
+| `opt_group` | `@c.dom_html_opt_group_element` | — |
+| `label` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_opt_group_element_set_label ( dom_html_opt_group_element * opt_group , dom_string * label )
@@ -14007,10 +14009,10 @@ dom_exception dom_html_opt_group_element_set_label ( dom_html_opt_group_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_opt_group_element_set_label`](../document.lm2#L30704):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_set_label(opt_group := input_opt_group; label := input_label)
+document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14025,10 +14027,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `default_selected` | `bool *` | Pointer to location to receive value |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `default_selected` | `@c.bool` | Pointer to location to receive value |
 
 ```c
 dom_exception dom_html_option_element_get_default_selected ( dom_html_option_element * option , bool * default_selected )
@@ -14038,10 +14040,10 @@ Get the defaultSelected property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_get_default_selected`](../document.lm2#L30770):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_default_selected(option := input_option; default_selected := input_default_selected)
+document\dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14054,10 +14056,10 @@ Source: [html_option_element.c:123](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `disabled` | `bool *` | The returned status |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `disabled` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_option_element_get_disabled ( dom_html_option_element * option , bool * disabled )
@@ -14067,10 +14069,10 @@ Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_get_disabled`](../document.lm2#L30783):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_disabled(option := input_option; disabled := input_disabled)
+document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14083,10 +14085,10 @@ Source: [html_option_element.c:274](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | Parameter of the source C declaration. |
-| `form` | `dom_html_form_element * *` | Parameter of the source C declaration. |
+| `option` | `@c.dom_html_option_element` | — |
+| `form` | `@@c.dom_html_form_element` | — |
 
 ```c
 dom_exception dom_html_option_element_get_form ( dom_html_option_element * option , dom_html_form_element * * form )
@@ -14096,10 +14098,10 @@ Public APIs
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_get_form`](../document.lm2#L30850):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_form(option := input_option; form := input_form)
+document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14112,10 +14114,10 @@ Source: [html_option_element.c:93](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `index` | `int32_t *` | Pointer to receive zero-based index |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `index` | `@c.int32_t` | Pointer to receive zero-based index |
 
 ```c
 dom_exception dom_html_option_element_get_index ( dom_html_option_element * option , int32_t * index )
@@ -14125,10 +14127,10 @@ Obtain the index of this option in its parent
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_get_index`](../document.lm2#L30837):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_index(option := input_option; index := input_index)
+document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14141,10 +14143,10 @@ Source: [html_option_element.c:248](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `label` | `dom_string * *` | Pointer to location to receive label |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `label` | `@@c.dom_string` | Pointer to location to receive label |
 
 ```c
 dom_exception dom_html_option_element_get_label ( dom_html_option_element * option , dom_string * * label )
@@ -14154,10 +14156,10 @@ Get the label property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_get_label`](../document.lm2#L30864):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_label(option := input_option; label := input_label)
+document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14170,10 +14172,10 @@ Source: [html_option_element.c:302](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `selected` | `bool *` | The returned status |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `selected` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_option_element_get_selected ( dom_html_option_element * option , bool * selected )
@@ -14183,10 +14185,10 @@ Get the selected property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_get_selected`](../document.lm2#L30796):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_selected(option := input_option; selected := input_selected)
+document\dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14199,10 +14201,10 @@ Source: [html_option_element.c:338](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `text` | `dom_string * *` | Pointer to location to receive text |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `text` | `@@c.dom_string` | Pointer to location to receive text |
 
 ```c
 dom_exception dom_html_option_element_get_text ( dom_html_option_element * option , dom_string * * text )
@@ -14212,10 +14214,10 @@ Get the text contained in the option
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`dom_html_option_element_get_text`](../document.lm2#L30877):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_text(option := input_option; text := input_text)
+document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14228,10 +14230,10 @@ Source: [html_option_element.c:234](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `value` | `dom_string * *` | Pointer to location to receive property value |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `value` | `@@c.dom_string` | Pointer to location to receive property value |
 
 ```c
 dom_exception dom_html_option_element_get_value ( dom_html_option_element * option , dom_string * * value )
@@ -14241,10 +14243,10 @@ Get the value property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_get_value`](../document.lm2#L30890):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_value(option := input_option; value := input_value)
+document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14257,10 +14259,10 @@ Source: [html_option_element.c:366](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `default_selected` | `bool` | New value for property |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `default_selected` | `c.bool` | New value for property |
 
 ```c
 dom_exception dom_html_option_element_set_default_selected ( dom_html_option_element * option , bool default_selected )
@@ -14270,10 +14272,10 @@ Set the defaultSelected property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_set_default_selected`](../document.lm2#L30730):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_default_selected(option := input_option; default_selected := input_default_selected)
+document\dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14286,10 +14288,10 @@ Source: [html_option_element.c:138](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `disabled` | `bool` | The status |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `disabled` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_option_element_set_disabled ( dom_html_option_element * option , bool disabled )
@@ -14299,10 +14301,10 @@ Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_set_disabled`](../document.lm2#L30743):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_disabled(option := input_option; disabled := input_disabled)
+document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14315,10 +14317,10 @@ Source: [html_option_element.c:288](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `label` | `dom_string *` | Label value |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `label` | `@c.dom_string` | Label value |
 
 ```c
 dom_exception dom_html_option_element_set_label ( dom_html_option_element * option , dom_string * label )
@@ -14328,10 +14330,10 @@ Set the label property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_set_label`](../document.lm2#L30810):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_label(option := input_option; label := input_label)
+document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14344,10 +14346,10 @@ Source: [html_option_element.c:320](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `selected` | `bool` | The status |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `selected` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_option_element_set_selected ( dom_html_option_element * option , bool selected )
@@ -14357,10 +14359,10 @@ Set the selected property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_set_selected`](../document.lm2#L30756):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_selected(option := input_option; selected := input_selected)
+document\dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14373,10 +14375,10 @@ Source: [html_option_element.c:352](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `dom_html_option_element *` | The dom_html_option_element object |
-| `value` | `dom_string *` | Property value |
+| `option` | `@c.dom_html_option_element` | The dom_html_option_element object |
+| `value` | `@c.dom_string` | Property value |
 
 ```c
 dom_exception dom_html_option_element_set_value ( dom_html_option_element * option , dom_string * value )
@@ -14386,10 +14388,10 @@ Set the value property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_option_element_set_value`](../document.lm2#L30823):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_value(option := input_option; value := input_value)
+document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14402,10 +14404,10 @@ Source: [html_option_element.c:395](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_options_collection *` | The dom_html_options_collection object |
-| `len` | `uint32_t *` | The returned length of this collection |
+| `col` | `@c.dom_html_options_collection` | The dom_html_options_collection object |
+| `len` | `@c.uint32_t` | The returned length of this collection |
 
 ```c
 dom_exception dom_html_options_collection_get_length ( dom_html_options_collection * col , uint32_t * len )
@@ -14415,10 +14417,10 @@ Get the length of this dom_html_options_collection
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_options_collection_get_length`](../document.lm2#L30950):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_get_length(col := input_col; len := input_len)
+document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14431,11 +14433,11 @@ Source: [html_options_collection.c:90](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_options_collection *` | The dom_html_options_collection object |
-| `index` | `uint32_t` | The index number based on zero |
-| `node` | `struct dom_node * *` | The returned node object |
+| `col` | `@c.dom_html_options_collection` | The dom_html_options_collection object |
+| `index` | `c.uint32_t` | The index number based on zero |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | The returned node object |
 
 ```c
 dom_exception dom_html_options_collection_item ( dom_html_options_collection * col , uint32_t index , struct dom_node * * node )
@@ -14445,10 +14447,10 @@ Get the node with certain index
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_options_collection_item`](../document.lm2#L30920):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_item(col := input_col; index := input_index; node := input_node)
+document\dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14461,11 +14463,11 @@ Source: [html_options_collection.c:120](https://github.com/netsurf-browser/libdo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_options_collection *` | The collection |
-| `name` | `dom_string *` | The name of target node |
-| `node` | `struct dom_node * *` | The returned node object |
+| `col` | `@c.dom_html_options_collection` | The collection |
+| `name` | `@c.dom_string` | The name of target node |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | The returned node object |
 
 ```c
 dom_exception dom_html_options_collection_named_item ( dom_html_options_collection * col , dom_string * name , struct dom_node * * node )
@@ -14475,10 +14477,10 @@ Get the node in the collection according name
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_options_collection_named_item`](../document.lm2#L30936):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_named_item(col := input_col; name := input_name; node := input_node)
+document\dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14491,9 +14493,9 @@ Source: [html_options_collection.c:134](https://github.com/netsurf-browser/libdo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_options_collection *` | Parameter of the source C declaration. |
+| `col` | `@c.dom_html_options_collection` | — |
 
 ```c
 void dom_html_options_collection_ref ( dom_html_options_collection * col )
@@ -14505,10 +14507,10 @@ col  The collection object
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_html_options_collection_ref`](../document.lm2#L33628):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_ref(col := input_col)
+document\dom\libdom\dom_html_options_collection_ref(input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14521,10 +14523,10 @@ Source: [html_options_collection.c:214](https://github.com/netsurf-browser/libdo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_options_collection *` | The dom_html_options_collection object |
-| `len` | `uint32_t` | The length of this collection to be set |
+| `col` | `@c.dom_html_options_collection` | The dom_html_options_collection object |
+| `len` | `c.uint32_t` | The length of this collection to be set |
 
 ```c
 dom_exception dom_html_options_collection_set_length ( dom_html_options_collection * col , uint32_t len )
@@ -14534,10 +14536,10 @@ Set the length of this dom_html_options_collection
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_options_collection_set_length`](../document.lm2#L30904):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_set_length(col := input_col; len := input_len)
+document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14550,9 +14552,9 @@ Source: [html_options_collection.c:103](https://github.com/netsurf-browser/libdo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `dom_html_options_collection *` | Parameter of the source C declaration. |
+| `col` | `@c.dom_html_options_collection` | — |
 
 ```c
 void dom_html_options_collection_unref ( dom_html_options_collection * col )
@@ -14564,10 +14566,10 @@ col  The collection object
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_html_options_collection_unref`](../document.lm2#L33634):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_unref(col := input_col)
+document\dom\libdom\dom_html_options_collection_unref(input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14580,10 +14582,10 @@ Source: [html_options_collection.c:227](https://github.com/netsurf-browser/libdo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_paragraph_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_paragraph_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_paragraph_element_get_align ( dom_html_paragraph_element * element , dom_string * * align )
@@ -14591,10 +14593,10 @@ dom_exception dom_html_paragraph_element_get_align ( dom_html_paragraph_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_paragraph_element_get_align`](../document.lm2#L30974):**
 
 ```lm2
-document\dom\libdom\dom_html_paragraph_element_get_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14609,10 +14611,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_paragraph_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_paragraph_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_paragraph_element_set_align ( dom_html_paragraph_element * element , dom_string * align )
@@ -14620,10 +14622,10 @@ dom_exception dom_html_paragraph_element_set_align ( dom_html_paragraph_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_paragraph_element_set_align`](../document.lm2#L30962):**
 
 ```lm2
-document\dom\libdom\dom_html_paragraph_element_set_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14638,10 +14640,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_param_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_param_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_param_element_get_name ( dom_html_param_element * element , dom_string * * name )
@@ -14649,10 +14651,10 @@ dom_exception dom_html_param_element_get_name ( dom_html_param_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_param_element_get_name`](../document.lm2#L31053):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_name(element := input_element; name := input_name)
+document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14667,10 +14669,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_param_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_param_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_param_element_get_type ( dom_html_param_element * element , dom_string * * type )
@@ -14678,10 +14680,10 @@ dom_exception dom_html_param_element_get_type ( dom_html_param_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_param_element_get_type`](../document.lm2#L31064):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_type(element := input_element; type := input_type)
+document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14696,10 +14698,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_param_element *` | Parameter of the source C declaration. |
-| `value` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_param_element` | — |
+| `value` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_param_element_get_value ( dom_html_param_element * ele , dom_string * * value )
@@ -14707,10 +14709,10 @@ dom_exception dom_html_param_element_get_value ( dom_html_param_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_param_element_get_value`](../document.lm2#L31031):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_value(ele := input_ele; value := input_value)
+document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14725,10 +14727,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_param_element *` | Parameter of the source C declaration. |
-| `value_type` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_param_element` | — |
+| `value_type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_param_element_get_value_type ( dom_html_param_element * ele , dom_string * * value_type )
@@ -14736,10 +14738,10 @@ dom_exception dom_html_param_element_get_value_type ( dom_html_param_element * e
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_param_element_get_value_type`](../document.lm2#L31042):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_value_type(ele := input_ele; value_type := input_value_type)
+document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14754,10 +14756,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_param_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_param_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_param_element_set_name ( dom_html_param_element * element , dom_string * name )
@@ -14765,10 +14767,10 @@ dom_exception dom_html_param_element_set_name ( dom_html_param_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_param_element_set_name`](../document.lm2#L31019):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_name(element := input_element; name := input_name)
+document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14783,10 +14785,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_param_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_param_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_param_element_set_type ( dom_html_param_element * ele , dom_string * type )
@@ -14794,10 +14796,10 @@ dom_exception dom_html_param_element_set_type ( dom_html_param_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_param_element_set_type`](../document.lm2#L30986):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14812,10 +14814,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_param_element *` | Parameter of the source C declaration. |
-| `value` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_param_element` | — |
+| `value` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_param_element_set_value ( dom_html_param_element * ele , dom_string * value )
@@ -14823,10 +14825,10 @@ dom_exception dom_html_param_element_set_value ( dom_html_param_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_param_element_set_value`](../document.lm2#L30997):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_value(ele := input_ele; value := input_value)
+document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14841,10 +14843,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_param_element *` | Parameter of the source C declaration. |
-| `value_type` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_param_element` | — |
+| `value_type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_param_element_set_value_type ( dom_html_param_element * ele , dom_string * value_type )
@@ -14852,10 +14854,10 @@ dom_exception dom_html_param_element_set_value_type ( dom_html_param_element * e
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_param_element_set_value_type`](../document.lm2#L31008):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_value_type(ele := input_ele; value_type := input_value_type)
+document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14870,10 +14872,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_pre_element *` | The dom_html_pre_element object |
-| `width` | `dom_long *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_pre_element` | The dom_html_pre_element object |
+| `width` | `@c.dom_long` | — |
 
 ```c
 dom_exception dom_html_pre_element_get_width ( dom_html_pre_element * element , dom_long * width )
@@ -14883,10 +14885,10 @@ Get the width Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_pre_element_get_width`](../document.lm2#L31090):**
 
 ```lm2
-document\dom\libdom\dom_html_pre_element_get_width(element := input_element; width := input_width)
+document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14899,10 +14901,10 @@ Source: [html_pre_element.c:87](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_pre_element *` | The dom_html_pre_element object |
-| `width` | `dom_long` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_pre_element` | The dom_html_pre_element object |
+| `width` | `c.dom_long` | — |
 
 ```c
 dom_exception dom_html_pre_element_set_width ( dom_html_pre_element * element , dom_long width )
@@ -14912,10 +14914,10 @@ Set the width Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_pre_element_set_width`](../document.lm2#L31077):**
 
 ```lm2
-document\dom\libdom\dom_html_pre_element_set_width(element := input_element; width := input_width)
+document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14928,10 +14930,10 @@ Source: [html_pre_element.c:99](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_quote_element *` | Parameter of the source C declaration. |
-| `cite` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_quote_element` | — |
+| `cite` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_quote_element_get_cite ( dom_html_quote_element * element , dom_string * * cite )
@@ -14939,10 +14941,10 @@ dom_exception dom_html_quote_element_get_cite ( dom_html_quote_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_quote_element_get_cite`](../document.lm2#L31114):**
 
 ```lm2
-document\dom\libdom\dom_html_quote_element_get_cite(element := input_element; cite := input_cite)
+document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14957,10 +14959,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_quote_element *` | Parameter of the source C declaration. |
-| `cite` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_quote_element` | — |
+| `cite` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_quote_element_set_cite ( dom_html_quote_element * element , dom_string * cite )
@@ -14968,10 +14970,10 @@ dom_exception dom_html_quote_element_set_cite ( dom_html_quote_element * element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_quote_element_set_cite`](../document.lm2#L31102):**
 
 ```lm2
-document\dom\libdom\dom_html_quote_element_set_cite(element := input_element; cite := input_cite)
+document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -14986,10 +14988,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | The dom_html_script_element object |
-| `async` | `bool *` | If the script is asynchronous |
+| `ele` | `@c.dom_html_script_element` | The dom_html_script_element object |
+| `async` | `@c.bool` | If the script is asynchronous |
 
 ```c
 dom_exception dom_html_script_element_get_async ( dom_html_script_element * ele , bool * async )
@@ -14999,10 +15001,10 @@ Get the async property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_async`](../document.lm2#L31169):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_async(ele := input_ele; async := input_async)
+document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15015,10 +15017,10 @@ Source: [html_script_element.c:223](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `charset` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_script_element` | — |
+| `charset` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_get_charset ( dom_html_script_element * ele , dom_string * * charset )
@@ -15026,10 +15028,10 @@ dom_exception dom_html_script_element_get_charset ( dom_html_script_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_charset`](../document.lm2#L31277):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_charset(ele := input_ele; charset := input_charset)
+document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15044,10 +15046,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | The dom_html_script_element object |
-| `defer` | `bool *` | The status |
+| `ele` | `@c.dom_html_script_element` | The dom_html_script_element object |
+| `defer` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_script_element_get_defer ( dom_html_script_element * ele , bool * defer )
@@ -15057,10 +15059,10 @@ Get the defer property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_defer`](../document.lm2#L31182):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_defer(ele := input_ele; defer := input_defer)
+document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15073,10 +15075,10 @@ Source: [html_script_element.c:195](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `event` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_script_element` | — |
+| `event` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_get_event ( dom_html_script_element * element , dom_string * * event )
@@ -15084,10 +15086,10 @@ dom_exception dom_html_script_element_get_event ( dom_html_script_element * elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_event`](../document.lm2#L31310):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_event(element := input_element; event := input_event)
+document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15102,10 +15104,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | The dom_html_script_element object |
-| `flags` | `dom_html_script_element_flags *` | Where to fill out the flags |
+| `ele` | `@c.dom_html_script_element` | The dom_html_script_element object |
+| `flags` | `@c.dom_html_script_element_flags` | Where to fill out the flags |
 
 ```c
 dom_exception dom_html_script_element_get_flags ( dom_html_script_element * ele , dom_html_script_element_flags * flags )
@@ -15115,10 +15117,10 @@ Read the internal node flags
 
 **Result:** DOM_NO_ERR on success
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_flags`](../document.lm2#L31196):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_flags(ele := input_ele; flags := input_flags)
+document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15131,10 +15133,10 @@ Source: [html_script_element.c:279](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `html_for` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_script_element` | — |
+| `html_for` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_get_html_for ( dom_html_script_element * element , dom_string * * html_for )
@@ -15142,10 +15144,10 @@ dom_exception dom_html_script_element_get_html_for ( dom_html_script_element * e
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_html_for`](../document.lm2#L31321):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_html_for(element := input_element; html_for := input_html_for)
+document\dom\libdom\dom_html_script_element_get_html_for(input_element input_html_for)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15160,10 +15162,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_script_element` | — |
+| `src` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_get_src ( dom_html_script_element * ele , dom_string * * src )
@@ -15171,10 +15173,10 @@ dom_exception dom_html_script_element_get_src ( dom_html_script_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_src`](../document.lm2#L31288):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_src(ele := input_ele; src := input_src)
+document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15189,10 +15191,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_script_element *` | The dom_html_script_element object |
-| `text` | `dom_string * *` | The returned dom_string object |
+| `element` | `@c.dom_html_script_element` | The dom_html_script_element object |
+| `text` | `@@c.dom_string` | The returned dom_string object |
 
 ```c
 dom_exception dom_html_script_element_get_text ( dom_html_script_element * element , dom_string * * text )
@@ -15202,10 +15204,10 @@ Get the text property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_text`](../document.lm2#L31334):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_text(element := input_element; text := input_text)
+document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15218,10 +15220,10 @@ Source: [html_script_element.c:251](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_script_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_get_type ( dom_html_script_element * ele , dom_string * * type )
@@ -15229,10 +15231,10 @@ dom_exception dom_html_script_element_get_type ( dom_html_script_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_get_type`](../document.lm2#L31299):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15247,10 +15249,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | The dom_html_script_element object |
-| `async` | `bool` | If the script is asynchronous |
+| `ele` | `@c.dom_html_script_element` | The dom_html_script_element object |
+| `async` | `c.bool` | If the script is asynchronous |
 
 ```c
 dom_exception dom_html_script_element_set_async ( dom_html_script_element * ele , bool async )
@@ -15260,10 +15262,10 @@ Set the async property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_async`](../document.lm2#L31128):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_async(ele := input_ele; async := input_async)
+document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15276,10 +15278,10 @@ Source: [html_script_element.c:237](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `charset` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_script_element` | — |
+| `charset` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_set_charset ( dom_html_script_element * ele , dom_string * charset )
@@ -15287,10 +15289,10 @@ dom_exception dom_html_script_element_set_charset ( dom_html_script_element * el
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_charset`](../document.lm2#L31208):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_charset(ele := input_ele; charset := input_charset)
+document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15305,10 +15307,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | The dom_html_script_element object |
-| `defer` | `bool` | The status |
+| `ele` | `@c.dom_html_script_element` | The dom_html_script_element object |
+| `defer` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_script_element_set_defer ( dom_html_script_element * ele , bool defer )
@@ -15318,10 +15320,10 @@ Set the defer property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_defer`](../document.lm2#L31141):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_defer(ele := input_ele; defer := input_defer)
+document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15334,10 +15336,10 @@ Source: [html_script_element.c:209](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `event` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_script_element` | — |
+| `event` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_set_event ( dom_html_script_element * ele , dom_string * event )
@@ -15345,10 +15347,10 @@ dom_exception dom_html_script_element_set_event ( dom_html_script_element * ele 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_event`](../document.lm2#L31219):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_event(ele := input_ele; event := input_event)
+document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15363,10 +15365,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | The dom_html_script_element object |
-| `flags` | `dom_html_script_element_flags` | The flags to retain |
+| `ele` | `@c.dom_html_script_element` | The dom_html_script_element object |
+| `flags` | `c.dom_html_script_element_flags` | The flags to retain |
 
 ```c
 dom_exception dom_html_script_element_set_flags ( dom_html_script_element * ele , dom_html_script_element_flags flags )
@@ -15376,10 +15378,10 @@ Set the internal node flags
 
 **Result:** DOM_NO_ERR on success
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_flags`](../document.lm2#L31155):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_flags(ele := input_ele; flags := input_flags)
+document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15392,10 +15394,10 @@ Source: [html_script_element.c:298](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `html_for` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_script_element` | — |
+| `html_for` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_set_html_for ( dom_html_script_element * element , dom_string * html_for )
@@ -15403,10 +15405,10 @@ dom_exception dom_html_script_element_set_html_for ( dom_html_script_element * e
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_html_for`](../document.lm2#L31252):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_html_for(element := input_element; html_for := input_html_for)
+document\dom\libdom\dom_html_script_element_set_html_for(input_element input_html_for)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15421,10 +15423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `src` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_script_element` | — |
+| `src` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_set_src ( dom_html_script_element * ele , dom_string * src )
@@ -15432,10 +15434,10 @@ dom_exception dom_html_script_element_set_src ( dom_html_script_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_src`](../document.lm2#L31230):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_src(ele := input_ele; src := input_src)
+document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15450,10 +15452,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_script_element *` | The dom_html_script_element object |
-| `text` | `dom_string *` | The dom_string value to be set |
+| `element` | `@c.dom_html_script_element` | The dom_html_script_element object |
+| `text` | `@c.dom_string` | The dom_string value to be set |
 
 ```c
 dom_exception dom_html_script_element_set_text ( dom_html_script_element * element , dom_string * text )
@@ -15463,10 +15465,10 @@ Set the text property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_text`](../document.lm2#L31265):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_text(element := input_element; text := input_text)
+document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15479,10 +15481,10 @@ Source: [html_script_element.c:265](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_script_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_script_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_script_element_set_type ( dom_html_script_element * ele , dom_string * type )
@@ -15490,10 +15492,10 @@ dom_exception dom_html_script_element_set_type ( dom_html_script_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_script_element_set_type`](../document.lm2#L31241):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15508,9 +15510,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `struct dom_html_select_element *` | Element to blur |
+| `ele` | `c.lmx_netsurf_extra_libdom_struct_dom_html_select_element_e1ed81e25d` | Element to blur |
 
 ```c
 dom_exception dom_html_select_element_blur ( struct dom_html_select_element * ele )
@@ -15520,10 +15522,10 @@ Blur this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_blur`](../document.lm2#L24514):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_blur(ele := input_ele)
+document\dom\libdom\dom_html_select_element_blur(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15536,9 +15538,9 @@ Source: [html_select_element.c:687](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `struct dom_html_select_element *` | Element to focus |
+| `ele` | `c.lmx_netsurf_extra_libdom_struct_dom_html_select_element_e1ed81e25d` | Element to focus |
 
 ```c
 dom_exception dom_html_select_element_focus ( struct dom_html_select_element * ele )
@@ -15548,10 +15550,10 @@ Focus this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_focus`](../document.lm2#L24521):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_focus(ele := input_ele)
+document\dom\libdom\dom_html_select_element_focus(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15564,10 +15566,10 @@ Source: [html_select_element.c:707](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `disabled` | `bool *` | The returned status |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `disabled` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_select_element_get_disabled ( dom_html_select_element * ele , bool * disabled )
@@ -15577,10 +15579,10 @@ Whether this element is disabled
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_disabled`](../document.lm2#L31464):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_disabled(ele := input_ele; disabled := input_disabled)
+document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15593,10 +15595,10 @@ Source: [html_select_element.c:490](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The dom_html_select_element object |
-| `form` | `dom_html_form_element * *` | Pointer to location to receive form |
+| `ele` | `@c.dom_html_select_element` | The dom_html_select_element object |
+| `form` | `@@c.dom_html_form_element` | Pointer to location to receive form |
 
 ```c
 dom_exception dom_html_select_element_get_form ( dom_html_select_element * ele , dom_html_form_element * * form )
@@ -15606,10 +15608,10 @@ Get the form associated with a select
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_form`](../document.lm2#L31572):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_form(ele := input_ele; form := input_form)
+document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15622,10 +15624,10 @@ Source: [html_select_element.c:458](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `len` | `uint32_t *` | The returned len |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `len` | `@c.uint32_t` | The returned len |
 
 ```c
 dom_exception dom_html_select_element_get_length ( dom_html_select_element * ele , uint32_t * len )
@@ -15635,10 +15637,10 @@ Get the number of options in this select element
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_length`](../document.lm2#L31558):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_length(ele := input_ele; len := input_len)
+document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15651,10 +15653,10 @@ Source: [html_select_element.c:416](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `multiple` | `bool *` | The returned status |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `multiple` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_select_element_get_multiple ( dom_html_select_element * ele , bool * multiple )
@@ -15664,10 +15666,10 @@ Whether this element can be multiple selected
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_multiple`](../document.lm2#L31477):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_multiple(ele := input_ele; multiple := input_multiple)
+document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15680,10 +15682,10 @@ Source: [html_select_element.c:518](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The select element |
-| `name` | `dom_string * *` | Pointer to location to receive name |
+| `ele` | `@c.dom_html_select_element` | The select element |
+| `name` | `@@c.dom_string` | Pointer to location to receive name |
 
 ```c
 dom_exception dom_html_select_element_get_name ( dom_html_select_element * ele , dom_string * * name )
@@ -15693,10 +15695,10 @@ Get the name property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_name`](../document.lm2#L31586):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_name(ele := input_ele; name := input_name)
+document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15709,10 +15711,10 @@ Source: [html_select_element.c:546](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `index` | `int32_t *` | The returned index |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `index` | `@c.int32_t` | The returned index |
 
 ```c
 dom_exception dom_html_select_element_get_selected_index ( dom_html_select_element * ele , int32_t * index )
@@ -15722,10 +15724,10 @@ Get the ordinal index of the selected option
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_selected_index`](../document.lm2#L31518):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_selected_index(ele := input_ele; index := input_index)
+document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15738,10 +15740,10 @@ Source: [html_select_element.c:199](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The select element |
-| `size` | `int32_t *` | Pointer to location to receive size |
+| `ele` | `@c.dom_html_select_element` | The select element |
+| `size` | `@c.int32_t` | Pointer to location to receive size |
 
 ```c
 dom_exception dom_html_select_element_get_size ( dom_html_select_element * ele , int32_t * size )
@@ -15751,10 +15753,10 @@ Get the size property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_size`](../document.lm2#L31531):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_size(ele := input_ele; size := input_size)
+document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15767,10 +15769,10 @@ Source: [html_select_element.c:579](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The select element |
-| `tab_index` | `int32_t *` | Pointer to location to receive tab index |
+| `ele` | `@c.dom_html_select_element` | The select element |
+| `tab_index` | `@c.int32_t` | Pointer to location to receive tab index |
 
 ```c
 dom_exception dom_html_select_element_get_tab_index ( dom_html_select_element * ele , int32_t * tab_index )
@@ -15780,10 +15782,10 @@ Get the tabindex property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_tab_index`](../document.lm2#L31544):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_tab_index(ele := input_ele; tab_index := input_tab_index)
+document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15796,10 +15798,10 @@ Source: [html_select_element.c:607](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The Select element |
-| `type` | `dom_string * *` | Pointer to location to receive type |
+| `ele` | `@c.dom_html_select_element` | The Select element |
+| `type` | `@@c.dom_string` | Pointer to location to receive type |
 
 ```c
 dom_exception dom_html_select_element_get_type ( dom_html_select_element * ele , dom_string * * type )
@@ -15809,10 +15811,10 @@ Get the type of selection control
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_type`](../document.lm2#L31599):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15825,10 +15827,10 @@ Source: [html_select_element.c:173](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The select element |
-| `value` | `dom_string * *` | Pointer to location to receive value |
+| `ele` | `@c.dom_html_select_element` | The select element |
+| `value` | `@@c.dom_string` | Pointer to location to receive value |
 
 ```c
 dom_exception dom_html_select_element_get_value ( dom_html_select_element * ele , dom_string * * value )
@@ -15838,10 +15840,10 @@ Get the value of this form control
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_get_value`](../document.lm2#L31612):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_value(ele := input_ele; value := input_value)
+document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15854,10 +15856,10 @@ Source: [html_select_element.c:296](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | Parameter of the source C declaration. |
-| `index` | `int32_t` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_select_element` | — |
+| `index` | `c.int32_t` | — |
 
 ```c
 dom_exception dom_html_select_element_remove ( dom_html_select_element * ele , int32_t index )
@@ -15865,10 +15867,10 @@ dom_exception dom_html_select_element_remove ( dom_html_select_element * ele , i
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_remove`](../document.lm2#L31373):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_remove(ele := input_ele; index := input_index)
+document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15883,10 +15885,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `disabled` | `bool` | The disabled status |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `disabled` | `c.bool` | The disabled status |
 
 ```c
 dom_exception dom_html_select_element_set_disabled ( dom_html_select_element * ele , bool disabled )
@@ -15896,10 +15898,10 @@ Set the disabled status of this element
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_set_disabled`](../document.lm2#L31348):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_disabled(ele := input_ele; disabled := input_disabled)
+document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15912,10 +15914,10 @@ Source: [html_select_element.c:504](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `len` | `uint32_t` | The new len |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `len` | `c.uint32_t` | The new len |
 
 ```c
 dom_exception dom_html_select_element_set_length ( dom_html_select_element * ele , uint32_t len )
@@ -15927,10 +15929,10 @@ Set the number of options in this select element
 
 todo: how to deal with set the len of the children option objects?
 
-**Call shape:**
+**Call shape [`dom_html_select_element_set_length`](../document.lm2#L31450):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_length(ele := input_ele; len := input_len)
+document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15943,10 +15945,10 @@ Source: [html_select_element.c:440](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `multiple` | `bool` | The status |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `multiple` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_select_element_set_multiple ( dom_html_select_element * ele , bool multiple )
@@ -15956,10 +15958,10 @@ Set whether this element can be multiple selected
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_set_multiple`](../document.lm2#L31361):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_multiple(ele := input_ele; multiple := input_multiple)
+document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -15972,10 +15974,10 @@ Source: [html_select_element.c:532](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The select element |
-| `name` | `dom_string *` | New name |
+| `ele` | `@c.dom_html_select_element` | The select element |
+| `name` | `@c.dom_string` | New name |
 
 ```c
 dom_exception dom_html_select_element_set_name ( dom_html_select_element * ele , dom_string * name )
@@ -15985,10 +15987,10 @@ Set the name property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_set_name`](../document.lm2#L31491):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_name(ele := input_ele; name := input_name)
+document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16001,10 +16003,10 @@ Source: [html_select_element.c:562](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The element object |
-| `index` | `int32_t` | The new index |
+| `ele` | `@c.dom_html_select_element` | The element object |
+| `index` | `c.int32_t` | The new index |
 
 ```c
 dom_exception dom_html_select_element_set_selected_index ( dom_html_select_element * ele , int32_t index )
@@ -16014,10 +16016,10 @@ Set the ordinal index of the selected option
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_set_selected_index`](../document.lm2#L31381):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_selected_index(ele := input_ele; index := input_index)
+document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16030,10 +16032,10 @@ Source: [html_select_element.c:257](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The select element |
-| `size` | `int32_t` | New size |
+| `ele` | `@c.dom_html_select_element` | The select element |
+| `size` | `c.int32_t` | New size |
 
 ```c
 dom_exception dom_html_select_element_set_size ( dom_html_select_element * ele , int32_t size )
@@ -16043,10 +16045,10 @@ Set the size property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_set_size`](../document.lm2#L31394):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_size(ele := input_ele; size := input_size)
+document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16059,10 +16061,10 @@ Source: [html_select_element.c:593](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The select element |
-| `tab_index` | `int32_t` | New tab index |
+| `ele` | `@c.dom_html_select_element` | The select element |
+| `tab_index` | `c.int32_t` | New tab index |
 
 ```c
 dom_exception dom_html_select_element_set_tab_index ( dom_html_select_element * ele , int32_t tab_index )
@@ -16072,10 +16074,10 @@ Set the tabindex property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_set_tab_index`](../document.lm2#L31407):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_tab_index(ele := input_ele; tab_index := input_tab_index)
+document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16088,10 +16090,10 @@ Source: [html_select_element.c:621](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_select_element *` | The select element |
-| `value` | `dom_string *` | New value |
+| `ele` | `@c.dom_html_select_element` | The select element |
+| `value` | `@c.dom_string` | New value |
 
 ```c
 dom_exception dom_html_select_element_set_value ( dom_html_select_element * ele , dom_string * value )
@@ -16101,10 +16103,10 @@ Set the value of this form control
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-**Call shape:**
+**Call shape [`dom_html_select_element_set_value`](../document.lm2#L31504):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_value(ele := input_ele; value := input_value)
+document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16117,10 +16119,10 @@ Source: [html_select_element.c:356](https://github.com/netsurf-browser/libdom/bl
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_style_element *` | The dom_html_style_element object |
-| `disabled` | `bool *` | The returned status |
+| `ele` | `@c.dom_html_style_element` | The dom_html_style_element object |
+| `disabled` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_style_element_get_disabled ( dom_html_style_element * ele , bool * disabled )
@@ -16130,10 +16132,10 @@ Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_style_element_get_disabled`](../document.lm2#L31640):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_disabled(ele := input_ele; disabled := input_disabled)
+document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16146,10 +16148,10 @@ Source: [html_style_element.c:186](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_style_element *` | Parameter of the source C declaration. |
-| `media` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_style_element` | — |
+| `media` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_style_element_get_media ( dom_html_style_element * ele , dom_string * * media )
@@ -16157,10 +16159,10 @@ dom_exception dom_html_style_element_get_media ( dom_html_style_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_style_element_get_media`](../document.lm2#L31675):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_media(ele := input_ele; media := input_media)
+document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16175,10 +16177,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_style_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_style_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_style_element_get_type ( dom_html_style_element * ele , dom_string * * type )
@@ -16186,10 +16188,10 @@ dom_exception dom_html_style_element_get_type ( dom_html_style_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_style_element_get_type`](../document.lm2#L31686):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16204,10 +16206,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_style_element *` | The dom_html_style_element object |
-| `disabled` | `bool` | The status |
+| `ele` | `@c.dom_html_style_element` | The dom_html_style_element object |
+| `disabled` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_style_element_set_disabled ( dom_html_style_element * ele , bool disabled )
@@ -16217,10 +16219,10 @@ Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_style_element_set_disabled`](../document.lm2#L31626):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_disabled(ele := input_ele; disabled := input_disabled)
+document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16233,10 +16235,10 @@ Source: [html_style_element.c:200](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_style_element *` | Parameter of the source C declaration. |
-| `media` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_style_element` | — |
+| `media` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_style_element_set_media ( dom_html_style_element * ele , dom_string * media )
@@ -16244,10 +16246,10 @@ dom_exception dom_html_style_element_set_media ( dom_html_style_element * ele , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_style_element_set_media`](../document.lm2#L31652):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_media(ele := input_ele; media := input_media)
+document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16262,10 +16264,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_style_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_style_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_style_element_set_type ( dom_html_style_element * ele , dom_string * type )
@@ -16273,10 +16275,10 @@ dom_exception dom_html_style_element_set_type ( dom_html_style_element * ele , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_style_element_set_type`](../document.lm2#L31663):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16291,10 +16293,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_caption_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_caption_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_caption_element_get_align ( dom_html_table_caption_element * element , dom_string * * align )
@@ -16302,10 +16304,10 @@ dom_exception dom_html_table_caption_element_get_align ( dom_html_table_caption_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_caption_element_get_align`](../document.lm2#L31710):**
 
 ```lm2
-document\dom\libdom\dom_html_table_caption_element_get_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16320,10 +16322,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_caption_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_caption_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_caption_element_set_align ( dom_html_table_caption_element * element , dom_string * align )
@@ -16331,10 +16333,10 @@ dom_exception dom_html_table_caption_element_set_align ( dom_html_table_caption_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_caption_element_set_align`](../document.lm2#L31698):**
 
 ```lm2
-document\dom\libdom\dom_html_table_caption_element_set_align(element := input_element; align := input_align)
+document\dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16349,10 +16351,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `abbr` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `abbr` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_abbr ( dom_html_table_cell_element * table_cell , dom_string * * abbr )
@@ -16360,10 +16362,10 @@ dom_exception dom_html_table_cell_element_get_abbr ( dom_html_table_cell_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_abbr`](../document.lm2#L31940):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_abbr(table_cell := input_table_cell; abbr := input_abbr)
+document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16378,10 +16380,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_align ( dom_html_table_cell_element * table_cell , dom_string * * align )
@@ -16389,10 +16391,10 @@ dom_exception dom_html_table_cell_element_get_align ( dom_html_table_cell_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_align`](../document.lm2#L31951):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_align(table_cell := input_table_cell; align := input_align)
+document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16407,10 +16409,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `axis` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `axis` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_axis ( dom_html_table_cell_element * table_cell , dom_string * * axis )
@@ -16418,10 +16420,10 @@ dom_exception dom_html_table_cell_element_get_axis ( dom_html_table_cell_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_axis`](../document.lm2#L31962):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_axis(table_cell := input_table_cell; axis := input_axis)
+document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16436,10 +16438,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `bg_color` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `bg_color` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_bg_color ( dom_html_table_cell_element * table_cell , dom_string * * bg_color )
@@ -16447,10 +16449,10 @@ dom_exception dom_html_table_cell_element_get_bg_color ( dom_html_table_cell_ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_bg_color`](../document.lm2#L31973):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_bg_color(table_cell := input_table_cell; bg_color := input_bg_color)
+document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16465,10 +16467,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | The dom_html_table_cell_element object |
-| `cell_index` | `dom_long *` | The status |
+| `table_cell` | `@c.dom_html_table_cell_element` | The dom_html_table_cell_element object |
+| `cell_index` | `@c.dom_long` | The status |
 
 ```c
 dom_exception dom_html_table_cell_element_get_cell_index ( dom_html_table_cell_element * table_cell , dom_long * cell_index )
@@ -16478,10 +16480,10 @@ Get the cell_index property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_cell_index`](../document.lm2#L31779):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_cell_index(table_cell := input_table_cell; cell_index := input_cell_index)
+document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16494,10 +16496,10 @@ Source: [html_tablecell_element.c:200](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `ch` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `ch` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_ch ( dom_html_table_cell_element * table_cell , dom_string * * ch )
@@ -16505,10 +16507,10 @@ dom_exception dom_html_table_cell_element_get_ch ( dom_html_table_cell_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_ch`](../document.lm2#L31995):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_ch(table_cell := input_table_cell; ch := input_ch)
+document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16523,10 +16525,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `ch_off` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `ch_off` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_ch_off ( dom_html_table_cell_element * table_cell , dom_string * * ch_off )
@@ -16534,10 +16536,10 @@ dom_exception dom_html_table_cell_element_get_ch_off ( dom_html_table_cell_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_ch_off`](../document.lm2#L31984):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_ch_off(table_cell := input_table_cell; ch_off := input_ch_off)
+document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16552,10 +16554,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | The dom_html_table_cell_element object |
-| `col_span` | `dom_ulong *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | The dom_html_table_cell_element object |
+| `col_span` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_col_span ( dom_html_table_cell_element * table_cell , dom_ulong * col_span )
@@ -16565,10 +16567,10 @@ Get the col_span property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_col_span`](../document.lm2#L31915):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_col_span(table_cell := input_table_cell; col_span := input_col_span)
+document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16581,10 +16583,10 @@ Source: [html_tablecell_element.c:259](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `headers` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `headers` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_headers ( dom_html_table_cell_element * table_cell , dom_string * * headers )
@@ -16592,10 +16594,10 @@ dom_exception dom_html_table_cell_element_get_headers ( dom_html_table_cell_elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_headers`](../document.lm2#L32006):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_headers(table_cell := input_table_cell; headers := input_headers)
+document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16610,10 +16612,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `height` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `height` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_height ( dom_html_table_cell_element * table_cell , dom_string * * height )
@@ -16621,10 +16623,10 @@ dom_exception dom_html_table_cell_element_get_height ( dom_html_table_cell_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_height`](../document.lm2#L32017):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_height(table_cell := input_table_cell; height := input_height)
+document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16639,10 +16641,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_table_cell_element *` | The dom_html_table_cell_element object |
-| `no_wrap` | `bool *` | The status |
+| `ele` | `@c.dom_html_table_cell_element` | The dom_html_table_cell_element object |
+| `no_wrap` | `@c.bool` | The status |
 
 ```c
 dom_exception dom_html_table_cell_element_get_no_wrap ( dom_html_table_cell_element * ele , bool * no_wrap )
@@ -16652,10 +16654,10 @@ Get the no_wrap property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_no_wrap`](../document.lm2#L31765):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_no_wrap(ele := input_ele; no_wrap := input_no_wrap)
+document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16668,10 +16670,10 @@ Source: [html_tablecell_element.c:315](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | The dom_html_table_cell_element object |
-| `row_span` | `dom_ulong *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | The dom_html_table_cell_element object |
+| `row_span` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_row_span ( dom_html_table_cell_element * table_cell , dom_ulong * row_span )
@@ -16681,10 +16683,10 @@ Get the row_span property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_row_span`](../document.lm2#L31928):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_row_span(table_cell := input_table_cell; row_span := input_row_span)
+document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16697,10 +16699,10 @@ Source: [html_tablecell_element.c:287](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `scope` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `scope` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_scope ( dom_html_table_cell_element * table_cell , dom_string * * scope )
@@ -16708,10 +16710,10 @@ dom_exception dom_html_table_cell_element_get_scope ( dom_html_table_cell_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_scope`](../document.lm2#L32028):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_scope(table_cell := input_table_cell; scope := input_scope)
+document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16726,10 +16728,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `v_align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `v_align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_v_align ( dom_html_table_cell_element * table_cell , dom_string * * v_align )
@@ -16737,10 +16739,10 @@ dom_exception dom_html_table_cell_element_get_v_align ( dom_html_table_cell_elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_v_align`](../document.lm2#L32039):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_v_align(table_cell := input_table_cell; v_align := input_v_align)
+document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16755,10 +16757,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_get_width ( dom_html_table_cell_element * table_cell , dom_string * * width )
@@ -16766,10 +16768,10 @@ dom_exception dom_html_table_cell_element_get_width ( dom_html_table_cell_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_get_width`](../document.lm2#L32050):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_width(table_cell := input_table_cell; width := input_width)
+document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16784,10 +16786,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `abbr` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `abbr` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_abbr ( dom_html_table_cell_element * table_cell , dom_string * abbr )
@@ -16795,10 +16797,10 @@ dom_exception dom_html_table_cell_element_set_abbr ( dom_html_table_cell_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_abbr`](../document.lm2#L31791):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_abbr(table_cell := input_table_cell; abbr := input_abbr)
+document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16813,10 +16815,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_align ( dom_html_table_cell_element * table_cell , dom_string * align )
@@ -16824,10 +16826,10 @@ dom_exception dom_html_table_cell_element_set_align ( dom_html_table_cell_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_align`](../document.lm2#L31802):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_align(table_cell := input_table_cell; align := input_align)
+document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16842,10 +16844,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `axis` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `axis` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_axis ( dom_html_table_cell_element * table_cell , dom_string * axis )
@@ -16853,10 +16855,10 @@ dom_exception dom_html_table_cell_element_set_axis ( dom_html_table_cell_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_axis`](../document.lm2#L31813):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_axis(table_cell := input_table_cell; axis := input_axis)
+document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16871,10 +16873,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `bg_color` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `bg_color` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_bg_color ( dom_html_table_cell_element * table_cell , dom_string * bg_color )
@@ -16882,10 +16884,10 @@ dom_exception dom_html_table_cell_element_set_bg_color ( dom_html_table_cell_ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_bg_color`](../document.lm2#L31824):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_bg_color(table_cell := input_table_cell; bg_color := input_bg_color)
+document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16900,10 +16902,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `ch` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `ch` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_ch ( dom_html_table_cell_element * table_cell , dom_string * ch )
@@ -16911,10 +16913,10 @@ dom_exception dom_html_table_cell_element_set_ch ( dom_html_table_cell_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_ch`](../document.lm2#L31846):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_ch(table_cell := input_table_cell; ch := input_ch)
+document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16929,10 +16931,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `ch_off` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `ch_off` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_ch_off ( dom_html_table_cell_element * table_cell , dom_string * ch_off )
@@ -16940,10 +16942,10 @@ dom_exception dom_html_table_cell_element_set_ch_off ( dom_html_table_cell_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_ch_off`](../document.lm2#L31835):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_ch_off(table_cell := input_table_cell; ch_off := input_ch_off)
+document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16958,10 +16960,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | The dom_html_table_cell_element object |
-| `col_span` | `dom_ulong` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | The dom_html_table_cell_element object |
+| `col_span` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_col_span ( dom_html_table_cell_element * table_cell , dom_ulong col_span )
@@ -16971,10 +16973,10 @@ Set the col_span property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_col_span`](../document.lm2#L31738):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_col_span(table_cell := input_table_cell; col_span := input_col_span)
+document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -16987,10 +16989,10 @@ Source: [html_tablecell_element.c:273](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `headers` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `headers` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_headers ( dom_html_table_cell_element * table_cell , dom_string * headers )
@@ -16998,10 +17000,10 @@ dom_exception dom_html_table_cell_element_set_headers ( dom_html_table_cell_elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_headers`](../document.lm2#L31857):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_headers(table_cell := input_table_cell; headers := input_headers)
+document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17016,10 +17018,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `height` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `height` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_height ( dom_html_table_cell_element * table_cell , dom_string * height )
@@ -17027,10 +17029,10 @@ dom_exception dom_html_table_cell_element_set_height ( dom_html_table_cell_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_height`](../document.lm2#L31868):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_height(table_cell := input_table_cell; height := input_height)
+document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17045,10 +17047,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_table_cell_element *` | The dom_html_table_cell_element object |
-| `no_wrap` | `bool` | The status |
+| `ele` | `@c.dom_html_table_cell_element` | The dom_html_table_cell_element object |
+| `no_wrap` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_table_cell_element_set_no_wrap ( dom_html_table_cell_element * ele , bool no_wrap )
@@ -17058,10 +17060,10 @@ Set the no_wrap property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_no_wrap`](../document.lm2#L31724):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_no_wrap(ele := input_ele; no_wrap := input_no_wrap)
+document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17074,10 +17076,10 @@ Source: [html_tablecell_element.c:329](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | The dom_html_table_cell_element object |
-| `row_span` | `dom_ulong` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | The dom_html_table_cell_element object |
+| `row_span` | `c.dom_ulong` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_row_span ( dom_html_table_cell_element * table_cell , dom_ulong row_span )
@@ -17087,10 +17089,10 @@ Set the row_span property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_row_span`](../document.lm2#L31751):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_row_span(table_cell := input_table_cell; row_span := input_row_span)
+document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17103,10 +17105,10 @@ Source: [html_tablecell_element.c:301](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `scope` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `scope` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_scope ( dom_html_table_cell_element * table_cell , dom_string * scope )
@@ -17114,10 +17116,10 @@ dom_exception dom_html_table_cell_element_set_scope ( dom_html_table_cell_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_scope`](../document.lm2#L31879):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_scope(table_cell := input_table_cell; scope := input_scope)
+document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17132,10 +17134,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `v_align` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `v_align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_v_align ( dom_html_table_cell_element * table_cell , dom_string * v_align )
@@ -17143,10 +17145,10 @@ dom_exception dom_html_table_cell_element_set_v_align ( dom_html_table_cell_elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_v_align`](../document.lm2#L31890):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_v_align(table_cell := input_table_cell; v_align := input_v_align)
+document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17161,10 +17163,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `dom_html_table_cell_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string *` | Parameter of the source C declaration. |
+| `table_cell` | `@c.dom_html_table_cell_element` | — |
+| `width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_cell_element_set_width ( dom_html_table_cell_element * table_cell , dom_string * width )
@@ -17172,10 +17174,10 @@ dom_exception dom_html_table_cell_element_set_width ( dom_html_table_cell_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_cell_element_set_width`](../document.lm2#L31901):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_width(table_cell := input_table_cell; width := input_width)
+document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17190,10 +17192,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_get_align ( dom_html_table_col_element * table_col , dom_string * * align )
@@ -17201,10 +17203,10 @@ dom_exception dom_html_table_col_element_get_align ( dom_html_table_col_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_get_align`](../document.lm2#L32144):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_align(table_col := input_table_col; align := input_align)
+document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17219,10 +17221,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `ch` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `ch` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_get_ch ( dom_html_table_col_element * table_col , dom_string * * ch )
@@ -17230,10 +17232,10 @@ dom_exception dom_html_table_col_element_get_ch ( dom_html_table_col_element * t
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_get_ch`](../document.lm2#L32166):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_ch(table_col := input_table_col; ch := input_ch)
+document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17248,10 +17250,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `ch_off` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `ch_off` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_get_ch_off ( dom_html_table_col_element * table_col , dom_string * * ch_off )
@@ -17259,10 +17261,10 @@ dom_exception dom_html_table_col_element_get_ch_off ( dom_html_table_col_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_get_ch_off`](../document.lm2#L32155):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_ch_off(table_col := input_table_col; ch_off := input_ch_off)
+document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17277,10 +17279,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | The dom_html_table_col_element object |
-| `span` | `int32_t *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | The dom_html_table_col_element object |
+| `span` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_table_col_element_get_span ( dom_html_table_col_element * table_col , int32_t * span )
@@ -17290,10 +17292,10 @@ Get the width Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_get_span`](../document.lm2#L32132):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_span(table_col := input_table_col; span := input_span)
+document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17306,10 +17308,10 @@ Source: [html_tablecol_element.c:87](https://github.com/netsurf-browser/libdom/b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `v_align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `v_align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_get_v_align ( dom_html_table_col_element * table_col , dom_string * * v_align )
@@ -17317,10 +17319,10 @@ dom_exception dom_html_table_col_element_get_v_align ( dom_html_table_col_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_get_v_align`](../document.lm2#L32177):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_v_align(table_col := input_table_col; v_align := input_v_align)
+document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17335,10 +17337,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_get_width ( dom_html_table_col_element * table_col , dom_string * * width )
@@ -17346,10 +17348,10 @@ dom_exception dom_html_table_col_element_get_width ( dom_html_table_col_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_get_width`](../document.lm2#L32188):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_width(table_col := input_table_col; width := input_width)
+document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17364,10 +17366,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_set_align ( dom_html_table_col_element * table_col , dom_string * align )
@@ -17375,10 +17377,10 @@ dom_exception dom_html_table_col_element_set_align ( dom_html_table_col_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_set_align`](../document.lm2#L32075):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_align(table_col := input_table_col; align := input_align)
+document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17393,10 +17395,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `ch` | `dom_string *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `ch` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_set_ch ( dom_html_table_col_element * table_col , dom_string * ch )
@@ -17404,10 +17406,10 @@ dom_exception dom_html_table_col_element_set_ch ( dom_html_table_col_element * t
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_set_ch`](../document.lm2#L32097):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_ch(table_col := input_table_col; ch := input_ch)
+document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17422,10 +17424,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `ch_off` | `dom_string *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `ch_off` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_set_ch_off ( dom_html_table_col_element * table_col , dom_string * ch_off )
@@ -17433,10 +17435,10 @@ dom_exception dom_html_table_col_element_set_ch_off ( dom_html_table_col_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_set_ch_off`](../document.lm2#L32086):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_ch_off(table_col := input_table_col; ch_off := input_ch_off)
+document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17451,10 +17453,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | The dom_html_table_col_element object |
-| `span` | `uint32_t` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | The dom_html_table_col_element object |
+| `span` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_table_col_element_set_span ( dom_html_table_col_element * table_col , uint32_t span )
@@ -17464,10 +17466,10 @@ Set the width Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_set_span`](../document.lm2#L32063):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_span(table_col := input_table_col; span := input_span)
+document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17480,10 +17482,10 @@ Source: [html_tablecol_element.c:99](https://github.com/netsurf-browser/libdom/b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `v_align` | `dom_string *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `v_align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_set_v_align ( dom_html_table_col_element * table_col , dom_string * v_align )
@@ -17491,10 +17493,10 @@ dom_exception dom_html_table_col_element_set_v_align ( dom_html_table_col_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_set_v_align`](../document.lm2#L32108):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_v_align(table_col := input_table_col; v_align := input_v_align)
+document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17509,10 +17511,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `dom_html_table_col_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string *` | Parameter of the source C declaration. |
+| `table_col` | `@c.dom_html_table_col_element` | — |
+| `width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_col_element_set_width ( dom_html_table_col_element * table_col , dom_string * width )
@@ -17520,10 +17522,10 @@ dom_exception dom_html_table_col_element_set_width ( dom_html_table_col_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_col_element_set_width`](../document.lm2#L32119):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_width(table_col := input_table_col; width := input_width)
+document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17538,10 +17540,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `caption` | `dom_html_element * *` | The Status |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `caption` | `@@c.dom_html_element` | The Status |
 
 ```c
 dom_exception dom_html_table_element_create_caption ( dom_html_table_element * element , dom_html_element * * caption )
@@ -17551,10 +17553,10 @@ Get or Create the table caption
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_create_caption`](../document.lm2#L32397):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_caption(element := input_element; caption := input_caption)
+document\dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17567,10 +17569,10 @@ Source: [html_table_element.c:445](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `t_foot` | `dom_html_element * *` | The Status |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `t_foot` | `@@c.dom_html_element` | The Status |
 
 ```c
 dom_exception dom_html_table_element_create_t_foot ( dom_html_table_element * element , dom_html_element * * t_foot )
@@ -17580,10 +17582,10 @@ Get or Create the table Foot
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_create_t_foot`](../document.lm2#L32410):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_t_foot(element := input_element; t_foot := input_t_foot)
+document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17596,10 +17598,10 @@ Source: [html_table_element.c:518](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `t_head` | `dom_html_element * *` | The Status |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `t_head` | `@@c.dom_html_element` | The Status |
 
 ```c
 dom_exception dom_html_table_element_create_t_head ( dom_html_table_element * element , dom_html_element * * t_head )
@@ -17609,10 +17611,10 @@ Get or Create the table Head
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_create_t_head`](../document.lm2#L32423):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_t_head(element := input_element; t_head := input_t_head)
+document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17625,9 +17627,9 @@ Source: [html_table_element.c:594](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
 
 ```c
 dom_exception dom_html_table_element_delete_caption ( dom_html_table_element * element )
@@ -17637,10 +17639,10 @@ Delete the table caption, if one exists
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_delete_caption`](../document.lm2#L33646):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_caption(element := input_element)
+document\dom\libdom\dom_html_table_element_delete_caption(input_element)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17653,10 +17655,10 @@ Source: [html_table_element.c:491](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `index` | `int32_t` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `index` | `c.int32_t` | — |
 
 ```c
 dom_exception dom_html_table_element_delete_row ( dom_html_table_element * element , int32_t index )
@@ -17666,10 +17668,10 @@ Delete the table Head, if one exists
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_delete_row`](../document.lm2#L32202):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_row(element := input_element; index := input_index)
+document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17682,9 +17684,9 @@ Source: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
 
 ```c
 dom_exception dom_html_table_element_delete_t_foot ( dom_html_table_element * element )
@@ -17694,10 +17696,10 @@ Delete the table Foot, if one exists
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_delete_t_foot`](../document.lm2#L33653):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_t_foot(element := input_element)
+document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17710,9 +17712,9 @@ Source: [html_table_element.c:567](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
 
 ```c
 dom_exception dom_html_table_element_delete_t_head ( dom_html_table_element * element )
@@ -17722,10 +17724,10 @@ Delete the table Head, if one exists
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_delete_t_head`](../document.lm2#L33660):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_t_head(element := input_element)
+document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17738,10 +17740,10 @@ Source: [html_table_element.c:644](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_align ( dom_html_table_element * table , dom_string * * align )
@@ -17749,10 +17751,10 @@ dom_exception dom_html_table_element_get_align ( dom_html_table_element * table 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_align`](../document.lm2#L32473):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_align(table := input_table; align := input_align)
+document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17767,10 +17769,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `bg_color` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `bg_color` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_bg_color ( dom_html_table_element * table , dom_string * * bg_color )
@@ -17778,10 +17780,10 @@ dom_exception dom_html_table_element_get_bg_color ( dom_html_table_element * tab
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_bg_color`](../document.lm2#L32484):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_bg_color(table := input_table; bg_color := input_bg_color)
+document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17796,10 +17798,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `border` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `border` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_border ( dom_html_table_element * table , dom_string * * border )
@@ -17807,10 +17809,10 @@ dom_exception dom_html_table_element_get_border ( dom_html_table_element * table
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_border`](../document.lm2#L32495):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_border(table := input_table; border := input_border)
+document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17825,10 +17827,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `caption` | `dom_html_table_caption_element * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `caption` | `@@c.dom_html_table_caption_element` | — |
 
 ```c
 dom_exception dom_html_table_element_get_caption ( dom_html_table_element * element , dom_html_table_caption_element * * caption )
@@ -17838,10 +17840,10 @@ Get the caption Attribute
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_caption`](../document.lm2#L32436):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_caption(element := input_element; caption := input_caption)
+document\dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17854,10 +17856,10 @@ Source: [html_table_element.c:200](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `cell_padding` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `cell_padding` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_cell_padding ( dom_html_table_element * table , dom_string * * cell_padding )
@@ -17865,10 +17867,10 @@ dom_exception dom_html_table_element_get_cell_padding ( dom_html_table_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_cell_padding`](../document.lm2#L32506):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_cell_padding(table := input_table; cell_padding := input_cell_padding)
+document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17883,10 +17885,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `cell_spacing` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `cell_spacing` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_cell_spacing ( dom_html_table_element * table , dom_string * * cell_spacing )
@@ -17894,10 +17896,10 @@ dom_exception dom_html_table_element_get_cell_spacing ( dom_html_table_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_cell_spacing`](../document.lm2#L32517):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_cell_spacing(table := input_table; cell_spacing := input_cell_spacing)
+document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17912,10 +17914,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `frame` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `frame` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_frame ( dom_html_table_element * table , dom_string * * frame )
@@ -17923,10 +17925,10 @@ dom_exception dom_html_table_element_get_frame ( dom_html_table_element * table 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_frame`](../document.lm2#L32528):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_frame(table := input_table; frame := input_frame)
+document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17941,10 +17943,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `rows` | `dom_html_collection * *` | The Status |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `rows` | `@@c.dom_html_collection` | The Status |
 
 ```c
 dom_exception dom_html_table_element_get_rows ( dom_html_table_element * element , dom_html_collection * * rows )
@@ -17954,10 +17956,10 @@ Get the rows collection
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_rows`](../document.lm2#L32370):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_rows(element := input_element; rows := input_rows)
+document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17970,10 +17972,10 @@ Source: [html_table_element.c:394](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `rules` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `rules` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_rules ( dom_html_table_element * table , dom_string * * rules )
@@ -17981,10 +17983,10 @@ dom_exception dom_html_table_element_get_rules ( dom_html_table_element * table 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_rules`](../document.lm2#L32539):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_rules(table := input_table; rules := input_rules)
+document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -17999,10 +18001,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `summary` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `summary` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_summary ( dom_html_table_element * table , dom_string * * summary )
@@ -18010,10 +18012,10 @@ dom_exception dom_html_table_element_get_summary ( dom_html_table_element * tabl
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_summary`](../document.lm2#L32550):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_summary(table := input_table; summary := input_summary)
+document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18028,10 +18030,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `t_bodies` | `dom_html_collection * *` | The Status |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `t_bodies` | `@@c.dom_html_collection` | The Status |
 
 ```c
 dom_exception dom_html_table_element_get_t_bodies ( dom_html_table_element * element , dom_html_collection * * t_bodies )
@@ -18041,10 +18043,10 @@ Get the tBodies collection
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_t_bodies`](../document.lm2#L32383):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_bodies(element := input_element; t_bodies := input_t_bodies)
+document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18057,10 +18059,10 @@ Source: [html_table_element.c:428](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `t_foot` | `dom_html_table_section_element * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `t_foot` | `@@c.dom_html_table_section_element` | — |
 
 ```c
 dom_exception dom_html_table_element_get_t_foot ( dom_html_table_element * element , dom_html_table_section_element * * t_foot )
@@ -18070,10 +18072,10 @@ Get the t_foot Attribute
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_t_foot`](../document.lm2#L32449):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_foot(element := input_element; t_foot := input_t_foot)
+document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18086,10 +18088,10 @@ Source: [html_table_element.c:317](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `t_head` | `dom_html_table_section_element * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `t_head` | `@@c.dom_html_table_section_element` | — |
 
 ```c
 dom_exception dom_html_table_element_get_t_head ( dom_html_table_element * element , dom_html_table_section_element * * t_head )
@@ -18099,10 +18101,10 @@ Get the t_head Attribute
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_t_head`](../document.lm2#L32461):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_head(element := input_element; t_head := input_t_head)
+document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18115,10 +18117,10 @@ Source: [html_table_element.c:259](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `width` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_get_width ( dom_html_table_element * table , dom_string * * width )
@@ -18126,10 +18128,10 @@ dom_exception dom_html_table_element_get_width ( dom_html_table_element * table 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_get_width`](../document.lm2#L32561):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_width(table := input_table; width := input_width)
+document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18144,11 +18146,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `index` | `int32_t` | The Index to insert the Row |
-| `row_out` | `dom_html_element * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `index` | `c.int32_t` | The Index to insert the Row |
+| `row_out` | `@@c.dom_html_element` | — |
 
 ```c
 dom_exception dom_html_table_element_insert_row ( dom_html_table_element * element , int32_t index , dom_html_element * * row_out )
@@ -18158,10 +18160,10 @@ Insert a new Row into the table
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_insert_row`](../document.lm2#L32218):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_insert_row(element := input_element; index := input_index; row_out := input_row_out)
+document\dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18174,10 +18176,10 @@ Source: [html_table_element.c:730](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_align ( dom_html_table_element * table , dom_string * align )
@@ -18185,10 +18187,10 @@ dom_exception dom_html_table_element_set_align ( dom_html_table_element * table 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_align`](../document.lm2#L32268):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_align(table := input_table; align := input_align)
+document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18203,10 +18205,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `bg_color` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `bg_color` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_bg_color ( dom_html_table_element * table , dom_string * bg_color )
@@ -18214,10 +18216,10 @@ dom_exception dom_html_table_element_set_bg_color ( dom_html_table_element * tab
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_bg_color`](../document.lm2#L32279):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_bg_color(table := input_table; bg_color := input_bg_color)
+document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18232,10 +18234,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `border` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `border` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_border ( dom_html_table_element * table , dom_string * border )
@@ -18243,10 +18245,10 @@ dom_exception dom_html_table_element_set_border ( dom_html_table_element * table
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_border`](../document.lm2#L32290):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_border(table := input_table; border := input_border)
+document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18261,10 +18263,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object The dom_html_table_element object |
-| `caption` | `dom_html_table_caption_element *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object The dom_html_table_element object |
+| `caption` | `@c.dom_html_table_caption_element` | — |
 
 ```c
 dom_exception dom_html_table_element_set_caption ( dom_html_table_element * element , dom_html_table_caption_element * caption )
@@ -18274,10 +18276,10 @@ Set the caption Attribute
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_caption`](../document.lm2#L32231):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_caption(element := input_element; caption := input_caption)
+document\dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18290,10 +18292,10 @@ Source: [html_table_element.c:227](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `cell_padding` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `cell_padding` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_cell_padding ( dom_html_table_element * table , dom_string * cell_padding )
@@ -18301,10 +18303,10 @@ dom_exception dom_html_table_element_set_cell_padding ( dom_html_table_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_cell_padding`](../document.lm2#L32301):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_cell_padding(table := input_table; cell_padding := input_cell_padding)
+document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18319,10 +18321,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `cell_spacing` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `cell_spacing` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_cell_spacing ( dom_html_table_element * table , dom_string * cell_spacing )
@@ -18330,10 +18332,10 @@ dom_exception dom_html_table_element_set_cell_spacing ( dom_html_table_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_cell_spacing`](../document.lm2#L32312):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_cell_spacing(table := input_table; cell_spacing := input_cell_spacing)
+document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18348,10 +18350,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `frame` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `frame` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_frame ( dom_html_table_element * table , dom_string * frame )
@@ -18359,10 +18361,10 @@ dom_exception dom_html_table_element_set_frame ( dom_html_table_element * table 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_frame`](../document.lm2#L32323):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_frame(table := input_table; frame := input_frame)
+document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18377,10 +18379,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `rules` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `rules` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_rules ( dom_html_table_element * table , dom_string * rules )
@@ -18388,10 +18390,10 @@ dom_exception dom_html_table_element_set_rules ( dom_html_table_element * table 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_rules`](../document.lm2#L32334):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_rules(table := input_table; rules := input_rules)
+document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18406,10 +18408,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `summary` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `summary` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_summary ( dom_html_table_element * table , dom_string * summary )
@@ -18417,10 +18419,10 @@ dom_exception dom_html_table_element_set_summary ( dom_html_table_element * tabl
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_summary`](../document.lm2#L32345):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_summary(table := input_table; summary := input_summary)
+document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18435,10 +18437,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object |
-| `t_foot` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object |
+| `t_foot` | `@c.dom_html_table_section_element` | — |
 
 ```c
 dom_exception dom_html_table_element_set_t_foot ( dom_html_table_element * element , dom_html_table_section_element * t_foot )
@@ -18448,10 +18450,10 @@ Set the t_foot Attribute
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_t_foot`](../document.lm2#L32244):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_t_foot(element := input_element; t_foot := input_t_foot)
+document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18464,10 +18466,10 @@ Source: [html_table_element.c:344](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_element *` | The dom_html_table_element object The dom_html_table_element object |
-| `t_head` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_element` | The dom_html_table_element object The dom_html_table_element object |
+| `t_head` | `@c.dom_html_table_section_element` | — |
 
 ```c
 dom_exception dom_html_table_element_set_t_head ( dom_html_table_element * element , dom_html_table_section_element * t_head )
@@ -18477,10 +18479,10 @@ Set the t_head Attribute
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_t_head`](../document.lm2#L32256):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_t_head(element := input_element; t_head := input_t_head)
+document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18493,10 +18495,10 @@ Source: [html_table_element.c:285](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_element *` | Parameter of the source C declaration. |
-| `width` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_element` | — |
+| `width` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_element_set_width ( dom_html_table_element * table , dom_string * width )
@@ -18504,10 +18506,10 @@ dom_exception dom_html_table_element_set_width ( dom_html_table_element * table 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_element_set_width`](../document.lm2#L32356):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_width(table := input_table; width := input_width)
+document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18522,10 +18524,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_row_element *` | The dom_html_table_row_element object |
-| `index` | `int32_t` | The Index of the Cell node to be deleted |
+| `element` | `@c.dom_html_table_row_element` | The dom_html_table_row_element object |
+| `index` | `c.int32_t` | The Index of the Cell node to be deleted |
 
 ```c
 dom_exception dom_html_table_row_element_delete_cell ( dom_html_table_row_element * element , int32_t index )
@@ -18535,10 +18537,10 @@ Delete Cell at given Index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_delete_cell`](../document.lm2#L32575):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_delete_cell(element := input_element; index := input_index)
+document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18551,10 +18553,10 @@ Source: [html_tablerow_element.c:426](https://github.com/netsurf-browser/libdom/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_get_align ( dom_html_table_row_element * table , dom_string * * align )
@@ -18562,10 +18564,10 @@ dom_exception dom_html_table_row_element_get_align ( dom_html_table_row_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_get_align`](../document.lm2#L32700):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_align(table := input_table; align := input_align)
+document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18580,10 +18582,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `bg_color` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `bg_color` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_get_bg_color ( dom_html_table_row_element * table , dom_string * * bg_color )
@@ -18591,10 +18593,10 @@ dom_exception dom_html_table_row_element_get_bg_color ( dom_html_table_row_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_get_bg_color`](../document.lm2#L32711):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_bg_color(table := input_table; bg_color := input_bg_color)
+document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18609,10 +18611,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_row_element *` | The dom_html_table_element object |
-| `cells` | `dom_html_collection * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_row_element` | The dom_html_table_element object |
+| `cells` | `@@c.dom_html_collection` | — |
 
 ```c
 dom_exception dom_html_table_row_element_get_cells ( dom_html_table_row_element * element , dom_html_collection * * cells )
@@ -18622,10 +18624,10 @@ Get the Cells collection
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_get_cells`](../document.lm2#L32688):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_cells(element := input_element; cells := input_cells)
+document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18638,10 +18640,10 @@ Source: [html_tablerow_element.c:343](https://github.com/netsurf-browser/libdom/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `ch` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `ch` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_get_ch ( dom_html_table_row_element * table , dom_string * * ch )
@@ -18649,10 +18651,10 @@ dom_exception dom_html_table_row_element_get_ch ( dom_html_table_row_element * t
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_get_ch`](../document.lm2#L32733):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_ch(table := input_table; ch := input_ch)
+document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18667,10 +18669,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `ch_off` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `ch_off` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_get_ch_off ( dom_html_table_row_element * table , dom_string * * ch_off )
@@ -18678,10 +18680,10 @@ dom_exception dom_html_table_row_element_get_ch_off ( dom_html_table_row_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_get_ch_off`](../document.lm2#L32722):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_ch_off(table := input_table; ch_off := input_ch_off)
+document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18696,10 +18698,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `index` | `int32_t *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `index` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_table_row_element_get_row_index ( dom_html_table_row_element * table , int32_t * index )
@@ -18709,10 +18711,10 @@ Get the index of the Row in logical order
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_get_row_index`](../document.lm2#L32661):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_row_index(table := input_table; index := input_index)
+document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18725,10 +18727,10 @@ Source: [html_tablerow_element.c:196](https://github.com/netsurf-browser/libdom/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_row` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `section_row_index` | `int32_t *` | Parameter of the source C declaration. |
+| `table_row` | `@c.dom_html_table_row_element` | — |
+| `section_row_index` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_table_row_element_get_section_row_index ( dom_html_table_row_element * table_row , int32_t * section_row_index )
@@ -18738,10 +18740,10 @@ Get the index of a row within its Section
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_get_section_row_index`](../document.lm2#L32674):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_section_row_index(table_row := input_table_row; section_row_index := input_section_row_index)
+document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18754,10 +18756,10 @@ Source: [html_tablerow_element.c:293](https://github.com/netsurf-browser/libdom/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `v_align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `v_align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_get_v_align ( dom_html_table_row_element * table , dom_string * * v_align )
@@ -18765,10 +18767,10 @@ dom_exception dom_html_table_row_element_get_v_align ( dom_html_table_row_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_get_v_align`](../document.lm2#L32744):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_v_align(table := input_table; v_align := input_v_align)
+document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18783,11 +18785,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_row_element *` | The dom_html_table_row_element object |
-| `index` | `int32_t` | The Index of the Cell node to be inserted |
-| `cell` | `dom_html_element * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_row_element` | The dom_html_table_row_element object |
+| `index` | `c.int32_t` | The Index of the Cell node to be inserted |
+| `cell` | `@@c.dom_html_element` | — |
 
 ```c
 dom_exception dom_html_table_row_element_insert_cell ( dom_html_table_row_element * element , int32_t index , dom_html_element * * cell )
@@ -18797,10 +18799,10 @@ Insert Cell before the given Index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_insert_cell`](../document.lm2#L32591):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_insert_cell(element := input_element; index := input_index; cell := input_cell)
+document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18813,10 +18815,10 @@ Source: [html_tablerow_element.c:359](https://github.com/netsurf-browser/libdom/
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_set_align ( dom_html_table_row_element * table , dom_string * align )
@@ -18824,10 +18826,10 @@ dom_exception dom_html_table_row_element_set_align ( dom_html_table_row_element 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_set_align`](../document.lm2#L32603):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_align(table := input_table; align := input_align)
+document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18842,10 +18844,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `bg_color` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `bg_color` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_set_bg_color ( dom_html_table_row_element * table , dom_string * bg_color )
@@ -18853,10 +18855,10 @@ dom_exception dom_html_table_row_element_set_bg_color ( dom_html_table_row_eleme
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_set_bg_color`](../document.lm2#L32614):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_bg_color(table := input_table; bg_color := input_bg_color)
+document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18871,10 +18873,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `ch` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `ch` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_set_ch ( dom_html_table_row_element * table , dom_string * ch )
@@ -18882,10 +18884,10 @@ dom_exception dom_html_table_row_element_set_ch ( dom_html_table_row_element * t
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_set_ch`](../document.lm2#L32636):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_ch(table := input_table; ch := input_ch)
+document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18900,10 +18902,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `ch_off` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `ch_off` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_set_ch_off ( dom_html_table_row_element * table , dom_string * ch_off )
@@ -18911,10 +18913,10 @@ dom_exception dom_html_table_row_element_set_ch_off ( dom_html_table_row_element
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_set_ch_off`](../document.lm2#L32625):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_ch_off(table := input_table; ch_off := input_ch_off)
+document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18929,10 +18931,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `dom_html_table_row_element *` | Parameter of the source C declaration. |
-| `v_align` | `dom_string *` | Parameter of the source C declaration. |
+| `table` | `@c.dom_html_table_row_element` | — |
+| `v_align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_row_element_set_v_align ( dom_html_table_row_element * table , dom_string * v_align )
@@ -18940,10 +18942,10 @@ dom_exception dom_html_table_row_element_set_v_align ( dom_html_table_row_elemen
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_row_element_set_v_align`](../document.lm2#L32647):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_v_align(table := input_table; v_align := input_v_align)
+document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18958,10 +18960,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_section_element *` | The dom_html_table_section_element object |
-| `index` | `int32_t` | The Index of the Row node to be deleted |
+| `element` | `@c.dom_html_table_section_element` | The dom_html_table_section_element object |
+| `index` | `c.int32_t` | The Index of the Row node to be deleted |
 
 ```c
 dom_exception dom_html_table_section_element_delete_row ( dom_html_table_section_element * element , int32_t index )
@@ -18971,10 +18973,10 @@ Delete Row at given Index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_delete_row`](../document.lm2#L32758):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_delete_row(element := input_element; index := input_index)
+document\dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -18987,10 +18989,10 @@ Source: [html_tablesection_element.c:290](https://github.com/netsurf-browser/lib
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_section` | `@c.dom_html_table_section_element` | — |
+| `align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_section_element_get_align ( dom_html_table_section_element * table_section , dom_string * * align )
@@ -18998,10 +19000,10 @@ dom_exception dom_html_table_section_element_get_align ( dom_html_table_section_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_get_align`](../document.lm2#L32845):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_align(table_section := input_table_section; align := input_align)
+document\dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19016,10 +19018,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
-| `ch` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_section` | `@c.dom_html_table_section_element` | — |
+| `ch` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_section_element_get_ch ( dom_html_table_section_element * table_section , dom_string * * ch )
@@ -19027,10 +19029,10 @@ dom_exception dom_html_table_section_element_get_ch ( dom_html_table_section_ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_get_ch`](../document.lm2#L32867):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_ch(table_section := input_table_section; ch := input_ch)
+document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19045,10 +19047,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
-| `ch_off` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_section` | `@c.dom_html_table_section_element` | — |
+| `ch_off` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_section_element_get_ch_off ( dom_html_table_section_element * table_section , dom_string * * ch_off )
@@ -19056,10 +19058,10 @@ dom_exception dom_html_table_section_element_get_ch_off ( dom_html_table_section
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_get_ch_off`](../document.lm2#L32856):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_ch_off(table_section := input_table_section; ch_off := input_ch_off)
+document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19074,10 +19076,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | The dom_html_table_section_element object |
-| `rows` | `dom_html_collection * *` | The Status |
+| `table_section` | `@c.dom_html_table_section_element` | The dom_html_table_section_element object |
+| `rows` | `@@c.dom_html_collection` | The Status |
 
 ```c
 dom_exception dom_html_table_section_element_get_rows ( dom_html_table_section_element * table_section , dom_html_collection * * rows )
@@ -19087,10 +19089,10 @@ Get the rows collection
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_get_rows`](../document.lm2#L32833):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_rows(table_section := input_table_section; rows := input_rows)
+document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19103,10 +19105,10 @@ Source: [html_tablesection_element.c:207](https://github.com/netsurf-browser/lib
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
-| `v_align` | `dom_string * *` | Parameter of the source C declaration. |
+| `table_section` | `@c.dom_html_table_section_element` | — |
+| `v_align` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_section_element_get_v_align ( dom_html_table_section_element * table_section , dom_string * * v_align )
@@ -19114,10 +19116,10 @@ dom_exception dom_html_table_section_element_get_v_align ( dom_html_table_sectio
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_get_v_align`](../document.lm2#L32878):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_v_align(table_section := input_table_section; v_align := input_v_align)
+document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19132,11 +19134,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `dom_html_table_section_element *` | The dom_html_table_section_element object |
-| `index` | `int32_t` | The Index of the Row node to be inserted |
-| `new_row` | `dom_html_element * *` | Parameter of the source C declaration. |
+| `element` | `@c.dom_html_table_section_element` | The dom_html_table_section_element object |
+| `index` | `c.int32_t` | The Index of the Row node to be inserted |
+| `new_row` | `@@c.dom_html_element` | — |
 
 ```c
 dom_exception dom_html_table_section_element_insert_row ( dom_html_table_section_element * element , int32_t index , dom_html_element * * new_row )
@@ -19146,10 +19148,10 @@ Insert Row before the given Index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_insert_row`](../document.lm2#L32774):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_insert_row(element := input_element; index := input_index; new_row := input_new_row)
+document\dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19162,10 +19164,10 @@ Source: [html_tablesection_element.c:223](https://github.com/netsurf-browser/lib
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
-| `align` | `dom_string *` | Parameter of the source C declaration. |
+| `table_section` | `@c.dom_html_table_section_element` | — |
+| `align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_section_element_set_align ( dom_html_table_section_element * table_section , dom_string * align )
@@ -19173,10 +19175,10 @@ dom_exception dom_html_table_section_element_set_align ( dom_html_table_section_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_set_align`](../document.lm2#L32786):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_align(table_section := input_table_section; align := input_align)
+document\dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19191,10 +19193,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
-| `ch` | `dom_string *` | Parameter of the source C declaration. |
+| `table_section` | `@c.dom_html_table_section_element` | — |
+| `ch` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_section_element_set_ch ( dom_html_table_section_element * table_section , dom_string * ch )
@@ -19202,10 +19204,10 @@ dom_exception dom_html_table_section_element_set_ch ( dom_html_table_section_ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_set_ch`](../document.lm2#L32808):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_ch(table_section := input_table_section; ch := input_ch)
+document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19220,10 +19222,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
-| `ch_off` | `dom_string *` | Parameter of the source C declaration. |
+| `table_section` | `@c.dom_html_table_section_element` | — |
+| `ch_off` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_section_element_set_ch_off ( dom_html_table_section_element * table_section , dom_string * ch_off )
@@ -19231,10 +19233,10 @@ dom_exception dom_html_table_section_element_set_ch_off ( dom_html_table_section
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_set_ch_off`](../document.lm2#L32797):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_ch_off(table_section := input_table_section; ch_off := input_ch_off)
+document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19249,10 +19251,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `dom_html_table_section_element *` | Parameter of the source C declaration. |
-| `v_align` | `dom_string *` | Parameter of the source C declaration. |
+| `table_section` | `@c.dom_html_table_section_element` | — |
+| `v_align` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_table_section_element_set_v_align ( dom_html_table_section_element * table_section , dom_string * v_align )
@@ -19260,10 +19262,10 @@ dom_exception dom_html_table_section_element_set_v_align ( dom_html_table_sectio
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_table_section_element_set_v_align`](../document.lm2#L32819):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_v_align(table_section := input_table_section; v_align := input_v_align)
+document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19278,9 +19280,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_text_area_element *` | The form object |
+| `ele` | `@c.dom_html_text_area_element` | The form object |
 
 ```c
 dom_exception dom_html_text_area_element_blur ( dom_html_text_area_element * ele )
@@ -19290,10 +19292,10 @@ Blur this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_blur`](../document.lm2#L33672):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_blur(ele := input_ele)
+document\dom\libdom\dom_html_text_area_element_blur(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19306,9 +19308,9 @@ Source: [html_text_area_element.c:464](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_text_area_element *` | The form object |
+| `ele` | `@c.dom_html_text_area_element` | The form object |
 
 ```c
 dom_exception dom_html_text_area_element_focus ( dom_html_text_area_element * ele )
@@ -19318,10 +19320,10 @@ Focus this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_focus`](../document.lm2#L33679):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_focus(ele := input_ele)
+document\dom\libdom\dom_html_text_area_element_focus(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19334,10 +19336,10 @@ Source: [html_text_area_element.c:484](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string * *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `access_key` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_access_key ( dom_html_text_area_element * text_area , dom_string * * access_key )
@@ -19345,10 +19347,10 @@ dom_exception dom_html_text_area_element_get_access_key ( dom_html_text_area_ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_access_key`](../document.lm2#L33073):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_access_key(text_area := input_text_area; access_key := input_access_key)
+document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19363,10 +19365,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `cols` | `int32_t *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `cols` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_cols ( dom_html_text_area_element * text_area , int32_t * cols )
@@ -19374,10 +19376,10 @@ dom_exception dom_html_text_area_element_get_cols ( dom_html_text_area_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_cols`](../document.lm2#L33027):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_cols(text_area := input_text_area; cols := input_cols)
+document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19392,10 +19394,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | The dom_html_text_area_element object |
-| `default_value` | `dom_string * *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | The dom_html_text_area_element object |
+| `default_value` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_default_value ( dom_html_text_area_element * text_area , dom_string * * default_value )
@@ -19405,10 +19407,10 @@ Get the defaultValue property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_default_value`](../document.lm2#L33086):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_default_value(text_area := input_text_area; default_value := input_default_value)
+document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19421,10 +19423,10 @@ Source: [html_text_area_element.c:164](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | The dom_html_text_area_element object |
-| `disabled` | `bool *` | The returned status |
+| `text_area` | `@c.dom_html_text_area_element` | The dom_html_text_area_element object |
+| `disabled` | `@c.bool` | The returned status |
 
 ```c
 dom_exception dom_html_text_area_element_get_disabled ( dom_html_text_area_element * text_area , bool * disabled )
@@ -19434,10 +19436,10 @@ Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_disabled`](../document.lm2#L32953):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_disabled(text_area := input_text_area; disabled := input_disabled)
+document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19450,10 +19452,10 @@ Source: [html_text_area_element.c:108](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `form` | `dom_html_form_element * *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `form` | `@@c.dom_html_form_element` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_form ( dom_html_text_area_element * text_area , dom_html_form_element * * form )
@@ -19461,10 +19463,10 @@ dom_exception dom_html_text_area_element_get_form ( dom_html_text_area_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_form`](../document.lm2#L33061):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_form(text_area := input_text_area; form := input_form)
+document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19479,10 +19481,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string * *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `name` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_name ( dom_html_text_area_element * text_area , dom_string * * name )
@@ -19490,10 +19492,10 @@ dom_exception dom_html_text_area_element_get_name ( dom_html_text_area_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_name`](../document.lm2#L33097):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_name(text_area := input_text_area; name := input_name)
+document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19508,10 +19510,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | The dom_html_text_area_element object |
-| `read_only` | `bool *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | The dom_html_text_area_element object |
+| `read_only` | `@c.bool` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_read_only ( dom_html_text_area_element * text_area , bool * read_only )
@@ -19521,10 +19523,10 @@ Get the readOnly property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_read_only`](../document.lm2#L32966):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_read_only(text_area := input_text_area; read_only := input_read_only)
+document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19537,10 +19539,10 @@ Source: [html_text_area_element.c:136](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `rows` | `int32_t *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `rows` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_rows ( dom_html_text_area_element * text_area , int32_t * rows )
@@ -19548,10 +19550,10 @@ dom_exception dom_html_text_area_element_get_rows ( dom_html_text_area_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_rows`](../document.lm2#L33038):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_rows(text_area := input_text_area; rows := input_rows)
+document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19566,10 +19568,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `tab_index` | `int32_t *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `tab_index` | `@c.int32_t` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_tab_index ( dom_html_text_area_element * text_area , int32_t * tab_index )
@@ -19577,10 +19579,10 @@ dom_exception dom_html_text_area_element_get_tab_index ( dom_html_text_area_elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_tab_index`](../document.lm2#L33049):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_tab_index(text_area := input_text_area; tab_index := input_tab_index)
+document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19595,10 +19597,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_type ( dom_html_text_area_element * text_area , dom_string * * type )
@@ -19606,10 +19608,10 @@ dom_exception dom_html_text_area_element_get_type ( dom_html_text_area_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_type`](../document.lm2#L33108):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_type(text_area := input_text_area; type := input_type)
+document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19624,10 +19626,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | The dom_html_text_area_element object |
-| `value` | `dom_string * *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | The dom_html_text_area_element object |
+| `value` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_get_value ( dom_html_text_area_element * text_area , dom_string * * value )
@@ -19637,10 +19639,10 @@ Get the value property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_get_value`](../document.lm2#L33121):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_value(text_area := input_text_area; value := input_value)
+document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19653,9 +19655,9 @@ Source: [html_text_area_element.c:214](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_text_area_element *` | The form object |
+| `ele` | `@c.dom_html_text_area_element` | The form object |
 
 ```c
 dom_exception dom_html_text_area_element_select ( dom_html_text_area_element * ele )
@@ -19665,10 +19667,10 @@ Select this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_select`](../document.lm2#L33686):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_select(ele := input_ele)
+document\dom\libdom\dom_html_text_area_element_select(input_ele)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19681,10 +19683,10 @@ Source: [html_text_area_element.c:504](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `access_key` | `dom_string *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `access_key` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_set_access_key ( dom_html_text_area_element * text_area , dom_string * access_key )
@@ -19692,10 +19694,10 @@ dom_exception dom_html_text_area_element_set_access_key ( dom_html_text_area_ele
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_access_key`](../document.lm2#L32978):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_access_key(text_area := input_text_area; access_key := input_access_key)
+document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19710,10 +19712,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `cols` | `uint32_t` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `cols` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_text_area_element_set_cols ( dom_html_text_area_element * text_area , uint32_t cols )
@@ -19721,10 +19723,10 @@ dom_exception dom_html_text_area_element_set_cols ( dom_html_text_area_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_cols`](../document.lm2#L32917):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_cols(text_area := input_text_area; cols := input_cols)
+document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19739,10 +19741,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | The dom_html_text_area_element object |
-| `default_value` | `dom_string *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | The dom_html_text_area_element object |
+| `default_value` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_set_default_value ( dom_html_text_area_element * text_area , dom_string * default_value )
@@ -19752,10 +19754,10 @@ Set the defaultValue property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_default_value`](../document.lm2#L32991):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_default_value(text_area := input_text_area; default_value := input_default_value)
+document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19768,10 +19770,10 @@ Source: [html_text_area_element.c:192](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | The dom_html_text_area_element object |
-| `disabled` | `bool` | The status |
+| `text_area` | `@c.dom_html_text_area_element` | The dom_html_text_area_element object |
+| `disabled` | `c.bool` | The status |
 
 ```c
 dom_exception dom_html_text_area_element_set_disabled ( dom_html_text_area_element * text_area , bool disabled )
@@ -19781,10 +19783,10 @@ Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_disabled`](../document.lm2#L32892):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_disabled(text_area := input_text_area; disabled := input_disabled)
+document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19797,10 +19799,10 @@ Source: [html_text_area_element.c:122](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `name` | `dom_string *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `name` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_set_name ( dom_html_text_area_element * text_area , dom_string * name )
@@ -19808,10 +19810,10 @@ dom_exception dom_html_text_area_element_set_name ( dom_html_text_area_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_name`](../document.lm2#L33002):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_name(text_area := input_text_area; name := input_name)
+document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19826,10 +19828,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | The dom_html_text_area_element object |
-| `read_only` | `bool` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | The dom_html_text_area_element object |
+| `read_only` | `c.bool` | — |
 
 ```c
 dom_exception dom_html_text_area_element_set_read_only ( dom_html_text_area_element * text_area , bool read_only )
@@ -19839,10 +19841,10 @@ Set the readOnly property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_read_only`](../document.lm2#L32905):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_read_only(text_area := input_text_area; read_only := input_read_only)
+document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19855,10 +19857,10 @@ Source: [html_text_area_element.c:150](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `rows` | `uint32_t` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `rows` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_text_area_element_set_rows ( dom_html_text_area_element * text_area , uint32_t rows )
@@ -19866,10 +19868,10 @@ dom_exception dom_html_text_area_element_set_rows ( dom_html_text_area_element *
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_rows`](../document.lm2#L32928):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_rows(text_area := input_text_area; rows := input_rows)
+document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19884,10 +19886,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | Parameter of the source C declaration. |
-| `tab_index` | `uint32_t` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | — |
+| `tab_index` | `c.uint32_t` | — |
 
 ```c
 dom_exception dom_html_text_area_element_set_tab_index ( dom_html_text_area_element * text_area , uint32_t tab_index )
@@ -19895,10 +19897,10 @@ dom_exception dom_html_text_area_element_set_tab_index ( dom_html_text_area_elem
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_tab_index`](../document.lm2#L32939):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_tab_index(text_area := input_text_area; tab_index := input_tab_index)
+document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19913,10 +19915,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `dom_html_text_area_element *` | The dom_html_text_area_element object |
-| `value` | `dom_string *` | Parameter of the source C declaration. |
+| `text_area` | `@c.dom_html_text_area_element` | The dom_html_text_area_element object |
+| `value` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_text_area_element_set_value ( dom_html_text_area_element * text_area , dom_string * value )
@@ -19926,10 +19928,10 @@ Set the value property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_text_area_element_set_value`](../document.lm2#L33015):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_value(text_area := input_text_area; value := input_value)
+document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19942,10 +19944,10 @@ Source: [html_text_area_element.c:247](https://github.com/netsurf-browser/libdom
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_title_element *` | The title element |
-| `text` | `dom_string * *` | The returned text |
+| `ele` | `@c.dom_html_title_element` | The title element |
+| `text` | `@@c.dom_string` | The returned text |
 
 ```c
 dom_exception dom_html_title_element_get_text ( dom_html_title_element * ele , dom_string * * text )
@@ -19955,10 +19957,10 @@ Get the text of title
 
 **Result:** DOM_NO_ERR on success, appropriated dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_title_element_get_text`](../document.lm2#L33149):**
 
 ```lm2
-document\dom\libdom\dom_html_title_element_get_text(ele := input_ele; text := input_text)
+document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -19971,10 +19973,10 @@ Source: [html_title_element.c:150](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_title_element *` | The title element |
-| `text` | `dom_string *` | The text data to be set |
+| `ele` | `@c.dom_html_title_element` | The title element |
+| `text` | `@c.dom_string` | The text data to be set |
 
 ```c
 dom_exception dom_html_title_element_set_text ( dom_html_title_element * ele , dom_string * text )
@@ -19984,10 +19986,10 @@ Set the text of title
 
 **Result:** DOM_NO_ERR on success, appropriated dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_html_title_element_set_text`](../document.lm2#L33135):**
 
 ```lm2
-document\dom\libdom\dom_html_title_element_set_text(ele := input_ele; text := input_text)
+document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20000,10 +20002,10 @@ Source: [html_title_element.c:163](https://github.com/netsurf-browser/libdom/blo
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_u_list_element *` | The dom_html_u_list_element object |
-| `compact` | `bool *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_u_list_element` | The dom_html_u_list_element object |
+| `compact` | `@c.bool` | — |
 
 ```c
 dom_exception dom_html_u_list_element_get_compact ( dom_html_u_list_element * ele , bool * compact )
@@ -20013,10 +20015,10 @@ Get the compact Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_u_list_element_get_compact`](../document.lm2#L33175):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_get_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20029,10 +20031,10 @@ Source: [html_ulist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_u_list_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string * *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_u_list_element` | — |
+| `type` | `@@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_u_list_element_get_type ( dom_html_u_list_element * ele , dom_string * * type )
@@ -20040,10 +20042,10 @@ dom_exception dom_html_u_list_element_get_type ( dom_html_u_list_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_u_list_element_get_type`](../document.lm2#L33199):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_get_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20058,10 +20060,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_u_list_element *` | The dom_html_u_list_element object |
-| `compact` | `bool` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_u_list_element` | The dom_html_u_list_element object |
+| `compact` | `c.bool` | — |
 
 ```c
 dom_exception dom_html_u_list_element_set_compact ( dom_html_u_list_element * ele , bool compact )
@@ -20071,10 +20073,10 @@ Set the compact Property
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_u_list_element_set_compact`](../document.lm2#L33162):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_set_compact(ele := input_ele; compact := input_compact)
+document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20087,10 +20089,10 @@ Source: [html_ulist_element.c:99](https://github.com/netsurf-browser/libdom/blob
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `dom_html_u_list_element *` | Parameter of the source C declaration. |
-| `type` | `dom_string *` | Parameter of the source C declaration. |
+| `ele` | `@c.dom_html_u_list_element` | — |
+| `type` | `@c.dom_string` | — |
 
 ```c
 dom_exception dom_html_u_list_element_set_type ( dom_html_u_list_element * ele , dom_string * type )
@@ -20098,10 +20100,10 @@ dom_exception dom_html_u_list_element_set_type ( dom_html_u_list_element * ele ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_html_u_list_element_set_type`](../document.lm2#L33187):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_set_type(ele := input_ele; type := input_type)
+document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20116,12 +20118,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `dom_hubbub_parser_params *` | The binding creation parameters |
-| `document` | `dom_document *` | Pointer to location to receive document. |
-| `parser` | `dom_hubbub_parser * *` | Pointer to location to recive instance. |
-| `fragment` | `dom_document_fragment * *` | Parameter of the source C declaration. |
+| `params` | `@c.dom_hubbub_parser_params` | The binding creation parameters |
+| `document` | `@c.dom_document` | Pointer to location to receive document. |
+| `parser` | `@@c.dom_hubbub_parser` | Pointer to location to recive instance. |
+| `fragment` | `@@c.dom_document_fragment` | — |
 
 ```c
 dom_hubbub_error dom_hubbub_fragment_parser_create ( dom_hubbub_parser_params * params , dom_document * document , dom_hubbub_parser * * parser , dom_document_fragment * * fragment )
@@ -20133,10 +20135,10 @@ Create a Hubbub parser instance
 
 **Result:** Error code
 
-**Call shape:**
+**Call shape [`dom_hubbub_fragment_parser_create`](../document.lm2#L33261):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_fragment_parser_create(params := input_params; document := input_document; parser := input_parser; fragment := input_fragment)
+document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20149,9 +20151,9 @@ Source: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_hubbub_parser *` | The parser object |
+| `parser` | `@c.dom_hubbub_parser` | The parser object |
 
 ```c
 dom_hubbub_error dom_hubbub_parser_completed ( dom_hubbub_parser * parser )
@@ -20165,10 +20167,10 @@ Notify the parser to complete parsing
 DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on underlaying parser failure
 DOMHUBBUB_UNKNOWN | <lwc_error>        on libwapcaplet failure
 
-**Call shape:**
+**Call shape [`dom_hubbub_parser_completed`](../document.lm2#L33699):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_completed(parser := input_parser)
+document\dom\libdom\dom_hubbub_parser_completed(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20181,11 +20183,11 @@ Source: [parser.c:1031](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `dom_hubbub_parser_params *` | The binding creation parameters |
-| `parser` | `dom_hubbub_parser * *` | Pointer to location to recive instance. |
-| `document` | `dom_document * *` | Pointer to location to receive document. |
+| `params` | `@c.dom_hubbub_parser_params` | The binding creation parameters |
+| `parser` | `@@c.dom_hubbub_parser` | Pointer to location to recive instance. |
+| `document` | `@@c.dom_document` | Pointer to location to receive document. |
 
 ```c
 dom_hubbub_error dom_hubbub_parser_create ( dom_hubbub_parser_params * params , dom_hubbub_parser * * parser , dom_document * * document )
@@ -20195,10 +20197,10 @@ Create a Hubbub parser instance
 
 **Result:** Error code
 
-**Call shape:**
+**Call shape [`dom_hubbub_parser_create`](../document.lm2#L33277):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_create(params := input_params; parser := input_parser; document := input_document)
+document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20211,9 +20213,9 @@ Source: [parser.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_hubbub_parser *` | The Hubbub parser object |
+| `parser` | `@c.dom_hubbub_parser` | The Hubbub parser object |
 
 ```c
 void dom_hubbub_parser_destroy ( dom_hubbub_parser * parser )
@@ -20223,10 +20225,10 @@ Destroy a Hubbub parser instance
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_hubbub_parser_destroy`](../document.lm2#L33708):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_destroy(parser := input_parser)
+document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20239,10 +20241,10 @@ Source: [parser.c:992](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_hubbub_parser *` | The parser object |
-| `source` | `dom_hubbub_encoding_source *` | The encoding_source |
+| `parser` | `@c.dom_hubbub_parser` | The parser object |
+| `source` | `@c.dom_hubbub_encoding_source` | The encoding_source |
 
 ```c
 const char * dom_hubbub_parser_get_encoding ( dom_hubbub_parser * parser , dom_hubbub_encoding_source * source )
@@ -20254,10 +20256,10 @@ Retrieve the encoding
 
 **Result:** the encoding name
 
-**Call shape:**
+**Call shape [`dom_hubbub_parser_get_encoding`](../document.lm2#L33291):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_get_encoding(parser := input_parser; source := input_source)
+document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20270,11 +20272,11 @@ Source: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_hubbub_parser *` | Parameter of the source C declaration. |
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `parser` | `@c.dom_hubbub_parser` | — |
+| `data` | `c.lmx_netsurf_extra_libdom_readonly_uint8_t_76c178ec57` | — |
+| `length` | `size_t` | — |
 
 ```c
 dom_hubbub_error dom_hubbub_parser_insert_chunk ( dom_hubbub_parser * parser , const uint8_t * data , size_t length )
@@ -20284,10 +20286,10 @@ insert data into the parse stream but do not parse it
 
 **Native result:** `dom_hubbub_error`.
 
-**Call shape:**
+**Call shape [`dom_hubbub_parser_insert_chunk`](../document.lm2#L33243):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_insert_chunk(parser := input_parser; data := input_data; length := input_length)
+document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20300,10 +20302,10 @@ Source: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_hubbub_parser *` | The parser object |
-| `data` | `const uint8_t *` | The data to be parsed |
+| `parser` | `@c.dom_hubbub_parser` | The parser object |
+| `data` | `c.lmx_netsurf_extra_libdom_readonly_uint8_t_76c178ec57` | The data to be parsed |
 | `len` | `size_t` | The length of the data to be parsed |
 
 ```c
@@ -20317,10 +20319,10 @@ Parse data with Hubbub parser
 **Result:** DOM_HUBBUB_OK on success,
 DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
 
-**Call shape:**
+**Call shape [`dom_hubbub_parser_parse_chunk`](../document.lm2#L33229):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20333,10 +20335,10 @@ Source: [parser.c:1010](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_hubbub_parser *` | The parser object |
-| `pause` | `bool` | The pause state to set. |
+| `parser` | `@c.dom_hubbub_parser` | The parser object |
+| `pause` | `c.bool` | The pause state to set. |
 
 ```c
 dom_hubbub_error dom_hubbub_parser_pause ( dom_hubbub_parser * parser , bool pause )
@@ -20347,10 +20349,10 @@ Set the Parse pause state.
 **Result:** DOM_HUBBUB_OK on success,
 DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
 
-**Call shape:**
+**Call shape [`dom_hubbub_parser_pause`](../document.lm2#L33213):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_pause(parser := input_parser; pause := input_pause)
+document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20363,15 +20365,15 @@ Source: [parser.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `impl_type` | `uint32_t` | The type of document object to create |
-| `namespace` | `const char *` | The namespace URI of the document element |
-| `qname` | `const char *` | The qualified name of the document element |
-| `doctype` | `struct dom_document_type *` | The type of document to create |
-| `daf` | `dom_events_default_action_fetcher` | Parameter of the source C declaration. |
-| `daf_ctx` | `void *` | Parameter of the source C declaration. |
-| `doc` | `struct dom_document * *` | Pointer to location to receive result |
+| `impl_type` | `c.uint32_t` | The type of document object to create |
+| `namespace` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The namespace URI of the document element |
+| `qname` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The qualified name of the document element |
+| `doctype` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | The type of document to create |
+| `daf` | `c.dom_events_default_action_fetcher` | — |
+| `daf_ctx` | `@` | — |
+| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_f5de3cf3e0` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_implementation_create_document ( uint32_t impl_type , const char * namespace , const char * qname , struct dom_document_type * doctype , dom_events_default_action_fetcher daf , void * daf_ctx , struct dom_document * * doc )
@@ -20401,10 +20403,10 @@ The document will be referenced, so the client need not do this
 explicitly. The client must unref the document once it has
 finished with it.
 
-**Call shape:**
+**Call shape [`dom_implementation_create_document`](../document.lm2#L26382):**
 
 ```lm2
-document\dom\libdom\dom_implementation_create_document(impl_type := input_impl_type; namespace := input_namespace; qname := input_qname; doctype := input_doctype; daf := input_daf; daf_ctx := input_daf_ctx; doc := input_doc)
+document\dom\libdom\dom_implementation_create_document(input_impl_type input_namespace input_qname input_doctype input_daf input_daf_ctx input_doc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20417,12 +20419,12 @@ Source: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `qname` | `const char *` | The qualified name of the document type |
-| `public_id` | `const char *` | The external subset public identifier |
-| `system_id` | `const char *` | The external subset system identifier |
-| `doctype` | `struct dom_document_type * *` | Pointer to location to receive result |
+| `qname` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The qualified name of the document type |
+| `public_id` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The external subset public identifier |
+| `system_id` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The external subset system identifier |
+| `doctype` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cb42973bb2` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_implementation_create_document_type ( const char * qname , const char * public_id , const char * system_id , struct dom_document_type * * doctype )
@@ -20442,10 +20444,10 @@ The doctype will be referenced, so the client need not do this
 explicitly. The client must unref the doctype once it has
 finished with it.
 
-**Call shape:**
+**Call shape [`dom_implementation_create_document_type`](../document.lm2#L24628):**
 
 ```lm2
-document\dom\libdom\dom_implementation_create_document_type(qname := input_qname; public_id := input_public_id; system_id := input_system_id; doctype := input_doctype)
+document\dom\libdom\dom_implementation_create_document_type(input_qname input_public_id input_system_id input_doctype)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20458,11 +20460,11 @@ Source: [implementation.c:41](https://github.com/netsurf-browser/libdom/blob/e41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `feature` | `const char *` | The requested feature |
-| `version` | `const char *` | The version number of the feature |
-| `object` | `void * *` | Pointer to location to receive object |
+| `feature` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The requested feature |
+| `version` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The version number of the feature |
+| `object` | `@@` | Pointer to location to receive object |
 
 ```c
 dom_exception dom_implementation_get_feature ( const char * feature , const char * version , void * * object )
@@ -20475,10 +20477,10 @@ Retrieve a specialized object which implements the specified feature and version
 Any memory allocated by this call should be allocated using
 the provided memory (de)allocation function.
 
-**Call shape:**
+**Call shape [`dom_implementation_get_feature`](../document.lm2#L24681):**
 
 ```lm2
-document\dom\libdom\dom_implementation_get_feature(feature := input_feature; version := input_version; object := input_object)
+document\dom\libdom\dom_implementation_get_feature(input_feature input_version input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20491,11 +20493,11 @@ Source: [implementation.c:274](https://github.com/netsurf-browser/libdom/blob/e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `feature` | `const char *` | The feature to test for |
-| `version` | `const char *` | The version number of the feature to test for |
-| `result` | `bool *` | Pointer to location to receive result |
+| `feature` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The feature to test for |
+| `version` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | The version number of the feature to test for |
+| `result` | `@c.bool` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_implementation_has_feature ( const char * feature , const char * version , bool * result )
@@ -20505,10 +20507,10 @@ Test whether a DOM implementation implements a specific feature and version
 
 **Result:** DOM_NO_ERR.
 
-**Call shape:**
+**Call shape [`dom_implementation_has_feature`](../document.lm2#L24664):**
 
 ```lm2
-document\dom\libdom\dom_implementation_has_feature(feature := input_feature; version := input_version; result := input_result)
+document\dom\libdom\dom_implementation_has_feature(input_feature input_version input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20521,10 +20523,10 @@ Source: [implementation.c:21](https://github.com/netsurf-browser/libdom/blob/e41
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `struct dom_namednodemap *` | Parameter of the source C declaration. |
-| `length` | `dom_ulong *` | Parameter of the source C declaration. |
+| `map` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_3b0db4622b` | — |
+| `length` | `@c.dom_ulong` | — |
 
 ```c
 dom_exception dom_namednodemap_get_length ( struct dom_namednodemap * map , dom_ulong * length )
@@ -20532,10 +20534,10 @@ dom_exception dom_namednodemap_get_length ( struct dom_namednodemap * map , dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_namednodemap_get_length`](../document.lm2#L25842):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_get_length(map := input_map; length := input_length)
+document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20550,9 +20552,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `struct dom_namednodemap *` | Parameter of the source C declaration. |
+| `map` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_3b0db4622b` | — |
 
 ```c
 void dom_namednodemap_ref ( struct dom_namednodemap * map )
@@ -20560,10 +20562,10 @@ void dom_namednodemap_ref ( struct dom_namednodemap * map )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_namednodemap_ref`](../document.lm2#L24530):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_ref(map := input_map)
+document\dom\libdom\dom_namednodemap_ref(input_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20578,9 +20580,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `struct dom_namednodemap *` | Parameter of the source C declaration. |
+| `map` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_3b0db4622b` | — |
 
 ```c
 void dom_namednodemap_unref ( struct dom_namednodemap * map )
@@ -20588,10 +20590,10 @@ void dom_namednodemap_unref ( struct dom_namednodemap * map )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_namednodemap_unref`](../document.lm2#L24535):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_unref(map := input_map)
+document\dom\libdom\dom_namednodemap_unref(input_map)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20618,7 +20620,7 @@ Finalise the namespace component
 
 **Result:** DOM_NO_ERR on success.
 
-**Call shape:**
+**Call shape [`dom_namespace_finalise`](../document.lm2#L33479):**
 
 ```lm2
 document\dom\libdom\dom_namespace_finalise()
@@ -20634,11 +20636,11 @@ Source: [namespace.c:80](https://github.com/netsurf-browser/libdom/blob/e4150b65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `new_child` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `struct dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `new_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
 
 ```c
 static inline dom_exception dom_node_append_child ( struct dom_node * node , struct dom_node * new_child , struct dom_node * * result )
@@ -20646,10 +20648,10 @@ static inline dom_exception dom_node_append_child ( struct dom_node * node , str
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_append_child`](../document.lm2#L25946):**
 
 ```lm2
-document\dom\libdom\dom_node_append_child(node := input_node; new_child := input_new_child; result := input_result)
+document\dom\libdom\dom_node_append_child(input_node input_new_child input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20664,11 +20666,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `deep` | `bool` | Parameter of the source C declaration. |
-| `result` | `struct dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `deep` | `c.bool` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
 
 ```c
 static inline dom_exception dom_node_clone_node ( struct dom_node * node , bool deep , struct dom_node * * result )
@@ -20676,10 +20678,10 @@ static inline dom_exception dom_node_clone_node ( struct dom_node * node , bool 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_clone_node`](../document.lm2#L25856):**
 
 ```lm2
-document\dom\libdom\dom_node_clone_node(node := input_node; deep := input_deep; result := input_result)
+document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20694,11 +20696,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `other` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `uint16_t *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `other` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@c.uint16_t` | — |
 
 ```c
 static inline dom_exception dom_node_compare_document_position ( struct dom_node * node , struct dom_node * other , uint16_t * result )
@@ -20706,10 +20708,10 @@ static inline dom_exception dom_node_compare_document_position ( struct dom_node
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_compare_document_position`](../document.lm2#L25973):**
 
 ```lm2
-document\dom\libdom\dom_node_compare_document_position(node := input_node; other := input_other; result := input_result)
+document\dom\libdom\dom_node_compare_document_position(input_node input_other input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20724,10 +20726,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `struct dom_namednodemap * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_91ab7b5c74` | — |
 
 ```c
 static inline dom_exception dom_node_get_attributes ( struct dom_node * node , struct dom_namednodemap * * result )
@@ -20735,10 +20737,10 @@ static inline dom_exception dom_node_get_attributes ( struct dom_node * node , s
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_attributes`](../document.lm2#L25868):**
 
 ```lm2
-document\dom\libdom\dom_node_get_attributes(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_attributes(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20753,10 +20755,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_get_base ( struct dom_node * node , dom_string * * result )
@@ -20764,10 +20766,10 @@ static inline dom_exception dom_node_get_base ( struct dom_node * node , dom_str
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_base`](../document.lm2#L26188):**
 
 ```lm2
-document\dom\libdom\dom_node_get_base(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_base(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20782,10 +20784,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `struct dom_nodelist * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
 
 ```c
 static inline dom_exception dom_node_get_child_nodes ( struct dom_node * node , struct dom_nodelist * * result )
@@ -20793,10 +20795,10 @@ static inline dom_exception dom_node_get_child_nodes ( struct dom_node * node , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_child_nodes`](../document.lm2#L25985):**
 
 ```lm2
-document\dom\libdom\dom_node_get_child_nodes(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20811,12 +20813,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `feature` | `dom_string *` | Parameter of the source C declaration. |
-| `version` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `void * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `feature` | `@c.dom_string` | — |
+| `version` | `@c.dom_string` | — |
+| `result` | `@@` | — |
 
 ```c
 static inline dom_exception dom_node_get_feature ( struct dom_node * node , dom_string * feature , dom_string * version , void * * result )
@@ -20824,10 +20826,10 @@ static inline dom_exception dom_node_get_feature ( struct dom_node * node , dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_feature`](../document.lm2#L26035):**
 
 ```lm2
-document\dom\libdom\dom_node_get_feature(node := input_node; feature := input_feature; version := input_version; result := input_result)
+document\dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20842,10 +20844,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_node` | — |
 
 ```c
 static inline dom_exception dom_node_get_first_child ( struct dom_node * node , dom_node * * result )
@@ -20853,10 +20855,10 @@ static inline dom_exception dom_node_get_first_child ( struct dom_node * node , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_first_child`](../document.lm2#L26152):**
 
 ```lm2
-document\dom\libdom\dom_node_get_first_child(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_first_child(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20871,10 +20873,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_node` | — |
 
 ```c
 static inline dom_exception dom_node_get_last_child ( struct dom_node * node , dom_node * * result )
@@ -20882,10 +20884,10 @@ static inline dom_exception dom_node_get_last_child ( struct dom_node * node , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_last_child`](../document.lm2#L26158):**
 
 ```lm2
-document\dom\libdom\dom_node_get_last_child(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_last_child(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20900,10 +20902,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_get_local_name ( struct dom_node * node , dom_string * * result )
@@ -20911,10 +20913,10 @@ static inline dom_exception dom_node_get_local_name ( struct dom_node * node , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_local_name`](../document.lm2#L26194):**
 
 ```lm2
-document\dom\libdom\dom_node_get_local_name(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_local_name(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20929,10 +20931,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_get_namespace ( struct dom_node * node , dom_string * * result )
@@ -20940,10 +20942,10 @@ static inline dom_exception dom_node_get_namespace ( struct dom_node * node , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_namespace`](../document.lm2#L26200):**
 
 ```lm2
-document\dom\libdom\dom_node_get_namespace(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_namespace(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20958,10 +20960,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_node` | — |
 
 ```c
 static inline dom_exception dom_node_get_next_sibling ( struct dom_node * node , dom_node * * result )
@@ -20969,10 +20971,10 @@ static inline dom_exception dom_node_get_next_sibling ( struct dom_node * node ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_next_sibling`](../document.lm2#L26164):**
 
 ```lm2
-document\dom\libdom\dom_node_get_next_sibling(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -20987,10 +20989,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_get_node_name ( struct dom_node * node , dom_string * * result )
@@ -21000,10 +21002,10 @@ All the rest are virtual
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_node_name`](../document.lm2#L26207):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_name(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_node_name(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21016,10 +21018,10 @@ Source: [node.h:213](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_node_type *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@c.dom_node_type` | — |
 
 ```c
 static inline dom_exception dom_node_get_node_type ( struct dom_node * node , dom_node_type * result )
@@ -21027,10 +21029,10 @@ static inline dom_exception dom_node_get_node_type ( struct dom_node * node , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_node_type`](../document.lm2#L26092):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_type(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_node_type(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21045,10 +21047,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_get_node_value ( struct dom_node * node , dom_string * * result )
@@ -21056,10 +21058,10 @@ static inline dom_exception dom_node_get_node_value ( struct dom_node * node , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_node_value`](../document.lm2#L26213):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_value(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_node_value(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21074,10 +21076,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `struct dom_document * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_document_f5de3cf3e0` | — |
 
 ```c
 static inline dom_exception dom_node_get_owner_document ( struct dom_node * node , struct dom_document * * result )
@@ -21085,10 +21087,10 @@ static inline dom_exception dom_node_get_owner_document ( struct dom_node * node
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_owner_document`](../document.lm2#L25880):**
 
 ```lm2
-document\dom\libdom\dom_node_get_owner_document(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_owner_document(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21103,10 +21105,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_node` | — |
 
 ```c
 static inline dom_exception dom_node_get_parent_node ( struct dom_node * node , dom_node * * result )
@@ -21114,10 +21116,10 @@ static inline dom_exception dom_node_get_parent_node ( struct dom_node * node , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_parent_node`](../document.lm2#L26170):**
 
 ```lm2
-document\dom\libdom\dom_node_get_parent_node(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_parent_node(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21132,10 +21134,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_get_prefix ( struct dom_node * node , dom_string * * result )
@@ -21143,10 +21145,10 @@ static inline dom_exception dom_node_get_prefix ( struct dom_node * node , dom_s
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_prefix`](../document.lm2#L26219):**
 
 ```lm2
-document\dom\libdom\dom_node_get_prefix(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_prefix(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21161,10 +21163,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_node` | — |
 
 ```c
 static inline dom_exception dom_node_get_previous_sibling ( struct dom_node * node , dom_node * * result )
@@ -21172,10 +21174,10 @@ static inline dom_exception dom_node_get_previous_sibling ( struct dom_node * no
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_previous_sibling`](../document.lm2#L26176):**
 
 ```lm2
-document\dom\libdom\dom_node_get_previous_sibling(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21190,10 +21192,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_get_text_content ( struct dom_node * node , dom_string * * result )
@@ -21201,10 +21203,10 @@ static inline dom_exception dom_node_get_text_content ( struct dom_node * node ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_text_content`](../document.lm2#L26225):**
 
 ```lm2
-document\dom\libdom\dom_node_get_text_content(node := input_node; result := input_result)
+document\dom\libdom\dom_node_get_text_content(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21219,11 +21221,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `const struct dom_node *` | Parameter of the source C declaration. |
-| `key` | `const dom_string *` | Parameter of the source C declaration. |
-| `result` | `void * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_readonly_struct_dom_node_fa7e24dc57` | — |
+| `key` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | — |
+| `result` | `@@` | — |
 
 ```c
 static inline dom_exception dom_node_get_user_data ( const struct dom_node * node , const dom_string * key , void * * result )
@@ -21231,10 +21233,10 @@ static inline dom_exception dom_node_get_user_data ( const struct dom_node * nod
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_get_user_data`](../document.lm2#L24729):**
 
 ```lm2
-document\dom\libdom\dom_node_get_user_data(node := input_node; key := input_key; result := input_result)
+document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21249,10 +21251,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_node_has_attributes ( struct dom_node * node , bool * result )
@@ -21260,10 +21262,10 @@ static inline dom_exception dom_node_has_attributes ( struct dom_node * node , b
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_has_attributes`](../document.lm2#L25997):**
 
 ```lm2
-document\dom\libdom\dom_node_has_attributes(node := input_node; result := input_result)
+document\dom\libdom\dom_node_has_attributes(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21278,10 +21280,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_node_has_child_nodes ( struct dom_node * node , bool * result )
@@ -21289,10 +21291,10 @@ static inline dom_exception dom_node_has_child_nodes ( struct dom_node * node , 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_has_child_nodes`](../document.lm2#L26003):**
 
 ```lm2
-document\dom\libdom\dom_node_has_child_nodes(node := input_node; result := input_result)
+document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21307,12 +21309,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `new_child` | `struct dom_node *` | Parameter of the source C declaration. |
-| `ref_child` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `struct dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `new_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `ref_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
 
 ```c
 static inline dom_exception dom_node_insert_before ( struct dom_node * node , struct dom_node * new_child , struct dom_node * ref_child , struct dom_node * * result )
@@ -21320,10 +21322,10 @@ static inline dom_exception dom_node_insert_before ( struct dom_node * node , st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_insert_before`](../document.lm2#L25932):**
 
 ```lm2
-document\dom\libdom\dom_node_insert_before(node := input_node; new_child := input_new_child; ref_child := input_ref_child; result := input_result)
+document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21338,11 +21340,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `namespace` | `@c.dom_string` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_node_is_default_namespace ( struct dom_node * node , dom_string * namespace , bool * result )
@@ -21350,10 +21352,10 @@ static inline dom_exception dom_node_is_default_namespace ( struct dom_node * no
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_is_default_namespace`](../document.lm2#L26140):**
 
 ```lm2
-document\dom\libdom\dom_node_is_default_namespace(node := input_node; namespace := input_namespace; result := input_result)
+document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21368,11 +21370,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `other` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `other` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_node_is_equal ( struct dom_node * node , struct dom_node * other , bool * result )
@@ -21380,10 +21382,10 @@ static inline dom_exception dom_node_is_equal ( struct dom_node * node , struct 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_is_equal`](../document.lm2#L25894):**
 
 ```lm2
-document\dom\libdom\dom_node_is_equal(node := input_node; other := input_other; result := input_result)
+document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21398,11 +21400,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `other` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `other` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_node_is_same ( struct dom_node * node , struct dom_node * other , bool * result )
@@ -21410,10 +21412,10 @@ static inline dom_exception dom_node_is_same ( struct dom_node * node , struct d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_is_same`](../document.lm2#L25901):**
 
 ```lm2
-document\dom\libdom\dom_node_is_same(node := input_node; other := input_other; result := input_result)
+document\dom\libdom\dom_node_is_same(input_node input_other input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21428,12 +21430,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `feature` | `dom_string *` | Parameter of the source C declaration. |
-| `version` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `feature` | `@c.dom_string` | — |
+| `version` | `@c.dom_string` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_node_is_supported ( struct dom_node * node , dom_string * feature , dom_string * version , bool * result )
@@ -21441,10 +21443,10 @@ static inline dom_exception dom_node_is_supported ( struct dom_node * node , dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_is_supported`](../document.lm2#L26019):**
 
 ```lm2
-document\dom\libdom\dom_node_is_supported(node := input_node; feature := input_feature; version := input_version; result := input_result)
+document\dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21459,11 +21461,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `prefix` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `prefix` | `@c.dom_string` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_lookup_namespace ( struct dom_node * node , dom_string * prefix , dom_string * * result )
@@ -21471,10 +21473,10 @@ static inline dom_exception dom_node_lookup_namespace ( struct dom_node * node ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_lookup_namespace`](../document.lm2#L26062):**
 
 ```lm2
-document\dom\libdom\dom_node_lookup_namespace(node := input_node; prefix := input_prefix; result := input_result)
+document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21489,11 +21491,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `namespace` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `namespace` | `@c.dom_string` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_lookup_prefix ( struct dom_node * node , dom_string * namespace , dom_string * * result )
@@ -21501,10 +21503,10 @@ static inline dom_exception dom_node_lookup_prefix ( struct dom_node * node , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_lookup_prefix`](../document.lm2#L26049):**
 
 ```lm2
-document\dom\libdom\dom_node_lookup_prefix(node := input_node; namespace := input_namespace; result := input_result)
+document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21519,9 +21521,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
 
 ```c
 static inline dom_exception dom_node_normalize ( struct dom_node * node )
@@ -21529,10 +21531,10 @@ static inline dom_exception dom_node_normalize ( struct dom_node * node )
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_normalize`](../document.lm2#L24545):**
 
 ```lm2
-document\dom\libdom\dom_node_normalize(node := input_node)
+document\dom\libdom\dom_node_normalize(input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21547,9 +21549,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `dom_node *` | Parameter of the source C declaration. |
+| `node` | `@c.dom_node` | — |
 
 ```c
 static inline dom_node * dom_node_ref ( dom_node * node )
@@ -21559,10 +21561,10 @@ The ref/unref methods define
 
 **Native result:** `dom_node *`.
 
-**Call shape:**
+**Call shape [`dom_node_ref`](../document.lm2#L33719):**
 
 ```lm2
-document\dom\libdom\dom_node_ref(node := input_node)
+document\dom\libdom\dom_node_ref(input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21575,11 +21577,11 @@ Source: [node.h:176](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `old_child` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `struct dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `old_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
 
 ```c
 static inline dom_exception dom_node_remove_child ( struct dom_node * node , struct dom_node * old_child , struct dom_node * * result )
@@ -21587,10 +21589,10 @@ static inline dom_exception dom_node_remove_child ( struct dom_node * node , str
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_remove_child`](../document.lm2#L25959):**
 
 ```lm2
-document\dom\libdom\dom_node_remove_child(node := input_node; old_child := input_old_child; result := input_result)
+document\dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21605,12 +21607,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `new_child` | `struct dom_node *` | Parameter of the source C declaration. |
-| `old_child` | `struct dom_node *` | Parameter of the source C declaration. |
-| `result` | `struct dom_node * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `new_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `old_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
 
 ```c
 static inline dom_exception dom_node_replace_child ( struct dom_node * node , struct dom_node * new_child , struct dom_node * old_child , struct dom_node * * result )
@@ -21618,10 +21620,10 @@ static inline dom_exception dom_node_replace_child ( struct dom_node * node , st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_replace_child`](../document.lm2#L25917):**
 
 ```lm2
-document\dom\libdom\dom_node_replace_child(node := input_node; new_child := input_new_child; old_child := input_old_child; result := input_result)
+document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21636,10 +21638,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `value` | `dom_string *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `value` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_set_node_value ( struct dom_node * node , dom_string * value )
@@ -21647,10 +21649,10 @@ static inline dom_exception dom_node_set_node_value ( struct dom_node * node , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_set_node_value`](../document.lm2#L26126):**
 
 ```lm2
-document\dom\libdom\dom_node_set_node_value(node := input_node; value := input_value)
+document\dom\libdom\dom_node_set_node_value(input_node input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21665,10 +21667,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `prefix` | `dom_string *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `prefix` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_set_prefix ( struct dom_node * node , dom_string * prefix )
@@ -21676,10 +21678,10 @@ static inline dom_exception dom_node_set_prefix ( struct dom_node * node , dom_s
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_set_prefix`](../document.lm2#L26115):**
 
 ```lm2
-document\dom\libdom\dom_node_set_prefix(node := input_node; prefix := input_prefix)
+document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21694,10 +21696,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `content` | `dom_string *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `content` | `@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_node_set_text_content ( struct dom_node * node , dom_string * content )
@@ -21705,10 +21707,10 @@ static inline dom_exception dom_node_set_text_content ( struct dom_node * node ,
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_set_text_content`](../document.lm2#L26104):**
 
 ```lm2
-document\dom\libdom\dom_node_set_text_content(node := input_node; content := input_content)
+document\dom\libdom\dom_node_set_text_content(input_node input_content)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21723,13 +21725,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `struct dom_node *` | Parameter of the source C declaration. |
-| `key` | `dom_string *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `handler` | `dom_user_data_handler` | Parameter of the source C declaration. |
-| `result` | `void * *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `key` | `@c.dom_string` | — |
+| `data` | `@` | — |
+| `handler` | `c.dom_user_data_handler` | — |
+| `result` | `@@` | — |
 
 ```c
 static inline dom_exception dom_node_set_user_data ( struct dom_node * node , dom_string * key , void * data , dom_user_data_handler handler , void * * result )
@@ -21737,10 +21739,10 @@ static inline dom_exception dom_node_set_user_data ( struct dom_node * node , do
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_set_user_data`](../document.lm2#L26080):**
 
 ```lm2
-document\dom\libdom\dom_node_set_user_data(node := input_node; key := input_key; data := input_data; handler := input_handler; result := input_result)
+document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21755,9 +21757,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `dom_node *` | Parameter of the source C declaration. |
+| `node` | `@c.dom_node` | — |
 
 ```c
 static inline dom_exception dom_node_try_destroy ( dom_node * node )
@@ -21765,10 +21767,10 @@ static inline dom_exception dom_node_try_destroy ( dom_node * node )
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_node_try_destroy`](../document.lm2#L33728):**
 
 ```lm2
-document\dom\libdom\dom_node_try_destroy(node := input_node)
+document\dom\libdom\dom_node_try_destroy(input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21783,9 +21785,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `dom_node *` | Parameter of the source C declaration. |
+| `node` | `@c.dom_node` | — |
 
 ```c
 static inline void dom_node_unref ( dom_node * node )
@@ -21793,10 +21795,10 @@ static inline void dom_node_unref ( dom_node * node )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_node_unref`](../document.lm2#L33736):**
 
 ```lm2
-document\dom\libdom\dom_node_unref(node := input_node)
+document\dom\libdom\dom_node_unref(input_node)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21811,10 +21813,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_nodelist *` | Parameter of the source C declaration. |
-| `length` | `uint32_t *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_8cab84ddff` | — |
+| `length` | `@c.uint32_t` | — |
 
 ```c
 dom_exception dom_nodelist_get_length ( struct dom_nodelist * list , uint32_t * length )
@@ -21822,10 +21824,10 @@ dom_exception dom_nodelist_get_length ( struct dom_nodelist * list , uint32_t * 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_nodelist_get_length`](../document.lm2#L26237):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_get_length(list := input_list; length := input_length)
+document\dom\libdom\dom_nodelist_get_length(input_list input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21840,9 +21842,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_nodelist *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_8cab84ddff` | — |
 
 ```c
 void dom_nodelist_ref ( struct dom_nodelist * list )
@@ -21850,10 +21852,10 @@ void dom_nodelist_ref ( struct dom_nodelist * list )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_nodelist_ref`](../document.lm2#L24554):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_ref(list := input_list)
+document\dom\libdom\dom_nodelist_ref(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21868,9 +21870,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_nodelist *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_8cab84ddff` | — |
 
 ```c
 void dom_nodelist_unref ( struct dom_nodelist * list )
@@ -21878,10 +21880,10 @@ void dom_nodelist_unref ( struct dom_nodelist * list )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_nodelist_unref`](../document.lm2#L24559):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_unref(list := input_list)
+document\dom\libdom\dom_nodelist_unref(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21896,11 +21898,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | Parameter of the source C declaration. |
-| `index` | `uint32_t` | The position of the charater |
-| `ch` | `uint32_t *` | The UCS4 character |
+| `str` | `@c.dom_string` | — |
+| `index` | `c.uint32_t` | The position of the charater |
+| `ch` | `@c.uint32_t` | The UCS4 character |
 
 ```c
 dom_exception dom_string_at ( dom_string * str , uint32_t index , uint32_t * ch )
@@ -21912,10 +21914,10 @@ Get the UCS4 character at position index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_string_at`](../document.lm2#L33394):**
 
 ```lm2
-document\dom\libdom\dom_string_at(str := input_str; index := input_index; ch := input_ch)
+document\dom\libdom\dom_string_at(input_str input_index input_ch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21928,9 +21930,9 @@ Source: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const dom_string *` | The dom_string object |
+| `str` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | The dom_string object |
 
 ```c
 size_t dom_string_byte_length ( const dom_string * str )
@@ -21940,10 +21942,10 @@ Get the byte length of this dom_string
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`dom_string_byte_length`](../document.lm2#L24492):**
 
 ```lm2
-document\dom\libdom\dom_string_byte_length(str := input_str)
+document\dom\libdom\dom_string_byte_length(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21956,10 +21958,10 @@ Source: [string.c:906](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const dom_string *` | The first string to compare |
-| `s2` | `const dom_string *` | The second string to compare |
+| `s1` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | The first string to compare |
+| `s2` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | The second string to compare |
 
 ```c
 bool dom_string_caseless_isequal ( const dom_string * s1 , const dom_string * s2 )
@@ -21969,10 +21971,10 @@ Case insensitively compare two DOM strings
 
 **Result:** true if strings match, false otherwise
 
-**Call shape:**
+**Call shape [`dom_string_caseless_isequal`](../document.lm2#L24463):**
 
 ```lm2
-document\dom\libdom\dom_string_caseless_isequal(s1 := input_s1; s2 := input_s2)
+document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -21985,10 +21987,10 @@ Source: [string.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const dom_string *` | The first string to compare |
-| `s2` | `lwc_string *` | The second string to compare |
+| `s1` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | The first string to compare |
+| `s2` | `@c.lwc_string` | The second string to compare |
 
 ```c
 bool dom_string_caseless_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
@@ -22002,10 +22004,10 @@ Case insensitively compare DOM string with lwc_string
 
 Returns false if either are NULL.
 
-**Call shape:**
+**Call shape [`dom_string_caseless_lwc_isequal`](../document.lm2#L24695):**
 
 ```lm2
-document\dom\libdom\dom_string_caseless_lwc_isequal(s1 := input_s1; s2 := input_s2)
+document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22018,11 +22020,11 @@ Source: [string.c:335](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `dom_string *` | The first string |
-| `s2` | `dom_string *` | The second string |
-| `result` | `dom_string * *` | Pointer to location to receive result |
+| `s1` | `@c.dom_string` | The first string |
+| `s2` | `@c.dom_string` | The second string |
+| `result` | `@@c.dom_string` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_string_concat ( dom_string * s1 , dom_string * s2 , dom_string * * result )
@@ -22035,10 +22037,10 @@ Concatenate two dom strings
 The returned string will be referenced. The client
 should dereference it once it has finished with it.
 
-**Call shape:**
+**Call shape [`dom_string_concat`](../document.lm2#L33452):**
 
 ```lm2
-document\dom\libdom\dom_string_concat(s1 := input_s1; s2 := input_s2; result := input_result)
+document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22051,11 +22053,11 @@ Source: [string.c:533](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const uint8_t *` | Pointer to string of characters |
+| `ptr` | `c.lmx_netsurf_extra_libdom_readonly_uint8_t_76c178ec57` | Pointer to string of characters |
 | `len` | `size_t` | Length, in bytes, of string of characters |
-| `str` | `dom_string * *` | Pointer to location to receive result |
+| `str` | `@@c.dom_string` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_string_create ( const uint8_t * ptr , size_t len , dom_string * * str )
@@ -22071,10 +22073,10 @@ to explicitly reference it.
 The string of characters passed in will be copied for use by the
 returned DOM string.
 
-**Call shape:**
+**Call shape [`dom_string_create`](../document.lm2#L24747):**
 
 ```lm2
-document\dom\libdom\dom_string_create(ptr := input_ptr; len := input_len; str := input_str)
+document\dom\libdom\dom_string_create(input_ptr input_len input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22087,11 +22089,11 @@ Source: [string.c:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `const uint8_t *` | Pointer to string of characters |
+| `ptr` | `c.lmx_netsurf_extra_libdom_readonly_uint8_t_76c178ec57` | Pointer to string of characters |
 | `len` | `size_t` | Length, in bytes, of string of characters |
-| `str` | `dom_string * *` | Pointer to location to receive result |
+| `str` | `@@c.dom_string` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_string_create_interned ( const uint8_t * ptr , size_t len , dom_string * * str )
@@ -22107,10 +22109,10 @@ to explicitly reference it.
 The string of characters passed in will be copied for use by the
 returned DOM string.
 
-**Call shape:**
+**Call shape [`dom_string_create_interned`](../document.lm2#L24758):**
 
 ```lm2
-document\dom\libdom\dom_string_create_interned(ptr := input_ptr; len := input_len; str := input_str)
+document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22123,9 +22125,9 @@ Source: [string.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const dom_string *` | The dom_string object |
+| `str` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | The dom_string object |
 
 ```c
 const char * dom_string_data ( const dom_string * str )
@@ -22135,10 +22137,10 @@ Get the raw character data of the dom_string.
 
 **Result:** The C string pointer
 
-**Call shape:**
+**Call shape [`dom_string_data`](../document.lm2#L24482):**
 
 ```lm2
-document\dom\libdom\dom_string_data(str := input_str)
+document\dom\libdom\dom_string_data(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22151,9 +22153,9 @@ Source: [string.c:887](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | Parameter of the source C declaration. |
+| `str` | `@c.dom_string` | — |
 
 ```c
 void dom_string_destroy ( dom_string * str )
@@ -22163,10 +22165,10 @@ Destroy a DOM string
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_string_destroy`](../document.lm2#L33774):**
 
 ```lm2
-document\dom\libdom\dom_string_destroy(str := input_str)
+document\dom\libdom\dom_string_destroy(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22179,9 +22181,9 @@ Source: [string.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | The string to calculate a hash of |
+| `str` | `@c.dom_string` | The string to calculate a hash of |
 
 ```c
 uint32_t dom_string_hash ( dom_string * str )
@@ -22191,10 +22193,10 @@ Calculate a hash value from a dom string
 
 **Result:** The hash value associated with the string
 
-**Call shape:**
+**Call shape [`dom_string_hash`](../document.lm2#L33758):**
 
 ```lm2
-document\dom\libdom\dom_string_hash(str := input_str)
+document\dom\libdom\dom_string_hash(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22207,10 +22209,10 @@ Source: [string.c:844](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | The string to search in |
-| `chr` | `uint32_t` | UCS4 value to look for |
+| `str` | `@c.dom_string` | The string to search in |
+| `chr` | `c.uint32_t` | UCS4 value to look for |
 
 ```c
 uint32_t dom_string_index ( dom_string * str , uint32_t chr )
@@ -22220,10 +22222,10 @@ Get the index of the first occurrence of a character in a dom string
 
 **Result:** Character index of found character, or -1 if none found
 
-**Call shape:**
+**Call shape [`dom_string_index`](../document.lm2#L33350):**
 
 ```lm2
-document\dom\libdom\dom_string_index(str := input_str; chr := input_chr)
+document\dom\libdom\dom_string_index(input_str input_chr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22236,12 +22238,12 @@ Source: [string.c:384](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `dom_string *` | Pointer to string to insert into |
-| `source` | `dom_string *` | Pointer to string to insert |
-| `offset` | `uint32_t` | Character offset of location to insert at |
-| `result` | `dom_string * *` | Pointer to location to receive result |
+| `target` | `@c.dom_string` | Pointer to string to insert into |
+| `source` | `@c.dom_string` | Pointer to string to insert |
+| `offset` | `c.uint32_t` | Character offset of location to insert at |
+| `result` | `@@c.dom_string` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_string_insert ( dom_string * target , dom_string * source , uint32_t offset , dom_string * * result )
@@ -22256,10 +22258,10 @@ DOM_INDEX_SIZE_ERR  if ::offset > len(::target).
 The returned string will have its reference count increased. The client
 should dereference it once it has finished with it.
 
-**Call shape:**
+**Call shape [`dom_string_insert`](../document.lm2#L33435):**
 
 ```lm2
-document\dom\libdom\dom_string_insert(target := input_target; source := input_source; offset := input_offset; result := input_result)
+document\dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22272,10 +22274,10 @@ Source: [string.c:647](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | The dom_string to be interned |
-| `lwcstr` | `struct lwc_string_s * *` | The result lwc_string |
+| `str` | `@c.dom_string` | The dom_string to be interned |
+| `lwcstr` | `c.lmx_netsurf_extra_libdom_struct_lwc_string_s_7977cbe5a6` | The result lwc_string |
 
 ```c
 dom_exception dom_string_intern ( dom_string * str , struct lwc_string_s * * lwcstr )
@@ -22287,10 +22289,10 @@ Make the dom_string be interned
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-**Call shape:**
+**Call shape [`dom_string_intern`](../document.lm2#L33336):**
 
 ```lm2
-document\dom\libdom\dom_string_intern(str := input_str; lwcstr := input_lwcstr)
+document\dom\libdom\dom_string_intern(input_str input_lwcstr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22303,10 +22305,10 @@ Source: [string.c:166](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const dom_string *` | The first string to compare |
-| `s2` | `const dom_string *` | The second string to compare |
+| `s1` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | The first string to compare |
+| `s2` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | The second string to compare |
 
 ```c
 bool dom_string_isequal ( const dom_string * s1 , const dom_string * s2 )
@@ -22316,10 +22318,10 @@ Case sensitively compare two DOM strings
 
 **Result:** true if strings match, false otherwise
 
-**Call shape:**
+**Call shape [`dom_string_isequal`](../document.lm2#L24471):**
 
 ```lm2
-document\dom\libdom\dom_string_isequal(s1 := input_s1; s2 := input_s2)
+document\dom\libdom\dom_string_isequal(input_s1 input_s2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22332,9 +22334,9 @@ Source: [string.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | The string to measure the length of |
+| `str` | `@c.dom_string` | The string to measure the length of |
 
 ```c
 uint32_t dom_string_length ( dom_string * str )
@@ -22344,10 +22346,10 @@ Get the length, in characters, of a dom string
 
 **Result:** The length of the string, in characters
 
-**Call shape:**
+**Call shape [`dom_string_length`](../document.lm2#L33765):**
 
 ```lm2
-document\dom\libdom\dom_string_length(str := input_str)
+document\dom\libdom\dom_string_length(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22360,10 +22362,10 @@ Source: [string.c:463](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const dom_string *` | The first string to compare |
-| `s2` | `lwc_string *` | The second string to compare |
+| `s1` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | The first string to compare |
+| `s2` | `@c.lwc_string` | The second string to compare |
 
 ```c
 bool dom_string_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
@@ -22377,10 +22379,10 @@ Case sensitively compare DOM string with lwc_string
 
 Returns false if either are NULL.
 
-**Call shape:**
+**Call shape [`dom_string_lwc_isequal`](../document.lm2#L24703):**
 
 ```lm2
-document\dom\libdom\dom_string_lwc_isequal(s1 := input_s1; s2 := input_s2)
+document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22393,9 +22395,9 @@ Source: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | Parameter of the source C declaration. |
+| `str` | `@c.dom_string` | — |
 
 ```c
 static inline dom_string * dom_string_ref ( dom_string * str )
@@ -22405,10 +22407,10 @@ Claim a reference on a DOM string
 
 **Native result:** `dom_string *`.
 
-**Call shape:**
+**Call shape [`dom_string_ref`](../document.lm2#L33747):**
 
 ```lm2
-document\dom\libdom\dom_string_ref(str := input_str)
+document\dom\libdom\dom_string_ref(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22421,13 +22423,13 @@ Source: [string.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `dom_string *` | Pointer to string of which to replace a section |
-| `source` | `dom_string *` | Pointer to replacement string |
-| `i1` | `uint32_t` | Character index of start of region to replace |
-| `i2` | `uint32_t` | Character index of end of region to replace |
-| `result` | `dom_string * *` | Pointer to location to receive result |
+| `target` | `@c.dom_string` | Pointer to string of which to replace a section |
+| `source` | `@c.dom_string` | Pointer to replacement string |
+| `i1` | `c.uint32_t` | Character index of start of region to replace |
+| `i2` | `c.uint32_t` | Character index of end of region to replace |
+| `result` | `@@c.dom_string` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_string_replace ( dom_string * target , dom_string * source , uint32_t i1 , uint32_t i2 , dom_string * * result )
@@ -22440,10 +22442,10 @@ Replace a section of a dom string
 The returned string will have its reference count increased. The client
 should dereference it once it has finished with it.
 
-**Call shape:**
+**Call shape [`dom_string_replace`](../document.lm2#L33415):**
 
 ```lm2
-document\dom\libdom\dom_string_replace(target := input_target; source := input_source; i1 := input_i1; i2 := input_i2; result := input_result)
+document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22456,10 +22458,10 @@ Source: [string.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | The string to search in |
-| `chr` | `uint32_t` | UCS4 value to look for |
+| `str` | `@c.dom_string` | The string to search in |
+| `chr` | `c.uint32_t` | UCS4 value to look for |
 
 ```c
 uint32_t dom_string_rindex ( dom_string * str , uint32_t chr )
@@ -22469,10 +22471,10 @@ Get the index of the last occurrence of a character in a dom string
 
 **Result:** Character index of found character, or -1 if none found
 
-**Call shape:**
+**Call shape [`dom_string_rindex`](../document.lm2#L33358):**
 
 ```lm2
-document\dom\libdom\dom_string_rindex(str := input_str; chr := input_chr)
+document\dom\libdom\dom_string_rindex(input_str input_chr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22485,12 +22487,12 @@ Source: [string.c:421](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | The string to extract from |
-| `i1` | `uint32_t` | The character index of the start of the substring |
-| `i2` | `uint32_t` | The character index of the end of the substring |
-| `result` | `dom_string * *` | Pointer to location to receive result |
+| `str` | `@c.dom_string` | The string to extract from |
+| `i1` | `c.uint32_t` | The character index of the start of the substring |
+| `i2` | `c.uint32_t` | The character index of the end of the substring |
+| `result` | `@@c.dom_string` | Pointer to location to receive result |
 
 ```c
 dom_exception dom_string_substr ( dom_string * str , uint32_t i1 , uint32_t i2 , dom_string * * result )
@@ -22503,10 +22505,10 @@ Extract a substring from a dom string
 The returned string will have its reference count increased. The client
 should dereference it once it has finished with it.
 
-**Call shape:**
+**Call shape [`dom_string_substr`](../document.lm2#L33377):**
 
 ```lm2
-document\dom\libdom\dom_string_substr(str := input_str; i1 := input_i1; i2 := input_i2; result := input_result)
+document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22519,11 +22521,11 @@ Source: [string.c:588](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `dom_string *` | Parameter of the source C declaration. |
-| `ascii_only` | `bool` | Whether to only convert [a-z] to [A-Z] |
-| `lower` | `dom_string * *` | Result pointer for lowercase string.  Caller owns ref |
+| `source` | `@c.dom_string` | — |
+| `ascii_only` | `c.bool` | Whether to only convert [a-z] to [A-Z] |
+| `lower` | `@@c.dom_string` | Result pointer for lowercase string.  Caller owns ref |
 
 ```c
 dom_exception dom_string_tolower ( dom_string * source , bool ascii_only , dom_string * * lower )
@@ -22537,10 +22539,10 @@ Convert the given string to lowercase
 
 note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
 
-**Call shape:**
+**Call shape [`dom_string_tolower`](../document.lm2#L33307):**
 
 ```lm2
-document\dom\libdom\dom_string_tolower(source := input_source; ascii_only := input_ascii_only; lower := input_lower)
+document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22553,11 +22555,11 @@ Source: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `dom_string *` | Parameter of the source C declaration. |
-| `ascii_only` | `bool` | Whether to only convert [a-z] to [A-Z] |
-| `upper` | `dom_string * *` | Result pointer for uppercase string.  Caller owns ref |
+| `source` | `@c.dom_string` | — |
+| `ascii_only` | `c.bool` | Whether to only convert [a-z] to [A-Z] |
+| `upper` | `@@c.dom_string` | Result pointer for uppercase string.  Caller owns ref |
 
 ```c
 dom_exception dom_string_toupper ( dom_string * source , bool ascii_only , dom_string * * upper )
@@ -22571,10 +22573,10 @@ Convert the given string to uppercase
 
 note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
 
-**Call shape:**
+**Call shape [`dom_string_toupper`](../document.lm2#L33322):**
 
 ```lm2
-document\dom\libdom\dom_string_toupper(source := input_source; ascii_only := input_ascii_only; upper := input_upper)
+document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22587,9 +22589,9 @@ Source: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `dom_string *` | Parameter of the source C declaration. |
+| `str` | `@c.dom_string` | — |
 
 ```c
 static inline void dom_string_unref ( dom_string * str )
@@ -22599,10 +22601,10 @@ Release a reference on a DOM string
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_string_unref`](../document.lm2#L33780):**
 
 ```lm2
-document\dom\libdom\dom_string_unref(str := input_str)
+document\dom\libdom\dom_string_unref(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22615,10 +22617,10 @@ Source: [string.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `struct dom_text *` | Parameter of the source C declaration. |
-| `result` | `bool *` | Parameter of the source C declaration. |
+| `text` | `c.lmx_netsurf_extra_libdom_struct_dom_text_737116638d` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 static inline dom_exception dom_text_get_is_element_content_whitespace ( struct dom_text * text , bool * result )
@@ -22626,10 +22628,10 @@ static inline dom_exception dom_text_get_is_element_content_whitespace ( struct 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_text_get_is_element_content_whitespace`](../document.lm2#L26263):**
 
 ```lm2
-document\dom\libdom\dom_text_get_is_element_content_whitespace(text := input_text; result := input_result)
+document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22644,10 +22646,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `struct dom_text *` | Parameter of the source C declaration. |
-| `result` | `dom_string * *` | Parameter of the source C declaration. |
+| `text` | `c.lmx_netsurf_extra_libdom_struct_dom_text_737116638d` | — |
+| `result` | `@@c.dom_string` | — |
 
 ```c
 static inline dom_exception dom_text_get_whole_text ( struct dom_text * text , dom_string * * result )
@@ -22655,10 +22657,10 @@ static inline dom_exception dom_text_get_whole_text ( struct dom_text * text , d
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_text_get_whole_text`](../document.lm2#L26289):**
 
 ```lm2
-document\dom\libdom\dom_text_get_whole_text(text := input_text; result := input_result)
+document\dom\libdom\dom_text_get_whole_text(input_text input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22673,11 +22675,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `struct dom_text *` | Parameter of the source C declaration. |
-| `content` | `dom_string *` | Parameter of the source C declaration. |
-| `result` | `struct dom_text * *` | Parameter of the source C declaration. |
+| `text` | `c.lmx_netsurf_extra_libdom_struct_dom_text_737116638d` | — |
+| `content` | `@c.dom_string` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_text_d8af993101` | — |
 
 ```c
 static inline dom_exception dom_text_replace_whole_text ( struct dom_text * text , dom_string * content , struct dom_text * * result )
@@ -22685,10 +22687,10 @@ static inline dom_exception dom_text_replace_whole_text ( struct dom_text * text
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_text_replace_whole_text`](../document.lm2#L26277):**
 
 ```lm2
-document\dom\libdom\dom_text_replace_whole_text(text := input_text; content := input_content; result := input_result)
+document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22703,11 +22705,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `struct dom_text *` | Parameter of the source C declaration. |
-| `offset` | `uint32_t` | Parameter of the source C declaration. |
-| `result` | `struct dom_text * *` | Parameter of the source C declaration. |
+| `text` | `c.lmx_netsurf_extra_libdom_struct_dom_text_737116638d` | — |
+| `offset` | `c.uint32_t` | — |
+| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_text_d8af993101` | — |
 
 ```c
 static inline dom_exception dom_text_split_text ( struct dom_text * text , uint32_t offset , struct dom_text * * result )
@@ -22715,10 +22717,10 @@ static inline dom_exception dom_text_split_text ( struct dom_text * text , uint3
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_text_split_text`](../document.lm2#L26251):**
 
 ```lm2
-document\dom\libdom\dom_text_split_text(text := input_text; offset := input_offset; result := input_result)
+document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22733,10 +22735,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_tokenlist *` | Parameter of the source C declaration. |
-| `value` | `struct dom_string *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
+| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
 
 ```c
 dom_exception dom_tokenlist_add ( struct dom_tokenlist * list , struct dom_string * value )
@@ -22744,10 +22746,10 @@ dom_exception dom_tokenlist_add ( struct dom_tokenlist * list , struct dom_strin
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_add`](../document.lm2#L26327):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_add(list := input_list; value := input_value)
+document\dom\libdom\dom_tokenlist_add(input_list input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22762,11 +22764,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_tokenlist *` | Parameter of the source C declaration. |
-| `value` | `struct dom_string *` | Parameter of the source C declaration. |
-| `contains` | `bool *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
+| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
+| `contains` | `@c.bool` | — |
 
 ```c
 dom_exception dom_tokenlist_contains ( struct dom_tokenlist * list , struct dom_string * value , bool * contains )
@@ -22774,10 +22776,10 @@ dom_exception dom_tokenlist_contains ( struct dom_tokenlist * list , struct dom_
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_contains`](../document.lm2#L26315):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_contains(list := input_list; value := input_value; contains := input_contains)
+document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22792,11 +22794,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `struct dom_element *` | Parameter of the source C declaration. |
-| `attr` | `struct dom_string *` | Parameter of the source C declaration. |
-| `list` | `dom_tokenlist * *` | Parameter of the source C declaration. |
+| `ele` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
+| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
+| `list` | `@@c.dom_tokenlist` | — |
 
 ```c
 dom_exception dom_tokenlist_create ( struct dom_element * ele , struct dom_string * attr , dom_tokenlist * * list )
@@ -22804,10 +22806,10 @@ dom_exception dom_tokenlist_create ( struct dom_element * ele , struct dom_strin
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_create`](../document.lm2#L25371):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_create(ele := input_ele; attr := input_attr; list := input_list)
+document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22822,10 +22824,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_tokenlist *` | Parameter of the source C declaration. |
-| `length` | `uint32_t *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
+| `length` | `@c.uint32_t` | — |
 
 ```c
 dom_exception dom_tokenlist_get_length ( struct dom_tokenlist * list , uint32_t * length )
@@ -22833,10 +22835,10 @@ dom_exception dom_tokenlist_get_length ( struct dom_tokenlist * list , uint32_t 
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_get_length`](../document.lm2#L26351):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_get_length(list := input_list; length := input_length)
+document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22851,10 +22853,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_tokenlist *` | Parameter of the source C declaration. |
-| `value` | `struct dom_string * *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
+| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_da10e8ba39` | — |
 
 ```c
 dom_exception dom_tokenlist_get_value ( struct dom_tokenlist * list , struct dom_string * * value )
@@ -22862,10 +22864,10 @@ dom_exception dom_tokenlist_get_value ( struct dom_tokenlist * list , struct dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_get_value`](../document.lm2#L26301):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_get_value(list := input_list; value := input_value)
+document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22880,9 +22882,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_tokenlist *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
 
 ```c
 void dom_tokenlist_ref ( struct dom_tokenlist * list )
@@ -22890,10 +22892,10 @@ void dom_tokenlist_ref ( struct dom_tokenlist * list )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_ref`](../document.lm2#L24568):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_ref(list := input_list)
+document\dom\libdom\dom_tokenlist_ref(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22908,10 +22910,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_tokenlist *` | Parameter of the source C declaration. |
-| `value` | `struct dom_string *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
+| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
 
 ```c
 dom_exception dom_tokenlist_remove ( struct dom_tokenlist * list , struct dom_string * value )
@@ -22919,10 +22921,10 @@ dom_exception dom_tokenlist_remove ( struct dom_tokenlist * list , struct dom_st
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_remove`](../document.lm2#L26333):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_remove(list := input_list; value := input_value)
+document\dom\libdom\dom_tokenlist_remove(input_list input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22937,10 +22939,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_tokenlist *` | Parameter of the source C declaration. |
-| `value` | `struct dom_string *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
+| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
 
 ```c
 dom_exception dom_tokenlist_set_value ( struct dom_tokenlist * list , struct dom_string * value )
@@ -22948,10 +22950,10 @@ dom_exception dom_tokenlist_set_value ( struct dom_tokenlist * list , struct dom
 
 **Native result:** `dom_exception`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_set_value`](../document.lm2#L26339):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_set_value(list := input_list; value := input_value)
+document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22966,9 +22968,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `struct dom_tokenlist *` | Parameter of the source C declaration. |
+| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
 
 ```c
 void dom_tokenlist_unref ( struct dom_tokenlist * list )
@@ -22976,10 +22978,10 @@ void dom_tokenlist_unref ( struct dom_tokenlist * list )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_tokenlist_unref`](../document.lm2#L24573):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_unref(list := input_list)
+document\dom\libdom\dom_tokenlist_unref(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -22994,9 +22996,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_xml_parser *` | The XML parser instance to notify |
+| `parser` | `@c.dom_xml_parser` | The XML parser instance to notify |
 
 ```c
 dom_xml_error dom_xml_parser_completed ( dom_xml_parser * parser )
@@ -23008,10 +23010,10 @@ Notify parser that datastream is empty
 
 This will force any remaining data through the parser
 
-**Call shape:**
+**Call shape [`dom_xml_parser_completed`](../document.lm2#L33793):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_completed(parser := input_parser)
+document\dom\libdom\dom_xml_parser_completed(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -23024,13 +23026,13 @@ Source: [expat_xmlparser.c:598](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `const char *` | Source charset, or NULL |
-| `int_enc` | `const char *` | Desired charset of document buffer (UTF-8 or UTF-16) |
-| `msg` | `dom_msg` | Informational message function |
-| `mctx` | `void *` | Pointer to client-specific private data |
-| `document` | `dom_document * *` | DOM Document |
+| `enc` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Source charset, or NULL |
+| `int_enc` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Desired charset of document buffer (UTF-8 or UTF-16) |
+| `msg` | `c.dom_msg` | Informational message function |
+| `mctx` | `@` | Pointer to client-specific private data |
+| `document` | `@@c.dom_document` | DOM Document |
 
 ```c
 dom_xml_parser * dom_xml_parser_create ( const char * enc , const char * int_enc , dom_msg msg , void * mctx , dom_document * * document )
@@ -23042,10 +23044,10 @@ Create an XML parser instance
 
 int_enc is ignored due to it being made of bees.
 
-**Call shape:**
+**Call shape [`dom_xml_parser_create`](../document.lm2#L24648):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_create(enc := input_enc; int_enc := input_int_enc; msg := input_msg; mctx := input_mctx; document := input_document)
+document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -23058,9 +23060,9 @@ Source: [expat_xmlparser.c:466](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_xml_parser *` | The parser instance to destroy |
+| `parser` | `@c.dom_xml_parser` | The parser instance to destroy |
 
 ```c
 void dom_xml_parser_destroy ( dom_xml_parser * parser )
@@ -23070,10 +23072,10 @@ Destroy an XML parser instance
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dom_xml_parser_destroy`](../document.lm2#L33802):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_destroy(parser := input_parser)
+document\dom\libdom\dom_xml_parser_destroy(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -23086,10 +23088,10 @@ Source: [expat_xmlparser.c:560](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `dom_xml_parser *` | The XML parser instance to use for parsing |
-| `data` | `uint8_t *` | Pointer to data chunk |
+| `parser` | `@c.dom_xml_parser` | The XML parser instance to use for parsing |
+| `data` | `@c.uint8_t` | Pointer to data chunk |
 | `len` | `size_t` | Byte length of data chunk |
 
 ```c
@@ -23100,10 +23102,10 @@ Parse a chunk of data
 
 **Result:** DOM_XML_OK on success, DOM_XML_EXTERNAL_ERR | expat error on failure
 
-**Call shape:**
+**Call shape [`dom_xml_parser_parse_chunk`](../document.lm2#L33468):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -23116,12 +23118,12 @@ Source: [expat_xmlparser.c:575](https://github.com/netsurf-browser/libdom/blob/e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mask` | `enum dom_walk_enable` | [in] Mask of stages to enable callback for. |
-| `cb` | `dom_walk_cb` | [in] The client callback function. |
-| `root` | `dom_node *` | [in] Node to start walk from. |
-| `pw` | `void *` | [in] The client's private data. |
+| `mask` | `c.lmx_netsurf_extra_libdom_enum_dom_walk_enable_a1b8896733` | [in] Mask of stages to enable callback for. |
+| `cb` | `c.dom_walk_cb` | [in] The client callback function. |
+| `root` | `@c.dom_node` | [in] Node to start walk from. |
+| `pw` | `@` | [in] The client's private data. |
 
 ```c
 dom_exception libdom_treewalk ( enum dom_walk_enable mask , dom_walk_cb cb , dom_node * root , void * pw )
@@ -23133,10 +23135,10 @@ exported interface documented in include/dom/walk.h
 
 **Result:** false for early termination of walk, true otherwise.
 
-**Call shape:**
+**Call shape [`libdom_treewalk`](../document.lm2#L24607):**
 
 ```lm2
-document\dom\libdom\libdom_treewalk(mask := input_mask; cb := input_cb; root := input_root; pw := input_pw)
+document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

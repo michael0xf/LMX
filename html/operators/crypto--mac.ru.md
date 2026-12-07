@@ -34,21 +34,21 @@ MAC — проверяемый код подлинности сообщения,
 
 - [`crypto\crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L3666)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L3666):**
 
   ```lm2
-  crypto\libsodium\crypto_auth(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L29)
+  Источник: [crypto_auth.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L29) · [crypto_auth.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/crypto_auth.c#L24)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c0ba52ce84984f2c).
 
 - [`crypto\crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6391)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6391):**
 
   ```lm2
   crypto\libsodium\crypto_auth_bytes()
@@ -62,7 +62,7 @@ MAC — проверяемый код подлинности сообщения,
 
 - [`crypto\crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6441)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6441):**
 
   ```lm2
   crypto\libsodium\crypto_auth_keybytes()
@@ -76,21 +76,21 @@ MAC — проверяемый код подлинности сообщения,
 
 - [`crypto\crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1938)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1938):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_keygen(k := input_k)
+  crypto\libsodium\crypto_auth_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L39)
+  Источник: [crypto_auth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L39) · [crypto_auth.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/crypto_auth.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e85cab647dfbc680).
 
 - [`crypto\crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6060)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6060):**
 
   ```lm2
   crypto\libsodium\crypto_auth_primitive()
@@ -104,15 +104,15 @@ MAC — проверяемый код подлинности сообщения,
 
 - [`crypto\crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2475)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2475):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_verify(h := input_h; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L34)
+  Источник: [crypto_auth.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L34) · [crypto_auth.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/crypto_auth.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7f6a07b9818f271c).
 
@@ -122,10 +122,10 @@ MAC — проверяемый код подлинности сообщения,
 
   **Результат:** `0` об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L12103):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_cmac_prf_128(key := input_key; key_len := input_key_len; input := input_input; in_len := input_in_len; output := input_output)
+  crypto\mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +143,10 @@ MAC — проверяемый код подлинности сообщения,
   #MBEDTLS_ERR_CIPHER_AUTH_FAILED, если данные не являются подлинными.
   error code, зависящий от шифрования, в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15159):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_auth_decrypt_ext(ctx := input_ctx; iv := input_iv; iv_len := input_iv_len; ad := input_ad; ad_len := input_ad_len; input := input_input; ilen := input_ilen; output := input_output; output_len := input_output_len; olen := input_olen; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@ MAC — проверяемый код подлинности сообщения,
   #MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA при сбое проверки parameter.
   error code, зависящий от шифрования, в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15187):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_auth_encrypt_ext(ctx := input_ctx; iv := input_iv; iv_len := input_iv_len; ad := input_ad; ad_len := input_ad_len; input := input_input; ilen := input_ilen; output := input_output; output_len := input_output_len; olen := input_olen; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -182,10 +182,10 @@ MAC — проверяемый код подлинности сообщения,
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если проверка parameter не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L10649):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac(cipher_info := input_cipher_info; key := input_key; keylen := input_keylen; input := input_input; ilen := input_ilen; output := input_output)
+  crypto\mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,10 +201,10 @@ MAC — проверяемый код подлинности сообщения,
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если проверка parameter не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L15355):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac_finish(ctx := input_ctx; output := input_output)
+  crypto\mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +220,10 @@ MAC — проверяемый код подлинности сообщения,
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если проверка parameter не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21029):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac_reset(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,10 +239,10 @@ MAC — проверяемый код подлинности сообщения,
   **Результат:** `0` об успехе.
   error code, зависящий от шифрования, в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L15276):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac_starts(ctx := input_ctx; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,10 +258,10 @@ MAC — проверяемый код подлинности сообщения,
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если проверка parameter не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L15240):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,10 +277,10 @@ MAC — проверяемый код подлинности сообщения,
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10154):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cmac_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_cmac_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,6 +320,14 @@ MAC — проверяемый код подлинности сообщения,
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21812):**
+
+  ```lm2
+  crypto\mbedtls\psa_mac_abort(input_operation)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [crypto.h:1561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1561) · [crypto.h:1586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f82cf22b2ca924a1).
@@ -342,10 +350,10 @@ MAC — проверяемый код подлинности сообщения,
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13281):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_compute(key := input_key; alg := input_alg; input := input_input; input_length := input_input_length; mac := input_mac; mac_size := input_mac_size; mac_length := input_mac_length)
+  crypto\mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,7 +366,7 @@ MAC — проверяемый код подлинности сообщения,
 
   Возвращает начальное значение для object операции MAC.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20728):**
 
   ```lm2
   crypto\mbedtls\psa_mac_operation_init()
@@ -403,6 +411,14 @@ MAC — проверяемый код подлинности сообщения,
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L20029):**
+
+  ```lm2
+  crypto\mbedtls\psa_mac_update(input_operation input_input input_input_length)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [crypto.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1439) · [crypto.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1593997f40b2bd65).
@@ -425,10 +441,10 @@ MAC — проверяемый код подлинности сообщения,
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L13435):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_verify(key := input_key; alg := input_alg; input := input_input; input_length := input_input_length; mac := input_mac; mac_length := input_mac_length)
+  crypto\mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -451,10 +467,10 @@ MAC — проверяемый код подлинности сообщения,
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция проверки Mac), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20050):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_verify_finish(operation := input_operation; mac := input_mac; mac_length := input_mac_length)
+  crypto\mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +496,10 @@ MAC — проверяемый код подлинности сообщения,
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20093):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_verify_setup(operation := input_operation; key := input_key; alg := input_alg)
+  crypto\mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -507,21 +523,21 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L3674)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L3674):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha256.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L24)
+  Источник: [crypto_auth_hmacsha256.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L24) · [auth_hmacsha256.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_15608a5ff450979b).
 
 - [`crypto\crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6396)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6396):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_bytes()
@@ -535,35 +551,35 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5152)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5152):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L58)
+  Источник: [crypto_auth_hmacsha256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L58) · [auth_hmacsha256.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8eefc3d4e6e8e138).
 
 - [`crypto\crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L5126)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L5126):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_init(state := input_state; key := input_key; keylen := input_keylen)
+  crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha256.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L47)
+  Источник: [crypto_auth_hmacsha256.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L47) · [auth_hmacsha256.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5c57e05a076ff78e).
 
 - [`crypto\crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6401)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6401):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_keybytes()
@@ -577,21 +593,21 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1947)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1947):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_keygen(k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha256.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L63)
+  Источник: [crypto_auth_hmacsha256.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L63) · [auth_hmacsha256.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_af1b42114e9ab769).
 
 - [`crypto\crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6406)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6406):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha256_statebytes()
@@ -605,63 +621,63 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5140)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5140):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L52)
+  Источник: [crypto_auth_hmacsha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L52) · [auth_hmacsha256.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_af8d29ede30e8ba5).
 
 - [`crypto\crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2451)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2451):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_verify(h := input_h; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha256.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L30)
+  Источник: [crypto_auth_hmacsha256.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L30) · [auth_hmacsha256.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d46596dc5f5c23c9).
 
 - [`crypto\crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L3682)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L3682):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L24)
+  Источник: [crypto_auth_hmacsha512.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L24) · [auth_hmacsha512.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_194eab06bed6c0fb).
 
 - [`crypto\crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L3690)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L3690):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512256.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L24)
+  Источник: [crypto_auth_hmacsha512256.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L24) · [auth_hmacsha512256.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L69)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_154adb4b3bae77f3).
 
 - [`crypto\crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6411)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6411):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_bytes()
@@ -675,35 +691,35 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5192)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5192):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512256.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L54)
+  Источник: [crypto_auth_hmacsha512256.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L54) · [auth_hmacsha512256.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L56)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d4274a469239859c).
 
 - [`crypto\crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L5166)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L5166):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_init(state := input_state; key := input_key; keylen := input_keylen)
+  crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512256.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L44)
+  Источник: [crypto_auth_hmacsha512256.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L44) · [auth_hmacsha512256.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8eaaff07c0867f23).
 
 - [`crypto\crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6416)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6416):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
@@ -717,21 +733,21 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1956)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1956):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_keygen(k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L58)
+  Источник: [crypto_auth_hmacsha512256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L58) · [auth_hmacsha512256.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0b8db7c5fdf895ec).
 
 - [`crypto\crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6421)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6421):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
@@ -745,35 +761,35 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5180)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5180):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512256.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L49)
+  Источник: [crypto_auth_hmacsha512256.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L49) · [auth_hmacsha512256.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L47)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6d401919d355cdf1).
 
 - [`crypto\crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_verify(h := input_h; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512256.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L30)
+  Источник: [crypto_auth_hmacsha512256.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L30) · [auth_hmacsha512256.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L83)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ec45865cab411620).
 
 - [`crypto\crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6426)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6426):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_bytes()
@@ -787,35 +803,35 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5232)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5232):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L57)
+  Источник: [crypto_auth_hmacsha512.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L57) · [auth_hmacsha512.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a896eb390c4b60af).
 
 - [`crypto\crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L5206)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L5206):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_init(state := input_state; key := input_key; keylen := input_keylen)
+  crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L47)
+  Источник: [crypto_auth_hmacsha512.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L47) · [auth_hmacsha512.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f4e15ae7dbe53b0c).
 
 - [`crypto\crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6431)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6431):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_keybytes()
@@ -829,21 +845,21 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1965)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1965):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_keygen(k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L61)
+  Источник: [crypto_auth_hmacsha512.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L61) · [auth_hmacsha512.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0cf75ed2c27946a2).
 
 - [`crypto\crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6436)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6436):**
 
   ```lm2
   crypto\libsodium\crypto_auth_hmacsha512_statebytes()
@@ -857,29 +873,29 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5220)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5220):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L52)
+  Источник: [crypto_auth_hmacsha512.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L52) · [auth_hmacsha512.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ccfb3e0fc234ed0f).
 
 - [`crypto\crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2467)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2467):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_verify(h := input_h; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_auth_hmacsha512.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L30)
+  Источник: [crypto_auth_hmacsha512.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L30) · [auth_hmacsha512.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5854a33ab64cf428).
 
@@ -887,10 +903,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Эта function сбрасывает context HMAC_DRBG в состояние сразу после первоначального вызова mbedtls_hmac_drbg_init().
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21318):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_hmac_drbg_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -903,10 +919,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   HMAC_DRBG Инициализация context.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21324):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_hmac_drbg_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -923,10 +939,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED, если вызов источника энтропии не удался.
   #MBEDTLS_ERR_HMAC_DRBG_REQUEST_TOO_BIG, если
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13861):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_random(p_rng := input_p_rng; output := input_output; out_len := input_out_len)
+  crypto\mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -944,10 +960,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_HMAC_DRBG_REQUEST_TOO_BIG, если
   #MBEDTLS_ERR_HMAC_DRBG_INPUT_TOO_BIG, если
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13932):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_random_with_add(p_rng := input_p_rng; output := input_output; output_len := input_output_len; additional := input_additional; add_len := input_add_len)
+  crypto\mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,10 +979,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED, если вызов function энтропии завершился неудачно.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L17077):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_reseed(ctx := input_ctx; additional := input_additional; len := input_len)
+  crypto\mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -984,10 +1000,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_MD_ALLOC_FAILED, если не хватило memory для выделения контекстных данных.
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED, если вызов `f_entropy` не удался.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L17022):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_seed(ctx := input_ctx; md_info := input_md_info; f_entropy := input_f_entropy; p_entropy := input_p_entropy; custom := input_custom; len := input_len)
+  crypto\mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1004,10 +1020,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если `md_info` недействителен.
   #MBEDTLS_ERR_MD_ALLOC_FAILED, если не хватило memory для выделения контекстных данных.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L17041):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_seed_buf(ctx := input_ctx; md_info := input_md_info; data := input_data; data_len := input_data_len)
+  crypto\mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data input_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,10 +1039,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Результат:** `0` в случае успеха.
   `1`, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10196):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1039,10 +1055,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Эта function устанавливает количество энтропии, захватываемой каждым начальным или повторным начальным числом.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L17112):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_set_entropy_len(ctx := input_ctx; len := input_len)
+  crypto\mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1055,10 +1071,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Эта function включает или выключает сопротивление прогнозированию. Значение по умолчанию выключено.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L17100):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(ctx := input_ctx; resistance := input_resistance)
+  crypto\mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1071,10 +1087,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Установите интервал повторного заполнения.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L17089):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_set_reseed_interval(ctx := input_ctx; interval := input_interval)
+  crypto\mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1089,10 +1105,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Результат:** `0` в случае успеха или ошибки базового вычисления хэша.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L17058):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_update(ctx := input_ctx; additional := input_additional; add_len := input_add_len)
+  crypto\mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1110,10 +1126,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED при ошибке повторного заполнения.
   #MBEDTLS_ERR_HMAC_DRBG_INPUT_TOO_BIG, если существующий исходный файл слишком велик.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16985):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_update_seed_file(ctx := input_ctx; path := input_path)
+  crypto\mbedtls\mbedtls_hmac_drbg_update_seed_file(input_ctx input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1146,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   #MBEDTLS_ERR_HMAC_DRBG_FILE_IO_ERROR при ошибке файла.
   #MBEDTLS_ERR_HMAC_DRBG_ENTROPY_SOURCE_FAILED при ошибке повторного заполнения.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16994):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_write_seed_file(ctx := input_ctx; path := input_path)
+  crypto\mbedtls\mbedtls_hmac_drbg_write_seed_file(input_ctx input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,10 +1165,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L11060):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_hmac(md_info := input_md_info; key := input_key; keylen := input_keylen; input := input_input; ilen := input_ilen; output := input_output)
+  crypto\mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1188,6 +1204,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17373):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [md.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L456) · [md.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9ee75deb1aa92996).
@@ -1218,6 +1242,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+
+  **Форма вызова [`mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21395):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_hmac_reset(input_ctx)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [md.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L477) · [md.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L493)
 
@@ -1250,6 +1282,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17325):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [md.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L411) · [md.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f11d89508e881d6d).
@@ -1281,6 +1321,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L17301):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [md.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L433) · [md.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L453)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_38720656d901e7d3).
@@ -1291,10 +1339,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L10565):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_md_hmac(oid := input_oid; md_hmac := input_md_hmac)
+  crypto\mbedtls\mbedtls_oid_get_md_hmac(input_oid input_md_hmac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,21 +1364,21 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L3698)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L3698):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L34)
+  Источник: [crypto_onetimeauth.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L34) · [crypto_onetimeauth.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L24)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3e0a08d902c238b9).
 
 - [`crypto\crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_bytes()
@@ -1344,35 +1392,35 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L5613)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L5613):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L54)
+  Источник: [crypto_onetimeauth.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L54) · [crypto_onetimeauth.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_32d7ceed00ce6a7d).
 
 - [`crypto\crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L5587)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L5587):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_init(state := input_state; key := input_key)
+  crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L44)
+  Источник: [crypto_onetimeauth.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L44) · [crypto_onetimeauth.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d6461aa8bc98b8aa).
 
 - [`crypto\crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_keybytes()
@@ -1386,35 +1434,35 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2055)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2055):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_keygen(k := input_k)
+  crypto\libsodium\crypto_onetimeauth_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L58)
+  Источник: [crypto_onetimeauth.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L58) · [crypto_onetimeauth.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L68)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_70e827b411095391).
 
 - [`crypto\crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3706)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3706):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305(out := input_out; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth_poly1305.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L35)
+  Источник: [crypto_onetimeauth_poly1305.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L35) · [onetimeauth_poly1305.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L18)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6fba656353272e5c).
 
 - [`crypto\crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
@@ -1428,35 +1476,35 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L5575)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L5575):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_final(state := input_state; out := input_out)
+  crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth_poly1305.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L60)
+  Источник: [crypto_onetimeauth_poly1305.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L60) · [onetimeauth_poly1305.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5a32bbdb92e5f34a).
 
 - [`crypto\crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L5549)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L5549):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_init(state := input_state; key := input_key)
+  crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth_poly1305.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L49)
+  Источник: [crypto_onetimeauth_poly1305.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L49) · [onetimeauth_poly1305.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L34)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_33704822936188a7).
 
 - [`crypto\crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
@@ -1470,21 +1518,21 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2064)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2064):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_keygen(k := input_k)
+  crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth_poly1305.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L65)
+  Источник: [crypto_onetimeauth_poly1305.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L65) · [onetimeauth_poly1305.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_25cf44e617415305).
 
 - [`crypto\crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
@@ -1498,35 +1546,35 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L5563)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L5563):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth_poly1305.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L54)
+  Источник: [crypto_onetimeauth_poly1305.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L54) · [onetimeauth_poly1305.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L41)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a68eb2f1f134d535).
 
 - [`crypto\crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2483)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2483):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_verify(h := input_h; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth_poly1305.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L42)
+  Источник: [crypto_onetimeauth_poly1305.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L42) · [onetimeauth_poly1305.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_55b5aa61e2facc05).
 
 - [`crypto\crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6095)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6095):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_primitive()
@@ -1540,7 +1588,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120):**
 
   ```lm2
   crypto\libsodium\crypto_onetimeauth_statebytes()
@@ -1554,29 +1602,29 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L5601)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L5601):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_update(state := input_state; in := input_in; inlen := input_inlen)
+  crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L48)
+  Источник: [crypto_onetimeauth.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L48) · [crypto_onetimeauth.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L46)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_19ad26f4909f76bb).
 
 - [`crypto\crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2491)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2491):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_verify(h := input_h; in := input_in; inlen := input_inlen; k := input_k)
+  crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L39)
+  Источник: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L39) · [crypto_onetimeauth.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0d7a4634071b7538).
 
@@ -1584,10 +1632,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Поли 1305 ---------
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L23509):**
 
   ```lm2
-  crypto\monocypher\crypto_poly1305(mac := input_mac; message := input_message; message_size := input_message_size; key := input_key)
+  crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1598,10 +1646,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L23939)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L23939):**
 
   ```lm2
-  crypto\monocypher\crypto_poly1305_final(ctx := input_ctx; mac := input_mac)
+  crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1612,10 +1660,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L23928)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L23928):**
 
   ```lm2
-  crypto\monocypher\crypto_poly1305_init(ctx := input_ctx; key := input_key)
+  crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1626,10 +1674,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
 - [`crypto\crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L23917)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L23917):**
 
   ```lm2
-  crypto\monocypher\crypto_poly1305_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
+  crypto\monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1645,10 +1693,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18370):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_finish(ctx := input_ctx; mac := input_mac)
+  crypto\mbedtls\mbedtls_poly1305_finish(input_ctx input_mac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1661,10 +1709,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Эта function освобождает и очищает указанный context Poly1305.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L21562):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_poly1305_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1677,10 +1725,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   Эта function инициализирует указанный context Poly1305.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L21568):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_poly1305_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1696,10 +1744,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L12000):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_mac(key := input_key; input := input_input; ilen := input_ilen; mac := input_mac)
+  crypto\mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1715,10 +1763,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10238):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_poly1305_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1734,10 +1782,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18337):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_starts(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,10 +1801,10 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L18354):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_update(ctx := input_ctx; input := input_input; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

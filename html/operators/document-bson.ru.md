@@ -38,10 +38,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L18445)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L18445):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array(bab := input_bab; array := input_array)
+  document\bson\mongo_c_driver\bson_array_builder_append_array(input_bab input_array)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -52,10 +52,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L18610)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L18610):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(bab := input_bab; child := input_child)
+  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(input_bab input_child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L19987)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L19987):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_end(bab := input_bab; child := input_child)
+  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_end(input_bab input_child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L18468)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L18468):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(bab := input_bab; iter := input_iter)
+  document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_bab input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,10 +94,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18305)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18305):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_binary(bab := input_bab; subtype := input_subtype; binary := input_binary; length := input_length)
+  document\bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_subtype input_binary input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,10 +108,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18321)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18321):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_binary_uninit(bab := input_bab; subtype := input_subtype; binary := input_binary; length := input_length)
+  document\bson\mongo_c_driver\bson_array_builder_append_binary_uninit(input_bab input_subtype input_binary input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18289)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18289):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_bool(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -136,10 +136,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18519)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18519):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_code(bab := input_bab; javascript := input_javascript)
+  document\bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_javascript)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -150,10 +150,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18381)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18381):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_code_with_scope(bab := input_bab; javascript := input_javascript; scope := input_scope)
+  document\bson\mongo_c_driver\bson_array_builder_append_code_with_scope(input_bab input_javascript input_scope)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -164,10 +164,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18345)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18345):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_date_time(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -178,10 +178,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18421)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18421):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_dbpointer(bab := input_bab; collection := input_collection; oid := input_oid)
+  document\bson\mongo_c_driver\bson_array_builder_append_dbpointer(input_bab input_collection input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -192,10 +192,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18486)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18486):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_decimal128(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_decimal128(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -206,10 +206,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L18456)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L18456):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_document(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +220,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18581)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18581):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document_begin(bab := input_bab; child := input_child)
+  document\bson\mongo_c_driver\bson_array_builder_append_document_begin(input_bab input_child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,10 +234,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18587)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18587):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document_end(bab := input_bab; child := input_child)
+  document\bson\mongo_c_driver\bson_array_builder_append_document_end(input_bab input_child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -248,10 +248,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18569)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18569):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_double(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_double(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,16 +282,24 @@ Array builder добавляет элементы в порядке вызово
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18333):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_append_int32(input_bab input_value)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:885](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L885) · [creating.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L46)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7313b4768635e3aa).
 
 - [`document\bson\bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18351)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18351):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_int64(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_int64(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -302,10 +310,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L18474)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L18474):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_iter(bab := input_bab; iter := input_iter)
+  document\bson\mongo_c_driver\bson_array_builder_append_iter(input_bab input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,10 +324,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19996)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19996):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_maxkey(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_maxkey(input_bab)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +338,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L20001)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L20001):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_minkey(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_minkey(input_bab)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,10 +352,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L20006)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L20006):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_now_utc(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_now_utc(input_bab)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,10 +366,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L20011)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L20011):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_null(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -372,10 +380,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L18393)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L18393):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_oid(bab := input_bab; oid := input_oid)
+  document\bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -386,10 +394,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18407)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18407):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_regex(bab := input_bab; regex := input_regex; options := input_options)
+  document\bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_regex input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -400,10 +408,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18367)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18367):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(bab := input_bab; regex := input_regex; regex_length := input_regex_length; options := input_options)
+  document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab input_regex input_regex_length input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,10 +422,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18500)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18500):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_symbol(bab := input_bab; value := input_value; length := input_length)
+  document\bson\mongo_c_driver\bson_array_builder_append_symbol(input_bab input_value input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -428,10 +436,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L18543)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L18543):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_time_t(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -442,10 +450,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18557)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18557):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_timestamp(bab := input_bab; timestamp := input_timestamp; increment := input_increment)
+  document\bson\mongo_c_driver\bson_array_builder_append_timestamp(input_bab input_timestamp input_increment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +464,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L18531)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L18531):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_timeval(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_timeval(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -470,10 +478,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L20016)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L20016):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_undefined(bab := input_bab)
+  document\bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +492,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18507)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18507):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_utf8(bab := input_bab; value := input_value; length := input_length)
+  document\bson\mongo_c_driver\bson_array_builder_append_utf8(input_bab input_value input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,10 +506,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L18433)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L18433):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_value(bab := input_bab; value := input_value)
+  document\bson\mongo_c_driver\bson_array_builder_append_value(input_bab input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -512,10 +520,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L18152)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L18152):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_elements(builder := input_builder; iter := input_iter)
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_elements(input_builder input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -526,10 +534,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L18116)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L18116):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(builder := input_builder; view := input_view)
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(input_builder input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,10 +548,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L18128)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L18128):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(builder := input_builder; view := input_view)
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(input_builder input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -554,10 +562,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L18140)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L18140):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(builder := input_builder; view := input_view)
+  document\bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(input_builder input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,6 +596,14 @@ Array builder добавляет элементы в порядке вызово
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18598):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_build(input_bab input_out)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:566](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L566) · [creating.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cde2fb8373c7681f).
@@ -611,6 +627,14 @@ Array builder добавляет элементы в порядке вызово
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
+
+  **Форма вызова [`bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L20024):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bson.h:569](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L569) · [creating.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L73)
 
@@ -640,6 +664,14 @@ Array builder добавляет элементы в порядке вызово
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L19941):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_builder_new()
+  ```
+
+  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+
   Источник: [bson.h:557](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L557) · [bson.h:561](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L561)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c4b770e8779e3486).
@@ -655,24 +687,24 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19118)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19118):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter)
+  document\bson\mongo_c_driver\bson_append_array_from_vector(input_bson input_key input_key_length input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:611](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L611)
+  Источник: [bson.h:611](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L611) · [bson.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L601)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_288d72de02d1e680).
 
 - [`document\bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19480)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19480):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_float32(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  document\bson\mongo_c_driver\bson_append_array_from_vector_float32(input_bson input_key input_key_length input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -683,10 +715,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19448)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19448):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_int8(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  document\bson\mongo_c_driver\bson_append_array_from_vector_int8(input_bson input_key input_key_length input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,10 +729,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19464)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19464):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(bson := input_bson; key := input_key; key_length := input_key_length; view := input_view)
+  document\bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(input_bson input_key input_key_length input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,10 +743,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19299)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19299):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_float32_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  document\bson\mongo_c_driver\bson_append_vector_float32_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,10 +757,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L19162)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L19162):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_float32_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  document\bson\mongo_c_driver\bson_append_vector_float32_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -739,10 +771,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19308)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19308):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_int8_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  document\bson\mongo_c_driver\bson_append_vector_int8_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,10 +785,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L19335)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L19335):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_int8_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  document\bson\mongo_c_driver\bson_append_vector_int8_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -767,10 +799,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19317)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19317):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter; error := input_error)
+  document\bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,10 +813,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L19369)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L19369):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(bson := input_bson; key := input_key; key_length := input_key_length; element_count := input_element_count; view_out := input_view_out)
+  document\bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -795,10 +827,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19662)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19662):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +841,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L19700)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L19700):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_float32_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -823,10 +855,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19714)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19714):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -837,10 +869,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L19752)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L19752):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_int8_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,10 +883,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19766)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L19766):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,10 +897,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L19804)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L19804):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_init(view_out := input_view_out; binary_data := input_binary_data; binary_data_len := input_binary_data_len)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -887,23 +919,23 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19198)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19198):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array(bson := input_bson; key := input_key; key_length := input_key_length; array := input_array)
+  document\bson\mongo_c_driver\bson_append_array(input_bson input_key input_key_length input_array)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:592](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L592)
+  Источник: [bson.h:592](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L592) · [bson.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c23578a4abd3540b).
 
 - [`document\bson\bson_append_array_begin`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `bson_append_array_begin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
-  Источник: [bson.h:846](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L846)
+  Источник: [bson.h:846](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L846) · [bson.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L825)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_86d8096c51438810).
 
@@ -928,6 +960,14 @@ Array builder добавляет элементы в порядке вызово
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
+
+  **Форма вызова [`bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19062):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_builder_begin(input_bson input_key input_key_length input_child)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bson.h:1257](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1257) · [creating.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L45)
 
@@ -955,30 +995,38 @@ Array builder добавляет элементы в порядке вызово
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L19648):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_array_builder_end(input_bson input_child)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:1265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1265) · [creating.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_fad70e7a6561a1c0).
 
 - [`document\bson\bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L20139)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L20139):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_end(bson := input_bson; child := input_child)
+  document\bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:866](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L866)
+  Источник: [bson.h:866](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L866) · [bson.h:857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L857)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cee4358a3d95c185).
 
 - [`document\bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19078)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19078):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_unsafe_begin(bson := input_bson; key := input_key; key_length := input_key_length; child := input_child)
+  document\bson\mongo_c_driver\bson_append_array_unsafe_begin(input_bson input_key input_key_length input_child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,15 +1037,15 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19213)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19213):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_document(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_document(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:774](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L774)
+  Источник: [bson.h:774](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L774) · [bson.h:764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_aa3cdd1915db9347).
 
@@ -1022,6 +1070,14 @@ Array builder добавляет элементы в порядке вызово
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
+
+  **Форма вызова [`bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19086):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_document_begin(input_bson input_key input_key_length input_child)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [bson.h:799](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L799) · [creating.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L28)
 
@@ -1049,6 +1105,14 @@ Array builder добавляет элементы в порядке вызово
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L20145):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_document_end(input_bson input_child)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:817](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L817) · [creating.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L30)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_47cb74e6dc38adfb).
@@ -1064,127 +1128,127 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19030)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19030):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_binary(bson := input_bson; key := input_key; key_length := input_key_length; subtype := input_subtype; binary := input_binary; length := input_length)
+  document\bson\mongo_c_driver\bson_append_binary(input_bson input_key input_key_length input_subtype input_binary input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:632](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L632)
+  Источник: [bson.h:632](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L632) · [bson.c:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.c#L791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3ad0c947acc27329).
 
 - [`document\bson\bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19249)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19249):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_binary_uninit(bson := input_bson; key := input_key; key_length := input_key_length; subtype := input_subtype; binary := input_binary; length := input_length)
+  document\bson\mongo_c_driver\bson_append_binary_uninit(input_bson input_key input_key_length input_subtype input_binary input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:655](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L655)
+  Источник: [bson.h:655](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L655) · [bson.c:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.c#L831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_330949e13a7a6b60).
 
 - [`document\bson\bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19538)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19538):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_bool(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_bool(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:678](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L678)
+  Источник: [bson.h:678](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L678) · [bson.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8da70cb5a688286d).
 
 - [`document\bson\bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19046)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19046):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_code(bson := input_bson; key := input_key; key_length := input_key_length; javascript := input_javascript)
+  document\bson\mongo_c_driver\bson_append_code(input_bson input_key input_key_length input_javascript)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L697)
+  Источник: [bson.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L697) · [bson.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f7c39bdd1c4a3bcd).
 
 - [`document\bson\bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19405)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19405):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_code_with_scope(bson := input_bson; key := input_key; key_length := input_key_length; javascript := input_javascript; scope := input_scope)
+  document\bson\mongo_c_driver\bson_append_code_with_scope(input_bson input_key input_key_length input_javascript input_scope)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:717](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L717)
+  Источник: [bson.h:717](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L717) · [bson.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f634c5b11530df6e).
 
 - [`document\bson\bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19570)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19570):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_date_time(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_date_time(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1184](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1184)
+  Источник: [bson.h:1184](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1184) · [bson.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c58e7c8009ab340e).
 
 - [`document\bson\bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19010)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19010):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_dbpointer(bson := input_bson; key := input_key; key_length := input_key_length; collection := input_collection; oid := input_oid)
+  document\bson\mongo_c_driver\bson_append_dbpointer(input_bson input_key input_key_length input_collection input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:738](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L738)
+  Источник: [bson.h:738](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L738) · [bson.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L727)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_300a3ab9d1679118).
 
 - [`document\bson\bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19265)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19265):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_decimal128(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_decimal128(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:916](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L916)
+  Источник: [bson.h:916](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L916) · [bson.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L907)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_df6791738468562c).
 
 - [`document\bson\bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19610)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19610):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_double(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_double(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:755](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L755)
+  Источник: [bson.h:755](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L755) · [bson.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8edbaaff940637db).
 
@@ -1210,226 +1274,234 @@ Array builder добавляет элементы в порядке вызово
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19554):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_length input_value)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:880](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880) · [creating.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b7d22fef2ff1eebb).
 
 - [`document\bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19578)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19578):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_int64(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_int64(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:898](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L898)
+  Источник: [bson.h:898](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L898) · [bson.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L889)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_27de59c4bff59954).
 
 - [`document\bson\bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19126)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19126):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_iter(bson := input_bson; key := input_key; key_length := input_key_length; iter := input_iter)
+  document\bson\mongo_c_driver\bson_append_iter(input_bson input_key input_key_length input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:936](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L936)
+  Источник: [bson.h:936](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L936) · [bson.h:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L925)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a954e29acf323b17).
 
 - [`document\bson\bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19494)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19494):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_maxkey(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_maxkey(input_bson input_key input_key_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:976](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L976)
+  Источник: [bson.h:976](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L976) · [bson.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L965)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c67e5c8b5e90430d).
 
 - [`document\bson\bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19501)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19501):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_minkey(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_minkey(input_bson input_key input_key_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:956](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L956)
+  Источник: [bson.h:956](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L956) · [bson.h:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bc2917a06b1044d1).
 
 - [`document\bson\bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19508)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19508):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_now_utc(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_now_utc(input_bson input_key input_key_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1203)
+  Источник: [bson.h:1203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1203) · [bson.h:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5bcd1805661d4baf).
 
 - [`document\bson\bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19515)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19515):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_null(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:993](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L993)
+  Источник: [bson.h:993](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L993) · [bson.h:985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_63bbe01d450d0ecc).
 
 - [`document\bson\bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19281)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19281):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_oid(bson := input_bson; key := input_key; key_length := input_key_length; oid := input_oid)
+  document\bson\mongo_c_driver\bson_append_oid(input_bson input_key input_key_length input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1012](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1012)
+  Источник: [bson.h:1012](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1012) · [bson.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_61e61fba4f988619).
 
 - [`document\bson\bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19144)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19144):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_regex(bson := input_bson; key := input_key; key_length := input_key_length; regex := input_regex; options := input_options)
+  document\bson\mongo_c_driver\bson_append_regex(input_bson input_key input_key_length input_regex input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1043](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1043)
+  Источник: [bson.h:1043](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1043) · [bson.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_105d417e6d8b9917).
 
 - [`document\bson\bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19182)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19182):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_regex_w_len(bson := input_bson; key := input_key; key_length := input_key_length; regex := input_regex; regex_length := input_regex_length; options := input_options)
+  document\bson\mongo_c_driver\bson_append_regex_w_len(input_bson input_key input_key_length input_regex input_regex_length input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1076](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1076)
+  Источник: [bson.h:1076](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1076) · [bson.h:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1052)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_89d7d417518eb74e).
 
 - [`document\bson\bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19423)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19423):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_symbol(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value; length := input_length)
+  document\bson\mongo_c_driver\bson_append_symbol(input_bson input_key input_key_length input_value input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1125)
+  Источник: [bson.h:1125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1125) · [bson.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6b7cf28c01b0c486).
 
 - [`document\bson\bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19594)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19594):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_time_t(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_time_t(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1146)
+  Источник: [bson.h:1146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1146) · [bson.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1101fa6c2b752813).
 
 - [`document\bson\bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19387)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19387):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_timestamp(bson := input_bson; key := input_key; key_length := input_key_length; timestamp := input_timestamp; increment := input_increment)
+  document\bson\mongo_c_driver\bson_append_timestamp(input_bson input_key input_key_length input_timestamp input_increment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1227)
+  Источник: [bson.h:1227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1227) · [bson.h:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b7350d493cb882df).
 
 - [`document\bson\bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19102)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19102):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_timeval(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_timeval(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1165)
+  Источник: [bson.h:1165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1165) · [bson.h:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f6491ebf4d5df973).
 
 - [`document\bson\bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19522)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19522):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_undefined(bson := input_bson; key := input_key; key_length := input_key_length)
+  document\bson\mongo_c_driver\bson_append_undefined(input_bson input_key input_key_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1246](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1246)
+  Источник: [bson.h:1246](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1246) · [bson.h:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1396984c546e9f83).
 
 - [`document\bson\bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19432)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19432):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_utf8(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value; length := input_length)
+  document\bson\mongo_c_driver\bson_append_utf8(input_bson input_key input_key_length input_value input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:1101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1101)
+  Источник: [bson.h:1101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L1101) · [bson.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1087)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3c3e48fd6b2411ba).
 
 - [`document\bson\bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19229)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19229):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_value(bson := input_bson; key := input_key; key_length := input_key_length; value := input_value)
+  document\bson\mongo_c_driver\bson_append_value(input_bson input_key input_key_length input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1449,10 +1521,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_concat`](../../docs/core_catalog/bindings/document.lm2#L18992)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_concat`](../../docs/core_catalog/bindings/document.lm2#L18992):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_concat(dst := input_dst; src := input_src)
+  document\bson\mongo_c_driver\bson_concat(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1463,49 +1535,49 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L16729)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L16729):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_new(flags := input_flags)
+  document\bson\mongo_c_driver\bson_context_new(input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-context.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L44)
+  Источник: [bson-context.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L44) · [bson-context.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-context.h#L34)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_15b47c35928adc47).
 
 - [`document\bson\bson_copy`](../../docs/core_catalog/bindings/document.lm2#L17192)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_copy`](../../docs/core_catalog/bindings/document.lm2#L17192):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy(bson := input_bson)
+  document\bson\mongo_c_driver\bson_copy(input_bson)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L277)
+  Источник: [bson.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L277) · [bson.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L269)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6d6edaad2cc5578a).
 
 - [`document\bson\bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L17862)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L17862):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy_to(src := input_src; dst := input_dst)
+  document\bson\mongo_c_driver\bson_copy_to(input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:288](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L288)
+  Источник: [bson.h:288](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L288) · [bson.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_02d546972639ecc3).
 
 - [`document\bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41cb49475db49c0b)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `bson_copy_to_excluding_noinit`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [bson.h:299](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L299)
 
@@ -1513,10 +1585,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L17851)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L17851):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(src := input_src; dst := input_dst; first_exclude := input_first_exclude; args := input_args)
+  document\bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(input_src input_dst input_first_exclude input_args)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1547,16 +1619,24 @@ Array builder добавляет элементы в порядке вызово
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
+  **Форма вызова [`bson_init`](../../docs/core_catalog/bindings/document.lm2#L20123):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_init(input_b)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L205) · [example-client.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ae4425d06b4845ff).
 
 - [`document\bson\bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L19351)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L19351):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init_from_json(bson := input_bson; data := input_data; len := input_len; error := input_error)
+  document\bson\mongo_c_driver\bson_init_from_json(input_bson input_data input_len input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1567,24 +1647,24 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L19624)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L19624):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init_static(b := input_b; data := input_data; length := input_length)
+  document\bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:188](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L188)
+  Источник: [bson.h:188](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L188) · [bson.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L177)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_589e61fe26ab993e).
 
 - [`document\bson\bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L18749)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L18749):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init(iter := input_iter; bson := input_bson)
+  document\bson\mongo_c_driver\bson_iter_init(input_iter input_bson)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1595,52 +1675,52 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L18692)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L18692):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find(iter := input_iter; bson := input_bson; key := input_key)
+  document\bson\mongo_c_driver\bson_iter_init_find(input_iter input_bson input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L206)
+  Источник: [bson-iter.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L206) · [bson-iter.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_dfabb47221468d98).
 
 - [`document\bson\bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L18699)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L18699):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find_case(iter := input_iter; bson := input_bson; key := input_key)
+  document\bson\mongo_c_driver\bson_iter_init_find_case(input_iter input_bson input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:214](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L214)
+  Источник: [bson-iter.h:214](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L214) · [bson-iter.c:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L266)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a3393611f1c77b20).
 
 - [`document\bson\bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18715)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18715):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find_w_len(iter := input_iter; bson := input_bson; key := input_key; keylen := input_keylen)
+  document\bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson input_key input_keylen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L210)
+  Источник: [bson-iter.h:210](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L210) · [bson-iter.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e6b6c17efdea6aa4).
 
 - [`document\bson\bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18809)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18809):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_from_data(iter := input_iter; data := input_data; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1651,10 +1731,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L18827)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L18827):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_from_data_at_offset(iter := input_iter; data := input_data; length := input_length; offset := input_offset; keylen := input_keylen)
+  document\bson\mongo_c_driver\bson_iter_init_from_data_at_offset(input_iter input_data input_length input_offset input_keylen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1665,10 +1745,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L17312)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L17312):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_data_reader_new(allow_multiple := input_allow_multiple; size := input_size)
+  document\bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1679,10 +1759,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L17324)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L17324):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_new(mode := input_mode; max_len := input_max_len)
+  document\bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1693,24 +1773,24 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18223)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18223):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new(data := input_data; cb := input_cb; dcb := input_dcb; allow_multiple := input_allow_multiple; buf_size := input_buf_size)
+  document\bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb input_allow_multiple input_buf_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-json.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L72)
+  Источник: [bson-json.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L72) · [bson-json.c:2136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.c#L2136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a3b19f2dcdbc3344).
 
 - [`document\bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18180)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18180):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new_from_fd(fd := input_fd; close_on_destroy := input_close_on_destroy)
+  document\bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_on_destroy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,10 +1801,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L17991)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L17991):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new_from_file(filename := input_filename; error := input_error)
+  document\bson\mongo_c_driver\bson_json_reader_new_from_file(input_filename input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,7 +1819,7 @@ Array builder добавляет элементы в порядке вызово
 
   **Результат:** Недавно выделенный bson_t, который следует освободить с помощью bson_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`bson_new`](../../docs/core_catalog/bindings/document.lm2#L19959):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_new()
@@ -1753,38 +1833,38 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L19861)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L19861):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_buffer(buf := input_buf; buf_len := input_buf_len; realloc_func := input_realloc_func; realloc_func_ctx := input_realloc_func_ctx)
+  document\bson\mongo_c_driver\bson_new_from_buffer(input_buf input_buf_len input_realloc_func input_realloc_func_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L251)
+  Источник: [bson.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L251) · [bson.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L239)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d3d4812aa711dd62).
 
 - [`document\bson\bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18104)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18104):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_data(data := input_data; length := input_length)
+  document\bson\mongo_c_driver\bson_new_from_data(input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L234)
+  Источник: [bson.h:234](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L234) · [bson.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f3e1e2a499113a02).
 
 - [`document\bson\bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18081)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18081):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_json(data := input_data; len := input_len; error := input_error)
+  document\bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1795,10 +1875,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L17771)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L17771):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_copy(src := input_src; dst := input_dst)
+  document\bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1891,10 @@ Array builder добавляет элементы в порядке вызово
 
   bson_oid_copy_unsafe:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17780):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_copy_unsafe(src := input_src; dst := input_dst)
+  document\bson\mongo_c_driver\bson_oid_copy_unsafe(input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1825,10 +1905,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L18932)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L18932):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init(oid := input_oid; context := input_context)
+  document\bson\mongo_c_driver\bson_oid_init(input_oid input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1839,10 +1919,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18921)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L18921):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_data(oid := input_oid; data := input_data)
+  document\bson\mongo_c_driver\bson_oid_init_from_data(input_oid input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1853,10 +1933,10 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L18900)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L18900):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_string(oid := input_oid; str := input_str)
+  document\bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1869,10 +1949,10 @@ Array builder добавляет элементы в порядке вызово
 
   bson_oid_init_from_string_unsafe:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L18910):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(oid := input_oid; str := input_str)
+  document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1883,38 +1963,38 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18093)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18093):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_data(data := input_data; length := input_length)
+  document\bson\mongo_c_driver\bson_reader_new_from_data(input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-reader.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L97)
+  Источник: [bson-reader.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L97) · [bson-reader.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.c#L507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c379ca0372ff8292).
 
 - [`document\bson\bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18191)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18191):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_fd(fd := input_fd; close_on_destroy := input_close_on_destroy)
+  document\bson\mongo_c_driver\bson_reader_new_from_fd(input_fd input_close_on_destroy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-reader.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L93)
+  Источник: [bson-reader.h:93](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L93) · [bson-reader.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.c#L279)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ea83eae1a7083409).
 
 - [`document\bson\bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18002)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18002):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_file(path := input_path; error := input_error)
+  document\bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1935,10 +2015,10 @@ Array builder добавляет элементы в порядке вызово
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18241):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_handle(handle := input_handle; rf := input_rf; df := input_df)
+  document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1949,38 +2029,38 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L20128)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L20128):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reinit(b := input_b)
+  document\bson\mongo_c_driver\bson_reinit(input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L218)
+  Источник: [bson.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L218) · [bson.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_dac63a2d3e95552e).
 
 - [`document\bson\bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L20287)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L20287):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_sized_new(size := input_size)
+  document\bson\mongo_c_driver\bson_sized_new(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:264](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L264)
+  Источник: [bson.h:264](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L264) · [bson.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L256)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3e2380ee66efd6c6).
 
 - [`document\bson\bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L17929)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L17929):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_value_copy(src := input_src; dst := input_dst)
+  document\bson\mongo_c_driver\bson_value_copy(input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1991,15 +2071,15 @@ Array builder добавляет элементы в порядке вызово
 
 - [`document\bson\bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L19879)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L19879):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_new(buf := input_buf; buflen := input_buflen; offset := input_offset; realloc_func := input_realloc_func; realloc_func_ctx := input_realloc_func_ctx)
+  document\bson\mongo_c_driver\bson_writer_new(input_buf input_buflen input_offset input_realloc_func input_realloc_func_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-writer.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L43)
+  Источник: [bson-writer.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L43) · [bson-writer.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.c#L46)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bc74c9a6aa814cf5).
 
@@ -2018,10 +2098,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17888)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17888):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(bson := input_bson; length := input_length)
+  document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2032,10 +2112,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17894)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17894):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(bson := input_bson; length := input_length)
+  document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2066,6 +2146,14 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17900):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_array_as_relaxed_extended_json(input_bson input_length)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:546](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L546) · [creating.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L69)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_46846cb1066ea3a4).
@@ -2092,35 +2180,43 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17906):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_as_canonical_extended_json(input_bson input_length)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:496](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L496) · [hello_bson.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L28)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_25d289b90608df01).
 
 - [`document\bson\bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L17876)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L17876):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_json_with_opts(bson := input_bson; length := input_length; opts := input_opts)
+  document\bson\mongo_c_driver\bson_as_json_with_opts(input_bson input_length input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:474](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L474)
+  Источник: [bson.h:474](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L474) · [bson.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L456)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a7a3d7dfe32787d9).
 
 - [`document\bson\bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17912)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17912):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_legacy_extended_json(bson := input_bson; length := input_length)
+  document\bson\mongo_c_driver\bson_as_legacy_extended_json(input_bson input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:514](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L514)
+  Источник: [bson.h:514](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L514) · [bson.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L501)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_fcd89a35c82a6e88).
 
@@ -2146,16 +2242,24 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L17918):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_length)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L536) · [creating.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_052eae64cf706020).
 
 - [`document\bson\bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L18875)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L18875):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_data_reader_ingest(reader := input_reader; data := input_data; len := input_len)
+  document\bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2166,24 +2270,24 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L20081)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L20081):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_destroy(opts := input_opts)
+  document\bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-json.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L63)
+  Источник: [bson-json.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-json.h#L63) · [bson-json.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.c#L419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c8b46c5b442327f1).
 
 - [`document\bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L18862)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L18862):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(opts := input_opts; is_outermost_array := input_is_outermost_array)
+  document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input_is_outermost_array)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2194,10 +2298,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20090)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20090):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_destroy(reader := input_reader)
+  document\bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2208,10 +2312,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18889)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18889):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_read(reader := input_reader; bson := input_bson; error := input_error)
+  document\bson\mongo_c_driver\bson_json_reader_read(input_reader input_bson input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2222,10 +2326,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L18943)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L18943):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_set_destroy_func(reader := input_reader; func := input_func)
+  document\bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2236,29 +2340,29 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L18954)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L18954):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_set_read_func(reader := input_reader; func := input_func)
+  document\bson\mongo_c_driver\bson_reader_set_read_func(input_reader input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-reader.h:101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L101)
+  Источник: [bson-reader.h:101](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-reader.h#L101) · [bson-reader.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.c#L309)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0d5471d36c1c330a).
 
 - [`document\bson\bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L17941)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L17941):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 := input_utf8; utf8_len := input_utf8_len)
+  document\bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-utf8.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L34)
+  Источник: [bson-utf8.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L34) · [bson-utf8.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.c#L204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_938bc0703f6911dc).
 
@@ -2270,10 +2374,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L17979)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L17979):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_from_string(string := input_string; dec := input_dec)
+  document\bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2284,10 +2388,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L17967)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L17967):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_from_string_w_len(string := input_string; len := input_len; dec := input_dec)
+  document\bson\mongo_c_driver\bson_decimal128_from_string_w_len(input_string input_len input_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2298,10 +2402,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L17540)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L17540):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_to_string(dec := input_dec; str := input_str)
+  document\bson\mongo_c_driver\bson_decimal128_to_string(input_dec input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2312,10 +2416,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L17096)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L17096):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_compare(oid1 := input_oid1; oid2 := input_oid2)
+  document\bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2331,10 +2435,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Результат:** integer < 0, если @oid1 меньше @oid2. Ноль, если они равны.
   integer > 0, если @oid1 больше @oid2.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17107):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_compare_unsafe(oid1 := input_oid1; oid2 := input_oid2)
+  document\bson\mongo_c_driver\bson_oid_compare_unsafe(input_oid1 input_oid2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2345,10 +2449,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L17075)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L17075):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_equal(oid1 := input_oid1; oid2 := input_oid2)
+  document\bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2363,10 +2467,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   **Результат:** true, если @oid1 и @oid2 равны; в противном случае ложь.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17085):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 := input_oid1; oid2 := input_oid2)
+  document\bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2377,10 +2481,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L17116)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L17116):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_get_time_t(oid := input_oid)
+  document\bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2395,10 +2499,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   **Результат:** time_t, содержащий timestamp создания UNIX.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17123):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_get_time_t_unsafe(oid := input_oid)
+  document\bson\mongo_c_driver\bson_oid_get_time_t_unsafe(input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2409,10 +2513,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L17132)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L17132):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_hash(oid := input_oid)
+  document\bson\mongo_c_driver\bson_oid_hash(input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2427,10 +2531,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   **Результат:** uint32_t, содержащий хеш-код.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17142):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_hash_unsafe(oid := input_oid)
+  document\bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2441,10 +2545,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18042)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18042):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_is_valid(str := input_str; length := input_length)
+  document\bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2459,10 +2563,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   **Результат:** integer между 0 и 15.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L17276):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_parse_hex_char(hex := input_hex)
+  document\bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2473,10 +2577,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L17760)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L17760):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_to_string(oid := input_oid; str := input_str)
+  document\bson\mongo_c_driver\bson_oid_to_string(input_oid input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2493,10 +2597,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L17337)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L17337):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_from_unichar(unichar := input_unichar; utf8 := input_utf8; len := input_len)
+  document\bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2507,43 +2611,43 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L17222)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L17222):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_get_char(utf8 := input_utf8)
+  document\bson\mongo_c_driver\bson_utf8_get_char(input_utf8)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-utf8.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L36)
+  Источник: [bson-utf8.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L36) · [bson-utf8.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.c#L268)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_53681e44c21d31fa).
 
 - [`document\bson\bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L17231)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L17231):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_next_char(utf8 := input_utf8)
+  document\bson\mongo_c_driver\bson_utf8_next_char(input_utf8)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-utf8.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L38)
+  Источник: [bson-utf8.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L38) · [bson-utf8.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.c#L309)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_73a2bbd8935ee33b).
 
 - [`document\bson\bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18067)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18067):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_validate(utf8 := input_utf8; utf8_len := input_utf8_len; allow_null := input_allow_null)
+  document\bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_allow_null)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-utf8.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L32)
+  Источник: [bson-utf8.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-utf8.h#L32) · [bson-utf8.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.c#L54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8d00c5b16d2bf8be).
 
@@ -2556,7 +2660,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L19949)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L19949):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_context_get_default()
@@ -2570,15 +2674,15 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L17174)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L17174):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_data(bson := input_bson)
+  document\bson\mongo_c_driver\bson_get_data(input_bson)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L353)
+  Источник: [bson.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L353) · [bson.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_81c1dccd6b0d0fd2).
 
@@ -2586,7 +2690,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   bson_get_major_version:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L19919):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_major_version()
@@ -2602,7 +2706,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   bson_get_micro_version:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L19925):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_micro_version()
@@ -2618,7 +2722,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   bson_get_minor_version:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L19931):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_minor_version()
@@ -2641,7 +2745,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L19891):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_monotonic_time()
@@ -2657,7 +2761,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   bson_get_version:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L19910):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_get_version()
@@ -2671,24 +2775,24 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L17836)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L17836):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_has_field(bson := input_bson; key := input_key)
+  document\bson\mongo_c_driver\bson_has_field(input_bson input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:378](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L378)
+  Источник: [bson.h:378](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L378) · [bson.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L368)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5f44bfe8a2946141).
 
 - [`document\bson\bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L17251)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L17251):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_is_power_of_two(v := input_v)
+  document\bson\mongo_c_driver\bson_is_power_of_two(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2708,10 +2812,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L17063):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_mem_set_vtable(vtable := input_vtable)
+  document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2726,10 +2830,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   **Результат:** Очередная сила 2 от @v.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L20299):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_next_power_of_two(v := input_v)
+  document\bson\mongo_c_driver\bson_next_power_of_two(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2740,18 +2844,18 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_set_error`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `bson_set_error`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [error.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L45)
+  Источник: [error.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L45) · [error.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.c#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a2e8e6ae5474efe1).
 
 - [`document\bson\bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L20173)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L20173):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_value_destroy(value := input_value)
+  document\bson\mongo_c_driver\bson_value_destroy(input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2764,10 +2868,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   Деталь реализации. Получите константную ссылку из неконстантной ссылки без повторной проверки.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L16740):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2778,10 +2882,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16760)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16760):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_as_const(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_float32_view_as_const(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2792,10 +2896,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16798)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16798):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_as_const(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_view_as_const(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2806,10 +2910,10 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
 - [`document\bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16846)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L16846):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2858,66 +2962,66 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L18761)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L18761):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find(iter := input_iter; key := input_key)
+  document\bson\mongo_c_driver\bson_iter_find(input_iter input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L281)
+  Источник: [bson-iter.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L281) · [bson-iter.c:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L338)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_60720ea7833f6ad3).
 
 - [`document\bson\bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L18767)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L18767):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_case(iter := input_iter; key := input_key)
+  document\bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:289](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L289)
+  Источник: [bson-iter.h:289](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L289) · [bson-iter.c:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5ed59baac22c2e70).
 
 - [`document\bson\bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L18795)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L18795):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_descendant(iter := input_iter; dotkey := input_dotkey; descendant := input_descendant)
+  document\bson\mongo_c_driver\bson_iter_find_descendant(input_iter input_dotkey input_descendant)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:293](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L293)
+  Источник: [bson-iter.h:293](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L293) · [bson-iter.c:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_42b1efdee2c467bb).
 
 - [`document\bson\bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18781)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L18781):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_w_len(iter := input_iter; key := input_key; keylen := input_keylen)
+  document\bson\mongo_c_driver\bson_iter_find_w_len(input_iter input_key input_keylen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:285](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L285)
+  Источник: [bson-iter.h:285](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L285) · [bson-iter.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L297)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b9ecd3bd881d1b44).
 
 - [`document\bson\bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L16990)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L16990):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_key(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2928,10 +3032,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L17022)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L17022):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key_len(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_key_len(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2946,10 +3050,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** string, которую не следует изменять или освобождать.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16997):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_key_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2960,10 +3064,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L20054)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L20054):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_next(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_next(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2974,10 +3078,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L20072)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L20072):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_offset(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_offset(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2988,24 +3092,24 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L18636)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L18636):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_binary(iter := input_iter; subtype := input_subtype; binary_len := input_binary_len; binary := input_binary)
+  document\bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype input_binary_len input_binary)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:128](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L128)
+  Источник: [bson-iter.h:128](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L128) · [bson-iter.c:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L949)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_378ef0171070989e).
 
 - [`document\bson\bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L18621)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L18621):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_bool(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3016,10 +3120,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L18658)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L18658):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_date_time(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_date_time(input_iter input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3030,10 +3134,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18726)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18726):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3044,10 +3148,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L18851)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L18851):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_double(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3058,10 +3162,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L18647)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L18647):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_int32(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3072,10 +3176,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L18664)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L18664):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_int64(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_int64(input_iter input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3086,10 +3190,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L18737)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L18737):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_oid(iter := input_iter; value := input_value)
+  document\bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3100,10 +3204,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18840)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L18840):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_timestamp(iter := input_iter; timestamp := input_timestamp; increment := input_increment)
+  document\bson\mongo_c_driver\bson_iter_overwrite_timestamp(input_iter input_timestamp input_increment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3114,10 +3218,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L17691)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L17691):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_recurse(iter := input_iter; child := input_child)
+  document\bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3128,10 +3232,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L16916)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L16916):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_type(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_type(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3146,10 +3250,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** А bson_type_t.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16923):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_type_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_type_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3160,10 +3264,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L18678)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L18678):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_visit_all(iter := input_iter; visitor := input_visitor; data := input_data)
+  document\bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3182,24 +3286,24 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L17667)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L17667):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_array(iter := input_iter; array_len := input_array_len; array := input_array)
+  document\bson\mongo_c_driver\bson_iter_array(input_iter input_array_len input_array)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:121](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L121)
+  Источник: [bson-iter.h:121](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L121) · [bson-iter.c:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1929)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7fc1997b6e04254d).
 
 - [`document\bson\bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L16886)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L16886):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_bool(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_as_bool(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3210,10 +3314,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L17039)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L17039):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_double(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_as_double(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3224,10 +3328,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L16948)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L16948):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_int64(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_as_int64(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3238,52 +3342,52 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L17623)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L17623):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary(iter := input_iter; subtype := input_subtype; binary_len := input_binary_len; binary := input_binary)
+  document\bson\mongo_c_driver\bson_iter_binary(input_iter input_subtype input_binary_len input_binary)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L125)
+  Источник: [bson-iter.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L125) · [bson-iter.c:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_231af2806ceba699).
 
 - [`document\bson\bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L16877)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L16877):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary_equal(iter_a := input_iter_a; iter_b := input_iter_b)
+  document\bson\mongo_c_driver\bson_iter_binary_equal(input_iter_a input_iter_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:134](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L134)
+  Источник: [bson-iter.h:134](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L134) · [bson-iter.c:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1041)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cfc8f8a00dd45d1f).
 
 - [`document\bson\bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L16907)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L16907):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary_subtype(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_binary_subtype(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L131)
+  Источник: [bson-iter.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L131) · [bson-iter.c:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_db5c235298410eb4).
 
 - [`document\bson\bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L16891)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L16891):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_bool(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_bool(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3298,10 +3402,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** истина или ложь.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16898):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3312,15 +3416,15 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L17703)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L17703):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_code(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_code(input_iter input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L138)
+  Источник: [bson-iter.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L138) · [bson-iter.c:1511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ea092c5ff93272a5).
 
@@ -3330,10 +3434,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** string, которую не следует изменять или освобождать.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17712):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_code_unsafe(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_code_unsafe(input_iter input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3344,24 +3448,24 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L17556)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L17556):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_codewscope(iter := input_iter; length := input_length; scope_len := input_scope_len; scope := input_scope)
+  document\bson\mongo_c_driver\bson_iter_codewscope(input_iter input_length input_scope_len input_scope)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:161](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L161)
+  Источник: [bson-iter.h:161](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L161) · [bson-iter.c:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_161596caa78aa80d).
 
 - [`document\bson\bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L16953)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L16953):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_date_time(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_date_time(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3372,24 +3476,24 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L17596)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L17596):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_dbpointer(iter := input_iter; collection_len := input_collection_len; collection := input_collection; oid := input_oid)
+  document\bson\mongo_c_driver\bson_iter_dbpointer(input_iter input_collection_len input_collection input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L165)
+  Источник: [bson-iter.h:165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L165) · [bson-iter.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1624)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7e172cf3a97caab2).
 
 - [`document\bson\bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L17568)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L17568):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_decimal128(iter := input_iter; dec := input_dec)
+  document\bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3404,10 +3508,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** А #bson_decimal128_t.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17581):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_decimal128_unsafe(iter := input_iter; dec := input_dec)
+  document\bson\mongo_c_driver\bson_iter_decimal128_unsafe(input_iter input_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3418,24 +3522,24 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L17679)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L17679):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_document(iter := input_iter; document_len := input_document_len; document := input_document)
+  document\bson\mongo_c_driver\bson_iter_document(input_iter input_document_len input_document)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:169](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L169)
+  Источник: [bson-iter.h:169](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L169) · [bson-iter.c:1867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1867)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4a139b12bf88197b).
 
 - [`document\bson\bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L17044)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L17044):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_double(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_double(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3450,10 +3554,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** А double.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17052):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_double_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3464,10 +3568,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L17735)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L17735):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_dup_utf8(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_dup_utf8(input_iter input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3478,10 +3582,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L16932)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L16932):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int32(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_int32(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3496,10 +3600,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** 32-битное integer со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16939):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int32_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_int32_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3510,10 +3614,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L16958)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L16958):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int64(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_int64(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3528,10 +3632,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** 64-битное integer со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16965):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int64_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_int64_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3542,10 +3646,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L16974)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L16974):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_oid(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_oid(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3560,10 +3664,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** #bson_oid_t, который не следует изменять или освобождать.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L16981):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_oid_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3574,10 +3678,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L17608)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L17608):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_regex(iter := input_iter; options := input_options)
+  document\bson\mongo_c_driver\bson_iter_regex(input_iter input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3588,24 +3692,24 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L17718)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L17718):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_symbol(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_symbol(input_iter input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:484](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L484)
+  Источник: [bson-iter.h:484](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L484) · [bson-iter.c:1684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1684)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5c122c1d25eb062c).
 
 - [`document\bson\bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L17006)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L17006):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_time_t(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_time_t(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3620,10 +3724,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** time_t, содержащий количество секунд, прошедших с эпохи UNIX в UTC.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17013):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_time_t_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_time_t_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3634,24 +3738,24 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L17654)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L17654):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timestamp(iter := input_iter; timestamp := input_timestamp; increment := input_increment)
+  document\bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp input_increment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L448)
+  Источник: [bson-iter.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L448) · [bson-iter.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a11dbe54a4e44afd).
 
 - [`document\bson\bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L17634)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L17634):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timeval(iter := input_iter; tv := input_tv)
+  document\bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3664,10 +3768,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   bson_iter_timeval_unsafe:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17641):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timeval_unsafe(iter := input_iter; tv := input_tv)
+  document\bson\mongo_c_driver\bson_iter_timeval_unsafe(input_iter input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3678,15 +3782,15 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L17724)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L17724):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-iter.h:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L374)
+  Источник: [bson-iter.h:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L374) · [bson-iter.c:1426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.c#L1426)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_73c32af600cde95b).
 
@@ -3694,10 +3798,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   bson_iter_utf8_len_unsafe:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17030):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3712,10 +3816,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   **Результат:** string, которую не следует изменять или освобождать.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L17749):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8_unsafe(iter := input_iter; length := input_length)
+  document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3726,10 +3830,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L20063)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L20063):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_value(iter := input_iter)
+  document\bson\mongo_c_driver\bson_iter_value(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3740,10 +3844,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19674)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19674):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view_out input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3754,10 +3858,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19686)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19686):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3768,10 +3872,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19726)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19726):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_out input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3782,10 +3886,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19738)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19738):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3796,10 +3900,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19778)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19778):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_view_out input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3810,10 +3914,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19790)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L19790):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(view_out := input_view_out; iter := input_iter)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_out input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3824,38 +3928,38 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L19816)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L19816):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_begin(writer := input_writer; bson := input_bson)
+  document\bson\mongo_c_driver\bson_writer_begin(input_writer input_bson)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-writer.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L49)
+  Источник: [bson-writer.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L49) · [bson-writer.c:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.c#L148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f61df43bfd84a702).
 
 - [`document\bson\bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L20191)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L20191):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_destroy(writer := input_writer)
+  document\bson\mongo_c_driver\bson_writer_destroy(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-writer.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L45)
+  Источник: [bson-writer.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-writer.h#L45) · [bson-writer.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.c#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_96b092e589d3e14a).
 
 - [`document\bson\bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L20196)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L20196):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_end(writer := input_writer)
+  document\bson\mongo_c_driver\bson_writer_end(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3866,10 +3970,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L20183)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L20183):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_get_length(writer := input_writer)
+  document\bson\mongo_c_driver\bson_writer_get_length(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3880,10 +3984,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L20201)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L20201):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_rollback(writer := input_writer)
+  document\bson\mongo_c_driver\bson_writer_rollback(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3906,10 +4010,10 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
   bson_check_version:
 
-  **Форма вызова:**
+  **Форма вызова [`bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L17300):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_check_version(required_major := input_required_major; required_minor := input_required_minor; required_micro := input_required_micro)
+  document\bson\mongo_c_driver\bson_check_version(input_required_major input_required_minor input_required_micro)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3920,85 +4024,85 @@ C99Help_databases_mongo_c_driver\Examples\usage\run()
 
 - [`document\bson\bson_compare`](../../docs/core_catalog/bindings/document.lm2#L17165)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_compare`](../../docs/core_catalog/bindings/document.lm2#L17165):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_compare(bson := input_bson; other := input_other)
+  document\bson\mongo_c_driver\bson_compare(input_bson input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:392](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L392)
+  Источник: [bson.h:392](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L392) · [bson.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L383)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d9543cd59bfd5bb8).
 
 - [`document\bson\bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L17183)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L17183):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_count_keys(bson := input_bson)
+  document\bson\mongo_c_driver\bson_count_keys(input_bson)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L363)
+  Источник: [bson.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L363) · [bson.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_38a53c6d47b65faa).
 
 - [`document\bson\bson_equal`](../../docs/core_catalog/bindings/document.lm2#L17154)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_equal`](../../docs/core_catalog/bindings/document.lm2#L17154):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_equal(bson := input_bson; other := input_other)
+  document\bson\mongo_c_driver\bson_equal(input_bson input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L404)
+  Источник: [bson.h:404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L404) · [bson.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a5c0b524c7263fa1).
 
 - [`document\bson\bson_validate`](../../docs/core_catalog/bindings/document.lm2#L17794)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_validate`](../../docs/core_catalog/bindings/document.lm2#L17794):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate(bson := input_bson; flags := input_flags; offset := input_offset)
+  document\bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:418](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L418)
+  Источник: [bson.h:418](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L418) · [bson.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f7eba4bbe6a5ce0c).
 
 - [`document\bson\bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L17824)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L17824):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate_with_error(bson := input_bson; flags := input_flags; error := input_error)
+  document\bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:432](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L432)
+  Источник: [bson.h:432](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L432) · [bson.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a91a6e7c6643e407).
 
 - [`document\bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L17810)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L17810):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate_with_error_and_offset(bson := input_bson; flags := input_flags; offset := input_offset; error := input_error)
+  document\bson\mongo_c_driver\bson_validate_with_error_and_offset(input_bson input_flags input_offset input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L448)
+  Источник: [bson.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L448) · [bson.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_893399d2ad94433b).
 
@@ -4016,10 +4120,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20108)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L20108):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_destroy(reader := input_reader)
+  document\bson\mongo_c_driver\bson_reader_destroy(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4030,10 +4134,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18966)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L18966):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_read(reader := input_reader; reached_eof := input_reached_eof)
+  document\bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4046,10 +4150,10 @@ Reader последовательно читает документы BSON из 
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L20114):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_reset(reader := input_reader)
+  document\bson\mongo_c_driver\bson_reader_reset(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4060,10 +4164,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L20100)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L20100):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_tell(reader := input_reader)
+  document\bson\mongo_c_driver\bson_reader_tell(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4074,10 +4178,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17353)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17353):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4088,10 +4192,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L17369)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L17369):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4102,10 +4206,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L17385)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L17385):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_write(view := input_view; values := input_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_float32_view_write(input_view input_values input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4116,10 +4220,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17401)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L17401):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4130,10 +4234,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L17417)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L17417):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_read(view := input_view; values_out := input_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4144,10 +4248,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L17433)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L17433):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_write(view := input_view; values := input_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_int8_view_write(input_view input_values input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4158,10 +4262,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17449)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17449):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(view := input_view; packed_values_out := input_packed_values_out; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4172,10 +4276,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17513)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L17513):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(view := input_view; packed_values_out := input_packed_values_out; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4186,10 +4290,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L17481)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L17481):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(view := input_view; packed_values := input_packed_values; byte_count := input_byte_count; vector_offset_bytes := input_vector_offset_bytes)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view input_packed_values input_byte_count input_vector_offset_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4212,7 +4316,7 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L19899)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L19899):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_bcon_magic()
@@ -4226,7 +4330,7 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L19904)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L19904):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_bcone_magic()
@@ -4240,15 +4344,15 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L20033)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L20033):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_destroy(context := input_context)
+  document\bson\mongo_c_driver\bson_context_destroy(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-context.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L50)
+  Источник: [bson-context.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-context.h#L50) · [bson-context.c:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-context.c#L324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_28f9bee9cd4b332f).
 
@@ -4270,58 +4374,66 @@ Reader последовательно читает документы BSON из 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L20153):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_destroy(input_bson)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson.h:312](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L312) · [hello_bson.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a6e2a3766da26d22).
 
 - [`document\bson\bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L18980)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L18980):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_destroy_with_steal(bson := input_bson; steal := input_steal; length := input_length)
+  document\bson\mongo_c_driver\bson_destroy_with_steal(input_bson input_steal input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L341)
+  Источник: [bson.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L341) · [bson.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L323)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_19f51a373b833db6).
 
 - [`document\bson\bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18253)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18253):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_realloc(mem := input_mem; num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_realloc(input_mem input_num_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L55)
+  Источник: [memory.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L55) · [memory.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_dca9b99ba2bc004e).
 
 - [`document\bson\bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18277)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18277):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_realloc_ctx(mem := input_mem; num_bytes := input_num_bytes; ctx := input_ctx)
+  document\bson\mongo_c_driver\bson_realloc_ctx(input_mem input_num_bytes input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L57)
+  Источник: [memory.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L57) · [memory.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_546760db6d4ab1b2).
 
 - [`document\bson\bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L19636)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L19636):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reserve_buffer(bson := input_bson; total_size := input_total_size)
+  document\bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4332,10 +4444,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_steal`](../../docs/core_catalog/bindings/document.lm2#L20164)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_steal`](../../docs/core_catalog/bindings/document.lm2#L20164):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_steal(dst := input_dst; src := input_src)
+  document\bson\mongo_c_driver\bson_steal(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4353,10 +4465,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20237)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20237):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_binary_data_length(element_count := input_element_count)
+  document\bson\mongo_c_driver\bson_vector_float32_binary_data_length(input_element_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4367,10 +4479,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16750)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16750):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4381,10 +4493,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L16769)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L16769):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4395,10 +4507,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20242)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20242):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_binary_data_length(element_count := input_element_count)
+  document\bson\mongo_c_driver\bson_vector_int8_binary_data_length(input_element_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4409,10 +4521,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16788)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16788):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_length(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4423,10 +4535,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16779)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16779):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4437,10 +4549,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L16816)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L16816):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4451,10 +4563,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16807)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L16807):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_pointer(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4465,10 +4577,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20247)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L20247):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(element_count := input_element_count)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(input_element_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4479,10 +4591,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16826)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L16826):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4493,10 +4605,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16831)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16831):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4507,10 +4619,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16836)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16836):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4521,10 +4633,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17465)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17465):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(view := input_view; unpacked_values_out := input_unpacked_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4535,10 +4647,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L16855)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L16855):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4549,10 +4661,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16860)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L16860):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4563,10 +4675,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L17497)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L17497):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(view := input_view; unpacked_values := input_unpacked_values; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(input_view input_unpacked_values input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4577,10 +4689,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16865)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L16865):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(view := input_view)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4591,10 +4703,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17529)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L17529):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(view := input_view; unpacked_values_out := input_unpacked_values_out; element_count := input_element_count; vector_offset_elements := input_vector_offset_elements)
+  document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4607,10 +4719,10 @@ Reader последовательно читает документы BSON из 
 
   Деталь реализации, не являющаяся частью документированного API.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L17262):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(byte_1 := input_byte_1)
+  document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4628,57 +4740,57 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L20222)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L20222):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_aligned_alloc(alignment := input_alignment; num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_aligned_alloc(input_alignment input_num_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L47)
+  Источник: [memory.h:47](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L47) · [memory.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0dc0ec9621f3915e).
 
 - [`document\bson\bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20228)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20228):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_aligned_alloc0(alignment := input_alignment; num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_aligned_alloc0(input_alignment input_num_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L49)
+  Источник: [memory.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L49) · [memory.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L205)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8523a42aa2053927).
 
 - [`document\bson\bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L20272)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L20272):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_alloc(num_elems := input_num_elems; elem_size := input_elem_size)
+  document\bson\mongo_c_driver\bson_array_alloc(input_num_elems input_elem_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L51)
+  Источник: [memory.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L51) · [memory.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L247)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e6cf5a9def3d52b8).
 
 - [`document\bson\bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20278)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L20278):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_alloc0(num_elems := input_num_elems; elem_size := input_elem_size)
+  document\bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L53)
+  Источник: [memory.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L53) · [memory.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L279)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_de5be01d1056143a).
 
@@ -4693,10 +4805,10 @@ Reader последовательно читает документы BSON из 
 
   --------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18019):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_ascii_strtoll(str := input_str; endptr := input_endptr; base := input_base)
+  document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4709,10 +4821,10 @@ Reader последовательно читает документы BSON из 
 
   Сбросьте содержимое bson_error_t, чтобы указать отсутствие ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L20044):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_error_clear(error := input_error)
+  document\bson\mongo_c_driver\bson_error_clear(input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4740,16 +4852,24 @@ Reader последовательно читает документы BSON из 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`bson_free`](../../docs/core_catalog/bindings/document.lm2#L19975):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_free(input_mem)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [memory.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L59) · [hello_bson.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/hello_bson.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ce721265f77302ba).
 
 - [`document\bson\bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L17241)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L17241):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_gettimeofday(tv := input_tv)
+  document\bson\mongo_c_driver\bson_gettimeofday(input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4760,10 +4880,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L17286)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L17286):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_isspace(c := input_c)
+  document\bson\mongo_c_driver\bson_isspace(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4774,35 +4894,35 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L20256)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L20256):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_malloc(num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_malloc(input_num_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L43)
+  Источник: [memory.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L43) · [memory.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L88)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_321d694deec0d88f).
 
 - [`document\bson\bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L20261)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L20261):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_malloc0(num_bytes := input_num_bytes)
+  document\bson\mongo_c_driver\bson_malloc0(input_num_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L45)
+  Источник: [memory.h:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L45) · [memory.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_fc2459ffeddf997d).
 
 - [`document\bson\bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L19966)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L19966):**
 
   ```lm2
   document\bson\mongo_c_driver\bson_mem_restore_vtable()
@@ -4816,7 +4936,7 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_snprintf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_778040cac0392684)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `bson_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [bson-string.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L51)
 
@@ -4824,10 +4944,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L17204)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L17204):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strcasecmp(s1 := input_s1; s2 := input_s2)
+  document\bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4858,13 +4978,21 @@ Reader последовательно читает документы BSON из 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
+  **Форма вызова [`bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L17213):**
+
+  ```lm2
+  document\bson\mongo_c_driver\bson_strdup(input_str)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [bson-string.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-string.h#L33) · [mongoc-ping.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L47)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b8d3f61ecb807f09).
 
 - [`document\bson\bson_strdup_printf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d22b1f93b2295e8)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `bson_strdup_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   **Фрагмент исходного примера:**
 
@@ -4892,10 +5020,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L17953)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L17953):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strdupv_printf(format := input_format; args := input_args)
+  document\bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4906,10 +5034,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18205)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18205):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strerror_r(err_code := input_err_code; buf := input_buf; buflen := input_buflen)
+  document\bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4920,10 +5048,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L20210)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L20210):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strfreev(strv := input_strv)
+  document\bson\mongo_c_driver\bson_strfreev(input_strv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4934,10 +5062,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L19829)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L19829):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strncpy(dst := input_dst; src := input_src; size := input_size)
+  document\bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4948,10 +5076,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18053)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18053):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strndup(str := input_str; n_bytes := input_n_bytes)
+  document\bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4962,10 +5090,10 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18031)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18031):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strnlen(s := input_s; maxlen := input_maxlen)
+  document\bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4976,24 +5104,24 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L18168)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L18168):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_uint32_to_string(value := input_value; strptr := input_strptr; str := input_str; size := input_size)
+  document\bson\mongo_c_driver\bson_uint32_to_string(input_value input_strptr input_str input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-keys.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-keys.h#L32)
+  Источник: [bson-keys.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-keys.h#L32) · [bson-keys.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-keys.c#L113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2ca1bf6dc6048906).
 
 - [`document\bson\bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L19845)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L19845):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vsnprintf(str := input_str; size := input_size; format := input_format; ap := input_ap)
+  document\bson\mongo_c_driver\bson_vsnprintf(input_str input_size input_format input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5004,15 +5132,15 @@ Reader последовательно читает документы BSON из 
 
 - [`document\bson\bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18263)
 
-  **Форма вызова:**
+  **Форма вызова [`bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18263):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_zero_free(mem := input_mem; size := input_size)
+  document\bson\mongo_c_driver\bson_zero_free(input_mem input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [memory.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L61)
+  Источник: [memory.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L61) · [memory.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2ca7242b6effe33b).
 

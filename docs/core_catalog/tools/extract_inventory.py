@@ -144,6 +144,18 @@ COMMENT=re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
 def clean_comments(text):
     return COMMENT.sub(lambda m: ''.join('\n' if c=='\n' else ' ' for c in m[0]) if m[0].startswith(('/',)) else m[0],text)
 
+def splice_source(text):
+    """C phase-2 splicing plus an exact map back to physical source offsets.
+
+    Splicing precedes comments and directives. It can join identifiers or
+    continue a // comment, so replacing the slash by whitespace is incorrect.
+    """
+    parts=[];offsets=[];start=0
+    for match in re.finditer(r'\\\r?\n',text):
+        parts.append(text[start:match.start()]);offsets.extend(range(start,match.start()));start=match.end()
+    parts.append(text[start:]);offsets.extend(range(start,len(text)))
+    return ''.join(parts),offsets
+
 def logical_preprocessor(text):
     """Yield complete directive spans, including every continued physical line."""
     offset=0;begin=None;parts=[]
@@ -212,6 +224,30 @@ def scan_decl(tokens,text,body=False):
         nesting.append(level)
         if v=='(':level+=1
         elif v==')':level=max(0,level-1)
+    # A function can return a pointer to an array: T (*name(args))[N].
+    # Its callable name is inside the pointer group; the preceding type word
+    # is never the name. Retain the complete pointed-to array in the result.
+    for i in range(len(tokens)-7):
+        if nesting[i] or vals[i]!='(' or vals[i+1]!='*':continue
+        ni=i+2
+        while ni<len(vals) and vals[ni] in ('*','const','volatile','restrict'):ni+=1
+        if ni+1>=len(vals) or not re.fullmatch(r'[A-Za-z_]\w*',vals[ni]) or vals[ni] in TYPE_WORDS or vals[ni+1]!='(':continue
+        a=ni+1;depth=1;b=a+1
+        while b<len(vals) and depth:
+            depth+=(vals[b]=='(')-(vals[b]==')');b+=1
+        if depth or b+1>=len(vals) or vals[b]!=')' or vals[b+1]!='[':continue
+        cursor=b+1
+        while cursor<len(vals) and vals[cursor]=='[':
+            depth=1;cursor+=1
+            while cursor<len(vals) and depth:
+                depth+=(vals[cursor]=='[')-(vals[cursor]==']');cursor+=1
+            if depth:break
+        if depth or cursor!=len(vals):continue
+        prefix=render(tokens[:i])
+        if not prefix or 'typedef' in vals[:i]:continue
+        kind='static_inline' if any(x in prefix.lower() for x in ('inline','forceinline')) else 'static_header_function' if 'static' in vals[:i] else 'function'
+        returned=tokens[:ni]+tokens[b:]
+        return dict(name=vals[ni],kind=kind,return_type=render(returned),parameters=params_from(tokens[a+1:b-1]),signature=render(tokens),offset=tokens[ni][1],body=body)
     for i in range(len(tokens)-4):
         if nesting[i]!=0 or vals[i]!='(':continue
         depth=1;close=i+1
@@ -264,12 +300,13 @@ def scan_decl(tokens,text,body=False):
 def declarations(text):
     # Keep all conditional branches in the raw census; mask preprocessor logical
     # lines so function macro bodies cannot impersonate real declarations.
-    clean=clean_comments(text)
+    spliced,offsets=splice_source(text)
+    clean=clean_comments(spliced)
     chunks=[];last=0
     for a,b,part in logical_preprocessor(clean):
         chunks.append(clean[last:a]);chunks.append(''.join('\n' if c=='\n' else ' ' for c in part));last=b
     chunks.append(clean[last:]);masked=''.join(chunks)
-    tokens=[(m[0],m.start(),m.end()) for m in TOKEN.finditer(masked)]
+    tokens=[(m[0],offsets[m.start()],offsets[m.end()-1]+1) for m in TOKEN.finditer(masked)]
     result=[];start=0;i=0;paren=0;bracket=0
     while i<len(tokens):
         v=tokens[i][0]
@@ -304,13 +341,14 @@ def declarations(text):
     return result
 
 def macro_records(text):
-    clean=clean_comments(text)
+    spliced,offsets=splice_source(text)
+    clean=clean_comments(spliced)
     pattern=re.compile(r'^[ \t]*#\s*define\s+([A-Za-z_]\w*)\((.*?)\)(.*)',re.S)
     for offset,end,logical in logical_preprocessor(clean):
-        m=pattern.match(logical.replace('\\\n',' '))
+        m=pattern.match(logical)
         if not m:continue
         name,args,body=m.group(1,2,3);body=normalize(body)
-        yield dict(name=name,kind='template' if ('##' in body and ('(' in body or 'typedef' in body)) else 'function_macro',signature=f'{name}({args})',return_type=None,parameters=[{'name':a.strip(),'c_type':None,'declaration':a.strip()} for a in args.split(',') if a.strip()],offset=offset,body=False,macro_replacement=body,unresolved=True)
+        yield dict(name=name,kind='template' if ('##' in body and ('(' in body or 'typedef' in body)) else 'function_macro',signature=f'{name}({args})',return_type=None,parameters=[{'name':a.strip(),'c_type':None,'declaration':a.strip()} for a in args.split(',') if a.strip()],offset=offsets[offset],body=False,macro_replacement=body,unresolved=True)
 
 def conditions_by_line(text):
     stack=[];out={};line=1;continued=False

@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_2d81a5a9e0f0d3cc"></a>
 ## `lmx_embedding_status_string`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `status` | `lmx_embedding_status` | Параметр исходного C-объявления. |
+| `status` | `c.lmx_embedding_status` | — |
 
 ```c
 const char * lmx_embedding_status_string ( lmx_embedding_status status )
@@ -19,10 +21,10 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L187):**
 
 ```lm2
-ml\embedding\static_embeddings\lmx_embedding_status_string(status := input_status)
+ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,14 +39,14 @@ ml\embedding\static_embeddings\lmx_embedding_status_string(status := input_statu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `const lmx_embedding_table *` | Параметр исходного C-объявления. |
-| `ids` | `const uint32_t *` | Параметр исходного C-объявления. |
-| `token_count` | `size_t` | Параметр исходного C-объявления. |
-| `normalize` | `int` | Параметр исходного C-объявления. |
-| `output` | `float *` | Параметр исходного C-объявления. |
-| `output_count` | `size_t` | Параметр исходного C-объявления. |
+| `table` | `c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e` | — |
+| `ids` | `c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e` | — |
+| `token_count` | `size_t` | — |
+| `normalize` | `int` | — |
+| `output` | `@float` | — |
+| `output_count` | `size_t` | — |
 
 ```c
 lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_table * table , const uint32_t * ids , size_t token_count , int normalize , float * output , size_t output_count )
@@ -62,10 +64,10 @@ output_count должен быть не меньше table->dimensions; лишн
 
 **Native result:** `lmx_embedding_status`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L208):**
 
 ```lm2
-ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table := input_table; ids := input_ids; token_count := input_token_count; normalize := input_normalize; output := input_output; output_count := input_output_count)
+ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_f91225f3e3679465"></a>
 ## `codepage_decode`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `len` | `size_t` | — |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )
@@ -23,10 +25,10 @@ char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`codepage_decode`](../document.lm2#L94730):**
 
 ```lm2
-document\sheet\libxls\codepage_decode(s := input_s; len := input_len; pWB := input_pWB)
+document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,12 +41,12 @@ document\sheet\libxls\codepage_decode(s := input_s; len := input_len; pWB := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `is2` | `BYTE` | Параметр исходного C-объявления. |
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `len` | `size_t` | — |
+| `is2` | `c.BYTE` | — |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )
@@ -54,10 +56,10 @@ char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`get_string`](../document.lm2#L94714):**
 
 ```lm2
-document\sheet\libxls\get_string(s := input_s; len := input_len; is2 := input_is2; pWB := input_pWB)
+document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,10 +72,10 @@ document\sheet\libxls\get_string(s := input_s; len := input_len; is2 := input_is
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `len` | `size_t` | — |
 
 ```c
 char * transcode_utf16_to_utf8 ( const char * s , size_t len )
@@ -83,10 +85,10 @@ char * transcode_utf16_to_utf8 ( const char * s , size_t len )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`transcode_utf16_to_utf8`](../document.lm2#L94697):**
 
 ```lm2
-document\sheet\libxls\transcode_utf16_to_utf8(s := input_s; len := input_len)
+document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,11 +101,11 @@ document\sheet\libxls\transcode_utf16_to_utf8(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `len` | `size_t` | — |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )
@@ -113,10 +115,10 @@ char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`unicode_decode`](../document.lm2#L94738):**
 
 ```lm2
-document\sheet\libxls\unicode_decode(s := input_s; len := input_len; pWB := input_pWB)
+document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,9 +131,9 @@ document\sheet\libxls\unicode_decode(s := input_s; len := input_len; pWB := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `char *` | Параметр исходного C-объявления. |
+| `str` | `@char` | — |
 
 ```c
 void verbose ( char * str )
@@ -141,10 +143,10 @@ void verbose ( char * str )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`verbose`](../document.lm2#L94914):**
 
 ```lm2
-document\sheet\libxls\verbose(str := input_str)
+document\sheet\libxls\verbose(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,9 +159,9 @@ document\sheet\libxls\verbose(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `debug` | `int` | Параметр исходного C-объявления. |
+| `debug` | `int` | — |
 
 ```c
 int xls ( int debug )
@@ -167,10 +169,10 @@ int xls ( int debug )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`xls`](../document.lm2#L94657):**
 
 ```lm2
-document\sheet\libxls\xls(debug := input_debug)
+document\sheet\libxls\xls(input_debug)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,11 +187,11 @@ document\sheet\libxls\xls(debug := input_debug)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWS` | `xlsWorkSheet *` | Параметр исходного C-объявления. |
-| `cellRow` | `WORD` | Параметр исходного C-объявления. |
-| `cellCol` | `WORD` | Параметр исходного C-объявления. |
+| `pWS` | `@c.xlsWorkSheet` | — |
+| `cellRow` | `c.WORD` | — |
+| `cellCol` | `c.WORD` | — |
 
 ```c
 xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )
@@ -197,10 +199,10 @@ xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )
 
 **Native result:** `xlsCell *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_cell`](../document.lm2#L94807):**
 
 ```lm2
-document\sheet\libxls\xls_cell(pWS := input_pWS; cellRow := input_cellRow; cellCol := input_cellCol)
+document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,9 +217,9 @@ document\sheet\libxls\xls_cell(pWS := input_pWS; cellRow := input_cellRow; cellC
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 void xls_close_WB ( xlsWorkBook * pWB )
@@ -225,10 +227,10 @@ void xls_close_WB ( xlsWorkBook * pWB )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_close_WB`](../document.lm2#L94881):**
 
 ```lm2
-document\sheet\libxls\xls_close_WB(pWB := input_pWB)
+document\sheet\libxls\xls_close_WB(input_pWB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,9 +245,9 @@ document\sheet\libxls\xls_close_WB(pWB := input_pWB)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWS` | `xlsWorkSheet *` | Параметр исходного C-объявления. |
+| `pWS` | `@c.xlsWorkSheet` | — |
 
 ```c
 void xls_close_WS ( xlsWorkSheet * pWS )
@@ -253,10 +255,10 @@ void xls_close_WS ( xlsWorkSheet * pWS )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_close_WS`](../document.lm2#L94904):**
 
 ```lm2
-document\sheet\libxls\xls_close_WS(pWS := input_pWS)
+document\sheet\libxls\xls_close_WS(input_pWS)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -271,9 +273,9 @@ document\sheet\libxls\xls_close_WS(pWS := input_pWS)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSI` | `xlsSummaryInfo *` | Параметр исходного C-объявления. |
+| `pSI` | `@c.xlsSummaryInfo` | — |
 
 ```c
 void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
@@ -281,10 +283,10 @@ void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_close_summaryInfo`](../document.lm2#L94843):**
 
 ```lm2
-document\sheet\libxls\xls_close_summaryInfo(pSI := input_pSI)
+document\sheet\libxls\xls_close_summaryInfo(input_pSI)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,9 +301,9 @@ document\sheet\libxls\xls_close_summaryInfo(pSI := input_pSI)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 char * xls_getCSS ( xlsWorkBook * pWB )
@@ -309,10 +311,10 @@ char * xls_getCSS ( xlsWorkBook * pWB )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_getCSS`](../document.lm2#L94873):**
 
 ```lm2
-document\sheet\libxls\xls_getCSS(pWB := input_pWB)
+document\sheet\libxls\xls_getCSS(input_pWB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -327,10 +329,10 @@ document\sheet\libxls\xls_getCSS(pWB := input_pWB)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `color` | `const WORD` | Параметр исходного C-объявления. |
-| `def` | `WORD` | Параметр исходного C-объявления. |
+| `color` | `c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980` | — |
+| `def` | `c.WORD` | — |
 
 ```c
 DWORD xls_getColor ( const WORD color , WORD def )
@@ -338,10 +340,10 @@ DWORD xls_getColor ( const WORD color , WORD def )
 
 **Native result:** `DWORD`.
 
-**Форма вызова:**
+**Форма вызова [`xls_getColor`](../document.lm2#L94669):**
 
 ```lm2
-document\sheet\libxls\xls_getColor(color := input_color; def := input_def)
+document\sheet\libxls\xls_getColor(input_color input_def)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,9 +358,9 @@ document\sheet\libxls\xls_getColor(color := input_color; def := input_def)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `xls_error_t` | Параметр исходного C-объявления. |
+| `code` | `c.xls_error_t` | — |
 
 ```c
 const char * xls_getError ( xls_error_t code )
@@ -366,10 +368,10 @@ const char * xls_getError ( xls_error_t code )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_getError`](../document.lm2#L94638):**
 
 ```lm2
-document\sheet\libxls\xls_getError(code := input_code)
+document\sheet\libxls\xls_getError(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,7 +394,7 @@ const char * xls_getVersion ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_getVersion`](../document.lm2#L94816):**
 
 ```lm2
 document\sheet\libxls\xls_getVersion()
@@ -410,10 +412,10 @@ document\sheet\libxls\xls_getVersion()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
-| `num` | `int` | Параметр исходного C-объявления. |
+| `pWB` | `@c.xlsWorkBook` | — |
+| `num` | `int` | — |
 
 ```c
 xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )
@@ -421,10 +423,10 @@ xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )
 
 **Native result:** `xlsWorkSheet *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_getWorkSheet`](../document.lm2#L94780):**
 
 ```lm2
-document\sheet\libxls\xls_getWorkSheet(pWB := input_pWB; num := input_num)
+document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,11 +441,11 @@ document\sheet\libxls\xls_getWorkSheet(pWB := input_pWB; num := input_num)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
-| `cell` | `struct st_cell_data *` | Параметр исходного C-объявления. |
-| `label` | `BYTE *` | Параметр исходного C-объявления. |
+| `pWB` | `@c.xlsWorkBook` | — |
+| `cell` | `c.lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772` | — |
+| `label` | `@c.BYTE` | — |
 
 ```c
 char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * label )
@@ -451,10 +453,10 @@ char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * la
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_getfcell`](../document.lm2#L94768):**
 
 ```lm2
-document\sheet\libxls\xls_getfcell(pWB := input_pWB; cell := input_cell; label := input_label)
+document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,10 +471,10 @@ document\sheet\libxls\xls_getfcell(pWB := input_pWB; cell := input_cell; label :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `const char *` | Параметр исходного C-объявления. |
-| `charset` | `const char *` | Параметр исходного C-объявления. |
+| `file` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
 
 ```c
 xlsWorkBook * xls_open ( const char * file , const char * charset )
@@ -482,10 +484,10 @@ xlsWorkBook * xls_open ( const char * file , const char * charset )
 
 **Native result:** `xlsWorkBook *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_open`](../document.lm2#L94583):**
 
 ```lm2
-document\sheet\libxls\xls_open(file := input_file; charset := input_charset)
+document\sheet\libxls\xls_open(input_file input_charset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,12 +500,12 @@ document\sheet\libxls\xls_open(file := input_file; charset := input_charset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `data_len` | `size_t` | Параметр исходного C-объявления. |
-| `charset` | `const char *` | Параметр исходного C-объявления. |
-| `outError` | `xls_error_t *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_knowledge_extra_libxls_readonly_unsigned_char_9a23fc4b98` | — |
+| `data_len` | `size_t` | — |
+| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `outError` | `@c.xls_error_t` | — |
 
 ```c
 xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , const char * charset , xls_error_t * outError )
@@ -511,10 +513,10 @@ xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , c
 
 **Native result:** `xlsWorkBook *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_open_buffer`](../document.lm2#L94754):**
 
 ```lm2
-document\sheet\libxls\xls_open_buffer(data := input_data; data_len := input_data_len; charset := input_charset; outError := input_outError)
+document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,11 +531,11 @@ document\sheet\libxls\xls_open_buffer(data := input_data; data_len := input_data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `const char *` | Параметр исходного C-объявления. |
-| `charset` | `const char *` | Параметр исходного C-объявления. |
-| `outError` | `xls_error_t *` | Параметр исходного C-объявления. |
+| `file` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | 8-битный encoding для преобразования 16-битных strings spreadsheet; по умолчанию UTF-8. |
+| `outError` | `@c.xls_error_t` | — |
 
 ```c
 xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_error_t * outError )
@@ -543,15 +545,15 @@ xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_err
 
 **Native result:** `xlsWorkBook *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_open_file`](../document.lm2#L94684):**
 
 ```lm2
-document\sheet\libxls\xls_open_file(file := input_file; charset := input_charset; outError := input_outError)
+document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L75) · [xls.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L77)
+Источник: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L75) · [xls.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L77) · [xls.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L76)
 
 
 <a id="method-capi_cb8934b986ec8584"></a>
@@ -559,9 +561,9 @@ document\sheet\libxls\xls_open_file(file := input_file; charset := input_charset
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )
@@ -569,10 +571,10 @@ xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )
 
 **Native result:** `xls_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`xls_parseWorkBook`](../document.lm2#L94853):**
 
 ```lm2
-document\sheet\libxls\xls_parseWorkBook(pWB := input_pWB)
+document\sheet\libxls\xls_parseWorkBook(input_pWB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,9 +589,9 @@ document\sheet\libxls\xls_parseWorkBook(pWB := input_pWB)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWS` | `xlsWorkSheet *` | Параметр исходного C-объявления. |
+| `pWS` | `@c.xlsWorkSheet` | — |
 
 ```c
 xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )
@@ -597,10 +599,10 @@ xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )
 
 **Native result:** `xls_error_t`.
 
-**Форма вызова:**
+**Форма вызова [`xls_parseWorkSheet`](../document.lm2#L94896):**
 
 ```lm2
-document\sheet\libxls\xls_parseWorkSheet(pWS := input_pWS)
+document\sheet\libxls\xls_parseWorkSheet(input_pWS)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -615,10 +617,10 @@ document\sheet\libxls\xls_parseWorkSheet(pWS := input_pWS)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWS` | `xlsWorkSheet *` | Параметр исходного C-объявления. |
-| `cellRow` | `WORD` | Параметр исходного C-объявления. |
+| `pWS` | `@c.xlsWorkSheet` | — |
+| `cellRow` | `c.WORD` | — |
 
 ```c
 xlsRow * xls_row ( xlsWorkSheet * pWS , WORD cellRow )
@@ -628,10 +630,10 @@ function полезности
 
 **Native result:** `xlsRow *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_row`](../document.lm2#L94793):**
 
 ```lm2
-document\sheet\libxls\xls_row(pWS := input_pWS; cellRow := input_cellRow)
+document\sheet\libxls\xls_row(input_pWS input_cellRow)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,9 +646,9 @@ document\sheet\libxls\xls_row(pWS := input_pWS; cellRow := input_cellRow)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handler` | `xls_formula_handler` | Параметр исходного C-объявления. |
+| `handler` | `c.xls_formula_handler` | — |
 
 ```c
 void xls_set_formula_hander ( xls_formula_handler handler )
@@ -654,10 +656,10 @@ void xls_set_formula_hander ( xls_formula_handler handler )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_set_formula_hander`](../document.lm2#L94647):**
 
 ```lm2
-document\sheet\libxls\xls_set_formula_hander(handler := input_handler)
+document\sheet\libxls\xls_set_formula_hander(input_handler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,9 +674,9 @@ document\sheet\libxls\xls_set_formula_hander(handler := input_handler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bof` | `BOF *` | Параметр исходного C-объявления. |
+| `bof` | `@c.BOF` | — |
 
 ```c
 void xls_showBOF ( BOF * bof )
@@ -682,10 +684,10 @@ void xls_showBOF ( BOF * bof )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_showBOF`](../document.lm2#L94825):**
 
 ```lm2
-document\sheet\libxls\xls_showBOF(bof := input_bof)
+document\sheet\libxls\xls_showBOF(input_bof)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -700,9 +702,9 @@ document\sheet\libxls\xls_showBOF(bof := input_bof)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 void xls_showBookInfo ( xlsWorkBook * pWB )
@@ -710,10 +712,10 @@ void xls_showBookInfo ( xlsWorkBook * pWB )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_showBookInfo`](../document.lm2#L94886):**
 
 ```lm2
-document\sheet\libxls\xls_showBookInfo(pWB := input_pWB)
+document\sheet\libxls\xls_showBookInfo(input_pWB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -728,9 +730,9 @@ document\sheet\libxls\xls_showBookInfo(pWB := input_pWB)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cell` | `struct st_cell_data *` | Параметр исходного C-объявления. |
+| `cell` | `c.lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772` | — |
 
 ```c
 void xls_showCell ( struct st_cell_data * cell )
@@ -738,10 +740,10 @@ void xls_showCell ( struct st_cell_data * cell )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_showCell`](../document.lm2#L94592):**
 
 ```lm2
-document\sheet\libxls\xls_showCell(cell := input_cell)
+document\sheet\libxls\xls_showCell(input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -756,9 +758,9 @@ document\sheet\libxls\xls_showCell(cell := input_cell)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `struct st_colinfo_data *` | Параметр исходного C-объявления. |
+| `col` | `c.lmx_knowledge_extra_libxls_struct_st_colinfo_data_ddf227b408` | — |
 
 ```c
 void xls_showColinfo ( struct st_colinfo_data * col )
@@ -766,10 +768,10 @@ void xls_showColinfo ( struct st_colinfo_data * col )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_showColinfo`](../document.lm2#L94601):**
 
 ```lm2
-document\sheet\libxls\xls_showColinfo(col := input_col)
+document\sheet\libxls\xls_showColinfo(input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -784,9 +786,9 @@ document\sheet\libxls\xls_showColinfo(col := input_col)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `struct st_font_data *` | Параметр исходного C-объявления. |
+| `font` | `c.lmx_knowledge_extra_libxls_struct_st_font_data_939199766d` | — |
 
 ```c
 void xls_showFont ( struct st_font_data * font )
@@ -794,10 +796,10 @@ void xls_showFont ( struct st_font_data * font )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_showFont`](../document.lm2#L94610):**
 
 ```lm2
-document\sheet\libxls\xls_showFont(font := input_font)
+document\sheet\libxls\xls_showFont(input_font)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,9 +814,9 @@ document\sheet\libxls\xls_showFont(font := input_font)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `struct st_format_data *` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_knowledge_extra_libxls_struct_st_format_data_2695ed5f82` | — |
 
 ```c
 void xls_showFormat ( struct st_format_data * format )
@@ -822,10 +824,10 @@ void xls_showFormat ( struct st_format_data * format )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_showFormat`](../document.lm2#L94619):**
 
 ```lm2
-document\sheet\libxls\xls_showFormat(format := input_format)
+document\sheet\libxls\xls_showFormat(input_format)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,9 +842,9 @@ document\sheet\libxls\xls_showFormat(format := input_format)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `row` | `struct st_row_data *` | Параметр исходного C-объявления. |
+| `row` | `c.lmx_knowledge_extra_libxls_struct_st_row_data_ca2b42d1fd` | — |
 
 ```c
 void xls_showROW ( struct st_row_data * row )
@@ -850,10 +852,10 @@ void xls_showROW ( struct st_row_data * row )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_showROW`](../document.lm2#L94628):**
 
 ```lm2
-document\sheet\libxls\xls_showROW(row := input_row)
+document\sheet\libxls\xls_showROW(input_row)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -868,9 +870,9 @@ document\sheet\libxls\xls_showROW(row := input_row)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xf` | `XF8 *` | Параметр исходного C-объявления. |
+| `xf` | `@c.XF8` | — |
 
 ```c
 void xls_showXF ( XF8 * xf )
@@ -878,10 +880,10 @@ void xls_showXF ( XF8 * xf )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xls_showXF`](../document.lm2#L94834):**
 
 ```lm2
-document\sheet\libxls\xls_showXF(xf := input_xf)
+document\sheet\libxls\xls_showXF(input_xf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -896,9 +898,9 @@ document\sheet\libxls\xls_showXF(xf := input_xf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Параметр исходного C-объявления. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 xlsSummaryInfo * xls_summaryInfo ( xlsWorkBook * pWB )
@@ -908,10 +910,10 @@ http://poi.apache.org/hpsf/internals.html или Google "DocumentSummaryInformat
 
 **Native result:** `xlsSummaryInfo *`.
 
-**Форма вызова:**
+**Форма вызова [`xls_summaryInfo`](../document.lm2#L94864):**
 
 ```lm2
-document\sheet\libxls\xls_summaryInfo(pWB := input_pWB)
+document\sheet\libxls\xls_summaryInfo(input_pWB)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

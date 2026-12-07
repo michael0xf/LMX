@@ -1215,7 +1215,7 @@
 | `docs/com.mtk.map/p0/cases.lmx:45` | F | return: 1 | — | — |
 | `docs/com.mtk.map/p0/cases.lmx:53` | F | return: 1 | — | — |
 | `docs/com.mtk.map/p0/cases.lmx:74` | F | return: 1 | — | — |
-| `docs/com.mtk.map/p0/example.lmx:184` | F | return: MapAnchors\scan(session\document; scope := markBinding\childDocument) | — | — |
+| `docs/com.mtk.map/p0/example.lmx:184` | F | return: MapAnchors\scan(session\document, scope := markBinding\childDocument) | — | — |
 | `docs/com.mtk.map/p0/incremental.lmx:18` | F | return: edit\begin | — | — |
 | `docs/com.mtk.map/p0/incremental.lmx:64` | F | return: result | — | — |
 | `docs/com.mtk.map/p0/incremental.lmx:134` | F | return: revision | — | — |
@@ -1233,26 +1233,26 @@
 | `docs/com.mtk.map/src/api.lmx:108` | F | return: result | — | — |
 | `docs/com.mtk.map/src/api.lmx:126` | F | return: actual\tag | — | — |
 | `docs/com.mtk.map/src/api.lmx:135` | F | return: value | — | — |
-| `docs/com.mtk.map/src/api.lmx:146` | F | return: MapValueSame\same(MapItem\value(item; create); value) | — | — |
+| `docs/com.mtk.map/src/api.lmx:146` | F | return: MapValueSame\same(MapItem\value(item create), value) | — | — |
 | `docs/com.mtk.map/src/api.lmx:163` | F | return: result | — | — |
 | `docs/com.mtk.map/src/api.lmx:257` | F | return: result | — | — |
-| `docs/com.mtk.map/src/api.lmx:276` | F | return: MapVector\get(active; MapVector\size(active) - 1) | — | — |
+| `docs/com.mtk.map/src/api.lmx:276` | F | return: MapVector\get(active, MapVector\size(active) - 1) | — | — |
 | `docs/com.mtk.map/src/api.lmx:305` | F | return: lower | — | — |
-| `docs/com.mtk.map/src/api.lmx:374` | F | return: MapTag\resize(tag; begin; end) | — | — |
+| `docs/com.mtk.map/src/api.lmx:374` | F | return: MapTag\resize(tag begin end) | — | — |
 | `docs/com.mtk.map/src/api.lmx:437` | F | return: result | — | — |
 | `docs/com.mtk.map/src/api.lmx:453` | F | return: key\dictionary | — | — |
-| `docs/com.mtk.map/src/api.lmx:467` | F | return: MapItem\setValue(item; value; 0) | — | — |
+| `docs/com.mtk.map/src/api.lmx:467` | F | return: MapItem\setValue(item value 0) | — | — |
 | `docs/com.mtk.map/src/bunch_metadata.lmx:183` | F | return: target | — | — |
-| `docs/com.mtk.map/src/bytes.lmx:47` | F | return: MapBytes\view(units; 0; count; utf16) | — | — |
+| `docs/com.mtk.map/src/bytes.lmx:47` | F | return: MapBytes\view(units 0 count utf16) | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:62` | F | return: MapBytes\view(units) | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:72` | F | return: \bytes\units[bytes\begin + index] | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:83` | F | return: value | — | — |
-| `docs/com.mtk.map/src/bytes.lmx:107` | F | return: MapBytes\view(bytes\units; bytes\begin + begin; end - begin; bytes\utf16) | — | — |
+| `docs/com.mtk.map/src/bytes.lmx:107` | F | return: MapBytes\view(bytes\units, bytes\begin + begin, end - begin, bytes\utf16) | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:190` | F | return: bytes | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:224` | F | return: count | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:233` | F | return: value | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:255` | F | return: 1 | — | — |
-| `docs/com.mtk.map/src/bytes.lmx:266` | F | return: MapBytes\matches(left; right; 0; fold) | — | — |
+| `docs/com.mtk.map/src/bytes.lmx:266` | F | return: MapBytes\matches(left right 0 fold) | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:283` | F | return: 1 | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:303` | F | return: -1 | — | — |
 | `docs/com.mtk.map/src/bytes.lmx:334` | F | return: -1 | — | — |
@@ -1275,12 +1275,12 @@
 | `docs/com.mtk.map/src/collections.lmx:127` | F | return: out | — | — |
 | `docs/com.mtk.map/src/collections.lmx:188` | F | return: count | — | — |
 | `docs/com.mtk.map/src/collections.lmx:213` | F | return: count | — | — |
-| `docs/com.mtk.map/src/collections.lmx:248` | F | return: MapVector\remove(vector; length(vector) - 1) | — | — |
+| `docs/com.mtk.map/src/collections.lmx:248` | F | return: MapVector\remove(vector, length(vector) - 1) | — | — |
 | `docs/com.mtk.map/src/collections.lmx:257` | F | return: vector[0] | — | — |
 | `docs/com.mtk.map/src/collections.lmx:266` | F | return: vector[length(vector) - 1] | — | — |
 | `docs/com.mtk.map/src/collections.lmx:277` | F | return: at | — | — |
-| `docs/com.mtk.map/src/collections.lmx:288` | F | return: MapVector\push(vector; value) | — | — |
-| `docs/com.mtk.map/src/collections.lmx:396` | F | return: MapVector\indexOf(table\keys; key) | — | — |
+| `docs/com.mtk.map/src/collections.lmx:288` | F | return: MapVector\push(vector value) | — | — |
+| `docs/com.mtk.map/src/collections.lmx:396` | F | return: MapVector\indexOf(table\keys key) | — | — |
 | `docs/com.mtk.map/src/collections.lmx:407` | F | return: table\values[at] | — | — |
 | `docs/com.mtk.map/src/collections.lmx:462` | F | return: -1 | — | — |
 | `docs/com.mtk.map/src/collections.lmx:473` | F | return: table\values[at] | — | — |
@@ -1289,14 +1289,14 @@
 | `docs/com.mtk.map/src/collections.lmx:560` | F | return: iterator | — | — |
 | `docs/com.mtk.map/src/collections.lmx:692` | F | return: vector[index] | — | — |
 | `docs/com.mtk.map/src/collections.lmx:724` | F | return: -1 | — | — |
-| `docs/com.mtk.map/src/collections.lmx:735` | F | return: MapVector\push(vector; value) | — | — |
+| `docs/com.mtk.map/src/collections.lmx:735` | F | return: MapVector\push(vector value) | — | — |
 | `docs/com.mtk.map/src/collections.lmx:746` | F | return: at | — | — |
 | `docs/com.mtk.map/src/collections.lmx:789` | F | return: index\values[at] | — | — |
 | `docs/com.mtk.map/src/collections.lmx:800` | F | return: index\values[at] | — | — |
 | `docs/com.mtk.map/src/collections.lmx:841` | F | return: MapNil | — | — |
-| `docs/com.mtk.map/src/collections.lmx:869` | F | return: MapIndex\put(index; newCode; value; uniqueCode) | — | — |
+| `docs/com.mtk.map/src/collections.lmx:869` | F | return: MapIndex\put(index newCode value uniqueCode) | — | — |
 | `docs/com.mtk.map/src/collections.lmx:883` | F | return: 1 | — | — |
-| `docs/com.mtk.map/src/collections.lmx:933` | F | return: MapVector\insertArray(destination; staged; 0; length(destination); length(staged)) | — | — |
+| `docs/com.mtk.map/src/collections.lmx:933` | F | return: MapVector\insertArray(destination, staged, 0, length(destination), length(staged)) | — | — |
 | `docs/com.mtk.map/src/collections.lmx:952` | F | return: value | — | — |
 | `docs/com.mtk.map/src/collections.lmx:997` | F | return: value | — | — |
 | `docs/com.mtk.map/src/collections.lmx:1009` | F | return: length(table\keys) | — | — |
@@ -1304,11 +1304,11 @@
 | `docs/com.mtk.map/src/collections.lmx:1077` | F | return: at | — | — |
 | `docs/com.mtk.map/src/collections.lmx:1112` | F | return: end - begin | — | — |
 | `docs/com.mtk.map/src/collections.lmx:1130` | F | return: end - begin | — | — |
-| `docs/com.mtk.map/src/collections.lmx:1167` | F | return: MapLive\remove(entry\vector; entry\index) | — | — |
+| `docs/com.mtk.map/src/collections.lmx:1167` | F | return: MapLive\remove(entry\vector entry\index) | — | — |
 | `docs/com.mtk.map/src/collections.lmx:1299` | F | return: -1 | — | — |
 | `docs/com.mtk.map/src/concurrency.lmx:68` | F | return: notice | — | — |
 | `docs/com.mtk.map/src/concurrency.lmx:98` | F | return: events | — | — |
-| `docs/com.mtk.map/src/concurrency.lmx:239` | F | return: MapSnapshot\export(node\document; end := MapTree\length(node\document)) | — | — |
+| `docs/com.mtk.map/src/concurrency.lmx:239` | F | return: MapSnapshot\export(node\document, end := MapTree\length(node\document)) | — | — |
 | `docs/com.mtk.map/src/cursor.lmx:25` | F | return: cursor | — | — |
 | `docs/com.mtk.map/src/cursor.lmx:38` | F | return: position | — | — |
 | `docs/com.mtk.map/src/cursor.lmx:47` | F | return: MapCursor\position(cursor) | — | — |
@@ -1316,13 +1316,13 @@
 | `docs/com.mtk.map/src/cursor.lmx:108` | F | return: MapNil | — | — |
 | `docs/com.mtk.map/src/cursor.lmx:149` | F | return: 0 | — | — |
 | `docs/com.mtk.map/src/cursor.lmx:189` | F | return: 0 | — | — |
-| `docs/com.mtk.map/src/cursor.lmx:200` | F | return: MapCursor\compare(head; cursor) <= 0 && MapCursor\compare(cursor; tail) <= 0 | — | — |
-| `docs/com.mtk.map/src/cursor.lmx:214` | F | return: MapTree\snapshot(cursor\document; begin; finish) | — | — |
+| `docs/com.mtk.map/src/cursor.lmx:200` | F | return: MapCursor\compare(head cursor) <= 0 && MapCursor\compare(cursor tail) <= 0 | — | — |
+| `docs/com.mtk.map/src/cursor.lmx:214` | F | return: MapTree\snapshot(cursor\document begin finish) | — | — |
 | `docs/com.mtk.map/src/cursor.lmx:287` | F | return: result | — | — |
 | `docs/com.mtk.map/src/cursor.lmx:343` | F | return: span | — | — |
-| `docs/com.mtk.map/src/cursor.lmx:363` | F | return: MapSize\sum(MapCursor\position(span\head); position; span\document\scope\limit) | — | — |
+| `docs/com.mtk.map/src/cursor.lmx:363` | F | return: MapSize\sum(MapCursor\position(span\head), position, span\document\scope\limit) | — | — |
 | `docs/com.mtk.map/src/cursor.lmx:399` | F | return: at - begin | — | — |
-| `docs/com.mtk.map/src/cursor.lmx:422` | F | return: MapTree\erase(span\document; first; last) | — | — |
+| `docs/com.mtk.map/src/cursor.lmx:422` | F | return: MapTree\erase(span\document first last) | — | — |
 | `docs/com.mtk.map/src/dictionary.lmx:44` | F | return: result | — | — |
 | `docs/com.mtk.map/src/dictionary.lmx:76` | F | return: item | — | — |
 | `docs/com.mtk.map/src/dictionary.lmx:90` | F | return: index | — | — |
@@ -1330,26 +1330,26 @@
 | `docs/com.mtk.map/src/dictionary.lmx:121` | F | return: result | — | — |
 | `docs/com.mtk.map/src/dictionary.lmx:144` | F | return: dictionary\calculator | — | — |
 | `docs/com.mtk.map/src/dictionary.lmx:246` | F | return: result | — | — |
-| `docs/com.mtk.map/src/factory.lmx:32` | F | return: MapItem\terminal(found; create) | — | — |
+| `docs/com.mtk.map/src/factory.lmx:32` | F | return: MapItem\terminal(found create) | — | — |
 | `docs/com.mtk.map/src/factory.lmx:61` | F | return: MapFactoryInvoke\run(branch) | — | — |
 | `docs/com.mtk.map/src/factory.lmx:86` | F | return: MapNil | — | — |
 | `docs/com.mtk.map/src/factory.lmx:91` | F | return: MapItem\remove(attribute) | — | — |
 | `docs/com.mtk.map/src/factory.lmx:129` | F | return: MapFactoryInvoke\run(next) | — | — |
-| `docs/com.mtk.map/src/factory.lmx:140` | F | return: MapFactoryInvoke\run(target; MapKeys\intern(target\document; MapItem\string(named))) | — | — |
+| `docs/com.mtk.map/src/factory.lmx:140` | F | return: MapFactoryInvoke\run(target, MapKeys\intern(target\document, MapItem\string(named))) | — | — |
 | `docs/com.mtk.map/src/factory.lmx:207` | F | return: count | — | — |
 | `docs/com.mtk.map/src/factory.lmx:279` | F | return: count | — | — |
 | `docs/com.mtk.map/src/factory.lmx:314` | F | return: MapFactory\run(target) | — | — |
-| `docs/com.mtk.map/src/factory.lmx:319` | F | return: MapFactory\run(target; MapKeys\intern(target\document; step\name)) | — | — |
+| `docs/com.mtk.map/src/factory.lmx:319` | F | return: MapFactory\run(target, MapKeys\intern(target\document step\name)) | — | — |
 | `docs/com.mtk.map/src/factory.lmx:337` | F | return: count | — | — |
 | `docs/com.mtk.map/src/io.lmx:251` | F | return: 1 | — | — |
 | `docs/com.mtk.map/src/io.lmx:428` | F | return: reader\root | — | — |
 | `docs/com.mtk.map/src/io.lmx:511` | F | return: tag | — | — |
-| `docs/com.mtk.map/src/scope.lmx:35` | F | return: MapQuery\lookup(context; MapKeys\intern(cursor\document; name); mode; create) | — | — |
-| `docs/com.mtk.map/src/scope.lmx:48` | F | return: MapItem\value(item; create) | — | — |
-| `docs/com.mtk.map/src/scope.lmx:61` | F | return: MapItem\integer(item; create) | — | — |
-| `docs/com.mtk.map/src/scope.lmx:74` | F | return: MapItem\string(item; create) | — | — |
+| `docs/com.mtk.map/src/scope.lmx:35` | F | return: MapQuery\lookup(context, MapKeys\intern(cursor\document name), mode, create) | — | — |
+| `docs/com.mtk.map/src/scope.lmx:48` | F | return: MapItem\value(item create) | — | — |
+| `docs/com.mtk.map/src/scope.lmx:61` | F | return: MapItem\integer(item create) | — | — |
+| `docs/com.mtk.map/src/scope.lmx:74` | F | return: MapItem\string(item create) | — | — |
 | `docs/com.mtk.map/src/scope.lmx:87` | F | return: accept(value) | — | — |
-| `docs/com.mtk.map/src/scope.lmx:104` | F | return: MapItem\setValue(item; value) | — | — |
+| `docs/com.mtk.map/src/scope.lmx:104` | F | return: MapItem\setValue(item value) | — | — |
 | `docs/com.mtk.map/src/scope.lmx:134` | F | return: result | — | — |
 | `docs/com.mtk.map/src/scope.lmx:145` | F | return: MapFactory\run(item) | — | — |
 | `docs/com.mtk.map/src/scope.lmx:162` | F | return: a >= c && b <= d | — | — |
@@ -1368,9 +1368,9 @@
 | `docs/com.mtk.map/src/tags.lmx:265` | F | return: result | — | — |
 | `docs/com.mtk.map/src/tags.lmx:291` | F | return: best | — | — |
 | `docs/com.mtk.map/src/tags.lmx:304` | F | return: result | — | — |
-| `docs/com.mtk.map/src/tags.lmx:443` | F | return: MapTagSetAttribute\set(tag; key; MapNil; 1) | — | — |
-| `docs/com.mtk.map/src/tags.lmx:492` | F | return: MapTagSetAttribute\set(root; key; MapNil; 0) | — | — |
-| `docs/com.mtk.map/src/tags.lmx:493` | F | return: MapTagSetAttribute\set(tag; key; MapNil; 0) | — | — |
+| `docs/com.mtk.map/src/tags.lmx:443` | F | return: MapTagSetAttribute\set(tag key MapNil 1) | — | — |
+| `docs/com.mtk.map/src/tags.lmx:492` | F | return: MapTagSetAttribute\set(root key MapNil 0) | — | — |
+| `docs/com.mtk.map/src/tags.lmx:493` | F | return: MapTagSetAttribute\set(tag key MapNil 0) | — | — |
 | `docs/com.mtk.map/src/tags.lmx:518` | F | return: MapNil | — | — |
 | `docs/com.mtk.map/src/tags.lmx:520` | F | return: current | — | — |
 | `docs/com.mtk.map/src/tags.lmx:548` | F | return: changed | — | — |
@@ -1674,7 +1674,7 @@
 | `docs/core_catalog/validation/README.ru.md:118` | CD | «…» переходу, пустой строке или EOF; необходимые cutters и маркеры групп сохранены \| [closer_normalization.json](cl «…» | — | — |
 | `docs/runtime_server/examples/01_table_and_tree.lmx:30` | F | return: result | — | — |
 | `docs/runtime_server/examples/06_hot_replace.lmx:16` | F | return: LmxServerDispatch\execute(runtime := runtime; scope := scope; sourceKind := sourceKind; source := source «…» | — | — |
-| `docs/runtime_server/src/catalogue.lmx:188` | F | return: LmxCatalogueDrain\collect(port := port; scope := scope; cursor := cursor; maxFacts := maxFacts) | — | — |
+| `docs/runtime_server/src/catalogue.lmx:188` | F | return: LmxCatalogueDrain\collect(port := port, scope := scope, cursor := cursor, maxFacts := maxFacts) | — | — |
 | `docs/short/GRAMMAR.md:68` | CD | «…» или `---`. Отсекатель закрывает только перескок глубже чем на один уровень; снижение на один уровень закрываетс «…» | — | — |
 | `docs/short/GRAMMAR.md:69` | AB | \| `return` в позиции трейлера \| Закрывает все открытые уровни и метод целиком. \| | — | — |
 | `docs/short/GRAMMAR.md:70` | A | \| Пустая физическая строка \| Трейлер уровня 0: закрывает все открытые блоки, кроме самого уровня 0. \| | — | — |
@@ -1695,8 +1695,8 @@
 | `docs/spec/GENERIC_OPERATIONS.md:519` | F | return: operation | — | — |
 | `docs/spec/GENERIC_OPERATIONS.md:549` | F | return: heldPosition + 1 | — | — |
 | `docs/spec/GENERIC_OPERATIONS.md:601` | F | return: heldPosition + 1 | — | — |
-| `docs/spec/GENERIC_OPERATIONS.md:682` | F | return: FxSeqConcat\concat(FxStdReplicate\replicate(items; count)) | — | — |
-| `docs/spec/L2_L3_CODING_INSTRUCTION.md:138` | F | return: reserve\extend(arena; refs; need) | — | — |
+| `docs/spec/GENERIC_OPERATIONS.md:682` | F | return: FxSeqConcat\concat(FxStdReplicate\replicate(items count)) | — | — |
+| `docs/spec/L2_L3_CODING_INSTRUCTION.md:138` | F | return: reserve\extend(arena refs need) | — | — |
 | `docs/spec/L2_L3_CODING_INSTRUCTION.md:196` | F | return: total | — | — |
 | `docs/spec/L2_L3_CODING_INSTRUCTION.md:305` | B | `if/else/return` example parses, translates and runs with the return in the enclosing block | — | — |
 | `docs/spec/L2_L3_CODING_INSTRUCTION.md:308` | B+ | An ordinary Structure form in CODE is a call, so a following sibling `return` belongs to the enclosing | — | — |
@@ -2084,7 +2084,7 @@
 | `docs/spec/patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md:185` | C~ | «…» Builder validation must permit this ordinary two-step graph wiring, while entry validates the completed bound «…» | — | — |
 | `docs/spec/patterns/LMX_Fn_Receivers/GENERIC_IMPLEMENTATION.md:9` | B~ | Prefix type constructors return canonical TypeRef references to complete normalized type descriptions. Normaliza «…» | — | — |
 | `docs/spec/patterns/LMX_Fn_Receivers/INTEGRATION_COVERAGE.md:50` | C | balanced literals/brackets, indentation/cutters, qualified root coverage, | — | — |
-| `docs/spec/patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md:411` | B | \| `frame(context; depth; inputs)` \| Return checked `singleResult,count,inputs,read,layout,write,allocate` with «…» | — | — |
+| `docs/spec/patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md:411` | B | \| `frame(context depth inputs)` \| Return checked `singleResult,count,inputs,read,layout,write,allocate` with «…» | — | — |
 | `docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:336` | F | return: \output | — | — |
 | `docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:384` | F | return: out | — | — |
 | `docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:478` | F | return: FxSourcePolicy\make(operation; FxIndices\make(k; n - k); FxIndices\make(0; k); captured; (copy(()))) | — | — |

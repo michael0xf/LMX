@@ -175,12 +175,12 @@ int: flag 1
 
 | Исходник | Целевой прямой вызов |
 | --- | --- |
-| `a[i()]` | `` `[]`(source := a; index := i()) `` |
-| `struct\[myIndex()]field` | `` `[]`(source := struct; occurrence := myIndex(); name := field) `` |
-| `v[lo():hi():step()]` | `` `[]`(source := v; slice := (start: lo(); stop: hi(); step: step())) `` |
+| `a[i()]` | `` `[]`(source := a, index := i()) `` |
+| `struct\[myIndex()]field` | `` `[]`(source := struct, occurrence := myIndex(), name := field) `` |
+| `v[lo():hi():step()]` | `` `[]`(source := v, slice := (start: lo(); stop: hi(); step: step())) `` |
 | `[]` | `` `[]`(items := ()) `` |
-| `[extent()]int` | `` `[]`(base := int; extent := extent()) `` |
-| `A [*1:0] B` | `` `[]`(op := "*"; left := A; right := B; axisRules := (contract: 1 0)) `` |
+| `[extent()]int` | `` `[]`(base := int, extent := extent()) `` |
+| `A [*1:0] B` | `` `[]`(op := "*", left := A, right := B, axisRules := (contract: 1 0)) `` |
 
 Граф сохраняет внутренние аргументы по порядку, отсутствие отдельно от явного пустого, внешние операнды, depth, TYPE, NAME и принимающую роль. `name := field` передаёт написанный ключ независимо от одноимённой переменной. Номер считается от нуля среди одноимённых полей владельца. Физический слот `S[i]` и координаты плотного Array имеют свои договоры. Чтение, запись и взятие адреса используют выбранное место.
 

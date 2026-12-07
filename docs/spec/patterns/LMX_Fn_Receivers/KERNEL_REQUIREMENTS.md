@@ -260,7 +260,7 @@ This interface is used by generated CODE: `FxWrap\make` in
 [generic_runtime.lmx](src/generic_runtime.lmx) emits the catch/rethrow boundary,
 and `FxAsOperand\asOperand` in [coreStandardLisp.lmx](src/coreStandardLisp.lmx)
 emits the failure branch for the prepared operand. Both emit
-`FxKernel\raise(name := outcome\failure; payload := outcome\payload)`.
+`FxKernel\raise(name := outcome\failure, payload := outcome\payload)`.
 Construction only builds that ordinary CODE; the rethrow occurs when the
 generated callable actually reaches the branch. Searching only for a direct
 call outside source strings therefore misses the provider's consumers.
@@ -408,11 +408,11 @@ nested operations in the source body keep their own ordinary contracts.
 | Context component | Obligation |
 | --- | --- |
 | `base`, `hasResult` | Selected direct base entry, real owner/roles and value/void contract; no repeated implicit Array Map |
-| `frame(context; depth; inputs)` | Return checked `singleResult,count,inputs,read,layout,write,allocate` with the complete result requirement |
+| `frame(context depth inputs)` | Return checked `singleResult,count,inputs,read,layout,write,allocate` with the complete result requirement |
 | `inputs` | Iterated Arrays and original scalar/held values; preserve actual types and source occurrence identity |
-| `read(map; index)` | Obtain one scalar/cell through its true storage or parent context; no invented row hierarchy |
-| `layout`, `allocate(context; layout)` | Construct valid backing directly under the full canonical TypeRef; do not resize an invalid empty shaped Array or retag a generic one |
-| `write(output; index; value)` | Admit/store one result cell according to the declared dense or structural assembly |
+| `read(map index)` | Obtain one scalar/cell through its true storage or parent context; no invented row hierarchy |
+| `layout`, `allocate(context layout)` | Construct valid backing directly under the full canonical TypeRef; do not resize an invalid empty shaped Array or retag a generic one |
+| `write(output index value)` | Admit/store one result cell according to the declared dense or structural assembly |
 
 The common fill loop counts applications, not necessarily physical scalar cells.
 Frame () executes once; a zero frame axis executes no source callback. Dense

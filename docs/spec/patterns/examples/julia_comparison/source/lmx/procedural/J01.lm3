@@ -14,7 +14,7 @@ Example:
             if: length(out) = info\maxLength
                 throw: SequenceSize()
             int: at length(out)
-            sys\resize(out; at + 1)
+            sys\resize(out, at + 1)
             out[at] := value
             value += step
         return: out

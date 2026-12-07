@@ -4,17 +4,19 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_beaed5e4b0c57a46"></a>
 ## `lsoda`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct lsoda_context_t *` | Параметр исходного C-объявления. |
-| `y` | `double *` | Параметр исходного C-объявления. |
-| `t` | `double *` | Параметр исходного C-объявления. |
-| `tout` | `double` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `y` | `@double` | — |
+| `t` | `@double` | — |
+| `tout` | `double` | — |
 
 ```c
 int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )
@@ -24,10 +26,10 @@ int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lsoda`](../math.lm2#L34932):**
 
 ```lm2
-math\ode\liblsoda\lsoda(ctx := input_ctx; y := input_y; t := input_t; tout := input_tout)
+math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,7 +50,7 @@ struct lsoda_context_t * lsoda_create_ctx ( )
 
 **Native result:** `struct lsoda_context_t *`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `lsoda_create_ctx`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [lsoda.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43)
 
@@ -68,7 +70,7 @@ struct lsoda_opt_t * lsoda_create_opt ( )
 
 **Native result:** `struct lsoda_opt_t *`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `lsoda_create_opt`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44)
 
@@ -80,9 +82,9 @@ struct lsoda_opt_t * lsoda_create_opt ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct lsoda_context_t *` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
 
 ```c
 void lsoda_free ( struct lsoda_context_t * ctx )
@@ -92,10 +94,10 @@ void lsoda_free ( struct lsoda_context_t * ctx )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lsoda_free`](../math.lm2#L34900):**
 
 ```lm2
-math\ode\liblsoda\lsoda_free(ctx := input_ctx)
+math\ode\liblsoda\lsoda_free(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,9 +110,9 @@ math\ode\liblsoda\lsoda_free(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `struct lsoda_opt_t *` | Параметр исходного C-объявления. |
+| `opt` | `c.lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455` | — |
 
 ```c
 void lsoda_free_opt ( struct lsoda_opt_t * opt )
@@ -118,10 +120,10 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lsoda_free_opt`](../math.lm2#L34915):**
 
 ```lm2
-math\ode\liblsoda\lsoda_free_opt(opt := input_opt)
+math\ode\liblsoda\lsoda_free_opt(input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -136,10 +138,10 @@ math\ode\liblsoda\lsoda_free_opt(opt := input_opt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct lsoda_context_t *` | Параметр исходного C-объявления. |
-| `opt` | `struct lsoda_opt_t *` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `opt` | `c.lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455` | — |
 
 ```c
 int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
@@ -151,10 +153,10 @@ int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lsoda_prepare`](../math.lm2#L34945):**
 
 ```lm2
-math\ode\liblsoda\lsoda_prepare(ctx := input_ctx; opt := input_opt)
+math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,9 +169,9 @@ math\ode\liblsoda\lsoda_prepare(ctx := input_ctx; opt := input_opt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct lsoda_context_t *` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
 
 ```c
 void lsoda_reset ( struct lsoda_context_t * ctx )
@@ -182,10 +184,10 @@ void lsoda_reset ( struct lsoda_context_t * ctx )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lsoda_reset`](../math.lm2#L34906):**
 
 ```lm2
-math\ode\liblsoda\lsoda_reset(ctx := input_ctx)
+math\ode\liblsoda\lsoda_reset(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

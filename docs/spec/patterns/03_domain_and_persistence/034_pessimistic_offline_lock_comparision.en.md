@@ -22,11 +22,11 @@ Edit:
     int: cents
     return: int
     acquire:
-        return: locks\reserve(id; session)
+        return: locks\reserve(id session)
     save:
-        return: db\writeWithLease(id; session; token; cents)
+        return: db\writeWithLease(id session token cents)
     release:
-        return: locks\release(id; session; token)
+        return: locks\release(id session token)
 ```
 
 locks.reserve/renew/release and db.writeWithLease are explicit infrastructure ports. writeWithLease atomically validates the active lease and fencing token when writing; a single Message serial lane is no substitute.
@@ -81,7 +81,7 @@ Every variant passes the token through to the write location. A guard object or 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 200 | 14 |
+| LMX | 194 | 14 |
 | Python | 295 | 8 |
 | C# | 438 | 10 |
 

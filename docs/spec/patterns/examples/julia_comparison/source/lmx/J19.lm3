@@ -12,4 +12,4 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@transpose\throws) copy(@map\throws) copy(@ChannelTotal\value\throws)
-        return: map(transpose(rows); partial(@ChannelTotal\value; (baseline)))
+        return: map(transpose(rows), partial(@ChannelTotal\value, (baseline)))

@@ -4,16 +4,18 @@ Pinned source version: `63 in upstream Meson; pinned upstream commit`. License: 
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_a7d97347b980a1f3"></a>
 ## `ini_parse`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `handler` | `ini_handler` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse ( const char * filename , ini_handler handler , void * user )
@@ -33,10 +35,10 @@ See documentation in header file.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ini_parse`](../document.lm2#L21265):**
 
 ```lm2
-document\config\inih\ini_parse(filename := input_filename; handler := input_handler; user := input_user)
+document\config\inih\ini_parse(input_filename input_handler input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,11 +51,11 @@ Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `FILE *` | Parameter of the source C declaration. |
-| `handler` | `ini_handler` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `file` | `@c.FILE` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
@@ -65,10 +67,10 @@ See documentation in header file.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ini_parse_file`](../document.lm2#L21314):**
 
 ```lm2
-document\config\inih\ini_parse_file(file := input_file; handler := input_handler; user := input_user)
+document\config\inih\ini_parse_file(input_file input_handler input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,12 +83,12 @@ Source: [ini.c:272](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `ini_reader` | Parameter of the source C declaration. |
-| `stream` | `void *` | Parameter of the source C declaration. |
-| `handler` | `ini_handler` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `reader` | `c.ini_reader` | — |
+| `stream` | `@` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler handler , void * user )
@@ -98,10 +100,10 @@ See documentation in header file.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ini_parse_stream`](../document.lm2#L21248):**
 
 ```lm2
-document\config\inih\ini_parse_stream(reader := input_reader; stream := input_stream; handler := input_handler; user := input_user)
+document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,11 +116,11 @@ Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `handler` | `ini_handler` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `string` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse_string ( const char * string , ini_handler handler , void * user )
@@ -130,10 +132,10 @@ See documentation in header file.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ini_parse_string`](../document.lm2#L21280):**
 
 ```lm2
-document\config\inih\ini_parse_string(string := input_string; handler := input_handler; user := input_user)
+document\config\inih\ini_parse_string(input_string input_handler input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,12 +148,12 @@ Source: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `const char *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
-| `handler` | `ini_handler` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `string` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
+| `length` | `size_t` | — |
+| `handler` | `c.ini_handler` | — |
+| `user` | `@` | — |
 
 ```c
 INI_API int ini_parse_string_length ( const char * string , size_t length , ini_handler handler , void * user )
@@ -163,10 +165,10 @@ See documentation in header file.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ini_parse_string_length`](../document.lm2#L21298):**
 
 ```lm2
-document\config\inih\ini_parse_string_length(string := input_string; length := input_length; handler := input_handler; user := input_user)
+document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

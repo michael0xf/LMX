@@ -32,10 +32,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`cbuffercf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,10 +48,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create circular buffer object of a particular maximum storage length
 
-  **Call shape:**
+  **Call shape [`cbuffercf_create`](../../docs/core_catalog/bindings/audio.lm2#L30296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_create(_max_size := input__max_size)
+  audio\dsp\liquid_dsp\cbuffercf_create(input__max_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create circular buffer object of a particular maximum storage size and specify the maximum number of elements that can be read at any any given time
 
-  **Call shape:**
+  **Call shape [`cbuffercf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30273):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_create_max(_max_size := input__max_size; _max_read := input__max_read)
+  audio\dsp\liquid_dsp\cbuffercf_create_max(input__max_size input__max_read)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Destroy cbuffer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`cbuffercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4525):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,10 +96,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Return flag indicating if the buffer is empty or not
 
-  **Call shape:**
+  **Call shape [`cbuffercf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L4531):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_is_empty(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_is_empty(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,10 +112,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Return flag indicating if the buffer is full or not
 
-  **Call shape:**
+  **Call shape [`cbuffercf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L4537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_is_full(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_is_full(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +128,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get the maximum number of elements you may read at once
 
-  **Call shape:**
+  **Call shape [`cbuffercf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L4559):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_max_read(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_max_read(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,10 +144,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get the maximum number of elements the buffer can hold
 
-  **Call shape:**
+  **Call shape [`cbuffercf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L4565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_max_size(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_max_size(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,10 +160,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Remove and return a single element from the buffer by setting the value of the output sample pointed to by _v
 
-  **Call shape:**
+  **Call shape [`cbuffercf_pop`](../../docs/core_catalog/bindings/audio.lm2#L12843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_pop(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\cbuffercf_pop(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Print cbuffer object properties to stdout
 
-  **Call shape:**
+  **Call shape [`cbuffercf_print`](../../docs/core_catalog/bindings/audio.lm2#L4543):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_print(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Write a single sample into the buffer
 
-  **Call shape:**
+  **Call shape [`cbuffercf_push`](../../docs/core_catalog/bindings/audio.lm2#L12830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\cbuffercf_push(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Read buffer contents by returning a pointer to the linearized array; note that the returned pointer is only valid until another operation is performed on the circular buffer object
 
-  **Call shape:**
+  **Call shape [`cbuffercf_read`](../../docs/core_catalog/bindings/audio.lm2#L12889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_read(_q := input__q; _num_requested := input__num_requested; _v := input__v; _num_read := input__num_read)
+  audio\dsp\liquid_dsp\cbuffercf_read(input__q input__num_requested input__v input__num_read)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +224,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Release _n samples from the buffer
 
-  **Call shape:**
+  **Call shape [`cbuffercf_release`](../../docs/core_catalog/bindings/audio.lm2#L12871):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_release(_q := input__q; _n := input__n)
+  audio\dsp\liquid_dsp\cbuffercf_release(input__q input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Clear internal buffer
 
-  **Call shape:**
+  **Call shape [`cbuffercf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +256,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get the number of elements currently in the buffer
 
-  **Call shape:**
+  **Call shape [`cbuffercf_size`](../../docs/core_catalog/bindings/audio.lm2#L4571):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_size(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_size(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get the number of available slots (max_size - size)
 
-  **Call shape:**
+  **Call shape [`cbuffercf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L4577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_space_available(_q := input__q)
+  audio\dsp\liquid_dsp\cbuffercf_space_available(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Write a block of samples to the buffer
 
-  **Call shape:**
+  **Call shape [`cbuffercf_write`](../../docs/core_catalog/bindings/audio.lm2#L12858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_write(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\cbuffercf_write(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,10 +304,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`cbufferf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4588):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,10 +320,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create circular buffer object of a particular maximum storage length
 
-  **Call shape:**
+  **Call shape [`cbufferf_create`](../../docs/core_catalog/bindings/audio.lm2#L30306):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_create(_max_size := input__max_size)
+  audio\dsp\liquid_dsp\cbufferf_create(input__max_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create circular buffer object of a particular maximum storage size and specify the maximum number of elements that can be read at any any given time
 
-  **Call shape:**
+  **Call shape [`cbufferf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_create_max(_max_size := input__max_size; _max_read := input__max_read)
+  audio\dsp\liquid_dsp\cbufferf_create_max(input__max_size input__max_read)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,10 +352,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Destroy cbuffer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`cbufferf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4598):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -368,10 +368,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Return flag indicating if the buffer is empty or not
 
-  **Call shape:**
+  **Call shape [`cbufferf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L4604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_is_empty(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_is_empty(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -384,10 +384,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Return flag indicating if the buffer is full or not
 
-  **Call shape:**
+  **Call shape [`cbufferf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L4610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_is_full(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_is_full(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,10 +400,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get the maximum number of elements you may read at once
 
-  **Call shape:**
+  **Call shape [`cbufferf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L4632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_max_read(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_max_read(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -416,10 +416,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get the maximum number of elements the buffer can hold
 
-  **Call shape:**
+  **Call shape [`cbufferf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L4638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_max_size(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_max_size(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -432,10 +432,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Remove and return a single element from the buffer by setting the value of the output sample pointed to by _v
 
-  **Call shape:**
+  **Call shape [`cbufferf_pop`](../../docs/core_catalog/bindings/audio.lm2#L12915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_pop(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\cbufferf_pop(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Print cbuffer object properties to stdout
 
-  **Call shape:**
+  **Call shape [`cbufferf_print`](../../docs/core_catalog/bindings/audio.lm2#L4616):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_print(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +464,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Write a single sample into the buffer
 
-  **Call shape:**
+  **Call shape [`cbufferf_push`](../../docs/core_catalog/bindings/audio.lm2#L12902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\cbufferf_push(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +480,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Read buffer contents by returning a pointer to the linearized array; note that the returned pointer is only valid until another operation is performed on the circular buffer object
 
-  **Call shape:**
+  **Call shape [`cbufferf_read`](../../docs/core_catalog/bindings/audio.lm2#L12961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_read(_q := input__q; _num_requested := input__num_requested; _v := input__v; _num_read := input__num_read)
+  audio\dsp\liquid_dsp\cbufferf_read(input__q input__num_requested input__v input__num_read)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,10 +496,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Release _n samples from the buffer
 
-  **Call shape:**
+  **Call shape [`cbufferf_release`](../../docs/core_catalog/bindings/audio.lm2#L12943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_release(_q := input__q; _n := input__n)
+  audio\dsp\liquid_dsp\cbufferf_release(input__q input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -512,10 +512,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Clear internal buffer
 
-  **Call shape:**
+  **Call shape [`cbufferf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,10 +528,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get the number of elements currently in the buffer
 
-  **Call shape:**
+  **Call shape [`cbufferf_size`](../../docs/core_catalog/bindings/audio.lm2#L4644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_size(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_size(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,10 +544,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get the number of available slots (max_size - size)
 
-  **Call shape:**
+  **Call shape [`cbufferf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L4650):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_space_available(_q := input__q)
+  audio\dsp\liquid_dsp\cbufferf_space_available(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -560,10 +560,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Write a block of samples to the buffer
 
-  **Call shape:**
+  **Call shape [`cbufferf_write`](../../docs/core_catalog/bindings/audio.lm2#L12930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_write(_q := input__q; _v := input__v; _n := input__n)
+  audio\dsp\liquid_dsp\cbufferf_write(input__q input__v input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -586,10 +586,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Adjust the absolute delay in object (number of samples) by _delta, ignoring nominal filter delay
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L14308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_adjust_delay(_q := input__q; _delta := input__delta)
+  audio\dsp\liquid_dsp\fdelay_crcf_adjust_delay(input__q input__delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,10 +602,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Copy a delay object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_copy(_q_orig := input__q_orig)
+  audio\dsp\liquid_dsp\fdelay_crcf_copy(input__q_orig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create a delay object with a maximum offset and filter specification
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_create(_nmax := input__nmax; _m := input__m; _npfb := input__npfb)
+  audio\dsp\liquid_dsp\fdelay_crcf_create(input__nmax input__m input__npfb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,10 +634,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create a delay object with a maximum offset and default filter parameters (_m = 8, _npfb = 64)
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30561):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_create_default(_nmax := input__nmax)
+  audio\dsp\liquid_dsp\fdelay_crcf_create_default(input__nmax)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,10 +650,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Destroy delay object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5522):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +666,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Execute vector dot product on the filter's internal buffer and coefficients
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\fdelay_crcf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +682,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14354):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\fdelay_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,10 +698,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get current delay from object (number of samples), ignoring nominal filter delay
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5512):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,10 +714,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get nominal filter delay (number of samples)
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L5544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_get_m(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,10 +730,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get maximum delay allowable by object (number of samples)
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L5550):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_nmax(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_get_nmax(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,10 +746,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get number of filters in the polyphase filterbank
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L5556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_npfb(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_get_npfb(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,10 +762,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Print delay object internals
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -778,10 +778,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Push sample into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L14283):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\fdelay_crcf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,10 +794,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Reset delay object internals
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5534):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_crcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -810,10 +810,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Set the absolute delay in object (number of samples), ignoring nominal filter delay.
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L14296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_set_delay(_q := input__q; _delay := input__delay)
+  audio\dsp\liquid_dsp\fdelay_crcf_set_delay(input__q input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -826,10 +826,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Write a block of samples into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`fdelay_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L14336):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\fdelay_crcf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -842,10 +842,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Adjust the absolute delay in object (number of samples) by _delta, ignoring nominal filter delay
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L14379):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_adjust_delay(_q := input__q; _delta := input__delta)
+  audio\dsp\liquid_dsp\fdelay_rrrf_adjust_delay(input__q input__delta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -858,10 +858,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Copy a delay object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5567):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_copy(_q_orig := input__q_orig)
+  audio\dsp\liquid_dsp\fdelay_rrrf_copy(input__q_orig)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -874,10 +874,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create a delay object with a maximum offset and filter specification
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30551):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_create(_nmax := input__nmax; _m := input__m; _npfb := input__npfb)
+  audio\dsp\liquid_dsp\fdelay_rrrf_create(input__nmax input__m input__npfb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,10 +890,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create a delay object with a maximum offset and default filter parameters (_m = 8, _npfb = 64)
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30571):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_create_default(_nmax := input__nmax)
+  audio\dsp\liquid_dsp\fdelay_rrrf_create_default(input__nmax)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -906,10 +906,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Destroy delay object and free all internal memory
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -922,10 +922,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Execute vector dot product on the filter's internal buffer and coefficients
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14404):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_execute(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\fdelay_rrrf_execute(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -938,10 +938,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14437):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\fdelay_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -954,10 +954,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get current delay from object (number of samples), ignoring nominal filter delay
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -970,10 +970,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get nominal filter delay (number of samples)
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L5609):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_m(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_get_m(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,10 +986,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get maximum delay allowable by object (number of samples)
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L5615):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_nmax(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_get_nmax(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Get number of filters in the polyphase filterbank
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L5621):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_npfb(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_get_npfb(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1018,10 +1018,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Print delay object internals
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5593):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1034,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Push sample into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L14391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_push(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\fdelay_rrrf_push(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1050,10 +1050,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Reset delay object internals
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5599):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fdelay_rrrf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1066,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Set the absolute delay in object (number of samples), ignoring nominal filter delay.
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L14367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_set_delay(_q := input__q; _delay := input__delay)
+  audio\dsp\liquid_dsp\fdelay_rrrf_set_delay(input__q input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1082,10 +1082,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Write a block of samples into filter object's internal buffer
 
-  **Call shape:**
+  **Call shape [`fdelay_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L14419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_write(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\fdelay_rrrf_write(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1107,10 +1107,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`wdelaycf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\wdelaycf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1123,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create delay buffer object with a particular number of samples of delay
 
-  **Call shape:**
+  **Call shape [`wdelaycf_create`](../../docs/core_catalog/bindings/audio.lm2#L29881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_create(_delay := input__delay)
+  audio\dsp\liquid_dsp\wdelaycf_create(input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,10 +1139,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Destroy delay buffer object, freeing internal memory
 
-  **Call shape:**
+  **Call shape [`wdelaycf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\wdelaycf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,10 +1155,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Print delay buffer object's state to stdout
 
-  **Call shape:**
+  **Call shape [`wdelaycf_print`](../../docs/core_catalog/bindings/audio.lm2#L11302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_print(_q := input__q)
+  audio\dsp\liquid_dsp\wdelaycf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,10 +1171,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Push new sample into delay buffer object
 
-  **Call shape:**
+  **Call shape [`wdelaycf_push`](../../docs/core_catalog/bindings/audio.lm2#L22476):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\wdelaycf_push(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,10 +1187,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Read delayed sample at the head of the buffer and store it to the output pointer
 
-  **Call shape:**
+  **Call shape [`wdelaycf_read`](../../docs/core_catalog/bindings/audio.lm2#L22489):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_read(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\wdelaycf_read(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1203,10 +1203,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Re-create delay buffer object, adjusting the delay size, preserving the internal state of the object
 
-  **Call shape:**
+  **Call shape [`wdelaycf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_recreate(_q := input__q; _delay := input__delay)
+  audio\dsp\liquid_dsp\wdelaycf_recreate(input__q input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,10 +1219,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Reset object's internal state
 
-  **Call shape:**
+  **Call shape [`wdelaycf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\wdelaycf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1235,10 +1235,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`wdelayf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11319):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\wdelayf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1251,10 +1251,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Create delay buffer object with a particular number of samples of delay
 
-  **Call shape:**
+  **Call shape [`wdelayf_create`](../../docs/core_catalog/bindings/audio.lm2#L29891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_create(_delay := input__delay)
+  audio\dsp\liquid_dsp\wdelayf_create(input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1267,10 +1267,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Destroy delay buffer object, freeing internal memory
 
-  **Call shape:**
+  **Call shape [`wdelayf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11329):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\wdelayf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1283,10 +1283,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Print delay buffer object's state to stdout
 
-  **Call shape:**
+  **Call shape [`wdelayf_print`](../../docs/core_catalog/bindings/audio.lm2#L11335):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_print(_q := input__q)
+  audio\dsp\liquid_dsp\wdelayf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1299,10 +1299,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Push new sample into delay buffer object
 
-  **Call shape:**
+  **Call shape [`wdelayf_push`](../../docs/core_catalog/bindings/audio.lm2#L22515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_push(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\wdelayf_push(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,10 +1315,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Read delayed sample at the head of the buffer and store it to the output pointer
 
-  **Call shape:**
+  **Call shape [`wdelayf_read`](../../docs/core_catalog/bindings/audio.lm2#L22528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_read(_q := input__q; _v := input__v)
+  audio\dsp\liquid_dsp\wdelayf_read(input__q input__v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1331,10 +1331,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Re-create delay buffer object, adjusting the delay size, preserving the internal state of the object
 
-  **Call shape:**
+  **Call shape [`wdelayf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22541):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_recreate(_q := input__q; _delay := input__delay)
+  audio\dsp\liquid_dsp\wdelayf_recreate(input__q input__delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1347,10 +1347,10 @@ A circular buffer separates stream writes from reads. A sliding window retains r
 
   Reset object's internal state
 
-  **Call shape:**
+  **Call shape [`wdelayf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\wdelayf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

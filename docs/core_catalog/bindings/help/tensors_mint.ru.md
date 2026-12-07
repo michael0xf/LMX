@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_e7e7b4bb34eabf47"></a>
 ## `mt_adaptive_avg_pool_2d`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `out_h` | `int` | Параметр исходного C-объявления. |
-| `out_w` | `int` | Параметр исходного C-объявления. |
+| `x` | `@c.mt_tensor` | — |
+| `out_h` | `int` | — |
+| `out_w` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , int out_w )
@@ -28,10 +30,10 @@ static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L280):**
 
 ```lm2
-tensor\mint\mt_adaptive_avg_pool_2d(x := input_x; out_h := input_out_h; out_w := input_out_w)
+tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,10 +46,10 @@ tensor\mint\mt_adaptive_avg_pool_2d(x := input_x; out_h := input_out_h; out_w :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `b` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `a` | `@c.mt_tensor` | — |
+| `b` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
@@ -62,10 +64,10 @@ static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_add`](../tensor.lm2#L640):**
 
 ```lm2
-tensor\mint\mt_add(a := input_a; b := input_b)
+tensor\mint\mt_add(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,11 +80,11 @@ tensor\mint\mt_add(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `w` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `b` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `x` | `@c.mt_tensor` | — |
+| `w` | `@c.mt_tensor` | — |
+| `b` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor * b )
@@ -97,10 +99,10 @@ static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_affine`](../tensor.lm2#L822):**
 
 ```lm2
-tensor\mint\mt_affine(x := input_x; w := input_w; b := input_b)
+tensor\mint\mt_affine(input_x input_w input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -113,12 +115,12 @@ tensor\mint\mt_affine(x := input_x; w := input_w; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `kernel_size` | `int` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `pad` | `int *` | Параметр исходного C-объявления. |
+| `x` | `@c.mt_tensor` | — |
+| `kernel_size` | `int` | — |
+| `stride` | `int` | — |
+| `pad` | `@int` | — |
 
 ```c
 static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int stride , int * pad )
@@ -133,10 +135,10 @@ static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_avg_pool_2d`](../tensor.lm2#L302):**
 
 ```lm2
-tensor\mint\mt_avg_pool_2d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
+tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,11 +151,11 @@ tensor\mint\mt_avg_pool_2d(x := input_x; kernel_size := input_kernel_size; strid
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inputs` | `mt_tensor * *` | Параметр исходного C-объявления. |
-| `num_inputs` | `int` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
+| `inputs` | `@@c.mt_tensor` | — |
+| `num_inputs` | `int` | — |
+| `axis` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , int axis )
@@ -168,10 +170,10 @@ static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , in
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_concat`](../tensor.lm2#L589):**
 
 ```lm2
-tensor\mint\mt_concat(inputs := input_inputs; num_inputs := input_num_inputs; axis := input_axis)
+tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,15 +186,15 @@ tensor\mint\mt_concat(inputs := input_inputs; num_inputs := input_num_inputs; ax
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `w` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `b` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `stride` | `int` | Параметр исходного C-объявления. |
-| `pads` | `int *` | Параметр исходного C-объявления. |
-| `dilations` | `int *` | Параметр исходного C-объявления. |
-| `group` | `int` | Параметр исходного C-объявления. |
+| `x` | `@c.mt_tensor` | — |
+| `w` | `@c.mt_tensor` | — |
+| `b` | `@c.mt_tensor` | — |
+| `stride` | `int` | — |
+| `pads` | `@int` | — |
+| `dilations` | `@int` | — |
+| `group` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_tensor * b , int stride , int * pads , int * dilations , int group )
@@ -207,10 +209,10 @@ static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_te
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_convolve_2d`](../tensor.lm2#L397):**
 
 ```lm2
-tensor\mint\mt_convolve_2d(x := input_x; w := input_w; b := input_b; stride := input_stride; pads := input_pads; dilations := input_dilations; group := input_group)
+tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -223,10 +225,10 @@ tensor\mint\mt_convolve_2d(x := input_x; w := input_w; b := input_b; stride := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `b` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `a` | `@c.mt_tensor` | — |
+| `b` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
@@ -241,10 +243,10 @@ static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_div`](../tensor.lm2#L652):**
 
 ```lm2
-tensor\mint\mt_div(a := input_a; b := input_b)
+tensor\mint\mt_div(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -257,9 +259,9 @@ tensor\mint\mt_div(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `a` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_exp ( mt_tensor * a )
@@ -274,10 +276,10 @@ static inline mt_tensor * mt_exp ( mt_tensor * a )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_exp`](../tensor.lm2#L623):**
 
 ```lm2
-tensor\mint\mt_exp(a := input_a)
+tensor\mint\mt_exp(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -290,9 +292,9 @@ tensor\mint\mt_exp(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `x` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
@@ -307,10 +309,10 @@ static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_global_avg_pool_2d`](../tensor.lm2#L802):**
 
 ```lm2
-tensor\mint\mt_global_avg_pool_2d(x := input_x)
+tensor\mint\mt_global_avg_pool_2d(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -323,11 +325,11 @@ tensor\mint\mt_global_avg_pool_2d(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `target_height` | `int` | Параметр исходного C-объявления. |
-| `target_width` | `int` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `target_height` | `int` | — |
+| `target_width` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , int target_width )
@@ -342,10 +344,10 @@ static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_image_resize`](../tensor.lm2#L260):**
 
 ```lm2
-tensor\mint\mt_image_resize(t := input_t; target_height := input_target_height; target_width := input_target_width)
+tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,11 +360,11 @@ tensor\mint\mt_image_resize(t := input_t; target_height := input_target_height; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `mu` | `float *` | Параметр исходного C-объявления. |
-| `std` | `float *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `mu` | `@float` | — |
+| `std` | `@float` | — |
 
 ```c
 static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * std )
@@ -377,10 +379,10 @@ static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * s
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_image_standardize`](../tensor.lm2#L416):**
 
 ```lm2
-tensor\mint\mt_image_standardize(t := input_t; mu := input_mu; std := input_std)
+tensor\mint\mt_image_standardize(input_t input_mu input_std)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,12 +395,12 @@ tensor\mint\mt_image_standardize(t := input_t; mu := input_mu; std := input_std)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `scale` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `b` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `epsilon` | `float` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `scale` | `@c.mt_tensor` | — |
+| `b` | `@c.mt_tensor` | — |
+| `epsilon` | `float` | — |
 
 ```c
 static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * scale , mt_tensor * b , float epsilon )
@@ -413,10 +415,10 @@ static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * sc
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_instance_normalize`](../tensor.lm2#L369):**
 
 ```lm2
-tensor\mint\mt_instance_normalize(t := input_t; scale := input_scale; b := input_b; epsilon := input_epsilon)
+tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,9 +431,9 @@ tensor\mint\mt_instance_normalize(t := input_t; scale := input_scale; b := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `mt_layer *` | Параметр исходного C-объявления. |
+| `l` | `@c.mt_layer` | — |
 
 ```c
 static inline void mt_layer_debug_info ( mt_layer * l )
@@ -439,10 +441,10 @@ static inline void mt_layer_debug_info ( mt_layer * l )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_layer_debug_info`](../tensor.lm2#L598):**
 
 ```lm2
-tensor\mint\mt_layer_debug_info(l := input_l)
+tensor\mint\mt_layer_debug_info(input_l)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -457,9 +459,9 @@ tensor\mint\mt_layer_debug_info(l := input_l)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kind` | `mt_layer_kind` | Параметр исходного C-объявления. |
+| `kind` | `c.mt_layer_kind` | — |
 
 ```c
 static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )
@@ -467,10 +469,10 @@ static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_layer_kind_to_string`](../tensor.lm2#L23):**
 
 ```lm2
-tensor\mint\mt_layer_kind_to_string(kind := input_kind)
+tensor\mint\mt_layer_kind_to_string(input_kind)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -485,10 +487,10 @@ tensor\mint\mt_layer_kind_to_string(kind := input_kind)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `alpha` | `float` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `alpha` | `float` | — |
 
 ```c
 static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
@@ -503,10 +505,10 @@ static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_leaky_relu_inplace`](../tensor.lm2#L78):**
 
 ```lm2
-tensor\mint\mt_leaky_relu_inplace(t := input_t; alpha := input_alpha)
+tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,13 +521,13 @@ tensor\mint\mt_leaky_relu_inplace(t := input_t; alpha := input_alpha)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
-| `alpha` | `float` | Параметр исходного C-объявления. |
-| `beta` | `float` | Параметр исходного C-объявления. |
-| `k` | `float` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `size` | `int` | — |
+| `alpha` | `float` | — |
+| `beta` | `float` | — |
+| `k` | `float` | — |
 
 ```c
 static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , float alpha , float beta , float k )
@@ -540,10 +542,10 @@ static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , fl
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_local_response_norm`](../tensor.lm2#L182):**
 
 ```lm2
-tensor\mint\mt_local_response_norm(t := input_t; size := input_size; alpha := input_alpha; beta := input_beta; k := input_k)
+tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -556,10 +558,10 @@ tensor\mint\mt_local_response_norm(t := input_t; size := input_size; alpha := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `b` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `a` | `@c.mt_tensor` | — |
+| `b` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
@@ -574,10 +576,10 @@ static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_matmul`](../tensor.lm2#L664):**
 
 ```lm2
-tensor\mint\mt_matmul(a := input_a; b := input_b)
+tensor\mint\mt_matmul(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -590,11 +592,11 @@ tensor\mint\mt_matmul(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
-| `keep_dims` | `int` | Параметр исходного C-объявления. |
+| `input` | `@c.mt_tensor` | — |
+| `axis` | `int` | — |
+| `keep_dims` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims )
@@ -609,10 +611,10 @@ static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_max`](../tensor.lm2#L202):**
 
 ```lm2
-tensor\mint\mt_max(input := input_input; axis := input_axis; keep_dims := input_keep_dims)
+tensor\mint\mt_max(input_input input_axis input_keep_dims)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -625,12 +627,12 @@ tensor\mint\mt_max(input := input_input; axis := input_axis; keep_dims := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `mt_tensor *` | Входной тензор в format NCHW (Пакет, Каналы, Высота, Ширина) |
+| `x` | `@c.mt_tensor` | Входной тензор в format NCHW (Пакет, Каналы, Высота, Ширина) |
 | `kernel_size` | `int` | Размер окна объединения (предполагается квадратным) |
 | `stride` | `int` | Размер шага ядра |
-| `pads` | `int *` | array значений заполнения [pad_top, pad_left, pad_bottom, pad_right] |
+| `pads` | `@int` | array значений заполнения [pad_top, pad_left, pad_bottom, pad_right] |
 
 ```c
 static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int stride , int * pads )
@@ -645,10 +647,10 @@ static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_maxpool_2d`](../tensor.lm2#L324):**
 
 ```lm2
-tensor\mint\mt_maxpool_2d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pads := input_pads)
+tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -661,11 +663,11 @@ tensor\mint\mt_maxpool_2d(x := input_x; kernel_size := input_kernel_size; stride
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
-| `keep_dims` | `int` | Параметр исходного C-объявления. |
+| `input` | `@c.mt_tensor` | — |
+| `axis` | `int` | — |
+| `keep_dims` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims )
@@ -680,10 +682,10 @@ static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_mean`](../tensor.lm2#L215):**
 
 ```lm2
-tensor\mint\mt_mean(input := input_input; axis := input_axis; keep_dims := input_keep_dims)
+tensor\mint\mt_mean(input_input input_axis input_keep_dims)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,11 +698,11 @@ tensor\mint\mt_mean(input := input_input; axis := input_axis; keep_dims := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
-| `keep_dims` | `int` | Параметр исходного C-объявления. |
+| `input` | `@c.mt_tensor` | — |
+| `axis` | `int` | — |
+| `keep_dims` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims )
@@ -715,10 +717,10 @@ static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_min`](../tensor.lm2#L228):**
 
 ```lm2
-tensor\mint\mt_min(input := input_input; axis := input_axis; keep_dims := input_keep_dims)
+tensor\mint\mt_min(input_input input_axis input_keep_dims)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,9 +733,9 @@ tensor\mint\mt_min(input := input_input; axis := input_axis; keep_dims := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `mt_model *` | Параметр исходного C-объявления. |
+| `model` | `@c.mt_model` | — |
 
 ```c
 static inline void mt_model_free ( mt_model * model )
@@ -741,10 +743,10 @@ static inline void mt_model_free ( mt_model * model )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_model_free`](../tensor.lm2#L607):**
 
 ```lm2
-tensor\mint\mt_model_free(model := input_model)
+tensor\mint\mt_model_free(input_model)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +761,10 @@ tensor\mint\mt_model_free(model := input_model)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `mt_model *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `model` | `@c.mt_model` | — |
+| `name` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
 
 ```c
 static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * name )
@@ -770,10 +772,10 @@ static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_model_get_output`](../tensor.lm2#L35):**
 
 ```lm2
-tensor\mint\mt_model_get_output(model := input_model; name := input_name)
+tensor\mint\mt_model_get_output(input_model input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -788,9 +790,9 @@ tensor\mint\mt_model_get_output(model := input_model; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
 
 ```c
 static inline mt_model * mt_model_load ( const char * filename )
@@ -798,10 +800,10 @@ static inline mt_model * mt_model_load ( const char * filename )
 
 **Native result:** `mt_model *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_model_load`](../tensor.lm2#L13):**
 
 ```lm2
-tensor\mint\mt_model_load(filename := input_filename)
+tensor\mint\mt_model_load(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -816,11 +818,11 @@ tensor\mint\mt_model_load(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `mt_model *` | Параметр исходного C-объявления. |
-| `callbak` | `void ( * ) ( int layer_index , int layer_count , void * data )` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `model` | `@c.mt_model` | — |
+| `callbak` | `c.lmx_tensors_mint_void_int_layer_index_int_layer_count_void_data_c60c95261e` | — |
+| `data` | `@` | — |
 
 ```c
 static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int layer_index , int layer_count , void * data ) , void * data )
@@ -828,10 +830,10 @@ static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int la
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_model_run`](../tensor.lm2#L61):**
 
 ```lm2
-tensor\mint\mt_model_run(model := input_model; callbak := input_callbak; data := input_data)
+tensor\mint\mt_model_run(input_model input_callbak input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -846,11 +848,11 @@ tensor\mint\mt_model_run(model := input_model; callbak := input_callbak; data :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `mt_model *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `model` | `@c.mt_model` | — |
+| `name` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline void mt_model_set_input ( mt_model * model , const char * name , mt_tensor * t )
@@ -858,10 +860,10 @@ static inline void mt_model_set_input ( mt_model * model , const char * name , m
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_model_set_input`](../tensor.lm2#L48):**
 
 ```lm2
-tensor\mint\mt_model_set_input(model := input_model; name := input_name; t := input_t)
+tensor\mint\mt_model_set_input(input_model input_name input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,10 +878,10 @@ tensor\mint\mt_model_set_input(model := input_model; name := input_name; t := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `b` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `a` | `@c.mt_tensor` | — |
+| `b` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
@@ -894,10 +896,10 @@ static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_mul`](../tensor.lm2#L676):**
 
 ```lm2
-tensor\mint\mt_mul(a := input_a; b := input_b)
+tensor\mint\mt_mul(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,13 +912,13 @@ tensor\mint\mt_mul(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
-| `reduce_op` | `mt_reduce_func` | Параметр исходного C-объявления. |
-| `init_val` | `float` | Параметр исходного C-объявления. |
-| `keep_dims` | `int` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `axis` | `int` | — |
+| `reduce_op` | `c.mt_reduce_func` | — |
+| `init_val` | `float` | — |
+| `keep_dims` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func reduce_op , float init_val , int keep_dims )
@@ -931,10 +933,10 @@ static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_reduce`](../tensor.lm2#L158):**
 
 ```lm2
-tensor\mint\mt_reduce(t := input_t; axis := input_axis; reduce_op := input_reduce_op; init_val := input_init_val; keep_dims := input_keep_dims)
+tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,9 +949,9 @@ tensor\mint\mt_reduce(t := input_t; axis := input_axis; reduce_op := input_reduc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline void mt_relu_inplace ( mt_tensor * t )
@@ -964,10 +966,10 @@ function активации Relu, версия на месте.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_relu_inplace`](../tensor.lm2#L732):**
 
 ```lm2
-tensor\mint\mt_relu_inplace(t := input_t)
+tensor\mint\mt_relu_inplace(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -980,9 +982,9 @@ tensor\mint\mt_relu_inplace(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline void mt_sigmoid_inplace ( mt_tensor * t )
@@ -997,10 +999,10 @@ function активации сигмовидной кишки, версия на
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_sigmoid_inplace`](../tensor.lm2#L743):**
 
 ```lm2
-tensor\mint\mt_sigmoid_inplace(t := input_t)
+tensor\mint\mt_sigmoid_inplace(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,10 +1015,10 @@ tensor\mint\mt_sigmoid_inplace(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
+| `input` | `@c.mt_tensor` | — |
+| `axis` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
@@ -1031,10 +1033,10 @@ static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_softmax`](../tensor.lm2#L118):**
 
 ```lm2
-tensor\mint\mt_softmax(input := input_input; axis := input_axis)
+tensor\mint\mt_softmax(input_input input_axis)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,10 +1049,10 @@ tensor\mint\mt_softmax(input := input_input; axis := input_axis)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `b` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `a` | `@c.mt_tensor` | — |
+| `b` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
@@ -1065,10 +1067,10 @@ static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_sub`](../tensor.lm2#L688):**
 
 ```lm2
-tensor\mint\mt_sub(a := input_a; b := input_b)
+tensor\mint\mt_sub(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1081,11 +1083,11 @@ tensor\mint\mt_sub(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
-| `keep_dims` | `int` | Параметр исходного C-объявления. |
+| `input` | `@c.mt_tensor` | — |
+| `axis` | `int` | — |
+| `keep_dims` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims )
@@ -1100,10 +1102,10 @@ static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_sum`](../tensor.lm2#L241):**
 
 ```lm2
-tensor\mint\mt_sum(input := input_input; axis := input_axis; keep_dims := input_keep_dims)
+tensor\mint\mt_sum(input_input input_axis input_keep_dims)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,10 +1118,10 @@ tensor\mint\mt_sum(input := input_input; axis := input_axis; keep_dims := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `int *` | Параметр исходного C-объявления. |
-| `ndim` | `int` | Параметр исходного C-объявления. |
+| `shape` | `@int` | — |
+| `ndim` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
@@ -1134,10 +1136,10 @@ static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_alloc`](../tensor.lm2#L517):**
 
 ```lm2
-tensor\mint\mt_tensor_alloc(shape := input_shape; ndim := input_ndim)
+tensor\mint\mt_tensor_alloc(input_shape input_ndim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1150,11 +1152,11 @@ tensor\mint\mt_tensor_alloc(shape := input_shape; ndim := input_ndim)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `int *` | Параметр исходного C-объявления. |
-| `ndim` | `int` | Параметр исходного C-объявления. |
-| `value` | `float` | Параметр исходного C-объявления. |
+| `shape` | `@int` | — |
+| `ndim` | `int` | — |
+| `value` | `float` | — |
 
 ```c
 static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float value )
@@ -1169,10 +1171,10 @@ static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float 
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_alloc_fill`](../tensor.lm2#L549):**
 
 ```lm2
-tensor\mint\mt_tensor_alloc_fill(shape := input_shape; ndim := input_ndim; value := input_value)
+tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1185,10 +1187,10 @@ tensor\mint\mt_tensor_alloc_fill(shape := input_shape; ndim := input_ndim; value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `int *` | Параметр исходного C-объявления. |
-| `ndim` | `int` | Параметр исходного C-объявления. |
+| `shape` | `@int` | — |
+| `ndim` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
@@ -1203,10 +1205,10 @@ static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_alloc_random`](../tensor.lm2#L529):**
 
 ```lm2
-tensor\mint\mt_tensor_alloc_random(shape := input_shape; ndim := input_ndim)
+tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1219,11 +1221,11 @@ tensor\mint\mt_tensor_alloc_random(shape := input_shape; ndim := input_ndim)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `shape` | `int *` | Параметр исходного C-объявления. |
-| `ndim` | `int` | Параметр исходного C-объявления. |
-| `values` | `float *` | Параметр исходного C-объявления. |
+| `shape` | `@int` | — |
+| `ndim` | `int` | — |
+| `values` | `@float` | — |
 
 ```c
 static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , float * values )
@@ -1238,10 +1240,10 @@ static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , floa
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_alloc_values`](../tensor.lm2#L569):**
 
 ```lm2
-tensor\mint\mt_tensor_alloc_values(shape := input_shape; ndim := input_ndim; values := input_values)
+tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1254,9 +1256,9 @@ tensor\mint\mt_tensor_alloc_values(shape := input_shape; ndim := input_ndim; val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
@@ -1271,10 +1273,10 @@ static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_clone`](../tensor.lm2#L703):**
 
 ```lm2
-tensor\mint\mt_tensor_clone(t := input_t)
+tensor\mint\mt_tensor_clone(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1287,9 +1289,9 @@ tensor\mint\mt_tensor_clone(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline int mt_tensor_count_element ( mt_tensor * t )
@@ -1304,10 +1306,10 @@ static inline int mt_tensor_count_element ( mt_tensor * t )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_count_element`](../tensor.lm2#L718):**
 
 ```lm2
-tensor\mint\mt_tensor_count_element(t := input_t)
+tensor\mint\mt_tensor_count_element(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1320,9 +1322,9 @@ tensor\mint\mt_tensor_count_element(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_debug_info ( mt_tensor * t )
@@ -1337,10 +1339,10 @@ static inline void mt_tensor_debug_info ( mt_tensor * t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_debug_info`](../tensor.lm2#L754):**
 
 ```lm2
-tensor\mint\mt_tensor_debug_info(t := input_t)
+tensor\mint\mt_tensor_debug_info(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1353,9 +1355,9 @@ tensor\mint\mt_tensor_debug_info(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_free ( mt_tensor * t )
@@ -1370,10 +1372,10 @@ static inline void mt_tensor_free ( mt_tensor * t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_free`](../tensor.lm2#L765):**
 
 ```lm2
-tensor\mint\mt_tensor_free(t := input_t)
+tensor\mint\mt_tensor_free(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1386,9 +1388,9 @@ tensor\mint\mt_tensor_free(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char *` | Параметр исходного C-объявления. |
+| `filename` | `@char` | — |
 
 ```c
 mt_tensor * mt_tensor_load_image ( char * filename )
@@ -1403,10 +1405,10 @@ mt_tensor * mt_tensor_load_image ( char * filename )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_load_image`](../tensor.lm2#L839):**
 
 ```lm2
-tensor\mint\mt_tensor_load_image(filename := input_filename)
+tensor\mint\mt_tensor_load_image(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1419,11 +1421,11 @@ tensor\mint\mt_tensor_load_image(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Входной тензор для заполнения |
-| `pads` | `int *` | array, определяющий заполнение для каждого измерения (до и после) |
-| `mode` | `mt_pad_mode` | Режим заполнения (на данный момент реализован только MT_PAD_REFLECT) |
+| `t` | `@c.mt_tensor` | Входной тензор для заполнения |
+| `pads` | `@int` | array, определяющий заполнение для каждого измерения (до и после) |
+| `mode` | `c.mt_pad_mode` | Режим заполнения (на данный момент реализован только MT_PAD_REFLECT) |
 
 ```c
 static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mode mode )
@@ -1440,10 +1442,10 @@ constant_val: значение постоянного заполнения (не
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_pad`](../tensor.lm2#L454):**
 
 ```lm2
-tensor\mint\mt_tensor_pad(t := input_t; pads := input_pads; mode := input_mode)
+tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1456,10 +1458,10 @@ tensor\mint\mt_tensor_pad(t := input_t; pads := input_pads; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `dims` | `int *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `dims` | `@int` | — |
 
 ```c
 static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
@@ -1474,10 +1476,10 @@ static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_permute_dims`](../tensor.lm2#L434):**
 
 ```lm2
-tensor\mint\mt_tensor_permute_dims(t := input_t; dims := input_dims)
+tensor\mint\mt_tensor_permute_dims(input_t input_dims)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1490,9 +1492,9 @@ tensor\mint\mt_tensor_permute_dims(t := input_t; dims := input_dims)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_print ( mt_tensor * t )
@@ -1507,10 +1509,10 @@ static inline void mt_tensor_print ( mt_tensor * t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_print`](../tensor.lm2#L776):**
 
 ```lm2
-tensor\mint\mt_tensor_print(t := input_t)
+tensor\mint\mt_tensor_print(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,11 +1525,11 @@ tensor\mint\mt_tensor_print(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `new_shape` | `int *` | Параметр исходного C-объявления. |
-| `new_ndim` | `int` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `new_shape` | `@int` | — |
+| `new_ndim` | `int` | — |
 
 ```c
 static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape , int new_ndim )
@@ -1542,10 +1544,10 @@ static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_reshape_inplace`](../tensor.lm2#L473):**
 
 ```lm2
-tensor\mint\mt_tensor_reshape_inplace(t := input_t; new_shape := input_new_shape; new_ndim := input_new_ndim)
+tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1558,14 +1560,14 @@ tensor\mint\mt_tensor_reshape_inplace(t := input_t; new_shape := input_new_shape
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `starts` | `int *` | Параметр исходного C-объявления. |
-| `ends` | `int *` | Параметр исходного C-объявления. |
-| `axes` | `int *` | Параметр исходного C-объявления. |
-| `steps` | `int *` | Параметр исходного C-объявления. |
-| `num_axes` | `int` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `starts` | `@int` | — |
+| `ends` | `@int` | — |
+| `axes` | `@int` | — |
+| `steps` | `@int` | — |
+| `num_axes` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int * ends , int * axes , int * steps , int num_axes )
@@ -1580,10 +1582,10 @@ static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int *
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_slice`](../tensor.lm2#L499):**
 
 ```lm2
-tensor\mint\mt_tensor_slice(t := input_t; starts := input_starts; ends := input_ends; axes := input_axes; steps := input_steps; num_axes := input_num_axes)
+tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1596,13 +1598,13 @@ tensor\mint\mt_tensor_slice(t := input_t; starts := input_starts; ends := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
-| `splits` | `int *` | Параметр исходного C-объявления. |
-| `n_split` | `int` | Параметр исходного C-объявления. |
-| `out` | `mt_tensor * *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `axis` | `int` | — |
+| `splits` | `@int` | — |
+| `n_split` | `int` | — |
+| `out` | `@@c.mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , int n_split , mt_tensor * * out )
@@ -1617,10 +1619,10 @@ static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_split`](../tensor.lm2#L347):**
 
 ```lm2
-tensor\mint\mt_tensor_split(t := input_t; axis := input_axis; splits := input_splits; n_split := input_n_split; out := input_out)
+tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1633,9 +1635,9 @@ tensor\mint\mt_tensor_split(t := input_t; axis := input_axis; splits := input_sp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
@@ -1650,10 +1652,10 @@ static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_squeeze_inplace`](../tensor.lm2#L787):**
 
 ```lm2
-tensor\mint\mt_tensor_squeeze_inplace(t := input_t)
+tensor\mint\mt_tensor_squeeze_inplace(input_t)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1666,10 +1668,10 @@ tensor\mint\mt_tensor_squeeze_inplace(t := input_t)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `axis` | `int` | Параметр исходного C-объявления. |
+| `t` | `@c.mt_tensor` | — |
+| `axis` | `int` | — |
 
 ```c
 static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
@@ -1684,10 +1686,10 @@ static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mt_tensor_unsqueeze_inplace`](../tensor.lm2#L134):**
 
 ```lm2
-tensor\mint\mt_tensor_unsqueeze_inplace(t := input_t; axis := input_axis)
+tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1700,12 +1702,12 @@ tensor\mint\mt_tensor_unsqueeze_inplace(t := input_t; axis := input_axis)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `mt_tensor *` | Параметр исходного C-объявления. |
-| `x_scale` | `float` | Параметр исходного C-объявления. |
-| `y_scale` | `float` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `input` | `@c.mt_tensor` | — |
+| `x_scale` | `float` | — |
+| `y_scale` | `float` | — |
+| `mode` | `int` | — |
 
 ```c
 static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , float y_scale , int mode )
@@ -1720,10 +1722,10 @@ static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , floa
 
 **Native result:** `mt_tensor *`.
 
-**Форма вызова:**
+**Форма вызова [`mt_upsample`](../tensor.lm2#L100):**
 
 ```lm2
-tensor\mint\mt_upsample(input := input_input; x_scale := input_x_scale; y_scale := input_y_scale; mode := input_mode)
+tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

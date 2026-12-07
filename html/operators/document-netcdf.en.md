@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63547) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72604) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 ## Operations by purpose
 
@@ -45,16 +45,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 | `name`, `path`, `full_name`, `grp_name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `dirs`, `pathlen`, `sep`, `lenp`, `numgrps`, `ncids`, `new_ncid`, `grpid` | Storage for group IDs/counts or full-name length; path/dirs helpers split path components using the specified separator. |
 
-- [`document\netcdf\NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L64885)
+- [`document\netcdf\NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L64889)
 
   Not allowed for classic model.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L64889):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_grp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,16 +63,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44b1de52e0b98cd2).
 
-- [`document\netcdf\NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64894)
+- [`document\netcdf\NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64898)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64898):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,16 +81,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_05d74f994fee11ac).
 
-- [`document\netcdf\NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70688)
+- [`document\netcdf\NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70692)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70692):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(arg1 := input_arg1; arg2 := input_arg2)
+  document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,16 +99,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_aedc5d43267e906f).
 
-- [`document\netcdf\NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70647)
+- [`document\netcdf\NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70651)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70651):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_grpname(arg1 := input_arg1; arg2 := input_arg2)
+  document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -117,16 +117,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f280f2b70f77a9d).
 
-- [`document\netcdf\NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71071)
+- [`document\netcdf\NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71075)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71075):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,16 +135,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f45c5427ba04ff01).
 
-- [`document\netcdf\NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70813)
+- [`document\netcdf\NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70817)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70817):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_grps(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,16 +153,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7810f125bc9826db).
 
-- [`document\netcdf\NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64656)
+- [`document\netcdf\NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64660)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64660):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_rename_grp(arg1 := input_arg1; arg2 := input_arg2)
+  document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -171,7 +171,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_480f0ae1e09540e4).
 
-- [`document\netcdf\nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L65000)
+- [`document\netcdf\nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L65004)
 
   Create a group. its ncid is returned in the new_ncid pointer.
 
@@ -202,6 +202,14 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L65004):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dgroup.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L253) · [netcdf.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b7baa4439793bca6).
@@ -210,13 +218,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Filter path query/set
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `nc_filter_path_query`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [netcdf_filter.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L113) · [netcdf_filter.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9a4e5a4e9ba3f22d).
 
-- [`document\netcdf\nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64919)
+- [`document\netcdf\nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64923)
 
   Given a full name and ncid, find group ncid.
 
@@ -226,10 +234,10 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_ENOMEM Out of memory.
   ::NC_EINVAL Name is required.
 
-  **Call shape:**
+  **Call shape [`nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64923):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_grp_full_ncid(ncid := input_ncid; full_name := input_full_name; grp_ncid := input_grp_ncid)
+  document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,7 +246,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_27ff7e229bf19c25).
 
-- [`document\netcdf\nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L64935)
+- [`document\netcdf\nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L64939)
 
   Given a name and parent ncid, find group ncid.
 
@@ -247,10 +255,10 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ENOGRP Group not found.
 
-  **Call shape:**
+  **Call shape [`nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L64939):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_grp_ncid(ncid := input_ncid; grp_name := input_grp_name; grp_ncid := input_grp_ncid)
+  document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,7 +267,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44e1c8ab7609fc43).
 
-- [`document\netcdf\nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70769)
+- [`document\netcdf\nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70773)
 
   Given an ncid, find the ncid of its parent group.
 
@@ -267,10 +275,10 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOGRP No parent group (i.e. the root group was given).
 
-  **Call shape:**
+  **Call shape [`nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70773):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_grp_parent(ncid := input_ncid; parent_ncid := input_parent_ncid)
+  document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,17 +287,17 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d9ad510360e74f23).
 
-- [`document\netcdf\nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70660)
+- [`document\netcdf\nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70664)
 
   Given locid, find name of group. (Root group is named "/".)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape:**
+  **Call shape [`nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70664):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_grpname(ncid := input_ncid; name := input_name)
+  document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,7 +306,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ef1978ed25729772).
 
-- [`document\netcdf\nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71086)
+- [`document\netcdf\nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71090)
 
   Given ncid, find full name and len of full name. (Root group is named "/", with length 1.)
 
@@ -306,10 +314,10 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOMEM Out of memory.
 
-  **Call shape:**
+  **Call shape [`nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71090):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_grpname_full(ncid := input_ncid; lenp := input_lenp; full_name := input_full_name)
+  document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,7 +326,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b1d5cb444dbbd452).
 
-- [`document\netcdf\nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L71055)
+- [`document\netcdf\nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L71059)
 
   Given ncid, find len of full name.
 
@@ -326,10 +334,10 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOMEM Out of memory.
 
-  **Call shape:**
+  **Call shape [`nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L71059):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_grpname_len(ncid := input_ncid; lenp := input_lenp)
+  document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,17 +346,17 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5907fcd5bdcf6aaa).
 
-- [`document\netcdf\nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70877)
+- [`document\netcdf\nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70881)
 
   Given a location id, return the number of groups it contains, and an array of their locids.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape:**
+  **Call shape [`nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70881):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_grps(ncid := input_ncid; numgrps := input_numgrps; ncids := input_ncids)
+  document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,7 +365,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d5e7218152d80b23).
 
-- [`document\netcdf\nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L71101)
+- [`document\netcdf\nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L71105)
 
   Learn the path used to open/create the file.
 
@@ -365,10 +373,10 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape:**
+  **Call shape [`nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L71105):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_path(ncid := input_ncid; pathlen := input_pathlen; path := input_path)
+  document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,16 +385,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_29f5874b337031ef).
 
-- [`document\netcdf\nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L71579)
+- [`document\netcdf\nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L71583)
 
   Return the current sequence of directories in the internal global plugin path list. Since this function does not modify the plugin path, it can be called at any time.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape:**
+  **Call shape [`nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L71583):**
 
   ```lm2
-  document\netcdf\netcdf\nc_plugin_path_get(dirs := input_dirs)
+  document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,16 +403,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_32e8f265188f9575).
 
-- [`document\netcdf\nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L71684)
+- [`document\netcdf\nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L71688)
 
   Return the length of the current sequence of directories in the internal global plugin path list.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape:**
+  **Call shape [`nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L71688):**
 
   ```lm2
-  document\netcdf\netcdf\nc_plugin_path_ndirs(ndirsp := input_ndirsp)
+  document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -413,16 +421,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ddc57a2346b53e77).
 
-- [`document\netcdf\nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L71586)
+- [`document\netcdf\nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L71590)
 
   Empty the current internal path sequence and replace with the sequence of directories argument.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape:**
+  **Call shape [`nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L71590):**
 
   ```lm2
-  document\netcdf\netcdf\nc_plugin_path_set(dirs := input_dirs)
+  document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,7 +439,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1de7e09f1ec9d46a).
 
-- [`document\netcdf\nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64670)
+- [`document\netcdf\nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64674)
 
   Rename a group
 
@@ -442,10 +450,10 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADNAME Bad name.
   ::NC_ENAMEINUSE Name already in use.
 
-  **Call shape:**
+  **Call shape [`nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64674):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rename_grp(grpid := input_grpid; name := input_name)
+  document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,7 +462,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fc3a4c535165e382).
 
-- [`document\netcdf\ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L64618)
+- [`document\netcdf\ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L64622)
 
   Modify a plugin path set to append a new directory to the end.
 
@@ -463,10 +471,10 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L64622):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_append(dirs := input_dirs; dir := input_dir)
+  document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,7 +483,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_201c4d43a5a744e1).
 
-- [`document\netcdf\ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L63593)
+- [`document\netcdf\ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L63597)
 
   Clear the contents of a NCPluginList object.
 
@@ -484,10 +492,10 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L63597):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_clear(dirs := input_dirs)
+  document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,7 +504,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e515e7ece6d394b3).
 
-- [`document\netcdf\ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L64066)
+- [`document\netcdf\ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L64070)
 
   Parse a nul-terminated string into a sequence of path directories.
 
@@ -504,10 +512,10 @@ A group associates names with variables, dimensions and child groups. Use identi
   See also the comments for ncaux_plugin_path_parsen
   Author: Dennis Heimbigner
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L64070):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_parse(pathlist := input_pathlist; sep := input_sep; dirs := input_dirs)
+  document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,7 +524,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_beffc9ebcf54b58a).
 
-- [`document\netcdf\ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L71454)
+- [`document\netcdf\ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L71458)
 
   Parse a counted string into a sequence of path directories.
 
@@ -529,10 +537,10 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L71458):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_parsen(pathlen := input_pathlen; pathlist := input_pathlist; sep := input_sep; dirs := input_dirs)
+  document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,7 +549,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_437aad0891875a8a).
 
-- [`document\netcdf\ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L64628)
+- [`document\netcdf\ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L64632)
 
   Modify a plugin path set to prepend a new directory to the front.
 
@@ -557,10 +565,10 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L64632):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_prepend(dirs := input_dirs; dir := input_dir)
+  document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,7 +577,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f5c4a664aa2cc0b).
 
-- [`document\netcdf\ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L63602)
+- [`document\netcdf\ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L63606)
 
   Reclaim a NCPluginList object possibly produced by ncaux_plugin_parse function. WARNING: do not call with a static or stack allocated object.
 
@@ -578,10 +586,10 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L63606):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_reclaim(dirs := input_dirs)
+  document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,16 +598,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c967ac9f980ee3d7).
 
-- [`document\netcdf\ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L70674)
+- [`document\netcdf\ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L70678)
 
   Return the current sequence of directories in the internal global plugin path list encoded as a string path using ';' as a path separator.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L70678):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_stringget(pathlen := input_pathlen; path := input_path)
+  document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,7 +616,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a77d01cf8e3b8ba1).
 
-- [`document\netcdf\ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L71532)
+- [`document\netcdf\ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L71536)
 
   Return the length (as in strlen) of the current plugin path directories encoded as a string.
 
@@ -616,7 +624,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   length of the string encoded plugin path or -1 if failed.
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L71536):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_stringlen()
@@ -628,16 +636,16 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0a93cb48c4b246cc).
 
-- [`document\netcdf\ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L64703)
+- [`document\netcdf\ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L64707)
 
   Set the current sequence of directories in the internal global plugin path list to the sequence of directories encoded as a string path using ';' as a path separator.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L64707):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_stringset(pathlen := input_pathlen; path := input_path)
+  document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,7 +654,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4ee186aa57537b40).
 
-- [`document\netcdf\ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L64603)
+- [`document\netcdf\ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L64607)
 
   Concatenate a vector of directories with the separator between. This is more-or-less the inverse of the ncaux_plugin_path_parse function
 
@@ -660,10 +668,10 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape:**
+  **Call shape [`ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L64607):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_plugin_path_tostring(dirs := input_dirs; sep := input_sep; catp := input_catp)
+  document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -672,28 +680,28 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f3f41bd215d6c6b1).
 
-- [`document\netcdf\ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L86525)
+- [`document\netcdf\ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L86529)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L86529):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_path(ncid := input_ncid; pathlen := input_pathlen; path := input_path)
+  document\netcdf\pnetcdf\ncmpi_inq_path(input_ncid input_pathlen input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L930)
+  Source: [pnetcdf.h.in:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L930) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_38c63cb5ea014fc3).
 
-- [`document\netcdf\ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L66550)
+- [`document\netcdf\ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L66554)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L66554):**
 
   ```lm2
-  document\netcdf\netcdf\ncvarrename(ncid := input_ncid; varid := input_varid; name := input_name)
+  document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -713,16 +721,16 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 | `name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `dimid`, `lenp`, `idp`, `len`, `dimidsp`, `unlimdimidp`, `dimids`, `ndims` | A dimension and its length; a variable receives ndims entries in dimids. Include_parents includes parent-group dimensions in a query. |
 
-- [`document\netcdf\NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70932)
+- [`document\netcdf\NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70936)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70936):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_dimids(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,16 +739,16 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_af37fe006abf7a3c).
 
-- [`document\netcdf\NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65018)
+- [`document\netcdf\NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65022)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65022):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_dim(ncid := input_ncid; name := input_name; len := input_len; idp := input_idp)
+  document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,16 +757,16 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9447a924fe72ca1d).
 
-- [`document\netcdf\NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66459)
+- [`document\netcdf\NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66463)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66463):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_rename_dim(ncid := input_ncid; dimid := input_dimid; name := input_name)
+  document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -767,14 +775,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_507b30d7d43f08ce).
 
-- [`document\netcdf\cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L86245)
+- [`document\netcdf\cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L86249)
 
   Returns the metadata of a given dimension, specified by its ID, 'dimid', including its name and size. Note users should not alter the contents of character string pointed by 'name'.
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L86249):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_dim(hid := input_hid; dimid := input_dimid; name := input_name; size := input_size)
+  document\netcdf\pnetcdf\cdl_hdr_inq_dim(input_hid input_dimid input_name input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -783,7 +791,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d217e7ccc79f85f5).
 
-- [`document\netcdf\nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65033)
+- [`document\netcdf\nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65037)
 
   Begin _dim
 
@@ -818,11 +826,19 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65037):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ddim.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L67) · [netcdf.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1095)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8e5e7d16ab9e1475).
 
-- [`document\netcdf\nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L69981)
+- [`document\netcdf\nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L69985)
 
   Find the name and length of a dimension.
 
@@ -855,11 +871,19 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L69985):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ddim.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L161) · [netcdf.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1ff737fffd18c663).
 
-- [`document\netcdf\nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L64967)
+- [`document\netcdf\nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L64971)
 
   Find the ID of a dimension from the name.
 
@@ -867,10 +891,10 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ::NC_EBADID Not a valid ID.
   ::NC_EBADDIM Invalid dimension ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L64971):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_dimid(ncid := input_ncid; name := input_name; idp := input_idp)
+  document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -879,17 +903,17 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f95cea5fd37bbe92).
 
-- [`document\netcdf\nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70949)
+- [`document\netcdf\nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70953)
 
   Find all dimids for a location. This finds all dimensions in a group, or any of its parents.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape:**
+  **Call shape [`nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70953):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_dimids(ncid := input_ncid; ndims := input_ndims; dimids := input_dimids; include_parents := input_include_parents)
+  document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,7 +922,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_acfc975fd2a3b7f1).
 
-- [`document\netcdf\nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L70349)
+- [`document\netcdf\nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L70353)
 
   Find the length of a dimension.
 
@@ -931,11 +955,19 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L70353):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ddim.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L419) · [netcdf.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_23dfbdd1c1a18237).
 
-- [`document\netcdf\nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L69875)
+- [`document\netcdf\nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L69879)
 
   Find out the name of a dimension.
 
@@ -968,21 +1000,29 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L69879):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ddim.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L359) · [netcdf.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b5ac0c795e290872).
 
-- [`document\netcdf\nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L70797)
+- [`document\netcdf\nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L70801)
 
   Find the ID of the unlimited dimension.
 
   **Result:** ::NC_NOERR  No error.
   ::NC_EBADID Not a valid ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L70801):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_unlimdim(ncid := input_ncid; unlimdimidp := input_unlimdimidp)
+  document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -991,7 +1031,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5a931a36b0346fd9).
 
-- [`document\netcdf\nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L70899)
+- [`document\netcdf\nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L70903)
 
   The next function is for NetCDF-4 only
 
@@ -1030,11 +1070,19 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L70903):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dvarinq.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L608) · [netcdf.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1083)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_10452ccd88de5671).
 
-- [`document\netcdf\nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L70054)
+- [`document\netcdf\nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L70058)
 
   Learn the dimension IDs associated with a variable.
 
@@ -1042,10 +1090,10 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L70058):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vardimid(ncid := input_ncid; varid := input_varid; dimidsp := input_dimidsp)
+  document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1054,7 +1102,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d7116352207c3952).
 
-- [`document\netcdf\nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66472)
+- [`document\netcdf\nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66476)
 
   Rename a dimension.
 
@@ -1089,18 +1137,26 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66476):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ddim.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L225) · [netcdf.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_340875e933582206).
 
-- [`document\netcdf\ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L64820)
+- [`document\netcdf\ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L64824)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L64824):**
 
   ```lm2
-  document\netcdf\netcdf\ncdimdef(ncid := input_ncid; name := input_name; len := input_len)
+  document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,14 +1165,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_76001eb823c0d983).
 
-- [`document\netcdf\ncdimid`](../../docs/core_catalog/bindings/document.lm2#L64682)
+- [`document\netcdf\ncdimid`](../../docs/core_catalog/bindings/document.lm2#L64686)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncdimid`](../../docs/core_catalog/bindings/document.lm2#L64686):**
 
   ```lm2
-  document\netcdf\netcdf\ncdimid(ncid := input_ncid; name := input_name)
+  document\netcdf\netcdf\ncdimid(input_ncid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,14 +1181,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_da7b0194b430fe69).
 
-- [`document\netcdf\ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L69921)
+- [`document\netcdf\ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L69925)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L69925):**
 
   ```lm2
-  document\netcdf\netcdf\ncdiminq(ncid := input_ncid; dimid := input_dimid; name := input_name; lenp := input_lenp)
+  document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1141,14 +1197,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_db0ec307a8912372).
 
-- [`document\netcdf\ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L66480)
+- [`document\netcdf\ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L66484)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L66484):**
 
   ```lm2
-  document\netcdf\netcdf\ncdimrename(ncid := input_ncid; dimid := input_dimid; name := input_name)
+  document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1157,14 +1213,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f899902f4a83870e).
 
-- [`document\netcdf\ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L72836)
+- [`document\netcdf\ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L72840)
 
   Begin Define Mode Functions
 
-  **Call shape:**
+  **Call shape [`ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L72840):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_dim(ncid := input_ncid; name := input_name; len := input_len; idp := input_idp)
+  document\netcdf\pnetcdf\ncmpi_def_dim(input_ncid input_name input_len input_idp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,42 +1229,42 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9c4267a96b0062c6).
 
-- [`document\netcdf\ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82020)
+- [`document\netcdf\ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82024)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82024):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_dim(ncid := input_ncid; dimid := input_dimid; name := input_name; lenp := input_lenp)
+  document\netcdf\pnetcdf\ncmpi_inq_dim(input_ncid input_dimid input_name input_lenp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L866)
+  Source: [pnetcdf.h.in:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L866) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bac128a63afcf374).
 
-- [`document\netcdf\ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L72850)
+- [`document\netcdf\ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L72854)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L72854):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_dimid(ncid := input_ncid; name := input_name; idp := input_idp)
+  document\netcdf\pnetcdf\ncmpi_inq_dimid(input_ncid input_name input_idp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L863)
+  Source: [pnetcdf.h.in:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L863) · [dimension.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/dimension.c#L168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d2045b7890a80e19).
 
-- [`document\netcdf\ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81856)
+- [`document\netcdf\ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81860)
 
   This is an independent subroutine.
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81860):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_dimlen(ncid := input_ncid; dimid := input_dimid; lenp := input_lenp)
+  document\netcdf\pnetcdf\ncmpi_inq_dimlen(input_ncid input_dimid input_lenp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1217,28 +1273,28 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d735dc383d14dcd4).
 
-- [`document\netcdf\ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L81971)
+- [`document\netcdf\ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L81975)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L81975):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_dimname(ncid := input_ncid; dimid := input_dimid; name := input_name)
+  document\netcdf\pnetcdf\ncmpi_inq_dimname(input_ncid input_dimid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L869)
+  Source: [pnetcdf.h.in:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L869) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a9c22d12ff2728bb).
 
-- [`document\netcdf\ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L86511)
+- [`document\netcdf\ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L86515)
 
   ----< ncmpi_inq_unlimdim() >-----------------------------------------------
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L86515):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_unlimdim(ncid := input_ncid; unlimdimidp := input_unlimdimidp)
+  document\netcdf\pnetcdf\ncmpi_inq_unlimdim(input_ncid input_unlimdimidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1247,31 +1303,31 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea91c410cd862f36).
 
-- [`document\netcdf\ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L82173)
+- [`document\netcdf\ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L82177)
 
-  **Call shape:**
+  **Call shape [`ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L82177):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_vardimid(ncid := input_ncid; varid := input_varid; dimidsp := input_dimidsp)
+  document\netcdf\pnetcdf\ncmpi_inq_vardimid(input_ncid input_varid input_dimidsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L891)
+  Source: [pnetcdf.h.in:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L891) · [variable.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c#L433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ed6b17b4bb4922af).
 
-- [`document\netcdf\ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79223)
+- [`document\netcdf\ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79227)
 
-  **Call shape:**
+  **Call shape [`ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79227):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_rename_dim(ncid := input_ncid; dimid := input_dimid; name := input_name)
+  document\netcdf\pnetcdf\ncmpi_rename_dim(input_ncid input_dimid input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L818)
+  Source: [pnetcdf.h.in:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L818) · [pnetcdf.m4:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d14f76aa6740801d).
 
@@ -1287,16 +1343,16 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 | `size`, `sizep`, `id`, `nelems`, `nelemsp`, `preemption`, `preemptionp`, `threshold` | Chunk-cache capacity/entry count, eviction policy, alignment or a filter and parameter array. Inq retrieves current settings; set/def supplies new ones. |
 | `info`, `thresholdp`, `alignmentp`, `mode`, `ncidp`, `mem` | Current-alignment outputs, open mode and file-ID result; mem describes in-memory input, and info supplies parallel-open settings. |
 
-- [`document\netcdf\NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71217)
+- [`document\netcdf\NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71221)
 
   No-op for filter availability check. Always returns NC_ENOFILTER.
 
   **Result:** ::NC_ENOFILTER No filter available.
 
-  **Call shape:**
+  **Call shape [`NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71221):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_filter_avail(ncid := input_ncid; id := input_id)
+  document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1305,7 +1361,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_feeadc2aedcec297).
 
-- [`document\netcdf\nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L70633)
+- [`document\netcdf\nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L70637)
 
   Close memory file and return the final memory state
 
@@ -1345,21 +1401,29 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L70637):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:1346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1346) · [netcdf_mem.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_mem.h#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d08bc35e06f48d4e).
 
-- [`document\netcdf\nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L71672)
+- [`document\netcdf\nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L71676)
 
   Get the global alignment property
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape:**
+  **Call shape [`nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L71676):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_alignment(thresholdp := input_thresholdp; alignmentp := input_alignmentp)
+  document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,16 +1432,16 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0588944245a3d8da).
 
-- [`document\netcdf\nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71416)
+- [`document\netcdf\nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71420)
 
   Get the cache size, nelems, and preemption policy.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71420):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_chunk_cache(sizep := input_sizep; nelemsp := input_nelemsp; preemptionp := input_preemptionp)
+  document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1386,16 +1450,16 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2a6fb5f72a644fa5).
 
-- [`document\netcdf\nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71696)
+- [`document\netcdf\nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71700)
 
   Get the global minimum HDF5 metadata block size property.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71700):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_meta_block_size(sizep := input_sizep)
+  document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1404,17 +1468,17 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_509d295909f9df1d).
 
-- [`document\netcdf\nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70782)
+- [`document\netcdf\nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70786)
 
   Learn base PE.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape:**
+  **Call shape [`nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70786):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_base_pe(ncid := input_ncid; pe := input_pe)
+  document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,7 +1487,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8827463b4d15fc24).
 
-- [`document\netcdf\nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71226)
+- [`document\netcdf\nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71230)
 
   See if filter is available
 
@@ -1431,10 +1495,10 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   NC_EBADID if ncid is invalid
   NC_ENOFILTER if filter is not available.
 
-  **Call shape:**
+  **Call shape [`nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71230):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_filter_avail(ncid := input_ncid; id := input_id)
+  document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1443,7 +1507,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cff2cfe399a5d19a).
 
-- [`document\netcdf\nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L64250)
+- [`document\netcdf\nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L64254)
 
   Alternative to nc_open_mem with extended capabilities See docs/inmemory.md
 
@@ -1481,21 +1545,29 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L64254):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L822) · [netcdf_mem.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_mem.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_84d78c272ed4270f).
 
-- [`document\netcdf\nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L64028)
+- [`document\netcdf\nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L64032)
 
   Set the global alignment property
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape:**
+  **Call shape [`nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L64032):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_alignment(threshold := input_threshold; alignment := input_alignment)
+  document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1504,17 +1576,17 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fac1dc020b16d9c4).
 
-- [`document\netcdf\nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L63842)
+- [`document\netcdf\nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L63846)
 
   Sets base processing element (ignored).
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape:**
+  **Call shape [`nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L63846):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_base_pe(ncid := input_ncid; pe := input_pe)
+  document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,17 +1595,17 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_24a55a77eead9bfb).
 
-- [`document\netcdf\nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71497)
+- [`document\netcdf\nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71501)
 
   Set the cache size, nelems, and preemption policy.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Bad preemption.
 
-  **Call shape:**
+  **Call shape [`nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71501):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_chunk_cache(size := input_size; nelems := input_nelems; preemption := input_preemption)
+  document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1542,16 +1614,16 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a5e31e3fae1c95fd).
 
-- [`document\netcdf\nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71708)
+- [`document\netcdf\nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71712)
 
   Set the global minimum HDF5 metadata block size property.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71712):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_meta_block_size(size := input_size)
+  document\netcdf\netcdf\nc_set_meta_block_size(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1560,17 +1632,17 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d464f50b7e6f1ea).
 
-- [`document\netcdf\nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L63764)
+- [`document\netcdf\nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L63768)
 
   Show the netCDF library's in-memory metadata for a file.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape:**
+  **Call shape [`nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L63768):**
 
   ```lm2
-  document\netcdf\netcdf\nc_show_metadata(ncid := input_ncid)
+  document\netcdf\netcdf\nc_show_metadata(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1579,12 +1651,12 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c4d7a645dd224365).
 
-- [`document\netcdf\ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L71042)
+- [`document\netcdf\ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L71046)
 
-  **Call shape:**
+  **Call shape [`ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L71046):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_class_alignment(ncclass := input_ncclass; alignp := input_alignp)
+  document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1593,14 +1665,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72273e0825b2e34f).
 
-- [`document\netcdf\ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L64642)
+- [`document\netcdf\ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L64646)
 
   This function implements the 8-byte conversion algorithms for HDF5 Before calling *nc_def_var_filter* (unless *NC_parsefilterspec* was used), the client must call this function with the decode argument set to 0. Inside the filter code, this function should be called with the decode argument set to 1.
 
-  **Call shape:**
+  **Call shape [`ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L64646):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_fix8(mem := input_mem; decode := input_decode)
+  document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1609,12 +1681,12 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_42104e179737e248).
 
-- [`document\netcdf\ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L63611)
+- [`document\netcdf\ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L63615)
 
-  **Call shape:**
+  **Call shape [`ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L63615):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_free(f := input_f)
+  document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,18 +1709,18 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
 - [`document\netcdf\nc_advise`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f0e83a88e0a1a8b)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `nc_advise`:** variadic arguments require a finite typed specialization
 
-  Source: [netcdf.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2032)
+  Source: [netcdf.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2032) · [dv2i.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L461)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f0e83a88e0a1a8b).
 
-- [`document\netcdf\ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L71244)
+- [`document\netcdf\ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L71248)
 
-  **Call shape:**
+  **Call shape [`ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L71248):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_add_field(tag := input_tag; name := input_name; field_type := input_field_type; ndims := input_ndims; dimsizes := input_dimsizes)
+  document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1657,12 +1729,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_19e39dddf48a17da).
 
-- [`document\netcdf\ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L65601)
+- [`document\netcdf\ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L65605)
 
-  **Call shape:**
+  **Call shape [`ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L65605):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_dump_data(ncid := input_ncid; xtypeid := input_xtypeid; memory := input_memory; count := input_count; buf := input_buf)
+  document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1671,14 +1743,14 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a5f90b7e05bef961).
 
-- [`document\netcdf\ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L64569)
+- [`document\netcdf\ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L64573)
 
   Wrappers to export selected functions from libnetcdf
 
-  **Call shape:**
+  **Call shape [`ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L64573):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_readfile(filename := input_filename; sizep := input_sizep; content := input_content)
+  document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1687,12 +1759,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_14f2615eb49721b1).
 
-- [`document\netcdf\ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L64583)
+- [`document\netcdf\ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L64587)
 
-  **Call shape:**
+  **Call shape [`ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L64587):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_writefile(filename := input_filename; size := input_size; content := input_content)
+  document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1701,12 +1773,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c76db778a1f93c33).
 
-- [`document\netcdf\vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L71604)
+- [`document\netcdf\vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L71608)
 
-  **Call shape:**
+  **Call shape [`vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L71608):**
 
   ```lm2
-  document\netcdf\netcdf\vlistexpand(l := input_l)
+  document\netcdf\netcdf\vlistexpand(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1715,12 +1787,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5719671dd8dbbeed).
 
-- [`document\netcdf\vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L71596)
+- [`document\netcdf\vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L71600)
 
-  **Call shape:**
+  **Call shape [`vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L71600):**
 
   ```lm2
-  document\netcdf\netcdf\vlistfirst(l := input_l)
+  document\netcdf\netcdf\vlistfirst(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1729,12 +1801,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c6c2856cbdb1fcd5).
 
-- [`document\netcdf\vlistfree`](../../docs/core_catalog/bindings/document.lm2#L71609)
+- [`document\netcdf\vlistfree`](../../docs/core_catalog/bindings/document.lm2#L71613)
 
-  **Call shape:**
+  **Call shape [`vlistfree`](../../docs/core_catalog/bindings/document.lm2#L71613):**
 
   ```lm2
-  document\netcdf\netcdf\vlistfree(l := input_l)
+  document\netcdf\netcdf\vlistfree(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1743,12 +1815,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4b8583f265ae9656).
 
-- [`document\netcdf\vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L71614)
+- [`document\netcdf\vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L71618)
 
-  **Call shape:**
+  **Call shape [`vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L71618):**
 
   ```lm2
-  document\netcdf\netcdf\vlistfreeall(l := input_l)
+  document\netcdf\netcdf\vlistfreeall(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1757,12 +1829,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b9a04dabbb2dc566).
 
-- [`document\netcdf\vlistget`](../../docs/core_catalog/bindings/document.lm2#L71279)
+- [`document\netcdf\vlistget`](../../docs/core_catalog/bindings/document.lm2#L71283)
 
-  **Call shape:**
+  **Call shape [`vlistget`](../../docs/core_catalog/bindings/document.lm2#L71283):**
 
   ```lm2
-  document\netcdf\netcdf\vlistget(l := input_l; index := input_index)
+  document\netcdf\netcdf\vlistget(input_l input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,12 +1843,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c3dc5c0526ad8445).
 
-- [`document\netcdf\vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L71303)
+- [`document\netcdf\vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L71307)
 
-  **Call shape:**
+  **Call shape [`vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L71307):**
 
   ```lm2
-  document\netcdf\netcdf\vlistinsert(l := input_l; pos := input_pos; elem := input_elem)
+  document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1785,11 +1857,11 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ea16cc0be2a84f21).
 
-- [`document\netcdf\vlistnew`](../../docs/core_catalog/bindings/document.lm2#L71541)
+- [`document\netcdf\vlistnew`](../../docs/core_catalog/bindings/document.lm2#L71545)
 
   Forward
 
-  **Call shape:**
+  **Call shape [`vlistnew`](../../docs/core_catalog/bindings/document.lm2#L71545):**
 
   ```lm2
   document\netcdf\netcdf\vlistnew()
@@ -1801,12 +1873,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_24dd40c8bff6cc62).
 
-- [`document\netcdf\vlistpush`](../../docs/core_catalog/bindings/document.lm2#L71267)
+- [`document\netcdf\vlistpush`](../../docs/core_catalog/bindings/document.lm2#L71271)
 
-  **Call shape:**
+  **Call shape [`vlistpush`](../../docs/core_catalog/bindings/document.lm2#L71271):**
 
   ```lm2
-  document\netcdf\netcdf\vlistpush(l := input_l; elem := input_elem)
+  document\netcdf\netcdf\vlistpush(input_l input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1815,12 +1887,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_926620eb57bfc2e1).
 
-- [`document\netcdf\vlistremove`](../../docs/core_catalog/bindings/document.lm2#L71290)
+- [`document\netcdf\vlistremove`](../../docs/core_catalog/bindings/document.lm2#L71294)
 
-  **Call shape:**
+  **Call shape [`vlistremove`](../../docs/core_catalog/bindings/document.lm2#L71294):**
 
   ```lm2
-  document\netcdf\netcdf\vlistremove(l := input_l; pos := input_pos)
+  document\netcdf\netcdf\vlistremove(input_l input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,12 +1901,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_13977f82cee124a3).
 
-- [`document\netcdf\vsappend`](../../docs/core_catalog/bindings/document.lm2#L71327)
+- [`document\netcdf\vsappend`](../../docs/core_catalog/bindings/document.lm2#L71331)
 
-  **Call shape:**
+  **Call shape [`vsappend`](../../docs/core_catalog/bindings/document.lm2#L71331):**
 
   ```lm2
-  document\netcdf\netcdf\vsappend(vs := input_vs; elem := input_elem)
+  document\netcdf\netcdf\vsappend(input_vs input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,12 +1915,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fd9e4e78ff86de1e).
 
-- [`document\netcdf\vsappendn`](../../docs/core_catalog/bindings/document.lm2#L71316)
+- [`document\netcdf\vsappendn`](../../docs/core_catalog/bindings/document.lm2#L71320)
 
-  **Call shape:**
+  **Call shape [`vsappendn`](../../docs/core_catalog/bindings/document.lm2#L71320):**
 
   ```lm2
-  document\netcdf\netcdf\vsappendn(vs := input_vs; elem := input_elem; n := input_n)
+  document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1857,12 +1929,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_87ea651f35fc039f).
 
-- [`document\netcdf\vsclone`](../../docs/core_catalog/bindings/document.lm2#L71624)
+- [`document\netcdf\vsclone`](../../docs/core_catalog/bindings/document.lm2#L71628)
 
-  **Call shape:**
+  **Call shape [`vsclone`](../../docs/core_catalog/bindings/document.lm2#L71628):**
 
   ```lm2
-  document\netcdf\netcdf\vsclone(vs := input_vs)
+  document\netcdf\netcdf\vsclone(input_vs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1871,12 +1943,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6270f0a19da664c1).
 
-- [`document\netcdf\vsexpand`](../../docs/core_catalog/bindings/document.lm2#L71641)
+- [`document\netcdf\vsexpand`](../../docs/core_catalog/bindings/document.lm2#L71645)
 
-  **Call shape:**
+  **Call shape [`vsexpand`](../../docs/core_catalog/bindings/document.lm2#L71645):**
 
   ```lm2
-  document\netcdf\netcdf\vsexpand(vs := input_vs)
+  document\netcdf\netcdf\vsexpand(input_vs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1885,12 +1957,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_882244810747fdac).
 
-- [`document\netcdf\vsextract`](../../docs/core_catalog/bindings/document.lm2#L71633)
+- [`document\netcdf\vsextract`](../../docs/core_catalog/bindings/document.lm2#L71637)
 
-  **Call shape:**
+  **Call shape [`vsextract`](../../docs/core_catalog/bindings/document.lm2#L71637):**
 
   ```lm2
-  document\netcdf\netcdf\vsextract(vs := input_vs)
+  document\netcdf\netcdf\vsextract(input_vs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1899,12 +1971,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2d8a083a160de61b).
 
-- [`document\netcdf\vsfree`](../../docs/core_catalog/bindings/document.lm2#L71646)
+- [`document\netcdf\vsfree`](../../docs/core_catalog/bindings/document.lm2#L71650)
 
-  **Call shape:**
+  **Call shape [`vsfree`](../../docs/core_catalog/bindings/document.lm2#L71650):**
 
   ```lm2
-  document\netcdf\netcdf\vsfree(vs := input_vs)
+  document\netcdf\netcdf\vsfree(input_vs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,12 +1985,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_180b42b8c2548ae1).
 
-- [`document\netcdf\vsgetp`](../../docs/core_catalog/bindings/document.lm2#L71352)
+- [`document\netcdf\vsgetp`](../../docs/core_catalog/bindings/document.lm2#L71356)
 
-  **Call shape:**
+  **Call shape [`vsgetp`](../../docs/core_catalog/bindings/document.lm2#L71356):**
 
   ```lm2
-  document\netcdf\netcdf\vsgetp(vs := input_vs; index := input_index)
+  document\netcdf\netcdf\vsgetp(input_vs input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1927,23 +1999,23 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_db764dd8d4e55a47).
 
-- [`document\netcdf\vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L71387)
+- [`document\netcdf\vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L71391)
 
-  **Call shape:**
+  **Call shape [`vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L71391):**
 
   ```lm2
-  document\netcdf\netcdf\vsinsertn(vs := input_vs; pos := input_pos; s := input_s; slen := input_slen)
+  document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [netcdf_vutils.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L52)
+  Source: [netcdf_vutils.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L52) · [netcdf_vutils.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0ac1f4db248178f0).
 
-- [`document\netcdf\vsnew`](../../docs/core_catalog/bindings/document.lm2#L71549)
+- [`document\netcdf\vsnew`](../../docs/core_catalog/bindings/document.lm2#L71553)
 
-  **Call shape:**
+  **Call shape [`vsnew`](../../docs/core_catalog/bindings/document.lm2#L71553):**
 
   ```lm2
   document\netcdf\netcdf\vsnew()
@@ -1955,40 +2027,40 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_373ec333ed3118bf).
 
-- [`document\netcdf\vsremoven`](../../docs/core_catalog/bindings/document.lm2#L71400)
+- [`document\netcdf\vsremoven`](../../docs/core_catalog/bindings/document.lm2#L71404)
 
-  **Call shape:**
+  **Call shape [`vsremoven`](../../docs/core_catalog/bindings/document.lm2#L71404):**
 
   ```lm2
-  document\netcdf\netcdf\vsremoven(vs := input_vs; pos := input_pos; elide := input_elide)
+  document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [netcdf_vutils.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L53)
+  Source: [netcdf_vutils.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L53) · [netcdf_vutils.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bc7e778c59af9dc7).
 
-- [`document\netcdf\vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L71362)
+- [`document\netcdf\vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L71366)
 
-  **Call shape:**
+  **Call shape [`vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L71366):**
 
   ```lm2
-  document\netcdf\netcdf\vssetalloc(vs := input_vs; newalloc := input_newalloc)
+  document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [netcdf_vutils.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L54)
+  Source: [netcdf_vutils.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L54) · [netcdf_vutils.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8f4e0e45c56aebfe).
 
-- [`document\netcdf\vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L71340)
+- [`document\netcdf\vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L71344)
 
-  **Call shape:**
+  **Call shape [`vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L71344):**
 
   ```lm2
-  document\netcdf\netcdf\vssetcontents(vs := input_vs; contents := input_contents; length := input_length)
+  document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1997,12 +2069,12 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fb4d22ed06793bf1).
 
-- [`document\netcdf\vssetlength`](../../docs/core_catalog/bindings/document.lm2#L71372)
+- [`document\netcdf\vssetlength`](../../docs/core_catalog/bindings/document.lm2#L71376)
 
-  **Call shape:**
+  **Call shape [`vssetlength`](../../docs/core_catalog/bindings/document.lm2#L71376):**
 
   ```lm2
-  document\netcdf\netcdf\vssetlength(vs := input_vs; newlen := input_newlen)
+  document\netcdf\netcdf\vssetlength(input_vs input_newlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

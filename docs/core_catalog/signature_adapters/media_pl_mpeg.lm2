@@ -9,7 +9,7 @@ C99CallbackAdapters_media_pl_mpeg:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_audio_decode_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_183a4659bdc93896; sourceId := "capi_183a4659bdc93896"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_audio_decode_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_183a4659bdc93896, sourceId := "capi_183a4659bdc93896", context := context, owner := owner, lifetime := lifetime)
         ---
         plm_buffer_load_callback:
             @C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_load_callback: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_media_pl_mpeg:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_load_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_58197d1056e2d978; sourceId := "capi_58197d1056e2d978"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_load_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_58197d1056e2d978, sourceId := "capi_58197d1056e2d978", context := context, owner := owner, lifetime := lifetime)
         ---
         plm_buffer_seek_callback:
             @C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_seek_callback: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_media_pl_mpeg:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_seek_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_5a65aeb3aba2eac3; sourceId := "capi_5a65aeb3aba2eac3"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_seek_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_5a65aeb3aba2eac3, sourceId := "capi_5a65aeb3aba2eac3", context := context, owner := owner, lifetime := lifetime)
         ---
         plm_buffer_tell_callback:
             @C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_tell_callback: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_media_pl_mpeg:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_tell_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_389d47c856bf7123; sourceId := "capi_389d47c856bf7123"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_buffer_tell_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_389d47c856bf7123, sourceId := "capi_389d47c856bf7123", context := context, owner := owner, lifetime := lifetime)
         ---
         plm_video_decode_callback:
             @C99Signatures_media_pl_mpeg\Callbacks\plm_video_decode_callback: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_media_pl_mpeg:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_video_decode_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_3c128c7ac80cf04e; sourceId := "capi_3c128c7ac80cf04e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_pl_mpeg\Callbacks\plm_video_decode_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_pl_mpeg\capi_3c128c7ac80cf04e, sourceId := "capi_3c128c7ac80cf04e", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_media_pl_mpeg:
     Callbacks:

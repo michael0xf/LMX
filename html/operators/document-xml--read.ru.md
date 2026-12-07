@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96313) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-read"></a>
 ## Потоковое чтение
@@ -25,14 +25,14 @@ TextReader последовательно переходит по узлам XML
 | `encoding`, `options`, `URL`, `URI`, `filename`, `fd`, `buffer`, `size` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `ioread`, `ioclose`, `ioctx` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\xml\xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L108911)
+- [`document\xml\xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L108915)
 
   Освободите все ресурсы, связанные с устройством чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreeTextReader`](../../docs/core_catalog/bindings/document.lm2#L108915):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeTextReader(reader := input_reader)
+  document\xml\libxml2\xmlFreeTextReader(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -41,16 +41,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e7410fff910c914).
 
-- [`document\xml\xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L104006)
+- [`document\xml\xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L104010)
 
   Конструкторы и деструктор
 
   **Результат:** новый xmlTextReader или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewTextReader`](../../docs/core_catalog/bindings/document.lm2#L104010):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextReader(input := input_input; URI := input_URI)
+  document\xml\libxml2\xmlNewTextReader(input_input input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -59,16 +59,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_88a339aa081b6267).
 
-- [`document\xml\xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L96323)
+- [`document\xml\xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L96327)
 
   Создайте structure xmlTextReader с ресурсом по адресу `URI`.
 
   **Результат:** новый xmlTextReader или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewTextReaderFilename`](../../docs/core_catalog/bindings/document.lm2#L96327):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextReaderFilename(URI := input_URI)
+  document\xml\libxml2\xmlNewTextReaderFilename(input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,16 +77,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d6b3f3e2af6285fa).
 
-- [`document\xml\xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L98436)
+- [`document\xml\xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L98440)
 
   Создайте xmltextReader для документа XML в memory. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption.
 
   **Результат:** новый ридер или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderForDoc`](../../docs/core_catalog/bindings/document.lm2#L98440):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForDoc(cur := input_cur; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForDoc(input_cur input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,16 +95,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1edad4c3f53f728).
 
-- [`document\xml\xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L99250)
+- [`document\xml\xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L99254)
 
   Создайте xmltextReader для XML из file descriptor. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. обратите внимание, что file descriptor не будет закрыт при закрытии или сбросе программы чтения.
 
   **Результат:** новый ридер или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderForFd`](../../docs/core_catalog/bindings/document.lm2#L99254):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForFd(fd := input_fd; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForFd(input_fd input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -113,16 +113,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ef941b6db6acb054).
 
-- [`document\xml\xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L97809)
+- [`document\xml\xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L97813)
 
   проанализировать файл XML из файловой системы или сети. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption.
 
   **Результат:** новый ридер или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderForFile`](../../docs/core_catalog/bindings/document.lm2#L97813):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForFile(filename := input_filename; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForFile(input_filename input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -131,16 +131,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1ed63a5227a508fd).
 
-- [`document\xml\xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L99126)
+- [`document\xml\xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L99130)
 
   Создайте xmltextReader для документа XML из function ввода-вывода и источника. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption.
 
   **Результат:** новый ридер или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderForIO`](../../docs/core_catalog/bindings/document.lm2#L99130):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForIO(ioread := input_ioread; ioclose := input_ioclose; ioctx := input_ioctx; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,16 +149,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1eba95c338a30ff7).
 
-- [`document\xml\xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L98121)
+- [`document\xml\xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L98125)
 
   Создайте xmltextReader для документа XML в memory. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption.
 
   **Результат:** новый ридер или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderForMemory`](../../docs/core_catalog/bindings/document.lm2#L98125):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderForMemory(buffer := input_buffer; size := input_size; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderForMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,16 +167,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f54055b488bfc773).
 
-- [`document\xml\xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L104632)
+- [`document\xml\xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L104636)
 
   Настройте xmltextReader для анализа документа XML в memory. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderNewDoc`](../../docs/core_catalog/bindings/document.lm2#L104636):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewDoc(reader := input_reader; cur := input_cur; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewDoc(input_reader input_cur input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,16 +185,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_91b908f5d7c1c85b).
 
-- [`document\xml\xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L104939)
+- [`document\xml\xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L104943)
 
   Настройте xmltextReader для анализа XML из file descriptor. обратите внимание, что file descriptor не будет закрыт при закрытии или сбросе программы чтения. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderNewFd`](../../docs/core_catalog/bindings/document.lm2#L104943):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewFd(reader := input_reader; fd := input_fd; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewFd(input_reader input_fd input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -203,16 +203,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d0201093a53c5f44).
 
-- [`document\xml\xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L104752)
+- [`document\xml\xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L104756)
 
   проанализировать файл XML из файловой системы или сети. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderNewFile`](../../docs/core_catalog/bindings/document.lm2#L104756):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewFile(reader := input_reader; filename := input_filename; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewFile(input_reader input_filename input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -221,16 +221,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_49410affdd6818b8).
 
-- [`document\xml\xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L104833)
+- [`document\xml\xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L104837)
 
   Настройте xmltextReader для анализа документа XML на основе function ввода-вывода и источника. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderNewIO`](../../docs/core_catalog/bindings/document.lm2#L104837):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewIO(reader := input_reader; ioread := input_ioread; ioclose := input_ioclose; ioctx := input_ioctx; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewIO(input_reader input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,16 +239,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3fe82867db76ea13).
 
-- [`document\xml\xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L104687)
+- [`document\xml\xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L104691)
 
   Настройте xmltextReader для анализа документа XML в memory. flag синтаксического анализа `options` представляют собой комбинацию xmlParserOption. Это повторно использует существующий `reader` xmlTextReader..
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderNewMemory`](../../docs/core_catalog/bindings/document.lm2#L104691):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewMemory(reader := input_reader; buffer := input_buffer; size := input_size; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlReaderNewMemory(input_reader input_buffer input_size input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -257,16 +257,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d846a84176ef24a7).
 
-- [`document\xml\xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L104969)
+- [`document\xml\xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L104973)
 
   Настройте xmltextReader для анализа подготовленного документа XML. Это повторно использует существующий `reader` xmlTextReader..
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderNewWalker`](../../docs/core_catalog/bindings/document.lm2#L104973):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderNewWalker(reader := input_reader; doc := input_doc)
+  document\xml\libxml2\xmlReaderNewWalker(input_reader input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,16 +275,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_323eac7b082151e2).
 
-- [`document\xml\xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L107164)
+- [`document\xml\xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L107168)
 
   Новые, более полные API-интерфейсы для упрощения создания и повторного использования средств чтения.
 
   **Результат:** новый ридер или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlReaderWalker`](../../docs/core_catalog/bindings/document.lm2#L107168):**
 
   ```lm2
-  document\xml\libxml2\xmlReaderWalker(doc := input_doc)
+  document\xml\libxml2\xmlReaderWalker(input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -293,16 +293,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e38bf0039b1bebb).
 
-- [`document\xml\xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L108618)
+- [`document\xml\xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L108622)
 
   method XmlTextReader
 
   **Результат:** 0 или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderClose`](../../docs/core_catalog/bindings/document.lm2#L108622):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderClose(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderClose(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -311,16 +311,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5b4c7399e71b84c8).
 
-- [`document\xml\xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L104989)
+- [`document\xml\xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L104993)
 
   Настройте считыватель XML с новыми опциями
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderSetup`](../../docs/core_catalog/bindings/document.lm2#L104993):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetup(reader := input_reader; input := input_input; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlTextReaderSetup(input_reader input_input input_URL input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -336,16 +336,16 @@ TextReader последовательно переходит по узлам XML
 | `reader` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `no`, `localName`, `namespaceURI`, `prefix` | Имя или номер атрибута, к которому перемещается reader. LocalName вместе с namespaceURI выбирают имя в пространстве имён. |
 
-- [`document\xml\xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L108882)
+- [`document\xml\xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L108886)
 
   Считывает содержимое текущего узла и всего поддерева. Затем он делает поддерево доступным до следующего вызова #xmlTextReaderRead.
 
   **Результат:** pointer узла действителен до следующего вызова #xmlTextReaderRead или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderExpand`](../../docs/core_catalog/bindings/document.lm2#L108886):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderExpand(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderExpand(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,16 +354,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8d5098df835f79bc).
 
-- [`document\xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L104780)
+- [`document\xml\xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L104784)
 
   Предоставляет значение атрибута с указанным полным именем.
 
   **Результат:** string, содержащая значение указанного атрибута, или NULL в случае ошибки. string должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetAttribute`](../../docs/core_catalog/bindings/document.lm2#L104784):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttribute(reader := input_reader; name := input_name)
+  document\xml\libxml2\xmlTextReaderGetAttribute(input_reader input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -372,16 +372,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f806453596c53e4d).
 
-- [`document\xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104904)
+- [`document\xml\xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104908)
 
   Предоставляет значение атрибута с указанным index относительно содержащего его элемента.
 
   **Результат:** string, содержащая значение указанного атрибута, или NULL в случае ошибки. string должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104908):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttributeNo(reader := input_reader; no := input_no)
+  document\xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,16 +390,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7e85d34830d023b).
 
-- [`document\xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104664)
+- [`document\xml\xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104668)
 
   Предоставляет значение указанного атрибута
 
   **Результат:** string, содержащая значение указанного атрибута, или NULL в случае ошибки. string должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104668):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetAttributeNs(reader := input_reader; localName := input_localName; namespaceURI := input_namespaceURI)
+  document\xml\libxml2\xmlTextReaderGetAttributeNs(input_reader input_localName input_namespaceURI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,16 +408,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c59bf944216391a7).
 
-- [`document\xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L104795)
+- [`document\xml\xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L104799)
 
   Разрешает префикс namespace в области текущего элемента.
 
   **Результат:** string, содержащая namespace URI, которому соответствует префикс, или NULL в случае ошибки. string должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderLookupNamespace`](../../docs/core_catalog/bindings/document.lm2#L104799):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLookupNamespace(reader := input_reader; prefix := input_prefix)
+  document\xml\libxml2\xmlTextReaderLookupNamespace(input_reader input_prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,16 +426,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_78075006ac214076).
 
-- [`document\xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L104766)
+- [`document\xml\xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L104770)
 
   Перемещает позицию текущего instance в атрибут с указанным полным именем.
 
   **Результат:** 1 в случае успеха, -1 в случае ошибки, 0, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderMoveToAttribute`](../../docs/core_catalog/bindings/document.lm2#L104770):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttribute(reader := input_reader; name := input_name)
+  document\xml\libxml2\xmlTextReaderMoveToAttribute(input_reader input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -444,16 +444,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3dee406c753d98b).
 
-- [`document\xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104890)
+- [`document\xml\xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104894)
 
   Перемещает позицию текущего instance в атрибут с указанным index относительно содержащего его элемента.
 
   **Результат:** 1 в случае успеха, -1 в случае ошибки, 0, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderMoveToAttributeNo`](../../docs/core_catalog/bindings/document.lm2#L104894):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttributeNo(reader := input_reader; no := input_no)
+  document\xml\libxml2\xmlTextReaderMoveToAttributeNo(input_reader input_no)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -462,16 +462,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a5b7cc2eac63e33d).
 
-- [`document\xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104648)
+- [`document\xml\xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104652)
 
   Перемещает позицию текущего instance в атрибут с указанным локальным именем и namespace URI.
 
   **Результат:** 1 в случае успеха, -1 в случае ошибки, 0, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderMoveToAttributeNs`](../../docs/core_catalog/bindings/document.lm2#L104652):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToAttributeNs(reader := input_reader; localName := input_localName; namespaceURI := input_namespaceURI)
+  document\xml\libxml2\xmlTextReaderMoveToAttributeNs(input_reader input_localName input_namespaceURI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,16 +480,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f8ea340ea34b580e).
 
-- [`document\xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L108689)
+- [`document\xml\xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L108693)
 
   Перемещает позицию текущего instance в узел, содержащий текущий узел Атрибута.
 
   **Результат:** 1 в случае успеха, -1 в случае ошибки, 0, если не перемещено
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderMoveToElement`](../../docs/core_catalog/bindings/document.lm2#L108693):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToElement(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderMoveToElement(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,16 +498,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d17550dd130dbc28).
 
-- [`document\xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L108696)
+- [`document\xml\xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L108700)
 
   Перемещает позицию текущего instance к первому атрибуту, связанному с текущим узлом.
 
   **Результат:** 1 в случае успеха, -1 в случае ошибки, 0, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderMoveToFirstAttribute`](../../docs/core_catalog/bindings/document.lm2#L108700):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToFirstAttribute(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderMoveToFirstAttribute(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,16 +516,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fedd7d595765c89a).
 
-- [`document\xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L108703)
+- [`document\xml\xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L108707)
 
   Перемещает позицию текущего instance к следующему атрибуту, связанному с текущим узлом.
 
   **Результат:** 1 в случае успеха, -1 в случае ошибки, 0, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderMoveToNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L108707):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderMoveToNextAttribute(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderMoveToNextAttribute(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,16 +534,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8a35d874e6197ce9).
 
-- [`document\xml\xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L108710)
+- [`document\xml\xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L108714)
 
   Перейдите к узлу, следующему за текущим в порядке документов, избегая при этом поддерева, если таковое имеется.
 
   **Результат:** 1, если узел был прочитан успешно, 0, если узлов для чтения больше нет, или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderNext`](../../docs/core_catalog/bindings/document.lm2#L108714):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNext(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNext(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,16 +552,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a57d091e77fc9b74).
 
-- [`document\xml\xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L108718)
+- [`document\xml\xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L108722)
 
   Перейдите к узлу, следующему за текущим в порядке документов, избегая при этом поддерева, если таковое имеется. В настоящее время реализовано только для Readers, созданных на основе документа.
 
   **Результат:** 1, если узел был прочитан успешно, 0, если узлов для чтения больше нет, или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderNextSibling`](../../docs/core_catalog/bindings/document.lm2#L108722):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNextSibling(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNextSibling(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -570,16 +570,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_09fc17550b104249).
 
-- [`document\xml\xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L108890)
+- [`document\xml\xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L108894)
 
   Это сообщает считывателю XML сохранить текущий узел. Вызывающий также должен использовать #xmlTextReaderCurrentDoc, чтобы сохранить handle результирующего документа после завершения синтаксического анализа.
 
   **Результат:** xmlNode или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderPreserve`](../../docs/core_catalog/bindings/document.lm2#L108894):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPreserve(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderPreserve(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,16 +588,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_956c28d9fc1e1f6b).
 
-- [`document\xml\xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L108749)
+- [`document\xml\xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L108753)
 
   iterator
 
   **Результат:** 1, если узел был прочитан успешно, 0, если узлов для чтения больше нет, или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderRead`](../../docs/core_catalog/bindings/document.lm2#L108753):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRead(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderRead(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,16 +613,16 @@ TextReader последовательно переходит по узлам XML
 | `reader`, `schema` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `f`, `arg`, `prop`, `locator`, `schema`, `value`, `loader`, `data` | Свойство reader и его значение, схема проверки или обработчик ошибок/загрузки с состоянием. Locator описывает место текущего сообщения. |
 
-- [`document\xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L108611)
+- [`document\xml\xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L108615)
 
   Атрибуты узла
 
   **Результат:** 0 без атрибутов, -1 в случае ошибки или количества атрибутов.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L108615):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderAttributeCount(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderAttributeCount(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,16 +631,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_82baaa171b91d3cb).
 
-- [`document\xml\xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108783)
+- [`document\xml\xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108787)
 
   используйте версию подпрограммы Const для повышения производительности и упрощения кода.
 
   **Результат:** база URI или NULL, если она недоступна, если нет NULL, она должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108787):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderBaseUri(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderBaseUri(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,16 +649,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_837f6c2b80dcbe10).
 
-- [`document\xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L108600)
+- [`document\xml\xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L108604)
 
   Поиск по index
 
   **Результат:** index в byte от начала объекта или -1, если index не удалось вычислить.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L108604):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderByteConsumed(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderByteConsumed(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,16 +667,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ffd9df273cde2d5).
 
-- [`document\xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108521)
+- [`document\xml\xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108525)
 
   База URI узла.
 
   **Результат:** базовый URI или NULL, если он недоступен, string будет освобождена с помощью средства чтения
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstBaseUri`](../../docs/core_catalog/bindings/document.lm2#L108525):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstBaseUri(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstBaseUri(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,16 +685,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4db3d1452160de76).
 
-- [`document\xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L108529)
+- [`document\xml\xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L108533)
 
   Определить кодировку читаемого документа.
 
   **Результат:** string, содержащая кодировку документа или NULL в случае ошибки.  string освобождается вместе с устройством чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstEncoding`](../../docs/core_catalog/bindings/document.lm2#L108533):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstEncoding(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstEncoding(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,16 +703,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f59c547045ff0ba7).
 
-- [`document\xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L108536)
+- [`document\xml\xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L108540)
 
   Локальное имя узла.
 
   **Результат:** локальное имя или NULL, если оно недоступно, string будет освобождена с помощью средства чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstLocalName`](../../docs/core_catalog/bindings/document.lm2#L108540):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstLocalName(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstLocalName(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,16 +721,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_994cd36cb74a47bb).
 
-- [`document\xml\xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L108543)
+- [`document\xml\xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L108547)
 
   Полное имя узла, равное Prefix :LocalName.
 
   **Результат:** локальное имя или NULL, если оно недоступно, string освобождается с помощью средства чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstName`](../../docs/core_catalog/bindings/document.lm2#L108547):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstName(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstName(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -739,16 +739,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_45adf1f1e737b460).
 
-- [`document\xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108550)
+- [`document\xml\xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108554)
 
   URI, определяющий namespace, связанное с узлом.
 
   **Результат:** namespace URI или NULL, если оно недоступно, string будет освобождена с помощью средства чтения
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108554):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstNamespaceUri(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstNamespaceUri(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,16 +757,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8c42bb590d20cfa9).
 
-- [`document\xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L108557)
+- [`document\xml\xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L108561)
 
   Сокращенная ссылка на namespace, связанное с узлом.
 
   **Результат:** префикс или NULL, если он недоступен, string освобождается с помощью средства чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstPrefix`](../../docs/core_catalog/bindings/document.lm2#L108561):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstPrefix(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstPrefix(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,16 +775,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e019f36413dc046).
 
-- [`document\xml\xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L104808)
+- [`document\xml\xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L104812)
 
   Получить встроенную string из средства чтения, что позволяет, например, ускорить сравнение имен string.
 
   **Результат:** внутренняя копия string или NULL в случае ошибки. string будет освобождена вместе с устройством чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstString`](../../docs/core_catalog/bindings/document.lm2#L104812):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstString(reader := input_reader; str := input_str)
+  document\xml\libxml2\xmlTextReaderConstString(input_reader input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -793,16 +793,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5a1b72a1edb8ee1d).
 
-- [`document\xml\xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L108564)
+- [`document\xml\xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L108568)
 
   Предоставляет текстовое значение узла, если оно присутствует.
 
   **Результат:** string или NULL, если она недоступна. Результат будет освобожден при следующей операции Read().
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstValue`](../../docs/core_catalog/bindings/document.lm2#L108568):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstValue(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstValue(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -811,16 +811,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_082d391cad7c52a8).
 
-- [`document\xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108571)
+- [`document\xml\xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108575)
 
   Область xml:lang, в которой находится узел.
 
   **Результат:** значение xml:lang или NULL, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108575):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstXmlLang(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstXmlLang(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,16 +829,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e72b8bbfa85e69c8).
 
-- [`document\xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L108579)
+- [`document\xml\xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L108583)
 
   Определите версию XML читаемого документа.
 
   **Результат:** string, содержащая версию документа XML или NULL в случае ошибки.  string освобождается вместе с устройством чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderConstXmlVersion`](../../docs/core_catalog/bindings/document.lm2#L108583):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderConstXmlVersion(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderConstXmlVersion(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,16 +847,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b17ff4cc93ae8d7e).
 
-- [`document\xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L108862)
+- [`document\xml\xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L108866)
 
   Интерфейс взлома, позволяющий получить xmlDoc, соответствующий текущему документу, к которому обращается xmlTextReader. примечание: в результате этого вызова программа чтения не уничтожит связанный документ XML, и вызов #xmlFreeDoc для результата необходим после завершения анализа программы чтения.
 
   **Результат:** xmlDoc или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderCurrentDoc`](../../docs/core_catalog/bindings/document.lm2#L108866):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderCurrentDoc(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderCurrentDoc(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,16 +865,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_821bbd98714ba217).
 
-- [`document\xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L108874)
+- [`document\xml\xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L108878)
 
   Интерфейс взлома, позволяющий получить xmlNode, соответствующий текущему узлу, к которому обращается xmlTextReader. Это опасно, поскольку базовый узел может быть уничтожен при следующем чтении.
 
   **Результат:** xmlNode или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderCurrentNode`](../../docs/core_catalog/bindings/document.lm2#L108878):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderCurrentNode(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderCurrentNode(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,16 +883,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_65dab8a5b2b43da6).
 
-- [`document\xml\xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L108625)
+- [`document\xml\xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L108629)
 
   Глубина узла в дереве.
 
   **Результат:** глубина или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderDepth`](../../docs/core_catalog/bindings/document.lm2#L108629):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderDepth(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderDepth(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -901,14 +901,14 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e302e81f89f6002b).
 
-- [`document\xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L105069)
+- [`document\xml\xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L105073)
 
   Получите callback ошибки и пользовательский argument.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L105073):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetErrorHandler(reader := input_reader; f := input_f; arg := input_arg)
+  document\xml\libxml2\xmlTextReaderGetErrorHandler(input_reader input_f input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,14 +917,14 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0644a8d8e81f2ab).
 
-- [`document\xml\xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L108589)
+- [`document\xml\xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L108593)
 
   **Результат:** последняя ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetLastError`](../../docs/core_catalog/bindings/document.lm2#L108593):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetLastError(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderGetLastError(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,16 +933,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_48fbfb3da009c150).
 
-- [`document\xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L108632)
+- [`document\xml\xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L108636)
 
   Укажите номер столбца текущей точки синтаксического анализа.
 
   **Результат:** int или 0, если недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetParserColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L108636):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserColumnNumber(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderGetParserColumnNumber(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -951,16 +951,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ff9cf5db2a82465).
 
-- [`document\xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L108639)
+- [`document\xml\xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L108643)
 
   Укажите номер строки текущей точки синтаксического анализа.
 
   **Результат:** int или 0, если недоступен.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetParserLineNumber`](../../docs/core_catalog/bindings/document.lm2#L108643):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -969,16 +969,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_794e953ea96b69f6).
 
-- [`document\xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104917)
+- [`document\xml\xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104921)
 
   Прочтите внутреннее свойство parser.
 
   **Результат:** значение, обычно 0 или 1, или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104921):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetParserProp(reader := input_reader; prop := input_prop)
+  document\xml\libxml2\xmlTextReaderGetParserProp(input_reader input_prop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,16 +987,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b5543c380826aa8f).
 
-- [`document\xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L108902)
+- [`document\xml\xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L108906)
 
   method получения остатка буферизованного XML. этот method останавливает анализатор, устанавливает его состояние в «Конец файла» и возвращает input stream с тем, что осталось, что анализатор не использовал.
 
   **Результат:** xmlParserInputBuffer, прикрепленный к XML или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderGetRemainder`](../../docs/core_catalog/bindings/document.lm2#L108906):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderGetRemainder(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderGetRemainder(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,16 +1005,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5fc02e5a5525c223).
 
-- [`document\xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L108646)
+- [`document\xml\xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L108650)
 
   Имеет ли узел атрибуты.
 
   **Результат:** 1, если истинно, 0, если ложно, и -1 в случае ошибки или ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderHasAttributes`](../../docs/core_catalog/bindings/document.lm2#L108650):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderHasAttributes(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderHasAttributes(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,16 +1023,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b5dcb7ddcf25e4e).
 
-- [`document\xml\xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L108653)
+- [`document\xml\xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L108657)
 
   Может ли узел иметь текстовое значение.
 
   **Результат:** 1, если истинно, 0, если ложно, и -1 в случае ошибки или ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderHasValue`](../../docs/core_catalog/bindings/document.lm2#L108657):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderHasValue(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderHasValue(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1041,16 +1041,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_572ba5c51965c5b1).
 
-- [`document\xml\xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L108660)
+- [`document\xml\xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L108664)
 
   Был ли узел атрибута создан на основе значения по умолчанию, определенного в DTD или схеме.
 
   **Результат:** 0, если не установлено по умолчанию, 1, если установлено по умолчанию, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderIsDefault`](../../docs/core_catalog/bindings/document.lm2#L108664):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsDefault(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderIsDefault(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,16 +1059,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1965fbfe2a70fe7a).
 
-- [`document\xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L108667)
+- [`document\xml\xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L108671)
 
   Проверьте, пуст ли текущий узел
 
   **Результат:** 1, если пусто, 0, если нет, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderIsEmptyElement`](../../docs/core_catalog/bindings/document.lm2#L108671):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsEmptyElement(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderIsEmptyElement(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,16 +1077,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6de7d4d9ccede08).
 
-- [`document\xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L108675)
+- [`document\xml\xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L108679)
 
   Определите, является ли текущий узел объявлением namespace, а не обычным атрибутом.
 
   **Результат:** 1, если текущий узел является объявлением namespace, 0, если это обычный атрибут или узел другого type, или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderIsNamespaceDecl`](../../docs/core_catalog/bindings/document.lm2#L108679):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsNamespaceDecl(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderIsNamespaceDecl(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,16 +1095,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_188048b0ab2ac138).
 
-- [`document\xml\xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L108790)
+- [`document\xml\xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L108794)
 
   Локальное имя узла.
 
   **Результат:** локальное имя или NULL, если оно недоступно, если оно не NULL, оно должно быть освобождено вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderLocalName`](../../docs/core_catalog/bindings/document.lm2#L108794):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocalName(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderLocalName(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,16 +1113,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37d3c9043bfd6690).
 
-- [`document\xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L97465)
+- [`document\xml\xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L97469)
 
   Получите базу URI для данного локатора.
 
   **Результат:** база URI или NULL в случае ошибки, если не NULL, она должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderLocatorBaseURI`](../../docs/core_catalog/bindings/document.lm2#L97469):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocatorBaseURI(locator := input_locator)
+  document\xml\libxml2\xmlTextReaderLocatorBaseURI(input_locator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1131,16 +1131,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e4ac6bd162875751).
 
-- [`document\xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L97454)
+- [`document\xml\xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L97458)
 
   Получите номер строки для данного локатора.
 
   **Результат:** номер строки или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderLocatorLineNumber`](../../docs/core_catalog/bindings/document.lm2#L97458):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderLocatorLineNumber(locator := input_locator)
+  document\xml\libxml2\xmlTextReaderLocatorLineNumber(input_locator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1149,16 +1149,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c94ac256363115f9).
 
-- [`document\xml\xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L108797)
+- [`document\xml\xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L108801)
 
   Полное имя узла, равное Prefix :LocalName.
 
   **Результат:** локальное имя или NULL, если оно недоступно, если оно не NULL, оно должно быть освобождено вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderName`](../../docs/core_catalog/bindings/document.lm2#L108801):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderName(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderName(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1167,16 +1167,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_71e15eb09d5d0c29).
 
-- [`document\xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108804)
+- [`document\xml\xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108808)
 
   URI, определяющий namespace, связанное с узлом.
 
   **Результат:** namespace URI или NULL, если оно недоступно, если оно не NULL, оно должно быть освобождено вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderNamespaceUri`](../../docs/core_catalog/bindings/document.lm2#L108808):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNamespaceUri(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNamespaceUri(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1185,16 +1185,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f0b199f66e47e221).
 
-- [`document\xml\xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L108726)
+- [`document\xml\xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L108730)
 
   Получить type текущего узла. Ссылка: http://www.gnu.org/software/dotgnu/pnetlib-doc/System/Xml/XmlNodeType.html.
 
   **Результат:** xmlReaderTypes текущего узла или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderNodeType`](../../docs/core_catalog/bindings/document.lm2#L108730):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNodeType(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNodeType(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1203,16 +1203,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cc9dbacb0efd79aa).
 
-- [`document\xml\xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L108735)
+- [`document\xml\xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L108739)
 
   Значение, указывающее, следует ли нормализовать значения пробелов и атрибутов. Поскольку значение атрибута и нормализация конца строки являются обязательными в спецификации XML, принимается только значение true. Нарушенное поведение при принятии символов вне диапазона, таких как &\#0; конечно, тоже не поддерживается.
 
   **Результат:** 1 или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderNormalization`](../../docs/core_catalog/bindings/document.lm2#L108739):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderNormalization(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderNormalization(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,16 +1221,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d4c9bffb62e94c23).
 
-- [`document\xml\xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L108811)
+- [`document\xml\xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L108815)
 
   Сокращенная ссылка на namespace, связанное с узлом.
 
   **Результат:** префикс или NULL, если он недоступен, если он не NULL, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderPrefix`](../../docs/core_catalog/bindings/document.lm2#L108815):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPrefix(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderPrefix(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1239,16 +1239,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e785c28f5a1a4a7e).
 
-- [`document\xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L108742)
+- [`document\xml\xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L108746)
 
   Символ кавычки, используемый для заключения значения атрибута.
 
   **Результат:** " или ' и -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L108746):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderQuoteChar(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderQuoteChar(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1257,16 +1257,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36dbeadc5fde4f1b).
 
-- [`document\xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L108757)
+- [`document\xml\xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L108761)
 
   Анализирует значение атрибута в один или несколько узлов Text и EntityReference.
 
   **Результат:** 1 в случае успеха, 0, если считыватель не был расположен на узле атрибута или все значения атрибута были прочитаны, или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderReadAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L108761):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadAttributeValue(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadAttributeValue(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,16 +1275,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d888c7f193acd9ed).
 
-- [`document\xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L108819)
+- [`document\xml\xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L108823)
 
   Считывает содержимое текущего узла, включая дочерние узлы и разметку.
 
   **Результат:** string, содержащая содержимое XML, или NULL, если текущий узел не является ни элементом, ни атрибутом или не имеет дочерних узлов. string должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderReadInnerXml`](../../docs/core_catalog/bindings/document.lm2#L108823):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadInnerXml(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadInnerXml(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1293,16 +1293,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d81186ad51696860).
 
-- [`document\xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L108827)
+- [`document\xml\xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L108831)
 
   Считывает содержимое текущего узла, включая дочерние узлы и разметку.
 
   **Результат:** string, содержащая узел и любое содержимое XML, или NULL, если текущий узел не может быть сериализован. string должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderReadOuterXml`](../../docs/core_catalog/bindings/document.lm2#L108831):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadOuterXml(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadOuterXml(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,16 +1311,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ea802f0ff28c124a).
 
-- [`document\xml\xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L108764)
+- [`document\xml\xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L108768)
 
   Получает состояние чтения средства чтения.
 
   **Результат:** значение состояния или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderReadState`](../../docs/core_catalog/bindings/document.lm2#L108768):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadState(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadState(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1329,17 +1329,17 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4ff90bad5fc2b34c).
 
-- [`document\xml\xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L108835)
+- [`document\xml\xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L108839)
 
   Считывает содержимое элемента или текстового узла в виде string.
 
   **Результат:** string, содержащая содержимое непустого узла «Элемент» или «Текст» (включая разделы CDATA) или NULL, если считыватель расположен на узле любого другого type.
   string должна быть освобождена вызывающей стороной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderReadString`](../../docs/core_catalog/bindings/document.lm2#L108839):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderReadString(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderReadString(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1348,16 +1348,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_29660bdde63088d2).
 
-- [`document\xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105005)
+- [`document\xml\xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105009)
 
   Используйте RelaxNG для проверки документа во время его обработки. Активация возможна только до первого Read(). если `schema` равен NULL, то проверка RelaxNG деактивируется. `schema` не следует освобождать до тех пор, пока устройство чтения не будет освобождено или его использование не будет деактивировано.
 
   **Результат:** 0 в случае, если проверка RelaxNG может быть (де)активирована, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderRelaxNGSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105009):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGSetSchema(reader := input_reader; schema := input_schema)
+  document\xml\libxml2\xmlTextReaderRelaxNGSetSchema(input_reader input_schema)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1366,14 +1366,14 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bff3d6b4f7118ab4).
 
-- [`document\xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104875)
+- [`document\xml\xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104879)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104879):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetErrorHandler(reader := input_reader; f := input_f; arg := input_arg)
+  document\xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,14 +1382,14 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2dc5796d4ff40c7f).
 
-- [`document\xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L105081)
+- [`document\xml\xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L105085)
 
   Установите максимальный коэффициент усиления. См. #xmlCtxtSetMaxAmplification.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L105085):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetMaxAmplification(reader := input_reader; maxAmpl := input_maxAmpl)
+  document\xml\libxml2\xmlTextReaderSetMaxAmplification(input_reader input_maxAmpl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1398,16 +1398,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4c8caf40f02c4320).
 
-- [`document\xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104955)
+- [`document\xml\xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104959)
 
   Расширения
 
   **Результат:** 0, если вызов прошел успешно, или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderSetParserProp`](../../docs/core_catalog/bindings/document.lm2#L104959):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetParserProp(reader := input_reader; prop := input_prop; value := input_value)
+  document\xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1416,14 +1416,14 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c638187005cafcf2).
 
-- [`document\xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L104847)
+- [`document\xml\xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L104851)
 
   Зарегистрируйте callback, которая будет вызываться для загрузки внешних ресурсов, таких как сущности.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L104851):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetResourceLoader(reader := input_reader; loader := input_loader; data := input_data)
+  document\xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1432,16 +1432,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f7043ddb08c55413).
 
-- [`document\xml\xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105038)
+- [`document\xml\xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105042)
 
   Используйте схему XSD для проверки документа во время его обработки. Активация возможна только до первого Read(). если `schema` равен NULL, то проверка схемы деактивируется. `schema` не следует освобождать до тех пор, пока устройство чтения не будет освобождено или его использование не будет деактивировано.
 
   **Результат:** 0 в случае, если проверка схемы может быть (де)активирована, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderSetSchema`](../../docs/core_catalog/bindings/document.lm2#L105042):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetSchema(reader := input_reader; schema := input_schema)
+  document\xml\libxml2\xmlTextReaderSetSchema(input_reader input_schema)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1450,14 +1450,14 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8dde85702bae6b2a).
 
-- [`document\xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104861)
+- [`document\xml\xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104865)
 
   xmlTextReaderSetStructuredErrorHandler:
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderSetStructuredErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L104865):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSetStructuredErrorHandler(reader := input_reader; f := input_f; arg := input_arg)
+  document\xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1466,16 +1466,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7d6bddeb4191631c).
 
-- [`document\xml\xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L108772)
+- [`document\xml\xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L108776)
 
   Определить автономный статус читаемого документа.
 
   **Результат:** 1, если документ был объявлен автономным, 0, если он был объявлен неавтономным, или -1, если в документе не указан его автономный статус или в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderStandalone`](../../docs/core_catalog/bindings/document.lm2#L108776):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderStandalone(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderStandalone(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,16 +1484,16 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60159fb48fbc0958).
 
-- [`document\xml\xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L108842)
+- [`document\xml\xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L108846)
 
   Предоставляет текстовое значение узла, если оно присутствует.
 
   **Результат:** string или NULL, если она недоступна. Результат должен быть освобожден с помощью #xmlFree.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderValue`](../../docs/core_catalog/bindings/document.lm2#L108846):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderValue(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderValue(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1502,17 +1502,17 @@ TextReader последовательно переходит по узлам XML
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_86c412253caaab7b).
 
-- [`document\xml\xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108849)
+- [`document\xml\xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108853)
 
   Область xml:lang, в которой находится узел.
 
   **Результат:** Значение xml:lang либо NULL, если оно отсутствует.,
   если значение не NULL, вызывающий должен его освободить.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderXmlLang`](../../docs/core_catalog/bindings/document.lm2#L108853):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderXmlLang(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderXmlLang(input_reader)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

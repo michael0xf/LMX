@@ -52,7 +52,7 @@ C99Help_genann_genann:
             double: a
             return: double
             run:
-                return: ml\genann_act_linear(ann := ann; a := a)
+                return: ml\genann_act_linear(ann a)
     ---
     Tests:
         []char: file "genann_genann.help.lm2"
@@ -68,7 +68,7 @@ C99Help_genann_genann:
             check:
                 c.lmx_genann_genann_readonly_genann_5be5289624: input00_00 ann
                 double: input00_01 a
-                double: actual00 C99Help_genann_genann\Examples\usage\run(ann := input00_00; a := input00_01)
+                double: actual00 C99Help_genann_genann\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3.25)
                     return: 0
                 return: 1

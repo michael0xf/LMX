@@ -61,7 +61,7 @@ Reported source SHA-256 values:
 | --- | --- |
 | `satisfies` | Current spelling of ordinary directional admission, with unchanged Consumer and positional signature-matching rules |
 | `Name :: DATA` | Existing named signature description; its relationship with call is unchanged |
-| `` `->`(A; B) `` / `A -> B` | Same signature kind; input TYPE tokens precede the final result TYPE token; interchangeable in other uses |
+| `` `->`(A B) `` / `A -> B` | Same signature kind; input TYPE tokens precede the final result TYPE token; interchangeable in other uses |
 | `import: fun` then `curry`, `partial`, `map`, etc. | Ordinary direct receiver names referring to their actual owners |
 | A Structure used as an argument/result vector | The existing Array<@> storage, without an items wrapper |
 | `(value record)` | A reference to a prepared typed value record with ordinary lifetime rules |

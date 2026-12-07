@@ -400,7 +400,7 @@ result description. Parameter names, initializer values, and method-body trees a
 required inputs, and throws still belong to the actual candidate and govern each concrete call.
 
 For a used call interface, contracts with inputs (int: x; int: y 5) and (int: x) both permit `f(1)`, but the written
-call `f(1; y := 25)` requires the former. The written call sets the requirements. If the receiving expression specifies `test`, it executes after interface checking.
+call `f(1, y := 25)` requires the former. The written call sets the requirements. If the receiving expression specifies `test`, it executes after interface checking.
 See [admission](LMX_semantics.en.md#admission) and [named signatures](#fn-signature).
 
 <a id="method-pointer"></a>
@@ -433,7 +433,7 @@ Its actual `parent(C)` alone supplies DATA and the result description.
 A and C here name known Structures, passed whole by address. A pointer variable
 already holding a target address is passed by its stored value, without another
 `@`. The method formals retain their names args and code and requiredness:
-`call(code := @C)` or `call(args := @A; code := @C)` supplies the corresponding
+`call(code := @C)` or `call(args := @A, code := @C)` supplies the corresponding
 resolved form. No whole/expanded candidate search selects a declaration.
 
 Prepare C's ordered DATA places, then fill them with the one actual sequence.
@@ -571,8 +571,8 @@ The candidate's DATA is still SumContext. Signature matching compares two int in
 may differ from the signature's a/b. A call through the typed reference uses its public labels:
 
 ~~~lmx
-sumPtr(b := 3; a := 2)
-SumContext\sum(rhs := 3; lhs := 2)
+sumPtr(b := 3, a := 2)
+SumContext\sum(rhs := 3, lhs := 2)
 ~~~
 
 Both return 5. The first maps b → position 2 → rhs and a → position 1 → lhs. Each RHS is evaluated once in written
@@ -682,8 +682,8 @@ A signature-constrained pointer maps its public labels to the known target posit
 | `f(@S)` | One whole structural pointer |
 | `f((a b))` | One multi-field group; its fields do not become outer actuals |
 | `f(makeLmx())` | Producer runs once; process its lmx result before continuing |
-| `f(a := 1; b := 2)` in a,b order | Named supply also advances positional order |
-| `f(b := 2; 1)` for a,b inputs | Positional supply after an out-of-position name is rejected |
+| `f(a := 1, b := 2)` in a,b order | Named supply also advances positional order |
+| `f(b := 2, 1)` for a,b inputs | Positional supply after an out-of-position name is rejected |
 | Two written same-level variable declarations x | Reject before treating them as selectable frame positions |
 | Same source declaration runs again in a loop | Normal repeated execution of that declaration |
 | An active DATA frame is reused by a later call | Fill supplied positions; preserve the established retained-DATA behavior |
@@ -882,7 +882,7 @@ Ordinary explicit names can select the same two arguments. For example, in the s
 
 ~~~lmx
 cycles\iterate(
-    iteration := int(item numbers\next());
+    iteration := int(item numbers\next()),
     body := (item *= 2; total += item))
 ~~~
 
@@ -1120,7 +1120,7 @@ The existing asymmetric unary relationship is preserved. Depth and Array selecti
 f(1 + v := 2 + 3)       → v = 5; one argument 6
 f(10 * v := 2 + 3)      → v = 5; one argument 50
 f(1 + (v := 2) + 3)     → v = 2; one argument 6
-f(v := 2 + 3; 6)        → two arguments: named v = 5, then positional 6
+f(v := 2 + 3, 6)        → two arguments: named v = 5, then positional 6
 ~~~
 
 In the first two cases, the particular v occurrence supplies the result of that particular assignment; an old v=100
@@ -1213,7 +1213,7 @@ The first two have two int inputs and result int; f3 has three int inputs.
 fNested has one int input and a callable result; f0 has no inputs.
 The method projection is `` `->`(tokens := (A B R)) ``, with one token
 sequence. Nullary construction is `` `->`(tokens := (R)) ``. The former
-variadic call `` `->`(A; B; R) `` is not this operator/method contract.
+variadic call `` `->`(A B R) `` is not this operator/method contract.
 
 `::` consumes one DATA description, with declaration NAME on the left. It
 extracts frame-variable requirements: `int: x f()` contributes int without
@@ -1309,15 +1309,15 @@ method remains unquoted in its ordinary use.
 
 ```lmx
 []int: values [1 2 3]
-@: selected compress(source := values; mask := values > 1)
+@: selected compress(source := values, mask := values > 1)
 @: joined concat(parts := (values; values))
-@: found index(items := values; accepts := @Positive\run)
+@: found index(items := values, accepts := @Positive\run)
 ```
 
 Here Positive\run is an ordinary predicate declared by the example's caller. Found is Maybe, not an index sentinel. Values has dense int storage; selection retains that storage profile. `[]: pending` has a dynamic instance descriptor with an untyped element contract and implied element size `sizeof(unsigned char)`; it is not uninit:Array. `[]int: []` is an empty int Array. Absent names use `uninit:@[]char`; a ready name is a pointer to an existing character Array. `[]@int` and `@[]int` differ. Use `@node\x`, not the compact declaration `@(node\x)`, for the address of a graph field. [Full examples and contracts](CORE_SEQUENCES_REGEX.en.md).
 
 ```lmx
-wholeMatch(utf8Text("AB-09"); (then (within("A"; "Z") times 2) "-" (asciiDigit times 2)))
+wholeMatch(utf8Text("AB-09"), (then (within("A" "Z") times 2) "-" (asciiDigit times 2)))
 ```
 
 The Pattern is assembled by ordinary operands. The text is literal, the view explicitly chooses UTF-8 scalar positions, and wholeMatch tests the whole input. Builder evaluation is distinct from matching; no regex-string parser is implied.

@@ -4,16 +4,18 @@ Pinned source version: `1.6.4`. License: BSD-2-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_f91225f3e3679465"></a>
 ## `codepage_decode`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `len` | `size_t` | — |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )
@@ -23,10 +25,10 @@ Convert BIFF5 string or compressed BIFF8 string to the encoding desired by the w
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`codepage_decode`](../document.lm2#L94730):**
 
 ```lm2
-document\sheet\libxls\codepage_decode(s := input_s; len := input_len; pWB := input_pWB)
+document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,12 +41,12 @@ Source: [xlstool.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `is2` | `BYTE` | Parameter of the source C declaration. |
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `len` | `size_t` | — |
+| `is2` | `c.BYTE` | — |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )
@@ -54,10 +56,10 @@ Read and decode string
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`get_string`](../document.lm2#L94714):**
 
 ```lm2
-document\sheet\libxls\get_string(s := input_s; len := input_len; is2 := input_is2; pWB := input_pWB)
+document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +72,10 @@ Source: [xlstool.c:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `len` | `size_t` | — |
 
 ```c
 char * transcode_utf16_to_utf8 ( const char * s , size_t len )
@@ -83,10 +85,10 @@ Convert unicode string to UTF-8
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`transcode_utf16_to_utf8`](../document.lm2#L94697):**
 
 ```lm2
-document\sheet\libxls\transcode_utf16_to_utf8(s := input_s; len := input_len)
+document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,11 +101,11 @@ Source: [xlstool.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `len` | `size_t` | — |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )
@@ -113,10 +115,10 @@ Convert unicode string to the encoding desired by the workbook
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`unicode_decode`](../document.lm2#L94738):**
 
 ```lm2
-document\sheet\libxls\unicode_decode(s := input_s; len := input_len; pWB := input_pWB)
+document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,9 +131,9 @@ Source: [xlstool.c:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `char *` | Parameter of the source C declaration. |
+| `str` | `@char` | — |
 
 ```c
 void verbose ( char * str )
@@ -141,10 +143,10 @@ Display string if in debug mode
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`verbose`](../document.lm2#L94914):**
 
 ```lm2
-document\sheet\libxls\verbose(str := input_str)
+document\sheet\libxls\verbose(input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,9 +159,9 @@ Source: [xlstool.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `debug` | `int` | Parameter of the source C declaration. |
+| `debug` | `int` | — |
 
 ```c
 int xls ( int debug )
@@ -167,10 +169,10 @@ int xls ( int debug )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`xls`](../document.lm2#L94657):**
 
 ```lm2
-document\sheet\libxls\xls(debug := input_debug)
+document\sheet\libxls\xls(input_debug)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,11 +187,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `xlsWorkSheet *` | Parameter of the source C declaration. |
-| `cellRow` | `WORD` | Parameter of the source C declaration. |
-| `cellCol` | `WORD` | Parameter of the source C declaration. |
+| `pWS` | `@c.xlsWorkSheet` | — |
+| `cellRow` | `c.WORD` | — |
+| `cellCol` | `c.WORD` | — |
 
 ```c
 xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )
@@ -197,10 +199,10 @@ xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )
 
 **Native result:** `xlsCell *`.
 
-**Call shape:**
+**Call shape [`xls_cell`](../document.lm2#L94807):**
 
 ```lm2
-document\sheet\libxls\xls_cell(pWS := input_pWS; cellRow := input_cellRow; cellCol := input_cellCol)
+document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,9 +217,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 void xls_close_WB ( xlsWorkBook * pWB )
@@ -225,10 +227,10 @@ void xls_close_WB ( xlsWorkBook * pWB )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_close_WB`](../document.lm2#L94881):**
 
 ```lm2
-document\sheet\libxls\xls_close_WB(pWB := input_pWB)
+document\sheet\libxls\xls_close_WB(input_pWB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,9 +245,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `xlsWorkSheet *` | Parameter of the source C declaration. |
+| `pWS` | `@c.xlsWorkSheet` | — |
 
 ```c
 void xls_close_WS ( xlsWorkSheet * pWS )
@@ -253,10 +255,10 @@ void xls_close_WS ( xlsWorkSheet * pWS )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_close_WS`](../document.lm2#L94904):**
 
 ```lm2
-document\sheet\libxls\xls_close_WS(pWS := input_pWS)
+document\sheet\libxls\xls_close_WS(input_pWS)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -271,9 +273,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSI` | `xlsSummaryInfo *` | Parameter of the source C declaration. |
+| `pSI` | `@c.xlsSummaryInfo` | — |
 
 ```c
 void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
@@ -281,10 +283,10 @@ void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_close_summaryInfo`](../document.lm2#L94843):**
 
 ```lm2
-document\sheet\libxls\xls_close_summaryInfo(pSI := input_pSI)
+document\sheet\libxls\xls_close_summaryInfo(input_pSI)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -299,9 +301,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 char * xls_getCSS ( xlsWorkBook * pWB )
@@ -309,10 +311,10 @@ char * xls_getCSS ( xlsWorkBook * pWB )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`xls_getCSS`](../document.lm2#L94873):**
 
 ```lm2
-document\sheet\libxls\xls_getCSS(pWB := input_pWB)
+document\sheet\libxls\xls_getCSS(input_pWB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -327,10 +329,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `color` | `const WORD` | Parameter of the source C declaration. |
-| `def` | `WORD` | Parameter of the source C declaration. |
+| `color` | `c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980` | — |
+| `def` | `c.WORD` | — |
 
 ```c
 DWORD xls_getColor ( const WORD color , WORD def )
@@ -338,10 +340,10 @@ DWORD xls_getColor ( const WORD color , WORD def )
 
 **Native result:** `DWORD`.
 
-**Call shape:**
+**Call shape [`xls_getColor`](../document.lm2#L94669):**
 
 ```lm2
-document\sheet\libxls\xls_getColor(color := input_color; def := input_def)
+document\sheet\libxls\xls_getColor(input_color input_def)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -356,9 +358,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `xls_error_t` | Parameter of the source C declaration. |
+| `code` | `c.xls_error_t` | — |
 
 ```c
 const char * xls_getError ( xls_error_t code )
@@ -366,10 +368,10 @@ const char * xls_getError ( xls_error_t code )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`xls_getError`](../document.lm2#L94638):**
 
 ```lm2
-document\sheet\libxls\xls_getError(code := input_code)
+document\sheet\libxls\xls_getError(input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,7 +394,7 @@ const char * xls_getVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`xls_getVersion`](../document.lm2#L94816):**
 
 ```lm2
 document\sheet\libxls\xls_getVersion()
@@ -410,10 +412,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
-| `num` | `int` | Parameter of the source C declaration. |
+| `pWB` | `@c.xlsWorkBook` | — |
+| `num` | `int` | — |
 
 ```c
 xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )
@@ -421,10 +423,10 @@ xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )
 
 **Native result:** `xlsWorkSheet *`.
 
-**Call shape:**
+**Call shape [`xls_getWorkSheet`](../document.lm2#L94780):**
 
 ```lm2
-document\sheet\libxls\xls_getWorkSheet(pWB := input_pWB; num := input_num)
+document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,11 +441,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
-| `cell` | `struct st_cell_data *` | Parameter of the source C declaration. |
-| `label` | `BYTE *` | Parameter of the source C declaration. |
+| `pWB` | `@c.xlsWorkBook` | — |
+| `cell` | `c.lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772` | — |
+| `label` | `@c.BYTE` | — |
 
 ```c
 char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * label )
@@ -451,10 +453,10 @@ char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * la
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`xls_getfcell`](../document.lm2#L94768):**
 
 ```lm2
-document\sheet\libxls\xls_getfcell(pWB := input_pWB; cell := input_cell; label := input_label)
+document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +471,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `const char *` | Parameter of the source C declaration. |
-| `charset` | `const char *` | Parameter of the source C declaration. |
+| `file` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
 
 ```c
 xlsWorkBook * xls_open ( const char * file , const char * charset )
@@ -482,10 +484,10 @@ Historical API
 
 **Native result:** `xlsWorkBook *`.
 
-**Call shape:**
+**Call shape [`xls_open`](../document.lm2#L94583):**
 
 ```lm2
-document\sheet\libxls\xls_open(file := input_file; charset := input_charset)
+document\sheet\libxls\xls_open(input_file input_charset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,12 +500,12 @@ Source: [xls.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const unsigned char *` | Parameter of the source C declaration. |
-| `data_len` | `size_t` | Parameter of the source C declaration. |
-| `charset` | `const char *` | Parameter of the source C declaration. |
-| `outError` | `xls_error_t *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_knowledge_extra_libxls_readonly_unsigned_char_9a23fc4b98` | — |
+| `data_len` | `size_t` | — |
+| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `outError` | `@c.xls_error_t` | — |
 
 ```c
 xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , const char * charset , xls_error_t * outError )
@@ -511,10 +513,10 @@ xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , c
 
 **Native result:** `xlsWorkBook *`.
 
-**Call shape:**
+**Call shape [`xls_open_buffer`](../document.lm2#L94754):**
 
 ```lm2
-document\sheet\libxls\xls_open_buffer(data := input_data; data_len := input_data_len; charset := input_charset; outError := input_outError)
+document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -529,11 +531,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `const char *` | Parameter of the source C declaration. |
-| `charset` | `const char *` | Parameter of the source C declaration. |
-| `outError` | `xls_error_t *` | Parameter of the source C declaration. |
+| `file` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | convert 16bit strings within the spread sheet to this 8-bit encoding (UTF-8 default) |
+| `outError` | `@c.xls_error_t` | — |
 
 ```c
 xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_error_t * outError )
@@ -543,15 +545,15 @@ Preferred API charset - convert 16bit strings within the spread sheet to this 8-
 
 **Native result:** `xlsWorkBook *`.
 
-**Call shape:**
+**Call shape [`xls_open_file`](../document.lm2#L94684):**
 
 ```lm2
-document\sheet\libxls\xls_open_file(file := input_file; charset := input_charset; outError := input_outError)
+document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L75) · [xls.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L77)
+Source: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L75) · [xls.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L77) · [xls.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L76)
 
 
 <a id="method-capi_cb8934b986ec8584"></a>
@@ -559,9 +561,9 @@ Source: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )
@@ -569,10 +571,10 @@ xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )
 
 **Native result:** `xls_error_t`.
 
-**Call shape:**
+**Call shape [`xls_parseWorkBook`](../document.lm2#L94853):**
 
 ```lm2
-document\sheet\libxls\xls_parseWorkBook(pWB := input_pWB)
+document\sheet\libxls\xls_parseWorkBook(input_pWB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,9 +589,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `xlsWorkSheet *` | Parameter of the source C declaration. |
+| `pWS` | `@c.xlsWorkSheet` | — |
 
 ```c
 xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )
@@ -597,10 +599,10 @@ xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )
 
 **Native result:** `xls_error_t`.
 
-**Call shape:**
+**Call shape [`xls_parseWorkSheet`](../document.lm2#L94896):**
 
 ```lm2
-document\sheet\libxls\xls_parseWorkSheet(pWS := input_pWS)
+document\sheet\libxls\xls_parseWorkSheet(input_pWS)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -615,10 +617,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `xlsWorkSheet *` | Parameter of the source C declaration. |
-| `cellRow` | `WORD` | Parameter of the source C declaration. |
+| `pWS` | `@c.xlsWorkSheet` | — |
+| `cellRow` | `c.WORD` | — |
 
 ```c
 xlsRow * xls_row ( xlsWorkSheet * pWS , WORD cellRow )
@@ -628,10 +630,10 @@ utility function
 
 **Native result:** `xlsRow *`.
 
-**Call shape:**
+**Call shape [`xls_row`](../document.lm2#L94793):**
 
 ```lm2
-document\sheet\libxls\xls_row(pWS := input_pWS; cellRow := input_cellRow)
+document\sheet\libxls\xls_row(input_pWS input_cellRow)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -644,9 +646,9 @@ Source: [xls.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `xls_formula_handler` | Parameter of the source C declaration. |
+| `handler` | `c.xls_formula_handler` | — |
 
 ```c
 void xls_set_formula_hander ( xls_formula_handler handler )
@@ -654,10 +656,10 @@ void xls_set_formula_hander ( xls_formula_handler handler )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_set_formula_hander`](../document.lm2#L94647):**
 
 ```lm2
-document\sheet\libxls\xls_set_formula_hander(handler := input_handler)
+document\sheet\libxls\xls_set_formula_hander(input_handler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -672,9 +674,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bof` | `BOF *` | Parameter of the source C declaration. |
+| `bof` | `@c.BOF` | — |
 
 ```c
 void xls_showBOF ( BOF * bof )
@@ -682,10 +684,10 @@ void xls_showBOF ( BOF * bof )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_showBOF`](../document.lm2#L94825):**
 
 ```lm2
-document\sheet\libxls\xls_showBOF(bof := input_bof)
+document\sheet\libxls\xls_showBOF(input_bof)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -700,9 +702,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 void xls_showBookInfo ( xlsWorkBook * pWB )
@@ -710,10 +712,10 @@ void xls_showBookInfo ( xlsWorkBook * pWB )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_showBookInfo`](../document.lm2#L94886):**
 
 ```lm2
-document\sheet\libxls\xls_showBookInfo(pWB := input_pWB)
+document\sheet\libxls\xls_showBookInfo(input_pWB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -728,9 +730,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `struct st_cell_data *` | Parameter of the source C declaration. |
+| `cell` | `c.lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772` | — |
 
 ```c
 void xls_showCell ( struct st_cell_data * cell )
@@ -738,10 +740,10 @@ void xls_showCell ( struct st_cell_data * cell )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_showCell`](../document.lm2#L94592):**
 
 ```lm2
-document\sheet\libxls\xls_showCell(cell := input_cell)
+document\sheet\libxls\xls_showCell(input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,9 +758,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `struct st_colinfo_data *` | Parameter of the source C declaration. |
+| `col` | `c.lmx_knowledge_extra_libxls_struct_st_colinfo_data_ddf227b408` | — |
 
 ```c
 void xls_showColinfo ( struct st_colinfo_data * col )
@@ -766,10 +768,10 @@ void xls_showColinfo ( struct st_colinfo_data * col )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_showColinfo`](../document.lm2#L94601):**
 
 ```lm2
-document\sheet\libxls\xls_showColinfo(col := input_col)
+document\sheet\libxls\xls_showColinfo(input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -784,9 +786,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `struct st_font_data *` | Parameter of the source C declaration. |
+| `font` | `c.lmx_knowledge_extra_libxls_struct_st_font_data_939199766d` | — |
 
 ```c
 void xls_showFont ( struct st_font_data * font )
@@ -794,10 +796,10 @@ void xls_showFont ( struct st_font_data * font )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_showFont`](../document.lm2#L94610):**
 
 ```lm2
-document\sheet\libxls\xls_showFont(font := input_font)
+document\sheet\libxls\xls_showFont(input_font)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,9 +814,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `struct st_format_data *` | Parameter of the source C declaration. |
+| `format` | `c.lmx_knowledge_extra_libxls_struct_st_format_data_2695ed5f82` | — |
 
 ```c
 void xls_showFormat ( struct st_format_data * format )
@@ -822,10 +824,10 @@ void xls_showFormat ( struct st_format_data * format )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_showFormat`](../document.lm2#L94619):**
 
 ```lm2
-document\sheet\libxls\xls_showFormat(format := input_format)
+document\sheet\libxls\xls_showFormat(input_format)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,9 +842,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `row` | `struct st_row_data *` | Parameter of the source C declaration. |
+| `row` | `c.lmx_knowledge_extra_libxls_struct_st_row_data_ca2b42d1fd` | — |
 
 ```c
 void xls_showROW ( struct st_row_data * row )
@@ -850,10 +852,10 @@ void xls_showROW ( struct st_row_data * row )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_showROW`](../document.lm2#L94628):**
 
 ```lm2
-document\sheet\libxls\xls_showROW(row := input_row)
+document\sheet\libxls\xls_showROW(input_row)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,9 +870,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `xf` | `XF8 *` | Parameter of the source C declaration. |
+| `xf` | `@c.XF8` | — |
 
 ```c
 void xls_showXF ( XF8 * xf )
@@ -878,10 +880,10 @@ void xls_showXF ( XF8 * xf )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`xls_showXF`](../document.lm2#L94834):**
 
 ```lm2
-document\sheet\libxls\xls_showXF(xf := input_xf)
+document\sheet\libxls\xls_showXF(input_xf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -896,9 +898,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `xlsWorkBook *` | Parameter of the source C declaration. |
+| `pWB` | `@c.xlsWorkBook` | — |
 
 ```c
 xlsSummaryInfo * xls_summaryInfo ( xlsWorkBook * pWB )
@@ -908,10 +910,10 @@ http://poi.apache.org/hpsf/internals.html or google "DocumentSummaryInformation 
 
 **Native result:** `xlsSummaryInfo *`.
 
-**Call shape:**
+**Call shape [`xls_summaryInfo`](../document.lm2#L94864):**
 
 ```lm2
-document\sheet\libxls\xls_summaryInfo(pWB := input_pWB)
+document\sheet\libxls\xls_summaryInfo(input_pWB)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -44,7 +44,7 @@ C99Help_archives_mpack:
             @c.mpack_tag_t: tag
             return: c.uint32_t
             run:
-                return: document\binary\mpack_tag_array_count(tag := tag)
+                return: document\binary\mpack_tag_array_count(tag)
     ---
     Tests:
         []char: file "archives_mpack.help.lm2"
@@ -58,7 +58,7 @@ C99Help_archives_mpack:
             return: int
             check:
                 @c.mpack_tag_t: input00_00 tag
-                c.uint32_t: actual00 C99Help_archives_mpack\Examples\usage\run(tag := input00_00)
+                c.uint32_t: actual00 C99Help_archives_mpack\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

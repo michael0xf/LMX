@@ -31,10 +31,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L47349)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L47349):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_clear_cache(pBQ := input_pBQ)
+  audio\miniaudio\ma_biquad_clear_cache(input_pBQ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -45,10 +45,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41208)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41208):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_config_init(format := input_format; channels := input_channels; b0 := input_b0; b1 := input_b1; b2 := input_b2; a0 := input_a0; a1 := input_a1; a2 := input_a2)
+  audio\miniaudio\ma_biquad_config_init(input_format input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -59,10 +59,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L38666)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L38666):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_biquad_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -73,10 +73,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37187)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37187):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_get_latency(pBQ := input_pBQ)
+  audio\miniaudio\ma_biquad_get_latency(input_pBQ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,10 +87,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_init`](../../docs/core_catalog/bindings/audio.lm2#L38616)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_init`](../../docs/core_catalog/bindings/audio.lm2#L38616):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pBQ := input_pBQ)
+  audio\miniaudio\ma_biquad_init(input_pConfig input_pAllocationCallbacks input_pBQ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,10 +101,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L38630)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L38630):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pBQ := input_pBQ)
+  audio\miniaudio\ma_biquad_init_preallocated(input_pConfig input_pHeap input_pBQ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,10 +115,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41450)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41450):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_node_config_init(channels := input_channels; b0 := input_b0; b1 := input_b1; b2 := input_b2; a0 := input_a0; a1 := input_a1; a2 := input_a2)
+  audio\miniaudio\ma_biquad_node_config_init(input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,10 +129,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44047)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44047):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_node_init(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNode := input_pNode)
+  audio\miniaudio\ma_biquad_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -143,10 +143,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38654)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38654):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_node_reinit(pConfig := input_pConfig; pNode := input_pNode)
+  audio\miniaudio\ma_biquad_node_reinit(input_pConfig input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +157,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42093)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42093):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_node_uninit(pNode := input_pNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_biquad_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -171,10 +171,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42109)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42109):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_process_pcm_frames(pBQ := input_pBQ; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_biquad_process_pcm_frames(input_pBQ input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,10 +185,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38642)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38642):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_reinit(pConfig := input_pConfig; pBQ := input_pBQ)
+  audio\miniaudio\ma_biquad_reinit(input_pConfig input_pBQ)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,10 +199,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_biquad_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42082)
 
-  **Call shape:**
+  **Call shape [`ma_biquad_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42082):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_uninit(pBQ := input_pBQ; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_biquad_uninit(input_pBQ input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -225,10 +225,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40982)
 
-  **Call shape:**
+  **Call shape [`ma_bpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40982):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency; q := input_q)
+  audio\miniaudio\ma_bpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,10 +239,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L38718)
 
-  **Call shape:**
+  **Call shape [`ma_bpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L38718):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_bpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -253,10 +253,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37197)
 
-  **Call shape:**
+  **Call shape [`ma_bpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37197):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_get_latency(pBPF := input_pBPF)
+  audio\miniaudio\ma_bpf2_get_latency(input_pBPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -267,10 +267,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L38680)
 
-  **Call shape:**
+  **Call shape [`ma_bpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L38680):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pBPF := input_pBPF)
+  audio\miniaudio\ma_bpf2_init(input_pConfig input_pAllocationCallbacks input_pBPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -281,10 +281,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L38694)
 
-  **Call shape:**
+  **Call shape [`ma_bpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L38694):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pBPF := input_pBPF)
+  audio\miniaudio\ma_bpf2_init_preallocated(input_pConfig input_pHeap input_pBPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,10 +295,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42136)
 
-  **Call shape:**
+  **Call shape [`ma_bpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42136):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_process_pcm_frames(pBPF := input_pBPF; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_bpf2_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,10 +309,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38706)
 
-  **Call shape:**
+  **Call shape [`ma_bpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38706):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_reinit(pConfig := input_pConfig; pBPF := input_pBPF)
+  audio\miniaudio\ma_bpf2_reinit(input_pConfig input_pBPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,10 +323,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42120)
 
-  **Call shape:**
+  **Call shape [`ma_bpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42120):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_uninit(pBPF := input_pBPF; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_bpf2_uninit(input_pBPF input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,10 +337,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40930)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40930):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency; order := input_order)
+  audio\miniaudio\ma_bpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,10 +351,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L38782)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L38782):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_bpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -365,10 +365,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37207)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37207):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_get_latency(pBPF := input_pBPF)
+  audio\miniaudio\ma_bpf_get_latency(input_pBPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -379,10 +379,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_init`](../../docs/core_catalog/bindings/audio.lm2#L38732)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_init`](../../docs/core_catalog/bindings/audio.lm2#L38732):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pBPF := input_pBPF)
+  audio\miniaudio\ma_bpf_init(input_pConfig input_pAllocationCallbacks input_pBPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,10 +393,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L38746)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L38746):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pBPF := input_pBPF)
+  audio\miniaudio\ma_bpf_init_preallocated(input_pConfig input_pHeap input_pBPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,10 +407,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41330)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41330):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_node_config_init(channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency; order := input_order)
+  audio\miniaudio\ma_bpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +421,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44063)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44063):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_node_init(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNode := input_pNode)
+  audio\miniaudio\ma_bpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -435,10 +435,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38770)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38770):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_node_reinit(pConfig := input_pConfig; pNode := input_pNode)
+  audio\miniaudio\ma_bpf_node_reinit(input_pConfig input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,10 +449,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42158)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42158):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_node_uninit(pNode := input_pNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_bpf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,10 +463,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42174)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42174):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_process_pcm_frames(pBPF := input_pBPF; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_bpf_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,10 +477,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38758)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L38758):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_reinit(pConfig := input_pConfig; pBPF := input_pBPF)
+  audio\miniaudio\ma_bpf_reinit(input_pConfig input_pBPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,10 +491,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_bpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42147)
 
-  **Call shape:**
+  **Call shape [`ma_bpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42147):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_uninit(pBPF := input_pBPF; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_bpf_uninit(input_pBPF input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,10 +516,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41299)
 
-  **Call shape:**
+  **Call shape [`ma_delay_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41299):**
 
   ```lm2
-  audio\miniaudio\ma_delay_config_init(channels := input_channels; sampleRate := input_sampleRate; delayInFrames := input_delayInFrames; decay := input_decay)
+  audio\miniaudio\ma_delay_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,10 +530,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L37265)
 
-  **Call shape:**
+  **Call shape [`ma_delay_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L37265):**
 
   ```lm2
-  audio\miniaudio\ma_delay_get_decay(pDelay := input_pDelay)
+  audio\miniaudio\ma_delay_get_decay(input_pDelay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,10 +544,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L37270)
 
-  **Call shape:**
+  **Call shape [`ma_delay_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L37270):**
 
   ```lm2
-  audio\miniaudio\ma_delay_get_dry(pDelay := input_pDelay)
+  audio\miniaudio\ma_delay_get_dry(input_pDelay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -558,10 +558,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L37275)
 
-  **Call shape:**
+  **Call shape [`ma_delay_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L37275):**
 
   ```lm2
-  audio\miniaudio\ma_delay_get_wet(pDelay := input_pDelay)
+  audio\miniaudio\ma_delay_get_wet(input_pDelay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -572,10 +572,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_init`](../../docs/core_catalog/bindings/audio.lm2#L39049)
 
-  **Call shape:**
+  **Call shape [`ma_delay_init`](../../docs/core_catalog/bindings/audio.lm2#L39049):**
 
   ```lm2
-  audio\miniaudio\ma_delay_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pDelay := input_pDelay)
+  audio\miniaudio\ma_delay_init(input_pConfig input_pAllocationCallbacks input_pDelay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -606,16 +606,24 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_delay_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41314):**
+
+  ```lm2
+  audio\miniaudio\ma_delay_node_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:11102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11102) · [node_graph.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_19b4bb3fb8f23b05).
 
 - [`audio\ma_delay_node_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L37285)
 
-  **Call shape:**
+  **Call shape [`ma_delay_node_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L37285):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_get_decay(pDelayNode := input_pDelayNode)
+  audio\miniaudio\ma_delay_node_get_decay(input_pDelayNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +634,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_node_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L37290)
 
-  **Call shape:**
+  **Call shape [`ma_delay_node_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L37290):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_get_dry(pDelayNode := input_pDelayNode)
+  audio\miniaudio\ma_delay_node_get_dry(input_pDelayNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -640,10 +648,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_node_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L37295)
 
-  **Call shape:**
+  **Call shape [`ma_delay_node_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L37295):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_get_wet(pDelayNode := input_pDelayNode)
+  audio\miniaudio\ma_delay_node_get_wet(input_pDelayNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,16 +682,24 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_delay_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44095):**
+
+  ```lm2
+  audio\miniaudio\ma_delay_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDelayNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:11111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11111) · [node_graph.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e7dada42e3f608d4).
 
 - [`audio\ma_delay_node_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L42733)
 
-  **Call shape:**
+  **Call shape [`ma_delay_node_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L42733):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_set_decay(pDelayNode := input_pDelayNode; value := input_value)
+  audio\miniaudio\ma_delay_node_set_decay(input_pDelayNode input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,10 +710,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_node_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L42739)
 
-  **Call shape:**
+  **Call shape [`ma_delay_node_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L42739):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_set_dry(pDelayNode := input_pDelayNode; value := input_value)
+  audio\miniaudio\ma_delay_node_set_dry(input_pDelayNode input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,10 +724,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_node_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L42745)
 
-  **Call shape:**
+  **Call shape [`ma_delay_node_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L42745):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_set_wet(pDelayNode := input_pDelayNode; value := input_value)
+  audio\miniaudio\ma_delay_node_set_wet(input_pDelayNode input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,16 +758,24 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_delay_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42722):**
+
+  ```lm2
+  audio\miniaudio\ma_delay_node_uninit(input_pDelayNode input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:11112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11112) · [node_graph.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3c9ae9b9519f2529).
 
 - [`audio\ma_delay_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42761)
 
-  **Call shape:**
+  **Call shape [`ma_delay_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42761):**
 
   ```lm2
-  audio\miniaudio\ma_delay_process_pcm_frames(pDelay := input_pDelay; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_delay_process_pcm_frames(input_pDelay input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,10 +786,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L42699)
 
-  **Call shape:**
+  **Call shape [`ma_delay_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L42699):**
 
   ```lm2
-  audio\miniaudio\ma_delay_set_decay(pDelay := input_pDelay; value := input_value)
+  audio\miniaudio\ma_delay_set_decay(input_pDelay input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +800,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L42705)
 
-  **Call shape:**
+  **Call shape [`ma_delay_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L42705):**
 
   ```lm2
-  audio\miniaudio\ma_delay_set_dry(pDelay := input_pDelay; value := input_value)
+  audio\miniaudio\ma_delay_set_dry(input_pDelay input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +814,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L42711)
 
-  **Call shape:**
+  **Call shape [`ma_delay_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L42711):**
 
   ```lm2
-  audio\miniaudio\ma_delay_set_wet(pDelay := input_pDelay; value := input_value)
+  audio\miniaudio\ma_delay_set_wet(input_pDelay input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -804,10 +828,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_delay_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42688)
 
-  **Call shape:**
+  **Call shape [`ma_delay_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42688):**
 
   ```lm2
-  audio\miniaudio\ma_delay_uninit(pDelay := input_pDelay; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_delay_uninit(input_pDelay input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,10 +853,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41091)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41091):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; gainDB := input_gainDB; shelfSlope := input_shelfSlope; frequency := input_frequency)
+  audio\miniaudio\ma_hishelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -843,10 +867,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39335)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39335):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_hishelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -857,10 +881,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37388)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37388):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_get_latency(pFilter := input_pFilter)
+  audio\miniaudio\ma_hishelf2_get_latency(input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -871,10 +895,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L39297)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L39297):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pFilter := input_pFilter)
+  audio\miniaudio\ma_hishelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -885,10 +909,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39311)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39311):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pFilter := input_pFilter)
+  audio\miniaudio\ma_hishelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,10 +923,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43381)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43381):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_process_pcm_frames(pFilter := input_pFilter; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_hishelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +937,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39323)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39323):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_reinit(pConfig := input_pConfig; pFilter := input_pFilter)
+  audio\miniaudio\ma_hishelf2_reinit(input_pConfig input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,10 +951,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43365)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43365):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_uninit(pFilter := input_pFilter; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_hishelf2_uninit(input_pFilter input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,10 +965,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41394)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41394):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf_node_config_init(channels := input_channels; sampleRate := input_sampleRate; gainDB := input_gainDB; q := input_q; frequency := input_frequency)
+  audio\miniaudio\ma_hishelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -955,10 +979,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44111)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44111):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf_node_init(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNode := input_pNode)
+  audio\miniaudio\ma_hishelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -969,10 +993,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39347)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39347):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf_node_reinit(pConfig := input_pConfig; pNode := input_pNode)
+  audio\miniaudio\ma_hishelf_node_reinit(input_pConfig input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -983,10 +1007,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hishelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43392)
 
-  **Call shape:**
+  **Call shape [`ma_hishelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43392):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf_node_uninit(pNode := input_pNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_hishelf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -997,10 +1021,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41110)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41110):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; gainDB := input_gainDB; shelfSlope := input_shelfSlope; frequency := input_frequency)
+  audio\miniaudio\ma_loshelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1011,10 +1035,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39674)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39674):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_loshelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1025,10 +1049,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37443)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37443):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_get_latency(pFilter := input_pFilter)
+  audio\miniaudio\ma_loshelf2_get_latency(input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,10 +1063,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L39636)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L39636):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pFilter := input_pFilter)
+  audio\miniaudio\ma_loshelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1077,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39650)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39650):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pFilter := input_pFilter)
+  audio\miniaudio\ma_loshelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,10 +1091,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43826)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43826):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_process_pcm_frames(pFilter := input_pFilter; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_loshelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1081,10 +1105,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39662)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39662):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_reinit(pConfig := input_pConfig; pFilter := input_pFilter)
+  audio\miniaudio\ma_loshelf2_reinit(input_pConfig input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1119,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43810)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43810):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_uninit(pFilter := input_pFilter; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_loshelf2_uninit(input_pFilter input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1133,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41411)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41411):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf_node_config_init(channels := input_channels; sampleRate := input_sampleRate; gainDB := input_gainDB; q := input_q; frequency := input_frequency)
+  audio\miniaudio\ma_loshelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1147,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44143)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44143):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf_node_init(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNode := input_pNode)
+  audio\miniaudio\ma_loshelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1137,10 +1161,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39686)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39686):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf_node_reinit(pConfig := input_pConfig; pNode := input_pNode)
+  audio\miniaudio\ma_loshelf_node_reinit(input_pConfig input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1151,10 +1175,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_loshelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43837)
 
-  **Call shape:**
+  **Call shape [`ma_loshelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43837):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf_node_uninit(pNode := input_pNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_loshelf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,10 +1189,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41072)
 
-  **Call shape:**
+  **Call shape [`ma_peak2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41072):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; gainDB := input_gainDB; q := input_q; frequency := input_frequency)
+  audio\miniaudio\ma_peak2_config_init(input_format input_channels input_sampleRate input_gainDB input_q input_frequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,10 +1203,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40120)
 
-  **Call shape:**
+  **Call shape [`ma_peak2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40120):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_peak2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1193,10 +1217,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37602)
 
-  **Call shape:**
+  **Call shape [`ma_peak2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37602):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_get_latency(pFilter := input_pFilter)
+  audio\miniaudio\ma_peak2_get_latency(input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1207,10 +1231,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak2_init`](../../docs/core_catalog/bindings/audio.lm2#L40082)
 
-  **Call shape:**
+  **Call shape [`ma_peak2_init`](../../docs/core_catalog/bindings/audio.lm2#L40082):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pFilter := input_pFilter)
+  audio\miniaudio\ma_peak2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1221,10 +1245,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40096)
 
-  **Call shape:**
+  **Call shape [`ma_peak2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40096):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pFilter := input_pFilter)
+  audio\miniaudio\ma_peak2_init_preallocated(input_pConfig input_pHeap input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1235,10 +1259,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44673)
 
-  **Call shape:**
+  **Call shape [`ma_peak2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44673):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_process_pcm_frames(pFilter := input_pFilter; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_peak2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,10 +1273,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L40108)
 
-  **Call shape:**
+  **Call shape [`ma_peak2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L40108):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_reinit(pConfig := input_pConfig; pFilter := input_pFilter)
+  audio\miniaudio\ma_peak2_reinit(input_pConfig input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1263,10 +1287,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44657)
 
-  **Call shape:**
+  **Call shape [`ma_peak2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44657):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_uninit(pFilter := input_pFilter; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_peak2_uninit(input_pFilter input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1301,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41428)
 
-  **Call shape:**
+  **Call shape [`ma_peak_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41428):**
 
   ```lm2
-  audio\miniaudio\ma_peak_node_config_init(channels := input_channels; sampleRate := input_sampleRate; gainDB := input_gainDB; q := input_q; frequency := input_frequency)
+  audio\miniaudio\ma_peak_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1291,10 +1315,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44237)
 
-  **Call shape:**
+  **Call shape [`ma_peak_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44237):**
 
   ```lm2
-  audio\miniaudio\ma_peak_node_init(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNode := input_pNode)
+  audio\miniaudio\ma_peak_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1305,10 +1329,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L40132)
 
-  **Call shape:**
+  **Call shape [`ma_peak_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L40132):**
 
   ```lm2
-  audio\miniaudio\ma_peak_node_reinit(pConfig := input_pConfig; pNode := input_pNode)
+  audio\miniaudio\ma_peak_node_reinit(input_pConfig input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1319,10 +1343,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_peak_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44684)
 
-  **Call shape:**
+  **Call shape [`ma_peak_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44684):**
 
   ```lm2
-  audio\miniaudio\ma_peak_node_uninit(pNode := input_pNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_peak_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1345,10 +1369,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40897)
 
-  **Call shape:**
+  **Call shape [`ma_hpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40897):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency)
+  audio\miniaudio\ma_hpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1359,10 +1383,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39399)
 
-  **Call shape:**
+  **Call shape [`ma_hpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39399):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_hpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1373,10 +1397,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37398)
 
-  **Call shape:**
+  **Call shape [`ma_hpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37398):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_get_latency(pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf1_get_latency(input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1387,10 +1411,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L39361)
 
-  **Call shape:**
+  **Call shape [`ma_hpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L39361):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf1_init(input_pConfig input_pAllocationCallbacks input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1401,10 +1425,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39375)
 
-  **Call shape:**
+  **Call shape [`ma_hpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39375):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pLPF := input_pLPF)
+  audio\miniaudio\ma_hpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1415,10 +1439,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43419)
 
-  **Call shape:**
+  **Call shape [`ma_hpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43419):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_process_pcm_frames(pHPF := input_pHPF; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_hpf1_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1429,10 +1453,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39387)
 
-  **Call shape:**
+  **Call shape [`ma_hpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39387):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_reinit(pConfig := input_pConfig; pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf1_reinit(input_pConfig input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1443,10 +1467,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43403)
 
-  **Call shape:**
+  **Call shape [`ma_hpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43403):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_uninit(pHPF := input_pHPF; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_hpf1_uninit(input_pHPF input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1457,10 +1481,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40999)
 
-  **Call shape:**
+  **Call shape [`ma_hpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40999):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency; q := input_q)
+  audio\miniaudio\ma_hpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1471,10 +1495,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39451)
 
-  **Call shape:**
+  **Call shape [`ma_hpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39451):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_hpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1485,10 +1509,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37408)
 
-  **Call shape:**
+  **Call shape [`ma_hpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37408):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_get_latency(pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf2_get_latency(input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1499,10 +1523,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L39413)
 
-  **Call shape:**
+  **Call shape [`ma_hpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L39413):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf2_init(input_pConfig input_pAllocationCallbacks input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1513,10 +1537,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39427)
 
-  **Call shape:**
+  **Call shape [`ma_hpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39427):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1527,10 +1551,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43446)
 
-  **Call shape:**
+  **Call shape [`ma_hpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43446):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_process_pcm_frames(pHPF := input_pHPF; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_hpf2_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1541,10 +1565,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39439)
 
-  **Call shape:**
+  **Call shape [`ma_hpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39439):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_reinit(pConfig := input_pConfig; pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf2_reinit(input_pConfig input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1555,10 +1579,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43430)
 
-  **Call shape:**
+  **Call shape [`ma_hpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43430):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_uninit(pHPF := input_pHPF; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_hpf2_uninit(input_pHPF input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1569,10 +1593,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40947)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40947):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency; order := input_order)
+  audio\miniaudio\ma_hpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,10 +1607,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39515)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39515):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_hpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1597,10 +1621,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37418)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37418):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_get_latency(pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf_get_latency(input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1611,10 +1635,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_init`](../../docs/core_catalog/bindings/audio.lm2#L39465)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_init`](../../docs/core_catalog/bindings/audio.lm2#L39465):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf_init(input_pConfig input_pAllocationCallbacks input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,10 +1649,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39479)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39479):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pLPF := input_pLPF)
+  audio\miniaudio\ma_hpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1639,10 +1663,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41345)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41345):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_node_config_init(channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency; order := input_order)
+  audio\miniaudio\ma_hpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1653,10 +1677,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44127)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44127):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_node_init(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNode := input_pNode)
+  audio\miniaudio\ma_hpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1667,10 +1691,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39503)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39503):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_node_reinit(pConfig := input_pConfig; pNode := input_pNode)
+  audio\miniaudio\ma_hpf_node_reinit(input_pConfig input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1681,10 +1705,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43468)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43468):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_node_uninit(pNode := input_pNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_hpf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1695,10 +1719,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43484)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43484):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_process_pcm_frames(pHPF := input_pHPF; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_hpf_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1709,10 +1733,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39491)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39491):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_reinit(pConfig := input_pConfig; pHPF := input_pHPF)
+  audio\miniaudio\ma_hpf_reinit(input_pConfig input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,10 +1747,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_hpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43457)
 
-  **Call shape:**
+  **Call shape [`ma_hpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43457):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_uninit(pHPF := input_pHPF; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_hpf_uninit(input_pHPF input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,10 +1773,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L47735)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L47735):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_clear_cache(pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf1_clear_cache(input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1763,10 +1787,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40912)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40912):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency)
+  audio\miniaudio\ma_lpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1777,10 +1801,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39738)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39738):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_lpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1791,10 +1815,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37453)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37453):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_get_latency(pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf1_get_latency(input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1805,10 +1829,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L39700)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L39700):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf1_init(input_pConfig input_pAllocationCallbacks input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,10 +1843,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39714)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39714):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,10 +1857,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43864)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43864):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_process_pcm_frames(pLPF := input_pLPF; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_lpf1_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1847,10 +1871,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39726)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39726):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_reinit(pConfig := input_pConfig; pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf1_reinit(input_pConfig input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,10 +1885,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43848)
 
-  **Call shape:**
+  **Call shape [`ma_lpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43848):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_uninit(pLPF := input_pLPF; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_lpf1_uninit(input_pLPF input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1875,10 +1899,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L47745)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L47745):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_clear_cache(pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf2_clear_cache(input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1889,10 +1913,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41016)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41016):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency; q := input_q)
+  audio\miniaudio\ma_lpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1903,10 +1927,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39790)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39790):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_lpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1917,10 +1941,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37463)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37463):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_get_latency(pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf2_get_latency(input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1931,10 +1955,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L39752)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L39752):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf2_init(input_pConfig input_pAllocationCallbacks input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1945,10 +1969,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39766)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39766):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pHPF := input_pHPF)
+  audio\miniaudio\ma_lpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1959,10 +1983,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43891)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43891):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_process_pcm_frames(pLPF := input_pLPF; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_lpf2_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,10 +1997,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39778)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39778):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_reinit(pConfig := input_pConfig; pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf2_reinit(input_pConfig input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,10 +2011,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43875)
 
-  **Call shape:**
+  **Call shape [`ma_lpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43875):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_uninit(pLPF := input_pLPF; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_lpf2_uninit(input_pLPF input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2001,10 +2025,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L47725)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L47725):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_clear_cache(pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf_clear_cache(input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2015,10 +2039,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40964)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40964):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; cutoffFrequency := input_cutoffFrequency; order := input_order)
+  audio\miniaudio\ma_lpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2029,10 +2053,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39854)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39854):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_lpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2043,10 +2067,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37473)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37473):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_get_latency(pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf_get_latency(input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2057,10 +2081,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf_init`](../../docs/core_catalog/bindings/audio.lm2#L39804)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_init`](../../docs/core_catalog/bindings/audio.lm2#L39804):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf_init(input_pConfig input_pAllocationCallbacks input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2071,10 +2095,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39818)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39818):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2105,6 +2129,14 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_lpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41360):**
+
+  ```lm2
+  audio\miniaudio\ma_lpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10944) · [node_graph.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_27d262449720761c).
@@ -2131,16 +2163,24 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_lpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44159):**
+
+  ```lm2
+  audio\miniaudio\ma_lpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10953) · [node_graph.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_27a84a18f527813d).
 
 - [`audio\ma_lpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39842)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39842):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_node_reinit(pConfig := input_pConfig; pNode := input_pNode)
+  audio\miniaudio\ma_lpf_node_reinit(input_pConfig input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2171,16 +2211,24 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Системное аудиоустройство; аргументы согласно программе.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_lpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43913):**
+
+  ```lm2
+  audio\miniaudio\ma_lpf_node_uninit(input_pNode input_pAllocationCallbacks)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:10955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10955) · [node_graph.c:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/node_graph.c#L241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_59c8363983393daf).
 
 - [`audio\ma_lpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43929)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43929):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_process_pcm_frames(pLPF := input_pLPF; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_lpf_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2191,10 +2239,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39830)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L39830):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_reinit(pConfig := input_pConfig; pLPF := input_pLPF)
+  audio\miniaudio\ma_lpf_reinit(input_pConfig input_pLPF)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2205,10 +2253,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_lpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43902)
 
-  **Call shape:**
+  **Call shape [`ma_lpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L43902):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_uninit(pLPF := input_pLPF; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_lpf_uninit(input_pLPF input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2230,10 +2278,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41033)
 
-  **Call shape:**
+  **Call shape [`ma_notch2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41033):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_config_init(format := input_format; channels := input_channels; sampleRate := input_sampleRate; q := input_q; frequency := input_frequency)
+  audio\miniaudio\ma_notch2_config_init(input_format input_channels input_sampleRate input_q input_frequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2244,10 +2292,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40032)
 
-  **Call shape:**
+  **Call shape [`ma_notch2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L40032):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_get_heap_size(pConfig := input_pConfig; pHeapSizeInBytes := input_pHeapSizeInBytes)
+  audio\miniaudio\ma_notch2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2258,10 +2306,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37549)
 
-  **Call shape:**
+  **Call shape [`ma_notch2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L37549):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_get_latency(pFilter := input_pFilter)
+  audio\miniaudio\ma_notch2_get_latency(input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2272,10 +2320,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch2_init`](../../docs/core_catalog/bindings/audio.lm2#L39994)
 
-  **Call shape:**
+  **Call shape [`ma_notch2_init`](../../docs/core_catalog/bindings/audio.lm2#L39994):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pFilter := input_pFilter)
+  audio\miniaudio\ma_notch2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2286,10 +2334,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40008)
 
-  **Call shape:**
+  **Call shape [`ma_notch2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L40008):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_init_preallocated(pConfig := input_pConfig; pHeap := input_pHeap; pFilter := input_pFilter)
+  audio\miniaudio\ma_notch2_init_preallocated(input_pConfig input_pHeap input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2300,10 +2348,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44371)
 
-  **Call shape:**
+  **Call shape [`ma_notch2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44371):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_process_pcm_frames(pFilter := input_pFilter; pFramesOut := input_pFramesOut; pFramesIn := input_pFramesIn; frameCount := input_frameCount)
+  audio\miniaudio\ma_notch2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2314,10 +2362,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L40020)
 
-  **Call shape:**
+  **Call shape [`ma_notch2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L40020):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_reinit(pConfig := input_pConfig; pFilter := input_pFilter)
+  audio\miniaudio\ma_notch2_reinit(input_pConfig input_pFilter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2328,10 +2376,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44355)
 
-  **Call shape:**
+  **Call shape [`ma_notch2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44355):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_uninit(pFilter := input_pFilter; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_notch2_uninit(input_pFilter input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2342,10 +2390,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41376)
 
-  **Call shape:**
+  **Call shape [`ma_notch_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41376):**
 
   ```lm2
-  audio\miniaudio\ma_notch_node_config_init(channels := input_channels; sampleRate := input_sampleRate; q := input_q; frequency := input_frequency)
+  audio\miniaudio\ma_notch_node_config_init(input_channels input_sampleRate input_q input_frequency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2356,10 +2404,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44221)
 
-  **Call shape:**
+  **Call shape [`ma_notch_node_init`](../../docs/core_catalog/bindings/audio.lm2#L44221):**
 
   ```lm2
-  audio\miniaudio\ma_notch_node_init(pNodeGraph := input_pNodeGraph; pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pNode := input_pNode)
+  audio\miniaudio\ma_notch_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2370,10 +2418,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L40044)
 
-  **Call shape:**
+  **Call shape [`ma_notch_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L40044):**
 
   ```lm2
-  audio\miniaudio\ma_notch_node_reinit(pConfig := input_pConfig; pNode := input_pNode)
+  audio\miniaudio\ma_notch_node_reinit(input_pConfig input_pNode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2384,10 +2432,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
 - [`audio\ma_notch_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44382)
 
-  **Call shape:**
+  **Call shape [`ma_notch_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44382):**
 
   ```lm2
-  audio\miniaudio\ma_notch_node_uninit(pNode := input_pNode; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_notch_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

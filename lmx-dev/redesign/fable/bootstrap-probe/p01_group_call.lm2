@@ -18,6 +18,6 @@ probe:
         int: product 0
         int: named 0
     run:
-        Seen\sum := calc\a_b\add(2; 3)
-        Seen\product := calc\a_b\mul(4; 5)
-        Seen\named := calc\a_b\add(b := 6; a := 7)
+        Seen\sum := calc\a_b\add(2 3)
+        Seen\product := calc\a_b\mul(4 5)
+        Seen\named := calc\a_b\add(b := 6, a := 7)

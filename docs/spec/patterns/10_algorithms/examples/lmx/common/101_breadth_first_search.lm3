@@ -16,13 +16,13 @@ BreadthFirst:
         int: n length(graph)
         @: state (@: graph 0; @: distance 0; @: queue 0; int: head 0; int: tail 1; int: nextDistance 0)
         state\graph := graph
-        state\distance := AlgorithmArray\make([]int; n; (-1 record))
+        state\distance := AlgorithmArray\make([]int, n, (-1 record))
         if: n = 0
             return: state\distance
-        state\queue := FxSeqAllocate\make([]int; n)
+        state\queue := FxSeqAllocate\make([]int, n)
         state\queue[0] := start
         state\distance[start] := 0
-        FxApply\apply(traverse; FxOne\make(state))
+        FxApply\apply(traverse, FxOne\make(state))
         return: state\distance
 
 BfsDiscover:

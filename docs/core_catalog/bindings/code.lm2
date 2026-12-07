@@ -50,7 +50,7 @@ code:
                     # correction code. The block size must be 255 bytes with 8-bit symbols.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_97379cf98839f8c8
                     correct_reed_solomon_create:
-                        return: c.correct_reed_solomon_create(primitive_polynomial; first_consecutive_root; generator_root_gap; num_roots)
+                        return: c.correct_reed_solomon_create(primitive_polynomial first_consecutive_root generator_root_gap num_roots)
             ---
             mixed_int_int_int_int_int_unsigned:
                 symbol_size_primitive_polynomial_first_consecutive_root_root_gap_num_9c30fa95245a:
@@ -71,7 +71,7 @@ code:
                     # Reed-Solomon
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_2368c531b6f44f28
                     init_rs_char:
-                        return: c.init_rs_char(symbol_size; primitive_polynomial; first_consecutive_root; root_gap; number_roots; pad)
+                        return: c.init_rs_char(symbol_size primitive_polynomial first_consecutive_root root_gap number_roots pad)
             ---
             mixed_ref__c_lmx_channel_codes_libcorrect_readonly_unsigned_char_d07_390e3b5e75e7:
                 rs_msg_parity_to_void:
@@ -84,7 +84,7 @@ code:
                     #   parity (unsigned char *)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_8dc624226f7b146c
                     encode_rs_char:
-                        c.encode_rs_char(rs; msg; parity)
+                        c.encode_rs_char(rs msg parity)
             ---
             mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int:
                 vit_encoded_soft_n_encoded_groups_to_int:
@@ -98,28 +98,28 @@ code:
                     #   n_encoded_groups (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_06465746ed8393b4
                     update_viterbi27_blk:
-                        return: c.update_viterbi27_blk(vit; encoded_soft; n_encoded_groups)
+                        return: c.update_viterbi27_blk(vit encoded_soft n_encoded_groups)
                     # Arguments:
                     #   vit (void *)
                     #   encoded_soft (unsigned char *)
                     #   n_encoded_groups (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_08298eab287c426a
                     update_viterbi29_blk:
-                        return: c.update_viterbi29_blk(vit; encoded_soft; n_encoded_groups)
+                        return: c.update_viterbi29_blk(vit encoded_soft n_encoded_groups)
                     # Arguments:
                     #   vit (void *)
                     #   encoded_soft (unsigned char *)
                     #   n_encoded_groups (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_bfc2c1072983a795
                     update_viterbi39_blk:
-                        return: c.update_viterbi39_blk(vit; encoded_soft; n_encoded_groups)
+                        return: c.update_viterbi39_blk(vit encoded_soft n_encoded_groups)
                     # Arguments:
                     #   vit (void *)
                     #   encoded_soft (unsigned char *)
                     #   n_encoded_groups (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_6fa3f67d6947da85
                     update_viterbi615_blk:
-                        return: c.update_viterbi615_blk(vit; encoded_soft; n_encoded_groups)
+                        return: c.update_viterbi615_blk(vit encoded_soft n_encoded_groups)
             ---
             mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_ref_int_int:
                 rs_block_erasure_locations_num_erasures_to_void:
@@ -134,7 +134,7 @@ code:
                     #   num_erasures (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_5ca74bd1b5fba838
                     decode_rs_char:
-                        c.decode_rs_char(rs; block; erasure_locations; num_erasures)
+                        c.decode_rs_char(rs block erasure_locations num_erasures)
             ---
             mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned:
                 vit_decoded_n_decoded_bits__mystery_to_int:
@@ -150,7 +150,7 @@ code:
                     #   _mystery (unsigned int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_9c69bf27d8d6e854
                     chainback_viterbi27:
-                        return: c.chainback_viterbi27(vit; decoded; n_decoded_bits; _mystery)
+                        return: c.chainback_viterbi27(vit decoded n_decoded_bits _mystery)
                     # Arguments:
                     #   vit (void *)
                     #   decoded (unsigned char *)
@@ -158,7 +158,7 @@ code:
                     #   _mystery (unsigned int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_56e18e9879de279c
                     chainback_viterbi29:
-                        return: c.chainback_viterbi29(vit; decoded; n_decoded_bits; _mystery)
+                        return: c.chainback_viterbi29(vit decoded n_decoded_bits _mystery)
                     # Arguments:
                     #   vit (void *)
                     #   decoded (unsigned char *)
@@ -166,7 +166,7 @@ code:
                     #   _mystery (unsigned int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_973feced513ef94f
                     chainback_viterbi39:
-                        return: c.chainback_viterbi39(vit; decoded; n_decoded_bits; _mystery)
+                        return: c.chainback_viterbi39(vit decoded n_decoded_bits _mystery)
                     # Arguments:
                     #   vit (void *)
                     #   decoded (unsigned char *)
@@ -174,7 +174,7 @@ code:
                     #   _mystery (unsigned int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_33f36c148b5822b4
                     chainback_viterbi615:
-                        return: c.chainback_viterbi615(vit; decoded; n_decoded_bits; _mystery)
+                        return: c.chainback_viterbi615(vit decoded n_decoded_bits _mystery)
             ---
             mixed_ref__int:
                 vit__mystery_to_int:
@@ -186,25 +186,25 @@ code:
                     #   _mystery (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_e62b8c064b548fa2
                     init_viterbi27:
-                        return: c.init_viterbi27(vit; _mystery)
+                        return: c.init_viterbi27(vit _mystery)
                     # Arguments:
                     #   vit (void *)
                     #   _mystery (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_0923d6291774812a
                     init_viterbi29:
-                        return: c.init_viterbi29(vit; _mystery)
+                        return: c.init_viterbi29(vit _mystery)
                     # Arguments:
                     #   vit (void *)
                     #   _mystery (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_8b8212a2a0056eef
                     init_viterbi39:
-                        return: c.init_viterbi39(vit; _mystery)
+                        return: c.init_viterbi39(vit _mystery)
                     # Arguments:
                     #   vit (void *)
                     #   _mystery (int)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_2ea9799492b5ed67
                     init_viterbi615:
-                        return: c.init_viterbi615(vit; _mystery)
+                        return: c.init_viterbi615(vit _mystery)
             ---
             mixed_ref_c_correct_convolutional_c_lmx_channel_codes_libcorrect_rea_034d00d39227:
                 conv_encoded_num_encoded_bits_msg_to_c_ssize_t:
@@ -224,7 +224,7 @@ code:
                     # correctly. It is up to the user to...
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_993620d9b9309b06
                     correct_convolutional_decode:
-                        return: c.correct_convolutional_decode(conv; encoded; num_encoded_bits; msg)
+                        return: c.correct_convolutional_decode(conv encoded num_encoded_bits msg)
                 ---
                 conv_msg_msg_len_encoded_to_size_t:
                     @c.correct_convolutional: conv
@@ -242,7 +242,7 @@ code:
                     # correct_convolutional_encode_len. However, this length should first be converted to bytes, as that function...
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_128e6e0a854da17b
                     correct_convolutional_encode:
-                        return: c.correct_convolutional_encode(conv; msg; msg_len; encoded)
+                        return: c.correct_convolutional_encode(conv msg msg_len encoded)
             ---
             mixed_ref_c_correct_convolutional_c_lmx_channel_codes_libcorrect_rea_0adedc8c4d36:
                 conv_encoded_num_encoded_bits_msg_to_c_ssize_t:
@@ -261,7 +261,7 @@ code:
                     # mapped to 255 and 0 to 0. An erased symbol should be set to 128. The decoded message may contain errors.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_0798ab870cb95668
                     correct_convolutional_decode_soft:
-                        return: c.correct_convolutional_decode_soft(conv; encoded; num_encoded_bits; msg)
+                        return: c.correct_convolutional_decode_soft(conv encoded num_encoded_bits msg)
             ---
             mixed_ref_c_correct_convolutional_size_t:
                 conv_msg_len_to_size_t:
@@ -276,7 +276,7 @@ code:
                     # length in bytes is length/8 + 1. If it is zero, then the length is just length/8.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_7417b0b7eb49a01f
                     correct_convolutional_encode_len:
-                        return: c.correct_convolutional_encode_len(conv; msg_len)
+                        return: c.correct_convolutional_encode_len(conv msg_len)
             ---
             mixed_ref_c_correct_convolutional_sse_c_lmx_channel_codes_libcorrect_5affb537abb5:
                 conv_encoded_num_encoded_bits_msg_to_c_ssize_t:
@@ -292,7 +292,7 @@ code:
                     #   msg (uint8_t *)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_6c101c1e93ca8fc8
                     correct_convolutional_sse_decode_soft:
-                        return: c.correct_convolutional_sse_decode_soft(conv; encoded; num_encoded_bits; msg)
+                        return: c.correct_convolutional_sse_decode_soft(conv encoded num_encoded_bits msg)
             ---
             mixed_ref_c_correct_convolutional_sse_c_lmx_channel_codes_libcorrect_efdece50e0e4:
                 conv_encoded_num_encoded_bits_msg_to_c_ssize_t:
@@ -308,7 +308,7 @@ code:
                     #   msg (uint8_t *)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_62ba1c366a2693ac
                     correct_convolutional_sse_decode:
-                        return: c.correct_convolutional_sse_decode(conv; encoded; num_encoded_bits; msg)
+                        return: c.correct_convolutional_sse_decode(conv encoded num_encoded_bits msg)
                 ---
                 conv_msg_msg_len_encoded_to_size_t:
                     @c.correct_convolutional_sse: conv
@@ -323,7 +323,7 @@ code:
                     #   encoded (uint8_t *)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_dac08bc78825b8dd
                     correct_convolutional_sse_encode:
-                        return: c.correct_convolutional_sse_encode(conv; msg; msg_len; encoded)
+                        return: c.correct_convolutional_sse_encode(conv msg msg_len encoded)
             ---
             mixed_ref_c_correct_convolutional_sse_size_t:
                 conv_msg_len_to_size_t:
@@ -335,7 +335,7 @@ code:
                     #   msg_len (size_t)
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_35a518dcb32ca340
                     correct_convolutional_sse_encode_len:
-                        return: c.correct_convolutional_sse_encode_len(conv; msg_len)
+                        return: c.correct_convolutional_sse_encode_len(conv msg_len)
             ---
             mixed_ref_c_correct_reed_solomon_c_lmx_channel_codes_libcorrect_read_35068fffac1d:
                 rs_encoded_encoded_length_msg_to_c_ssize_t:
@@ -353,7 +353,7 @@ code:
                     # bytes. This function can recover in spite of some bytes being corrupted.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_bb61b7190aef74af
                     correct_reed_solomon_decode:
-                        return: c.correct_reed_solomon_decode(rs; encoded; encoded_length; msg)
+                        return: c.correct_reed_solomon_decode(rs encoded encoded_length msg)
                 ---
                 rs_msg_msg_length_encoded_to_c_ssize_t:
                     @c.correct_reed_solomon: rs
@@ -371,7 +371,7 @@ code:
                     # blocks will be encoded with virtual padding where the padding is not emitted.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_320400d09ffa620f
                     correct_reed_solomon_encode:
-                        return: c.correct_reed_solomon_encode(rs; msg; msg_length; encoded)
+                        return: c.correct_reed_solomon_encode(rs msg msg_length encoded)
             ---
             mixed_ref_c_correct_reed_solomon_c_lmx_channel_codes_libcorrect_read_96358c2bf2ac:
                 rs_encoded_encoded_length_erasure_locations_erasure_length_msg_to_c_ssize_t:
@@ -395,7 +395,7 @@ code:
                     # function can...
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_4e1e5b57421ba93e
                     correct_reed_solomon_decode_with_erasures:
-                        return: c.correct_reed_solomon_decode_with_erasures(rs; encoded; encoded_length; erasure_locations; erasure_length; msg)
+                        return: c.correct_reed_solomon_decode_with_erasures(rs encoded encoded_length erasure_locations erasure_length msg)
             ---
             mixed_size_t_size_t_c_lmx_channel_codes_libcorrect_readonly_correct_65d6ead7cb71:
                 inv_rate_order_poly_to_ref_c_correct_convolutional:
@@ -412,7 +412,7 @@ code:
                     # instance with rate 1/2, order 7 and polynomials 0161, 0127, call correct_convolutional_create(2, 7,...
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_474805c5f9d651f6
                     correct_convolutional_create:
-                        return: c.correct_convolutional_create(inv_rate; order; poly)
+                        return: c.correct_convolutional_create(inv_rate order poly)
                 ---
                 rate_order_poly_to_ref_c_correct_convolutional_sse:
                     size_t: rate
@@ -427,7 +427,7 @@ code:
                     # functions, and non-sse instances should not be used with the sse functions.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_3679d2f31b1c9741
                     correct_convolutional_sse_create:
-                        return: c.correct_convolutional_sse_create(rate; order; poly)
+                        return: c.correct_convolutional_sse_create(rate order poly)
             ---
             ref_:
                 rs_to_void:
@@ -875,7 +875,7 @@ code:
                     # index ( >=0 ) of any registers.
                     # Usage and sources: help/base_sljit.md#method-capi_c1043f8d4f46cc27
                     sljit_get_register_index:
-                        return: c.sljit_get_register_index(type; reg)
+                        return: c.sljit_get_register_index(type reg)
                 ---
                 type_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
                     c.sljit_s32: type
@@ -901,7 +901,7 @@ code:
                     # sljit_emit_op_custom operations to define which CPU status flags are available.
                     # Usage and sources: help/base_sljit.md#method-capi_bfc39a8d1d233241
                     sljit_set_current_flags:
-                        return: c.sljit_set_current_flags(compiler; current_flags)
+                        return: c.sljit_set_current_flags(compiler current_flags)
                 ---
                 compiler_op_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -914,7 +914,7 @@ code:
                     # (CET) is enabled. No instructions are emitted for other architectures.
                     # Usage and sources: help/base_sljit.md#method-capi_3d0c4359f8810532
                     sljit_emit_op0:
-                        return: c.sljit_emit_op0(compiler; op)
+                        return: c.sljit_emit_op0(compiler op)
                 ---
                 compiler_size_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_87da91fefc:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -929,7 +929,7 @@ code:
                     # freeing...
                     # Usage and sources: help/base_sljit.md#method-capi_e89b0a52ecf8cbb8
                     sljit_alloc_memory:
-                        return: c.sljit_alloc_memory(compiler; size)
+                        return: c.sljit_alloc_memory(compiler size)
                 ---
                 compiler_type_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump_3576101ae4:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -942,7 +942,7 @@ code:
                     # and SLJIT_FAST_CALL type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP
                     # Usage and sources: help/base_sljit.md#method-capi_13cfe4257a58a99d
                     sljit_emit_jump:
-                        return: c.sljit_emit_jump(compiler; type)
+                        return: c.sljit_emit_jump(compiler type)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_0292b2b21277:
                 compiler_type_dst_vreg_src1_vreg_src2_src2w_to_c_lmx_base_sljit_SLJI_967d055a2f56:
@@ -963,7 +963,7 @@ code:
                     # Perform simd operations using vector registers.
                     # Usage and sources: help/base_sljit.md#method-capi_44249766b2c6bf1a
                     sljit_emit_simd_op2:
-                        return: c.sljit_emit_simd_op2(compiler; type; dst_vreg; src1_vreg; src2; src2w)
+                        return: c.sljit_emit_simd_op2(compiler type dst_vreg src1_vreg src2 src2w)
                 ---
                 compiler_type_vreg_lane_index_srcdst_srcdstw_to_c_lmx_base_sljit_SLJ_7db075176d53:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -984,7 +984,7 @@ code:
                     # must be a floating point register when SLJIT_SIMD_FLOAT is specified, or a general purpose register otherwise.
                     # Usage and sources: help/base_sljit.md#method-capi_f4e79027b1601892
                     sljit_emit_simd_lane_mov:
-                        return: c.sljit_emit_simd_lane_mov(compiler; type; vreg; lane_index; srcdst; srcdstw)
+                        return: c.sljit_emit_simd_lane_mov(compiler type vreg lane_index srcdst srcdstw)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_17f2ef5e6413:
                 compiler_op_dst_dstw_init_value_to_c_lmx_base_sljit_SLJIT_API_FUNC_A_14aadc19dbd0:
@@ -1004,7 +1004,7 @@ code:
                     # sljit_set_const.
                     # Usage and sources: help/base_sljit.md#method-capi_f8269fd3ab88345d
                     sljit_emit_const:
-                        return: c.sljit_emit_const(compiler; op; dst; dstw; init_value)
+                        return: c.sljit_emit_const(compiler op dst dstw init_value)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_190dbba33feb:
                 compiler_dst_dstw_offset_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUT_0540fbac8f19:
@@ -1023,7 +1023,7 @@ code:
                     # an array of bytes are stored on the stack from offset 0x40, and R0 contains the offset of an array item plus...
                     # Usage and sources: help/base_sljit.md#method-capi_a59a49327611f990
                     sljit_get_local_base:
-                        return: c.sljit_get_local_base(compiler; dst; dstw; offset)
+                        return: c.sljit_get_local_base(compiler dst dstw offset)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_2368507b3e65:
                 compiler_op_dst_freg_src1_src1w_src2_src2w_to_c_lmx_base_sljit_SLJIT_d65846204db0:
@@ -1046,7 +1046,7 @@ code:
                     # Similar to sljit_emit_fop2, except the destination is always a register.
                     # Usage and sources: help/base_sljit.md#method-capi_b9f62ba062960d38
                     sljit_emit_fop2r:
-                        return: c.sljit_emit_fop2r(compiler; op; dst_freg; src1; src1w; src2; src2w)
+                        return: c.sljit_emit_fop2r(compiler op dst_freg src1 src1w src2 src2w)
                 ---
                 compiler_op_dst_reg_src1_src1w_src2_src2w_to_c_lmx_base_sljit_SLJIT_63413cb80b20:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1068,7 +1068,7 @@ code:
                     # Similar to sljit_emit_fop2, except the destination is always a register.
                     # Usage and sources: help/base_sljit.md#method-capi_e65778ab4885b559
                     sljit_emit_op2r:
-                        return: c.sljit_emit_op2r(compiler; op; dst_reg; src1; src1w; src2; src2w)
+                        return: c.sljit_emit_op2r(compiler op dst_reg src1 src1w src2 src2w)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_35760073184f:
                 compiler_op_dst_dstw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
@@ -1086,7 +1086,7 @@ code:
                     # called function returns (see: sljit_emit_return / sljit_emit_return_void). Flags: - (does not modify flags)
                     # Usage and sources: help/base_sljit.md#method-capi_505ea03dc1f47d16
                     sljit_emit_op_dst:
-                        return: c.sljit_emit_op_dst(compiler; op; dst; dstw)
+                        return: c.sljit_emit_op_dst(compiler op dst dstw)
                 ---
                 compiler_op_dst_dstw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_st_f97f8f9667ca:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1102,7 +1102,7 @@ code:
                     # Store the value of a label (see: sljit_set_label / sljit_set_target) Flags: - (does not modify flags)
                     # Usage and sources: help/base_sljit.md#method-capi_b5375daf8329889f
                     sljit_emit_op_addr:
-                        return: c.sljit_emit_op_addr(compiler; op; dst; dstw)
+                        return: c.sljit_emit_op_addr(compiler op dst dstw)
                 ---
                 compiler_op_src_srcw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1120,7 +1120,7 @@ code:
                     # address is invalid. Flags: - (does not modify flags)
                     # Usage and sources: help/base_sljit.md#method-capi_b018c06c5401ee25
                     sljit_emit_op_src:
-                        return: c.sljit_emit_op_src(compiler; op; src; srcw)
+                        return: c.sljit_emit_op_src(compiler op src srcw)
                     # Arguments:
                     #   compiler (struct sljit_compiler *)
                     #   op (sljit_s32)
@@ -1128,7 +1128,7 @@ code:
                     #   srcw (sljit_sw)
                     # Usage and sources: help/base_sljit.md#method-capi_27c67c56ff6514d4
                     sljit_emit_return:
-                        return: c.sljit_emit_return(compiler; op; src; srcw)
+                        return: c.sljit_emit_return(compiler op src srcw)
                 ---
                 compiler_type_src_srcw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1145,7 +1145,7 @@ code:
                     # any other valid addressing mode type must be between SLJIT_JUMP and SLJIT_FAST_CALL
                     # Usage and sources: help/base_sljit.md#method-capi_749a507ea3af7d07
                     sljit_emit_ijump:
-                        return: c.sljit_emit_ijump(compiler; type; src; srcw)
+                        return: c.sljit_emit_ijump(compiler type src srcw)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_5154bb8b0362:
                 compiler_op_dst_reg_mem_reg_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRI_4fc06deb1201:
@@ -1165,7 +1165,7 @@ code:
                     # a...
                     # Usage and sources: help/base_sljit.md#method-capi_6aa5a5f908f7baf1
                     sljit_emit_atomic_load:
-                        return: c.sljit_emit_atomic_load(compiler; op; dst_reg; mem_reg)
+                        return: c.sljit_emit_atomic_load(compiler op dst_reg mem_reg)
                 ---
                 compiler_op_freg_reg_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1181,7 +1181,7 @@ code:
                     # Special data copy which involves floating point registers.
                     # Usage and sources: help/base_sljit.md#method-capi_57c4dfc0095f6ae5
                     sljit_emit_fcopy:
-                        return: c.sljit_emit_fcopy(compiler; op; freg; reg)
+                        return: c.sljit_emit_fcopy(compiler op freg reg)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_5883c3a93de9:
                 compiler_options_arg_types_scratches_saveds_local_size_to_c_lmx_base_ffb2396986d4:
@@ -1202,7 +1202,7 @@ code:
                     # The local_size must be >= 0 and <= SLJIT_MAX_LOCAL_SIZE.
                     # Usage and sources: help/base_sljit.md#method-capi_b9e11618c06dbbf5
                     sljit_emit_enter:
-                        return: c.sljit_emit_enter(compiler; options; arg_types; scratches; saveds; local_size)
+                        return: c.sljit_emit_enter(compiler options arg_types scratches saveds local_size)
                     # Arguments:
                     #   compiler (struct sljit_compiler *)
                     #   options (sljit_s32)
@@ -1216,7 +1216,7 @@ code:
                     # no...
                     # Usage and sources: help/base_sljit.md#method-capi_0e16c90d30ed64b3
                     sljit_set_context:
-                        return: c.sljit_set_context(compiler; options; arg_types; scratches; saveds; local_size)
+                        return: c.sljit_set_context(compiler options arg_types scratches saveds local_size)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_6091366ae8ae:
                 compiler_op_dst_dstw_src1_src1w_src2_src2w_shift_arg_to_c_lmx_base_s_282fe5f0862e:
@@ -1243,7 +1243,7 @@ code:
                     # Emits an addition operation, where the second argument is shifted by a value.
                     # Usage and sources: help/base_sljit.md#method-capi_cd75c21c3dc411b2
                     sljit_emit_op2_shift:
-                        return: c.sljit_emit_op2_shift(compiler; op; dst; dstw; src1; src1w; src2; src2w; shift_arg)
+                        return: c.sljit_emit_op2_shift(compiler op dst dstw src1 src1w src2 src2w shift_arg)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_6896afddbe6a:
                 compiler_alignment_buffers_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIB_873ac3dae399:
@@ -1261,7 +1261,7 @@ code:
                     # cases the...
                     # Usage and sources: help/base_sljit.md#method-capi_296c709d002e404d
                     sljit_emit_aligned_label:
-                        return: c.sljit_emit_aligned_label(compiler; alignment; buffers)
+                        return: c.sljit_emit_aligned_label(compiler alignment buffers)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_8541eb67f0f4:
                 compiler_type_dst_freg_src1_src1w_src2_freg_to_c_lmx_base_sljit_SLJI_3ddf959917d5:
@@ -1284,7 +1284,7 @@ code:
                     # instruction.
                     # Usage and sources: help/base_sljit.md#method-capi_731e65a0d6314bfa
                     sljit_emit_fselect:
-                        return: c.sljit_emit_fselect(compiler; type; dst_freg; src1; src1w; src2_freg)
+                        return: c.sljit_emit_fselect(compiler type dst_freg src1 src1w src2_freg)
                 ---
                 compiler_type_dst_reg_src1_src1w_src2_reg_to_c_lmx_base_sljit_SLJIT_f0f0cd3da9b0:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1306,7 +1306,7 @@ code:
                     # SLJIT_COMPARE_SELECT is specified.
                     # Usage and sources: help/base_sljit.md#method-capi_710286f6686cd228
                     sljit_emit_select:
-                        return: c.sljit_emit_select(compiler; type; dst_reg; src1; src1w; src2_reg)
+                        return: c.sljit_emit_select(compiler type dst_reg src1 src1w src2_reg)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_900058611522:
                 compiler_op_dst_dstw_type_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBU_b6b4042282ff:
@@ -1327,7 +1327,7 @@ code:
                     # fulfilled, and 0 otherwise.
                     # Usage and sources: help/base_sljit.md#method-capi_74952049f64c7b61
                     sljit_emit_op_flags:
-                        return: c.sljit_emit_op_flags(compiler; op; dst; dstw; type)
+                        return: c.sljit_emit_op_flags(compiler op dst dstw type)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_a9abb14889b7:
                 compiler_op_dst_dstw_src_srcw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATT_c50ddcaab6d2:
@@ -1348,7 +1348,7 @@ code:
                     # Flags: - (may destroy flags)
                     # Usage and sources: help/base_sljit.md#method-capi_83b455229edfb9da
                     sljit_emit_fop1:
-                        return: c.sljit_emit_fop1(compiler; op; dst; dstw; src; srcw)
+                        return: c.sljit_emit_fop1(compiler op dst dstw src srcw)
                     # Arguments:
                     #   compiler (struct sljit_compiler *)
                     #   op (sljit_s32)
@@ -1361,7 +1361,7 @@ code:
                     # if the target CPU has specialized instruction forms for them.
                     # Usage and sources: help/base_sljit.md#method-capi_e9f435b919df9c97
                     sljit_emit_op1:
-                        return: c.sljit_emit_op1(compiler; op; dst; dstw; src; srcw)
+                        return: c.sljit_emit_op1(compiler op dst dstw src srcw)
                 ---
                 compiler_op_src1_src1w_src2_src2w_to_c_lmx_base_sljit_SLJIT_API_FUNC_ea97811182c8:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1381,7 +1381,7 @@ code:
                     # The sljit_emit_op2u function is the same as sljit_emit_op2 except the result is discarded.
                     # Usage and sources: help/base_sljit.md#method-capi_7c9af844d1b221d1
                     sljit_emit_op2u:
-                        return: c.sljit_emit_op2u(compiler; op; src1; src1w; src2; src2w)
+                        return: c.sljit_emit_op2u(compiler op src1 src1w src2 src2w)
                 ---
                 compiler_type_src1_src1w_src2_src2w_to_c_lmx_base_sljit_SLJIT_API_FU_30ade1fac71e:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1404,7 +1404,7 @@ code:
                     # between...
                     # Usage and sources: help/base_sljit.md#method-capi_bf11b4c3cd5e9b56
                     sljit_emit_cmp:
-                        return: c.sljit_emit_cmp(compiler; type; src1; src1w; src2; src2w)
+                        return: c.sljit_emit_cmp(compiler type src1 src1w src2 src2w)
                     # Arguments:
                     #   compiler (struct sljit_compiler *)
                     #   type (sljit_s32)
@@ -1418,7 +1418,7 @@ code:
                     # between...
                     # Usage and sources: help/base_sljit.md#method-capi_e0c4f88879c156c9
                     sljit_emit_fcmp:
-                        return: c.sljit_emit_fcmp(compiler; type; src1; src1w; src2; src2w)
+                        return: c.sljit_emit_fcmp(compiler type src1 src1w src2 src2w)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_c_sljit_f32:
                 compiler_freg_value_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
@@ -1433,7 +1433,7 @@ code:
                     # Sets a floating point register to an immediate value.
                     # Usage and sources: help/base_sljit.md#method-capi_a9ad0efac3ae5827
                     sljit_emit_fset32:
-                        return: c.sljit_emit_fset32(compiler; freg; value)
+                        return: c.sljit_emit_fset32(compiler freg value)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_c_sljit_f64:
                 compiler_freg_value_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
@@ -1447,7 +1447,7 @@ code:
                     #   value (sljit_f64)
                     # Usage and sources: help/base_sljit.md#method-capi_6da5fc994adf04f6
                     sljit_emit_fset64:
-                        return: c.sljit_emit_fset64(compiler; freg; value)
+                        return: c.sljit_emit_fset64(compiler freg value)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_c_sljit_s32:
                 compiler_type_arg_types_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_d7f40b749add:
@@ -1464,7 +1464,7 @@ code:
                     # (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
                     # Usage and sources: help/base_sljit.md#method-capi_6b9ddf9c8f47f674
                     sljit_emit_call:
-                        return: c.sljit_emit_call(compiler; type; arg_types)
+                        return: c.sljit_emit_call(compiler type arg_types)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_c_sljit_sw:
                 compiler_src_srcw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32_eb14913edf:
@@ -1482,7 +1482,7 @@ code:
                     # word...
                     # Usage and sources: help/base_sljit.md#method-capi_37a2c9f6df6f1bf7
                     sljit_emit_return_to:
-                        return: c.sljit_emit_return_to(compiler; src; srcw)
+                        return: c.sljit_emit_return_to(compiler src srcw)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_f2b59820a171:
                 compiler_op_dst_dstw_src1_src1w_src2_src2w_to_c_lmx_base_sljit_SLJIT_d80b6559f4ed:
@@ -1510,7 +1510,7 @@ code:
                     # with...
                     # Usage and sources: help/base_sljit.md#method-capi_6544ad6fbf9e7e21
                     sljit_emit_op2cmpz:
-                        return: c.sljit_emit_op2cmpz(compiler; op; dst; dstw; src1; src1w; src2; src2w)
+                        return: c.sljit_emit_op2cmpz(compiler op dst dstw src1 src1w src2 src2w)
                 ---
                 compiler_op_dst_dstw_src1_src1w_src2_src2w_to_c_lmx_base_sljit_SLJIT_f60231c4ec5f:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1534,7 +1534,7 @@ code:
                     # Flags: - (may destroy flags)
                     # Usage and sources: help/base_sljit.md#method-capi_b340ec0317bbb8ec
                     sljit_emit_fop2:
-                        return: c.sljit_emit_fop2(compiler; op; dst; dstw; src1; src1w; src2; src2w)
+                        return: c.sljit_emit_fop2(compiler op dst dstw src1 src1w src2 src2w)
                     # Arguments:
                     #   compiler (struct sljit_compiler *)
                     #   op (sljit_s32)
@@ -1548,7 +1548,7 @@ code:
                     # is always masked by (bit_length - 1).
                     # Usage and sources: help/base_sljit.md#method-capi_cee8276803d6605e
                     sljit_emit_op2:
-                        return: c.sljit_emit_op2(compiler; op; dst; dstw; src1; src1w; src2; src2w)
+                        return: c.sljit_emit_op2(compiler op dst dstw src1 src1w src2 src2w)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_f42a016d2503:
                 compiler_type_arg_types_src_srcw_to_c_lmx_base_sljit_SLJIT_API_FUNC_fc7c74ed35a9:
@@ -1570,7 +1570,7 @@ code:
                     # SLJIT_ARG_VALUE) macros
                     # Usage and sources: help/base_sljit.md#method-capi_49bae83f20a9a67e
                     sljit_emit_icall:
-                        return: c.sljit_emit_icall(compiler; type; arg_types; src; srcw)
+                        return: c.sljit_emit_icall(compiler type arg_types src srcw)
                 ---
                 compiler_type_freg_mem_memw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRI_856fc1dc637d:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1588,7 +1588,7 @@ code:
                     # Same as sljit_emit_mem except the followings:
                     # Usage and sources: help/base_sljit.md#method-capi_12710799cc4f94d4
                     sljit_emit_fmem:
-                        return: c.sljit_emit_fmem(compiler; type; freg; mem; memw)
+                        return: c.sljit_emit_fmem(compiler type freg mem memw)
                     # Arguments:
                     #   compiler (struct sljit_compiler *)
                     #   type (sljit_s32)
@@ -1598,7 +1598,7 @@ code:
                     # Same as sljit_emit_mem_update except the followings:
                     # Usage and sources: help/base_sljit.md#method-capi_58369f4d532d513e
                     sljit_emit_fmem_update:
-                        return: c.sljit_emit_fmem_update(compiler; type; freg; mem; memw)
+                        return: c.sljit_emit_fmem_update(compiler type freg mem memw)
                 ---
                 compiler_type_reg_mem_memw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIB_f663648a242c:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1616,7 +1616,7 @@ code:
                     # The sljit_emit_mem emits instructions for various memory operations:
                     # Usage and sources: help/base_sljit.md#method-capi_ddc85f4a8ee2b31e
                     sljit_emit_mem:
-                        return: c.sljit_emit_mem(compiler; type; reg; mem; memw)
+                        return: c.sljit_emit_mem(compiler type reg mem memw)
                     # Arguments:
                     #   compiler (struct sljit_compiler *)
                     #   type (sljit_s32)
@@ -1628,7 +1628,7 @@ code:
                     # tight loops based on the supported instruction forms (see SLJIT_MEM_SUPP flag). Absolute address (SLJIT_MEM0)...
                     # Usage and sources: help/base_sljit.md#method-capi_e53b20a91e5cd4b5
                     sljit_emit_mem_update:
-                        return: c.sljit_emit_mem_update(compiler; type; reg; mem; memw)
+                        return: c.sljit_emit_mem_update(compiler type reg mem memw)
                 ---
                 compiler_type_vreg_dst_dstw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRI_ea2269bc3e71:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1646,7 +1646,7 @@ code:
                     # Extract the highest bit (usually the sign bit) from each elements of a vector.
                     # Usage and sources: help/base_sljit.md#method-capi_df1a6fd74c14c05f
                     sljit_emit_simd_sign:
-                        return: c.sljit_emit_simd_sign(compiler; type; vreg; dst; dstw)
+                        return: c.sljit_emit_simd_sign(compiler type vreg dst dstw)
                 ---
                 compiler_type_vreg_src_srcw_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRI_7cfa83923419:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1665,7 +1665,7 @@ code:
                     # (e.g. from 16 bit to 64 bit). For integer values, the extension can be signed or unsigned.
                     # Usage and sources: help/base_sljit.md#method-capi_24434f760eb220a0
                     sljit_emit_simd_extend:
-                        return: c.sljit_emit_simd_extend(compiler; type; vreg; src; srcw)
+                        return: c.sljit_emit_simd_extend(compiler type vreg src srcw)
                     # Arguments:
                     #   compiler (struct sljit_compiler *)
                     #   type (sljit_s32)
@@ -1675,7 +1675,7 @@ code:
                     # Replicates a scalar value to all lanes of a vector register.
                     # Usage and sources: help/base_sljit.md#method-capi_62fad6277fa678c6
                     sljit_emit_simd_replicate:
-                        return: c.sljit_emit_simd_replicate(compiler; type; vreg; src; srcw)
+                        return: c.sljit_emit_simd_replicate(compiler type vreg src srcw)
                 ---
                 compiler_type_vreg_srcdst_srcdstw_to_c_lmx_base_sljit_SLJIT_API_FUNC_34613144e86c:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1693,7 +1693,7 @@ code:
                     # Moves data between a vector register and memory.
                     # Usage and sources: help/base_sljit.md#method-capi_fe406532e63186fd
                     sljit_emit_simd_mov:
-                        return: c.sljit_emit_simd_mov(compiler; type; vreg; srcdst; srcdstw)
+                        return: c.sljit_emit_simd_mov(compiler type vreg srcdst srcdstw)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_f9193e2f9dd2:
                 compiler_op_src_reg_mem_reg_temp_reg_to_c_lmx_base_sljit_SLJIT_API_F_34164a237012:
@@ -1713,7 +1713,7 @@ code:
                     # operation. See the description of sljit_emit_atomic_load.
                     # Usage and sources: help/base_sljit.md#method-capi_22365a0f0e1ca400
                     sljit_emit_atomic_store:
-                        return: c.sljit_emit_atomic_store(compiler; op; src_reg; mem_reg; temp_reg)
+                        return: c.sljit_emit_atomic_store(compiler op src_reg mem_reg temp_reg)
                 ---
                 compiler_type_vreg_src_src_lane_index_to_c_lmx_base_sljit_SLJIT_API_d40bcaec3ee6:
                     c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
@@ -1731,7 +1731,7 @@ code:
                     # Replicates a scalar value from a lane to all lanes of a vector register.
                     # Usage and sources: help/base_sljit.md#method-capi_35d416cd69e0bd0f
                     sljit_emit_simd_lane_replicate:
-                        return: c.sljit_emit_simd_lane_replicate(compiler; type; vreg; src; src_lane_index)
+                        return: c.sljit_emit_simd_lane_replicate(compiler type vreg src src_lane_index)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_f97bf0ca199e:
                 compiler_op_dst_reg_src1_reg_src2_reg_src3_src3w_to_c_lmx_base_sljit_1f778d148faa:
@@ -1755,7 +1755,7 @@ code:
                     # a small performance improvement.
                     # Usage and sources: help/base_sljit.md#method-capi_32703b839d146144
                     sljit_emit_shift_into:
-                        return: c.sljit_emit_shift_into(compiler; op; dst_reg; src1_reg; src2_reg; src3; src3w)
+                        return: c.sljit_emit_shift_into(compiler op dst_reg src1_reg src2_reg src3 src3w)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_ref_:
                 compiler_options_exec_allocator_data_to_c_lmx_base_sljit_SLJIT_API_F_89ad80927393:
@@ -1771,7 +1771,7 @@ code:
                     # instructions can be emitted after this call.
                     # Usage and sources: help/base_sljit.md#method-capi_19caaac27d8c7c51
                     sljit_generate_code:
-                        return: c.sljit_generate_code(compiler; options; exec_allocator_data)
+                        return: c.sljit_generate_code(compiler options exec_allocator_data)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_c_sljit_s32_ref_c_sljit_uw:
                 compiler_options_size_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw_3bcde6cbf7:
@@ -1788,7 +1788,7 @@ code:
                     # the returned value is NULL. Unlike sljit_generate_code(), serialization does not modify the internal state of...
                     # Usage and sources: help/base_sljit.md#method-capi_e2201e439a5d8198
                     sljit_serialize_compiler:
-                        return: c.sljit_serialize_compiler(compiler; options; size)
+                        return: c.sljit_serialize_compiler(compiler options size)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_ref_:
                 compiler_user_data_to_void:
@@ -1800,7 +1800,7 @@ code:
                     # Sets/get the user data for a compiler.
                     # Usage and sources: help/base_sljit.md#method-capi_48c07dc146d75ffa
                     sljit_compiler_set_user_data:
-                        c.sljit_compiler_set_user_data(compiler; user_data)
+                        c.sljit_compiler_set_user_data(compiler user_data)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_ref__c_sljit_u32:
                 compiler_instruction_size_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBU_488d4f6f4cb7:
@@ -1816,7 +1816,7 @@ code:
                     # inline assembly. The size parameter must match to the instruction size of the target architecture:
                     # Usage and sources: help/base_sljit.md#method-capi_bada82f2c1c0695b
                     sljit_emit_op_custom:
-                        return: c.sljit_emit_op_custom(compiler; instruction; size)
+                        return: c.sljit_emit_op_custom(compiler instruction size)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_ref_c_FILE:
                 compiler_verbose_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b:
@@ -1829,7 +1829,7 @@ code:
                     # Passing NULL disables verbose.
                     # Usage and sources: help/base_sljit.md#method-capi_06b5b0ec035a99da
                     sljit_compiler_verbose:
-                        return: c.sljit_compiler_verbose(compiler; verbose)
+                        return: c.sljit_compiler_verbose(compiler verbose)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_jump_5c10bdbbcc_c_lmx_base_sljit_bb123565fcb0:
                 jump_label_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b:
@@ -1842,7 +1842,7 @@ code:
                     # Set the destination of the jump to this label.
                     # Usage and sources: help/base_sljit.md#method-capi_4c91f95f854e2630
                     sljit_set_label:
-                        return: c.sljit_set_label(jump; label)
+                        return: c.sljit_set_label(jump label)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_jump_5c10bdbbcc_c_sljit_uw:
                 jump_target_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b:
@@ -1855,7 +1855,7 @@ code:
                     # Set the destination address of the jump to this label.
                     # Usage and sources: help/base_sljit.md#method-capi_d811d6781fc64e0e
                     sljit_set_target:
-                        return: c.sljit_set_target(jump; target)
+                        return: c.sljit_set_target(jump target)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_stack_3d5ac2aa22_ref_:
                 stack_allocator_data_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_vo_78cd98cda2cb:
@@ -1867,7 +1867,7 @@ code:
                     #   allocator_data (void *)
                     # Usage and sources: help/base_sljit.md#method-capi_4f0fb179182bcbb8
                     sljit_free_stack:
-                        return: c.sljit_free_stack(stack; allocator_data)
+                        return: c.sljit_free_stack(stack allocator_data)
             ---
             mixed_c_lmx_base_sljit_struct_sljit_stack_3d5ac2aa22_ref_c_sljit_u8_c_sljit_uw:
                 stack_new_start_extra_allocation_to_c_lmx_base_sljit_SLJIT_API_FUNC_2ee32e4dadfa:
@@ -1885,7 +1885,7 @@ code:
                     # the...
                     # Usage and sources: help/base_sljit.md#method-capi_118ab28167165076
                     sljit_stack_resize:
-                        return: c.sljit_stack_resize(stack; new_start; extra_allocation)
+                        return: c.sljit_stack_resize(stack new_start extra_allocation)
             ---
             mixed_c_sljit_uw_c_sljit_s32_c_sljit_sw_c_sljit_sw:
                 addr_op_new_constant_executable_offset_to_c_lmx_base_sljit_SLJIT_API_3f595d8b3ed2:
@@ -1902,7 +1902,7 @@ code:
                     # The op opcode must be set to the same value that was passed to sljit_emit_const.
                     # Usage and sources: help/base_sljit.md#method-capi_2cd05aab0b797262
                     sljit_set_const:
-                        return: c.sljit_set_const(addr; op; new_constant; executable_offset)
+                        return: c.sljit_set_const(addr op new_constant executable_offset)
             ---
             mixed_c_sljit_uw_c_sljit_uw_c_sljit_sw:
                 addr_new_target_executable_offset_to_c_lmx_base_sljit_SLJIT_API_FUNC_7a8b3cecda67:
@@ -1918,7 +1918,7 @@ code:
                     # sljit_get_executable_offset function.
                     # Usage and sources: help/base_sljit.md#method-capi_47e5e6375a190554
                     sljit_set_jump_addr:
-                        return: c.sljit_set_jump_addr(addr; new_target; executable_offset)
+                        return: c.sljit_set_jump_addr(addr new_target executable_offset)
                 ---
                 addr_size_executable_offset_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_87da91fefc:
                     c.sljit_uw: addr
@@ -1933,7 +1933,7 @@ code:
                     # sljit_read_only_buffer_start_writing() is called again.
                     # Usage and sources: help/base_sljit.md#method-capi_ce2eda03dea317c4
                     sljit_read_only_buffer_start_writing:
-                        return: c.sljit_read_only_buffer_start_writing(addr; size; executable_offset)
+                        return: c.sljit_read_only_buffer_start_writing(addr size executable_offset)
                 ---
                 addr_size_executable_offset_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b:
                     c.sljit_uw: addr
@@ -1946,7 +1946,7 @@ code:
                     #   executable_offset (sljit_sw)
                     # Usage and sources: help/base_sljit.md#method-capi_a79ca1cd787517cf
                     sljit_read_only_buffer_end_writing:
-                        return: c.sljit_read_only_buffer_end_writing(addr; size; executable_offset)
+                        return: c.sljit_read_only_buffer_end_writing(addr size executable_offset)
             ---
             mixed_c_sljit_uw_c_sljit_uw_ref_:
                 start_size_max_size_allocator_data_to_c_lmx_base_sljit_SLJIT_API_FUN_a6fd027d02b0:
@@ -1962,7 +1962,7 @@ code:
                     # allocator_data.
                     # Usage and sources: help/base_sljit.md#method-capi_c0d0ccc561e36951
                     sljit_allocate_stack:
-                        return: c.sljit_allocate_stack(start_size; max_size; allocator_data)
+                        return: c.sljit_allocate_stack(start_size max_size allocator_data)
             ---
             mixed_ref_c_sljit_uw_c_sljit_uw_c_sljit_s32_ref_:
                 buffer_size_options_allocator_data_to_c_lmx_base_sljit_SLJIT_API_FUN_4919ac594c77:
@@ -1980,7 +1980,7 @@ code:
                     # successful, the new compiler instance is returned. Otherwise the returned value is NULL.
                     # Usage and sources: help/base_sljit.md#method-capi_872a5a2a475c00bb
                     sljit_deserialize_compiler:
-                        return: c.sljit_deserialize_compiler(buffer; size; options; allocator_data)
+                        return: c.sljit_deserialize_compiler(buffer size options allocator_data)
             ---
             mixed_ref_ref__c_lmx_base_sljit_struct_sljit_function_context_b731d4_fb163a87c2f7:
                 func_ptr_context_addr_func_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_void_9f9db42c4b:
@@ -1998,7 +1998,7 @@ code:
                     # address of context If addr is NULL, the function address also comes from the func pointer.
                     # Usage and sources: help/base_sljit.md#method-capi_97843b57a7cf1127
                     sljit_set_function_context:
-                        return: c.sljit_set_function_context(func_ptr; context; addr; func)
+                        return: c.sljit_set_function_context(func_ptr context addr func)
             ---
             none:
                 empty_to_c_lmx_base_sljit_SLJIT_API_FUNC_ATTRIBUTE_readonly_char_4ea1e12b83:
@@ -2045,7 +2045,7 @@ code:
                     # Free executable code.
                     # Usage and sources: help/base_sljit.md#method-capi_9501204662de9933
                     sljit_free_code:
-                        return: c.sljit_free_code(code; exec_allocator_data)
+                        return: c.sljit_free_code(code exec_allocator_data)
             ---
             sljit_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_compiler_to_0eee3fc22282 :: code\jit\sljit\c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8\compiler_to_c_lmx_base_sljit_struct_sljit_const_7c140ef15a
             sljit_c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8_compiler_to_49c342c7d7dc :: code\jit\sljit\c_lmx_base_sljit_struct_sljit_compiler_781c7a28b8\compiler_to_c_lmx_base_sljit_struct_sljit_jump_4ee7ef99f1
@@ -2336,7 +2336,7 @@ code:
                     # Result: a generated random integer in range
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_e01639aad3e018a8
                     SDLTest_RandomIntegerInRange:
-                        return: c.SDLTest_RandomIntegerInRange(min; max)
+                        return: c.SDLTest_RandomIntegerInRange(min max)
             ---
             c_Uint64:
                 execKey_to_void:
@@ -2374,7 +2374,7 @@ code:
                     # Result: the new window, or NULL on failure.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_8e3e961b3cd4aa7d
                     SDLTest_TextWindowCreate:
-                        return: c.SDLTest_TextWindowCreate(x; y; w; h)
+                        return: c.SDLTest_TextWindowCreate(x y w h)
             ---
             int:
                 maxLength_to_ref_char:
@@ -2417,7 +2417,7 @@ code:
                     # Result: a random boundary value for the given range and domain or SINT16_MIN with error set
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_c3f94c7abdc0e565
                     SDLTest_RandomSint16BoundaryValue:
-                        return: c.SDLTest_RandomSint16BoundaryValue(boundary1; boundary2; validDomain)
+                        return: c.SDLTest_RandomSint16BoundaryValue(boundary1 boundary2 validDomain)
             ---
             mixed_c_Sint32_c_Sint32_c_bool:
                 boundary1_boundary2_validDomain:
@@ -2435,7 +2435,7 @@ code:
                     # Result: a random boundary value for the given range and domain or SINT32_MIN with error set
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_22c6750471a01a2a
                     SDLTest_RandomSint32BoundaryValue:
-                        return: c.SDLTest_RandomSint32BoundaryValue(boundary1; boundary2; validDomain)
+                        return: c.SDLTest_RandomSint32BoundaryValue(boundary1 boundary2 validDomain)
             ---
             mixed_c_Sint64_c_Sint64_c_bool:
                 boundary1_boundary2_validDomain:
@@ -2453,7 +2453,7 @@ code:
                     # Result: a random boundary value for the given range and domain or SINT64_MIN with error set
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_7b63dffe26f94270
                     SDLTest_RandomSint64BoundaryValue:
-                        return: c.SDLTest_RandomSint64BoundaryValue(boundary1; boundary2; validDomain)
+                        return: c.SDLTest_RandomSint64BoundaryValue(boundary1 boundary2 validDomain)
             ---
             mixed_c_Sint8_c_Sint8_c_bool:
                 boundary1_boundary2_validDomain:
@@ -2471,7 +2471,7 @@ code:
                     # Result: a random boundary value for the given range and domain or SINT8_MIN with error set
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_ff07f46909ec47c8
                     SDLTest_RandomSint8BoundaryValue:
-                        return: c.SDLTest_RandomSint8BoundaryValue(boundary1; boundary2; validDomain)
+                        return: c.SDLTest_RandomSint8BoundaryValue(boundary1 boundary2 validDomain)
             ---
             mixed_c_Uint16_c_Uint16_c_bool:
                 boundary1_boundary2_validDomain:
@@ -2489,7 +2489,7 @@ code:
                     # Result: a random boundary value for the given range and domain or 0 with error set
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_b10f5e269c7614f9
                     SDLTest_RandomUint16BoundaryValue:
-                        return: c.SDLTest_RandomUint16BoundaryValue(boundary1; boundary2; validDomain)
+                        return: c.SDLTest_RandomUint16BoundaryValue(boundary1 boundary2 validDomain)
             ---
             mixed_c_Uint32_c_Uint32_c_bool:
                 boundary1_boundary2_validDomain:
@@ -2507,7 +2507,7 @@ code:
                     # Result: a random boundary value for the given range and domain or 0 with error set
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_f55a76a879b4d4f4
                     SDLTest_RandomUint32BoundaryValue:
-                        return: c.SDLTest_RandomUint32BoundaryValue(boundary1; boundary2; validDomain)
+                        return: c.SDLTest_RandomUint32BoundaryValue(boundary1 boundary2 validDomain)
             ---
             mixed_c_Uint64_c_Uint64_c_bool:
                 boundary1_boundary2_validDomain:
@@ -2525,7 +2525,7 @@ code:
                     # Result: a random boundary value for the given range and domain or 0 with error set
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_f00ff95009c82561
                     SDLTest_RandomUint64BoundaryValue:
-                        return: c.SDLTest_RandomUint64BoundaryValue(boundary1; boundary2; validDomain)
+                        return: c.SDLTest_RandomUint64BoundaryValue(boundary1 boundary2 validDomain)
             ---
             mixed_c_Uint8_c_Uint8_c_bool:
                 boundary1_boundary2_validDomain:
@@ -2543,7 +2543,7 @@ code:
                     # Result: a random boundary value for the given range and domain or 0 with error set
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_24ddb31b7e992bc5
                     SDLTest_RandomUint8BoundaryValue:
-                        return: c.SDLTest_RandomUint8BoundaryValue(boundary1; boundary2; validDomain)
+                        return: c.SDLTest_RandomUint8BoundaryValue(boundary1 boundary2 validDomain)
             ---
             mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_c_lmx_platf_fef95694eb82:
                 prefix_buffer_size_to_void:
@@ -2558,7 +2558,7 @@ code:
                     # alternatives.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_972012bd5d51e978
                     SDLTest_LogEscapedString:
-                        c.SDLTest_LogEscapedString(prefix; buffer; size)
+                        c.SDLTest_LogEscapedString(prefix buffer size)
             ---
             mixed_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t_c_lm_5d7e316f40c5:
                 actual_size_actual_reference_size_reference_to_int:
@@ -2576,7 +2576,7 @@ code:
                     # Result: 0 if the left and right memory block are equal, non-zero if they are non-equal.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_9df95b6f10054b30
                     SDLTest_CompareMemory:
-                        return: c.SDLTest_CompareMemory(actual; size_actual; reference; size_reference)
+                        return: c.SDLTest_CompareMemory(actual size_actual reference size_reference)
             ---
             mixed_ref_c_SDLTest_CommonState_c_lmx_platform_extra_sdl3_SDLTest_Te_79322b2aa90d:
                 state_testSuites_to_ref_c_SDLTest_TestSuiteRunner:
@@ -2591,7 +2591,7 @@ code:
                     # Result: the test run result: 0 when all tests passed, 1 if any tests failed.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_78dc7a18ef3c421a
                     SDLTest_CreateTestSuiteRunner:
-                        return: c.SDLTest_CreateTestSuiteRunner(state; testSuites)
+                        return: c.SDLTest_CreateTestSuiteRunner(state testSuites)
             ---
             mixed_ref_c_SDLTest_CommonState_c_lmx_platform_extra_sdl3_readonly_SDL_Event_ffb89260c0:
                 state_event_to_c_SDL_AppResult:
@@ -2605,7 +2605,7 @@ code:
                     # Result: Value suitable for returning from SDL_AppEvent().
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_4aacf60c815bd8c6
                     SDLTest_CommonEventMainCallbacks:
-                        return: c.SDLTest_CommonEventMainCallbacks(state; event)
+                        return: c.SDLTest_CommonEventMainCallbacks(state event)
             ---
             mixed_ref_c_SDLTest_CommonState_c_lmx_platform_extra_sdl3_readonly_c_1fc329f98c1d:
                 state_argv0_options_to_void:
@@ -2620,7 +2620,7 @@ code:
                     # Logs command line usage info.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_d44d51384f1df75d
                     SDLTest_CommonLogUsage:
-                        c.SDLTest_CommonLogUsage(state; argv0; options)
+                        c.SDLTest_CommonLogUsage(state argv0 options)
             ---
             mixed_ref_c_SDLTest_CommonState_int:
                 state_index_to_int:
@@ -2634,7 +2634,7 @@ code:
                     # Result: the number of arguments processed (i.e. 1 for --fullscreen, 2 for --video [videodriver], or -1 on error.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_0eb5d86c8958a162
                     SDLTest_CommonArg:
-                        return: c.SDLTest_CommonArg(state; index)
+                        return: c.SDLTest_CommonArg(state index)
             ---
             mixed_ref_c_SDLTest_CommonState_int_ref_ref_char:
                 state_argc_argv_to_c_bool:
@@ -2650,7 +2650,7 @@ code:
                     # Result: false if app should quit, true otherwise.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_4d7806a67602cdc3
                     SDLTest_CommonDefaultArgs:
-                        return: c.SDLTest_CommonDefaultArgs(state; argc; argv)
+                        return: c.SDLTest_CommonDefaultArgs(state argc argv)
             ---
             mixed_ref_c_SDLTest_CommonState_ref_c_SDL_Event_ref_int:
                 state_event_done_to_void:
@@ -2664,7 +2664,7 @@ code:
                     # Common event handler for test windows if you use a standard SDL_main.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_d9efc560d4197637
                     SDLTest_CommonEvent:
-                        c.SDLTest_CommonEvent(state; event; done)
+                        c.SDLTest_CommonEvent(state event done)
             ---
             mixed_ref_c_SDLTest_Crc32Context_ref_c_CrcUint32:
                 crcContext_crc32_to_c_bool:
@@ -2677,14 +2677,14 @@ code:
                     # Finish crc calculation
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_f5bede672c19dfef
                     SDLTest_Crc32CalcEnd:
-                        return: c.SDLTest_Crc32CalcEnd(crcContext; crc32)
+                        return: c.SDLTest_Crc32CalcEnd(crcContext crc32)
                     # Arguments:
                     #   crcContext (SDLTest_Crc32Context *)
                     #   crc32 (CrcUint32 *)
                     # Same routine broken down into three steps
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_6ad3821105a8651e
                     SDLTest_Crc32CalcStart:
-                        return: c.SDLTest_Crc32CalcStart(crcContext; crc32)
+                        return: c.SDLTest_Crc32CalcStart(crcContext crc32)
             ---
             mixed_ref_c_SDLTest_Crc32Context_ref_c_CrcUint8_c_CrcUint32_ref_c_CrcUint32:
                 crcContext_inBuf_inLen_crc32_to_c_bool:
@@ -2702,7 +2702,7 @@ code:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_f67edca75a42f74a
                     SDLTest_Crc32Calc:
-                        return: c.SDLTest_Crc32Calc(crcContext; inBuf; inLen; crc32)
+                        return: c.SDLTest_Crc32Calc(crcContext inBuf inLen crc32)
                     # Arguments:
                     #   crcContext (SDLTest_Crc32Context *)
                     #   inBuf (CrcUint8 *)
@@ -2711,7 +2711,7 @@ code:
                     # Include memory block in crc
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_dba0018fdad40a93
                     SDLTest_Crc32CalcBuffer:
-                        return: c.SDLTest_Crc32CalcBuffer(crcContext; inBuf; inLen; crc32)
+                        return: c.SDLTest_Crc32CalcBuffer(crcContext inBuf inLen crc32)
             ---
             mixed_ref_c_SDLTest_Md5Context_c_lmx_platform_extra_sdl3_unsigned_ch_d0f7904ac6c5:
                 mdContext_inBuf_inLen_to_void:
@@ -2727,7 +2727,7 @@ code:
                     # update digest from variable length data
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_4414471d7655621c
                     SDLTest_Md5Update:
-                        c.SDLTest_Md5Update(mdContext; inBuf; inLen)
+                        c.SDLTest_Md5Update(mdContext inBuf inLen)
             ---
             mixed_ref_c_SDLTest_TextWindow_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_size_t:
                 textwin_text_len_to_void:
@@ -2741,7 +2741,7 @@ code:
                     # Add text to a multi-line text output window
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_27141d3aae5d8b44
                     SDLTest_TextWindowAddTextWithLength:
-                        c.SDLTest_TextWindowAddTextWithLength(textwin; text; len)
+                        c.SDLTest_TextWindowAddTextWithLength(textwin text len)
             ---
             mixed_ref_c_SDLTest_TextWindow_ref_c_SDL_Renderer:
                 textwin_renderer_to_void:
@@ -2753,7 +2753,7 @@ code:
                     # Display a multi-line text output window
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_e1bc7e26e18f91b3
                     SDLTest_TextWindowDisplay:
-                        c.SDLTest_TextWindowDisplay(textwin; renderer)
+                        c.SDLTest_TextWindowDisplay(textwin renderer)
             ---
             mixed_ref_c_SDL_Renderer_float_float_c_Uint32:
                 renderer_x_y_c_to_c_bool:
@@ -2771,7 +2771,7 @@ code:
                     # Result: true on success, false on failure.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_55df08411ca6dffc
                     SDLTest_DrawCharacter:
-                        return: c.SDLTest_DrawCharacter(renderer; x; y; c)
+                        return: c.SDLTest_DrawCharacter(renderer x y c)
             ---
             mixed_ref_c_SDL_Renderer_float_float_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116:
                 renderer_x_y_s_to_c_bool:
@@ -2789,7 +2789,7 @@ code:
                     # Result: true on success, false on failure.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_052cd529e09f7567
                     SDLTest_DrawString:
-                        return: c.SDLTest_DrawString(renderer; x; y; s)
+                        return: c.SDLTest_DrawString(renderer x y s)
             ---
             mixed_ref_c_SDL_Renderer_ref_c_SDL_Window_ref_float:
                 renderer_window_usedHeight_to_void:
@@ -2803,7 +2803,7 @@ code:
                     # Draws various window information (position, size, etc.) to the renderer.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_dff39573fe2b6e2e
                     SDLTest_CommonDrawWindowInfo:
-                        c.SDLTest_CommonDrawWindowInfo(renderer; window; usedHeight)
+                        c.SDLTest_CommonDrawWindowInfo(renderer window usedHeight)
             ---
             mixed_ref_c_SDL_Surface_ref_c_SDL_Surface_int:
                 surface_referenceSurface_allowable_error_to_int:
@@ -2821,14 +2821,14 @@ code:
                     # -1 if any of the surfaces were NULL, -2 if the surface sizes differ.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_29618459b4e77723
                     SDLTest_CompareSurfaces:
-                        return: c.SDLTest_CompareSurfaces(surface; referenceSurface; allowable_error)
+                        return: c.SDLTest_CompareSurfaces(surface referenceSurface allowable_error)
                     # Arguments:
                     #   surface (SDL_Surface *)
                     #   referenceSurface (SDL_Surface *)
                     #   allowable_error (int)
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_5334caecdb104eb2
                     SDLTest_CompareSurfacesIgnoreTransparentPixels:
-                        return: c.SDLTest_CompareSurfacesIgnoreTransparentPixels(surface; referenceSurface; allowable_error)
+                        return: c.SDLTest_CompareSurfacesIgnoreTransparentPixels(surface referenceSurface allowable_error)
             ---
             mixed_ref_char_int:
                 buffer_length:
@@ -2844,7 +2844,7 @@ code:
                     # Result: A null-terminated seed string and equal to the in put buffer on success, NULL on failure
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_1d531324085bc83c
                     SDLTest_GenerateRunSeed:
-                        return: c.SDLTest_GenerateRunSeed(buffer; length)
+                        return: c.SDLTest_GenerateRunSeed(buffer length)
             ---
             mixed_ref_ref_char_c_SDL_InitFlags:
                 argv_flags_to_ref_c_SDLTest_CommonState:
@@ -2858,7 +2858,7 @@ code:
                     # Result: a newly allocated common state object.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_6a2388622c76a21d
                     SDLTest_CommonCreateState:
-                        return: c.SDLTest_CommonCreateState(argv; flags)
+                        return: c.SDLTest_CommonCreateState(argv flags)
             ---
             none:
                 empty_to_c_Sint16:

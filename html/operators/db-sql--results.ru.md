@@ -32,10 +32,10 @@
 
   **Результат:** значение из строки или NULL, если столбец выходит за пределы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbd_get_entry`](../../docs/core_catalog/bindings/db.lm2#L17997):**
 
   ```lm2
-  db\sql\apr_util\dbd_get_entry(driver := input_driver; row := input_row; col := input_col)
+  db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,10 +50,10 @@
 
   **Результат:** 0 — успех, -1 — число строк выходит за пределы допустимого диапазона или данные завершены.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbd_get_row`](../../docs/core_catalog/bindings/db.lm2#L17839):**
 
   ```lm2
-  db\sql\apr_util\dbd_get_row(driver := input_driver; pool := input_pool; res := input_res; row := input_row; rownum := input_rownum)
+  db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@
 
   * CAPI3REF: значения результатов запроса * KEYWORDS: {function доступа к столбцам} * METHOD: sqlite3_stmt * * Сводка: * <table border=0 cellpadding=0 cellspacing=0> * <tr><td> sqlite3_column_blob <td>→<td>BLOB result * <tr><td> sqlite3_column_double <td>→<td>REAL result * <tr><td> sqlite3_column_int <td>→<td>32-bit INTEGER результат * <tr><td> sqlite3_column_int64 <td>→<td>64-bit INTEGER результат * <tr><td> sqlite3_column_text <td>→<td>UTF-8 TEXT результат * <tr><td> sqlite3_column_text16 <td>→<td>UTF-16 TEXT result * <tr><td> sqlite3_column_value <td>→<td>Результат в виде * [sqlite3_value|незащищенного sqlite3_value] object. * <tr><td> <td> <td> * <tr><td> sqlite3_column_bytes <td>→<td>Размер BLOB * или UTF-8 TEXT результат в byte * <tr><td> sqlite3_column_bytes16 * <td>→ <td>Размер UTF-16 * TEXT в byte * <tr><td> sqlite3_column_type <td>→<td>Default * datatype результата * </table> * * Подробности: * * ^Эти процедуры возвращают информацию об одном столбце * текущей строки результата запроса. ^В каждом случае первый argument — это pointer * на [подготовленный оператор], который оценивается ([sqlite3_stmt*] *, который был возвращен из [sqlite3_prepare_v2()] или одного из его вариантов) *, а второй argument — это index столбца, для которого * должна быть возвращена информация. ^Крайний левый столбец набора результатов имеет index 0. * ^Количество столбцов в результате можно определить с помощью * [sqlite3_column_count()]. * * Если оператор SQL в данный момент не указывает на допустимую строку или если * index столбца выходит за пределы допустимого диапазона, результат не определен. * Эти подпрограммы могут быть вызваны только тогда, когда последний вызов * [sqlite3_step()] вернул [SQLITE_ROW] и ни * [sqlite3_reset()], ни [sqlite3_finalize()] впоследствии не вызывались. * Если какая-либо из этих подпрограмм вызывается после [sqlite3_reset()] или * [sqlite3_finalize()] или после того, как [sqlite3_step()] вернула * что-то отличное от [SQLITE_ROW], результаты не определены. * Если [sqlite3_step()] или [sqlite3_reset()] или [sqlite3_finalize()] * вызываются из другого thread, пока любая из этих подпрограмм * находится в состоянии ожидания, то результаты не определены. * * Первые шесть интерфейсов (_blob, _double, _int, _int64, _text и _text16) * каждый возвращают значение столбца результата в определенном format данных. Если * столбец результата изначально не соответствует запрошенному format (например, * если запрос возвращает integer, но для извлечения значения используется * интерфейс sqlite3_column_text()), то выполняется автоматическое преобразование type. * * ^Процедура sqlite3_column_type() возвращает * [SQLITE_INTEGER | код datatype] для исходного datatype * столбца результата. ^return value — одно из [SQLITE_INTEGER], * [SQLITE_FLOAT], [SQLITE_TEXT], [SQLITE_BLOB], или [SQLITE_NULL]. * return value sqlite3_column_type() может использоваться для решения, * какой из первых шести интерфейсов следует использовать для извлечения значения столбца. * Значение, возвращаемое function sqlite3_column_type(), имеет смысл только в том случае, если * для рассматриваемого значения не произошло никаких автоматических преобразований type. * После преобразования type результат вызова sqlite3_column_type() * не определен, хотя и безвреден. Будущие * версии SQLite могут изменить поведение sqlite3_column_type() * после преобразования type. * * Если результатом является строка BLOB или TEXT, то интерфейсы sqlite3_column_bytes() * или sqlite3_column_bytes16() могут использоваться для определения размера * этого BLOB или строки. * * ^Если результатом является строка BLOB или UTF-8 , то процедура sqlite3_column_bytes() * возвращает количество byte в этом BLOB или строке. * ^Если результатом является строка UTF-16 , то sqlite3_column_bytes() преобразует * строку в UTF-8  и затем возвращает количество byte. * ^Если результатом является числовое значение, то sqlite3_column_bytes() использует * [sqlite3_snprintf()] для преобразования этого значения в строку UTF-8  и возвращает * количество byte в этой строке. * ^Если результатом является NULL, то sqlite3_column_bytes() возвращает ноль. * * ^Если результатом является строка BLOB или UTF-16 , то процедура sqlite3_column_bytes16() * возвращает количество byte в этом BLOB или строке. * ^Если результатом является строка UTF-8 , то sqlite3_column_bytes16() преобразует * строку в UTF-16  и затем возвращает количество byte. * ^Если результатом является числовое значение, то sqlite3_column_bytes16() использует * [sqlite3_snprintf()] для преобразования этого значения в строку UTF-16  и возвращает * количество byte в этой строке. * ^Если результатом является NULL, то sqlite3_column_bytes16() возвращает ноль. * * ^Значения, возвращаемые function [sqlite3_column_bytes()] и * [sqlite3_column_bytes16()], не включают нулевые терминаторы в конце * строки. ^Для ясности: значения, возвращаемые * [sqlite3_column_bytes()] и [sqlite3_column_bytes16()] — это количество * byte в строке, а не количество символов. * * ^Строки, возвращаемые function sqlite3_column_text() и sqlite3_column_text16(), * даже пустые строки, всегда заканчиваются нулем. ^ Возвращаемое * значение из sqlite3_column_blob() для BLOB нулевой длины представляет собой pointer NULL. * * ^Строки, возвращаемые sqlite3_column_text16(), всегда имеют byte order *, который является родным для платформы, независимо от установленной * кодировки текста для базы данных. * * Внимание: ^object, возвращаемый function [sqlite3_column_value()], является * [незащищенным sqlite3_value]. В многопоточной среде * незащищенный object sqlite3_value можно безопасно использовать только с * [sqlite3_bind_value()] и [sqlite3_result_value()]. * Если object [незащищенный sqlite3_value], возвращаемый * [sqlite3_column_value()], используется каким-либо другим способом, включая вызовы * таких подпрограмм, как [sqlite3_value_int()], [sqlite3_value_text()], * or [sqlite3_value_bytes()], поведение не является потокобезопасным. * Следовательно, интерфейс sqlite3_column_value() * обычно полезен только в реализации * [определяемых приложением function SQL] или [виртуальных таблиц], а не в * коде приложения верхнего уровня. * * Эти процедуры могут пытаться преобразовать datatype результата. * ^Например, если внутреннее представление — FLOAT и запрашивается текстовый результат *, то [sqlite3_snprintf()] используется внутри для автоматического * преобразования. ^(В следующей таблице подробно описаны * применяемые преобразования: * * * <table border="1"> * <tr><th> Internal Type <th> Запрошенный type <th> Conversion * * <tr><td> NULL <td> INTEGER <td> Result — 0 * <tr><td> NULL <td> FLOAT <td> Result — 0.0 * <tr><td> NULL <td> TEXT <td> Result — pointer NULL * <tr><td> NULL <td> BLOB <td> Result — это pointer NULL * <tr><td> INTEGER <td> FLOAT <td> Преобразование integer в float * <tr><td> INTEGER <td> TEXT <td> ASCII Визуализация integer * <tr><td> INTEGER <td> BLOB <td> То же, что и INTEGER->TEXT * <tr><td> FLOAT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> FLOAT <td> TEXT <td> ASCII Визуализация float * <tr><td> FLOAT <td> BLOB <td> [CAST] to BLOB * <tr><td> TEXT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> TEXT <td> FLOAT <td> [CAST] to REAL * <tr><td> TEXT <td> BLOB <td> Без изменений * <tr><td> BLOB <td> INTEGER <td> [CAST] to INTEGER * <tr><td> BLOB <td> FLOAT <td> [CAST] to REAL * <tr><td> BLOB <td> TEXT <td> [CAST] to TEXT, убедитесь, что нулевой терминатор * </table> * )^ * * Обратите внимание, что при преобразовании type pointer, возвращенные предыдущими * вызовами sqlite3_column_blob(), sqlite3_column_text(),  и/или * sqlite3_column_text16(), могут быть признаны недействительными. * Преобразования type и недействительность pointer могут произойти * в следующих случаях: * * <ul> * <li> . Исходным содержимым является BLOB и вызывается sqlite3_column_text() или * sqlite3_column_text16(). Возможно, * к строке потребуется добавить нулевой терминатор. </li> * <li> Первоначальное содержимое — UTF-8 text и вызывается sqlite3_column_bytes16() или * sqlite3_column_text16(). Содержимое должно быть преобразовано * в UTF-16.</li> * <li> . Исходное содержимое — UTF-16 text и вызывается sqlite3_column_bytes() или * sqlite3_column_text(). Содержимое должно быть преобразовано * в UTF-8.</li> * </ul> * * ^Преобразования между UTF-16be и UTF-16le всегда выполняются на месте и * не делают недействительным предыдущий pointer, хотя, конечно, содержимое buffer, * на который ссылаются предыдущие pointer, будет изменено. Другие виды преобразования * выполняются на месте, когда это возможно, но иногда они * невозможны, и в таких случаях предыдущие pointer становятся недействительными. * * Самая безопасная политика — вызывать эти подпрограммы * одним из следующих способов: * * <ul> * <li>sqlite3_column_text() , за которым следует sqlite3_column_bytes()</li> * <li>sqlite3_column_blob() , за которым следует sqlite3_column_bytes()</li> * <li>sqlite3_column_text16() , за которым следует sqlite3_column_bytes16()</li> * </ul> * * . Другими словами, вам следует сначала вызвать sqlite3_column_text(), * sqlite3_column_blob(),  или sqlite3_column_text16(), чтобы принудительно получить результат. * в нужный format, затем вызовите sqlite3_column_bytes() или * sqlite3_column_bytes16(), чтобы узнать размер результата. Не смешивайте вызовы * sqlite3_column_text() или sqlite3_column_blob() с вызовами * sqlite3_column_bytes16() и не смешивайте вызовы sqlite3_column_text16() * с вызовами sqlite3_column_bytes(). * * ^Возвращенные pointer действительны до тех пор, пока не произойдет преобразование type, * описанное выше, или пока не будет вызвано [sqlite3_step()] или [sqlite3_reset()] или * [sqlite3_finalize()]. ^Область memory, используемая для хранения строк * и BLOB-object, освобождается автоматически. Не передавайте pointer, возвращенные * из [sqlite3_column_blob()], [sqlite3_column_text()], etc. в * [sqlite3_free()]. * * Пока входные parameter верны, эти процедуры * завершатся ошибкой только в том случае, если во время преобразования format возникает ошибка нехватки memory. * Только следующий подмножество интерфейсов подвержено ошибкам нехватки memory: * * <ul> * <li> sqlite3_column_blob() * <li> sqlite3_column_text() * <li> sqlite3_column_text16() * <li> sqlite3_column_bytes() * <li> sqlite3_column_bytes16() * </ul> * * Если возникает ошибка нехватки memory, то return value этих * процедур такое же, как если бы столбец содержал значение SQL NULL . * Действительные возвраты SQL NULL  можно отличить от ошибок нехватки memory * путем вызова [sqlite3_errcode()] сразу после получения подозрительного * return value и перед вызовом любого * другого интерфейса SQLite в том же [подключении к базе данных].
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_blob`](../../docs/core_catalog/bindings/db.lm2#L23815):**
 
   ```lm2
-  db\sql\sqlite3\column_blob(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_blob(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@
 
 - [`db\sql\column_bytes`](../../docs/core_catalog/bindings/db.lm2#L23854)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_bytes`](../../docs/core_catalog/bindings/db.lm2#L23854):**
 
   ```lm2
-  db\sql\sqlite3\column_bytes(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_bytes(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,10 +94,10 @@
 
 - [`db\sql\column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L23860)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L23860):**
 
   ```lm2
-  db\sql\sqlite3\column_bytes16(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_bytes16(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -110,10 +110,10 @@
 
   * CAPI3REF: количество столбцов в наборе результатов * METHOD: sqlite3_stmt * * ^Возвращает количество столбцов в наборе результатов, возвращенном * [подготовленным оператором]. ^Если эта подпрограмма возвращает 0, это означает, что * [подготовленный оператор] не возвращает никаких данных (например, [UPDATE]). * ^Однако тот факт, что эта процедура возвращает положительное число, * не означает, что будет возвращена одна или несколько строк данных. ^ Оператор SELECT * всегда будет иметь положительный результат sqlite3_column_count(), но в зависимости от * ограничений предложения WHERE и содержимого таблицы он может не возвращать строк. * * См. также: [sqlite3_data_count()]
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_count`](../../docs/core_catalog/bindings/db.lm2#L25148):**
 
   ```lm2
-  db\sql\sqlite3\column_count(pStmt := input_pStmt)
+  db\sql\sqlite3\column_count(input_pStmt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,10 +126,10 @@
 
   * CAPI3REF: источник данных в результате запроса * METHOD: sqlite3_stmt * * ^Эти процедуры предоставляют средства для определения базы данных, таблицы и * столбца таблицы, которые являются источником определенного столбца результата в * [SELECT] операторе. * ^Имя базы данных, таблицы или столбца может быть возвращено в виде * string UTF-8  или UTF-16 . ^Процедуры _database_ возвращают * имя базы данных, процедуры _table_ возвращают имя таблицы и * процедуры origin_ возвращают имя столбца. * ^Возвращённая string действительна до тех пор, пока [подготовленный оператор] не будет уничтожен * с помощью [sqlite3_finalize()] или пока оператор не будет автоматически * повторно подготовлен при первом вызове [sqlite3_step()] для конкретного запуска * или пока та же информация не будет запрошена * снова в другой кодировке. * * ^Возвращаемые имена являются исходными именами без псевдонимов * базы данных, таблицы и столбца. * * ^Первым argument этих интерфейсов является [подготовленный оператор]. * ^Эти function возвращают информацию о N-м столбце результата, * возвращенном оператором, где N — второй argument function. * ^Самый левый столбец для этих процедур — это столбец 0. * * ^Если N-й столбец, возвращаемый оператором, является выражением или * подзапросом и не является значением столбца, то все эти function возвращают * NULL. ^Эти процедуры могут также возвращать NULL, если возникает ошибка распределения memory *. ^В противном случае они возвращают имя подключенной базы данных, таблицы или столбца, из которого был извлечен столбец результатов запроса. * * ^Как и все другие API SQLite, те, чьи имена заканчиваются на "16", возвращают * UTF-16 кодированные string, а другие function возвращают UTF-8. * * ^Эти API доступны только в том случае, если библиотека была скомпилирована с * [SQLITE_ENABLE_COLUMN_METADATA] символом C-препроцессора. * * Если два или более thread вызывают один или несколько * [sqlite3_column_database_name | интерфейсы метаданных столбца] * для одного и того же [подготовленного оператора] и столбца результатов * одновременно, тогда результаты не определены.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_database_name`](../../docs/core_catalog/bindings/db.lm2#L23724):**
 
   ```lm2
-  db\sql\sqlite3\column_database_name(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_database_name(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,10 +140,10 @@
 
 - [`db\sql\column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L23761)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L23761):**
 
   ```lm2
-  db\sql\sqlite3\column_database_name16(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_database_name16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +156,10 @@
 
   * CAPI3REF: Объявленный datatype результата запроса * METHOD: sqlite3_stmt * * ^(Первый parameter — [подготовленный оператор]. * Если этот оператор является оператором [SELECT] и N-й столбец * возвращаемого набора результатов этого [SELECT] является столбцом таблицы (а не * выражением или подзапросом), то объявленный type таблицы * возвращается столбец.)^ ^Если N-й столбец набора результатов является * выражением или подзапросом, то возвращается pointer NULL. * ^Возвращаемая string всегда имеет кодировку UTF-8 encoded. * * ^(Например, дана схема базы данных: * * CREATE TABLE t1(c1 VARIANT); * * и следующий оператор, который необходимо скомпилировать: * * SELECT c1 + 1, c1 FROM t1; * * эта подпрограмма вернет string "VARIANT" для второй столбец результата * (i==1) и pointer NULL для первого столбца результата (i==0).)^ * * ^SQLite использует динамическую типизацию во время выполнения. ^Поэтому тот факт, что столбец * объявлен как содержащий определенный type, не означает, что * данные, хранящиеся в этом столбце, имеют объявленный type. SQLite * строго типизирован, но типизация является динамической, а не статической. ^type * связан с отдельными значениями, а не с контейнерами, * используемыми для хранения этих значений.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_decltype`](../../docs/core_catalog/bindings/db.lm2#L23733):**
 
   ```lm2
-  db\sql\sqlite3\column_decltype(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_decltype(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -170,10 +170,10 @@
 
 - [`db\sql\column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L23767)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L23767):**
 
   ```lm2
-  db\sql\sqlite3\column_decltype16(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_decltype16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,10 +184,10 @@
 
 - [`db\sql\column_double`](../../docs/core_catalog/bindings/db.lm2#L23843)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_double`](../../docs/core_catalog/bindings/db.lm2#L23843):**
 
   ```lm2
-  db\sql\sqlite3\column_double(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_double(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -198,10 +198,10 @@
 
 - [`db\sql\column_int`](../../docs/core_catalog/bindings/db.lm2#L23866)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_int`](../../docs/core_catalog/bindings/db.lm2#L23866):**
 
   ```lm2
-  db\sql\sqlite3\column_int(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_int(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,10 +212,10 @@
 
 - [`db\sql\column_int64`](../../docs/core_catalog/bindings/db.lm2#L23832)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_int64`](../../docs/core_catalog/bindings/db.lm2#L23832):**
 
   ```lm2
-  db\sql\sqlite3\column_int64(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_int64(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,10 +228,10 @@
 
   * CAPI3REF: Имена столбцов в наборе результатов * METHOD: sqlite3_stmt * * ^Эти подпрограммы возвращают имя, присвоенное определенному столбцу * в наборе результатов оператора [SELECT]. ^Интерфейс sqlite3_column_name() * возвращает pointer на string UTF-8 , заканчивающуюся нулем *, а sqlite3_column_name16() возвращает pointer на string, заканчивающуюся нулем * UTF-16 . ^Первый parameter — это [подготовленный оператор] *, реализующий оператор [SELECT]. ^Второй parameter — * номер столбца. ^ Крайний левый столбец — номер 0. * * ^Возвращенный строковый pointer действителен до тех пор, пока [подготовленный оператор] * не будет уничтожен с помощью [sqlite3_finalize()] или пока оператор не будет автоматически * повторно подготовлен при первом вызове [sqlite3_step()] для конкретного запуска * или до следующего вызова * sqlite3_column_name() или sqlite3_column_name16() в том же столбце. * * ^Если sqlite3_malloc() завершается с ошибкой во время обработки любой процедуры * (например, во время преобразования из UTF-8  в UTF-16) , то возвращается pointer * NULL. * * ^Имя результирующего столбца является значением предложения "AS" для * этого столбца, если существует Предложение AS Если предложение AS * отсутствует, имя столбца не указано и может меняться от * одной версии SQLite к другой.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_name`](../../docs/core_catalog/bindings/db.lm2#L23689):**
 
   ```lm2
-  db\sql\sqlite3\column_name(arg1 := input_arg1; N := input_N)
+  db\sql\sqlite3\column_name(input_arg1 input_N)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,10 +242,10 @@
 
 - [`db\sql\column_name16`](../../docs/core_catalog/bindings/db.lm2#L23700)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_name16`](../../docs/core_catalog/bindings/db.lm2#L23700):**
 
   ```lm2
-  db\sql\sqlite3\column_name16(arg1 := input_arg1; N := input_N)
+  db\sql\sqlite3\column_name16(input_arg1 input_N)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,10 +258,10 @@
 
   * Возвращает имя столбца таблицы, из которого получается столбец результата. * NULL возвращается, если столбец результата является выражением, константой или * чем-то еще, что не является однозначной ссылкой на столбец базы данных.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_origin_name`](../../docs/core_catalog/bindings/db.lm2#L23742):**
 
   ```lm2
-  db\sql\sqlite3\column_origin_name(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_origin_name(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@
 
 - [`db\sql\column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L23773)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L23773):**
 
   ```lm2
-  db\sql\sqlite3\column_origin_name16(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@
 
   * Возвращает имя таблицы, из которой получается столбец результатов. * NULL возвращается, если столбец результата является выражением, константой или * чем-то еще, что не является однозначной ссылкой на столбец базы данных.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_table_name`](../../docs/core_catalog/bindings/db.lm2#L23750):**
 
   ```lm2
-  db\sql\sqlite3\column_table_name(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_table_name(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -302,10 +302,10 @@
 
 - [`db\sql\column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L23779)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L23779):**
 
   ```lm2
-  db\sql\sqlite3\column_table_name16(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\column_table_name16(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,10 +316,10 @@
 
 - [`db\sql\column_text`](../../docs/core_catalog/bindings/db.lm2#L23801)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_text`](../../docs/core_catalog/bindings/db.lm2#L23801):**
 
   ```lm2
-  db\sql\sqlite3\column_text(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_text(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@
 
 - [`db\sql\column_text16`](../../docs/core_catalog/bindings/db.lm2#L23821)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_text16`](../../docs/core_catalog/bindings/db.lm2#L23821):**
 
   ```lm2
-  db\sql\sqlite3\column_text16(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_text16(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,10 +344,10 @@
 
 - [`db\sql\column_type`](../../docs/core_catalog/bindings/db.lm2#L23872)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_type`](../../docs/core_catalog/bindings/db.lm2#L23872):**
 
   ```lm2
-  db\sql\sqlite3\column_type(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_type(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,10 +358,10 @@
 
 - [`db\sql\column_value`](../../docs/core_catalog/bindings/db.lm2#L23883)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_column_value`](../../docs/core_catalog/bindings/db.lm2#L23883):**
 
   ```lm2
-  db\sql\sqlite3\column_value(arg1 := input_arg1; iCol := input_iCol)
+  db\sql\sqlite3\column_value(input_arg1 input_iCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,10 +380,10 @@
 
   * CAPI3REF: Получение значений SQL * METHOD: sqlite3_value * * Сводка: * <table border=0 cellpadding=0 cellspacing=0> * <tr><td> sqlite3_value_blob <td>→<td>BLOB значение * <tr><td> sqlite3_value_double <td>→<td>REAL значение * <tr><td> sqlite3_value_int <td>→<td>32-bit Значение INTEGER * <tr><td> sqlite3_value_int64 <td>→<td>64-bit Значение INTEGER * <tr><td> sqlite3_value_pointer <td>→<td>Значение pointer * <tr><td> sqlite3_value_text <td>→<td>UTF-8 TEXT значение * <tr><td> sqlite3_value_text16 <td>→<td>UTF-16 TEXT значение в * собственном порядке byte * <tr><td> sqlite3_value_text16be <td>→<td>UTF-16be TEXT значение * <tr><td> sqlite3_value_text16le <td>→<td>UTF-16le Значение TEXT * <tr><td> <td> <td> * <tr><td> sqlite3_value_bytes <td>→<td>Размер BLOB * или UTF-8 TEXT в byte * <tr><td> sqlite3_value_bytes16 * <td>→ <td>Размер UTF-16 * TEXT в byte * <tr><td> sqlite3_value_type <td>→<td>Default * datatype значения * <tr><td> sqlite3_value_numeric_type * <td>→ <td>Лучший числовой datatype значения * <tr><td> sqlite3_value_nochange * <td>→ <td>True если столбец не изменился в UPDATE * относительно виртуальной таблицы. * <tr><td> sqlite3_value_frombind * <td>→ <td>True, если значение получено из [привязанного parameter] * </table> * * Подробности: * * Эти процедуры извлекают информацию о type, размере и содержимом из * [защищенных sqlite3_value] object. Защищенные object sqlite3_value * используются для передачи информации о parameter в function, которые * реализуют [определяемые приложением function SQL] и [виртуальные таблицы]. * * Эти процедуры работают только с object [protected sqlite3_value]. * Любая попытка использовать эти процедуры на [незащищенном sqlite3_value] * не является потокобезопасной. * * ^Эти процедуры работают так же, как соответствующие [function доступа к столбцу] * за исключением того, что эти процедуры принимают один pointer на object [protected sqlite3_value] * вместо pointer [sqlite3_stmt*] и integer номер столбца. * * ^Интерфейс sqlite3_value_text16() извлекает string UTF-16 * в собственном порядке byte хост-машины. ^Интерфейсы * sqlite3_value_text16be() и sqlite3_value_text16le() * извлекают string UTF-16  как с прямым порядком byte, так и с прямым порядком byte соответственно. * * ^Если object V [sqlite3_value] был инициализирован * с использованием [sqlite3_bind_pointer(S,I,P,X,D)] или [sqlite3_result_pointer(C,P,X,D)] * и если X и Y являются string, которые сравниваются равными в соответствии с strcmp(X,Y), * тогда sqlite3_value_pointer(V,Y) будет верните pointer P. ^В противном случае * sqlite3_value_pointer(V,Y) вернет NULL. Процедура sqlite3_bind_pointer() * является частью [интерфейса передачи pointer], добавленного для SQLite 3.20.0. * * ^(Интерфейс sqlite3_value_type(V) возвращает * [SQLITE_INTEGER | код datatype] для исходного datatype * [sqlite3_value] object V. return value является одним из [SQLITE_INTEGER], * [SQLITE_FLOAT], [SQLITE_TEXT], [SQLITE_BLOB], or [SQLITE_NULL].)^ * Другие интерфейсы могут изменить datatype для object sqlite3_value. * Например, если datatype изначально SQLITE_INTEGER и * sqlite3_value_text(V) вызывается для извлечения текстового значения для этого * integer, то последующие вызовы sqlite3_value_type(V) могут вернуть * SQLITE_TEXT. Происходит ли * постоянное внутреннее преобразование datatype, не определено и может меняться от одной версии SQLite к другой. * * ^(Интерфейс sqlite3_value_numeric_type() пытается применить * числовое соответствие к значению. Это означает, что * предпринята попытка преобразовать значение в integer или с плавающей запятой. Если * такое преобразование возможно без потери информации (другими * словами, если значение представляет собой string, похожую на число) *, то преобразование выполняется. В противном случае преобразование не происходит. * [SQLITE_INTEGER | datatype] после преобразования.)^ * * ^В method [xUpdate] [виртуальной таблицы] интерфейс * sqlite3_value_nochange(X) возвращает true тогда и только тогда, когда * столбец, соответствующий X, не изменяется в результате операции UPDATE, * для реализации которого был вызван вызов method xUpdate, и если * предыдущий Вызов method [xColumn], который был вызван для извлечения * значения для этого столбца, возвращенного без установки результата (вероятно * потому, что он запросил [sqlite3_vtab_nochange()] и обнаружил, что столбец * не изменился). ^В method [xUpdate] любое значение, для которого * sqlite3_value_nochange(X) истинно, во всех других отношениях * будет отображаться как значение NULL. Если sqlite3_value_nochange(X) вызывается где-либо кроме * кроме вызова method [xUpdate] для оператора UPDATE, то * return value является произвольным и бессмысленным. * * ^Интерфейс sqlite3_value_frombind(X) возвращает ненулевое значение, если * значение X получено из одного из [sqlite3_bind_int|sqlite3_bind()] * interfaces. ^Если X происходит из буквального значения SQL, столбца таблицы, * или выражения, то sqlite3_value_frombind(X) возвращает ноль. * * Обратите особое внимание на то, что pointer, возвращаемый * из [sqlite3_value_blob()], [sqlite3_value_text()], or * [sqlite3_value_text16()], может быть признан недействительным при последующем вызове * [sqlite3_value_bytes()], [sqlite3_value_bytes16()], [sqlite3_value_text()], * or [sqlite3_value_text16()]. * * Эти процедуры должны вызываться из того же thread, что и * function SQL, которая предоставила parameter [sqlite3_value*]. * * Пока входной parameter правильный, эти процедуры могут * дать сбой только в случае возникновения ошибки нехватки memory при попытке * UTF8→UTF16 или UTF16→UTF8 преобразования. * Если возникает ошибка нехватки memory, то return value этих * процедур такое же, как если бы столбец содержал значение SQL NULL . * Если входные данные sqlite3_value не были получены из [sqlite3_value_dup()], * тогда действительные возвраты SQL NULL  также можно отличить от * ошибок нехватки memory после извлечения значения * путем вызова [sqlite3_errcode()] сразу после получения подозрительного * return value и до того, как какой-либо * другой интерфейс SQLite будет вызван в том же [подключении к базе данных]. * Если входные данные sqlite3_value были получены из sqlite3_value_dup(), то * они отключаются от соединения с базой данных и поэтому sqlite3_errcode() * не будет работать. * В этом случае единственный способ отличить состояние * нехватки memory от истинного SQL NULL  — это вызвать sqlite3_value_type() на входе *, чтобы проверить, является ли это NULL, прежде чем пытаться извлечь значение.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_blob`](../../docs/core_catalog/bindings/db.lm2#L25280):**
 
   ```lm2
-  db\sql\sqlite3\value_blob(arg1 := input_arg1)
+  db\sql\sqlite3\value_blob(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,10 +394,10 @@
 
 - [`db\sql\value_bytes`](../../docs/core_catalog/bindings/db.lm2#L25322)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_bytes`](../../docs/core_catalog/bindings/db.lm2#L25322):**
 
   ```lm2
-  db\sql\sqlite3\value_bytes(arg1 := input_arg1)
+  db\sql\sqlite3\value_bytes(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,10 +408,10 @@
 
 - [`db\sql\value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L25327)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L25327):**
 
   ```lm2
-  db\sql\sqlite3\value_bytes16(arg1 := input_arg1)
+  db\sql\sqlite3\value_bytes16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,10 +422,10 @@
 
 - [`db\sql\value_double`](../../docs/core_catalog/bindings/db.lm2#L25313)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_double`](../../docs/core_catalog/bindings/db.lm2#L25313):**
 
   ```lm2
-  db\sql\sqlite3\value_double(arg1 := input_arg1)
+  db\sql\sqlite3\value_double(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,10 +438,10 @@
 
   * CAPI3REF: копирование и освобождение значений SQL * METHOD: sqlite3_value * * ^Интерфейс sqlite3_value_dup(V) создает копию object [sqlite3_value] * V и возвращает pointer на эту копию. ^Возвращенный [sqlite3_value] * является [защищенным sqlite3_value] object, даже если входные данные не являются таковыми. * ^Интерфейс sqlite3_value_dup(V) возвращает NULL, если V равно NULL или если memory allocation * не удалось. ^Если V — это [значение pointer], то результатом * sqlite3_value_dup(V) будет значение NULL. * * ^Интерфейс sqlite3_value_free(V) освобождает object [sqlite3_value] *, ранее полученный из [sqlite3_value_dup()]. ^Если V — pointer NULL *, то sqlite3_value_free(V) — безвредный неактивный object.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_dup`](../../docs/core_catalog/bindings/db.lm2#L20668):**
 
   ```lm2
-  db\sql\sqlite3\value_dup(arg1 := input_arg1)
+  db\sql\sqlite3\value_dup(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +454,10 @@
 
   * CAPI3REF: сообщает о состоянии внутренней кодировки текста object sqlite3_value * METHOD: sqlite3_value * * ^(Интерфейс sqlite3_value_encoding(X) возвращает один из [SQLITE_UTF8], * [SQLITE_UTF16BE], or [SQLITE_UTF16LE] в соответствии с текущей кодировкой текста * значения X, предполагая, что X имеет type TEXT.)^ Если sqlite3_value_type(X) * возвращает что-то отличное от SQLITE_TEXT, то return value * sqlite3_value_encoding(X) не имеет смысла. ^Вызовы * [sqlite3_value_text(X)], [sqlite3_value_text16(X)], * [sqlite3_value_text16be(X)], * [sqlite3_value_text16le(X)], [sqlite3_value_bytes(X)] или * [sqlite3_value_bytes16(X)] могут изменить кодировку значений X и * таким образом измените возврат последующих вызовов на sqlite3_value_encoding(X). * * Эта процедура предназначена для использования приложениями, которые тестируют и проверяют * реализацию SQLite. Эта процедура запрашивает непрозрачное * внутреннее состояние object [sqlite3_value]. Обычным приложениям * не нужно знать, каково внутреннее состояние object sqlite3_value, и * следовательно, не нужно использовать этот интерфейс.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_encoding`](../../docs/core_catalog/bindings/db.lm2#L25336):**
 
   ```lm2
-  db\sql\sqlite3\value_encoding(arg1 := input_arg1)
+  db\sql\sqlite3\value_encoding(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -470,10 +470,10 @@
 
   Уничтожьте object sqlite3_value, ранее полученный из * sqlite3_value_dup().
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_free`](../../docs/core_catalog/bindings/db.lm2#L25390):**
 
   ```lm2
-  db\sql\sqlite3\value_free(arg1 := input_arg1)
+  db\sql\sqlite3\value_free(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +484,10 @@
 
 - [`db\sql\value_int`](../../docs/core_catalog/bindings/db.lm2#L25347)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_int`](../../docs/core_catalog/bindings/db.lm2#L25347):**
 
   ```lm2
-  db\sql\sqlite3\value_int(arg1 := input_arg1)
+  db\sql\sqlite3\value_int(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,10 +498,10 @@
 
 - [`db\sql\value_int64`](../../docs/core_catalog/bindings/db.lm2#L25304)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_int64`](../../docs/core_catalog/bindings/db.lm2#L25304):**
 
   ```lm2
-  db\sql\sqlite3\value_int64(arg1 := input_arg1)
+  db\sql\sqlite3\value_int64(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,10 +514,10 @@
 
   Возвращайте true, если parameter xUpdate представляет неизмененный столбец.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_nochange`](../../docs/core_catalog/bindings/db.lm2#L25353):**
 
   ```lm2
-  db\sql\sqlite3\value_nochange(arg1 := input_arg1)
+  db\sql\sqlite3\value_nochange(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,10 +530,10 @@
 
   * Попробуйте преобразовать type argument function или столбца результата * в числовое представление. Используйте INTEGER или REAL, в зависимости от *, который подходит. Но выполняйте преобразование только в том случае, если это возможно * без потери информации и возвращайте измененный type argument.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_numeric_type`](../../docs/core_catalog/bindings/db.lm2#L25361):**
 
   ```lm2
-  db\sql\sqlite3\value_numeric_type(arg1 := input_arg1)
+  db\sql\sqlite3\value_numeric_type(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -544,10 +544,10 @@
 
 - [`db\sql\value_pointer`](../../docs/core_catalog/bindings/db.lm2#L24294)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_pointer`](../../docs/core_catalog/bindings/db.lm2#L24294):**
 
   ```lm2
-  db\sql\sqlite3\value_pointer(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\value_pointer(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -560,10 +560,10 @@
 
   * CAPI3REF: поиск подтипа значений SQL * METHOD: sqlite3_value * * function sqlite3_value_subtype(V) возвращает подтип для * argument V [определяемой приложением function SQL]. Информацию о подтипе * можно использовать для передачи * ограниченного объема context из одного SQL function в другую. Используйте процедуру [sqlite3_result_subtype()] *, чтобы установить подтип return value function SQL. * * Каждая [определяемая приложением function SQL], которая вызывает этот интерфейс, * должна включать свойство [SQLITE_SUBTYPE] в argument кодирования текста *, когда function [sqlite3_create_function|зарегистрирована]. * Если свойство [SQLITE_SUBTYPE] опущено, то sqlite3_value_subtype() * в некоторых крайних случаях может возвращать ноль вместо восходящего подтипа.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_subtype`](../../docs/core_catalog/bindings/db.lm2#L25381):**
 
   ```lm2
-  db\sql\sqlite3\value_subtype(arg1 := input_arg1)
+  db\sql\sqlite3\value_subtype(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -574,10 +574,10 @@
 
 - [`db\sql\value_text`](../../docs/core_catalog/bindings/db.lm2#L25267)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_text`](../../docs/core_catalog/bindings/db.lm2#L25267):**
 
   ```lm2
-  db\sql\sqlite3\value_text(arg1 := input_arg1)
+  db\sql\sqlite3\value_text(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,10 +588,10 @@
 
 - [`db\sql\value_text16`](../../docs/core_catalog/bindings/db.lm2#L25285)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_text16`](../../docs/core_catalog/bindings/db.lm2#L25285):**
 
   ```lm2
-  db\sql\sqlite3\value_text16(arg1 := input_arg1)
+  db\sql\sqlite3\value_text16(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,10 +602,10 @@
 
 - [`db\sql\value_text16be`](../../docs/core_catalog/bindings/db.lm2#L25290)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_text16be`](../../docs/core_catalog/bindings/db.lm2#L25290):**
 
   ```lm2
-  db\sql\sqlite3\value_text16be(arg1 := input_arg1)
+  db\sql\sqlite3\value_text16be(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -616,10 +616,10 @@
 
 - [`db\sql\value_text16le`](../../docs/core_catalog/bindings/db.lm2#L25295)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_text16le`](../../docs/core_catalog/bindings/db.lm2#L25295):**
 
   ```lm2
-  db\sql\sqlite3\value_text16le(arg1 := input_arg1)
+  db\sql\sqlite3\value_text16le(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -632,10 +632,10 @@
 
   EVIDENCE-OF: R-12793-43283 Каждое значение в SQLite имеет один из пяти * основных datatype: 64-битное integer со знаком 64-bit IEEE string числа с плавающей * точкой BLOB NULL
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_value_type`](../../docs/core_catalog/bindings/db.lm2#L25368):**
 
   ```lm2
-  db\sql\sqlite3\value_type(arg1 := input_arg1)
+  db\sql\sqlite3\value_type(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -654,10 +654,10 @@
 
   * CAPI3REF: Установка результата function SQL * METHOD: sqlite3_context * * Эти подпрограммы используются callback xFunc или xFinal, которые * реализуют function и агрегаты SQL. См. * [sqlite3_create_function()] и [sqlite3_create_function16()] * для получения дополнительной информации. * * Эти function очень похожи на семейство function [binding parameter], * используемых для binding значений к parameter хоста в подготовленных операторах. * Дополнительную информацию см. в документации [parameter SQL]. * * ^Интерфейс sqlite3_result_blob() устанавливает результат * определяемой приложением function как BLOB, на содержимое которого указывает * второй parameter и длина которого составляет N byte, где N — * третий parameter. * * ^Интерфейсы sqlite3_result_zeroblob(C,N) и sqlite3_result_zeroblob64(C,N) * устанавливают результат определяемой приложением function как * BLOB, содержащий все нулевые byte и N byte. Интерфейс * zeroblob64(C,N) возвращает [код результата], который обычно * [SQLITE_OK], но может быть и другим значением, если запрошенная операция * не может быть завершена, например, если недостаточно memory * или если значение N выходит за пределы допустимого диапазона. * * ^Интерфейс sqlite3_result_double() устанавливает результат * function, определяемой приложением, в виде значения с плавающей запятой, заданного * ее вторым argument. * * ^function sqlite3_result_error() и sqlite3_result_error16() * приводят к тому, что реализованная function SQL генерирует исключение. * ^SQLite использует string, на которую указывает * 2-й parameter sqlite3_result_error() или sqlite3_result_error16() *, в качестве текста сообщения об ошибке. ^SQLite * интерпретирует string сообщения об ошибке из sqlite3_result_error() как UTF-8. ^SQLite * интерпретирует string из sqlite3_result_error16() как UTF-16 , используя * те же [правила определения byte order], что и [sqlite3_bind_text16()]. * ^Если третий parameter sqlite3_result_error() * или sqlite3_result_error16() отрицательный, то SQLite принимает в качестве сообщения об ошибке * весь текст до первого нулевого символа. * ^Если третий parameter sqlite3_result_error() или * sqlite3_result_error16() неотрицательен, то SQLite принимает это количество * byte (не символов) из второго parameter в качестве сообщения об ошибке. * ^Процедуры sqlite3_result_error() и sqlite3_result_error16() * создают частную копию текста сообщения об ошибке перед * возвратом. Следовательно, вызывающая function может * освободить или изменить текст после возврата без вреда для себя. * ^function sqlite3_result_error_code() изменяет error code, * возвращаемый SQLite в результате ошибки в function. ^По умолчанию * error code — SQLITE_ERROR. ^Последующий вызов sqlite3_result_error() * или sqlite3_result_error16() сбрасывает error code на SQLITE_ERROR. * * ^Интерфейс sqlite3_result_error_toobig() заставляет SQLite выдавать * ошибку, указывающую, что string или BLOB слишком длинная для представления. * * ^Интерфейс sqlite3_result_error_nomem() заставляет SQLite выдавать ошибку *, указывающую, что memory allocation не удалось. * * ^Интерфейс sqlite3_result_int() устанавливает return value * определяемой приложением function в виде 32-битного integer со знаком *, заданного во втором argument. * ^Интерфейс sqlite3_result_int64() устанавливает return value * определяемой приложением function в виде 64-битного integer со знаком *, заданного во втором argument. * * ^Интерфейс sqlite3_result_null() устанавливает return value * определяемой приложением function как NULL. * * ^Интерфейсы sqlite3_result_text(), sqlite3_result_text16(), * sqlite3_result_text16le(),  и sqlite3_result_text16be() * устанавливают return value определяемой приложением function как * текстовую string, которая представлена ​​как UTF-8, UTF-16 собственный byte order, * UTF-16 little endian или UTF-16 big endian соответственно. * ^Интерфейс sqlite3_result_text64(C,Z,N,D,E) устанавливает return value * определяемой приложением function как текстовую string в кодировке * указанный parameter E, который должен быть одним * из [SQLITE_UTF8], [SQLITE_UTF8_ZT], [SQLITE_UTF16], [SQLITE_UTF16BE], * или [SQLITE_UTF16LE]. ^Специальное значение [SQLITE_UTF8_ZT] означает, что * текст результата имеет UTF-8  и заканчивается нулем. Другими словами, * SQLITE_UTF8_ZT означает, что array Z содержит не менее N+1 byte и что * Z[N] равен нулю. * ^SQLite берет текстовый результат из приложения из * второго parameter интерфейсов sqlite3_result_text*. * ^Если третий parameter любого из интерфейсов sqlite3_result_text*, * отличного от sqlite3_result_text64(), отрицательный, то SQLite вычисляет * длину string самостоятельно, ища во втором parameter первый * нулевой символ. * ^Если 3-й parameter интерфейсов sqlite3_result_text* * неотрицательен, то столько же byte (не символов) текста, * на который указывает 2-й parameter, принимается как результат function, определяемой * приложением. Если третий parameter неотрицательный, то он * должен быть offset в byte string, где символ конца NUL * появился бы, если бы string завершалась NUL. Если какие-либо символы NUL встречаются * в string со offset в byte, меньшим, чем значение третьего parameter *, то результирующая string будет содержать встроенные NUL, а * результат выражений, работающих со string со встроенными NUL, не определен. * ^Если 4-й parameter интерфейсов sqlite3_result_text* или sqlite3_result_blob является pointer, отличным от NULL, то SQLite вызывает эту * function как деструктор текста или результата BLOB, * когда он завершил использование этого результата. * ^Если 4-й parameter интерфейсов sqlite3_result_text* или * sqlite3_result_blob является специальной константой SQLITE_STATIC, то SQLite * предполагает, что текст или результат BLOB находится в константном пространстве, и не * копирует содержимое parameter и не вызывает деструктор содержимого * после завершения использования этого результата. * ^Если 4-й parameter интерфейсов sqlite3_result_text* или sqlite3_result_blob является специальной константой SQLITE_TRANSIENT *, то SQLite делает копию результата в пространстве, полученного * из [sqlite3_malloc()] перед возвратом. * * ^Для подпрограмм sqlite3_result_text16(), sqlite3_result_text16le(), и * sqlite3_result_text16be() и для sqlite3_result_text64() *, когда кодировка не UTF8, если входные данные UTF16 начинаются с * метки byte order (BOM, U+FEFF), тогда BOM удаляется из string *, а остальная часть string интерпретируется в соответствии с byte order *, указанным в BOM. ^byte order, указанный * BOM в начале текста, переопределяет byte order, * указанный процедурой интерфейса. ^Так, например, если * sqlite3_result_text16le() вызывается с текстом, * начинающимся с byte 0xfe, 0xff (метка byte order с обратным byte order), то * первые два byte ввода пропускаются, а оставшийся ввод * интерпретируется как текст UTF16BE. * * ^Для UTF16 входного текста в подпрограммы sqlite3_result_text16(), * sqlite3_result_text16be(), sqlite3_result_text16le(), и * sqlite3_result_text64(), если текст содержит недопустимые символы * UTF16, недопустимые символы могут быть преобразованы * в символ замены Юникода, U+FFFD. * * ^Интерфейс sqlite3_result_value() устанавливает результат * определяемой приложением function как копию * [незащищенного sqlite3_value] object, указанного вторым parameter. ^Интерфейс * sqlite3_result_value() создает копию [sqlite3_value] *, чтобы [sqlite3_value], указанный в parameter, мог измениться или * быть освобожден после возврата sqlite3_result_value() без ущерба. * ^object [защищенный sqlite3_value] всегда можно использовать там, где требуется * [незащищенный object sqlite3_value], поэтому с этим интерфейсом можно использовать любой * type object [sqlite3_value]. * * ^Интерфейс sqlite3_result_pointer(C,P,T,D) присваивает результату значение * SQL NULL , точно так же, как [sqlite3_result_null(C)], за исключением того, что он * также связывает pointer основного языка P или type T с этим * значением NULL так, что pointer можно получить в пределах * [определяемого приложением SQL] с помощью [sqlite3_value_pointer()]. * ^Если parameter D не NULL, то это pointer на деструктор * parameter P. ^SQLite вызывает D с P в качестве единственного argument *, когда SQLite завершает работу с P. parameter T должен быть статической * string и предпочтительно строковым литералом. Процедура sqlite3_result_pointer() * является частью [интерфейса передачи pointer], добавленного для SQLite 3.20.0. * * . Если эти процедуры вызываются из thread, * отличного от того, который содержит определяемую приложением function, которая получила * pointer [sqlite3_context], результаты не определены.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_blob`](../../docs/core_catalog/bindings/db.lm2#L22838):**
 
   ```lm2
-  db\sql\sqlite3\result_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -668,10 +668,10 @@
 
 - [`db\sql\result_blob64`](../../docs/core_catalog/bindings/db.lm2#L22877)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_blob64`](../../docs/core_catalog/bindings/db.lm2#L22877):**
 
   ```lm2
-  db\sql\sqlite3\result_blob64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +682,10 @@
 
 - [`db\sql\result_double`](../../docs/core_catalog/bindings/db.lm2#L22924)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_double`](../../docs/core_catalog/bindings/db.lm2#L22924):**
 
   ```lm2
-  db\sql\sqlite3\result_double(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_double(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,10 +696,10 @@
 
 - [`db\sql\result_error`](../../docs/core_catalog/bindings/db.lm2#L22819)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_error`](../../docs/core_catalog/bindings/db.lm2#L22819):**
 
   ```lm2
-  db\sql\sqlite3\result_error(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +710,10 @@
 
 - [`db\sql\result_error16`](../../docs/core_catalog/bindings/db.lm2#L22890)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_error16`](../../docs/core_catalog/bindings/db.lm2#L22890):**
 
   ```lm2
-  db\sql\sqlite3\result_error16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -724,10 +724,10 @@
 
 - [`db\sql\result_error_code`](../../docs/core_catalog/bindings/db.lm2#L22950)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_error_code`](../../docs/core_catalog/bindings/db.lm2#L22950):**
 
   ```lm2
-  db\sql\sqlite3\result_error_code(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_error_code(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -740,10 +740,10 @@
 
   Заставит function SQL вызвать ошибку SQLITE_NOMEM.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_error_nomem`](../../docs/core_catalog/bindings/db.lm2#L24872):**
 
   ```lm2
-  db\sql\sqlite3\result_error_nomem(arg1 := input_arg1)
+  db\sql\sqlite3\result_error_nomem(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -756,10 +756,10 @@
 
   Заставит function SQL вызвать ошибку SQLITE_TOOBIG.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_error_toobig`](../../docs/core_catalog/bindings/db.lm2#L24878):**
 
   ```lm2
-  db\sql\sqlite3\result_error_toobig(arg1 := input_arg1)
+  db\sql\sqlite3\result_error_toobig(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,10 +770,10 @@
 
 - [`db\sql\result_int`](../../docs/core_catalog/bindings/db.lm2#L22956)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_int`](../../docs/core_catalog/bindings/db.lm2#L22956):**
 
   ```lm2
-  db\sql\sqlite3\result_int(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_int(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -784,10 +784,10 @@
 
 - [`db\sql\result_int64`](../../docs/core_catalog/bindings/db.lm2#L22901)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_int64`](../../docs/core_catalog/bindings/db.lm2#L22901):**
 
   ```lm2
-  db\sql\sqlite3\result_int64(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_int64(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -798,10 +798,10 @@
 
 - [`db\sql\result_null`](../../docs/core_catalog/bindings/db.lm2#L24883)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_null`](../../docs/core_catalog/bindings/db.lm2#L24883):**
 
   ```lm2
-  db\sql\sqlite3\result_null(arg1 := input_arg1)
+  db\sql\sqlite3\result_null(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,10 +812,10 @@
 
 - [`db\sql\result_pointer`](../../docs/core_catalog/bindings/db.lm2#L23015)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_pointer`](../../docs/core_catalog/bindings/db.lm2#L23015):**
 
   ```lm2
-  db\sql\sqlite3\result_pointer(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -828,10 +828,10 @@
 
   * CAPI3REF: Возврат динамической string из function SQL * * Интерфейс [sqlite3_result_str(C,S,F)] приводит к тому, что * [sqlite3_str|динамическая string] S становится return value для * определяемой приложением function или виртуальной таблицы, которая использует * [sqlite3_context] C. flag F может быть одним из [SQLITE_COPY] * или [SQLITE_XFER] или [SQLITE_FINISH]. * * Если динамическая string недействительна или неполна из-за нехватки memory * или ошибки слишком большого размера string, то эта процедура передает эту ошибку * в function SQL. * * Если argument F равен SQLITE_COPY, то создается копия содержимого динамической string *, а object динамической string не изменяется. * Если argument F равен SQLITE_XFER, то право собственности на содержимое * в динамике передается function SQL (через копию pointer *, а не копию string), и динамическая string * сбрасывается в пустую string. Значение SQLITE_FINISH для F работает аналогично SQLITE_RESET *, за исключением того, что оно также вызывает деструктор [sqlite3_str_free(S)] * для object динамической string.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_str`](../../docs/core_catalog/bindings/db.lm2#L23031):**
 
   ```lm2
-  db\sql\sqlite3\result_str(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  db\sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -844,10 +844,10 @@
 
   * CAPI3REF: установка подтипа function SQL * METHOD: sqlite3_context * * function sqlite3_result_subtype(C,T) приводит к тому, что подтип * результата из [определяемой приложением function SQL] с * [sqlite3_context] C принимает значение T. Только нижнее значение bit 8* подтипа T сохранены в текущих версиях SQLite; * bit более высокого порядка отбрасываются. * Количество byte подтипа, сохраняемых SQLite, может увеличиться * в будущих выпусках SQLite. * * Каждая [определяемая приложением function SQL], которая вызывает этот интерфейс, * должна включать свойство [SQLITE_RESULT_SUBTYPE] в свой * argument кодирования текста, если function SQL * [sqlite3_create_function|зарегистрирована]. Если свойство [SQLITE_RESULT_SUBTYPE] * опущено в function, вызывающей sqlite3_result_subtype(), * то в некоторых случаях sqlite3_result_subtype() может не * установить подтип результата. * * Если SQLite скомпилирован с параметром -DSQLITE_STRICT_SUBTYPE=1, , то любая * function SQL, вызывающая интерфейс sqlite3_result_subtype() * и не имеющая свойства SQLITE_RESULT_SUBTYPE, вызовет * ошибку. В будущих версиях SQLite может быть включено -DSQLITE_STRICT_SUBTYPE=1 *  по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_subtype`](../../docs/core_catalog/bindings/db.lm2#L23056):**
 
   ```lm2
-  db\sql\sqlite3\result_subtype(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,10 +858,10 @@
 
 - [`db\sql\result_text`](../../docs/core_catalog/bindings/db.lm2#L22806)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_text`](../../docs/core_catalog/bindings/db.lm2#L22806):**
 
   ```lm2
-  db\sql\sqlite3\result_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,10 +872,10 @@
 
 - [`db\sql\result_text16`](../../docs/core_catalog/bindings/db.lm2#L22846)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_text16`](../../docs/core_catalog/bindings/db.lm2#L22846):**
 
   ```lm2
-  db\sql\sqlite3\result_text16(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,10 +886,10 @@
 
 - [`db\sql\result_text16be`](../../docs/core_catalog/bindings/db.lm2#L22854)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_text16be`](../../docs/core_catalog/bindings/db.lm2#L22854):**
 
   ```lm2
-  db\sql\sqlite3\result_text16be(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,10 +900,10 @@
 
 - [`db\sql\result_text16le`](../../docs/core_catalog/bindings/db.lm2#L22862)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_text16le`](../../docs/core_catalog/bindings/db.lm2#L22862):**
 
   ```lm2
-  db\sql\sqlite3\result_text16le(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  db\sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,10 +914,10 @@
 
 - [`db\sql\result_text64`](../../docs/core_catalog/bindings/db.lm2#L22791)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_text64`](../../docs/core_catalog/bindings/db.lm2#L22791):**
 
   ```lm2
-  db\sql\sqlite3\result_text64(arg1 := input_arg1; z := input_z; n := input_n; arg4 := input_arg4; encoding := input_encoding)
+  db\sql\sqlite3\result_text64(input_arg1 input_z input_n input_arg4 input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -928,10 +928,10 @@
 
 - [`db\sql\result_value`](../../docs/core_catalog/bindings/db.lm2#L23042)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_value`](../../docs/core_catalog/bindings/db.lm2#L23042):**
 
   ```lm2
-  db\sql\sqlite3\result_value(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\result_value(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -942,10 +942,10 @@
 
 - [`db\sql\result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L22981)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L22981):**
 
   ```lm2
-  db\sql\sqlite3\result_zeroblob(arg1 := input_arg1; n := input_n)
+  db\sql\sqlite3\result_zeroblob(input_arg1 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -956,10 +956,10 @@
 
 - [`db\sql\result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L22913)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L22913):**
 
   ```lm2
-  db\sql\sqlite3\result_zeroblob64(arg1 := input_arg1; n := input_n)
+  db\sql\sqlite3\result_zeroblob64(input_arg1 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,10 +979,10 @@
 
 - [`db\sql\PQbinaryTuples`](../../docs/core_catalog/bindings/db.lm2#L18341)
 
-  **Форма вызова:**
+  **Форма вызова [`PQbinaryTuples`](../../docs/core_catalog/bindings/db.lm2#L18341):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQbinaryTuples(res := input_res)
+  db\sql\postgresql_libpq\PQbinaryTuples(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1015,16 +1015,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
+  **Форма вызова [`PQclear`](../../docs/core_catalog/bindings/db.lm2#L20215):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQclear(input_res)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [fe-exec.c:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L722) · [libpq-fe.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L622)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_90fbffab2fd99ea4).
 
 - [`db\sql\PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L20199)
 
-  **Форма вызова:**
+  **Форма вызова [`PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L20199):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcmdStatus(res := input_res)
+  db\sql\postgresql_libpq\PQcmdStatus(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,10 +1045,10 @@
 
   PQcmdTuples — если последней командой была INSERT/UPDATE/DELETE/MERGE/MOVE/FETCH/COPY, , верните string, содержащую количество вставленных/затронутых кортежей. Если нет, верните "".
 
-  **Форма вызова:**
+  **Форма вызова [`PQcmdTuples`](../../docs/core_catalog/bindings/db.lm2#L20206):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcmdTuples(res := input_res)
+  db\sql\postgresql_libpq\PQcmdTuples(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1053,10 +1061,10 @@
 
   PQcopyResult
 
-  **Форма вызова:**
+  **Форма вызова [`PQcopyResult`](../../docs/core_catalog/bindings/db.lm2#L18712):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcopyResult(src := input_src; flags := input_flags)
+  db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,10 +1075,10 @@
 
 - [`db\sql\PQfformat`](../../docs/core_catalog/bindings/db.lm2#L18647)
 
-  **Форма вызова:**
+  **Форма вызова [`PQfformat`](../../docs/core_catalog/bindings/db.lm2#L18647):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfformat(res := input_res; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1083,10 +1091,10 @@
 
   Вызывает события RESULTCREATE для созданного приложением PGresult.
 
-  **Форма вызова:**
+  **Форма вызова [`PQfireResultCreateEvents`](../../docs/core_catalog/bindings/db.lm2#L19698):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfireResultCreateEvents(conn := input_conn; res := input_res)
+  db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1097,10 +1105,10 @@
 
 - [`db\sql\PQfmod`](../../docs/core_catalog/bindings/db.lm2#L18653)
 
-  **Форма вызова:**
+  **Форма вызова [`PQfmod`](../../docs/core_catalog/bindings/db.lm2#L18653):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfmod(res := input_res; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1133,6 +1141,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
+  **Форма вызова [`PQfname`](../../docs/core_catalog/bindings/db.lm2#L18677):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQfname(input_res input_field_num)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [fe-exec.c:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3594) · [libpq-fe.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L592)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_19121871f8b2c522).
@@ -1161,16 +1177,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL; сначала выполните соседний testlibpq3.sql в отдельной тестовой БД.
 
+  **Форма вызова [`PQfnumber`](../../docs/core_catalog/bindings/db.lm2#L18571):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [fe-exec.c:3608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3608) · [libpq-fe.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L593)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_4678cef32a8d0a90).
 
 - [`db\sql\PQfsize`](../../docs/core_catalog/bindings/db.lm2#L18659)
 
-  **Форма вызова:**
+  **Форма вызова [`PQfsize`](../../docs/core_catalog/bindings/db.lm2#L18659):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfsize(res := input_res; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1181,10 +1205,10 @@
 
 - [`db\sql\PQftype`](../../docs/core_catalog/bindings/db.lm2#L18636)
 
-  **Форма вызова:**
+  **Форма вызова [`PQftype`](../../docs/core_catalog/bindings/db.lm2#L18636):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQftype(res := input_res; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQftype(input_res input_field_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1197,10 +1221,10 @@
 
   PQgetisnull: возвращает нулевой статус значения field.
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetisnull`](../../docs/core_catalog/bindings/db.lm2#L18727):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetisnull(res := input_res; tup_num := input_tup_num; field_num := input_field_num)
+  db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1233,6 +1257,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL; сначала выполните соседний testlibpq3.sql в отдельной тестовой БД.
 
+  **Форма вызова [`PQgetlength`](../../docs/core_catalog/bindings/db.lm2#L18735):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [fe-exec.c:3914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3914) · [libpq-fe.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7901027b43865f89).
@@ -1261,6 +1293,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
+  **Форма вызова [`PQgetvalue`](../../docs/core_catalog/bindings/db.lm2#L18749):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [fe-exec.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3902) · [libpq-fe.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_71f5881f91148b30).
@@ -1269,10 +1309,10 @@
 
   Создание и управление PGresults
 
-  **Форма вызова:**
+  **Форма вызова [`PQmakeEmptyPGresult`](../../docs/core_catalog/bindings/db.lm2#L18914):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQmakeEmptyPGresult(conn := input_conn; status := input_status)
+  db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1303,6 +1343,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
+  **Форма вызова [`PQnfields`](../../docs/core_catalog/bindings/db.lm2#L18346):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQnfields(input_res)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [libpq-fe.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L590) · [testlibpq.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8d25bcfd3a33d199).
@@ -1329,6 +1377,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
+  **Форма вызова [`PQntuples`](../../docs/core_catalog/bindings/db.lm2#L18357):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQntuples(input_res)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [libpq-fe.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L589) · [testlibpq.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_71abeabd8e94a5cd).
@@ -1337,10 +1393,10 @@
 
   pqResultAlloc — экспортированная процедура выделения локального storage в PGresult.
 
-  **Форма вызова:**
+  **Форма вызова [`PQresultAlloc`](../../docs/core_catalog/bindings/db.lm2#L19833):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultAlloc(res := input_res; nBytes := input_nBytes)
+  db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1351,10 +1407,10 @@
 
 - [`db\sql\PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L18688)
 
-  **Форма вызова:**
+  **Форма вызова [`PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L18688):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultErrorField(res := input_res; fieldcode := input_fieldcode)
+  db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1365,10 +1421,10 @@
 
 - [`db\sql\PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L18372)
 
-  **Форма вызова:**
+  **Форма вызова [`PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L18372):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultErrorMessage(res := input_res)
+  db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1381,10 +1437,10 @@
 
   Получает данные instance PGresult для предоставленной процедуры.
 
-  **Форма вызова:**
+  **Форма вызова [`PQresultInstanceData`](../../docs/core_catalog/bindings/db.lm2#L18604):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultInstanceData(result := input_result; proc := input_proc)
+  db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1453,10 @@
 
   PQresultMemorySize — возвращает общий объем пространства, выделенного для PGresult.
 
-  **Форма вызова:**
+  **Форма вызова [`PQresultMemorySize`](../../docs/core_catalog/bindings/db.lm2#L18382):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultMemorySize(res := input_res)
+  db\sql\postgresql_libpq\PQresultMemorySize(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1413,10 +1469,10 @@
 
   Устанавливает данные instance PGresult для предоставленной процедуры в data.
 
-  **Форма вызова:**
+  **Форма вызова [`PQresultSetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L19784):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultSetInstanceData(result := input_result; proc := input_proc; data := input_data)
+  db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1449,16 +1505,24 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
+  **Форма вызова [`PQresultStatus`](../../docs/core_catalog/bindings/db.lm2#L18322):**
+
+  ```lm2
+  db\sql\postgresql_libpq\PQresultStatus(input_res)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [fe-exec.c:3439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3439) · [libpq-fe.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L581)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7caee68362a66b3e).
 
 - [`db\sql\PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L18618)
 
-  **Форма вызова:**
+  **Форма вызова [`PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L18618):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresultVerboseErrorMessage(res := input_res; verbosity := input_verbosity; show_context := input_show_context)
+  db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1471,10 +1535,10 @@
 
   Устанавливает значение для field кортежа. tup_num должен быть меньше или равен PQntuples(res). Если он равен, создается новый кортеж и добавляется к результату. Возвращает ненулевое значение в случае успеха и ноль в случае неудачи. (В случае сбоя мы сообщаем о конкретной проблеме через pqInternalNotice.)
 
-  **Форма вызова:**
+  **Форма вызова [`PQsetvalue`](../../docs/core_catalog/bindings/db.lm2#L19805):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetvalue(res := input_res; tup_num := input_tup_num; field_num := input_field_num; value := input_value; len := input_len)
+  db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1489,10 +1553,10 @@
 
   **Результат:** APR_SUCCESS в случае успеха, APR_ENOENT, если данные NULL или APR_EGENERAL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbd_datum_get`](../../docs/core_catalog/bindings/db.lm2#L17899):**
 
   ```lm2
-  db\sql\apr_util\dbd_datum_get(driver := input_driver; row := input_row; col := input_col; type := input_type; data := input_data)
+  db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1507,10 +1571,10 @@
 
   **Результат:** количество столбцов
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbd_num_cols`](../../docs/core_catalog/bindings/db.lm2#L17775):**
 
   ```lm2
-  db\sql\apr_util\dbd_num_cols(driver := input_driver; res := input_res)
+  db\sql\apr_util\dbd_num_cols(input_driver input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1525,10 +1589,10 @@
 
   **Результат:** количество строк или -1, если результаты асинхронные
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dbd_num_tuples`](../../docs/core_catalog/bindings/db.lm2#L17783):**
 
   ```lm2
-  db\sql\apr_util\dbd_num_tuples(driver := input_driver; res := input_res)
+  db\sql\apr_util\dbd_num_tuples(input_driver input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1549,7 +1613,7 @@
 
 - [`db\sql\PQgetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L19873)
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L19873):**
 
   ```lm2
   db\sql\postgresql_libpq\PQgetAuthDataHook()
@@ -1565,10 +1629,10 @@
 
   запросить structure отмены
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetCancel`](../../docs/core_catalog/bindings/db.lm2#L20127):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetCancel(conn := input_conn)
+  db\sql\postgresql_libpq\PQgetCancel(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1581,10 +1645,10 @@
 
   PQgetCopyData — чтение строки данных из серверной части во время COPY OUT  или COPY BOTH.
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetCopyData`](../../docs/core_catalog/bindings/db.lm2#L19769):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetCopyData(conn := input_conn; buffer := input_buffer; async := input_async)
+  db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1597,7 +1661,7 @@
 
   Получите текущее время в форме, которую хочет PQsocketPoll.
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetCurrentTimeUSec`](../../docs/core_catalog/bindings/db.lm2#L19891):**
 
   ```lm2
   db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
@@ -1613,10 +1677,10 @@
 
   PQgetResult Получите следующий результат PGresult, полученный в результате запроса. Возвращает NULL, если не осталось работы по запросу или произошла ошибка (например, нехватка memory).
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetResult`](../../docs/core_catalog/bindings/db.lm2#L20158):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetResult(conn := input_conn)
+  db\sql\postgresql_libpq\PQgetResult(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1629,7 +1693,7 @@
 
   Фиктивные версии function перехвата пароля ключа OpenSSL, созданные без OpenSSL.
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19882):**
 
   ```lm2
   db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
@@ -1645,10 +1709,10 @@
 
   Возвращает context GSSAPI, если GSSAPI используется.
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetgssctx`](../../docs/core_catalog/bindings/db.lm2#L20110):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetgssctx(conn := input_conn)
+  db\sql\postgresql_libpq\PQgetgssctx(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1663,10 +1727,10 @@
 
   **Результат:** EOF, если ошибка (например, заданы недопустимые argument) 0, если достигнут EOL (т. е. был прочитан \n) (это необходимо для обратной совместимости — эта процедура всегда возвращает EOF или 0, предполагая, что строка заканчивается внутри `length` byte.) 1 в других случаях (т. е. buffer был заполнен до достижения \n)
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetline`](../../docs/core_catalog/bindings/db.lm2#L19754):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetline(conn := input_conn; buffer := input_buffer; length := input_length)
+  db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1686,10 +1750,10 @@
 
   Возвращенные данные *не* завершаются нулем.
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetlineAsync`](../../docs/core_catalog/bindings/db.lm2#L19737):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetlineAsync(conn := input_conn; buffer := input_buffer; bufsize := input_bufsize)
+  db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1702,10 +1766,10 @@
 
   Получите structure OpenSSL, связанную с соединением. Возвращает NULL для незашифрованных соединений или если используется какая-либо другая библиотека TLS.
 
-  **Форма вызова:**
+  **Форма вызова [`PQgetssl`](../../docs/core_catalog/bindings/db.lm2#L20117):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgetssl(conn := input_conn)
+  db\sql\postgresql_libpq\PQgetssl(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,10 +1782,10 @@
 
   старый и уродливый
 
-  **Форма вызова:**
+  **Форма вызова [`PQoidStatus`](../../docs/core_catalog/bindings/db.lm2#L18367):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQoidStatus(res := input_res)
+  db\sql\postgresql_libpq\PQoidStatus(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1734,10 +1798,10 @@
 
   новый и улучшенный
 
-  **Форма вызова:**
+  **Форма вызова [`PQoidValue`](../../docs/core_catalog/bindings/db.lm2#L18332):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQoidValue(res := input_res)
+  db\sql\postgresql_libpq\PQoidValue(input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1750,10 +1814,10 @@
 
   Выбор режима обработки результатов по частям
 
-  **Форма вызова:**
+  **Форма вызова [`PQsetChunkedRowsMode`](../../docs/core_catalog/bindings/db.lm2#L19498):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetChunkedRowsMode(conn := input_conn; chunkSize := input_chunkSize)
+  db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1766,10 +1830,10 @@
 
   PQsetResultAttrs
 
-  **Форма вызова:**
+  **Форма вызова [`PQsetResultAttrs`](../../docs/core_catalog/bindings/db.lm2#L19820):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetResultAttrs(res := input_res; numAttributes := input_numAttributes; attDescs := input_attDescs)
+  db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1782,10 +1846,10 @@
 
   Выбор режима построчной обработки
 
-  **Форма вызова:**
+  **Форма вызова [`PQsetSingleRowMode`](../../docs/core_catalog/bindings/db.lm2#L20094):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetSingleRowMode(conn := input_conn)
+  db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1798,10 +1862,10 @@
 
   * CAPI3REF: Возвращает размер открытого BLOB * METHOD: sqlite3_blob * * ^Возвращает размер в byte BLOB, доступного через * успешно открытый [handle BLOB] в своем единственном argument. ^Процедуры * инкрементного ввода-вывода больших двоичных объектов могут только читать или перезаписывать * существующее содержимое больших двоичных объектов; они не могут изменить размер капли. * * Эта процедура работает только с [BLOB handle], который был создан * предыдущим успешным вызовом [sqlite3_blob_open()] и который * не был закрыт с помощью [sqlite3_blob_close()]. Передача любого другого pointer в * этой подпрограмме приводит к неопределенному и, возможно, нежелательному поведению.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L24774):**
 
   ```lm2
-  db\sql\sqlite3\blob_bytes(arg1 := input_arg1)
+  db\sql\sqlite3\blob_bytes(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1814,10 +1878,10 @@
 
   * CAPI3REF: Закрыть handle BLOB * DESTRUCTOR: sqlite3_blob * * ^Эта function закрывает открытый handle [BLOB]. ^(handle BLOB закрывается * безусловно. Даже если эта подпрограмма возвращает error code, * handle по-прежнему закрыт.)^ * * ^Если закрываемый handle большого двоичного объекта был открыт для доступа read-write, и если * база данных находится в режиме автоматической фиксации и нет других открытых handle больших двоичных объектов read-write или активных операторов записи, текущая транзакция * фиксируется. ^Если при совершении транзакции возникает ошибка, * возвращается error code и транзакция откатывается. * * Вызов этой function с argument, который не является pointer NULL или * handle открытого объекта, приводит к неопределенному поведению. ^Вызов этой подпрограммы * с null pointer (например, который был бы возвращен при неудачном вызове * [sqlite3_blob_open()]) является безвредным бездействием. ^В противном случае, если этой function * передан действительный handle открытого объекта, значения, возвращаемые function * sqlite3_errcode() и sqlite3_errmsg(), устанавливаются перед возвратом.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_blob_close`](../../docs/core_catalog/bindings/db.lm2#L24782):**
 
   ```lm2
-  db\sql\sqlite3\blob_close(arg1 := input_arg1)
+  db\sql\sqlite3\blob_close(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1830,10 +1894,10 @@
 
   * CAPI3REF: открыть BLOB для инкрементального ввода-вывода * METHOD: sqlite3 * CONSTRUCTOR: sqlite3_blob * * ^(Этот интерфейс открывает [BLOB handle | handle] для BLOB, расположенного * в строке iRow, столбец zColumn, таблица zTable в базе данных zDb; * другими словами, тот же BLOB, который будет выбран по: * * * SELECT zColumn FROM zDb.zTable WHERE [rowid] = iRow * )^ * * ^(parameter zDb не является имя файла, содержащего базу данных, * а скорее символическое имя базы данных. Для подключенных баз данных это * имя, которое появляется после ключевого слова AS в операторе [ATTACH]. * Имя основного файла базы данных — "main". Для таблиц TEMP * имя базы данных — "temp".)^ * * ^Если parameter flags ненулевой, то BLOB открывается для чтения * и записи. ^Если parameter flags равен нулю, BLOB открывается * для доступа read-only. * * ^(В случае успеха возвращается [SQLITE_OK] и новый [handle BLOB] сохраняется * в *ppBlob. В противном случае возвращается [error code] и, если error code * не равен SQLITE_MISUSE, *ppBlob , устанавливается значение NULL.)^ ^Это означает, что при условии * API не используется неправильно, всегда безопасно вызвать [sqlite3_blob_close()] * для *ppBlob после возврата этой function. * * Эта function завершается с ошибкой SQLITE_ERROR, если выполняется любое из следующих условий: * <ul> * <li> ^(База данных zDb не существует)^, * <li> ^(Таблица zTable не существует в базе данных zDb)^, * <li> ^(Таблица zTable представляет собой таблицу WITHOUT ROWID )^, * <li> ^(Столбец zColumn не существует)^, * <li> ^(Строка iRow отсутствует в таблице)^, * <li> ^(Указанный столбец строки iRow содержит значение, которое не является * TEXT или BLOB value)^, * <li> ^(Столбец zColumn является частью index, ограничение PRIMARY KEY or UNIQUE * и большой двоичный объект открывается для доступа на чтение/запись)^, * <li> ^([ограничения внешнего ключа | ограничения внешнего ключа] включены, * столбец zColumn является частью определения [дочернего ключа], и большой двоичный объект * открывается для доступа для чтения/записи)^. * </ul> * * ^Если она не возвращает SQLITE_MISUSE, эта function устанавливает * error code и сообщение [подключение к базе данных], доступные через * [sqlite3_errcode()] и [sqlite3_errmsg()] и связанные function. * * BLOB, на который ссылается sqlite3_blob_open(), можно прочитать с помощью * интерфейса [sqlite3_blob_read()] и изменить с помощью * [sqlite3_blob_write()]. handle [BLOB] можно переместить в * другую строку той же таблицы с помощью интерфейса [sqlite3_blob_reopen()] *. Однако столбец, таблица или база данных [handle BLOB] * не могут быть изменены после открытия [handle BLOB]. * * ^(Если строка, на которую указывает handle BLOB, изменена с помощью * [UPDATE], [DELETE],  или [ON CONFLICT] side-effects *), то handle BLOB помечен как "expired". * Это верно, если изменен любой столбец строки, даже столбец *, отличный от того, в котором открыт handle BLOB.)^ * ^Вызовы [sqlite3_blob_read()] и [sqlite3_blob_write()] для * handle BLOB с истекшим сроком действия завершаются с ошибкой с кодом возврата [SQLITE_ABORT]. * ^(Изменения, записанные в BLOB до истечения срока действия BLOB, не * откатываются по истечении срока действия BLOB. Такие изменения в конечном итоге будут * зафиксированы, если транзакция продолжит завершаться.)^ * * ^Используйте интерфейс [sqlite3_blob_bytes()] для определения размера * открытого BLOB-объекта. ^Размер BLOB-объекта не может быть изменен этим * интерфейсом. Используйте команду [UPDATE] SQL , чтобы изменить размер * blob. * * ^Интерфейсы [sqlite3_bind_zeroblob()] и [sqlite3_result_zeroblob()] * и встроенная function [zeroblob] SQL могут использоваться для создания * заполненного нулями большого двоичного объекта для чтения или записи с использованием интерфейса инкрементных больших двоичных объектов. * * Чтобы избежать утечки ресурсов, каждый открытый [BLOB handle] должен в конечном итоге * быть освобожден вызовом [sqlite3_blob_close()]. * * См. также: [sqlite3_blob_close()], * [sqlite3_blob_reopen()], [sqlite3_blob_read()], * [sqlite3_blob_bytes()], [sqlite3_blob_write()].
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_blob_open`](../../docs/core_catalog/bindings/db.lm2#L21833):**
 
   ```lm2
-  db\sql\sqlite3\blob_open(arg1 := input_arg1; zDb := input_zDb; zTable := input_zTable; zColumn := input_zColumn; iRow := input_iRow; flags := input_flags; ppBlob := input_ppBlob)
+  db\sql\sqlite3\blob_open(input_arg1 input_zDb input_zTable input_zColumn input_iRow input_flags input_ppBlob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1846,10 +1910,10 @@
 
   * CAPI3REF: инкрементальное чтение данных из A BLOB * METHOD: sqlite3_blob * * ^(Эта function используется для чтения данных из открытого [BLOB handle] в * buffer, предоставленный вызывающей стороной. N byte данных копируются в buffer Z * из открытого BLOB, начиная со offset. iOffset.)^ * * ^Если offset iOffset меньше N byte от конца BLOB, * [SQLITE_ERROR] , возвращается и данные не считываются. ^Если N или iOffset * меньше нуля, возвращается [SQLITE_ERROR] и данные не считываются. * ^Размер большого двоичного объекта (и, следовательно, максимальное значение N+iOffset) * можно определить с помощью интерфейса [sqlite3_blob_bytes()]. * * ^Попытка чтения из [BLOB handle] с истекшим сроком действия завершается неудачно с * error code [SQLITE_ABORT]. * * ^(В случае успеха sqlite3_blob_read() возвращает SQLITE_OK. * В противном случае возвращается [error code] или [расширенный error code].)^ * * Эта процедура работает только с [BLOB handle], который был создан * предыдущим успешным вызовом [sqlite3_blob_open()] и который * не был закрыт [sqlite3_blob_close()]. Передача любого другого pointer в * этой подпрограмме приводит к неопределенному и, возможно, нежелательному поведению. * * См. также: [sqlite3_blob_write()].
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_blob_read`](../../docs/core_catalog/bindings/db.lm2#L21375):**
 
   ```lm2
-  db\sql\sqlite3\blob_read(arg1 := input_arg1; Z := input_Z; N := input_N; iOffset := input_iOffset)
+  db\sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1862,10 +1926,10 @@
 
   * CAPI3REF: перемещение handle BLOB в новую строку * METHOD: sqlite3_blob * * ^Эта function используется для перемещения существующего [handle BLOB] так, чтобы он указывал * на другую строку той же таблицы базы данных. ^Новая строка идентифицируется * по значению rowid, переданному в качестве второго argument. Изменить можно * только строку. ^База данных, таблица и столбец, в которых открыт handle большого двоичного объекта *, остаются прежними. Перемещение существующего handle [BLOB] в новую строку происходит * быстрее, чем закрытие существующего handle и открытие нового. * * ^(Новая строка должна соответствовать тем же критериям, что и для [sqlite3_blob_open()] - * она должна существовать, и в * указанном столбце должно храниться либо BLOB-объект, либо текстовое значение.)^ ^Если новая строка отсутствует в таблице, или если * она не содержит BLOB-объекта или текстового значения, или если происходит другая ошибка, * возвращается error code SQLite, и handle BLOB-объекта считается прерванным. * ^Все последующие вызовы [sqlite3_blob_read()], [sqlite3_blob_write()] or * [sqlite3_blob_reopen()] для прерванного handle большого двоичного объекта немедленно возвращают * SQLITE_ABORT. ^Вызов [sqlite3_blob_bytes()] для прерванного handle BLOB-объекта * всегда возвращает ноль. * * ^Эта function устанавливает error code и сообщение handle базы данных.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L21355):**
 
   ```lm2
-  db\sql\sqlite3\blob_reopen(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\blob_reopen(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1878,10 +1942,10 @@
 
   * CAPI3REF: запись данных в A BLOB инкрементно * METHOD: sqlite3_blob * * ^(Эта function используется для записи данных в открытый [BLOB handle] из * buffer, предоставленного вызывающей стороной. N byte данных копируются из buffer Z * в открытый BLOB, начиная со offset. iOffset.)^ * * ^(В случае успеха sqlite3_blob_write() возвращает SQLITE_OK. * В противном случае возвращается [error code] или [расширенный error code].)^ * ^Если не возвращается SQLITE_MISUSE, эта function устанавливает * error code [подключение к базе данных] и сообщение, доступное через * [sqlite3_errcode()] и [sqlite3_errmsg()] и связанные function. * * ^Если [BLOB handle], переданный в качестве первого argument, не был открыт для * записи (parameter flags для [sqlite3_blob_open()] был равен нулю), * эта function возвращает [SQLITE_READONLY]. * * Эта function может изменять только содержимое BLOB; * невозможно увеличить размер BLOB с помощью этого API. * ^Если offset iOffset меньше N byte от конца BLOB, * [SQLITE_ERROR] , возвращается и данные не записываются. Размер * BLOB (и, следовательно, максимальное значение N+iOffset) можно определить * с помощью интерфейса [sqlite3_blob_bytes()]. ^Если N или iOffset * меньше нуля, возвращается [SQLITE_ERROR] и данные не записываются. * * ^Попытка записи в истёкший [BLOB handle] завершается с * error code [SQLITE_ABORT]. ^Записи в BLOB, выполненные * до истечения [BLOB handle], не откатываются из-за * истечения handle, хотя эти изменения, конечно, могли * быть перезаписаны statement, из-за которого истёк BLOB handle, * либо другими независимыми statements. * * Эта процедура работает только с handle [BLOB], который был создан * предыдущим успешным вызовом [sqlite3_blob_open()] и который * не был закрыт с помощью [sqlite3_blob_close()]. Передача любого другого pointer в * этой подпрограмме приводит к неопределенному и, возможно, нежелательному поведению. * * См. также: [sqlite3_blob_read()].
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_blob_write`](../../docs/core_catalog/bindings/db.lm2#L21339):**
 
   ```lm2
-  db\sql\sqlite3\blob_write(arg1 := input_arg1; z := input_z; n := input_n; iOffset := input_iOffset)
+  db\sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1894,10 +1958,10 @@
 
   * CAPI3REF: Подсчитать количество измененных строк * METHOD: sqlite3 * * ^Эти function возвращают количество строк, измененных, вставленных или * удаленных последним выполненным оператором INSERT, UPDATE or DELETE * при соединении с базой данных, указанном единственным parameter. * Эти две function идентичны, за исключением type return value * и того, что если количество строк, измененных самым последним INSERT, UPDATE, *  или DELETE, превышает максимальное значение, поддерживаемое type "int", то * return value sqlite3_changes() не определено. ^Выполнение любого другого * type оператора SQL не изменяет значение, возвращаемое этими function. * Для целей этого интерфейса оператор CREATE TABLE AS SELECT  * не считается оператором INSERT, UPDATE  или DELETE и, следовательно, строки, * добавленные в новую таблицу оператором CREATE TABLE AS SELECT , * не учитываются. * * ^Учитываются только изменения, сделанные непосредственно оператором INSERT, UPDATE  или DELETE - вспомогательные изменения, вызванные [CREATE TRIGGER | triggers], * [действиями внешнего ключа] или разрешением ограничения [REPLACE], не учитываются. * * Изменения в представлении, перехваченные * [INSTEAD OF trigger | INSTEAD OF триггеры] не учитываются. ^Значение *, возвращаемое function sqlite3_changes() сразу после выполнения оператора INSERT, UPDATE or * DELETE для представления, всегда равно нулю. Учитываются только изменения, внесенные в реальные * таблицы. * * Ситуация усложняется, если function sqlite3_changes() выполняется * во время работы триггерной программы. Это может произойти, если программа * использует function [changes() SQL] или если какая-либо другая callback * напрямую вызывает sqlite3_changes(). По сути: * * <ul> * <li> ^(Перед входом в программу-триггер сохраняется значение, возвращаемое function * sqlite3_changes(). После завершения программы триггера * восстанавливается исходное значение.)^ * * <li> ^(Внутри программы триггера каждый оператор INSERT, UPDATE  и DELETE * устанавливает значение, возвращаемое sqlite3_changes() * после завершения, как обычно. Конечно, это значение не будет включать * любые изменения, выполненные подтриггерами, поскольку sqlite3_changes() * значение будет сохраняться и восстанавливаться после запуска каждого подтриггера.)^ * </ul> * * ^Это означает, что если function Changes() SQL (или подобная) используется * первым оператором INSERT, UPDATE or DELETE внутри триггера, она * возвращает значение, установленное при запуске вызывающего оператора. выполнение. * ^Если он используется вторым или последующим таким оператором в программе триггера, * return value отражает количество строк, измененных * предыдущим оператором INSERT, UPDATE  или DELETE в том же триггере. * * Если отдельный thread вносит изменения в то же соединение с базой данных * во время работы [sqlite3_changes()], то return value * является непредсказуемым и бессмысленным. * * См. также: * <ul> * <li>  интерфейс [sqlite3_total_changes()] * <li> [прагма count_changes] * <li> function [changes() SQL] * <li> [data_version] прагма] * </ul>
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_changes`](../../docs/core_catalog/bindings/db.lm2#L24583):**
 
   ```lm2
-  db\sql\sqlite3\changes(arg1 := input_arg1)
+  db\sql\sqlite3\changes(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1910,10 +1974,10 @@
 
   * Возвращает количество изменений в последнем выполненном операторе DML *.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_changes64`](../../docs/core_catalog/bindings/db.lm2#L24555):**
 
   ```lm2
-  db\sql\sqlite3\changes64(arg1 := input_arg1)
+  db\sql\sqlite3\changes64(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1926,10 +1990,10 @@
 
   * CAPI3REF: Количество столбцов в наборе результатов * METHOD: sqlite3_stmt * * ^Интерфейс sqlite3_data_count(P) возвращает количество столбцов в * текущей строке набора результатов [подготовленного оператора] P. * ^Если подготовленный оператор P не имеет результатов, готовых к возврату * (через вызовы [sqlite3_column_int | sqlite3_column()] семейства * интерфейсов), тогда sqlite3_data_count(P) возвращает 0. * ^Процедура sqlite3_data_count(P) также возвращает 0, если P является pointer NULL. * ^Подпрограмма sqlite3_data_count(P) возвращает 0, если предыдущий вызов * [sqlite3_step](P) вернул [SQLITE_DONE]. ^ sqlite3_data_count(P) * вернет ненулевое значение, если предыдущий вызов [sqlite3_step](P) вернул * [SQLITE_ROW], за исключением случая [PRAGMA incremental_vacuum] * , где он всегда возвращает ноль, поскольку каждый шаг этой многошаговой * прагмы возвращает 0 столбцов данных. * * См. также: [sqlite3_column_count()]
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_data_count`](../../docs/core_catalog/bindings/db.lm2#L25156):**
 
   ```lm2
-  db\sql\sqlite3\data_count(pStmt := input_pStmt)
+  db\sql\sqlite3\data_count(input_pStmt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1942,10 +2006,10 @@
 
   * CAPI3REF: включение или отключение расширенных кодов результатов * METHOD: sqlite3 * * ^Процедура sqlite3_extended_result_codes() включает или отключает функцию * [расширенные коды результатов] SQLite. ^Расширенные коды результатов * по умолчанию отключены в целях исторической совместимости.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L23137):**
 
   ```lm2
-  db\sql\sqlite3\extended_result_codes(arg1 := input_arg1; onoff := input_onoff)
+  db\sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1958,10 +2022,10 @@
 
   * CAPI3REF: идентификатор последней вставки * METHOD: sqlite3 * * ^Каждая запись в большинстве таблиц SQLite (за исключением [WITHOUT ROWID] tables) * имеет уникальный подписанный bit 64 * integer ключ, называемый [ROWID | "rowid"]. ^Идентификатор строки всегда доступен * как необъявленный столбец с именем ROWID, OID, или _ROWID_, если эти * имена также не используются явно объявленными столбцами. ^Если * в таблице есть столбец type [INTEGER PRIMARY KEY] , то этот столбец * является другим псевдонимом для идентификатора строки. * * ^Интерфейс sqlite3_last_insert_rowid(D) обычно возвращает [rowid] * самого последнего успешного [INSERT] в таблицу rowid или [виртуальную таблицу] * при подключении к базе данных D. ^Вставки в [WITHOUT ROWID] таблицы * не записываются. ^Если в соединении с базой данных D не было ни одного успешного ввода [INSERT] в таблицы rowid, то sqlite3_last_insert_rowid(D) возвращает * ноль. * * Значение, возвращаемое этой function, не только устанавливается автоматически при вставке строк в таблицы * базы данных, но и может быть установлено явно с помощью * [sqlite3_set_last_insert_rowid()] * * Некоторые реализации виртуальных таблиц могут INSERT добавлять строки в таблицы rowid как часть * фиксации транзакции (например, для сброса данных, накопленных в memory * на диск). В этом случае последующие вызовы этой function возвращают * идентификатор строки, связанный с этими внутренними операциями INSERT, что приводит * к неинтуитивным результатам. Реализации виртуальных таблиц, которые записывают * таблицы rowid таким образом, могут избежать этой проблемы, восстанавливая исходное * значение rowid с помощью [sqlite3_set_last_insert_rowid()] перед возвратом * управления пользователю. * * ^(Если в триггере возникает [INSERT], то эта процедура * вернет [rowid] вставленной строки, пока триггер * работает. После завершения программы-триггера значение, возвращаемое * этой подпрограммой, возвращается к тому, которое было до запуска триггера.)^ * * ^[INSERT], который завершается неудачно из-за нарушения ограничения, не является * успешным [INSERT] и не меняет значение, возвращаемое этой * подпрограммой. ^ Таким образом, INSERT OR FAIL, INSERT OR IGNORE, INSERT OR ROLLBACK, *  и INSERT OR ABORT  не вносят никаких изменений в return value этой * процедуры, если их вставка не удалась. ^(Когда INSERT OR REPLACE *  обнаруживает нарушение ограничения, он не завершается. * INSERT продолжает завершаться после удаления строк, вызвавших * проблему с ограничением, поэтому INSERT OR REPLACE  всегда будет * изменять * return value этого интерфейса.)^ * * ^Для целей этой процедуры [INSERT] считается * успешным, даже если он впоследствии повторяется назад. * * Эта function доступна для операторов SQL через * [last_insert_rowid() SQL function]. * * Если отдельный thread выполняет новую [INSERT] в том же * соединении с базой данных во время работы function [sqlite3_last_insert_rowid()] * и, таким образом, изменяет последнюю вставку [rowid], * тогда значение, возвращаемое [sqlite3_last_insert_rowid()] является * непредсказуемым и может не совпадать ни со старой, ни с новой * последней вставкой [rowid].
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L24564):**
 
   ```lm2
-  db\sql\sqlite3\last_insert_rowid(arg1 := input_arg1)
+  db\sql\sqlite3\last_insert_rowid(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1974,10 +2038,10 @@
 
   * Эта function предназначена для вызова только из callback * перед обновлением.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_preupdate_blobwrite`](../../docs/core_catalog/bindings/db.lm2#L24636):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_blobwrite(arg1 := input_arg1)
+  db\sql\sqlite3\preupdate_blobwrite(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1990,10 +2054,10 @@
 
   * CAPI3REF: установите значение последней вставленной строки. * METHOD: sqlite3 * * method sqlite3_set_last_insert_rowid(D, R) позволяет приложению * устанавливать значение, возвращаемое вызовом sqlite3_last_insert_rowid(D) в R * без вставки строки в базу данных.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L22426):**
 
   ```lm2
-  db\sql\sqlite3\set_last_insert_rowid(arg1 := input_arg1; arg2 := input_arg2)
+  db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2006,10 +2070,10 @@
 
   Вернуть текущее значение для p
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_str_value`](../../docs/core_catalog/bindings/db.lm2#L25243):**
 
   ```lm2
-  db\sql\sqlite3\str_value(arg1 := input_arg1)
+  db\sql\sqlite3\str_value(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2022,10 +2086,10 @@
 
   * CAPI3REF: Извлечение метаданных о столбце таблицы * METHOD: sqlite3 * * ^(Процедура sqlite3_table_column_metadata(X,D,T,C,....) возвращает * информацию о столбце C таблицы T в базе данных D * в [подключение к базе данных] X.)^ ^Интерфейс sqlite3_table_column_metadata() * возвращает SQLITE_OK и заполняет pointer, отличные от NULL, в * последних пяти argument соответствующими значениями, если указанный * столбец существует. ^Интерфейс sqlite3_table_column_metadata() возвращает * SQLITE_ERROR, если указанный столбец не существует. * ^Если parameter имя_столбца function sqlite3_table_column_metadata() является pointer * NULL, то эта процедура просто проверяет существование * таблицы и возвращает SQLITE_OK, если таблица существует, и SQLITE_ERROR, если * нет. Если parameter имени таблицы T при вызове * sqlite3_table_column_metadata(X,D,T,C,...) равен NULL, то результатом будет * неопределенное поведение. * * ^Столбец идентифицируется вторым, третьим и четвертым parameter * этой function. ^(Второй parameter — это либо имя базы данных * (т. е. "main", "temp",  или присоединенная база данных), содержащей указанную * таблицу, либо NULL.)^ ^Если это NULL, то во всех подключенных базах данных выполняется поиск * таблицы с использованием того же алгоритма, который используется ядром базы данных для * разрешения неполных ссылок на таблицы. * * ^Третий и четвертый parameter этой function — это имя таблицы и * столбца нужного столбца соответственно. * * ^Метаданные возвращаются путем записи в ячейки memory, переданные в качестве 5-го * и последующих parameter этой function. ^Любой из этих argument может быть * NULL, и в этом случае соответствующий элемент метаданных опускается. * * ^( * <table border="1"> * <tr><th> parameter <th> type вывода <th> Описание * * <tr><td> 5th <td> const char* <td> datatype * <tr><td> 6th <td> const char* <td> Имя последовательности сопоставления по умолчанию * <tr><td> 7th <td> int <td> True, если столбец имеет ограничение not NULL * <tr><td> 8th <td> int <td> True, если столбец является частью PRIMARY KEY * <tr><td> 9th <td> int <td> True, если столбец равен [AUTOINCREMENT] * </table> * )^ * * ^memory, на которую указывают pointer символов, возвращаемые для type объявления * и последовательности сопоставления, действительна до следующего * вызов любой function SQLite API. * * ^Если указанная таблица на самом деле является представлением, возвращается [error code]. * * ^Если указанный столбец — "rowid", "oid" или "_rowid_", а таблица * не является [WITHOUT ROWID] table и * [INTEGER PRIMARY KEY] column был явно объявлен, то выходные * parameter устанавливаются для явно объявленного столбца. ^(Если столбец * [INTEGER PRIMARY KEY] ] отсутствует, то выходные данные * для [rowid] устанавливаются следующим образом: * * * datatype: "INTEGER" * последовательность сопоставления: "BINARY" * ненулевое значение: 0 * первичный ключ: 1 * автоматическое увеличение: 0 * )^ * * ^Эта function заставляет все схемы базы данных считываться с диска и * анализироваться, если это еще не было сделано, и возвращает ошибку, если * обнаружены какие-либо ошибки при загрузке схемы.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L21685):**
 
   ```lm2
-  db\sql\sqlite3\table_column_metadata(db := input_db; zDbName := input_zDbName; zTableName := input_zTableName; zColumnName := input_zColumnName; pzDataType := input_pzDataType; pzCollSeq := input_pzCollSeq; pNotNull := input_pNotNull; pPrimaryKey := input_pPrimaryKey; pAutoinc := input_pAutoinc)
+  db\sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName input_zColumnName input_pzDataType input_pzCollSeq input_pNotNull input_pPrimaryKey input_pAutoinc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,10 +2102,10 @@
 
   * CAPI3REF: Общее количество измененных строк * METHOD: sqlite3 * * ^Эти function возвращают общее количество строк, вставленных, измененных или * удаленных всеми операторами [INSERT], [UPDATE] or [DELETE], завершенными * с момента открытия соединения с базой данных, включая те, которые * выполняются как часть триггерных программ. Эти две function идентичны, за исключением type * return value и того, что если количество строк, * измененных соединением, превышает максимальное значение, поддерживаемое type "int", то * return value sqlite3_total_changes() не определено. ^Выполнение * любого другого type оператора SQL не влияет на значение, возвращаемое * sqlite3_total_changes(). * * ^Изменения, внесенные в рамках [действий внешнего ключа], * включаются в подсчет, а изменения, внесенные в рамках разрешения ограничения REPLACE, * нет. ^Изменения представления, перехваченные триггерами INSTEAD OF *, не учитываются. * * Интерфейс [sqlite3_total_changes(D)] сообщает только количество * строк, которые были изменены из-за выполнения оператора SQL для соединения * с базой данных D. Любые изменения, сделанные другими соединениями с базой данных, игнорируются. * Чтобы обнаружить изменения в файле базы данных из * других подключений к базе данных, используйте команду [PRAGMA data_version] ] или * [SQLITE_FCNTL_DATA_VERSION] [управление файлами]. * * Если отдельный thread вносит изменения в то же соединение с базой данных * во время работы [sqlite3_total_changes()], то return value * будет непредсказуемым и бессмысленным. * * См. также: * <ul> * <li>  интерфейс [sqlite3_changes()] * <li> [прагма count_changes] * <li> function [changes() SQL] * <li> [data_version] pragma] * <li> [SQLITE_FCNTL_DATA_VERSION] [управление файлами] * </ul>
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_total_changes`](../../docs/core_catalog/bindings/db.lm2#L24669):**
 
   ```lm2
-  db\sql\sqlite3\total_changes(arg1 := input_arg1)
+  db\sql\sqlite3\total_changes(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2054,10 +2118,10 @@
 
   * Возвращает количество изменений с момента открытия handle базы данных.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_total_changes64`](../../docs/core_catalog/bindings/db.lm2#L24570):**
 
   ```lm2
-  db\sql\sqlite3\total_changes64(arg1 := input_arg1)
+  db\sql\sqlite3\total_changes64(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,10 +2134,10 @@
 
   * CAPI3REF: Значения ограничений в xBestIndex() * METHOD: sqlite3_index_info * * . Этот API можно использовать только внутри [xBestIndex|xBestIndex method] * реализации [виртуальной таблицы]. Результат вызова этого интерфейса * извне method xBestIndex не определен и, вероятно, вреден. * * ^Когда интерфейс sqlite3_vtab_rhs_value(P,J,V) вызывается изнутри, * method [xBestIndex] реализации [виртуальной таблицы], где P является * копией pointer object [sqlite3_index_info], переданного в xBestIndex, а * J является index на основе 0 в P->aConstraint[], то эта процедура * пытается установить *V в значение правого операнда * этого ограничения, если правый операнд известен. ^Если правый операнд * неизвестен, то *V устанавливается на pointer NULL. * ^Интерфейс sqlite3_vtab_rhs_value(P,J,V) возвращает SQLITE_OK, если * и только если для *V установлено значение. ^Интерфейс sqlite3_vtab_rhs_value(P,J,V) * возвращает SQLITE_NOTFOUND, если правая часть J-го * ограничения недоступна. ^Интерфейс sqlite3_vtab_rhs_value() * может возвращать код результата, отличный от SQLITE_OK или SQLITE_NOTFOUND, если * что-то пойдет не так. * * Интерфейс sqlite3_vtab_rhs_value() обычно успешен, только если * правый операнд ограничения является литеральным значением в исходном * операторе SQL. Если правый операнд является выражением или ссылкой * на какой-либо другой столбец или [parameter хоста], то sqlite3_vtab_rhs_value() *, вероятно, вернет [SQLITE_NOTFOUND]. * * ^(Некоторые ограничения, например [SQLITE_INDEX_CONSTRAINT_ISNULL] и * [SQLITE_INDEX_CONSTRAINT_ISNOTNULL], не имеют правого операнда. Для таких * ограничений sqlite3_vtab_rhs_value() всегда возвращает SQLITE_NOTFOUND.)^ * * ^object [sqlite3_value], возвращаемый в *V, является защищенным sqlite3_value * и остается действительным на протяжении всего вызова method xBestIndex. * ^Когда xBestIndex возвращает значение, object sqlite3_value, возвращенный * sqlite3_vtab_rhs_value(), автоматически освобождается. * * "_rhs_" в названии этой процедуры является сокращением от * "Right-Hand Side".
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3_vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L23107):**
 
   ```lm2
-  db\sql\sqlite3\vtab_rhs_value(arg1 := input_arg1; arg2 := input_arg2; ppVal := input_ppVal)
+  db\sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2086,10 +2150,10 @@
 
   * CAPI3REF: добавление объекта в группу изменений * * Эта function аналогична sqlite3changegroup_change_int64(). Он конфигурирует * текущие накопленные изменения с помощью значения blob вместо integer 64-bit *. parameter pVal указывает на buffer, содержащий большой двоичный объект. parameter * nVal — размер blob в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L22537):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_blob(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; pVal := input_pVal; nVal := input_nVal)
+  db\sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2102,10 +2166,10 @@
 
   * CAPI3REF: применить набор изменений к базе данных * * Применить набор изменений или набор исправлений к базе данных. Эти function пытаются * обновить базу данных "main", подключенную к обработке базы данных, с изменениями, найденными в * наборе изменений, переданном через второй и третий argument. * * Все изменения, сделанные этими function, заключаются в транзакцию точки сохранения. * Если возникает какая-либо другая ошибка (кроме сбоя ограничения при попытке * записи в целевую базу данных), то транзакция точки сохранения * откатывается, восстанавливая целевую базу данных в ее исходное состояние, и возвращается * error code SQLite. Кроме того, начиная с версии 3.51.0, * an error code и сообщение об ошибке, доступ к которым можно получить с помощью API * [sqlite3_errcode()] и [sqlite3_errmsg()] *, остаются в handle базы данных. * * Четвертый argument (xFilter), передаваемый этим function, — это "filter * callback". Можно передать NULL, и в этом случае все изменения в * наборе изменений будут применены к базе данных. Для sqlite3changeset_apply() и * sqlite3_changeset_apply_v2(), если это не NULL, то он вызывается один раз * для каждой таблицы, на которую внесено хотя бы одно изменение в наборе изменений. В этом * случае имя таблицы передается в качестве второго argument, а копия * pointer context передается в качестве шестого argument для apply() или apply_v2() * в качестве первого. Если "filter callback" возвращает ноль, то попытка * применить какие-либо изменения к таблице не предпринимается. В противном случае, если return value * не равно нулю, будут предприняты все изменения, связанные с таблицей. * * Для sqlite3_changeset_apply_v3() callback xFilter вызывается один раз * для каждого изменения. Вторым argument в этом случае является sqlite3_changeset_iter *, который можно запросить с помощью обычных API для получения подробной * информации о текущем изменении. Если в этом случае "filter callback" возвращает ноль, то * попытка применить текущее изменение не предпринимается. Если возвращается ненулевое значение, применяется изменение *. * * Для каждой таблицы, которая не исключена callback фильтра, эта function * проверяет, содержит ли целевая база данных совместимую таблицу. Таблица * считается совместимой, если выполняются все следующие условия: * * <ul> * <li>  Таблица имеет то же имя, что и имя, записанное в * наборе изменений, и * <li> Таблица имеет по крайней мере столько столбцов, сколько записано в * наборе изменений, и * <li> Таблица имеет столбцы первичного ключа в той же позиции, что * записано в наборе изменений. * </ul> * * Если совместимой таблицы нет, это не является ошибкой, но никакие * изменения, связанные с таблицей, не применяются. Предупреждающее сообщение выдается * через механизм sqlite3_log() с error code SQLITE_SCHEMA. Для каждой таблицы в наборе изменений выдается не более * одного такого предупреждения. * * Для каждого изменения, для которого существует совместимая таблица, предпринимается попытка * изменить содержимое таблицы в соответствии с каждым изменением UPDATE, INSERT  или DELETE *, которое не исключено callback фильтра. Если изменение невозможно * применить чисто, может быть вызвана function обработчика конфликтов, переданная в качестве пятого argument * в sqlite3changeset_apply(). Описание того, * когда именно вызывается обработчик конфликтов для каждого type изменений, приведено ниже. * * В отличие от argument xFilter, xConflict не может быть передан NULL. Результаты * передачи чего-либо, кроме допустимого pointer function, в качестве argument xConflict * не определены. * * Каждый раз, когда вызывается function обработчика конфликтов, она должна возвращать один * из [SQLITE_CHANGESET_OMIT], [SQLITE_CHANGESET_ABORT] или * [SQLITE_CHANGESET_REPLACE]. SQLITE_CHANGESET_REPLACE может быть возвращен только * если второй argument, переданный в обработчик конфликта, * является либо SQLITE_CHANGESET_DATA, либо SQLITE_CHANGESET_CONFLICT. Если обработчик конфликтов * возвращает недопустимое значение, все уже сделанные изменения откатываются, и * вызов sqlite3changeset_apply() возвращает SQLITE_MISUSE. Различные * действия выполняются sqlite3changeset_apply() в зависимости от значения, * возвращаемого каждым вызовом function обработчика конфликтов. Обратитесь к * документации по трем * [SQLITE_CHANGESET_OMIT|доступным return value] для получения подробной информации. * * <dl> * <dt>DELETE Changes<dd> * Для каждого изменения DELETE function проверяет, содержит ли целевая база данных * строку с тем же значением (или значениями) первичного ключа, что и * исходные значения строк, хранящиеся в наборе изменений. Если это так, и значения, * хранящиеся во всех столбцах, не являющихся первичными ключами, также совпадают со значениями, хранящимися в * наборе изменений, строка удаляется из целевой базы данных. * * Если найдена строка с совпадающими значениями первичного ключа, но одно или несколько * field непервичного ключа содержат значение, отличное от исходного * значения строки, сохраненного в наборе изменений, * вызывается function обработчика конфликтов с [SQLITE_CHANGESET_DATA] в качестве второго argument. Если * таблица базы данных имеет больше столбцов, чем записано в наборе изменений, * только значения этих field, не являющихся первичными ключами, сравниваются с * текущим содержимым базы данных - любые конечные столбцы таблицы базы данных * игнорируются. * * Если в базе данных не найдена строка с совпадающими значениями первичного ключа, * вызывается function обработчика конфликтов с [SQLITE_CHANGESET_NOTFOUND] *, переданным в качестве второго argument. * * Если предпринята попытка операции DELETE, но SQLite возвращает SQLITE_CONSTRAINT * (что может произойти только в случае нарушения ограничения внешнего ключа), * вызывается function обработчика конфликтов с [SQLITE_CHANGESET_CONSTRAINT] *, переданным в качестве второго argument. Сюда входит случай, когда попытка операции DELETE * предпринимается, поскольку более ранний вызов function обработчика конфликтов * вернул [SQLITE_CHANGESET_REPLACE]. * * <dt>INSERT Changes<dd> * Для каждого изменения INSERT * делается попытка вставить новую строку в база данных. Если строка набора изменений содержит меньше field, чем * таблица базы данных, конечные field заполняются значениями * по умолчанию. * * Если попытка вставки строки не удалась, поскольку база данных уже * содержит строку с теми же значениями первичного ключа, вызывается function обработчика конфликтов * со вторым argument, установленным в * [SQLITE_CHANGESET_CONFLICT]. * * Если попытка вставить строку не удалась из-за нарушения какого-либо другого ограничения * (например, не NULL или UNIQUE), function обработчика конфликтов * вызывается со вторым argument, установленным в [SQLITE_CHANGESET_CONSTRAINT]. * Сюда входит случай, когда операция INSERT повторяется, поскольку * более ранний вызов function обработчика конфликтов вернул * [SQLITE_CHANGESET_REPLACE]. * * <dt>UPDATE Changes<dd> * Для каждого изменения UPDATE function проверяет, содержит ли целевая база данных * строку с тем же значением (или значениями) первичного ключа, что и * исходные значения строк, хранящиеся в наборе изменений. Если это так, и значения *, хранящиеся во всех измененных столбцах непервичного ключа, также совпадают со значениями, * хранящимися в наборе изменений, строка обновляется в целевой базе данных. * * Если найдена строка с совпадающими значениями первичного ключа, но одно или несколько * измененных field непервичного ключа содержат значение, отличное от * исходного значения строки, хранящегося в наборе изменений, вызывается function обработчика конфликтов * с [SQLITE_CHANGESET_DATA] в качестве второго argument. Поскольку * изменения UPDATE содержат только значения для field, не являющихся первичными ключами, которые * подлежат изменению, только эти field должны соответствовать исходным значениям, * чтобы избежать callback обработчика конфликтов SQLITE_CHANGESET_DATA. * * Если в базе данных не найдена строка с совпадающими значениями первичного ключа, * вызывается function обработчика конфликтов с [SQLITE_CHANGESET_NOTFOUND] *, переданным в качестве второго argument. * * Если предпринята попытка операции UPDATE, но SQLite возвращает * SQLITE_CONSTRAINT, вызывается function обработчика конфликтов с * [SQLITE_CHANGESET_CONSTRAINT], переданным в качестве второго argument. * Сюда входит случай, когда операция UPDATE предпринята после * возврата более раннего вызова function обработчика конфликтов * [SQLITE_CHANGESET_REPLACE]. * </dl> * * . Безопасно выполнять операторы SQL, включая те, которые записывают * таблицу, к которой относится callback, из callback xConflict. * Это можно использовать для дальнейшей настройки стратегии разрешения * конфликтов приложения. * * Если выходные parameter (ppRebase) и (pnRebase) не NULL и * входные данные представляют собой набор изменений (а не набор исправлений), то sqlite3changeset_apply_v2() * может установить (*ppRebase) так, чтобы он указывал на "rebase", который можно использовать с * sqlite3_rebaser buffer API перед возвратом. В этом случае (*pnRebase)* устанавливается размер buffer в byte. Вызывающая сторона * несет ответственность за освобождение любого такого buffer с помощью sqlite3_free(). buffer * выделяется и заполняется только в том случае, если при применении набора исправлений * возник один или несколько конфликтов. Дополнительную информацию см. в комментариях к API sqlite3_rebaser *. * * Поведение sqlite3changeset_apply_v2() и его потокового эквивалента * можно изменить, передав комбинацию * [SQLITE_CHANGESETAPPLY_NOSAVEPOINT | поддерживаемые flag] в качестве девятого parameter. * * Обратите внимание, что sqlite3changeset_apply_v2() API  все еще является экспериментальным * и поэтому может быть изменен.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L23276):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx)
+  db\sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2118,10 +2182,10 @@
 
   * CAPI3REF: Потоковые версии function API. * * Шесть потоковых function API xxx_strm()  служат целям, аналогичным * соответствующим непотоковым function API: * * <table border=1 style="margin-left:8ex;margin-right:8ex"> * <tr><th>Потоковая function<th>Непоточный эквивалент</th> * <tr><td>sqlite3changeset_apply_strm<td>[sqlite3changeset_apply] * <tr><td>sqlite3changeset_apply_strm_v2<td>[sqlite3changeset_apply_v2] * <tr><td>sqlite3changeset_concat_strm<td>[sqlite3changeset_concat] * <tr><td>sqlite3changeset_invert_strm<td>[sqlite3changeset_invert] * <tr><td>sqlite3changeset_start_strm<td>[sqlite3changeset_start] * <tr><td>sqlite3session_changeset_strm<td>[sqlite3session_changeset] * <tr><td>sqlite3session_patchset_strm<td>[sqlite3session_patchset] * </table> * * Непотоковые function, которые принимают наборы изменений (или наборы исправлений) в качестве входных данных * требуют, чтобы весь набор изменений хранился в одном buffer в memory. * Аналогично, те, которые возвращают набор изменений или патчей, делают это, * возвращая pointer на один большой buffer, выделенный с помощью sqlite3_malloc(). * Обычно это удобно. Однако если приложению, работающему в * среде с малым объемом memory, требуется обрабатывать очень большие наборы изменений, * большие непрерывные выделения memory могут стать обременительными. * * Чтобы избежать этой проблемы, вместо одного большого buffer входные данные * передаются потоковым function API посредством callback, которую * вызывает модуль сеансов для постепенного запроса входных данных * по мере необходимости. Во всех случаях пара parameter function API, таких как * * * int nChangeset, * void *pChangeset, * * * , заменяется на: * * * int (*xInput)(void *pIn, void *pData, int *pnData), * void *pIn, * * * Каждый раз, когда модуль сеансов вызывает callback xInput, первый передаваемый argument * является копией предоставленного pointer context pIn. Второй argument *, pData, указывает на размер buffer (*pnData) в byte. Предполагая, что ошибка * не возникает, method xInput должен скопировать до (*pnData) byte данных * в buffer и установить (*pnData) фактическое количество скопированных * byte перед возвратом SQLITE_OK. Если вход полностью исчерпан, (*pnData) * должен быть установлен в ноль, чтобы указать это. Или, в случае возникновения ошибки, должен быть возвращен error code SQLite*. Во всех случаях, если callback xInput возвращает * ошибку, вся обработка прекращается, и потоковая function API * возвращает копию error code вызывающему объекту. * * В случае sqlite3changeset_start_strm() callback xInput может быть * вызван модулем сеансов в любой момент времени существования * iterator. Если такой callback xInput возвращает ошибку, iterator * входит в состояние ошибки, в результате чего все последующие вызовы function iterator * немедленно завершаются с ошибкой с тем же error code, который был возвращен xInput. * * Аналогично, потоковые function API, которые возвращают наборы изменений (или наборы исправлений), * возвращают их частями с помощью callback, а не через * pointer на один большой buffer. В этом случае пара parameter, * таких как: * * * int *pnChangeset, * void **ppChangeset, * * * , заменяется на: * * * int (*xOutput)(void *pOut, const void *pData, int nData), * void *pOut * * *  callback xOutput вызывается ноль или более раз для возврата * данных в приложение. Первый parameter, передаваемый каждому вызову, представляет собой копию pointer * pOut, предоставленного приложением. Второй parameter, pData, * указывает на buffer размером nData в byte, содержащий фрагмент возвращаемых * выходных данных. Если callback xOutput успешно обрабатывает * предоставленные данные, он должен вернуть SQLITE_OK, указывая на успех. В противном случае * он должен вернуть какой-либо другой error code SQLite. В этом случае обработка * немедленно прекращается, и потоковая function API возвращает копию * error code xOutput приложению. * * Модуль сеансов никогда не вызывает callback xOutput, если для третьего parameter * установлено значение меньше или равное нулю. Кроме этого, * не предоставляется никаких гарантий относительно размера возвращаемых фрагментов данных.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L21451):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx)
+  db\sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2132,57 +2196,57 @@
 
 - [`db\sql\sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L23302)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L23302):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_v2(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882)
+  Источник: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882) · [sqlite3.c:13204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9715fb4863f9bb44).
 
 - [`db\sql\sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L21503)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L21503):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_v2_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sqlite3.h:13330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13330)
+  Источник: [sqlite3.h:13330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13330) · [sqlite3.c:13652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13652)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b9b94555b853dfc4).
 
 - [`db\sql\sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L23328)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L23328):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_v3(db := input_db; nChangeset := input_nChangeset; pChangeset := input_pChangeset; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sqlite3.h:12899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12899)
+  Источник: [sqlite3.h:12899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12899) · [sqlite3.c:13221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13221)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_72c0973cb270bed6).
 
 - [`db\sql\sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L21477)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L21477):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_apply_v3_strm(db := input_db; xInput := input_xInput; pIn := input_pIn; xFilter := input_xFilter; xConflict := input_xConflict; pCtx := input_pCtx; ppRebase := input_ppRebase; pnRebase := input_pnRebase; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_apply_v3_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347)
+  Источник: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347) · [sqlite3.c:13669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_595edb9f3f6503cf).
 
@@ -2190,10 +2254,10 @@
 
   * CAPI3REF: Объединение двух object набора изменений * * Эта function используется для объединения двух наборов изменений, A и B, в * один набор изменений. Результатом является набор изменений, эквивалентный применению * набора изменений A с последующим набором изменений B. * * Эта function объединяет два входных набора изменений с помощью * object sqlite3_changegroup. Его вызов дает такие же результаты, как и следующий фрагмент кода: * * * sqlite3_changegroup *pGrp; * rc = sqlite3_changegroup_new(&pGrp); * if( rc==SQLITE_OK ) rc = sqlite3changegroup_add(pGrp, nA, pA); * if( rc==SQLITE_OK ) rc = sqlite3changegroup_add(pGrp, nB, pB); * if( rc==SQLITE_OK ){ * rc = sqlite3changegroup_output(pGrp, pnOut, ppOut); * }else{ * *ppOut = 0; * *pnOut = 0; * } * * * Подробности см. в документации sqlite3_changegroup ниже.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L21224):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_concat(nA := input_nA; pA := input_pA; nB := input_nB; pB := input_pB; pnOut := input_pnOut; ppOut := input_ppOut)
+  db\sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input_pnOut input_ppOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2206,10 +2270,10 @@
 
   * Потоковая версия sqlite3changeset_concat().
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_concat_strm`](../../docs/core_catalog/bindings/db.lm2#L20889):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_concat_strm(xInputA := input_xInputA; pInA := input_pInA; xInputB := input_xInputB; pInB := input_pInB; xOutput := input_xOutput; pOut := input_pOut)
+  db\sql\sqlite3\sqlite3changeset_concat_strm(input_xInputA input_pInA input_xInputB input_pInB input_xOutput input_pOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2222,10 +2286,10 @@
 
   * CAPI3REF: получение конфликтующих значений строк из iterator набора изменений * METHOD: sqlite3_changeset_iter * *  Эту function следует использовать только с object iterator, переданными * callback обработчика конфликтов с помощью [sqlite3changeset_apply()] с помощью * [SQLITE_CHANGESET_DATA] или [SQLITE_CHANGESET_CONFLICT]. Если эта function * вызывается на любом другом iterator, возвращается [SQLITE_MISUSE], а *ppValue * устанавливается в NULL. * * argument iVal должен быть больше или равен 0 и меньше числа * столбцов в таблице, на которые влияет текущее изменение. В противном случае возвращается * [SQLITE_RANGE], а для *ppValue устанавливается значение NULL. * * В случае успеха эта function устанавливает *ppValue так, чтобы он указывал на защищенный * object sqlite3_value, содержащий значение iVal из * "conflicting row", связанного с текущим callback обработчика конфликтов *, и возвращает SQLITE_OK. * * Если возникает какая-либо другая ошибка (например, условие OOM), возвращается error code SQLite *, а для *ppValue устанавливается значение NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L22736):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_conflict(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+  db\sql\sqlite3\sqlite3changeset_conflict(input_pIter input_iVal input_ppValue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2238,10 +2302,10 @@
 
   * CAPI3REF: Завершение iterator набора изменений * METHOD: sqlite3_changeset_iter * * Эта function используется для финализации iterator, выделенного с помощью * [sqlite3changeset_start()]. * * Эту function следует вызывать только для iterator, созданных с помощью function * [sqlite3changeset_start()]. Если приложение вызывает эту * function с iterator, переданным обработчику конфликтов * [sqlite3changeset_apply()], [SQLITE_MISUSE] , это немедленно возвращается, и * вызов не имеет никакого эффекта. * * Если при вызове function sqlite3changeset_xxx() * возникла ошибка (например, [SQLITE_CORRUPT] в [sqlite3changeset_next()] или * [SQLITE_NOMEM] в [sqlite3changeset_new()]), то эта function возвращает error code, * соответствующий этой ошибке. В противном случае * возвращается SQLITE_OK. Это сделано для того, чтобы разрешить следующий шаблон (псевдокод): * * * sqlite3changeset_start(); * while( SQLITE_ROW==sqlite3changeset_next() ){ * // Сделайте что-нибудь с изменением. * } * rc = sqlite3changeset_finalize(); * if( rc!=SQLITE_OK ){ * // Произошла ошибка * } *
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L24806):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_finalize(pIter := input_pIter)
+  db\sql\sqlite3\sqlite3changeset_finalize(input_pIter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2254,10 +2318,10 @@
 
   * CAPI3REF: определение количества нарушений ограничений внешнего ключа * METHOD: sqlite3_changeset_iter * * Эта function может быть вызвана только с iterator, переданным в callback обработчика конфликтов * SQLITE_CHANGESET_FOREIGN_KEY. В этом случае * она устанавливает выходную переменную в общее количество известных * нарушений внешнего ключа в целевой базе данных и возвращает SQLITE_OK. * * Во всех остальных случаях эта function возвращает SQLITE_MISUSE.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L22774):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_fk_conflicts(pIter := input_pIter; pnOut := input_pnOut)
+  db\sql\sqlite3\sqlite3changeset_fk_conflicts(input_pIter input_pnOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2270,10 +2334,10 @@
 
   * CAPI3REF: инвертировать набор изменений * * Эта function используется для "invert" object набора изменений. Применение инвертированного * набора изменений к базе данных отменяет эффект применения неинвертированного * набора изменений. В частности: * * <ul> * <li> Каждое изменение DELETE заменяется на INSERT, и * <li> Каждое изменение INSERT заменяется на DELETE, и * <li> Для каждого изменения UPDATE значения old.* и new.* меняются местами. * </ul> * * Эта function не меняет порядок появления изменений в * наборе изменений. Оно просто меняет смысл каждого отдельного изменения. * * В случае успеха pointer на buffer, содержащий инвертированный набор изменений, * сохраняется в *ppOut, размер того же buffer сохраняется в *pnOut, и * возвращается SQLITE_OK. В случае возникновения ошибки *pnOut и *ppOut * обнуляются и возвращается error code SQLite. * * Вызывающая сторона несет ответственность за вызов sqlite3_free() * по pointer *ppOut, чтобы освободить выделение buffer после успешного * вызова этой function. * * предупреждение/TODO: В настоящее время эта function предполагает, что входные данные являются действительным * набором изменений. Если это не так, результаты не определены.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L21171):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_invert(nIn := input_nIn; pIn := input_pIn; pnOut := input_pnOut; ppOut := input_ppOut)
+  db\sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2286,10 +2350,10 @@
 
   * Потоковая версия sqlite3changeset_invert().
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_invert_strm`](../../docs/core_catalog/bindings/db.lm2#L20906):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_invert_strm(xInput := input_xInput; pIn := input_pIn; xOutput := input_xOutput; pOut := input_pOut)
+  db\sql\sqlite3\sqlite3changeset_invert_strm(input_xInput input_pIn input_xOutput input_pOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2302,10 +2366,10 @@
 
   * CAPI3REF: Получить новые.* Значения из iterator набора изменений * METHOD: sqlite3_changeset_iter * * argument pIter, передаваемый этой function, может быть либо iterator, * переданным обработчику конфликтов с помощью [sqlite3changeset_apply()], либо iterator, * созданным с помощью [sqlite3changeset_start()]. В последнем случае последний * вызов [sqlite3changeset_next()] должен был вернуть SQLITE_ROW. * Более того, его можно вызвать только в том случае, если type изменения, на который в данный момент * указывает iterator, — это [SQLITE_UPDATE] или [SQLITE_INSERT]. В противном случае * эта function возвращает [SQLITE_MISUSE] и устанавливает для *ppValue значение NULL. * * argument iVal должен быть больше или равен 0 и меньше числа * столбцов в таблице, на которые влияет текущее изменение. В противном случае возвращается * [SQLITE_RANGE], а для *ppValue устанавливается значение NULL. * * В случае успеха эта function устанавливает *ppValue так, чтобы он указывал на защищенный * object sqlite3_value, содержащий значение iVal из вектора * новых значений строк, сохраненных как часть изменения UPDATE или INSERT, и * возвращает SQLITE_OK. Если изменение представляет собой UPDATE и не включает * новое значение для запрошенного столбца, для *ppValue устанавливается значение NULL и возвращается * SQLITE_OK. Название function происходит от того, что * это похоже на столбцы "new.*", доступные для обновления или удаления * триггеров. * * Если возникает какая-либо другая ошибка (например, условие OOM), возвращается error code SQLite *, а для *ppValue устанавливается значение NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L22747):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_new(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+  db\sql\sqlite3\sqlite3changeset_new(input_pIter input_iVal input_ppValue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2318,10 +2382,10 @@
 
   * CAPI3REF: Улучшенный iterator набора изменений * METHOD: sqlite3_changeset_iter * * Эту function можно использовать только с iterator, созданными function * [sqlite3changeset_start()]. Если он вызывается на iterator, переданном *, возвращается callback обработчика конфликтов с помощью [sqlite3changeset_apply()], SQLITE_MISUSE * ], и вызов не имеет никакого эффекта. * * Сразу после того, как iterator создан sqlite3changeset_start(), он * не указывает на какие-либо изменения в наборе изменений. Предполагая, что набор изменений * не пуст, первый вызов этой function перемещает iterator так, чтобы он * указывал на первое изменение в наборе изменений. Каждый последующий вызов * продвигает iterator, указывая на следующее изменение в наборе изменений (если таковое имеется). Если * ошибок не происходит и iterator указывает на допустимое изменение после того, как вызов * sqlite3changeset_next() продвинул его вперед, возвращается SQLITE_ROW. * В противном случае, если все изменения в наборе изменений уже были посещены, * возвращается SQLITE_DONE. * * При возникновении ошибки возвращается error code SQLite. Возможные error code * включают SQLITE_CORRUPT (если buffer набора изменений поврежден) или * SQLITE_NOMEM.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L24815):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_next(pIter := input_pIter)
+  db\sql\sqlite3\sqlite3changeset_next(input_pIter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2334,10 +2398,10 @@
 
   * CAPI3REF: Получить старые значения.* Значения из iterator набора изменений * METHOD: sqlite3_changeset_iter * * argument pIter, передаваемый этой function, может быть либо iterator, * переданным обработчику конфликтов с помощью [sqlite3changeset_apply()], либо iterator, * созданным с помощью [sqlite3changeset_start()]. В последнем случае последний * вызов [sqlite3changeset_next()] должен был вернуть SQLITE_ROW. * Более того, его можно вызвать только в том случае, если type изменения, на который в данный момент * указывает iterator, — это [SQLITE_DELETE] или [SQLITE_UPDATE]. В противном случае * эта function возвращает [SQLITE_MISUSE] и устанавливает для *ppValue значение NULL. * * argument iVal должен быть больше или равен 0 и меньше числа * столбцов в таблице, на которые влияет текущее изменение. В противном случае возвращается * [SQLITE_RANGE], а для *ppValue устанавливается значение NULL. * * В случае успеха эта function устанавливает *ppValue так, чтобы он указывал на защищенный * object sqlite3_value, содержащий значение iVal из вектора * исходных значений строк, сохраненных как часть изменения UPDATE или DELETE, и * возвращает SQLITE_OK. Название function связано с тем, что этот * похож на столбцы "old.*", доступные для обновления или удаления триггеров. * * Если возникает какая-либо другая ошибка (например, условие OOM), возвращается error code SQLite *, а для *ppValue устанавливается значение NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L22758):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_old(pIter := input_pIter; iVal := input_iVal; ppValue := input_ppValue)
+  db\sql\sqlite3\sqlite3changeset_old(input_pIter input_iVal input_ppValue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2350,10 +2414,10 @@
 
   * CAPI3REF: получение текущей операции из iterator набора изменений * METHOD: sqlite3_changeset_iter * * argument pIter, передаваемый этой function, может быть либо iterator, * переданным обработчику конфликтов с помощью [sqlite3changeset_apply()], либо iterator, * созданным с помощью [sqlite3changeset_start()]. В последнем случае последний * вызов [sqlite3changeset_next()] должен был вернуть [SQLITE_ROW]. Если это * не так, эта function возвращает [SQLITE_MISUSE]. * * argument pOp, pnCol  и pzTab не могут быть NULL. При возврате три * выходных значения устанавливаются с помощью этих pointer: * * *pOp устанавливается в одно из [SQLITE_INSERT], [SQLITE_DELETE] or [SQLITE_UPDATE] * в зависимости от type изменения, на которое в данный момент указывает iterator; * * *pnCol устанавливает количество столбцов в таблице, на которые повлияло изменение; и * * *pzTab указывает на завершающуюся нулем string в кодировке utf-8, содержащую * имя таблицы, на которую влияет текущее изменение. buffer остается * действительным до тех пор, пока на iterator не будет вызвана sqlite3changeset_next() или пока не вернется function обработчика конфликтов. * * Если pbIndirect не является NULL, то для *pbIndirect устанавливается значение true (1), если изменение * является косвенным изменением, или false (0) в противном случае. См. документацию * [sqlite3session_indirect()] для описания прямых и косвенных * изменений. * * Если ошибок не происходит, возвращается SQLITE_OK. Если ошибка все же возникает, возвращается error code * SQLite. В этом случае значениям выходных переменных * нельзя доверять.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L22701):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_op(pIter := input_pIter; pzTab := input_pzTab; pnCol := input_pnCol; pOp := input_pOp; pbIndirect := input_pbIndirect)
+  db\sql\sqlite3\sqlite3changeset_op(input_pIter input_pzTab input_pnCol input_pOp input_pbIndirect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2366,10 +2430,10 @@
 
   * CAPI3REF: получение определения первичного ключа таблицы * METHOD: sqlite3_changeset_iter * * Для каждой измененной таблицы набор изменений включает следующее: * * <ul> * <li> Количество столбцов в таблице и * <li> Какие из этих столбцов составляют таблицы PRIMARY KEY. * </ul> * * Эта function используется для определения того, какие столбцы составляют PRIMARY KEY of * таблица, измененная изменением, на которое в данный момент указывает iterator pIter. * В случае успеха *pabPK будет указывать на array записей nCol, где * nCol — количество столбцов в таблице. Элементам *pabPK присваивается значение * 0x01, если соответствующий столбец является частью первичного ключа таблицы, или * 0x00, если это не так. * * Если argument pnCol не равен NULL, то *pnCol устанавливается равным количеству столбцов * в таблице. * * Если эта function вызывается, когда iterator не указывает на допустимую * запись, возвращается SQLITE_MISUSE и выходные переменные обнуляются. В противном случае возвращается * SQLITE_OK и выходные переменные заполняются, как описано * выше.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L22718):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_pk(pIter := input_pIter; pabPK := input_pabPK; pnCol := input_pnCol)
+  db\sql\sqlite3\sqlite3changeset_pk(input_pIter input_pabPK input_pnCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2382,10 +2446,10 @@
 
   * CAPI3REF: Создайте iterator для обхода набора изменений. * CONSTRUCTOR: sqlite3_changeset_iter * * Создайте iterator, используемый для перебора содержимого набора изменений. * В случае успеха *pp устанавливается так, чтобы указывать на handle iterator, и возвращается SQLITE_OK *. В противном случае, если возникает ошибка, *pp устанавливается в ноль и возвращается error code * SQLite. * * Следующие function могут использоваться для продвижения и запроса * iterator набора изменений, созданного этой function: * * <ul> * <li> [sqlite3changeset_next()] * <li> [sqlite3changeset_op()] * <li> [sqlite3changeset_new()] * <li> [sqlite3changeset_old()] * </ul> * *  В конечном итоге вызывающая сторона несет ответственность за уничтожение iterator * путем его передачи в [sqlite3changeset_finalize()]. buffer, содержащий * набор изменений (pChangeset), должен оставаться действительным до тех пор, пока * iterator не будет уничтожен. * * Предполагая, что большой двоичный объект набора изменений был создан одной из function * [sqlite3session_changeset()], [sqlite3changeset_concat()] or * [sqlite3changeset_invert()], все изменения в наборе изменений *, применимые к одной таблице, группируются вместе. Это означает, что когда * приложение выполняет итерацию по набору изменений, используя iterator, созданный * этой function, все изменения, относящиеся к одной таблице, посещаются * последовательно. Нет никаких шансов, что iterator посетит изменение *, которое применяется к таблице X, затем одно для таблицы Y, а затем посетит * другое изменение для таблицы X. * * Поведение sqlite3changeset_start_v2() и его потокового эквивалента * можно изменить, передав комбинацию * [SQLITE_CHANGESETSTART_INVERT | поддерживаемые flag] в качестве четвертого parameter. * * Обратите внимание, что sqlite3changeset_start_v2() API  все еще является экспериментальным * и поэтому может быть изменен.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L24379):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_start(pp := input_pp; nChangeset := input_nChangeset; pChangeset := input_pChangeset)
+  db\sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2396,43 +2460,43 @@
 
 - [`db\sql\sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L24345)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L24345):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_start_strm(pp := input_pp; xInput := input_xInput; pIn := input_pIn)
+  db\sql\sqlite3\sqlite3changeset_start_strm(input_pp input_xInput input_pIn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378)
+  Источник: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378) · [sqlite3.c:238509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_74ecb37d53d2478e).
 
 - [`db\sql\sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L24395)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L24395):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_start_v2(pp := input_pp; nChangeset := input_nChangeset; pChangeset := input_pChangeset; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChangeset input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sqlite3.h:12147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12147)
+  Источник: [sqlite3.h:12147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12147) · [sqlite3.c:12472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7beb97cc4d50636a).
 
 - [`db\sql\sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L24361)
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L24361):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changeset_start_v2_strm(pp := input_pp; xInput := input_xInput; pIn := input_pIn; flags := input_flags)
+  db\sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383)
+  Источник: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383) · [sqlite3.c:238516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_59fcfe3a3f1a6abd).
 
@@ -2440,10 +2504,10 @@
 
   * CAPI3REF: создать набор изменений из object сеанса * METHOD: sqlite3_session * * Получить набор изменений, содержащий изменения в таблицах, прикрепленных к * object сеанса, переданному в качестве первого argument. В случае успеха * установите *ppChangeset для указания на buffer, содержащий набор изменений * и *pnChangeset для размера набора изменений в byte перед возвратом * SQLITE_OK. В случае возникновения ошибки установите для *ppChangeset и *pnChangeset значение * ноль и верните error code SQLite. * * Набор изменений состоит из нуля или более изменений INSERT, UPDATE  и/или DELETE, * каждое из которых представляет собой изменение отдельной строки прикрепленной таблицы. Изменение INSERT * содержит значения каждого field новой строки базы данных. DELETE * содержит исходные значения каждого field удаленной строки базы данных. Изменение * UPDATE содержит исходные значения каждого field обновленной * строки базы данных, а также обновленные значения для каждого обновленного * столбца, не являющегося первичным ключом. Изменение UPDATE не может представлять изменение, которое * изменяет значения столбцов первичного ключа. Если такое изменение сделано, оно * представлено в наборе изменений как DELETE, за которым следует INSERT. * * Изменения не записываются для строк, значения NULL которых хранятся в одном или * нескольких столбцах PRIMARY KEY . Если такая строка вставлена ​​или удалена, * соответствующее изменение не присутствует в наборах изменений, возвращаемых этой * function. Если существующая строка с одним или несколькими значениями NULL, хранящимися в * PRIMARY KEY columns, обновляется так, что все столбцы PRIMARY KEY  не являются NULL, * в наборе изменений появляется только INSERT. Аналогично, если существующая строка * со значениями, отличными от NULL PRIMARY KEY , обновляется так, что для одного или нескольких ее столбцов * PRIMARY KEY  установлено значение NULL, результирующий набор изменений содержит только * DELETE изменение. * * Содержимое набора изменений можно просмотреть с помощью iterator, созданного * с помощью [sqlite3changeset_start()] API. A. Набор изменений может быть применен * к базе данных с совместимой схемой с помощью [sqlite3changeset_apply()] * API. * * . В наборе изменений, сгенерированном этой function, все изменения, * относящиеся к одной таблице, группируются вместе. Другими словами, при итерации * набора изменений или при применении набора изменений к базе данных все изменения, * относящиеся к одной таблице, обрабатываются перед переходом к следующей таблице. Таблицы * сортируются в том же порядке, в котором они были прикреплены (или автоматически прикреплены) * к object sqlite3_session. Порядок, в котором сохраняются изменения, * относящиеся к одной таблице, не определен. * * После успешного вызова этой function * вызывающая сторона несет ответственность за освобождение buffer, который *ppChangeset указывает на использование * [sqlite3_free()]. * * <h3>Changeset Generation</h3> * * После того, как таблица присоединена к object сеанса, object сеанса * записывает значения первичного ключа всех новых строк, вставленных в таблицу. * Он также записывает исходный первичный ключ и другие значения столбцов всех * удаленных или обновленных строк. Для каждого уникального значения первичного ключа данные * записываются только один раз — при первой вставке строки с указанным первичным ключом, * обновлении или удалении за время существования сеанса. * * Из предыдущего абзаца есть одно исключение: при вставке, * обновлении или удалении строки, если один или несколько столбцов ее первичного ключа содержат * значение NULL, запись об изменении не производится. * * Таким образом, object сеанса накапливает два type записей - те, которые * состоят только из значений первичного ключа (создаются, когда пользователь вставляет * новую запись), и те, которые состоят из значений первичного ключа и * исходных значений других столбцов таблицы (создаются, когда пользователи удаляют * или обновляют запись). * * При вызове этой function запрошенный набор изменений создается с использованием * как накопленных записей, так и текущего содержимого файла базы данных. В частности: * * <ul> * <li> Для каждой записи, сгенерированной вставкой, в базе данных * запрашивается строка с совпадающим первичным ключом. Если он найден, в набор изменений добавляется изменение INSERT *. Если такая строка не найдена, в набор изменений не добавляется * изменение. * * <li> Для каждой записи, созданной в результате обновления или удаления, в базе данных * запрашивается строка с совпадающим первичным ключом. Если такая строка * найдена и одно или несколько field, не являющихся первичными ключами, были * изменены по сравнению с их исходными значениями, в * набор изменений добавляется изменение UPDATE. Или, если такая строка не найдена в таблице, в набор изменений добавляется изменение DELETE *. Если в базе данных есть строка с совпадающим * первичным ключом, но все field содержат исходные * значения, в набор изменений не добавляется никаких изменений. * </ul> * * Это означает, среди прочего, что если строка вставлена, а затем * удалена, пока object сеанса активен, ни вставка, ни удаление * не будут присутствовать в наборе изменений. Или, если строка удалена, а затем * строка с теми же значениями первичного ключа вставлена, пока object сеанса * активен, результирующий набор изменений будет содержать изменение UPDATE вместо * DELETE и INSERT. * * Когда object сеанса отключен (см. [sqlite3session_enable()] API), * it) не накапливает записи при вставке, обновлении или удалении строк. * Это может иметь некоторые нелогичные последствия, если в одну строку * записывается более одного раза во время сеанса. Например, если строка * вставлена, когда object сеанса включен, а затем удалена, пока * тот же object сеанса отключен, запись INSERT не появится в * наборе изменений, даже если удаление произошло, пока сеанс был отключен. * Или, если одно field строки обновляется при включенном сеансе, а * затем другое field той же строки обновляется при отключенном сеансе, * результирующий набор изменений будет содержать изменение UPDATE, которое обновляет * оба field.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L23640):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_changeset(pSession := input_pSession; pnChangeset := input_pnChangeset; ppChangeset := input_ppChangeset)
+  db\sql\sqlite3\sqlite3session_changeset(input_pSession input_pnChangeset input_ppChangeset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2456,10 +2520,10 @@
 
   * CAPI3REF: возвращает верхний предел размера набора изменений * METHOD: sqlite3_session * * По умолчанию эта function всегда возвращает 0. Чтобы он возвращал * полезный результат, object sqlite3_session должен быть сконфигурирован * для включения этого API с помощью sqlite3session_object_config() с * глаголом SQLITE_SESSION_OBJCONFIG_SIZE. * * Если эта function включена, она возвращает верхний предел в byte для размера * набора изменений, который мог бы быть создан, если бы был * вызван sqlite3session_changeset(). Окончательный размер набора изменений может быть равен или меньше размера * в byte, возвращаемого этой function.
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L24970):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_changeset_size(pSession := input_pSession)
+  db\sql\sqlite3\sqlite3session_changeset_size(input_pSession)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2472,10 +2536,10 @@
 
   * Потоковая версия sqlite3session_changeset().
 
-  **Форма вызова:**
+  **Форма вызова [`sqlite3session_changeset_strm`](../../docs/core_catalog/bindings/db.lm2#L23532):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_changeset_strm(pSession := input_pSession; xOutput := input_xOutput; pOut := input_pOut)
+  db\sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_pOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

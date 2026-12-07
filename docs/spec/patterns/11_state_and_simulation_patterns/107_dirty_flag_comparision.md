@@ -36,7 +36,7 @@ CacheMake:
     return: @
     make:
         @: state (@: values 0; int: dirty 1; int: cached 0; int: rebuilds 0)
-        return: CacheWrite\reset(state; values)
+        return: CacheWrite\reset(state values)
 
 CacheWrite:
     @CachedMaximum: state
@@ -113,7 +113,7 @@ Maximum:
 
 `CacheRead\get` копирует Throws из выбранного вычисления. Если вычисление завершится ошибкой, присваивание `cached`, сброс флага и увеличение счётчика не выполняются; следующая попытка остаётся необходимой. Отдельная перехватывающая оболочка для сравнения ошибки не нужна.
 
-Операционные вызовы: `@: cache CacheMake\make([3 1 5])`, затем `CacheRead\get(cache)`. Для записи используются именованные аргументы: `CacheWrite\set(state := cache; index := 0; value := 9)`. Это важно: `CacheWrite` также объявляет `values` для `reset`, поэтому позиционные три аргумента для `set` здесь не показаны. `CacheWrite\reset(cache; [-4 -7])` меняет первичный массив и откладывает расчёт до чтения.
+Операционные вызовы: `@: cache CacheMake\make([3 1 5])`, затем `CacheRead\get(cache)`. Для записи используются именованные аргументы: `CacheWrite\set(state := cache, index := 0, value := 9)`. Это важно: `CacheWrite` также объявляет `values` для `reset`, поэтому позиционные три аргумента для `set` здесь не показаны. `CacheWrite\reset(cache, [-4 -7])` меняет первичный массив и откладывает расчёт до чтения.
 
 ## C++
 
@@ -216,8 +216,8 @@ A cached maximum is invalidated by reset and every successful indexed write, inc
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 832 | 53 |
-| LMX — функциональный | 776 | 47 |
+| LMX — процедурный | 831 | 53 |
+| LMX — функциональный | 775 | 47 |
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 

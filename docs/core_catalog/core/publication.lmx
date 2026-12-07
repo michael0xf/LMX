@@ -717,8 +717,8 @@ CoreFamilies:
         ---
         optional:
             default:
-                @: call @RxRepeatOperands\optional
-                @: operand @RxRepeatOperands\optional
+                @: call @RxOptionalOperand\optional
+                @: operand @RxOptionalOperand\optional
             ---
         ---
         repeated:

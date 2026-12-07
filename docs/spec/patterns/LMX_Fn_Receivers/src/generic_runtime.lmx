@@ -18,7 +18,7 @@ FxOne:
     return: @
     make:
         @: out (copy(()))
-        sys\resize(out; 1)
+        sys\resize(out 1)
         out[0] := value
         return: out
 
@@ -28,7 +28,7 @@ FxTwo:
     return: @
     make:
         @: out (copy(()))
-        sys\resize(out; 2)
+        sys\resize(out 2)
         out[0] := first
         out[1] := second
         return: out
@@ -57,7 +57,7 @@ FxArguments:
         @: info FxKernel\signature(subject := operation)
         if: length(args) > length(info\inputTypes)
             throw: FxArity()
-        return: FxCapturePrefix\capture(info\inputTypes; args)
+        return: FxCapturePrefix\capture(info\inputTypes args)
 
 FxApply:
     @: operation
@@ -65,7 +65,7 @@ FxApply:
     return: @
     apply:
         throws: copy(@FxThrows\call)
-        @: outcome FxTry\attempt(operation := operation; args := args)
+        @: outcome FxTry\attempt(operation := operation, args := args)
         if: outcome\ok = 0
             throw: FxCallFailure(outcome)
         return: outcome\value
@@ -96,14 +96,14 @@ FxWrap:
         if: info\hasResult != 0
             exitText := @valueExit
         []char: text FxConcat\concat(
-            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; \exitText);
+            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n", \exitText),
             "catch:\n    @: outcome\n    FxCallFailure:\n        FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
         )
         @: engineInfo FxKernel\signature(subject := engine)
-        @: escapingEngine FxFailureFilter\without(engineInfo\throws; "FxCallFailure")
-        @: allFailures FxFailures\union(failures; FxStageFailures\names())
-        allFailures := FxFailures\union(allFailures; escapingEngine)
-        return: FxBuild\make(contract; text; state; allFailures; policy)
+        @: escapingEngine FxFailureFilter\without(engineInfo\throws "FxCallFailure")
+        @: allFailures FxFailures\union(failures, FxStageFailures\names())
+        allFailures := FxFailures\union(allFailures escapingEngine)
+        return: FxBuild\make(contract text state allFailures policy)
 
 FxOutcome:
     int: ok 0
@@ -118,7 +118,7 @@ FxTry:
     attempt:
         throws: copy(@FxThrows\kernel)
         @: info FxKernel\signature(subject := operation)
-        return: FxKernel\attempt(operation; args; info\throws)
+        return: FxKernel\attempt(operation args info\throws)
 
 FxFailures:
     @: first
@@ -127,7 +127,7 @@ FxFailures:
     union:
         throws: copy(@FxThrows\sequence)
         # Builder интернирует и устраняет повторные имена. Список не фиксирован.
-        return: FxAppend\append(first; second)
+        return: FxAppend\append(first second)
 
 # One comparison body receives its real typed Array arguments explicitly.
 # Internal exact name comparison, not a new public text operation.
@@ -140,16 +140,16 @@ FxFailureFilter:
     return: @
     without:
         @: out (copy(()))
-        sys\resize(out; length(names))
+        sys\resize(out, length(names))
         int: used 0
         int: i 0
         while: i < length(names)
             []char: name \names[i]
-            if: FxEqualFields\equalFields(name; excluded) = 0
+            if: FxEqualFields\equalFields(name excluded) = 0
                 out[used] := names[i]
                 used += 1
             i += 1
-        sys\resize(out; used)
+        sys\resize(out used)
         return: out
 
 
@@ -165,19 +165,19 @@ FxValueSame:
     test:
         throws: copy(@FxThrows\predicate)
         if: same != 0
-            return: FxSeqPredicate\truth(FxApply\apply(same; FxTwo\make(first; second)))
+            return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
         int: firstArray FxKernel\acceptsRequirement(
-            candidate := first;
+            candidate := first,
             requirement := FxEqualityTypes\array[0]
         )
         int: secondArray FxKernel\acceptsRequirement(
-            candidate := second;
+            candidate := second,
             requirement := FxEqualityTypes\array[0]
         )
         if: firstArray != secondArray
             return: 0
         if: firstArray != 0
-            return: FxEqualFields\equalFields(first; second)
+            return: FxEqualFields\equalFields(first second)
         return: \first = \second
 
 

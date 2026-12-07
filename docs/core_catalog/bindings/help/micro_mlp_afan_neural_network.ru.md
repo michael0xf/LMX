@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_4740df7b22b29d1d"></a>
 ## `activation_function`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `func` | `ActivationFunction` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `func` | `c.ActivationFunction` | — |
 
 ```c
 double activation_function ( double x , ActivationFunction func )
@@ -20,10 +22,10 @@ double activation_function ( double x , ActivationFunction func )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`activation_function`](../ml.lm2#L42):**
 
 ```lm2
-ml\afan_neural_network\activation_function(x := input_x; func := input_func)
+ml\afan_neural_network\activation_function(input_x input_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,10 +40,10 @@ ml\afan_neural_network\activation_function(x := input_x; func := input_func)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `func` | `ActivationFunction` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `func` | `c.ActivationFunction` | — |
 
 ```c
 double activation_function_derivative ( double x , ActivationFunction func )
@@ -49,10 +51,10 @@ double activation_function_derivative ( double x , ActivationFunction func )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`activation_function_derivative`](../ml.lm2#L48):**
 
 ```lm2
-ml\afan_neural_network\activation_function_derivative(x := input_x; func := input_func)
+ml\afan_neural_network\activation_function_derivative(input_x input_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,11 +69,11 @@ ml\afan_neural_network\activation_function_derivative(x := input_x; func := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Параметр исходного C-объявления. |
-| `expected_output` | `double *` | Параметр исходного C-объявления. |
-| `learning_rate` | `double` | Параметр исходного C-объявления. |
+| `network` | `@c.NeuralNetwork` | — |
+| `expected_output` | `@double` | — |
+| `learning_rate` | `double` | — |
 
 ```c
 void backward_propagation ( NeuralNetwork * network , double * expected_output , double learning_rate )
@@ -79,10 +81,10 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`backward_propagation`](../ml.lm2#L127):**
 
 ```lm2
-ml\afan_neural_network\backward_propagation(network := input_network; expected_output := input_expected_output; learning_rate := input_learning_rate)
+ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,10 +99,10 @@ ml\afan_neural_network\backward_propagation(network := input_network; expected_o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output` | `double` | Параметр исходного C-объявления. |
-| `expected_output` | `double` | Параметр исходного C-объявления. |
+| `output` | `double` | — |
+| `expected_output` | `double` | — |
 
 ```c
 double compute_error ( double output , double expected_output )
@@ -111,15 +113,15 @@ double compute_error ( double output , double expected_output )
 **Пример LMX:**
 
 ```lm2
-ml\afan_neural_network\compute_error(3.0; 1.0)
+ml\afan_neural_network\compute_error(3.0 1.0)
 ```
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`compute_error`](../ml.lm2#L30):**
 
 ```lm2
-ml\afan_neural_network\compute_error(output := input_output; expected_output := input_expected_output)
+ml\afan_neural_network\compute_error(input_output input_expected_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -134,12 +136,12 @@ ml\afan_neural_network\compute_error(output := input_output; expected_output := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output` | `double *` | Параметр исходного C-объявления. |
-| `expected_output` | `double *` | Параметр исходного C-объявления. |
-| `length` | `int` | Параметр исходного C-объявления. |
-| `loss_function` | `LossFunction` | Параметр исходного C-объявления. |
+| `output` | `@double` | — |
+| `expected_output` | `@double` | — |
+| `length` | `int` | — |
+| `loss_function` | `c.LossFunction` | — |
 
 ```c
 double compute_loss ( double * output , double * expected_output , int length , LossFunction loss_function )
@@ -147,10 +149,10 @@ double compute_loss ( double * output , double * expected_output , int length , 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`compute_loss`](../ml.lm2#L143):**
 
 ```lm2
-ml\afan_neural_network\compute_loss(output := input_output; expected_output := input_expected_output; length := input_length; loss_function := input_loss_function)
+ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,11 +167,11 @@ ml\afan_neural_network\compute_loss(output := input_output; expected_output := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output` | `double` | Параметр исходного C-объявления. |
-| `expected_output` | `double` | Параметр исходного C-объявления. |
-| `loss_function` | `LossFunction` | Параметр исходного C-объявления. |
+| `output` | `double` | — |
+| `expected_output` | `double` | — |
+| `loss_function` | `c.LossFunction` | — |
 
 ```c
 double compute_loss_derivative ( double output , double expected_output , LossFunction loss_function )
@@ -177,10 +179,10 @@ double compute_loss_derivative ( double output , double expected_output , LossFu
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`compute_loss_derivative`](../ml.lm2#L62):**
 
 ```lm2
-ml\afan_neural_network\compute_loss_derivative(output := input_output; expected_output := input_expected_output; loss_function := input_loss_function)
+ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,12 +197,12 @@ ml\afan_neural_network\compute_loss_derivative(output := input_output; expected_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `num_layers` | `int` | Параметр исходного C-объявления. |
-| `neurons_per_layer` | `const int *` | Параметр исходного C-объявления. |
-| `activation` | `ActivationFunction` | Параметр исходного C-объявления. |
-| `lossFunction` | `LossFunction` | Параметр исходного C-объявления. |
+| `num_layers` | `int` | — |
+| `neurons_per_layer` | `c.lmx_micro_mlp_afan_neural_network_readonly_int_83ab415c6f` | — |
+| `activation` | `c.ActivationFunction` | — |
+| `lossFunction` | `c.LossFunction` | — |
 
 ```c
 NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer , ActivationFunction activation , LossFunction lossFunction )
@@ -210,10 +212,10 @@ NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer 
 
 **Native result:** `NeuralNetwork *`.
 
-**Форма вызова:**
+**Форма вызова [`create_network`](../ml.lm2#L79):**
 
 ```lm2
-ml\afan_neural_network\create_network(num_layers := input_num_layers; neurons_per_layer := input_neurons_per_layer; activation := input_activation; lossFunction := input_lossFunction)
+ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,10 +228,10 @@ ml\afan_neural_network\create_network(num_layers := input_num_layers; neurons_pe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Параметр исходного C-объявления. |
-| `input` | `const double *` | Параметр исходного C-объявления. |
+| `network` | `@c.NeuralNetwork` | — |
+| `input` | `c.lmx_micro_mlp_afan_neural_network_readonly_double_4429459082` | — |
 
 ```c
 void forward_propagation ( NeuralNetwork * network , const double * input )
@@ -237,10 +239,10 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`forward_propagation`](../ml.lm2#L101):**
 
 ```lm2
-ml\afan_neural_network\forward_propagation(network := input_network; input := input_input)
+ml\afan_neural_network\forward_propagation(input_network input_input)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,9 +257,9 @@ ml\afan_neural_network\forward_propagation(network := input_network; input := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Параметр исходного C-объявления. |
+| `network` | `@c.NeuralNetwork` | — |
 
 ```c
 void free_network ( NeuralNetwork * network )
@@ -265,10 +267,10 @@ void free_network ( NeuralNetwork * network )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`free_network`](../ml.lm2#L152):**
 
 ```lm2
-ml\afan_neural_network\free_network(network := input_network)
+ml\afan_neural_network\free_network(input_network)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,11 +285,11 @@ ml\afan_neural_network\free_network(network := input_network)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Параметр исходного C-объявления. |
-| `min` | `double` | Параметр исходного C-объявления. |
-| `max` | `double` | Параметр исходного C-объявления. |
+| `network` | `@c.NeuralNetwork` | — |
+| `min` | `double` | — |
+| `max` | `double` | — |
 
 ```c
 void initialize_weights ( NeuralNetwork * network , double min , double max )
@@ -295,10 +297,10 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`initialize_weights`](../ml.lm2#L114):**
 
 ```lm2
-ml\afan_neural_network\initialize_weights(network := input_network; min := input_min; max := input_max)
+ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,9 +315,9 @@ ml\afan_neural_network\initialize_weights(network := input_network; min := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105` | — |
 
 ```c
 NeuralNetwork * load_network ( const char * filename )
@@ -323,10 +325,10 @@ NeuralNetwork * load_network ( const char * filename )
 
 **Native result:** `NeuralNetwork *`.
 
-**Форма вызова:**
+**Форма вызова [`load_network`](../ml.lm2#L18):**
 
 ```lm2
-ml\afan_neural_network\load_network(filename := input_filename)
+ml\afan_neural_network\load_network(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -341,10 +343,10 @@ ml\afan_neural_network\load_network(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `network` | `@c.NeuralNetwork` | — |
+| `filename` | `c.lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105` | — |
 
 ```c
 void save_network ( NeuralNetwork * network , const char * filename )
@@ -352,10 +354,10 @@ void save_network ( NeuralNetwork * network , const char * filename )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`save_network`](../ml.lm2#L90):**
 
 ```lm2
-ml\afan_neural_network\save_network(network := input_network; filename := input_filename)
+ml\afan_neural_network\save_network(input_network input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

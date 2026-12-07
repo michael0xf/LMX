@@ -26,4 +26,4 @@ Demo:
         @: first (copy(money))
         @: second (copy(money))
         @: third (merge(money; immutable: (int: currency 978)))
-        return: equals(first; second; @MoneyFields\select) * 10 + equals(first; third; @MoneyFields\select)
+        return: equals(first, second, @MoneyFields\select) * 10 + equals(first, third, @MoneyFields\select)

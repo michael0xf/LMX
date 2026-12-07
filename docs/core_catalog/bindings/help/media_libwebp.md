@@ -4,15 +4,17 @@ Pinned source version: `1.6.0`. License: BSD-3-Clause AND LicenseRef-WebM-Patent
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_17429466862cc877"></a>
 ## `SharpYuvComputeConversionMatrix`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `yuv_color_space` | `const SharpYuvColorSpace *` | Parameter of the source C declaration. |
-| `matrix` | `SharpYuvConversionMatrix *` | Parameter of the source C declaration. |
+| `yuv_color_space` | `c.lmx_media_libwebp_readonly_SharpYuvColorSpace_75b0de7683` | — |
+| `matrix` | `@c.SharpYuvConversionMatrix` | — |
 
 ```c
 SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace * yuv_color_space , SharpYuvConversionMatrix * matrix )
@@ -22,10 +24,10 @@ Fills in 'matrix' for the given YUVColorSpace.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`SharpYuvComputeConversionMatrix`](../image.lm2#L61161):**
 
 ```lm2
-image\libwebp\SharpYuvComputeConversionMatrix(yuv_color_space := input_yuv_color_space; matrix := input_matrix)
+image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,24 +40,24 @@ Source: [sharpyuv_csp.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r_ptr` | `const void *` | Parameter of the source C declaration. |
-| `g_ptr` | `const void *` | Parameter of the source C declaration. |
-| `b_ptr` | `const void *` | Parameter of the source C declaration. |
+| `r_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. (argument 1 of the source group `r_ptr, g_ptr, b_ptr`). |
+| `g_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. (argument 2 of the source group `r_ptr, g_ptr, b_ptr`). |
+| `b_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. (argument 3 of the source group `r_ptr, g_ptr, b_ptr`). |
 | `rgb_step` | `int` | distance in bytes between two horizontally adjacent pixels on the |
 | `rgb_stride` | `int` | distance in bytes between two vertically adjacent pixels on the |
 | `rgb_bit_depth` | `int` | number of bits for each r/g/b value. One of: 8, 10, 12, 16. |
-| `y_ptr` | `void *` | Parameter of the source C declaration. |
-| `y_stride` | `int` | Parameter of the source C declaration. |
-| `u_ptr` | `void *` | Parameter of the source C declaration. |
-| `u_stride` | `int` | Parameter of the source C declaration. |
-| `v_ptr` | `void *` | Parameter of the source C declaration. |
-| `v_stride` | `int` | Parameter of the source C declaration. |
+| `y_ptr` | `@` | pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. (argument 1 of the source group `y_ptr, u_ptr, v_ptr`). |
+| `y_stride` | `int` | distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. (argument 1 of the source group `y_stride, u_stride, v_stride`). |
+| `u_ptr` | `@` | pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. (argument 2 of the source group `y_ptr, u_ptr, v_ptr`). |
+| `u_stride` | `int` | distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. (argument 2 of the source group `y_stride, u_stride, v_stride`). |
+| `v_ptr` | `@` | pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. (argument 3 of the source group `y_ptr, u_ptr, v_ptr`). |
+| `v_stride` | `int` | distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. (argument 3 of the source group `y_stride, u_stride, v_stride`). |
 | `yuv_bit_depth` | `int` | number of bits for each y/u/v value. One of: 8, 10, 12. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `yuv_matrix` | `const SharpYuvConversionMatrix *` | RGB to YUV conversion matrix. The matrix values typically |
+| `width` | `int` | width and height of the image in pixels (argument 1 of the source group `width, height`). |
+| `height` | `int` | width and height of the image in pixels (argument 2 of the source group `width, height`). |
+| `yuv_matrix` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | RGB to YUV conversion matrix. The matrix values typically |
 
 ```c
 SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvConversionMatrix * yuv_matrix )
@@ -65,15 +67,15 @@ Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`SharpYuvConvert`](../image.lm2#L62179):**
 
 ```lm2
-image\libwebp\SharpYuvConvert(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; yuv_matrix := input_yuv_matrix)
+image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L113) · [sharpyuv.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L141)
+Source: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L113) · [sharpyuv.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L141) · [sharpyuv.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L119) · [sharpyuv.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L136) · [sharpyuv.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L130) · [sharpyuv.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L133)
 
 
 <a id="method-capi_a3f16b6895972261"></a>
@@ -81,24 +83,24 @@ Source: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r_ptr` | `const void *` | Parameter of the source C declaration. |
-| `g_ptr` | `const void *` | Parameter of the source C declaration. |
-| `b_ptr` | `const void *` | Parameter of the source C declaration. |
-| `rgb_step` | `int` | Parameter of the source C declaration. |
-| `rgb_stride` | `int` | Parameter of the source C declaration. |
-| `rgb_bit_depth` | `int` | Parameter of the source C declaration. |
-| `y_ptr` | `void *` | Parameter of the source C declaration. |
-| `y_stride` | `int` | Parameter of the source C declaration. |
-| `u_ptr` | `void *` | Parameter of the source C declaration. |
-| `u_stride` | `int` | Parameter of the source C declaration. |
-| `v_ptr` | `void *` | Parameter of the source C declaration. |
-| `v_stride` | `int` | Parameter of the source C declaration. |
-| `yuv_bit_depth` | `int` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `options` | `const SharpYuvOptions *` | Parameter of the source C declaration. |
+| `r_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
+| `g_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
+| `b_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
+| `rgb_step` | `int` | — |
+| `rgb_stride` | `int` | — |
+| `rgb_bit_depth` | `int` | — |
+| `y_ptr` | `@` | — |
+| `y_stride` | `int` | — |
+| `u_ptr` | `@` | — |
+| `u_stride` | `int` | — |
+| `v_ptr` | `@` | — |
+| `v_stride` | `int` | — |
+| `yuv_bit_depth` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `options` | `c.lmx_media_libwebp_readonly_SharpYuvOptions_535903a8fe` | — |
 
 ```c
 SHARPYUV_EXTERN int SharpYuvConvertWithOptions ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvOptions * options )
@@ -106,10 +108,10 @@ SHARPYUV_EXTERN int SharpYuvConvertWithOptions ( const void * r_ptr , const void
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`SharpYuvConvertWithOptions`](../image.lm2#L62219):**
 
 ```lm2
-image\libwebp\SharpYuvConvertWithOptions(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; options := input_options)
+image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,9 +126,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `matrix_type` | `SharpYuvMatrixType` | Parameter of the source C declaration. |
+| `matrix_type` | `c.SharpYuvMatrixType` | — |
 
 ```c
 SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( SharpYuvMatrixType matrix_type )
@@ -136,10 +138,10 @@ Returns a pointer to a matrix for one of the predefined colorspaces.
 
 **Native result:** `const SharpYuvConversionMatrix *`.
 
-**Call shape:**
+**Call shape [`SharpYuvGetConversionMatrix`](../image.lm2#L61022):**
 
 ```lm2
-image\libwebp\SharpYuvGetConversionMatrix(matrix_type := input_matrix_type)
+image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,7 +164,7 @@ Returns the library's version number, packed in hexadecimal. See SHARPYUV_VERSIO
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`SharpYuvGetVersion`](../image.lm2#L62882):**
 
 ```lm2
 image\libwebp\SharpYuvGetVersion()
@@ -178,10 +180,10 @@ Source: [sharpyuv.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `yuv_matrix` | `const SharpYuvConversionMatrix *` | Parameter of the source C declaration. |
-| `options` | `SharpYuvOptions *` | Parameter of the source C declaration. |
+| `yuv_matrix` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | — |
+| `options` | `@c.SharpYuvOptions` | — |
 
 ```c
 static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix * yuv_matrix , SharpYuvOptions * options )
@@ -191,10 +193,10 @@ Should always be called, to initialize a fresh SharpYuvOptions structure before 
 
 **Native result:** `SHARPYUV_INLINE int`.
 
-**Call shape:**
+**Call shape [`SharpYuvOptionsInit`](../image.lm2#L61190):**
 
 ```lm2
-image\libwebp\SharpYuvOptionsInit(yuv_matrix := input_yuv_matrix; options := input_options)
+image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,11 +209,11 @@ Source: [sharpyuv.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const SharpYuvConversionMatrix *` | Parameter of the source C declaration. |
-| `arg2` | `SharpYuvOptions *` | Parameter of the source C declaration. |
-| `arg3` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | — |
+| `arg2` | `@c.SharpYuvOptions` | — |
+| `arg3` | `int` | — |
 
 ```c
 SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix * , SharpYuvOptions * , int )
@@ -221,10 +223,10 @@ Internal, version-checked, entry point
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`SharpYuvOptionsInitInternal`](../image.lm2#L61176):**
 
 ```lm2
-image\libwebp\SharpYuvOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,9 +239,9 @@ Source: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `WebPAnimDecoder *` | Parameter of the source C declaration. |
+| `dec` | `@c.WebPAnimDecoder` | (in/out) decoder instance to be deleted |
 
 ```c
 WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )
@@ -249,15 +251,15 @@ Deletes the WebPAnimDecoder object. Parameters: dec - (in/out) decoder instance 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderDelete`](../image.lm2#L62928):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderDelete(dec := input_dec)
+image\libwebp\WebPAnimDecoderDelete(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L360) · [demux.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L363)
+Source: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L360) · [demux.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L363) · [demux.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L362)
 
 
 <a id="method-capi_18d57f56c95fea96"></a>
@@ -265,9 +267,9 @@ Source: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const WebPAnimDecoder *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | (in) decoder instance from which the demuxer object is to be fetched. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN const WebPDemuxer * WebPAnimDecoderGetDemuxer ( const WebPAnimDecoder * dec )
@@ -280,15 +282,15 @@ dec - (in) decoder instance from which the demuxer object is to be fetched.
 
 **Native result:** `WEBP_NODISCARD const WebPDemuxer *`.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderGetDemuxer`](../image.lm2#L61067):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetDemuxer(dec := input_dec)
+image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L349) · [demux.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L357)
+Source: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L349) · [demux.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L357) · [demux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L356)
 
 
 <a id="method-capi_02dde58c9e069586"></a>
@@ -296,10 +298,10 @@ Source: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const WebPAnimDecoder *` | Parameter of the source C declaration. |
-| `info` | `WebPAnimInfo *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | (in) decoder instance to get information from. |
+| `info` | `@c.WebPAnimInfo` | (out) global information fetched from the animation. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * dec , WebPAnimInfo * info )
@@ -309,15 +311,15 @@ Get global information about the animation. Parameters: dec - (in) decoder insta
 
 **Result:** True on success.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderGetInfo`](../image.lm2#L61205):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetInfo(dec := input_dec; info := input_info)
+image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L307) · [demux.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L313)
+Source: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L307) · [demux.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L313) · [demux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L309) · [demux.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L310)
 
 
 <a id="method-capi_13a135dceeaaa027"></a>
@@ -325,11 +327,11 @@ Source: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `WebPAnimDecoder *` | Parameter of the source C declaration. |
-| `buf` | `uint8_t * *` | Parameter of the source C declaration. |
-| `timestamp` | `int *` | Parameter of the source C declaration. |
+| `dec` | `@c.WebPAnimDecoder` | (in/out) decoder instance from which the next frame is to be fetched. |
+| `buf` | `@@c.uint8_t` | (out) decoded frame. |
+| `timestamp` | `@int` | (out) timestamp of the frame in milliseconds. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetNext ( WebPAnimDecoder * dec , uint8_t * * buf , int * timestamp )
@@ -340,15 +342,15 @@ Fetch the next frame from 'dec' based on options supplied to WebPAnimDecoderNew(
 **Result:** False if any of the arguments are NULL, or if there is a parsing or
 decoding error, or if there are no more frames. Otherwise, returns true.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderGetNext`](../image.lm2#L62286):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetNext(dec := input_dec; buf := input_buf; timestamp := input_timestamp)
+image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L316) · [demux.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L328)
+Source: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L316) · [demux.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L328) · [demux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L323) · [demux.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L322) · [demux.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L324)
 
 
 <a id="method-capi_dfcac8f66bb386c1"></a>
@@ -356,9 +358,9 @@ Source: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `const WebPAnimDecoder *` | Parameter of the source C declaration. |
+| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | (in) decoder instance to be checked. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderHasMoreFrames ( const WebPAnimDecoder * dec )
@@ -369,15 +371,15 @@ Check if there are more frames left to decode. Parameters: dec - (in) decoder in
 **Result:** True if 'dec' is not NULL and some frames are yet to be decoded.
 Otherwise, returns false.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderHasMoreFrames`](../image.lm2#L61055):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderHasMoreFrames(dec := input_dec)
+image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L332) · [demux.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L338)
+Source: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L332) · [demux.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L338) · [demux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L334)
 
 
 <a id="method-capi_95db820e57ddacec"></a>
@@ -385,10 +387,10 @@ Source: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `webp_data` | `const WebPData *` | Parameter of the source C declaration. |
-| `dec_options` | `const WebPAnimDecoderOptions *` | Parameter of the source C declaration. |
+| `webp_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | (in) WebP bitstream. This should remain unchanged during the lifetime of the output WebPAnimDecoder object. |
+| `dec_options` | `c.lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234` | (in) decoding options. Can be passed NULL to choose reasonable defaults (in particular, color mode MODE_RGBA will be picked). |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPAnimDecoder * WebPAnimDecoderNew ( const WebPData * webp_data , const WebPAnimDecoderOptions * dec_options )
@@ -399,15 +401,15 @@ Creates and initializes a WebPAnimDecoder object. Parameters: webp_data - (in) W
 **Result:** A pointer to the newly created WebPAnimDecoder object, or NULL in case of
 parsing error, invalid option or memory error.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderNew`](../image.lm2#L61270):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderNew(webp_data := input_webp_data; dec_options := input_dec_options)
+image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L281) · [demux.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L291)
+Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L281) · [demux.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L291) · [demux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L285) · [demux.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L283)
 
 
 <a id="method-capi_e22a86c2433a1f0e"></a>
@@ -415,11 +417,11 @@ Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const WebPData *` | Parameter of the source C declaration. |
-| `arg2` | `const WebPAnimDecoderOptions *` | Parameter of the source C declaration. |
-| `arg3` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `arg2` | `c.lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234` | — |
+| `arg3` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const WebPData * , const WebPAnimDecoderOptions * , int )
@@ -429,10 +431,10 @@ Internal, version-checked, entry point.
 
 **Native result:** `WEBP_NODISCARD WebPAnimDecoder *`.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderNewInternal`](../image.lm2#L61253):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderNewInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,9 +447,9 @@ Source: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec_options` | `WebPAnimDecoderOptions *` | Parameter of the source C declaration. |
+| `dec_options` | `@c.WebPAnimDecoderOptions` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecoderOptions * dec_options )
@@ -457,10 +459,10 @@ Should always be called, to initialize a fresh WebPAnimDecoderOptions structure 
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderOptionsInit`](../image.lm2#L62949):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderOptionsInit(dec_options := input_dec_options)
+image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +475,10 @@ Source: [demux.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `WebPAnimDecoderOptions *` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `@c.WebPAnimDecoderOptions` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDecoderOptions * , int )
@@ -486,10 +488,10 @@ Internal, version-checked, entry point.
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderOptionsInitInternal`](../image.lm2#L62266):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,9 +504,9 @@ Source: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `WebPAnimDecoder *` | Parameter of the source C declaration. |
+| `dec` | `@c.WebPAnimDecoder` | (in/out) decoder instance to be reset |
 
 ```c
 WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )
@@ -514,15 +516,15 @@ Resets the WebPAnimDecoder object, so that next call to WebPAnimDecoderGetNext()
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPAnimDecoderReset`](../image.lm2#L62936):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderReset(dec := input_dec)
+image\libwebp\WebPAnimDecoderReset(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L341) · [demux.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L347)
+Source: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L341) · [demux.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L347) · [demux.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L346)
 
 
 <a id="method-capi_8ac153563341d092"></a>
@@ -530,12 +532,12 @@ Source: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Parameter of the source C declaration. |
-| `frame` | `struct WebPPicture *` | Parameter of the source C declaration. |
-| `timestamp_ms` | `int` | Parameter of the source C declaration. |
-| `config` | `const struct WebPConfig *` | Parameter of the source C declaration. |
+| `enc` | `@c.WebPAnimEncoder` | (in/out) object to which the frame is to be added. |
+| `frame` | `c.lmx_media_libwebp_struct_WebPPicture_7dd11eaedf` | (in/out) frame data in ARGB or YUV(A) format. If it is in YUV(A) format, it will be converted to ARGB, which incurs a small loss. |
+| `timestamp_ms` | `int` | (in) timestamp of this frame in milliseconds. Duration of a frame would be calculated as "timestamp of next frame - timestamp of this frame". Hence, timestamps should be in non-decreasing order. |
+| `config` | `c.lmx_media_libwebp_readonly_struct_WebPConfig_b5ebbfbbf0` | (in) encoding options; can be passed NULL to pick reasonable defaults. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAdd ( WebPAnimEncoder * enc , struct WebPPicture * frame , int timestamp_ms , const struct WebPConfig * config )
@@ -546,15 +548,15 @@ Optimize the given frame for WebP, encode it and add it to the WebPAnimEncoder o
 **Result:** On error, returns false and frame->error_code is set appropriately.
 Otherwise, returns true.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderAdd`](../image.lm2#L62356):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderAdd(enc := input_enc; frame := input_frame; timestamp_ms := input_timestamp_ms; config := input_config)
+image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L485) · [mux.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L503)
+Source: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L485) · [mux.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L503) · [mux.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L498) · [mux.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L491) · [mux.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L492) · [mux.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L494)
 
 
 <a id="method-capi_331ec3ec049d6de6"></a>
@@ -562,10 +564,10 @@ Source: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Parameter of the source C declaration. |
-| `webp_data` | `WebPData *` | Parameter of the source C declaration. |
+| `enc` | `@c.WebPAnimEncoder` | (in/out) object from which the frames are to be assembled. |
+| `webp_data` | `@c.WebPData` | (out) generated WebP bitstream. |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc , WebPData * webp_data )
@@ -575,15 +577,15 @@ Assemble all frames added so far into a WebP bitstream. This call should be prec
 
 **Result:** True on success.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderAssemble`](../image.lm2#L62373):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderAssemble(enc := input_enc; webp_data := input_webp_data)
+image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L507) · [mux.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L516)
+Source: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L507) · [mux.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L516) · [mux.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L512) · [mux.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L513)
 
 
 <a id="method-capi_77e7f4934113d429"></a>
@@ -591,9 +593,9 @@ Source: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Parameter of the source C declaration. |
+| `enc` | `@c.WebPAnimEncoder` | (in/out) object to be deleted |
 
 ```c
 WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )
@@ -603,15 +605,15 @@ Deletes the WebPAnimEncoder object. Parameters: enc - (in/out) object to be dele
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderDelete`](../image.lm2#L62973):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderDelete(enc := input_enc)
+image\libwebp\WebPAnimEncoderDelete(input_enc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L529) · [mux.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L532)
+Source: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L529) · [mux.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L532) · [mux.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L531)
 
 
 <a id="method-capi_dc7c09c5d15e6571"></a>
@@ -619,10 +621,10 @@ Source: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Parameter of the source C declaration. |
-| `fourcc` | `const char [ 4 ]` | Parameter of the source C declaration. |
+| `enc` | `@c.WebPAnimEncoder` | (in/out) object from which the chunk is to be deleted |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF", etc. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderDeleteChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] )
@@ -634,15 +636,15 @@ Deletes the chunk with the given 'fourcc' from the enc object. Parameters: enc -
 WEBP_MUX_NOT_FOUND - If enc does not contain a chunk with the given fourcc.
 WEBP_MUX_OK - on success.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderDeleteChunk`](../image.lm2#L62335):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderDeleteChunk(enc := input_enc; fourcc := input_fourcc)
+image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L573) · [mux.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L582)
+Source: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L573) · [mux.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L582) · [mux.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L575) · [mux.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L576)
 
 
 <a id="method-capi_47df5d34aefabc8f"></a>
@@ -650,11 +652,11 @@ Source: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `const WebPAnimEncoder *` | Parameter of the source C declaration. |
-| `fourcc` | `const char [ 4 ]` | Parameter of the source C declaration. |
-| `chunk_data` | `WebPData *` | Parameter of the source C declaration. |
+| `enc` | `c.lmx_media_libwebp_readonly_WebPAnimEncoder_4449158e3a` | (in) object from which the chunk data is to be fetched |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF", etc. |
+| `chunk_data` | `@c.WebPData` | (out) returned chunk data |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderGetChunk ( const WebPAnimEncoder * enc , const char fourcc [ 4 ] , WebPData * chunk_data )
@@ -666,15 +668,15 @@ Gets a reference to the data of the chunk with id 'fourcc' in the enc object. Th
 WEBP_MUX_NOT_FOUND - If enc does not contain a chunk with the given id.
 WEBP_MUX_OK - on success.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderGetChunk`](../image.lm2#L61225):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderGetChunk(enc := input_enc; fourcc := input_fourcc; chunk_data := input_chunk_data)
+image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L559) · [mux.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L570)
+Source: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L559) · [mux.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L570) · [mux.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L565) · [mux.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L562) · [mux.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L563)
 
 
 <a id="method-capi_32e7b163ed690ccb"></a>
@@ -682,9 +684,9 @@ Source: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Parameter of the source C declaration. |
+| `enc` | `@c.WebPAnimEncoder` | (in/out) object from which the error string is to be fetched. |
 
 ```c
 WEBP_EXTERN const char * WebPAnimEncoderGetError ( WebPAnimEncoder * enc )
@@ -695,15 +697,15 @@ Get error string corresponding to the most recent call using 'enc'. The returned
 **Result:** NULL if 'enc' is NULL. Otherwise, returns the error string if the last call
 to 'enc' had an error, or an empty string if the last call was a success.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderGetError`](../image.lm2#L62964):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderGetError(enc := input_enc)
+image\libwebp\WebPAnimEncoderGetError(input_enc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L519) · [mux.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L527)
+Source: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L519) · [mux.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L527) · [mux.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L523)
 
 
 <a id="method-capi_eddeea7843a4610a"></a>
@@ -711,11 +713,11 @@ Source: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `enc_options` | `const WebPAnimEncoderOptions *` | Parameter of the source C declaration. |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `enc_options` | `c.lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77` | (in) encoding options; can be passed NULL to pick reasonable defaults. |
 
 ```c
 static WEBP_INLINE WebPAnimEncoder * WebPAnimEncoderNew ( int width , int height , const WebPAnimEncoderOptions * enc_options )
@@ -726,15 +728,15 @@ Creates and initializes a WebPAnimEncoder object. Parameters: width/height - (in
 **Result:** A pointer to the newly created WebPAnimEncoder object.
 Or NULL in case of memory error.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderNew`](../image.lm2#L62236):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderNew(width := input_width; height := input_height; enc_options := input_enc_options)
+image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L471) · [mux.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L479)
+Source: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L471) · [mux.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L479) · [mux.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L474)
 
 
 <a id="method-capi_d730e3cbc79234f2"></a>
@@ -742,12 +744,12 @@ Source: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
-| `arg3` | `const WebPAnimEncoderOptions *` | Parameter of the source C declaration. |
-| `arg4` | `int` | Parameter of the source C declaration. |
+| `arg1` | `int` | — |
+| `arg2` | `int` | — |
+| `arg3` | `c.lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77` | — |
+| `arg4` | `int` | — |
 
 ```c
 WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const WebPAnimEncoderOptions * , int )
@@ -757,10 +759,10 @@ Internal, version-checked, entry point.
 
 **Native result:** `WebPAnimEncoder *`.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderNewInternal`](../image.lm2#L62253):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderNewInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -773,9 +775,9 @@ Source: [mux.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc_options` | `WebPAnimEncoderOptions *` | Parameter of the source C declaration. |
+| `enc_options` | `@c.WebPAnimEncoderOptions` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncoderOptions * enc_options )
@@ -785,10 +787,10 @@ Should always be called, to initialize a fresh WebPAnimEncoderOptions structure 
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderOptionsInit`](../image.lm2#L62986):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderOptionsInit(enc_options := input_enc_options)
+image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -801,10 +803,10 @@ Source: [mux.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `WebPAnimEncoderOptions *` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `@c.WebPAnimEncoderOptions` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , int )
@@ -814,10 +816,10 @@ Internal, version-checked, entry point.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderOptionsInitInternal`](../image.lm2#L62299):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,12 +832,12 @@ Source: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `WebPAnimEncoder *` | Parameter of the source C declaration. |
-| `fourcc` | `const char [ 4 ]` | Parameter of the source C declaration. |
-| `chunk_data` | `const WebPData *` | Parameter of the source C declaration. |
-| `copy_data` | `int` | Parameter of the source C declaration. |
+| `enc` | `@c.WebPAnimEncoder` | (in/out) object to which the chunk is to be added |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | (in) a character array containing the fourcc of the given chunk; e.g., "ICCP", "XMP ", "EXIF", etc. |
+| `chunk_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | (in) the chunk data to be added |
+| `copy_data` | `int` | (in) value 1 indicates given data WILL be copied to the enc object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPAnimEncoderAssemble() is made. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderSetChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )
@@ -862,15 +864,15 @@ WebPAnimEncoderAssemble() is made.
 WEBP_MUX_MEMORY_ERROR - on memory allocation error.
 WEBP_MUX_OK - on success.
 
-**Call shape:**
+**Call shape [`WebPAnimEncoderSetChunk`](../image.lm2#L62318):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderSetChunk(enc := input_enc; fourcc := input_fourcc; chunk_data := input_chunk_data; copy_data := input_copy_data)
+image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L534) · [mux.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L555)
+Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L534) · [mux.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L555) · [mux.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L546) · [mux.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L547) · [mux.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L543) · [mux.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L544)
 
 
 <a id="method-capi_9f8553d3d6c17151"></a>
@@ -878,10 +880,10 @@ Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `background_rgb` | `uint32_t` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `background_rgb` | `c.uint32_t` | — |
 
 ```c
 WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rgb )
@@ -891,10 +893,10 @@ Remove the transparency information (if present) by blending the color with the 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPBlendAlpha`](../image.lm2#L62748):**
 
 ```lm2
-image\libwebp\WebPBlendAlpha(picture := input_picture; background_rgb := input_background_rgb)
+image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -907,9 +909,9 @@ Source: [encode.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
@@ -919,10 +921,10 @@ Helper function: given a width x height plane of RGBA or YUV(A) samples clean-up
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPCleanupTransparentArea`](../image.lm2#L63219):**
 
 ```lm2
-image\libwebp\WebPCleanupTransparentArea(picture := input_picture)
+image\libwebp\WebPCleanupTransparentArea(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -935,9 +937,9 @@ Source: [encode.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `WebPConfig *` | Parameter of the source C declaration. |
+| `config` | `@c.WebPConfig` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )
@@ -947,10 +949,10 @@ Should always be called, to initialize a fresh WebPConfig structure before modif
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPConfigInit`](../image.lm2#L63026):**
 
 ```lm2
-image\libwebp\WebPConfigInit(config := input_config)
+image\libwebp\WebPConfigInit(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -963,12 +965,12 @@ Source: [encode.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `WebPConfig *` | Parameter of the source C declaration. |
-| `arg2` | `WebPPreset` | Parameter of the source C declaration. |
-| `arg3` | `float` | Parameter of the source C declaration. |
-| `arg4` | `int` | Parameter of the source C declaration. |
+| `arg1` | `@c.WebPConfig` | — |
+| `arg2` | `c.WebPPreset` | — |
+| `arg3` | `float` | — |
+| `arg4` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPreset , float , int )
@@ -982,10 +984,10 @@ WebPConfig
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPConfigInitInternal`](../image.lm2#L62407):**
 
 ```lm2
-image\libwebp\WebPConfigInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,10 +1000,10 @@ Source: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `WebPConfig *` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
+| `config` | `@c.WebPConfig` | — |
+| `level` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , int level )
@@ -1011,10 +1013,10 @@ Activate the lossless compression mode with the desired efficiency level between
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPConfigLosslessPreset`](../image.lm2#L62423):**
 
 ```lm2
-image\libwebp\WebPConfigLosslessPreset(config := input_config; level := input_level)
+image\libwebp\WebPConfigLosslessPreset(input_config input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,11 +1029,11 @@ Source: [encode.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `WebPConfig *` | Parameter of the source C declaration. |
-| `preset` | `WebPPreset` | Parameter of the source C declaration. |
-| `quality` | `float` | Parameter of the source C declaration. |
+| `config` | `@c.WebPConfig` | — |
+| `preset` | `c.WebPPreset` | — |
+| `quality` | `float` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , WebPPreset preset , float quality )
@@ -1041,10 +1043,10 @@ This function will initialize the configuration according to a predefined set of
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPConfigPreset`](../image.lm2#L62390):**
 
 ```lm2
-image\libwebp\WebPConfigPreset(config := input_config; preset := input_preset; quality := input_quality)
+image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1057,9 +1059,9 @@ Source: [encode.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `webp_data` | `WebPData *` | Parameter of the source C declaration. |
+| `webp_data` | `@c.WebPData` | — |
 
 ```c
 static WEBP_INLINE void WebPDataClear ( WebPData * webp_data )
@@ -1089,10 +1091,10 @@ int ExUtilInitCommandLineArguments(int argc, const char* argv[],
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`WebPDataClear`](../image.lm2#L63036):**
 
 ```lm2
-image\libwebp\WebPDataClear(webp_data := input_webp_data)
+image\libwebp\WebPDataClear(input_webp_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1105,10 +1107,10 @@ Source: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const WebPData *` | Parameter of the source C declaration. |
-| `dst` | `WebPData *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `dst` | `@c.WebPData` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebPData * dst )
@@ -1118,10 +1120,10 @@ Allocates necessary storage for 'dst' and copies the contents of 'src'. Returns 
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPDataCopy`](../image.lm2#L61333):**
 
 ```lm2
-image\libwebp\WebPDataCopy(src := input_src; dst := input_dst)
+image\libwebp\WebPDataCopy(input_src input_dst)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1134,9 +1136,9 @@ Source: [mux_types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `webp_data` | `WebPData *` | Parameter of the source C declaration. |
+| `webp_data` | `@c.WebPData` | — |
 
 ```c
 static WEBP_INLINE void WebPDataInit ( WebPData * webp_data )
@@ -1166,10 +1168,10 @@ void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`WebPDataInit`](../image.lm2#L63042):**
 
 ```lm2
-image\libwebp\WebPDataInit(webp_data := input_webp_data)
+image\libwebp\WebPDataInit(input_webp_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1182,11 +1184,11 @@ Source: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `config` | `WebPDecoderConfig *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `config` | `@c.WebPDecoderConfig` | — |
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )
@@ -1196,10 +1198,10 @@ Non-incremental version. This version decodes the full data at once, taking 'con
 
 **Native result:** `VP8StatusCode`.
 
-**Call shape:**
+**Call shape [`WebPDecode`](../image.lm2#L61924):**
 
 ```lm2
-image\libwebp\WebPDecode(data := input_data; data_size := input_data_size; config := input_config)
+image\libwebp\WebPDecode(input_data input_data_size input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1212,12 +1214,12 @@ Source: [decode.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1227,10 +1229,10 @@ Same as WebPDecodeRGBA, but returning A, R, G, B, A, R, G, B... ordered data.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeARGB`](../image.lm2#L62097):**
 
 ```lm2
-image\libwebp\WebPDecodeARGB(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1243,13 +1245,13 @@ Source: [decode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `output_buffer` | `uint8_t *` | Parameter of the source C declaration. |
-| `output_buffer_size` | `size_t` | Parameter of the source C declaration. |
-| `output_stride` | `int` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1257,10 +1259,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGBInto ( const uint8_t * data ,
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeARGBInto`](../image.lm2#L61993):**
 
 ```lm2
-image\libwebp\WebPDecodeARGBInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1275,12 +1277,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1290,10 +1292,10 @@ Same as WebPDecodeRGB, but returning B, G, R, B, G, R... ordered data.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeBGR`](../image.lm2#L62106):**
 
 ```lm2
-image\libwebp\WebPDecodeBGR(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,12 +1308,12 @@ Source: [decode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1321,10 +1323,10 @@ Same as WebPDecodeRGBA, but returning B, G, R, A, B, G, R, A... ordered data.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeBGRA`](../image.lm2#L62115):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRA(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1337,13 +1339,13 @@ Source: [decode.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `output_buffer` | `uint8_t *` | Parameter of the source C declaration. |
-| `output_buffer_size` | `size_t` | Parameter of the source C declaration. |
-| `output_stride` | `int` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1351,10 +1353,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRAInto ( const uint8_t * data ,
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeBGRAInto`](../image.lm2#L62002):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRAInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1369,13 +1371,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `output_buffer` | `uint8_t *` | Parameter of the source C declaration. |
-| `output_buffer_size` | `size_t` | Parameter of the source C declaration. |
-| `output_stride` | `int` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1383,10 +1385,10 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRInto ( const uint8_t * data , 
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeBGRInto`](../image.lm2#L62011):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1401,12 +1403,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1416,10 +1418,10 @@ Same as WebPDecodeRGBA, but returning R, G, B, R, G, B... ordered data. If the b
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeRGB`](../image.lm2#L62125):**
 
 ```lm2
-image\libwebp\WebPDecodeRGB(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1432,12 +1434,12 @@ Source: [decode.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1447,10 +1449,10 @@ Decodes WebP images pointed to by 'data' and returns RGBA samples, along with th
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeRGBA`](../image.lm2#L62136):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBA(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,13 +1465,13 @@ Source: [decode.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `output_buffer` | `uint8_t *` | Parameter of the source C declaration. |
-| `output_buffer_size` | `size_t` | Parameter of the source C declaration. |
-| `output_stride` | `int` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1479,10 +1481,10 @@ These five functions are variants of the above ones, that decode the image direc
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeRGBAInto`](../image.lm2#L62023):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBAInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1495,13 +1497,13 @@ Source: [decode.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `output_buffer` | `uint8_t *` | Parameter of the source C declaration. |
-| `output_buffer_size` | `size_t` | Parameter of the source C declaration. |
-| `output_stride` | `int` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1511,10 +1513,10 @@ RGB and BGR variants. Here too the transparency information, if present, will be
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeRGBInto`](../image.lm2#L62033):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBInto(data := input_data; data_size := input_data_size; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1527,16 +1529,16 @@ Source: [decode.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `u` | `uint8_t * *` | Parameter of the source C declaration. |
-| `v` | `uint8_t * *` | Parameter of the source C declaration. |
-| `stride` | `int *` | Parameter of the source C declaration. |
-| `uv_stride` | `int *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `u` | `@@c.uint8_t` | — |
+| `v` | `@@c.uint8_t` | — |
+| `stride` | `@int` | — |
+| `uv_stride` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size_t data_size , int * width , int * height , uint8_t * * u , uint8_t * * v , int * stride , int * uv_stride )
@@ -1546,10 +1548,10 @@ Decode WebP images pointed to by 'data' to Y'UV format(*). The pointer returned 
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeYUV`](../image.lm2#L62061):**
 
 ```lm2
-image\libwebp\WebPDecodeYUV(data := input_data; data_size := input_data_size; width := input_width; height := input_height; u := input_u; v := input_v; stride := input_stride; uv_stride := input_uv_stride)
+image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1562,19 +1564,19 @@ Source: [decode.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `luma` | `uint8_t *` | Parameter of the source C declaration. |
-| `luma_size` | `size_t` | Parameter of the source C declaration. |
-| `luma_stride` | `int` | Parameter of the source C declaration. |
-| `u` | `uint8_t *` | Parameter of the source C declaration. |
-| `u_size` | `size_t` | Parameter of the source C declaration. |
-| `u_stride` | `int` | Parameter of the source C declaration. |
-| `v` | `uint8_t *` | Parameter of the source C declaration. |
-| `v_size` | `size_t` | Parameter of the source C declaration. |
-| `v_stride` | `int` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `luma` | `@c.uint8_t` | — |
+| `luma_size` | `size_t` | — |
+| `luma_stride` | `int` | — |
+| `u` | `@c.uint8_t` | — |
+| `u_size` | `size_t` | — |
+| `u_stride` | `int` | — |
+| `v` | `@c.uint8_t` | — |
+| `v_size` | `size_t` | — |
+| `v_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUVInto ( const uint8_t * data , size_t data_size , uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )
@@ -1584,10 +1586,10 @@ WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly into 
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPDecodeYUVInto`](../image.lm2#L61975):**
 
 ```lm2
-image\libwebp\WebPDecodeYUVInto(data := input_data; data_size := input_data_size; luma := input_luma; luma_size := input_luma_size; luma_stride := input_luma_stride; u := input_u; u_size := input_u_size; u_stride := input_u_stride; v := input_v; v_size := input_v_size; v_stride := input_v_stride)
+image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1600,9 +1602,9 @@ Source: [decode.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const WebPData *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * data )
@@ -1612,10 +1614,10 @@ Parses the full WebP file given by 'data'. For single images the WebP file heade
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
 
-**Call shape:**
+**Call shape [`WebPDemux`](../image.lm2#L61090):**
 
 ```lm2
-image\libwebp\WebPDemux(data := input_data)
+image\libwebp\WebPDemux(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1628,9 +1630,9 @@ Source: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dmux` | `WebPDemuxer *` | Parameter of the source C declaration. |
+| `dmux` | `@c.WebPDemuxer` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
@@ -1640,10 +1642,10 @@ Frees memory associated with 'dmux'.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPDemuxDelete`](../image.lm2#L63099):**
 
 ```lm2
-image\libwebp\WebPDemuxDelete(dmux := input_dmux)
+image\libwebp\WebPDemuxDelete(input_dmux)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1656,12 +1658,12 @@ Source: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dmux` | `const WebPDemuxer *` | Parameter of the source C declaration. |
-| `fourcc` | `const char [ 4 ]` | Parameter of the source C declaration. |
-| `chunk_number` | `int` | Parameter of the source C declaration. |
-| `iter` | `WebPChunkIterator *` | Parameter of the source C declaration. |
+| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | — |
+| `chunk_number` | `int` | — |
+| `iter` | `@c.WebPChunkIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , const char fourcc [ 4 ] , int chunk_number , WebPChunkIterator * iter )
@@ -1671,10 +1673,10 @@ Retrieves the 'chunk_number' instance of the chunk with id 'fourcc' from 'dmux'.
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPDemuxGetChunk`](../image.lm2#L61385):**
 
 ```lm2
-image\libwebp\WebPDemuxGetChunk(dmux := input_dmux; fourcc := input_fourcc; chunk_number := input_chunk_number; iter := input_iter)
+image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1687,11 +1689,11 @@ Source: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dmux` | `const WebPDemuxer *` | Parameter of the source C declaration. |
-| `frame_number` | `int` | Parameter of the source C declaration. |
-| `iter` | `WebPIterator *` | Parameter of the source C declaration. |
+| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
+| `frame_number` | `int` | — |
+| `iter` | `@c.WebPIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , int frame_number , WebPIterator * iter )
@@ -1701,10 +1703,10 @@ Retrieves frame 'frame_number' from 'dmux'. 'iter->fragment' points to the frame
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPDemuxGetFrame`](../image.lm2#L61403):**
 
 ```lm2
-image\libwebp\WebPDemuxGetFrame(dmux := input_dmux; frame_number := input_frame_number; iter := input_iter)
+image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1717,10 +1719,10 @@ Source: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dmux` | `const WebPDemuxer *` | Parameter of the source C declaration. |
-| `feature` | `WebPFormatFeature` | Parameter of the source C declaration. |
+| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
+| `feature` | `c.WebPFormatFeature` | — |
 
 ```c
 WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeature feature )
@@ -1730,10 +1732,10 @@ Get the 'feature' value from the 'dmux'. NOTE: values are only valid if WebPDemu
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`WebPDemuxGetI`](../image.lm2#L61365):**
 
 ```lm2
-image\libwebp\WebPDemuxGetI(dmux := input_dmux; feature := input_feature)
+image\libwebp\WebPDemuxGetI(input_dmux input_feature)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1746,12 +1748,12 @@ Source: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const WebPData *` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
-| `arg3` | `WebPDemuxState *` | Parameter of the source C declaration. |
-| `arg4` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `arg2` | `int` | — |
+| `arg3` | `@c.WebPDemuxState` | — |
+| `arg4` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , int , WebPDemuxState * , int )
@@ -1761,10 +1763,10 @@ Internal, version-checked, entry point
 
 **Native result:** `WEBP_NODISCARD WebPDemuxer *`.
 
-**Call shape:**
+**Call shape [`WebPDemuxInternal`](../image.lm2#L61320):**
 
 ```lm2
-image\libwebp\WebPDemuxInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1777,9 +1779,9 @@ Source: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `WebPChunkIterator *` | Parameter of the source C declaration. |
+| `iter` | `@c.WebPChunkIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )
@@ -1789,10 +1791,10 @@ Sets 'iter->chunk' to point to the next ('iter->chunk_num' + 1) or previous ('it
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPDemuxNextChunk`](../image.lm2#L62998):**
 
 ```lm2
-image\libwebp\WebPDemuxNextChunk(iter := input_iter)
+image\libwebp\WebPDemuxNextChunk(input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1805,9 +1807,9 @@ Source: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `WebPIterator *` | Parameter of the source C declaration. |
+| `iter` | `@c.WebPIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )
@@ -1817,10 +1819,10 @@ Sets 'iter->fragment' to point to the next ('iter->frame_num' + 1) or previous (
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPDemuxNextFrame`](../image.lm2#L63122):**
 
 ```lm2
-image\libwebp\WebPDemuxNextFrame(iter := input_iter)
+image\libwebp\WebPDemuxNextFrame(input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,10 +1835,10 @@ Source: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const WebPData *` | Parameter of the source C declaration. |
-| `state` | `WebPDemuxState *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `state` | `@c.WebPDemuxState` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPData * data , WebPDemuxState * state )
@@ -1846,10 +1848,10 @@ Parses the possibly incomplete WebP file given by 'data'. If 'state' is non-NULL
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
 
-**Call shape:**
+**Call shape [`WebPDemuxPartial`](../image.lm2#L61349):**
 
 ```lm2
-image\libwebp\WebPDemuxPartial(data := input_data; state := input_state)
+image\libwebp\WebPDemuxPartial(input_data input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1862,9 +1864,9 @@ Source: [demux.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `WebPChunkIterator *` | Parameter of the source C declaration. |
+| `iter` | `@c.WebPChunkIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevChunk ( WebPChunkIterator * iter )
@@ -1872,10 +1874,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevChunk ( WebPChunkIterator * iter )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPDemuxPrevChunk`](../image.lm2#L63003):**
 
 ```lm2
-image\libwebp\WebPDemuxPrevChunk(iter := input_iter)
+image\libwebp\WebPDemuxPrevChunk(input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1890,9 +1892,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `WebPIterator *` | Parameter of the source C declaration. |
+| `iter` | `@c.WebPIterator` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevFrame ( WebPIterator * iter )
@@ -1900,10 +1902,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevFrame ( WebPIterator * iter )
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPDemuxPrevFrame`](../image.lm2#L63127):**
 
 ```lm2
-image\libwebp\WebPDemuxPrevFrame(iter := input_iter)
+image\libwebp\WebPDemuxPrevFrame(input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1918,9 +1920,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `WebPChunkIterator *` | Parameter of the source C declaration. |
+| `iter` | `@c.WebPChunkIterator` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
@@ -1930,10 +1932,10 @@ Releases any memory associated with 'iter'. Must be called before destroying the
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPDemuxReleaseChunkIterator`](../image.lm2#L63013):**
 
 ```lm2
-image\libwebp\WebPDemuxReleaseChunkIterator(iter := input_iter)
+image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1946,9 +1948,9 @@ Source: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `WebPIterator *` | Parameter of the source C declaration. |
+| `iter` | `@c.WebPIterator` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
@@ -1958,10 +1960,10 @@ Releases any memory associated with 'iter'. Must be called before any subsequent
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPDemuxReleaseIterator`](../image.lm2#L63137):**
 
 ```lm2
-image\libwebp\WebPDemuxReleaseIterator(iter := input_iter)
+image\libwebp\WebPDemuxReleaseIterator(input_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1974,10 +1976,10 @@ Source: [demux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const WebPConfig *` | Parameter of the source C declaration. |
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_media_libwebp_readonly_WebPConfig_1341dba2ea` | — |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPicture * picture )
@@ -1998,10 +2000,10 @@ another is provided but they both incur some loss.
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPEncode`](../image.lm2#L61238):**
 
 ```lm2
-image\libwebp\WebPEncode(config := input_config; picture := input_picture)
+image\libwebp\WebPEncode(input_config input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2014,14 +2016,14 @@ Source: [encode.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bgr` | `const uint8_t *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `quality_factor` | `float` | Parameter of the source C declaration. |
-| `output` | `uint8_t * *` | Parameter of the source C declaration. |
+| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `quality_factor` | `float` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeBGR ( const uint8_t * bgr , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2029,10 +2031,10 @@ WEBP_EXTERN size_t WebPEncodeBGR ( const uint8_t * bgr , int width , int height 
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`WebPEncodeBGR`](../image.lm2#L61693):**
 
 ```lm2
-image\libwebp\WebPEncodeBGR(bgr := input_bgr; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2047,14 +2049,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bgra` | `const uint8_t *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `quality_factor` | `float` | Parameter of the source C declaration. |
-| `output` | `uint8_t * *` | Parameter of the source C declaration. |
+| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `quality_factor` | `float` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeBGRA ( const uint8_t * bgra , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2062,10 +2064,10 @@ WEBP_EXTERN size_t WebPEncodeBGRA ( const uint8_t * bgra , int width , int heigh
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`WebPEncodeBGRA`](../image.lm2#L61712):**
 
 ```lm2
-image\libwebp\WebPEncodeBGRA(bgra := input_bgra; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2080,13 +2082,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bgr` | `const uint8_t *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `output` | `uint8_t * *` | Parameter of the source C declaration. |
+| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessBGR ( const uint8_t * bgr , int width , int height , int stride , uint8_t * * output )
@@ -2094,10 +2096,10 @@ WEBP_EXTERN size_t WebPEncodeLosslessBGR ( const uint8_t * bgr , int width , int
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`WebPEncodeLosslessBGR`](../image.lm2#L61770):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessBGR(bgr := input_bgr; width := input_width; height := input_height; stride := input_stride; output := input_output)
+image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2112,13 +2114,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bgra` | `const uint8_t *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `output` | `uint8_t * *` | Parameter of the source C declaration. |
+| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessBGRA ( const uint8_t * bgra , int width , int height , int stride , uint8_t * * output )
@@ -2126,10 +2128,10 @@ WEBP_EXTERN size_t WebPEncodeLosslessBGRA ( const uint8_t * bgra , int width , i
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`WebPEncodeLosslessBGRA`](../image.lm2#L61787):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessBGRA(bgra := input_bgra; width := input_width; height := input_height; stride := input_stride; output := input_output)
+image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2144,13 +2146,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rgb` | `const uint8_t *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `output` | `uint8_t * *` | Parameter of the source C declaration. |
+| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int height , int stride , uint8_t * * output )
@@ -2160,10 +2162,10 @@ These functions are the equivalent of the above, but compressing in a lossless m
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`WebPEncodeLosslessRGB`](../image.lm2#L61807):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessRGB(rgb := input_rgb; width := input_width; height := input_height; stride := input_stride; output := input_output)
+image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2176,13 +2178,13 @@ Source: [encode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `const uint8_t *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `output` | `uint8_t * *` | Parameter of the source C declaration. |
+| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessRGBA ( const uint8_t * rgba , int width , int height , int stride , uint8_t * * output )
@@ -2190,10 +2192,10 @@ WEBP_EXTERN size_t WebPEncodeLosslessRGBA ( const uint8_t * rgba , int width , i
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`WebPEncodeLosslessRGBA`](../image.lm2#L61824):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessRGBA(rgba := input_rgba; width := input_width; height := input_height; stride := input_stride; output := input_output)
+image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2208,14 +2210,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rgb` | `const uint8_t *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `quality_factor` | `float` | Parameter of the source C declaration. |
-| `output` | `uint8_t * *` | Parameter of the source C declaration. |
+| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `quality_factor` | `float` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2232,10 +2234,10 @@ larger output).
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`WebPEncodeRGB`](../image.lm2#L61733):**
 
 ```lm2
-image\libwebp\WebPEncodeRGB(rgb := input_rgb; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2248,14 +2250,14 @@ Source: [encode.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `const uint8_t *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `stride` | `int` | Parameter of the source C declaration. |
-| `quality_factor` | `float` | Parameter of the source C declaration. |
-| `output` | `uint8_t * *` | Parameter of the source C declaration. |
+| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride` | `int` | — |
+| `quality_factor` | `float` | — |
+| `output` | `@@c.uint8_t` | — |
 
 ```c
 WEBP_EXTERN size_t WebPEncodeRGBA ( const uint8_t * rgba , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2263,10 +2265,10 @@ WEBP_EXTERN size_t WebPEncodeRGBA ( const uint8_t * rgba , int width , int heigh
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`WebPEncodeRGBA`](../image.lm2#L61752):**
 
 ```lm2
-image\libwebp\WebPEncodeRGBA(rgba := input_rgba; width := input_width; height := input_height; stride := input_stride; quality_factor := input_quality_factor; output := input_output)
+image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2281,9 +2283,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
 
 ```c
 WEBP_EXTERN void WebPFree ( void * ptr )
@@ -2313,10 +2315,10 @@ void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`WebPFree`](../image.lm2#L62918):**
 
 ```lm2
-image\libwebp\WebPFree(ptr := input_ptr)
+image\libwebp\WebPFree(input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2329,9 +2331,9 @@ Source: [types.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `WebPDecBuffer *` | Parameter of the source C declaration. |
+| `buffer` | `@c.WebPDecBuffer` | — |
 
 ```c
 WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
@@ -2341,10 +2343,10 @@ Free any memory associated with the buffer. Must always be called last. Note: do
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPFreeDecBuffer`](../image.lm2#L63064):**
 
 ```lm2
-image\libwebp\WebPFreeDecBuffer(buffer := input_buffer)
+image\libwebp\WebPFreeDecBuffer(input_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2395,7 +2397,7 @@ image\libwebp\WebPGetDecoderVersion()
 
 Source-grounded example from the component help. Expected result: 67072. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`WebPGetDecoderVersion`](../image.lm2#L62889):**
 
 ```lm2
 image\libwebp\WebPGetDecoderVersion()
@@ -2424,7 +2426,7 @@ Returns the version number of the demux library, packed in hexadecimal using
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`WebPGetDemuxVersion`](../image.lm2#L62895):**
 
 ```lm2
 image\libwebp\WebPGetDemuxVersion()
@@ -2450,7 +2452,7 @@ Return the encoder's version number, packed in hexadecimal using 8bits for each 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`WebPGetEncoderVersion`](../image.lm2#L62902):**
 
 ```lm2
 image\libwebp\WebPGetEncoderVersion()
@@ -2466,11 +2468,11 @@ Source: [encode.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `features` | `WebPBitstreamFeatures *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `features` | `@c.WebPBitstreamFeatures` | — |
 
 ```c
 static WEBP_INLINE VP8StatusCode WebPGetFeatures ( const uint8_t * data , size_t data_size , WebPBitstreamFeatures * features )
@@ -2500,10 +2502,10 @@ static WebPInfoStatus ProcessImageChunk(const ChunkData* const chunk_data,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPGetFeatures`](../image.lm2#L61907):**
 
 ```lm2
-image\libwebp\WebPGetFeatures(data := input_data; data_size := input_data_size; features := input_features)
+image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2516,12 +2518,12 @@ Source: [decode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
-| `arg3` | `WebPBitstreamFeatures *` | Parameter of the source C declaration. |
-| `arg4` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `arg2` | `size_t` | — |
+| `arg3` | `@c.WebPBitstreamFeatures` | — |
+| `arg4` | `int` | — |
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , WebPBitstreamFeatures * , int )
@@ -2531,10 +2533,10 @@ Internal, version-checked, entry point
 
 **Native result:** `VP8StatusCode`.
 
-**Call shape:**
+**Call shape [`WebPGetFeaturesInternal`](../image.lm2#L61889):**
 
 ```lm2
-image\libwebp\WebPGetFeaturesInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2547,12 +2549,12 @@ Source: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -2565,10 +2567,10 @@ WebPGetInfo()
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPGetInfo`](../image.lm2#L62081):**
 
 ```lm2
-image\libwebp\WebPGetInfo(data := input_data; data_size := input_data_size; width := input_width; height := input_height)
+image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2614,7 +2616,7 @@ Returns the version number of the mux library, packed in hexadecimal using
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPGetMuxVersion`](../image.lm2#L62908):**
 
 ```lm2
 image\libwebp\WebPGetMuxVersion()
@@ -2630,11 +2632,11 @@ Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `WebPIDecoder *` | Parameter of the source C declaration. |
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
+| `idec` | `@c.WebPIDecoder` | — |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )
@@ -2644,10 +2646,10 @@ Copies and decodes the next available data. Returns VP8_STATUS_OK when the image
 
 **Native result:** `VP8StatusCode`.
 
-**Call shape:**
+**Call shape [`WebPIAppend`](../image.lm2#L62465):**
 
 ```lm2
-image\libwebp\WebPIAppend(idec := input_idec; data := input_data; data_size := input_data_size)
+image\libwebp\WebPIAppend(input_idec input_data input_data_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2660,13 +2662,13 @@ Source: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `const WebPIDecoder *` | Parameter of the source C declaration. |
-| `last_y` | `int *` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `stride` | `int *` | Parameter of the source C declaration. |
+| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `last_y` | `@int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `stride` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec , int * last_y , int * width , int * height , int * stride )
@@ -2676,10 +2678,10 @@ Returns the RGB/A image decoded so far. Returns NULL if output params are not in
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPIDecGetRGB`](../image.lm2#L61425):**
 
 ```lm2
-image\libwebp\WebPIDecGetRGB(idec := input_idec; last_y := input_last_y; width := input_width; height := input_height; stride := input_stride)
+image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2692,16 +2694,16 @@ Source: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `const WebPIDecoder *` | Parameter of the source C declaration. |
-| `last_y` | `int *` | Parameter of the source C declaration. |
-| `u` | `uint8_t * *` | Parameter of the source C declaration. |
-| `v` | `uint8_t * *` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `stride` | `int *` | Parameter of the source C declaration. |
-| `uv_stride` | `int *` | Parameter of the source C declaration. |
+| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `last_y` | `@int` | — |
+| `u` | `@@c.uint8_t` | — |
+| `v` | `@@c.uint8_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `stride` | `@int` | — |
+| `uv_stride` | `@int` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , int * width , int * height , int * stride , int * uv_stride )
@@ -2711,10 +2713,10 @@ Deprecated alpha-less version of WebPIDecGetYUVA(): it will ignore the alpha inf
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPIDecGetYUV`](../image.lm2#L61502):**
 
 ```lm2
-image\libwebp\WebPIDecGetYUV(idec := input_idec; last_y := input_last_y; u := input_u; v := input_v; width := input_width; height := input_height; stride := input_stride; uv_stride := input_uv_stride)
+image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2727,18 +2729,18 @@ Source: [decode.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `const WebPIDecoder *` | Parameter of the source C declaration. |
-| `last_y` | `int *` | Parameter of the source C declaration. |
-| `u` | `uint8_t * *` | Parameter of the source C declaration. |
-| `v` | `uint8_t * *` | Parameter of the source C declaration. |
-| `a` | `uint8_t * *` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
-| `stride` | `int *` | Parameter of the source C declaration. |
-| `uv_stride` | `int *` | Parameter of the source C declaration. |
-| `a_stride` | `int *` | Parameter of the source C declaration. |
+| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `last_y` | `@int` | — |
+| `u` | `@@c.uint8_t` | — |
+| `v` | `@@c.uint8_t` | — |
+| `a` | `@@c.uint8_t` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `stride` | `@int` | — |
+| `uv_stride` | `@int` | — |
+| `a_stride` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , uint8_t * * a , int * width , int * height , int * stride , int * uv_stride , int * a_stride )
@@ -2748,10 +2750,10 @@ Same as above function to get a YUVA image. Returns pointer to the luma plane or
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
-**Call shape:**
+**Call shape [`WebPIDecGetYUVA`](../image.lm2#L61476):**
 
 ```lm2
-image\libwebp\WebPIDecGetYUVA(idec := input_idec; last_y := input_last_y; u := input_u; v := input_v; a := input_a; width := input_width; height := input_height; stride := input_stride; uv_stride := input_uv_stride; a_stride := input_a_stride)
+image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2764,11 +2766,11 @@ Source: [decode.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `config` | `WebPDecoderConfig *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `config` | `@c.WebPDecoderConfig` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )
@@ -2778,10 +2780,10 @@ Instantiate a new incremental decoder object with the requested configuration. T
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Call shape:**
+**Call shape [`WebPIDecode`](../image.lm2#L61941):**
 
 ```lm2
-image\libwebp\WebPIDecode(data := input_data; data_size := input_data_size; config := input_config)
+image\libwebp\WebPIDecode(input_data input_data_size input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2794,13 +2796,13 @@ Source: [decode.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `const WebPIDecoder *` | Parameter of the source C declaration. |
-| `left` | `int *` | Parameter of the source C declaration. |
-| `top` | `int *` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
+| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `left` | `@int` | — |
+| `top` | `@int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPIDecoder * idec , int * left , int * top , int * width , int * height )
@@ -2810,10 +2812,10 @@ Generic call to retrieve information about the displayable area. If non NULL, th
 
 **Native result:** `WEBP_NODISCARD const WebPDecBuffer *`.
 
-**Call shape:**
+**Call shape [`WebPIDecodedArea`](../image.lm2#L61446):**
 
 ```lm2
-image\libwebp\WebPIDecodedArea(idec := input_idec; left := input_left; top := input_top; width := input_width; height := input_height)
+image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2826,9 +2828,9 @@ Source: [decode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `WebPIDecoder *` | Parameter of the source C declaration. |
+| `idec` | `@c.WebPIDecoder` | — |
 
 ```c
 WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
@@ -2838,10 +2840,10 @@ Deletes the WebPIDecoder object and associated memory. Must always be called if 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPIDelete`](../image.lm2#L63110):**
 
 ```lm2
-image\libwebp\WebPIDelete(idec := input_idec)
+image\libwebp\WebPIDelete(input_idec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2854,9 +2856,9 @@ Source: [decode.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output_buffer` | `WebPDecBuffer *` | Parameter of the source C declaration. |
+| `output_buffer` | `@c.WebPDecBuffer` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * output_buffer )
@@ -2869,10 +2871,10 @@ Public functions
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Call shape:**
+**Call shape [`WebPINewDecoder`](../image.lm2#L63077):**
 
 ```lm2
-image\libwebp\WebPINewDecoder(output_buffer := input_output_buffer)
+image\libwebp\WebPINewDecoder(input_output_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2885,12 +2887,12 @@ Source: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `csp` | `WEBP_CSP_MODE` | Parameter of the source C declaration. |
-| `output_buffer` | `uint8_t *` | Parameter of the source C declaration. |
-| `output_buffer_size` | `size_t` | Parameter of the source C declaration. |
-| `output_stride` | `int` | Parameter of the source C declaration. |
+| `csp` | `c.WEBP_CSP_MODE` | — |
+| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer_size` | `size_t` | — |
+| `output_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -2903,10 +2905,10 @@ Wrapper toward WebPINewDecoder
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Call shape:**
+**Call shape [`WebPINewRGB`](../image.lm2#L61149):**
 
 ```lm2
-image\libwebp\WebPINewRGB(csp := input_csp; output_buffer := input_output_buffer; output_buffer_size := input_output_buffer_size; output_stride := input_output_stride)
+image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2919,17 +2921,17 @@ Source: [idec_dec.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `luma` | `uint8_t *` | Parameter of the source C declaration. |
-| `luma_size` | `size_t` | Parameter of the source C declaration. |
-| `luma_stride` | `int` | Parameter of the source C declaration. |
-| `u` | `uint8_t *` | Parameter of the source C declaration. |
-| `u_size` | `size_t` | Parameter of the source C declaration. |
-| `u_stride` | `int` | Parameter of the source C declaration. |
-| `v` | `uint8_t *` | Parameter of the source C declaration. |
-| `v_size` | `size_t` | Parameter of the source C declaration. |
-| `v_stride` | `int` | Parameter of the source C declaration. |
+| `luma` | `@c.uint8_t` | — |
+| `luma_size` | `size_t` | — |
+| `luma_stride` | `int` | — |
+| `u` | `@c.uint8_t` | — |
+| `u_size` | `size_t` | — |
+| `u_stride` | `int` | — |
+| `v` | `@c.uint8_t` | — |
+| `v_size` | `size_t` | — |
+| `v_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )
@@ -2939,10 +2941,10 @@ Deprecated version of the above, without the alpha plane. Kept for backward comp
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Call shape:**
+**Call shape [`WebPINewYUV`](../image.lm2#L62862):**
 
 ```lm2
-image\libwebp\WebPINewYUV(luma := input_luma; luma_size := input_luma_size; luma_stride := input_luma_stride; u := input_u; u_size := input_u_size; u_stride := input_u_stride; v := input_v; v_size := input_v_size; v_stride := input_v_stride)
+image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2955,20 +2957,20 @@ Source: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `luma` | `uint8_t *` | Parameter of the source C declaration. |
-| `luma_size` | `size_t` | Parameter of the source C declaration. |
-| `luma_stride` | `int` | Parameter of the source C declaration. |
-| `u` | `uint8_t *` | Parameter of the source C declaration. |
-| `u_size` | `size_t` | Parameter of the source C declaration. |
-| `u_stride` | `int` | Parameter of the source C declaration. |
-| `v` | `uint8_t *` | Parameter of the source C declaration. |
-| `v_size` | `size_t` | Parameter of the source C declaration. |
-| `v_stride` | `int` | Parameter of the source C declaration. |
-| `a` | `uint8_t *` | Parameter of the source C declaration. |
-| `a_size` | `size_t` | Parameter of the source C declaration. |
-| `a_stride` | `int` | Parameter of the source C declaration. |
+| `luma` | `@c.uint8_t` | — |
+| `luma_size` | `size_t` | — |
+| `luma_stride` | `int` | — |
+| `u` | `@c.uint8_t` | — |
+| `u_size` | `size_t` | — |
+| `u_stride` | `int` | — |
+| `v` | `@c.uint8_t` | — |
+| `v_size` | `size_t` | — |
+| `v_stride` | `int` | — |
+| `a` | `@c.uint8_t` | — |
+| `a_size` | `size_t` | — |
+| `a_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride , uint8_t * a , size_t a_size , int a_stride )
@@ -2978,10 +2980,10 @@ This function allocates and initializes an incremental-decoder object, which wil
 
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Call shape:**
+**Call shape [`WebPINewYUVA`](../image.lm2#L62835):**
 
 ```lm2
-image\libwebp\WebPINewYUVA(luma := input_luma; luma_size := input_luma_size; luma_stride := input_luma_stride; u := input_u; u_size := input_u_size; u_stride := input_u_stride; v := input_v; v_size := input_v_size; v_stride := input_v_stride; a := input_a; a_size := input_a_size; a_stride := input_a_stride)
+image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2994,11 +2996,11 @@ Source: [decode.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `WebPIDecoder *` | Parameter of the source C declaration. |
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
+| `idec` | `@c.WebPIDecoder` | — |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )
@@ -3008,10 +3010,10 @@ A variant of the above function to be used when data buffer contains partial dat
 
 **Native result:** `VP8StatusCode`.
 
-**Call shape:**
+**Call shape [`WebPIUpdate`](../image.lm2#L62475):**
 
 ```lm2
-image\libwebp\WebPIUpdate(idec := input_idec; data := input_data; data_size := input_data_size)
+image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3024,9 +3026,9 @@ Source: [decode.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `WebPDecBuffer *` | Parameter of the source C declaration. |
+| `buffer` | `@c.WebPDecBuffer` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer )
@@ -3036,10 +3038,10 @@ Initialize the structure as empty. Must be called before any other use. Returns 
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPInitDecBuffer`](../image.lm2#L63054):**
 
 ```lm2
-image\libwebp\WebPInitDecBuffer(buffer := input_buffer)
+image\libwebp\WebPInitDecBuffer(input_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3052,10 +3054,10 @@ Source: [decode.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `WebPDecBuffer *` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `@c.WebPDecBuffer` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int )
@@ -3068,10 +3070,10 @@ constructors / destructors
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPInitDecBufferInternal`](../image.lm2#L62436):**
 
 ```lm2
-image\libwebp\WebPInitDecBufferInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3084,9 +3086,9 @@ Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `WebPDecoderConfig *` | Parameter of the source C declaration. |
+| `config` | `@c.WebPDecoderConfig` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig * config )
@@ -3096,10 +3098,10 @@ Initialize the configuration as empty. This function must always be called first
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPInitDecoderConfig`](../image.lm2#L63089):**
 
 ```lm2
-image\libwebp\WebPInitDecoderConfig(config := input_config)
+image\libwebp\WebPInitDecoderConfig(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3112,10 +3114,10 @@ Source: [decode.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `WebPDecoderConfig *` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `@c.WebPDecoderConfig` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig * , int )
@@ -3128,10 +3130,10 @@ Advance decoding API
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPInitDecoderConfigInternal`](../image.lm2#L62449):**
 
 ```lm2
-image\libwebp\WebPInitDecoderConfigInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3144,9 +3146,9 @@ Source: [webp_dec.c:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | Parameter of the source C declaration. |
+| `mode` | `c.WEBP_CSP_MODE` | — |
 
 ```c
 static WEBP_INLINE int WebPIsAlphaMode ( WEBP_CSP_MODE mode )
@@ -3154,10 +3156,10 @@ static WEBP_INLINE int WebPIsAlphaMode ( WEBP_CSP_MODE mode )
 
 **Native result:** `WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPIsAlphaMode`](../image.lm2#L61032):**
 
 ```lm2
-image\libwebp\WebPIsAlphaMode(mode := input_mode)
+image\libwebp\WebPIsAlphaMode(input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3172,9 +3174,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | Parameter of the source C declaration. |
+| `mode` | `c.WEBP_CSP_MODE` | — |
 
 ```c
 static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )
@@ -3184,10 +3186,10 @@ Some useful macros:
 
 **Native result:** `WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPIsPremultipliedMode`](../image.lm2#L61038):**
 
 ```lm2
-image\libwebp\WebPIsPremultipliedMode(mode := input_mode)
+image\libwebp\WebPIsPremultipliedMode(input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3200,9 +3202,9 @@ Source: [decode.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `WEBP_CSP_MODE` | Parameter of the source C declaration. |
+| `mode` | `c.WEBP_CSP_MODE` | — |
 
 ```c
 static WEBP_INLINE int WebPIsRGBMode ( WEBP_CSP_MODE mode )
@@ -3210,10 +3212,10 @@ static WEBP_INLINE int WebPIsRGBMode ( WEBP_CSP_MODE mode )
 
 **Native result:** `WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPIsRGBMode`](../image.lm2#L61043):**
 
 ```lm2
-image\libwebp\WebPIsRGBMode(mode := input_mode)
+image\libwebp\WebPIsRGBMode(input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3228,9 +3230,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `size` | `size_t` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN void * WebPMalloc ( size_t size )
@@ -3262,10 +3264,10 @@ for (cur = strtok((char*)args->argv_data.bytes, sep);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`WebPMalloc`](../image.lm2#L63239):**
 
 ```lm2
-image\libwebp\WebPMalloc(size := input_size)
+image\libwebp\WebPMalloc(input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3278,11 +3280,11 @@ Source: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `data_size` | `size_t` | Parameter of the source C declaration. |
-| `picture` | `const WebPPicture *` | Parameter of the source C declaration. |
+| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data_size` | `size_t` | — |
+| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t data_size , const WebPPicture * picture )
@@ -3292,10 +3294,10 @@ The custom writer to be used with WebPMemoryWriter as custom_ptr. Upon completio
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPMemoryWrite`](../image.lm2#L61872):**
 
 ```lm2
-image\libwebp\WebPMemoryWrite(data := input_data; data_size := input_data_size; picture := input_picture)
+image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3308,9 +3310,9 @@ Source: [encode.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `WebPMemoryWriter *` | Parameter of the source C declaration. |
+| `writer` | `@c.WebPMemoryWriter` | — |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
@@ -3320,10 +3322,10 @@ The following must be called to deallocate writer->mem memory. The 'writer' obje
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPMemoryWriterClear`](../image.lm2#L63147):**
 
 ```lm2
-image\libwebp\WebPMemoryWriterClear(writer := input_writer)
+image\libwebp\WebPMemoryWriterClear(input_writer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3336,9 +3338,9 @@ Source: [encode.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `WebPMemoryWriter *` | Parameter of the source C declaration. |
+| `writer` | `@c.WebPMemoryWriter` | — |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
@@ -3351,10 +3353,10 @@ WebPMemoryWriter: Write-to-memory
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPMemoryWriterInit`](../image.lm2#L63153):**
 
 ```lm2
-image\libwebp\WebPMemoryWriterInit(writer := input_writer)
+image\libwebp\WebPMemoryWriterInit(input_writer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3367,10 +3369,10 @@ Source: [picture_enc.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
-| `assembled_data` | `WebPData *` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in/out) object whose chunks are to be assembled |
+| `assembled_data` | `@c.WebPData` | (out) assembled WebP data |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxAssemble ( WebPMux * mux , WebPData * assembled_data )
@@ -3403,15 +3405,15 @@ static int WriteWebP(WebPMux* const mux, const char* filename) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxAssemble`](../image.lm2#L62618):**
 
 ```lm2
-image\libwebp\WebPMuxAssemble(mux := input_mux; assembled_data := input_assembled_data)
+image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401) · [webpmux.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L434)
+Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401) · [webpmux.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L434) · [mux.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L395) · [mux.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L394)
 
 
 <a id="method-capi_4e495e7a65bdb14b"></a>
@@ -3419,10 +3421,10 @@ Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bitstream` | `const WebPData *` | Parameter of the source C declaration. |
-| `copy_data` | `int` | Parameter of the source C declaration. |
+| `bitstream` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | (in) the bitstream data in WebP RIFF format |
+| `copy_data` | `int` | (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist for the lifetime of the mux object. |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPMux * WebPMuxCreate ( const WebPData * bitstream , int copy_data )
@@ -3453,15 +3455,15 @@ static int CreateMux(const char* const filename, WebPMux** mux) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxCreate`](../image.lm2#L61287):**
 
 ```lm2
-image\libwebp\WebPMuxCreate(bitstream := input_bitstream; copy_data := input_copy_data)
+image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140) · [webpmux.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L403)
+Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140) · [webpmux.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L403) · [mux.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L132) · [mux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L133)
 
 
 <a id="method-capi_c67f2c99f5ae8dc2"></a>
@@ -3469,11 +3471,11 @@ Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const WebPData *` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
-| `arg3` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `arg2` | `int` | — |
+| `arg3` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , int , int )
@@ -3483,10 +3485,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , 
 
 **Native result:** `WEBP_NODISCARD WebPMux *`.
 
-**Call shape:**
+**Call shape [`WebPMuxCreateInternal`](../image.lm2#L61303):**
 
 ```lm2
-image\libwebp\WebPMuxCreateInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3499,9 +3501,9 @@ Source: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in/out) object to be deleted |
 
 ```c
 WEBP_EXTERN void WebPMuxDelete ( WebPMux * mux )
@@ -3531,15 +3533,15 @@ static int ParseFrameArgs(const char* args, WebPMuxFrameInfo* const info) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxDelete`](../image.lm2#L63163):**
 
 ```lm2
-image\libwebp\WebPMuxDelete(mux := input_mux)
+image\libwebp\WebPMuxDelete(input_mux)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121) · [webpmux.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L478)
+Source: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121) · [webpmux.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L478) · [mux.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L120)
 
 
 <a id="method-capi_7b617a39a3d0712a"></a>
@@ -3547,10 +3549,10 @@ Source: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
-| `fourcc` | `const char [ 4 ]` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in/out) object from which the chunk is to be deleted |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxDeleteChunk ( WebPMux * mux , const char fourcc [ 4 ] )
@@ -3586,15 +3588,15 @@ case ACTION_STRIP: {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxDeleteChunk`](../image.lm2#L62548):**
 
 ```lm2
-image\libwebp\WebPMuxDeleteChunk(mux := input_mux; fourcc := input_fourcc)
+image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188) · [mux.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L198) · [webpmux.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1213)
+Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188) · [mux.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L198) · [webpmux.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1213) · [mux.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L191) · [mux.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L190)
 
 
 <a id="method-capi_b1f340c9d7d08b34"></a>
@@ -3602,10 +3604,10 @@ Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
-| `nth` | `uint32_t` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in/out) object from which a frame is to be deleted |
+| `nth` | `c.uint32_t` | (in) The position from which the frame is to be deleted |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxDeleteFrame ( WebPMux * mux , uint32_t nth )
@@ -3618,15 +3620,15 @@ WEBP_MUX_NOT_FOUND - If there are less than nth frames in the mux object
 before deletion.
 WEBP_MUX_OK - on success.
 
-**Call shape:**
+**Call shape [`WebPMuxDeleteFrame`](../image.lm2#L62583):**
 
 ```lm2
-image\libwebp\WebPMuxDeleteFrame(mux := input_mux; nth := input_nth)
+image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L275) · [mux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L285)
+Source: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L275) · [mux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L285) · [mux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L278) · [mux.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L279)
 
 
 <a id="method-capi_0d295b5817b0c8a5"></a>
@@ -3634,10 +3636,10 @@ Source: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `const WebPMux *` | Parameter of the source C declaration. |
-| `params` | `WebPMuxAnimParams *` | Parameter of the source C declaration. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | (in) object from which the animation parameters to be fetched |
+| `params` | `@c.WebPMuxAnimParams` | (out) animation parameters extracted from the ANIM chunk |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetAnimationParams ( const WebPMux * mux , WebPMuxAnimParams * params )
@@ -3669,15 +3671,15 @@ assert(err == WEBP_MUX_OK);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxGetAnimationParams`](../image.lm2#L61577):**
 
 ```lm2
-image\libwebp\WebPMuxGetAnimationParams(mux := input_mux; params := input_params)
+image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320) · [webpmux.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L223)
+Source: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320) · [webpmux.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L223) · [mux.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L314) · [mux.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L315)
 
 
 <a id="method-capi_2e8cb8d63b3f2d90"></a>
@@ -3685,11 +3687,11 @@ Source: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `const WebPMux *` | Parameter of the source C declaration. |
-| `width` | `int *` | Parameter of the source C declaration. |
-| `height` | `int *` | Parameter of the source C declaration. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | (in) object from which the canvas size is to be fetched |
+| `width` | `@int` | (out) canvas width |
+| `height` | `@int` | (out) canvas height |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetCanvasSize ( const WebPMux * mux , int * width , int * height )
@@ -3721,15 +3723,15 @@ static WebPMuxError DisplayInfo(const WebPMux* mux) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxGetCanvasSize`](../image.lm2#L61614):**
 
 ```lm2
-image\libwebp\WebPMuxGetCanvasSize(mux := input_mux; width := input_width; height := input_height)
+image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356) · [webpmux.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L196)
+Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356) · [webpmux.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L196) · [mux.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L351) · [mux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L349) · [mux.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L350)
 
 
 <a id="method-capi_52e3cd93051553c8"></a>
@@ -3737,11 +3739,11 @@ Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `const WebPMux *` | Parameter of the source C declaration. |
-| `fourcc` | `const char [ 4 ]` | Parameter of the source C declaration. |
-| `chunk_data` | `WebPData *` | Parameter of the source C declaration. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | (in) object from which the chunk data is to be fetched |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc. |
+| `chunk_data` | `@c.WebPData` | (out) returned chunk data |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetChunk ( const WebPMux * mux , const char fourcc [ 4 ] , WebPData * chunk_data )
@@ -3774,15 +3776,15 @@ if (flag & EXIF_FLAG) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxGetChunk`](../image.lm2#L61540):**
 
 ```lm2
-image\libwebp\WebPMuxGetChunk(mux := input_mux; fourcc := input_fourcc; chunk_data := input_chunk_data)
+image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185) · [webpmux.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L270)
+Source: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185) · [webpmux.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L270) · [mux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L179) · [mux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L177) · [mux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L176)
 
 
 <a id="method-capi_8f8c59b620975263"></a>
@@ -3790,10 +3792,10 @@ Source: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `const WebPMux *` | Parameter of the source C declaration. |
-| `flags` | `uint32_t *` | Parameter of the source C declaration. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | (in) object from which the features are to be fetched |
+| `flags` | `@c.uint32_t` | (out) the flags specifying which features are present in the mux object. This will be an OR of various flag values. Enum 'WebPFeatureFlags' can be used to test individual flag values. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetFeatures ( const WebPMux * mux , uint32_t * flags )
@@ -3825,15 +3827,15 @@ if (flag == 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxGetFeatures`](../image.lm2#L61595):**
 
 ```lm2
-image\libwebp\WebPMuxGetFeatures(mux := input_mux; flags := input_flags)
+image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372) · [webpmux.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L200)
+Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372) · [webpmux.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L200) · [mux.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L365) · [mux.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L364)
 
 
 <a id="method-capi_546caf516e3a1cb7"></a>
@@ -3841,11 +3843,11 @@ Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `const WebPMux *` | Parameter of the source C declaration. |
-| `nth` | `uint32_t` | Parameter of the source C declaration. |
-| `frame` | `WebPMuxFrameInfo *` | Parameter of the source C declaration. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | (in) object from which the info is to be fetched |
+| `nth` | `c.uint32_t` | (in) index of the frame in the mux object |
+| `frame` | `@c.WebPMuxFrameInfo` | (out) data of the returned frame |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetFrame ( const WebPMux * mux , uint32_t nth , WebPMuxFrameInfo * frame )
@@ -3879,15 +3881,15 @@ for (i = 1; i <= nFrames; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxGetFrame`](../image.lm2#L61561):**
 
 ```lm2
-image\libwebp\WebPMuxGetFrame(mux := input_mux; nth := input_nth; frame := input_frame)
+image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272) · [webpmux.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L239)
+Source: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272) · [webpmux.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L239) · [mux.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L265) · [mux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L263) · [mux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L264)
 
 
 <a id="method-capi_98e2050dd796478f"></a>
@@ -3926,7 +3928,7 @@ static WebPMux* DuplicateMuxHeader(const WebPMux* const mux) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxNew`](../image.lm2#L62873):**
 
 ```lm2
 image\libwebp\WebPMuxNew()
@@ -3942,11 +3944,11 @@ Source: [mux.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `const WebPMux *` | Parameter of the source C declaration. |
-| `id` | `WebPChunkId` | Parameter of the source C declaration. |
-| `num_elements` | `int *` | Parameter of the source C declaration. |
+| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | (in) object from which the info is to be fetched |
+| `id` | `c.WebPChunkId` | (in) chunk id specifying the type of chunk |
+| `num_elements` | `@int` | (out) number of chunks with the given chunk id |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxNumChunks ( const WebPMux * mux , WebPChunkId id , int * num_elements )
@@ -3977,15 +3979,15 @@ if (nFrames > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxNumChunks`](../image.lm2#L61520):**
 
 ```lm2
-image\libwebp\WebPMuxNumChunks(mux := input_mux; id := input_id; num_elements := input_num_elements)
+image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383) · [webpmux.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L228)
+Source: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383) · [webpmux.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L228) · [mux.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L378) · [mux.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L377) · [mux.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L379)
 
 
 <a id="method-capi_b86c576fa2d14c62"></a>
@@ -3993,11 +3995,11 @@ Source: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
-| `frame` | `const WebPMuxFrameInfo *` | Parameter of the source C declaration. |
-| `copy_data` | `int` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in/out) object to which the frame is to be added |
+| `frame` | `c.lmx_media_libwebp_readonly_WebPMuxFrameInfo_4b899cb3cd` | (in) frame data. |
+| `copy_data` | `int` | (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxPushFrame ( WebPMux * mux , const WebPMuxFrameInfo * frame , int copy_data )
@@ -4030,15 +4032,15 @@ WEBP_MUX_OK - on success.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxPushFrame`](../image.lm2#L62531):**
 
 ```lm2
-image\libwebp\WebPMuxPushFrame(mux := input_mux; frame := input_frame; copy_data := input_copy_data)
+image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254) · [webpmux.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1031)
+Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254) · [webpmux.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1031) · [mux.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L245) · [mux.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L244) · [mux.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L243)
 
 
 <a id="method-capi_e2f8107d9aa69ed5"></a>
@@ -4046,10 +4048,10 @@ Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
-| `params` | `const WebPMuxAnimParams *` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in/out) object in which ANIM chunk is to be set/added |
+| `params` | `c.lmx_media_libwebp_readonly_WebPMuxAnimParams_f327bb5bae` | (in) animation parameters. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetAnimationParams ( WebPMux * mux , const WebPMuxAnimParams * params )
@@ -4081,15 +4083,15 @@ if (err == WEBP_MUX_OK) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxSetAnimationParams`](../image.lm2#L62511):**
 
 ```lm2
-image\libwebp\WebPMuxSetAnimationParams(mux := input_mux; params := input_params)
+image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309) · [webpmux.c:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L455)
+Source: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309) · [webpmux.c:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L455) · [mux.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L303) · [mux.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L304)
 
 
 <a id="method-capi_71108fe4dc023c97"></a>
@@ -4097,11 +4099,11 @@ Source: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in) object to which the canvas size is to be set |
+| `width` | `int` | (in) canvas width |
+| `height` | `int` | (in) canvas height |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetCanvasSize ( WebPMux * mux , int width , int height )
@@ -4125,15 +4127,15 @@ height - (in) canvas height
 width or height are invalid or out of bounds
 WEBP_MUX_OK - on success.
 
-**Call shape:**
+**Call shape [`WebPMuxSetCanvasSize`](../image.lm2#L62600):**
 
 ```lm2
-image\libwebp\WebPMuxSetCanvasSize(mux := input_mux; width := input_width; height := input_height)
+image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341)
+Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341) · [mux.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L336) · [mux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L334) · [mux.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L335)
 
 
 <a id="method-capi_55e09cd02e043d3a"></a>
@@ -4141,12 +4143,12 @@ Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
-| `fourcc` | `const char [ 4 ]` | Parameter of the source C declaration. |
-| `chunk_data` | `const WebPData *` | Parameter of the source C declaration. |
-| `copy_data` | `int` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in/out) object to which the chunk is to be added |
+| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | (in) a character array containing the fourcc of the given chunk; e.g., "ICCP", "XMP ", "EXIF" etc. |
+| `chunk_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | (in) the chunk data to be added |
+| `copy_data` | `int` | (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetChunk ( WebPMux * mux , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )
@@ -4199,15 +4201,15 @@ for (i = 1; i <= 3; ++i) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxSetChunk`](../image.lm2#L62567):**
 
 ```lm2
-image\libwebp\WebPMuxSetChunk(mux := input_mux; fourcc := input_fourcc; chunk_data := input_chunk_data; copy_data := input_copy_data)
+image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145) · [mux.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L169) · [webpmux.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L468)
+Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145) · [mux.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L169) · [webpmux.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L468) · [mux.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L159) · [mux.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L160) · [mux.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L157) · [mux.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L156)
 
 
 <a id="method-capi_7d7fc335f32bad84"></a>
@@ -4215,11 +4217,11 @@ Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mux` | `WebPMux *` | Parameter of the source C declaration. |
-| `bitstream` | `const WebPData *` | Parameter of the source C declaration. |
-| `copy_data` | `int` | Parameter of the source C declaration. |
+| `mux` | `@c.WebPMux` | (in/out) object in which the image is to be set |
+| `bitstream` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | (in) can be a raw VP8/VP8L bitstream or a single-image WebP file (non-animated) |
+| `copy_data` | `int` | (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made. |
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetImage ( WebPMux * mux , const WebPData * bitstream , int copy_data )
@@ -4251,15 +4253,15 @@ ok = WriteWebP(mux_single, config->output);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-**Call shape:**
+**Call shape [`WebPMuxSetImage`](../image.lm2#L62495):**
 
 ```lm2
-image\libwebp\WebPMuxSetImage(mux := input_mux; bitstream := input_bitstream; copy_data := input_copy_data)
+image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233) · [webpmux.c:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L934)
+Source: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233) · [webpmux.c:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L934) · [mux.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L223) · [mux.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L225) · [mux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L222)
 
 
 <a id="method-capi_5e113a2544a5e9d5"></a>
@@ -4267,9 +4269,9 @@ Source: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | Parameter of the source C declaration. |
+| `arg1` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPNewInternal ( int )
@@ -4277,10 +4279,10 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPNewInternal ( int )
 
 **Native result:** `WEBP_NODISCARD WebPMux *`.
 
-**Call shape:**
+**Call shape [`WebPNewInternal`](../image.lm2#L61129):**
 
 ```lm2
-image\libwebp\WebPNewInternal(arg1 := input_arg1)
+image\libwebp\WebPNewInternal(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4295,10 +4297,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `arg2` | `WebPEncCSP` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `arg2` | `c.WebPEncCSP` | colorspace = WEBP_YUV420 |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , WebPEncCSP )
@@ -4308,15 +4310,15 @@ Converts picture->argb data to the YUV420A format. The 'colorspace' parameter is
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureARGBToYUVA`](../image.lm2#L62634):**
 
 ```lm2
-image\libwebp\WebPPictureARGBToYUVA(picture := input_picture; arg2 := input_arg2)
+image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L490) · [encode.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L496)
+Source: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L490) · [encode.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L496) · [encode.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L497)
 
 
 <a id="method-capi_efc7ce8b34c5de44"></a>
@@ -4324,11 +4326,11 @@ Source: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `colorspace` | `WebPEncCSP` | Parameter of the source C declaration. |
-| `dithering` | `float` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `colorspace` | `c.WebPEncCSP` | — |
+| `dithering` | `float` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * picture , WebPEncCSP colorspace , float dithering )
@@ -4338,10 +4340,10 @@ Same as WebPPictureARGBToYUVA(), but the conversion is done using pseudo-random 
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureARGBToYUVADithered`](../image.lm2#L62650):**
 
 ```lm2
-image\libwebp\WebPPictureARGBToYUVADithered(picture := input_picture; colorspace := input_colorspace; dithering := input_dithering)
+image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4354,9 +4356,9 @@ Source: [encode.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )
@@ -4371,10 +4373,10 @@ Returns false in case of memory error.
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureAlloc`](../image.lm2#L63186):**
 
 ```lm2
-image\libwebp\WebPPictureAlloc(picture := input_picture)
+image\libwebp\WebPPictureAlloc(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4387,10 +4389,10 @@ Source: [encode.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const WebPPicture *` | Parameter of the source C declaration. |
-| `dst` | `WebPPicture *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `dst` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPPicture * dst )
@@ -4400,10 +4402,10 @@ Copy the pixels of *src into *dst, using WebPPictureAlloc. Upon return, *dst wil
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureCopy`](../image.lm2#L61673):**
 
 ```lm2
-image\libwebp\WebPPictureCopy(src := input_src; dst := input_dst)
+image\libwebp\WebPPictureCopy(input_src input_dst)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4416,13 +4418,13 @@ Source: [encode.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `left` | `int` | Parameter of the source C declaration. |
-| `top` | `int` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `left` | `int` | — |
+| `top` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int left , int top , int width , int height )
@@ -4435,10 +4437,10 @@ Picture cropping
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureCrop`](../image.lm2#L62800):**
 
 ```lm2
-image\libwebp\WebPPictureCrop(picture := input_picture; left := input_left; top := input_top; width := input_width; height := input_height)
+image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4451,12 +4453,12 @@ Source: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const WebPPicture *` | Parameter of the source C declaration. |
-| `ref` | `const WebPPicture *` | Parameter of the source C declaration. |
-| `metric_type` | `int` | Parameter of the source C declaration. |
-| `result` | `float [ 5 ]` | Parameter of the source C declaration. |
+| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `ref` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `metric_type` | `int` | 0 = PSNR, 1 = SSIM, 2 = LSIM |
+| `result` | `c.lmx_media_libwebp_float_5_000fb5d16c` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src , const WebPPicture * ref , int metric_type , float result [ 5 ] )
@@ -4466,15 +4468,15 @@ Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are i
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureDistortion`](../image.lm2#L61634):**
 
 ```lm2
-image\libwebp\WebPPictureDistortion(src := input_src; ref := input_ref; metric_type := input_metric_type; result := input_result)
+image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L419) · [encode.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L424)
+Source: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L419) · [encode.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L424) · [encode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L426)
 
 
 <a id="method-capi_d68dbbff80857238"></a>
@@ -4482,9 +4484,9 @@ Source: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
@@ -4494,10 +4496,10 @@ Release the memory allocated by WebPPictureAlloc() or WebPPictureImport*(). Note
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`WebPPictureFree`](../image.lm2#L63227):**
 
 ```lm2
-image\libwebp\WebPPictureFree(picture := input_picture)
+image\libwebp\WebPPictureFree(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4510,9 +4512,9 @@ Source: [encode.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `const WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
 
 ```c
 WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )
@@ -4524,10 +4526,10 @@ Checking for the presence of non-opaque alpha.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`WebPPictureHasTransparency`](../image.lm2#L61113):**
 
 ```lm2
-image\libwebp\WebPPictureHasTransparency(picture := input_picture)
+image\libwebp\WebPPictureHasTransparency(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4540,11 +4542,11 @@ Source: [picture_csp_enc.c:71](https://github.com/michael0xf/LMX/blob/43981fc237
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `bgr` | `const uint8_t *` | Parameter of the source C declaration. |
-| `bgr_stride` | `int` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgr_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , const uint8_t * bgr , int bgr_stride )
@@ -4556,10 +4558,10 @@ Public API
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureImportBGR`](../image.lm2#L62665):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGR(picture := input_picture; bgr := input_bgr; bgr_stride := input_bgr_stride)
+image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4572,11 +4574,11 @@ Source: [picture_csp_enc.c:800](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `bgra` | `const uint8_t *` | Parameter of the source C declaration. |
-| `bgra_stride` | `int` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgra_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRA ( WebPPicture * picture , const uint8_t * bgra , int bgra_stride )
@@ -4584,10 +4586,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRA ( WebPPicture * picture , c
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureImportBGRA`](../image.lm2#L62678):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGRA(picture := input_picture; bgra := input_bgra; bgra_stride := input_bgra_stride)
+image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4602,11 +4604,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `bgrx` | `const uint8_t *` | Parameter of the source C declaration. |
-| `bgrx_stride` | `int` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `bgrx` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgrx_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRX ( WebPPicture * picture , const uint8_t * bgrx , int bgrx_stride )
@@ -4614,10 +4616,10 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRX ( WebPPicture * picture , c
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureImportBGRX`](../image.lm2#L62691):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGRX(picture := input_picture; bgrx := input_bgrx; bgrx_stride := input_bgrx_stride)
+image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4632,11 +4634,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `rgb` | `const uint8_t *` | Parameter of the source C declaration. |
-| `rgb_stride` | `int` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgb_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGB ( WebPPicture * picture , const uint8_t * rgb , int rgb_stride )
@@ -4646,10 +4648,10 @@ Colorspace conversion function to import RGB samples. Previous buffer will be fr
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureImportRGB`](../image.lm2#L62706):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGB(picture := input_picture; rgb := input_rgb; rgb_stride := input_rgb_stride)
+image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4662,11 +4664,11 @@ Source: [encode.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `rgba` | `const uint8_t *` | Parameter of the source C declaration. |
-| `rgba_stride` | `int` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgba_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , const uint8_t * rgba , int rgba_stride )
@@ -4676,10 +4678,10 @@ Same, but for RGBA buffer.
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureImportRGBA`](../image.lm2#L62720):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGBA(picture := input_picture; rgba := input_rgba; rgba_stride := input_rgba_stride)
+image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4692,11 +4694,11 @@ Source: [encode.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `rgbx` | `const uint8_t *` | Parameter of the source C declaration. |
-| `rgbx_stride` | `int` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `rgbx` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgbx_stride` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , const uint8_t * rgbx , int rgbx_stride )
@@ -4706,10 +4708,10 @@ Same, but for RGBA buffer. Imports the RGB direct from the 32-bit format input b
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureImportRGBX`](../image.lm2#L62735):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGBX(picture := input_picture; rgbx := input_rgbx; rgbx_stride := input_rgbx_stride)
+image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4722,9 +4724,9 @@ Source: [encode.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )
@@ -4734,10 +4736,10 @@ Should always be called, to initialize the structure. Returns false in case of v
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Call shape:**
+**Call shape [`WebPPictureInit`](../image.lm2#L63176):**
 
 ```lm2
-image\libwebp\WebPPictureInit(picture := input_picture)
+image\libwebp\WebPPictureInit(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4750,10 +4752,10 @@ Source: [encode.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `WebPPicture *` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `@c.WebPPicture` | — |
+| `arg2` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )
@@ -4763,10 +4765,10 @@ Internal, version-checked, entry point
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureInitInternal`](../image.lm2#L62761):**
 
 ```lm2
-image\libwebp\WebPPictureInitInternal(arg1 := input_arg1; arg2 := input_arg2)
+image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4779,9 +4781,9 @@ Source: [encode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `const WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
 
 ```c
 WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )
@@ -4791,10 +4793,10 @@ Returns true if the 'picture' is actually a view and therefore does not own the 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`WebPPictureIsView`](../image.lm2#L61119):**
 
 ```lm2
-image\libwebp\WebPPictureIsView(picture := input_picture)
+image\libwebp\WebPPictureIsView(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4807,11 +4809,11 @@ Source: [encode.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int width , int height )
@@ -4821,10 +4823,10 @@ Rescale a picture to new dimension width x height. If either 'width' or 'height'
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureRescale`](../image.lm2#L62778):**
 
 ```lm2
-image\libwebp\WebPPictureRescale(picture := input_picture; width := input_width; height := input_height)
+image\libwebp\WebPPictureRescale(input_picture input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4837,9 +4839,9 @@ Source: [encode.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * picture )
@@ -4849,10 +4851,10 @@ Performs 'sharp' RGBA->YUVA420 downsampling and colorspace conversion Downsampli
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureSharpARGBToYUVA`](../image.lm2#L63194):**
 
 ```lm2
-image\libwebp\WebPPictureSharpARGBToYUVA(picture := input_picture)
+image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4865,9 +4867,9 @@ Source: [encode.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * picture )
@@ -4879,10 +4881,10 @@ for backward compatibility
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureSmartARGBToYUVA`](../image.lm2#L63200):**
 
 ```lm2
-image\libwebp\WebPPictureSmartARGBToYUVA(picture := input_picture)
+image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4895,14 +4897,14 @@ Source: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const WebPPicture *` | Parameter of the source C declaration. |
-| `left` | `int` | Parameter of the source C declaration. |
-| `top` | `int` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `dst` | `WebPPicture *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `left` | `int` | — |
+| `top` | `int` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `dst` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int left , int top , int width , int height , WebPPicture * dst )
@@ -4912,10 +4914,10 @@ Extracts a view from 'src' picture into 'dst'. The rectangle for the view is def
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureView`](../image.lm2#L61658):**
 
 ```lm2
-image\libwebp\WebPPictureView(src := input_src; left := input_left; top := input_top; width := input_width; height := input_height; dst := input_dst)
+image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4928,9 +4930,9 @@ Source: [encode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `WebPPicture *` | Parameter of the source C declaration. |
+| `picture` | `@c.WebPPicture` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )
@@ -4943,10 +4945,10 @@ call for YUVA -> ARGB conversion
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPictureYUVAToARGB`](../image.lm2#L63209):**
 
 ```lm2
-image\libwebp\WebPPictureYUVAToARGB(picture := input_picture)
+image\libwebp\WebPPictureYUVAToARGB(input_picture)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4959,18 +4961,18 @@ Source: [picture_csp_enc.c:669](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const uint8_t *` | Parameter of the source C declaration. |
-| `src_stride` | `size_t` | Parameter of the source C declaration. |
-| `ref` | `const uint8_t *` | Parameter of the source C declaration. |
-| `ref_stride` | `size_t` | Parameter of the source C declaration. |
-| `width` | `int` | Parameter of the source C declaration. |
-| `height` | `int` | Parameter of the source C declaration. |
-| `x_step` | `size_t` | Parameter of the source C declaration. |
-| `type` | `int` | Parameter of the source C declaration. |
-| `distortion` | `float *` | Parameter of the source C declaration. |
-| `result` | `float *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `src_stride` | `size_t` | — |
+| `ref` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `ref_stride` | `size_t` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `x_step` | `size_t` | — |
+| `type` | `int` | 0 = PSNR, 1 = SSIM, 2 = LSIM |
+| `distortion` | `@float` | — |
+| `result` | `@float` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPlaneDistortion ( const uint8_t * src , size_t src_stride , const uint8_t * ref , size_t ref_stride , int width , int height , size_t x_step , int type , float * distortion , float * result )
@@ -4980,15 +4982,15 @@ Compute the single distortion for packed planes of samples. 'src' will be compar
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPPlaneDistortion`](../image.lm2#L61856):**
 
 ```lm2
-image\libwebp\WebPPlaneDistortion(src := input_src; src_stride := input_src_stride; ref := input_ref; ref_stride := input_ref_stride; width := input_width; height := input_height; x_step := input_x_step; type := input_type; distortion := input_distortion; result := input_result)
+image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L406) · [encode.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L413)
+Source: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L406) · [encode.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L413) · [encode.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L416)
 
 
 <a id="method-capi_c415a924a107d3a6"></a>
@@ -4996,9 +4998,9 @@ Source: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const WebPConfig *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_media_libwebp_readonly_WebPConfig_1341dba2ea` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )
@@ -5008,10 +5010,10 @@ Returns true if 'config' is non-NULL and all configuration parameters are within
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPValidateConfig`](../image.lm2#L61078):**
 
 ```lm2
-image\libwebp\WebPValidateConfig(config := input_config)
+image\libwebp\WebPValidateConfig(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5024,9 +5026,9 @@ Source: [encode.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `const WebPDecoderConfig *` | Parameter of the source C declaration. |
+| `config` | `c.lmx_media_libwebp_readonly_WebPDecoderConfig_0a0b067eba` | — |
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConfig * config )
@@ -5036,10 +5038,10 @@ Returns true if 'config' is non-NULL and all configuration parameters are within
 
 **Native result:** `WEBP_NODISCARD int`.
 
-**Call shape:**
+**Call shape [`WebPValidateDecoderConfig`](../image.lm2#L61101):**
 
 ```lm2
-image\libwebp\WebPValidateDecoderConfig(config := input_config)
+image\libwebp\WebPValidateDecoderConfig(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

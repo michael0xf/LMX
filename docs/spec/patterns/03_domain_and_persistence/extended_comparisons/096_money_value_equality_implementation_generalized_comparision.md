@@ -25,9 +25,9 @@ FxEqualFields:
         if: length(first) != length(second)
             return: 0
         return: FxSequenceDifference\find(
-            first := first;
-            second := second;
-            same := same;
+            first := first,
+            second := second,
+            same := same,
             count := length(first)
         ) < 0
 ```

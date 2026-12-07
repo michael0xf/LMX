@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxls | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L94568) | Чтение книг XLS и интерпретация их форматирования и ячеек. |
-| XLSX I/O | [Справка](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L94975) | Чтение и запись таблиц XLSX по листам, строкам и ячейкам. |
+| libxls | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L94572) | Чтение книг XLS и интерпретация их форматирования и ячеек. |
+| XLSX I/O | [Справка](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L94979) | Чтение и запись таблиц XLSX по листам, строкам и ячейкам. |
 
 ## Содержание
 
@@ -29,12 +29,12 @@
 | `handle`, `sheethandle`, `pWS`, `pWB` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `value`, `pvalue`, `cellRow`, `cell`, `row`, `col`, `cellCol`, `label` | Координаты ячейки, её значение или метка; pvalue принимает результат чтения. Width/height задают размер столбца/строки в API записи. |
 
-- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L94803)
+- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L94807)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_cell`](../../docs/core_catalog/bindings/document.lm2#L94807):**
 
   ```lm2
-  document\sheet\libxls\xls_cell(pWS := input_pWS; cellRow := input_cellRow; cellCol := input_cellCol)
+  document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -43,12 +43,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_1f58092a9bb2c740).
 
-- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L94665)
+- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L94669)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L94669):**
 
   ```lm2
-  document\sheet\libxls\xls_getColor(color := input_color; def := input_def)
+  document\sheet\libxls\xls_getColor(input_color input_def)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -57,12 +57,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_ae34785fdcd44863).
 
-- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L94764)
+- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L94768)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L94768):**
 
   ```lm2
-  document\sheet\libxls\xls_getfcell(pWB := input_pWB; cell := input_cell; label := input_label)
+  document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -71,14 +71,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_6cfd47a35de98340).
 
-- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L94789)
+- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L94793)
 
   function полезности
 
-  **Форма вызова:**
+  **Форма вызова [`xls_row`](../../docs/core_catalog/bindings/document.lm2#L94793):**
 
   ```lm2
-  document\sheet\libxls\xls_row(pWS := input_pWS; cellRow := input_cellRow)
+  document\sheet\libxls\xls_row(input_pWS input_cellRow)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -87,12 +87,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_57b635c37b2d674b).
 
-- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L94588)
+- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L94592)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L94592):**
 
   ```lm2
-  document\sheet\libxls\xls_showCell(cell := input_cell)
+  document\sheet\libxls\xls_showCell(input_cell)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,12 +101,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_c7c4829f272a522e).
 
-- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L94597)
+- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L94601)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L94601):**
 
   ```lm2
-  document\sheet\libxls\xls_showColinfo(col := input_col)
+  document\sheet\libxls\xls_showColinfo(input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,12 +115,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_51680f100faddefa).
 
-- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L94624)
+- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L94628)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L94628):**
 
   ```lm2
-  document\sheet\libxls\xls_showROW(row := input_row)
+  document\sheet\libxls\xls_showROW(input_row)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,14 +129,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_b1c61a26b91b3cbd).
 
-- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L95053)
+- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L95057)
 
   получить index последнего прочитанного столбца из текущей строки на листе (возвращает 0, если столбец еще не был прочитан)
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L95057):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheethandle := input_sheethandle)
+  document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -145,14 +145,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_85ce5360743d7f46).
 
-- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L95059)
+- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L95063)
 
   получить index последней строки, прочитанной из листа (возвращает 0, если строка еще не была прочитана)
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L95063):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_last_row_index(sheethandle := input_sheethandle)
+  document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -161,16 +161,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_cf1e0de7a69dedbd).
 
-- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L95032)
+- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L95036)
 
   получить следующую ячейку из листа
 
   **Результат:** значение (вызывающий должен освободить результат с помощью xlsxioread_free()) или NULL, если в текущей строке больше нет доступных ячеек
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L95036):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell(sheethandle := input_sheethandle)
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,16 +179,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_c33f072b8320031d).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95216)
+- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95220)
 
   получить следующую ячейку из листа как данные даты и времени
 
   **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95220):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(sheethandle := input_sheethandle; pvalue := input_pvalue)
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,16 +197,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_78083f17b8e27f2e).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95230)
+- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95234)
 
   получить следующую ячейку из листа как значение с плавающей запятой
 
   **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95234):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(sheethandle := input_sheethandle; pvalue := input_pvalue)
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,16 +215,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_f6720120dacee81d).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95202)
+- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95206)
 
   получить следующую ячейку из листа как integer
 
   **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95206):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheethandle := input_sheethandle; pvalue := input_pvalue)
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,16 +233,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_c91a313c73523c8a).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95245)
+- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95249)
 
   получить следующую ячейку из листа в виде string
 
   **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95249):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheethandle := input_sheethandle; pvalue := input_pvalue)
+  document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,16 +251,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_47be77d0787c74b8).
 
-- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L95043)
+- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L95047)
 
   получить следующую строку из листа (будет вызываться перед каждой строкой)
 
   **Результат:** ненулевое значение, если доступна новая строка
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L95047):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_row(sheethandle := input_sheethandle)
+  document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,14 +269,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_93109e54cdf2bc27).
 
-- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95301)
+- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95305)
 
   добавить ячейку с данными даты и времени
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95305):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(handle := input_handle; value := input_value)
+  document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,14 +285,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_a4b155b0a97fc12b).
 
-- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95314)
+- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95318)
 
   добавить ячейку с данными с плавающей запятой
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95318):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_cell_float(handle := input_handle; value := input_value)
+  document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,14 +301,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_a01ed746aff697cb).
 
-- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95258)
+- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95262)
 
   добавить ячейку с integer данными
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95262):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_cell_int(handle := input_handle; value := input_value)
+  document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,14 +317,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_941cc99e6c74759c).
 
-- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95271)
+- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95275)
 
   добавить ячейку со строковыми данными
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95275):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_cell_string(handle := input_handle; value := input_value)
+  document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -333,14 +333,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_b8cc93078719cbc4).
 
-- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L95288)
+- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L95292)
 
   добавить ячейку столбца
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L95292):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_column(handle := input_handle; name := input_name; width := input_width)
+  document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,14 +349,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_ab90d0aeee5f2d07).
 
-- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L95123)
+- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L95127)
 
   отметить конец строки (следующая ячейка начнется с новой строки)
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L95127):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_next_row(handle := input_handle)
+  document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,14 +365,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_08dda6b982f5c8e4).
 
-- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L95341)
+- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L95345)
 
   укажите, сколько начальных строк будет буферизовано в memory, чтобы определить ширину столбцов
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L95345):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_set_detection_rows(handle := input_handle; rows := input_rows)
+  document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -381,14 +381,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_9607109599d02be9).
 
-- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L95328)
+- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L95332)
 
   укажите высоту строки, которая будет использоваться для текущей и следующей строк
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L95332):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_set_row_height(handle := input_handle; height := input_height)
+  document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,7 +411,7 @@ Examples:
         c.WORD: def
         return: c.DWORD
         run:
-            return: document\sheet\xls_getColor(color := color; def := def)
+            return: document\sheet\xls_getColor(color def)
 ```
 
 Нативные входы этого примера:
@@ -440,7 +440,7 @@ Examples:
         c.xlsxioreadersheet: sheethandle
         return: c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669
         run:
-            return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle := sheethandle)
+            return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle)
 ```
 
 Нативные входы этого примера:
@@ -471,12 +471,12 @@ Examples:
 | `handle`, `sheethandle`, `sheetlisthandle`, `pWB`, `pWS`, `sheetname` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `callback`, `callbackdata`, `flags` | Callbacks строк/ячеек с пользовательским состоянием, источник в памяти и его длина/кодировка. OutError принимает ошибку открытия/разбора, freedata выбирает владение буфером. |
 
-- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94776)
+- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94780)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94780):**
 
   ```lm2
-  document\sheet\libxls\xls_getWorkSheet(pWB := input_pWB; num := input_num)
+  document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -485,12 +485,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_ebc55cf8cb3dc39b).
 
-- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94892)
+- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94896)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94896):**
 
   ```lm2
-  document\sheet\libxls\xls_parseWorkSheet(pWS := input_pWS)
+  document\sheet\libxls\xls_parseWorkSheet(input_pWS)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,14 +499,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_3dc46c6009dda7cf).
 
-- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L95188)
+- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L95192)
 
   список листов в файле .xlsx
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L95192):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_list_sheets(handle := input_handle; callback := input_callback; callbackdata := input_callbackdata)
+  document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -515,14 +515,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_e87ef7dcf5091c48).
 
-- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L95079)
+- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L95083)
 
   закрыть лист
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L95083):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_close(sheethandle := input_sheethandle)
+  document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,14 +531,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_d8589d412f9b74a6).
 
-- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L95069)
+- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L95073)
 
   получить flag, используемые для открытия рабочего листа
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L95073):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_flags(sheethandle := input_sheethandle)
+  document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,16 +547,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_df3a4842457b8333).
 
-- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L95151)
+- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L95155)
 
   открыть рабочий лист
 
   **Результат:** прочитать handle object рабочего листа или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L95155):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_open(handle := input_handle; sheetname := input_sheetname; flags := input_flags)
+  document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -565,14 +565,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_dba8273eb57c1e31).
 
-- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L95101)
+- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L95105)
 
   закрыть лист
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L95105):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheetlist_close(sheetlisthandle := input_sheetlisthandle)
+  document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -581,16 +581,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_9d6dda828b04ad51).
 
-- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L95091)
+- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L95095)
 
   получить имя следующего листа
 
   **Результат:** имя рабочего листа или NULL, если рабочих листов больше нет
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L95095):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle := input_sheetlisthandle)
+  document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -599,14 +599,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_a10b1e417d45444b).
 
-- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L95019)
+- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L95023)
 
   открыть список имен рабочих листов
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L95023):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheetlist_open(handle := input_handle)
+  document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -625,14 +625,14 @@ Examples:
 | `pWB`, `handle`, `sheetname`, `filename`, `pWS`, `filehandle` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `len`, `data`, `charset`, `outError`, `callbackdata`, `cell_callback`, `row_callback`, `handler` | Callbacks строк/ячеек с пользовательским состоянием, источник в памяти и его длина/кодировка. OutError принимает ошибку открытия/разбора, freedata выбирает владение буфером. |
 
-- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L94726)
+- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L94730)
 
   Преобразуйте string BIFF5 или сжатую string BIFF8 в кодировку, необходимую для книги. Возвращает string, завершающуюся NUL.
 
-  **Форма вызова:**
+  **Форма вызова [`codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L94730):**
 
   ```lm2
-  document\sheet\libxls\codepage_decode(s := input_s; len := input_len; pWB := input_pWB)
+  document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -641,14 +641,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_f91225f3e3679465).
 
-- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L94710)
+- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L94714)
 
   Чтение и декодирование string
 
-  **Форма вызова:**
+  **Форма вызова [`get_string`](../../docs/core_catalog/bindings/document.lm2#L94714):**
 
   ```lm2
-  document\sheet\libxls\get_string(s := input_s; len := input_len; is2 := input_is2; pWB := input_pWB)
+  document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -657,14 +657,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_4d6e3214891075f1).
 
-- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L94693)
+- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L94697)
 
   Преобразование string Юникода в UTF-8
 
-  **Форма вызова:**
+  **Форма вызова [`transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L94697):**
 
   ```lm2
-  document\sheet\libxls\transcode_utf16_to_utf8(s := input_s; len := input_len)
+  document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,14 +673,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_01b131cd2962fa7a).
 
-- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L94734)
+- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L94738)
 
   Преобразование string Юникода в кодировку, необходимую для книги.
 
-  **Форма вызова:**
+  **Форма вызова [`unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L94738):**
 
   ```lm2
-  document\sheet\libxls\unicode_decode(s := input_s; len := input_len; pWB := input_pWB)
+  document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,14 +689,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_be2c6a85a71d6ef9).
 
-- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L94910)
+- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L94914)
 
   Отображение string в режиме отладки
 
-  **Форма вызова:**
+  **Форма вызова [`verbose`](../../docs/core_catalog/bindings/document.lm2#L94914):**
 
   ```lm2
-  document\sheet\libxls\verbose(str := input_str)
+  document\sheet\libxls\verbose(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,12 +705,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_7c4fafdf5f185b00).
 
-- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L94653)
+- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L94657)
 
-  **Форма вызова:**
+  **Форма вызова [`xls`](../../docs/core_catalog/bindings/document.lm2#L94657):**
 
   ```lm2
-  document\sheet\libxls\xls(debug := input_debug)
+  document\sheet\libxls\xls(input_debug)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,12 +719,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_98e5bc973eafaddd).
 
-- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L94877)
+- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L94881)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L94881):**
 
   ```lm2
-  document\sheet\libxls\xls_close_WB(pWB := input_pWB)
+  document\sheet\libxls\xls_close_WB(input_pWB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -733,12 +733,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_d67d553341954d94).
 
-- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L94900)
+- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L94904)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L94904):**
 
   ```lm2
-  document\sheet\libxls\xls_close_WS(pWS := input_pWS)
+  document\sheet\libxls\xls_close_WS(input_pWS)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -747,12 +747,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_1821ddb66162cc4a).
 
-- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94839)
+- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94843)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94843):**
 
   ```lm2
-  document\sheet\libxls\xls_close_summaryInfo(pSI := input_pSI)
+  document\sheet\libxls\xls_close_summaryInfo(input_pSI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -761,12 +761,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_bea9aa3ea4ae67f0).
 
-- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L94869)
+- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L94873)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L94873):**
 
   ```lm2
-  document\sheet\libxls\xls_getCSS(pWB := input_pWB)
+  document\sheet\libxls\xls_getCSS(input_pWB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,12 +775,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_d84bf9d1ce5965e3).
 
-- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L94634)
+- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L94638)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_getError`](../../docs/core_catalog/bindings/document.lm2#L94638):**
 
   ```lm2
-  document\sheet\libxls\xls_getError(code := input_code)
+  document\sheet\libxls\xls_getError(input_code)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,9 +789,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_2cacd2a0f64e557d).
 
-- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L94812)
+- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L94816)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L94816):**
 
   ```lm2
   document\sheet\libxls\xls_getVersion()
@@ -803,14 +803,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_30011475b41714eb).
 
-- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L94579)
+- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L94583)
 
   Исторический API
 
-  **Форма вызова:**
+  **Форма вызова [`xls_open`](../../docs/core_catalog/bindings/document.lm2#L94583):**
 
   ```lm2
-  document\sheet\libxls\xls_open(file := input_file; charset := input_charset)
+  document\sheet\libxls\xls_open(input_file input_charset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,12 +819,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_522df0bb30c79432).
 
-- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L94750)
+- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L94754)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L94754):**
 
   ```lm2
-  document\sheet\libxls\xls_open_buffer(data := input_data; data_len := input_data_len; charset := input_charset; outError := input_outError)
+  document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,14 +833,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_fd9de24b3fa4b246).
 
-- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L94680)
+- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L94684)
 
   Предпочитаемая кодировка API — преобразуйте 16-битные string в электронной таблице в эту битовую кодировку 8 (UTF-8 по умолчанию).
 
-  **Форма вызова:**
+  **Форма вызова [`xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L94684):**
 
   ```lm2
-  document\sheet\libxls\xls_open_file(file := input_file; charset := input_charset; outError := input_outError)
+  document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,12 +849,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_c3173d4f986fb965).
 
-- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L94849)
+- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L94853)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L94853):**
 
   ```lm2
-  document\sheet\libxls\xls_parseWorkBook(pWB := input_pWB)
+  document\sheet\libxls\xls_parseWorkBook(input_pWB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,12 +863,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_cb8934b986ec8584).
 
-- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L94643)
+- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L94647)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L94647):**
 
   ```lm2
-  document\sheet\libxls\xls_set_formula_hander(handler := input_handler)
+  document\sheet\libxls\xls_set_formula_hander(input_handler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,12 +877,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_4a03f59f5356a653).
 
-- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L94821)
+- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L94825)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L94825):**
 
   ```lm2
-  document\sheet\libxls\xls_showBOF(bof := input_bof)
+  document\sheet\libxls\xls_showBOF(input_bof)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,12 +891,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_8a0df3afbdacee4a).
 
-- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L94882)
+- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L94886)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L94886):**
 
   ```lm2
-  document\sheet\libxls\xls_showBookInfo(pWB := input_pWB)
+  document\sheet\libxls\xls_showBookInfo(input_pWB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -905,12 +905,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_b918a3a435f86934).
 
-- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L94606)
+- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L94610)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L94610):**
 
   ```lm2
-  document\sheet\libxls\xls_showFont(font := input_font)
+  document\sheet\libxls\xls_showFont(input_font)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,12 +919,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_350c63804c7d8663).
 
-- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L94615)
+- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L94619)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L94619):**
 
   ```lm2
-  document\sheet\libxls\xls_showFormat(format := input_format)
+  document\sheet\libxls\xls_showFormat(input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,12 +933,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_61d28ee1b1af92fa).
 
-- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L94830)
+- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L94834)
 
-  **Форма вызова:**
+  **Форма вызова [`xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L94834):**
 
   ```lm2
-  document\sheet\libxls\xls_showXF(xf := input_xf)
+  document\sheet\libxls\xls_showXF(input_xf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,14 +947,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_dedeebe76c3fb80a).
 
-- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94860)
+- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94864)
 
   http://poi.apache.org/hpsf/internals.html или Google "DocumentSummaryInformation and UserDefined Property Sets" и найдите хиты MSDN.
 
-  **Форма вызова:**
+  **Форма вызова [`xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94864):**
 
   ```lm2
-  document\sheet\libxls\xls_summaryInfo(pWB := input_pWB)
+  document\sheet\libxls\xls_summaryInfo(input_pWB)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,14 +963,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_530214781561285b).
 
-- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L95009)
+- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L95013)
 
   закрыть файл .xlsx
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L95013):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_close(handle := input_handle)
+  document\sheet\xlsxio\xlsxioread_close(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,14 +979,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_11a525c6caed3e82).
 
-- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L95369)
+- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L95373)
 
   свободная memory, выделенная библиотекой
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L95373):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_free(data := input_data)
+  document\sheet\xlsxio\xlsxioread_free(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -995,14 +995,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_2eb5cd088f181547).
 
-- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L95384)
+- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L95388)
 
   получить версию xlsxio_write
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L95388):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_get_version(pmajor := input_pmajor; pminor := input_pminor; pmicro := input_pmicro)
+  document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1017,22 +1017,22 @@ Examples:
 
   **Результат:** string версии
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `xlsxioread_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [xlsxio_read.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L88) · [xlsxio_read.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L92)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_1c4ef32bf739d583).
 
-- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L94998)
+- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L95002)
 
   открыть файл .xlsx
 
   **Результат:** прочитать handle object .xlsx или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L95002):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_open(filename := input_filename)
+  document\sheet\xlsxio\xlsxioread_open(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1041,16 +1041,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_210bdec5f25235a8).
 
-- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L95135)
+- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L95139)
 
   открыть файл .xlsx
 
   **Результат:** прочитать handle object .xlsx или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L95139):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_open_filehandle(filehandle := input_filehandle)
+  document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,16 +1059,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_c8d6d5641837eaad).
 
-- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L95358)
+- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L95362)
 
   открыть .xlsx из buffer memory
 
   **Результат:** прочитать handle object .xlsx или NULL при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L95362):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_open_memory(data := input_data; datalen := input_datalen; freedata := input_freedata)
+  document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,16 +1077,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_107dec41e596c56e).
 
-- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L95173)
+- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L95177)
 
   обрабатывать все строки и столбцы листа в файле .xlsx
 
   **Результат:** ноль в случае успеха, ненулевое значение в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L95177):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_process(handle := input_handle; sheetname := input_sheetname; flags := input_flags; cell_callback := input_cell_callback; row_callback := input_row_callback; callbackdata := input_callbackdata)
+  document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,16 +1095,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_849fdb384d78db55).
 
-- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L95113)
+- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L95117)
 
   закрыть файл .xlsx
 
   **Результат:** ноль в случае успеха, ненулевое значение в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L95117):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_close(handle := input_handle)
+  document\sheet\xlsxio\xlsxiowrite_close(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,14 +1113,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_c7dab37e1f0e013c).
 
-- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L95392)
+- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L95396)
 
   получить версию xlsxio_write
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L95396):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_get_version(pmajor := input_pmajor; pminor := input_pminor; pmicro := input_pmicro)
+  document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1135,22 +1135,22 @@ Examples:
 
   **Результат:** string версии
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `xlsxiowrite_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [xlsxio_write.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L73) · [xlsxio_write.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_17dde5691e77b755).
 
-- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L94987)
+- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L94991)
 
   создать и открыть файл .xlsx
 
   **Результат:** записать handle object .xlsx или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L94991):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_open(filename := input_filename; sheetname := input_sheetname)
+  document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

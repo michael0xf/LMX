@@ -44,7 +44,7 @@ C99Help_documents_tomlc99:
             c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: arr
             return: int
             run:
-                return: document\config\toml_array_nelem(arr := arr)
+                return: document\config\toml_array_nelem(arr)
     ---
     Tests:
         []char: file "documents_tomlc99.help.lm2"
@@ -58,7 +58,7 @@ C99Help_documents_tomlc99:
             return: int
             check:
                 c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: input00_00 arr
-                int: actual00 C99Help_documents_tomlc99\Examples\usage\run(arr := input00_00)
+                int: actual00 C99Help_documents_tomlc99\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

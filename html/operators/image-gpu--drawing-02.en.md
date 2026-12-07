@@ -30,7 +30,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54307)
 
-  **Call shape:**
+  **Call shape [`sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54307):**
 
   ```lm2
   image\gpu\sokol\sg_alloc_pipeline()
@@ -44,10 +44,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51807)
 
-  **Call shape:**
+  **Call shape [`sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51807):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_apply_pipeline(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -58,10 +58,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51812)
 
-  **Call shape:**
+  **Call shape [`sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51812):**
 
   ```lm2
-  image\gpu\sokol\sg_dealloc_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_dealloc_pipeline(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -72,10 +72,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51817)
 
-  **Call shape:**
+  **Call shape [`sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51817):**
 
   ```lm2
-  image\gpu\sokol\sg_destroy_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_destroy_pipeline(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -86,10 +86,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51822)
 
-  **Call shape:**
+  **Call shape [`sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51822):**
 
   ```lm2
-  image\gpu\sokol\sg_fail_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_fail_pipeline(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -100,10 +100,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53313)
 
-  **Call shape:**
+  **Call shape [`sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53313):**
 
   ```lm2
-  image\gpu\sokol\sg_init_pipeline(pip := input_pip; desc := input_desc)
+  image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51085)
 
-  **Call shape:**
+  **Call shape [`sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51085):**
 
   ```lm2
-  image\gpu\sokol\sg_make_pipeline(desc := input_desc)
+  image\gpu\sokol\sg_make_pipeline(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +128,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51827)
 
-  **Call shape:**
+  **Call shape [`sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51827):**
 
   ```lm2
-  image\gpu\sokol\sg_uninit_pipeline(pip := input_pip)
+  image\gpu\sokol\sg_uninit_pipeline(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -142,10 +142,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53399)
 
-  **Call shape:**
+  **Call shape [`sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53399):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_make_pipeline(ctx := input_ctx; desc := input_desc)
+  image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,10 +156,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52164)
 
-  **Call shape:**
+  **Call shape [`sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52164):**
 
   ```lm2
-  image\gpu\sokol\sgl_destroy_pipeline(pip := input_pip)
+  image\gpu\sokol\sgl_destroy_pipeline(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -172,7 +172,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   pipeline stack functions
 
-  **Call shape:**
+  **Call shape [`sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54687):**
 
   ```lm2
   image\gpu\sokol\sgl_load_default_pipeline()
@@ -186,10 +186,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52169)
 
-  **Call shape:**
+  **Call shape [`sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L52169):**
 
   ```lm2
-  image\gpu\sokol\sgl_load_pipeline(pip := input_pip)
+  image\gpu\sokol\sgl_load_pipeline(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   create and destroy pipeline objects
 
-  **Call shape:**
+  **Call shape [`sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L51104):**
 
   ```lm2
-  image\gpu\sokol\sgl_make_pipeline(desc := input_desc)
+  image\gpu\sokol\sgl_make_pipeline(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -216,7 +216,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54718)
 
-  **Call shape:**
+  **Call shape [`sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54718):**
 
   ```lm2
   image\gpu\sokol\sgl_pop_pipeline()
@@ -230,7 +230,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54728)
 
-  **Call shape:**
+  **Call shape [`sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L54728):**
 
   ```lm2
   image\gpu\sokol\sgl_push_pipeline()
@@ -254,10 +254,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L52937)
 
-  **Call shape:**
+  **Call shape [`sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L52937):**
 
   ```lm2
-  image\gpu\sokol\sg_dispatch(num_groups_x := input_num_groups_x; num_groups_y := input_num_groups_y; num_groups_z := input_num_groups_z)
+  image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -268,10 +268,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53285)
 
-  **Call shape:**
+  **Call shape [`sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53285):**
 
   ```lm2
-  image\gpu\sokol\sg_dispatch_indirect(buf := input_buf; offset := input_offset)
+  image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,10 +291,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53291)
 
-  **Call shape:**
+  **Call shape [`sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53291):**
 
   ```lm2
-  image\gpu\sokol\sg_draw_indirect(buf := input_buf; offset := input_offset)
+  image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,10 +317,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_draw`](../../docs/core_catalog/bindings/image.lm2#L52860)
 
-  **Call shape:**
+  **Call shape [`sg_draw`](../../docs/core_catalog/bindings/image.lm2#L52860):**
 
   ```lm2
-  image\gpu\sokol\sg_draw(base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances)
+  image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,10 +331,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L52848)
 
-  **Call shape:**
+  **Call shape [`sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L52848):**
 
   ```lm2
-  image\gpu\sokol\sg_draw_ex(base_element := input_base_element; num_elements := input_num_elements; num_instances := input_num_instances; base_vertex := input_base_vertex; base_instance := input_base_instance)
+  image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,7 +347,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   Metal: return __bridge-casted MTLRenderCommandEncoder when inside render pass (otherwise zero)
 
-  **Call shape:**
+  **Call shape [`sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L54080):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_render_command_encoder()
@@ -361,7 +361,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L54628)
 
-  **Call shape:**
+  **Call shape [`sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L54628):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_line_strip()
@@ -375,7 +375,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L54633)
 
-  **Call shape:**
+  **Call shape [`sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L54633):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_lines()
@@ -391,7 +391,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   define primitives, each begin/end is one draw command
 
-  **Call shape:**
+  **Call shape [`sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L54639):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_points()
@@ -405,7 +405,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L54644)
 
-  **Call shape:**
+  **Call shape [`sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L54644):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_quads()
@@ -419,7 +419,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L54649)
 
-  **Call shape:**
+  **Call shape [`sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L54649):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_triangle_strip()
@@ -433,7 +433,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L54654)
 
-  **Call shape:**
+  **Call shape [`sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L54654):**
 
   ```lm2
   image\gpu\sokol\sgl_begin_triangles()
@@ -447,10 +447,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L52145)
 
-  **Call shape:**
+  **Call shape [`sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L52145):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_draw(ctx := input_ctx)
+  image\gpu\sokol\sgl_context_draw(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -461,10 +461,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53410)
 
-  **Call shape:**
+  **Call shape [`sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53410):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_draw_layer(ctx := input_ctx; layer_id := input_layer_id)
+  image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,7 +477,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   draw recorded commands (call inside a sokol-gfx render pass)
 
-  **Call shape:**
+  **Call shape [`sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L54671):**
 
   ```lm2
   image\gpu\sokol\sgl_draw()
@@ -491,10 +491,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52920)
 
-  **Call shape:**
+  **Call shape [`sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52920):**
 
   ```lm2
-  image\gpu\sokol\sgl_draw_layer(layer_id := input_layer_id)
+  image\gpu\sokol\sgl_draw_layer(input_layer_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,10 +505,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L52553)
 
-  **Call shape:**
+  **Call shape [`sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L52553):**
 
   ```lm2
-  image\gpu\sokol\sgl_point_size(s := input_s)
+  image\gpu\sokol\sgl_point_size(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -529,10 +529,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53827)
 
-  **Call shape:**
+  **Call shape [`sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53827):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_scissor_rect(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+  image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -543,10 +543,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53609)
 
-  **Call shape:**
+  **Call shape [`sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53609):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_scissor_rectf(x := input_x; y := input_y; width := input_width; height := input_height; origin_top_left := input_origin_top_left)
+  image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,10 +557,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51589)
 
-  **Call shape:**
+  **Call shape [`sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51589):**
 
   ```lm2
-  image\gpu\sokol\sg_remove_commit_listener(listener := input_listener)
+  image\gpu\sokol\sg_remove_commit_listener(input_listener)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,10 +571,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53802)
 
-  **Call shape:**
+  **Call shape [`sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53802):**
 
   ```lm2
-  image\gpu\sokol\sgl_scissor_rect(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+  image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,10 +585,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
 - [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53584)
 
-  **Call shape:**
+  **Call shape [`sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53584):**
 
   ```lm2
-  image\gpu\sokol\sgl_scissor_rectf(x := input_x; y := input_y; w := input_w; h := input_h; origin_top_left := input_origin_top_left)
+  image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

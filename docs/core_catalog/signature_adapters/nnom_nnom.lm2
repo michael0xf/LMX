@@ -9,7 +9,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\Lambda__arg_build; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_777da4b86c1089c7_arg1; sourceId := "capi_777da4b86c1089c7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\Lambda__arg_build, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_777da4b86c1089c7_arg1, sourceId := "capi_777da4b86c1089c7", context := context, owner := owner, lifetime := lifetime)
         ---
         Lambda__arg_free:
             @C99Signatures_nnom_nnom\Callbacks\Lambda__arg_free: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\Lambda__arg_free; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_777da4b86c1089c7_arg2; sourceId := "capi_777da4b86c1089c7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\Lambda__arg_free, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_777da4b86c1089c7_arg2, sourceId := "capi_777da4b86c1089c7", context := context, owner := owner, lifetime := lifetime)
         ---
         Lambda__arg_run:
             @C99Signatures_nnom_nnom\Callbacks\Lambda__arg_run: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\Lambda__arg_run; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_777da4b86c1089c7_arg0; sourceId := "capi_777da4b86c1089c7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\Lambda__arg_run, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_777da4b86c1089c7_arg0, sourceId := "capi_777da4b86c1089c7", context := context, owner := owner, lifetime := lifetime)
         ---
         active:
             @C99Signatures_nnom_nnom\Callbacks\active: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\active; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_b2dc62b02d94fc9e; sourceId := "capi_b2dc62b02d94fc9e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\active, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_b2dc62b02d94fc9e, sourceId := "capi_b2dc62b02d94fc9e", context := context, owner := owner, lifetime := lifetime)
         ---
         add:
             @C99Signatures_nnom_nnom\Callbacks\add: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\add; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_59e2dc0d737d2656; sourceId := "capi_59e2dc0d737d2656"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\add, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_59e2dc0d737d2656, sourceId := "capi_59e2dc0d737d2656", context := context, owner := owner, lifetime := lifetime)
         ---
         build_427846969b1d2dca:
             @C99Signatures_nnom_nnom\Callbacks\build_427846969b1d2dca: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\build_427846969b1d2dca; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_427846969b1d2dca; sourceId := "capi_427846969b1d2dca"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\build_427846969b1d2dca, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_427846969b1d2dca, sourceId := "capi_427846969b1d2dca", context := context, owner := owner, lifetime := lifetime)
         ---
         build_baf06dcdf057405f:
             @C99Signatures_nnom_nnom\Callbacks\build_baf06dcdf057405f: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\build_baf06dcdf057405f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_baf06dcdf057405f; sourceId := "capi_baf06dcdf057405f"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\build_baf06dcdf057405f, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_baf06dcdf057405f, sourceId := "capi_baf06dcdf057405f", context := context, owner := owner, lifetime := lifetime)
         ---
         build_func_name:
             @C99Signatures_nnom_nnom\Callbacks\build_func_name: target
@@ -86,7 +86,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\build_func_name; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_7c40cfb8815c7bcd; sourceId := "capi_7c40cfb8815c7bcd"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\build_func_name, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_7c40cfb8815c7bcd, sourceId := "capi_7c40cfb8815c7bcd", context := context, owner := owner, lifetime := lifetime)
         ---
         free_0305d55f48d53145:
             @C99Signatures_nnom_nnom\Callbacks\free_0305d55f48d53145: target
@@ -97,7 +97,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\free_0305d55f48d53145; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_0305d55f48d53145; sourceId := "capi_0305d55f48d53145"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\free_0305d55f48d53145, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_0305d55f48d53145, sourceId := "capi_0305d55f48d53145", context := context, owner := owner, lifetime := lifetime)
         ---
         free_210916d09eecf498:
             @C99Signatures_nnom_nnom\Callbacks\free_210916d09eecf498: target
@@ -108,7 +108,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\free_210916d09eecf498; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_210916d09eecf498; sourceId := "capi_210916d09eecf498"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\free_210916d09eecf498, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_210916d09eecf498, sourceId := "capi_210916d09eecf498", context := context, owner := owner, lifetime := lifetime)
         ---
         free_func_name:
             @C99Signatures_nnom_nnom\Callbacks\free_func_name: target
@@ -119,7 +119,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\free_func_name; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_d451dff0d12e04df; sourceId := "capi_d451dff0d12e04df"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\free_func_name, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_d451dff0d12e04df, sourceId := "capi_d451dff0d12e04df", context := context, owner := owner, lifetime := lifetime)
         ---
         hook:
             @C99Signatures_nnom_nnom\Callbacks\hook: target
@@ -130,7 +130,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\hook; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_c9c5c51237eb3ef9; sourceId := "capi_c9c5c51237eb3ef9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\hook, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_c9c5c51237eb3ef9, sourceId := "capi_c9c5c51237eb3ef9", context := context, owner := owner, lifetime := lifetime)
         ---
         layer_callback:
             @C99Signatures_nnom_nnom\Callbacks\layer_callback: target
@@ -141,7 +141,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\layer_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_93849feef949fdb7; sourceId := "capi_93849feef949fdb7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\layer_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_93849feef949fdb7, sourceId := "capi_93849feef949fdb7", context := context, owner := owner, lifetime := lifetime)
         ---
         merge:
             @C99Signatures_nnom_nnom\Callbacks\merge: target
@@ -152,7 +152,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\merge; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_09cd82fc06ad40a0; sourceId := "capi_09cd82fc06ad40a0"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\merge, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_09cd82fc06ad40a0, sourceId := "capi_09cd82fc06ad40a0", context := context, owner := owner, lifetime := lifetime)
         ---
         model_set_callback__arg_layer_callback:
             @C99Signatures_nnom_nnom\Callbacks\model_set_callback__arg_layer_callback: target
@@ -163,7 +163,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\model_set_callback__arg_layer_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_cfe9fa3a0141f2d4_arg1; sourceId := "capi_cfe9fa3a0141f2d4"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\model_set_callback__arg_layer_callback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_cfe9fa3a0141f2d4_arg1, sourceId := "capi_cfe9fa3a0141f2d4", context := context, owner := owner, lifetime := lifetime)
         ---
         run_b5fa89370cc5847b:
             @C99Signatures_nnom_nnom\Callbacks\run_b5fa89370cc5847b: target
@@ -174,7 +174,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\run_b5fa89370cc5847b; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_b5fa89370cc5847b; sourceId := "capi_b5fa89370cc5847b"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\run_b5fa89370cc5847b, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_b5fa89370cc5847b, sourceId := "capi_b5fa89370cc5847b", context := context, owner := owner, lifetime := lifetime)
         ---
         run_func_name:
             @C99Signatures_nnom_nnom\Callbacks\run_func_name: target
@@ -185,7 +185,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_nnom_nnom\Callbacks\run_func_name; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_accf88ef9e908fb1; sourceId := "capi_accf88ef9e908fb1"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_nnom_nnom\Callbacks\run_func_name, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_accf88ef9e908fb1, sourceId := "capi_accf88ef9e908fb1", context := context, owner := owner, lifetime := lifetime)
     ---
     Frames:
         mergex:
@@ -197,7 +197,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_751697e95ccdd8f4; sourceId := "capi_751697e95ccdd8f4"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureFrameCallbackBuild\make(target := target, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_751697e95ccdd8f4, sourceId := "capi_751697e95ccdd8f4", context := context, owner := owner, lifetime := lifetime)
         ---
         run_8f2db0566e21e386:
             @C99Signatures_nnom_nnom\CallbackFrames\run_8f2db0566e21e386: target
@@ -208,7 +208,7 @@ C99CallbackAdapters_nnom_nnom:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_nnom_nnom\capi_8f2db0566e21e386; sourceId := "capi_8f2db0566e21e386"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureFrameCallbackBuild\make(target := target, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_nnom_nnom\capi_8f2db0566e21e386, sourceId := "capi_8f2db0566e21e386", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_nnom_nnom:
     Callbacks:

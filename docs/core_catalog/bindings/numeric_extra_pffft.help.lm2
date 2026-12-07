@@ -45,7 +45,7 @@ C99Help_numeric_extra_pffft:
             int: N
             return: int
             run:
-                return: math\transform\pffft_next_power_of_two(N := N)
+                return: math\transform\pffft_next_power_of_two(N)
     ---
     Tests:
         []char: file "numeric_extra_pffft.help.lm2"
@@ -59,7 +59,7 @@ C99Help_numeric_extra_pffft:
             return: int
             check:
                 int: input00_00 N
-                int: actual00 C99Help_numeric_extra_pffft\Examples\usage\run(N := input00_00)
+                int: actual00 C99Help_numeric_extra_pffft\Examples\usage\run(input00_00)
                 if: actual00 != (32)
                     return: 0
                 return: 1

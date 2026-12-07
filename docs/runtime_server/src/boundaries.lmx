@@ -23,7 +23,7 @@ LmxServerMcpCommand:
         throws: copy(@LmxServerPortThrows)
         []char: document protocol\decodeCommand(request := request)
         @LmxServerReceipt: receipt service\submitText(source := document)
-        return: protocol\encodeReceipt(request := request; receipt := receipt)
+        return: protocol\encodeReceipt(request := request, receipt := receipt)
 
 # A single complete native exchange. A transport integration may arrange this
 # with post and use its own actual I/O implementation. readDocument returns only
@@ -36,5 +36,5 @@ LmxServerNativeFrame:
     exchange:
         throws: copy(@LmxServerPortThrows)
         []char: document transport\readDocument(connection := connection)
-        []char: response LmxServerNativeCommand\exchange(service := service; document := document)
-        transport\writeDocument(connection := connection; document := response)
+        []char: response LmxServerNativeCommand\exchange(service := service, document := document)
+        transport\writeDocument(connection := connection, document := response)

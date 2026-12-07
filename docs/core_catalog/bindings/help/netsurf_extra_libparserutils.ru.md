@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_d21de8e81c08d6f6"></a>
 ## `parserutils_buffer_append`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `parserutils_buffer *` | buffer, к которому нужно добавить |
-| `data` | `const uint8_t *` | Данные для добавления |
+| `buffer` | `@c.parserutils_buffer` | buffer, к которому нужно добавить |
+| `data` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Данные для добавления |
 | `len` | `size_t` | Длина добавляемых данных в byte. |
 
 ```c
@@ -23,10 +25,10 @@ parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , cons
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_buffer_append`](../text.lm2#L8998):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_append(buffer := input_buffer; data := input_data; len := input_len)
+text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,13 +41,13 @@ text\unicode\libparserutils\parserutils_buffer_append(buffer := input_buffer; da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `parserutils_buffer *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `buffer` | `@c.parserutils_buffer` | buffer, к которому нужно добавить |
+| `count` | `size_t` | Число data blocks, которые требуется добавить. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , size_t count , ... )
@@ -53,11 +55,9 @@ parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , siz
 
 **Native result:** `parserutils_error`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `parserutils_buffer_appendv`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33) · [buffer.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libparserutils/src/utils/buffer.c#L139) · [buffer.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libparserutils/src/utils/buffer.c#L140)
 
 
 <a id="method-capi_a69a57eb940bae13"></a>
@@ -65,9 +65,9 @@ parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `parserutils_buffer * *` | pointer на место для получения buffer memory |
+| `buffer` | `@@c.parserutils_buffer` | pointer на место для получения buffer memory |
 
 ```c
 parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
@@ -77,10 +77,10 @@ parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter, PARSERUTILS_NOMEM при нехватке memory.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_buffer_create`](../text.lm2#L9392):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_create(buffer := input_buffer)
+text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,9 +93,9 @@ text\unicode\libparserutils\parserutils_buffer_create(buffer := input_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `parserutils_buffer *` | buffer для уничтожения |
+| `buffer` | `@c.parserutils_buffer` | buffer для уничтожения |
 
 ```c
 parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
@@ -105,10 +105,10 @@ parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_buffer_destroy`](../text.lm2#L9288):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_destroy(buffer := input_buffer)
+text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -121,9 +121,9 @@ text\unicode\libparserutils\parserutils_buffer_destroy(buffer := input_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `parserutils_buffer *` | buffer, из которого удаляются данные |
+| `buffer` | `@c.parserutils_buffer` | buffer, из которого удаляются данные |
 | `offset` | `size_t` | offset в buffer начала раздела |
 | `len` | `size_t` | Количество byte, которые нужно отбросить |
 
@@ -135,10 +135,10 @@ parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , siz
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_buffer_discard`](../text.lm2#L9032):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_discard(buffer := input_buffer; offset := input_offset; len := input_len)
+text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,9 +151,9 @@ text\unicode\libparserutils\parserutils_buffer_discard(buffer := input_buffer; o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `parserutils_buffer *` | buffer для расширения |
+| `buffer` | `@c.parserutils_buffer` | buffer для расширения |
 
 ```c
 parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
@@ -163,10 +163,10 @@ parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_buffer_grow`](../text.lm2#L9295):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_grow(buffer := input_buffer)
+text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,11 +179,11 @@ text\unicode\libparserutils\parserutils_buffer_grow(buffer := input_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `parserutils_buffer *` | buffer для вставки |
+| `buffer` | `@c.parserutils_buffer` | buffer для вставки |
 | `offset` | `size_t` | offset в buffer для вставки. |
-| `data` | `const uint8_t *` | Данные для вставки |
+| `data` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Данные для вставки |
 | `len` | `size_t` | Длина в byte данных для вставки. |
 
 ```c
@@ -194,10 +194,10 @@ parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_buffer_insert`](../text.lm2#L9016):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_insert(buffer := input_buffer; offset := input_offset; data := input_data; len := input_len)
+text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,9 +210,9 @@ text\unicode\libparserutils\parserutils_buffer_insert(buffer := input_buffer; of
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `parserutils_buffer *` | Параметр исходного C-объявления. |
+| `buffer` | `@c.parserutils_buffer` | — |
 
 ```c
 parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )
@@ -220,10 +220,10 @@ parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )
 
 **Native result:** `parserutils_error`.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_buffer_randomise`](../text.lm2#L9300):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_randomise(buffer := input_buffer)
+text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -238,10 +238,10 @@ text\unicode\libparserutils\parserutils_buffer_randomise(buffer := input_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `charset` | `const char *` | Целевая кодировка |
-| `codec` | `parserutils_charset_codec * *` | pointer на место для получения instance кодека |
+| `charset` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | Целевая кодировка |
+| `codec` | `@@c.parserutils_charset_codec` | pointer на место для получения instance кодека |
 
 ```c
 parserutils_error parserutils_charset_codec_create ( const char * charset , parserutils_charset_codec * * codec )
@@ -251,10 +251,10 @@ parserutils_error parserutils_charset_codec_create ( const char * charset , pars
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory, PARSERUTILS_BADENCODING при неподдерживаемой кодировке
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_codec_create`](../text.lm2#L8747):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_create(charset := input_charset; codec := input_codec)
+text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,13 +267,13 @@ text\unicode\libparserutils\parserutils_charset_codec_create(charset := input_ch
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `parserutils_charset_codec *` | Кодек, который нужно использовать |
-| `source` | `const uint8_t * *` | pointer на pointer на исходные данные |
-| `sourcelen` | `size_t *` | pointer на длину (в byte) исходных данных |
-| `dest` | `uint8_t * *` | pointer на pointer на output buffer |
-| `destlen` | `size_t *` | pointer на длину (в byte) output buffer |
+| `codec` | `@c.parserutils_charset_codec` | Кодек, который нужно использовать |
+| `source` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3` | pointer на pointer на исходные данные |
+| `sourcelen` | `@size_t` | pointer на длину (в byte) исходных данных |
+| `dest` | `@@c.uint8_t` | pointer на pointer на output buffer |
+| `destlen` | `@size_t` | pointer на длину (в byte) output buffer |
 
 ```c
 parserutils_error parserutils_charset_codec_decode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
@@ -287,10 +287,10 @@ source, sourcelen, dest и destlen будут соответствующим о�
 
 Вызовите это с исходной длиной 0, чтобы очистить все buffer.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_codec_decode`](../text.lm2#L9053):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_decode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,9 +303,9 @@ text\unicode\libparserutils\parserutils_charset_codec_decode(codec := input_code
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `parserutils_charset_codec *` | Кодек для уничтожения |
+| `codec` | `@c.parserutils_charset_codec` | Кодек для уничтожения |
 
 ```c
 parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec * codec )
@@ -315,10 +315,10 @@ parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_codec_destroy`](../text.lm2#L9312):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_destroy(codec := input_codec)
+text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,13 +331,13 @@ text\unicode\libparserutils\parserutils_charset_codec_destroy(codec := input_cod
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `parserutils_charset_codec *` | Кодек, который нужно использовать |
-| `source` | `const uint8_t * *` | pointer на pointer на исходные данные |
-| `sourcelen` | `size_t *` | pointer на длину (в byte) исходных данных |
-| `dest` | `uint8_t * *` | pointer на pointer на output buffer |
-| `destlen` | `size_t *` | pointer на длину (в byte) output buffer |
+| `codec` | `@c.parserutils_charset_codec` | Кодек, который нужно использовать |
+| `source` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3` | pointer на pointer на исходные данные |
+| `sourcelen` | `@size_t` | pointer на длину (в byte) исходных данных |
+| `dest` | `@@c.uint8_t` | pointer на pointer на output buffer |
+| `destlen` | `@size_t` | pointer на длину (в byte) output buffer |
 
 ```c
 parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
@@ -349,10 +349,10 @@ parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec *
 
 source, sourcelen, dest и destlen будут соответствующим образом обновлены при выходе
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_codec_encode`](../text.lm2#L9065):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_encode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,9 +365,9 @@ text\unicode\libparserutils\parserutils_charset_codec_encode(codec := input_code
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `parserutils_charset_codec *` | Кодек для сброса |
+| `codec` | `@c.parserutils_charset_codec` | Кодек для сброса |
 
 ```c
 parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * codec )
@@ -379,10 +379,10 @@ parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_codec_reset`](../text.lm2#L9319):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_reset(codec := input_codec)
+text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,11 +395,11 @@ text\unicode\libparserutils\parserutils_charset_codec_reset(codec := input_codec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codec` | `parserutils_charset_codec *` | Кодек для настройки |
-| `type` | `parserutils_charset_codec_opttype` | type опции кодека для настройки |
-| `params` | `parserutils_charset_codec_optparams *` | parameter, специфичные для опции |
+| `codec` | `@c.parserutils_charset_codec` | Кодек для настройки |
+| `type` | `c.parserutils_charset_codec_opttype` | type опции кодека для настройки |
+| `params` | `@c.parserutils_charset_codec_optparams` | parameter, специфичные для опции |
 
 ```c
 parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec * codec , parserutils_charset_codec_opttype type , parserutils_charset_codec_optparams * params )
@@ -409,10 +409,10 @@ parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec *
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_codec_setopt`](../text.lm2#L9081):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_setopt(codec := input_codec; type := input_type; params := input_params)
+text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -425,9 +425,9 @@ text\unicode\libparserutils\parserutils_charset_codec_setopt(codec := input_code
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alias` | `const char *` | Псевдоним для поиска |
+| `alias` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | Псевдоним для поиска |
 | `len` | `size_t` | Длина string псевдонима |
 
 ```c
@@ -440,10 +440,10 @@ uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len
 
 **Результат:** Значение перечисления MIB или 0, если не найдено.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_mibenum_from_name`](../text.lm2#L8761):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias := input_alias; len := input_len)
+text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,9 +456,9 @@ text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mibenum` | `uint16_t` | Перечисление MIB, которое следует учитывать. |
+| `mibenum` | `c.uint16_t` | Перечисление MIB, которое следует учитывать. |
 
 ```c
 bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
@@ -470,10 +470,10 @@ bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 
 **Результат:** true, если вариант Unicode, и false в противном случае
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L8700):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(mibenum := input_mibenum)
+text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,9 +486,9 @@ text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(mibenum := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mibenum` | `uint16_t` | Значение перечисления MIB |
+| `mibenum` | `c.uint16_t` | Значение перечисления MIB |
 
 ```c
 const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
@@ -500,10 +500,10 @@ const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
 
 **Результат:** pointer на каноническое имя или NULL, если не найден.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_mibenum_to_name`](../text.lm2#L8711):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum := input_mibenum)
+text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,10 +516,10 @@ text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | pointer на начало символа |
-| `len` | `size_t *` | pointer на местоположение для получения длины |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | pointer на начало символа |
+| `len` | `@size_t` | pointer на местоположение для получения длины |
 
 ```c
 parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s , size_t * len )
@@ -529,10 +529,10 @@ parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L8917):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(s := input_s; len := input_len)
+text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -545,11 +545,11 @@ text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(s := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ucs4` | `uint32_t` | Символ для обработки (0 <= c <= 0x7FFFFFFF) (порядок байтов хоста) |
-| `s` | `uint8_t *` | pointer на output buffer длиной 4 byte |
-| `len` | `size_t *` | pointer на местоположение для получения длины многобайтовой последовательности |
+| `ucs4` | `c.uint32_t` | Символ для обработки (0 <= c <= 0x7FFFFFFF) (порядок байтов хоста) |
+| `s` | `@c.uint8_t` | pointer на output buffer длиной 4 byte |
+| `len` | `@size_t` | pointer на местоположение для получения длины многобайтовой последовательности |
 
 ```c
 parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t * s , size_t * len )
@@ -559,10 +559,10 @@ parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L8966):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,11 +575,11 @@ text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(ucs4 := input_uc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | string |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string |
 | `max` | `size_t` | Максимальная длина |
-| `len` | `size_t *` | pointer на местоположение для получения длины string |
+| `len` | `@size_t` | pointer на местоположение для получения длины string |
 
 ```c
 parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t max , size_t * len )
@@ -589,10 +589,10 @@ parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf16_length`](../text.lm2#L8941):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_length(s := input_s; max := input_max; len := input_len)
+text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -605,12 +605,12 @@ text\unicode\libparserutils\parserutils_charset_utf16_length(s := input_s; max :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | string (предполагается допустимой) |
-| `len` | `uint32_t` | Максимальное offset в string |
-| `off` | `uint32_t` | offset в string, с которой она начинается |
-| `nextoff` | `uint32_t *` | pointer на место для получения offset первого byte следующего допустимого символа |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string (предполагается допустимой) |
+| `len` | `c.uint32_t` | Максимальное offset в string |
+| `off` | `c.uint32_t` | offset в string, с которой она начинается |
+| `nextoff` | `@c.uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
 
 ```c
 parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
@@ -620,10 +620,10 @@ parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf16_next`](../text.lm2#L8873):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,12 +636,12 @@ text\unicode\libparserutils\parserutils_charset_utf16_next(s := input_s; len := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | string (предположительно имеет сомнительную достоверность) |
-| `len` | `uint32_t` | Максимальное offset в string |
-| `off` | `uint32_t` | offset в string, с которой она начинается |
-| `nextoff` | `uint32_t *` | pointer на место для получения offset первого byte следующего допустимого символа |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string (предположительно имеет сомнительную достоверность) |
+| `len` | `c.uint32_t` | Максимальное offset в string |
+| `off` | `c.uint32_t` | offset в string, с которой она начинается |
+| `nextoff` | `@c.uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
 
 ```c
 parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
@@ -651,10 +651,10 @@ parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L8883):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,11 +667,11 @@ text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(s := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | string |
-| `off` | `uint32_t` | offset в string, с которой она начинается |
-| `prevoff` | `uint32_t *` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string |
+| `off` | `c.uint32_t` | offset в string, с которой она начинается |
+| `prevoff` | `@c.uint32_t` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
 
 ```c
 parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
@@ -681,10 +681,10 @@ parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf16_prev`](../text.lm2#L8818):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,12 +697,12 @@ text\unicode\libparserutils\parserutils_charset_utf16_prev(s := input_s; off := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | Последовательность обработки |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Последовательность обработки |
 | `len` | `size_t` | Длина последовательности в byte |
-| `ucs4` | `uint32_t *` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
-| `clen` | `size_t *` | pointer на место для получения байтовой длины последовательности UTF-16 |
+| `ucs4` | `@c.uint32_t` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
+| `clen` | `@size_t` | pointer на место для получения байтовой длины последовательности UTF-16 |
 
 ```c
 parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
@@ -712,10 +712,10 @@ parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L8845):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -728,10 +728,10 @@ text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(s := input_s; len 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | pointer на начало символа |
-| `len` | `size_t *` | pointer на местоположение для получения длины |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | pointer на начало символа |
+| `len` | `@size_t` | pointer на местоположение для получения длины |
 
 ```c
 parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s , size_t * len )
@@ -741,10 +741,10 @@ parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L8925):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(s := input_s; len := input_len)
+text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,11 +757,11 @@ text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(s := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ucs4` | `uint32_t` | Символ для обработки (0 <= c <= 0x7FFFFFFF) (порядок байтов хоста) |
-| `s` | `uint8_t * *` | pointer на pointer на output buffer, обновляемый при выходе |
-| `len` | `size_t *` | pointer на длину output buffer в byte, обновляемый при выходе |
+| `ucs4` | `c.uint32_t` | Символ для обработки (0 <= c <= 0x7FFFFFFF) (порядок байтов хоста) |
+| `s` | `@@c.uint8_t` | pointer на pointer на output buffer, обновляемый при выходе |
+| `len` | `@size_t` | pointer на длину output buffer в byte, обновляемый при выходе |
 
 ```c
 parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t * * s , size_t * len )
@@ -773,10 +773,10 @@ parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t *
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L8982):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,11 +789,11 @@ text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(ucs4 := input_ucs
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | string |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string |
 | `max` | `size_t` | Максимальная длина |
-| `len` | `size_t *` | pointer на местоположение для получения длины string |
+| `len` | `@size_t` | pointer на местоположение для получения длины string |
 
 ```c
 parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t max , size_t * len )
@@ -803,10 +803,10 @@ parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t m
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf8_length`](../text.lm2#L8950):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_length(s := input_s; max := input_max; len := input_len)
+text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,12 +819,12 @@ text\unicode\libparserutils\parserutils_charset_utf8_length(s := input_s; max :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | string (предполагается допустимой) |
-| `len` | `uint32_t` | Максимальное offset в string |
-| `off` | `uint32_t` | offset в string, с которой она начинается |
-| `nextoff` | `uint32_t *` | pointer на место для получения offset первого byte следующего допустимого символа |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string (предполагается допустимой) |
+| `len` | `c.uint32_t` | Максимальное offset в string |
+| `off` | `c.uint32_t` | offset в string, с которой она начинается |
+| `nextoff` | `@c.uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
 
 ```c
 parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
@@ -834,10 +834,10 @@ parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t l
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf8_next`](../text.lm2#L8893):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -850,12 +850,12 @@ text\unicode\libparserutils\parserutils_charset_utf8_next(s := input_s; len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | string (предположительно имеет сомнительную достоверность) |
-| `len` | `uint32_t` | Максимальное offset в string |
-| `off` | `uint32_t` | offset в string, с которой она начинается |
-| `nextoff` | `uint32_t *` | pointer на место для получения offset первого byte следующего допустимого символа |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string (предположительно имеет сомнительную достоверность) |
+| `len` | `c.uint32_t` | Максимальное offset в string |
+| `off` | `c.uint32_t` | offset в string, с которой она начинается |
+| `nextoff` | `@c.uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
 
 ```c
 parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
@@ -865,10 +865,10 @@ parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , u
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L8903):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,11 +881,11 @@ text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(s := input_s;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | string |
-| `off` | `uint32_t` | offset в string, с которой она начинается |
-| `prevoff` | `uint32_t *` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | string |
+| `off` | `c.uint32_t` | offset в string, с которой она начинается |
+| `prevoff` | `@c.uint32_t` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
 
 ```c
 parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
@@ -895,10 +895,10 @@ parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t o
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf8_prev`](../text.lm2#L8827):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -911,12 +911,12 @@ text\unicode\libparserutils\parserutils_charset_utf8_prev(s := input_s; off := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const uint8_t *` | Последовательность обработки |
+| `s` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Последовательность обработки |
 | `len` | `size_t` | Длина последовательности |
-| `ucs4` | `uint32_t *` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
-| `clen` | `size_t *` | pointer на место для получения байтовой длины последовательности UTF-8 |
+| `ucs4` | `@c.uint32_t` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
+| `clen` | `@size_t` | pointer на место для получения байтовой длины последовательности UTF-8 |
 
 ```c
 parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
@@ -928,10 +928,10 @@ parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L8855):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -944,9 +944,9 @@ text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(s := input_s; len :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | string, содержащая имя ошибки |
+| `str` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | string, содержащая имя ошибки |
 | `len` | `size_t` | Длина string (byte) |
 
 ```c
@@ -959,10 +959,10 @@ parserutils_error parserutils_error_from_string ( const char * str , size_t len 
 
 **Результат:** error code или PARSERUTILS_OK, если неизвестен.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_error_from_string`](../text.lm2#L8774):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_error_from_string(str := input_str; len := input_len)
+text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -975,9 +975,9 @@ text\unicode\libparserutils\parserutils_error_from_string(str := input_str; len 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `parserutils_error` | error code для преобразования |
+| `error` | `c.parserutils_error` | error code для преобразования |
 
 ```c
 const char * parserutils_error_to_string ( parserutils_error error )
@@ -989,10 +989,10 @@ const char * parserutils_error_to_string ( parserutils_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_error_to_string`](../text.lm2#L8688):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_error_to_string(error := input_error)
+text\unicode\libparserutils\parserutils_error_to_string(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,9 +1005,9 @@ text\unicode\libparserutils\parserutils_error_to_string(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `parserutils_inputstream *` | stream, позицию которого продвигать |
+| `stream` | `@c.parserutils_inputstream` | stream, позицию которого продвигать |
 | `bytes` | `size_t` | Количество byte для продвижения |
 
 ```c
@@ -1018,10 +1018,10 @@ static inline void parserutils_inputstream_advance ( parserutils_inputstream * s
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_advance`](../text.lm2#L9150):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_advance(stream := input_stream; bytes := input_bytes)
+text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,10 +1034,10 @@ text\unicode\libparserutils\parserutils_inputstream_advance(stream := input_stre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `parserutils_inputstream *` | input stream для добавления данных |
-| `data` | `const uint8_t *` | Данные для добавления (в кодировке документа) или NULL для flag EOF. |
+| `stream` | `@c.parserutils_inputstream` | input stream для добавления данных |
+| `data` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Данные для добавления (в кодировке документа) или NULL для flag EOF. |
 | `len` | `size_t` | Длина данных в byte |
 
 ```c
@@ -1048,10 +1048,10 @@ parserutils_error parserutils_inputstream_append ( parserutils_inputstream * str
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_append`](../text.lm2#L9097):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_append(stream := input_stream; data := input_data; len := input_len)
+text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1064,11 +1064,11 @@ text\unicode\libparserutils\parserutils_inputstream_append(stream := input_strea
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `parserutils_inputstream *` | input stream для изменения |
-| `enc` | `const char *` | Имя кодировки |
-| `source` | `uint32_t` | Идентификатор источника кодировки |
+| `stream` | `@c.parserutils_inputstream` | input stream для изменения |
+| `enc` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | Имя кодировки |
+| `source` | `c.uint32_t` | Идентификатор источника кодировки |
 
 ```c
 parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstream * stream , const char * enc , uint32_t source )
@@ -1080,10 +1080,10 @@ parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstre
 
 **Результат:** PARSERUTILS_OK в случае успеха, PARSERUTILS_BADPARM в случае неверных parameter, PARSERUTILS_INVALID, если вызывается после чтения данных из stream, PARSERUTILS_BADENCODING, если кодировка не поддерживается, PARSERUTILS_NOMEM в случае исчерпания memory.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_change_charset`](../text.lm2#L9124):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_change_charset(stream := input_stream; enc := input_enc; source := input_source)
+text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,12 +1096,12 @@ text\unicode\libparserutils\parserutils_inputstream_change_charset(stream := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `const char *` | Кодировка документа или NULL для автоматического определения |
-| `encsrc` | `uint32_t` | Значение источника кодирования, если указано, или 0. |
-| `csdetect` | `parserutils_charset_detect_func` | function определения кодировки или NULL |
-| `stream` | `parserutils_inputstream * *` | pointer на место для получения instance stream |
+| `enc` | `c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8` | Кодировка документа или NULL для автоматического определения |
+| `encsrc` | `c.uint32_t` | Значение источника кодирования, если указано, или 0. |
+| `csdetect` | `c.parserutils_charset_detect_func` | function определения кодировки или NULL |
+| `stream` | `@@c.parserutils_inputstream` | pointer на место для получения instance stream |
 
 ```c
 parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t encsrc , parserutils_charset_detect_func csdetect , parserutils_inputstream * * stream )
@@ -1113,10 +1113,10 @@ parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t e
 
 Значение 0 определяется как источник кодирования с самым низким приоритетом (т. е. резервная кодировка по умолчанию). Помимо этого, никакая дальнейшая интерпретация источника кодирования не производится.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_create`](../text.lm2#L8732):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_create(enc := input_enc; encsrc := input_encsrc; csdetect := input_csdetect; stream := input_stream)
+text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1129,9 +1129,9 @@ text\unicode\libparserutils\parserutils_inputstream_create(enc := input_enc; enc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `parserutils_inputstream *` | input stream для уничтожения |
+| `stream` | `@c.parserutils_inputstream` | input stream для уничтожения |
 
 ```c
 parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * stream )
@@ -1141,10 +1141,10 @@ parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * st
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_destroy`](../text.lm2#L9331):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_destroy(stream := input_stream)
+text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1157,10 @@ text\unicode\libparserutils\parserutils_inputstream_destroy(stream := input_stre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `parserutils_inputstream *` | input stream для вставки в |
-| `data` | `const uint8_t *` | Данные для вставки (UTF-8 encoded) |
+| `stream` | `@c.parserutils_inputstream` | input stream для вставки в |
+| `data` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_8cf3aafe3c` | Данные для вставки (UTF-8 encoded) |
 | `len` | `size_t` | Длина данных в byte |
 
 ```c
@@ -1171,10 +1171,10 @@ parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * str
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_insert`](../text.lm2#L9106):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_insert(stream := input_stream; data := input_data; len := input_len)
+text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1187,12 +1187,12 @@ text\unicode\libparserutils\parserutils_inputstream_insert(stream := input_strea
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `parserutils_inputstream *` | Стрим для просмотра |
+| `stream` | `@c.parserutils_inputstream` | Стрим для просмотра |
 | `offset` | `size_t` | Байтовое offset начала символа |
-| `ptr` | `const uint8_t * *` | pointer на местоположение для получения pointer на символьные данные |
-| `length` | `size_t *` | pointer на место для получения длины символа (в byte) |
+| `ptr` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3` | pointer на местоположение для получения pointer на символьные данные |
+| `length` | `@size_t` | pointer на место для получения длины символа (в byte) |
 
 ```c
 static inline parserutils_error parserutils_inputstream_peek ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
@@ -1209,10 +1209,10 @@ _BADPARM — при неверных parameter.
 
 После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_peek`](../text.lm2#L9173):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_peek(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1225,12 +1225,12 @@ text\unicode\libparserutils\parserutils_inputstream_peek(stream := input_stream;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `parserutils_inputstream *` | Стрим для просмотра |
+| `stream` | `@c.parserutils_inputstream` | Стрим для просмотра |
 | `offset` | `size_t` | Байтовое offset начала символа |
-| `ptr` | `const uint8_t * *` | pointer на местоположение для получения pointer на символьные данные |
-| `length` | `size_t *` | pointer на место для получения длины символа (в byte) |
+| `ptr` | `c.lmx_netsurf_extra_libparserutils_readonly_uint8_t_3e4dbf13c3` | pointer на местоположение для получения pointer на символьные данные |
+| `length` | `@size_t` | pointer на место для получения длины символа (в byte) |
 
 ```c
 parserutils_error parserutils_inputstream_peek_slow ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
@@ -1249,10 +1249,10 @@ _BADPARM — при неверных parameter.
 
 После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_peek_slow`](../text.lm2#L9188):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_peek_slow(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1265,10 +1265,10 @@ text\unicode\libparserutils\parserutils_inputstream_peek_slow(stream := input_st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `parserutils_inputstream *` | input stream для запроса |
-| `source` | `uint32_t *` | pointer на местоположение для получения идентификатора источника кодировки |
+| `stream` | `@c.parserutils_inputstream` | input stream для запроса |
+| `source` | `@c.uint32_t` | pointer на местоположение для получения идентификатора источника кодировки |
 
 ```c
 const char * parserutils_inputstream_read_charset ( parserutils_inputstream * stream , uint32_t * source )
@@ -1280,10 +1280,10 @@ const char * parserutils_inputstream_read_charset ( parserutils_inputstream * st
 
 **Результат:** pointer на имя кодировки (постоянный; не освобождать)
 
-**Форма вызова:**
+**Форма вызова [`parserutils_inputstream_read_charset`](../text.lm2#L9138):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_read_charset(stream := input_stream; source := input_source)
+text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1296,11 +1296,11 @@ text\unicode\libparserutils\parserutils_inputstream_read_charset(stream := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `item_size` | `size_t` | Длина в byte элемента в stack |
 | `chunk_size` | `size_t` | Количество слотов stack в чанке |
-| `stack` | `parserutils_stack * *` | pointer на место для получения instance stack |
+| `stack` | `@@c.parserutils_stack` | pointer на место для получения instance stack |
 
 ```c
 parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_size , parserutils_stack * * stack )
@@ -1310,10 +1310,10 @@ parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_siz
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter PARSERUTILS_NOMEM при нехватке memory
 
-**Форма вызова:**
+**Форма вызова [`parserutils_stack_create`](../text.lm2#L9260):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_create(item_size := input_item_size; chunk_size := input_chunk_size; stack := input_stack)
+text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1326,9 +1326,9 @@ text\unicode\libparserutils\parserutils_stack_create(item_size := input_item_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `parserutils_stack *` | stack, который нужно уничтожить |
+| `stack` | `@c.parserutils_stack` | stack, который нужно уничтожить |
 
 ```c
 parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
@@ -1338,10 +1338,10 @@ parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_stack_destroy`](../text.lm2#L9343):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_destroy(stack := input_stack)
+text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1354,9 +1354,9 @@ text\unicode\libparserutils\parserutils_stack_destroy(stack := input_stack)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `parserutils_stack *` | stack для проверки |
+| `stack` | `@c.parserutils_stack` | stack для проверки |
 
 ```c
 void * parserutils_stack_get_current ( parserutils_stack * stack )
@@ -1366,10 +1366,10 @@ void * parserutils_stack_get_current ( parserutils_stack * stack )
 
 **Результат:** pointer на элемент в stack или NULL, если его нет.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_stack_get_current`](../text.lm2#L9354):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_get_current(stack := input_stack)
+text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1382,10 +1382,10 @@ text\unicode\libparserutils\parserutils_stack_get_current(stack := input_stack)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `parserutils_stack *` | stack, из которого нужно извлечь |
-| `item` | `void *` | pointer на место для получения выскочившего предмета или NULL |
+| `stack` | `@c.parserutils_stack` | stack, из которого нужно извлечь |
+| `item` | `@` | pointer на место для получения выскочившего предмета или NULL |
 
 ```c
 parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * item )
@@ -1395,10 +1395,10 @@ parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * ite
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_stack_pop`](../text.lm2#L9216):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_pop(stack := input_stack; item := input_item)
+text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,10 +1411,10 @@ text\unicode\libparserutils\parserutils_stack_pop(stack := input_stack; item := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `parserutils_stack *` | stack, в который нужно вставить |
-| `item` | `const void *` | Элемент, который нужно нажать |
+| `stack` | `@c.parserutils_stack` | stack, в который нужно вставить |
+| `item` | `c.lmx_netsurf_extra_libparserutils_readonly_void_6c6be85fbc` | Элемент, который нужно нажать |
 
 ```c
 parserutils_error parserutils_stack_push ( parserutils_stack * stack , const void * item )
@@ -1424,10 +1424,10 @@ parserutils_error parserutils_stack_push ( parserutils_stack * stack , const voi
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_stack_push`](../text.lm2#L9202):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_push(stack := input_stack; item := input_item)
+text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1440,10 +1440,10 @@ text\unicode\libparserutils\parserutils_stack_push(stack := input_stack; item :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `parserutils_vector *` | Вектор, к которому нужно добавить |
-| `item` | `void *` | Элемент для добавления |
+| `vector` | `@c.parserutils_vector` | Вектор, к которому нужно добавить |
+| `item` | `@` | Элемент для добавления |
 
 ```c
 parserutils_error parserutils_vector_append ( parserutils_vector * vector , void * item )
@@ -1453,10 +1453,10 @@ parserutils_error parserutils_vector_append ( parserutils_vector * vector , void
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_vector_append`](../text.lm2#L9230):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_append(vector := input_vector; item := input_item)
+text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1469,9 +1469,9 @@ text\unicode\libparserutils\parserutils_vector_append(vector := input_vector; it
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `parserutils_vector *` | Вектор для очистки |
+| `vector` | `@c.parserutils_vector` | Вектор для очистки |
 
 ```c
 parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
@@ -1481,10 +1481,10 @@ parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_vector_clear`](../text.lm2#L9366):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_clear(vector := input_vector)
+text\unicode\libparserutils\parserutils_vector_clear(input_vector)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1497,11 +1497,11 @@ text\unicode\libparserutils\parserutils_vector_clear(vector := input_vector)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `item_size` | `size_t` | Длина в byte элемента вектора |
 | `chunk_size` | `size_t` | Количество векторных слотов в фрагменте |
-| `vector` | `parserutils_vector * *` | pointer на местоположение для получения instance вектора |
+| `vector` | `@@c.parserutils_vector` | pointer на местоположение для получения instance вектора |
 
 ```c
 parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_size , parserutils_vector * * vector )
@@ -1511,10 +1511,10 @@ parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_si
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory
 
-**Форма вызова:**
+**Форма вызова [`parserutils_vector_create`](../text.lm2#L9276):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_create(item_size := input_item_size; chunk_size := input_chunk_size; vector := input_vector)
+text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1527,9 +1527,9 @@ text\unicode\libparserutils\parserutils_vector_create(item_size := input_item_si
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `parserutils_vector *` | Вектор разрушения |
+| `vector` | `@c.parserutils_vector` | Вектор разрушения |
 
 ```c
 parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
@@ -1539,10 +1539,10 @@ parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_vector_destroy`](../text.lm2#L9373):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_destroy(vector := input_vector)
+text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,10 +1555,10 @@ text\unicode\libparserutils\parserutils_vector_destroy(vector := input_vector)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `parserutils_vector *` | Вектор для допроса. |
-| `length` | `size_t *` | pointer на местоположение для получения информации о длине. |
+| `vector` | `@c.parserutils_vector` | Вектор для допроса. |
+| `length` | `@size_t` | pointer на местоположение для получения информации о длине. |
 
 ```c
 parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , size_t * length )
@@ -1568,10 +1568,10 @@ parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_vector_get_length`](../text.lm2#L9244):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_get_length(vector := input_vector; length := input_length)
+text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1584,10 +1584,10 @@ text\unicode\libparserutils\parserutils_vector_get_length(vector := input_vector
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `const parserutils_vector *` | Вектор для перебора |
-| `ctx` | `int32_t *` | pointer на integer, которое iterator будет использовать в качестве context. |
+| `vector` | `c.lmx_netsurf_extra_libparserutils_readonly_parserutils_vector_e8f6544983` | Вектор для перебора |
+| `ctx` | `@c.int32_t` | pointer на integer, которое iterator будет использовать в качестве context. |
 
 ```c
 const void * parserutils_vector_iterate ( const parserutils_vector * vector , int32_t * ctx )
@@ -1599,10 +1599,10 @@ const void * parserutils_vector_iterate ( const parserutils_vector * vector , in
 
 Примечание. Чтобы начать итерацию, значение, указанное `ctx`, должно быть равно нулю.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_vector_iterate`](../text.lm2#L8802):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_iterate(vector := input_vector; ctx := input_ctx)
+text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1615,10 +1615,10 @@ text\unicode\libparserutils\parserutils_vector_iterate(vector := input_vector; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `const parserutils_vector *` | Вектор для перебора |
-| `ctx` | `int32_t` | integer, которое iterator будет использовать в качестве context. |
+| `vector` | `c.lmx_netsurf_extra_libparserutils_readonly_parserutils_vector_e8f6544983` | Вектор для перебора |
+| `ctx` | `c.int32_t` | integer, которое iterator будет использовать в качестве context. |
 
 ```c
 const void * parserutils_vector_peek ( const parserutils_vector * vector , int32_t ctx )
@@ -1628,10 +1628,10 @@ const void * parserutils_vector_peek ( const parserutils_vector * vector , int32
 
 **Результат:** pointer на элемент или NULL, если его больше нет.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_vector_peek`](../text.lm2#L8788):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_peek(vector := input_vector; ctx := input_ctx)
+text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1644,9 +1644,9 @@ text\unicode\libparserutils\parserutils_vector_peek(vector := input_vector; ctx 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `parserutils_vector *` | Вектор, из которого нужно удалить |
+| `vector` | `@c.parserutils_vector` | Вектор, из которого нужно удалить |
 
 ```c
 parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
@@ -1656,10 +1656,10 @@ parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова:**
+**Форма вызова [`parserutils_vector_remove_last`](../text.lm2#L9380):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_remove_last(vector := input_vector)
+text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

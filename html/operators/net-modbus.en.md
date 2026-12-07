@@ -39,10 +39,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L22293):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_coils(nmbs := input_nmbs; address := input_address; quantity := input_quantity; coils_out := input_coils_out)
+  net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,10 +57,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L22477):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification(nmbs := input_nmbs; object_id := input_object_id; buffer := input_buffer; buffer_length := input_buffer_length)
+  net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,10 +75,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L22534):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_basic(nmbs := input_nmbs; vendor_name := input_vendor_name; product_code := input_product_code; major_minor_revision := input_major_minor_revision; buffers_length := input_buffers_length)
+  net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,10 +94,10 @@ Specify a starting address and element count; the response returns values from t
   **Result:** NMBS_ERROR_NONE if successful, NMBS_INVALID_ARGUMENT if buffers_count is less than retrieved Object Ids count,
   other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L22458):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_extended(nmbs := input_nmbs; object_id_start := input_object_id_start; ids := input_ids; buffers := input_buffers; ids_length := input_ids_length; buffer_length := input_buffer_length; objects_count_out := input_objects_count_out)
+  net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,10 +112,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L22557):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_regular(nmbs := input_nmbs; vendor_url := input_vendor_url; product_name := input_product_name; model_name := input_model_name; user_application_name := input_user_application_name; buffers_length := input_buffers_length)
+  net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -130,10 +130,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L22310):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_discrete_inputs(nmbs := input_nmbs; address := input_address; quantity := input_quantity; inputs_out := input_inputs_out)
+  net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -148,10 +148,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L22358):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_file_record(nmbs := input_nmbs; file_number := input_file_number; record_number := input_record_number; registers := input_registers; count := input_count)
+  net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -166,10 +166,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L22328):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_holding_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers_out := input_registers_out)
+  net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +184,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L22338):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_input_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers_out := input_registers_out)
+  net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L22382):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_write_registers(nmbs := input_nmbs; read_address := input_read_address; read_quantity := input_read_quantity; registers_out := input_registers_out; write_address := input_write_address; write_quantity := input_write_quantity; registers := input_registers)
+  net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,10 +220,10 @@ Specify a starting address and element count; the response returns values from t
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L22513):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs := input_nmbs; data_out := input_data_out; data_out_len := input_data_out_len)
+  net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -236,10 +236,10 @@ Specify a starting address and element count; the response returns values from t
 
   Set the request/response timeout. If the target instance is a server, sets the timeout of the nmbs_server_poll() function. If the target instance is a client, sets the response timeout after sending a request. In case of timeout, the called method will return NMBS_ERROR_TIMEOUT.
 
-  **Call shape:**
+  **Call shape [`nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L22172):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_read_timeout(nmbs := input_nmbs; timeout_ms := input_timeout_ms)
+  net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,10 +264,10 @@ Writing supplies a destination address and one value or a range of values.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L22412):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_send_raw_pdu(nmbs := input_nmbs; fc := input_fc; data := input_data; data_len := input_data_len)
+  net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,10 +282,10 @@ Writing supplies a destination address and one value or a range of values.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L22257):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_file_record(nmbs := input_nmbs; file_number := input_file_number; record_number := input_record_number; registers := input_registers; count := input_count)
+  net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -300,10 +300,10 @@ Writing supplies a destination address and one value or a range of values.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L22237):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_multiple_coils(nmbs := input_nmbs; address := input_address; quantity := input_quantity; coils := input_coils)
+  net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ Writing supplies a destination address and one value or a range of values.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L22275):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_multiple_registers(nmbs := input_nmbs; address := input_address; quantity := input_quantity; registers := input_registers)
+  net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ Writing supplies a destination address and one value or a range of values.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L22203):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_single_coil(nmbs := input_nmbs; address := input_address; value := input_value)
+  net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +354,10 @@ Writing supplies a destination address and one value or a range of values.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L22219):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_single_register(nmbs := input_nmbs; address := input_address; value := input_value)
+  net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -381,10 +381,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   Create a new nmbs_callbacks struct.
 
-  **Call shape:**
+  **Call shape [`nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L22567):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_callbacks_create(callbacks := input_callbacks)
+  net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,10 +399,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L22187):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_client_create(nmbs := input_nmbs; platform_conf := input_platform_conf)
+  net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,10 +415,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   Calculate the Modbus CRC of some data.
 
-  **Call shape:**
+  **Call shape [`nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L22151):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_crc_calc(data := input_data; length := input_length; arg := input_arg)
+  net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,10 +431,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   Create a new nmbs_platform_conf struct.
 
-  **Call shape:**
+  **Call shape [`nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L22577):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_platform_conf_create(platform_conf := input_platform_conf)
+  net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,10 +449,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L22432):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_server_create(nmbs := input_nmbs; address_rtu := input_address_rtu; platform_conf := input_platform_conf; callbacks := input_callbacks)
+  net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,10 +467,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape:**
+  **Call shape [`nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L22591):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_server_poll(nmbs := input_nmbs)
+  net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,10 +483,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   Set the timeout between the reception/transmission of two consecutive bytes.
 
-  **Call shape:**
+  **Call shape [`nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L22163):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_byte_timeout(nmbs := input_nmbs; timeout_ms := input_timeout_ms)
+  net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,10 +499,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   Set the pointer to user data argument passed to server request callbacks.
 
-  **Call shape:**
+  **Call shape [`nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L22489):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_callbacks_arg(nmbs := input_nmbs; arg := input_arg)
+  net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,10 +515,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   Set the recipient server address of the next request on RTU transport.
 
-  **Call shape:**
+  **Call shape [`nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L22394):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_destination_rtu_address(nmbs := input_nmbs; address := input_address)
+  net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -531,10 +531,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   Set the pointer to user data argument passed to platform functions.
 
-  **Call shape:**
+  **Call shape [`nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L22496):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_platform_arg(nmbs := input_nmbs; arg := input_arg)
+  net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,10 +549,10 @@ The context connects transport callbacks, the node address and timeout settings.
 
   **Result:** string representation of the error
 
-  **Call shape:**
+  **Call shape [`nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L22136):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_strerror(error := input_error)
+  net\modbus\nanomodbus\nmbs_strerror(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,7 +576,7 @@ Examples:
         @: arg
         return: c.uint16_t
         run:
-            return: net\modbus\nmbs_crc_calc(data := data; length := length; arg := arg)
+            return: net\modbus\nmbs_crc_calc(data length arg)
 ```
 
 Native inputs of this example:

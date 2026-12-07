@@ -15,6 +15,8 @@ import json
 from pathlib import Path
 import re
 
+import native_type_resolution as type_resolution
+
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
 SCALARS = {"int": "int", "unsigned": "unsigned", "unsigned int": "unsigned",
@@ -273,7 +275,7 @@ def supplied_header_implementation(entry):
     return None, []
 
 
-def describe(entry, plan):
+def describe(entry, plan, project=None):
     """Describe the direct C boundary without depending on lowering tables."""
     reasons = []
     implementation, build_requirements = None, []
@@ -314,10 +316,8 @@ def describe(entry, plan):
                 raise NativeDeclarationError("source prototype has a different native symbol")
         except NativeDeclarationError as error:
             reasons.append("source prototype: " + str(error))
-    fields, aliases, used = [], OrderedDict(), set()
+    fields, aliases, used, resolutions = [], OrderedDict(), set(), {}
     for position, source in enumerate(entry.get("parameters", ())):
-        if source.get("variadic") or source.get("c_type") == "...":
-            continue
         name = source.get("name") or "arg" + str(position)
         # A typed DATA field is an ordinary name. In particular end, copy,
         # include and merge are values here, not receiver invocations; their
@@ -328,13 +328,38 @@ def describe(entry, plan):
             name += "_"
         used.add(name)
         parameter = plan.get("parameters", [])[position]
+        if source.get("variadic") or source.get("c_type") == "...":
+            # This DATA value carries typed LMX values/groups. It is not one
+            # C scalar and does not remove finite-specialization requirements.
+            fields.append({"name": name, "type": "[]lmx", "c_name": source.get("name", ""), "c_type": "..."})
+            resolutions[name] = type_resolution.contract(source, entry, "[]lmx", project=project)
+            continue
         try:
-            typ, alias = type_requirement(source.get("c_type"), entry["component"], parameter=True, abi=parameter.get("abi"))
+            resolution = None
+            retained = parameter.get("abi", {}).get("source_type_resolution")
+            if retained:
+                resolution = type_resolution.resolve_parameter(source, entry, project)
+                if resolution != retained:
+                    raise NativeDeclarationError("retained type normalization no longer matches its source evidence")
+            try:
+                typ, alias = type_requirement((resolution or {}).get("resolved_c_type", source.get("c_type")), entry["component"], parameter=True, abi=parameter.get("abi"))
+            except NativeDeclarationError:
+                if resolution:
+                    raise
+                resolution = type_resolution.resolve_parameter(source, entry, project)
+                if not resolution:
+                    raise
+                typ, alias = type_requirement(resolution["resolved_c_type"], entry["component"], parameter=True, abi=parameter.get("abi"))
             fields.append({"name": name, "type": typ, "c_name": source.get("name", ""), "c_type": source.get("c_type", "")})
             if alias:
                 aliases[alias["name"]] = alias
+            if resolution:
+                resolutions[name] = type_resolution.contract(source, entry, typ, resolution, project)
         except NativeDeclarationError as error:
             reasons.append("argument " + (source.get("name") or str(position)) + ": " + str(error))
+    if (any(value["kind"] == "source_normalization" for value in resolutions.values())
+            or plan.get("profile", {}).get("native_body_status") == "NOT_GENERATED_TYPE_CONTRACT_ONLY"):
+        reasons.append(type_resolution.TYPE_ONLY_REASON)
     returned = None
     try:
         returned, alias = type_requirement(returned_source, entry["component"], abi=plan.get("return", {}).get("abi"))
@@ -346,6 +371,7 @@ def describe(entry, plan):
             "native_symbol": symbol, "native_header": header, "native_prototype": prototype, "aliases": list(aliases.values()),
             "native_return_source": returned_source or "",
             "native_implementation": implementation, "native_build_requirements": build_requirements,
+            "type_resolution": resolutions,
             "requirements": list(dict.fromkeys(reasons)), "native_status": "SOURCE_REQUIREMENTS" if reasons else "DIRECT_C_SOURCE_NOT_RUN",
             "native_resolution": "exact_return_wrapper:" + resolved_annotation if resolved_annotation else "retained_declaration",
             "mode": "direct_scalar" if plan.get("adapter_mode") == "direct_scalar" and not reasons else "direct_native"}

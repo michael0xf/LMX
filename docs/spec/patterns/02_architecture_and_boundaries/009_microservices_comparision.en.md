@@ -24,10 +24,10 @@ Checkout:
     @: exchange
     return: int
     buy:
-        return: exchange(endpoint := "https://catalog.example"; route := "/quote"; quantity := quantity)
+        return: exchange(endpoint := "https://catalog.example", route := "/quote", quantity := quantity)
 ```
 
-Checkout\buy(quantity := 3; exchange := suppliedAdapter). The exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int port constructs a complete application/lmx document, performs an HTTP exchange, and then returns a successful semantic reply; it communicates failure through the ordinary agreed outcome. Catalog\quote runs in the Catalog owner's Message.
+Checkout\buy(quantity := 3, exchange := suppliedAdapter). The exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int port constructs a complete application/lmx document, performs an HTTP exchange, and then returns a successful semantic reply; it communicates failure through the ordinary agreed outcome. Catalog\quote runs in the Catalog owner's Message.
 
 [Separate listing](examples/lmx/009_microservices.lm3)
 
@@ -64,7 +64,7 @@ Package listing; external call demo(), if defined. main and the transport host a
 
 ## LMX walkthrough
 
-Checkout\buy(quantity := 3; exchange := suppliedAdapter). The exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int port constructs a complete application/lmx document, performs an HTTP exchange, and then returns a successful semantic reply; it communicates failure through the ordinary agreed outcome. Catalog\quote runs in the Catalog owner's Message.
+Checkout\buy(quantity := 3, exchange := suppliedAdapter). The exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int port constructs a complete application/lmx document, performs an HTTP exchange, and then returns a successful semantic reply; it communicates failure through the ordinary agreed outcome. Catalog\quote runs in the Catalog owner's Message.
 
 ## Comparison
 
@@ -94,7 +94,7 @@ Services have independent deployment boundaries and communicate through a transp
 
 **Expected observation.** One request to https://catalog.example/quote with quantity=3; the successful semantic reply contains 30.
 
-**LMX.** Call Checkout\buy(quantity := 3; exchange := suppliedAdapter). exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int forms a complete application/lmx document, performs HTTP exchange, and returns a successful semantic reply; failures follow the agreed ordinary exit. Catalog\quote executes in Catalog’s owning Message.
+**LMX.** Call Checkout\buy(quantity := 3, exchange := suppliedAdapter). exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int forms a complete application/lmx document, performs HTTP exchange, and returns a successful semantic reply; failures follow the agreed ordinary exit. Catalog\quote executes in Catalog’s owning Message.
 
 **Comparison.** LMX already has an HTTP transport profile. Java/Go Exchange is the same excluded adapter. A common external fixture supplies quantity=3, checks endpoint/route, and invokes catalog; this checks the business boundary, not network deployment.
 
@@ -104,7 +104,7 @@ The shown application protocol runs on existing Message turns. post already supp
 
 ### Dependencies and execution boundaries
 
-- **LMX:** Call Checkout\buy(quantity := 3; exchange := suppliedAdapter). exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int forms a complete application/lmx document, performs HTTP exchange, and returns a successful semantic reply; failures follow the agreed ordinary exit. Catalog\quote executes in Catalog’s owning Message.
+- **LMX:** Call Checkout\buy(quantity := 3, exchange := suppliedAdapter). exchange(endpoint:Array<char>, route:Array<char>, quantity:int)→int forms a complete application/lmx document, performs HTTP exchange, and returns a successful semantic reply; failures follow the agreed ordinary exit. Catalog\quote executes in Catalog’s owning Message.
 - **Java:** Core listing; call Example.demo() when supplied. External ports are described in the scenario boundary.
 - **Go:** Package listing; call demo() when supplied. main and the transport host are excluded.
 

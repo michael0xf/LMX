@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5202) | Память, строки, контейнеры, файлы и системные службы. |
-| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5361) | Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. |
-| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5258) | Перечисление файлов и каталогов и чтение их свойств. |
-| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4818) | Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5204) | Память, строки, контейнеры, файлы и системные службы. |
+| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5363) | Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. |
+| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5260) | Перечисление файлов и каталогов и чтение их свойств. |
+| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4820) | Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов. |
 
 ## Содержание
 
@@ -36,16 +36,16 @@
 | `basename`, `extension`, `length` | basename и extension получают указатель внутрь path, length — длину найденной части в байтах. Расширение cwalk начинается с точки; используйте его выходы только при true. get_dirname и get_root возвращают через length длину начальной части пути. Найденная часть не обязательно заканчивается NUL на своей границе. |
 | `segment` | Структура обхода cwalk: get_first_segment/get_last_segment заполняют её по path, get_next_segment/get_previous_segment изменяют текущую позицию. get_segment_type читает выбранный сегмент; change_segment берёт из него исходный путь и заменяемую часть. |
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L4987)
+- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L4989)
 
   Изменяет базовое имя пути к файлу.
 
   **Результат:** Возвращает размер, который имел бы полный новый путь, если бы он не был усечен.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L4989):**
 
   ```lm2
-  os\path\cwalk\cwk_path_change_basename(path := input_path; new_basename := input_new_basename; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,16 +54,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_69c121dbf7dbe341).
 
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L5004)
+- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L5006)
 
   Изменяет расширение пути к файлу.
 
   **Результат:** Возвращает общий размер вывода, если бы он не был усечен.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L5006):**
 
   ```lm2
-  os\path\cwalk\cwk_path_change_extension(path := input_path; new_extension := input_new_extension; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -72,16 +72,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a8bd7373d7c02b53).
 
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L5021)
+- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L5023)
 
   Изменяет корень пути.
 
   **Результат:** Возвращает общее количество символов нового пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L5023):**
 
   ```lm2
-  os\path\cwalk\cwk_path_change_root(path := input_path; new_root := input_new_root; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -90,16 +90,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_723ee1a29966d7d8).
 
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L5141)
+- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L5143)
 
   Изменяет содержимое сегмента.
 
   **Результат:** Возвращает общий размер, который был бы записан, если бы выходные данные не были усечены.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L5143):**
 
   ```lm2
-  os\path\cwalk\cwk_path_change_segment(segment := input_segment; value := input_value; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,14 +108,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_8ee943a741172dff).
 
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L5057)
+- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L5059)
 
   Получает базовое имя пути к файлу.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L5059):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_basename(path := input_path; basename := input_basename; length := input_length)
+  os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,14 +124,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_f6ccd4486c2de713).
 
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L5100)
+- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L5102)
 
   Получает имя пути к файлу.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L5102):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_dirname(path := input_path; length := input_length)
+  os\path\cwalk\cwk_path_get_dirname(input_path input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,16 +140,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_1c7dbb91c503421f).
 
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L5072)
+- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L5074)
 
   Получает расширение пути к файлу.
 
   **Результат:** Возвращает true, если расширение найдено, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L5074):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_extension(path := input_path; extension := input_extension; length := input_length)
+  os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,16 +158,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_490390dac14bebc0).
 
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L5035)
+- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L5037)
 
   Получает первый сегмент пути.
 
   **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L5037):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_first_segment(path := input_path; segment := input_segment)
+  os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,16 +176,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a3ed9c04ac6e8da5).
 
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L5043)
+- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L5045)
 
   Получает последний сегмент пути.
 
   **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L5045):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_last_segment(path := input_path; segment := input_segment)
+  os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -194,16 +194,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_d21933e8977a4e19).
 
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L4911)
+- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L4913)
 
   Переход к следующему сегменту.
 
   **Результат:** Возвращает true, если был найден другой сегмент, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L4913):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_next_segment(segment := input_segment)
+  os\path\cwalk\cwk_path_get_next_segment(input_segment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,16 +212,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_6cdac48814727d0f).
 
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L4918)
+- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L4920)
 
   Переход к предыдущему сегменту.
 
   **Результат:** Возвращает true, если перед этим сегментом есть сегмент, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L4920):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_previous_segment(segment := input_segment)
+  os\path\cwalk\cwk_path_get_previous_segment(input_segment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -230,14 +230,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a367a53e0140b6f9).
 
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L5107)
+- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L5109)
 
   Определяет корень пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L5109):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_root(path := input_path; length := input_length)
+  os\path\cwalk\cwk_path_get_root(input_path input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,16 +246,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_ca73545fb5618350).
 
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L4899)
+- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L4901)
 
   Получает type отправленного сегмента пути.
 
   **Результат:** Возвращает type сегмента.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L4901):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_segment_type(segment := input_segment)
+  os\path\cwalk\cwk_path_get_segment_type(input_segment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,16 +264,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_ba6c3f7205f18531).
 
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L4851)
+- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L4853)
 
   Определяет, имеет ли путь к файлу расширение.
 
   **Результат:** Возвращает true, если путь имеет расширение, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L4853):**
 
   ```lm2
-  os\path\cwalk\cwk_path_has_extension(path := input_path)
+  os\path\cwalk\cwk_path_has_extension(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,12 +282,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_3b21db6a7aba0a1a).
 
-- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L5234)
+- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L5236)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L5236):**
 
   ```lm2
-  os\path\gb\path_extension(path := input_path)
+  os\path\gb\path_extension(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,12 +296,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_59646a54d139ce76).
 
-- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L5220)
+- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L5222)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L5222):**
 
   ```lm2
-  os\path\gb\path_is_root(path := input_path)
+  os\path\gb\path_is_root(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,16 +321,16 @@
 | `path_a`, `path_b`, `paths` | join соединяет две строки path_a и path_b; join_multiple получает массив строк paths, заканчивающийся указателем NULL. Все строки путей имеют завершающий NUL. |
 | `buffer`, `buffer_size` | Выходной буфер и его ёмкость в байтах с местом для NUL. Возвращаемое значение — длина полного результата без NUL; сравнивайте её с buffer_size, чтобы обнаружить усечение. Для размещения всего результата нужно на один байт больше возвращённой длины. |
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L4953)
+- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L4955)
 
   Генерирует абсолютный путь на основе базы.
 
   **Результат:** Возвращает общее количество символов нового абсолютного пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L4955):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_absolute(base := input_base; path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,16 +339,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_216201e0298dc98c).
 
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L4936)
+- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L4938)
 
   Генерирует относительный путь на основе базы.
 
   **Результат:** Возвращает общее количество символов полного пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L4938):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_relative(base_directory := input_base_directory; path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -357,16 +357,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_8bdafbb7f8f05bcb).
 
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L4858)
+- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L4860)
 
   Определите, является ли путь абсолютным или нет.
 
   **Результат:** Возвращает true, если путь абсолютный, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L4860):**
 
   ```lm2
-  os\path\cwalk\cwk_path_is_absolute(path := input_path)
+  os\path\cwalk\cwk_path_is_absolute(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,16 +375,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_57429dc8c975e83d).
 
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L4865)
+- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L4867)
 
   Определите, является ли путь относительным или нет.
 
   **Результат:** Возвращает true, если путь относительный, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L4867):**
 
   ```lm2
-  os\path\cwalk\cwk_path_is_relative(path := input_path)
+  os\path\cwalk\cwk_path_is_relative(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,16 +393,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_373e6cb7184a409a).
 
-- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L4970)
+- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L4972)
 
   Соединяет два пути вместе.
 
   **Результат:** Возвращает общее количество символов полного объединенного пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L4972):**
 
   ```lm2
-  os\path\cwalk\cwk_path_join(path_a := input_path_a; path_b := input_path_b; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -411,16 +411,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_56b69d2109e12f89).
 
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L5123)
+- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L5125)
 
   Объединяет несколько путей вместе.
 
   **Результат:** Возвращает общее количество символов полного объединенного пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L5125):**
 
   ```lm2
-  os\path\cwalk\cwk_path_join_multiple(paths := input_paths; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,16 +429,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_981e5c75a2c15d7d).
 
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L5088)
+- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L5090)
 
   Создает нормализованную версию пути.
 
   **Результат:** Размер полного нормализованного пути, если он не был усечен.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L5090):**
 
   ```lm2
-  os\path\cwalk\cwk_path_normalize(path := input_path; buffer := input_buffer; buffer_size := input_buffer_size)
+  os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,12 +447,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_1470bbef0221734d).
 
-- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5210)
+- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5212)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5212):**
 
   ```lm2
-  os\path\gb\path_is_absolute(path := input_path)
+  os\path\gb\path_is_absolute(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,12 +461,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c9b0aa026bb86e6c).
 
-- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5215)
+- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5217)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5217):**
 
   ```lm2
-  os\path\gb\path_is_relative(path := input_path)
+  os\path\gb\path_is_relative(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,7 +490,7 @@ Examples:
         size_t: buffer_size
         return: size_t
         run:
-            return: os\path\cwk_path_normalize(path := path; buffer := buffer; buffer_size := buffer_size)
+            return: os\path\cwk_path_normalize(path buffer buffer_size)
 ```
 
 Нативные входы этого примера:
@@ -535,16 +535,16 @@ Examples:
 | `out`, `capacity` | Буфер whereami и его ёмкость в байтах. Первый вызов с out = NULL и capacity = 0 получает длину пути; выделите длина + 1 байт, повторите вызов и самостоятельно запишите NUL после пути. whereami не добавляет NUL. Возвращается длина без NUL либо -1 при ошибке. |
 | `dirname_length` | Необязательный выходной указатель whereami для длины каталога в полученном пути. Заполняется только при достаточной capacity; NULL означает, что эта длина не нужна. |
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L4840)
+- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L4842)
 
   Находит общие части в двух путях.
 
   **Результат:** Возвращает количество символов, которые являются общими в базовом пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L4842):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_intersection(path_base := input_path_base; path_other := input_path_other)
+  os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -553,13 +553,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_4a01ef7cfcfaeab9).
 
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L5152)
+- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L5154)
 
   Получает конфигурацию стиля пути.
 
   **Результат:** Возвращает текущую конфигурацию стиля пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L5154):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_style()
@@ -571,16 +571,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_825eaee5cbc088aa).
 
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L4876)
+- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L4878)
 
   Угадывает стиль пути.
 
   **Результат:** Возвращает стиль, который, скорее всего, используется для пути.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L4878):**
 
   ```lm2
-  os\path\cwalk\cwk_path_guess_style(path := input_path)
+  os\path\cwalk\cwk_path_guess_style(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -589,16 +589,16 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_3c35b8300cc05418).
 
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L4887)
+- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L4889)
 
   Проверяет, указывает ли отправленный pointer на разделитель.
 
   **Результат:** Возвращает true, если это разделитель, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L4889):**
 
   ```lm2
-  os\path\cwalk\cwk_path_is_separator(str := input_str)
+  os\path\cwalk\cwk_path_is_separator(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -607,14 +607,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_670ea66024d36ce0).
 
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L4826)
+- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L4828)
 
   Настраивает, какой стиль пути используется.
 
-  **Форма вызова:**
+  **Форма вызова [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L4828):**
 
   ```lm2
-  os\path\cwalk\cwk_path_set_style(style := input_style)
+  os\path\cwalk\cwk_path_set_style(input_style)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,12 +623,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_037b944d5b838ad2).
 
-- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L5229)
+- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L5231)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L5231):**
 
   ```lm2
-  os\path\gb\path_base_name(path := input_path)
+  os\path\gb\path_base_name(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,12 +637,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cef96ba1ccdeae90).
 
-- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L5246)
+- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L5248)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L5248):**
 
   ```lm2
-  os\path\gb\path_get_full_name(a := input_a; path := input_path)
+  os\path\gb\path_get_full_name(input_a input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,7 +651,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cf6a39c5d0630973).
 
-- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L5343)
+- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L5345)
 
   **Фрагмент исходного примера:**
 
@@ -668,11 +668,19 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
+  **Форма вызова [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L5345):**
+
+  ```lm2
+  os\path\tinydir\tinydir_close(input_dir)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinydir.h:242](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242) · [random_access_sample.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_2585a83e8ccbd515).
 
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L5325)
+- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L5327)
 
   **Фрагмент исходного примера:**
 
@@ -694,11 +702,19 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
+  **Форма вызова [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L5327):**
+
+  ```lm2
+  os\path\tinydir\tinydir_file_open(input_file input_path)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254) · [file_open_sample.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/file_open_sample.c#L12)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_e12a950a0a52ddda).
 
-- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L5335)
+- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L5337)
 
   **Фрагмент исходного примера:**
 
@@ -720,11 +736,19 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
+  **Форма вызова [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L5337):**
+
+  ```lm2
+  os\path\tinydir\tinydir_next(input_dir)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245) · [iterate_sample.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_9bd6fd5a2929cd21).
 
-- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L5295)
+- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L5297)
 
   декларации
 
@@ -748,11 +772,19 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
+  **Форма вызова [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L5297):**
+
+  ```lm2
+  os\path\tinydir\tinydir_open(input_dir input_path)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L235) · [tinydir.h:238](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_a1cfc64ca51a6dae).
 
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L5301)
+- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L5303)
 
   **Фрагмент исходного примера:**
 
@@ -774,16 +806,24 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
+  **Форма вызова [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L5303):**
+
+  ```lm2
+  os\path\tinydir\tinydir_open_sorted(input_dir input_path)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinydir.h:240](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240) · [random_access_sample.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L8)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_01d45144eb37c616).
 
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L5313)
+- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L5315)
 
-  **Форма вызова:**
+  **Форма вызова [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L5315):**
 
   ```lm2
-  os\path\tinydir\tinydir_open_subdir_n(dir := input_dir; i := input_i)
+  os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,7 +832,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_816347a61128c803).
 
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L5268)
+- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L5270)
 
   **Фрагмент исходного примера:**
 
@@ -814,11 +854,19 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
+  **Форма вызова [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L5270):**
+
+  ```lm2
+  os\path\tinydir\tinydir_readfile(input_dir input_file)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinydir.h:247](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247) · [iterate_sample.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L16)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_9bd92f3e865d3c91).
 
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L5282)
+- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L5284)
 
   **Фрагмент исходного примера:**
 
@@ -840,11 +888,19 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
+  **Форма вызова [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L5284):**
+
+  ```lm2
+  os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [tinydir.h:249](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249) · [random_access_sample.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L17)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_07a7326bf829b13b).
 
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L5373)
+- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L5375)
 
   **Фрагмент исходного примера:**
 
@@ -866,11 +922,19 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L5375):**
+
+  ```lm2
+  os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [whereami.h:41](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41) · [library.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L16)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#method-capi_5f8b741ff264264e).
 
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L5380)
+- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L5382)
 
   **Фрагмент исходного примера:**
 
@@ -892,6 +956,14 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L5382):**
+
+  ```lm2
+  os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [whereami.h:63](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L63) · [library.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L30)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#method-capi_41dbd56714810e95).
@@ -911,7 +983,7 @@ Examples:
         @int: dirname_length
         return: int
         run:
-            return: os\path\wai_getExecutablePath(out := out; capacity := capacity; dirname_length := dirname_length)
+            return: os\path\wai_getExecutablePath(out capacity dirname_length)
 ```
 
 Нативные входы этого примера:
@@ -949,7 +1021,7 @@ Examples:
         c.lmx_systems_tinydir_readonly_char_aecdf12d32: path
         return: int
         run:
-            return: os\path\tinydir_open(dir := dir; path := path)
+            return: os\path\tinydir_open(dir path)
 ```
 
 Нативные входы этого примера:

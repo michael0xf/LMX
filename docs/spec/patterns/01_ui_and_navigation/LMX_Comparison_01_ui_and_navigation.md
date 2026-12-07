@@ -1,6 +1,6 @@
 # Интерфейс и навигация
 
-Редакция 1 декабря 2026 года. Полные размеры листингов.
+Редакция 7 декабря 2026 года. Полные размеры листингов.
 
 ## Интерфейс и навигация
 
@@ -11,8 +11,8 @@
 | 001 | MVC (Model-View-Controller) | <span style="color:#176233"><u>210</u></span> | 302 | 422 | Сценарий |
 | 002 | MVP (Model-View-Presenter) | <span style="color:#176233"><u>254</u></span> | 390 | 478 | Сценарий |
 | 003 | MVVM (Model-View-ViewModel) | <span style="color:#176233"><u>208</u></span> | 268 | 463 | Сценарий |
-| 004 | Flux / Redux | <span style="color:#176233"><u>273</u></span> | 402 | 366 | Сценарий |
-| 035 | Front Controller | <span style="color:#176233"><u>120</u></span> | 147 | 153 | Сценарий |
+| 004 | Flux / Redux | <span style="color:#176233"><u>272</u></span> | 402 | 366 | Сценарий |
+| 035 | Front Controller | <span style="color:#176233"><u>119</u></span> | 147 | 153 | Сценарий |
 | 036 | Page Controller | <span style="color:#176233"><u>99</u></span> | 128 | 160 | Сценарий |
 | 037 | Application Controller | <span style="color:#176233"><u>148</u></span> | 165 | 177 | Сценарий |
 

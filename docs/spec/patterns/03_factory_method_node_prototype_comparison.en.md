@@ -49,10 +49,10 @@ Product:
         return: Product
         small:
             Product\payload := 10
-            return: (merge(@Product; ()))
+            return: (merge(@Product, ()))
         large:
             Product\payload := 20
-            return: (merge(@Product; ()))
+            return: (merge(@Product, ()))
 
 add1:
     @: product @Product
@@ -66,7 +66,7 @@ add1:
 ```
 External invocation: `add1\demo()`. It is excluded from the measurement.
 
-Product\payload selects the prepared field of the Product prototype, initially 0. Each method writes 10 or 20, then `merge(@Product; ())` copies the source. The explicit group `(merge(@Product; ()))` collects the field stream into one returned product, keeping the products independent. The original receiver form remains in the graph; the result is received through the namespace. [Copying and field streams](../LMX_semantics.en.md#composition) The consumer's product field explicitly receives the created product. demo need not access every field of its DATA. import: Product exposes create, while execute is already visible in its own DATA.
+Product\payload selects the prepared field of the Product prototype, initially 0. Each method writes 10 or 20, then `merge(@Product, ())` copies the source. The explicit group `(merge(@Product, ()))` collects the field stream into one returned product, keeping the products independent. The original receiver form remains in the graph; the result is received through the namespace. [Copying and field streams](../LMX_semantics.en.md#composition) The consumer's product field explicitly receives the created product. demo need not access every field of its DATA. import: Product exposes create, while execute is already visible in its own DATA.
 
 small returns a product with payload = 10, and large one with payload = 20; the consumer returns 11 and 21. If both products are retained, the later large does not change the first product's value. After the sequence, the original prototype contains 20.
 
@@ -315,7 +315,7 @@ External invocation: `demo()`. It is excluded from the measurement.
 
 ## Changes in this revision
 
-Both products are created through return: (merge(@Product; ())): merge emits a field stream, and the explicit group collects one returned product. Lexical node and the short demonstration are preserved.
+Both products are created through return: (merge(@Product, ())): merge emits a field stream, and the explicit group collects one returned product. Lexical node and the short demonstration are preserved.
 
 The other seven listings are unchanged from the uploaded archive.
 

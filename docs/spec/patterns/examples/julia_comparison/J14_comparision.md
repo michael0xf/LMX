@@ -77,7 +77,7 @@ Example:
         throws: copy(@partial\throws) copy(@FxSeqRange\range\throws) copy(@all\throws)
         if: length(required) != length(available)
             return: 0
-        return: all(range(0; length(required); 1); partial(@Fits\accepts; (required; available)))
+        return: all(range(0, length(required), 1), partial(@Fits\accepts, (required; available)))
 ```
 
 [Полный исходник](source/lmx/J14.lm3). 359 непробельных символов; 16 непустых строк. Все объявления и Throws включены.

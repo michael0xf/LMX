@@ -4,6 +4,8 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_b48deb2d01ed6ab5"></a>
 ## `init_graphemebreak`
 
@@ -19,7 +21,7 @@ void init_graphemebreak ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`init_graphemebreak`](../text.lm2#L9714):**
 
 ```lm2
 text\unicode\libunibreak\init_graphemebreak()
@@ -45,7 +47,7 @@ void init_linebreak ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`init_linebreak`](../text.lm2#L9720):**
 
 ```lm2
 text\unicode\libunibreak\init_linebreak()
@@ -71,7 +73,7 @@ void init_wordbreak ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`init_wordbreak`](../text.lm2#L9726):**
 
 ```lm2
 text\unicode\libunibreak\init_wordbreak()
@@ -87,11 +89,11 @@ text\unicode\libunibreak\init_wordbreak()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `char1` | `utf32_t` | первый символ Юникода |
-| `char2` | `utf32_t` | второй символ Юникода |
-| `lang` | `const char *` | язык ввода |
+| `char1` | `c.utf32_t` | первый символ Юникода |
+| `char2` | `c.utf32_t` | второй символ Юникода |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | язык ввода |
 
 ```c
 int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
@@ -102,10 +104,10 @@ int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
 **Результат:** один из #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
 #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR
 
-**Форма вызова:**
+**Форма вызова [`is_line_breakable`](../text.lm2#L9705):**
 
 ```lm2
-text\unicode\libunibreak\is_line_breakable(char1 := input_char1; char2 := input_char2; lang := input_lang)
+text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -118,12 +120,12 @@ text\unicode\libunibreak\is_line_breakable(char1 := input_char1; char2 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf16_t *` | [in] ввод UTF-16 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
 
 ```c
 void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -133,10 +135,10 @@ void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * la
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`set_graphemebreaks_utf16`](../text.lm2#L9522):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,12 +151,12 @@ text\unicode\libunibreak\set_graphemebreaks_utf16(s := input_s; len := input_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf32_t *` | [in] ввод UTF-32 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] ввод UTF-32 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
 
 ```c
 void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
@@ -164,10 +166,10 @@ void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * la
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`set_graphemebreaks_utf32`](../text.lm2#L9560):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,12 +182,12 @@ text\unicode\libunibreak\set_graphemebreaks_utf32(s := input_s; len := input_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf8_t *` | [in] ввод UTF-8 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
 
 ```c
 void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -195,10 +197,10 @@ void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`set_graphemebreaks_utf8`](../text.lm2#L9616):**
 
 ```lm2
-text\unicode\libunibreak\set_graphemebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,12 +213,12 @@ text\unicode\libunibreak\set_graphemebreaks_utf8(s := input_s; len := input_len;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf16_t *` | [in] ввод UTF-16 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
 
 ```c
 void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -228,10 +230,10 @@ void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова:**
+**Форма вызова [`set_linebreaks_utf16`](../text.lm2#L9532):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,12 +246,12 @@ text\unicode\libunibreak\set_linebreaks_utf16(s := input_s; len := input_len; la
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf16_t *` | [in] ввод UTF-16 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
 
 ```c
 size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -261,10 +263,10 @@ size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , co
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова:**
+**Форма вызова [`set_linebreaks_utf16_per_code_point`](../text.lm2#L9505):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,12 +279,12 @@ text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(s := input_s; len :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf32_t *` | [in] ввод UTF-32 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] ввод UTF-32 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
 
 ```c
 void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
@@ -294,10 +296,10 @@ void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова:**
+**Форма вызова [`set_linebreaks_utf32`](../text.lm2#L9570):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,12 +312,12 @@ text\unicode\libunibreak\set_linebreaks_utf32(s := input_s; len := input_len; la
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf8_t *` | [in] ввод UTF-8 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
 
 ```c
 void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -327,10 +329,10 @@ void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова:**
+**Форма вызова [`set_linebreaks_utf8`](../text.lm2#L9626):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -343,12 +345,12 @@ text\unicode\libunibreak\set_linebreaks_utf8(s := input_s; len := input_len; lan
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf8_t *` | [in] ввод UTF-8 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
 
 ```c
 size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -360,10 +362,10 @@ size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , cons
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова:**
+**Форма вызова [`set_linebreaks_utf8_per_code_point`](../text.lm2#L9599):**
 
 ```lm2
-text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,12 +378,12 @@ text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(s := input_s; len :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf16_t *` | [in] ввод UTF-16 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
 
 ```c
 void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -391,10 +393,10 @@ void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`set_wordbreaks_utf16`](../text.lm2#L9542):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -407,12 +409,12 @@ text\unicode\libunibreak\set_wordbreaks_utf16(s := input_s; len := input_len; la
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf32_t *` | [in] ввод UTF-32 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] ввод UTF-32 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
 
 ```c
 void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
@@ -422,10 +424,10 @@ void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`set_wordbreaks_utf32`](../text.lm2#L9580):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,12 +440,12 @@ text\unicode\libunibreak\set_wordbreaks_utf32(s := input_s; len := input_len; la
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const utf8_t *` | [in] ввод UTF-8 string |
+| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `const char *` | [in] язык ввода (зарезервирован для использования в будущем) |
-| `brks` | `char *` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
+| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
 
 ```c
 void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -453,10 +455,10 @@ void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`set_wordbreaks_utf8`](../text.lm2#L9636):**
 
 ```lm2
-text\unicode\libunibreak\set_wordbreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,12 +471,12 @@ text\unicode\libunibreak\set_wordbreaks_utf8(s := input_s; len := input_len; lan
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `utf32_t` | Параметр исходного C-объявления. |
-| `ptr` | `const void *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `ch` | `c.utf32_t` | — |
+| `ptr` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , size_t size )
@@ -482,10 +484,10 @@ inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , 
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`ub_bsearch`](../text.lm2#L9687):**
 
 ```lm2
-text\unicode\libunibreak\ub_bsearch(ch := input_ch; ptr := input_ptr; count := input_count; size := input_size)
+text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,11 +502,11 @@ text\unicode\libunibreak\ub_bsearch(ch := input_ch; ptr := input_ptr; count := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `const void *` | [in] ввод UTF-16 string |
+| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина string в словах |
-| `ip` | `size_t *` | [in,out] pointer на index |
+| `ip` | `@size_t` | [in,out] pointer на index |
 
 ```c
 utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
@@ -515,10 +517,10 @@ utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова:**
+**Форма вызова [`ub_get_next_char_utf16`](../text.lm2#L9653):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf16(sv := input_sv; len := input_len; ip := input_ip)
+text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,11 +533,11 @@ text\unicode\libunibreak\ub_get_next_char_utf16(sv := input_sv; len := input_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `const void *` | [in] ввод UTF-32 string |
+| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] ввод UTF-32 string |
 | `len` | `size_t` | [in] длина string в dwords |
-| `ip` | `size_t *` | [in,out] pointer на index |
+| `ip` | `@size_t` | [in,out] pointer на index |
 
 ```c
 utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
@@ -546,10 +548,10 @@ utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова:**
+**Форма вызова [`ub_get_next_char_utf32`](../text.lm2#L9662):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf32(sv := input_sv; len := input_len; ip := input_ip)
+text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,11 +564,11 @@ text\unicode\libunibreak\ub_get_next_char_utf32(sv := input_sv; len := input_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `const void *` | [in] ввод UTF-8 string |
+| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина string в byte |
-| `ip` | `size_t *` | [in,out] pointer на index |
+| `ip` | `@size_t` | [in,out] pointer на index |
 
 ```c
 utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
@@ -579,10 +581,10 @@ utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова:**
+**Форма вызова [`ub_get_next_char_utf8`](../text.lm2#L9671):**
 
 ```lm2
-text\unicode\libunibreak\ub_get_next_char_utf8(sv := input_sv; len := input_len; ip := input_ip)
+text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

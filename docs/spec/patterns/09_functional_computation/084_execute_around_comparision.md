@@ -12,7 +12,7 @@
 
 ## Граница двух стилей
 
-Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\lib\eval и Trace\lib\code имеют явные входы x и failureMode: acquire вызывает lib\code(1; 2), action — lib\code(2; 1), release — lib\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\events. Договор отказов и освобождение ресурса сохранены.
+Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\lib\eval и Trace\lib\code имеют явные входы x и failureMode: acquire вызывает lib\code(1 2), action — lib\code(2 1), release — lib\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\events. Договор отказов и освобождение ресурса сохранены.
 
 ## LMX — процедурный
 
@@ -50,14 +50,14 @@ Trace:
         return: @
         open:
             throws: ResourceFailure
-            lib\code(1; 2)
+            lib\code(1 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: ResourceFailure
-            lib\code(2; 1)
+            lib\code(2 1)
         return: resource\value
     Release:
         @: resource
@@ -70,14 +70,14 @@ Trace:
         run:
             Trace\mode := mode
             Trace\events := 0
-            int: value Around\use(@Acquire\open; @Release\close; @Action\use)
+            int: value Around\use(@Acquire\open, @Release\close, @Action\use)
             return: value * 1000 + Trace\events
             catch:
                 ResourceFailure:
                     return: -Trace\events
 ```
 
-[Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 747 непробельных символов; 56 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 745 непробельных символов; 56 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -103,14 +103,14 @@ Trace:
         return: @
         open:
             throws: ResourceFailure
-            lib\code(1; 2)
+            lib\code(1 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: ResourceFailure
-            lib\code(2; 1)
+            lib\code(2 1)
         return: resource\value
     Release:
         @: resource
@@ -124,7 +124,7 @@ Trace:
             throws: copy(@FxThrows\sequence)
             Trace\mode := mode
             Trace\events := 0
-            int: value \bracket(@Acquire\open; @Release\close; @Action\use)
+            int: value \bracket(@Acquire\open, @Release\close, @Action\use)
             return: value * 1000 + Trace\events
             catch:
                 @: error
@@ -132,7 +132,7 @@ Trace:
                     return: -Trace\events
 ```
 
-[Полный исходник](examples/lmx/084_execute_around.lm3). 625 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/084_execute_around.lm3). 623 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -208,8 +208,8 @@ object ExecuteAroundExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 747 | 56 |
-| LMX — функциональный | 625 | 47 |
+| LMX — процедурный | 745 | 56 |
+| LMX — функциональный | 623 | 47 |
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 

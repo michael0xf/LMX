@@ -39,7 +39,7 @@ MatrixProduct:
     unsigned: columns
     return: int
     run:
-        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x; _rx := rows; _cx := inner; _y := y; _ry := inner; _cy := columns; _z := z; _rz := rows; _cz := columns)
+        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x, _rx := rows, _cx := inner, _y := y, _ry := inner, _cy := columns, _z := z, _rz := rows, _cz := columns)
 ```
 
 Шаблон передаёт указатели и размеры непосредственно в DATA адаптера и возвращает его нативный `int`; буферы здесь не выделяются. Статус исполнения: `NOT_RUN`.
@@ -112,10 +112,10 @@ MatrixProduct:
 
   усредняет цветовые каналы в одно значение
 
-  **Форма вызова:**
+  **Форма вызова [`glm_luminance`](../../docs/core_catalog/bindings/math.lm2#L13016):**
 
   ```lm2
-  math\linear\cglm\luminance(rgb := input_rgb)
+  math\linear\cglm\luminance(input_rgb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +128,10 @@ MatrixProduct:
 
   усредняет цветовые каналы в одно значение
 
-  **Форма вызова:**
+  **Форма вызова [`glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L13964):**
 
   ```lm2
-  math\linear\cglm\glms_luminance(rgb := input_rgb)
+  math\linear\cglm\glms_luminance(input_rgb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +154,10 @@ MatrixProduct:
 
   печатает текущий путь SIMD в целом
 
-  **Форма вызова:**
+  **Форма вызова [`glm_arch_print`](../../docs/core_catalog/bindings/math.lm2#L9499):**
 
   ```lm2
-  math\linear\cglm\arch_print(ostream := input_ostream)
+  math\linear\cglm\arch_print(input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -170,10 +170,10 @@ MatrixProduct:
 
   печатает текущий путь SIMD в целом
 
-  **Форма вызова:**
+  **Форма вызова [`glm_arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9505):**
 
   ```lm2
-  math\linear\cglm\arch_print_name(ostream := input_ostream)
+  math\linear\cglm\arch_print_name(input_ostream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -186,10 +186,10 @@ MatrixProduct:
 
   зафиксировать число между минимумом и максимумом
 
-  **Форма вызова:**
+  **Форма вызова [`glm_clamp`](../../docs/core_catalog/bindings/math.lm2#L16673):**
 
   ```lm2
-  math\linear\cglm\clamp(val := input_val; minVal := input_minVal; maxVal := input_maxVal)
+  math\linear\cglm\clamp(input_val input_minVal input_maxVal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -202,10 +202,10 @@ MatrixProduct:
 
   закрепить число до нуля и единицы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L16653):**
 
   ```lm2
-  math\linear\cglm\clamp_zo(val := input_val)
+  math\linear\cglm\clamp_zo(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +218,10 @@ MatrixProduct:
 
   перевести радианы в градусы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_deg`](../../docs/core_catalog/bindings/math.lm2#L16224):**
 
   ```lm2
-  math\linear\cglm\deg(rad := input_rad)
+  math\linear\cglm\deg(input_rad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -234,10 +234,10 @@ MatrixProduct:
 
   проверьте, равны ли два float с помощью EPSILON
 
-  **Форма вызова:**
+  **Форма вызова [`glm_eq`](../../docs/core_catalog/bindings/math.lm2#L15748):**
 
   ```lm2
-  math\linear\cglm\eq(a := input_a; b := input_b)
+  math\linear\cglm\eq(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -252,10 +252,10 @@ MatrixProduct:
 
   **Результат:** наибольшее из двух значений
 
-  **Форма вызова:**
+  **Форма вызова [`glm_imax`](../../docs/core_catalog/bindings/math.lm2#L16749):**
 
   ```lm2
-  math\linear\cglm\imax(a := input_a; b := input_b)
+  math\linear\cglm\imax(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,10 +270,10 @@ MatrixProduct:
 
   **Результат:** наименьшее из двух значений
 
-  **Форма вызова:**
+  **Форма вызова [`glm_imin`](../../docs/core_catalog/bindings/math.lm2#L16757):**
 
   ```lm2
-  math\linear\cglm\imin(a := input_a; b := input_b)
+  math\linear\cglm\imin(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -286,10 +286,10 @@ MatrixProduct:
 
   преобразовать существующие радианы в градусы. это переопределит значение радиан
 
-  **Форма вызова:**
+  **Форма вызова [`glm_make_deg`](../../docs/core_catalog/bindings/math.lm2#L27823):**
 
   ```lm2
-  math\linear\cglm\make_deg(rad := input_rad)
+  math\linear\cglm\make_deg(input_rad)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -302,10 +302,10 @@ MatrixProduct:
 
   преобразовать существующие степени в радианы. это переопределит значение градусов
 
-  **Форма вызова:**
+  **Форма вызова [`glm_make_rad`](../../docs/core_catalog/bindings/math.lm2#L27814):**
 
   ```lm2
-  math\linear\cglm\make_rad(deg := input_deg)
+  math\linear\cglm\make_rad(input_deg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,10 +318,10 @@ MatrixProduct:
 
   найти максимум из заданных двух значений
 
-  **Форма вызова:**
+  **Форма вызова [`glm_max`](../../docs/core_catalog/bindings/math.lm2#L15729):**
 
   ```lm2
-  math\linear\cglm\max(a := input_a; b := input_b)
+  math\linear\cglm\max(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,10 +334,10 @@ MatrixProduct:
 
   найти минимум из заданных двух значений
 
-  **Форма вызова:**
+  **Форма вызова [`glm_min`](../../docs/core_catalog/bindings/math.lm2#L15736):**
 
   ```lm2
-  math\linear\cglm\min(a := input_a; b := input_b)
+  math\linear\cglm\min(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -350,10 +350,10 @@ MatrixProduct:
 
   процент текущего значения между начальным и конечным значением
 
-  **Форма вызова:**
+  **Форма вызова [`glm_percent`](../../docs/core_catalog/bindings/math.lm2#L16011):**
 
   ```lm2
-  math\linear\cglm\percent(from := input_from; to := input_to; current := input_current)
+  math\linear\cglm\percent(input_from input_to input_current)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +366,10 @@ MatrixProduct:
 
   фиксированный процент текущего значения между начальным и конечным значением
 
-  **Форма вызова:**
+  **Форма вызова [`glm_percentc`](../../docs/core_catalog/bindings/math.lm2#L16019):**
 
   ```lm2
-  math\linear\cglm\percentc(from := input_from; to := input_to; current := input_current)
+  math\linear\cglm\percentc(input_from input_to input_current)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,10 +382,10 @@ MatrixProduct:
 
   умножает заданный parameter на самого себя = x * x или powf(x, 2)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_pow2`](../../docs/core_catalog/bindings/math.lm2#L16720):**
 
   ```lm2
-  math\linear\cglm\pow2(x := input_x)
+  math\linear\cglm\pow2(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -398,10 +398,10 @@ MatrixProduct:
 
   перевести градусы в радианы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_rad`](../../docs/core_catalog/bindings/math.lm2#L15913):**
 
   ```lm2
-  math\linear\cglm\rad(deg := input_deg)
+  math\linear\cglm\rad(input_deg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,10 +414,10 @@ MatrixProduct:
 
   получить знак битового integer 32 как +1, -1, 0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_sign`](../../docs/core_catalog/bindings/math.lm2#L16767):**
 
   ```lm2
-  math\linear\cglm\sign(val := input_val)
+  math\linear\cglm\sign(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -430,10 +430,10 @@ MatrixProduct:
 
   получить знак bit 32 float как +1, -1, 0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_signf`](../../docs/core_catalog/bindings/math.lm2#L16659):**
 
   ```lm2
-  math\linear\cglm\signf(val := input_val)
+  math\linear\cglm\signf(input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,10 +448,10 @@ MatrixProduct:
 
   **Результат:** возвращает 0.0, если x < ребро, иначе 1.0
 
-  **Форма вызова:**
+  **Форма вызова [`glm_step`](../../docs/core_catalog/bindings/math.lm2#L15940):**
 
   ```lm2
-  math\linear\cglm\step(edge := input_edge; x := input_x)
+  math\linear\cglm\step(input_edge input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,10 +464,10 @@ MatrixProduct:
 
   поменять местами два значения float
 
-  **Форма вызова:**
+  **Форма вызова [`glm_swapf`](../../docs/core_catalog/bindings/math.lm2#L9517):**
 
   ```lm2
-  math\linear\cglm\swapf(a := input_a; b := input_b)
+  math\linear\cglm\swapf(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@ MatrixProduct:
 
   Все function print_*() имеют интерфейс, аналогичный fprintf().
 
-  **Форма вызова:**
+  **Форма вызова [`print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L31026):**
 
   ```lm2
-  math\linear\libfixmatrix\print_fix16_t(stream := input_stream; value := input_value; width := input_width; decimals := input_decimals)
+  math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -494,10 +494,10 @@ MatrixProduct:
 
 - [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L31037)
 
-  **Форма вызова:**
+  **Форма вызова [`print_mf16`](../../docs/core_catalog/bindings/math.lm2#L31037):**
 
   ```lm2
-  math\linear\libfixmatrix\print_mf16(stream := input_stream; matrix := input_matrix)
+  math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -508,10 +508,10 @@ MatrixProduct:
 
 - [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L31048)
 
-  **Форма вызова:**
+  **Форма вызова [`print_qf16`](../../docs/core_catalog/bindings/math.lm2#L31048):**
 
   ```lm2
-  math\linear\libfixmatrix\print_qf16(stream := input_stream; quat := input_quat)
+  math\linear\libfixmatrix\print_qf16(input_stream input_quat)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -522,10 +522,10 @@ MatrixProduct:
 
 - [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L31059)
 
-  **Форма вызова:**
+  **Форма вызова [`print_v2d`](../../docs/core_catalog/bindings/math.lm2#L31059):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v2d(stream := input_stream; vector := input_vector)
+  math\linear\libfixmatrix\print_v2d(input_stream input_vector)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +536,10 @@ MatrixProduct:
 
 - [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L31070)
 
-  **Форма вызова:**
+  **Форма вызова [`print_v3d`](../../docs/core_catalog/bindings/math.lm2#L31070):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v3d(stream := input_stream; vector := input_vector)
+  math\linear\libfixmatrix\print_v3d(input_stream input_vector)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

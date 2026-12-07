@@ -12,7 +12,7 @@ One product kind, two steps, builder reuse, and independent results. A separate 
 
 ## LMX architecture
 
-Python separates Rectangle from Builder, which stores a workpiece and returns a copy. In LMX, Rectangle is the workpiece, and the builder operations are nested beside area and demo. builder has its own DATA for value and the Rectangle result; node\width and node\height select the workpiece's lexical fields. finish obtains the copied field stream of the already written graph through `merge(@Rectangle; ())` and returns one Structure, explicitly grouped as `(merge(@Rectangle; ()))`. [Field streams and grouping][S]
+Python separates Rectangle from Builder, which stores a workpiece and returns a copy. In LMX, Rectangle is the workpiece, and the builder operations are nested beside area and demo. builder has its own DATA for value and the Rectangle result; node\width and node\height select the workpiece's lexical fields. finish obtains the copied field stream of the already written graph through `merge(@Rectangle, ())` and returns one Structure, explicitly grouped as `(merge(@Rectangle, ()))`. [Field streams and grouping][S]
 
 The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
 
@@ -52,7 +52,7 @@ Rectangle:
         set_height:
             node\height := value
         finish:
-            return: (merge(@Rectangle; ()))
+            return: (merge(@Rectangle, ()))
     ---
     demo:
         builder\set_width(3)

@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_49f65f3906c14e7d"></a>
 ## `jansson_version_cmp`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `major` | `int` | Параметр исходного C-объявления. |
-| `minor` | `int` | Параметр исходного C-объявления. |
-| `micro` | `int` | Параметр исходного C-объявления. |
+| `major` | `int` | — |
+| `minor` | `int` | — |
+| `micro` | `int` | — |
 
 ```c
 int jansson_version_cmp ( int major , int minor , int micro )
@@ -24,15 +26,15 @@ int jansson_version_cmp ( int major , int minor , int micro )
 **Пример LMX:**
 
 ```lm2
-document\json\jansson\jansson_version_cmp(2; 15; 1)
+document\json\jansson\jansson_version_cmp(2 15 1)
 ```
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`jansson_version_cmp`](../document.lm2#L59167):**
 
 ```lm2
-document\json\jansson\jansson_version_cmp(major := input_major; minor := input_minor; micro := input_micro)
+document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -57,7 +59,7 @@ const char * jansson_version_str ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`jansson_version_str`](../document.lm2#L59757):**
 
 ```lm2
 document\json\jansson\jansson_version_str()
@@ -83,7 +85,7 @@ array **
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_array`](../document.lm2#L59766):**
 
 ```lm2
 document\json\jansson\array()
@@ -99,10 +101,10 @@ document\json\jansson\array()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_array_append ( json_t * array , json_t * value )
@@ -110,10 +112,10 @@ static JSON_INLINE int json_array_append ( json_t * array , json_t * value )
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_append`](../document.lm2#L59848):**
 
 ```lm2
-document\json\jansson\array_append(array := input_array; value := input_value)
+document\json\jansson\array_append(input_array input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +130,10 @@ document\json\jansson\array_append(array := input_array; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 int json_array_append_new ( json_t * array , json_t * value )
@@ -139,10 +141,10 @@ int json_array_append_new ( json_t * array , json_t * value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_append_new`](../document.lm2#L59854):**
 
 ```lm2
-document\json\jansson\array_append_new(array := input_array; value := input_value)
+document\json\jansson\array_append_new(input_array input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,9 +159,9 @@ document\json\jansson\array_append_new(array := input_array; value := input_valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
 
 ```c
 int json_array_clear ( json_t * array )
@@ -167,10 +169,10 @@ int json_array_clear ( json_t * array )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_clear`](../document.lm2#L59837):**
 
 ```lm2
-document\json\jansson\array_clear(array := input_array)
+document\json\jansson\array_clear(input_array)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,10 +187,10 @@ document\json\jansson\array_clear(array := input_array)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
-| `other` | `json_t *` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
+| `other` | `@c.json_t` | — |
 
 ```c
 int json_array_extend ( json_t * array , json_t * other )
@@ -196,10 +198,10 @@ int json_array_extend ( json_t * array , json_t * other )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_extend`](../document.lm2#L59828):**
 
 ```lm2
-document\json\jansson\array_extend(array := input_array; other := input_other)
+document\json\jansson\array_extend(input_array input_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,10 +216,10 @@ document\json\jansson\array_extend(array := input_array; other := input_other)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `const json_t *` | Параметр исходного C-объявления. |
-| `index` | `size_t` | Параметр исходного C-объявления. |
+| `array` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `index` | `size_t` | — |
 
 ```c
 json_t * json_array_get ( const json_t * array , size_t index ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -225,10 +227,10 @@ json_t * json_array_get ( const json_t * array , size_t index ) JANSSON_ATTRS ( 
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_get`](../document.lm2#L59391):**
 
 ```lm2
-document\json\jansson\array_get(array := input_array; index := input_index)
+document\json\jansson\array_get(input_array input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,11 +245,11 @@ document\json\jansson\array_get(array := input_array; index := input_index)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
-| `ind` | `size_t` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
+| `ind` | `size_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_array_insert ( json_t * array , size_t ind , json_t * value )
@@ -255,10 +257,10 @@ static JSON_INLINE int json_array_insert ( json_t * array , size_t ind , json_t 
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_insert`](../document.lm2#L59720):**
 
 ```lm2
-document\json\jansson\array_insert(array := input_array; ind := input_ind; value := input_value)
+document\json\jansson\array_insert(input_array input_ind input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,11 +275,11 @@ document\json\jansson\array_insert(array := input_array; ind := input_ind; value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
-| `index` | `size_t` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
+| `index` | `size_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 int json_array_insert_new ( json_t * array , size_t index , json_t * value )
@@ -285,10 +287,10 @@ int json_array_insert_new ( json_t * array , size_t index , json_t * value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_insert_new`](../document.lm2#L59740):**
 
 ```lm2
-document\json\jansson\array_insert_new(array := input_array; index := input_index; value := input_value)
+document\json\jansson\array_insert_new(input_array input_index input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,10 +305,10 @@ document\json\jansson\array_insert_new(array := input_array; index := input_inde
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
-| `index` | `size_t` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
+| `index` | `size_t` | — |
 
 ```c
 int json_array_remove ( json_t * array , size_t index )
@@ -314,10 +316,10 @@ int json_array_remove ( json_t * array , size_t index )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_remove`](../document.lm2#L59706):**
 
 ```lm2
-document\json\jansson\array_remove(array := input_array; index := input_index)
+document\json\jansson\array_remove(input_array input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,11 +334,11 @@ document\json\jansson\array_remove(array := input_array; index := input_index)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
-| `ind` | `size_t` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
+| `ind` | `size_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_array_set ( json_t * array , size_t ind , json_t * value )
@@ -344,10 +346,10 @@ static JSON_INLINE int json_array_set ( json_t * array , size_t ind , json_t * v
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_set`](../document.lm2#L59727):**
 
 ```lm2
-document\json\jansson\array_set(array := input_array; ind := input_ind; value := input_value)
+document\json\jansson\array_set(input_array input_ind input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,11 +364,11 @@ document\json\jansson\array_set(array := input_array; ind := input_ind; value :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `json_t *` | Параметр исходного C-объявления. |
-| `index` | `size_t` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `array` | `@c.json_t` | — |
+| `index` | `size_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 int json_array_set_new ( json_t * array , size_t index , json_t * value )
@@ -374,10 +376,10 @@ int json_array_set_new ( json_t * array , size_t index , json_t * value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_set_new`](../document.lm2#L59747):**
 
 ```lm2
-document\json\jansson\array_set_new(array := input_array; index := input_index; value := input_value)
+document\json\jansson\array_set_new(input_array input_index input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,9 +394,9 @@ document\json\jansson\array_set_new(array := input_array; index := input_index; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `const json_t *` | Параметр исходного C-объявления. |
+| `array` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 size_t json_array_size ( const json_t * array )
@@ -402,10 +404,10 @@ size_t json_array_size ( const json_t * array )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`json_array_size`](../document.lm2#L59066):**
 
 ```lm2
-document\json\jansson\array_size(array := input_array)
+document\json\jansson\array_size(input_array)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,9 +422,9 @@ document\json\jansson\array_size(array := input_array)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `value` | `@c.json_t` | — |
 
 ```c
 json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -434,10 +436,10 @@ json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_copy`](../document.lm2#L59952):**
 
 ```lm2
-document\json\jansson\copy(value := input_value)
+document\json\jansson\copy(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,9 +452,9 @@ document\json\jansson\copy(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `json_t *` | Параметр исходного C-объявления. |
+| `json` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE void json_decref ( json_t * json )
@@ -460,10 +462,10 @@ static JSON_INLINE void json_decref ( json_t * json )
 
 **Native result:** `JSON_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`json_decref`](../document.lm2#L59871):**
 
 ```lm2
-document\json\jansson\decref(json := input_json)
+document\json\jansson\decref(input_json)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,9 +480,9 @@ document\json\jansson\decref(json := input_json)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `json_t * *` | Параметр исходного C-объявления. |
+| `json` | `@@c.json_t` | — |
 
 ```c
 static JSON_INLINE void json_decrefp ( json_t * * json )
@@ -488,10 +490,10 @@ static JSON_INLINE void json_decrefp ( json_t * * json )
 
 **Native result:** `JSON_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`json_decrefp`](../document.lm2#L59961):**
 
 ```lm2
-document\json\jansson\decrefp(json := input_json)
+document\json\jansson\decrefp(input_json)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,9 +508,9 @@ document\json\jansson\decrefp(json := input_json)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const json_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 json_t * json_deep_copy ( const json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -516,10 +518,10 @@ json_t * json_deep_copy ( const json_t * value ) JANSSON_ATTRS ( ( warn_unused_r
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_deep_copy`](../document.lm2#L59142):**
 
 ```lm2
-document\json\jansson\deep_copy(value := input_value)
+document\json\jansson\deep_copy(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,9 +536,9 @@ document\json\jansson\deep_copy(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `json_t *` | Параметр исходного C-объявления. |
+| `json` | `@c.json_t` | — |
 
 ```c
 void json_delete ( json_t * json )
@@ -548,10 +550,10 @@ void json_delete ( json_t * json )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`json_delete`](../document.lm2#L59877):**
 
 ```lm2
-document\json\jansson\delete(json := input_json)
+document\json\jansson\delete(input_json)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,12 +566,12 @@ document\json\jansson\delete(json := input_json)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const json_t *` | Параметр исходного C-объявления. |
-| `callback` | `json_dump_callback_t` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
+| `json` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `callback` | `c.json_dump_callback_t` | — |
+| `data` | `@` | — |
+| `flags` | `size_t` | — |
 
 ```c
 int json_dump_callback ( const json_t * json , json_dump_callback_t callback , void * data , size_t flags )
@@ -577,10 +579,10 @@ int json_dump_callback ( const json_t * json , json_dump_callback_t callback , v
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_dump_callback`](../document.lm2#L59296):**
 
 ```lm2
-document\json\jansson\dump_callback(json := input_json; callback := input_callback; data := input_data; flags := input_flags)
+document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,11 +597,11 @@ document\json\jansson\dump_callback(json := input_json; callback := input_callba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const json_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
+| `json` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `path` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `flags` | `size_t` | — |
 
 ```c
 int json_dump_file ( const json_t * json , const char * path , size_t flags )
@@ -607,10 +609,10 @@ int json_dump_file ( const json_t * json , const char * path , size_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_dump_file`](../document.lm2#L59322):**
 
 ```lm2
-document\json\jansson\dump_file(json := input_json; path := input_path; flags := input_flags)
+document\json\jansson\dump_file(input_json input_path input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -625,12 +627,12 @@ document\json\jansson\dump_file(json := input_json; path := input_path; flags :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const json_t *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
+| `json` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `buffer` | `@char` | — |
+| `size` | `size_t` | — |
+| `flags` | `size_t` | — |
 
 ```c
 size_t json_dumpb ( const json_t * json , char * buffer , size_t size , size_t flags )
@@ -638,10 +640,10 @@ size_t json_dumpb ( const json_t * json , char * buffer , size_t size , size_t f
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`json_dumpb`](../document.lm2#L59379):**
 
 ```lm2
-document\json\jansson\dumpb(json := input_json; buffer := input_buffer; size := input_size; flags := input_flags)
+document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -656,11 +658,11 @@ document\json\jansson\dumpb(json := input_json; buffer := input_buffer; size := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const json_t *` | Параметр исходного C-объявления. |
-| `output` | `FILE *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
+| `json` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `output` | `@c.FILE` | — |
+| `flags` | `size_t` | — |
 
 ```c
 int json_dumpf ( const json_t * json , FILE * output , size_t flags )
@@ -668,10 +670,10 @@ int json_dumpf ( const json_t * json , FILE * output , size_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_dumpf`](../document.lm2#L59363):**
 
 ```lm2
-document\json\jansson\dumpf(json := input_json; output := input_output; flags := input_flags)
+document\json\jansson\dumpf(input_json input_output input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -686,11 +688,11 @@ document\json\jansson\dumpf(json := input_json; output := input_output; flags :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const json_t *` | Параметр исходного C-объявления. |
-| `output` | `int` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
+| `json` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `output` | `int` | — |
+| `flags` | `size_t` | — |
 
 ```c
 int json_dumpfd ( const json_t * json , int output , size_t flags )
@@ -698,10 +700,10 @@ int json_dumpfd ( const json_t * json , int output , size_t flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_dumpfd`](../document.lm2#L59349):**
 
 ```lm2
-document\json\jansson\dumpfd(json := input_json; output := input_output; flags := input_flags)
+document\json\jansson\dumpfd(input_json input_output input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -716,10 +718,10 @@ document\json\jansson\dumpfd(json := input_json; output := input_output; flags :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const json_t *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
+| `json` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `flags` | `size_t` | — |
 
 ```c
 char * json_dumps ( const json_t * json , size_t flags ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -727,10 +729,10 @@ char * json_dumps ( const json_t * json , size_t flags ) JANSSON_ATTRS ( ( warn_
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`json_dumps`](../document.lm2#L59402):**
 
 ```lm2
-document\json\jansson\dumps(json := input_json; flags := input_flags)
+document\json\jansson\dumps(input_json input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -745,10 +747,10 @@ document\json\jansson\dumps(json := input_json; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value1` | `const json_t *` | Параметр исходного C-объявления. |
-| `value2` | `const json_t *` | Параметр исходного C-объявления. |
+| `value1` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `value2` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 int json_equal ( const json_t * value1 , const json_t * value2 )
@@ -760,10 +762,10 @@ int json_equal ( const json_t * value1 , const json_t * value2 )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_equal`](../document.lm2#L59133):**
 
 ```lm2
-document\json\jansson\equal(value1 := input_value1; value2 := input_value2)
+document\json\jansson\equal(input_value1 input_value2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,9 +778,9 @@ document\json\jansson\equal(value1 := input_value1; value2 := input_value2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `const json_error_t *` | Параметр исходного C-объявления. |
+| `e` | `c.lmx_acoustic_jansson_readonly_json_error_t_feebd26d37` | — |
 
 ```c
 static JSON_INLINE enum json_error_code json_error_code ( const json_error_t * e )
@@ -786,10 +788,10 @@ static JSON_INLINE enum json_error_code json_error_code ( const json_error_t * e
 
 **Native result:** `JSON_INLINE enum json_error_code`.
 
-**Форма вызова:**
+**Форма вызова [`json_error_code`](../document.lm2#L59056):**
 
 ```lm2
-document\json\jansson\error_code(e := input_e)
+document\json\jansson\error_code(input_e)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,7 +814,7 @@ json_t * json_false ( void )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_false`](../document.lm2#L59771):**
 
 ```lm2
 document\json\jansson\false()
@@ -830,10 +832,10 @@ document\json\jansson\false()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `json_malloc_t *` | Параметр исходного C-объявления. |
-| `free_fn` | `json_free_t *` | Параметр исходного C-объявления. |
+| `malloc_fn` | `@c.json_malloc_t` | — |
+| `free_fn` | `@c.json_free_t` | — |
 
 ```c
 void json_get_alloc_funcs ( json_malloc_t * malloc_fn , json_free_t * free_fn )
@@ -841,10 +843,10 @@ void json_get_alloc_funcs ( json_malloc_t * malloc_fn , json_free_t * free_fn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`json_get_alloc_funcs`](../document.lm2#L59457):**
 
 ```lm2
-document\json\jansson\get_alloc_funcs(malloc_fn := input_malloc_fn; free_fn := input_free_fn)
+document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -859,11 +861,11 @@ document\json\jansson\get_alloc_funcs(malloc_fn := input_malloc_fn; free_fn := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `json_malloc_t *` | Параметр исходного C-объявления. |
-| `realloc_fn` | `json_realloc_t *` | Параметр исходного C-объявления. |
-| `free_fn` | `json_free_t *` | Параметр исходного C-объявления. |
+| `malloc_fn` | `@c.json_malloc_t` | — |
+| `realloc_fn` | `@c.json_realloc_t` | — |
+| `free_fn` | `@c.json_free_t` | — |
 
 ```c
 void json_get_alloc_funcs2 ( json_malloc_t * malloc_fn , json_realloc_t * realloc_fn , json_free_t * free_fn )
@@ -871,10 +873,10 @@ void json_get_alloc_funcs2 ( json_malloc_t * malloc_fn , json_realloc_t * reallo
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`json_get_alloc_funcs2`](../document.lm2#L59470):**
 
 ```lm2
-document\json\jansson\get_alloc_funcs2(malloc_fn := input_malloc_fn; realloc_fn := input_realloc_fn; free_fn := input_free_fn)
+document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -889,9 +891,9 @@ document\json\jansson\get_alloc_funcs2(malloc_fn := input_malloc_fn; realloc_fn 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `json_t *` | Параметр исходного C-объявления. |
+| `json` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE json_t * json_incref ( json_t * json )
@@ -899,10 +901,10 @@ static JSON_INLINE json_t * json_incref ( json_t * json )
 
 **Native result:** `JSON_INLINE json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_incref`](../document.lm2#L59863):**
 
 ```lm2
-document\json\jansson\incref(json := input_json)
+document\json\jansson\incref(input_json)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,9 +919,9 @@ document\json\jansson\incref(json := input_json)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `json_int_t` | Параметр исходного C-объявления. |
+| `value` | `c.json_int_t` | — |
 
 ```c
 json_t * json_integer ( json_int_t value )
@@ -929,10 +931,10 @@ integer **
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_integer`](../document.lm2#L59022):**
 
 ```lm2
-document\json\jansson\integer(value := input_value)
+document\json\jansson\integer(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,10 +947,10 @@ document\json\jansson\integer(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `integer` | `json_t *` | Параметр исходного C-объявления. |
-| `value` | `json_int_t` | Параметр исходного C-объявления. |
+| `integer` | `@c.json_t` | — |
+| `value` | `c.json_int_t` | — |
 
 ```c
 int json_integer_set ( json_t * integer , json_int_t value )
@@ -956,10 +958,10 @@ int json_integer_set ( json_t * integer , json_int_t value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_integer_set`](../document.lm2#L59482):**
 
 ```lm2
-document\json\jansson\integer_set(integer := input_integer; value := input_value)
+document\json\jansson\integer_set(input_integer input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,9 +976,9 @@ document\json\jansson\integer_set(integer := input_integer; value := input_value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `integer` | `const json_t *` | Параметр исходного C-объявления. |
+| `integer` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 json_int_t json_integer_value ( const json_t * integer )
@@ -984,10 +986,10 @@ json_int_t json_integer_value ( const json_t * integer )
 
 **Native result:** `json_int_t`.
 
-**Форма вызова:**
+**Форма вызова [`json_integer_value`](../document.lm2#L59075):**
 
 ```lm2
-document\json\jansson\integer_value(integer := input_integer)
+document\json\jansson\integer_value(input_integer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,12 +1004,12 @@ document\json\jansson\integer_value(integer := input_integer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `json_load_callback_t` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
+| `callback` | `c.json_load_callback_t` | — |
+| `data` | `@` | — |
+| `flags` | `size_t` | — |
+| `error` | `@c.json_error_t` | — |
 
 ```c
 json_t * json_load_callback ( json_load_callback_t callback , void * data , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -1015,10 +1017,10 @@ json_t * json_load_callback ( json_load_callback_t callback , void * data , size
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_load_callback`](../document.lm2#L59183):**
 
 ```lm2
-document\json\jansson\load_callback(callback := input_callback; data := input_data; flags := input_flags; error := input_error)
+document\json\jansson\load_callback(input_callback input_data input_flags input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,11 +1035,11 @@ document\json\jansson\load_callback(callback := input_callback; data := input_da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `flags` | `size_t` | — |
+| `error` | `@c.json_error_t` | — |
 
 ```c
 json_t * json_load_file ( const char * path , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -1045,10 +1047,10 @@ json_t * json_load_file ( const char * path , size_t flags , json_error_t * erro
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_load_file`](../document.lm2#L59264):**
 
 ```lm2
-document\json\jansson\load_file(path := input_path; flags := input_flags; error := input_error)
+document\json\jansson\load_file(input_path input_flags input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,12 +1065,12 @@ document\json\jansson\load_file(path := input_path; flags := input_flags; error 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `buflen` | `size_t` | — |
+| `flags` | `size_t` | — |
+| `error` | `@c.json_error_t` | — |
 
 ```c
 json_t * json_loadb ( const char * buffer , size_t buflen , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -1076,10 +1078,10 @@ json_t * json_loadb ( const char * buffer , size_t buflen , size_t flags , json_
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_loadb`](../document.lm2#L59280):**
 
 ```lm2
-document\json\jansson\loadb(buffer := input_buffer; buflen := input_buflen; flags := input_flags; error := input_error)
+document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1094,11 +1096,11 @@ document\json\jansson\loadb(buffer := input_buffer; buflen := input_buflen; flag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `FILE *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
+| `input` | `@c.FILE` | — |
+| `flags` | `size_t` | — |
+| `error` | `@c.json_error_t` | — |
 
 ```c
 json_t * json_loadf ( FILE * input , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -1106,10 +1108,10 @@ json_t * json_loadf ( FILE * input , size_t flags , json_error_t * error ) JANSS
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_loadf`](../document.lm2#L59430):**
 
 ```lm2
-document\json\jansson\loadf(input := input_input; flags := input_flags; error := input_error)
+document\json\jansson\loadf(input_input input_flags input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1124,11 +1126,11 @@ document\json\jansson\loadf(input := input_input; flags := input_flags; error :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `int` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
+| `input` | `int` | — |
+| `flags` | `size_t` | — |
+| `error` | `@c.json_error_t` | — |
 
 ```c
 json_t * json_loadfd ( int input , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -1136,10 +1138,10 @@ json_t * json_loadfd ( int input , size_t flags , json_error_t * error ) JANSSON
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_loadfd`](../document.lm2#L59416):**
 
 ```lm2
-document\json\jansson\loadfd(input := input_input; flags := input_flags; error := input_error)
+document\json\jansson\loadfd(input_input input_flags input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1154,11 +1156,11 @@ document\json\jansson\loadfd(input := input_input; flags := input_flags; error :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `flags` | `size_t` | — |
+| `error` | `@c.json_error_t` | — |
 
 ```c
 json_t * json_loads ( const char * input , size_t flags , json_error_t * error ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -1166,10 +1168,10 @@ json_t * json_loads ( const char * input , size_t flags , json_error_t * error )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_loads`](../document.lm2#L59251):**
 
 ```lm2
-document\json\jansson\loads(input := input_input; flags := input_flags; error := input_error)
+document\json\jansson\loads(input_input input_flags input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1192,7 +1194,7 @@ json_t * json_null ( void )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_null`](../document.lm2#L59776):**
 
 ```lm2
 document\json\jansson\null()
@@ -1210,9 +1212,9 @@ document\json\jansson\null()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const json_t *` | Параметр исходного C-объявления. |
+| `json` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 double json_number_value ( const json_t * json )
@@ -1222,10 +1224,10 @@ double json_number_value ( const json_t * json )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`json_number_value`](../document.lm2#L59085):**
 
 ```lm2
-document\json\jansson\number_value(json := input_json)
+document\json\jansson\number_value(input_json)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1248,7 +1250,7 @@ json_t * json_object ( void )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object`](../document.lm2#L59782):**
 
 ```lm2
 document\json\jansson\object()
@@ -1264,9 +1266,9 @@ document\json\jansson\object()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
 
 ```c
 int json_object_clear ( json_t * object )
@@ -1274,10 +1276,10 @@ int json_object_clear ( json_t * object )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_clear`](../document.lm2#L59933):**
 
 ```lm2
-document\json\jansson\object_clear(object := input_object)
+document\json\jansson\object_clear(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1292,10 +1294,10 @@ document\json\jansson\object_clear(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
 
 ```c
 int json_object_del ( json_t * object , const char * key )
@@ -1303,10 +1305,10 @@ int json_object_del ( json_t * object , const char * key )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_del`](../document.lm2#L59494):**
 
 ```lm2
-document\json\jansson\object_del(object := input_object; key := input_key)
+document\json\jansson\object_del(input_object input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1321,11 +1323,11 @@ document\json\jansson\object_del(object := input_object; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `key_len` | `size_t` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `key_len` | `size_t` | — |
 
 ```c
 int json_object_deln ( json_t * object , const char * key , size_t key_len )
@@ -1333,10 +1335,10 @@ int json_object_deln ( json_t * object , const char * key , size_t key_len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_deln`](../document.lm2#L59571):**
 
 ```lm2
-document\json\jansson\object_deln(object := input_object; key := input_key; key_len := input_key_len)
+document\json\jansson\object_deln(input_object input_key input_key_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1351,10 +1353,10 @@ document\json\jansson\object_deln(object := input_object; key := input_key; key_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
 
 ```c
 json_t * json_object_get ( const json_t * object , const char * key ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -1362,10 +1364,10 @@ json_t * json_object_get ( const json_t * object , const char * key ) JANSSON_AT
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_get`](../document.lm2#L59308):**
 
 ```lm2
-document\json\jansson\object_get(object := input_object; key := input_key)
+document\json\jansson\object_get(input_object input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1380,11 +1382,11 @@ document\json\jansson\object_get(object := input_object; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `key_len` | `size_t` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `key_len` | `size_t` | — |
 
 ```c
 json_t * json_object_getn ( const json_t * object , const char * key , size_t key_len ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -1392,10 +1394,10 @@ json_t * json_object_getn ( const json_t * object , const char * key , size_t ke
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_getn`](../document.lm2#L59335):**
 
 ```lm2
-document\json\jansson\object_getn(object := input_object; key := input_key; key_len := input_key_len)
+document\json\jansson\object_getn(input_object input_key input_key_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1410,9 +1412,9 @@ document\json\jansson\object_getn(object := input_object; key := input_key; key_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
 
 ```c
 void * json_object_iter ( json_t * object )
@@ -1420,10 +1422,10 @@ void * json_object_iter ( json_t * object )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_iter`](../document.lm2#L59942):**
 
 ```lm2
-document\json\jansson\object_iter(object := input_object)
+document\json\jansson\object_iter(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1438,10 +1440,10 @@ document\json\jansson\object_iter(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
 
 ```c
 void * json_object_iter_at ( json_t * object , const char * key )
@@ -1449,10 +1451,10 @@ void * json_object_iter_at ( json_t * object , const char * key )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_iter_at`](../document.lm2#L59505):**
 
 ```lm2
-document\json\jansson\object_iter_at(object := input_object; key := input_key)
+document\json\jansson\object_iter_at(input_object input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1467,9 +1469,9 @@ document\json\jansson\object_iter_at(object := input_object; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `void *` | Параметр исходного C-объявления. |
+| `iter` | `@` | — |
 
 ```c
 const char * json_object_iter_key ( void * iter )
@@ -1477,10 +1479,10 @@ const char * json_object_iter_key ( void * iter )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_iter_key`](../document.lm2#L59798):**
 
 ```lm2
-document\json\jansson\object_iter_key(iter := input_iter)
+document\json\jansson\object_iter_key(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1495,9 +1497,9 @@ document\json\jansson\object_iter_key(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `void *` | Параметр исходного C-объявления. |
+| `iter` | `@` | — |
 
 ```c
 size_t json_object_iter_key_len ( void * iter )
@@ -1505,10 +1507,10 @@ size_t json_object_iter_key_len ( void * iter )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_iter_key_len`](../document.lm2#L59816):**
 
 ```lm2
-document\json\jansson\object_iter_key_len(iter := input_iter)
+document\json\jansson\object_iter_key_len(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1525,10 @@ document\json\jansson\object_iter_key_len(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `iter` | `void *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `iter` | `@` | — |
 
 ```c
 void * json_object_iter_next ( json_t * object , void * iter )
@@ -1534,10 +1536,10 @@ void * json_object_iter_next ( json_t * object , void * iter )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_iter_next`](../document.lm2#L59655):**
 
 ```lm2
-document\json\jansson\object_iter_next(object := input_object; iter := input_iter)
+document\json\jansson\object_iter_next(input_object input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1552,11 +1554,11 @@ document\json\jansson\object_iter_next(object := input_object; iter := input_ite
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `iter` | `void *` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `iter` | `@` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_object_iter_set ( json_t * object , void * iter , json_t * value )
@@ -1564,10 +1566,10 @@ static JSON_INLINE int json_object_iter_set ( json_t * object , void * iter , js
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_iter_set`](../document.lm2#L59669):**
 
 ```lm2
-document\json\jansson\object_iter_set(object := input_object; iter := input_iter; value := input_value)
+document\json\jansson\object_iter_set(input_object input_iter input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1582,11 +1584,11 @@ document\json\jansson\object_iter_set(object := input_object; iter := input_iter
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `iter` | `void *` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `iter` | `@` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 int json_object_iter_set_new ( json_t * object , void * iter , json_t * value )
@@ -1594,10 +1596,10 @@ int json_object_iter_set_new ( json_t * object , void * iter , json_t * value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_iter_set_new`](../document.lm2#L59676):**
 
 ```lm2
-document\json\jansson\object_iter_set_new(object := input_object; iter := input_iter; value := input_value)
+document\json\jansson\object_iter_set_new(input_object input_iter input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1612,9 +1614,9 @@ document\json\jansson\object_iter_set_new(object := input_object; iter := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `void *` | Параметр исходного C-объявления. |
+| `iter` | `@` | — |
 
 ```c
 json_t * json_object_iter_value ( void * iter )
@@ -1622,10 +1624,10 @@ json_t * json_object_iter_value ( void * iter )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_iter_value`](../document.lm2#L59807):**
 
 ```lm2
-document\json\jansson\object_iter_value(iter := input_iter)
+document\json\jansson\object_iter_value(input_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1640,9 +1642,9 @@ document\json\jansson\object_iter_value(iter := input_iter)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
 
 ```c
 void * json_object_key_to_iter ( const char * key )
@@ -1650,10 +1652,10 @@ void * json_object_key_to_iter ( const char * key )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_key_to_iter`](../document.lm2#L59032):**
 
 ```lm2
-document\json\jansson\object_key_to_iter(key := input_key)
+document\json\jansson\object_key_to_iter(input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1668,9 +1670,9 @@ document\json\jansson\object_key_to_iter(key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `size_t` | Параметр исходного C-объявления. |
+| `seed` | `size_t` | — |
 
 ```c
 void json_object_seed ( size_t seed )
@@ -1682,10 +1684,10 @@ void json_object_seed ( size_t seed )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_seed`](../document.lm2#L59971):**
 
 ```lm2
-document\json\jansson\object_seed(seed := input_seed)
+document\json\jansson\object_seed(input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1698,11 +1700,11 @@ document\json\jansson\object_seed(seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_object_set ( json_t * object , const char * key , json_t * value )
@@ -1710,10 +1712,10 @@ static JSON_INLINE int json_object_set ( json_t * object , const char * key , js
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_set`](../document.lm2#L59536):**
 
 ```lm2
-document\json\jansson\object_set(object := input_object; key := input_key; value := input_value)
+document\json\jansson\object_set(input_object input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1728,11 +1730,11 @@ document\json\jansson\object_set(object := input_object; key := input_key; value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 int json_object_set_new ( json_t * object , const char * key , json_t * value )
@@ -1740,10 +1742,10 @@ int json_object_set_new ( json_t * object , const char * key , json_t * value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_set_new`](../document.lm2#L59543):**
 
 ```lm2
-document\json\jansson\object_set_new(object := input_object; key := input_key; value := input_value)
+document\json\jansson\object_set_new(input_object input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1758,11 +1760,11 @@ document\json\jansson\object_set_new(object := input_object; key := input_key; v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 int json_object_set_new_nocheck ( json_t * object , const char * key , json_t * value )
@@ -1770,10 +1772,10 @@ int json_object_set_new_nocheck ( json_t * object , const char * key , json_t * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_set_new_nocheck`](../document.lm2#L59550):**
 
 ```lm2
-document\json\jansson\object_set_new_nocheck(object := input_object; key := input_key; value := input_value)
+document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1788,11 +1790,11 @@ document\json\jansson\object_set_new_nocheck(object := input_object; key := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_object_set_nocheck ( json_t * object , const char * key , json_t * value )
@@ -1800,10 +1802,10 @@ static JSON_INLINE int json_object_set_nocheck ( json_t * object , const char * 
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_set_nocheck`](../document.lm2#L59557):**
 
 ```lm2
-document\json\jansson\object_set_nocheck(object := input_object; key := input_key; value := input_value)
+document\json\jansson\object_set_nocheck(input_object input_key input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1818,12 +1820,12 @@ document\json\jansson\object_set_nocheck(object := input_object; key := input_ke
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `key_len` | `size_t` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `key_len` | `size_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_object_setn ( json_t * object , const char * key , size_t key_len , json_t * value )
@@ -1831,10 +1833,10 @@ static JSON_INLINE int json_object_setn ( json_t * object , const char * key , s
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_setn`](../document.lm2#L59607):**
 
 ```lm2
-document\json\jansson\object_setn(object := input_object; key := input_key; key_len := input_key_len; value := input_value)
+document\json\jansson\object_setn(input_object input_key input_key_len input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1849,12 +1851,12 @@ document\json\jansson\object_setn(object := input_object; key := input_key; key_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `key_len` | `size_t` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `key_len` | `size_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 int json_object_setn_new ( json_t * object , const char * key , size_t key_len , json_t * value )
@@ -1862,10 +1864,10 @@ int json_object_setn_new ( json_t * object , const char * key , size_t key_len ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_setn_new`](../document.lm2#L59615):**
 
 ```lm2
-document\json\jansson\object_setn_new(object := input_object; key := input_key; key_len := input_key_len; value := input_value)
+document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1880,12 +1882,12 @@ document\json\jansson\object_setn_new(object := input_object; key := input_key; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `key_len` | `size_t` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `key_len` | `size_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 int json_object_setn_new_nocheck ( json_t * object , const char * key , size_t key_len , json_t * value )
@@ -1893,10 +1895,10 @@ int json_object_setn_new_nocheck ( json_t * object , const char * key , size_t k
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_setn_new_nocheck`](../document.lm2#L59623):**
 
 ```lm2
-document\json\jansson\object_setn_new_nocheck(object := input_object; key := input_key; key_len := input_key_len; value := input_value)
+document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1911,12 +1913,12 @@ document\json\jansson\object_setn_new_nocheck(object := input_object; key := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `key_len` | `size_t` | Параметр исходного C-объявления. |
-| `value` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `key` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `key_len` | `size_t` | — |
+| `value` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_object_setn_nocheck ( json_t * object , const char * key , size_t key_len , json_t * value )
@@ -1924,10 +1926,10 @@ static JSON_INLINE int json_object_setn_nocheck ( json_t * object , const char *
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_setn_nocheck`](../document.lm2#L59631):**
 
 ```lm2
-document\json\jansson\object_setn_nocheck(object := input_object; key := input_key; key_len := input_key_len; value := input_value)
+document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1942,9 +1944,9 @@ document\json\jansson\object_setn_nocheck(object := input_object; key := input_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const json_t *` | Параметр исходного C-объявления. |
+| `object` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 size_t json_object_size ( const json_t * object )
@@ -1952,10 +1954,10 @@ size_t json_object_size ( const json_t * object )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_size`](../document.lm2#L59094):**
 
 ```lm2
-document\json\jansson\object_size(object := input_object)
+document\json\jansson\object_size(input_object)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1970,10 +1972,10 @@ document\json\jansson\object_size(object := input_object)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `other` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `other` | `@c.json_t` | — |
 
 ```c
 int json_object_update ( json_t * object , json_t * other )
@@ -1981,10 +1983,10 @@ int json_object_update ( json_t * object , json_t * other )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_update`](../document.lm2#L59888):**
 
 ```lm2
-document\json\jansson\object_update(object := input_object; other := input_other)
+document\json\jansson\object_update(input_object input_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1999,10 +2001,10 @@ document\json\jansson\object_update(object := input_object; other := input_other
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `other` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `other` | `@c.json_t` | — |
 
 ```c
 int json_object_update_existing ( json_t * object , json_t * other )
@@ -2010,10 +2012,10 @@ int json_object_update_existing ( json_t * object , json_t * other )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_update_existing`](../document.lm2#L59894):**
 
 ```lm2
-document\json\jansson\object_update_existing(object := input_object; other := input_other)
+document\json\jansson\object_update_existing(input_object input_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2028,10 +2030,10 @@ document\json\jansson\object_update_existing(object := input_object; other := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `other` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `other` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_object_update_existing_new ( json_t * object , json_t * other )
@@ -2039,10 +2041,10 @@ static JSON_INLINE int json_object_update_existing_new ( json_t * object , json_
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_update_existing_new`](../document.lm2#L59900):**
 
 ```lm2
-document\json\jansson\object_update_existing_new(object := input_object; other := input_other)
+document\json\jansson\object_update_existing_new(input_object input_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2057,10 +2059,10 @@ document\json\jansson\object_update_existing_new(object := input_object; other :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `other` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `other` | `@c.json_t` | — |
 
 ```c
 int json_object_update_missing ( json_t * object , json_t * other )
@@ -2068,10 +2070,10 @@ int json_object_update_missing ( json_t * object , json_t * other )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_update_missing`](../document.lm2#L59906):**
 
 ```lm2
-document\json\jansson\object_update_missing(object := input_object; other := input_other)
+document\json\jansson\object_update_missing(input_object input_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2086,10 +2088,10 @@ document\json\jansson\object_update_missing(object := input_object; other := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `other` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `other` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_object_update_missing_new ( json_t * object , json_t * other )
@@ -2097,10 +2099,10 @@ static JSON_INLINE int json_object_update_missing_new ( json_t * object , json_t
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_update_missing_new`](../document.lm2#L59912):**
 
 ```lm2
-document\json\jansson\object_update_missing_new(object := input_object; other := input_other)
+document\json\jansson\object_update_missing_new(input_object input_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2115,10 +2117,10 @@ document\json\jansson\object_update_missing_new(object := input_object; other :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `other` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `other` | `@c.json_t` | — |
 
 ```c
 static JSON_INLINE int json_object_update_new ( json_t * object , json_t * other )
@@ -2126,10 +2128,10 @@ static JSON_INLINE int json_object_update_new ( json_t * object , json_t * other
 
 **Native result:** `JSON_INLINE int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_update_new`](../document.lm2#L59918):**
 
 ```lm2
-document\json\jansson\object_update_new(object := input_object; other := input_other)
+document\json\jansson\object_update_new(input_object input_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2144,10 +2146,10 @@ document\json\jansson\object_update_new(object := input_object; other := input_o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `json_t *` | Параметр исходного C-объявления. |
-| `other` | `json_t *` | Параметр исходного C-объявления. |
+| `object` | `@c.json_t` | — |
+| `other` | `@c.json_t` | — |
 
 ```c
 int json_object_update_recursive ( json_t * object , json_t * other )
@@ -2155,10 +2157,10 @@ int json_object_update_recursive ( json_t * object , json_t * other )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_object_update_recursive`](../document.lm2#L59924):**
 
 ```lm2
-document\json\jansson\object_update_recursive(object := input_object; other := input_other)
+document\json\jansson\object_update_recursive(input_object input_other)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2173,12 +2175,12 @@ document\json\jansson\object_update_recursive(object := input_object; other := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `fmt` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -2188,7 +2190,7 @@ json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_resu
 
 **Native result:** `json_t *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `json_pack`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [jansson.h:324](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L324) · [jansson.h:326](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L326)
 
@@ -2198,14 +2200,14 @@ json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_resu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `error` | `@c.json_error_t` | — |
+| `flags` | `size_t` | — |
+| `fmt` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -2213,7 +2215,7 @@ json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt ,
 
 **Native result:** `json_t *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `json_pack_ex`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [jansson.h:327](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L327)
 
@@ -2225,9 +2227,9 @@ json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt ,
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `double` | Параметр исходного C-объявления. |
+| `value` | `double` | — |
 
 ```c
 json_t * json_real ( double value )
@@ -2237,10 +2239,10 @@ json_t * json_real ( double value )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_real`](../document.lm2#L59153):**
 
 ```lm2
-document\json\jansson\real(value := input_value)
+document\json\jansson\real(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2253,10 +2255,10 @@ document\json\jansson\real(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `real` | `json_t *` | Параметр исходного C-объявления. |
-| `value` | `double` | Параметр исходного C-объявления. |
+| `real` | `@c.json_t` | — |
+| `value` | `double` | — |
 
 ```c
 int json_real_set ( json_t * real , double value )
@@ -2264,10 +2266,10 @@ int json_real_set ( json_t * real , double value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_real_set`](../document.lm2#L59643):**
 
 ```lm2
-document\json\jansson\real_set(real := input_real; value := input_value)
+document\json\jansson\real_set(input_real input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2282,9 +2284,9 @@ document\json\jansson\real_set(real := input_real; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `real` | `const json_t *` | Параметр исходного C-объявления. |
+| `real` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 double json_real_value ( const json_t * real )
@@ -2292,10 +2294,10 @@ double json_real_value ( const json_t * real )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`json_real_value`](../document.lm2#L59103):**
 
 ```lm2
-document\json\jansson\real_value(real := input_real)
+document\json\jansson\real_value(input_real)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2310,10 +2312,10 @@ document\json\jansson\real_value(real := input_real)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `json_malloc_t` | Параметр исходного C-объявления. |
-| `free_fn` | `json_free_t` | Параметр исходного C-объявления. |
+| `malloc_fn` | `c.json_malloc_t` | — |
+| `free_fn` | `c.json_free_t` | — |
 
 ```c
 void json_set_alloc_funcs ( json_malloc_t malloc_fn , json_free_t free_fn )
@@ -2321,10 +2323,10 @@ void json_set_alloc_funcs ( json_malloc_t malloc_fn , json_free_t free_fn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`json_set_alloc_funcs`](../document.lm2#L59194):**
 
 ```lm2
-document\json\jansson\set_alloc_funcs(malloc_fn := input_malloc_fn; free_fn := input_free_fn)
+document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2339,11 +2341,11 @@ document\json\jansson\set_alloc_funcs(malloc_fn := input_malloc_fn; free_fn := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc_fn` | `json_malloc_t` | Параметр исходного C-объявления. |
-| `realloc_fn` | `json_realloc_t` | Параметр исходного C-объявления. |
-| `free_fn` | `json_free_t` | Параметр исходного C-объявления. |
+| `malloc_fn` | `c.json_malloc_t` | — |
+| `realloc_fn` | `c.json_realloc_t` | — |
+| `free_fn` | `c.json_free_t` | — |
 
 ```c
 void json_set_alloc_funcs2 ( json_malloc_t malloc_fn , json_realloc_t realloc_fn , json_free_t free_fn )
@@ -2351,10 +2353,10 @@ void json_set_alloc_funcs2 ( json_malloc_t malloc_fn , json_realloc_t realloc_fn
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`json_set_alloc_funcs2`](../document.lm2#L59207):**
 
 ```lm2
-document\json\jansson\set_alloc_funcs2(malloc_fn := input_malloc_fn; realloc_fn := input_realloc_fn; free_fn := input_free_fn)
+document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2369,12 +2371,12 @@ document\json\jansson\set_alloc_funcs2(malloc_fn := input_malloc_fn; realloc_fn 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `fmt` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 json_t * json_sprintf ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result , format ( printf , 1 , 2 ) ) )
@@ -2384,7 +2386,7 @@ json_t * json_sprintf ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_r
 
 **Native result:** `json_t *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `json_sprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [jansson.h:340](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L340) · [jansson.h:342](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L342)
 
@@ -2394,9 +2396,9 @@ json_t * json_sprintf ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
 
 ```c
 json_t * json_string ( const char * value )
@@ -2404,10 +2406,10 @@ json_t * json_string ( const char * value )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_string`](../document.lm2#L59041):**
 
 ```lm2
-document\json\jansson\string(value := input_value)
+document\json\jansson\string(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2422,9 +2424,9 @@ document\json\jansson\string(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const json_t *` | Параметр исходного C-объявления. |
+| `string` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 size_t json_string_length ( const json_t * string )
@@ -2432,10 +2434,10 @@ size_t json_string_length ( const json_t * string )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`json_string_length`](../document.lm2#L59121):**
 
 ```lm2
-document\json\jansson\string_length(string := input_string)
+document\json\jansson\string_length(input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2450,9 +2452,9 @@ document\json\jansson\string_length(string := input_string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
 
 ```c
 json_t * json_string_nocheck ( const char * value )
@@ -2460,10 +2462,10 @@ json_t * json_string_nocheck ( const char * value )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_string_nocheck`](../document.lm2#L59046):**
 
 ```lm2
-document\json\jansson\string_nocheck(value := input_value)
+document\json\jansson\string_nocheck(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2478,10 +2480,10 @@ document\json\jansson\string_nocheck(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `json_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `string` | `@c.json_t` | — |
+| `value` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
 
 ```c
 int json_string_set ( json_t * string , const char * value )
@@ -2489,10 +2491,10 @@ int json_string_set ( json_t * string , const char * value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_string_set`](../document.lm2#L59516):**
 
 ```lm2
-document\json\jansson\string_set(string := input_string; value := input_value)
+document\json\jansson\string_set(input_string input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2507,10 +2509,10 @@ document\json\jansson\string_set(string := input_string; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `json_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `string` | `@c.json_t` | — |
+| `value` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
 
 ```c
 int json_string_set_nocheck ( json_t * string , const char * value )
@@ -2518,10 +2520,10 @@ int json_string_set_nocheck ( json_t * string , const char * value )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_string_set_nocheck`](../document.lm2#L59522):**
 
 ```lm2
-document\json\jansson\string_set_nocheck(string := input_string; value := input_value)
+document\json\jansson\string_set_nocheck(input_string input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2536,11 +2538,11 @@ document\json\jansson\string_set_nocheck(string := input_string; value := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `json_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `string` | `@c.json_t` | — |
+| `value` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `len` | `size_t` | — |
 
 ```c
 int json_string_setn ( json_t * string , const char * value , size_t len )
@@ -2548,10 +2550,10 @@ int json_string_setn ( json_t * string , const char * value , size_t len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_string_setn`](../document.lm2#L59584):**
 
 ```lm2
-document\json\jansson\string_setn(string := input_string; value := input_value; len := input_len)
+document\json\jansson\string_setn(input_string input_value input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2566,11 +2568,11 @@ document\json\jansson\string_setn(string := input_string; value := input_value; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `json_t *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `string` | `@c.json_t` | — |
+| `value` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `len` | `size_t` | — |
 
 ```c
 int json_string_setn_nocheck ( json_t * string , const char * value , size_t len )
@@ -2578,10 +2580,10 @@ int json_string_setn_nocheck ( json_t * string , const char * value , size_t len
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_string_setn_nocheck`](../document.lm2#L59591):**
 
 ```lm2
-document\json\jansson\string_setn_nocheck(string := input_string; value := input_value; len := input_len)
+document\json\jansson\string_setn_nocheck(input_string input_value input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2596,9 +2598,9 @@ document\json\jansson\string_setn_nocheck(string := input_string; value := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const json_t *` | Параметр исходного C-объявления. |
+| `string` | `c.lmx_acoustic_jansson_readonly_json_t_976ba4370d` | — |
 
 ```c
 const char * json_string_value ( const json_t * string )
@@ -2606,10 +2608,10 @@ const char * json_string_value ( const json_t * string )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`json_string_value`](../document.lm2#L59112):**
 
 ```lm2
-document\json\jansson\string_value(string := input_string)
+document\json\jansson\string_value(input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2624,10 +2626,10 @@ document\json\jansson\string_value(string := input_string)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `len` | `size_t` | — |
 
 ```c
 json_t * json_stringn ( const char * value , size_t len )
@@ -2635,10 +2637,10 @@ json_t * json_stringn ( const char * value , size_t len )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_stringn`](../document.lm2#L59231):**
 
 ```lm2
-document\json\jansson\stringn(value := input_value; len := input_len)
+document\json\jansson\stringn(input_value input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2653,10 +2655,10 @@ document\json\jansson\stringn(value := input_value; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `len` | `size_t` | — |
 
 ```c
 json_t * json_stringn_nocheck ( const char * value , size_t len )
@@ -2664,10 +2666,10 @@ json_t * json_stringn_nocheck ( const char * value , size_t len )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_stringn_nocheck`](../document.lm2#L59237):**
 
 ```lm2
-document\json\jansson\stringn_nocheck(value := input_value; len := input_len)
+document\json\jansson\stringn_nocheck(input_value input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2692,7 +2694,7 @@ json_t * json_true ( void )
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_true`](../document.lm2#L59788):**
 
 ```lm2
 document\json\jansson\true()
@@ -2708,13 +2710,13 @@ document\json\jansson\true()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `json_t *` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `root` | `@c.json_t` | — |
+| `fmt` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 int json_unpack ( json_t * root , const char * fmt , ... )
@@ -2722,7 +2724,7 @@ int json_unpack ( json_t * root , const char * fmt , ... )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `json_unpack`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [jansson.h:335](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L335)
 
@@ -2734,15 +2736,15 @@ int json_unpack ( json_t * root , const char * fmt , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `json_t *` | Параметр исходного C-объявления. |
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `root` | `@c.json_t` | — |
+| `error` | `@c.json_error_t` | — |
+| `flags` | `size_t` | — |
+| `fmt` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 int json_unpack_ex ( json_t * root , json_error_t * error , size_t flags , const char * fmt , ... )
@@ -2750,7 +2752,7 @@ int json_unpack_ex ( json_t * root , json_error_t * error , size_t flags , const
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `json_unpack_ex`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [jansson.h:336](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L336)
 
@@ -2762,12 +2764,12 @@ int json_unpack_ex ( json_t * root , json_error_t * error , size_t flags , const
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `error` | `@c.json_error_t` | — |
+| `flags` | `size_t` | — |
+| `fmt` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 json_t * json_vpack_ex ( json_error_t * error , size_t flags , const char * fmt , va_list ap ) JANSSON_ATTRS ( ( warn_unused_result ) )
@@ -2775,10 +2777,10 @@ json_t * json_vpack_ex ( json_error_t * error , size_t flags , const char * fmt 
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_vpack_ex`](../document.lm2#L59446):**
 
 ```lm2
-document\json\jansson\vpack_ex(error := input_error; flags := input_flags; fmt := input_fmt; ap := input_ap)
+document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2793,10 +2795,10 @@ document\json\jansson\vpack_ex(error := input_error; flags := input_flags; fmt :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `fmt` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 json_t * json_vsprintf ( const char * fmt , va_list ap ) JANSSON_ATTRS ( ( warn_unused_result , format ( printf , 1 , 0 ) ) )
@@ -2804,10 +2806,10 @@ json_t * json_vsprintf ( const char * fmt , va_list ap ) JANSSON_ATTRS ( ( warn_
 
 **Native result:** `json_t *`.
 
-**Форма вызова:**
+**Форма вызова [`json_vsprintf`](../document.lm2#L59219):**
 
 ```lm2
-document\json\jansson\vsprintf(fmt := input_fmt; ap := input_ap)
+document\json\jansson\vsprintf(input_fmt input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2822,13 +2824,13 @@ document\json\jansson\vsprintf(fmt := input_fmt; ap := input_ap)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `json_t *` | Параметр исходного C-объявления. |
-| `error` | `json_error_t *` | Параметр исходного C-объявления. |
-| `flags` | `size_t` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `root` | `@c.json_t` | — |
+| `error` | `@c.json_error_t` | — |
+| `flags` | `size_t` | — |
+| `fmt` | `c.lmx_acoustic_jansson_readonly_char_93db111fef` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int json_vunpack_ex ( json_t * root , json_error_t * error , size_t flags , const char * fmt , va_list ap )
@@ -2836,10 +2838,10 @@ int json_vunpack_ex ( json_t * root , json_error_t * error , size_t flags , cons
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`json_vunpack_ex`](../document.lm2#L59694):**
 
 ```lm2
-document\json\jansson\vunpack_ex(root := input_root; error := input_error; flags := input_flags; fmt := input_fmt; ap := input_ap)
+document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

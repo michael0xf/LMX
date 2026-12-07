@@ -4,18 +4,20 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_e62ed04d199d72a8"></a>
 ## `DBFAddField`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `pszFieldName` | `const char *` | Параметр исходного C-объявления. |
-| `eType` | `DBFFieldType` | Параметр исходного C-объявления. |
-| `nWidth` | `int` | Параметр исходного C-объявления. |
-| `nDecimals` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `eType` | `c.DBFFieldType` | — |
+| `nWidth` | `int` | — |
+| `nDecimals` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFAddField ( DBFHandle hDBF , const char * pszFieldName , DBFFieldType eType , int nWidth , int nDecimals )
@@ -43,10 +45,10 @@ if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFAddField`](../geo.lm2#L3911):**
 
 ```lm2
-geo\shapelib\DBFAddField(hDBF := input_hDBF; pszFieldName := input_pszFieldName; eType := input_eType; nWidth := input_nWidth; nDecimals := input_nDecimals)
+geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -61,13 +63,13 @@ geo\shapelib\DBFAddField(hDBF := input_hDBF; pszFieldName := input_pszFieldName;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `pszFieldName` | `const char *` | Параметр исходного C-объявления. |
-| `chType` | `char` | Параметр исходного C-объявления. |
-| `nWidth` | `int` | Параметр исходного C-объявления. |
-| `nDecimals` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `chType` | `char` | — |
+| `nWidth` | `int` | — |
+| `nDecimals` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldName , char chType , int nWidth , int nDecimals )
@@ -75,10 +77,10 @@ int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldNa
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFAddNativeFieldType`](../geo.lm2#L3929):**
 
 ```lm2
-geo\shapelib\DBFAddNativeFieldType(hDBF := input_hDBF; pszFieldName := input_pszFieldName; chType := input_chType; nWidth := input_nWidth; nDecimals := input_nDecimals)
+geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -93,14 +95,14 @@ geo\shapelib\DBFAddNativeFieldType(hDBF := input_hDBF; pszFieldName := input_psz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
-| `pszFieldName` | `const char *` | Параметр исходного C-объявления. |
-| `chType` | `char` | Параметр исходного C-объявления. |
-| `nWidth` | `int` | Параметр исходного C-объявления. |
-| `nDecimals` | `int` | Параметр исходного C-объявления. |
+| `psDBF` | `c.DBFHandle` | — |
+| `iField` | `int` | — |
+| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `chType` | `char` | — |
+| `nWidth` | `int` | — |
+| `nDecimals` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * pszFieldName , char chType , int nWidth , int nDecimals )
@@ -108,10 +110,10 @@ int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFAlterFieldDefn`](../geo.lm2#L3983):**
 
 ```lm2
-geo\shapelib\DBFAlterFieldDefn(psDBF := input_psDBF; iField := input_iField; pszFieldName := input_pszFieldName; chType := input_chType; nWidth := input_nWidth; nDecimals := input_nDecimals)
+geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,10 +128,10 @@ geo\shapelib\DBFAlterFieldDefn(psDBF := input_psDBF; iField := input_iField; psz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
-| `pszFilename` | `const char *` | Параметр исходного C-объявления. |
+| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
 
 ```c
 DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFilename )
@@ -137,10 +139,10 @@ DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFi
 
 **Native result:** `DBFHandle`.
 
-**Форма вызова:**
+**Форма вызова [`DBFCloneEmpty`](../geo.lm2#L4216):**
 
 ```lm2
-geo\shapelib\DBFCloneEmpty(psDBF := input_psDBF; pszFilename := input_pszFilename)
+geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,9 +157,9 @@ geo\shapelib\DBFCloneEmpty(psDBF := input_psDBF; pszFilename := input_pszFilenam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
 
 ```c
 void SHPAPI_CALL DBFClose ( DBFHandle hDBF )
@@ -185,10 +187,10 @@ char boolean;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFClose`](../geo.lm2#L3796):**
 
 ```lm2
-geo\shapelib\DBFClose(hDBF := input_hDBF)
+geo\shapelib\DBFClose(input_hDBF)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -203,9 +205,9 @@ geo\shapelib\DBFClose(hDBF := input_hDBF)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const char *` | Параметр исходного C-объявления. |
+| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreate ( const char * pszDBFFile )
@@ -233,10 +235,10 @@ if (hDBF == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFCreate`](../geo.lm2#L3881):**
 
 ```lm2
-geo\shapelib\DBFCreate(pszDBFFile := input_pszDBFFile)
+geo\shapelib\DBFCreate(input_pszDBFFile)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,10 +253,10 @@ geo\shapelib\DBFCreate(pszDBFFile := input_pszDBFFile)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const char *` | Параметр исходного C-объявления. |
-| `pszCodePage` | `const char *` | Параметр исходного C-объявления. |
+| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszCodePage` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCodePage )
@@ -262,10 +264,10 @@ DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCo
 
 **Native result:** `DBFHandle`.
 
-**Форма вызова:**
+**Форма вызова [`DBFCreateEx`](../geo.lm2#L3872):**
 
 ```lm2
-geo\shapelib\DBFCreateEx(pszDBFFile := input_pszDBFFile; pszCodePage := input_pszCodePage)
+geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -280,11 +282,11 @@ geo\shapelib\DBFCreateEx(pszDBFFile := input_pszDBFFile; pszCodePage := input_ps
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const char *` | Параметр исходного C-объявления. |
-| `pszCodePage` | `const char *` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
+| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszCodePage` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCodePage , const SAHooks * psHooks )
@@ -292,10 +294,10 @@ DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCo
 
 **Native result:** `DBFHandle`.
 
-**Форма вызова:**
+**Форма вызова [`DBFCreateLL`](../geo.lm2#L4366):**
 
 ```lm2
-geo\shapelib\DBFCreateLL(pszDBFFile := input_pszDBFFile; pszCodePage := input_pszCodePage; psHooks := input_psHooks)
+geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,10 +312,10 @@ geo\shapelib\DBFCreateLL(pszDBFFile := input_pszDBFFile; pszCodePage := input_ps
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iField` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
@@ -321,10 +323,10 @@ int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFDeleteField`](../geo.lm2#L3953):**
 
 ```lm2
-geo\shapelib\DBFDeleteField(hDBF := input_hDBF; iField := input_iField)
+geo\shapelib\DBFDeleteField(input_hDBF input_iField)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,9 +341,9 @@ geo\shapelib\DBFDeleteField(hDBF := input_hDBF; iField := input_iField)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
+| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
@@ -349,7 +351,7 @@ const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
 
 **Native result:** `const char SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `DBFGetCodePage`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:573](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
 
@@ -361,9 +363,9 @@ const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
+| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
 
 ```c
 int SHPAPI_CALL DBFGetFieldCount ( const DBFHandle psDBF )
@@ -391,10 +393,10 @@ if (DBFGetFieldCount(hDBF) != argc - 2)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFGetFieldCount`](../geo.lm2#L3843):**
 
 ```lm2
-geo\shapelib\DBFGetFieldCount(psDBF := input_psDBF)
+geo\shapelib\DBFGetFieldCount(input_psDBF)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -409,10 +411,10 @@ geo\shapelib\DBFGetFieldCount(psDBF := input_psDBF)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
-| `pszFieldName` | `const char *` | Параметр исходного C-объявления. |
+| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
 
 ```c
 int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszFieldName )
@@ -420,10 +422,10 @@ int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszField
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFGetFieldIndex`](../geo.lm2#L4205):**
 
 ```lm2
-geo\shapelib\DBFGetFieldIndex(psDBF := input_psDBF; pszFieldName := input_pszFieldName)
+geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,13 +440,13 @@ geo\shapelib\DBFGetFieldIndex(psDBF := input_psDBF; pszFieldName := input_pszFie
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
-| `pszFieldName` | `char *` | Параметр исходного C-объявления. |
-| `pnWidth` | `int *` | Параметр исходного C-объявления. |
-| `pnDecimals` | `int *` | Параметр исходного C-объявления. |
+| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `iField` | `int` | — |
+| `pszFieldName` | `@char` | — |
+| `pnWidth` | `@int` | — |
+| `pnDecimals` | `@int` | — |
 
 ```c
 DBFFieldType SHPAPI_CALL DBFGetFieldInfo ( const DBFHandle psDBF , int iField , char * pszFieldName , int * pnWidth , int * pnDecimals )
@@ -472,10 +474,10 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L4271):**
 
 ```lm2
-geo\shapelib\DBFGetFieldInfo(psDBF := input_psDBF; iField := input_iField; pszFieldName := input_pszFieldName; pnWidth := input_pnWidth; pnDecimals := input_pnDecimals)
+geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +492,10 @@ geo\shapelib\DBFGetFieldInfo(psDBF := input_psDBF; iField := input_iField; pszFi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `iField` | `int` | — |
 
 ```c
 char SHPAPI_CALL DBFGetNativeFieldType ( const DBFHandle hDBF , int iField )
@@ -521,10 +523,10 @@ if (bHeader)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L4228):**
 
 ```lm2
-geo\shapelib\DBFGetNativeFieldType(hDBF := input_hDBF; iField := input_iField)
+geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -539,9 +541,9 @@ geo\shapelib\DBFGetNativeFieldType(hDBF := input_hDBF; iField := input_iField)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
+| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
 
 ```c
 int SHPAPI_CALL DBFGetRecordCount ( const DBFHandle psDBF )
@@ -569,10 +571,10 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFGetRecordCount`](../geo.lm2#L3848):**
 
 ```lm2
-geo\shapelib\DBFGetRecordCount(psDBF := input_psDBF)
+geo\shapelib\DBFGetRecordCount(input_psDBF)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,11 +589,11 @@ geo\shapelib\DBFGetRecordCount(psDBF := input_psDBF)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFIsAttributeNULL ( const DBFHandle hDBF , int iShape , int iField )
@@ -619,10 +621,10 @@ if (!bRaw)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L4253):**
 
 ```lm2
-geo\shapelib\DBFIsAttributeNULL(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField)
+geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,10 +639,10 @@ geo\shapelib\DBFIsAttributeNULL(hDBF := input_hDBF; iShape := input_iShape; iFie
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
+| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `iShape` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFIsRecordDeleted ( const DBFHandle psDBF , int iShape )
@@ -668,10 +670,10 @@ free(panWidth);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L4239):**
 
 ```lm2
-geo\shapelib\DBFIsRecordDeleted(psDBF := input_psDBF; iShape := input_iShape)
+geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -686,11 +688,11 @@ geo\shapelib\DBFIsRecordDeleted(psDBF := input_psDBF; iShape := input_iShape)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `bIsDeleted` | `int` | Параметр исходного C-объявления. |
+| `psDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `bIsDeleted` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDeleted )
@@ -698,10 +700,10 @@ int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDel
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFMarkRecordDeleted`](../geo.lm2#L4057):**
 
 ```lm2
-geo\shapelib\DBFMarkRecordDeleted(psDBF := input_psDBF; iShape := input_iShape; bIsDeleted := input_bIsDeleted)
+geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -716,10 +718,10 @@ geo\shapelib\DBFMarkRecordDeleted(psDBF := input_psDBF; iShape := input_iShape; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const char *` | Параметр исходного C-объявления. |
-| `pszAccess` | `const char *` | Параметр исходного C-объявления. |
+| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
 
 ```c
 DBFHandle SHPAPI_CALL DBFOpen ( const char * pszDBFFile , const char * pszAccess )
@@ -749,10 +751,10 @@ if (hDBF == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFOpen`](../geo.lm2#L3861):**
 
 ```lm2
-geo\shapelib\DBFOpen(pszDBFFile := input_pszDBFFile; pszAccess := input_pszAccess)
+geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -765,11 +767,11 @@ geo\shapelib\DBFOpen(pszDBFFile := input_pszDBFFile; pszAccess := input_pszAcces
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const char *` | Параметр исходного C-объявления. |
-| `pszAccess` | `const char *` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
+| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
 
 ```c
 DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAccess , const SAHooks * psHooks )
@@ -777,10 +779,10 @@ DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAcce
 
 **Native result:** `DBFHandle`.
 
-**Форма вызова:**
+**Форма вызова [`DBFOpenLL`](../geo.lm2#L4353):**
 
 ```lm2
-geo\shapelib\DBFOpenLL(pszDBFFile := input_pszDBFFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -795,11 +797,11 @@ geo\shapelib\DBFOpenLL(pszDBFFile := input_pszDBFFile; pszAccess := input_pszAcc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
 
 ```c
 SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -807,10 +809,10 @@ SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Native result:** `SHPDate`.
 
-**Форма вызова:**
+**Форма вызова [`DBFReadDateAttribute`](../geo.lm2#L4011):**
 
 ```lm2
-geo\shapelib\DBFReadDateAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField)
+geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -825,11 +827,11 @@ geo\shapelib\DBFReadDateAttribute(hDBF := input_hDBF; iShape := input_iShape; iF
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
 
 ```c
 double SHPAPI_CALL DBFReadDoubleAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -857,10 +859,10 @@ case FTLogical:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4024):**
 
 ```lm2
-geo\shapelib\DBFReadDoubleAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField)
+geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -875,11 +877,11 @@ geo\shapelib\DBFReadDoubleAttribute(hDBF := input_hDBF; iShape := input_iShape; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFReadIntegerAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -907,10 +909,10 @@ case FTDouble:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4037):**
 
 ```lm2
-geo\shapelib\DBFReadIntegerAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField)
+geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -925,11 +927,11 @@ geo\shapelib\DBFReadIntegerAttribute(hDBF := input_hDBF; iShape := input_iShape;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -937,7 +939,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 
 **Native result:** `const char SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `DBFReadLogicalAttribute`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 **Фрагмент исходного примера:**
 
@@ -969,11 +971,11 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -981,7 +983,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iSha
 
 **Native result:** `const char SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `DBFReadStringAttribute`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 **Фрагмент исходного примера:**
 
@@ -1013,10 +1015,10 @@ const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iSha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `hEntity` | `int` | Параметр исходного C-объявления. |
+| `psDBF` | `c.DBFHandle` | — |
+| `hEntity` | `int` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
@@ -1024,7 +1026,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 
 **Native result:** `const char SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `DBFReadTuple`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:558](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
 
@@ -1036,10 +1038,10 @@ const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `panMap` | `const int *` | Параметр исходного C-объявления. |
+| `psDBF` | `c.DBFHandle` | — |
+| `panMap` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
 
 ```c
 int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
@@ -1047,10 +1049,10 @@ int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFReorderFields`](../geo.lm2#L3941):**
 
 ```lm2
-geo\shapelib\DBFReorderFields(psDBF := input_psDBF; panMap := input_panMap)
+geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1065,12 +1067,12 @@ geo\shapelib\DBFReorderFields(psDBF := input_psDBF; panMap := input_panMap)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `nYYSince1900` | `int` | Параметр исходного C-объявления. |
-| `nMM` | `int` | Параметр исходного C-объявления. |
-| `nDD` | `int` | Параметр исходного C-объявления. |
+| `psDBF` | `c.DBFHandle` | — |
+| `nYYSince1900` | `int` | — |
+| `nMM` | `int` | — |
+| `nDD` | `int` | — |
 
 ```c
 void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , int nMM , int nDD )
@@ -1078,10 +1080,10 @@ void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`DBFSetLastModifiedDate`](../geo.lm2#L4167):**
 
 ```lm2
-geo\shapelib\DBFSetLastModifiedDate(psDBF := input_psDBF; nYYSince1900 := input_nYYSince1900; nMM := input_nMM; nDD := input_nDD)
+geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,10 +1098,10 @@ geo\shapelib\DBFSetLastModifiedDate(psDBF := input_psDBF; nYYSince1900 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `bWriteFlag` | `int` | Параметр исходного C-объявления. |
+| `psDBF` | `c.DBFHandle` | — |
+| `bWriteFlag` | `int` | — |
 
 ```c
 void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
@@ -1107,10 +1109,10 @@ void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`DBFSetWriteEndOfFileChar`](../geo.lm2#L3963):**
 
 ```lm2
-geo\shapelib\DBFSetWriteEndOfFileChar(psDBF := input_psDBF; bWriteFlag := input_bWriteFlag)
+geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,9 +1127,9 @@ geo\shapelib\DBFSetWriteEndOfFileChar(psDBF := input_psDBF; bWriteFlag := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
 
 ```c
 void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
@@ -1135,10 +1137,10 @@ void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`DBFUpdateHeader`](../geo.lm2#L3801):**
 
 ```lm2
-geo\shapelib\DBFUpdateHeader(hDBF := input_hDBF)
+geo\shapelib\DBFUpdateHeader(input_hDBF)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1153,12 +1155,12 @@ geo\shapelib\DBFUpdateHeader(hDBF := input_hDBF)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `hEntity` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
-| `pValue` | `const void *` | Параметр исходного C-объявления. |
+| `psDBF` | `c.DBFHandle` | — |
+| `hEntity` | `int` | — |
+| `iField` | `int` | — |
+| `pValue` | `c.lmx_geospatial_shapelib_readonly_void_19b16d13fa` | — |
 
 ```c
 int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int iField , const void * pValue )
@@ -1166,10 +1168,10 @@ int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFWriteAttributeDirectly`](../geo.lm2#L4121):**
 
 ```lm2
-geo\shapelib\DBFWriteAttributeDirectly(psDBF := input_psDBF; hEntity := input_hEntity; iField := input_iField; pValue := input_pValue)
+geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1184,12 +1186,12 @@ geo\shapelib\DBFWriteAttributeDirectly(psDBF := input_psDBF; hEntity := input_hE
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
-| `dateFieldValue` | `const SHPDate *` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
+| `dateFieldValue` | `c.lmx_geospatial_shapelib_readonly_SHPDate_a5755aae2d` | — |
 
 ```c
 int SHPAPI_CALL DBFWriteDateAttribute ( DBFHandle hDBF , int iShape , int iField , const SHPDate * dateFieldValue )
@@ -1217,10 +1219,10 @@ else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4073):**
 
 ```lm2
-geo\shapelib\DBFWriteDateAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField; dateFieldValue := input_dateFieldValue)
+geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,12 +1237,12 @@ geo\shapelib\DBFWriteDateAttribute(hDBF := input_hDBF; iShape := input_iShape; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
-| `dFieldValue` | `double` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
+| `dFieldValue` | `double` | — |
 
 ```c
 int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iField , double dFieldValue )
@@ -1267,10 +1269,10 @@ int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iFie
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4137):**
 
 ```lm2
-geo\shapelib\DBFWriteDoubleAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField; dFieldValue := input_dFieldValue)
+geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,12 +1287,12 @@ geo\shapelib\DBFWriteDoubleAttribute(hDBF := input_hDBF; iShape := input_iShape;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
-| `nFieldValue` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
+| `nFieldValue` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iField , int nFieldValue )
@@ -1298,10 +1300,10 @@ int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFWriteIntegerAttribute`](../geo.lm2#L4153):**
 
 ```lm2
-geo\shapelib\DBFWriteIntegerAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField; nFieldValue := input_nFieldValue)
+geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1316,12 +1318,12 @@ geo\shapelib\DBFWriteIntegerAttribute(hDBF := input_hDBF; iShape := input_iShape
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
-| `lFieldValue` | `const char` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
+| `lFieldValue` | `c.lmx_geospatial_shapelib_readonly_char_10779af63e` | — |
 
 ```c
 int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iField , const char lFieldValue )
@@ -1349,10 +1351,10 @@ int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4089):**
 
 ```lm2
-geo\shapelib\DBFWriteLogicalAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField; lFieldValue := input_lFieldValue)
+geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1367,11 +1369,11 @@ geo\shapelib\DBFWriteLogicalAttribute(hDBF := input_hDBF; iShape := input_iShape
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
 
 ```c
 int SHPAPI_CALL DBFWriteNULLAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -1399,10 +1401,10 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4044):**
 
 ```lm2
-geo\shapelib\DBFWriteNULLAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField)
+geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1417,12 +1419,12 @@ geo\shapelib\DBFWriteNULLAttribute(hDBF := input_hDBF; iShape := input_iShape; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `iField` | `int` | Параметр исходного C-объявления. |
-| `pszFieldValue` | `const char *` | Параметр исходного C-объявления. |
+| `hDBF` | `c.DBFHandle` | — |
+| `iShape` | `int` | — |
+| `iField` | `int` | — |
+| `pszFieldValue` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
 
 ```c
 int SHPAPI_CALL DBFWriteStringAttribute ( DBFHandle hDBF , int iShape , int iField , const char * pszFieldValue )
@@ -1450,10 +1452,10 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4105):**
 
 ```lm2
-geo\shapelib\DBFWriteStringAttribute(hDBF := input_hDBF; iShape := input_iShape; iField := input_iField; pszFieldValue := input_pszFieldValue)
+geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1468,11 +1470,11 @@ geo\shapelib\DBFWriteStringAttribute(hDBF := input_hDBF; iShape := input_iShape;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | Параметр исходного C-объявления. |
-| `hEntity` | `int` | Параметр исходного C-объявления. |
-| `pRawTuple` | `const void *` | Параметр исходного C-объявления. |
+| `psDBF` | `c.DBFHandle` | — |
+| `hEntity` | `int` | — |
+| `pRawTuple` | `c.lmx_geospatial_shapelib_readonly_void_19b16d13fa` | — |
 
 ```c
 int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRawTuple )
@@ -1480,10 +1482,10 @@ int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRa
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`DBFWriteTuple`](../geo.lm2#L3997):**
 
 ```lm2
-geo\shapelib\DBFWriteTuple(psDBF := input_psDBF; hEntity := input_hEntity; pRawTuple := input_pRawTuple)
+geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1498,9 +1500,9 @@ geo\shapelib\DBFWriteTuple(psDBF := input_psDBF; hEntity := input_hEntity; pRawT
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psHooks` | `SAHooks *` | Параметр исходного C-объявления. |
+| `psHooks` | `@c.SAHooks` | — |
 
 ```c
 void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
@@ -1508,10 +1510,10 @@ void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SASetupDefaultHooks`](../geo.lm2#L4483):**
 
 ```lm2
-geo\shapelib\SASetupDefaultHooks(psHooks := input_psHooks)
+geo\shapelib\SASetupDefaultHooks(input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1526,9 +1528,9 @@ geo\shapelib\SASetupDefaultHooks(psHooks := input_psHooks)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psHooks` | `SAHooks *` | Параметр исходного C-объявления. |
+| `psHooks` | `@c.SAHooks` | — |
 
 ```c
 void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
@@ -1536,10 +1538,10 @@ void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SASetupUtf8Hooks`](../geo.lm2#L4488):**
 
 ```lm2
-geo\shapelib\SASetupUtf8Hooks(psHooks := input_psHooks)
+geo\shapelib\SASetupUtf8Hooks(input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1554,9 +1556,9 @@ geo\shapelib\SASetupUtf8Hooks(psHooks := input_psHooks)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `SBNSearchHandle` | Параметр исходного C-объявления. |
+| `hSBN` | `c.SBNSearchHandle` | — |
 
 ```c
 void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
@@ -1564,10 +1566,10 @@ void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SBNCloseDiskTree`](../geo.lm2#L3810):**
 
 ```lm2
-geo\shapelib\SBNCloseDiskTree(hSBN := input_hSBN)
+geo\shapelib\SBNCloseDiskTree(input_hSBN)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1582,10 +1584,10 @@ geo\shapelib\SBNCloseDiskTree(hSBN := input_hSBN)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszSBNFilename` | `const char *` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
+| `pszSBNFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
 
 ```c
 SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , const SAHooks * psHooks )
@@ -1593,10 +1595,10 @@ SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , cons
 
 **Native result:** `SBNSearchHandle`.
 
-**Форма вызова:**
+**Форма вызова [`SBNOpenDiskTree`](../geo.lm2#L4339):**
 
 ```lm2
-geo\shapelib\SBNOpenDiskTree(pszSBNFilename := input_pszSBNFilename; psHooks := input_psHooks)
+geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1611,12 +1613,12 @@ geo\shapelib\SBNOpenDiskTree(pszSBNFilename := input_pszSBNFilename; psHooks := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `const SBNSearchHandle` | Параметр исходного C-объявления. |
-| `padfBoundsMin` | `const double *` | Параметр исходного C-объявления. |
-| `padfBoundsMax` | `const double *` | Параметр исходного C-объявления. |
-| `pnShapeCount` | `int *` | Параметр исходного C-объявления. |
+| `hSBN` | `c.lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa` | — |
+| `padfBoundsMin` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfBoundsMax` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `pnShapeCount` | `@int` | — |
 
 ```c
 int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const double * padfBoundsMin , const double * padfBoundsMax , int * pnShapeCount )
@@ -1624,7 +1626,7 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 
 **Native result:** `int SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SBNSearchDiskTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:408](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
@@ -1636,14 +1638,14 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `const SBNSearchHandle` | Параметр исходного C-объявления. |
-| `bMinX` | `int` | Параметр исходного C-объявления. |
-| `bMinY` | `int` | Параметр исходного C-объявления. |
-| `bMaxX` | `int` | Параметр исходного C-объявления. |
-| `bMaxY` | `int` | Параметр исходного C-объявления. |
-| `pnShapeCount` | `int *` | Параметр исходного C-объявления. |
+| `hSBN` | `c.lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa` | — |
+| `bMinX` | `int` | — |
+| `bMinY` | `int` | — |
+| `bMaxX` | `int` | — |
+| `bMaxY` | `int` | — |
+| `pnShapeCount` | `@int` | — |
 
 ```c
 int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , int bMinX , int bMinY , int bMaxX , int bMaxY , int * pnShapeCount )
@@ -1651,7 +1653,7 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , i
 
 **Native result:** `int SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SBNSearchDiskTreeInteger`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:413](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
 
@@ -1663,9 +1665,9 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `panShapeId` | `int *` | Параметр исходного C-объявления. |
+| `panShapeId` | `@int` | — |
 
 ```c
 void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
@@ -1673,10 +1675,10 @@ void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SBNSearchFreeIds`](../geo.lm2#L4525):**
 
 ```lm2
-geo\shapelib\SBNSearchFreeIds(panShapeId := input_panShapeId)
+geo\shapelib\SBNSearchFreeIds(input_panShapeId)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1691,13 +1693,13 @@ geo\shapelib\SBNSearchFreeIds(panShapeId := input_panShapeId)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const double *` | Параметр исходного C-объявления. |
-| `arg2` | `const double *` | Параметр исходного C-объявления. |
-| `arg3` | `const double *` | Параметр исходного C-объявления. |
-| `arg4` | `const double *` | Параметр исходного C-объявления. |
-| `arg5` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `arg2` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `arg3` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `arg4` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `arg5` | `int` | — |
 
 ```c
 int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const double * , const double * , int )
@@ -1705,10 +1707,10 @@ int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SHPCheckBoundsOverlap`](../geo.lm2#L4436):**
 
 ```lm2
-geo\shapelib\SHPCheckBoundsOverlap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1723,9 +1725,9 @@ geo\shapelib\SHPCheckBoundsOverlap(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | Параметр исходного C-объявления. |
+| `hSHP` | `c.SHPHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPClose ( SHPHandle hSHP )
@@ -1753,10 +1755,10 @@ if (hSHPOut == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`SHPClose`](../geo.lm2#L3819):**
 
 ```lm2
-geo\shapelib\SHPClose(hSHP := input_hSHP)
+geo\shapelib\SHPClose(input_hSHP)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1771,9 +1773,9 @@ geo\shapelib\SHPClose(hSHP := input_hSHP)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDiskTree` | `SHPTreeDiskHandle` | Параметр исходного C-объявления. |
+| `hDiskTree` | `c.SHPTreeDiskHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
@@ -1781,10 +1783,10 @@ void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SHPCloseDiskTree`](../geo.lm2#L3833):**
 
 ```lm2
-geo\shapelib\SHPCloseDiskTree(hDiskTree := input_hDiskTree)
+geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1799,9 +1801,9 @@ geo\shapelib\SHPCloseDiskTree(hDiskTree := input_hDiskTree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psObject` | `SHPObject *` | Параметр исходного C-объявления. |
+| `psObject` | `@c.SHPObject` | — |
 
 ```c
 void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
@@ -1809,10 +1811,10 @@ void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SHPComputeExtents`](../geo.lm2#L4497):**
 
 ```lm2
-geo\shapelib\SHPComputeExtents(psObject := input_psObject)
+geo\shapelib\SHPComputeExtents(input_psObject)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1827,10 +1829,10 @@ geo\shapelib\SHPComputeExtents(psObject := input_psObject)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const char *` | Параметр исходного C-объявления. |
-| `nShapeType` | `int` | Параметр исходного C-объявления. |
+| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `nShapeType` | `int` | — |
 
 ```c
 SHPHandle SHPAPI_CALL SHPCreate ( const char * pszShapeFile , int nShapeType )
@@ -1858,10 +1860,10 @@ if (hSHPOut == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`SHPCreate`](../geo.lm2#L4404):**
 
 ```lm2
-geo\shapelib\SHPCreate(pszShapeFile := input_pszShapeFile; nShapeType := input_nShapeType)
+geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1876,11 +1878,11 @@ geo\shapelib\SHPCreate(pszShapeFile := input_pszShapeFile; nShapeType := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const char *` | Параметр исходного C-объявления. |
-| `nShapeType` | `int` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
+| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `nShapeType` | `int` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
 
 ```c
 SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType , const SAHooks * psHooks )
@@ -1888,10 +1890,10 @@ SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType ,
 
 **Native result:** `SHPHandle`.
 
-**Форма вызова:**
+**Форма вызова [`SHPCreateLL`](../geo.lm2#L4418):**
 
 ```lm2
-geo\shapelib\SHPCreateLL(pszShapeFile := input_pszShapeFile; nShapeType := input_nShapeType; psHooks := input_psHooks)
+geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,18 +1908,18 @@ geo\shapelib\SHPCreateLL(pszShapeFile := input_pszShapeFile; nShapeType := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nSHPType` | `int` | Параметр исходного C-объявления. |
-| `nShapeId` | `int` | Параметр исходного C-объявления. |
-| `nParts` | `int` | Параметр исходного C-объявления. |
-| `panPartStart` | `const int *` | Параметр исходного C-объявления. |
-| `panPartType` | `const int *` | Параметр исходного C-объявления. |
-| `nVertices` | `int` | Параметр исходного C-объявления. |
-| `padfX` | `const double *` | Параметр исходного C-объявления. |
-| `padfY` | `const double *` | Параметр исходного C-объявления. |
-| `padfZ` | `const double *` | Параметр исходного C-объявления. |
-| `padfM` | `const double *` | Параметр исходного C-объявления. |
+| `nSHPType` | `int` | — |
+| `nShapeId` | `int` | — |
+| `nParts` | `int` | — |
+| `panPartStart` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
+| `panPartType` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
+| `nVertices` | `int` | — |
+| `padfX` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfY` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfZ` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfM` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateObject ( int nSHPType , int nShapeId , int nParts , const int * panPartStart , const int * panPartType , int nVertices , const double * padfX , const double * padfY , const double * padfZ , const double * padfM )
@@ -1925,7 +1927,7 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateObject ( int nSHPType , int nShapeId , int
 
 **Native result:** `SHPObject SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPCreateObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 **Фрагмент исходного примера:**
 
@@ -1957,13 +1959,13 @@ free(panParts);
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nSHPType` | `int` | Параметр исходного C-объявления. |
-| `nVertices` | `int` | Параметр исходного C-объявления. |
-| `padfX` | `const double *` | Параметр исходного C-объявления. |
-| `padfY` | `const double *` | Параметр исходного C-объявления. |
-| `padfZ` | `const double *` | Параметр исходного C-объявления. |
+| `nSHPType` | `int` | — |
+| `nVertices` | `int` | — |
+| `padfX` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfY` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfZ` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertices , const double * padfX , const double * padfY , const double * padfZ )
@@ -1971,7 +1973,7 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 
 **Native result:** `SHPObject SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPCreateSimpleObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:311](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
 
@@ -1983,13 +1985,13 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | Параметр исходного C-объявления. |
-| `nDimension` | `int` | Параметр исходного C-объявления. |
-| `nMaxDepth` | `int` | Параметр исходного C-объявления. |
-| `padfBoundsMin` | `const double *` | Параметр исходного C-объявления. |
-| `padfBoundsMax` | `const double *` | Параметр исходного C-объявления. |
+| `hSHP` | `c.SHPHandle` | — |
+| `nDimension` | `int` | — |
+| `nMaxDepth` | `int` | — |
+| `padfBoundsMin` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfBoundsMax` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
 
 ```c
 SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int nMaxDepth , const double * padfBoundsMin , const double * padfBoundsMax )
@@ -1997,7 +1999,7 @@ SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int
 
 **Native result:** `SHPTree SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPCreateTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:361](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
 
@@ -2009,9 +2011,9 @@ SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psObject` | `SHPObject *` | Параметр исходного C-объявления. |
+| `psObject` | `@c.SHPObject` | — |
 
 ```c
 void SHPAPI_CALL SHPDestroyObject ( SHPObject * psObject )
@@ -2039,10 +2041,10 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`SHPDestroyObject`](../geo.lm2#L4502):**
 
 ```lm2
-geo\shapelib\SHPDestroyObject(psObject := input_psObject)
+geo\shapelib\SHPDestroyObject(input_psObject)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2057,9 +2059,9 @@ geo\shapelib\SHPDestroyObject(psObject := input_psObject)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `SHPTree *` | Параметр исходного C-объявления. |
+| `hTree` | `@c.SHPTree` | — |
 
 ```c
 void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
@@ -2067,10 +2069,10 @@ void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SHPDestroyTree`](../geo.lm2#L4511):**
 
 ```lm2
-geo\shapelib\SHPDestroyTree(hTree := input_hTree)
+geo\shapelib\SHPDestroyTree(input_hTree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2085,13 +2087,13 @@ geo\shapelib\SHPDestroyTree(hTree := input_hTree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const SHPHandle` | Параметр исходного C-объявления. |
-| `pnEntities` | `int *` | Параметр исходного C-объявления. |
-| `pnShapeType` | `int *` | Параметр исходного C-объявления. |
-| `padfMinBound` | `double *` | Параметр исходного C-объявления. |
-| `padfMaxBound` | `double *` | Параметр исходного C-объявления. |
+| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
+| `pnEntities` | `@int` | — |
+| `pnShapeType` | `@int` | — |
+| `padfMinBound` | `@double` | — |
+| `padfMaxBound` | `@double` | — |
 
 ```c
 void SHPAPI_CALL SHPGetInfo ( const SHPHandle hSHP , int * pnEntities , int * pnShapeType , double * padfMinBound , double * padfMaxBound )
@@ -2119,10 +2121,10 @@ if (hSHPOut == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`SHPGetInfo`](../geo.lm2#L4300):**
 
 ```lm2
-geo\shapelib\SHPGetInfo(hSHP := input_hSHP; pnEntities := input_pnEntities; pnShapeType := input_pnShapeType; padfMinBound := input_padfMinBound; padfMaxBound := input_padfMaxBound)
+geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2137,10 +2139,10 @@ geo\shapelib\SHPGetInfo(hSHP := input_hSHP; pnEntities := input_pnEntities; pnSh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const char *` | Параметр исходного C-объявления. |
-| `pszAccess` | `const char *` | Параметр исходного C-объявления. |
+| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpen ( const char * pszShapeFile , const char * pszAccess )
@@ -2170,10 +2172,10 @@ if (hSHP == NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`SHPOpen`](../geo.lm2#L3893):**
 
 ```lm2
-geo\shapelib\SHPOpen(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess)
+geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2186,10 +2188,10 @@ geo\shapelib\SHPOpen(pszShapeFile := input_pszShapeFile; pszAccess := input_pszA
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszQIXFilename` | `const char *` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
+| `pszQIXFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
 
 ```c
 SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , const SAHooks * psHooks )
@@ -2197,10 +2199,10 @@ SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , co
 
 **Native result:** `SHPTreeDiskHandle`.
 
-**Форма вызова:**
+**Форма вызова [`SHPOpenDiskTree`](../geo.lm2#L4328):**
 
 ```lm2
-geo\shapelib\SHPOpenDiskTree(pszQIXFilename := input_pszQIXFilename; psHooks := input_psHooks)
+geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2215,11 +2217,11 @@ geo\shapelib\SHPOpenDiskTree(pszQIXFilename := input_pszQIXFilename; psHooks := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const char *` | Параметр исходного C-объявления. |
-| `pszAccess` | `const char *` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
+| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks )
@@ -2227,10 +2229,10 @@ SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAc
 
 **Native result:** `SHPHandle`.
 
-**Форма вызова:**
+**Форма вызова [`SHPOpenLL`](../geo.lm2#L4379):**
 
 ```lm2
-geo\shapelib\SHPOpenLL(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2245,12 +2247,12 @@ geo\shapelib\SHPOpenLL(pszShapeFile := input_pszShapeFile; pszAccess := input_ps
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const char *` | Параметр исходного C-объявления. |
-| `pszAccess` | `const char *` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
-| `bRestoreSHX` | `int` | Параметр исходного C-объявления. |
+| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `bRestoreSHX` | `int` | — |
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks , int bRestoreSHX )
@@ -2258,10 +2260,10 @@ SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * psz
 
 **Native result:** `SHPHandle`.
 
-**Форма вызова:**
+**Форма вызова [`SHPOpenLLEx`](../geo.lm2#L4316):**
 
 ```lm2
-geo\shapelib\SHPOpenLLEx(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks; bRestoreSHX := input_bRestoreSHX)
+geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2276,9 +2278,9 @@ geo\shapelib\SHPOpenLLEx(pszShapeFile := input_pszShapeFile; pszAccess := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nPartType` | `int` | Параметр исходного C-объявления. |
+| `nPartType` | `int` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) SHPPartTypeName ( int nPartType )
@@ -2286,7 +2288,7 @@ const char SHPAPI_CALL1 ( * ) SHPPartTypeName ( int nPartType )
 
 **Native result:** `const char SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPPartTypeName`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 **Фрагмент исходного примера:**
 
@@ -2318,10 +2320,10 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const SHPHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
+| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
+| `iShape` | `int` | — |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPReadObject ( const SHPHandle hSHP , int iShape )
@@ -2329,7 +2331,7 @@ SHPObject SHPAPI_CALL1 ( * ) SHPReadObject ( const SHPHandle hSHP , int iShape )
 
 **Native result:** `SHPObject SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPReadObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 **Фрагмент исходного примера:**
 
@@ -2361,11 +2363,11 @@ SHPClose(hSHP);
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const char *` | Параметр исходного C-объявления. |
-| `pszAccess` | `const char *` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
+| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
 
 ```c
 int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks )
@@ -2373,10 +2375,10 @@ int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAcce
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SHPRestoreSHX`](../geo.lm2#L4392):**
 
 ```lm2
-geo\shapelib\SHPRestoreSHX(pszShapeFile := input_pszShapeFile; pszAccess := input_pszAccess; psHooks := input_psHooks)
+geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2391,10 +2393,10 @@ geo\shapelib\SHPRestoreSHX(pszShapeFile := input_pszShapeFile; pszAccess := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const SHPHandle` | Параметр исходного C-объявления. |
-| `psObject` | `SHPObject *` | Параметр исходного C-объявления. |
+| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
+| `psObject` | `@c.SHPObject` | — |
 
 ```c
 int SHPAPI_CALL SHPRewindObject ( const SHPHandle hSHP , SHPObject * psObject )
@@ -2422,10 +2424,10 @@ SHPClose(hSHPOut);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`SHPRewindObject`](../geo.lm2#L4283):**
 
 ```lm2
-geo\shapelib\SHPRewindObject(hSHP := input_hSHP; psObject := input_psObject)
+geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2440,12 +2442,12 @@ geo\shapelib\SHPRewindObject(hSHP := input_hSHP; psObject := input_psObject)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `FILE *` | Параметр исходного C-объявления. |
-| `padfBoundsMin` | `double *` | Параметр исходного C-объявления. |
-| `padfBoundsMax` | `double *` | Параметр исходного C-объявления. |
-| `pnShapeCount` | `int *` | Параметр исходного C-объявления. |
+| `fp` | `@c.FILE` | — |
+| `padfBoundsMin` | `@double` | — |
+| `padfBoundsMax` | `@double` | — |
+| `pnShapeCount` | `@int` | — |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )
@@ -2453,7 +2455,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , 
 
 **Native result:** `int SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPSearchDiskTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:378](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L378)
 
@@ -2465,12 +2467,12 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDiskTree` | `const SHPTreeDiskHandle` | Параметр исходного C-объявления. |
-| `padfBoundsMin` | `double *` | Параметр исходного C-объявления. |
-| `padfBoundsMax` | `double *` | Параметр исходного C-объявления. |
-| `pnShapeCount` | `int *` | Параметр исходного C-объявления. |
+| `hDiskTree` | `c.lmx_geospatial_shapelib_readonly_SHPTreeDiskHandle_7c4a8c83f2` | — |
+| `padfBoundsMin` | `@double` | — |
+| `padfBoundsMax` | `@double` | — |
+| `pnShapeCount` | `@int` | — |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree , double * padfBoundsMin , double * padfBoundsMax , int * pnShapeCount )
@@ -2478,7 +2480,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 
 **Native result:** `int SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPSearchDiskTreeEx`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
 
@@ -2490,10 +2492,10 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | Параметр исходного C-объявления. |
-| `bFastMode` | `int` | Параметр исходного C-объявления. |
+| `hSHP` | `c.SHPHandle` | — |
+| `bFastMode` | `int` | — |
 
 ```c
 void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
@@ -2503,10 +2505,10 @@ type. Запрещено освобождать под рукой любой и�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SHPSetFastModeReadObject`](../geo.lm2#L4179):**
 
 ```lm2
-geo\shapelib\SHPSetFastModeReadObject(hSHP := input_hSHP; bFastMode := input_bFastMode)
+geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2519,10 +2521,10 @@ geo\shapelib\SHPSetFastModeReadObject(hSHP := input_hSHP; bFastMode := input_bFa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `SHPTree *` | Параметр исходного C-объявления. |
-| `psObject` | `SHPObject *` | Параметр исходного C-объявления. |
+| `hTree` | `@c.SHPTree` | — |
+| `psObject` | `@c.SHPObject` | — |
 
 ```c
 int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
@@ -2530,10 +2532,10 @@ int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SHPTreeAddShapeId`](../geo.lm2#L4474):**
 
 ```lm2
-geo\shapelib\SHPTreeAddShapeId(hTree := input_hTree; psObject := input_psObject)
+geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2548,12 +2550,12 @@ geo\shapelib\SHPTreeAddShapeId(hTree := input_hTree; psObject := input_psObject)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `const SHPTree *` | Параметр исходного C-объявления. |
-| `padfBoundsMin` | `double *` | Параметр исходного C-объявления. |
-| `padfBoundsMax` | `double *` | Параметр исходного C-объявления. |
-| `arg4` | `int *` | Параметр исходного C-объявления. |
+| `hTree` | `c.lmx_geospatial_shapelib_readonly_SHPTree_5dfa90e91e` | — |
+| `padfBoundsMin` | `@double` | — |
+| `padfBoundsMax` | `@double` | — |
+| `arg4` | `@int` | — |
 
 ```c
 int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double * padfBoundsMin , double * padfBoundsMax , int * )
@@ -2561,7 +2563,7 @@ int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double 
 
 **Native result:** `int SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPTreeFindLikelyShapes`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 Источник: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
 
@@ -2573,9 +2575,9 @@ int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `SHPTree *` | Параметр исходного C-объявления. |
+| `hTree` | `@c.SHPTree` | — |
 
 ```c
 void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
@@ -2583,10 +2585,10 @@ void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SHPTreeTrimExtraNodes`](../geo.lm2#L4516):**
 
 ```lm2
-geo\shapelib\SHPTreeTrimExtraNodes(hTree := input_hTree)
+geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2601,9 +2603,9 @@ geo\shapelib\SHPTreeTrimExtraNodes(hTree := input_hTree)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nSHPType` | `int` | Параметр исходного C-объявления. |
+| `nSHPType` | `int` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) SHPTypeName ( int nSHPType )
@@ -2611,7 +2613,7 @@ const char SHPAPI_CALL1 ( * ) SHPTypeName ( int nSHPType )
 
 **Native result:** `const char SHPAPI_CALL1 ( * )`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
+**Форма вызова `SHPTypeName`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
 **Фрагмент исходного примера:**
 
@@ -2643,9 +2645,9 @@ printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | Параметр исходного C-объявления. |
+| `hSHP` | `c.SHPHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
@@ -2653,10 +2655,10 @@ void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`SHPWriteHeader`](../geo.lm2#L3824):**
 
 ```lm2
-geo\shapelib\SHPWriteHeader(hSHP := input_hSHP)
+geo\shapelib\SHPWriteHeader(input_hSHP)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,11 +2673,11 @@ geo\shapelib\SHPWriteHeader(hSHP := input_hSHP)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | Параметр исходного C-объявления. |
-| `iShape` | `int` | Параметр исходного C-объявления. |
-| `psObject` | `const SHPObject *` | Параметр исходного C-объявления. |
+| `hSHP` | `c.SHPHandle` | — |
+| `iShape` | `int` | — |
+| `psObject` | `c.lmx_geospatial_shapelib_readonly_SHPObject_fed7a7eaff` | — |
 
 ```c
 int SHPAPI_CALL SHPWriteObject ( SHPHandle hSHP , int iShape , const SHPObject * psObject )
@@ -2703,10 +2705,10 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-**Форма вызова:**
+**Форма вызова [`SHPWriteObject`](../geo.lm2#L4193):**
 
 ```lm2
-geo\shapelib\SHPWriteObject(hSHP := input_hSHP; iShape := input_iShape; psObject := input_psObject)
+geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2721,10 +2723,10 @@ geo\shapelib\SHPWriteObject(hSHP := input_hSHP; iShape := input_iShape; psObject
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `SHPTree *` | Параметр исходного C-объявления. |
-| `pszFilename` | `const char *` | Параметр исходного C-объявления. |
+| `hTree` | `@c.SHPTree` | — |
+| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
 
 ```c
 int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
@@ -2732,10 +2734,10 @@ int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SHPWriteTree`](../geo.lm2#L4448):**
 
 ```lm2
-geo\shapelib\SHPWriteTree(hTree := input_hTree; pszFilename := input_pszFilename)
+geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2750,11 +2752,11 @@ geo\shapelib\SHPWriteTree(hTree := input_hTree; pszFilename := input_pszFilename
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `SHPTree *` | Параметр исходного C-объявления. |
-| `pszFilename` | `const char *` | Параметр исходного C-объявления. |
-| `psHooks` | `const SAHooks *` | Параметр исходного C-объявления. |
+| `hTree` | `@c.SHPTree` | — |
+| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
 
 ```c
 int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , const SAHooks * psHooks )
@@ -2762,10 +2764,10 @@ int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`SHPWriteTreeLL`](../geo.lm2#L4462):**
 
 ```lm2
-geo\shapelib\SHPWriteTreeLL(hTree := input_hTree; pszFilename := input_pszFilename; psHooks := input_psHooks)
+geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

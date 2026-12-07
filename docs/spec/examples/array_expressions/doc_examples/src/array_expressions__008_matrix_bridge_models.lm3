@@ -15,9 +15,9 @@ ReverseMatrixView:
     make:
         throws: BridgeLowerError
         [2][3]double: values [1 2 3; 4 5 6]
-        @: view (merge(@BridgeData\Tensor; ()))
+        @: view (merge(@BridgeData\Tensor, ()))
         view\array := @values
-        view\access := reverseAxisAccess(array := @values; axis := 1)
+        view\access := reverseAxisAccess(array := @values, axis := 1)
         # Logical rows are [3 2 1] and [6 5 4]. Shape (2,3) remains in TYPE;
         # effective signed strides (3,-1), offset 2 belong to the access plan.
         return: view
@@ -28,14 +28,14 @@ PlanarComplexVector:
     return: @
     make:
         [2][3]double: values [1 2 3; 10 20 30]
-        @: view (merge(@BridgeData\Tensor; ()))
+        @: view (merge(@BridgeData\Tensor, ()))
         view\array := @values
         # access=0 uses the source TYPE and its normal dense access plan.
-        @: result (merge(@BridgeData\ComplexBuffer; ()))
+        @: result (merge(@BridgeData\ComplexBuffer, ()))
         result\components := view
-        sys\resize(result\layout; 6)
+        sys\resize(result\layout 6)
         result\layout := "planar"
-        sys\resize(result\profile; 6)
+        sys\resize(result\profile 6)
         result\profile := "double"
         return: result
 
@@ -44,16 +44,16 @@ SparseMatrixData:
     return: @
     make:
         [3]double: values [10 20 30]
-        @: entries (merge(@BridgeData\Buffer; ()))
+        @: entries (merge(@BridgeData\Buffer, ()))
         entries\array := @values
         entries\count := 3
-        @: result (merge(@BridgeData\SparseMatrix; ()))
-        sys\resize(result\format; 3)
+        @: result (merge(@BridgeData\SparseMatrix, ()))
+        sys\resize(result\format 3)
         result\format := "csr"
         result\shape := ([2]size_t: [2 3])
         result\values := entries
-        sys\resize(result\indices; 3)
+        sys\resize(result\indices 3)
         result\indices := ([]size_t: [0 2 1])
-        sys\resize(result\pointers; 3)
+        sys\resize(result\pointers 3)
         result\pointers := ([]size_t: [0 2 3])
         return: result

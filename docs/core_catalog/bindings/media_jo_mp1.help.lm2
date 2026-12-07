@@ -69,7 +69,7 @@ C99Help_media_jo_mp1:
             @int: channels
             return: c.bool
             run:
-                return: audio\jo_read_mp1(input := input; inputSize := inputSize; output := output; outputSize := outputSize; hz := hz; channels := channels)
+                return: audio\jo_read_mp1(input inputSize output outputSize hz channels)
     ---
     Tests:
         []char: file "media_jo_mp1.help.lm2"
@@ -101,10 +101,10 @@ C99Help_media_jo_mp1:
                 @int: input00_03 outputSize
                 @int: input00_04 hz
                 @int: input00_05 channels
-                c.bool: actual00 C99Help_media_jo_mp1\Examples\usage\run(input := input00_00; inputSize := input00_01; output := input00_02; outputSize := input00_03; hz := input00_04; channels := input00_05)
+                c.bool: actual00 C99Help_media_jo_mp1\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
                 if: actual00 != (0)
                     return: 0
-                int: observed0OutputSamples savedOutputSamples(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; nativeResult := actual00)
+                int: observed0OutputSamples savedOutputSamples(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
                 if: observed0OutputSamples != (0)
                     return: 0
                 return: 1

@@ -21,7 +21,7 @@ FutureMessage:
     @: waiters
     @: replies
     reply:
-        replies\send(requestId; node\value)
+        replies\send(requestId node\value)
     get:
         if: node\ready = 1
             reply()
@@ -96,7 +96,7 @@ The application protocol runs in ordinary Message turns. post already provides a
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 268 | 21 |
+| LMX | 267 | 21 |
 | Go | 256 | 7 |
 | Erlang | 292 | 11 |
 

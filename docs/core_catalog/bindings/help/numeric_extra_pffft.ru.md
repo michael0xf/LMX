@@ -4,18 +4,20 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_8e7e537cd920f1cf"></a>
 ## `pffastconv_apply`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `PFFASTCONV_Setup *` | Параметр исходного C-объявления. |
-| `input` | `const float *` | Параметр исходного C-объявления. |
-| `inputLen` | `int` | Параметр исходного C-объявления. |
-| `output` | `float *` | Параметр исходного C-объявления. |
-| `applyFlush` | `int` | Параметр исходного C-объявления. |
+| `s` | `@c.PFFASTCONV_Setup` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `inputLen` | `int` | — |
+| `output` | `@float` | — |
+| `applyFlush` | `int` | — |
 
 ```c
 PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * input , int inputLen , float * output , int applyFlush )
@@ -40,10 +42,10 @@ return value — это количество произведенных выбо
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffastconv_apply`](../math.lm2#L38124):**
 
 ```lm2
-math\transform\pffft\pffastconv_apply(s := input_s; input := input_input; inputLen := input_inputLen; output := input_output; applyFlush := input_applyFlush)
+math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -56,9 +58,9 @@ math\transform\pffft\pffastconv_apply(s := input_s; input := input_input; inputL
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `PFFASTCONV_Setup *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.PFFASTCONV_Setup` | — |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
@@ -66,10 +68,10 @@ PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffastconv_destroy_setup`](../math.lm2#L38171):**
 
 ```lm2
-math\transform\pffft\pffastconv_destroy_setup(arg1 := input_arg1)
+math\transform\pffft\pffastconv_destroy_setup(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -84,9 +86,9 @@ math\transform\pffft\pffastconv_destroy_setup(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_free ( void * )
@@ -94,10 +96,10 @@ PFFASTCONV_EXPORT void pffastconv_free ( void * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffastconv_free`](../math.lm2#L38152):**
 
 ```lm2
-math\transform\pffft\pffastconv_free(arg1 := input_arg1)
+math\transform\pffft\pffastconv_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,9 +114,9 @@ math\transform\pffft\pffastconv_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nb_bytes` | `size_t` | Параметр исходного C-объявления. |
+| `nb_bytes` | `size_t` | — |
 
 ```c
 PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
@@ -124,10 +126,10 @@ PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`pffastconv_malloc`](../math.lm2#L38200):**
 
 ```lm2
-math\transform\pffft\pffastconv_malloc(nb_bytes := input_nb_bytes)
+math\transform\pffft\pffastconv_malloc(input_nb_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,12 +142,12 @@ math\transform\pffft\pffastconv_malloc(nb_bytes := input_nb_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filterCoeffs` | `const float *` | Параметр исходного C-объявления. |
-| `filterLen` | `int` | Параметр исходного C-объявления. |
-| `blockLen` | `int *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `filterCoeffs` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `filterLen` | `int` | — |
+| `blockLen` | `@int` | — |
+| `flags` | `int` | — |
 
 ```c
 PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filterCoeffs , int filterLen , int * blockLen , int flags )
@@ -159,10 +161,10 @@ structure PFFASTCONV_Setup не может использоваться неск
 
 **Native result:** `PFFASTCONV_Setup *`.
 
-**Форма вызова:**
+**Форма вызова [`pffastconv_new_setup`](../math.lm2#L38033):**
 
 ```lm2
-math\transform\pffft\pffastconv_new_setup(filterCoeffs := input_filterCoeffs; filterLen := input_filterLen; blockLen := input_blockLen; flags := input_flags)
+math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,7 +187,7 @@ PFFASTCONV_EXPORT int pffastconv_simd_size ( )
 
 **Native result:** `int`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `pffastconv_simd_size`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [pffastconv.h:179](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L179) · [pffastconv.h:180](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffastconv.h#L180)
 
@@ -195,9 +197,9 @@ PFFASTCONV_EXPORT int pffastconv_simd_size ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 PFFFT_EXPORT void pffft_aligned_free ( void * )
@@ -205,10 +207,10 @@ PFFFT_EXPORT void pffft_aligned_free ( void * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_aligned_free`](../math.lm2#L38157):**
 
 ```lm2
-math\transform\pffft\pffft_aligned_free(arg1 := input_arg1)
+math\transform\pffft\pffft_aligned_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -223,9 +225,9 @@ math\transform\pffft\pffft_aligned_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nb_bytes` | `size_t` | Параметр исходного C-объявления. |
+| `nb_bytes` | `size_t` | — |
 
 ```c
 PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
@@ -235,10 +237,10 @@ buffer float должны иметь правильное alignment (грани�
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_aligned_malloc`](../math.lm2#L38207):**
 
 ```lm2
-math\transform\pffft\pffft_aligned_malloc(nb_bytes := input_nb_bytes)
+math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,9 +253,9 @@ math\transform\pffft\pffft_aligned_malloc(nb_bytes := input_nb_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `PFFFT_Setup *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.PFFFT_Setup` | — |
 
 ```c
 PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
@@ -261,10 +263,10 @@ PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_destroy_setup`](../math.lm2#L38189):**
 
 ```lm2
-math\transform\pffft\pffft_destroy_setup(arg1 := input_arg1)
+math\transform\pffft\pffft_destroy_setup(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,9 +281,9 @@ math\transform\pffft\pffft_destroy_setup(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
 
 ```c
 PFFFT_EXPORT int pffft_is_power_of_two ( int N )
@@ -291,10 +293,10 @@ PFFFT_EXPORT int pffft_is_power_of_two ( int N )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_is_power_of_two`](../math.lm2#L37679):**
 
 ```lm2
-math\transform\pffft\pffft_is_power_of_two(N := input_N)
+math\transform\pffft\pffft_is_power_of_two(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +309,10 @@ math\transform\pffft\pffft_is_power_of_two(N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `cplx` | `pffft_transform_t` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `cplx` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
@@ -320,10 +322,10 @@ PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_is_valid_size`](../math.lm2#L38047):**
 
 ```lm2
-math\transform\pffft\pffft_is_valid_size(N := input_N; cplx := input_cplx)
+math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -336,9 +338,9 @@ math\transform\pffft\pffft_is_valid_size(N := input_N; cplx := input_cplx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `transform` | `pffft_transform_t` | Параметр исходного C-объявления. |
+| `transform` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
@@ -348,10 +350,10 @@ PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_min_fft_size`](../math.lm2#L37662):**
 
 ```lm2
-math\transform\pffft\pffft_min_fft_size(transform := input_transform)
+math\transform\pffft\pffft_min_fft_size(input_transform)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -364,10 +366,10 @@ math\transform\pffft\pffft_min_fft_size(transform := input_transform)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `cplx` | `pffft_transform_t` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `cplx` | `c.pffft_transform_t` | — |
 | `higher` | `int` | bool-flag для поиска ближайшего более высокого значения; остальное ниже. |
 
 ```c
@@ -378,10 +380,10 @@ PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_nearest_transform_size`](../math.lm2#L38096):**
 
 ```lm2
-math\transform\pffft\pffft_nearest_transform_size(N := input_N; cplx := input_cplx; higher := input_higher)
+math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,10 +396,10 @@ math\transform\pffft\pffft_nearest_transform_size(N := input_N; cplx := input_cp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `transform` | `pffft_transform_t` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `transform` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform )
@@ -407,10 +409,10 @@ PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform
 
 **Native result:** `PFFFT_Setup *`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_new_setup`](../math.lm2#L38080):**
 
 ```lm2
-math\transform\pffft\pffft_new_setup(N := input_N; transform := input_transform)
+math\transform\pffft\pffft_new_setup(input_N input_transform)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,9 +425,9 @@ math\transform\pffft\pffft_new_setup(N := input_N; transform := input_transform)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
 
 ```c
 PFFFT_EXPORT int pffft_next_power_of_two ( int N )
@@ -435,10 +437,10 @@ PFFFT_EXPORT int pffft_next_power_of_two ( int N )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_next_power_of_two`](../math.lm2#L37685):**
 
 ```lm2
-math\transform\pffft\pffft_next_power_of_two(N := input_N)
+math\transform\pffft\pffft_next_power_of_two(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,7 +463,7 @@ PFFFT_EXPORT const char * pffft_simd_arch ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_simd_arch`](../math.lm2#L38134):**
 
 ```lm2
 math\transform\pffft\pffft_simd_arch()
@@ -487,7 +489,7 @@ PFFFT_EXPORT int pffft_simd_size ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_simd_size`](../math.lm2#L38143):**
 
 ```lm2
 math\transform\pffft\pffft_simd_size()
@@ -503,13 +505,13 @@ math\transform\pffft\pffft_simd_size()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `input` | `const float *` | Параметр исходного C-объявления. |
-| `output` | `float *` | Параметр исходного C-объявления. |
-| `work` | `float *` | Параметр исходного C-объявления. |
-| `direction` | `pffft_direction_t` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `output` | `@float` | — |
+| `work` | `@float` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -532,10 +534,10 @@ input и output могут ссылаться на одну область memor
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_transform`](../math.lm2#L37877):**
 
 ```lm2
-math\transform\pffft\pffft_transform(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,13 +550,13 @@ math\transform\pffft\pffft_transform(setup := input_setup; input := input_input;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `input` | `const float *` | Параметр исходного C-объявления. |
-| `output` | `float *` | Параметр исходного C-объявления. |
-| `work` | `float *` | Параметр исходного C-объявления. |
-| `direction` | `pffft_direction_t` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `output` | `@float` | — |
+| `work` | `@float` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -566,10 +568,10 @@ PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const fl
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_transform_ordered`](../math.lm2#L37888):**
 
 ```lm2
-math\transform\pffft\pffft_transform_ordered(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,12 +584,12 @@ math\transform\pffft\pffft_transform_ordered(setup := input_setup; input := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `in` | `const float *` | Параметр исходного C-объявления. |
-| `out` | `float *` | Параметр исходного C-объявления. |
-| `scaling` | `float` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `in` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `out` | `@float` | — |
+| `scaling` | `float` | — |
 
 ```c
 PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * in , float * out , float scaling )
@@ -605,10 +607,10 @@ pffft_zconvolve_zp() -> transform(.., BACKWARD) дает круговую све
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_zconvert_zp`](../math.lm2#L37977):**
 
 ```lm2
-math\transform\pffft\pffft_zconvert_zp(setup := input_setup; in := input_in; out := input_out; scaling := input_scaling)
+math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -621,12 +623,12 @@ math\transform\pffft\pffft_zconvert_zp(setup := input_setup; in := input_in; out
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `dft_a` | `const float *` | Параметр исходного C-объявления. |
-| `dft_b` | `const float *` | Параметр исходного C-объявления. |
-| `dft_ab` | `float *` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab )
@@ -640,10 +642,10 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_zconvolve`](../math.lm2#L37996):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab)
+math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -656,13 +658,13 @@ math\transform\pffft\pffft_zconvolve(setup := input_setup; dft_a := input_dft_a;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `dft_a` | `const float *` | Параметр исходного C-объявления. |
-| `dft_b` | `const float *` | Параметр исходного C-объявления. |
-| `dft_ab` | `float *` | Параметр исходного C-объявления. |
-| `scaling` | `float` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
+| `scaling` | `float` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -676,10 +678,10 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_zconvolve_accumulate`](../math.lm2#L37944):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_accumulate(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -692,13 +694,13 @@ math\transform\pffft\pffft_zconvolve_accumulate(setup := input_setup; dft_a := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `dft_a` | `const float *` | Параметр исходного C-объявления. |
-| `dft_b` | `const float *` | Параметр исходного C-объявления. |
-| `dft_ab` | `float *` | Параметр исходного C-объявления. |
-| `scaling` | `float` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
+| `scaling` | `float` | — |
 
 ```c
 PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -710,10 +712,10 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup *
 
 **Native result:** `void PFFFT_DEPRECATED`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_zconvolve_no_accu`](../math.lm2#L37924):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_no_accu(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,13 +728,13 @@ math\transform\pffft\pffft_zconvolve_no_accu(setup := input_setup; dft_a := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `dft_a` | `const float *` | Параметр исходного C-объявления. |
-| `dft_b` | `const float *` | Параметр исходного C-объявления. |
-| `dft_ab` | `float *` | Параметр исходного C-объявления. |
-| `scaling` | `float` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
+| `scaling` | `float` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -746,10 +748,10 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_zconvolve_scale`](../math.lm2#L37957):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_scale(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,12 +764,12 @@ math\transform\pffft\pffft_zconvolve_scale(setup := input_setup; dft_a := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `dft_x` | `const float *` | Параметр исходного C-объявления. |
-| `dft_hzp` | `const float *` | Параметр исходного C-объявления. |
-| `dft_ab` | `float *` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `dft_x` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_hzp` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `dft_ab` | `@float` | — |
 
 ```c
 PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * dft_x , const float * dft_hzp , float * dft_ab )
@@ -779,10 +781,10 @@ PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_zconvolve_zp`](../math.lm2#L38015):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_zp(setup := input_setup; dft_x := input_dft_x; dft_hzp := input_dft_hzp; dft_ab := input_dft_ab)
+math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -795,12 +797,12 @@ math\transform\pffft\pffft_zconvolve_zp(setup := input_setup; dft_x := input_dft
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFT_Setup *` | Параметр исходного C-объявления. |
-| `input` | `const float *` | Параметр исходного C-объявления. |
-| `output` | `float *` | Параметр исходного C-объявления. |
-| `direction` | `pffft_direction_t` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `output` | `@float` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )
@@ -814,10 +816,10 @@ PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * inp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffft_zreorder`](../math.lm2#L37905):**
 
 ```lm2
-math\transform\pffft\pffft_zreorder(setup := input_setup; input := input_input; output := input_output; direction := input_direction)
+math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -830,9 +832,9 @@ math\transform\pffft\pffft_zreorder(setup := input_setup; input := input_input; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_aligned_free ( void * )
@@ -840,10 +842,10 @@ PFFFT_EXPORT void pffftd_aligned_free ( void * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_aligned_free`](../math.lm2#L38162):**
 
 ```lm2
-math\transform\pffft\pffftd_aligned_free(arg1 := input_arg1)
+math\transform\pffft\pffftd_aligned_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,9 +860,9 @@ math\transform\pffft\pffftd_aligned_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nb_bytes` | `size_t` | Параметр исходного C-объявления. |
+| `nb_bytes` | `size_t` | — |
 
 ```c
 PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
@@ -870,10 +872,10 @@ buffer double должны иметь правильное alignment (грани
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_aligned_malloc`](../math.lm2#L38214):**
 
 ```lm2
-math\transform\pffft\pffftd_aligned_malloc(nb_bytes := input_nb_bytes)
+math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,9 +888,9 @@ math\transform\pffft\pffftd_aligned_malloc(nb_bytes := input_nb_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `PFFFTD_Setup *` | Параметр исходного C-объявления. |
+| `arg1` | `@c.PFFFTD_Setup` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
@@ -896,10 +898,10 @@ PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_destroy_setup`](../math.lm2#L38180):**
 
 ```lm2
-math\transform\pffft\pffftd_destroy_setup(arg1 := input_arg1)
+math\transform\pffft\pffftd_destroy_setup(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,9 +916,9 @@ math\transform\pffft\pffftd_destroy_setup(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
@@ -926,10 +928,10 @@ PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_is_power_of_two`](../math.lm2#L37691):**
 
 ```lm2
-math\transform\pffft\pffftd_is_power_of_two(N := input_N)
+math\transform\pffft\pffftd_is_power_of_two(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -942,10 +944,10 @@ math\transform\pffft\pffftd_is_power_of_two(N := input_N)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `cplx` | `pffft_transform_t` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `cplx` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
@@ -955,10 +957,10 @@ PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_is_valid_size`](../math.lm2#L38054):**
 
 ```lm2
-math\transform\pffft\pffftd_is_valid_size(N := input_N; cplx := input_cplx)
+math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,9 +973,9 @@ math\transform\pffft\pffftd_is_valid_size(N := input_N; cplx := input_cplx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `transform` | `pffft_transform_t` | Параметр исходного C-объявления. |
+| `transform` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
@@ -983,10 +985,10 @@ PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_min_fft_size`](../math.lm2#L37668):**
 
 ```lm2
-math\transform\pffft\pffftd_min_fft_size(transform := input_transform)
+math\transform\pffft\pffftd_min_fft_size(input_transform)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -999,10 +1001,10 @@ math\transform\pffft\pffftd_min_fft_size(transform := input_transform)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `cplx` | `pffft_transform_t` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `cplx` | `c.pffft_transform_t` | — |
 | `higher` | `int` | bool-flag для поиска ближайшего более высокого значения; остальное ниже. |
 
 ```c
@@ -1013,10 +1015,10 @@ PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_nearest_transform_size`](../math.lm2#L38105):**
 
 ```lm2
-math\transform\pffft\pffftd_nearest_transform_size(N := input_N; cplx := input_cplx; higher := input_higher)
+math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1029,10 +1031,10 @@ math\transform\pffft\pffftd_nearest_transform_size(N := input_N; cplx := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
-| `transform` | `pffft_transform_t` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
+| `transform` | `c.pffft_transform_t` | — |
 
 ```c
 PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transform )
@@ -1042,10 +1044,10 @@ PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transfo
 
 **Native result:** `PFFFTD_Setup *`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_new_setup`](../math.lm2#L38067):**
 
 ```lm2
-math\transform\pffft\pffftd_new_setup(N := input_N; transform := input_transform)
+math\transform\pffft\pffftd_new_setup(input_N input_transform)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1058,9 +1060,9 @@ math\transform\pffft\pffftd_new_setup(N := input_N; transform := input_transform
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `int` | Параметр исходного C-объявления. |
+| `N` | `int` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
@@ -1070,10 +1072,10 @@ PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_next_power_of_two`](../math.lm2#L37697):**
 
 ```lm2
-math\transform\pffft\pffftd_next_power_of_two(N := input_N)
+math\transform\pffft\pffftd_next_power_of_two(input_N)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,7 +1098,7 @@ PFFFT_EXPORT const char * pffftd_simd_arch ( )
 
 **Native result:** `const char *`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `pffftd_simd_arch`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [pffft_double.h:277](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L277) · [pffft_double.h:278](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L278)
 
@@ -1116,7 +1118,7 @@ PFFFT_EXPORT int pffftd_simd_size ( )
 
 **Native result:** `int`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `pffftd_simd_size`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [pffft_double.h:274](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L274) · [pffft_double.h:275](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L275)
 
@@ -1126,13 +1128,13 @@ PFFFT_EXPORT int pffftd_simd_size ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `input` | `const double *` | Параметр исходного C-объявления. |
-| `output` | `double *` | Параметр исходного C-объявления. |
-| `work` | `double *` | Параметр исходного C-объявления. |
-| `direction` | `pffft_direction_t` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `output` | `@double` | — |
+| `work` | `@double` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1150,10 +1152,10 @@ pointer 'work' должен указывать на область из N (2*N �
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_transform`](../math.lm2#L37738):**
 
 ```lm2
-math\transform\pffft\pffftd_transform(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1166,13 +1168,13 @@ math\transform\pffft\pffftd_transform(setup := input_setup; input := input_input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `input` | `const double *` | Параметр исходного C-объявления. |
-| `output` | `double *` | Параметр исходного C-объявления. |
-| `work` | `double *` | Параметр исходного C-объявления. |
-| `direction` | `pffft_direction_t` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `output` | `@double` | — |
+| `work` | `@double` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1184,10 +1186,10 @@ PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_transform_ordered`](../math.lm2#L37749):**
 
 ```lm2
-math\transform\pffft\pffftd_transform_ordered(setup := input_setup; input := input_input; output := input_output; work := input_work; direction := input_direction)
+math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1200,12 +1202,12 @@ math\transform\pffft\pffftd_transform_ordered(setup := input_setup; input := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `in` | `const double *` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
-| `scaling` | `double` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `in` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `out` | `@double` | — |
+| `scaling` | `double` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double * in , double * out , double scaling )
@@ -1224,10 +1226,10 @@ pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивае�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_zconvert_zp`](../math.lm2#L37717):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvert_zp(setup := input_setup; in := input_in; out := input_out; scaling := input_scaling)
+math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1240,12 +1242,12 @@ math\transform\pffft\pffftd_zconvert_zp(setup := input_setup; in := input_in; ou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `dft_a` | `const double *` | Параметр исходного C-объявления. |
-| `dft_b` | `const double *` | Параметр исходного C-объявления. |
-| `dft_ab` | `double *` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab )
@@ -1259,10 +1261,10 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_zconvolve`](../math.lm2#L37768):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab)
+math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,13 +1277,13 @@ math\transform\pffft\pffftd_zconvolve(setup := input_setup; dft_a := input_dft_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `dft_a` | `const double *` | Параметр исходного C-объявления. |
-| `dft_b` | `const double *` | Параметр исходного C-объявления. |
-| `dft_ab` | `double *` | Параметр исходного C-объявления. |
-| `scaling` | `double` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
+| `scaling` | `double` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1295,10 +1297,10 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_zconvolve_accumulate`](../math.lm2#L37826):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_accumulate(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,13 +1313,13 @@ math\transform\pffft\pffftd_zconvolve_accumulate(setup := input_setup; dft_a := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `dft_a` | `const double *` | Параметр исходного C-объявления. |
-| `dft_b` | `const double *` | Параметр исходного C-объявления. |
-| `dft_ab` | `double *` | Параметр исходного C-объявления. |
-| `scaling` | `double` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
+| `scaling` | `double` | — |
 
 ```c
 PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1329,10 +1331,10 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup
 
 **Native result:** `void PFFFT_DEPRECATED`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_zconvolve_no_accu`](../math.lm2#L37806):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_no_accu(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1345,13 +1347,13 @@ math\transform\pffft\pffftd_zconvolve_no_accu(setup := input_setup; dft_a := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `dft_a` | `const double *` | Параметр исходного C-объявления. |
-| `dft_b` | `const double *` | Параметр исходного C-объявления. |
-| `dft_ab` | `double *` | Параметр исходного C-объявления. |
-| `scaling` | `double` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
+| `scaling` | `double` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1365,10 +1367,10 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_zconvolve_scale`](../math.lm2#L37839):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_scale(setup := input_setup; dft_a := input_dft_a; dft_b := input_dft_b; dft_ab := input_dft_ab; scaling := input_scaling)
+math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1381,12 +1383,12 @@ math\transform\pffft\pffftd_zconvolve_scale(setup := input_setup; dft_a := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `dft_x` | `const double *` | Параметр исходного C-объявления. |
-| `dft_hzp` | `const double *` | Параметр исходного C-объявления. |
-| `dft_ab` | `double *` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `dft_x` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_hzp` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `dft_ab` | `@double` | — |
 
 ```c
 PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double * dft_x , const double * dft_hzp , double * dft_ab )
@@ -1398,10 +1400,10 @@ PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_zconvolve_zp`](../math.lm2#L37787):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_zp(setup := input_setup; dft_x := input_dft_x; dft_hzp := input_dft_hzp; dft_ab := input_dft_ab)
+math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1414,12 +1416,12 @@ math\transform\pffft\pffftd_zconvolve_zp(setup := input_setup; dft_x := input_df
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `const PFFFTD_Setup *` | Параметр исходного C-объявления. |
-| `input` | `const double *` | Параметр исходного C-объявления. |
-| `output` | `double *` | Параметр исходного C-объявления. |
-| `direction` | `pffft_direction_t` | Параметр исходного C-объявления. |
+| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
+| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `output` | `@double` | — |
+| `direction` | `c.pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )
@@ -1433,10 +1435,10 @@ PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`pffftd_zreorder`](../math.lm2#L37856):**
 
 ```lm2
-math\transform\pffft\pffftd_zreorder(setup := input_setup; input := input_input; output := input_output; direction := input_direction)
+math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

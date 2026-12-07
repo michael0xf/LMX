@@ -9,7 +9,7 @@ C99CallbackAdapters_knowledge_extra_matio:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_matio\Callbacks\Mat_LogInitFunc__arg_log_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_matio\capi_ccef6c225b427574_arg1; sourceId := "capi_ccef6c225b427574"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_knowledge_extra_matio\Callbacks\Mat_LogInitFunc__arg_log_func, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_knowledge_extra_matio\capi_ccef6c225b427574_arg1, sourceId := "capi_ccef6c225b427574", context := context, owner := owner, lifetime := lifetime)
         ---
         mat_iter_pred_t:
             @C99Signatures_knowledge_extra_matio\Callbacks\mat_iter_pred_t: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_knowledge_extra_matio:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_matio\Callbacks\mat_iter_pred_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_matio\capi_4067e6497b964a02; sourceId := "capi_4067e6497b964a02"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_knowledge_extra_matio\Callbacks\mat_iter_pred_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_knowledge_extra_matio\capi_4067e6497b964a02, sourceId := "capi_4067e6497b964a02", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_knowledge_extra_matio:
     Callbacks:

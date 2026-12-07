@@ -24,7 +24,7 @@ Account:
             throw: Funds()
         node\cents -= amount
     save:
-        node\db\upsert(node\id; node\cents)
+        node\db\upsert(node\id node\cents)
 ```
 
 State is updated through node\cents. db is an explicitly specified upsert(id,cents) port. Debit and Save belong to the same actual DATA.
@@ -79,7 +79,7 @@ Active Record combines debit rules and persistence in one object. Unlike Data Ma
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 159 | 12 |
+| LMX | 158 | 12 |
 | Python | 229 | 8 |
 | C# | 300 | 10 |
 
